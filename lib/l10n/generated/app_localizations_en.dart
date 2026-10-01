@@ -819,6 +819,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinProblemInvalidBody => 'You can ask for a new code.';
 
   @override
+  String get joinProblemMalformedTitle => 'That isn\'t an invite code.';
+
+  @override
+  String get joinProblemMalformedBody =>
+      'Codes have 8 characters and never contain 0, O, 1 or I. Could you check it once more?';
+
+  @override
   String get joinProblemExpiredTitle => 'This invite has expired.';
 
   @override

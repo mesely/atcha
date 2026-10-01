@@ -66,15 +66,16 @@ Features: `auth`, `onboarding`, `couple` (session state, invite/link/unlink), `t
 
 - `get_session_state()` → `{user_id, display_name, onboarded, locale, allow_flirty, couple:{id,status:'solo'|'active'|'ended',relationship_start,connected_at,long_distance,timezone,flirty_enabled}, partner:{id,display_name,avatar_path,allow_flirty}|null, pending_invite:{code,expires_at}|null}`
 - `complete_onboarding(p_display_name, p_relationship_start, p_long_distance, p_timezone)`
-- `create_invite()` → `[{code, expires_at}]`; `cancel_invite()`; `preview_invite(p_code)` → `[{inviter_name, expires_at}]`; `accept_invite(p_code)` → `[{couple_id, restored}]`; `leave_couple()`
+- `create_invite()` → `[{code, expires_at}]`; `cancel_invite()`; `preview_invite(p_code)` → `[{inviter_name, expires_at}]`; `accept_invite(p_code)` → `[{couple_id, restored}]`; `leave_couple()`. Codes: 8 characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (no 0/O/1/I). The server strips whitespace and dashes and uppercases, nothing else; anything else is `invite_invalid` and counts toward the rate limit, so the app validates the alphabet and length first (`isWellFormedInviteCode`). Accepting moves the joiner's solo memories (with photo rows) and important dates into the shared space, plus today's answer; older solo answers are discarded. On a restore, both partners' solo spaces are carried.
 - `get_today(p_timezone)` → `{couple, me, partner, item:{id, activity_id, format:'text'|'choice'|'binary'|'scale'|'who', mode:'match'|'predict'|'who', allow_prediction, prompt:{tr,en}, options:[{id,label:{tr,en}}]|null, scale_labels, tone:'light'|'deep'|'flirty', pack_id, my_answered, partner_answered, revealed, revealed_at, my_opened, partner_opened}|null, open_count}`
 - `open_items()` → list of items (same shape + `day`)
 - `submit_answer(p_item, p_value, p_prediction, p_client_id)` → item status. Values: `{"text": "…"}`, `{"choice": "a"}`, `{"scale": 1..5}`, `{"who": "me"|"partner"}`.
 - `select * from answers where item_id = …` → own row always; partner row only when revealed.
 - `mark_opened(p_item)`, `react(p_item, p_kind:'heart'|'me_too'|'didnt_know'|'lets_talk'|null, p_note)`; reactions readable via `select` on `reactions` after reveal.
-- `item_outcome(p_item)` → `{same, my_prediction:'hit'|'close'|'miss'|'pending'|null, partner_prediction, my_prediction_similarity}`; `judge_prediction(p_item, p_verdict:'exact'|'close'|'miss')`
+- `item_outcome(p_item)` → `{item_id, same, my_prediction:'hit'|'close'|'miss'|'pending'|null, partner_prediction, my_prediction_similarity, partner_prediction_similarity}` (revealed items only, else null). The similarities are pg_trgm scores 0–1 for free-text items: mine = my guess vs their answer; partner's = their guess about me vs my answer, shown while I judge it. UI shows them only as an "approximate" word, never a number. `judge_prediction(p_item, p_verdict:'exact'|'close'|'miss')`
 - `start_game(p_game_type, p_pack, p_client_id)` → activity id; `get_session(p_activity)`; `list_sessions(p_limit)`
-- `timeline(p_before, p_limit)` → `[{type:'answer'|'game'|'memory', id, at, data}]`
+- `timeline(p_before, p_before_id, p_limit)` → `[{type:'answer'|'game'|'memory', id, at, data}]`, ordered by `at desc, id asc`. Next page: pass the last row's `at` and `id`. With `p_before` alone it is an exclusive bound on `at` (date positioning; the 2-argument call shape still works). `p_limit` is capped at 100.
 - `insights(p_month)` → counts (descriptive only)
 - `my_entitlement()` → `{is_premium, purchased_by_me, purchased_by_partner, product_id, platform, status, expires_at, will_renew}`
-- `register_device(p_token, p_platform, p_locale)`, `track(p_name, p_props)`, `export_my_data()`, `delete_my_account()`
+- `register_device(p_token, p_platform, p_locale)`, `track(p_name, p_props)` (at most 300 events per user per rolling hour; the excess is dropped silently), `export_my_data()`, `delete_my_account()`
+- `couples.relationship_start` (direct column write or `complete_onboarding`): 1940-01-01 … tomorrow in the couple's timezone, else `invalid_date`.

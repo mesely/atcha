@@ -277,6 +277,7 @@ class _OnboardedJoin extends StatelessWidget {
       case JoinFailed(:final problem):
         final (String label, VoidCallback action) = switch (problem) {
           JoinProblem.invalid ||
+          JoinProblem.malformed ||
           JoinProblem.expired ||
           JoinProblem.unavailable => (l10n.connectOtherCode, onEnterAnother),
           JoinProblem.own => (l10n.joinProblemOwnAction, onShowOwnInvite),

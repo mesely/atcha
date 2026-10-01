@@ -71,13 +71,8 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 
 ## Known issues / open items
 
-- **Security items still open** (details in `docs/security-test-report.md`):
-  - O-1: `normalize_invite_code` maps 0/1 to O/I, which are not in the code alphabet. It should map to nothing useful or be removed.
-  - O-3: hosted GoTrue needs signup rate limits or CAPTCHA, because the invite rate limit is per account.
-  - O-5: `track` has no rate limit.
-  - O-6: `relationship_start` can be set directly, skipping the future-date check (add a trigger).
-  - O-9: `open_count` is 0 on a day with no daily item.
-- **Product decision pending (O-2):** when a user joins a partner, their solo-space memories are dropped; only today's answer carries over.
+- **Security items:** O-1, O-2 (lead decision: solo memories/photos/dates carry into the shared space; older unrevealed solo answers are discarded), O-5, O-6 and O-9 are closed. S-13 (concurrent join → raw 23505) is fixed. `item_outcome` has `partner_prediction_similarity`. `timeline` takes an `(at, id)` cursor. Details: `docs/security-test-report.md` (round 2).
+  - Still open: O-3 (hosted GoTrue needs signup rate limits or CAPTCHA), O-4 (JWT expiry), plus the info items O-7, O-8, O-10 and O-11.
 - **Storage policies** are tested in SQL only, because the local stack has no Storage API.
 - **Visual weaknesses** flagged by the foundation agent:
   - Hidden-answer bars are faint.
@@ -107,5 +102,4 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 3. **Render and critique.** Golden screenshots of every slice screen at small/standard/large sizes, light/dark and 2× text. Run Visual Critic and HCI Critic agents on the actual PNGs; fix and re-render.
 4. **End to end on web.** Build the web app and drive it with Playwright Chromium against the local stack, two users, through the full invite → answer → reveal flow.
 5. **Phase 4.** Fan out feature agents (play/prediction, us/timeline + insights, memories with image_picker + compression + storage upload, dates, premium with `in_app_purchase` → `verify-purchase`, notifications, settings/export/unlink/delete).
-6. **Close the open security items** O-1, O-6 and O-9, and decide O-2.
 7. **Phases 5–6.** Polish, accessibility and performance passes, then independent final audits.

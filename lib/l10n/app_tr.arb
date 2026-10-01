@@ -511,6 +511,8 @@
   "connectOtherCode": "Başka bir kod gir",
   "joinProblemInvalidTitle": "Bu davet artık geçerli değil.",
   "joinProblemInvalidBody": "Yeni bir kod isteyebilirsin.",
+  "joinProblemMalformedTitle": "Bu bir davet kodu değil.",
+  "joinProblemMalformedBody": "Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misin?",
   "joinProblemExpiredTitle": "Bu davetin süresi dolmuş.",
   "joinAskNewCode": "Partnerinden yeni bir kod isteyebilirsin.",
   "joinProblemOwnTitle": "Bu senin davetin.",

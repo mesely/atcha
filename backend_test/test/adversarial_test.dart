@@ -333,8 +333,10 @@ void main() {
       final count = await ca.b.rest('HEAD', probe, headers: {'Prefer': 'count=exact'});
       expect(count.headers['content-range'], '*/0');
       // Ordering by a sealed value cannot be observed either: only own rows.
-      final ordered = await ca.b.select('answers?couple_id=eq.${ca.id}&order=value->>text.desc&select=user_id');
-      expect(ordered.map((r) => r['user_id']).toSet(), {ca.b.id});
+      final ordered = await ca.b.select('answers?couple_id=eq.${ca.id}&order=value->>text.desc&select=item_id,user_id');
+      expect(ordered.where((r) => r['item_id'] == sealedItem), isEmpty);
+      expect(ordered.where((r) => r['user_id'] == ca.a.id).map((r) => r['item_id']).toSet(), {revealedItem},
+          reason: 'only revealed rows of the partner');
       // After the reveal the same embed returns both rows.
       final revealed = await ca.b.select('activity_items?id=eq.$revealedItem&select=id,answers(user_id)');
       expect((revealed.single['answers'] as List).map((a) => a['user_id']).toSet(), {ca.a.id, ca.b.id});

@@ -41,7 +41,9 @@ class Eyebrow extends StatelessWidget {
           width: 6,
           height: 6,
           decoration: BoxDecoration(
-            color: colors.accentPrimary,
+            color: HeroScope.isInverse(context)
+                ? colors.accentOnInverse
+                : colors.accentPrimary,
             shape: BoxShape.circle,
           ),
         ),
@@ -168,7 +170,9 @@ class AccentRule extends StatelessWidget {
     child: Container(
       height: thickness,
       width: width,
-      color: context.colors.accentPrimary,
+      color: HeroScope.isInverse(context)
+          ? context.colors.accentOnInverse
+          : context.colors.accentPrimary,
     ),
   );
 }

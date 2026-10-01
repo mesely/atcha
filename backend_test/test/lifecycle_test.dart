@@ -95,9 +95,9 @@ Future<_SoloSpace> _soloSpace(TestUser u, String tag) async {
   // An older solo daily question, answered alone and never revealed.
   final oldSecret = '$tag-old-$runId';
   final oldItem = await Db.scalar(
-      "select public.add_item(a.id, @c::uuid, 0, 't_daily_text', 'match', true) from ("
-      "insert into activities (couple_id, kind, day) values (@c::uuid, 'daily', public.couple_day(@c::uuid) - 3) "
-      'returning id) a',
+      "with a as (insert into activities (couple_id, kind, day) "
+      "values (@c::uuid, 'daily', public.couple_day(@c::uuid) - 3) returning id) "
+      "select public.add_item(a.id, @c::uuid, 0, 't_daily_text', 'match', true) from a",
       {'c': couple});
   await Db.sql(
       "insert into answers (item_id, couple_id, user_id, value, client_id) "

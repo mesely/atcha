@@ -10,7 +10,8 @@ import 'package:atcha/features/us/domain/timeline_entry.dart';
 import 'package:atcha/features/us/domain/us_catalog.dart';
 
 /// In-memory [UsRepository] that pages exactly like the SQL `timeline`:
-/// `at < p_before`, ordered by `at desc, id`, at most `p_limit` rows.
+/// ordered by `at desc, id`; after the cursor `(p_before, p_before_id)`
+/// (or `at < p_before` without an id); at most `p_limit` rows.
 class FakeUsRepository implements UsRepository {
   FakeUsRepository({
     List<Map<String, Object?>> rows = const [],
@@ -30,6 +31,9 @@ class FakeUsRepository implements UsRepository {
   Completer<void>? gate;
 
   final List<DateTime?> timelineCalls = [];
+
+  /// The `p_before_id` of each timeline call, in order.
+  final List<String?> timelineCursorIds = [];
   int insightsCalls = 0;
   int catalogCalls = 0;
 
@@ -44,16 +48,25 @@ class FakeUsRepository implements UsRepository {
   @override
   Future<List<TimelineEntry>> fetchTimeline({
     DateTime? before,
+    String? beforeId,
     int limit = 30,
   }) async {
     timelineCalls.add(before);
+    timelineCursorIds.add(beforeId);
     await gate?.future;
     if (failure case final f?) throw f;
+    bool after(Map<String, Object?> r) {
+      if (before == null) return true;
+      final at = DateTime.parse(r['at']! as String);
+      if (at.isBefore(before)) return true;
+      return beforeId != null &&
+          at.isAtSameMomentAs(before) &&
+          (r['id']! as String).compareTo(beforeId) > 0;
+    }
+
     final page = [
       for (final r in rows)
-        if (before == null ||
-            DateTime.parse(r['at']! as String).isBefore(before))
-          r,
+        if (after(r)) r,
     ].take(limit.clamp(1, 100));
     return parseTimelinePage(page.toList());
   }

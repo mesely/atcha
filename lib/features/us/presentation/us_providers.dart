@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,9 +18,6 @@ import '../domain/us_catalog.dart';
 
 /// Rows per `timeline` request. Bounded so a page is one cheap query.
 const timelinePageSize = 30;
-
-/// The server's cap on `p_limit`.
-const timelineMaxLimit = 100;
 
 /// Rows read around "a year ago today".
 const onThisDayPageSize = 10;
@@ -151,33 +147,21 @@ class UsTimelineController extends AsyncNotifier<UsTimelineState> {
     );
     final repo = ref.read(usRepositoryProvider);
     try {
-      final last = current.entries.last.at;
-      final known = {for (final e in current.entries) e.key};
-      // The server's cursor is `at` alone. Ask from just after the last
-      // instant, widened by the rows already shown at that instant, so rows
-      // sharing it are neither skipped nor allowed to crowd out the page;
-      // then drop the ones already shown.
-      final tied = current.entries.where((e) => e.at == last).length;
-      final limit = math.min(timelinePageSize + tied, timelineMaxLimit);
-      var page = await repo.fetchTimeline(
-        before: last.add(const Duration(microseconds: 1)),
-        limit: limit,
+      // Keyset cursor: the last row's (at, id), the server's sort key, so
+      // rows sharing one instant across a page boundary are neither skipped
+      // nor repeated.
+      final last = current.entries.last;
+      final page = await repo.fetchTimeline(
+        before: last.at,
+        beforeId: last.id,
+        limit: timelinePageSize,
       );
-      var full = page.length >= limit;
-      var fresh = [
+      final known = {for (final e in current.entries) e.key};
+      final fresh = [
         for (final e in page)
           if (!known.contains(e.key)) e,
       ];
-      if (fresh.isEmpty && full) {
-        // More rows share one instant than a request can return: step
-        // strictly past it rather than loop.
-        page = await repo.fetchTimeline(before: last, limit: timelinePageSize);
-        full = page.length >= timelinePageSize;
-        fresh = [
-          for (final e in page)
-            if (!known.contains(e.key)) e,
-        ];
-      }
+      final full = page.length >= timelinePageSize;
       if (!ref.mounted || gen != _generation) return;
       final latest = state.value ?? current;
       state = AsyncData(

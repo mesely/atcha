@@ -13,9 +13,16 @@ import '../domain/us_catalog.dart';
 /// the timeline shows. Every method is one request; failures are mapped to
 /// [AppFailure].
 abstract interface class UsRepository {
-  /// One page of `timeline(p_before, p_limit)`, newest first. [before] is an
-  /// exclusive upper bound on `at`.
-  Future<List<TimelineEntry>> fetchTimeline({DateTime? before, int limit});
+  /// One page of `timeline(p_before, p_before_id, p_limit)`, ordered by
+  /// `at` descending, then id. To continue after a row, pass its `at` as
+  /// [before] and its id as [beforeId]: rows sharing that instant are then
+  /// neither skipped nor repeated. With [before] alone it is an exclusive
+  /// upper bound on `at` (positioning at a date).
+  Future<List<TimelineEntry>> fetchTimeline({
+    DateTime? before,
+    String? beforeId,
+    int limit,
+  });
 
   /// `insights(p_month)` for the month containing [month].
   Future<MonthInsights> fetchInsights(DateTime month);
@@ -32,6 +39,7 @@ class SupabaseUsRepository implements UsRepository {
   @override
   Future<List<TimelineEntry>> fetchTimeline({
     DateTime? before,
+    String? beforeId,
     int limit = 30,
   }) async {
     try {
@@ -39,6 +47,7 @@ class SupabaseUsRepository implements UsRepository {
         'timeline',
         params: {
           'p_before': before?.toUtc().toIso8601String(),
+          'p_before_id': beforeId,
           'p_limit': limit,
         },
       );

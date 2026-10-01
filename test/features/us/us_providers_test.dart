@@ -112,12 +112,28 @@ void main() {
     await settle(c);
     final notifier = c.read(usTimelineProvider.notifier);
     var s = c.read(usTimelineProvider).requireValue;
+    final first = repo.timelineCalls.length;
     while (s.hasMore) {
       await notifier.loadMore();
       s = c.read(usTimelineProvider).requireValue;
     }
     expect(s.entries, hasLength(46));
+    expect(s.entries.map((e) => e.id).toSet(), hasLength(46));
     expect(s.entries.last.id, 'older');
+    // Exactly one request per page, each continuing after the last row's
+    // (at, id): no widened requests, no second "step past" request.
+    expect(repo.timelineCalls.length - first, 1);
+    expect(repo.timelineCalls.last, at);
+    expect(repo.timelineCursorIds.last, 'm29');
+  });
+
+  test('the cursor is the last row\'s (at, id)', () async {
+    final c = await container();
+    final s = await settle(c);
+    await c.read(usTimelineProvider.notifier).loadMore();
+    expect(repo.timelineCalls.last, s.entries.last.at);
+    expect(repo.timelineCursorIds.last, s.entries.last.id);
+    expect(repo.timelineCursorIds.first, isNull, reason: 'first page');
   });
 
   test('a failed page keeps the list and offers a retry', () async {

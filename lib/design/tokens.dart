@@ -121,6 +121,13 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// in dark.
   Border? get floatingBorder => isDark ? Border.all(color: borderSubtle) : null;
 
+  /// The accent on the inverse surface: the other brightness's accent, so
+  /// the oxblood rule stays visible on the black hero card (#CC5D62 on
+  /// #121212, 4.7:1) and stays wine, not coral, on the light one in dark
+  /// mode (#7A1F2E on #F2F1EE, 9.0:1).
+  Color get accentOnInverse =>
+      isDark ? light.accentPrimary : dark.accentPrimary;
+
   /// Written-but-hidden placeholder bars (`LockedAnswer`): ink at a low
   /// alpha, so they read on any surface (card, page) without becoming a
   /// grey block. ≈ #E3E3E2 on white, #353533 on the dark card.

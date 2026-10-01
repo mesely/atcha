@@ -28,6 +28,9 @@ class AnswerHeader extends StatelessWidget {
   const AnswerHeader({super.key, required this.side, this.trailing});
 
   final AnswerSide side;
+
+  /// A compact tertiary [AtchaButton]. Its label is pulled out by the
+  /// button's own inset so it ends on the column edge, like the quote.
   final Widget? trailing;
 
   /// Space between the header and the answer under it. A trailing action
@@ -61,7 +64,15 @@ class AnswerHeader extends StatelessWidget {
       children: [
         Expanded(child: identity),
         const SizedBox(width: AtchaSpace.sm),
-        trailing!,
+        Transform.translate(
+          offset: Offset(
+            Directionality.of(context) == TextDirection.rtl
+                ? -AtchaSpace.md
+                : AtchaSpace.md,
+            0,
+          ),
+          child: trailing,
+        ),
       ],
     );
   }

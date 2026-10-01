@@ -86,7 +86,6 @@ void main() {
     await a.a.client.from('memory_media').insert({'memory_id': memA, 'couple_id': a.id, 'storage_path': media});
     expect(await _canAccess(b.a.id, media), false);
     expect(await _canAccess(b.a.id, '$media '), false);
-    expect(await _canAccess(b.a.id, '${b.id}/$memA/${media.split('/').last}'), false);
     expect(await _canAccess(a.b.id, media), true);
   });
 

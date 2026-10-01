@@ -161,6 +161,10 @@ class InvitePreviewView extends StatelessWidget {
     title: l10n.joinProblemInvalidTitle,
     body: l10n.joinProblemInvalidBody,
   ),
+  JoinProblem.malformed => (
+    title: l10n.joinProblemMalformedTitle,
+    body: l10n.joinProblemMalformedBody,
+  ),
   JoinProblem.expired => (
     title: l10n.joinProblemExpiredTitle,
     body: l10n.joinAskNewCode,

@@ -102,7 +102,7 @@ void main() {
       expect(aRows, hasLength(1), reason: 'exactly one answer row for A');
       expect(aRows.single['user_id'], aId);
 
-      await d.tapText('Kapat');
+      await d.tapText('Tamam');
       await d.untilLocation('/today');
       await d.untilText(
         'Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.',
@@ -126,9 +126,12 @@ void main() {
       // ── A pulls to refresh → "Bağlandınız" → Today state 2 ────────────
       await pullToRefresh(d);
       await d.untilText('Bağlandınız.');
-      expect(d.showsText('Burak'), isTrue);
-      d.expectCleanFrame();
+      await d.settle(rounds: 30);
       await d.screenshot('a11_connected');
+      // The pair mark carries the names for screen readers (initials on
+      // screen).
+      expect(find.bySemanticsLabel(RegExp('Ayşe ve Burak')), findsWidgets);
+      d.expectCleanFrame();
       await d.tapText('Devam et');
       await d.untilLocation('/today');
       await d.untilText(
@@ -150,9 +153,7 @@ void main() {
       expect(bAfter.map((r) => r['user_id']).toSet(), {aId, partner.id});
 
       // ── A: resume → state 4 (both answered) → reveal ──────────────────
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await d.settle(rounds: 2);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await d.backgroundAndResume();
       await d.untilText('Cevapları aç');
       expect(d.showsText('İkiniz de cevapladınız.'), isTrue);
       if (bItem['format'] == 'text') {
@@ -188,16 +189,23 @@ void main() {
       expect(reactions.single['kind'], 'heart');
 
       // ── Us tab: the answer is in the history ──────────────────────────
-      await d.tapText('Kapat');
+      await d.tapLabel('Kapat');
       await d.untilLocation('/today');
       await d.settle(rounds: 10);
       await d.screenshot('a16_today_done');
       await d.tapText('Biz');
       await d.untilLocation('/us');
-      await d.untilText(prompt);
-      expect(d.showsText('Burak'), isTrue);
+      await d.untilText('Ayşe & Burak');
+      await d.settle(rounds: 10);
       d.expectCleanFrame();
-      await d.screenshot('a17_us_history');
+      await d.screenshot('a17_us_top');
+      // The couple's first revealed answer is the "İlk cevabınız"
+      // milestone, which quotes the prompt and stands in for that day's
+      // timeline entry (timeline_rows.dart dedupes the two).
+      await d.scrollUntil(find.text('“$prompt”'));
+      expect(d.showsText('CEVABINIZ'), isTrue);
+      d.expectCleanFrame();
+      await d.screenshot('a18_us_history');
 
       await d.api(admin.dispose);
     } finally {

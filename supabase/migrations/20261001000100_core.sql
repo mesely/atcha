@@ -413,6 +413,10 @@ begin
   if not public.is_well_formed_invite_code(public.normalize_invite_code(p_code)) then
     return public.invite_failure('invite_invalid', true);
   end if;
+  -- One join per user at a time (same key as ensure_couple). Two invites
+  -- accepted at once lock different target couples; without this the loser
+  -- failed on the active-membership unique index with a raw 23505.
+  perform pg_advisory_xact_lock(hashtextextended('ensure_couple:' || v_uid::text, 0));
 
   select * into v_inv from invites where code = public.normalize_invite_code(p_code) for update;
   if v_inv.id is null then

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:atcha/app/router.dart';
 import 'package:atcha/core/analytics/analytics.dart';
+import 'package:atcha/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -145,6 +146,30 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await settle(tester);
     expect(fakes.sessions.fetchCount, greaterThan(before));
+  });
+
+  testWidgets('a 0/O/1/I typo is explained instantly and never sent', (
+    tester,
+  ) async {
+    final (fakes, _) = await open(tester);
+    await tester.tap(find.text('Kodu gir'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'h3l0');
+    await settle(tester);
+    expect(find.textContaining('Bu bir davet kodu değil.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'h3l0lx9q');
+    await settle(tester);
+    expect(find.textContaining('Bu bir davet kodu değil.'), findsOneWidget);
+    final view = tester.widget<AtchaButton>(
+      find.widgetWithText(AtchaButton, 'Daveti gör').first,
+    );
+    expect(view.onPressed, isNull);
+    expect(fakes.couple.previewed, isEmpty);
+    // Fixing the character clears the message and previews as usual.
+    await tester.enterText(find.byType(TextField), 'h3lalx9q');
+    await settle(tester);
+    expect(find.textContaining('Bu bir davet kodu değil.'), findsNothing);
+    expect(fakes.couple.previewed, ['H3LALX9Q']);
   });
 
   testWidgets('entering a code works from here too', (tester) async {

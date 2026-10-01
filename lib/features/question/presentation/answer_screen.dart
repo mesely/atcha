@@ -556,6 +556,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
               : PredictionResults(
                   partnerName: partnerName,
                   similarity: outcome.myPredictionSimilarity,
+                  partnerSimilarity: outcome.partnerPredictionSimilarity,
                   mine: outcome.myPrediction == null || mine?.prediction == null
                       ? null
                       : PredictionLine(

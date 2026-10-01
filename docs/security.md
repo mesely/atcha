@@ -37,11 +37,16 @@ user…*.
 bits), single-use, superseded on re-issue, expire after 7 days. More than 10
 failed lookups per hour → `rate_limited`; failures are persisted even though
 the call fails (returned with HTTP 400 instead of raised, so the transaction
-commits). Acceptance locks the invite and the target couple: one winner.
-Invite rows are visible only to their creator.
-*Tests:* `invite_attack_test`: *brute force…*, *expired / cancelled /
-superseded / used code*, *concurrent acceptance…*, *own invite*, *already
-connected*, *invite rows are private…*.
+commits). The server only strips whitespace/dashes and uppercases; malformed
+input is refused without a lookup but still counts (the server cannot tell a
+typo from a probe). The app validates alphabet and length first, so honest
+typos never reach the server. Acceptance locks the invite and the target
+couple (one winner per code) and takes a per-joiner lock (one join per user
+at a time). Invite rows are visible only to their creator.
+*Tests:* `invite_attack_test`: *brute force…*, *normalization…*, *malformed
+codes…*, *expired / cancelled / superseded / used code*, *concurrent
+acceptance…*, *own invite*, *already connected*, *invite rows are private…*;
+`race_test`: *one joiner accepting two invites at once…*.
 
 **Premature reveal.** `answers` RLS returns the partner's row only when both
 active members have answered (`is_item_revealed`). Status RPCs return booleans
@@ -49,20 +54,33 @@ only; `item_outcome`, reactions, timeline, insights and export include an item
 only after reveal. Empty or malformed answers are rejected, so "answering with
 nothing" cannot trigger a reveal. Answers cannot be edited after reveal and the
 client cannot write `answers` or `activity_items.revealed_at` directly.
+PostgREST embeds (`activity_items?select=*,answers(*)`, `!inner` filters,
+nested `activities → activity_items → answers`) run each embedded relation
+under its own RLS, row by row; `activity_items` holds only catalog snapshots
+(prompt, options, …), nothing partner-authored.
 *Tests:* `adversarial_test`: *PostgREST filters, or=, embeds never return the
-sealed answer*, *RPCs never return the sealed answer…*, *invalid / empty
-answers…*; `couple_flow_test`: *A answers…*, *before reveal…*, *edit after
-reveal is rejected*; `race_test`: *both partners answering at the same
-moment…*.
+sealed answer*, *embedded resources are filtered row by row…* (with positive
+controls), *activity_items rows carry no partner-authored data…*, *RPCs never
+return the sealed answer…*, *invalid / empty answers…*; `couple_flow_test`:
+*A answers…*, *before reveal…*, *edit after reveal is rejected*;
+`race_test`: *both partners answering at the same moment…*.
 
 **Media enumeration.** Buckets are private; the app uses short-lived signed
 URLs. `can_access_media_path` accepts exactly `<couple>/<memory>/<safe name>`
 for a couple the caller belongs to, and for writes only into that couple's
-memory. `memory_media.storage_path` and `profiles.avatar_path` are held to the
-same shape, so traversal paths can't reach signing or the deletion janitor.
+memory. Photos carried over from a solo space keep their old prefix (a dead,
+never-reused couple id); they are readable/deletable only through their exact
+`memory_media` row, by active members of the couple that row belongs to now,
+and never writable. Clients can only create rows under their own couple's
+prefix and never update them, so the row rule grants nothing forgeable.
+`memory_media.storage_path` and `profiles.avatar_path` are held to the same
+shape, so traversal paths can't reach signing or the deletion janitor.
 *Tests:* `sql_policy_test`: *cross-couple paths are denied…*, *traversal and
-malformed names are denied*, *ex-members lose storage access immediately*;
-`space_test`: *rejects …*; `adversarial_test`: *avatar_path must point…*.
+malformed names are denied*, *row-based media access needs an exact
+memory_media row…*, *ex-members lose storage access immediately*;
+`lifecycle_test`: *O-2 … its photo path stays readable by both partners and
+by no one else*; `space_test`: *rejects …*; `adversarial_test`:
+*avatar_path must point…*.
 
 **Entitlement spoofing.** `purchases` is service-role only and is written by
 `verify-purchase` after store validation. Premium is recomputed in SQL on every
@@ -95,9 +113,29 @@ answer text).
 
 **Analytics leakage.** `track` accepts a closed set of event names and
 whitelisted scalar keys up to 64 characters. Everything else is dropped, and
-clients cannot read analytics.
+clients cannot read analytics. At most 300 events per user per rolling hour
+(table growth / abuse); the excess is dropped silently.
 *Tests:* `analytics_test`: *track keeps whitelisted scalar keys…*, *unknown
-event names are dropped*, *clients cannot read analytics*.
+event names are dropped*, *track is capped…*, *clients cannot read
+analytics*.
+
+**Couple lifecycle data (joining).** Joining a partner closes the joiner's
+solo space. Its memories, photo rows and important dates move into the
+shared space (on a restore, both partners' solo spaces do). Today's answer
+moves to the same question. Older unrevealed solo answers were never shared
+and are discarded with the solo space, so nothing unshared becomes visible
+to the new partner. Rows change couple only inside `carry_over_solo_space`
+(service-only). `stamp_couple_row` is SECURITY INVOKER and freezes
+`couple_id` for client roles.
+*Tests:* `lifecycle_test`: *O-2: joining carries…* (5 tests), *O-2:
+restoring a couple carries BOTH…*; `adversarial_test`: *moving a memory
+into another couple is impossible*.
+
+**Integrity of member-writable settings.** `couples.timezone` must be an
+IANA zone. `couples.relationship_start` must fall in 1940-01-01 … tomorrow
+in the couple's zone. Both are enforced by triggers on every write path.
+*Tests:* `space_test`: *…valid timezone only*, *relationship_start: direct
+writes follow the onboarding rule*.
 
 **Replay.** `submit_answer` and `start_game` take a client `client_id`. A
 retry returns the current state without a second write, and a `client_id`

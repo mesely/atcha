@@ -73,9 +73,14 @@ class JoinFlow extends ValueNotifier<JoinState> {
 
   bool get busy => value is JoinPreviewing || value is JoinAccepting;
 
-  /// Looks up whose invite [rawCode] is.
+  /// Looks up whose invite [rawCode] is. Something that can't be a code
+  /// fails right away, without a request.
   Future<void> preview(String rawCode) async {
     final code = normalizeInviteCode(rawCode);
+    if (!isWellFormedInviteCode(code)) {
+      fail(code, JoinProblem.malformed);
+      return;
+    }
     final generation = ++_generation;
     value = JoinPreviewing(code);
     try {

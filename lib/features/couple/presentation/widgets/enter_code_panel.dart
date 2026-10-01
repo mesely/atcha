@@ -99,7 +99,7 @@ class _EnterCodePanelState extends ConsumerState<EnterCodePanel> {
   }
 
   Future<void> _preview() async {
-    if (_code.text.length != inviteCodeLength || _flow.busy) return;
+    if (!isWellFormedInviteCode(_code.text) || _flow.busy) return;
     FocusScope.of(context).unfocus();
     await _flow.preview(_code.text);
   }
@@ -173,8 +173,14 @@ class _EnterCodePanelState extends ConsumerState<EnterCodePanel> {
       );
     }
 
-    final failure = state is JoinFailed ? state.problem : null;
-    final complete = _code.text.length == inviteCodeLength;
+    // A character no code contains (0, O, 1, I) is explained as it is
+    // typed, before any request: typos never cost a server attempt.
+    final failure =
+        (state is JoinFailed ? state.problem : null) ??
+        (inviteCodeForbiddenChars(_code.text).isNotEmpty
+            ? JoinProblem.malformed
+            : null);
+    final complete = isWellFormedInviteCode(_code.text);
     return FlowLayout(
       topBar: widget.topBar,
       actions: [
@@ -212,7 +218,11 @@ class _EnterCodePanelState extends ConsumerState<EnterCodePanel> {
           inputFormatters: const [InviteCodeInputFormatter()],
           enabled: state is! JoinPreviewing,
           onChanged: (_) {
-            if (_flow.value is JoinFailed) _flow.reset();
+            if (_flow.value is JoinFailed) {
+              _flow.reset();
+            } else {
+              setState(() {});
+            }
           },
           onCompleted: (_) => _preview(),
         ),

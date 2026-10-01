@@ -41,6 +41,30 @@ void main() {
     expect(await flow.accept(), isNull, reason: 'nothing to accept');
   });
 
+  test(
+    'something that cannot be a code fails locally, without a request',
+    () async {
+      for (final typo in [
+        'H3LALX90',
+        'h3la-lx9o',
+        'H3LALX9',
+        'H3LALX9QQ',
+        '',
+      ]) {
+        await flow.preview(typo);
+        final state = flow.value as JoinFailed;
+        expect(state.problem, JoinProblem.malformed, reason: typo);
+        expect(state.problem.isTerminal, isTrue);
+      }
+      expect(
+        repo.previewed,
+        isEmpty,
+        reason: 'typos never burn a server attempt',
+      );
+      expect(seen.whereType<JoinPreviewing>(), isEmpty);
+    },
+  );
+
   test('a failed accept keeps the preview; retry accepts again', () async {
     await flow.preview('H3LALX9Q');
     repo.acceptFailure = const OfflineFailure();

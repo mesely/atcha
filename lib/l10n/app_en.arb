@@ -195,6 +195,8 @@
   "connectOtherCode": "Enter a different code",
   "joinProblemInvalidTitle": "This invite is no longer valid.",
   "joinProblemInvalidBody": "You can ask for a new code.",
+  "joinProblemMalformedTitle": "That isn't an invite code.",
+  "joinProblemMalformedBody": "Codes have 8 characters and never contain 0, O, 1 or I. Could you check it once more?",
   "joinProblemExpiredTitle": "This invite has expired.",
   "joinAskNewCode": "You can ask your partner for a new code.",
   "joinProblemOwnTitle": "This is your own invite.",

@@ -30,6 +30,7 @@ class PredictionResults extends StatelessWidget {
     this.mine,
     this.theirs,
     this.similarity,
+    this.partnerSimilarity,
     this.onJudge,
   });
 
@@ -43,6 +44,10 @@ class PredictionResults extends StatelessWidget {
 
   /// Approximate lexical similarity of your free-text guess, 0–1.
   final double? similarity;
+
+  /// Approximate lexical similarity of your partner's free-text guess about
+  /// you to your answer, 0–1. Shown only while you judge it.
+  final double? partnerSimilarity;
 
   /// Set when [theirs] is a free-text guess awaiting your verdict.
   final ValueChanged<PredictionVerdict>? onJudge;
@@ -70,6 +75,7 @@ class PredictionResults extends StatelessWidget {
             line: theirs!,
             mine: false,
             partnerName: partnerName,
+            similarity: partnerSimilarity,
             onJudge: theirs!.result == PredictionResult.pending
                 ? onJudge
                 : null,
@@ -155,9 +161,12 @@ class _Line extends StatelessWidget {
                 note,
                 style: type.bodySmall.copyWith(color: colors.textSecondary),
               ),
-            if (mine &&
-                line.result == PredictionResult.pending &&
-                similarity != null) ...[
+            // A rough lexical comparison, labelled as such: a word, never
+            // a number or a score. Mine while the partner judges; theirs
+            // right above my own verdict buttons.
+            if (line.result == PredictionResult.pending &&
+                similarity != null &&
+                (mine || onJudge != null)) ...[
               const SizedBox(height: AtchaSpace.xs),
               Text(
                 '${l10n.predictionSimilarityLabel}: '

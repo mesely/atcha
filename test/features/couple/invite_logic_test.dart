@@ -33,6 +33,39 @@ void main() {
     });
   });
 
+  group('isWellFormedInviteCode (checked before any request)', () {
+    test('accepts the code alphabet at full length', () {
+      expect(isWellFormedInviteCode('K7QM2XAB'), isTrue);
+      expect(isWellFormedInviteCode(normalizeInviteCode('h3la-lx9q')), isTrue);
+      for (final c in inviteCodeAlphabet.split('')) {
+        expect(isWellFormedInviteCode('ABCDEFG$c'), isTrue, reason: c);
+      }
+    });
+
+    test('rejects look-alikes the alphabet never uses, and wrong lengths', () {
+      for (final bad in ['K7QM2XA0', 'K7QM2XA1', 'K7QM2XAO', 'K7QM2XAI']) {
+        expect(isWellFormedInviteCode(bad), isFalse, reason: bad);
+      }
+      expect(isWellFormedInviteCode('K7QM2XA'), isFalse);
+      expect(isWellFormedInviteCode('K7QM2XABC'), isFalse);
+      expect(isWellFormedInviteCode(''), isFalse);
+    });
+
+    test('names the offending characters in typing order', () {
+      expect(inviteCodeForbiddenChars('K0QI'), ['0', 'I']);
+      expect(inviteCodeForbiddenChars(normalizeInviteCode('abıi')), ['I', 'I']);
+      expect(inviteCodeForbiddenChars('K7QM'), isEmpty);
+    });
+
+    test('the alphabet matches the server: 32 symbols, no 0/O/1/I', () {
+      expect(inviteCodeAlphabet.length, 32);
+      expect(inviteCodeAlphabet.split('').toSet(), hasLength(32));
+      for (final c in ['0', 'O', '1', 'I']) {
+        expect(inviteCodeAlphabet.contains(c), isFalse, reason: c);
+      }
+    });
+  });
+
   test('format, spell and link', () {
     expect(formatInviteCode('K7QM2XAB'), 'K7QM 2XAB');
     expect(formatInviteCode('K7Q'), 'K7Q');
@@ -78,6 +111,7 @@ void main() {
         JoinProblem.values.where((p) => p.isTerminal),
         unorderedEquals([
           JoinProblem.invalid,
+          JoinProblem.malformed,
           JoinProblem.expired,
           JoinProblem.own,
           JoinProblem.alreadyConnected,

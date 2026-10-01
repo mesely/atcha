@@ -4,6 +4,7 @@ import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:atcha/features/question/domain/item_outcome.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -386,5 +387,89 @@ void main() {
       findsWidgets,
     );
     await tester.pump(const Duration(milliseconds: 300));
+  });
+
+  group('judging a partner\'s free-text guess about you', () {
+    const hint = 'Otomatik karşılaştırma · yaklaşık';
+    RitualEnv judgeEnv(ItemOutcome outcome) => RitualEnv(
+      answers: FakeAnswerRepository(
+        items: {
+          'item-1': Fixtures.text(
+            status: s(my: true, partner: true, revealed: true, myOpened: true),
+          ),
+        },
+        answers: [
+          Fixtures.myText1(),
+          Fixtures.answer(
+            'item-1',
+            TestSessions.partnerId,
+            const TextAnswer(Fixtures.partnerText),
+            prediction: const TextAnswer(Fixtures.partnerGuess),
+          ),
+        ],
+        outcomes: {'item-1': outcome},
+      ),
+    );
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('shows the approximate hint next to the verdict, never a '
+        'number', (tester) async {
+      final env = judgeEnv(
+        const ItemOutcome(
+          partnerPrediction: PredictionResult.pending,
+          partnerPredictionSimilarity: 0.62,
+        ),
+      );
+      await env.init();
+      await pumpRitualApp(tester, env, initialLocation: answerPath);
+      await settle(tester);
+
+      expect(find.text('Ne kadar yakın?'), findsOneWidget);
+      expect(find.text('$hint: Benzer görünüyor'), findsOneWidget);
+      expect(find.textContaining('62'), findsNothing, reason: 'not a score');
+      expect(find.textContaining('%'), findsNothing);
+
+      await tester.ensureVisible(find.text('Tam isabet'));
+      await tester.tap(find.text('Tam isabet'));
+      await settle(tester);
+      final repo = env.answers;
+      expect(repo.calls, contains(('judge:exact', 'item-1')));
+      expect(
+        find.textContaining(hint),
+        findsNothing,
+        reason:
+            'judged: the '
+            'hint has done its job',
+      );
+    });
+
+    testWidgets('a low similarity reads as "different", and no hint without '
+        'one', (tester) async {
+      var env = judgeEnv(
+        const ItemOutcome(
+          partnerPrediction: PredictionResult.pending,
+          partnerPredictionSimilarity: 0.1,
+        ),
+      );
+      await env.init();
+      await pumpRitualApp(tester, env, initialLocation: answerPath);
+      await settle(tester);
+      expect(find.text('$hint: Farklı görünüyor'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      env = judgeEnv(
+        const ItemOutcome(partnerPrediction: PredictionResult.pending),
+      );
+      await env.init();
+      await pumpRitualApp(tester, env, initialLocation: answerPath);
+      await settle(tester);
+      expect(find.text('Ne kadar yakın?'), findsOneWidget);
+      expect(find.textContaining(hint), findsNothing);
+    });
   });
 }

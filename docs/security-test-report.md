@@ -34,24 +34,46 @@ service-only functions refuse `authenticated`; concurrent invite acceptance has
 one winner; simultaneous answers reveal exactly once; leave/delete remove all
 access immediately; push outbox and analytics carry no content.
 
+## Round 2 — open items closed, new surface reviewed (2026-10-01)
+
+Each new test was run against the pre-change migrations (commit `d0fcd16`):
+14 failed there, and all pass after the fixes. The embed/RLS proofs pass on
+both, as they should, because they prove existing guarantees.
+
+| ID | Severity | Finding | Fix | Test(s) |
+|---|---|---|---|---|
+| O-1 → S-11 | Low | `normalize_invite_code` mapped `0→O`, `1→I`. Neither letter is in the alphabet, so the "correction" never helped, and every look-alike typo burned a rate-limit attempt. | Server: strip whitespace/dashes, uppercase, nothing else. `is_well_formed_invite_code()` refuses malformed input before the lookup. Such input **still counts** toward the limit: the server can't tell a typo from a probe, and counting costs honest users nothing because the app validates first. App: `isWellFormedInviteCode`/`inviteCodeForbiddenChars` (`couple/domain/invite.dart`). `JoinFlow.preview` fails locally with `JoinProblem.malformed` (no request). The code field explains a 0/O/1/I as it is typed and disables "Daveti gör". `core.sql` | `invite_attack_test`: *normalization…*, *a real code still works…*, *malformed codes are refused…*; Flutter `invite_logic_test`, `join_flow_test`: *something that cannot be a code fails locally…*, `connect_screen_test`: *a 0/O/1/I typo is explained instantly and never sent* |
+| O-2 → S-12 | Low (data loss) | Joining deleted the joiner's solo memories, photos and dates. A restore also deleted **both** partners' solo spaces. | Lead decision implemented: `carry_over_solo_space(from, to)` (service-only) moves memories, `memory_media` rows and important dates into the shared space. It also keeps an onboarding `relationship_start` when the shared couple has none. A restore carries both solo spaces and both today's answers. Older unrevealed solo answers are discarded with the solo space. Photos keep their storage path; `can_access_media_path` grants read/delete of a non-current-prefix path only via its exact `memory_media` row and that row's *current* couple, never write. `stamp_couple_row` became SECURITY INVOKER, so `couple_id` stays frozen for client roles and only the definer function can move rows. `core.sql`, `space.sql`, `storage.sql` | `lifecycle_test`: *O-2: joining carries…* (5 tests: ownership moved, both partners see memory/photo/date, photo readable by both and **not** by another couple or an unlinked user, no uploads under the dead prefix, older solo answers gone and not visible, outsider sees nothing, deletion queues the real path, ending the couple removes access), *O-2: restoring a couple carries BOTH…*; `sql_policy_test`: *row-based media access needs an exact memory_media row…*; `adversarial_test`: *moving a memory into another couple is impossible* (still holds) |
+| S-13 | Low | Found during O-2 review: the same user accepting two invites concurrently locked two different target couples. The loser hit the active-membership unique index, and the client got a raw `23505 couple_members_one_active_per_user` (leaks schema names; same class as S-10). No content was split, because the loser rolled back. | `accept_invite` takes the per-user advisory lock (same key as `ensure_couple`). The loser now sees `already_connected`. `core.sql` | `race_test`: *one joiner accepting two invites at once…* (confirmed failing before the fix) |
+| O-5 → S-14 | Low | `track` had no per-user limit (analytics table growth). | At most 300 events per user per rolling hour, excess dropped silently; index `analytics_events (user_id, created_at desc)`. `account.sql` | `analytics_test`: *track is capped at 300…* |
+| O-6 → S-15 | Low | `couples.relationship_start` was member-writable without `complete_onboarding`'s future-date check. That check also used the server's `current_date`, not the couple's zone. | Trigger `couples_relationship_start_check`: 1940-01-01 … tomorrow in the couple's timezone (`local_day()`, falls back for an invalid zone because triggers fire by name). `complete_onboarding` uses the same rule. `core.sql`, `account.sql` | `space_test`: *relationship_start: direct writes follow the onboarding rule (O-6)* |
+| O-9 → S-16 | Info | `get_today.open_count` was 0 whenever today had no item (`id <> NULL`). | Counts earlier unrevealed days (same window as `open_items`). `activities.sql` | `couple_flow_test`: *open_count counts earlier open days, also when today has no item (O-9)* |
+| F-01 | Feature | Judging UI needed the similarity of the partner's guess about me. | `item_outcome.partner_prediction_similarity` (text items, revealed only; both texts are already visible to the caller then). Flutter shows "Otomatik karşılaştırma · yaklaşık: <word>" above the verdict buttons, never a number. | `games_test`: *text prediction…*, *similarity hints exist only for text items, and only after reveal*; `couple_flow_test`: *daily text prediction…*; Flutter `answer_screen_test`: *judging a partner's free-text guess…* |
+| F-02 | Correctness | `timeline` paged by `at` only. Rows sharing an instant (every memory of a day is at 12:00 UTC) were skipped or repeated across pages, and the client widened requests to compensate. | `timeline(p_before, p_before_id, p_limit)` with an `(at, id)` keyset matching `order by at desc, id`. The 2-argument call shape still works. The client passes the last row's `(at, id)`; the widening and "step past" requests are removed. `space.sql`, `us_repository.dart`, `us_providers.dart` | `space_test`: *timeline pages by (at, id)…*; Flutter `us_providers_test`: *entries sharing one instant…* (one request per page), *the cursor is the last row's (at, id)* |
+
+### Adversarial review of the surface added since round 1 (verified as holding)
+
+- **`activity_items` before reveal:** columns are catalog snapshots only (`prompt`, `options`, `scale_labels`, `tone`, `pack_id`, `question_id`, `format`, `mode`, `allow_prediction`, `revealed_at`, ids, `created_at`). A test pins the column set, so a new column has to be reviewed. Neither `reactions`, `item_views` nor `prediction_verdicts` can exist before reveal (the RPCs require it).
+- **PostgREST embedding (proved):** `activity_items?select=id,answers(…)` returns the caller's own row and not the partner's sealed row (positive control on the same query). The same holds for nested `activities → activity_items → answers/reactions/prediction_verdicts/item_views`, and for an own answer → its item → sibling answers. `answers!inner` with a filter on the sealed text is not an existence oracle (0 rows, `HEAD` count `*/0`). Ordering by the sealed value returns only visible rows. After reveal the same embed returns both rows.
+- **Direct selects used by Today/Answer/Us** (`activity_items`, `answers`, `reactions`, `content_packs`, `game_types`, `profiles`): all RLS-scoped as above. `content_packs`/`game_types` are public catalog metadata, and premium question bodies stay gated in `questions`. `profiles` returns only self and the current partner.
+- **`jobs.sql`:** `claim_media_deletions`, `complete_media_deletions` and `invoke_edge_function` are denied to `authenticated` (existing tests) and granted to `service_role` only. `on_purchase_activated` is trigger-only on the service-only `purchases` table, deduplicated per purchase. Its outbox row carries `kind` + the purchase id only.
+- **New functions** (`carry_over_solo_space`, `check_relationship_start`, `local_day`, `is_well_formed_invite_code`): the first two are not executable by clients (tested). The last two are pure helpers. `anon` holds EXECUTE on nothing (tested over all functions).
+
 ## Open / accepted
 
 | ID | Severity | Item |
 |---|---|---|
-| O-1 | Low | `normalize_invite_code` maps `0→O`, `1→I`, but neither letter is in the code alphabet, so the look-alike correction never helps and a mistyped `0/1` counts toward the rate limit. Product decision; not changed. |
-| O-2 | Low | Joining a partner deletes the joiner's solo space (memories, older solo answers); only today's answer is carried over. Data loss by design; confirm with product. |
 | O-3 | Low | Rate limit is per account. Mass sign-ups could parallelise guessing; hosted GoTrue needs signup rate limits/CAPTCHA. Codes have 40 bits and expire in 7 days. |
 | O-4 | Low | Access JWTs stay valid until expiry (1 h) after sign-out/deletion. A deleted user's token can't create or read data (FK + membership, tested); keep JWT expiry short on hosted. |
-| O-5 | Low | `track` has no per-user rate limit (analytics table growth). |
-| O-6 | Low | `couples.relationship_start` is writable directly without `complete_onboarding`'s future-date check (integrity only). |
 | O-7 | Info | `register_device` lets a caller take over a token they already hold (intended device hand-over); tokens are never readable by others. |
 | O-8 | Info | The local stack has no Storage API; storage policies are verified at the SQL level as the Storage server evaluates them, not via uploads. |
-| O-9 | Info | `get_today.open_count` is 0 whenever today has no item (`id <> NULL`). Functional. |
+| O-10 | Info | A carried photo's `storage_path` still names the joiner's former solo couple id (dead, never reused, grants nothing). Orphaned objects a solo user uploaded without ever creating a row stay in the bucket (as before; no row → nobody can read them). |
+| O-11 | Info | `profiles.allow_flirty` of the partner is readable (documented in `get_session_state`): a partner learns the other opted in before they do. Product choice; revisit if opt-in should be private until mutual. |
 
 ## Final run
 
 ```
 tool/local_stack/start.sh && cd backend_test && dart test
-00:32 +137: All tests passed!        # with supabase/seed.sql applied
-00:28 +137: All tests passed!        # ATCHA_SKIP_SEED=1
+00:32 +157: All tests passed!        # with supabase/seed.sql applied
+00:32 +157: All tests passed!        # ATCHA_SKIP_SEED=1
 ```

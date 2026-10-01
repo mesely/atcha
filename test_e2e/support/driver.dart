@@ -117,6 +117,30 @@ class Driver {
     await settle();
   }
 
+  /// Sends the app to the background and brings it back, through every
+  /// lifecycle state a phone reports on the way.
+  Future<void> backgroundAndResume() async {
+    final binding = tester.binding;
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      binding.handleAppLifecycleStateChanged(state);
+      await tester.pump();
+    }
+    await settle(rounds: 2);
+    for (final state in const [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      binding.handleAppLifecycleStateChanged(state);
+      await tester.pump();
+    }
+    await settle();
+  }
+
   /// A short slice of real time plus a few frames.
   Future<void> settle({int rounds = 6}) async {
     for (var i = 0; i < rounds; i++) {
@@ -184,9 +208,7 @@ class Driver {
     final nav = find.byType(Navigator);
     if (nav.evaluate().isEmpty) return null;
     try {
-      return GoRouter.of(
-        tester.element(nav.first),
-      ).routerDelegate.currentConfiguration.uri.path;
+      return GoRouter.of(tester.element(nav.first)).state.uri.path;
     } on Object {
       return null;
     }
@@ -222,6 +244,23 @@ class Driver {
     await tester.tap(finder.last);
     await tester.pump();
   }
+
+  /// Drags the screen up until [finder] is on screen.
+  Future<void> scrollUntil(Finder finder, {int maxDrags = 12}) async {
+    for (var i = 0; i < maxDrags; i++) {
+      if (finder.hitTestable().evaluate().isNotEmpty) return;
+      await tester.dragFrom(const Offset(200, 600), const Offset(0, -250));
+      await settle(rounds: 3);
+    }
+    if (finder.hitTestable().evaluate().isEmpty) {
+      fail('Never scrolled into view: ${finder.describeMatch(Plurality.one)}\n'
+          'Visible text:\n  ${visibleTexts().join('\n  ')}');
+    }
+  }
+
+  /// Taps the control whose accessibility label is [label] (icon buttons).
+  Future<void> tapLabel(String label) =>
+      tap(find.bySemanticsLabel(label));
 
   Future<void> tap(Finder finder) async {
     await untilFound(finder);

@@ -73,40 +73,52 @@ class StatusLine extends StatelessWidget {
     }
 
     final iconSize = AtchaIcons.scaled(context, AtchaIcons.sizeSmall);
+    final retry = kind == StatusKind.failed && onRetry != null;
+    final labelText = Text(
+      label ?? text,
+      style: context.type.caption.copyWith(color: color),
+    );
+    // With a retry action the label and the action share a wrapping run:
+    // at large text the action drops to the next line instead of squeezing
+    // the label until it breaks mid-word.
     final line = Row(
       children: [
         glyph,
         const SizedBox(width: AtchaSpace.sm),
         Flexible(
-          child: Text(
-            label ?? text,
-            style: context.type.caption.copyWith(color: color),
-          ),
-        ),
-        if (kind == StatusKind.failed && onRetry != null) ...[
-          const SizedBox(width: AtchaSpace.xs),
-          AtchaPressable(
-            onPressed: onRetry,
-            semanticLabel: l10n.commonRetry,
-            excludeChildSemantics: true,
-            borderRadius: AtchaRadius.smAll,
-            builder: (context, state) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-              child: Center(
-                widthFactor: 1,
-                child: Text(
-                  l10n.commonRetry,
-                  style: context.type.caption.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.underline,
-                    decorationColor: colors.textPrimary,
-                  ),
+          child: !retry
+              ? labelText
+              : Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AtchaSpace.xs,
+                  children: [
+                    labelText,
+                    AtchaPressable(
+                      onPressed: onRetry,
+                      semanticLabel: l10n.commonRetry,
+                      excludeChildSemantics: true,
+                      borderRadius: AtchaRadius.smAll,
+                      builder: (context, state) => Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AtchaSpace.sm,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Text(
+                            l10n.commonRetry,
+                            style: context.type.caption.copyWith(
+                              color: colors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                              decorationColor: colors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ],
     );
 

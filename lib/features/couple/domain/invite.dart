@@ -23,6 +23,25 @@ String normalizeInviteCode(String input) {
   );
 }
 
+/// The code alphabet (`generate_invite_code`): no 0/O and no 1/I, so a code
+/// read aloud or copied by hand can't be mistaken for another.
+const inviteCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+/// Characters left over after [normalizeInviteCode] that no code can
+/// contain (only `0`, `1`, `O` and `I` remain possible), in typing order.
+List<String> inviteCodeForbiddenChars(String normalized) => [
+  for (final c in normalized.split(''))
+    if (!inviteCodeAlphabet.contains(c)) c,
+];
+
+/// Whether [normalized] could be a code at all: the right length and only
+/// alphabet characters. Checked before calling the server, so a typo gets an
+/// instant explanation and never counts toward the server's rate limit
+/// (which counts malformed codes like any other failed attempt).
+bool isWellFormedInviteCode(String normalized) =>
+    normalized.length == inviteCodeLength &&
+    inviteCodeForbiddenChars(normalized).isEmpty;
+
 /// `K7QM2XAB` → `K7QM 2XAB`: two groups of four are easier to read aloud.
 String formatInviteCode(String code) {
   const half = inviteCodeLength ~/ 2;
@@ -77,6 +96,10 @@ class JoinResult {
 enum JoinProblem {
   /// Unknown, cancelled, superseded or already used.
   invalid,
+
+  /// Not a code at all (wrong length, or 0/O/1/I, which codes never
+  /// contain). Detected on the device; the server is never asked.
+  malformed,
   expired,
 
   /// The user's own code.
@@ -105,7 +128,12 @@ enum JoinProblem {
   /// The code itself is unusable: the pending deep-link code can be
   /// forgotten.
   bool get isTerminal => switch (this) {
-    invalid || expired || own || alreadyConnected || unavailable => true,
+    invalid ||
+    malformed ||
+    expired ||
+    own ||
+    alreadyConnected ||
+    unavailable => true,
     rateLimited || offline || unknown => false,
   };
 

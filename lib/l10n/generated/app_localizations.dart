@@ -1268,6 +1268,18 @@ abstract class AppLocalizations {
   /// **'Yeni bir kod isteyebilirsin.'**
   String get joinProblemInvalidBody;
 
+  /// No description provided for @joinProblemMalformedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir davet kodu değil.'**
+  String get joinProblemMalformedTitle;
+
+  /// No description provided for @joinProblemMalformedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misin?'**
+  String get joinProblemMalformedBody;
+
   /// No description provided for @joinProblemExpiredTitle.
   ///
   /// In tr, this message translates to:

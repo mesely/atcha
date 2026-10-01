@@ -100,10 +100,12 @@ void main() {
         'my_prediction': 'pending',
         'partner_prediction': 'miss',
         'my_prediction_similarity': 0.42,
+        'partner_prediction_similarity': 0.17,
       });
       expect(o.myPrediction, PredictionResult.pending);
       expect(o.partnerPrediction, PredictionResult.miss);
       expect(o.myPredictionSimilarity, closeTo(0.42, 1e-9));
+      expect(o.partnerPredictionSimilarity, closeTo(0.17, 1e-9));
       expect(o.hasPredictions, isTrue);
       expect(const ItemOutcome().hasPredictions, isFalse);
     });

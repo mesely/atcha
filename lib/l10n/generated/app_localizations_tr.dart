@@ -807,6 +807,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get joinProblemInvalidBody => 'Yeni bir kod isteyebilirsin.';
 
   @override
+  String get joinProblemMalformedTitle => 'Bu bir davet kodu değil.';
+
+  @override
+  String get joinProblemMalformedBody =>
+      'Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misin?';
+
+  @override
   String get joinProblemExpiredTitle => 'Bu davetin süresi dolmuş.';
 
   @override

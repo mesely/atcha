@@ -240,9 +240,9 @@ void main() {
       // Two unanswered daily items from earlier days, one revealed-elsewhere
       // day outside the 30-day window.
       for (final back in [2, 3, 40]) {
-        await q("select public.add_item(a.id, @c::uuid, 0, 't_daily_choice', 'match', true) from ("
-            "insert into activities (couple_id, kind, day) values (@c::uuid, 'daily', public.couple_day(@c::uuid) - $back) "
-            'returning id) a');
+        await q("with a as (insert into activities (couple_id, kind, day) "
+            "values (@c::uuid, 'daily', public.couple_day(@c::uuid) - $back) returning id) "
+            "select public.add_item(a.id, @c::uuid, 0, 't_daily_choice', 'match', true) from a");
       }
       Future<Map> todayAs() async {
         await c.execute('set local role authenticated');
@@ -256,7 +256,7 @@ void main() {
       expect((await todayAs())['open_count'], 2, reason: 'today has an item');
       // No daily question can be picked today (nothing eligible): no item.
       await q('delete from activities where couple_id = @c::uuid and day = public.couple_day(@c::uuid)');
-      await q('update questions set is_active = false where game_type_id is null and daily_rank is not null');
+      await c.execute('update questions set is_active = false where game_type_id is null and daily_rank is not null');
       final t = await todayAs();
       expect(t['item'], isNull);
       expect(t['open_count'], 2, reason: 'used to be 0 when today had no item');

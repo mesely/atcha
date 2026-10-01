@@ -36,6 +36,7 @@ class ItemOutcome {
     this.myPrediction,
     this.partnerPrediction,
     this.myPredictionSimilarity,
+    this.partnerPredictionSimilarity,
   });
 
   factory ItemOutcome.fromJson(Map<String, Object?> json) => ItemOutcome(
@@ -43,6 +44,8 @@ class ItemOutcome {
     myPrediction: PredictionResult.parse(json['my_prediction']),
     partnerPrediction: PredictionResult.parse(json['partner_prediction']),
     myPredictionSimilarity: (json['my_prediction_similarity'] as num?)
+        ?.toDouble(),
+    partnerPredictionSimilarity: (json['partner_prediction_similarity'] as num?)
         ?.toDouble(),
   );
 
@@ -59,6 +62,11 @@ class ItemOutcome {
   /// approximate hint only; it never decides a result.
   final double? myPredictionSimilarity;
 
+  /// Lexical similarity of your partner's free-text guess about you to your
+  /// own answer, 0–1. Shown next to your verdict buttons as an approximate
+  /// hint; your verdict decides.
+  final double? partnerPredictionSimilarity;
+
   bool get hasPredictions => myPrediction != null || partnerPrediction != null;
 
   ItemOutcome withPartnerPrediction(PredictionResult? result) => ItemOutcome(
@@ -66,6 +74,7 @@ class ItemOutcome {
     myPrediction: myPrediction,
     partnerPrediction: result,
     myPredictionSimilarity: myPredictionSimilarity,
+    partnerPredictionSimilarity: partnerPredictionSimilarity,
   );
 
   @override
@@ -74,7 +83,8 @@ class ItemOutcome {
       other.same == same &&
       other.myPrediction == myPrediction &&
       other.partnerPrediction == partnerPrediction &&
-      other.myPredictionSimilarity == myPredictionSimilarity;
+      other.myPredictionSimilarity == myPredictionSimilarity &&
+      other.partnerPredictionSimilarity == partnerPredictionSimilarity;
 
   @override
   int get hashCode => Object.hash(
@@ -82,5 +92,6 @@ class ItemOutcome {
     myPrediction,
     partnerPrediction,
     myPredictionSimilarity,
+    partnerPredictionSimilarity,
   );
 }

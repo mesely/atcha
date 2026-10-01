@@ -36,4 +36,36 @@ void main() {
     expect(ids, hasLength(1));
     expect(await Db.scalar('select count(*) from couple_members where user_id = @u::uuid', {'u': u.id}), 1);
   });
+
+  test('one joiner accepting two invites at once: one wins, solo content is not split', () async {
+    for (var round = 0; round < 3; round++) {
+      final j = await newUser('RaceJoin$round');
+      await j.today();
+      final memory = (await j.client
+          .from('memories')
+          .insert({'couple_id': (await j.today())['couple']['id'], 'title': 'race $round', 'happened_on': '2024-01-01'})
+          .select()
+          .single())['id'] as String;
+      final x = await newUser('RaceJoinX$round');
+      final y = await newUser('RaceJoinY$round');
+      final codes = [
+        ((await x.rpc('create_invite')) as List).first['code'],
+        ((await y.rpc('create_invite')) as List).first['code'],
+      ];
+      final results = await Future.wait(codes.map((code) async {
+        try {
+          return ((await j.rpc('accept_invite', {'p_code': code})) as List).first['couple_id'] as String;
+        } catch (e) {
+          return e.toString();
+        }
+      }));
+      final won = results.where((r) => !r.contains('Exception')).toList();
+      expect(won, hasLength(1), reason: results.join('\n'));
+      expect(results.firstWhere((r) => r.contains('Exception')), contains('already_connected'),
+          reason: 'a clean error, not a raw unique violation');
+      expect(await Db.scalar('select couple_id::text from memories where id = @m::uuid', {'m': memory}), won.single);
+      expect(await Db.scalar('select count(*) from couple_members where user_id = @u::uuid and left_at is null',
+          {'u': j.id}), 1);
+    }
+  });
 }
