@@ -72,7 +72,7 @@ abstract final class TestSessions {
       status: CoupleStatus.active,
       timezone: 'Europe/Istanbul',
       relationshipStart: DateTime(2023, 5, 14),
-      connectedAt: DateTime(2026, 9, 1),
+      connectedAt: DateTime(2026, 9, 2),
     ),
     partner: const Person(id: partnerId, displayName: 'Hilal'),
   );

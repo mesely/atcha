@@ -236,8 +236,9 @@ sealed class AnswerValue {
     if (json is! Map) return null;
     if (json['text'] is String) return TextAnswer(json['text'] as String);
     if (json['choice'] is String) return ChoiceAnswer(json['choice'] as String);
-    if (json['scale'] is num)
+    if (json['scale'] is num) {
       return ScaleAnswer((json['scale'] as num).toInt());
+    }
     if (json['who'] == 'me') return const WhoAnswer(WhoPick.me);
     if (json['who'] == 'partner') return const WhoAnswer(WhoPick.partner);
     return null;
