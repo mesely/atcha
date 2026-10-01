@@ -3,33 +3,129 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../design/design.dart';
+import '../features/auth/presentation/sign_in_screen.dart';
+import '../features/auth/presentation/verify_code_screen.dart';
+import '../features/auth/presentation/welcome_screen.dart';
+import '../features/couple/presentation/connect_screen.dart';
+import '../features/couple/presentation/join_screen.dart';
+import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/question/presentation/answer_screen.dart';
+import '../features/question/presentation/open_items_screen.dart';
+import '../features/session/domain/session_snapshot.dart';
+import '../features/session/presentation/session_controller.dart';
+import '../features/today/presentation/today_screen.dart';
+import '../features/us/presentation/us_screen.dart';
 import 'deep_links.dart';
 import 'placeholder_screens.dart';
+import 'splash_screen.dart';
 
 /// Route paths. Features navigate with these, never with string literals.
 abstract final class Routes {
+  static const splash = '/';
+  static const welcome = '/welcome';
+  static const auth = '/auth';
+  static const authCode = '/auth/code';
+  static const onboarding = '/onboarding';
+  static const connect = '/connect';
   static const today = '/today';
   static const play = '/play';
   static const us = '/us';
-  static const welcome = '/welcome';
-  static const auth = '/auth';
-  static const onboarding = '/onboarding';
-  static const invite = '/invite';
+  static const open = '/open';
   static const settings = '/settings';
 
   static String join(String code) => '/join/${Uri.encodeComponent(code)}';
+  static String answer(String itemId) => '/answer/$itemId';
+  static String verifyCode(String email) =>
+      Uri(path: authCode, queryParameters: {'email': email}).toString();
+}
+
+const _signedOutRoutes = {Routes.welcome, Routes.auth, Routes.authCode};
+
+/// Where the app must go for the current session, or null to stay.
+///
+///   loading (no snapshot yet) → splash
+///   signed out                → welcome / sign-in (join links allowed)
+///   signed in, not onboarded  → onboarding (join links allowed)
+///   onboarded                 → anywhere but the entry screens
+String? sessionRedirect(AsyncValue<SessionSnapshot?> session, Uri uri) {
+  final code = inviteCodeFromUri(uri);
+  if (code != null) return Routes.join(code);
+
+  final location = uri.path;
+  final isJoin = location.startsWith('/join/');
+  if (!session.hasValue) {
+    return location == Routes.splash ? null : Routes.splash;
+  }
+  final snapshot = session.value;
+  if (snapshot == null) {
+    return _signedOutRoutes.contains(location) || isJoin
+        ? null
+        : Routes.welcome;
+  }
+  if (!snapshot.onboarded) {
+    return location == Routes.onboarding || isJoin ? null : Routes.onboarding;
+  }
+  if (_signedOutRoutes.contains(location) ||
+      location == Routes.onboarding ||
+      location == Routes.splash) {
+    return Routes.today;
+  }
+  return null;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+
   final router = GoRouter(
-    initialLocation: Routes.today,
-    // Session-driven redirects (signed out → welcome, not onboarded →
-    // onboarding) belong to the auth/couple features and are added here.
-    redirect: (context, state) {
-      final code = inviteCodeFromUri(state.uri);
-      return code == null ? null : Routes.join(code);
-    },
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) =>
+        sessionRedirect(ref.read(sessionProvider), state.uri),
     routes: [
+      GoRoute(
+        path: Routes.splash,
+        builder: (context, _) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: Routes.welcome,
+        builder: (context, _) => const WelcomeScreen(),
+      ),
+      GoRoute(path: Routes.auth, builder: (context, _) => const SignInScreen()),
+      GoRoute(
+        path: Routes.authCode,
+        builder: (context, state) =>
+            VerifyCodeScreen(email: state.uri.queryParameters['email'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, _) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: Routes.connect,
+        builder: (context, _) => const ConnectScreen(),
+      ),
+      GoRoute(
+        path: '/join/:code',
+        builder: (context, state) =>
+            JoinScreen(code: state.pathParameters['code']!),
+      ),
+      GoRoute(
+        path: '/answer/:itemId',
+        builder: (context, state) =>
+            AnswerScreen(itemId: state.pathParameters['itemId']!),
+      ),
+      GoRoute(
+        path: Routes.open,
+        builder: (context, _) => const OpenItemsScreen(),
+      ),
+      GoRoute(
+        path: Routes.settings,
+        builder: (context, _) => PlaceholderScreen(
+          title: context.l10n.settingsTitle,
+          showBack: true,
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
@@ -37,8 +133,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.today,
-                builder: (context, _) =>
-                    PlaceholderScreen(title: context.l10n.navToday),
+                builder: (context, _) => const TodayScreen(),
               ),
             ],
           ),
@@ -55,54 +150,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.us,
-                builder: (context, _) =>
-                    PlaceholderScreen(title: context.l10n.navUs),
+                builder: (context, _) => const UsScreen(),
               ),
             ],
           ),
         ],
       ),
-      GoRoute(
-        path: Routes.welcome,
-        builder: (context, _) => WelcomePlaceholder(
-          onStart: () => context.go(Routes.auth),
-          onHaveCode: () => context.go(Routes.invite),
-        ),
-      ),
-      GoRoute(
-        path: Routes.auth,
-        builder: (context, _) =>
-            PlaceholderScreen(title: context.l10n.welcomeStart, showBack: true),
-      ),
-      GoRoute(
-        path: Routes.onboarding,
-        builder: (context, _) =>
-            PlaceholderScreen(title: context.l10n.welcomeTitle),
-      ),
-      GoRoute(
-        path: Routes.invite,
-        builder: (context, _) => PlaceholderScreen(
-          title: context.l10n.welcomeHaveCode,
-          showBack: true,
-        ),
-      ),
-      GoRoute(
-        path: '/join/:code',
-        builder: (context, state) => PlaceholderScreen(
-          title: state.pathParameters['code']!,
-          showBack: true,
-        ),
-      ),
-      GoRoute(
-        path: Routes.settings,
-        builder: (context, _) => PlaceholderScreen(
-          title: context.l10n.settingsTitle,
-          showBack: true,
-        ),
-      ),
     ],
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
   return router;
 });
 

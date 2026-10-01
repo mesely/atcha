@@ -1,14 +1,31 @@
 import 'package:atcha/app/app.dart';
 import 'package:atcha/app/router.dart';
+import 'package:atcha/core/storage/preferences.dart';
+import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../fakes/fake_session_repository.dart';
 
 Future<void> _pumpApp(WidgetTester tester, Locale deviceLocale) async {
   tester.platformDispatcher.localesTestValue = [deviceLocale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-  await tester.pumpWidget(const ProviderScope(child: AtchaApp()));
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        sessionRepositoryProvider.overrideWithValue(
+          FakeSessionRepository(TestSessions.connected()),
+        ),
+      ],
+      child: const AtchaApp(),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -40,7 +57,6 @@ void main() {
     router.go('/i/K7QM2X');
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/join/K7QM2X');
-    expect(find.text('K7QM2X'), findsOneWidget);
   });
 
   test('locale: English only when asked for', () {
