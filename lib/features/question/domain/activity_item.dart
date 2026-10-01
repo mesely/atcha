@@ -113,14 +113,22 @@ class ItemStatus {
   final bool partnerOpened;
   final DateTime? revealedAt;
 
-  ItemStatus copyWith({bool? myAnswered}) => ItemStatus(
+  ItemStatus copyWith({
+    bool? myAnswered,
+    bool? partnerAnswered,
+    bool? revealed,
+    bool? myOpened,
+  }) => ItemStatus(
     myAnswered: myAnswered ?? this.myAnswered,
-    partnerAnswered: partnerAnswered,
-    revealed: revealed,
-    myOpened: myOpened,
+    partnerAnswered: partnerAnswered ?? this.partnerAnswered,
+    revealed: revealed ?? this.revealed,
+    myOpened: myOpened ?? this.myOpened,
     partnerOpened: partnerOpened,
     revealedAt: revealedAt,
   );
+
+  /// Both partners have answered: the server will return both rows.
+  bool get bothAnswered => myAnswered && partnerAnswered;
 
   @override
   bool operator ==(Object other) =>

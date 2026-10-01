@@ -34,6 +34,18 @@ class FakeSessionRepository implements SessionRepository {
   @override
   SessionSnapshot? cached(String userId) => null;
 
+  /// Arguments of the last [completeOnboarding] call.
+  ({
+    String displayName,
+    DateTime? relationshipStart,
+    bool? longDistance,
+    String? timezone,
+  })?
+  completedWith;
+
+  /// Thrown by the next [completeOnboarding] (then cleared).
+  Object? onboardingError;
+
   @override
   Future<void> completeOnboarding({
     required String displayName,
@@ -41,6 +53,17 @@ class FakeSessionRepository implements SessionRepository {
     bool? longDistance,
     String? timezone,
   }) async {
+    final error = onboardingError;
+    if (error != null) {
+      onboardingError = null;
+      throw error;
+    }
+    completedWith = (
+      displayName: displayName,
+      relationshipStart: relationshipStart,
+      longDistance: longDistance,
+      timezone: timezone,
+    );
     final s = snapshot!;
     snapshot = SessionSnapshot(
       userId: s.userId,

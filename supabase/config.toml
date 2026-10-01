@@ -65,6 +65,17 @@ max_frequency = "60s"
 otp_length = 6
 otp_expiry = 3600
 
+# The app signs in with a 6-digit code typed into the app (signInWithOtp +
+# verifyOTP), so both emails carry {{ .Token }} and no link. New addresses
+# get the confirmation email, known ones the magic-link email.
+[auth.email.template.confirmation]
+subject = "ATCHA doğrulama kodun"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.magic_link]
+subject = "ATCHA giriş kodun"
+content_path = "./supabase/templates/magic_link.html"
+
 [auth.sms]
 enable_signup = false
 

@@ -1,0 +1,390 @@
+import 'package:atcha/core/analytics/analytics.dart';
+import 'package:atcha/core/offline/outbox.dart';
+import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/design.dart';
+import 'package:atcha/features/question/data/answer_draft_store.dart';
+import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/activity_fixtures.dart';
+import '../../fakes/daily_ritual_harness.dart';
+import '../../fakes/fake_answer_repository.dart';
+import '../../fakes/fake_outbox.dart';
+import '../../fakes/fake_session_repository.dart';
+
+void main() {
+  const s = Fixtures.status;
+  const answerPath = '/answer/item-1';
+
+  RitualEnv envFor(
+    ActivityItem item, {
+    List<AnswerRecord> answers = const [],
+    List<ReactionRecord> reactions = const [],
+    bool online = true,
+    MemoryOutboxStore? store,
+  }) => RitualEnv(
+    online: online,
+    store: store,
+    answers: FakeAnswerRepository(
+      items: {item.id: item},
+      answers: [...answers],
+      reactions: [...reactions],
+    ),
+  );
+
+  AtchaButton button(WidgetTester tester, String label) =>
+      tester.widget<AtchaButton>(find.widgetWithText(AtchaButton, label).first);
+
+  testWidgets('send is disabled until valid; submit is instant and '
+      'idempotent', (tester) async {
+    final env = envFor(Fixtures.text());
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+
+    expect(button(tester, 'Gönder').onPressed, isNull);
+    await tester.enterText(find.byType(EditableText), '   ');
+    await tester.pump();
+    expect(button(tester, 'Gönder').onPressed, isNull, reason: 'blank');
+
+    await tester.enterText(find.byType(EditableText), '  ${Fixtures.myText} ');
+    await tester.pump();
+    await tester.tap(find.text('Gönder'));
+    await tester.pump(); // one frame: the locked state is already up
+    expect(find.text('Düzenle'), findsOneWidget);
+    expect(find.text(Fixtures.myText), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 300));
+    final (rpc, params) = env.server.calls.single;
+    expect(rpc, 'submit_answer');
+    expect(params['p_item'], 'item-1');
+    expect(params['p_value'], {'text': Fixtures.myText});
+    expect(params['p_client_id'], isA<String>());
+    expect(find.text('Gönderildi'), findsOneWidget);
+
+    final (event, props) = env.analytics.events.single;
+    expect(event, AnalyticsEvent.activityAnswered);
+    expect(props, {AnalyticsProp.format: 'text'}, reason: 'never content');
+  });
+
+  testWidgets('offline: the answer waits on the device, visibly', (
+    tester,
+  ) async {
+    final env = envFor(Fixtures.text(), online: false);
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.enterText(find.byType(EditableText), Fixtures.myText);
+    await tester.pump();
+    await tester.tap(find.text('Gönder'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Çevrimdışı, cevabın cihazında saklı'), findsOneWidget);
+    expect(env.server.calls, isEmpty);
+    expect(env.store.saved.single.params['p_value'], {'text': Fixtures.myText});
+  });
+
+  testWidgets('leaving mid-compose keeps the draft', (tester) async {
+    final env = envFor(Fixtures.text());
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.enterText(find.byType(EditableText), 'Yarım kalan');
+    await tester.pump();
+
+    final draft = AnswerDraftStore(env.prefs).read(TestSessions.me, 'item-1');
+    expect(draft!.value, const TextAnswer('Yarım kalan'));
+
+    // A fresh screen (or app) restores it.
+    await tester.pumpWidget(const SizedBox());
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text('Yarım kalan'), findsOneWidget);
+    expect(button(tester, 'Gönder').onPressed, isNotNull);
+  });
+
+  testWidgets('choice: an option label is the answer; one tap selects', (
+    tester,
+  ) async {
+    final env = envFor(Fixtures.choice());
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: '/answer/item-choice');
+    await tester.tap(find.text('Erken bir yürüyüş'));
+    await tester.pump();
+    await tester.tap(find.text('Gönder'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(env.server.calls.single.$2['p_value'], {'choice': 'b'});
+    expect(find.text('Erken bir yürüyüş'), findsOneWidget, reason: 'quoted');
+  });
+
+  testWidgets('editing: cancelling a changed edit asks first', (tester) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true)),
+      answers: [Fixtures.myText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+
+    await tester.tap(find.text('Düzenle'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kaydet'), findsOneWidget);
+    expect(
+      button(tester, 'Kaydet').onPressed,
+      isNull,
+      reason: 'nothing changed',
+    );
+
+    await tester.enterText(find.byType(EditableText), 'Başka bir akşam.');
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Vazgeç').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Değişiklikler silinsin mi?'), findsOneWidget);
+    await tester.tap(find.text('Değişiklikleri sil'));
+    await tester.pumpAndSettle();
+    expect(find.text(Fixtures.myText), findsOneWidget);
+    expect(env.server.calls, isEmpty);
+  });
+
+  testWidgets('an edit after delivery is sent under a new client id', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true)),
+      answers: [Fixtures.myText1(guess: true)],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.tap(find.text('Düzenle').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), 'Başka bir akşam.');
+    await tester.pump();
+    await tester.tap(find.text('Kaydet'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final params = env.server.calls.single.$2;
+    expect(params['p_value'], {'text': 'Başka bir akşam.'});
+    expect(params['p_prediction'], {
+      'text': Fixtures.myGuess,
+    }, reason: 'an edit keeps the existing guess');
+    expect(
+      env.analytics.names,
+      isNot(contains(AnalyticsEvent.activityAnswered)),
+    );
+  });
+
+  testWidgets('locked: the partner answer is never on screen', (tester) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true)),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text(Fixtures.myText), findsOneWidget);
+    expect(find.text(Fixtures.partnerText), findsNothing);
+    expect(find.byType(LockedAnswer), findsOneWidget);
+  });
+
+  testWidgets('prediction is saved by resubmitting value + guess', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true)),
+      answers: [Fixtures.myText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.tap(find.text('Hilal ne yazdı, tahmin et'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), Fixtures.myGuess);
+    await tester.pump();
+    await tester.tap(find.text('Tahmini kaydet'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    final params = env.server.calls.single.$2;
+    expect(params['p_value'], {'text': Fixtures.myText});
+    expect(params['p_prediction'], {'text': Fixtures.myGuess});
+    expect(find.text('Tahminin'), findsOneWidget);
+  });
+
+  testWidgets('reveal: both answers, opened once, with the closing beats', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true, partner: true, revealed: true)),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text(Fixtures.partnerText), findsNothing);
+
+    await tester.tap(find.text('Cevapları aç'));
+    await tester.pumpAndSettle();
+    expect(find.text(Fixtures.myText), findsOneWidget);
+    expect(find.text(Fixtures.partnerText), findsOneWidget);
+    expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), hasLength(1));
+    expect(env.analytics.names, contains(AnalyticsEvent.revealCompleted));
+    expect(
+      tester.widget<RevealPair>(find.byType(RevealPair)).accentRule,
+      isTrue,
+    );
+
+    // React: optimistic, and the reaction takes over the accent.
+    await tester.tap(find.text('Sevdim'));
+    await tester.pump();
+    expect(
+      tester.widget<RevealPair>(find.byType(RevealPair)).accentRule,
+      isFalse,
+    );
+    await tester.pumpAndSettle();
+    expect(env.answers.calls, contains(('react', 'item-1')));
+    expect(env.analytics.names, contains(AnalyticsEvent.reactionAdded));
+    expect(
+      find.text('Bugünün sayfası tamam. Yarın yeni bir soru.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('reduced motion: the reveal still lands', (tester) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true, partner: true, revealed: true)),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await env.init();
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.tap(find.text('Cevapları aç'));
+    await tester.pumpAndSettle();
+    expect(find.text(Fixtures.partnerText), findsOneWidget);
+    expect(env.answers.calls, contains(('markOpened', 'item-1')));
+  });
+
+  testWidgets('opened earlier (history): settled, no replay, no re-open', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(
+        status: s(my: true, partner: true, revealed: true, myOpened: true),
+      ),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+      reactions: const [
+        ReactionRecord(
+          itemId: 'item-1',
+          userId: TestSessions.partnerId,
+          kind: ReactionKind.meToo,
+        ),
+      ],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text('Cevapları aç'), findsNothing);
+    expect(tester.widget<RevealPair>(find.byType(RevealPair)).animate, isFalse);
+    expect(find.text('Hilal “Ben de” dedi.'), findsOneWidget);
+    expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), isEmpty);
+  });
+
+  testWidgets('a failed reaction rolls back and says so', (tester) async {
+    final env = envFor(
+      Fixtures.text(
+        status: s(my: true, partner: true, revealed: true, myOpened: true),
+      ),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    env.answers.reactError = const OfflineFailure();
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.tap(find.text('Sevdim'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
+      findsOne,
+    );
+    expect(
+      find.text('Bir tepki bırak.'),
+      findsOneWidget,
+      reason: 'rolled back',
+    );
+  });
+
+  testWidgets('a rejected edit (already revealed) gives way to the reveal', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true, partner: true, revealed: true)),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+      store: MemoryOutboxStore([
+        queuedAnswer(status: OutboxStatus.failed, failure: 'already_revealed'),
+      ]),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.pumpAndSettle();
+    expect(find.text('Cevapları aç'), findsOneWidget);
+    expect(find.text('Cevaplar açıldı, artık değiştirilemez.'), findsOneWidget);
+    expect(env.store.saved, isEmpty, reason: 'the refused entry is dropped');
+  });
+
+  testWidgets('a failed load shows a retry, then recovers', (tester) async {
+    final env = envFor(Fixtures.text());
+    env.answers.error = const BackendFailure(BackendCode.notFound);
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text('Aradığın şey bulunamadı.'), findsOneWidget);
+    env.answers.error = null;
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('Gönder'), findsOneWidget);
+  });
+
+  testWidgets('who: names, not pronouns, are what gets quoted', (tester) async {
+    final env = envFor(
+      Fixtures.who(
+        status: s(my: true, partner: true, revealed: true, myOpened: true),
+      ),
+      answers: [
+        Fixtures.answer(
+          'item-who',
+          TestSessions.me,
+          const WhoAnswer(WhoPick.me),
+        ),
+        Fixtures.answer(
+          'item-who',
+          TestSessions.partnerId,
+          const WhoAnswer(WhoPick.partner),
+        ),
+      ],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: '/answer/item-who');
+    // Both picked Selman: you said "me", Hilal said "partner".
+    expect(find.text('Selman'), findsNWidgets(2));
+  });
+
+  testWidgets('accessibility: 2.0× text and a status live region', (
+    tester,
+  ) async {
+    final env = envFor(Fixtures.text());
+    await env.init();
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.enterText(find.byType(EditableText), Fixtures.myText);
+    await tester.pump();
+    await tester.tap(find.text('Gönder'));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Gönderildi'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Gönderildi'),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.liveRegion == true,
+        ),
+      ),
+      findsWidgets,
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+  });
+}

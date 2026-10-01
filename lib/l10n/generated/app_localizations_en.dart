@@ -13,6 +13,301 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'ATCHA';
 
   @override
+  String usCoupleNames(String me, String partner) {
+    return '$me & $partner';
+  }
+
+  @override
+  String usDaysTogetherLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days together',
+      one: 'The first day of your story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDaysTogetherSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days together',
+      one: 'The first day of your story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usHorizonDay(int number, String distance) {
+    return 'Day $number in $distance';
+  }
+
+  @override
+  String usHorizonYear(int number, String distance) {
+    return 'Year $number in $distance';
+  }
+
+  @override
+  String usHorizonDayTomorrow(int number) {
+    return 'Day $number is tomorrow';
+  }
+
+  @override
+  String usHorizonYearTomorrow(int number) {
+    return 'Year $number is tomorrow';
+  }
+
+  @override
+  String usDistanceDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDistanceWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '$count week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDistanceMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usSoloTitle => 'This space is for the two of you.';
+
+  @override
+  String get usSoloMessage =>
+      'When your partner joins, your story will gather here.';
+
+  @override
+  String get usSoloAction => 'Invite your partner';
+
+  @override
+  String get usNewCoupleMessage =>
+      'The questions you answer together, the games you finish and your memories will be written here, each on its own day.';
+
+  @override
+  String get usNewCoupleAction => 'Today\'s question';
+
+  @override
+  String get usOfflineNote => 'You\'re offline. Showing what was saved last.';
+
+  @override
+  String get usLoadErrorTitle => 'Your timeline couldn\'t open';
+
+  @override
+  String get timelineLoadingOlder => 'Older';
+
+  @override
+  String get timelineDailyQuestion => 'Question of the day';
+
+  @override
+  String get timelineToneLight => 'Light';
+
+  @override
+  String get timelineToneDeep => 'Deep';
+
+  @override
+  String get timelineToneFlirty => 'Flirty';
+
+  @override
+  String get timelineBothAnswered => 'You both answered';
+
+  @override
+  String get timelineOpenAnswersHint => 'Opens the answers';
+
+  @override
+  String get timelineGame => 'Game';
+
+  @override
+  String timelineGameQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '$count question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineMemory => 'Memory';
+
+  @override
+  String get timelineMemoryTrip => 'Trip';
+
+  @override
+  String get timelineMemoryDate => 'Date';
+
+  @override
+  String get timelineMemoryHome => 'Home';
+
+  @override
+  String get timelineMemoryMilestone => 'Milestone';
+
+  @override
+  String get timelineMemoryByMe => 'Added by you';
+
+  @override
+  String timelineMemoryByPartner(String name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String timelineMemoryPhoto(String title) {
+    return 'Photo: $title';
+  }
+
+  @override
+  String get insightThisMonth => 'This month';
+
+  @override
+  String insightAnsweredTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You answered $count questions together.',
+      one: 'You answered $count question together.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightTopPack(String pack) {
+    return 'You talked most about $pack.';
+  }
+
+  @override
+  String insightSameChoice(int same, int total) {
+    return 'On choice questions you picked the same thing $same of $total times.';
+  }
+
+  @override
+  String insightMemoriesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You added $count memories.',
+      one: 'You added $count memory.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightGamesCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You finished $count games.',
+      one: 'You finished $count game.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightDiscoveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your guesses turned up $count new discoveries.',
+      one: 'Your guesses turned up $count new discovery.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String milestoneOrdinal(int number) {
+    return '$number';
+  }
+
+  @override
+  String get milestoneStoryStartLabel => 'Day one · your story began';
+
+  @override
+  String milestoneConnectedLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Days in · you joined ATCHA together',
+      one: 'Day one · you joined ATCHA together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneConnectedYearLabel => 'You joined ATCHA together';
+
+  @override
+  String get milestoneDayLabel => 'days together';
+
+  @override
+  String milestoneYearLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'years together',
+      one: 'year together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String milestoneAnswersLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questions answered together',
+      one: 'question answered together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneFirstAnswerNumeral => 'First';
+
+  @override
+  String get milestoneFirstAnswerLabel => 'answer together';
+
+  @override
+  String milestoneOnThisDayNumeral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '$count year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneOnThisDayLabel => 'ago today';
+
+  @override
+  String milestoneSemantics(String numeral, String label, String date) {
+    return '$numeral $label, $date';
+  }
+
+  @override
   String get commonRetry => 'Try again';
 
   @override
@@ -263,10 +558,652 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeHaveCode => 'I have an invite code';
 
   @override
+  String get welcomeSubtitle =>
+      'One question a day, just for the two of you. The answers open once you\'ve both replied.';
+
+  @override
+  String get authEmailTitle => 'Let\'s start with your email.';
+
+  @override
+  String get authEmailBody =>
+      'We\'ll send you a 6-digit sign-in code. No password, nothing to remember.';
+
+  @override
+  String get authEmailLabel => 'Your email address';
+
+  @override
+  String get authEmailHint => 'name@example.com';
+
+  @override
+  String get authEmailInvalid =>
+      'This address looks incomplete. Could you take another look?';
+
+  @override
+  String get authSendCode => 'Send code';
+
+  @override
+  String get authOrDivider => 'or';
+
+  @override
+  String get authContinueApple => 'Continue with Apple';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authPrivacyNote =>
+      'We use your address only to sign you in. Your answers stay between the two of you.';
+
+  @override
+  String get authRateLimited =>
+      'A few codes were requested in a short time. Try again in a minute.';
+
+  @override
+  String get authProviderFailed =>
+      'Sign-in didn\'t finish. You can try again or continue with your email.';
+
+  @override
+  String get authCodeTitle => 'Check your email.';
+
+  @override
+  String get authCodeSentTo => 'We sent a 6-digit code to:';
+
+  @override
+  String get authCodeFieldLabel => '6-digit sign-in code';
+
+  @override
+  String get authCodeWrong =>
+      'That code didn\'t work or has expired. You can request a new one.';
+
+  @override
+  String get authVerify => 'Verify';
+
+  @override
+  String get authResend => 'Send a new code';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'New code in ${seconds}s';
+  }
+
+  @override
+  String get authCodeResent => 'We sent a new code.';
+
+  @override
+  String get authChangeEmail => 'Change email';
+
+  @override
+  String get authCodeSpamHint =>
+      'Can\'t find it? Take a look in your spam folder.';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingNameTitle => 'What should we call you?';
+
+  @override
+  String get onboardingNameBody =>
+      'Your first name is enough. It\'s how your partner will see you.';
+
+  @override
+  String get onboardingNameHint => 'Your first name';
+
+  @override
+  String get onboardingUsTitle => 'How long have you been together?';
+
+  @override
+  String get onboardingUsBody =>
+      'Add the day it all began and we\'ll remember your milestones. Only the two of you can see it.';
+
+  @override
+  String get onboardingDateLabel => 'Start date';
+
+  @override
+  String get onboardingDatePlaceholder => 'Choose a date';
+
+  @override
+  String onboardingDateValue(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String onboardingDaysTogether(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '1 day',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingDateSheetTitle => 'When did it begin?';
+
+  @override
+  String get onboardingLongDistance => 'Long-distance relationship';
+
+  @override
+  String get onboardingLongDistanceDetail =>
+      'If you live in different cities or countries.';
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingConnectTitle => 'Now let\'s connect the two of you.';
+
+  @override
+  String get connectTitle => 'Connect with your partner';
+
+  @override
+  String get connectSegmentInvite => 'Invite';
+
+  @override
+  String get connectSegmentEnter => 'Enter a code';
+
+  @override
+  String get connectInviteBody =>
+      'Send your partner the link, or just read them the code.';
+
+  @override
+  String get connectEnterBody =>
+      'Type the 8-character code your partner sent you.';
+
+  @override
+  String get connectCodeEyebrow => 'Your invite code';
+
+  @override
+  String connectCodeSemantics(String code) {
+    return 'Invite code $code';
+  }
+
+  @override
+  String connectValidUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Valid until $dateString';
+  }
+
+  @override
+  String get connectPending =>
+      'Your invite is ready. You\'ll see it here when your partner joins.';
+
+  @override
+  String get connectCopy => 'Copy code';
+
+  @override
+  String get connectCopied => 'Copied';
+
+  @override
+  String get connectShare => 'Share the link';
+
+  @override
+  String get connectShareAgain => 'Share again';
+
+  @override
+  String get connectShareSubject => 'An invite to ATCHA';
+
+  @override
+  String connectShareMessage(String link, String code) {
+    return 'Shall we answer one question a day together? Join me on ATCHA with this link: $link\nOur code: $code';
+  }
+
+  @override
+  String get connectRegenerate => 'Create a new code';
+
+  @override
+  String get connectRegenerated =>
+      'Your new code is ready. The old one no longer works.';
+
+  @override
+  String get connectCancelInvite => 'Cancel invite';
+
+  @override
+  String get connectCancelTitle => 'Cancel this invite?';
+
+  @override
+  String get connectCancelBody =>
+      'Nobody will be able to join with this code. You can create a new one any time.';
+
+  @override
+  String get connectCancelKeep => 'Keep it';
+
+  @override
+  String get connectCancelled => 'Invite cancelled.';
+
+  @override
+  String get connectNoInvite => 'You don\'t have an open invite right now.';
+
+  @override
+  String get connectCreate => 'Create an invite code';
+
+  @override
+  String get connectViewInvite => 'View invite';
+
+  @override
+  String get connectCodeFieldLabel => 'Invite code';
+
+  @override
+  String connectInvitedYou(String name) {
+    return '$name invited you.';
+  }
+
+  @override
+  String get connectInvitedYouAnonymous => 'You have an invite.';
+
+  @override
+  String get connectJoinBody =>
+      'Once you join, you\'ll both get the same question each day. Answers open once you\'ve both replied.';
+
+  @override
+  String get connectJoin => 'Join';
+
+  @override
+  String get connectOtherCode => 'Enter a different code';
+
+  @override
+  String get joinProblemInvalidTitle => 'This invite is no longer valid.';
+
+  @override
+  String get joinProblemInvalidBody => 'You can ask for a new code.';
+
+  @override
+  String get joinProblemExpiredTitle => 'This invite has expired.';
+
+  @override
+  String get joinAskNewCode => 'You can ask your partner for a new code.';
+
+  @override
+  String get joinProblemOwnTitle => 'This is your own invite.';
+
+  @override
+  String get joinProblemOwnBody =>
+      'Send this code to your partner. You\'ll be connected as soon as they join.';
+
+  @override
+  String get joinProblemOwnAction => 'Show my invite';
+
+  @override
+  String get joinProblemConnectedTitle => 'You\'re already part of a couple.';
+
+  @override
+  String get joinProblemConnectedBody =>
+      'To accept a new invite, first end your current connection in Settings.';
+
+  @override
+  String get joinProblemUnavailableTitle =>
+      'This code belongs to another couple.';
+
+  @override
+  String get joinProblemRateLimitedTitle => 'Let\'s take a short break.';
+
+  @override
+  String get joinProblemRateLimitedBody =>
+      'Quite a few codes were tried in a short time. You can try again a little later.';
+
+  @override
+  String get joinProblemOfflineTitle => 'You\'re offline.';
+
+  @override
+  String get joinProblemOfflineBody => 'Try again once you\'re connected.';
+
+  @override
+  String get joinBackToToday => 'Back to Today';
+
+  @override
+  String get joinSignedOutTitle => 'You\'ve been invited.';
+
+  @override
+  String get joinSignedOutBody =>
+      'Sign in first. Then you\'ll see who invited you and join with a single tap.';
+
+  @override
+  String get joinSignIn => 'Sign in';
+
+  @override
+  String get joinChecking => 'Checking the invite';
+
+  @override
+  String get connectedTitle => 'You\'re connected.';
+
+  @override
+  String connectedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String connectedDaysTogether(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Together for $countString days.',
+      one: 'Together for 1 day.',
+      zero: 'Your story starts today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get connectedRestoredTitle => 'Your old space is back.';
+
+  @override
+  String get connectedRestoredBody =>
+      'Everything you collected together is right where you left it.';
+
+  @override
+  String connectedPairLabel(String you, String partner) {
+    return '$you and $partner';
+  }
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
   String get placeholderBody => 'This page is being prepared.';
+
+  @override
+  String get todayEyebrowToday => 'Today';
+
+  @override
+  String get answerToneLight => 'Light';
+
+  @override
+  String get answerToneDeep => 'Deep';
+
+  @override
+  String get answerToneFlirty => 'Flirty';
+
+  @override
+  String get todayAnswer => 'Answer';
+
+  @override
+  String get todaySoloCopy =>
+      'Your answer will be kept. You\'ll open it together once your partner joins.';
+
+  @override
+  String get todaySoloAnsweredCopy =>
+      'Your answer is saved. You\'ll open it together once your partner joins.';
+
+  @override
+  String todayNeitherCopy(String name) {
+    return 'Your answer stays hidden until $name answers too.';
+  }
+
+  @override
+  String todayYouAnsweredCopy(String name) {
+    return 'Your answer is in. When $name answers, both open together.';
+  }
+
+  @override
+  String todayPartnerAnsweredCopy(String name) {
+    return '$name answered. Once yours is in, both open together.';
+  }
+
+  @override
+  String todayAlmostCopy(String name) {
+    return '$name answered. Once your answer arrives, both open together.';
+  }
+
+  @override
+  String get todayBothAnsweredCopy => 'You both answered.';
+
+  @override
+  String get todayReveal => 'Open the answers';
+
+  @override
+  String get todayRevealedCopy => 'Leave a reaction.';
+
+  @override
+  String get todayReact => 'React';
+
+  @override
+  String get todayReactedCopy =>
+      'Today\'s page is complete. A new question tomorrow.';
+
+  @override
+  String todayOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open questions',
+      one: '1 open question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInvite => 'Invite your partner';
+
+  @override
+  String todayPredictLine(String name) {
+    return 'While you wait: guess what $name wrote.';
+  }
+
+  @override
+  String todayPredictLineChoice(String name) {
+    return 'While you wait: guess what $name picked.';
+  }
+
+  @override
+  String get todayPlayMore => 'One more round? Play';
+
+  @override
+  String get todayEmptyTitle => 'Today\'s question is on its way.';
+
+  @override
+  String get todayEmptyBody => 'It will be here shortly.';
+
+  @override
+  String get answerSubmit => 'Send';
+
+  @override
+  String answerPrivacy(String name) {
+    return 'Your answer stays hidden until $name answers too.';
+  }
+
+  @override
+  String get answerPrivacySolo =>
+      'Your answer stays hidden until your partner joins and answers.';
+
+  @override
+  String get answerTextHint => 'Write what comes to mind…';
+
+  @override
+  String get answerWhoMe => 'Me';
+
+  @override
+  String get answerEdit => 'Edit';
+
+  @override
+  String get answerSaveEdit => 'Save';
+
+  @override
+  String get answerEditingEyebrow => 'Editing';
+
+  @override
+  String get answerDiscardTitle => 'Discard your changes?';
+
+  @override
+  String get answerDiscardBody =>
+      'Your edits won\'t be saved; your previous answer stays as it was.';
+
+  @override
+  String get answerDiscardConfirm => 'Discard changes';
+
+  @override
+  String get answerYours => 'Your answer';
+
+  @override
+  String answerScale(int value, int steps) {
+    return '$value/$steps';
+  }
+
+  @override
+  String answerScaleWithLabel(int value, int steps, String label) {
+    return '$value/$steps · $label';
+  }
+
+  @override
+  String predictionCta(String name) {
+    return 'Guess what $name wrote';
+  }
+
+  @override
+  String predictionCtaChoice(String name) {
+    return 'Guess what $name picked';
+  }
+
+  @override
+  String get predictionEyebrow => 'Guess';
+
+  @override
+  String predictionLead(String name) {
+    return 'What do you think $name answered?';
+  }
+
+  @override
+  String get predictionHint => 'Your guess…';
+
+  @override
+  String get predictionSave => 'Save guess';
+
+  @override
+  String get predictionPrivacy => 'Your guess opens together with the answers.';
+
+  @override
+  String get predictionYours => 'Your guess';
+
+  @override
+  String get predictionSectionTitle => 'Guesses';
+
+  @override
+  String predictionYourGuessAbout(String name) {
+    return 'Your guess about $name';
+  }
+
+  @override
+  String predictionTheirGuess(String name) {
+    return '$name guessed for you';
+  }
+
+  @override
+  String get predictionHit => 'You knew it';
+
+  @override
+  String get predictionClose => 'So close';
+
+  @override
+  String get predictionMiss => 'A surprise';
+
+  @override
+  String get predictionMissNote => 'You learned something new.';
+
+  @override
+  String get predictionPartnerHit => 'Knew it';
+
+  @override
+  String predictionPartnerMissNote(String name) {
+    return '$name learned something new.';
+  }
+
+  @override
+  String predictionPendingJudge(String name) {
+    return '$name will judge it';
+  }
+
+  @override
+  String get predictionJudgeQuestion => 'How close is it?';
+
+  @override
+  String get predictionJudgeExact => 'Spot on';
+
+  @override
+  String get predictionJudgeClose => 'Close';
+
+  @override
+  String get predictionJudgeMiss => 'Not really';
+
+  @override
+  String get predictionSimilarityLabel => 'Automatic comparison · approximate';
+
+  @override
+  String get predictionSimilarityHigh => 'Looks similar';
+
+  @override
+  String get predictionSimilarityMid => 'Partly similar';
+
+  @override
+  String get predictionSimilarityLow => 'Looks different';
+
+  @override
+  String get revealAddNote => 'Add a note';
+
+  @override
+  String get revealEditNote => 'Edit note';
+
+  @override
+  String get revealNoteTitle => 'Leave a note';
+
+  @override
+  String get revealNoteHint => 'A short note…';
+
+  @override
+  String get revealNoteSave => 'Save note';
+
+  @override
+  String get revealNoteRemove => 'Remove note';
+
+  @override
+  String get revealNoteLabel => 'Note';
+
+  @override
+  String get revealClosingPast => 'This page is complete too.';
+
+  @override
+  String get openTitle => 'Open questions';
+
+  @override
+  String get openSubtitle =>
+      'From the last 30 days: questions you haven\'t opened together yet.';
+
+  @override
+  String openStatusPartner(String name) {
+    return '$name answered';
+  }
+
+  @override
+  String get openStatusMine => 'Your answer is in';
+
+  @override
+  String get openStatusNone => 'No answers yet';
+
+  @override
+  String get openEmptyTitle => 'All opened.';
+
+  @override
+  String get openEmptyBody =>
+      'You\'ve opened every question from the last 30 days together.';
+
+  @override
+  String get todayViewAnswers => 'See the answers';
 
   @override
   String quoted(String text) {

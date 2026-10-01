@@ -13,6 +13,290 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appName => 'ATCHA';
 
   @override
+  String usCoupleNames(String me, String partner) {
+    return '$me & $partner';
+  }
+
+  @override
+  String usDaysTogetherLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gündür birlikte',
+      one: 'Hikâyenizin ilk günü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDaysTogetherSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gündür birlikte',
+      one: 'Hikâyenizin ilk günü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usHorizonDay(int number, String distance) {
+    return '$number. gününüze $distance';
+  }
+
+  @override
+  String usHorizonYear(int number, String distance) {
+    return '$number. yılınıza $distance';
+  }
+
+  @override
+  String usHorizonDayTomorrow(int number) {
+    return '$number. gününüz yarın';
+  }
+
+  @override
+  String usHorizonYearTomorrow(int number) {
+    return '$number. yılınız yarın';
+  }
+
+  @override
+  String usDistanceDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDistanceWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hafta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usDistanceMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usSoloTitle => 'Burası ikinizin.';
+
+  @override
+  String get usSoloMessage =>
+      'Partnerin katıldığında hikâyeniz burada birikecek.';
+
+  @override
+  String get usSoloAction => 'Partnerini davet et';
+
+  @override
+  String get usNewCoupleMessage =>
+      'Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada, kendi gününe yazılacak.';
+
+  @override
+  String get usNewCoupleAction => 'Bugünün sorusu';
+
+  @override
+  String get usOfflineNote =>
+      'Çevrimdışısın. En son kaydedilen hâli gösteriliyor.';
+
+  @override
+  String get usLoadErrorTitle => 'Zaman çizginiz açılamadı';
+
+  @override
+  String get timelineLoadingOlder => 'Daha eski';
+
+  @override
+  String get timelineDailyQuestion => 'Günün sorusu';
+
+  @override
+  String get timelineToneLight => 'Hafif';
+
+  @override
+  String get timelineToneDeep => 'Derin';
+
+  @override
+  String get timelineToneFlirty => 'Flörtöz';
+
+  @override
+  String get timelineBothAnswered => 'İkiniz de cevapladınız';
+
+  @override
+  String get timelineOpenAnswersHint => 'Cevapları açar';
+
+  @override
+  String get timelineGame => 'Oyun';
+
+  @override
+  String timelineGameQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineMemory => 'Anı';
+
+  @override
+  String get timelineMemoryTrip => 'Seyahat';
+
+  @override
+  String get timelineMemoryDate => 'Buluşma';
+
+  @override
+  String get timelineMemoryHome => 'Ev';
+
+  @override
+  String get timelineMemoryMilestone => 'Dönüm noktası';
+
+  @override
+  String get timelineMemoryByMe => 'Sen ekledin';
+
+  @override
+  String timelineMemoryByPartner(String name) {
+    return '$name ekledi';
+  }
+
+  @override
+  String timelineMemoryPhoto(String title) {
+    return 'Fotoğraf: $title';
+  }
+
+  @override
+  String get insightThisMonth => 'Bu ay';
+
+  @override
+  String insightAnsweredTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soruyu birlikte cevapladınız.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightTopPack(String pack) {
+    return 'En çok $pack hakkında konuştunuz.';
+  }
+
+  @override
+  String insightSameChoice(int same, int total) {
+    return 'Seçmeli sorularda $same/$total aynı şeyi seçtiniz.';
+  }
+
+  @override
+  String insightMemoriesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anı eklediniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightGamesCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oyun tamamladınız.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightDiscoveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tahminlerde $count yeni şey keşfettiniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String milestoneOrdinal(int number) {
+    return '$number.';
+  }
+
+  @override
+  String get milestoneStoryStartLabel => 'gün · Hikâyeniz başladı';
+
+  @override
+  String milestoneConnectedLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gün · ATCHA\'da buluştunuz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneConnectedYearLabel => 'ATCHA\'da buluştunuz';
+
+  @override
+  String get milestoneDayLabel => 'gününüz';
+
+  @override
+  String milestoneYearLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'yılınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String milestoneAnswersLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'soruyu birlikte cevapladınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneFirstAnswerNumeral => 'İlk';
+
+  @override
+  String get milestoneFirstAnswerLabel => 'cevabınız';
+
+  @override
+  String milestoneOnThisDayNumeral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yıl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestoneOnThisDayLabel => 'önce bugün';
+
+  @override
+  String milestoneSemantics(String numeral, String label, String date) {
+    return '$numeral $label, $date';
+  }
+
+  @override
   String get commonRetry => 'Tekrar dene';
 
   @override
@@ -264,10 +548,646 @@ class AppLocalizationsTr extends AppLocalizations {
   String get welcomeHaveCode => 'Davet kodum var';
 
   @override
+  String get welcomeSubtitle =>
+      'Günde tek bir soru, yalnızca ikiniz için. Cevaplar, ikiniz de yazınca birlikte açılır.';
+
+  @override
+  String get authEmailTitle => 'E-postanla başlayalım.';
+
+  @override
+  String get authEmailBody =>
+      'Sana 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlaman gereken bir şey yok.';
+
+  @override
+  String get authEmailLabel => 'E-posta adresin';
+
+  @override
+  String get authEmailHint => 'ad@ornek.com';
+
+  @override
+  String get authEmailInvalid =>
+      'Bu adres eksik görünüyor. Bir kez daha bakar mısın?';
+
+  @override
+  String get authSendCode => 'Kodu gönder';
+
+  @override
+  String get authOrDivider => 'ya da';
+
+  @override
+  String get authContinueApple => 'Apple ile devam et';
+
+  @override
+  String get authContinueGoogle => 'Google ile devam et';
+
+  @override
+  String get authPrivacyNote =>
+      'Adresini yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.';
+
+  @override
+  String get authRateLimited =>
+      'Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden dene.';
+
+  @override
+  String get authProviderFailed =>
+      'Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanla devam edebilirsin.';
+
+  @override
+  String get authCodeTitle => 'E-postanı kontrol et.';
+
+  @override
+  String get authCodeSentTo => '6 haneli kodu bu adrese gönderdik:';
+
+  @override
+  String get authCodeFieldLabel => '6 haneli giriş kodu';
+
+  @override
+  String get authCodeWrong =>
+      'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsin.';
+
+  @override
+  String get authVerify => 'Doğrula';
+
+  @override
+  String get authResend => 'Yeni kod gönder';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'Yeni kod $seconds sn sonra';
+  }
+
+  @override
+  String get authCodeResent => 'Yeni kodu gönderdik.';
+
+  @override
+  String get authChangeEmail => 'E-postayı değiştir';
+
+  @override
+  String get authCodeSpamHint => 'Gelmediyse gereksiz klasörüne de bir bak.';
+
+  @override
+  String get onboardingBack => 'Geri';
+
+  @override
+  String get onboardingNameTitle => 'Sana nasıl seslenelim?';
+
+  @override
+  String get onboardingNameBody =>
+      'Adın yeterli. Partnerin seni bu adla görecek.';
+
+  @override
+  String get onboardingNameHint => 'Adın';
+
+  @override
+  String get onboardingUsTitle => 'Ne zamandır birliktesiniz?';
+
+  @override
+  String get onboardingUsBody =>
+      'İstersen başlangıç tarihinizi ekle, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.';
+
+  @override
+  String get onboardingDateLabel => 'Başlangıç tarihi';
+
+  @override
+  String get onboardingDatePlaceholder => 'Bir tarih seç';
+
+  @override
+  String onboardingDateValue(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String onboardingDaysTogether(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString gün',
+      zero: 'Bugün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingDateSheetTitle => 'Ne zaman başladı?';
+
+  @override
+  String get onboardingLongDistance => 'Uzak mesafe ilişkisi';
+
+  @override
+  String get onboardingLongDistanceDetail =>
+      'Farklı şehirlerde ya da ülkelerde yaşıyorsanız.';
+
+  @override
+  String get onboardingLater => 'Sonra';
+
+  @override
+  String get onboardingConnectTitle => 'Şimdi ikinizi bağlayalım.';
+
+  @override
+  String get connectTitle => 'Partnerinle bağlan';
+
+  @override
+  String get connectSegmentInvite => 'Davet et';
+
+  @override
+  String get connectSegmentEnter => 'Kodu gir';
+
+  @override
+  String get connectInviteBody =>
+      'Bağlantıyı partnerine gönder ya da kodu ona söyle.';
+
+  @override
+  String get connectEnterBody =>
+      'Partnerinin gönderdiği 8 karakterlik kodu yaz.';
+
+  @override
+  String get connectCodeEyebrow => 'Davet kodun';
+
+  @override
+  String connectCodeSemantics(String code) {
+    return 'Davet kodu $code';
+  }
+
+  @override
+  String connectValidUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString tarihine kadar geçerli';
+  }
+
+  @override
+  String get connectPending =>
+      'Davetin hazır. Partnerin katıldığında burada göreceksin.';
+
+  @override
+  String get connectCopy => 'Kodu kopyala';
+
+  @override
+  String get connectCopied => 'Kopyalandı';
+
+  @override
+  String get connectShare => 'Bağlantıyı paylaş';
+
+  @override
+  String get connectShareAgain => 'Yeniden paylaş';
+
+  @override
+  String get connectShareSubject => 'ATCHA daveti';
+
+  @override
+  String connectShareMessage(String link, String code) {
+    return 'Her gün birbirimize bir soru soralım mı? ATCHA\'da bana bu bağlantıyla katılabilirsin: $link\nKodumuz: $code';
+  }
+
+  @override
+  String get connectRegenerate => 'Yeni kod oluştur';
+
+  @override
+  String get connectRegenerated =>
+      'Yeni kodun hazır. Öncekiyle artık katılınamaz.';
+
+  @override
+  String get connectCancelInvite => 'Daveti iptal et';
+
+  @override
+  String get connectCancelTitle => 'Davet iptal edilsin mi?';
+
+  @override
+  String get connectCancelBody =>
+      'Bu kodla artık kimse katılamaz. İstediğin zaman yeni bir kod oluşturabilirsin.';
+
+  @override
+  String get connectCancelKeep => 'Kalsın';
+
+  @override
+  String get connectCancelled => 'Davet iptal edildi.';
+
+  @override
+  String get connectNoInvite => 'Şu an açık bir davetin yok.';
+
+  @override
+  String get connectCreate => 'Davet kodu oluştur';
+
+  @override
+  String get connectViewInvite => 'Daveti gör';
+
+  @override
+  String get connectCodeFieldLabel => 'Davet kodu';
+
+  @override
+  String connectInvitedYou(String name) {
+    return '$name seni davet etti.';
+  }
+
+  @override
+  String get connectInvitedYouAnonymous => 'Bir davetin var.';
+
+  @override
+  String get connectJoinBody =>
+      'Katıldığınızda her gün aynı soruyu cevaplayacaksınız. Cevaplar, ikiniz de yazınca birlikte açılır.';
+
+  @override
+  String get connectJoin => 'Katıl';
+
+  @override
+  String get connectOtherCode => 'Başka bir kod gir';
+
+  @override
+  String get joinProblemInvalidTitle => 'Bu davet artık geçerli değil.';
+
+  @override
+  String get joinProblemInvalidBody => 'Yeni bir kod isteyebilirsin.';
+
+  @override
+  String get joinProblemExpiredTitle => 'Bu davetin süresi dolmuş.';
+
+  @override
+  String get joinAskNewCode => 'Partnerinden yeni bir kod isteyebilirsin.';
+
+  @override
+  String get joinProblemOwnTitle => 'Bu senin davetin.';
+
+  @override
+  String get joinProblemOwnBody =>
+      'Bu kodu partnerine gönder, o katıldığında bağlanacaksınız.';
+
+  @override
+  String get joinProblemOwnAction => 'Davetimi göster';
+
+  @override
+  String get joinProblemConnectedTitle => 'Zaten bir çiftin parçasısın.';
+
+  @override
+  String get joinProblemConnectedBody =>
+      'Yeni bir davete katılmak için önce Ayarlar\'dan mevcut bağlantını sonlandırman gerekir.';
+
+  @override
+  String get joinProblemUnavailableTitle => 'Bu kod başka bir çifte ait.';
+
+  @override
+  String get joinProblemRateLimitedTitle => 'Biraz ara verelim.';
+
+  @override
+  String get joinProblemRateLimitedBody =>
+      'Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsin.';
+
+  @override
+  String get joinProblemOfflineTitle => 'Bağlantı yok.';
+
+  @override
+  String get joinProblemOfflineBody => 'İnternete bağlanınca tekrar dene.';
+
+  @override
+  String get joinBackToToday => 'Bugün\'e dön';
+
+  @override
+  String get joinSignedOutTitle => 'Bir davetle geldin.';
+
+  @override
+  String get joinSignedOutBody =>
+      'Önce giriş yap. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsin.';
+
+  @override
+  String get joinSignIn => 'Giriş yap';
+
+  @override
+  String get joinChecking => 'Davet kontrol ediliyor';
+
+  @override
+  String get connectedTitle => 'Bağlandınız.';
+
+  @override
+  String connectedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String connectedDaysTogether(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString gündür birliktesiniz.',
+      zero: 'Hikâyeniz bugün başlıyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get connectedRestoredTitle => 'Eski alanınız geri geldi.';
+
+  @override
+  String get connectedRestoredBody =>
+      'Birlikte biriktirdikleriniz kaldığı yerde duruyor.';
+
+  @override
+  String connectedPairLabel(String you, String partner) {
+    return '$you ve $partner';
+  }
+
+  @override
   String get settingsTitle => 'Ayarlar';
 
   @override
   String get placeholderBody => 'Bu sayfa hazırlanıyor.';
+
+  @override
+  String get todayEyebrowToday => 'Bugün';
+
+  @override
+  String get answerToneLight => 'Hafif';
+
+  @override
+  String get answerToneDeep => 'Derin';
+
+  @override
+  String get answerToneFlirty => 'Flörtöz';
+
+  @override
+  String get todayAnswer => 'Cevapla';
+
+  @override
+  String get todaySoloCopy =>
+      'Cevabın saklanacak. Partnerin katılınca birlikte açacaksınız.';
+
+  @override
+  String get todaySoloAnsweredCopy =>
+      'Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.';
+
+  @override
+  String todayNeitherCopy(String name) {
+    return '$name cevaplayana kadar cevabın gizli kalır.';
+  }
+
+  @override
+  String todayYouAnsweredCopy(String name) {
+    return 'Cevabın hazır. $name cevaplayınca ikisi birlikte açılacak.';
+  }
+
+  @override
+  String todayPartnerAnsweredCopy(String name) {
+    return '$name cevapladı. Seninki de gelince ikisi birlikte açılır.';
+  }
+
+  @override
+  String todayAlmostCopy(String name) {
+    return '$name cevapladı. Cevabın ulaşınca ikisi birlikte açılacak.';
+  }
+
+  @override
+  String get todayBothAnsweredCopy => 'İkiniz de cevapladınız.';
+
+  @override
+  String get todayReveal => 'Cevapları aç';
+
+  @override
+  String get todayRevealedCopy => 'Bir tepki bırak.';
+
+  @override
+  String get todayReact => 'Tepki bırak';
+
+  @override
+  String get todayReactedCopy => 'Bugünün sayfası tamam. Yarın yeni bir soru.';
+
+  @override
+  String todayOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count açık soru',
+      one: '1 açık soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInvite => 'Partnerini davet et';
+
+  @override
+  String todayPredictLine(String name) {
+    return 'Beklerken: $name ne yazdı, tahmin et.';
+  }
+
+  @override
+  String todayPredictLineChoice(String name) {
+    return 'Beklerken: $name ne seçti, tahmin et.';
+  }
+
+  @override
+  String get todayPlayMore => 'Bir tur daha? Oyna';
+
+  @override
+  String get todayEmptyTitle => 'Bugünün sorusu yolda.';
+
+  @override
+  String get todayEmptyBody => 'Biraz sonra burada olacak.';
+
+  @override
+  String get answerSubmit => 'Gönder';
+
+  @override
+  String answerPrivacy(String name) {
+    return '$name cevaplayana kadar cevabın gizli kalır.';
+  }
+
+  @override
+  String get answerPrivacySolo =>
+      'Cevabın, partnerin katılıp cevaplayana kadar gizli kalır.';
+
+  @override
+  String get answerTextHint => 'Aklından geçeni yaz…';
+
+  @override
+  String get answerWhoMe => 'Ben';
+
+  @override
+  String get answerEdit => 'Düzenle';
+
+  @override
+  String get answerSaveEdit => 'Kaydet';
+
+  @override
+  String get answerEditingEyebrow => 'Düzenleniyor';
+
+  @override
+  String get answerDiscardTitle => 'Değişiklikler silinsin mi?';
+
+  @override
+  String get answerDiscardBody =>
+      'Düzenlediğin hâli kaydedilmeyecek; önceki cevabın aynen kalır.';
+
+  @override
+  String get answerDiscardConfirm => 'Değişiklikleri sil';
+
+  @override
+  String get answerYours => 'Cevabın';
+
+  @override
+  String answerScale(int value, int steps) {
+    return '$value/$steps';
+  }
+
+  @override
+  String answerScaleWithLabel(int value, int steps, String label) {
+    return '$value/$steps · $label';
+  }
+
+  @override
+  String predictionCta(String name) {
+    return '$name ne yazdı, tahmin et';
+  }
+
+  @override
+  String predictionCtaChoice(String name) {
+    return '$name ne seçti, tahmin et';
+  }
+
+  @override
+  String get predictionEyebrow => 'Tahmin';
+
+  @override
+  String predictionLead(String name) {
+    return 'Sence $name bu soruya ne cevap verdi?';
+  }
+
+  @override
+  String get predictionHint => 'Tahminin…';
+
+  @override
+  String get predictionSave => 'Tahmini kaydet';
+
+  @override
+  String get predictionPrivacy => 'Tahminin, cevaplarla birlikte açılır.';
+
+  @override
+  String get predictionYours => 'Tahminin';
+
+  @override
+  String get predictionSectionTitle => 'Tahminler';
+
+  @override
+  String predictionYourGuessAbout(String name) {
+    return '$name için tahminin';
+  }
+
+  @override
+  String predictionTheirGuess(String name) {
+    return '$name senin için tahmin etti';
+  }
+
+  @override
+  String get predictionHit => 'Bildin';
+
+  @override
+  String get predictionClose => 'Çok yakın';
+
+  @override
+  String get predictionMiss => 'Sürpriz';
+
+  @override
+  String get predictionMissNote => 'Yeni bir şey öğrendin.';
+
+  @override
+  String get predictionPartnerHit => 'Bildi';
+
+  @override
+  String predictionPartnerMissNote(String name) {
+    return '$name yeni bir şey öğrendi.';
+  }
+
+  @override
+  String predictionPendingJudge(String name) {
+    return '$name değerlendirecek';
+  }
+
+  @override
+  String get predictionJudgeQuestion => 'Ne kadar yakın?';
+
+  @override
+  String get predictionJudgeExact => 'Tam isabet';
+
+  @override
+  String get predictionJudgeClose => 'Yakın';
+
+  @override
+  String get predictionJudgeMiss => 'Değil';
+
+  @override
+  String get predictionSimilarityLabel => 'Otomatik karşılaştırma · yaklaşık';
+
+  @override
+  String get predictionSimilarityHigh => 'Benzer görünüyor';
+
+  @override
+  String get predictionSimilarityMid => 'Kısmen benzer';
+
+  @override
+  String get predictionSimilarityLow => 'Farklı görünüyor';
+
+  @override
+  String get revealAddNote => 'Not ekle';
+
+  @override
+  String get revealEditNote => 'Notu düzenle';
+
+  @override
+  String get revealNoteTitle => 'Bir not bırak';
+
+  @override
+  String get revealNoteHint => 'Kısa bir not…';
+
+  @override
+  String get revealNoteSave => 'Notu kaydet';
+
+  @override
+  String get revealNoteRemove => 'Notu kaldır';
+
+  @override
+  String get revealNoteLabel => 'Not';
+
+  @override
+  String get revealClosingPast => 'Bu sayfa da tamam.';
+
+  @override
+  String get openTitle => 'Açık sorular';
+
+  @override
+  String get openSubtitle =>
+      'Son 30 günden, henüz birlikte açmadığınız sorular.';
+
+  @override
+  String openStatusPartner(String name) {
+    return '$name cevapladı';
+  }
+
+  @override
+  String get openStatusMine => 'Cevabın hazır';
+
+  @override
+  String get openStatusNone => 'Henüz cevap yok';
+
+  @override
+  String get openEmptyTitle => 'Hepsi açıldı.';
+
+  @override
+  String get openEmptyBody => 'Son 30 günün bütün sorularını birlikte açtınız.';
+
+  @override
+  String get todayViewAnswers => 'Cevaplara bak';
 
   @override
   String quoted(String text) {

@@ -51,6 +51,76 @@ void main() {
     );
   });
 
+  test('a join link opened from a cold start waits for the session', () {
+    const loading = AsyncLoading<Never>();
+    expect(sessionRedirect(loading, u('/join/K7QM2XAB')), isNull);
+    expect(sessionRedirect(loading, u('/i/K7QM2XAB')), '/join/K7QM2XAB');
+  });
+
+  test('the OAuth / magic-link callback lands on splash, never a 404', () {
+    for (final link in [
+      'atcha://auth/callback?code=abc',
+      '/auth/callback?code=abc',
+      '/callback?code=abc',
+    ]) {
+      expect(isAuthCallbackUri(u(link)), isTrue, reason: link);
+      expect(
+        sessionRedirect(const AsyncData(null), u(link)),
+        Routes.splash,
+        reason: link,
+      );
+      expect(
+        sessionRedirect(AsyncData(TestSessions.connected()), u(link)),
+        Routes.splash,
+        reason: link,
+      );
+    }
+    expect(isAuthCallbackUri(u('/auth')), isFalse);
+    expect(isAuthCallbackUri(u('/auth/code?email=a@b.c')), isFalse);
+  });
+
+  test('a stashed invite code takes an onboarded user to the invite', () {
+    final s = AsyncData(TestSessions.solo());
+    for (final path in [
+      '/',
+      '/welcome',
+      '/auth',
+      '/auth/code',
+      '/onboarding',
+    ]) {
+      expect(
+        sessionRedirect(s, u(path), pendingInviteCode: 'K7QM2XAB'),
+        '/join/K7QM2XAB',
+        reason: path,
+      );
+    }
+    // Only entry screens are redirected; elsewhere the user stays put.
+    expect(sessionRedirect(s, u('/us'), pendingInviteCode: 'K7QM2XAB'), isNull);
+    // Not onboarded: onboarding consumes the code itself.
+    expect(
+      sessionRedirect(
+        AsyncData(TestSessions.solo(onboarded: false)),
+        u('/auth/code'),
+        pendingInviteCode: 'K7QM2XAB',
+      ),
+      Routes.onboarding,
+    );
+  });
+
+  test('the connected moment needs an onboarded user', () {
+    expect(
+      sessionRedirect(AsyncData(TestSessions.connected()), u('/connected')),
+      isNull,
+    );
+    expect(
+      sessionRedirect(
+        AsyncData(TestSessions.solo(onboarded: false)),
+        u('/connected'),
+      ),
+      Routes.onboarding,
+    );
+  });
+
   test('a failed first load keeps the user on splash (retry there)', () {
     final failed = AsyncError<Never>(Exception('offline'), StackTrace.empty);
     expect(sessionRedirect(failed, u('/today')), Routes.splash);

@@ -1,0 +1,225 @@
+import 'package:atcha/app/router.dart';
+import 'package:atcha/core/analytics/analytics.dart';
+import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/design.dart';
+import 'package:atcha/features/session/domain/session_snapshot.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/flow_test_kit.dart';
+
+void main() {
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  AtchaButton button(WidgetTester tester, String label) =>
+      tester.widget<AtchaButton>(find.widgetWithText(AtchaButton, label));
+
+  Future<void> nameStep(WidgetTester tester, [String name = 'Selman']) async {
+    await tester.enterText(find.byType(TextField), name);
+    await tester.pump();
+    await tester.tap(find.text('Devam et'));
+    await settle(tester);
+  }
+
+  testWidgets('name → us → connect, back works, skip lands on Today', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    final router = await pumpFlowApp(tester, fakes);
+    expect(router.state.uri.path, Routes.onboarding);
+    expect(fakes.analytics.names, contains(AnalyticsEvent.onboardingStarted));
+
+    // Step 1: nothing to continue with until there is a name.
+    expect(button(tester, 'Devam et').onPressed, isNull);
+    await nameStep(tester, '  Selman ');
+    expect(fakes.onboarding.savedNames, ['Selman'], reason: 'saved at once');
+    expect(find.text('Ne zamandır birliktesiniz?'), findsOneWidget);
+
+    // Back keeps what was typed; continuing again doesn't re-save.
+    await tester.tap(find.bySemanticsLabel('Geri'));
+    await settle(tester);
+    expect(find.text('Sana nasıl seslenelim?'), findsOneWidget);
+    expect(find.text('Selman'), findsOneWidget);
+    await tester.tap(find.text('Devam et'));
+    await settle(tester);
+    expect(fakes.onboarding.savedNames, hasLength(1));
+
+    // Step 2: the date is optional; "Devam et" waits for one, "Sonra" skips.
+    expect(button(tester, 'Devam et').onPressed, isNull);
+    await tester.tap(find.text('Uzak mesafe ilişkisi'));
+    await tester.pump();
+    await tester.tap(find.text('Sonra'));
+    await settle(tester);
+
+    // Step 3: an invite is ready right away.
+    expect(find.text('Şimdi ikinizi bağlayalım.'), findsOneWidget);
+    expect(find.text('K7QM 2XAB'), findsOneWidget);
+    expect(fakes.couple.created, 1);
+    expect(
+      fakes.analytics.names,
+      contains(AnalyticsEvent.partnerInviteCreated),
+    );
+
+    await tester.tap(find.text('Şimdilik geç'));
+    await settle(tester);
+    final done = fakes.sessions.completedWith!;
+    expect(done.displayName, 'Selman');
+    expect(done.relationshipStart, isNull);
+    expect(done.longDistance, isTrue);
+    expect(done.timezone, 'Europe/Istanbul');
+    expect(router.state.uri.path, Routes.today);
+    expect(find.text(todayStandIn), findsOneWidget);
+    final completed = fakes.analytics.events.lastWhere(
+      (e) => e.$1 == AnalyticsEvent.onboardingCompleted,
+    );
+    expect(completed.$2[AnalyticsProp.source], 'skipped');
+    expect(fakes.prefs.getString('onboarding.draft.v1'), isNull);
+  });
+
+  testWidgets('a chosen start date shows its day count and is sent', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    await pumpFlowApp(tester, fakes);
+    await nameStep(tester);
+
+    await tester.tap(find.text('Başlangıç tarihi'));
+    await settle(tester);
+    expect(find.text('Ne zaman başladı?'), findsOneWidget);
+    // The wheel opens on today; take one year back.
+    await tester.drag(
+      find.text('2026'),
+      const Offset(0, 32),
+      warnIfMissed: false,
+    );
+    await settle(tester);
+    await tester.tap(find.text('Tamam'));
+    await settle(tester);
+    expect(find.text('1 Ekim 2025'), findsOneWidget);
+    expect(find.text('365 gün'), findsOneWidget);
+
+    await tester.tap(find.text('Devam et'));
+    await settle(tester);
+    await tester.tap(find.text('Şimdilik geç'));
+    await settle(tester);
+    expect(fakes.sessions.completedWith!.relationshipStart, DateTime(2025, 10));
+  });
+
+  testWidgets('the draft survives the app being closed mid-way', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    await pumpFlowApp(tester, fakes);
+    await nameStep(tester, 'Hilal');
+    final draft = fakes.prefs.getString('onboarding.draft.v1')!;
+
+    // A fresh process with the same storage.
+    final again = FlowFakes(session: FlowSessions.fresh());
+    await pumpFlowApp(tester, again, prefs: {'onboarding.draft.v1': draft});
+    expect(find.text('Ne zamandır birliktesiniz?'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Geri'));
+    await settle(tester);
+    expect(find.text('Hilal'), findsOneWidget);
+  });
+
+  testWidgets('an invite link before onboarding: prefilled, previewed, '
+      'joined, then the moment', (tester) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    final router = await pumpFlowApp(
+      tester,
+      fakes,
+      initialLocation: '/join/h3la-lx9q',
+    );
+    expect(router.state.uri.path, Routes.onboarding);
+    expect(fakes.prefs.getString('invite.pending_code'), 'H3LALX9Q');
+
+    await nameStep(tester);
+    await tester.tap(find.text('Sonra'));
+    await settle(tester);
+
+    // Straight to whose invite it is: no typing, no extra tap.
+    expect(fakes.couple.previewed, ['H3LALX9Q']);
+    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(fakes.couple.created, 0);
+
+    await tester.tap(find.text('Katıl'));
+    await settle(tester);
+    expect(fakes.couple.accepted, ['H3LALX9Q']);
+    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Hikâyeniz bugün başlıyor.'), findsOneWidget);
+    expect(fakes.prefs.getString('invite.pending_code'), isNull);
+    final connected = fakes.analytics.events.where(
+      (e) => e.$1 == AnalyticsEvent.partnerConnected,
+    );
+    expect(connected.single.$2[AnalyticsProp.source], 'joiner');
+
+    await tester.tap(find.text('Devam et'));
+    await settle(tester);
+    expect(fakes.sessions.completedWith?.displayName, 'Selman');
+    expect(router.state.uri.path, Routes.today);
+  });
+
+  testWidgets('the partner joins while the inviter waits on step 3', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    await pumpFlowApp(tester, fakes);
+    await nameStep(tester);
+    await tester.tap(find.text('Sonra'));
+    await settle(tester);
+    await tester.tap(find.text('Bağlantıyı paylaş'));
+    await settle(tester);
+    expect(
+      fakes.sharer.shared.single,
+      contains('https://atcha.app/i/K7QM2XAB'),
+    );
+    expect(fakes.sharer.shared.single, contains('K7QM 2XAB'));
+    expect(find.text('Devam et'), findsOneWidget, reason: 'shared: move on');
+
+    // Hilal joins; the next poll notices.
+    final base = FlowSessions.justConnected();
+    fakes.sessions.snapshot = SessionSnapshot(
+      userId: base.userId,
+      displayName: 'Selman',
+      onboarded: false,
+      allowFlirty: false,
+      couple: base.couple,
+      partner: base.partner,
+    );
+    await tester.pump(const Duration(seconds: 15));
+    await settle(tester);
+    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(
+      fakes.analytics.events
+          .where((e) => e.$1 == AnalyticsEvent.partnerConnected)
+          .single
+          .$2[AnalyticsProp.source],
+      'inviter',
+    );
+  });
+
+  testWidgets('finishing offline explains itself and can be retried', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: FlowSessions.fresh());
+    final router = await pumpFlowApp(tester, fakes);
+    await nameStep(tester);
+    await tester.tap(find.text('Sonra'));
+    await settle(tester);
+    fakes.sessions.onboardingError = const OfflineFailure();
+    await tester.tap(find.text('Şimdilik geç'));
+    await settle(tester);
+    expect(router.state.uri.path, Routes.onboarding);
+    expect(
+      find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Şimdilik geç'));
+    await settle(tester);
+    expect(router.state.uri.path, Routes.today);
+  });
+}

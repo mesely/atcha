@@ -1,0 +1,203 @@
+import 'package:flutter/foundation.dart';
+
+import '../../question/domain/activity_item.dart';
+import 'calendar.dart';
+
+/// What a memory is about. Mirrors the `memory_category` enum in SQL.
+enum MemoryCategory {
+  moment,
+  trip,
+  date,
+  home,
+  milestone,
+  other;
+
+  static MemoryCategory parse(Object? v) =>
+      values.firstWhere((c) => c.name == v, orElse: () => MemoryCategory.other);
+}
+
+/// One row of the `timeline(p_before, p_limit)` RPC: something the couple
+/// made together, placed on the day it belongs to.
+///
+/// [at] is the server's ordering key (an instant) and the pagination cursor.
+/// [day] is the calendar day the entry is shown under: the question's day for
+/// answers, the day it happened for memories, the local completion day for
+/// games.
+@immutable
+sealed class TimelineEntry {
+  const TimelineEntry({
+    required this.id,
+    required this.at,
+    required this.day,
+    required this.raw,
+  });
+
+  /// Parses one row; returns null for malformed rows and entry types this
+  /// build doesn't know yet, so a newer server never breaks the list.
+  static TimelineEntry? fromJson(Map<String, Object?> json) {
+    final id = json['id'];
+    final at = json['at'] is String
+        ? DateTime.tryParse(json['at']! as String)
+        : null;
+    final data = json['data'];
+    if (id is! String || at == null || data is! Map) return null;
+    final d = data.cast<String, Object?>();
+    final instant = at.toUtc();
+    switch (json['type']) {
+      case 'answer':
+        final day = _date(d['day']) ?? at.toLocal();
+        return AnswerEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(day),
+          raw: json,
+          prompt: LocalizedText.fromJson(d['prompt']),
+          tone: Tone.parse(d['tone']),
+          format: AnswerFormat.parse(d['format']),
+          packId: d['pack_id'] as String?,
+          activityId: d['activity_id'] as String?,
+        );
+      case 'game':
+        return GameEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(at.toLocal()),
+          raw: json,
+          gameTypeId: (d['game_type_id'] as String?) ?? '',
+          packId: d['pack_id'] as String?,
+          total: (d['total'] as num?)?.toInt() ?? 0,
+        );
+      case 'memory':
+        final happened = _date(d['happened_on']) ?? at.toLocal();
+        return MemoryEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(happened),
+          raw: json,
+          title: (d['title'] as String?) ?? '',
+          body: _nonEmpty(d['body']),
+          locationLabel: _nonEmpty(d['location_label']),
+          category: MemoryCategory.parse(d['category']),
+          createdByMe: d['created_by_me'] == true,
+          coverPath: d['cover_path'] as String?,
+          photoCount: (d['photo_count'] as num?)?.toInt() ?? 0,
+        );
+    }
+    return null;
+  }
+
+  final String id;
+  final DateTime at;
+  final DateTime day;
+
+  /// The row exactly as the server sent it, for the offline cache.
+  final Map<String, Object?> raw;
+
+  /// Unique across entry types (an answer and a game may share an id space).
+  String get key;
+
+  /// How many questions this entry adds to "answered together".
+  int get questionCount;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TimelineEntry && other.key == key && other.at == at;
+
+  @override
+  int get hashCode => Object.hash(key, at);
+}
+
+/// A daily question both partners answered and opened.
+final class AnswerEntry extends TimelineEntry {
+  const AnswerEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.prompt,
+    required this.tone,
+    required this.format,
+    this.packId,
+    this.activityId,
+  });
+
+  final LocalizedText prompt;
+  final Tone tone;
+  final AnswerFormat format;
+  final String? packId;
+  final String? activityId;
+
+  @override
+  String get key => 'answer:$id';
+
+  @override
+  int get questionCount => 1;
+}
+
+/// A finished game round.
+final class GameEntry extends TimelineEntry {
+  const GameEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.gameTypeId,
+    required this.total,
+    this.packId,
+  });
+
+  final String gameTypeId;
+  final String? packId;
+
+  /// Questions in the round.
+  final int total;
+
+  @override
+  String get key => 'game:$id';
+
+  @override
+  int get questionCount => total;
+}
+
+/// A memory the couple saved.
+final class MemoryEntry extends TimelineEntry {
+  const MemoryEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.title,
+    required this.category,
+    required this.createdByMe,
+    required this.photoCount,
+    this.body,
+    this.locationLabel,
+    this.coverPath,
+  });
+
+  final String title;
+  final String? body;
+  final String? locationLabel;
+  final MemoryCategory category;
+  final bool createdByMe;
+  final String? coverPath;
+  final int photoCount;
+
+  @override
+  String get key => 'memory:$id';
+
+  @override
+  int get questionCount => 0;
+}
+
+/// Parses a page of the `timeline` RPC, dropping rows it can't read.
+List<TimelineEntry> parseTimelinePage(Object? json) => [
+  if (json is List)
+    for (final row in json)
+      if (row is Map) ?TimelineEntry.fromJson(row.cast<String, Object?>()),
+];
+
+DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;
+
+String? _nonEmpty(Object? v) =>
+    v is String && v.trim().isNotEmpty ? v.trim() : null;

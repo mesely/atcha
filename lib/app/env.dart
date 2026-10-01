@@ -12,6 +12,16 @@ abstract final class Env {
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
+  /// Sign in with Apple is offered only when the build says the provider is
+  /// configured (`--dart-define=AUTH_APPLE_ENABLED=true`). Credentials live
+  /// in Supabase, never in the app.
+  static const appleSignInEnabled = bool.fromEnvironment('AUTH_APPLE_ENABLED');
+
+  /// Same for Google (`--dart-define=AUTH_GOOGLE_ENABLED=true`).
+  static const googleSignInEnabled = bool.fromEnvironment(
+    'AUTH_GOOGLE_ENABLED',
+  );
+
   /// Names of the defines that are missing or malformed.
   static List<String> get problems => [
     if (Uri.tryParse(supabaseUrl)?.hasScheme != true) 'SUPABASE_URL',

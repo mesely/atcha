@@ -1,0 +1,193 @@
+import 'package:atcha/core/analytics/analytics.dart';
+import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/design.dart';
+import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/activity_fixtures.dart';
+import '../../fakes/daily_ritual_harness.dart';
+import '../../fakes/fake_answer_repository.dart';
+import '../../fakes/fake_session_repository.dart';
+import '../../fakes/fake_today_repository.dart';
+
+void main() {
+  const s = Fixtures.status;
+
+  testWidgets('state 1: one action; tapping it opens the answer screen', (
+    tester,
+  ) async {
+    final env = RitualEnv(
+      today: FakeTodayRepository(payload: Fixtures.todayPayload()),
+      answers: FakeAnswerRepository(items: {'item-1': Fixtures.text()}),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+
+    expect(find.text(Fixtures.textPrompt), findsOneWidget);
+    expect(find.text('Cevapla'), findsOneWidget);
+    expect(find.text('Hilal cevaplayana kadar cevabın gizli kalır.'), findsOne);
+    expect(env.today.lastTimezone, 'Europe/Istanbul');
+
+    await tester.tap(find.text('Cevapla'));
+    await tester.pumpAndSettle();
+    expect(find.text('Gönder'), findsOneWidget);
+    final (event, props) = env.analytics.events.single;
+    expect(event, AnalyticsEvent.dailyActivityOpened);
+    expect(props, {
+      AnalyticsProp.source: 'today',
+      AnalyticsProp.format: 'text',
+    });
+  });
+
+  testWidgets('offline: the cached page stays, with the offline banner', (
+    tester,
+  ) async {
+    final env = RitualEnv(
+      online: false,
+      today: FakeTodayRepository(
+        cache: Fixtures.todayPayload(
+          item: Fixtures.itemJson(status: s(partner: true)),
+        ),
+        error: const OfflineFailure(),
+      ),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+
+    expect(
+      find.text('Hilal cevapladı. Seninki de gelince ikisi birlikte açılır.'),
+      findsOneWidget,
+    );
+    expect(find.byType(OfflineBanner), findsOneWidget);
+    expect(find.textContaining('Çevrimdışısın'), findsOneWidget);
+    expect(env.today.fetchCount, greaterThanOrEqualTo(1));
+  });
+
+  testWidgets('a failed first load shows an error with a working retry', (
+    tester,
+  ) async {
+    final repo = FakeTodayRepository(error: const UnknownFailure());
+    final env = RitualEnv(today: repo);
+    await env.init();
+    await pumpRitualApp(tester, env);
+    expect(find.text('Beklenmedik bir şey oldu. Tekrar dene.'), findsOneWidget);
+
+    repo
+      ..error = null
+      ..payload = Fixtures.todayPayload();
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Cevapla'), findsOneWidget);
+  });
+
+  testWidgets('waiting on the partner: re-checks every 30 s while visible', (
+    tester,
+  ) async {
+    final repo = FakeTodayRepository(
+      payload: Fixtures.todayPayload(
+        item: Fixtures.itemJson(status: s(my: true)),
+        answers: [Fixtures.myTextAnswerJson()],
+      ),
+    );
+    final env = RitualEnv(today: repo);
+    await env.init();
+    await pumpRitualApp(tester, env);
+    final before = repo.fetchCount;
+    expect(find.text('Beklerken: Hilal ne yazdı, tahmin et.'), findsOneWidget);
+
+    await tester.pump(todayPollInterval);
+    await tester.pump();
+    expect(repo.fetchCount, before + 1);
+  });
+
+  testWidgets('no polling once nothing is pending (state 1)', (tester) async {
+    final repo = FakeTodayRepository(payload: Fixtures.todayPayload());
+    final env = RitualEnv(today: repo);
+    await env.init();
+    await pumpRitualApp(tester, env);
+    final before = repo.fetchCount;
+    await tester.pump(todayPollInterval * 2);
+    expect(repo.fetchCount, before);
+  });
+
+  testWidgets('state 4: "Cevapları aç" plays the reveal in one tap', (
+    tester,
+  ) async {
+    final revealed = Fixtures.text(
+      status: s(my: true, partner: true, revealed: true),
+    );
+    final env = RitualEnv(
+      today: FakeTodayRepository(
+        payload: Fixtures.todayPayload(
+          item: Fixtures.itemJson(
+            status: s(my: true, partner: true, revealed: true),
+          ),
+        ),
+      ),
+      answers: FakeAnswerRepository(
+        items: {'item-1': revealed},
+        answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+      ),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+
+    await tester.tap(find.text('Cevapları aç'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Fixtures.partnerText), findsOneWidget);
+    expect(env.answers.calls, contains(('markOpened', 'item-1')));
+    expect(env.analytics.names, contains(AnalyticsEvent.revealCompleted));
+    expect(find.byType(ReactionBar), findsOneWidget);
+  });
+
+  testWidgets(
+    'answering offline: back on Today the card is state 2, honestly waiting',
+    (tester) async {
+      final env = RitualEnv(
+        online: false,
+        today: FakeTodayRepository(payload: Fixtures.todayPayload()),
+        answers: FakeAnswerRepository(items: {'item-1': Fixtures.text()}),
+      );
+      await env.init();
+      await pumpRitualApp(tester, env);
+
+      await tester.tap(find.text('Cevapla'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), Fixtures.myText);
+      await tester.pump();
+      await tester.tap(find.text('Gönder'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.bySemanticsLabel('Kapat'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cevapla'), findsNothing);
+      expect(find.text(Fixtures.myText), findsOneWidget);
+      expect(find.text('Bağlantı bekleniyor'), findsOneWidget);
+      expect(env.server.calls, isEmpty, reason: 'nothing leaves while offline');
+    },
+  );
+
+  testWidgets('state 0 offers the invite as its one secondary line', (
+    tester,
+  ) async {
+    final env = RitualEnv(
+      session: TestSessions.solo(),
+      today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+    expect(
+      find.text(
+        'Cevabın saklanacak. Partnerin katılınca birlikte açacaksınız.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Partnerini davet et'));
+    await tester.pumpAndSettle();
+    expect(find.text('connect'), findsOneWidget);
+  });
+}

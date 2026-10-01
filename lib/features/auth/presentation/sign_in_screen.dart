@@ -1,12 +1,240 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../app/placeholder_screens.dart';
+import '../../../app/env.dart';
+import '../../../app/router.dart';
+import '../../../core/supabase/failure.dart';
+import '../../../design/design.dart';
+import '../../onboarding/presentation/widgets/flow_layout.dart';
+import '../data/auth_repository.dart';
+import '../domain/email.dart';
+import 'auth_messages.dart';
 
-/// Stub; replaced by the feature implementation.
-class SignInScreen extends StatelessWidget {
-  const SignInScreen({super.key});
+/// Email first: one field, one action. Apple and Google appear only when the
+/// build has them configured (and Apple only on Apple platforms).
+class SignInScreen extends ConsumerStatefulWidget {
+  const SignInScreen({super.key, this.providers});
+
+  /// Providers to offer. Null: whatever this build enables.
+  final List<SocialProvider>? providers;
+
+  static List<SocialProvider> get enabledProviders => [
+    if (Env.appleSignInEnabled &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS))
+      SocialProvider.apple,
+    if (Env.googleSignInEnabled) SocialProvider.google,
+  ];
 
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(title: 'SignInScreen');
+  ConsumerState<SignInScreen> createState() => _SignInScreenState();
+}
+
+class _SignInScreenState extends ConsumerState<SignInScreen> {
+  final _email = TextEditingController();
+  final _focus = FocusNode();
+  bool _touched = false;
+  bool _sending = false;
+  SocialProvider? _socialBusy;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() {
+      if (!_focus.hasFocus && _email.text.isNotEmpty) {
+        setState(() => _touched = true);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  bool get _valid => isPlausibleEmail(_email.text);
+  bool get _busy => _sending || _socialBusy != null;
+
+  Future<void> _send() async {
+    if (!_valid || _busy) {
+      setState(() => _touched = true);
+      return;
+    }
+    final email = normalizeEmail(_email.text);
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).sendEmailCode(email);
+      if (!mounted) return;
+      setState(() => _sending = false);
+      await context.push(Routes.verifyCode(email));
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _error = authFailureMessage(mapError(e), context.l10n);
+      });
+    }
+  }
+
+  Future<void> _social(SocialProvider provider) async {
+    if (_busy) return;
+    setState(() {
+      _socialBusy = provider;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).signInWith(provider);
+    } on Object catch (e) {
+      if (!mounted) return;
+      final failure = mapError(e);
+      setState(() {
+        _error = failure is AuthFailure
+            ? context.l10n.authProviderFailed
+            : authFailureMessage(failure, context.l10n);
+      });
+    } finally {
+      if (mounted) setState(() => _socialBusy = null);
+    }
+  }
+
+  void _back() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.welcome);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final providers = widget.providers ?? SignInScreen.enabledProviders;
+    final showInvalid = _touched && _email.text.isNotEmpty && !_valid;
+
+    return Scaffold(
+      body: FlowLayout(
+        topBar: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FlowBackButton(onPressed: _back),
+        ),
+        actions: [
+          AtchaButton.primary(
+            label: l10n.authSendCode,
+            loading: _sending,
+            onPressed: _valid && _socialBusy == null ? _send : null,
+          ),
+        ],
+        children: [
+          FlowHeader(title: l10n.authEmailTitle, body: l10n.authEmailBody),
+          const SizedBox(height: AtchaSpace.x2l),
+          AutofillGroup(
+            child: PlainFieldTheme(
+              child: AtchaTextField(
+                controller: _email,
+                focusNode: _focus,
+                label: l10n.authEmailLabel,
+                hint: l10n.authEmailHint,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.go,
+                autofillHints: const [AutofillHints.email],
+                enabled: !_busy,
+                error: showInvalid ? l10n.authEmailInvalid : null,
+                autofocus: true,
+                onChanged: (_) => setState(() => _error = null),
+                onSubmitted: (_) => _send(),
+              ),
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: AtchaSpace.md),
+            FieldMessage(_error!),
+          ],
+          const SizedBox(height: AtchaSpace.xl),
+          _PrivacyNote(text: l10n.authPrivacyNote),
+          if (providers.isNotEmpty) ...[
+            const SizedBox(height: AtchaSpace.x2l),
+            _OrDivider(label: l10n.authOrDivider),
+            const SizedBox(height: AtchaSpace.x2l),
+            for (final (i, provider) in providers.indexed) ...[
+              if (i > 0) const SizedBox(height: AtchaSpace.md),
+              AtchaButton.secondary(
+                label: switch (provider) {
+                  SocialProvider.apple => l10n.authContinueApple,
+                  SocialProvider.google => l10n.authContinueGoogle,
+                },
+                loading: _socialBusy == provider,
+                onPressed: _sending ? null : () => _social(provider),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PrivacyNote extends StatelessWidget {
+  const _PrivacyNote({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Icon(
+            AtchaIcons.lock,
+            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+            color: colors.textTertiary,
+          ),
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        Expanded(
+          child: Text(
+            text,
+            style: context.type.caption.copyWith(color: colors.textTertiary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _OrDivider extends StatelessWidget {
+  const _OrDivider({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final rule = Expanded(
+      child: Container(height: AtchaSpace.hairline, color: colors.borderSubtle),
+    );
+    return Row(
+      children: [
+        rule,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
+          child: Text(
+            label,
+            style: context.type.caption.copyWith(color: colors.textTertiary),
+          ),
+        ),
+        rule,
+      ],
+    );
+  }
 }

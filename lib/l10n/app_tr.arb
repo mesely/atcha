@@ -1,6 +1,252 @@
 {
   "@@locale": "tr",
   "appName": "ATCHA",
+  "usCoupleNames": "{me} & {partner}",
+  "@usCoupleNames": {
+    "placeholders": {
+      "me": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "usDaysTogetherLabel": "{count, plural, =1{Hikâyenizin ilk günü} other{gündür birlikte}}",
+  "@usDaysTogetherLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usDaysTogetherSemantics": "{count, plural, =1{Hikâyenizin ilk günü} other{{count} gündür birlikte}}",
+  "@usDaysTogetherSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usHorizonDay": "{number}. gününüze {distance}",
+  "@usHorizonDay": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "usHorizonYear": "{number}. yılınıza {distance}",
+  "@usHorizonYear": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "usHorizonDayTomorrow": "{number}. gününüz yarın",
+  "@usHorizonDayTomorrow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "usHorizonYearTomorrow": "{number}. yılınız yarın",
+  "@usHorizonYearTomorrow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "usDistanceDays": "{count, plural, other{{count} gün}}",
+  "@usDistanceDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usDistanceWeeks": "{count, plural, other{{count} hafta}}",
+  "@usDistanceWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usDistanceMonths": "{count, plural, other{{count} ay}}",
+  "@usDistanceMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usSoloTitle": "Burası ikinizin.",
+  "usSoloMessage": "Partnerin katıldığında hikâyeniz burada birikecek.",
+  "usSoloAction": "Partnerini davet et",
+  "usNewCoupleMessage": "Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada, kendi gününe yazılacak.",
+  "usNewCoupleAction": "Bugünün sorusu",
+  "usOfflineNote": "Çevrimdışısın. En son kaydedilen hâli gösteriliyor.",
+  "usLoadErrorTitle": "Zaman çizginiz açılamadı",
+  "timelineLoadingOlder": "Daha eski",
+  "timelineDailyQuestion": "Günün sorusu",
+  "timelineToneLight": "Hafif",
+  "timelineToneDeep": "Derin",
+  "timelineToneFlirty": "Flörtöz",
+  "timelineBothAnswered": "İkiniz de cevapladınız",
+  "timelineOpenAnswersHint": "Cevapları açar",
+  "timelineGame": "Oyun",
+  "timelineGameQuestions": "{count, plural, other{{count} soru}}",
+  "@timelineGameQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMemory": "Anı",
+  "timelineMemoryTrip": "Seyahat",
+  "timelineMemoryDate": "Buluşma",
+  "timelineMemoryHome": "Ev",
+  "timelineMemoryMilestone": "Dönüm noktası",
+  "timelineMemoryByMe": "Sen ekledin",
+  "timelineMemoryByPartner": "{name} ekledi",
+  "@timelineMemoryByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineMemoryPhoto": "Fotoğraf: {title}",
+  "@timelineMemoryPhoto": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "insightThisMonth": "Bu ay",
+  "insightAnsweredTogether": "{count, plural, other{{count} soruyu birlikte cevapladınız.}}",
+  "@insightAnsweredTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightTopPack": "En çok {pack} hakkında konuştunuz.",
+  "@insightTopPack": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      }
+    }
+  },
+  "insightSameChoice": "Seçmeli sorularda {same}/{total} aynı şeyi seçtiniz.",
+  "@insightSameChoice": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insightMemoriesAdded": "{count, plural, other{{count} anı eklediniz.}}",
+  "@insightMemoriesAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightGamesCompleted": "{count, plural, other{{count} oyun tamamladınız.}}",
+  "@insightGamesCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightDiscoveries": "{count, plural, other{Tahminlerde {count} yeni şey keşfettiniz.}}",
+  "@insightDiscoveries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneOrdinal": "{number}.",
+  "@milestoneOrdinal": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneStoryStartLabel": "gün · Hikâyeniz başladı",
+  "milestoneConnectedLabel": "{count, plural, other{gün · ATCHA'da buluştunuz}}",
+  "@milestoneConnectedLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneConnectedYearLabel": "ATCHA'da buluştunuz",
+  "milestoneDayLabel": "gününüz",
+  "milestoneYearLabel": "{count, plural, other{yılınız}}",
+  "@milestoneYearLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneAnswersLabel": "{count, plural, other{soruyu birlikte cevapladınız}}",
+  "@milestoneAnswersLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneFirstAnswerNumeral": "İlk",
+  "milestoneFirstAnswerLabel": "cevabınız",
+  "milestoneOnThisDayNumeral": "{count, plural, other{{count} yıl}}",
+  "@milestoneOnThisDayNumeral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneOnThisDayLabel": "önce bugün",
+  "milestoneSemantics": "{numeral} {label}, {date}",
+  "@milestoneSemantics": {
+    "placeholders": {
+      "numeral": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "commonRetry": "Tekrar dene",
   "commonCancel": "Vazgeç",
   "commonClose": "Kapat",
@@ -139,8 +385,398 @@
   "welcomeTitle": "Her gün biraz daha yakın.",
   "welcomeStart": "Başla",
   "welcomeHaveCode": "Davet kodum var",
+  "welcomeSubtitle": "Günde tek bir soru, yalnızca ikiniz için. Cevaplar, ikiniz de yazınca birlikte açılır.",
+  "authEmailTitle": "E-postanla başlayalım.",
+  "authEmailBody": "Sana 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlaman gereken bir şey yok.",
+  "authEmailLabel": "E-posta adresin",
+  "authEmailHint": "ad@ornek.com",
+  "authEmailInvalid": "Bu adres eksik görünüyor. Bir kez daha bakar mısın?",
+  "authSendCode": "Kodu gönder",
+  "authOrDivider": "ya da",
+  "authContinueApple": "Apple ile devam et",
+  "authContinueGoogle": "Google ile devam et",
+  "authPrivacyNote": "Adresini yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.",
+  "authRateLimited": "Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden dene.",
+  "authProviderFailed": "Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanla devam edebilirsin.",
+  "authCodeTitle": "E-postanı kontrol et.",
+  "authCodeSentTo": "6 haneli kodu bu adrese gönderdik:",
+  "authCodeFieldLabel": "6 haneli giriş kodu",
+  "authCodeWrong": "Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsin.",
+  "authVerify": "Doğrula",
+  "authResend": "Yeni kod gönder",
+  "authResendIn": "Yeni kod {seconds} sn sonra",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authCodeResent": "Yeni kodu gönderdik.",
+  "authChangeEmail": "E-postayı değiştir",
+  "authCodeSpamHint": "Gelmediyse gereksiz klasörüne de bir bak.",
+  "onboardingBack": "Geri",
+  "onboardingNameTitle": "Sana nasıl seslenelim?",
+  "onboardingNameBody": "Adın yeterli. Partnerin seni bu adla görecek.",
+  "onboardingNameHint": "Adın",
+  "onboardingUsTitle": "Ne zamandır birliktesiniz?",
+  "onboardingUsBody": "İstersen başlangıç tarihinizi ekle, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.",
+  "onboardingDateLabel": "Başlangıç tarihi",
+  "onboardingDatePlaceholder": "Bir tarih seç",
+  "onboardingDateValue": "{date}",
+  "@onboardingDateValue": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "onboardingDaysTogether": "{count, plural, =0{Bugün} other{{count} gün}}",
+  "@onboardingDaysTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "onboardingDateSheetTitle": "Ne zaman başladı?",
+  "onboardingLongDistance": "Uzak mesafe ilişkisi",
+  "onboardingLongDistanceDetail": "Farklı şehirlerde ya da ülkelerde yaşıyorsanız.",
+  "onboardingLater": "Sonra",
+  "onboardingConnectTitle": "Şimdi ikinizi bağlayalım.",
+  "connectTitle": "Partnerinle bağlan",
+  "connectSegmentInvite": "Davet et",
+  "connectSegmentEnter": "Kodu gir",
+  "connectInviteBody": "Bağlantıyı partnerine gönder ya da kodu ona söyle.",
+  "connectEnterBody": "Partnerinin gönderdiği 8 karakterlik kodu yaz.",
+  "connectCodeEyebrow": "Davet kodun",
+  "connectCodeSemantics": "Davet kodu {code}",
+  "@connectCodeSemantics": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "connectValidUntil": "{date} tarihine kadar geçerli",
+  "@connectValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "connectPending": "Davetin hazır. Partnerin katıldığında burada göreceksin.",
+  "connectCopy": "Kodu kopyala",
+  "connectCopied": "Kopyalandı",
+  "connectShare": "Bağlantıyı paylaş",
+  "connectShareAgain": "Yeniden paylaş",
+  "connectShareSubject": "ATCHA daveti",
+  "connectShareMessage": "Her gün birbirimize bir soru soralım mı? ATCHA'da bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}",
+  "@connectShareMessage": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "connectRegenerate": "Yeni kod oluştur",
+  "connectRegenerated": "Yeni kodun hazır. Öncekiyle artık katılınamaz.",
+  "connectCancelInvite": "Daveti iptal et",
+  "connectCancelTitle": "Davet iptal edilsin mi?",
+  "connectCancelBody": "Bu kodla artık kimse katılamaz. İstediğin zaman yeni bir kod oluşturabilirsin.",
+  "connectCancelKeep": "Kalsın",
+  "connectCancelled": "Davet iptal edildi.",
+  "connectNoInvite": "Şu an açık bir davetin yok.",
+  "connectCreate": "Davet kodu oluştur",
+  "connectViewInvite": "Daveti gör",
+  "connectCodeFieldLabel": "Davet kodu",
+  "connectInvitedYou": "{name} seni davet etti.",
+  "@connectInvitedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectInvitedYouAnonymous": "Bir davetin var.",
+  "connectJoinBody": "Katıldığınızda her gün aynı soruyu cevaplayacaksınız. Cevaplar, ikiniz de yazınca birlikte açılır.",
+  "connectJoin": "Katıl",
+  "connectOtherCode": "Başka bir kod gir",
+  "joinProblemInvalidTitle": "Bu davet artık geçerli değil.",
+  "joinProblemInvalidBody": "Yeni bir kod isteyebilirsin.",
+  "joinProblemExpiredTitle": "Bu davetin süresi dolmuş.",
+  "joinAskNewCode": "Partnerinden yeni bir kod isteyebilirsin.",
+  "joinProblemOwnTitle": "Bu senin davetin.",
+  "joinProblemOwnBody": "Bu kodu partnerine gönder, o katıldığında bağlanacaksınız.",
+  "joinProblemOwnAction": "Davetimi göster",
+  "joinProblemConnectedTitle": "Zaten bir çiftin parçasısın.",
+  "joinProblemConnectedBody": "Yeni bir davete katılmak için önce Ayarlar'dan mevcut bağlantını sonlandırman gerekir.",
+  "joinProblemUnavailableTitle": "Bu kod başka bir çifte ait.",
+  "joinProblemRateLimitedTitle": "Biraz ara verelim.",
+  "joinProblemRateLimitedBody": "Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsin.",
+  "joinProblemOfflineTitle": "Bağlantı yok.",
+  "joinProblemOfflineBody": "İnternete bağlanınca tekrar dene.",
+  "joinBackToToday": "Bugün'e dön",
+  "joinSignedOutTitle": "Bir davetle geldin.",
+  "joinSignedOutBody": "Önce giriş yap. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsin.",
+  "joinSignIn": "Giriş yap",
+  "joinChecking": "Davet kontrol ediliyor",
+  "connectedTitle": "Bağlandınız.",
+  "connectedOn": "{date}",
+  "@connectedOn": {
+    "description": "The day the couple connected, shown as a small uppercase eyebrow.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "connectedDaysTogether": "{count, plural, =0{Hikâyeniz bugün başlıyor.} other{{count} gündür birliktesiniz.}}",
+  "@connectedDaysTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "connectedRestoredTitle": "Eski alanınız geri geldi.",
+  "connectedRestoredBody": "Birlikte biriktirdikleriniz kaldığı yerde duruyor.",
+  "connectedPairLabel": "{you} ve {partner}",
+  "@connectedPairLabel": {
+    "placeholders": {
+      "you": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
   "settingsTitle": "Ayarlar",
   "placeholderBody": "Bu sayfa hazırlanıyor.",
+  "todayEyebrowToday": "Bugün",
+  "answerToneLight": "Hafif",
+  "answerToneDeep": "Derin",
+  "answerToneFlirty": "Flörtöz",
+  "todayAnswer": "Cevapla",
+  "todaySoloCopy": "Cevabın saklanacak. Partnerin katılınca birlikte açacaksınız.",
+  "todaySoloAnsweredCopy": "Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.",
+  "todayNeitherCopy": "{name} cevaplayana kadar cevabın gizli kalır.",
+  "@todayNeitherCopy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayYouAnsweredCopy": "Cevabın hazır. {name} cevaplayınca ikisi birlikte açılacak.",
+  "@todayYouAnsweredCopy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPartnerAnsweredCopy": "{name} cevapladı. Seninki de gelince ikisi birlikte açılır.",
+  "@todayPartnerAnsweredCopy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAlmostCopy": "{name} cevapladı. Cevabın ulaşınca ikisi birlikte açılacak.",
+  "@todayAlmostCopy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayBothAnsweredCopy": "İkiniz de cevapladınız.",
+  "todayReveal": "Cevapları aç",
+  "todayRevealedCopy": "Bir tepki bırak.",
+  "todayReact": "Tepki bırak",
+  "todayReactedCopy": "Bugünün sayfası tamam. Yarın yeni bir soru.",
+  "todayOpenCount": "{count, plural, =1{1 açık soru} other{{count} açık soru}}",
+  "@todayOpenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayInvite": "Partnerini davet et",
+  "todayPredictLine": "Beklerken: {name} ne yazdı, tahmin et.",
+  "@todayPredictLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPredictLineChoice": "Beklerken: {name} ne seçti, tahmin et.",
+  "@todayPredictLineChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPlayMore": "Bir tur daha? Oyna",
+  "todayEmptyTitle": "Bugünün sorusu yolda.",
+  "todayEmptyBody": "Biraz sonra burada olacak.",
+  "answerSubmit": "Gönder",
+  "answerPrivacy": "{name} cevaplayana kadar cevabın gizli kalır.",
+  "@answerPrivacy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "answerPrivacySolo": "Cevabın, partnerin katılıp cevaplayana kadar gizli kalır.",
+  "answerTextHint": "Aklından geçeni yaz…",
+  "answerWhoMe": "Ben",
+  "answerEdit": "Düzenle",
+  "answerSaveEdit": "Kaydet",
+  "answerEditingEyebrow": "Düzenleniyor",
+  "answerDiscardTitle": "Değişiklikler silinsin mi?",
+  "answerDiscardBody": "Düzenlediğin hâli kaydedilmeyecek; önceki cevabın aynen kalır.",
+  "answerDiscardConfirm": "Değişiklikleri sil",
+  "answerYours": "Cevabın",
+  "answerScale": "{value}/{steps}",
+  "@answerScale": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "answerScaleWithLabel": "{value}/{steps} · {label}",
+  "@answerScaleWithLabel": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionCta": "{name} ne yazdı, tahmin et",
+  "@predictionCta": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionCtaChoice": "{name} ne seçti, tahmin et",
+  "@predictionCtaChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionEyebrow": "Tahmin",
+  "predictionLead": "Sence {name} bu soruya ne cevap verdi?",
+  "@predictionLead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionHint": "Tahminin…",
+  "predictionSave": "Tahmini kaydet",
+  "predictionPrivacy": "Tahminin, cevaplarla birlikte açılır.",
+  "predictionYours": "Tahminin",
+  "predictionSectionTitle": "Tahminler",
+  "predictionYourGuessAbout": "{name} için tahminin",
+  "@predictionYourGuessAbout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionTheirGuess": "{name} senin için tahmin etti",
+  "@predictionTheirGuess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionHit": "Bildin",
+  "predictionClose": "Çok yakın",
+  "predictionMiss": "Sürpriz",
+  "predictionMissNote": "Yeni bir şey öğrendin.",
+  "predictionPartnerHit": "Bildi",
+  "predictionPartnerMissNote": "{name} yeni bir şey öğrendi.",
+  "@predictionPartnerMissNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionPendingJudge": "{name} değerlendirecek",
+  "@predictionPendingJudge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "predictionJudgeQuestion": "Ne kadar yakın?",
+  "predictionJudgeExact": "Tam isabet",
+  "predictionJudgeClose": "Yakın",
+  "predictionJudgeMiss": "Değil",
+  "predictionSimilarityLabel": "Otomatik karşılaştırma · yaklaşık",
+  "predictionSimilarityHigh": "Benzer görünüyor",
+  "predictionSimilarityMid": "Kısmen benzer",
+  "predictionSimilarityLow": "Farklı görünüyor",
+  "revealAddNote": "Not ekle",
+  "revealEditNote": "Notu düzenle",
+  "revealNoteTitle": "Bir not bırak",
+  "revealNoteHint": "Kısa bir not…",
+  "revealNoteSave": "Notu kaydet",
+  "revealNoteRemove": "Notu kaldır",
+  "revealNoteLabel": "Not",
+  "revealClosingPast": "Bu sayfa da tamam.",
+  "openTitle": "Açık sorular",
+  "openSubtitle": "Son 30 günden, henüz birlikte açmadığınız sorular.",
+  "openStatusPartner": "{name} cevapladı",
+  "@openStatusPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openStatusMine": "Cevabın hazır",
+  "openStatusNone": "Henüz cevap yok",
+  "openEmptyTitle": "Hepsi açıldı.",
+  "openEmptyBody": "Son 30 günün bütün sorularını birlikte açtınız.",
+  "todayViewAnswers": "Cevaplara bak",
   "quoted": "“{text}”",
   "@quoted": {
     "description": "A line quoted back from the past, with typographic quotes.",

@@ -1,0 +1,66 @@
+import 'package:atcha/core/offline/connectivity.dart';
+import 'package:atcha/core/storage/preferences.dart';
+import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/features/session/data/session_repository.dart';
+import 'package:atcha/features/session/domain/session_snapshot.dart';
+import 'package:atcha/features/us/data/us_repository.dart';
+import 'package:atcha/features/us/presentation/us_screen.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../fakes/fake_session_repository.dart';
+import '../../fakes/fake_us_repository.dart';
+import '../../helpers/pump.dart';
+
+/// Fresh in-memory preferences, optionally pre-filled.
+Future<SharedPreferences> testPrefs([
+  Map<String, Object> values = const {},
+]) async {
+  SharedPreferences.setMockInitialValues(values);
+  return SharedPreferences.getInstance();
+}
+
+/// Provider overrides for Biz: session, repository, clock, connectivity.
+List<Override> usOverrides({
+  required SessionSnapshot session,
+  required UsRepository repository,
+  required SharedPreferences prefs,
+  bool online = true,
+  DateTime? now,
+}) => [
+  sharedPreferencesProvider.overrideWithValue(prefs),
+  sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
+  usRepositoryProvider.overrideWithValue(repository),
+  clockProvider.overrideWithValue(() => now ?? UsFixtures.today),
+  isOnlineProvider.overrideWithValue(online),
+];
+
+/// Pumps [UsScreen] (or [child]) with the given overrides.
+Future<void> pumpUs(
+  WidgetTester tester, {
+  required List<Override> overrides,
+  Widget child = const UsScreen(),
+  AtchaDevice device = AtchaDevice.standard,
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
+  Locale locale = const Locale('tr'),
+  bool forGolden = false,
+}) async {
+  await pumpScreen(
+    tester,
+    ProviderScope(overrides: overrides, child: child),
+    device: device,
+    textScale: textScale,
+    brightness: brightness,
+    locale: locale,
+    forGolden: forGolden,
+  );
+  // Session → timeline → insights resolve one after another; give each a
+  // frame (a fixed count, not pumpAndSettle: skeletons never settle).
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}

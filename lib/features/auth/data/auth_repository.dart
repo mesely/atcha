@@ -1,0 +1,99 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/supabase/failure.dart';
+import '../../../core/supabase/supabase_providers.dart';
+
+/// Third-party sign-in providers. Offered only when the build enables them.
+enum SocialProvider { apple, google }
+
+/// Signs the user in. Success is observed through the auth state stream
+/// (`authUserIdProvider`), which drives routing; these calls only report
+/// whether the request went through.
+abstract interface class AuthRepository {
+  /// Emails a 6-digit sign-in code, creating the account if needed.
+  Future<void> sendEmailCode(String email);
+
+  /// Exchanges the emailed code for a session.
+  Future<void> verifyEmailCode({required String email, required String code});
+
+  /// Starts the provider's OAuth flow; the session arrives through the
+  /// `atcha://auth/callback` deep link.
+  Future<void> signInWith(SocialProvider provider);
+}
+
+/// Where OAuth and magic-link flows return to. Must be listed in the
+/// project's `additional_redirect_urls`.
+const authCallbackUrl = 'atcha://auth/callback';
+
+class SupabaseAuthRepository implements AuthRepository {
+  SupabaseAuthRepository(this._auth);
+
+  final GoTrueClient _auth;
+
+  @override
+  Future<void> sendEmailCode(String email) async {
+    try {
+      await _auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: true,
+        emailRedirectTo: authCallbackUrl,
+      );
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+
+  @override
+  Future<void> verifyEmailCode({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      await _auth.verifyOTP(type: OtpType.email, email: email, token: code);
+    } catch (e) {
+      throw mapAuthError(e, verifying: true);
+    }
+  }
+
+  @override
+  Future<void> signInWith(SocialProvider provider) async {
+    try {
+      final launched = await _auth.signInWithOAuth(switch (provider) {
+        SocialProvider.apple => OAuthProvider.apple,
+        SocialProvider.google => OAuthProvider.google,
+      }, redirectTo: authCallbackUrl);
+      if (!launched) throw const AuthFailure(AuthFailureKind.other);
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+}
+
+/// [mapError] plus the GoTrue codes specific to email codes: a wrong or
+/// expired code becomes [AuthFailureKind.invalidCredentials], email
+/// throttling becomes `rate_limited`.
+AppFailure mapAuthError(Object error, {bool verifying = false}) {
+  if (error is AuthException && error is! AuthRetryableFetchException) {
+    final code = error.code;
+    final status = error.statusCode;
+    if (code == 'over_email_send_rate_limit' ||
+        code == 'over_request_rate_limit' ||
+        status == '429') {
+      return const BackendFailure(BackendCode.rateLimited);
+    }
+    if (code == 'otp_expired' || code == 'invalid_credentials') {
+      return const AuthFailure(AuthFailureKind.invalidCredentials);
+    }
+    // GoTrue answers a wrong code with 401/403 ("Token has expired or is
+    // invalid"), sometimes without an error code.
+    if (verifying && (status == '400' || status == '401' || status == '403')) {
+      return const AuthFailure(AuthFailureKind.invalidCredentials);
+    }
+  }
+  return mapError(error);
+}
+
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider).auth),
+);

@@ -7,6 +7,7 @@ import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
 import '../features/auth/presentation/welcome_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
+import '../features/couple/presentation/connected_moment.dart';
 import '../features/couple/presentation/join_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
@@ -27,6 +28,7 @@ abstract final class Routes {
   static const authCode = '/auth/code';
   static const onboarding = '/onboarding';
   static const connect = '/connect';
+  static const connected = '/connected';
   static const today = '/today';
   static const play = '/play';
   static const us = '/us';
@@ -37,24 +39,49 @@ abstract final class Routes {
   static String answer(String itemId) => '/answer/$itemId';
   static String verifyCode(String email) =>
       Uri(path: authCode, queryParameters: {'email': email}).toString();
+
+  /// The "Bağlandınız" moment; [restored] when an old space came back.
+  static String connectedMoment({bool restored = false}) => restored
+      ? Uri(path: connected, queryParameters: {'restored': '1'}).toString()
+      : connected;
 }
+
+/// The OAuth / magic-link return (`atcha://auth/callback?code=…`).
+/// supabase_flutter consumes the code through app_links; the router only has
+/// to land somewhere sensible instead of a 404. Depending on the platform the
+/// location arrives with or without the host.
+bool isAuthCallbackUri(Uri uri) =>
+    (uri.scheme == 'atcha' && uri.host == 'auth') ||
+    uri.path == '/auth/callback' ||
+    uri.path == '/callback';
 
 const _signedOutRoutes = {Routes.welcome, Routes.auth, Routes.authCode};
 
 /// Where the app must go for the current session, or null to stay.
 ///
-///   loading (no snapshot yet) → splash
+///   loading (no snapshot yet) → splash (join links wait in place)
 ///   signed out                → welcome / sign-in (join links allowed)
 ///   signed in, not onboarded  → onboarding (join links allowed)
 ///   onboarded                 → anywhere but the entry screens
-String? sessionRedirect(AsyncValue<SessionSnapshot?> session, Uri uri) {
+///
+/// An onboarded user arriving at an entry screen with an invite code stashed
+/// from a link opened while signed out ([pendingInviteCode]) goes to that
+/// invite instead of Today.
+String? sessionRedirect(
+  AsyncValue<SessionSnapshot?> session,
+  Uri uri, {
+  String? pendingInviteCode,
+}) {
   final code = inviteCodeFromUri(uri);
   if (code != null) return Routes.join(code);
+  if (isAuthCallbackUri(uri)) return Routes.splash;
 
   final location = uri.path;
   final isJoin = location.startsWith('/join/');
   if (!session.hasValue) {
-    return location == Routes.splash ? null : Routes.splash;
+    // An invite link opened from a cold start must survive the first load;
+    // the join screen waits for the session itself.
+    return location == Routes.splash || isJoin ? null : Routes.splash;
   }
   final snapshot = session.value;
   if (snapshot == null) {
@@ -68,7 +95,9 @@ String? sessionRedirect(AsyncValue<SessionSnapshot?> session, Uri uri) {
   if (_signedOutRoutes.contains(location) ||
       location == Routes.onboarding ||
       location == Routes.splash) {
-    return Routes.today;
+    return pendingInviteCode == null
+        ? Routes.today
+        : Routes.join(pendingInviteCode);
   }
   return null;
 }
@@ -80,8 +109,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: refresh,
-    redirect: (context, state) =>
-        sessionRedirect(ref.read(sessionProvider), state.uri),
+    redirect: (context, state) => sessionRedirect(
+      ref.read(sessionProvider),
+      state.uri,
+      pendingInviteCode: ref.read(pendingInviteCodeProvider),
+    ),
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -104,6 +136,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.connect,
         builder: (context, _) => const ConnectScreen(),
+      ),
+      GoRoute(
+        path: Routes.connected,
+        builder: (context, state) => PartnerConnectedScreen(
+          restored: state.uri.queryParameters['restored'] == '1',
+        ),
       ),
       GoRoute(
         path: '/join/:code',
@@ -175,7 +213,12 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: shell,
+      // Shows "Bağlandınız" once when the partner joins while the tabs are
+      // open (the inviter's side of the link).
+      body: ConnectedMomentListener(
+        onConnected: (_) => context.push(Routes.connected),
+        child: shell,
+      ),
       bottomNavigationBar: AtchaNavBar(
         currentIndex: shell.currentIndex,
         onSelected: (index) => shell.goBranch(
