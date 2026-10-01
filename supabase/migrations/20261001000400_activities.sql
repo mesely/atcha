@@ -322,10 +322,13 @@ begin
   v_activity := public.ensure_daily(v_couple);
   select * into v_item from activity_items where activity_id = v_activity and position = 0;
 
+  -- Same window as open_items(): earlier days only, so the count does not
+  -- depend on whether today has an item (`i.id <> NULL` used to zero it).
   select count(*) into v_open
   from activity_items i join activities a on a.id = i.activity_id
-  where a.couple_id = v_couple and a.kind = 'daily' and i.id <> v_item.id
+  where a.couple_id = v_couple and a.kind = 'daily'
     and i.revealed_at is null
+    and a.day < public.couple_day(v_couple)
     and a.day >= public.couple_day(v_couple) - 30;
 
   return jsonb_build_object(
@@ -530,6 +533,7 @@ declare
   v_their_verdict prediction_verdict;
   v_same boolean;
   v_hint real;
+  v_partner_hint real;
 begin
   select * into v_item from activity_items where id = p_item;
   if v_item.id is null or not public.is_couple_member(v_item.couple_id) or not public.is_item_revealed(p_item) then
@@ -546,9 +550,15 @@ begin
     else v_me.value = v_partner.value
   end;
 
+  -- Lexical similarity only. Shown as an "approximate" hint, never a score.
+  -- Mine: my guess vs their answer (while they judge it). Partner's: their
+  -- guess about me vs my answer (shown next to my own verdict buttons).
+  -- Both texts are already visible to the caller once revealed.
   if v_item.format = 'text' and v_me.prediction is not null then
-    -- Lexical similarity only. Shown as an "approximate" hint, never a score.
     v_hint := extensions.similarity(lower(v_me.prediction ->> 'text'), lower(v_partner.value ->> 'text'));
+  end if;
+  if v_item.format = 'text' and v_partner.prediction is not null then
+    v_partner_hint := extensions.similarity(lower(v_partner.prediction ->> 'text'), lower(v_me.value ->> 'text'));
   end if;
 
   return jsonb_build_object(
@@ -556,7 +566,8 @@ begin
     'same', v_same,
     'my_prediction', public.prediction_result(v_item.format, v_me.prediction, v_partner.value, v_my_verdict),
     'partner_prediction', public.prediction_result(v_item.format, v_partner.prediction, v_me.value, v_their_verdict),
-    'my_prediction_similarity', v_hint
+    'my_prediction_similarity', v_hint,
+    'partner_prediction_similarity', v_partner_hint
   );
 end $$;
 

@@ -1,9 +1,12 @@
 -- Private storage for couple photos and avatars.
 --
 --   couple-media/<couple_id>/<memory_id>/<random>.jpg
---     readable/writable only by active members of <couple_id>, and only into
---     a memory that belongs to that couple. Files are never public; the app
---     uses short-lived signed URLs.
+--     writable only by active members of <couple_id>, and only into a memory
+--     that belongs to that couple. Readable by active members of <couple_id>,
+--     or of the couple whose memory_media row names exactly this path (photos
+--     carried over from a solo space keep their old path; see
+--     carry_over_solo_space). Files are never public; the app uses
+--     short-lived signed URLs.
 --   avatars/<user_id>/<random>.jpg
 --     writable by the owner; readable by the owner and their current partner.
 
@@ -34,10 +37,21 @@ begin
   end if;
   v_couple := public.try_uuid(v_parts[1]);
   v_memory := public.try_uuid(v_parts[2]);
-  if v_couple is null or v_memory is null or not public.is_couple_member(v_couple) then
+  if v_couple is null or v_memory is null then
     return false;
   end if;
-  return not p_write or exists (select 1 from memories m where m.id = v_memory and m.couple_id = v_couple);
+  if public.is_couple_member(v_couple) then
+    return not p_write or exists (select 1 from memories m where m.id = v_memory and m.couple_id = v_couple);
+  end if;
+  -- A photo row whose couple is mine but whose path prefix is not: a memory
+  -- carried over from a solo space. Read/delete only; new uploads always go
+  -- under the current couple's prefix. Rows can only be created with the
+  -- creator's own couple prefix (check_memory_media) and never updated by
+  -- clients, so this grants nothing a client could forge.
+  return not p_write and exists (
+    select 1 from memory_media mm
+    where mm.storage_path = p_name and mm.memory_id = v_memory and public.is_couple_member(mm.couple_id)
+  );
 end $$;
 
 create or replace function public.can_read_avatar_path(p_name text) returns boolean

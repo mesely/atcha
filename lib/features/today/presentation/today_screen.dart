@@ -141,7 +141,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     });
 
     final offline = !online || (view?.offline ?? false);
-    final colors = context.colors;
 
     return Scaffold(
       body: SafeArea(
@@ -151,11 +150,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           children: [
             OfflineBanner(visible: offline && today.hasValue),
             Expanded(
-              child: RefreshIndicator(
-                color: colors.textPrimary,
-                backgroundColor: colors.surfaceElevated,
-                strokeWidth: AtchaSpace.hairline * 1.5,
-                elevation: 0,
+              child: AtchaRefresh(
                 onRefresh: _today.refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),

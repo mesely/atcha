@@ -19,21 +19,33 @@ class AnswerSide {
   final ImageProvider? image;
 }
 
-class _AnswerHeader extends StatelessWidget {
-  const _AnswerHeader({required this.side});
+/// Who an answer belongs to: their avatar and name as an eyebrow.
+///
+/// Shared by [AnswerQuote], [LockedAnswer] and the reveal, so every answer on
+/// every screen starts on the same line. [trailing] puts a quiet action
+/// (e.g. a compact "Düzenle") at the row's end.
+class AnswerHeader extends StatelessWidget {
+  const AnswerHeader({super.key, required this.side, this.trailing});
 
   final AnswerSide side;
+  final Widget? trailing;
+
+  /// Space between the header and the answer under it. A trailing action
+  /// is a 48 dp target that already adds air around the 24 dp avatar row,
+  /// so the gap closes up to keep the optical distance the same.
+  static double gapBelow({required bool hasTrailing}) =>
+      hasTrailing ? AtchaSpace.xs : AtchaSpace.md;
 
   @override
   Widget build(BuildContext context) {
     final inverse = HeroScope.isInverse(context);
-    return Row(
+    final identity = Row(
       children: [
         AtchaAvatar(
           name: side.name,
           role: side.role,
           image: side.image,
-          size: AtchaIcons.scaled(context, 24),
+          size: AtchaIcons.scaled(context, AtchaSpace.xl),
         ),
         const SizedBox(width: AtchaSpace.sm),
         Flexible(
@@ -44,36 +56,142 @@ class _AnswerHeader extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-/// A revealed answer set as a pull-quote.
-class AnswerQuote extends StatelessWidget {
-  const AnswerQuote({super.key, required this.side, required this.text});
-
-  final AnswerSide side;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _AnswerHeader(side: side),
-          const SizedBox(height: AtchaSpace.md),
-          _QuoteText(text),
-        ],
-      ),
+    if (trailing == null) return identity;
+    return Row(
+      children: [
+        Expanded(child: identity),
+        const SizedBox(width: AtchaSpace.sm),
+        trailing!,
+      ],
     );
   }
 }
 
+/// A revealed answer set as a pull-quote under its [AnswerHeader].
+///
+/// [maxLines] collapses it to an excerpt (ellipsis) where the full quote
+/// would crowd the screen; the full text stays available to screen readers.
+/// [trailing] adds a quiet action to the header row.
+class AnswerQuote extends StatelessWidget {
+  const AnswerQuote({
+    super.key,
+    required this.side,
+    required this.text,
+    this.maxLines,
+    this.trailing,
+  });
+
+  final AnswerSide side;
+  final String text;
+  final int? maxLines;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final quote = _QuoteText(text, maxLines: maxLines);
+    if (trailing == null) {
+      return MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnswerHeader(side: side),
+            SizedBox(height: AnswerHeader.gapBelow(hasTrailing: false)),
+            quote,
+          ],
+        ),
+      );
+    }
+    // The action must stay its own node, so the name is folded into the
+    // quote's node instead of merging the whole column.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AnswerHeader(side: side, trailing: trailing),
+        SizedBox(height: AnswerHeader.gapBelow(hasTrailing: true)),
+        MergeSemantics(
+          child: Semantics(label: side.name, child: quote),
+        ),
+      ],
+    );
+  }
+}
+
+/// You and your partner's answers, settled (no reveal animation, no rule):
+/// stacked with the partner indented on phones, side by side from
+/// [RevealPair.sideBySideFrom]. [maxLines] collapses both to excerpts.
+class AnswerPair extends StatelessWidget {
+  const AnswerPair({
+    super.key,
+    required this.you,
+    required this.yourAnswer,
+    required this.partner,
+    required this.partnerAnswer,
+    this.maxLines,
+  });
+
+  final AnswerSide you;
+  final String yourAnswer;
+  final AnswerSide partner;
+  final String partnerAnswer;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => _PairLayout(
+    first: AnswerQuote(side: you, text: yourAnswer, maxLines: maxLines),
+    second: AnswerQuote(side: partner, text: partnerAnswer, maxLines: maxLines),
+    stackedGap: AtchaSpace.xl,
+  );
+}
+
+/// The pair grammar: position separates you (first, at the start) from
+/// your partner (second, indented or to the right).
+class _PairLayout extends StatelessWidget {
+  const _PairLayout({
+    required this.first,
+    required this.second,
+    this.stackedGap = AtchaSpace.x2l,
+  });
+
+  final Widget first;
+  final Widget second;
+  final double stackedGap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      if (constraints.maxWidth >= RevealPair.sideBySideFrom) {
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: first),
+            const SizedBox(width: AtchaSpace.x2l),
+            Expanded(child: second),
+          ],
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          first,
+          SizedBox(height: stackedGap),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: AtchaSpace.x3l),
+            child: second,
+          ),
+        ],
+      );
+    },
+  );
+}
+
 class _QuoteText extends StatelessWidget {
-  const _QuoteText(this.text);
+  const _QuoteText(this.text, {this.maxLines});
 
   final String text;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +199,8 @@ class _QuoteText extends StatelessWidget {
     final inverse = HeroScope.isInverse(context);
     return Text(
       text,
+      maxLines: maxLines,
+      overflow: maxLines == null ? null : TextOverflow.ellipsis,
       style: context.type.quote.copyWith(
         color: inverse ? colors.textOnInverse : colors.textPrimary,
       ),
@@ -109,8 +229,8 @@ class LockedAnswer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _AnswerHeader(side: side),
-          const SizedBox(height: AtchaSpace.md),
+          AnswerHeader(side: side),
+          SizedBox(height: AnswerHeader.gapBelow(hasTrailing: false)),
           PlaceholderLines(filled: answered),
         ],
       ),
@@ -136,12 +256,10 @@ class PlaceholderLines extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final inverse = HeroScope.isInverse(context);
-    final tone = inverse
-        ? colors.textOnInverseSecondary.withValues(alpha: 0.35)
-        : (colors.isDark ? colors.borderSubtle : colors.backgroundSecondary);
+    final tone = inverse ? colors.placeholderOnInverse : colors.placeholder;
     final dots = inverse
-        ? colors.textOnInverseSecondary.withValues(alpha: 0.6)
-        : colors.textTertiary.withValues(alpha: 0.5);
+        ? colors.textOnInverseSecondary.withValues(alpha: 0.7)
+        : colors.textTertiary.withValues(alpha: 0.6);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,49 +429,28 @@ class _RevealPairState extends State<RevealPair>
           travel: motion.fadeUpDistance,
         );
 
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final wide = constraints.maxWidth >= RevealPair.sideBySideFrom;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (wide)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: yourSlot),
-                      const SizedBox(width: AtchaSpace.x2l),
-                      Expanded(child: partnerSlot),
-                    ],
-                  )
-                else ...[
-                  yourSlot,
-                  const SizedBox(height: AtchaSpace.x2l),
-                  Padding(
-                    padding: const EdgeInsets.only(left: AtchaSpace.x3l),
-                    child: partnerSlot,
-                  ),
-                ],
-                const SizedBox(height: AtchaSpace.x2l),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: FractionallySizedBox(
-                    widthFactor: reduced ? 1 : rule,
-                    child: Opacity(
-                      opacity: reduced ? rule : 1,
-                      child: Container(
-                        height: AtchaSpace.hairline,
-                        color: widget.accentRule
-                            ? context.colors.accentPrimary
-                            : context.colors.borderSubtle,
-                      ),
-                    ),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _PairLayout(first: yourSlot, second: partnerSlot),
+            const SizedBox(height: AtchaSpace.x2l),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: reduced ? 1 : rule,
+                child: Opacity(
+                  opacity: reduced ? rule : 1,
+                  child: Container(
+                    height: AtchaSpace.hairline,
+                    color: widget.accentRule
+                        ? context.colors.accentPrimary
+                        : context.colors.borderSubtle,
                   ),
                 ),
-              ],
-            );
-          },
+              ),
+            ),
+          ],
         );
       },
     );
@@ -382,8 +479,8 @@ class _RevealSlot extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _AnswerHeader(side: side),
-          const SizedBox(height: AtchaSpace.md),
+          AnswerHeader(side: side),
+          SizedBox(height: AnswerHeader.gapBelow(hasTrailing: false)),
           // While the lines dissolve both layers share the space; once they are
           // gone the box eases to the quote's own height.
           AnimatedSize(

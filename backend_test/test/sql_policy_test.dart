@@ -79,6 +79,17 @@ void main() {
     }
   });
 
+  test('row-based media access needs an exact memory_media row of my couple', () async {
+    // A path in someone else's folder with no row (or a row of another
+    // couple) stays denied: the row lookup is exact and couple-scoped.
+    final media = '${a.id}/$memA/${uuid()}.jpg';
+    await a.a.client.from('memory_media').insert({'memory_id': memA, 'couple_id': a.id, 'storage_path': media});
+    expect(await _canAccess(b.a.id, media), false);
+    expect(await _canAccess(b.a.id, '$media '), false);
+    expect(await _canAccess(b.a.id, '${b.id}/$memA/${media.split('/').last}'), false);
+    expect(await _canAccess(a.b.id, media), true);
+  });
+
   test('ex-members lose storage access immediately', () async {
     final c = await linkedCouple('StorLeave');
     final m = (await c.a.client
@@ -158,6 +169,7 @@ void main() {
       'select public.enqueue_scheduled_notifications()',
       'select public.purge_ended_couples()',
       "select public.carry_over_solo_answers('${a.id}', '${b.id}', '${b.a.id}')",
+      "select public.carry_over_solo_space('${a.id}', '${b.id}')",
       "select public.add_item('${uuid()}', '${a.id}', 0, 't_m_choice_1', 'match', false)",
       "select public.ensure_daily('${a.id}')",
       "select public.couple_is_premium('${a.id}')",

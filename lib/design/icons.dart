@@ -20,7 +20,11 @@ abstract final class AtchaIcons {
 
   // Navigation.
   static const IconData today = LucideIcons.sun300;
-  static const IconData play = LucideIcons.dice5300;
+
+  /// Oyna: a puzzle piece. Games here are about fitting two people
+  /// together, not chance (dice) or competition (gamepad); sparkles now
+  /// reads as "AI".
+  static const IconData play = LucideIcons.puzzle300;
   static const IconData us = LucideIcons.blend300;
 
   // Reactions.
@@ -53,4 +57,15 @@ abstract final class AtchaIcons {
   static const IconData image = LucideIcons.image300;
   static const IconData imageMissing = LucideIcons.imageOff300;
   static const IconData check = LucideIcons.check300;
+  static const IconData copy = LucideIcons.copy300;
+
+  /// The platform-neutral "send out" glyph (box with an arrow).
+  static const IconData share = LucideIcons.share300;
+  static const IconData link = LucideIcons.link300;
+  static const IconData location = LucideIcons.mapPin300;
+  static const IconData edit = LucideIcons.pencil300;
+  static const IconData delete = LucideIcons.trash2300;
+  static const IconData visible = LucideIcons.eye300;
+  static const IconData mail = LucideIcons.mail300;
+  static const IconData expand = LucideIcons.chevronDown300;
 }

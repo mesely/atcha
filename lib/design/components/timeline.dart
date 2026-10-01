@@ -7,21 +7,36 @@ import '../tokens.dart';
 import '../typography.dart';
 import 'cards.dart';
 
-/// Timeline date column: a serif day numeral over a small uppercase month.
+/// Timeline date column: a serif day numeral over a small uppercase month,
+/// or over the weekday when [showWeekday] is set (inside a month section,
+/// where repeating the month would be noise: `12 / PZT`).
 class DateGutter extends StatelessWidget {
-  const DateGutter({super.key, required this.date, this.width = 56});
+  const DateGutter({
+    super.key,
+    required this.date,
+    this.width = defaultWidth,
+    this.showWeekday = false,
+  });
+
+  static const double defaultWidth = 56;
 
   final DateTime date;
   final double width;
+  final bool showWeekday;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final month = trUpper(DateFormat.MMM(locale).format(date))
-        .replaceAll('.', '');
-    final full = DateFormat.yMMMMd(locale).format(date);
+    final under = trUpper(
+      (showWeekday ? DateFormat.E(locale) : DateFormat.MMM(locale)).format(
+        date,
+      ),
+    ).replaceAll('.', '');
+    final full = showWeekday
+        ? DateFormat.yMMMMEEEEd(locale).format(date)
+        : DateFormat.yMMMMd(locale).format(date);
     return Semantics(
       label: full,
       excludeSemantics: true,
@@ -38,7 +53,7 @@ class DateGutter extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              month,
+              under,
               style: type.eyebrow.copyWith(color: colors.textTertiary),
             ),
           ],
@@ -48,17 +63,24 @@ class DateGutter extends StatelessWidget {
   }
 }
 
-/// A milestone in the timeline: a large numeral, a small label, and (where
-/// one exists) a line quoted back from that day. The numeral is the screen's
-/// accent.
+/// A milestone in the timeline: a large numeral, a small label, the date it
+/// happened, and (where one exists) a line quoted back from that day. The
+/// numeral is the screen's accent.
+///
+/// Milestones are set off by hairlines above and below. Consecutive
+/// milestones share one: pass [ruleAbove] false for the second, so the
+/// timeline never draws two rules a gap apart.
 class MilestoneEntry extends StatelessWidget {
   const MilestoneEntry({
     super.key,
     required this.numeral,
     required this.label,
+    this.date,
     this.quote,
     this.quoteAttribution,
     this.accent = true,
+    this.ruleAbove = true,
+    this.ruleBelow = true,
   });
 
   /// Pre-formatted number, e.g. `812` or `100.`.
@@ -66,11 +88,17 @@ class MilestoneEntry extends StatelessWidget {
 
   /// Natural-case label, uppercased as an eyebrow: `gün birlikte`.
   final String label;
+
+  /// Pre-formatted date line under the label, e.g. `24 Ekim 2026`.
+  final String? date;
   final String? quote;
   final String? quoteAttribution;
 
   /// Set false when another accent element is already on screen.
   final bool accent;
+
+  final bool ruleAbove;
+  final bool ruleBelow;
 
   @override
   Widget build(BuildContext context) {
@@ -82,8 +110,12 @@ class MilestoneEntry extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AtchaSpace.x2l),
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(color: colors.borderSubtle),
-            bottom: BorderSide(color: colors.borderSubtle),
+            top: ruleAbove
+                ? BorderSide(color: colors.borderSubtle)
+                : BorderSide.none,
+            bottom: ruleBelow
+                ? BorderSide(color: colors.borderSubtle)
+                : BorderSide.none,
           ),
         ),
         child: Column(
@@ -98,6 +130,13 @@ class MilestoneEntry extends StatelessWidget {
             ),
             const SizedBox(height: AtchaSpace.sm),
             Eyebrow(label, color: colors.textSecondary),
+            if (date != null) ...[
+              const SizedBox(height: AtchaSpace.xs),
+              Text(
+                date!,
+                style: type.caption.copyWith(color: colors.textTertiary),
+              ),
+            ],
             if (quote != null) ...[
               const SizedBox(height: AtchaSpace.xl),
               Text(

@@ -114,35 +114,6 @@ class _Readable extends StatelessWidget {
   );
 }
 
-/// Keeps the theme's outline borders out of fields that draw their own
-/// shell. `AtchaTextField` uses a collapsed decoration, which still inherits
-/// the theme's `focusedBorder`, so a second outline would appear inside the
-/// shell on focus. Wrap such fields in this.
-class PlainFieldTheme extends StatelessWidget {
-  const PlainFieldTheme({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.copyWith(
-        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-          filled: false,
-          border: InputBorder.none,
-          enabledBorder: InputBorder.none,
-          focusedBorder: InputBorder.none,
-          disabledBorder: InputBorder.none,
-          errorBorder: InputBorder.none,
-          focusedErrorBorder: InputBorder.none,
-        ),
-      ),
-      child: child,
-    );
-  }
-}
-
 /// Serif title and one supporting paragraph: the head of a flow step.
 class FlowHeader extends StatelessWidget {
   const FlowHeader({super.key, required this.title, this.body});

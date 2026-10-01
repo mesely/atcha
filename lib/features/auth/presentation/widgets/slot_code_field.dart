@@ -200,18 +200,7 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
                         ],
                         onChanged: _onChanged,
                         style: type.body.copyWith(color: Colors.transparent),
-                        // Every border spelled out: a collapsed decoration
-                        // would still pick up the theme's focus outline.
-                        decoration: const InputDecoration(
-                          isCollapsed: true,
-                          filled: false,
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          disabledBorder: InputBorder.none,
-                          errorBorder: InputBorder.none,
-                          focusedErrorBorder: InputBorder.none,
-                        ),
+                        decoration: atchaBareInputDecoration(context),
                       ),
                     ),
                   ),

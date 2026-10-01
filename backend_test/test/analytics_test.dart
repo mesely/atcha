@@ -46,6 +46,28 @@ void main() {
     expect(await Db.scalar('select count(*) from analytics_events where user_id = @u::uuid', {'u': u.id}), 0);
   });
 
+  test('track is capped at 300 events per user per hour; the excess is dropped silently (O-5)', () async {
+    final u = await newUser('TrackCap');
+    final other = await newUser('TrackCapOther');
+    Future<int> recent(TestUser x) async => await Db.scalar(
+        "select count(*) from analytics_events where user_id = @u::uuid and created_at > now() - interval '1 hour'",
+        {'u': x.id}) as int;
+    // Older events do not count toward the window.
+    await Db.sql("insert into analytics_events (user_id, name, created_at) "
+        "select @u::uuid, 'game_started', now() - interval '61 minutes' from generate_series(1, 400)", {'u': u.id});
+    await Db.sql("insert into analytics_events (user_id, name) "
+        "select @u::uuid, 'game_started' from generate_series(1, 298)", {'u': u.id});
+    await u.rpc('track', {'p_name': 'premium_viewed', 'p_props': {'source': 'cap'}});
+    await u.rpc('track', {'p_name': 'premium_viewed', 'p_props': {'source': 'cap'}});
+    expect(await recent(u), 300, reason: 'up to the cap is recorded');
+    for (var i = 0; i < 5; i++) {
+      await u.rpc('track', {'p_name': 'premium_viewed', 'p_props': {'source': 'over'}}); // no error
+    }
+    expect(await recent(u), 300, reason: 'beyond the cap is dropped');
+    await other.rpc('track', {'p_name': 'premium_viewed'});
+    expect(await recent(other), 1, reason: 'the cap is per user');
+  });
+
   test('clients cannot read analytics, even their own', () async {
     final u = await newUser('TrackRead');
     await u.rpc('track', {'p_name': 'premium_viewed', 'p_props': {'source': 'paywall'}});

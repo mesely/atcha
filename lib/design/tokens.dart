@@ -49,7 +49,9 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
     success: Color(0xFF2E6A4E),
     warning: Color(0xFF8A6416),
     error: Color(0xFFB3261E),
-    scrim: Color(0x66121212),
+    // Warm near-black at a lower opacity: the page dims like paper in
+    // shade instead of turning flat grey.
+    scrim: Color(0x521A1612),
   );
 
   static const AtchaColors dark = AtchaColors(
@@ -67,8 +69,10 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
     textOnInverseSecondary: Color(0xFF4D4D4A),
     borderSubtle: Color(0xFF2A2A28),
     borderStrong: Color(0xFFF2F1EE),
-    accentPrimary: Color(0xFFC0566A),
-    accentSubtle: Color(0xFF2A1519),
+    // Wine, not rose: hue 357°. 4.98:1 on background.primary, 4.58:1 on
+    // surface.primary, 4.27:1 on surface.secondary (see the design doc).
+    accentPrimary: Color(0xFFCC5D62),
+    accentSubtle: Color(0xFF2B1517),
     success: Color(0xFF6FB592),
     warning: Color(0xFFD2A54D),
     error: Color(0xFFF2867E),
@@ -116,6 +120,15 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// Border for floating layers: none in light (shadow carries it), hairline
   /// in dark.
   Border? get floatingBorder => isDark ? Border.all(color: borderSubtle) : null;
+
+  /// Written-but-hidden placeholder bars (`LockedAnswer`): ink at a low
+  /// alpha, so they read on any surface (card, page) without becoming a
+  /// grey block. ≈ #E3E3E2 on white, #353533 on the dark card.
+  Color get placeholder => textPrimary.withValues(alpha: isDark ? 0.14 : 0.12);
+
+  /// [placeholder] for the inverse surface.
+  Color get placeholderOnInverse =>
+      textOnInverse.withValues(alpha: isDark ? 0.16 : 0.2);
 
   /// Pressed tint for content on regular surfaces.
   Color get pressOverlay => textPrimary.withValues(alpha: 0.06);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/text/tr_case.dart';
 import '../theme.dart';
 import '../tokens.dart';
+import 'cards.dart';
 import 'pressable.dart';
 
 /// Which partner an avatar stands for. Partners are told apart by position
@@ -39,7 +40,12 @@ class AtchaAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final filled = role == AvatarRole.you;
-    final fg = filled ? colors.textOnInverse : colors.textPrimary;
+    // On the inverse surface the roles keep their shape (filled vs outlined)
+    // but swap ink and paper, so the outlined partner stays visible on black.
+    final inverse = HeroScope.isInverse(context);
+    final ink = inverse ? colors.textOnInverse : colors.surfaceInverse;
+    final paper = inverse ? colors.surfaceInverse : colors.textOnInverse;
+    final fg = filled ? paper : ink;
     final initials = Text(
       initialsOf(name),
       style: context.type.quote.copyWith(
@@ -56,8 +62,8 @@ class AtchaAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: filled ? colors.surfaceInverse : null,
-        border: filled ? null : Border.all(color: colors.borderStrong),
+        color: filled ? ink : null,
+        border: filled ? null : Border.all(color: ink),
       ),
       alignment: Alignment.center,
       clipBehavior: Clip.antiAlias,
@@ -111,6 +117,7 @@ class CoupleMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final inverse = HeroScope.isInverse(context);
     final overlap = size * 0.32;
     final mark = SizedBox(
       width: size * 2 - overlap,
@@ -126,7 +133,11 @@ class CoupleMark extends StatelessWidget {
                     height: size,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: colors.textTertiary),
+                      border: Border.all(
+                        color: inverse
+                            ? colors.textOnInverseSecondary
+                            : colors.textTertiary,
+                      ),
                     ),
                   )
                 : AtchaAvatar(
@@ -143,7 +154,9 @@ class CoupleMark extends StatelessWidget {
               name: yourName,
               image: yourImage,
               size: size,
-              ringColor: colors.backgroundPrimary,
+              ringColor: inverse
+                  ? colors.surfaceInverse
+                  : colors.backgroundPrimary,
             ),
           ),
         ],

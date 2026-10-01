@@ -320,6 +320,7 @@ class _InvitePanelState extends ConsumerState<InvitePanel> {
           key: _shareKey,
           child: AtchaButton.primary(
             label: l10n.connectShare,
+            icon: AtchaIcons.share,
             loading: _working,
             onPressed: invite == null ? null : _share,
           ),
@@ -330,6 +331,7 @@ class _InvitePanelState extends ConsumerState<InvitePanel> {
           key: _shareKey,
           child: AtchaButton.tertiary(
             label: l10n.connectShareAgain,
+            icon: AtchaIcons.share,
             expand: true,
             onPressed: _share,
           ),

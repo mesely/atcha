@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
-import '../../../question/presentation/widgets/answer_excerpt.dart';
 import '../../domain/today_card_state.dart';
 
 /// Today's one dominant card, rendered for each state of the machine.
@@ -168,10 +167,12 @@ class TodayHero extends StatelessWidget {
   }) {
     final colors = context.colors;
     final type = context.type;
-    final card = QuestionCard(
+    return QuestionCard(
       eyebrow: eyebrow,
       prompt: prompt,
       hero: hero,
+      onPressed: onPressed,
+      semanticHint: semanticHint,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -193,18 +194,11 @@ class TodayHero extends StatelessWidget {
       ),
       footer: footer,
     );
-    if (onPressed == null) return card;
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticHint: semanticHint,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => card,
-    );
   }
 
   /// Your answer collapsed to one line, "Düzenle" at its edge: editing stays
   /// one tap away until the reveal without a row of its own.
-  Widget _yourExcerpt(BuildContext context, AnswerSide you) => AnswerExcerpt(
+  Widget _yourExcerpt(BuildContext context, AnswerSide you) => AnswerQuote(
     side: you,
     text: yourText ?? '',
     maxLines: 1,
@@ -215,11 +209,11 @@ class TodayHero extends StatelessWidget {
     ),
   );
 
-  Widget _pair(AnswerSide you, AnswerSide partner) => AnswerExcerptPair(
+  Widget _pair(AnswerSide you, AnswerSide partner) => AnswerPair(
     you: you,
-    yourText: yourText ?? '',
+    yourAnswer: yourText ?? '',
     partner: partner,
-    partnerText: partnerText ?? '',
+    partnerAnswer: partnerText ?? '',
     maxLines: 1,
   );
 

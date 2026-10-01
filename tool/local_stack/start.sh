@@ -5,6 +5,12 @@
 #   tool/local_stack/start.sh          # fresh database, start services
 #   tool/local_stack/start.sh stop     # stop services
 #
+# Email: GoTrue delivers through SMTP to tool/local_stack/mail.mjs, a mail
+# catcher on 127.0.0.1:54325 (SMTP) / :54324 (HTTP). It serves the real
+# supabase/templates/*.html to GoTrue and keeps every message under
+# tool/.stack/mail/. The latest sign-in code for an address:
+#   tool/local_stack/latest_code.sh someone@example.com
+#
 # Requires: Postgres 16 server on :5432 (superuser postgres/postgres), node,
 # and the GoTrue + PostgREST binaries in $STACK_BIN (default /opt/stack).
 set -euo pipefail
@@ -19,12 +25,14 @@ export PGPASSWORD=postgres
 PSQL="psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -q"
 
 stop() {
-  for p in gotrue postgrest gateway; do
+  for p in gotrue postgrest gateway mail; do
     if [[ -f "$STATE/$p.pid" ]]; then kill "$(cat "$STATE/$p.pid")" 2>/dev/null || true; rm -f "$STATE/$p.pid"; fi
   done
   pkill -x postgrest 2>/dev/null || true
   pkill -x auth 2>/dev/null || true
   fuser -k -n tcp 54321 >/dev/null 2>&1 || true
+  fuser -k -n tcp 54324 >/dev/null 2>&1 || true
+  fuser -k -n tcp 54325 >/dev/null 2>&1 || true
   sleep 0.5
 }
 if [[ "${1:-}" == "stop" ]]; then stop; exit 0; fi
@@ -51,6 +59,23 @@ export GOTRUE_EXTERNAL_EMAIL_ENABLED=true
 export GOTRUE_MAILER_AUTOCONFIRM=true
 export GOTRUE_RATE_LIMIT_EMAIL_SENT=1000
 export GOTRUE_LOG_LEVEL=warn
+# Email codes (signInWithOtp + verifyOTP) go to the local mail catcher,
+# rendered from the same templates supabase/config.toml points at.
+MAIL_HTTP="http://127.0.0.1:${MAIL_HTTP_PORT:-54324}"
+export GOTRUE_SMTP_HOST=127.0.0.1
+export GOTRUE_SMTP_PORT="${MAIL_SMTP_PORT:-54325}"
+export GOTRUE_SMTP_USER=""
+export GOTRUE_SMTP_PASS=""
+export GOTRUE_SMTP_ADMIN_EMAIL="no-reply@atcha.local"
+export GOTRUE_SMTP_SENDER_NAME="ATCHA"
+# Production waits 60 s between emails to one address; tests resend sooner.
+export GOTRUE_SMTP_MAX_FREQUENCY="${ATCHA_SMTP_MAX_FREQUENCY:-1s}"
+export GOTRUE_MAILER_OTP_LENGTH=6
+export GOTRUE_MAILER_OTP_EXP=3600
+export GOTRUE_MAILER_TEMPLATES_MAGIC_LINK="$MAIL_HTTP/templates/magic_link.html"
+export GOTRUE_MAILER_TEMPLATES_CONFIRMATION="$MAIL_HTTP/templates/confirmation.html"
+export GOTRUE_MAILER_SUBJECTS_MAGIC_LINK="ATCHA giriş kodun"
+export GOTRUE_MAILER_SUBJECTS_CONFIRMATION="ATCHA doğrulama kodun"
 (cd "$STACK_BIN" && ./auth migrate >"$STATE/gotrue-migrate.log" 2>&1)
 $PSQL -d $DB -f "$HERE/post_auth.sql"
 
@@ -58,6 +83,10 @@ for f in "$ROOT"/supabase/migrations/*.sql; do $PSQL -d $DB -f "$f"; done
 # ATCHA_SKIP_SEED=1 skips seed.sql (backend_test brings its own fixtures).
 if [[ -f "$ROOT/supabase/seed.sql" && "${ATCHA_SKIP_SEED:-0}" != "1" ]]; then $PSQL -d $DB -f "$ROOT/supabase/seed.sql"; fi
 $PSQL -d $DB -c "notify pgrst, 'reload schema'"
+
+rm -rf "$STATE/mail" && mkdir -p "$STATE/mail"
+nohup node "$HERE/mail.mjs" </dev/null >"$STATE/mail.log" 2>&1 &
+echo $! >"$STATE/mail.pid"
 
 # exec + redirect so no subshell keeps the caller's stdout open (piping
 # start.sh into another command would otherwise never see EOF).
@@ -83,9 +112,11 @@ SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_ANON_KEY=$ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=$SERVICE_KEY
 DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/$DB
+MAIL_URL=$MAIL_HTTP
+MAIL_DIR=$STATE/mail
 ENV
 for i in $(seq 1 50); do
-  if curl -sf --max-time 2 http://127.0.0.1:54321/auth/v1/health >/dev/null && curl -sf --max-time 2 -o /dev/null http://127.0.0.1:54321/rest/v1/ -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY"; then
+  if curl -sf --max-time 2 http://127.0.0.1:54321/auth/v1/health >/dev/null && curl -sf --max-time 2 -o /dev/null http://127.0.0.1:54321/rest/v1/ -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" && curl -sf --max-time 2 -o /dev/null "$MAIL_HTTP/health"; then
     echo "Local stack ready. Environment written to tool/.stack/env"; exit 0
   fi
   sleep 0.3

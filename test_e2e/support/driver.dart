@@ -1,0 +1,282 @@
+// Drives the real AtchaApp in a widget test against the real backend.
+//
+// The widget tester runs on a fake clock; network I/O runs on the real one.
+// [Driver.until] alternates the two: a slice of real time (sockets deliver,
+// isolates answer) and a frame on the fake clock (microtasks, timers,
+// animations), until the UI shows what the step expects.
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:atcha/app/app.dart';
+import 'package:atcha/core/offline/connectivity.dart';
+import 'package:atcha/core/storage/preferences.dart';
+import 'package:atcha/core/supabase/supabase_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'stack.dart';
+
+/// iPhone 15 class: 393 × 852 with Dynamic Island and home indicator.
+const _size = Size(393, 852);
+const _ratio = 2.0;
+const _top = 59.0;
+const _bottom = 34.0;
+
+/// Where screenshots land.
+const screensDir = 'test_e2e/screens';
+
+class Driver {
+  Driver(this.tester, this.env);
+
+  final WidgetTester tester;
+  final StackEnv env;
+  late SharedPreferences prefs;
+  late SupabaseClient client;
+  final network = SwitchableNetwork();
+
+  /// What the app's connectivity provider reports (the OS signal).
+  final connectivity = StreamController<bool>.broadcast();
+  bool _deviceOnline = true;
+
+  /// Sets up the phone: Turkish locale, device size, real shadows for
+  /// screenshots, real networking, empty storage.
+  Future<void> boot({Map<String, Object> prefs = const {}}) async {
+    final view = tester.view;
+    view.physicalSize = _size * _ratio;
+    view.devicePixelRatio = _ratio;
+    view.padding = const FakeViewPadding(
+      top: _top * _ratio,
+      bottom: _bottom * _ratio,
+    );
+    view.viewPadding = view.padding;
+    tester.platformDispatcher.localesTestValue = const [Locale('tr', 'TR')];
+    tester.platformDispatcher.localeTestValue = const Locale('tr', 'TR');
+    addTearDown(view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    debugDisableShadows = false;
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
+
+    SharedPreferences.setMockInitialValues(prefs);
+    this.prefs = await SharedPreferences.getInstance();
+    client = (await tester.runAsync(() async => appClient(env, network)))!;
+  }
+
+  /// Pumps the real app (router, redirects, every repository) wired to
+  /// [client]. Call again with a new client to simulate a restart.
+  Future<void> launch({List<Override> extra = const []}) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          supabaseClientProvider.overrideWithValue(client),
+          connectivityProvider.overrideWith((ref) async* {
+            yield _deviceOnline;
+            yield* connectivity.stream;
+          }),
+          ...extra,
+        ],
+        child: const AtchaApp(),
+      ),
+    );
+    await settle();
+  }
+
+  /// Kills the app: the widget tree (and every provider, timer and
+  /// listener) goes away. Storage ([prefs]) survives, as on a phone.
+  Future<void> kill() async {
+    await tester.pumpWidget(const SizedBox());
+    await settle();
+  }
+
+  /// Takes the device off the network (requests are refused) and tells the
+  /// app the OS lost connectivity.
+  Future<void> goOffline({bool tellApp = true}) async {
+    network.online = false;
+    if (tellApp) {
+      _deviceOnline = false;
+      connectivity.add(false);
+    }
+    await settle();
+  }
+
+  Future<void> goOnline({bool tellApp = true}) async {
+    network.online = true;
+    if (tellApp) {
+      _deviceOnline = true;
+      connectivity.add(true);
+    }
+    await settle();
+  }
+
+  /// A short slice of real time plus a few frames.
+  Future<void> settle({int rounds = 6}) async {
+    for (var i = 0; i < rounds; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// Pumps until [condition] holds, giving the network real time between
+  /// frames. Fails with [reason] and a dump of the visible texts.
+  Future<void> until(
+    bool Function() condition, {
+    required String reason,
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final watch = Stopwatch()..start();
+    while (!condition()) {
+      if (watch.elapsed > timeout) {
+        fail('Timed out after ${timeout.inSeconds}s waiting for: $reason\n'
+            'Location: ${location()}\n'
+            'Visible text:\n  ${visibleTexts().join('\n  ')}');
+      }
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+    await tester.pump(const Duration(milliseconds: 60));
+  }
+
+  Future<void> untilFound(
+    Finder finder, {
+    Duration timeout = const Duration(seconds: 25),
+  }) => until(
+    () => finder.evaluate().isNotEmpty,
+    reason: finder.describeMatch(Plurality.one),
+    timeout: timeout,
+  );
+
+  Future<void> untilText(
+    String text, {
+    Duration timeout = const Duration(seconds: 25),
+  }) => untilFound(find.text(text), timeout: timeout);
+
+  Future<void> untilLocation(
+    String path, {
+    Duration timeout = const Duration(seconds: 25),
+  }) => until(
+    () => location() == path,
+    reason: 'route $path',
+    timeout: timeout,
+  );
+
+  /// Runs real async work (API calls of the partner, admin assertions)
+  /// outside the fake clock.
+  Future<T> api<T>(Future<T> Function() run) async {
+    final result = await tester.runAsync(run);
+    return result as T;
+  }
+
+  /// The router's current location (path only).
+  String? location() {
+    final nav = find.byType(Navigator);
+    if (nav.evaluate().isEmpty) return null;
+    try {
+      return GoRouter.of(
+        tester.element(nav.first),
+      ).routerDelegate.currentConfiguration.uri.path;
+    } on Object {
+      return null;
+    }
+  }
+
+  GoRouter get router => GoRouter.of(tester.element(find.byType(Navigator).first));
+
+  /// Every Text / RichText string on screen, for diagnostics and leak
+  /// checks.
+  List<String> visibleTexts() {
+    final out = <String>[];
+    for (final e in find.byType(RichText).evaluate()) {
+      final w = e.widget as RichText;
+      final s = w.text.toPlainText().trim();
+      if (s.isNotEmpty) out.add(s);
+    }
+    for (final e in find.byType(EditableText).evaluate()) {
+      final s = (e.widget as EditableText).controller.text.trim();
+      if (s.isNotEmpty) out.add('[field] $s');
+    }
+    return out;
+  }
+
+  bool showsText(String needle) =>
+      visibleTexts().any((t) => t.contains(needle));
+
+  /// Taps the widget showing [text] (the last match: overlays sit on top).
+  Future<void> tapText(String text) async {
+    final finder = find.text(text);
+    await untilFound(finder);
+    await tester.ensureVisible(finder.last);
+    await tester.pump();
+    await tester.tap(finder.last);
+    await tester.pump();
+  }
+
+  Future<void> tap(Finder finder) async {
+    await untilFound(finder);
+    await tester.ensureVisible(finder.last);
+    await tester.pump();
+    await tester.tap(finder.last);
+    await tester.pump();
+  }
+
+  /// Types into the [index]th editable field on screen.
+  Future<void> type(String text, {int index = 0}) async {
+    final field = find.byType(EditableText);
+    await untilFound(field);
+    await tester.enterText(field.at(index), text);
+    await tester.pump();
+  }
+
+  /// Captures the whole screen to `test_e2e/screens/<name>.png` with the
+  /// real fonts and shadows.
+  Future<void> screenshot(String name) async {
+    await tester.pump(const Duration(milliseconds: 400));
+    final element = tester.element(find.byType(WidgetsApp).first);
+    await tester.runAsync(() async {
+      final image = await captureImage(element);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      Directory(screensDir).createSync(recursive: true);
+      File('$screensDir/$name.png').writeAsBytesSync(
+        bytes!.buffer.asUint8List(),
+      );
+    });
+  }
+
+  /// Fails if a layout overflowed or any exception reached the framework.
+  void expectCleanFrame() {
+    final error = tester.takeException();
+    expect(error, isNull, reason: 'Framework error on ${location()}');
+  }
+
+  /// Tears the app down so no timer outlives the test, and restores the
+  /// painting flag flutter_test checks at the end.
+  Future<void> dispose() async {
+    await tester.pumpWidget(const SizedBox());
+    await settle(rounds: 2);
+    debugDisableShadows = true;
+    await connectivity.close();
+    await tester.runAsync(() async {
+      await client.dispose();
+    });
+  }
+}
+
+/// Lets real sockets work inside widget tests (flutter_test answers every
+/// HTTP request with 400 otherwise).
+void allowRealNetwork() {
+  HttpOverrides.global = null;
+  debugPaintSizeEnabled = false;
+}

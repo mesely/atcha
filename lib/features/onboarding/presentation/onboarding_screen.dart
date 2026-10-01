@@ -354,18 +354,16 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
         ),
         const SizedBox(height: AtchaSpace.x2l),
         AutofillGroup(
-          child: PlainFieldTheme(
-            child: AtchaTextField(
-              controller: _name,
-              hint: l10n.onboardingNameHint,
-              autofillHints: const [AutofillHints.givenName],
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.done,
-              maxLength: OnboardingScreen.nameMaxLength,
-              autofocus: _draft.name.isEmpty,
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (_) => _submitName(),
-            ),
+          child: AtchaTextField(
+            controller: _name,
+            hint: l10n.onboardingNameHint,
+            autofillHints: const [AutofillHints.givenName],
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            maxLength: OnboardingScreen.nameMaxLength,
+            autofocus: _draft.name.isEmpty,
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) => _submitName(),
           ),
         ),
       ],

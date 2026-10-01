@@ -4,11 +4,6 @@ import '../../../../design/design.dart';
 import '../../domain/milestones.dart';
 import '../us_format.dart';
 
-/// The hero numeral is set at twice the `numeral` style: it is the one thing
-/// on the screen that should register in under a second, and the milestone
-/// numerals further down (at 1×) must read as its echoes, not its rivals.
-const double _heroNumeralScale = 2;
-
 /// Top of Biz: who this space belongs to, how long their story is, and the
 /// next date on the horizon. Calm by design: one numeral, two quiet lines.
 class UsHeader extends StatelessWidget {
@@ -92,26 +87,21 @@ class _DayCount extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
-    final base = type.numeral;
     return Semantics(
       label: l10n.usDaysTogetherSemantics(dayNumber),
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Already the largest type on screen: it doesn't grow further with
-          // the text-size setting, and scales down rather than overflow.
+          // The one thing that should register in under a second. It
+          // scales down rather than overflow a narrow screen.
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
             child: Text(
               '$dayNumber',
-              style: base.copyWith(
-                color: colors.textPrimary,
-                fontSize: base.fontSize! * _heroNumeralScale,
-                letterSpacing: base.letterSpacing! * _heroNumeralScale,
-              ),
-              textScaler: TextScaler.noScaling,
+              style: type.heroNumeral.copyWith(color: colors.textPrimary),
+              textScaler: AtchaType.heroNumeralScaler(context),
             ),
           ),
           const SizedBox(height: AtchaSpace.xs),

@@ -174,6 +174,73 @@ void main() {
     expect((await c.b.today())['couple']['timezone'], tz);
   });
 
+  test('relationship_start: direct writes follow the onboarding rule (O-6)', () async {
+    final f = await linkedCouple('RelStart');
+    // The couple's own calendar day, not the server's.
+    Future<String> local(int offset) async => (await Db.scalar(
+            "select ((now() at time zone timezone)::date + @o::int)::text from couples where id = @c::uuid",
+            {'c': f.id, 'o': offset}))
+        as String;
+    final tomorrow = await local(1);
+    final dayAfter = await local(2);
+    for (final bad in [dayAfter, '2999-01-01', '1939-12-31']) {
+      final r = await f.a.rest('PATCH', 'couples?id=eq.${f.id}', body: {'relationship_start': bad});
+      expectRefused(r, what: 'relationship_start $bad');
+      expect(r.message, 'invalid_date', reason: '$r');
+    }
+    // Also when written together with another whitelisted column.
+    expectRefused(await f.b.rest('PATCH', 'couples?id=eq.${f.id}',
+        body: {'relationship_start': dayAfter, 'long_distance': true}));
+    expect(await Db.scalar('select relationship_start from couples where id = @c::uuid', {'c': f.id}), isNull);
+    for (final ok in ['1940-01-01', tomorrow, '2021-06-01']) {
+      await f.a.client.from('couples').update({'relationship_start': ok}).eq('id', f.id);
+      expect((await f.b.rpc('get_session_state') as Map)['couple']['relationship_start'], ok);
+    }
+    // A stored date stays valid when other settings change.
+    await f.a.client.from('couples').update({'timezone': 'Pacific/Kiritimati', 'long_distance': false}).eq('id', f.id);
+    await f.a.client.from('couples').update({'timezone': tz}).eq('id', f.id);
+    // complete_onboarding applies the same rule.
+    await expectCode(f.a.rpc('complete_onboarding', {'p_display_name': 'X', 'p_relationship_start': dayAfter}),
+        'invalid_date');
+    await expectCode(f.a.rpc('complete_onboarding', {'p_display_name': 'X', 'p_relationship_start': '1939-12-31'}),
+        'invalid_date');
+    await f.a.rpc('complete_onboarding', {'p_display_name': 'RelStartA', 'p_relationship_start': tomorrow});
+  });
+
+  test('timeline pages by (at, id): rows sharing one instant are neither skipped nor repeated', () async {
+    final f = await linkedCouple('TlCursor');
+    // 23 memories on one day → 23 timeline rows with the same `at`.
+    await service.from('memories').insert([
+      for (var i = 0; i < 23; i++) {'couple_id': f.id, 'title': 'Aynı gün $i', 'happened_on': '2024-02-02'},
+    ]);
+    await service.from('memories').insert({'couple_id': f.id, 'title': 'Daha eski', 'happened_on': '2024-01-01'});
+    final all = (await f.a.rpc('timeline', {'p_limit': 100}) as List).cast<Map>();
+    expect(all, hasLength(24));
+    final seen = <String>[];
+    Map? last;
+    for (var guard = 0; guard < 20; guard++) {
+      final page = (await f.b.rpc('timeline', {
+        'p_before': last?['at'],
+        'p_before_id': last?['id'],
+        'p_limit': 5,
+      }) as List)
+          .cast<Map>();
+      seen.addAll(page.map((e) => e['id'] as String));
+      if (page.length < 5) break;
+      last = page.last;
+    }
+    expect(seen, all.map((e) => e['id']).toList(), reason: 'same rows, same order, no gaps, no repeats');
+    expect(seen.toSet(), hasLength(24));
+    // Without an id the cursor is a plain bound on `at` (older clients and
+    // date-positioned reads keep working).
+    final tied = all.first['at'];
+    final older = (await f.a.rpc('timeline', {'p_before': tied, 'p_limit': 10}) as List).cast<Map>();
+    expect(older.map((e) => e['id']), [all.last['id']]);
+    // Another couple's cursor reveals nothing.
+    final other = await linkedCouple('TlCursorX');
+    expect(await other.a.rpc('timeline', {'p_before': tied, 'p_before_id': all[3]['id'], 'p_limit': 10}), isEmpty);
+  });
+
   test('get_today with a bogus timezone falls back instead of poisoning the couple', () async {
     final u = await newUser('TzBogus');
     final t = await u.rpc('get_today', {'p_timezone': 'Not/AZone'}) as Map;

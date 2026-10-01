@@ -134,6 +134,32 @@ class _FieldShellState extends State<_FieldShell> {
   }
 }
 
+/// Decoration for a [TextField] that sits inside a shell drawing its own
+/// fill and outline (`AtchaTextField`, `AtchaTextArea`, code slots).
+///
+/// `InputDecoration.collapsed` is not enough: it only clears `border`, so
+/// the theme's `focusedBorder`/`errorBorder` and fill still apply and a
+/// second outline appears inside the shell on focus. Every border is set
+/// explicitly here, and the fill is off.
+InputDecoration atchaBareInputDecoration(BuildContext context, {String? hint}) {
+  final type = context.type;
+  return InputDecoration(
+    isCollapsed: true,
+    isDense: true,
+    filled: false,
+    contentPadding: EdgeInsets.zero,
+    hintText: hint,
+    hintStyle: type.body.copyWith(color: context.colors.textTertiary),
+    border: InputBorder.none,
+    enabledBorder: InputBorder.none,
+    focusedBorder: InputBorder.none,
+    disabledBorder: InputBorder.none,
+    errorBorder: InputBorder.none,
+    focusedErrorBorder: InputBorder.none,
+    counterText: '',
+  );
+}
+
 /// Owns a [FocusNode] when the caller doesn't pass one.
 mixin _OwnedFocus<T extends StatefulWidget> on State<T> {
   FocusNode? get externalFocusNode;
@@ -220,10 +246,7 @@ class _AtchaTextFieldState extends State<AtchaTextField>
             LengthLimitingTextInputFormatter(widget.maxLength),
         ],
         style: type.body.copyWith(color: colors.textPrimary),
-        decoration: InputDecoration.collapsed(
-          hintText: widget.hint,
-          hintStyle: type.body.copyWith(color: colors.textTertiary),
-        ),
+        decoration: atchaBareInputDecoration(context, hint: widget.hint),
       ),
     );
   }
@@ -309,10 +332,7 @@ class _AtchaTextAreaState extends State<AtchaTextArea>
         onChanged: widget.onChanged,
         inputFormatters: [LengthLimitingTextInputFormatter(widget.maxLength)],
         style: type.body.copyWith(color: colors.textPrimary),
-        decoration: InputDecoration.collapsed(
-          hintText: widget.hint,
-          hintStyle: type.body.copyWith(color: colors.textTertiary),
-        ),
+        decoration: atchaBareInputDecoration(context, hint: widget.hint),
       ),
     );
   }

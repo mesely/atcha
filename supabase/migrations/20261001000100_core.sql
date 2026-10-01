@@ -93,6 +93,33 @@ end $$;
 create trigger couples_timezone_check before insert or update of timezone on public.couples
   for each row execute function public.check_couple_timezone();
 
+-- The couple's own calendar day. Falls back to Europe/Istanbul for a zone
+-- that is not valid (yet): BEFORE triggers run in name order, so this can be
+-- evaluated before couples_timezone_check rejects the row.
+create or replace function public.local_day(p_tz text) returns date
+language sql stable set search_path = pg_catalog, public as $$
+  select (now() at time zone case when public.is_valid_timezone(p_tz) then p_tz else 'Europe/Istanbul' end)::date
+$$;
+
+-- `relationship_start` is member-writable (column grant below), so the rule
+-- complete_onboarding applies is enforced here for every write path: not
+-- before 1940 and not after tomorrow in the couple's timezone (one day of
+-- slack for clients whose clock or zone is ahead).
+create or replace function public.check_relationship_start() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if new.relationship_start is not null
+     and (tg_op = 'INSERT' or new.relationship_start is distinct from old.relationship_start)
+     and (new.relationship_start < date '1940-01-01'
+          or new.relationship_start > public.local_day(new.timezone) + 1) then
+    raise exception 'invalid_date' using errcode = '22023';
+  end if;
+  return new;
+end $$;
+
+create trigger couples_relationship_start_check before insert or update of relationship_start on public.couples
+  for each row execute function public.check_relationship_start();
+
 create table public.couple_members (
   couple_id uuid not null references public.couples (id) on delete cascade,
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -281,10 +308,18 @@ begin
   where created_by = auth.uid() and status = 'pending';
 end $$;
 
+-- Accepts lower case, spaces and dashes ("k7qm-2xab"), nothing else. There
+-- is no look-alike mapping: 0/O and 1/I are all outside the alphabet, so no
+-- mapping could turn a typo into the intended code. The app validates the
+-- alphabet and length before calling, so typos never reach the server.
 create or replace function public.normalize_invite_code(p_code text) returns text
 language sql immutable as $$
-  -- Accept lower case, spaces, dashes and the common look-alike digits.
-  select translate(upper(regexp_replace(coalesce(p_code, ''), '[\s\-]', '', 'g')), '01', 'OI')
+  select upper(regexp_replace(coalesce(p_code, ''), '[\s\-]', '', 'g'))
+$$;
+
+create or replace function public.is_well_formed_invite_code(p_code text) returns boolean
+language sql immutable as $$
+  select coalesce(p_code ~ '^[A-HJ-NP-Z2-9]{8}$', false)
 $$;
 
 create or replace function public.check_invite_rate_limit() returns void
@@ -327,6 +362,12 @@ begin
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
   perform public.check_invite_rate_limit();
+  -- Malformed input can never match, so it skips the lookup, but it still
+  -- counts: the server cannot tell a typo from a probe, and the app never
+  -- sends one (it validates the alphabet first).
+  if not public.is_well_formed_invite_code(public.normalize_invite_code(p_code)) then
+    return public.invite_failure('invite_invalid', true);
+  end if;
   select * into v_inv from invites where code = public.normalize_invite_code(p_code);
   if v_inv.id is null or v_inv.status <> 'pending' or v_inv.expires_at <= now() then
     return public.invite_failure('invite_invalid', true);
@@ -340,9 +381,15 @@ end $$;
 
 -- Joins the inviter's couple. Handles: invalid/expired/cancelled codes, own
 -- invite, already-connected users on either side, concurrent acceptance,
--- restoring a recently ended couple of the same two people, and carrying over
--- the joiner's unrevealed answers from their solo space when the same
--- question is open in the shared space.
+-- restoring a recently ended couple of the same two people, and carrying
+-- solo content into the shared space (O-2, lead decision):
+--   * memories (with their photo rows) and important dates of every solo
+--     space that closes are moved into the shared space; they are the
+--     owner's own content (carry_over_solo_space);
+--   * today's solo answer moves to the same question in the shared space
+--     (carry_over_solo_answers);
+--   * older unrevealed solo answers were never shared and are discarded with
+--     the solo space.
 --
 -- Returns [{couple_id, restored}]; failures are returned via invite_failure()
 -- (see above) so failed attempts are recorded.
@@ -363,6 +410,9 @@ begin
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
   perform public.check_invite_rate_limit();
+  if not public.is_well_formed_invite_code(public.normalize_invite_code(p_code)) then
+    return public.invite_failure('invite_invalid', true);
+  end if;
 
   select * into v_inv from invites where code = public.normalize_invite_code(p_code) for update;
   if v_inv.id is null then
@@ -410,7 +460,14 @@ begin
   limit 1;
 
   if v_previous is not null then
-    -- Close both solo spaces and reopen the shared one.
+    -- Close both solo spaces (carrying their content over) and reopen the
+    -- shared one.
+    if v_my_couple is not null then
+      perform public.carry_over_solo_answers(v_my_couple, v_previous, v_uid);
+      perform public.carry_over_solo_space(v_my_couple, v_previous);
+    end if;
+    perform public.carry_over_solo_answers(v_target, v_previous, v_inviter);
+    perform public.carry_over_solo_space(v_target, v_previous);
     update couple_members set left_at = now()
       where user_id in (v_uid, v_inviter) and left_at is null;
     delete from couples where id in (v_target, v_my_couple) and status = 'solo';
@@ -422,6 +479,7 @@ begin
   else
     if v_my_couple is not null then
       perform public.carry_over_solo_answers(v_my_couple, v_target, v_uid);
+      perform public.carry_over_solo_space(v_my_couple, v_target);
       update couple_members set left_at = now() where couple_members.couple_id = v_my_couple and user_id = v_uid;
       delete from couples where id = v_my_couple and status = 'solo';
     end if;
@@ -442,6 +500,9 @@ create or replace function public.notify_partner(p_kind text, p_item uuid) retur
 language plpgsql security definer set search_path = public as $$ begin end $$;
 
 create or replace function public.carry_over_solo_answers(p_from uuid, p_to uuid, p_user uuid) returns void
+language plpgsql security definer set search_path = public as $$ begin end $$;
+
+create or replace function public.carry_over_solo_space(p_from uuid, p_to uuid) returns void
 language plpgsql security definer set search_path = public as $$ begin end $$;
 
 -- Ends the couple for both members. The shared space becomes inaccessible to
@@ -480,6 +541,8 @@ end $$;
 
 revoke execute on function public.purge_ended_couples() from public, anon, authenticated;
 revoke execute on function public.carry_over_solo_answers(uuid, uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.carry_over_solo_space(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.check_relationship_start() from public, anon, authenticated;
 revoke execute on function public.check_invite_rate_limit() from public, anon, authenticated;
 revoke execute on function public.invite_failure(text, boolean) from public, anon, authenticated;
 revoke execute on function public.check_couple_timezone() from public, anon, authenticated;

@@ -153,10 +153,8 @@ class _CoupleSpace extends ConsumerWidget {
         _padded(context, const TimelineSkeleton()),
     ];
 
-    return RefreshIndicator(
+    return AtchaRefresh(
       onRefresh: controller.refresh,
-      color: colors.textPrimary,
-      backgroundColor: colors.surfaceElevated,
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [

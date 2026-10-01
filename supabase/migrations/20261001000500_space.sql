@@ -102,15 +102,23 @@ end $$;
 create trigger memory_media_check before insert on public.memory_media
   for each row execute function public.check_memory_media();
 
--- Forces ownership columns on insert so clients cannot spoof them.
+-- Forces ownership columns so clients cannot spoof them: created_by is the
+-- inserting user and never changes; couple_id never changes for a client.
+--
+-- Deliberately SECURITY INVOKER: current_user is then the role of the
+-- statement. A client's UPDATE runs as `authenticated` and keeps couple_id;
+-- only server-side code (security definer functions owned by the migration
+-- role, i.e. carry_over_solo_space) can move a row to another couple.
 create or replace function public.stamp_couple_row() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql set search_path = public as $$
 begin
   if tg_op = 'INSERT' then
     new.created_by := auth.uid();
   else
     new.created_by := old.created_by;
-    new.couple_id := old.couple_id;
+    if current_user in ('authenticated', 'anon') then
+      new.couple_id := old.couple_id;
+    end if;
   end if;
   return new;
 end $$;
@@ -140,11 +148,49 @@ revoke all on public.memories, public.memory_media, public.important_dates from 
 revoke update on public.memory_media from authenticated;
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- Timeline: revealed answers, completed games, memories and dates in one
--- keyset-paginated stream (newest first). Milestones are derived client-side
--- from couple dates and counts.
+-- Joining a partner (O-2): the solo space's memories, their photo rows and
+-- important dates move into the shared space instead of being deleted with
+-- it. Called by accept_invite only (service-only; replaces the placeholder
+-- from the core migration).
+--
+-- Photo objects keep their storage path `<solo couple>/<memory>/<file>`.
+-- Storage access for such a path is granted through its memory_media row
+-- (can_access_media_path): only active members of the couple that row now
+-- belongs to can read or delete it. The solo couple id is deleted right
+-- after this runs and ids are never reused, so the old prefix grants nobody.
 -- ─────────────────────────────────────────────────────────────────────────────
-create or replace function public.timeline(p_before timestamptz default null, p_limit integer default 30)
+create or replace function public.carry_over_solo_space(p_from uuid, p_to uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_from is null or p_to is null or p_from = p_to
+     or (select status from couples where id = p_from) is distinct from 'solo' then
+    return;
+  end if;
+  update memories set couple_id = p_to where couple_id = p_from;
+  update memory_media set couple_id = p_to where couple_id = p_from;
+  update important_dates set couple_id = p_to where couple_id = p_from;
+  -- The joiner may have entered the start date during onboarding, on their
+  -- solo couple. Keep it unless the shared space already has one.
+  update couples t set relationship_start = f.relationship_start
+  from couples f
+  where t.id = p_to and f.id = p_from and t.relationship_start is null and f.relationship_start is not null;
+end $$;
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Timeline: revealed answers, completed games, memories and dates in one
+-- keyset-paginated stream ordered by (at desc, id asc). Milestones are
+-- derived client-side from couple dates and counts.
+--
+-- Cursor: the last row's (at, id) as (p_before, p_before_id). Many rows can
+-- share one `at` (every memory of a day sits at 12:00 UTC), so `at` alone
+-- would skip or repeat rows across a page boundary. Without p_before_id,
+-- p_before is a plain exclusive bound on `at` (date-positioned reads, older
+-- clients).
+-- ─────────────────────────────────────────────────────────────────────────────
+drop function if exists public.timeline(timestamptz, integer);
+create or replace function public.timeline(
+  p_before timestamptz default null, p_before_id uuid default null, p_limit integer default 30
+)
 returns jsonb
 language sql stable security definer set search_path = public as $$
   with c as (select public.my_couple_id() as id),
@@ -172,7 +218,9 @@ language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('type', type, 'id', id, 'at', at, 'data', data) order by at desc, id), '[]'::jsonb)
   from (
     select * from entries
-    where p_before is null or at < p_before
+    where p_before is null
+       or at < p_before
+       or (p_before_id is not null and at = p_before and id > p_before_id)
     order by at desc, id
     limit least(greatest(p_limit, 1), 100)
   ) page
@@ -233,4 +281,5 @@ end $$;
 revoke execute on function public.queue_media_deletion() from public, anon, authenticated;
 revoke execute on function public.check_memory_media() from public, anon, authenticated;
 revoke execute on function public.stamp_couple_row() from public, anon, authenticated;
+revoke execute on function public.carry_over_solo_space(uuid, uuid) from public, anon, authenticated;
 revoke execute on all functions in schema public from anon;

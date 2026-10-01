@@ -310,6 +310,53 @@ void main() {
       expect(r.headers['content-range'], '*/0');
     });
 
+    test('embedded resources are filtered row by row by the embedded table\'s own RLS', () async {
+      // Positive control: the embed works and returns the caller's OWN row,
+      // so an empty result for the partner is RLS, not a broken query.
+      final own = await ca.a.select('activity_items?id=eq.$sealedItem&select=id,answers(user_id,value,prediction)');
+      expect((own.single['answers'] as List).map((a) => a['user_id']), [ca.a.id]);
+      final partner = await ca.b.select('activity_items?id=eq.$sealedItem&select=id,answers(user_id,value,prediction)');
+      expect(partner.single['answers'], isEmpty, reason: 'item visible, sealed answer not');
+      // Through the activity, and back from an answer row to its siblings.
+      final nested = await ca.b.select('activities?id=eq.${(await ca.b.today())['item']['activity_id']}'
+          '&select=id,activity_items(id,answers(*),reactions(*),prediction_verdicts(*),item_views(*))');
+      expect(nested.toString(), isNot(contains(sealedSecret)));
+      final items = nested.single['activity_items'] as List;
+      expect(items.single['answers'], isEmpty);
+      final siblings = await ca.a.select('answers?item_id=eq.$sealedItem&select=user_id,activity_items(answers(user_id))');
+      expect(((siblings.single['activity_items'] as Map)['answers'] as List).map((a) => a['user_id']), [ca.a.id]);
+      // !inner + a filter on the embedded column is not an existence oracle.
+      final probe = 'activity_items?select=id,answers!inner(user_id)'
+          '&answers.value->>text=eq.${Uri.encodeComponent(sealedSecret)}';
+      expect(await ca.b.select(probe), isEmpty);
+      expect(await ca.a.select(probe), hasLength(1), reason: 'positive control');
+      final count = await ca.b.rest('HEAD', probe, headers: {'Prefer': 'count=exact'});
+      expect(count.headers['content-range'], '*/0');
+      // Ordering by a sealed value cannot be observed either: only own rows.
+      final ordered = await ca.b.select('answers?couple_id=eq.${ca.id}&order=value->>text.desc&select=user_id');
+      expect(ordered.map((r) => r['user_id']).toSet(), {ca.b.id});
+      // After the reveal the same embed returns both rows.
+      final revealed = await ca.b.select('activity_items?id=eq.$revealedItem&select=id,answers(user_id)');
+      expect((revealed.single['answers'] as List).map((a) => a['user_id']).toSet(), {ca.a.id, ca.b.id});
+    });
+
+    test('activity_items rows carry no partner-authored data before reveal', () async {
+      final row = (await ca.b.select('activity_items?id=eq.$sealedItem')).single as Map;
+      expect(row.keys.toSet(), {
+        'id', 'activity_id', 'couple_id', 'position', 'question_id', 'pack_id', 'format', 'mode',
+        'allow_prediction', 'prompt', 'options', 'scale_labels', 'tone', 'revealed_at', 'created_at',
+      }, reason: 'a new column here must be reviewed for pre-reveal leaks');
+      expect(row['revealed_at'], isNull);
+      expect(row.toString(), isNot(contains(sealedSecret)));
+      expect(row.toString(), isNot(contains(sealedGuess)));
+      // The catalog row it was copied from says the same thing.
+      final q = await ca.b.select('questions?id=eq.${row['question_id']}&select=prompt');
+      expect(q.single['prompt'], row['prompt']);
+      for (final t in ['reactions', 'item_views', 'prediction_verdicts']) {
+        expect(await ca.b.select('$t?item_id=eq.$sealedItem'), isEmpty, reason: t);
+      }
+    });
+
     test('RPCs never return the sealed answer or its outcome', () async {
       final b = ca.b;
       expect(await b.rpc('item_outcome', {'p_item': sealedItem}), isNull);
@@ -431,6 +478,7 @@ void main() {
       'notify_user': () => {'p_user': ca.a.id, 'p_kind': 'milestone', 'p_item': null, 'p_silent': false},
       'purge_ended_couples': () => {},
       'carry_over_solo_answers': () => {'p_from': ca.id, 'p_to': cb.id, 'p_user': cb.a.id},
+      'carry_over_solo_space': () => {'p_from': ca.id, 'p_to': cb.id},
       'add_item': () => {
             'p_activity': gameId, 'p_couple': ca.id, 'p_position': 9, 'p_question': 't_m_choice_1',
             'p_mode': 'match', 'p_allow_prediction': false

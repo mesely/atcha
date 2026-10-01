@@ -22,7 +22,6 @@ import 'answer_controller.dart';
 import 'answer_intent.dart';
 import 'answer_text.dart';
 import 'widgets/answer_composer.dart';
-import 'widgets/answer_excerpt.dart';
 import 'widgets/note_sheet.dart';
 import 'widgets/prediction_results.dart';
 
@@ -953,7 +952,7 @@ class _LockedBody extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AnswerExcerpt(
+              AnswerQuote(
                 side: you,
                 text: yourText,
                 maxLines: 4,
@@ -1006,21 +1005,10 @@ class _LockedBody extends StatelessWidget {
         p.failure is OfflineFailure
             ? const StatusLine(kind: StatusKind.offline)
             : const StatusLine(kind: StatusKind.waiting),
-      OutboxStatus.failed => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          StatusLine(kind: StatusKind.failed, onRetry: onRetry),
-          if (p.failure != null) ...[
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              p.failure!.message(context.l10n),
-              style: context.type.caption.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ],
-        ],
+      OutboxStatus.failed => StatusLine(
+        kind: StatusKind.failed,
+        detail: p.failure?.message(context.l10n),
+        onRetry: onRetry,
       ),
     };
   }
@@ -1169,14 +1157,7 @@ class _RevealReadyBody extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AtchaSpace.xl),
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        height: _accentRuleWidth,
-                        width: AtchaSpace.x3l,
-                        color: colors.accentPrimary,
-                      ),
-                    ),
+                    const AccentRule(),
                     const SizedBox(height: AtchaSpace.x2l),
                     AtchaButton.primary(
                       label: l10n.todayReveal,
@@ -1198,9 +1179,6 @@ class _RevealReadyBody extends StatelessWidget {
 
 /// Largest text scale at which the reactions stay pinned in the thumb zone.
 const double _pinReactionsUpToScale = 1.3;
-
-/// The reveal-ready oxblood rule, as drawn by `QuestionCard`.
-const double _accentRuleWidth = AtchaSpace.hairline * 1.5;
 
 class _RevealedBody extends StatelessWidget {
   const _RevealedBody({

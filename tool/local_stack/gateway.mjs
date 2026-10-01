@@ -1,5 +1,8 @@
 // Minimal API gateway for the local test stack. Plays the role Kong plays in a
-// Supabase deployment: routes /auth/v1 to GoTrue and /rest/v1 to PostgREST.
+// Supabase deployment: routes /auth/v1 to GoTrue and /rest/v1 to PostgREST,
+// and answers CORS for browser clients (the Flutter web build) the way
+// Kong's cors plugin does. GoTrue alone rejects the `apikey` header in
+// preflights, so without this the web app cannot sign in.
 import http from 'node:http';
 
 const routes = [
@@ -10,9 +13,23 @@ const port = Number(process.env.GATEWAY_PORT ?? 54321);
 
 http
   .createServer((req, res) => {
+    const origin = req.headers.origin;
+    const cors = origin
+      ? {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'GET, HEAD, PUT, PATCH, POST, DELETE, OPTIONS',
+          'access-control-allow-headers': req.headers['access-control-request-headers'] ?? '*',
+          'access-control-expose-headers': 'content-range, x-supabase-api-version',
+          'access-control-max-age': '3600',
+        }
+      : {};
+    if (origin && req.method === 'OPTIONS') {
+      res.writeHead(200, cors).end();
+      return;
+    }
     const route = routes.find(([prefix]) => req.url.startsWith(prefix));
     if (!route) {
-      res.writeHead(404).end();
+      res.writeHead(404, cors).end();
       return;
     }
     const [prefix, target] = route;
@@ -20,11 +37,13 @@ http
     const upstream = http.request(
       { host: '127.0.0.1', port: target, method: req.method, path: req.url.slice(prefix.length) || '/', headers },
       (up) => {
-        res.writeHead(up.statusCode ?? 502, up.headers);
+        const headers = { ...up.headers };
+        for (const k of Object.keys(headers)) if (k.startsWith('access-control-')) delete headers[k];
+        res.writeHead(up.statusCode ?? 502, { ...headers, ...cors });
         up.pipe(res);
       },
     );
-    upstream.on('error', () => res.writeHead(502).end());
+    upstream.on('error', () => res.writeHead(502, cors).end());
     req.pipe(upstream);
   })
   .listen(port, '127.0.0.1');

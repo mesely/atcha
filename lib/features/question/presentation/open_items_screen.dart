@@ -68,11 +68,7 @@ class OpenItemsScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: RefreshIndicator(
-          color: colors.textPrimary,
-          backgroundColor: colors.surfaceElevated,
-          strokeWidth: AtchaSpace.hairline * 1.5,
-          elevation: 0,
+        child: AtchaRefresh(
           onRefresh: () => ref.refresh(openItemsProvider.future),
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

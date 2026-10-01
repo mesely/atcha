@@ -48,12 +48,19 @@ final class EntryRow extends UsRow {
 }
 
 final class MilestoneRow extends UsRow {
-  const MilestoneRow(this.milestone, {required this.accent});
+  const MilestoneRow(
+    this.milestone, {
+    required this.accent,
+    this.followsMilestone = false,
+  });
 
   final Milestone milestone;
 
   /// Only the newest milestone carries the accent.
   final bool accent;
+
+  /// Directly under another milestone: the two share one hairline.
+  final bool followsMilestone;
 
   @override
   String get key => 'milestone:${milestone.key}';
@@ -122,7 +129,13 @@ List<UsRow> buildTimelineRows({
             previous is EntryRow && isSameDay(previous.entry.day, e.day);
         rows.add(EntryRow(e, showDate: !continues));
       case final Milestone ms:
-        rows.add(MilestoneRow(ms, accent: !accentUsed));
+        rows.add(
+          MilestoneRow(
+            ms,
+            accent: !accentUsed,
+            followsMilestone: rows.last is MilestoneRow,
+          ),
+        );
         accentUsed = true;
     }
   }

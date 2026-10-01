@@ -16,11 +16,15 @@ begin
   if char_length(v_name) < 1 or char_length(v_name) > 40 then
     raise exception 'invalid_name' using errcode = '22023';
   end if;
-  if p_relationship_start is not null and (p_relationship_start > current_date + 1 or p_relationship_start < date '1940-01-01') then
-    raise exception 'invalid_date' using errcode = '22023';
-  end if;
   update profiles set display_name = v_name, onboarded_at = coalesce(onboarded_at, now()) where id = auth.uid();
   v_couple := public.ensure_couple(p_timezone);
+  -- Same rule as the couples_relationship_start_check trigger (which also
+  -- guards direct column writes): 1940-01-01 … tomorrow in the couple's zone.
+  if p_relationship_start is not null
+     and (p_relationship_start > public.local_day((select timezone from couples where id = v_couple)) + 1
+          or p_relationship_start < date '1940-01-01') then
+    raise exception 'invalid_date' using errcode = '22023';
+  end if;
   update couples set
     relationship_start = coalesce(p_relationship_start, relationship_start),
     long_distance = coalesce(p_long_distance, long_distance)
@@ -137,6 +141,7 @@ create table public.analytics_events (
   created_at timestamptz not null default now()
 );
 create index analytics_events_name_time on public.analytics_events (name, created_at);
+create index analytics_events_user_time on public.analytics_events (user_id, created_at desc);
 alter table public.analytics_events enable row level security;
 revoke all on public.analytics_events from anon, authenticated;
 
@@ -148,6 +153,15 @@ declare
   v_val jsonb;
 begin
   if auth.uid() is null then
+    return;
+  end if;
+  -- Per-user cap (O-5): at most 300 events per rolling hour. The app sends a
+  -- handful per session, so anything beyond is a bug or abuse and is dropped
+  -- silently (tracking must never fail the user's action).
+  if (select count(*) from (
+        select 1 from analytics_events
+        where user_id = auth.uid() and created_at > now() - interval '1 hour'
+        limit 300) recent) >= 300 then
     return;
   end if;
   for v_key, v_val in select * from jsonb_each(coalesce(p_props, '{}'::jsonb)) loop

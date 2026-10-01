@@ -88,7 +88,7 @@ class InviteCodeCard extends StatelessWidget {
                   liveRegion: copied,
                   child: AtchaButton.tertiary(
                     label: copied ? l10n.connectCopied : l10n.connectCopy,
-                    icon: copied ? AtchaIcons.check : null,
+                    icon: copied ? AtchaIcons.check : AtchaIcons.copy,
                     compact: true,
                     onPressed: onCopy,
                   ),

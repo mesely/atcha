@@ -177,6 +177,8 @@ ThemeData buildAtchaTheme(Brightness brightness) {
       color: c.textPrimary,
       linearTrackColor: c.borderSubtle,
       circularTrackColor: Colors.transparent,
+      // A stray RefreshIndicator still lands on-brand; use AtchaRefresh.
+      refreshBackgroundColor: c.surfaceElevated,
     ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(

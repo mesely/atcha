@@ -110,7 +110,7 @@ class ButtonsPage extends StatelessWidget {
         _gap,
         AtchaButton.secondary(
           label: 'Kodu paylaş',
-          icon: AtchaIcons.forward,
+          icon: AtchaIcons.share,
           onPressed: _noop,
           focusNode: focusNode,
         ),
@@ -149,6 +149,12 @@ class ButtonsPage extends StatelessWidget {
               icon: AtchaIcons.add,
               semanticLabel: 'Ekle',
               outlined: true,
+              onPressed: _noop,
+            ),
+            SizedBox(width: AtchaSpace.sm),
+            AtchaIconButton(
+              icon: AtchaIcons.copy,
+              semanticLabel: 'Kopyala',
               onPressed: _noop,
             ),
             Spacer(),
@@ -191,10 +197,31 @@ class QuestionPage extends StatelessWidget {
           prompt: 'Bir pazar sabahı için ideal plan?',
           hero: false,
           body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              LockedAnswer(side: you),
+              AnswerQuote(
+                side: you,
+                text: 'Geç kalkmak, uzun bir kahvaltı ve sahilde yürüyüş.',
+                maxLines: 1,
+                trailing: AtchaButton.tertiary(
+                  label: 'Düzenle',
+                  compact: true,
+                  onPressed: _noop,
+                ),
+              ),
+              SizedBox(height: AtchaSpace.md),
+              StatusLine(
+                kind: StatusKind.failed,
+                detail: 'Bağlantı yok. İnternete bağlanınca tekrar dene.',
+                onRetry: _noop,
+              ),
               SizedBox(height: AtchaSpace.xl),
-              LockedAnswer(side: partner, answered: false),
+              Padding(
+                padding: EdgeInsetsDirectional.only(start: AtchaSpace.x3l),
+                child: LockedAnswer(side: partner),
+              ),
+              SizedBox(height: AtchaSpace.xl),
+              LockedAnswer(side: you, answered: false),
             ],
           ),
         ),
@@ -216,11 +243,23 @@ class RevealReadyPage extends StatelessWidget {
           prompt: 'Bana en çok ne zaman güvendiğini hissettin?',
           inverse: true,
           accentHairline: true,
-          body: Text(
-            'İkiniz de cevapladınız.',
-            style: context.type.body.copyWith(
-              color: context.colors.textOnInverseSecondary,
-            ),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const LockedAnswer(side: you),
+              const SizedBox(height: AtchaSpace.lg),
+              const Padding(
+                padding: EdgeInsetsDirectional.only(start: AtchaSpace.x3l),
+                child: LockedAnswer(side: partner),
+              ),
+              const SizedBox(height: AtchaSpace.xl),
+              Text(
+                'İkiniz de cevapladınız.',
+                style: context.type.body.copyWith(
+                  color: context.colors.textOnInverseSecondary,
+                ),
+              ),
+            ],
           ),
           footer: const AtchaButton.primary(
             label: 'Cevapları aç',
@@ -303,7 +342,8 @@ class _InputsPageState extends State<InputsPage> {
     return GalleryScaffold(
       title: 'Girdi',
       children: [
-        AtchaTextField(controller: _name, label: 'Adın'),
+        // Focused: one border.strong hairline, nothing doubled inside it.
+        AtchaTextField(controller: _name, label: 'Adın', autofocus: true),
         _gap,
         const AtchaTextField(
           label: 'Davet kodu',
@@ -574,7 +614,7 @@ class TimelinePage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DateGutter(date: date),
+          DateGutter(date: date, showWeekday: true),
           const SizedBox(width: AtchaSpace.lg),
           Expanded(
             child: Column(
@@ -607,6 +647,14 @@ class TimelinePage extends StatelessWidget {
           label: 'gün birlikte',
           quote: 'Bir gün ikimiz de aynı cevabı vereceğiz, göreceksin.',
           quoteAttribution: 'Hilal, 4 Mart 2024',
+        ),
+        // Consecutive: shares the rule above, carries its own date.
+        const MilestoneEntry(
+          numeral: '100',
+          label: 'soruyu birlikte cevapladınız',
+          date: '2 Eylül 2026',
+          accent: false,
+          ruleAbove: false,
         ),
         _section,
         const Row(

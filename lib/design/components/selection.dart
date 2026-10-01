@@ -97,6 +97,12 @@ class Segment<T> {
 }
 
 /// Pill segmented control with a sliding thumb.
+///
+/// The selected segment uses the same grammar as a selected [AtchaChip] and
+/// [ChoiceOption]: a `border.strong` hairline and a heavier label, on a quiet
+/// track. No floating white thumb with a soft border (that is the stock
+/// platform look), and no inverse fill (the one inverse element on a screen
+/// is its primary action).
 class SegmentedControl<T> extends StatelessWidget {
   const SegmentedControl({
     super.key,
@@ -137,9 +143,9 @@ class SegmentedControl<T> extends StatelessWidget {
                   bottom: 0,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: colors.surfacePrimary,
+                      color: colors.backgroundPrimary,
                       borderRadius: AtchaRadius.pillAll,
-                      border: Border.all(color: colors.borderSubtle),
+                      border: Border.all(color: colors.borderStrong),
                     ),
                   ),
                 ),
@@ -170,7 +176,12 @@ class SegmentedControl<T> extends StatelessWidget {
                               style: type.label.copyWith(
                                 color: s.value == selected
                                     ? colors.textPrimary
-                                    : colors.textTertiary,
+                                    : (state.highlighted
+                                          ? colors.textPrimary
+                                          : colors.textSecondary),
+                                fontWeight: s.value == selected
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
                               ),
                               // Segments share the width equally; at large text a label
                               // shrinks rather than breaking mid-word.

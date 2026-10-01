@@ -136,6 +136,51 @@ void main() {
     expectRefused(await a.rest('PATCH', 'invites?code=eq.$code', body: {'expires_at': '2099-01-01T00:00:00Z'}));
   });
 
+  test('normalization: whitespace, dashes and case only; no look-alike mapping (O-1)', () async {
+    Future<String> norm(String? v) async =>
+        await Db.scalar('select public.normalize_invite_code(@v)', {'v': v}) as String;
+    expect(await norm(' k7qm-2xab\t'), 'K7QM2XAB');
+    expect(await norm('k7qm 2x ab'), 'K7QM2XAB');
+    // 0/O and 1/I are all outside the alphabet: nothing is mapped.
+    expect(await norm('0o1i'), '0O1I');
+    expect(await norm(null), '');
+    Future<bool> wellFormed(String v) async =>
+        await Db.scalar('select public.is_well_formed_invite_code(public.normalize_invite_code(@v))', {'v': v})
+            as bool;
+    expect(await wellFormed('k7qm-2xab'), true);
+    for (final bad in ['K7QM2XA', 'K7QM2XABC', 'K7QM2XA0', 'K7QM2XA1', 'K7QM2XAO', 'K7QM2XAI', 'K7QM2XAİ', 'K7QM.2XA', '']) {
+      expect(await wellFormed(bad), false, reason: bad);
+    }
+  });
+
+  test('a real code still works in any case/spacing; its look-alike typo does not', () async {
+    final a = await newUser('NormInv');
+    final code = await _invite(a);
+    final b = await newUser('NormInvB');
+    final p = (await b.rpc('preview_invite', {'p_code': ' ${code.substring(0, 4).toLowerCase()} - ${code.substring(4)} '}))
+        as List;
+    expect(p.single['inviter_name'], 'NormInv');
+    // Replace one character with a look-alike outside the alphabet: never a
+    // different valid code, and never silently "fixed" into this one.
+    final typo = '${code.substring(0, 7)}0';
+    await expectCode(b.rpc('preview_invite', {'p_code': typo}), 'invite_invalid');
+  });
+
+  test('malformed codes are refused before lookup and still count toward the limit (O-1)', () async {
+    final u = await newUser('Malformed');
+    final malformed = <Object?>['ABC', 'ABCDEFGHJ', 'ABCDEFG0', 'ABCDEFGO', 'ABCDEFG1', 'ABCDEFGI', 'ABCDÉFGH', '', null];
+    for (final m in malformed.take(5)) {
+      await expectCode(u.rpc('preview_invite', {'p_code': m}), 'invite_invalid');
+    }
+    for (final m in malformed.skip(5)) {
+      await expectCode(u.rpc('accept_invite', {'p_code': m}), 'invite_invalid');
+    }
+    expect(await Db.scalar('select count(*) from invite_attempts where user_id = @u::uuid and not succeeded',
+        {'u': u.id}), malformed.length, reason: 'the server cannot tell a typo from a probe');
+    await expectCode(u.rpc('preview_invite', {'p_code': 'ABCDEFGH'}), 'invite_invalid');
+    await expectCode(u.rpc('preview_invite', {'p_code': 'ABCDEFGH'}), 'rate_limited');
+  });
+
   test('anonymous callers cannot preview or accept', () async {
     final a = await newUser('AnonInv');
     final code = await _invite(a);

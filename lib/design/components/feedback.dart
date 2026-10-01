@@ -12,13 +12,25 @@ import 'pressable.dart';
 enum StatusKind { sending, sent, waiting, failed, offline }
 
 /// One quiet line with an icon: never color alone.
+///
+/// [detail] adds a second, secondary line under the label (aligned with the
+/// label's text, not the icon): what went wrong after "Gönderilemedi".
 class StatusLine extends StatelessWidget {
-  const StatusLine({super.key, required this.kind, this.label, this.onRetry});
+  const StatusLine({
+    super.key,
+    required this.kind,
+    this.label,
+    this.detail,
+    this.onRetry,
+  });
 
   final StatusKind kind;
 
   /// Overrides the default copy for [kind].
   final String? label;
+
+  /// A second line explaining the state, e.g. the failure's message.
+  final String? detail;
 
   /// Shown as an inline action when [kind] is [StatusKind.failed].
   final VoidCallback? onRetry;
@@ -60,44 +72,66 @@ class StatusLine extends StatelessWidget {
       glyph = _Spin(child: glyph);
     }
 
-    return Semantics(
-      liveRegion: true,
-      child: Row(
-        children: [
-          glyph,
-          const SizedBox(width: AtchaSpace.sm),
-          Flexible(
-            child: Text(
-              label ?? text,
-              style: context.type.caption.copyWith(color: color),
-            ),
+    final iconSize = AtchaIcons.scaled(context, AtchaIcons.sizeSmall);
+    final line = Row(
+      children: [
+        glyph,
+        const SizedBox(width: AtchaSpace.sm),
+        Flexible(
+          child: Text(
+            label ?? text,
+            style: context.type.caption.copyWith(color: color),
           ),
-          if (kind == StatusKind.failed && onRetry != null) ...[
-            const SizedBox(width: AtchaSpace.xs),
-            AtchaPressable(
-              onPressed: onRetry,
-              semanticLabel: l10n.commonRetry,
-              excludeChildSemantics: true,
-              borderRadius: AtchaRadius.smAll,
-              builder: (context, state) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-                child: Center(
-                  widthFactor: 1,
-                  child: Text(
-                    l10n.commonRetry,
-                    style: context.type.caption.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      decoration: TextDecoration.underline,
-                      decorationColor: colors.textPrimary,
-                    ),
+        ),
+        if (kind == StatusKind.failed && onRetry != null) ...[
+          const SizedBox(width: AtchaSpace.xs),
+          AtchaPressable(
+            onPressed: onRetry,
+            semanticLabel: l10n.commonRetry,
+            excludeChildSemantics: true,
+            borderRadius: AtchaRadius.smAll,
+            builder: (context, state) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  l10n.commonRetry,
+                  style: context.type.caption.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                    decorationColor: colors.textPrimary,
                   ),
                 ),
               ),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
+    );
+
+    return Semantics(
+      liveRegion: true,
+      child: detail == null
+          ? line
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                line,
+                Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    start: iconSize + AtchaSpace.sm,
+                  ),
+                  child: Text(
+                    detail!,
+                    style: context.type.caption.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -458,39 +492,41 @@ class AtchaToast extends StatelessWidget {
       ToastKind.success => AtchaIcons.success,
       ToastKind.error => AtchaIcons.failed,
     };
+    final textStyle = context.type.bodySmall.copyWith(
+      color: colors.textOnInverse,
+    );
+    // Toasts live in the root overlay, above any Material: without its own
+    // DefaultTextStyle the text would inherit Flutter's fallback (yellow
+    // double underline).
     return Semantics(
       liveRegion: true,
       container: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.lg,
-          vertical: AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surfaceInverse,
-          borderRadius: AtchaRadius.mdAll,
-          boxShadow: colors.floatingShadow,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                icon,
-                size: AtchaIcons.scaled(context, 18),
-                color: colors.textOnInverse,
-              ),
-              const SizedBox(width: AtchaSpace.md),
-            ],
-            Flexible(
-              child: Text(
-                message,
-                style: context.type.bodySmall.copyWith(
+      child: DefaultTextStyle(
+        style: textStyle,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AtchaSpace.lg,
+            vertical: AtchaSpace.md,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceInverse,
+            borderRadius: AtchaRadius.mdAll,
+            boxShadow: colors.floatingShadow,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(
+                  icon,
+                  size: AtchaIcons.scaled(context, 18),
                   color: colors.textOnInverse,
                 ),
-              ),
-            ),
-          ],
+                const SizedBox(width: AtchaSpace.md),
+              ],
+              Flexible(child: Text(message, style: textStyle)),
+            ],
+          ),
         ),
       ),
     );
@@ -664,6 +700,43 @@ class CountBadge extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Pull-to-refresh in ATCHA ink: a thin primary-text arc on a flat
+/// elevated disc (no Material shadow, no theme-blue). Adaptive, so iOS gets
+/// its native activity indicator.
+class AtchaRefresh extends StatelessWidget {
+  const AtchaRefresh({
+    super.key,
+    required this.onRefresh,
+    required this.child,
+    this.edgeOffset = 0,
+  });
+
+  final RefreshCallback onRefresh;
+  final Widget child;
+
+  /// Distance from the top of the scrollable to where the indicator starts,
+  /// e.g. below a pinned header.
+  final double edgeOffset;
+
+  /// Stroke of the arc: the weight of the Lucide icons beside it.
+  static const double strokeWidth = AtchaSpace.hairline * 1.5;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return RefreshIndicator.adaptive(
+      onRefresh: onRefresh,
+      color: colors.textPrimary,
+      backgroundColor: colors.surfaceElevated,
+      strokeWidth: strokeWidth,
+      elevation: 0,
+      edgeOffset: edgeOffset,
+      semanticsLabel: context.l10n.commonLoading,
+      child: child,
     );
   }
 }

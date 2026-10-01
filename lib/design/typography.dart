@@ -17,6 +17,11 @@ class AtchaType {
   /// setting doesn't turn a question into four words per line.
   static const double displayMaxScale = 1.6;
 
+  /// [heroNumeral] is already the largest thing on any screen: it follows
+  /// the user's text size only a little, and never shrinks below its design
+  /// size (a smaller setting must not demote the screen's focal point).
+  static const double heroNumeralMaxScale = 1.2;
+
   static const List<FontFeature> _serifFeatures = [
     FontFeature.enable('kern'),
     FontFeature.enable('liga'),
@@ -65,6 +70,11 @@ class AtchaType {
   /// 56/56 serif. Day counts, scores.
   TextStyle get numeral => _serif(56, 56, -1);
 
+  /// 112/112 serif. The one hero count on a screen (Biz: days together).
+  /// Exactly twice [numeral], so the milestone numerals further down read as
+  /// its echoes, not its rivals. Pair with [heroNumeralScaler].
+  TextStyle get heroNumeral => _serif(112, 112, -2);
+
   /// 30/34 serif. Screen titles.
   TextStyle get headline => _serif(30, 34, -0.3);
 
@@ -94,6 +104,11 @@ class AtchaType {
 
   /// [style] with tabular figures, for counters and changing numbers.
   TextStyle tabular(TextStyle style) => style.copyWith(fontFeatures: _tabular);
+
+  /// Text scaler for [heroNumeral]: between 1.0× and [heroNumeralMaxScale].
+  static TextScaler heroNumeralScaler(BuildContext context) =>
+      MediaQuery.textScalerOf(context)
+          .clamp(minScaleFactor: 1, maxScaleFactor: heroNumeralMaxScale);
 
   /// Text scaler for display styles, clamped to [displayMaxScale].
   static TextScaler displayScaler(BuildContext context) =>

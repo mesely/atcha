@@ -61,15 +61,18 @@ class AtchaCard extends StatelessWidget {
     this.radius = AtchaRadius.lgAll,
     this.onPressed,
     this.semanticLabel,
+    this.semanticHint,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final BorderRadius radius;
 
-  /// Makes the whole card a single tap target.
+  /// Makes the whole card a single tap target. Its content stays readable
+  /// by screen readers; [semanticLabel] / [semanticHint] describe the tap.
   final VoidCallback? onPressed;
   final String? semanticLabel;
+  final String? semanticHint;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +93,7 @@ class AtchaCard extends StatelessWidget {
       onPressed: onPressed,
       borderRadius: radius,
       semanticLabel: semanticLabel,
+      semanticHint: semanticHint,
       builder: (context, state) => card(
         state.highlighted
             ? Color.alphaBlend(colors.pressOverlay, colors.surfacePrimary)
@@ -107,25 +111,66 @@ class HeroCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(AtchaSpace.xl),
+    this.onPressed,
+    this.semanticLabel,
+    this.semanticHint,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
 
+  /// Makes the whole card a single tap target (see [AtchaCard.onPressed]).
+  final VoidCallback? onPressed;
+  final String? semanticLabel;
+  final String? semanticHint;
+
   @override
   Widget build(BuildContext context) {
-    return HeroScope(
-      child: Container(
+    final colors = context.colors;
+    Widget card(Color fill) => HeroScope(
+      child: AnimatedContainer(
+        duration: context.motion.fast,
         width: double.infinity,
         padding: padding,
-        decoration: BoxDecoration(
-          color: context.colors.surfaceInverse,
-          borderRadius: AtchaRadius.lgAll,
-        ),
+        decoration: BoxDecoration(color: fill, borderRadius: AtchaRadius.lgAll),
         child: child,
       ),
     );
+    if (onPressed == null) return card(colors.surfaceInverse);
+    return AtchaPressable(
+      onPressed: onPressed,
+      borderRadius: AtchaRadius.lgAll,
+      semanticLabel: semanticLabel,
+      semanticHint: semanticHint,
+      builder: (context, state) => card(
+        state.highlighted
+            ? Color.alphaBlend(
+                colors.pressOverlayOnInverse,
+                colors.surfaceInverse,
+              )
+            : colors.surfaceInverse,
+      ),
+    );
   }
+}
+
+/// The short oxblood rule that marks a screen's emotional peak (the
+/// reveal-ready card). At most one per screen.
+class AccentRule extends StatelessWidget {
+  const AccentRule({super.key});
+
+  static const double width = AtchaSpace.x3l;
+  static const double thickness = AtchaSpace.hairline * 1.5;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: Container(
+      height: thickness,
+      width: width,
+      color: context.colors.accentPrimary,
+    ),
+  );
 }
 
 /// Marks a subtree as sitting on the inverse surface.
@@ -153,6 +198,9 @@ class QuestionCard extends StatelessWidget {
     this.inverse = false,
     this.hero = true,
     this.accentHairline = false,
+    this.onPressed,
+    this.semanticLabel,
+    this.semanticHint,
   });
 
   /// Eyebrow parts in natural case, e.g. `['Bugün', 'Derin']`.
@@ -171,6 +219,12 @@ class QuestionCard extends StatelessWidget {
   /// The reveal-ready oxblood hairline under the prompt (the screen's one
   /// accent element).
   final bool accentHairline;
+
+  /// Makes the whole card one tap target (e.g. Today's closed day opens the
+  /// answers). Leave null when the card has its own [footer] action.
+  final VoidCallback? onPressed;
+  final String? semanticLabel;
+  final String? semanticHint;
 
   @override
   Widget build(BuildContext context) {
@@ -219,11 +273,7 @@ class QuestionCard extends StatelessWidget {
         if (body != null) ...[const SizedBox(height: AtchaSpace.xl), body!],
         if (accentHairline) ...[
           const SizedBox(height: AtchaSpace.x2l),
-          Container(
-            height: 1.5,
-            width: AtchaSpace.x3l,
-            color: colors.accentPrimary,
-          ),
+          const AccentRule(),
         ],
         if (footer != null) ...[
           const SizedBox(height: AtchaSpace.x2l),
@@ -233,8 +283,18 @@ class QuestionCard extends StatelessWidget {
     );
 
     if (inverse) {
-      return HeroCard(child: column);
+      return HeroCard(
+        onPressed: onPressed,
+        semanticLabel: semanticLabel,
+        semanticHint: semanticHint,
+        child: column,
+      );
     }
-    return AtchaCard(child: column);
+    return AtchaCard(
+      onPressed: onPressed,
+      semanticLabel: semanticLabel,
+      semanticHint: semanticHint,
+      child: column,
+    );
   }
 }

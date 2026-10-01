@@ -1,5 +1,6 @@
 // Integration: signup → solo → invite → link → daily answer → reveal →
 // reactions → timeline/insights/export. Tests run in order and share state.
+import 'package:postgres/postgres.dart';
 import 'package:test/test.dart';
 
 import 'support/harness.dart';
@@ -188,6 +189,12 @@ void main() {
     expect(o['my_prediction'], 'pending');
     expect(o['partner_prediction'], isNull, reason: 'B made no prediction');
     expect(o['my_prediction_similarity'], isNotNull);
+    expect(o['partner_prediction_similarity'], isNull, reason: 'B made no prediction');
+    final judging = await b.rpc('item_outcome', {'p_item': itemId}) as Map;
+    expect(judging['partner_prediction'], 'pending');
+    expect(judging['partner_prediction_similarity'], o['my_prediction_similarity'],
+        reason: 'B judges A\'s guess with the same approximate hint A sees');
+    expect(judging['my_prediction_similarity'], isNull);
     await b.rpc('judge_prediction', {'p_item': itemId, 'p_verdict': 'close'});
     o = await a.rpc('item_outcome', {'p_item': itemId}) as Map;
     expect(o['my_prediction'], 'close');
@@ -221,6 +228,42 @@ void main() {
   test('open_items is empty (nothing older than today) and get_today counts no open items', () async {
     expect(await a.rpc('open_items'), isEmpty);
     expect((await a.today())['open_count'], 0);
+  });
+
+  test('open_count counts earlier open days, also when today has no item (O-9)', () async {
+    final u = await newUser('OpenCount');
+    final coupleId = (await u.today())['couple']['id'] as String;
+    final c = await Db.open();
+    try {
+      await c.execute('begin');
+      Future<void> q(String sql) => c.execute(Sql.named(sql), parameters: {'c': coupleId});
+      // Two unanswered daily items from earlier days, one revealed-elsewhere
+      // day outside the 30-day window.
+      for (final back in [2, 3, 40]) {
+        await q("select public.add_item(a.id, @c::uuid, 0, 't_daily_choice', 'match', true) from ("
+            "insert into activities (couple_id, kind, day) values (@c::uuid, 'daily', public.couple_day(@c::uuid) - $back) "
+            'returning id) a');
+      }
+      Future<Map> todayAs() async {
+        await c.execute('set local role authenticated');
+        await c.execute(Sql.named("select set_config('request.jwt.claims', @j, true)"),
+            parameters: {'j': '{"sub":"${u.id}","role":"authenticated"}'});
+        final r = await c.execute("select public.get_today('$tz')");
+        await c.execute('reset role');
+        return r.first[0] as Map;
+      }
+
+      expect((await todayAs())['open_count'], 2, reason: 'today has an item');
+      // No daily question can be picked today (nothing eligible): no item.
+      await q('delete from activities where couple_id = @c::uuid and day = public.couple_day(@c::uuid)');
+      await q('update questions set is_active = false where game_type_id is null and daily_rank is not null');
+      final t = await todayAs();
+      expect(t['item'], isNull);
+      expect(t['open_count'], 2, reason: 'used to be 0 when today had no item');
+    } finally {
+      await c.execute('rollback');
+      await c.close();
+    }
   });
 
   test('cancel_invite / create_invite while connected → already_connected', () async {

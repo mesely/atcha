@@ -7,8 +7,8 @@ import '../../domain/timeline_rows.dart';
 import '../../domain/us_catalog.dart';
 import '../us_format.dart';
 
-/// Width of the date column. Matches [DateGutter]'s own default.
-const double timelineGutterWidth = 56;
+/// Width of the date column.
+const double timelineGutterWidth = DateGutter.defaultWidth;
 
 /// From this text scale up, the date moves above the entry instead of
 /// beside it, so the content column keeps a readable measure.
@@ -72,11 +72,13 @@ class TimelineRowView extends StatelessWidget {
         ),
       },
     ),
-    MilestoneRow(:final milestone, :final accent) => _MilestoneView(
-      milestone: milestone,
-      accent: accent,
-      onOpenAnswers: onOpenAnswers,
-    ),
+    MilestoneRow(:final milestone, :final accent, :final followsMilestone) =>
+      _MilestoneView(
+        milestone: milestone,
+        accent: accent,
+        sharesRule: followsMilestone,
+        onOpenAnswers: onOpenAnswers,
+      ),
   };
 }
 
@@ -180,7 +182,11 @@ class _EntryFrame extends StatelessWidget {
           SizedBox(
             width: timelineGutterWidth,
             child: showDate
-                ? ExcludeSemantics(child: DateGutter(date: day))
+                // The month is the section's header already: the gutter
+                // gives the weekday instead.
+                ? ExcludeSemantics(
+                    child: DateGutter(date: day, showWeekday: true),
+                  )
                 : null,
           ),
           const SizedBox(width: AtchaSpace.lg),
@@ -376,7 +382,7 @@ class _MemoryContent extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AtchaSpace.md),
-          Text(meta, style: type.caption.copyWith(color: colors.textTertiary)),
+          _MemoryMeta(author: author, location: entry.locationLabel),
         ],
       ),
     );
@@ -388,11 +394,16 @@ class _MilestoneView extends StatelessWidget {
     required this.milestone,
     required this.accent,
     required this.onOpenAnswers,
+    this.sharesRule = false,
   });
 
   final Milestone milestone;
   final bool accent;
   final ValueChanged<String> onOpenAnswers;
+
+  /// Follows another milestone: draw no rule above and sit right under the
+  /// previous one's rule.
+  final bool sharesRule;
 
   @override
   Widget build(BuildContext context) {
@@ -409,15 +420,18 @@ class _MilestoneView extends StatelessWidget {
     final entry = MilestoneEntry(
       numeral: numeral,
       label: label,
+      // A quoted milestone is dated by its quote; otherwise by itself.
+      date: quote == null ? longDate(locale, milestone.date) : null,
       quote: quote,
       quoteAttribution: quote == null || quoteDay == null
           ? null
           : longDate(locale, quoteDay),
       accent: accent,
+      ruleAbove: !sharesRule,
     );
     final itemId = milestone.itemId;
     return Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+      padding: EdgeInsets.only(top: sharesRule ? 0 : AtchaSpace.x2l),
       child: itemId == null
           ? Semantics(
               container: true,
@@ -431,6 +445,45 @@ class _MilestoneView extends StatelessWidget {
               semanticHint: l10n.timelineOpenAnswersHint,
               child: entry,
             ),
+    );
+  }
+}
+
+/// "Hilal ekledi · ⌖ Kaş": the place gets the map-pin glyph, so it reads
+/// as a location at a glance instead of a second name.
+class _MemoryMeta extends StatelessWidget {
+  const _MemoryMeta({required this.author, this.location});
+
+  final String author;
+  final String? location;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final style = context.type.caption.copyWith(color: colors.textTertiary);
+    final place = location;
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: [
+          TextSpan(text: author),
+          if (place != null) ...[
+            const TextSpan(text: '  ·  '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: AtchaSpace.xs),
+                child: Icon(
+                  AtchaIcons.location,
+                  size: AtchaIcons.scaled(context, AtchaSpace.md),
+                  color: colors.textTertiary,
+                ),
+              ),
+            ),
+            TextSpan(text: place),
+          ],
+        ],
+      ),
     );
   }
 }

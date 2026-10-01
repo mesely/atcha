@@ -126,7 +126,11 @@ void main() {
     final id = item['id'];
     var o = await prem.a.rpc('item_outcome', {'p_item': id}) as Map;
     expect(o['my_prediction'], 'pending');
-    expect(o['my_prediction_similarity'], greaterThan(0.9));
+    expect(o['my_prediction_similarity'], greaterThan(0.9), reason: 'A guessed lahmacun, B answered lahmacun');
+    expect(o['partner_prediction_similarity'], lessThan(0.3), reason: 'B guessed sushi, A answered mantı');
+    final ob = await prem.b.rpc('item_outcome', {'p_item': id}) as Map;
+    expect(ob['partner_prediction_similarity'], greaterThan(0.9), reason: 'what B sees while judging A\'s guess');
+    expect(ob['my_prediction_similarity'], o['partner_prediction_similarity']);
     await prem.b.rpc('judge_prediction', {'p_item': id, 'p_verdict': 'exact'});
     await prem.a.rpc('judge_prediction', {'p_item': id, 'p_verdict': 'miss'});
     o = await prem.a.rpc('item_outcome', {'p_item': id}) as Map;
@@ -138,6 +142,19 @@ void main() {
     expect(o['my_prediction'], 'close');
     final v = await prem.b.select('prediction_verdicts?item_id=eq.$id');
     expect(v, hasLength(2));
+  });
+
+  test('similarity hints exist only for text items, and only after reveal', () async {
+    final act = await prem.a.rpc('start_game', {'p_game_type': 't_ptext', 'p_pack': 't_free'}) as String;
+    final id = (await _items(prem.a, act)).single['id'];
+    await prem.a.submit(id as String, {'text': 'kuru fasulye'}, prediction: {'text': 'pilav'});
+    expect(await prem.b.rpc('item_outcome', {'p_item': id}), isNull, reason: 'sealed: no hint about A\'s guess');
+    expect(await prem.a.rpc('item_outcome', {'p_item': id}), isNull);
+    final choice = await _playPredict(prem, 't_pchoice',
+        aValue: {'choice': 'r'}, aGuess: {'choice': 'g'}, bValue: {'choice': 'g'}, bGuess: {'choice': 'b'});
+    final o = await prem.a.rpc('item_outcome', {'p_item': choice['id']}) as Map;
+    expect(o['my_prediction_similarity'], isNull);
+    expect(o['partner_prediction_similarity'], isNull);
   });
 
   test('judge_prediction on a choice item → invalid_request', () async {
