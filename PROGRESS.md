@@ -10,8 +10,8 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 | 1. Discovery: 23 reference screenshots analysed (Paired/Agapé/Between), synthesis written | **Done** |
 | 2a. Backend: schema, RLS, RPCs, storage policies, seed content, edge functions, local test stack, security tests | **Done** |
 | 2b. Flutter foundation: tokens, theme, full component library, l10n, core infra, router shell, golden harness | **Done** |
-| 3. Vertical slice: welcome → auth → onboarding → invite/join → Today → answer → locked → reveal → reaction → history | **Next (not started)** |
-| 4. Expansion: games/prediction UI, Us timeline, memories, insights, dates, premium, notifications, settings | Not started |
+| 3. Vertical slice: welcome → auth → onboarding → invite/join → Today → answer → locked → reveal → reaction → history | **Done**. Verified end to end against the real local backend |
+| 4. Expansion: games/prediction UI, memories, important dates, date ideas, premium, notifications, settings | **In progress**: 3 feature agents running (play+ideas, memories+dates, premium+settings+notifications) |
 | 5–6. Polish, critic loops on rendered screens, final independent audits | Not started |
 
 ## Important decisions
@@ -63,9 +63,11 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend integration + security | `tool/local_stack/start.sh && (cd backend_test && dart test)` | **137 passed, 0 failed**, with and without the seed. The first run found 17 failures against the original migrations; all were fixed (log in `docs/security-test-report.md`). |
+| Backend integration + security | `tool/local_stack/start.sh && (cd backend_test && dart test)` | **157 passed, 0 failed**, with and without the seed. Round 1 found 17 failures against the original migrations; rounds 1–2 fixed S-01…S-13 (log in `docs/security-test-report.md`). |
 | Edge functions | `cd supabase/functions && deno task test` | **85 passed, 0 failed**. `deno check`, `deno lint` and `deno fmt --check` are clean. Store/FCM calls are mocked; nothing was run against real Apple/Google/FCM. |
-| Flutter | `flutter test` | **131 passed**, including 39 golden comparisons |
+| Flutter | `flutter test` | **515 passed** (unit, widget, ~200 goldens), lead-verified after Phase 3 |
+| Real-backend E2E | `tool/local_stack/start.sh && flutter test test_e2e` | **9 passed**, lead-verified on a fresh stack. Covers: two users, OTP sign-in via the SMTP catcher, onboarding, invite, answer, sealed partner answer, reveal, reaction, history, offline + restart outbox, invite edge cases, adversarial (double tap, session revoked, foreign item links) |
+| Web smoke | `tool/e2e_web/smoke.mjs` (see `tool/local_stack/README.md`) | Pass in Chromium against the local stack (welcome → OTP → onboarding → Today). One web-only input issue open (below) |
 | Flutter analyzer | `flutter analyze` | **No issues found**. Re-verified at checkpoint time. |
 | Seed | `psql … -f supabase/seed.sql`, applied twice | Applies cleanly and is idempotent; the self-check block passes |
 
@@ -74,15 +76,14 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 - **Security items:** O-1, O-2 (lead decision: solo memories/photos/dates carry into the shared space; older unrevealed solo answers are discarded), O-5, O-6 and O-9 are closed. S-13 (concurrent join → raw 23505) is fixed. `item_outcome` has `partner_prediction_similarity`. `timeline` takes an `(at, id)` cursor. Details: `docs/security-test-report.md` (round 2).
   - Still open: O-3 (hosted GoTrue needs signup rate limits or CAPTCHA), O-4 (JWT expiry), plus the info items O-7, O-8, O-10 and O-11.
 - **Storage policies** are tested in SQL only, because the local stack has no Storage API.
-- **Visual weaknesses** flagged by the foundation agent:
-  - Hidden-answer bars are faint.
-  - The segmented control looks slightly Material.
-  - 56 dp pills are heavy inside cards; use `compact` or tertiary there.
-  - The "Oyna" dice icon is generic.
-  - The Welcome screen needs a brand moment (couple mark forming).
-  - The light scrim reads flat grey.
-  - Dark accent `#C0566A` leans pink.
-- **Not set up yet:** iOS Associated Domains entitlement, launcher icon, splash, Firebase client init for push, and `in_app_purchase` client integration.
+- **Visual:** the foundation-era weaknesses were fixed centrally (hidden-answer bars, segmented control, Oyna icon → puzzle, welcome brand moment, scrim, dark accent `#CC5D62`, invisible accent on the inverse hero). Still open: the CupertinoDatePicker grey selection band; the MediaTile "+N" slab.
+- **Phase 3 follow-ups (scheduled for Phase 5 polish):**
+  - The "Sen" avatar initial comes from the label, not the user's name.
+  - Offline copy differs between Answer ("Çevrimdışı…") and Today ("Bağlantı bekleniyor").
+  - Device vs couple timezone: answer screen "BUGÜN" label, closing line and some milestone dates use the device day instead of the couple's day.
+  - The own-invite-code message is styled like an error.
+  - Web with semantics on: the onboarding name field may ignore typing after the code screen until reload (engine-level).
+- **Not set up yet:** iOS Associated Domains entitlement, launcher icon, splash.
 - **External credentials missing** (documented, not invented): Supabase project URL/keys, Apple/Google sign-in, App Store / Play subscription products and API keys, FCM service account, `CRON_SECRET` + vault secrets.
 - **Test fixture:** `supabase/functions/_shared/testing/fixtures/openssl_leaf_TEST_ONLY.p8` is a throwaway test key; secret scanners may flag it.
 - **Client note:** hide pack `gunluk` (daily-only) from Play pack lists, because `start_game` would return `no_content`.
@@ -90,16 +91,10 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 ## Exact next steps
 
 1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`.
-2. **Phase 3 vertical slice.** Build it in `lib/features/`, replacing `lib/app/placeholder_screens.dart`. Steps:
-   1. `auth`: email OTP, plus Apple/Google OAuth buttons through Supabase.
-   2. `onboarding`: name → start date → connect, with time-to-value under 90 s.
-   3. `couple`: create, share, cancel and preview invites; accept with every error state; `/join/:code` deep link.
-   4. `today`: the 7-state hero card from synthesis §4, driven by `get_today`.
-   5. `question`: answer composer for text/choice/scale, submitted through the Outbox with a `client_id`.
-   6. Locked state, then the reveal using `RevealPair` with `mark_opened`, then `ReactionBar` calling `react`.
-   7. History via `timeline`, and `open_items`.
-   8. Router redirect driven by `get_session_state`.
-3. **Render and critique.** Golden screenshots of every slice screen at small/standard/large sizes, light/dark and 2× text. Run Visual Critic and HCI Critic agents on the actual PNGs; fix and re-render.
-4. **End to end on web.** Build the web app and drive it with Playwright Chromium against the local stack, two users, through the full invite → answer → reveal flow.
-5. **Phase 4.** Fan out feature agents (play/prediction, us/timeline + insights, memories with image_picker + compression + storage upload, dates, premium with `in_app_purchase` → `verify-purchase`, notifications, settings/export/unlink/delete).
-7. **Phases 5–6.** Polish, accessibility and performance passes, then independent final audits.
+2. **Phase 4 (in progress).** Routes and stub screens exist in `lib/app/router.dart`; the entitlement contract is in `lib/features/premium/{domain,data}`. Feature agents own:
+   - `lib/features/play` + `dates/date_ideas_*` (migration `…001000_play.sql`)
+   - `lib/features/memories` + `dates/important_dates_*` (migration `…001100_memories.sql`)
+   - `lib/features/{premium,settings,notifications}` (migration `…001200_settings.sql`, O-11 fix)
+   When they report: lead-verify analyze, `flutter test`, backend suite, `flutter test test_e2e`; review the goldens; commit.
+3. **Phase 5.** Polish pass including the Phase 3 follow-ups above. Independent Visual, HCI, accessibility, performance, content and security critic agents work on the rendered screens and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.
+4. **Phase 6.** Independent final audits (product, visual, 7-principle, HCI, architecture, backend, security, privacy, accessibility, performance, localization, monetization, QA, release). Fix blockers and re-audit.
