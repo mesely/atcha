@@ -197,13 +197,29 @@ void main() {
       );
     });
 
-    test('a delivered entry is history: the server status decides', () {
+    // Found by the real-backend E2E run (test_e2e/adversary_test.dart,
+    // back gesture right after "Gönder"): Today's payload was read before
+    // the answer landed, and the moment the outbox reported delivery the
+    // card fell back to state 1 ("Cevapla") until the next refresh.
+    test('a delivered entry counts as answered even if the status lags', () {
       final card = todayCardState(
         item(),
         connected,
         pending(OutboxStatus.sent),
       )!;
-      expect(card.stage, TodayStage.neitherAnswered);
+      expect(card.stage, TodayStage.youAnswered);
+      expect(card.myAnswered, isTrue);
+      expect(card.delivery, TodayDelivery.none);
+      expect(card.pending, isNull, reason: 'nothing left to report');
+    });
+
+    test('a delivered entry with a fresh status changes nothing', () {
+      final card = todayCardState(
+        item(my: true, partner: true),
+        connected,
+        pending(OutboxStatus.sent),
+      )!;
+      expect(card.stage, TodayStage.bothAnswered);
       expect(card.delivery, TodayDelivery.none);
     });
 

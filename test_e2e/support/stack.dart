@@ -65,8 +65,10 @@ final runId =
     '${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}'
     '${_rand.nextInt(1 << 20).toRadixString(36)}';
 var _seq = 0;
-String uniqueEmail(String label) =>
-    'e2e_${runId}_${label.toLowerCase()}_${_seq++}@atcha.test';
+String uniqueEmail(String label) {
+  final ascii = label.toLowerCase().replaceAll(RegExp('[^a-z0-9]'), 'x');
+  return 'e2e_${runId}_${ascii}_${_seq++}@atcha.test';
+}
 
 String uuid() {
   final b = List<int>.generate(16, (_) => _rand.nextInt(256));
@@ -122,11 +124,20 @@ class SwitchableNetwork extends http.BaseClient {
   /// Every request path sent while online (`/rest/v1/rpc/submit_answer`).
   final sent = <String>[];
 
+  /// Start (`>`) and end (`<`) of every online request, in order.
+  final log = <String>[];
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     if (online) {
-      sent.add(request.url.path);
-      return Zone.root.run(() => _inner.send(request));
+      final path = request.url.path;
+      sent.add(path);
+      log.add('> $path');
+      return _inRootZone(() async {
+        final response = await _inner.send(request);
+        log.add('< $path ${response.statusCode}');
+        return response;
+      });
     }
     refused++;
     final dead = request.url.replace(host: '127.0.0.1', port: 9);
@@ -134,7 +145,20 @@ class SwitchableNetwork extends http.BaseClient {
       ..headers.addAll(request.headers)
       ..followRedirects = request.followRedirects;
     if (request is http.Request) copy.bodyBytes = request.bodyBytes;
-    return Zone.root.run(() => _inner.send(copy));
+    return _inRootZone(() => _inner.send(copy));
+  }
+
+  /// Runs [send] in the root zone and hands the outcome back through a
+  /// completer owned by the caller's zone. Returning the root-zone future
+  /// directly would not work for failures: Dart never lets an error cross
+  /// into another error zone, so a refused connection would surface as an
+  /// uncaught error instead of reaching the app's `catch`.
+  Future<T> _inRootZone<T>(Future<T> Function() send) {
+    final result = Completer<T>();
+    Zone.root.run(
+      () => send().then(result.complete, onError: result.completeError),
+    );
+    return result.future;
   }
 
   @override
@@ -247,9 +271,8 @@ class Partner {
     final format = item['format'];
     final Map<String, Object?> value = switch (format) {
       'text' => {'text': text},
-      'choice' || 'binary' => {
-        'choice': ((item['options']! as List).first as Map)['id'],
-      },
+      'choice' ||
+      'binary' => {'choice': ((item['options']! as List).first as Map)['id']},
       'scale' => {'scale': 4},
       'who' => {'who': 'me'},
       _ => throw StateError('unknown format $format'),
@@ -264,18 +287,20 @@ class Partner {
 
   /// Rows on `answers` this person's JWT can read for [itemId] (RLS).
   Future<List<Map<String, Object?>>> visibleAnswers(String itemId) async => [
-    for (final r in await client
-        .from('answers')
-        .select('item_id, user_id, value')
-        .eq('item_id', itemId))
+    for (final r
+        in await client
+            .from('answers')
+            .select('item_id, user_id, value')
+            .eq('item_id', itemId))
       r.cast<String, Object?>(),
   ];
 
   Future<List<Map<String, Object?>>> visibleReactions(String itemId) async => [
-    for (final r in await client
-        .from('reactions')
-        .select('item_id, user_id, kind, note')
-        .eq('item_id', itemId))
+    for (final r
+        in await client
+            .from('reactions')
+            .select('item_id, user_id, kind, note')
+            .eq('item_id', itemId))
       r.cast<String, Object?>(),
   ];
 

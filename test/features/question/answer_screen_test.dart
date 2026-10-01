@@ -68,6 +68,37 @@ void main() {
     expect(props, {AnalyticsProp.format: 'text'}, reason: 'never content');
   });
 
+  // Found by the real-backend E2E run (test_e2e/adversary_test.dart): two
+  // taps in one frame, or a tap on the composer while it fades out, queued
+  // the answer twice (two requests, two `activity_answered` events).
+  testWidgets('a double tap on "Gönder" submits once', (tester) async {
+    final env = envFor(Fixtures.text());
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await tester.enterText(find.byType(EditableText), Fixtures.myText);
+    await tester.pump();
+
+    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Gönder'), warnIfMissed: false);
+    await tester.pump();
+    // The composer is still fading out; its button must be inert.
+    if (find.text('Gönder').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Gönder').first, warnIfMissed: false);
+    }
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      env.server.calls.where((c) => c.$1 == 'submit_answer'),
+      hasLength(1),
+    );
+    expect(
+      env.analytics.events.where(
+        (e) => e.$1 == AnalyticsEvent.activityAnswered,
+      ),
+      hasLength(1),
+    );
+  });
+
   testWidgets('offline: the answer waits on the device, visibly', (
     tester,
   ) async {
@@ -328,14 +359,35 @@ void main() {
 
   testWidgets('a failed load shows a retry, then recovers', (tester) async {
     final env = envFor(Fixtures.text());
-    env.answers.error = const BackendFailure(BackendCode.notFound);
+    env.answers.error = const OfflineFailure();
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
-    expect(find.text('Aradığın şey bulunamadı.'), findsOneWidget);
+    expect(
+      find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
+      findsOneWidget,
+    );
     env.answers.error = null;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
     expect(find.text('Gönder'), findsOneWidget);
+  });
+
+  // Found by the real-backend E2E run (test_e2e/adversary_test.dart): a
+  // link to another couple's item (or a mangled id) said "Bir aksilik oldu"
+  // and offered a retry that could never succeed.
+  testWidgets('an item that is not there says so and leads back to Today', (
+    tester,
+  ) async {
+    final env = envFor(Fixtures.text());
+    env.answers.error = const BackendFailure(BackendCode.notFound);
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    expect(find.text('Bu soru açılamıyor.'), findsOneWidget);
+    expect(find.text('Bir aksilik oldu'), findsNothing);
+    expect(find.text('Tekrar dene'), findsNothing);
+    await tester.tap(find.text("Bugün'e dön"));
+    await tester.pumpAndSettle();
+    expect(find.text('Bu soru açılamıyor.'), findsNothing);
   });
 
   testWidgets('who: names, not pronouns, are what gets quoted', (tester) async {

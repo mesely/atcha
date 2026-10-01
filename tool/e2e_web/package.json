@@ -1,0 +1,12 @@
+{
+  "name": "atcha-e2e-web",
+  "private": true,
+  "description": "Playwright smoke run of the Flutter web build against tool/local_stack. See tool/local_stack/README.md.",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.56.0"
+  }
+}

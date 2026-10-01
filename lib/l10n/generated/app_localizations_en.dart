@@ -1210,6 +1210,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'ve opened every question from the last 30 days together.';
 
   @override
+  String get answerNotFoundTitle => 'This question can\'t be opened.';
+
+  @override
+  String get answerNotFoundBody =>
+      'The link may be old or broken. Today\'s question is waiting for you.';
+
+  @override
   String get todayViewAnswers => 'See the answers';
 
   @override

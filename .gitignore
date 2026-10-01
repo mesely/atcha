@@ -50,3 +50,8 @@ tool/.stack/
 
 # Test output
 test/**/failures/
+
+# E2E outputs and the web smoke run's own dependencies
+test_e2e/screens/
+tool/e2e_web/node_modules/
+tool/e2e_web/package-lock.json

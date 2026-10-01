@@ -148,6 +148,34 @@ void main() {
     expect(fakes.sessions.fetchCount, greaterThan(before));
   });
 
+  // Found by the real-backend E2E run (test_e2e/invite_edges_test.dart):
+  // on the "Kodu gir" half nothing refreshed the session, so a partner who
+  // joined with this user's code went unnoticed after a resume.
+  testWidgets('on "Kodu gir", a resume still notices the partner joined', (
+    tester,
+  ) async {
+    final (fakes, router) = await open(tester);
+    await tester.tap(find.text('Kodu gir'));
+    await settle(tester);
+    fakes.sessions.snapshot = FlowSessions.justConnected();
+    final before = fakes.sessions.fetchCount;
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await settle(tester);
+    await settle(tester);
+    expect(fakes.sessions.fetchCount, greaterThan(before));
+    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(router.state.uri.path, Routes.connected);
+  });
+
   testWidgets('a 0/O/1/I typo is explained instantly and never sent', (
     tester,
   ) async {

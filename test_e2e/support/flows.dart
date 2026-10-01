@@ -39,7 +39,7 @@ Future<String> answerInUi(
       shown = text;
     case 'choice' || 'binary':
       final option = (item['options']! as List).first as Map;
-      shown = ((option['label']! as Map)['tr'])! as String;
+      shown = (option['label']! as Map)['tr']! as String;
       await d.tapText(shown);
     case 'who':
       await d.tapText('Ben');
@@ -125,4 +125,52 @@ Future<void> pullToRefresh(Driver d) async {
     1200,
   );
   await d.settle(rounds: 10);
+}
+
+/// The app's user (already signed up on [Driver.client]) invites a new
+/// partner, who accepts through the API. Returns the partner.
+Future<Partner> linkPartnerApi(Driver d, String partnerName) {
+  return d.api(() async {
+    // Today first, as the app would: it creates the couple's daily item.
+    await d.client.rpc<Object?>(
+      'get_today',
+      params: {'p_timezone': 'Europe/Istanbul'},
+    );
+    final code =
+        (((await d.client.rpc<Object?>('create_invite'))! as List).first
+                as Map)['code']!
+            as String;
+    final partner = await Partner.create(d.env, partnerName);
+    await partner.acceptInvite(code);
+    return partner;
+  });
+}
+
+/// Rows in `analytics_events` named [name] for [userId] (service role).
+Future<int> analyticsCount(Driver d, Admin admin, String userId, String name) =>
+    d.api(() async {
+      final rows = await admin.client
+          .from('analytics_events')
+          .select('id')
+          .eq('user_id', userId)
+          .eq('name', name);
+      return rows.length;
+    });
+
+/// How many `submit_answer` requests left the device while online.
+int submitsSent(Driver d) =>
+    d.network.sent.where((p) => p.endsWith('/rpc/submit_answer')).length;
+
+/// Waits for Today after a launch. A couple linked in the last 48 hours
+/// sees "Bağlandınız" once first; that moment is acknowledged here.
+Future<void> landOnToday(Driver d) async {
+  await d.until(
+    () => d.location() == '/today' || d.location() == '/connected',
+    reason: 'Today (or the one-time connected moment)',
+  );
+  if (d.location() == '/connected') {
+    await d.untilText('Bağlandınız.');
+    await d.tapText('Devam et');
+  }
+  await d.untilLocation('/today');
 }

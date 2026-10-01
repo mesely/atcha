@@ -9,7 +9,6 @@
 @Tags(['e2e'])
 library;
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/driver.dart';
@@ -49,9 +48,9 @@ void main() {
       );
       await d.screenshot('a06_invite');
       // The code on screen is the one the server holds for A.
-      final session = (await d.api(
-        () => d.client.rpc<Object?>('get_session_state'),
-      ))! as Map;
+      final session =
+          (await d.api(() => d.client.rpc<Object?>('get_session_state')))!
+              as Map;
       expect((session['pending_invite']! as Map)['code'], code);
       expect(session['display_name'], 'Ayşe');
 
@@ -65,8 +64,10 @@ void main() {
       final prompt = promptOf(item);
       await d.untilText(prompt);
       expect(
-        d.showsText('Cevabın saklanacak. Partnerin katılınca birlikte '
-            'açacaksınız.'),
+        d.showsText(
+          'Cevabın saklanacak. Partnerin katılınca birlikte '
+          'açacaksınız.',
+        ),
         isTrue,
       );
       expect(d.showsText('Partnerini davet et'), isTrue);
@@ -145,8 +146,8 @@ void main() {
       final bQuote = bItem['format'] == 'text'
           ? bText
           : (((bItem['options'] as List?)?.first as Map?)?['label']
-                    as Map?)?['tr']
-                as String? ??
+                        as Map?)?['tr']
+                    as String? ??
                 '';
       // B now sees exactly two rows: the reveal rule opened both.
       final bAfter = await d.api(() => partner.visibleAnswers(itemId));
@@ -207,10 +208,10 @@ void main() {
       d.expectCleanFrame();
       await d.screenshot('a18_us_history');
 
-      await d.api(admin.dispose);
+      await disposeClient(tester, admin.client);
     } finally {
       await d.dispose();
-      if (b != null) await tester.runAsync(b.dispose);
+      if (b != null) await disposeClient(tester, b.client);
     }
   }, skip: _skip != null);
 }

@@ -42,6 +42,21 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
             ? ConnectMode.enter
             : ConnectMode.invite);
     unawaited(store.setConnectIntent(null));
+    // Whichever half is open, coming back to the app re-reads the session:
+    // the partner may have joined with this user's code meanwhile, and the
+    // listener below then shows "Bağlandınız". (The invite half also polls;
+    // the code half would otherwise never notice.)
+    _lifecycle = AppLifecycleListener(
+      onResume: () => unawaited(ref.read(sessionProvider.notifier).refresh()),
+    );
+  }
+
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   void _back() {

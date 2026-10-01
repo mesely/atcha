@@ -1,0 +1,5 @@
+# `e2e` marks the real-backend suite in test_e2e/ (run explicitly with
+# `flutter test test_e2e`; see tool/local_stack/README.md).
+tags:
+  e2e:
+    timeout: 3m

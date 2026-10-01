@@ -242,7 +242,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     for (final a in view.payload.answers) {
       if (a.userId != session.userId) theirs = a;
     }
-    final myValue = card.pending?.value ?? mine?.value;
+    // A delivered entry still quotes the answer until the refreshed
+    // payload (with your row) arrives.
+    final myValue = card.pending?.value ?? mine?.value ?? pending?.value;
     String? quote(AnswerValue? v, {required bool isMine}) => v == null
         ? null
         : answerText(

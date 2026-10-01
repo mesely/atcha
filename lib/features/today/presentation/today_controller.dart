@@ -60,15 +60,25 @@ class TodayController extends AsyncNotifier<TodayView> {
         .fetch(userId: userId, timezone: timezone);
   }
 
+  /// Bumped by every refresh; only the newest one may write the state.
+  int _generation = 0;
+
   /// Re-reads Today. Keeps what is on screen if it fails.
+  ///
+  /// Refreshes overlap (returning from the answer screen, the outbox
+  /// reporting delivery, pull-to-refresh, resume). A slower, older response
+  /// must not overwrite a newer one: one fetched before the answer landed
+  /// would put "Cevapla" back on a question already answered.
   Future<void> refresh() async {
     final userId = ref.read(sessionProvider).value?.userId;
     if (userId == null) return;
+    final generation = ++_generation;
+    bool stale() => !ref.mounted || generation != _generation;
     try {
       final payload = await _fetch(userId);
-      if (ref.mounted) state = AsyncData(TodayView(payload: payload));
+      if (!stale()) state = AsyncData(TodayView(payload: payload));
     } on Object catch (e) {
-      if (!ref.mounted) return;
+      if (stale()) return;
       final failure = mapError(e);
       final current = state.value;
       state = current == null

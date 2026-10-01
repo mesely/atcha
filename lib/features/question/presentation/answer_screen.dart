@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/outbox.dart';
 import '../../../core/supabase/failure.dart';
@@ -154,6 +156,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     AnswerValue? prediction,
     required bool firstAnswer,
   }) async {
+    if (!_acceptsSubmit(firstAnswer: firstAnswer)) return;
     final normalized = AnswerRules.normalize(value);
     final guess = prediction == null ? null : AnswerRules.normalize(prediction);
     unawaited(HapticFeedback.lightImpact());
@@ -188,6 +191,21 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
             ),
       );
     }
+  }
+
+  /// Whether a tap on the composer's action is a new submission. A second
+  /// tap in the same frame, or a tap on the composer while it fades out
+  /// (the old button stays hit-testable during the switch), would otherwise
+  /// queue the same answer again under a new client id: a second request,
+  /// a second `activity_answered` event, and a needless overwrite.
+  bool _acceptsSubmit({required bool firstAnswer}) {
+    // Edits and predictions are submitted from their own mode, which the
+    // first submission ends.
+    if (!firstAnswer) return _editing || _predicting;
+    if (_optimistic == null && _submittedId == null) return true;
+    // Already sent from here: only a refused submission may be redone.
+    final pending = ref.read(pendingAnswerProvider(_itemId)).value;
+    return pending?.status == OutboxStatus.failed;
   }
 
   Future<void> _reveal() async {
@@ -801,13 +819,23 @@ class _ErrorBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = mapError(error);
     return _Page(
       children: [
         const SizedBox(height: AtchaSpace.x3l),
-        ErrorState(
-          message: mapError(error).message(context.l10n),
-          onRetry: onRetry,
-        ),
+        // A link to an item that isn't there (or isn't this couple's) is
+        // not "something went wrong", and retrying can't help: say so, and
+        // point at today's question.
+        if (failure case BackendFailure(code: BackendCode.notFound))
+          EmptyState(
+            title: l10n.answerNotFoundTitle,
+            message: l10n.answerNotFoundBody,
+            actionLabel: l10n.joinBackToToday,
+            onAction: () => context.go(Routes.today),
+          )
+        else
+          ErrorState(message: failure.message(l10n), onRetry: onRetry),
       ],
     );
   }

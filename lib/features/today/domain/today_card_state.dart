@@ -120,16 +120,19 @@ TodayCardState? todayCardState(
 }) {
   if (item == null) return null;
   final status = item.status;
-  // A delivered entry is history: the server status already includes it.
+  // Only an entry still on its way has a delivery status to report.
   final live = pending != null && !pending.delivered ? pending : null;
-  final myAnswered = status.myAnswered || live != null;
+  // A delivered entry is on the server, even when [item] was read before
+  // it landed (the refresh that delivery triggers is still in flight).
+  // Trusting only the status here flashed "Cevapla" back for a moment.
+  final myAnswered = status.myAnswered || pending != null;
   final delivery = switch (live?.status) {
     null || OutboxStatus.sent => TodayDelivery.none,
     OutboxStatus.queued || OutboxStatus.sending => TodayDelivery.sending,
     OutboxStatus.waiting => TodayDelivery.waiting,
     OutboxStatus.failed => TodayDelivery.failed,
   };
-  final hasPrediction = (live?.prediction ?? myAnswer?.prediction) != null;
+  final hasPrediction = (pending?.prediction ?? myAnswer?.prediction) != null;
   // Only while the partner hasn't answered: once both have, the reveal is
   // immediate and a guess could no longer be made blind.
   final canPredict =

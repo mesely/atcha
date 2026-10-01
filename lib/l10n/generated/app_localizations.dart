@@ -1898,6 +1898,18 @@ abstract class AppLocalizations {
   /// **'Son 30 günün bütün sorularını birlikte açtınız.'**
   String get openEmptyBody;
 
+  /// No description provided for @answerNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru açılamıyor.'**
+  String get answerNotFoundTitle;
+
+  /// No description provided for @answerNotFoundBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı eskimiş ya da hatalı olabilir. Bugünün sorusu seni bekliyor.'**
+  String get answerNotFoundBody;
+
   /// No description provided for @todayViewAnswers.
   ///
   /// In tr, this message translates to:

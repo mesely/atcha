@@ -60,6 +60,10 @@ class SupabaseAnswerRepository implements AnswerRepository {
 
   @override
   Future<ActivityItem> fetchItem(String itemId) => _guard(() async {
+    // `/answer/<id>` comes from links and notifications; an id that is not
+    // a UUID can't name an item, and Postgres would answer it with a type
+    // error that reads as "something went wrong, retry".
+    if (!isItemId(itemId)) throw const BackendFailure(BackendCode.notFound);
     final [row, status] = await Future.wait<Object?>([
       _client
           .from('activity_items')
@@ -82,6 +86,7 @@ class SupabaseAnswerRepository implements AnswerRepository {
 
   @override
   Future<ItemStatus> fetchStatus(String itemId) => _guard(() async {
+    if (!isItemId(itemId)) throw const BackendFailure(BackendCode.notFound);
     final status = await _client.rpc<Object?>(
       'item_status',
       params: {'p_item': itemId},
@@ -150,6 +155,14 @@ class SupabaseAnswerRepository implements AnswerRepository {
     ];
   });
 }
+
+final _uuid = RegExp(
+  r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+  caseSensitive: false,
+);
+
+/// Whether [id] can be an item id (items are keyed by UUID).
+bool isItemId(String id) => _uuid.hasMatch(id);
 
 final answerRepositoryProvider = Provider<AnswerRepository>(
   (ref) => SupabaseAnswerRepository(ref.watch(supabaseClientProvider)),

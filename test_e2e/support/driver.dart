@@ -5,6 +5,7 @@
 // isolates answer) and a frame on the fake clock (microtasks, timers,
 // animations), until the UI shows what the step expects.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -40,6 +41,7 @@ class Driver {
   late SharedPreferences prefs;
   late SupabaseClient client;
   final network = SwitchableNetwork();
+  SemanticsHandle? _semantics;
 
   /// What the app's connectivity provider reports (the OS signal).
   final connectivity = StreamController<bool>.broadcast();
@@ -61,9 +63,10 @@ class Driver {
     addTearDown(view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     debugDisableShadows = false;
-    final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
+    _semantics = tester.ensureSemantics();
 
+    // test_e2e/ is a test directory the analyzer doesn't recognise as one.
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues(prefs);
     this.prefs = await SharedPreferences.getInstance();
     client = (await tester.runAsync(() async => appClient(env, network)))!;
@@ -95,6 +98,26 @@ class Driver {
   Future<void> kill() async {
     await tester.pumpWidget(const SizedBox());
     await settle();
+  }
+
+  /// Kills the app and starts it again, the way a phone does: storage
+  /// survives, the auth session is recovered from what supabase_flutter
+  /// would have persisted, and the device's connectivity is whatever
+  /// [online] says.
+  Future<void> relaunch({bool online = true}) async {
+    final session = client.auth.currentSession;
+    final persisted = session == null ? null : jsonEncode(session.toJson());
+    await kill();
+    final old = client;
+    network.online = online;
+    _deviceOnline = online;
+    client = (await tester.runAsync(() async {
+      final next = appClient(env, network);
+      if (persisted != null) await next.auth.recoverSession(persisted);
+      return next;
+    }))!;
+    await disposeClient(tester, old);
+    await launch();
   }
 
   /// Takes the device off the network (requests are refused) and tells the
@@ -161,9 +184,11 @@ class Driver {
     final watch = Stopwatch()..start();
     while (!condition()) {
       if (watch.elapsed > timeout) {
-        fail('Timed out after ${timeout.inSeconds}s waiting for: $reason\n'
-            'Location: ${location()}\n'
-            'Visible text:\n  ${visibleTexts().join('\n  ')}');
+        fail(
+          'Timed out after ${timeout.inSeconds}s waiting for: $reason\n'
+          'Location: ${location()}\n'
+          'Visible text:\n  ${visibleTexts().join('\n  ')}',
+        );
       }
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 30)),
@@ -187,14 +212,43 @@ class Driver {
     Duration timeout = const Duration(seconds: 25),
   }) => untilFound(find.text(text), timeout: timeout);
 
+  /// Polls the backend (outside the fake clock) until [check] holds,
+  /// pumping frames in between so the app keeps running.
+  Future<void> untilServer(
+    Future<bool> Function() check, {
+    required String reason,
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final watch = Stopwatch()..start();
+    while (!(await tester.runAsync(check) ?? false)) {
+      if (watch.elapsed > timeout) {
+        fail(
+          'Timed out after ${timeout.inSeconds}s waiting for the server: '
+          '$reason',
+        );
+      }
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+    }
+  }
+
+  /// Waits until some text on screen contains [needle].
+  Future<void> untilShows(
+    String needle, {
+    Duration timeout = const Duration(seconds: 25),
+  }) => until(
+    () => showsText(needle),
+    reason: 'text containing "$needle"',
+    timeout: timeout,
+  );
+
   Future<void> untilLocation(
     String path, {
     Duration timeout = const Duration(seconds: 25),
-  }) => until(
-    () => location() == path,
-    reason: 'route $path',
-    timeout: timeout,
-  );
+  }) =>
+      until(() => location() == path, reason: 'route $path', timeout: timeout);
 
   /// Runs real async work (API calls of the partner, admin assertions)
   /// outside the fake clock.
@@ -214,7 +268,8 @@ class Driver {
     }
   }
 
-  GoRouter get router => GoRouter.of(tester.element(find.byType(Navigator).first));
+  GoRouter get router =>
+      GoRouter.of(tester.element(find.byType(Navigator).first));
 
   /// Every Text / RichText string on screen, for diagnostics and leak
   /// checks.
@@ -253,14 +308,15 @@ class Driver {
       await settle(rounds: 3);
     }
     if (finder.hitTestable().evaluate().isEmpty) {
-      fail('Never scrolled into view: ${finder.describeMatch(Plurality.one)}\n'
-          'Visible text:\n  ${visibleTexts().join('\n  ')}');
+      fail(
+        'Never scrolled into view: ${finder.describeMatch(Plurality.one)}\n'
+        'Visible text:\n  ${visibleTexts().join('\n  ')}',
+      );
     }
   }
 
   /// Taps the control whose accessibility label is [label] (icon buttons).
-  Future<void> tapLabel(String label) =>
-      tap(find.bySemanticsLabel(label));
+  Future<void> tapLabel(String label) => tap(find.bySemanticsLabel(label));
 
   Future<void> tap(Finder finder) async {
     await untilFound(finder);
@@ -288,9 +344,8 @@ class Driver {
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
       Directory(screensDir).createSync(recursive: true);
-      File('$screensDir/$name.png').writeAsBytesSync(
-        bytes!.buffer.asUint8List(),
-      );
+      File('$screensDir/$name.png')
+          .writeAsBytesSync(bytes!.buffer.asUint8List());
     });
   }
 
@@ -306,12 +361,22 @@ class Driver {
     await tester.pumpWidget(const SizedBox());
     await settle(rounds: 2);
     debugDisableShadows = true;
-    await connectivity.close();
-    await tester.runAsync(() async {
-      await client.dispose();
-    });
+    _semantics?.dispose();
+    _semantics = null;
+    unawaited(connectivity.close());
+    await disposeClient(tester, client);
   }
 }
+
+/// Disposes a Supabase client without letting a stuck teardown (the JSON
+/// isolate, a realtime socket that never opened) hang the test.
+Future<void> disposeClient(WidgetTester tester, SupabaseClient client) =>
+    tester.runAsync(
+      () => client.dispose().timeout(
+        const Duration(seconds: 2),
+        onTimeout: () {},
+      ),
+    );
 
 /// Lets real sockets work inside widget tests (flutter_test answers every
 /// HTTP request with 400 otherwise).

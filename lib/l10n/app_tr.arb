@@ -778,6 +778,8 @@
   "openStatusNone": "Henüz cevap yok",
   "openEmptyTitle": "Hepsi açıldı.",
   "openEmptyBody": "Son 30 günün bütün sorularını birlikte açtınız.",
+  "answerNotFoundTitle": "Bu soru açılamıyor.",
+  "answerNotFoundBody": "Bağlantı eskimiş ya da hatalı olabilir. Bugünün sorusu seni bekliyor.",
   "todayViewAnswers": "Cevaplara bak",
   "quoted": "“{text}”",
   "@quoted": {

@@ -1194,6 +1194,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openEmptyBody => 'Son 30 günün bütün sorularını birlikte açtınız.';
 
   @override
+  String get answerNotFoundTitle => 'Bu soru açılamıyor.';
+
+  @override
+  String get answerNotFoundBody =>
+      'Bağlantı eskimiş ya da hatalı olabilir. Bugünün sorusu seni bekliyor.';
+
+  @override
   String get todayViewAnswers => 'Cevaplara bak';
 
   @override

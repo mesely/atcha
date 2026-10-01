@@ -300,6 +300,8 @@
   "openStatusNone": "No answers yet",
   "openEmptyTitle": "All opened.",
   "openEmptyBody": "You've opened every question from the last 30 days together.",
+  "answerNotFoundTitle": "This question can't be opened.",
+  "answerNotFoundBody": "The link may be old or broken. Today's question is waiting for you.",
   "todayViewAnswers": "See the answers",
   "quoted": "“{text}”"
 }
