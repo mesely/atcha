@@ -9,15 +9,23 @@ import '../features/auth/presentation/welcome_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
 import '../features/couple/presentation/connected_moment.dart';
 import '../features/couple/presentation/join_screen.dart';
+import '../features/dates/presentation/date_ideas_screen.dart';
+import '../features/dates/presentation/important_dates_screen.dart';
+import '../features/memories/presentation/memory_detail_screen.dart';
+import '../features/memories/presentation/memory_editor_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/play/presentation/game_screen.dart';
+import '../features/play/presentation/play_screen.dart';
+import '../features/play/presentation/session_screen.dart';
+import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
 import '../features/session/domain/session_snapshot.dart';
 import '../features/session/presentation/session_controller.dart';
+import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/us/presentation/us_screen.dart';
 import 'deep_links.dart';
-import 'placeholder_screens.dart';
 import 'splash_screen.dart';
 
 /// Route paths. Features navigate with these, never with string literals.
@@ -34,6 +42,18 @@ abstract final class Routes {
   static const us = '/us';
   static const open = '/open';
   static const settings = '/settings';
+  static const dateIdeas = '/play/ideas';
+  static const importantDates = '/dates';
+  static const newMemory = '/memories/new';
+
+  static String game(String gameTypeId) => '/play/game/$gameTypeId';
+  static String session(String activityId) => '/play/session/$activityId';
+  static String memory(String memoryId) => '/memories/$memoryId';
+  static String editMemory(String memoryId) => '/memories/$memoryId/edit';
+  static String premium({String? source}) => Uri(
+    path: '/premium',
+    queryParameters: source == null ? null : {'source': source},
+  ).toString();
 
   static String join(String code) => '/join/${Uri.encodeComponent(code)}';
   static String answer(String itemId) => '/answer/$itemId';
@@ -159,10 +179,44 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.settings,
-        builder: (context, _) => PlaceholderScreen(
-          title: context.l10n.settingsTitle,
-          showBack: true,
-        ),
+        builder: (context, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/premium',
+        builder: (context, state) =>
+            PaywallScreen(source: state.uri.queryParameters['source']),
+      ),
+      GoRoute(
+        path: Routes.dateIdeas,
+        builder: (context, _) => const DateIdeasScreen(),
+      ),
+      GoRoute(
+        path: '/play/game/:gameTypeId',
+        builder: (context, state) =>
+            GameScreen(gameTypeId: state.pathParameters['gameTypeId']!),
+      ),
+      GoRoute(
+        path: '/play/session/:activityId',
+        builder: (context, state) =>
+            SessionScreen(activityId: state.pathParameters['activityId']!),
+      ),
+      GoRoute(
+        path: Routes.importantDates,
+        builder: (context, _) => const ImportantDatesScreen(),
+      ),
+      GoRoute(
+        path: Routes.newMemory,
+        builder: (context, _) => const MemoryEditorScreen(),
+      ),
+      GoRoute(
+        path: '/memories/:memoryId',
+        builder: (context, state) =>
+            MemoryDetailScreen(memoryId: state.pathParameters['memoryId']!),
+      ),
+      GoRoute(
+        path: '/memories/:memoryId/edit',
+        builder: (context, state) =>
+            MemoryEditorScreen(memoryId: state.pathParameters['memoryId']),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -179,8 +233,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.play,
-                builder: (context, _) =>
-                    PlaceholderScreen(title: context.l10n.navPlay),
+                builder: (context, _) => const PlayScreen(),
               ),
             ],
           ),
