@@ -1,0 +1,112 @@
+// Firebase Cloud Messaging HTTP v1 sender. APNs delivery goes through FCM
+// (upload the APNs auth key in Firebase project settings).
+//
+// Payload contract: a localized notification body plus data `{kind, ref_id}`.
+// Nothing else — no content, no names in data.
+
+import { ConfigError, UpstreamError } from './errors.ts';
+import { GoogleTokenProvider, parseServiceAccount, SCOPE_FCM } from './google_auth.ts';
+import type { EnvGetter, FetchFn } from './http.ts';
+import { isObject } from './jwt.ts';
+
+export interface FcmMessage {
+  token: string;
+  body: string;
+  kind: string;
+  refId: string | null;
+}
+
+/**
+ * ok          delivered to FCM
+ * invalid     token is dead (UNREGISTERED / INVALID_ARGUMENT about the token): delete it
+ * retry       transient (429/5xx/network): leave the outbox row for the next run
+ * failed      permanent non-token error (e.g. our payload or credentials)
+ */
+export type FcmResult = 'ok' | 'invalid' | 'retry' | 'failed';
+
+export interface FcmSender {
+  send(msg: FcmMessage): Promise<FcmResult>;
+}
+
+export function fcmProjectFromEnv(env: EnvGetter): { projectId: string; json: string } | null {
+  const json = env('FCM_SERVICE_ACCOUNT_JSON');
+  if (!json) return null;
+  const sa = parseServiceAccount(json);
+  if (!sa.project_id || !/^[a-z0-9-]{4,64}$/.test(sa.project_id)) {
+    throw new ConfigError('fcm_project_id_missing');
+  }
+  return { projectId: sa.project_id, json };
+}
+
+export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
+  return {
+    message: {
+      token: msg.token,
+      notification: { body: msg.body },
+      data: { kind: msg.kind, ref_id: msg.refId ?? '' },
+      android: { priority: 'high' },
+      apns: { headers: { 'apns-priority': '10' }, payload: { aps: { sound: 'default' } } },
+    },
+  };
+}
+
+/** Classifies an FCM v1 error response. */
+export function classifyFcmError(status: number, body: unknown): FcmResult {
+  const err = isObject(body) && isObject(body.error) ? body.error : {};
+  const details = Array.isArray(err.details) ? err.details.filter(isObject) : [];
+  const codes = details.map((d) => d.errorCode).filter((c): c is string => typeof c === 'string');
+  const message = typeof err.message === 'string' ? err.message : '';
+  // Only FCM's explicit error codes (never a bare 404, which a wrong project id
+  // would also produce) mark a token as dead.
+  if (codes.includes('UNREGISTERED')) return 'invalid';
+  if (codes.includes('INVALID_ARGUMENT') || err.status === 'INVALID_ARGUMENT') {
+    // INVALID_ARGUMENT also covers malformed payloads; only drop the token when
+    // FCM says the token itself is bad, so a bug on our side can't wipe tokens.
+    const aboutToken = /registration token|message\.token/i.test(message) ||
+      details.some((d) =>
+        Array.isArray(d.fieldViolations) &&
+        d.fieldViolations.some((v) => isObject(v) && v.field === 'message.token')
+      );
+    return aboutToken ? 'invalid' : 'failed';
+  }
+  if (codes.includes('SENDER_ID_MISMATCH')) return 'invalid';
+  if (status === 429 || status >= 500) return 'retry';
+  return 'failed';
+}
+
+export class FcmClient implements FcmSender {
+  private readonly tokens: GoogleTokenProvider;
+
+  constructor(
+    private readonly projectId: string,
+    saJson: string,
+    private readonly fetchFn: FetchFn,
+    now = Date.now,
+  ) {
+    this.tokens = new GoogleTokenProvider(parseServiceAccount(saJson), SCOPE_FCM, fetchFn, now);
+  }
+
+  async send(msg: FcmMessage): Promise<FcmResult> {
+    const access = await this.tokens.token();
+    let res: Response;
+    try {
+      res = await this.fetchFn(`https://fcm.googleapis.com/v1/projects/${this.projectId}/messages:send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${access}` },
+        body: JSON.stringify(buildFcmPayload(msg)),
+      });
+    } catch {
+      return 'retry';
+    }
+    if (res.ok) {
+      await res.body?.cancel();
+      return 'ok';
+    }
+    const body = await res.json().catch(() => null);
+    const result = classifyFcmError(res.status, body);
+    if ((res.status === 401 || res.status === 403) && result !== 'invalid') {
+      throw new UpstreamError('fcm_auth_rejected', res.status);
+    }
+    return result;
+  }
+}

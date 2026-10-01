@@ -1,0 +1,14 @@
+name: atcha_backend_test
+description: Integration and adversarial security tests for the ATCHA Supabase backend (runs against tool/local_stack).
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  supabase: ^2.16.2
+  postgres: ^3.5.17
+  http: ^1.6.0
+  crypto: ^3.0.6
+  test: ^1.32.0

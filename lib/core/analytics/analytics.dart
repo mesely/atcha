@@ -1,0 +1,107 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../supabase/supabase_providers.dart';
+
+/// Product events. Mirrors the `analytics_events.name` check constraint in
+/// `supabase/migrations/20261001000800_account.sql`; anything else is
+/// dropped server-side, so it can't be expressed here.
+enum AnalyticsEvent {
+  onboardingStarted('onboarding_started'),
+  onboardingCompleted('onboarding_completed'),
+  partnerInviteCreated('partner_invite_created'),
+  partnerInviteShared('partner_invite_shared'),
+  partnerConnected('partner_connected'),
+  dailyActivityOpened('daily_activity_opened'),
+  activityAnswered('activity_answered'),
+  revealCompleted('reveal_completed'),
+  reactionAdded('reaction_added'),
+  gameStarted('game_started'),
+  gameCompleted('game_completed'),
+  memoryCreated('memory_created'),
+  premiumViewed('premium_viewed'),
+  purchaseStarted('purchase_started'),
+  purchaseCompleted('purchase_completed'),
+  purchaseCancelled('purchase_cancelled'),
+  purchaseRestored('purchase_restored'),
+  notificationOpened('notification_opened'),
+  dateIdeaSaved('date_idea_saved');
+
+  const AnalyticsEvent(this.wire);
+
+  final String wire;
+}
+
+/// The only property keys `track` keeps. None of them can carry content
+/// (answers, names, notes): rule 6 of the architecture.
+enum AnalyticsProp {
+  gameType('game_type'),
+  packId('pack_id'),
+  source('source'),
+  platform('platform'),
+  step('step'),
+  format('format'),
+  productId('product_id'),
+  count('count');
+
+  const AnalyticsProp(this.wire);
+
+  final String wire;
+}
+
+/// Values the server accepts: strings, numbers, booleans whose JSON text is
+/// at most 64 characters.
+const int analyticsMaxValueLength = 64;
+
+/// Keeps only scalar values within the server's length limit and converts
+/// keys to their wire names. Exposed for tests.
+Map<String, Object> sanitizeAnalyticsProps(Map<AnalyticsProp, Object?> props) {
+  final clean = <String, Object>{};
+  for (final MapEntry(:key, :value) in props.entries) {
+    final jsonLength = switch (value) {
+      // JSON text of a string includes its quotes.
+      final String s => s.length + 2,
+      final num n when n.isFinite => n.toString().length,
+      final bool b => b.toString().length,
+      _ => null,
+    };
+    if (jsonLength != null && jsonLength <= analyticsMaxValueLength) {
+      clean[key.wire] = value!;
+    }
+  }
+  return clean;
+}
+
+/// First-party, content-free product analytics.
+abstract interface class Analytics {
+  /// Records [event]. Never throws and never blocks the user's action.
+  Future<void> track(
+    AnalyticsEvent event, {
+    Map<AnalyticsProp, Object?> props = const {},
+  });
+}
+
+/// Sends events through the `track` RPC.
+class SupabaseAnalytics implements Analytics {
+  SupabaseAnalytics(this._rpc);
+
+  final RpcInvoker _rpc;
+
+  @override
+  Future<void> track(
+    AnalyticsEvent event, {
+    Map<AnalyticsProp, Object?> props = const {},
+  }) async {
+    try {
+      await _rpc('track', {
+        'p_name': event.wire,
+        'p_props': sanitizeAnalyticsProps(props),
+      });
+    } on Object {
+      // Analytics must never surface an error or fail the action it observes.
+    }
+  }
+}
+
+final analyticsProvider = Provider<Analytics>(
+  (ref) => SupabaseAnalytics(ref.watch(rpcInvokerProvider)),
+);

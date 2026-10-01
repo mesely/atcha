@@ -1,0 +1,58 @@
+import 'package:atcha/app/app.dart';
+import 'package:atcha/app/router.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+Future<void> _pumpApp(WidgetTester tester, Locale deviceLocale) async {
+  tester.platformDispatcher.localesTestValue = [deviceLocale];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  await tester.pumpWidget(const ProviderScope(child: AtchaApp()));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('three tabs in Turkish, tab switching', (tester) async {
+    await _pumpApp(tester, const Locale('tr', 'TR'));
+
+    expect(find.text('Bugün'), findsWidgets);
+    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Biz'), findsOneWidget);
+
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+    final router = GoRouter.of(tester.element(find.text('Oyna').first));
+    expect(router.state.uri.path, Routes.play);
+  });
+
+  testWidgets('English device gets English labels', (tester) async {
+    await _pumpApp(tester, const Locale('en', 'US'));
+    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Us'), findsOneWidget);
+  });
+
+  testWidgets('invite links land on /join/<code>', (tester) async {
+    await _pumpApp(tester, const Locale('tr', 'TR'));
+    final router = GoRouter.of(tester.element(find.text('Oyna')));
+
+    router.go('/i/K7QM2X');
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/join/K7QM2X');
+    expect(find.text('K7QM2X'), findsOneWidget);
+  });
+
+  test('locale: English only when asked for', () {
+    const supported = [Locale('tr'), Locale('en')];
+    expect(
+      resolveAtchaLocale(const Locale('en', 'GB'), supported),
+      const Locale('en'),
+    );
+    expect(
+      resolveAtchaLocale(const Locale('de'), supported),
+      const Locale('tr'),
+    );
+    expect(resolveAtchaLocale(null, supported), const Locale('tr'));
+  });
+}

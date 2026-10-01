@@ -1,0 +1,52 @@
+import 'dart:typed_data';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'pump.dart';
+
+/// Allowed share of differing pixels before a golden fails. Font
+/// rasterization differs slightly between hosts; layout regressions don't.
+const double goldenTolerance = 0.005;
+
+class _TolerantComparator extends LocalFileComparator {
+  _TolerantComparator(super.testFile);
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+    if (result.passed || result.diffPercent <= goldenTolerance) {
+      result.dispose();
+      return true;
+    }
+    final error = await generateFailureOutput(result, golden, basedir);
+    result.dispose();
+    throw FlutterError(error);
+  }
+}
+
+void installTolerantGoldenComparator() {
+  final current = goldenFileComparator;
+  if (current is LocalFileComparator) {
+    goldenFileComparator = _TolerantComparator(
+      Uri.parse('${current.basedir}test.dart'),
+    );
+  }
+}
+
+/// Compares the whole screen with `test/goldens/<name>_<device>.png`.
+///
+/// Call from a test file that lives one directory below `test/`.
+Future<void> expectScreenGolden(String name, AtchaDevice device) async {
+  try {
+    await expectLater(
+      find.byType(WidgetsApp).first,
+      matchesGoldenFile('../goldens/${name}_${device.name}.png'),
+    );
+  } finally {
+    debugDisableShadows = true;
+  }
+}

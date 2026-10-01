@@ -1,0 +1,153 @@
+{
+  "@@locale": "tr",
+  "appName": "ATCHA",
+  "commonRetry": "Tekrar dene",
+  "commonCancel": "Vazgeç",
+  "commonClose": "Kapat",
+  "commonContinue": "Devam et",
+  "commonDone": "Tamam",
+  "commonLoading": "Yükleniyor",
+  "commonSkipForNow": "Şimdilik geç",
+  "commonSelected": "Seçili",
+  "navToday": "Bugün",
+  "navPlay": "Oyna",
+  "navUs": "Biz",
+  "you": "Sen",
+  "partnerFallbackName": "Partnerin",
+  "coupleMarkLabel": "Profil ve ayarlar",
+  "answerHidden": "Cevap gizli",
+  "answerHiddenAnswered": "Cevaplandı, ikiniz de cevaplayınca açılacak",
+  "revealCompleted": "Cevaplar açıldı",
+  "reactionHeart": "Sevdim",
+  "reactionMeToo": "Ben de",
+  "reactionDidntKnow": "Bilmiyordum",
+  "reactionLetsTalk": "Konuşalım",
+  "reactionPartnerSaid": "{name} “{reaction}” dedi.",
+  "@reactionPartnerSaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reaction": {
+        "type": "String"
+      }
+    }
+  },
+  "reactionBarLabel": "Bir tepki bırak",
+  "statusSending": "Gönderiliyor",
+  "statusSent": "Gönderildi",
+  "statusWaiting": "Bağlantı bekleniyor",
+  "statusFailed": "Gönderilemedi",
+  "statusOffline": "Çevrimdışı, cevabın cihazında saklı",
+  "offlineBanner": "Çevrimdışısın. Cevapların saklanıyor, bağlantı gelince gönderilecek.",
+  "stepProgress": "Adım {current}/{total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOf": "{current}/{total}",
+  "@progressOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "charactersRemaining": "{count, plural, =0{Karakter sınırına ulaştın} other{{count} karakter kaldı}}",
+  "@charactersRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeNew": "Yeni",
+  "countBadgeLabel": "{count, plural, other{{count} yeni}}",
+  "@countBadgeLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scaleValueLabel": "{value}/{max}",
+  "@scaleValueLabel": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "typeToConfirm": "Onaylamak için “{word}” yaz.",
+  "@typeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDragHandle": "Kapatmak için aşağı kaydır",
+  "mediaTileMore": "+{count}",
+  "@mediaTileMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorTitle": "Bir aksilik oldu",
+  "emptyGenericTitle": "Henüz burada bir şey yok",
+  "failureOffline": "Bağlantı yok. İnternete bağlanınca tekrar dene.",
+  "failureTimeout": "Yanıt gecikti. Birazdan tekrar dene.",
+  "failureNotAuthenticated": "Oturumun sona ermiş. Lütfen yeniden giriş yap.",
+  "failureAuthInvalidCredentials": "E-posta ya da şifre hatalı.",
+  "failureAuth": "Giriş yapılamadı. Biraz sonra tekrar dene.",
+  "failureInviteInvalid": "Bu davet artık geçerli değil. Yeni bir kod isteyebilirsin.",
+  "failureInviteExpired": "Bu davetin süresi dolmuş. Yeni bir kod isteyebilirsin.",
+  "failureInviteOwn": "Bu senin kendi davet kodun. Partnerinle paylaşabilirsin.",
+  "failureInviteUnavailable": "Bu kod başka bir çifte ait.",
+  "failureAlreadyConnected": "Zaten bir çiftin parçasısın.",
+  "failureAlreadyRevealed": "Cevaplar açıldı, artık değiştirilemez.",
+  "failurePremiumRequired": "Bu içerik Premium ile açılıyor.",
+  "failureFreeLimitReached": "Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.",
+  "failurePartnerRequired": "Bunun için partnerinin de katılması gerekiyor.",
+  "failurePredictionRequired": "Devam etmeden önce bir tahmin bırak.",
+  "failureToneNotEnabled": "Bu tür sorular için ikinizin de onayı gerekiyor.",
+  "failureTooManyPhotos": "Fotoğraf sınırına ulaştınız.",
+  "failureRateLimited": "Biraz yavaşlayalım. Birkaç dakika sonra tekrar dene.",
+  "failureNotFound": "Aradığın şey bulunamadı.",
+  "failureInvalidAnswer": "Bu cevap kaydedilemedi. Lütfen kontrol et.",
+  "failureInvalidName": "Lütfen geçerli bir ad yaz.",
+  "failureInvalidDate": "Lütfen geçerli bir tarih seç.",
+  "failureNoContent": "Şu an gösterilecek yeni içerik yok.",
+  "failureInvalidRequest": "Bu işlem şu an yapılamıyor.",
+  "failureUnknown": "Beklenmedik bir şey oldu. Tekrar dene.",
+  "envMissingTitle": "Yapılandırma eksik",
+  "envMissingBody": "SUPABASE_URL ve SUPABASE_ANON_KEY değerleri --dart-define ile verilmeli.",
+  "welcomeTitle": "Her gün biraz daha yakın.",
+  "welcomeStart": "Başla",
+  "welcomeHaveCode": "Davet kodum var",
+  "settingsTitle": "Ayarlar",
+  "placeholderBody": "Bu sayfa hazırlanıyor.",
+  "quoted": "“{text}”",
+  "@quoted": {
+    "description": "A line quoted back from the past, with typographic quotes.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
+}

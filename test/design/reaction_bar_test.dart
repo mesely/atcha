@@ -1,0 +1,140 @@
+import 'package:atcha/design/design.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/pump.dart';
+
+class _Harness extends StatefulWidget {
+  const _Harness({this.initial});
+
+  final AtchaReaction? initial;
+
+  @override
+  State<_Harness> createState() => _HarnessState();
+}
+
+class _HarnessState extends State<_Harness> {
+  late AtchaReaction? selected = widget.initial;
+  final changes = <AtchaReaction?>[];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: Padding(
+      padding: const EdgeInsets.all(AtchaSpace.gutter),
+      child: ReactionBar(
+        selected: selected,
+        partnerName: 'Hilal',
+        partnerReaction: AtchaReaction.letsTalk,
+        onChanged: (r) => setState(() {
+          changes.add(r);
+          selected = r;
+        }),
+      ),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('tapping selects, tapping again clears', (tester) async {
+    await pumpScreen(tester, const _Harness());
+    final state = tester.state<_HarnessState>(find.byType(_Harness));
+
+    await tester.tap(find.text('Bilmiyordum'));
+    await tester.pump();
+    expect(state.selected, AtchaReaction.didntKnow);
+
+    await tester.tap(find.text('Ben de'));
+    await tester.pump();
+    expect(state.selected, AtchaReaction.meToo);
+
+    await tester.tap(find.text('Ben de'));
+    await tester.pump();
+    expect(state.changes, [AtchaReaction.didntKnow, AtchaReaction.meToo, null]);
+  });
+
+  testWidgets('selection is exposed to assistive tech', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpScreen(tester, const _Harness(initial: AtchaReaction.heart));
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Sevdim')),
+      matchesSemantics(
+        label: 'Sevdim',
+        isButton: true,
+        isSelected: true,
+        hasSelectedState: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Konuşalım')),
+      matchesSemantics(
+        label: 'Konuşalım',
+        isButton: true,
+        hasSelectedState: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('partner reaction is shown as text', (tester) async {
+    await pumpScreen(tester, const _Harness());
+    expect(find.text('Hilal “Konuşalım” dedi.'), findsOneWidget);
+  });
+
+  testWidgets('every target is at least 48×48', (tester) async {
+    await pumpScreen(tester, const _Harness());
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  });
+
+  testWidgets('API values match the react RPC', (tester) async {
+    expect(AtchaReaction.values.map((r) => r.apiValue), [
+      'heart',
+      'me_too',
+      'didnt_know',
+      'lets_talk',
+    ]);
+    expect(AtchaReaction.fromApi('lets_talk'), AtchaReaction.letsTalk);
+    expect(AtchaReaction.fromApi(null), isNull);
+  });
+
+  for (final scale in [1.0, 1.5, 2.0]) {
+    for (final device in [AtchaDevice.small, AtchaDevice.standard]) {
+      testWidgets('no overflow at ${scale}x on ${device.name}', (tester) async {
+        await pumpScreen(
+          tester,
+          const _Harness(),
+          device: device,
+          textScale: scale,
+        );
+        expect(tester.takeException(), isNull);
+        // Labels never break mid-word: each fits on one line.
+        for (final label in ['Sevdim', 'Ben de', 'Bilmiyordum', 'Konuşalım']) {
+          final paragraph = tester.renderObject<RenderParagraph>(
+            find.text(label),
+          );
+          expect(paragraph.didExceedMaxLines, isFalse);
+          expect(
+            paragraph
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: 0, extentOffset: label.length),
+                )
+                .map((b) => b.top)
+                .toSet(),
+            hasLength(1),
+            reason: '$label wrapped at ${scale}x',
+          );
+        }
+      });
+    }
+  }
+}

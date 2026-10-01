@@ -1,0 +1,4 @@
+# Files share one database; run them one at a time so fixtures, rate limits
+# and per-day counters stay deterministic.
+concurrency: 1
+timeout: 60s
