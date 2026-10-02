@@ -33,11 +33,5 @@ delete its line here.
 
 ## Findings from the first full run (pre-redesign app)
 
-- Memory editor, latent race: when a save finishes before the next frame
-  (instant fakes), `_save`'s `maybePop` meets the `PopScope` of the last
-  build (`dirty`, not `saving`) and the "Değişiklikler silinsin mi?" dialog
-  appears over the success toast. With real network latency a `saving`
-  frame is built first and the pop goes through, so users should not see
-  it; `global/toast_memory_saved` holds the save across frames for that
-  reason. A sturdier editor would clear `dirty` (or pop with
-  `Navigator.pop`) after a successful save.
+None open. (The memory-editor fast-save race is fixed: a successful save
+leaves past the discard guard; see `memories_test.dart`.)

@@ -154,6 +154,59 @@ void main() {
     );
 
     testWidgets(
+      'a save that lands before the next frame closes the editor without '
+      'asking to discard',
+      (tester) async {
+        // The fakes answer in microtasks, so the save completes before a
+        // `saving` frame is ever built: the pop meets the PopScope of the
+        // last (dirty) build.
+        final kit = SpaceKit()..picker.next = [photoBytes];
+        await pumpSpace(
+          tester,
+          kit,
+          Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    // The kit's ProviderScope sits under the app's
+                    // navigator, so the pushed route borrows it.
+                    builder: (_) => UncontrolledProviderScope(
+                      container: ProviderScope.containerOf(context),
+                      child: const MemoryEditorScreen(),
+                    ),
+                  ),
+                ),
+                child: const Text('open editor'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open editor'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.bySemanticsLabel('Fotoğraf ekle'));
+        await tester.pump();
+        await tester.pump();
+        await tester.enterText(
+          find.byType(EditableText).first,
+          'Sahilde kahvaltı',
+        );
+        await tester.pump();
+        await tester.ensureVisible(find.text('Kaydet'));
+        await tester.tap(find.text('Kaydet'));
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+
+        expect(kit.memories.created, hasLength(1));
+        expect(find.text('Değişiklikler silinsin mi?'), findsNothing);
+        expect(find.byType(MemoryEditorScreen), findsNothing);
+        expect(find.text('open editor'), findsOneWidget);
+        expect(find.text('Anı kaydedildi.'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
       'a failed photo stays with a retry while the memory itself is saved',
       (tester) async {
         final kit = SpaceKit()

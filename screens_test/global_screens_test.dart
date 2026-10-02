@@ -196,9 +196,9 @@ void main() {
     shot(
       'toast_memory_saved',
       note: 'A new memory saved: back on Biz with a success toast.',
-      world: () => ScreenWorld.couple()
-        ..pickPhotos(['beach.jpg'])
-        ..memories.createGate = Completer<void>(),
+      // The fakes answer instantly: the save lands before a `saving` frame
+      // is built, and the editor still leaves without the discard dialog.
+      world: () => ScreenWorld.couple()..pickPhotos(['beach.jpg']),
       at: Routes.newMemory,
       act: (s) async {
         await s.tapLabel(s.t.memoryAddPhoto);
@@ -207,8 +207,6 @@ void main() {
           field: find.byType(EditableText).first,
         );
         await s.tapText(s.t.memorySave, settle: false);
-        // The network call spans frames, as on a device.
-        s.world.memories.createGate!.complete();
         await s.pump();
         await s.pump(const Duration(milliseconds: 500));
       },
