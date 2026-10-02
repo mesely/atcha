@@ -25,8 +25,11 @@ class FakeMemoryRepository implements MemoryRepository {
   AppFailure? createFailure;
   var _seq = 0;
 
-  /// When set, [fetch] waits for it (to hold a loading state).
+  /// When set, [fetch] and [list] wait for it (to hold a loading state).
   Completer<void>? gate;
+
+  /// When set, [list] throws it (the gallery's error state).
+  AppFailure? listFailure;
 
   @override
   Future<Memory> fetch(String id) async {
@@ -34,6 +37,14 @@ class FakeMemoryRepository implements MemoryRepository {
     final m = memories[id];
     if (m == null) throw const BackendFailure(BackendCode.notFound);
     return m;
+  }
+
+  @override
+  Future<List<Memory>> list({required String coupleId}) async {
+    await gate?.future;
+    if (listFailure case final f?) throw f;
+    return memories.values.toList()
+      ..sort((a, b) => b.happenedOn.compareTo(a.happenedOn));
   }
 
   @override

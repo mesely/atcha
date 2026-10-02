@@ -7,24 +7,15 @@ import 'package:intl/intl.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/design.dart';
-import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/photo_picker.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
+import 'widgets/memory_category.dart';
 import 'widgets/memory_photos.dart';
 
-/// Category labels for the editor (every category, `moment` included).
-String memoryCategoryName(AppLocalizations l10n, MemoryCategory c) =>
-    switch (c) {
-      MemoryCategory.moment => l10n.memoryCategoryMoment,
-      MemoryCategory.trip => l10n.timelineMemoryTrip,
-      MemoryCategory.date => l10n.timelineMemoryDate,
-      MemoryCategory.home => l10n.timelineMemoryHome,
-      MemoryCategory.milestone => l10n.timelineMemoryMilestone,
-      MemoryCategory.other => l10n.memoryCategoryOther,
-    };
+export 'widgets/memory_category.dart' show memoryCategoryName;
 
 /// Creates or edits a memory: title, day, kind, an optional place label and
 /// story, and up to ten photos. Text saves first; photos then upload one by
@@ -47,6 +38,11 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   bool _seeded = false;
   bool _picking = false;
   String? _notice;
+
+  /// Set once a save succeeded: the editor leaves without the discard
+  /// guard, even when the save landed before a `saving` frame was built
+  /// (the PopScope of the last build may still read "dirty").
+  bool _leaving = false;
 
   MemoryEditorController get _controller =>
       ref.read(memoryEditorProvider(widget.memoryId).notifier);
@@ -129,7 +125,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     final s = ref.read(memoryEditorProvider(widget.memoryId)).value;
     if (ok) {
       Toast.show(context, context.l10n.memorySaved, kind: ToastKind.success);
-      await Navigator.of(context).maybePop();
+      _leave();
     } else if (s != null && s.saved && s.failedCount > 0) {
       setState(
         () => _notice = context.l10n.memoryPhotosPartialFail(s.failedCount),
@@ -137,8 +133,19 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     }
   }
 
-  Future<void> _close(MemoryEditorState? s) async {
-    if (s != null && s.dirty && !s.saving) {
+  /// Pops past the discard guard (after a successful save, or when nothing
+  /// is left to lose). `Navigator.pop` does not consult PopScope.
+  void _leave() {
+    _leaving = true;
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) navigator.pop();
+  }
+
+  /// Asks before dropping unsaved changes. Reads the live editor state, not
+  /// the one captured by the last build.
+  Future<void> _close() async {
+    final s = ref.read(memoryEditorProvider(widget.memoryId)).value;
+    if (!_leaving && s != null && s.dirty && !s.saving) {
       final l10n = context.l10n;
       final discard = await showAtchaConfirm(
         context,
@@ -149,7 +156,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
       );
       if (!discard || !mounted) return;
     }
-    await Navigator.of(context).maybePop();
+    if (mounted) _leave();
   }
 
   @override
@@ -194,13 +201,13 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     final notice = _notice ?? s.failure?.message(l10n);
 
     return PopScope(
-      canPop: !s.dirty || s.saving,
+      canPop: _leaving || !s.dirty || s.saving,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_close(s));
+        if (!didPop) unawaited(_close());
       },
       child: AtchaPage(
         exit: AtchaPageExit.close,
-        onExit: () => _close(s),
+        onExit: _close,
         notice: notice,
         bottom: failedOnly
             ? Column(

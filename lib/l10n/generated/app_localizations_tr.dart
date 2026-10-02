@@ -3227,4 +3227,69 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get askSoloLead =>
       'Partnerin katılınca sorular ikinizin arasında gidip gelir.';
+
+  @override
+  String get memoriesTitle => 'Anılarınız';
+
+  @override
+  String memoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoriesPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoriesOnlyYou => 'Sadece ikinize görünür';
+
+  @override
+  String get memoriesAdd => 'Anı ekle';
+
+  @override
+  String get memoriesEmptyTitle => 'İlk anınızı birlikte saklayın.';
+
+  @override
+  String get memoriesEmptyBody =>
+      'Bir fotoğraf, birkaç satır, küçük bir gün. Buraya koyduğunuz her şey yalnızca ikinize görünür.';
+
+  @override
+  String get memoriesEmptyAction => 'İlk anıyı ekle';
+
+  @override
+  String get memoriesLoadErrorTitle => 'Anılar yüklenemedi.';
+
+  @override
+  String memoriesTileLabel(String title, String date) {
+    return '$title, $date';
+  }
+
+  @override
+  String memoryViewerCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String memoryViewerPhotoLabel(int index, int total) {
+    return 'Fotoğraf $index, toplam $total';
+  }
+
+  @override
+  String memoryStorySignature(String name) {
+    return '— $name';
+  }
+
+  @override
+  String get memoryOpenPhotos => 'Fotoğrafları tam ekran aç';
 }

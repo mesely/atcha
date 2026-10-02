@@ -872,5 +872,19 @@
   "askLockedSample": "When you picture us growing old together, what comes to mind first?",
   "askAskedByYou": "You asked",
   "askAskedByPartner": "{name} asked",
-  "askSoloLead": "Once your partner joins, questions travel between the two of you."
+  "askSoloLead": "Once your partner joins, questions travel between the two of you.",
+  "memoriesTitle": "Your memories",
+  "memoriesCount": "{count, plural, =1{1 memory} other{{count} memories}}",
+  "memoriesPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "memoriesOnlyYou": "Only the two of you can see them",
+  "memoriesAdd": "Add a memory",
+  "memoriesEmptyTitle": "Keep your first memory together.",
+  "memoriesEmptyBody": "A photo, a few lines, a small day. Everything you keep here is seen only by the two of you.",
+  "memoriesEmptyAction": "Add your first memory",
+  "memoriesLoadErrorTitle": "Couldn't load your memories.",
+  "memoriesTileLabel": "{title}, {date}",
+  "memoryViewerCounter": "{index} / {total}",
+  "memoryViewerPhotoLabel": "Photo {index} of {total}",
+  "memoryStorySignature": "— {name}",
+  "memoryOpenPhotos": "Open the photos full screen"
 }

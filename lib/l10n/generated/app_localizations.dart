@@ -5251,6 +5251,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Partnerin katılınca sorular ikinizin arasında gidip gelir.'**
   String get askSoloLead;
+
+  /// No description provided for @memoriesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılarınız'**
+  String get memoriesTitle;
+
+  /// No description provided for @memoriesCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} anı}}'**
+  String memoriesCount(int count);
+
+  /// No description provided for @memoriesPhotoCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} fotoğraf}}'**
+  String memoriesPhotoCount(int count);
+
+  /// No description provided for @memoriesOnlyYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece ikinize görünür'**
+  String get memoriesOnlyYou;
+
+  /// No description provided for @memoriesAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı ekle'**
+  String get memoriesAdd;
+
+  /// No description provided for @memoriesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anınızı birlikte saklayın.'**
+  String get memoriesEmptyTitle;
+
+  /// No description provided for @memoriesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir fotoğraf, birkaç satır, küçük bir gün. Buraya koyduğunuz her şey yalnızca ikinize görünür.'**
+  String get memoriesEmptyBody;
+
+  /// No description provided for @memoriesEmptyAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anıyı ekle'**
+  String get memoriesEmptyAction;
+
+  /// No description provided for @memoriesLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar yüklenemedi.'**
+  String get memoriesLoadErrorTitle;
+
+  /// No description provided for @memoriesTileLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}, {date}'**
+  String memoriesTileLabel(String title, String date);
+
+  /// No description provided for @memoryViewerCounter.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index} / {total}'**
+  String memoryViewerCounter(int index, int total);
+
+  /// No description provided for @memoryViewerPhotoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf {index}, toplam {total}'**
+  String memoryViewerPhotoLabel(int index, int total);
+
+  /// No description provided for @memoryStorySignature.
+  ///
+  /// In tr, this message translates to:
+  /// **'— {name}'**
+  String memoryStorySignature(String name);
+
+  /// No description provided for @memoryOpenPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları tam ekran aç'**
+  String get memoryOpenPhotos;
 }
 
 class _AppLocalizationsDelegate

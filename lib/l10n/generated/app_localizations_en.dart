@@ -3256,4 +3256,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get askSoloLead =>
       'Once your partner joins, questions travel between the two of you.';
+
+  @override
+  String get memoriesTitle => 'Your memories';
+
+  @override
+  String memoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count memories',
+      one: '1 memory',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoriesPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoriesOnlyYou => 'Only the two of you can see them';
+
+  @override
+  String get memoriesAdd => 'Add a memory';
+
+  @override
+  String get memoriesEmptyTitle => 'Keep your first memory together.';
+
+  @override
+  String get memoriesEmptyBody =>
+      'A photo, a few lines, a small day. Everything you keep here is seen only by the two of you.';
+
+  @override
+  String get memoriesEmptyAction => 'Add your first memory';
+
+  @override
+  String get memoriesLoadErrorTitle => 'Couldn\'t load your memories.';
+
+  @override
+  String memoriesTileLabel(String title, String date) {
+    return '$title, $date';
+  }
+
+  @override
+  String memoryViewerCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String memoryViewerPhotoLabel(int index, int total) {
+    return 'Photo $index of $total';
+  }
+
+  @override
+  String memoryStorySignature(String name) {
+    return '— $name';
+  }
+
+  @override
+  String get memoryOpenPhotos => 'Open the photos full screen';
 }

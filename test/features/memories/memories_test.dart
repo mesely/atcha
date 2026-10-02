@@ -11,8 +11,10 @@ import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
+import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
+import 'package:atcha/features/memories/presentation/photo_viewer_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -154,6 +156,59 @@ void main() {
     );
 
     testWidgets(
+      'a save that lands before the next frame closes the editor without '
+      'asking to discard',
+      (tester) async {
+        // The fakes answer in microtasks, so the save completes before a
+        // `saving` frame is ever built: the pop meets the PopScope of the
+        // last (dirty) build.
+        final kit = SpaceKit()..picker.next = [photoBytes];
+        await pumpSpace(
+          tester,
+          kit,
+          Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    // The kit's ProviderScope sits under the app's
+                    // navigator, so the pushed route borrows it.
+                    builder: (_) => UncontrolledProviderScope(
+                      container: ProviderScope.containerOf(context),
+                      child: const MemoryEditorScreen(),
+                    ),
+                  ),
+                ),
+                child: const Text('open editor'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open editor'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.bySemanticsLabel('Fotoğraf ekle'));
+        await tester.pump();
+        await tester.pump();
+        await tester.enterText(
+          find.byType(EditableText).first,
+          'Sahilde kahvaltı',
+        );
+        await tester.pump();
+        await tester.ensureVisible(find.text('Kaydet'));
+        await tester.tap(find.text('Kaydet'));
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+
+        expect(kit.memories.created, hasLength(1));
+        expect(find.text('Değişiklikler silinsin mi?'), findsNothing);
+        expect(find.byType(MemoryEditorScreen), findsNothing);
+        expect(find.text('open editor'), findsOneWidget);
+        expect(find.text('Anı kaydedildi.'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
       'a failed photo stays with a retry while the memory itself is saved',
       (tester) async {
         final kit = SpaceKit()
@@ -246,6 +301,51 @@ void main() {
     );
   });
 
+  group('MemoriesScreen', () {
+    testWidgets('the gallery shows the couple\'s memories by month', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      kit.memories.memories['m-2'] = Memory(
+        id: 'm-2',
+        title: 'Balkonda çay',
+        body: 'Sabaha kadar konuştuk.',
+        happenedOn: DateTime(2024, 5, 2),
+        category: MemoryCategory.moment,
+        createdBy: TestSessions.me,
+        photos: const [],
+      );
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Anılarınız'), findsOneWidget);
+      expect(find.text('2 anı  ·  3 fotoğraf'), findsOneWidget);
+      expect(find.text('Haziran  2024'), findsOneWidget);
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+      expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
+      expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
+    });
+
+    testWidgets('no memories: the invitation to add the first one', (
+      tester,
+    ) async {
+      final kit = SpaceKit()..memories.memories.clear();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('İlk anınızı birlikte saklayın.'), findsOneWidget);
+      expect(find.text('İlk anıyı ekle'), findsOneWidget);
+    });
+
+    testWidgets('a failed load offers a retry', (tester) async {
+      final kit = SpaceKit()..memories.listFailure = const OfflineFailure();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Anılar yüklenemedi.'), findsOneWidget);
+      kit.memories.listFailure = null;
+      await tester.tap(find.text('Tekrar dene'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+    });
+  });
+
   group('MemoryDetailScreen', () {
     testWidgets('shows the memory and asks before deleting it', (tester) async {
       final kit = SpaceKit();
@@ -273,6 +373,34 @@ void main() {
         tester,
         SpaceKit(),
         const MemoryDetailScreen(memoryId: 'not-mine'),
+      );
+      expect(find.text('Bu anı artık yok.'), findsOneWidget);
+    });
+  });
+
+  group('PhotoViewerScreen', () {
+    testWidgets('opens at the tapped photo and swipes through the set', (
+      tester,
+    ) async {
+      await pumpSpace(
+        tester,
+        SpaceKit(),
+        const PhotoViewerScreen(memoryId: 'm-1', index: 1),
+      );
+      expect(find.text('2 / 3'), findsOneWidget);
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('3 / 3'), findsOneWidget);
+    });
+
+    testWidgets('a memory that is gone reads as gone', (tester) async {
+      await pumpSpace(
+        tester,
+        SpaceKit(),
+        const PhotoViewerScreen(memoryId: 'not-mine', index: 0),
       );
       expect(find.text('Bu anı artık yok.'), findsOneWidget);
     });

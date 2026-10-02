@@ -9,8 +9,6 @@ delete its line here.
 | Surface | State | Why it is missing | Proxy shot today |
 |---|---|---|---|
 | auth | Welcome story carousel | Welcome is one screen with two buttons | `auth/welcome` |
-| memories | Photo viewer (full screen, swipe, pinch) | No viewer: tapping a photo in the detail does nothing | `memories/detail` |
-| memories | Memories gallery and its empty state | No memories list; memories appear only as Biz timeline rows | `us/new_couple`, `us/rich_timeline` |
 | settings | "Partner left" message | When the partner unlinks, the app silently returns to solo | `settings/partner_left` (solo settings) |
 | settings | Profile header with avatars, avatar upload | Not built (backend and storage policy exist) | `settings/main` |
 | today | Talk prompt and "save" after the reveal | Not built (`saved_items` does not exist) | `today/reacted_with_note` |
@@ -33,11 +31,5 @@ delete its line here.
 
 ## Findings from the first full run (pre-redesign app)
 
-- Memory editor, latent race: when a save finishes before the next frame
-  (instant fakes), `_save`'s `maybePop` meets the `PopScope` of the last
-  build (`dirty`, not `saving`) and the "Değişiklikler silinsin mi?" dialog
-  appears over the success toast. With real network latency a `saving`
-  frame is built first and the pop goes through, so users should not see
-  it; `global/toast_memory_saved` holds the save across frames for that
-  reason. A sturdier editor would clear `dirty` (or pop with
-  `Navigator.pop`) after a successful save.
+None open. (The memory-editor fast-save race is fixed: a successful save
+leaves past the discard guard; see `memories_test.dart`.)
