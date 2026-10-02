@@ -126,7 +126,7 @@ void main() {
   testWidgets('five answers unlock rich insights without inventing matches', (
     tester,
   ) async {
-    final overview = InsightsOverview.fromJson({
+    final overview = InsightsOverview.fromJson(const {
       'totals': {'answered_together': 5},
     });
     await _pumpInsights(tester, FakeInsightsRepository(overview: overview));
