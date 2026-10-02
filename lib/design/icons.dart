@@ -203,6 +203,34 @@ abstract final class AtchaIcons {
   static const IconData walk = FPhosphorIcons.personSimpleHike;
   static const IconData sunset = FPhosphorIcons.sunHorizon;
 
+  // Date idea facets and guide steps.
+
+  /// Dışarıda.
+  static const IconData outdoors = FPhosphorIcons.tree;
+
+  /// Ücretsiz.
+  static const IconData free = FPhosphorIcons.gift;
+  static const IconData lowBudget = FPhosphorIcons.coins;
+  static const IconData midBudget = FPhosphorIcons.wallet;
+  static const IconData food = FPhosphorIcons.forkKnife;
+  static const IconData culture = FPhosphorIcons.maskHappy;
+  static const IconData longDistance = FPhosphorIcons.globeHemisphereWest;
+  static const IconData spontaneous = FPhosphorIcons.lightning;
+  static const IconData fun = FPhosphorIcons.smiley;
+
+  /// A guide step to read.
+  static const IconData stepRead = FPhosphorIcons.bookOpenText;
+
+  /// A guide step to do together.
+  static const IconData stepTogether = FPhosphorIcons.usersThree;
+
+  /// A guide step answered privately.
+  static const IconData stepAnswer = FPhosphorIcons.notePencil;
+
+  /// Kendi sorunu sor.
+  static const IconData ask = FPhosphorIcons.chatCircleDots;
+  static const IconData steps = FPhosphorIcons.stack;
+
   // Fill: selected and active states.
   static const IconData todayFill = FPhosphorFillIcons.sun;
   static const IconData playFill = FPhosphorFillIcons.puzzlePiece;
@@ -655,6 +683,62 @@ abstract final class AtchaIcons {
       FPhosphorIcons.sunHorizon,
       FPhosphorFillIcons.sunHorizon,
       FPhosphorDuotoneIcons.sunHorizon,
+    ),
+    (FPhosphorIcons.tree, FPhosphorFillIcons.tree, FPhosphorDuotoneIcons.tree),
+    (
+      FPhosphorIcons.coins,
+      FPhosphorFillIcons.coins,
+      FPhosphorDuotoneIcons.coins,
+    ),
+    (
+      FPhosphorIcons.wallet,
+      FPhosphorFillIcons.wallet,
+      FPhosphorDuotoneIcons.wallet,
+    ),
+    (
+      FPhosphorIcons.forkKnife,
+      FPhosphorFillIcons.forkKnife,
+      FPhosphorDuotoneIcons.forkKnife,
+    ),
+    (
+      FPhosphorIcons.maskHappy,
+      FPhosphorFillIcons.maskHappy,
+      FPhosphorDuotoneIcons.maskHappy,
+    ),
+    (
+      FPhosphorIcons.globeHemisphereWest,
+      FPhosphorFillIcons.globeHemisphereWest,
+      FPhosphorDuotoneIcons.globeHemisphereWest,
+    ),
+    (
+      FPhosphorIcons.lightning,
+      FPhosphorFillIcons.lightning,
+      FPhosphorDuotoneIcons.lightning,
+    ),
+    (
+      FPhosphorIcons.bookOpenText,
+      FPhosphorFillIcons.bookOpenText,
+      FPhosphorDuotoneIcons.bookOpenText,
+    ),
+    (
+      FPhosphorIcons.usersThree,
+      FPhosphorFillIcons.usersThree,
+      FPhosphorDuotoneIcons.usersThree,
+    ),
+    (
+      FPhosphorIcons.notePencil,
+      FPhosphorFillIcons.notePencil,
+      FPhosphorDuotoneIcons.notePencil,
+    ),
+    (
+      FPhosphorIcons.chatCircleDots,
+      FPhosphorFillIcons.chatCircleDots,
+      FPhosphorDuotoneIcons.chatCircleDots,
+    ),
+    (
+      FPhosphorIcons.stack,
+      FPhosphorFillIcons.stack,
+      FPhosphorDuotoneIcons.stack,
     ),
   ];
 

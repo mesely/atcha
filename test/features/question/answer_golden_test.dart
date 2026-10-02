@@ -323,6 +323,9 @@ void main() {
       'revealed_text',
       goldenName: 'note_sheet',
       act: () async {
+        // The reactions follow the answers inline: scroll to them first.
+        await tester.ensureVisible(find.text('Not ekle'));
+        await tester.pump();
         await tester.tap(find.text('Not ekle'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));

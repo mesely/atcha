@@ -628,22 +628,20 @@ class _Guesses extends StatelessWidget {
             style: type.bodyStrong.copyWith(color: colors.onPaper),
           ),
           const SizedBox(height: AtchaSpace.sm),
-          Row(
+          Wrap(
+            spacing: AtchaSpace.sm,
+            runSpacing: AtchaSpace.sm,
             children: [
-              for (final (i, (verdict, label)) in [
+              for (final (verdict, label) in [
                 (PredictionVerdict.exact, l10n.deckJudgeHit),
                 (PredictionVerdict.close, l10n.deckJudgeClose),
                 (PredictionVerdict.miss, l10n.deckJudgeMiss),
-              ].indexed) ...[
-                if (i > 0) const SizedBox(width: AtchaSpace.sm),
-                Expanded(
-                  child: _JudgeButton(
-                    label: label,
-                    enabled: !card.judging,
-                    onPressed: () => card.onJudge!(verdict),
-                  ),
+              ])
+                _JudgeButton(
+                  label: label,
+                  enabled: !card.judging,
+                  onPressed: () => card.onJudge!(verdict),
                 ),
-              ],
             ],
           ),
         ],
@@ -674,17 +672,20 @@ class _JudgeButton extends StatelessWidget {
       borderRadius: AtchaRadius.pillAll,
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.fast,
-        height: AtchaSpace.buttonHeightCompact,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+        constraints: const BoxConstraints(
+          minHeight: AtchaSpace.buttonHeightCompact,
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.lg,
+          vertical: AtchaSpace.sm,
+        ),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.pillAll,
           color: state.highlighted ? colors.wine700 : colors.wine900,
         ),
         child: Text(
           label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
           style: context.type.buttonSmall.copyWith(
             color: colors.paperHighlight,
           ),

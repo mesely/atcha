@@ -65,7 +65,7 @@ if [[ -n ${SCREENS_CONCURRENCY:-} ]]; then
 fi
 
 start=$(date +%s)
-flutter test --no-pub "${concurrency[@]}" "${files[@]}" "${extra[@]}"
+flutter test --no-pub ${concurrency[@]+"${concurrency[@]}"} "${files[@]}" ${extra[@]+"${extra[@]}"}
 status=$?
 echo "Rendered in $(($(date +%s) - start)) s (devices: ${SCREENS_DEVICES:-phone})."
 

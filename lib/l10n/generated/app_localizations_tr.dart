@@ -2518,20 +2518,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayModuleDate => 'Yaklaşan gün';
 
   @override
-  String get todayModuleDateToday => 'Bugün!';
+  String get todayModuleDateToday => 'Bugün';
 
   @override
   String get todayModuleDateTomorrow => 'Yarın';
 
   @override
-  String todayModuleDateDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count gün kaldı',
-      one: '1 gün kaldı',
-    );
-    return '$_temp0';
+  String todayModuleDateDays(int days) {
+    return '$days gün kaldı';
   }
 
   @override
@@ -2545,7 +2539,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String todayModuleGuideMinutes(int minutes) {
-    return '$minutes dk';
+    return 'Rehber · $minutes dk';
   }
 
   @override
@@ -2638,4 +2632,572 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introStepReveal => 'Birlikte açın';
+
+  @override
+  String get askLead =>
+      'Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.';
+
+  @override
+  String get askPrompt => 'Sorun';
+
+  @override
+  String get askHint => 'Birlikte neyi merak edelim?';
+
+  @override
+  String get askText => 'Yazılı cevap';
+
+  @override
+  String get askChoice => 'Seçenekler';
+
+  @override
+  String get askBinary => 'İkisinden biri';
+
+  @override
+  String askOption(int number) {
+    return 'Seçenek $number';
+  }
+
+  @override
+  String get askAddOption => 'Seçenek ekle';
+
+  @override
+  String get askRemoveOption => 'Son seçeneği kaldır';
+
+  @override
+  String get askSend => 'Soruyu gönder';
+
+  @override
+  String get askRecent => 'Aranızdaki sorular';
+
+  @override
+  String get askEmpty => 'İlk soru senden gelsin.';
+
+  @override
+  String get askInvalid =>
+      'Sorunu ve seçeneklerini kontrol et. Seçenekler farklı olmalı.';
+
+  @override
+  String get askPartnerRequired =>
+      'Bu soruyu paylaşmak için önce partnerinle bağlan.';
+
+  @override
+  String get askPremium => 'Kendi sorularınızı sormak Atcha Premium’a dahil.';
+
+  @override
+  String get askExplorePremium => 'Premium’u keşfet';
+
+  @override
+  String get askYourTurn => 'Sıra sende';
+
+  @override
+  String get askWaiting => 'Partnerinin cevabı bekleniyor';
+
+  @override
+  String get askRevealed => 'Birlikte açıldı';
+
+  @override
+  String get savedTitle => 'Kaydedilenler';
+
+  @override
+  String get savedLead => 'Birlikte saklamak istediğiniz cevaplar.';
+
+  @override
+  String get savedEmptyTitle => 'Burada yerini bulacak.';
+
+  @override
+  String get savedEmptyBody =>
+      'Açtığınız bir cevaptaki yer imine dokun. İkinizin cevapları burada birlikte kalır.';
+
+  @override
+  String get savedMore => 'Daha fazlasını göster';
+
+  @override
+  String get todayTogetherTitle => 'Biraz daha biz';
+
+  @override
+  String get todayAskDetail => 'Bu kez soru senden gelsin.';
+
+  @override
+  String get todaySavedDetail => 'Dönüp okumak istediğiniz cevaplar.';
+
+  @override
+  String gameHowGuessFirst(String partner) {
+    return 'Önce $partner ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.';
+  }
+
+  @override
+  String get playHubYourTurnTitle => 'Sıra sende';
+
+  @override
+  String get playHubYourTurnSubtitle => 'Seni bekleyen turlar ve rehberler';
+
+  @override
+  String get playHubKindRound => 'Tur';
+
+  @override
+  String get playHubKindGuide => 'Rehber';
+
+  @override
+  String get playHubGamesTitle => 'Oyunlar';
+
+  @override
+  String get playHubGamesSubtitle => 'Yedi ayrı oyun, aynı merak';
+
+  @override
+  String get playHubThemesTitle => 'Temalar';
+
+  @override
+  String get playHubThemesSubtitle =>
+      'Bir konu seçin, istediğiniz oyunla oynayın';
+
+  @override
+  String get playHubGuidesTitle => 'Rehberler';
+
+  @override
+  String get playHubGuidesSubtitle => 'Acele etmeden, adım adım birlikte';
+
+  @override
+  String get playHubIdeasSubtitle => 'Birlikte yapacak küçük şeyler';
+
+  @override
+  String playHubIdeasMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playHubAskTitle => 'Kendi sorunu sor';
+
+  @override
+  String get playHubAskBody =>
+      'Aklındaki soruyu yaz. İkiniz de cevaplayınca birlikte açılır.';
+
+  @override
+  String get playHubSoloEyebrow => 'Önce davet';
+
+  @override
+  String playHubGameItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playHubThemeMeta(String tone, int count) {
+    return '$tone · $count soru';
+  }
+
+  @override
+  String get guideCategoryConversation => 'Sohbet';
+
+  @override
+  String get guideCategoryAppreciation => 'Teşekkür';
+
+  @override
+  String get guideCategoryCommunication => 'İletişim';
+
+  @override
+  String get guideCategoryTrust => 'Güven';
+
+  @override
+  String get guideCategoryRepair => 'Onarım';
+
+  @override
+  String get guideCategoryRitual => 'Ritüel';
+
+  @override
+  String guideMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String guideStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adım',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideCompletedBadge => 'Tamamladınız';
+
+  @override
+  String get guideInProgressBadge => 'Devam ediyor';
+
+  @override
+  String get guidesTitle => 'Rehberler';
+
+  @override
+  String get guidesLead =>
+      'Birlikte, acele etmeden yapılan kısa sohbetler ve küçük ritüeller. Her biri 5–15 dakika.';
+
+  @override
+  String get guidesFeaturedEyebrow => 'Bu akşam için';
+
+  @override
+  String get guidesContinueEyebrow => 'Kaldığınız yerden';
+
+  @override
+  String get guidesLoadErrorTitle => 'Rehberler yüklenemedi.';
+
+  @override
+  String get guidesEmptyTitle => 'Henüz rehber yok.';
+
+  @override
+  String get guidesEmptyMessage =>
+      'Yeni rehberler eklendikçe burada görünecek.';
+
+  @override
+  String get guideStepsTitle => 'Adımlar';
+
+  @override
+  String get guideStepRead => 'Birlikte okuyun';
+
+  @override
+  String get guideStepTogether => 'Birlikte yapın';
+
+  @override
+  String get guideStepAnswer => 'İkiniz de cevaplayın';
+
+  @override
+  String get guideStepAnswerHint => 'Cevaplar ikiniz de yazınca açılır.';
+
+  @override
+  String get guideStart => 'Rehbere başla';
+
+  @override
+  String get guideContinue => 'Devam et';
+
+  @override
+  String get guideUnlock => 'Premium ile aç';
+
+  @override
+  String get guideLockedNote =>
+      'Bu rehber Premium\'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.';
+
+  @override
+  String get guideToneTitle => 'Bu rehber ikinizin onayını bekliyor.';
+
+  @override
+  String get guideToneMessage =>
+      'Flörtöz içerikler, ikiniz de Ayarlar\'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.';
+
+  @override
+  String get guideToneAction => 'Ayarlara git';
+
+  @override
+  String get guideNotFoundTitle => 'Bu rehber artık yok.';
+
+  @override
+  String get guideLoadErrorTitle => 'Rehber yüklenemedi.';
+
+  @override
+  String get guideBackToGuides => 'Rehberlere dön';
+
+  @override
+  String guideSessionProgress(int index, int total) {
+    return '$index/$total';
+  }
+
+  @override
+  String guideSessionProgressSemantics(int index, int total) {
+    return 'Adım $index / $total';
+  }
+
+  @override
+  String get guideReadEyebrow => 'Okuyun';
+
+  @override
+  String get guideTogetherEyebrow => 'Birlikte';
+
+  @override
+  String get guideAnswerEyebrow => 'Sadece senin cevabın';
+
+  @override
+  String get guideNext => 'Devam';
+
+  @override
+  String get guideFinish => 'Bitir';
+
+  @override
+  String get guideTimerStart => 'Süreyi başlat';
+
+  @override
+  String get guideTimerPause => 'Duraklat';
+
+  @override
+  String get guideTimerResume => 'Sürdür';
+
+  @override
+  String get guideTimerDone => 'Süre doldu';
+
+  @override
+  String guideTimerSemantics(String time) {
+    return 'Kalan süre $time';
+  }
+
+  @override
+  String get guideSealedTitle => 'Cevabın mühürlendi.';
+
+  @override
+  String guideSealedBody(String name) {
+    return '$name cevaplayınca ikiniz de görürsünüz. Bu arada devam edebilirsin.';
+  }
+
+  @override
+  String get guideReadyTitle => 'İkiniz de cevapladınız.';
+
+  @override
+  String get guideReadyBody => 'Hazır olunca cevapları birlikte açın.';
+
+  @override
+  String get guideReveal => 'Cevapları aç';
+
+  @override
+  String get guideSave => 'Kaydet';
+
+  @override
+  String get guideSaved => 'Kaydedildi';
+
+  @override
+  String get guideDoneTitle => 'Birlikte tamamladınız.';
+
+  @override
+  String guideDoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cevap birlikte açıldı. Kaydettikleriniz Biz\'de sizi bekliyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideWaitingTitle => 'Senin kısmın tamam.';
+
+  @override
+  String guideWaitingBody(String name) {
+    return '$name bitirince cevaplar ikiniz için açılır.';
+  }
+
+  @override
+  String guidePartnerProgress(String name, int done, int total) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String get guideBackToPlay => 'Oyna\'ya dön';
+
+  @override
+  String get guideAnswersTitle => 'Cevaplarınız';
+
+  @override
+  String get themesTitle => 'Temalar';
+
+  @override
+  String get themesLead =>
+      'Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.';
+
+  @override
+  String get themesLoadErrorTitle => 'Temalar yüklenemedi.';
+
+  @override
+  String get themeToneLightTitle => 'Hafif ve eğlenceli';
+
+  @override
+  String get themeToneDeepTitle => 'Derin sohbetler';
+
+  @override
+  String get themeToneFlirtyTitle => 'Sadece ikiniz';
+
+  @override
+  String themeQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themePlayAsTitle => 'Bu temayı şöyle oynayın';
+
+  @override
+  String get themeFullRound => 'Tam tur';
+
+  @override
+  String get themeShortRound => 'Kısa tur';
+
+  @override
+  String get themeGuidesTitle => 'Bu temanın rehberleri';
+
+  @override
+  String get themeLockedTitle => 'Bu tema Premium\'da.';
+
+  @override
+  String get themeLockedBody =>
+      'Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.';
+
+  @override
+  String get themeNotFoundTitle => 'Bu tema artık yok.';
+
+  @override
+  String get gameHowTitle => 'Nasıl oynanır';
+
+  @override
+  String get gameHowPredict1 => 'Her soruda önce kendin için cevapla.';
+
+  @override
+  String gameHowPredict2(String name) {
+    return 'Sonra $name ne der, tahmin et.';
+  }
+
+  @override
+  String get gameHowPredict3 =>
+      'İkiniz de bitirince tahminler birlikte açılır.';
+
+  @override
+  String get gameHowMatch1 => 'Her soruda seçimini yap.';
+
+  @override
+  String get gameHowMatch2 =>
+      'Partnerin de kendi seçimini yapar, birbirinizi görmeden.';
+
+  @override
+  String get gameHowMatch3 =>
+      'Bitince aynı yerde buluşup buluşmadığınızı görün.';
+
+  @override
+  String get gameHowWho1 => 'Her soruda ikinizden birini seç.';
+
+  @override
+  String get gameHowWho2 => 'Partnerin de seçer, birbirinizi görmeden.';
+
+  @override
+  String get gameHowWho3 =>
+      'Bitince aynı kişiyi gösterip göstermediğinizi görün.';
+
+  @override
+  String get gamePackPick => 'Bir konu seçin';
+
+  @override
+  String gameMeta(int questions, int packs) {
+    return '$questions soru · $packs konu';
+  }
+
+  @override
+  String gameFreeToday(int count) {
+    return 'Ücretsiz planda günde $count tur. Premium ile sınırsız.';
+  }
+
+  @override
+  String get gameLimitTitle => 'Bugünlük bu kadar.';
+
+  @override
+  String get ideasFeaturedEyebrow => 'Bu hafta için';
+
+  @override
+  String get ideasShortShelf => 'Kısa ve tatlı';
+
+  @override
+  String get ideasShortShelfSubtitle => 'Bir saatten kısa';
+
+  @override
+  String get ideasSavedShelf => 'Kaydettikleriniz';
+
+  @override
+  String get ideasAllTitle => 'Tüm fikirler';
+
+  @override
+  String ideasResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ideasMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String ideasHours(int count) {
+    return '$count sa';
+  }
+
+  @override
+  String get ideasBudgetFree => 'Ücretsiz';
+
+  @override
+  String get ideasBudgetLow => 'Düşük bütçe';
+
+  @override
+  String get ideasBudgetMid => 'Orta bütçe';
+
+  @override
+  String ideasLockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Premium ile $count fikir daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideasLockedBody => 'Hafta sonu kaçamaklarından evde sürprizlere.';
+
+  @override
+  String ideasSaveSemantics(String title) {
+    return 'Kaydet: $title';
+  }
+
+  @override
+  String ideasUnsaveSemantics(String title) {
+    return 'Kaydedildi: $title. Kaldırmak için dokun.';
+  }
+
+  @override
+  String get ideasFiltersLabel => 'Filtreler';
+
+  @override
+  String get ideasDetailTags => 'Etiketler';
+
+  @override
+  String gameHowGuess1(String name) {
+    return 'Her soruda önce $name ne der, tahmin et.';
+  }
+
+  @override
+  String get gameHowGuess2 => 'Sonra kendi cevabını ver.';
+
+  @override
+  String get todayModuleGuideContinue => 'Rehber · kaldığınız yerden';
+
+  @override
+  String get todayModulePremium => 'Premium';
+
+  @override
+  String todayModuleYourTurn(int done, int total) {
+    return 'Sıra sende · $done/$total';
+  }
+
+  @override
+  String deckSaid(String name, String pick) {
+    return '$name “$pick” dedi';
+  }
 }

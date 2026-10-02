@@ -1,7 +1,21 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-02. Branch: `claude/eloquent-maxwell-txder4`._
+_Last updated: 2026-10-02. Branch: `claude/funny-davinci-32y33k` (authoritative)._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## Wave 2 status (live; update at every checkpoint)
+
+| Workstream | State | Evidence |
+|---|---|---|
+| A Today | Daily-format heroes (7 kinds), sealed envelopes, reveal, reactions, talk prompt, save, custom questions; art-led "Biraz daha biz" modules (your turn / countdown / guide / ask / saved); full revealed answers (fixed an ellipsis bug that clipped them to one line); agree/differ status pill | harness `today`, `answer` (0 failures); commit `680ee82` |
+| B Game rounds | Distinct grammar per family (WYR split, This/That swipe card, Who-more avatars, red/green flags, scenario card, predict/guess two-step), card-by-card reveal deck, discovery summary, sealed waiting | harness `rounds` (0 failures) |
+| C Play hub | Hub (your turn, featured game, 7 family tiles, themes, guides, date ideas, ask), game detail with art topic cards and the guess-first steps, themes, guides (catalog, intro, step player via the answer outbox), date ideas (art, 12 facets, saved shelf, sheet) | merged from the recovered Wave 2C worktree commits `7b20f62`, `01ea269` in `97ce080`; harness `play`, `guides`, `ideas` (0 failures) |
+| D Memories + dates | in progress (agent) | |
+| E Biz + insights + saved | in progress (agent) | |
+| F Onboarding/auth/connect | next | |
+| G Premium/settings/notifications | next | |
+
+Verified at `680ee82`: `flutter analyze` clean; `flutter test` 704 passed.
 
 ## Wave 2 takeover: recovery log (2026-10-02)
 

@@ -329,77 +329,41 @@ class AgreeLine extends StatelessWidget {
     final ink = context.onPaper
         ? Color.lerp(base, colors.onPaper, 0.55)!
         : base;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        LensGlyph(together: same, color: ink),
-        const SizedBox(width: AtchaSpace.sm),
-        Text(
-          same ? l10n.voicesSame : l10n.voicesDiffer,
-          style: context.type.footnote.copyWith(
-            color: ink,
-            fontWeight: FontWeight.w600,
-          ),
+    // A soft tinted pill, not a control: a check when you landed together,
+    // a sparkle when you didn't (a difference is something to talk about).
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.md,
+          vertical: AtchaSpace.xs + 2,
         ),
-      ],
+        decoration: BoxDecoration(
+          color: base.withValues(alpha: context.onPaper ? 0.16 : 0.14),
+          borderRadius: AtchaRadius.pillAll,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              same ? AtchaIcons.checkFill : AtchaIcons.sparkleFill,
+              size: AtchaIcons.sizeSmall,
+              color: ink,
+            ),
+            const SizedBox(width: AtchaSpace.xs + 2),
+            Flexible(
+              child: Text(
+                same ? l10n.voicesSame : l10n.voicesDiffer,
+                style: context.type.footnote.copyWith(
+                  color: ink,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
-}
-
-/// The brand's two circles as a tiny glyph: overlapping when you landed on
-/// the same thing, apart when you didn't.
-class LensGlyph extends StatelessWidget {
-  const LensGlyph({super.key, required this.together, required this.color});
-
-  final bool together;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final h = AtchaIcons.scaled(context, AtchaIcons.sizeSmall);
-    return CustomPaint(
-      size: Size(h * 2, h),
-      painter: _LensPainter(together: together, color: color),
-    );
-  }
-}
-
-class _LensPainter extends CustomPainter {
-  const _LensPainter({required this.together, required this.color});
-
-  final bool together;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Two equal rings, the brand's two circles. Together they overlap and
-    // the lens between them fills; apart they stand a gap from each other.
-    final stroke = size.height * 0.1;
-    final r = size.height / 2 - stroke;
-    final cy = size.height / 2;
-    final gap = together ? r * 1.1 : r * 2 + stroke * 3;
-    final mid = size.width / 2;
-    final a = Offset(mid - gap / 2, cy);
-    final b = Offset(mid + gap / 2, cy);
-    final ring = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke;
-    if (together) {
-      final lens = Path.combine(
-        PathOperation.intersect,
-        Path()..addOval(Rect.fromCircle(center: a, radius: r)),
-        Path()..addOval(Rect.fromCircle(center: b, radius: r)),
-      );
-      canvas.drawPath(lens, Paint()..color = color.withValues(alpha: 0.7));
-    }
-    canvas.drawCircle(a, r, ring);
-    canvas.drawCircle(b, r, ring);
-  }
-
-  @override
-  bool shouldRepaint(_LensPainter old) =>
-      old.together != together || old.color != color;
 }
 
 /// Your reaction landing: the animated emoji plays once beside what you

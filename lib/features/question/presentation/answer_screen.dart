@@ -1564,9 +1564,6 @@ class _RevealReadyBody extends StatelessWidget {
 
 // ───────────────────────────── revealed ─────────────────────────────
 
-/// Largest text scale at which the reactions stay pinned in the thumb zone.
-const double _pinReactionsUpToScale = 1.3;
-
 /// After the reveal: the two voices (unveiled by the ceremony the first
 /// time), what they share, the guesses, your reaction landing, the notes,
 /// the talk prompt and the day's closing line.
@@ -1620,13 +1617,6 @@ class _RevealedBody extends StatelessWidget {
     final type = context.type;
     final l10n = context.l10n;
     final reacted = myReaction != null || myNote != null;
-    // At large text sizes a pinned 4-row reaction stack would leave no room
-    // for the answers; the reactions then follow the pair inline. While the
-    // ceremony plays nothing waits in the thumb zone.
-    final pinned =
-        !reacted &&
-        !animate &&
-        MediaQuery.textScalerOf(context).scale(1) <= _pinReactionsUpToScale;
 
     final reactions = ReactionBar(
       selected: myReaction,
@@ -1679,19 +1669,17 @@ class _RevealedBody extends StatelessWidget {
             partnerReaction: partnerReaction,
           ),
         ],
-        if (!pinned) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          if (!reacted) ...[
-            Text(
-              l10n.todayRevealedCopy,
-              style: type.bodySmall.copyWith(color: colors.textSecondary),
-            ),
-            const SizedBox(height: AtchaSpace.md),
-          ],
-          reactions,
-          const SizedBox(height: AtchaSpace.xs),
-          note,
+        const SizedBox(height: AtchaSpace.xl),
+        if (!reacted) ...[
+          Text(
+            l10n.todayRevealedCopy,
+            style: type.bodySmall.copyWith(color: colors.textSecondary),
+          ),
+          const SizedBox(height: AtchaSpace.md),
         ],
+        reactions,
+        const SizedBox(height: AtchaSpace.xs),
+        note,
         if (followUp != null && followUp!.isNotEmpty) ...[
           const SizedBox(height: AtchaSpace.x2l),
           TalkPromptCard(question: followUp!),
@@ -1715,24 +1703,6 @@ class _RevealedBody extends StatelessWidget {
     );
 
     return _Page(
-      // Before you react, the reactions wait in the thumb zone. After, the
-      // page settles into one calm read that ends on the closing line.
-      bottom: !pinned
-          ? null
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.todayRevealedCopy,
-                  style: type.bodySmall.copyWith(color: colors.textSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                reactions,
-                const SizedBox(height: AtchaSpace.xs),
-                note,
-              ],
-            ),
       children: [
         header.small,
         const SizedBox(height: AtchaSpace.md),

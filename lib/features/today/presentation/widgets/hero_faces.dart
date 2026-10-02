@@ -867,7 +867,7 @@ class TwoVoices extends StatelessWidget {
     this.myReaction,
     this.partnerReaction,
     this.partnerNote,
-    this.maxLines = 3,
+    this.maxLines,
   });
 
   final ActivityItem item;
@@ -879,7 +879,7 @@ class TwoVoices extends StatelessWidget {
   final AtchaReaction? myReaction;
   final AtchaReaction? partnerReaction;
   final String? partnerNote;
-  final int maxLines;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -938,7 +938,7 @@ class TwoVoices extends StatelessWidget {
           const SizedBox(height: AtchaSpace.lg),
           Container(
             padding: const EdgeInsetsDirectional.only(start: AtchaSpace.lg),
-            margin: const EdgeInsetsDirectional.only(start: AtchaSpace.x2l),
+
             decoration: BoxDecoration(
               border: BorderDirectional(
                 start: BorderSide(
@@ -1073,7 +1073,7 @@ class _TextVoice extends StatelessWidget {
   final String label;
   final AvatarRole role;
   final String text;
-  final int maxLines;
+  final int? maxLines;
   final AtchaReaction? reaction;
 
   @override
@@ -1105,7 +1105,9 @@ class _TextVoice extends StatelessWidget {
           Text(
             text,
             maxLines: maxLines,
-            overflow: TextOverflow.ellipsis,
+            // Ellipsis without maxLines would clip to one line: the full
+            // answer is the point of the reveal.
+            overflow: maxLines == null ? null : TextOverflow.ellipsis,
             style: type.callout.copyWith(color: colors.onPaper),
           ),
         ],

@@ -1,5 +1,3 @@
-import 'package:flutter/widgets.dart' show Offset, ValueKey;
-
 import 'support/screens.dart';
 
 /// A round of every game family in the seed, each in its own grammar: the
@@ -46,17 +44,19 @@ void main() {
     return world;
   }
 
-  /// Swipes the results deck forward [pages] cards (sealed or not).
+  /// Open each card before advancing through the public controls. Fixed
+  /// drag distances can land short on wider viewports and silently capture
+  /// a sealed card instead of the requested summary.
   Future<void> swipe(ShotContext s, int pages) async {
     for (var i = 0; i < pages; i++) {
-      await s.tester.fling(
-        find.byKey(const ValueKey('round-deck')),
-        const Offset(-300, 0),
-        800,
+      await s.tapText(s.t.deckOpen);
+      final next = find.text(s.t.deckNext);
+      await s.tapText(
+        next.evaluate().isEmpty ? s.t.deckToSummary : s.t.deckNext,
       );
-      await s.pump(const Duration(milliseconds: 1200));
+      await s.pump(const Duration(milliseconds: 700));
+      await s.settle();
     }
-    await s.settle(max: const Duration(milliseconds: 1200));
   }
 
   /// What to tap to pick something on a fresh round of [family].
@@ -143,7 +143,10 @@ void main() {
         note: '$family: the summary card (what you found out).',
         world: () => roundWorld(family, revealed: true),
         at: at(family),
-        act: (s) => swipe(s, size + 1),
+        act: (s) async {
+          await swipe(s, size);
+          expect(find.text(s.t.sessionPlayAgain), findsOneWidget);
+        },
         fullPage: true,
         devices: {'iphone15'},
       );
@@ -155,10 +158,7 @@ void main() {
       world: () => roundWorld('predict', revealed: true),
       at: at('predict'),
       act: (s) async {
-        for (var i = 0; i < 2; i++) {
-          await s.tapText(s.t.deckOpen);
-          await s.tapText(s.t.deckNext);
-        }
+        await swipe(s, 2);
         await s.tapText(s.t.deckOpen);
       },
     );
@@ -169,12 +169,9 @@ void main() {
       world: () => roundWorld('predict', revealed: true),
       at: at('predict'),
       act: (s) async {
-        for (var i = 0; i < 2; i++) {
-          await s.tapText(s.t.deckOpen);
-          await s.tapText(s.t.deckNext);
-        }
+        await swipe(s, 2);
         await s.tapText(s.t.deckOpen);
-        await s.tapText(s.t.deckJudgeClose, last: true);
+        await s.tapText(s.t.deckJudgeClose);
       },
     );
 
