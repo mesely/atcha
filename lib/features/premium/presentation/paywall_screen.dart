@@ -70,6 +70,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         .read(purchaseCoordinatorProvider)
         .outcomes
         .listen(_onOutcome);
+    // The partner may have subscribed since this was last read.
+    unawaited(Future.microtask(() => ref.invalidate(entitlementProvider)));
   }
 
   @override
@@ -173,11 +175,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     }
     final products = ref.watch(storeProductsProvider);
     final list = products.value ?? const [];
-    final selected =
-        _selected ??
-        (list.isEmpty
-            ? null
-            : list.firstWhere((p) => p.isYearly, orElse: () => list.first).id);
+    // No plan is pushed: the shortest commitment comes first and selected.
+    final selected = _selected ?? (list.isEmpty ? null : list.first.id);
     final storeDown = products.hasValue && list.isEmpty;
 
     return AtchaPage(

@@ -10,6 +10,7 @@ const routes = [
   ['/auth/v1', Number(process.env.AUTH_PORT ?? 9999)],
   ['/rest/v1', Number(process.env.REST_PORT ?? 3000)],
   ['/storage/v1', Number(process.env.STORAGE_PORT ?? 5000)],
+  ['/functions/v1', Number(process.env.FUNCTIONS_PORT ?? 8000)],
 ];
 const port = Number(process.env.GATEWAY_PORT ?? 54321);
 

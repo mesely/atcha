@@ -43,9 +43,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      // The person may have changed the permission in the phone settings.
-      onResume: () => ref.invalidate(pushPermissionProvider),
+      // The permission may have changed in the phone settings, and the
+      // partner may have changed shared state (mutual consent, premium).
+      onResume: _refreshShared,
     );
+    // Settings shows shared state; read it fresh when opened.
+    unawaited(Future.microtask(_refreshShared));
+  }
+
+  Future<void> _refreshShared() async {
+    ref
+      ..invalidate(pushPermissionProvider)
+      ..invalidate(entitlementProvider);
+    await ref.read(sessionProvider.notifier).refresh();
   }
 
   @override

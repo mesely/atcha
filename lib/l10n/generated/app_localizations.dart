@@ -3475,6 +3475,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şimdi değil'**
   String get pushPromptLater;
+
+  /// No description provided for @sessionResultsJudging.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminler açıldı.'**
+  String get sessionResultsJudging;
 }
 
 class _AppLocalizationsDelegate

@@ -87,12 +87,14 @@ class UsHeader extends StatelessWidget {
               color: colors.borderStrong,
             ),
             const SizedBox(height: AtchaSpace.md),
-            _HorizonLine(text: horizon, onPressed: onDatesPressed),
+            Text(
+              horizon,
+              style: type.body.copyWith(color: colors.textSecondary),
+            ),
           ],
         ],
-        if ((dayNumber == null || horizon == null) &&
-            onDatesPressed != null) ...[
-          SizedBox(height: dayNumber == null ? AtchaSpace.lg : AtchaSpace.xl),
+        if (onDatesPressed != null) ...[
+          SizedBox(height: dayNumber == null ? AtchaSpace.lg : AtchaSpace.sm),
           _HorizonLine(text: l10n.usDatesLink, onPressed: onDatesPressed),
         ],
       ],
@@ -138,8 +140,7 @@ class _DayCount extends StatelessWidget {
   }
 }
 
-/// The quiet line under the day count; with [onPressed] it opens the
-/// important dates.
+/// A quiet text link (the way into the important dates).
 class _HorizonLine extends StatelessWidget {
   const _HorizonLine({required this.text, this.onPressed});
 
@@ -149,12 +150,14 @@ class _HorizonLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final style = context.type.body.copyWith(color: colors.textSecondary);
+    final style = context.type.bodySmall.copyWith(
+      color: colors.textSecondary,
+      fontWeight: FontWeight.w500,
+    );
     if (onPressed == null) return Text(text, style: style);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: text,
-      semanticHint: context.l10n.usDatesLink,
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.smAll,
       builder: (context, state) => Align(

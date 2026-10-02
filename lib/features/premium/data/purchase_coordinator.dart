@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics.dart';
@@ -53,10 +53,16 @@ class PurchaseCoordinator {
         .read(storeGatewayProvider)
         .purchases
         .listen((p) => unawaited(handle(p)), onError: (Object _) {});
+    // Premium can change elsewhere (the partner subscribed, a renewal
+    // lapsed): re-read it from the server whenever the app comes back.
+    _lifecycle = AppLifecycleListener(
+      onResume: () => _ref.invalidate(entitlementProvider),
+    );
   }
 
   final Ref _ref;
   late final StreamSubscription<StorePurchase> _sub;
+  late final AppLifecycleListener _lifecycle;
   final _outcomes = StreamController<PurchaseOutcome>.broadcast();
 
   /// Outcomes for whoever is showing the paywall.
@@ -114,6 +120,7 @@ class PurchaseCoordinator {
   }
 
   void dispose() {
+    _lifecycle.dispose();
     unawaited(_sub.cancel());
     unawaited(_outcomes.close());
   }

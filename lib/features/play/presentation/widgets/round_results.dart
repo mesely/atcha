@@ -39,14 +39,18 @@ class RoundResults extends StatelessWidget {
 
     final List<Widget> summary;
     if (result.isPrediction) {
-      final perGuess = items.length;
+      // Unjudged free-text guesses are neither hits nor surprises yet: the
+      // headline doesn't claim "no surprises" before the verdicts are in.
+      final judging = result.pendingJudgements > 0 && result.surprises == 0;
       summary = [
         // The climax is what you learned, not the score: the screen's one
         // accent element.
         Semantics(
           header: true,
           child: Text(
-            l10n.sessionDiscoveries(result.surprises),
+            judging
+                ? l10n.sessionResultsJudging
+                : l10n.sessionDiscoveries(result.surprises),
             style: type.display.copyWith(
               color: result.surprises > 0
                   ? colors.accentPrimary
@@ -55,29 +59,33 @@ class RoundResults extends StatelessWidget {
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Text(
-          l10n.sessionTogether(
-            formatHalfPoints(result.togetherHalfPoints),
-            result.togetherOutOf,
+        if (result.togetherOutOf > 0) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          Text(
+            l10n.sessionTogether(
+              formatHalfPoints(result.togetherHalfPoints),
+              result.togetherOutOf,
+            ),
+            style: type.title.copyWith(color: colors.textPrimary),
           ),
-          style: type.title.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          [
-            l10n.sessionPartnerKnewYou(
-              formatHalfPoints(result.partnerHalfPoints),
-              perGuess,
-              partnerName,
-            ),
-            l10n.sessionYouKnewPartner(
-              formatHalfPoints(result.myHalfPoints),
-              perGuess,
-            ),
-          ].join('  ·  '),
-          style: type.bodySmall.copyWith(color: colors.textTertiary),
-        ),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            [
+              if (result.partnerJudged > 0)
+                l10n.sessionPartnerKnewYou(
+                  formatHalfPoints(result.partnerHalfPoints),
+                  result.partnerJudged,
+                  partnerName,
+                ),
+              if (result.myJudged > 0)
+                l10n.sessionYouKnewPartner(
+                  formatHalfPoints(result.myHalfPoints),
+                  result.myJudged,
+                ),
+            ].join('  ·  '),
+            style: type.bodySmall.copyWith(color: colors.textTertiary),
+          ),
+        ],
         if (result.pendingJudgements > 0) ...[
           const SizedBox(height: AtchaSpace.md),
           Text(
@@ -175,7 +183,8 @@ class _ResultItem extends StatelessWidget {
           icon: _icon(r),
           label: '${l10n.sessionYourGuess}: ${_label(context, r, mine: true)}',
         ),
-      if (outcome?.partnerPrediction case final r?)
+      if (outcome?.partnerPrediction case final r?
+          when r != PredictionResult.pending)
         _Tag(
           icon: _icon(r),
           label:
@@ -263,8 +272,7 @@ class _ResultItem extends StatelessWidget {
         mine ? l10n.predictionHit : l10n.predictionPartnerHit,
       PredictionResult.close => l10n.predictionClose,
       PredictionResult.miss => l10n.predictionMiss,
-      PredictionResult.pending =>
-        mine ? l10n.predictionPendingJudge(partnerName) : l10n.sessionJudge,
+      PredictionResult.pending => l10n.predictionPendingJudge(partnerName),
     };
   }
 }

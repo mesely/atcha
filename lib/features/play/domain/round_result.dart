@@ -20,8 +20,9 @@ class RoundResult {
     this.partnerHalfPoints = 0,
     this.myGuesses = 0,
     this.partnerGuesses = 0,
+    this.myPending = 0,
+    this.partnerPending = 0,
     this.surprises = 0,
-    this.pendingJudgements = 0,
     this.same = 0,
     this.compared = 0,
   });
@@ -33,7 +34,8 @@ class RoundResult {
     var myGuesses = 0;
     var partnerGuesses = 0;
     var surprises = 0;
-    var pending = 0;
+    var myPending = 0;
+    var partnerPending = 0;
     var same = 0;
     var compared = 0;
     for (final item in session.items) {
@@ -60,7 +62,13 @@ class RoundResult {
           partnerHalf += half;
         }
         if (result == PredictionResult.miss) surprises++;
-        if (result == PredictionResult.pending) pending++;
+        if (result == PredictionResult.pending) {
+          if (mine) {
+            myPending++;
+          } else {
+            partnerPending++;
+          }
+        }
       }
       if (o.same != null) {
         compared++;
@@ -74,8 +82,9 @@ class RoundResult {
       partnerHalfPoints: partnerHalf,
       myGuesses: myGuesses,
       partnerGuesses: partnerGuesses,
+      myPending: myPending,
+      partnerPending: partnerPending,
       surprises: surprises,
-      pendingJudgements: pending,
       same: same,
       compared: compared,
     );
@@ -94,11 +103,20 @@ class RoundResult {
   final int myGuesses;
   final int partnerGuesses;
 
+  /// Your free-text guesses your partner hasn't judged yet, and theirs.
+  final int myPending;
+  final int partnerPending;
+
   /// Misses in either direction: things one of you just learned.
   final int surprises;
 
   /// Free-text guesses still waiting for the predicted person's verdict.
-  final int pendingJudgements;
+  int get pendingJudgements => myPending + partnerPending;
+
+  /// Guesses with a result, per direction. An unjudged guess is neither a
+  /// hit nor a miss yet, so it counts in neither score.
+  int get myJudged => myGuesses - myPending;
+  int get partnerJudged => partnerGuesses - partnerPending;
 
   /// Structured items where you chose the same thing (who: the same person).
   final int same;
@@ -108,7 +126,7 @@ class RoundResult {
 
   /// Both directions together, in half points, out of [togetherOutOf].
   int get togetherHalfPoints => myHalfPoints + partnerHalfPoints;
-  int get togetherOutOf => myGuesses + partnerGuesses;
+  int get togetherOutOf => myJudged + partnerJudged;
 }
 
 /// "3" or "3,5" (locale decimal mark) for a count of half points.

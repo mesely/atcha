@@ -40,6 +40,9 @@ void main() {
       expect(r.pendingJudgements, 5);
       expect(r.surprises, 0);
       expect(r.myHalfPoints, 0);
+      // Unjudged guesses count in neither score: 5 hits out of 5 judged.
+      expect(r.myJudged, 0);
+      expect((r.togetherHalfPoints, r.togetherOutOf), (10, 5));
     });
 
     test('match rounds count where you landed together', () {

@@ -2187,4 +2187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'Not now';
+
+  @override
+  String get sessionResultsJudging => 'The guesses are open.';
 }

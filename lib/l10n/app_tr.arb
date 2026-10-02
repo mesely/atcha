@@ -1373,5 +1373,6 @@
   "pushPromptTitle": "Cevaplar açılınca haber verelim mi?",
   "pushPromptBody": "Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar'dan istediğin zaman değiştirebilirsin.",
   "pushPromptAllow": "Bildirimleri aç",
-  "pushPromptLater": "Şimdi değil"
+  "pushPromptLater": "Şimdi değil",
+  "sessionResultsJudging": "Tahminler açıldı."
 }

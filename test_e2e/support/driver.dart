@@ -360,6 +360,9 @@ class Driver {
   Future<void> dispose() async {
     await tester.pumpWidget(const SizedBox());
     await settle(rounds: 2);
+    // Images loaded over HTTP (signed photo URLs) leave dart:io's idle
+    // connection timer (15 s) in the fake clock; let it run out.
+    await tester.pump(const Duration(seconds: 20));
     debugDisableShadows = true;
     _semantics?.dispose();
     _semantics = null;

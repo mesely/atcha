@@ -2164,4 +2164,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'Şimdi değil';
+
+  @override
+  String get sessionResultsJudging => 'Tahminler açıldı.';
 }

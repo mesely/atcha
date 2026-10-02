@@ -37,6 +37,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   bool _starting = false;
   AppFailure? _failure;
 
+  @override
+  void initState() {
+    super.initState();
+    // Locks are the server's call and may have changed since the tab
+    // loaded (the partner subscribed): read the catalog fresh.
+    unawaited(Future.microtask(() => ref.invalidate(playCatalogProvider)));
+  }
+
   Future<void> _start(GameFamily game) async {
     if (_starting) return;
     setState(() {

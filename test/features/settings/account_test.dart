@@ -1,4 +1,5 @@
 import 'package:atcha/core/analytics/analytics.dart';
+import 'package:atcha/design/design.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/supabase_providers.dart';
 import 'package:atcha/core/time/clock.dart';
@@ -196,7 +197,12 @@ void main() {
       await pumpAccount(tester, kit, const PaywallScreen(source: 'pack'));
       expect(find.text('399,99 TL'), findsOneWidget);
       expect(find.text('49,99 TL'), findsOneWidget);
-      // Monthly is preselected; the person picks yearly.
+      // Monthly (the shorter commitment) is preselected.
+      final monthly = tester.widget<ChoiceOption>(
+        find.widgetWithText(ChoiceOption, 'Aylık'),
+      );
+      expect(monthly.selected, isTrue);
+      // The person picks yearly.
       await tester.tap(find.text('Yıllık'));
       await tester.pump();
       await tester.tap(find.text('Devam et'));

@@ -17,6 +17,9 @@
 # $STACK_BIN/storage. With it, /storage/v1 serves real uploads, signed URLs
 # and the storage RLS policies; without it, a SQL stub of the storage schema
 # keeps the migrations applicable (policies then checked in SQL only).
+# Optional: Deno. With it, the real verify-purchase edge function serves
+# /functions/v1/verify-purchase (no store credentials: it must refuse with
+# 503 store_not_configured, which the E2E suite checks).
 set -euo pipefail
 shopt -s nullglob
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -29,7 +32,7 @@ export PGPASSWORD=postgres
 PSQL="psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -q"
 
 stop() {
-  for p in gotrue postgrest gateway mail storage; do
+  for p in gotrue postgrest gateway mail storage functions; do
     if [[ -f "$STATE/$p.pid" ]]; then kill "$(cat "$STATE/$p.pid")" 2>/dev/null || true; rm -f "$STATE/$p.pid"; fi
   done
   pkill -x postgrest 2>/dev/null || true
@@ -38,6 +41,7 @@ stop() {
   fuser -k -n tcp 54324 >/dev/null 2>&1 || true
   fuser -k -n tcp 54325 >/dev/null 2>&1 || true
   fuser -k -n tcp "${STORAGE_PORT:-5000}" >/dev/null 2>&1 || true
+  fuser -k -n tcp 8000 >/dev/null 2>&1 || true
   sleep 0.5
 }
 if [[ "${1:-}" == "stop" ]]; then stop; exit 0; fi
@@ -135,6 +139,16 @@ export PGRST_SERVER_HOST=127.0.0.1
 export PGRST_DB_EXTRA_SEARCH_PATH=public,extensions
 nohup "$STACK_BIN/postgrest" </dev/null >"$STATE/postgrest.log" 2>&1 &
 echo $! >"$STATE/postgrest.pid"
+FUNCTIONS_MODE=none
+if command -v deno >/dev/null 2>&1; then
+  # Deno.serve listens on :8000. Same env the hosted function gets.
+  (cd "$ROOT/supabase/functions" && exec env SUPABASE_URL=http://127.0.0.1:54321 \
+    SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_KEY" \
+    nohup deno run --allow-net --allow-env --allow-read verify-purchase/index.ts \
+    </dev/null >"$STATE/functions.log" 2>&1) </dev/null >/dev/null 2>&1 &
+  echo $! >"$STATE/functions.pid"
+  FUNCTIONS_MODE=deno
+fi
 STORAGE_PORT="$STORAGE_PORT" nohup node "$HERE/gateway.mjs" </dev/null >"$STATE/gateway.log" 2>&1 &
 echo $! >"$STATE/gateway.pid"
 
@@ -146,9 +160,16 @@ DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/$DB
 MAIL_URL=$MAIL_HTTP
 MAIL_DIR=$STATE/mail
 STORAGE_MODE=$STORAGE_MODE
+FUNCTIONS_MODE=$FUNCTIONS_MODE
 ENV
 for i in $(seq 1 50); do
   if curl -sf --max-time 2 http://127.0.0.1:54321/auth/v1/health >/dev/null && curl -sf --max-time 2 -o /dev/null http://127.0.0.1:54321/rest/v1/ -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" && curl -sf --max-time 2 -o /dev/null "$MAIL_HTTP/health"; then
+    if [[ "$FUNCTIONS_MODE" == deno ]]; then
+      for j in $(seq 1 100); do
+        curl -s --max-time 2 -o /dev/null http://127.0.0.1:8000/ && break
+        sleep 0.3
+      done
+    fi
     echo "Local stack ready. Environment written to tool/.stack/env"; exit 0
   fi
   sleep 0.3
