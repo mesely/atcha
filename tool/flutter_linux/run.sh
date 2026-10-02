@@ -9,6 +9,12 @@ ARCH="${PLATFORM##*/}"
 STATE="${ATCHA_FLUTTER_STATE:-$ROOT/tool/.stack/linux_flutter_$ARCH}"
 PACKAGE_CACHE="${ATCHA_FLUTTER_PUB_CACHE:-$STATE/pub-cache}"
 IMAGE="atcha-flutter-linux:$ARCH-verification"
+CONCURRENCY="${ATCHA_FLUTTER_CONCURRENCY:-2}"
+OUTPUT_ARGS=()
+if [[ -n "${SCREENS_OUT:-}" ]]; then
+  mkdir -p "$SCREENS_OUT"
+  OUTPUT_ARGS=(--mount "type=bind,source=$(cd "$SCREENS_OUT" && pwd),target=/screenshots" --env SCREENS_OUT=/screenshots)
+fi
 mkdir -p "$STATE/work" "$PACKAGE_CACHE"
 
 if [[ ! -d "$STATE/sdk/.git" ]]; then
@@ -30,6 +36,8 @@ rsync -a --delete \
 docker build --platform "$PLATFORM" -t "$IMAGE" "$ROOT/tool/flutter_linux"
 docker run --rm --name "atcha-flutter-linux-$ARCH-tests" --platform "$PLATFORM" \
   --env SCREENS_DEVICES --env SCREENS_TEXT_SCALE --env SCREENS_BRIGHTNESS \
+  --env "ATCHA_FLUTTER_CONCURRENCY=$CONCURRENCY" \
+  "${OUTPUT_ARGS[@]}" \
   --mount "type=bind,source=$STATE/sdk,target=/flutter" \
   --mount "type=bind,source=$STATE/work,target=/work" \
   --mount "type=bind,source=$PACKAGE_CACHE,target=/pub-cache" \
@@ -37,5 +45,5 @@ docker run --rm --name "atcha-flutter-linux-$ARCH-tests" --platform "$PLATFORM" 
     git config --global --add safe.directory /flutter
     /flutter/bin/flutter --version
     /flutter/bin/flutter pub get
-    /flutter/bin/flutter test --no-pub --concurrency 2 "$@"
+    /flutter/bin/flutter test --no-pub --concurrency "$ATCHA_FLUTTER_CONCURRENCY" "$@"
   ' flutter-linux "$@"
