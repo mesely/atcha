@@ -1432,5 +1432,60 @@
       }
     }
   },
-  "roundSealedNote": "İkiniz de bitirince birlikte açılacak."
+  "roundSealedNote": "İkiniz de bitirince birlikte açılacak.",
+  "deckCardOf": "Kart {index}/{total}",
+  "@deckCardOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deckSealedHint": "İkiniz de cevapladınız. Açmak için dokun.",
+  "deckOpen": "Kartı aç",
+  "deckNext": "Sonraki kart",
+  "deckToSummary": "Neler keşfettik?",
+  "deckPrevious": "Önceki kart",
+  "deckSame": "Aynı yerdesiniz",
+  "deckDifferent": "Ayrı düştünüz",
+  "deckWhoSame": "Aynı kişi",
+  "deckWhoDifferent": "Farklı kişiler",
+  "deckYourVerdict": "Senin kararın",
+  "deckJudgeAsk": "{name} seni ne kadar bildi?",
+  "@deckJudgeAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deckJudgeHit": "Bildi",
+  "deckJudgeClose": "Çok yakın",
+  "deckJudgeMiss": "Bilemedi",
+  "deckSaveFailed": "Kaydedilemedi. Bir daha dene.",
+  "deckLeaveNote": "Not bırak",
+  "deckSummaryEyebrow": "Bu turda",
+  "deckLearnedTitle": "Öğrendikleriniz",
+  "deckTalkTitle": "Konuşmaya değer",
+  "deckLearnedAbout": "{name} hakkında",
+  "@deckLearnedAbout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deckLearnedAboutYou": "{name} senin hakkında öğrendi",
+  "@deckLearnedAboutYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deckTalkAbout": "Ayrıldığınız yer",
+  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz."
 }

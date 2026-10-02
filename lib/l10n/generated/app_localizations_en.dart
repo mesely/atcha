@@ -2242,4 +2242,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roundSealedNote => 'They open when you\'ve both finished.';
+
+  @override
+  String deckCardOf(int index, int total) {
+    return 'Card $index/$total';
+  }
+
+  @override
+  String get deckSealedHint => 'You both answered. Tap to open.';
+
+  @override
+  String get deckOpen => 'Open the card';
+
+  @override
+  String get deckNext => 'Next card';
+
+  @override
+  String get deckToSummary => 'What did we find?';
+
+  @override
+  String get deckPrevious => 'Previous card';
+
+  @override
+  String get deckSame => 'Same place';
+
+  @override
+  String get deckDifferent => 'You split';
+
+  @override
+  String get deckWhoSame => 'Same person';
+
+  @override
+  String get deckWhoDifferent => 'Different people';
+
+  @override
+  String get deckYourVerdict => 'Your call';
+
+  @override
+  String deckJudgeAsk(String name) {
+    return 'How well did $name know you?';
+  }
+
+  @override
+  String get deckJudgeHit => 'Got it';
+
+  @override
+  String get deckJudgeClose => 'So close';
+
+  @override
+  String get deckJudgeMiss => 'Not quite';
+
+  @override
+  String get deckSaveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get deckLeaveNote => 'Leave a note';
+
+  @override
+  String get deckSummaryEyebrow => 'This round';
+
+  @override
+  String get deckLearnedTitle => 'What you found out';
+
+  @override
+  String get deckTalkTitle => 'Worth talking about';
+
+  @override
+  String deckLearnedAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String deckLearnedAboutYou(String name) {
+    return '$name learned about you';
+  }
+
+  @override
+  String get deckTalkAbout => 'Where you split';
+
+  @override
+  String get deckNothingNew => 'You knew each other by heart this round.';
 }

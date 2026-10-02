@@ -52,10 +52,7 @@ class PredictComposer extends StatelessWidget {
                       RoundStepLabel(
                         label: l10n.roundStepYou,
                         color: colors.onPaperSecondary,
-                        leading: Avatar(
-                          initial: turn.myName,
-                          size: 22,
-                        ),
+                        leading: Avatar(initial: turn.myName, size: 22),
                       ),
                       const SizedBox(height: AtchaSpace.lg),
                       Padding(
@@ -284,9 +281,7 @@ class RoundOptionRow extends StatelessWidget {
                 selected ? AtchaIcons.checkFill : AtchaIcons.check,
                 key: ValueKey(selected),
                 size: AtchaIcons.size,
-                color: selected
-                    ? fillInk
-                    : ink.withValues(alpha: 0.0),
+                color: selected ? fillInk : ink.withValues(alpha: 0.0),
               ),
             ),
           ],
@@ -356,9 +351,7 @@ class _WhoPair extends StatelessWidget {
           padding: EdgeInsets.only(top: compact ? 24 : 64),
           child: Text(
             context.l10n.roundOr,
-            style: context.type.subhead.copyWith(
-              color: context.inkSecondary,
-            ),
+            style: context.type.subhead.copyWith(color: context.inkSecondary),
           ),
         ),
         Expanded(

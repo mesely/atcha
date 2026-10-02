@@ -104,7 +104,9 @@ class _AtchaPressableState extends State<AtchaPressable> {
   bool get _enabled => widget.onPressed != null;
 
   void _setPressed(bool value) {
-    if (_pressed != value) setState(() => _pressed = value);
+    // A gesture can end after the control left the tree (a page of a
+    // PageView disposed mid-swipe cancels the tap that started on it).
+    if (mounted && _pressed != value) setState(() => _pressed = value);
   }
 
   void _activate() {

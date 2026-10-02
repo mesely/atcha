@@ -3565,6 +3565,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İkiniz de bitirince birlikte açılacak.'**
   String get roundSealedNote;
+
+  /// No description provided for @deckCardOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart {index}/{total}'**
+  String deckCardOf(int index, int total);
+
+  /// No description provided for @deckSealedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız. Açmak için dokun.'**
+  String get deckSealedHint;
+
+  /// No description provided for @deckOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı aç'**
+  String get deckOpen;
+
+  /// No description provided for @deckNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki kart'**
+  String get deckNext;
+
+  /// No description provided for @deckToSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neler keşfettik?'**
+  String get deckToSummary;
+
+  /// No description provided for @deckPrevious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kart'**
+  String get deckPrevious;
+
+  /// No description provided for @deckSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı yerdesiniz'**
+  String get deckSame;
+
+  /// No description provided for @deckDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı düştünüz'**
+  String get deckDifferent;
+
+  /// No description provided for @deckWhoSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı kişi'**
+  String get deckWhoSame;
+
+  /// No description provided for @deckWhoDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı kişiler'**
+  String get deckWhoDifferent;
+
+  /// No description provided for @deckYourVerdict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin kararın'**
+  String get deckYourVerdict;
+
+  /// No description provided for @deckJudgeAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni ne kadar bildi?'**
+  String deckJudgeAsk(String name);
+
+  /// No description provided for @deckJudgeHit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildi'**
+  String get deckJudgeHit;
+
+  /// No description provided for @deckJudgeClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok yakın'**
+  String get deckJudgeClose;
+
+  /// No description provided for @deckJudgeMiss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilemedi'**
+  String get deckJudgeMiss;
+
+  /// No description provided for @deckSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilemedi. Bir daha dene.'**
+  String get deckSaveFailed;
+
+  /// No description provided for @deckLeaveNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not bırak'**
+  String get deckLeaveNote;
+
+  /// No description provided for @deckSummaryEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turda'**
+  String get deckSummaryEyebrow;
+
+  /// No description provided for @deckLearnedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrendikleriniz'**
+  String get deckLearnedTitle;
+
+  /// No description provided for @deckTalkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmaya değer'**
+  String get deckTalkTitle;
+
+  /// No description provided for @deckLearnedAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hakkında'**
+  String deckLearnedAbout(String name);
+
+  /// No description provided for @deckLearnedAboutYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} senin hakkında öğrendi'**
+  String deckLearnedAboutYou(String name);
+
+  /// No description provided for @deckTalkAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıldığınız yer'**
+  String get deckTalkAbout;
+
+  /// No description provided for @deckNothingNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tur birbirinizi ezbere bildiniz.'**
+  String get deckNothingNew;
 }
 
 class _AppLocalizationsDelegate

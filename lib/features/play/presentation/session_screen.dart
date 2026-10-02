@@ -174,9 +174,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final partnerName = partner.isEmpty ? l10n.partnerFallbackName : partner;
     final me = session?.me.firstName ?? '';
     final myName = me.isEmpty ? l10n.you : me;
-    final first = data.session.items.isEmpty
-        ? null
-        : data.session.items.first;
+    final first = data.session.items.isEmpty ? null : data.session.items.first;
     final look = RoundLook.of(
       data.session.gameTypeId,
       mode: data.session.mode,

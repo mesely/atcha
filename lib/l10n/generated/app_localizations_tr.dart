@@ -2219,4 +2219,84 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roundSealedNote => 'İkiniz de bitirince birlikte açılacak.';
+
+  @override
+  String deckCardOf(int index, int total) {
+    return 'Kart $index/$total';
+  }
+
+  @override
+  String get deckSealedHint => 'İkiniz de cevapladınız. Açmak için dokun.';
+
+  @override
+  String get deckOpen => 'Kartı aç';
+
+  @override
+  String get deckNext => 'Sonraki kart';
+
+  @override
+  String get deckToSummary => 'Neler keşfettik?';
+
+  @override
+  String get deckPrevious => 'Önceki kart';
+
+  @override
+  String get deckSame => 'Aynı yerdesiniz';
+
+  @override
+  String get deckDifferent => 'Ayrı düştünüz';
+
+  @override
+  String get deckWhoSame => 'Aynı kişi';
+
+  @override
+  String get deckWhoDifferent => 'Farklı kişiler';
+
+  @override
+  String get deckYourVerdict => 'Senin kararın';
+
+  @override
+  String deckJudgeAsk(String name) {
+    return '$name seni ne kadar bildi?';
+  }
+
+  @override
+  String get deckJudgeHit => 'Bildi';
+
+  @override
+  String get deckJudgeClose => 'Çok yakın';
+
+  @override
+  String get deckJudgeMiss => 'Bilemedi';
+
+  @override
+  String get deckSaveFailed => 'Kaydedilemedi. Bir daha dene.';
+
+  @override
+  String get deckLeaveNote => 'Not bırak';
+
+  @override
+  String get deckSummaryEyebrow => 'Bu turda';
+
+  @override
+  String get deckLearnedTitle => 'Öğrendikleriniz';
+
+  @override
+  String get deckTalkTitle => 'Konuşmaya değer';
+
+  @override
+  String deckLearnedAbout(String name) {
+    return '$name hakkında';
+  }
+
+  @override
+  String deckLearnedAboutYou(String name) {
+    return '$name senin hakkında öğrendi';
+  }
+
+  @override
+  String get deckTalkAbout => 'Ayrıldığınız yer';
+
+  @override
+  String get deckNothingNew => 'Bu tur birbirinizi ezbere bildiniz.';
 }

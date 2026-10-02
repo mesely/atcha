@@ -51,7 +51,8 @@ class RoundTurn {
 
   /// The step after this one exists (a prediction's second half).
   bool get firstOfTwo =>
-      roundSteps(look, item).length == 2 && roundSteps(look, item).first == step;
+      roundSteps(look, item).length == 2 &&
+      roundSteps(look, item).first == step;
 
   String prompt(BuildContext context) => localized(context, item.prompt);
 

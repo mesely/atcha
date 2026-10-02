@@ -53,7 +53,10 @@ class FlagsComposer extends StatelessWidget {
           curve: motion.snapCurve,
           builder: (context, lean, child) => Transform.rotate(
             angle: 0.022 * lean,
-            child: Transform.translate(offset: Offset(6 * lean, 0), child: child),
+            child: Transform.translate(
+              offset: Offset(6 * lean, 0),
+              child: child,
+            ),
           ),
           child: Stack(
             children: [
@@ -429,10 +432,7 @@ class _Paths extends StatelessWidget {
           left: 21,
           top: 28,
           bottom: 28,
-          child: Container(
-            width: 1.5,
-            color: accent.withValues(alpha: 0.35),
-          ),
+          child: Container(width: 1.5, color: accent.withValues(alpha: 0.35)),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -698,11 +698,13 @@ class GuessMeter extends StatelessWidget {
                         alignment: Alignment.bottomCenter,
                         child: Text(
                           value == null ? '?' : '$value',
-                          style: type.tabular(type.number).copyWith(
-                            color: value == null
-                                ? colors.textTertiary
-                                : colors.textPrimary,
-                          ),
+                          style: type
+                              .tabular(type.number)
+                              .copyWith(
+                                color: value == null
+                                    ? colors.textTertiary
+                                    : colors.textPrimary,
+                              ),
                         ),
                       ),
                     ),
@@ -816,7 +818,8 @@ class _MeterPainter extends CustomPainter {
     if (v != null) {
       // The needle points at the middle of the chosen segment.
       final angle = math.pi + (v - 0.5) * (sweep + gap) - gap / 2;
-      final tip = center + Offset(math.cos(angle), math.sin(angle)) * (radius - 22);
+      final tip =
+          center + Offset(math.cos(angle), math.sin(angle)) * (radius - 22);
       canvas.drawLine(
         center,
         tip,
@@ -867,8 +870,7 @@ class _GuessGrid extends StatelessWidget {
                     final selected = turn.choice == option.id;
                     final label = turn.optionLabel(context, option);
                     return AtchaPressable(
-                      onPressed: () =>
-                          turn.onChanged(ChoiceAnswer(option.id)),
+                      onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
                       selected: selected,
                       inMutuallyExclusiveGroup: true,
                       selectionHaptic: true,
@@ -904,9 +906,7 @@ class _GuessGrid extends StatelessWidget {
                             Text(
                               optionLetter(i),
                               style: type.title1.copyWith(
-                                color: selected
-                                    ? colors.wine900
-                                    : world.ink,
+                                color: selected ? colors.wine900 : world.ink,
                               ),
                             ),
                             const SizedBox(height: AtchaSpace.sm),
@@ -975,7 +975,9 @@ class _IndexCard extends StatelessWidget {
               focusedBorder: InputBorder.none,
               isCollapsed: true,
               filled: false,
-              hintText: turn.guessing ? l10n.predictionHint : l10n.answerTextHint,
+              hintText: turn.guessing
+                  ? l10n.predictionHint
+                  : l10n.answerTextHint,
               hintStyle: type.quote.copyWith(
                 color: colors.onPaperTertiary,
                 height: 32 / 20,

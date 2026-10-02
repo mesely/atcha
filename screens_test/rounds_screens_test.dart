@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart' show Offset, ValueKey;
+
 import 'support/screens.dart';
 
 /// A round of every game family in the seed, each in its own grammar: the
@@ -28,7 +30,32 @@ void main() {
         family,
         mineOnly: revealed ? null : mine,
       );
+    if (revealed) {
+      // Reactions are read per item once revealed; Emre loved the first.
+      for (final item in round.items) {
+        world.answers.put(item);
+      }
+      world.answers.reactions.add(
+        ReactionRecord(
+          itemId: round.items.first.id,
+          userId: Showcase.partnerId,
+          kind: ReactionKind.heart,
+        ),
+      );
+    }
     return world;
+  }
+
+  /// Swipes the results deck forward [pages] cards (sealed or not).
+  Future<void> swipe(ShotContext s, int pages) async {
+    for (var i = 0; i < pages; i++) {
+      await s.tester.drag(
+        find.byKey(const ValueKey('round-deck')),
+        const Offset(-260, 0),
+      );
+      await s.pump(const Duration(milliseconds: 700));
+    }
+    await s.settle(max: const Duration(milliseconds: 1200));
   }
 
   /// What to tap to pick something on a fresh round of [family].
@@ -101,7 +128,59 @@ void main() {
         world: () => roundWorld(family, revealed: true),
         at: at(family),
       );
+
+      shot(
+        '${family}_results_open',
+        note: '$family: first card flipped open (Emre left a heart).',
+        world: () => roundWorld(family, revealed: true),
+        at: at(family),
+        act: (s) => s.tapText(s.t.deckOpen),
+      );
+
+      shot(
+        '${family}_results_summary',
+        note: '$family: the summary card (what you found out).',
+        world: () => roundWorld(family, revealed: true),
+        at: at(family),
+        act: (s) => swipe(s, size),
+        fullPage: true,
+        devices: {'iphone15'},
+      );
     }
+
+    shot(
+      'predict_results_judge',
+      note: 'predict: card 3, Emre guessed you in words: your verdict.',
+      world: () => roundWorld('predict', revealed: true),
+      at: at('predict'),
+      act: (s) async {
+        await swipe(s, 2);
+        await s.tapText(s.t.deckOpen);
+      },
+    );
+
+    shot(
+      'predict_results_judged',
+      note: 'predict: card 3 judged "Çok yakın" (half a point).',
+      world: () => roundWorld('predict', revealed: true),
+      at: at('predict'),
+      act: (s) async {
+        await swipe(s, 2);
+        await s.tapText(s.t.deckOpen);
+        await s.tapText(s.t.deckJudgeClose);
+      },
+    );
+
+    shot(
+      'who_more_results_reacted',
+      note: 'who_more: card 1 open, you answered Emre\'s heart with "Ben de".',
+      world: () => roundWorld('who_more', revealed: true),
+      at: at('who_more'),
+      act: (s) async {
+        await s.tapText(s.t.deckOpen);
+        await s.tapText(s.t.reactionMeToo);
+      },
+    );
 
     shot(
       'predict_text',

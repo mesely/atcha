@@ -190,9 +190,9 @@ class RoundOrbit extends StatelessWidget {
       semanticLabel: l10n.sessionProgressSemantics(index, total),
       center: Text(
         l10n.sessionProgress(index, total),
-        style: context.type.tabular(
-          context.type.caption,
-        ).copyWith(color: context.colors.textPrimary),
+        style: context.type
+            .tabular(context.type.caption)
+            .copyWith(color: context.colors.textPrimary),
       ),
     );
   }
