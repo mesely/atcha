@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
-import '../../../onboarding/presentation/widgets/flow_layout.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../onboarding/presentation/widgets/flow_layout.dart';
 import '../../domain/invite.dart';
 import 'pair_mark.dart';
 

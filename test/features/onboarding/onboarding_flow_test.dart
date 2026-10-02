@@ -49,6 +49,8 @@ void main() {
 
     // Step 2: the date is optional; "Devam et" waits for one, "Sonra" skips.
     expect(button(tester, 'Devam et').onPressed, isNull);
+    await tester.ensureVisible(find.text('Uzak mesafe ilişkisi'));
+    await tester.pump();
     await tester.tap(find.text('Uzak mesafe ilişkisi'));
     await tester.pump();
     await tester.tap(find.text('Sonra'));

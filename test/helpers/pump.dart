@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'golden.dart';
+
 /// Logical screen presets with realistic safe areas.
 class AtchaDevice {
   const AtchaDevice({
@@ -105,4 +107,7 @@ Future<void> pumpScreen(
   // A fixed pump, not pumpAndSettle: skeletons and spinners never settle.
   await tester.pump();
   await tester.pump(pumpFor);
+  // Art objects and photos decode asynchronously; a golden must not race
+  // them (it would differ between a full-suite run and an isolated one).
+  if (forGolden) await settleImages(tester);
 }

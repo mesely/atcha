@@ -286,7 +286,14 @@ class _StoryPage extends StatelessWidget {
           0.0,
           math.min(
             math.min(constraints.maxWidth, maxArtWidth),
-            (constraints.maxHeight - textReserve) * ratio,
+            // Larger text needs more room for the words: the scene gives
+            // way first, so the lines never slide under the page dots.
+            (constraints.maxHeight -
+                    textReserve *
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).clamp(maxScaleFactor: 2.2).scale(1)) *
+                ratio,
           ),
         );
 

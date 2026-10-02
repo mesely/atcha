@@ -84,6 +84,8 @@ void main() {
 
     fakes.now = fakes.now.add(const Duration(seconds: 30));
     await tester.pump(const Duration(seconds: 1));
+    await tester.ensureVisible(find.text('Yeni kod gönder'));
+    await tester.pump();
     await tester.tap(find.text('Yeni kod gönder'));
     await settle(tester);
     expect(fakes.auth.sentTo, ['selman@ornek.com']);
