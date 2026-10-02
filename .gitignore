@@ -55,3 +55,6 @@ test/**/failures/
 test_e2e/screens/
 tool/e2e_web/node_modules/
 tool/e2e_web/package-lock.json
+
+# l10n helper lock
+lib/l10n/.l10n.lock
