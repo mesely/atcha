@@ -47,7 +47,6 @@ class MemoriesScreen extends ConsumerWidget {
     }
 
     final List<Widget> children;
-    var showAdd = true;
     if (memories == null) {
       if (async.hasError && !async.isLoading) {
         children = [
@@ -60,7 +59,6 @@ class MemoriesScreen extends ConsumerWidget {
           ),
         ];
       } else {
-        showAdd = false;
         children = [
           _Header(people: people),
           const SizedBox(height: AtchaSpace.x2l),
@@ -68,11 +66,10 @@ class MemoriesScreen extends ConsumerWidget {
         ];
       }
     } else if (memories.isEmpty) {
-      showAdd = false;
       children = [_Empty(people: people, onAdd: add)];
     } else {
       children = [
-        _Header(people: people, memories: memories),
+        _Header(people: people, memories: memories, onAdd: add),
         const SizedBox(height: AtchaSpace.x2l),
         MemoryMosaic(
           memories: memories,
@@ -82,56 +79,30 @@ class MemoriesScreen extends ConsumerWidget {
       ];
     }
 
-    return Material(
-      type: MaterialType.transparency,
-      child: Stack(
-        children: [
-          AtchaPage(
-            maxWidth: AtchaSpace.hub,
-            onRefresh: memories == null ? null : refresh,
-            padding: EdgeInsets.fromLTRB(
-              AtchaSpace.gutter - AtchaSpace.xs,
-              AtchaSpace.sm,
-              AtchaSpace.gutter - AtchaSpace.xs,
-              showAdd ? AtchaSpace.x5l + AtchaSpace.xl : AtchaSpace.x3l,
-            ),
-            children: children,
-          ),
-          if (showAdd)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: SafeArea(
-                top: false,
-                minimum: const EdgeInsets.only(bottom: AtchaSpace.lg),
-                child: Center(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: AtchaRadius.pillAll,
-                      boxShadow: context.colors.floatingShadow,
-                    ),
-                    child: AtchaPillButton(
-                      label: l10n.memoriesAdd,
-                      icon: AtchaIcons.add,
-                      onPressed: add,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+    final page = AtchaPage(
+      maxWidth: AtchaSpace.hub,
+      onRefresh: memories == null ? null : refresh,
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.gutter - AtchaSpace.xs,
+        AtchaSpace.sm,
+        AtchaSpace.gutter - AtchaSpace.xs,
+        AtchaSpace.x3l,
       ),
+      children: children,
     );
+    return Material(type: MaterialType.transparency, child: page);
   }
 }
 
 /// "Anılarınız", the count of memories and photos, and the two of you.
 class _Header extends StatelessWidget {
-  const _Header({required this.people, this.memories});
+  const _Header({required this.people, this.memories, this.onAdd});
 
   final MemoryPeople people;
   final List<Memory>? memories;
+
+  /// "Anı ekle" lives here, in the header, never floating over the photos.
+  final VoidCallback? onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -189,14 +160,27 @@ class _Header extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AtchaSpace.md),
-          ExcludeSemantics(
-            child: PairedAvatars(
-              yourName: people.myName,
-              partnerName: people.partnerName,
-              yourImage: people.myImage,
-              partnerImage: people.partnerImage,
-              size: 40,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              ExcludeSemantics(
+                child: PairedAvatars(
+                  yourName: people.myName,
+                  partnerName: people.partnerName,
+                  yourImage: people.myImage,
+                  partnerImage: people.partnerImage,
+                  size: 40,
+                ),
+              ),
+              if (onAdd != null) ...[
+                const SizedBox(height: AtchaSpace.md),
+                AtchaPillButton(
+                  label: l10n.memoriesAdd,
+                  icon: AtchaIcons.add,
+                  onPressed: onAdd!,
+                ),
+              ],
+            ],
           ),
         ],
       ),
