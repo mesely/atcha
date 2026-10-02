@@ -13,11 +13,15 @@ to a Git-backed Flutter checkout if `flutter` is not on the path.
 
 The default is Linux x86_64, matching the golden reference platform. On an
 Apple Silicon machine Docker emulates x86_64, so it runs more slowly. Override
-`ATCHA_FLUTTER_PLATFORM` only when deliberately checking another architecture.
+`ATCHA_FLUTTER_PLATFORM=linux/arm64` for a native run on Apple Silicon. Verify
+unchanged reference goldens before relying on an alternate architecture.
 
 The script clones the SDK without its macOS engine cache and downloads Linux
 artifacts through Flutter's normal tool. Its app copy, SDK, packages, and build
-outputs live under ignored `tool/.stack/linux_flutter/`. It leaves the original
+outputs live under ignored `tool/.stack/linux_flutter_<architecture>/`. Separate
+SDK and build caches prevent binaries from one architecture leaking into another.
+`ATCHA_FLUTTER_STATE` overrides this working directory;
+`ATCHA_FLUTTER_PUB_CACHE` optionally shares a downloaded package cache. It leaves the original
 app checkout, golden references, macOS build outputs, and backend containers
 untouched. Remove this ignored directory to reclaim the runner's disk space.
 
