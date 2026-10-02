@@ -3,7 +3,9 @@ import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
+import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
+import 'package:atcha/features/saved/data/saved_items_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/us/data/us_repository.dart';
@@ -14,6 +16,8 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../fakes/biz_fixtures.dart';
+import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
@@ -35,6 +39,8 @@ List<Override> usOverrides({
   bool online = true,
   DateTime? now,
   List<ImportantDate> dates = const [],
+  FakeInsightsRepository? insights,
+  FakeSavedItemsRepository? saved,
 }) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
   sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
@@ -45,6 +51,12 @@ List<Override> usOverrides({
     FakeImportantDatesRepository(List.of(dates)),
   ),
   memoryRepositoryProvider.overrideWithValue(FakeMemoryRepository()),
+  insightsRepositoryProvider.overrideWithValue(
+    insights ?? FakeInsightsRepository(overview: BizFixtures.richOverview()),
+  ),
+  savedItemsRepositoryProvider.overrideWithValue(
+    saved ?? FakeSavedItemsRepository(items: BizFixtures.savedItems()),
+  ),
 ];
 
 /// Pumps [UsScreen] (or [child]) with the given overrides.

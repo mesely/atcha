@@ -3323,4 +3323,368 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryOpenPhotos => 'Open the photos full screen';
+
+  @override
+  String usSinceDate(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get usStoryStartsToday => 'Your story starts today';
+
+  @override
+  String get usUpcomingTitle => 'Coming up';
+
+  @override
+  String get usDatesEmptyTitle => 'Days worth remembering';
+
+  @override
+  String get usDatesEmptyBody =>
+      'Add birthdays, your anniversary and the days that are yours. They show up here as they come closer.';
+
+  @override
+  String get usDatesEmptyAction => 'Add a date';
+
+  @override
+  String get usDateAdd => 'New date';
+
+  @override
+  String usCountdownDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to go',
+      one: 'day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usCountdownMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'months to go',
+      one: 'month to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usCountdownSemantics(String title, String date, String distance) {
+    return '$title, $date, $distance';
+  }
+
+  @override
+  String get usMemoriesTitle => 'Memories';
+
+  @override
+  String get usMemoriesEmptyTitle => 'Your first memory will live here';
+
+  @override
+  String get usMemoriesEmptyBody =>
+      'A photo, a place, a sentence. What you keep is visible to the two of you only.';
+
+  @override
+  String get usMemoriesSoloBody =>
+      'You can start now. When your partner joins, your memories move into your shared space.';
+
+  @override
+  String get usMemoryNoPhoto => 'Memory without photos';
+
+  @override
+  String get usInsightsTitle => 'Notes on you two';
+
+  @override
+  String usInsightsAnsweredLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questions answered together',
+      one: 'question answered together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usInsightsEarly =>
+      'Answer a few more questions together and small notes about you two will appear here.';
+
+  @override
+  String get usSavedEmptyTitle => 'Answers you want to keep';
+
+  @override
+  String get usSavedEmptyBody =>
+      'Tap the bookmark on an answer you opened; both your answers stay here together.';
+
+  @override
+  String get usStoryTitle => 'Our story';
+
+  @override
+  String get usStorySubtitle => 'Everything you did together, on its own day.';
+
+  @override
+  String get timelineGuide => 'Guide';
+
+  @override
+  String timelineGuideAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineAsk => 'Your own question';
+
+  @override
+  String get timelineAskedByMe => 'You asked';
+
+  @override
+  String timelineAskedByPartner(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get timelineSaved => 'Saved';
+
+  @override
+  String get timelineSavedByMe => 'You kept it';
+
+  @override
+  String timelineSavedByPartner(String name) {
+    return '$name kept it';
+  }
+
+  @override
+  String get insightsTitle => 'Notes on you two';
+
+  @override
+  String get insightsLead =>
+      'From what you did together, as it is. No scores, no contest.';
+
+  @override
+  String insightsTotalAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questions answered together',
+      one: 'question answered together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'games finished',
+      one: 'game finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalGuides(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'guides completed',
+      one: 'guide completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalMemories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'memories kept',
+      one: 'memory kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'photos added',
+      one: 'photo added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'answers kept',
+      one: 'answer kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsMonthTitle => 'This month';
+
+  @override
+  String insightsMonthDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You both answered on $count days this month.',
+      one: 'You both answered on 1 day this month.',
+      zero: 'This month\'s first shared answer is waiting for you.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsMonthDaySemantics(String date) {
+    return '$date, you both answered';
+  }
+
+  @override
+  String insightsMonthExtras(int games, int guides, int memories) {
+    return '$games games · $guides guides · $memories memories';
+  }
+
+  @override
+  String get insightsThemesTitle => 'What you talk about most';
+
+  @override
+  String insightsThemesThisMonth(String pack) {
+    return 'This month you talked most about $pack.';
+  }
+
+  @override
+  String insightsThemeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsAlikeTitle => 'Where you choose alike';
+
+  @override
+  String get insightsAlikeNote =>
+      'Choice questions where you picked the same answer. Different picks are where the conversation starts.';
+
+  @override
+  String insightsAlikeLine(int same, int total) {
+    return '$same of $total the same';
+  }
+
+  @override
+  String get insightsAlikeSimilar => 'Mostly the same';
+
+  @override
+  String get insightsAlikeMixed => 'Half and half';
+
+  @override
+  String get insightsAlikeSurprise => 'Often a surprise';
+
+  @override
+  String get insightsAlikeWaiting =>
+      'A few more choice questions and this fills in.';
+
+  @override
+  String get insightsLearnedTitle => 'What you learned about each other';
+
+  @override
+  String insightsLearnedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new things',
+      one: '1 new thing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsLearnedNote =>
+      'Guesses that missed and the times you said “I didn\'t know that”.';
+
+  @override
+  String get insightsLearnedFromPrediction => 'The guess missed';
+
+  @override
+  String get insightsLearnedFromReaction => '“I didn\'t know that”';
+
+  @override
+  String get insightsLearnedEmpty =>
+      'When a guess misses or one of you says “I didn\'t know that”, it gathers here.';
+
+  @override
+  String get insightsFirstTitle => 'The question it all started with';
+
+  @override
+  String get insightsSparseTitle => 'Your notes are starting to gather';
+
+  @override
+  String insightsSparseBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You\'ve answered $count questions together so far. A few more and notes about you two appear here.',
+      one: 'You\'ve answered 1 question together so far. A few more and notes about you two appear here.',
+      zero: 'Once you answer your first question together, notes about you two start appearing here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsSparseAction => 'Go to today\'s question';
+
+  @override
+  String get insightsErrorTitle => 'Your notes couldn\'t open';
+
+  @override
+  String insightsLearnedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You learned $count new things about each other.',
+      one: 'You learned 1 new thing about each other.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get savedUnsave => 'Remove from saved';
+
+  @override
+  String get savedRemoved => 'Removed from saved.';
+
+  @override
+  String get savedUndo => 'Undo';
+
+  @override
+  String savedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get savedOpen => 'Open the answers';
 }

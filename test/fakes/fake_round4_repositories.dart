@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
 import 'package:atcha/features/custom_question/domain/custom_question.dart';
@@ -74,9 +76,13 @@ class FakeInsightsRepository implements InsightsRepository {
   AppFailure? failure;
   int calls = 0;
 
+  /// When set, [fetchOverview] waits for it (to observe loading states).
+  Completer<void>? gate;
+
   @override
   Future<InsightsOverview> fetchOverview() async {
     calls++;
+    await gate?.future;
     final f = failure;
     if (f != null) throw f;
     return overview;

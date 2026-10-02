@@ -2192,5 +2192,257 @@
       }
     }
   },
-  "memoryOpenPhotos": "Fotoğrafları tam ekran aç"
+  "memoryOpenPhotos": "Fotoğrafları tam ekran aç",
+  "usSinceDate": "{date} tarihinden beri",
+  "@usSinceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usStoryStartsToday": "Hikâyeniz bugün başlıyor",
+  "usUpcomingTitle": "Yaklaşan",
+  "usDatesEmptyTitle": "Unutulmaması gereken günler",
+  "usDatesEmptyBody": "Doğum günlerini, yıldönümünüzü ve size özel günleri ekleyin. Yaklaştıklarında burada belirsinler.",
+  "usDatesEmptyAction": "Tarih ekle",
+  "usDateAdd": "Yeni tarih",
+  "usCountdownDays": "{count, plural, other{gün sonra}}",
+  "@usCountdownDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usCountdownMonths": "{count, plural, other{ay sonra}}",
+  "@usCountdownMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usCountdownSemantics": "{title}, {date}, {distance}",
+  "@usCountdownSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "usMemoriesTitle": "Anılar",
+  "usMemoriesEmptyTitle": "İlk anınız burada duracak",
+  "usMemoriesEmptyBody": "Bir fotoğraf, bir yer, bir cümle. Biriktirdikleriniz yalnızca ikinize görünür.",
+  "usMemoriesSoloBody": "Şimdiden başlayabilirsin. Partnerin katıldığında anıların ortak alanınıza taşınır.",
+  "usMemoryNoPhoto": "Fotoğrafsız anı",
+  "usInsightsTitle": "Sizden notlar",
+  "usInsightsAnsweredLabel": "{count, plural, other{soruyu birlikte cevapladınız}}",
+  "@usInsightsAnsweredLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usInsightsEarly": "Birkaç soru daha cevapladığınızda burada sizi anlatan küçük notlar belirecek.",
+  "usSavedEmptyTitle": "Saklamak istediğiniz cevaplar",
+  "usSavedEmptyBody": "Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.",
+  "usStoryTitle": "Hikâyemiz",
+  "usStorySubtitle": "Birlikte yaptığınız her şey, kendi gününde.",
+  "timelineGuide": "Rehber",
+  "timelineGuideAnswers": "{count, plural, other{{count} cevap}}",
+  "@timelineGuideAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineAsk": "Kendi sorunuz",
+  "timelineAskedByMe": "Sen sordun",
+  "timelineAskedByPartner": "{name} sordu",
+  "@timelineAskedByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineSaved": "Kaydedildi",
+  "timelineSavedByMe": "Sen sakladın",
+  "timelineSavedByPartner": "{name} sakladı",
+  "@timelineSavedByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsTitle": "Sizden notlar",
+  "insightsLead": "Birlikte yaptıklarınızdan, olduğu gibi. Puan yok, yarış yok.",
+  "insightsTotalAnswered": "{count, plural, other{soruyu birlikte cevapladınız}}",
+  "@insightsTotalAnswered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTotalGames": "{count, plural, other{oyun bitirdiniz}}",
+  "@insightsTotalGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTotalGuides": "{count, plural, other{rehber tamamladınız}}",
+  "@insightsTotalGuides": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTotalMemories": "{count, plural, other{anı biriktirdiniz}}",
+  "@insightsTotalMemories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTotalPhotos": "{count, plural, other{fotoğraf eklediniz}}",
+  "@insightsTotalPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTotalSaved": "{count, plural, other{cevap sakladınız}}",
+  "@insightsTotalSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsMonthTitle": "Bu ay",
+  "insightsMonthDays": "{count, plural, =0{Bu ayın ilk ortak cevabı sizi bekliyor.} other{Bu ay {count} gün ikiniz de cevap verdiniz.}}",
+  "@insightsMonthDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsMonthDaySemantics": "{date}, ikiniz de cevapladınız",
+  "@insightsMonthDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsMonthExtras": "{games} oyun · {guides} rehber · {memories} anı",
+  "@insightsMonthExtras": {
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "guides": {
+        "type": "int"
+      },
+      "memories": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsThemesTitle": "En çok konuştuklarınız",
+  "insightsThemesThisMonth": "Bu ay en çok {pack} hakkında konuştunuz.",
+  "@insightsThemesThisMonth": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsThemeCount": "{count, plural, other{{count} soru}}",
+  "@insightsThemeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsAlikeTitle": "Benzer seçtikleriniz",
+  "insightsAlikeNote": "Seçmeli sorularda aynı cevabı verdiğiniz yerler. Farklı seçimler de sohbetin ta kendisi.",
+  "insightsAlikeLine": "{same}/{total} aynı seçim",
+  "@insightsAlikeLine": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsAlikeSimilar": "Çoğunlukla aynı",
+  "insightsAlikeMixed": "Yarı yarıya",
+  "insightsAlikeSurprise": "Sık sık şaşırtıcı",
+  "insightsAlikeWaiting": "Benzer seçimler için birkaç seçmeli soru daha gerekiyor.",
+  "insightsLearnedTitle": "Birbirinizden öğrendikleriniz",
+  "insightsLearnedCount": "{count, plural, other{{count} yeni şey}}",
+  "@insightsLearnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsLearnedNote": "Tutmayan tahminler ve “bunu bilmiyordum” dedikleriniz.",
+  "insightsLearnedFromPrediction": "Tahmin tutmadı",
+  "insightsLearnedFromReaction": "“Bunu bilmiyordum”",
+  "insightsLearnedEmpty": "Tahminler tutmadığında ya da “bunu bilmiyordum” dediğinizde burada birikecek.",
+  "insightsFirstTitle": "Her şeyin başladığı soru",
+  "insightsSparseTitle": "Notlarınız birikmeye başlıyor",
+  "insightsSparseBody": "{count, plural, =0{İlk sorunuzu birlikte cevapladığınızda burada sizi anlatan notlar belirmeye başlayacak.} other{Şimdiye kadar {count} soruyu birlikte cevapladınız. Birkaç tane daha cevapladığınızda burada sizi anlatan notlar belirecek.}}",
+  "@insightsSparseBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsSparseAction": "Bugünün sorusuna git",
+  "insightsErrorTitle": "Notlarınız açılamadı",
+  "insightsLearnedSentence": "{count, plural, other{Birbiriniz hakkında {count} yeni şey öğrendiniz.}}",
+  "@insightsLearnedSentence": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedUnsave": "Kaydedilenlerden çıkar",
+  "savedRemoved": "Kaydedilenlerden çıkarıldı.",
+  "savedUndo": "Geri al",
+  "savedCount": "{count, plural, other{{count} cevap}}",
+  "@savedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedOpen": "Cevapları aç"
 }

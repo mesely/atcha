@@ -106,3 +106,15 @@ String insightSentence(
   GamesCompletedFact(:final count) => l10n.insightGamesCompleted(count),
   DiscoveriesFact(:final count) => l10n.insightDiscoveries(count),
 };
+
+/// "Sohbet", "İletişim"… for a guide category; null when unknown.
+String? guideCategoryLabel(AppLocalizations l10n, String? category) =>
+    switch (category) {
+      'conversation' => l10n.guideCategoryConversation,
+      'appreciation' => l10n.guideCategoryAppreciation,
+      'communication' => l10n.guideCategoryCommunication,
+      'trust' => l10n.guideCategoryTrust,
+      'repair' => l10n.guideCategoryRepair,
+      'ritual' => l10n.guideCategoryRitual,
+      _ => null,
+    };

@@ -5335,6 +5335,420 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fotoğrafları tam ekran aç'**
   String get memoryOpenPhotos;
+
+  /// No description provided for @usSinceDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihinden beri'**
+  String usSinceDate(String date);
+
+  /// No description provided for @usStoryStartsToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyeniz bugün başlıyor'**
+  String get usStoryStartsToday;
+
+  /// No description provided for @usUpcomingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşan'**
+  String get usUpcomingTitle;
+
+  /// No description provided for @usDatesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Unutulmaması gereken günler'**
+  String get usDatesEmptyTitle;
+
+  /// No description provided for @usDatesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğum günlerini, yıldönümünüzü ve size özel günleri ekleyin. Yaklaştıklarında burada belirsinler.'**
+  String get usDatesEmptyBody;
+
+  /// No description provided for @usDatesEmptyAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih ekle'**
+  String get usDatesEmptyAction;
+
+  /// No description provided for @usDateAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni tarih'**
+  String get usDateAdd;
+
+  /// No description provided for @usCountdownDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{gün sonra}}'**
+  String usCountdownDays(int count);
+
+  /// No description provided for @usCountdownMonths.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{ay sonra}}'**
+  String usCountdownMonths(int count);
+
+  /// No description provided for @usCountdownSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}, {date}, {distance}'**
+  String usCountdownSemantics(String title, String date, String distance);
+
+  /// No description provided for @usMemoriesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar'**
+  String get usMemoriesTitle;
+
+  /// No description provided for @usMemoriesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anınız burada duracak'**
+  String get usMemoriesEmptyTitle;
+
+  /// No description provided for @usMemoriesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir fotoğraf, bir yer, bir cümle. Biriktirdikleriniz yalnızca ikinize görünür.'**
+  String get usMemoriesEmptyBody;
+
+  /// No description provided for @usMemoriesSoloBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdiden başlayabilirsin. Partnerin katıldığında anıların ortak alanınıza taşınır.'**
+  String get usMemoriesSoloBody;
+
+  /// No description provided for @usMemoryNoPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafsız anı'**
+  String get usMemoryNoPhoto;
+
+  /// No description provided for @usInsightsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizden notlar'**
+  String get usInsightsTitle;
+
+  /// No description provided for @usInsightsAnsweredLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{soruyu birlikte cevapladınız}}'**
+  String usInsightsAnsweredLabel(int count);
+
+  /// No description provided for @usInsightsEarly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç soru daha cevapladığınızda burada sizi anlatan küçük notlar belirecek.'**
+  String get usInsightsEarly;
+
+  /// No description provided for @usSavedEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklamak istediğiniz cevaplar'**
+  String get usSavedEmptyTitle;
+
+  /// No description provided for @usSavedEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.'**
+  String get usSavedEmptyBody;
+
+  /// No description provided for @usStoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyemiz'**
+  String get usStoryTitle;
+
+  /// No description provided for @usStorySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yaptığınız her şey, kendi gününde.'**
+  String get usStorySubtitle;
+
+  /// No description provided for @timelineGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber'**
+  String get timelineGuide;
+
+  /// No description provided for @timelineGuideAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} cevap}}'**
+  String timelineGuideAnswers(int count);
+
+  /// No description provided for @timelineAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorunuz'**
+  String get timelineAsk;
+
+  /// No description provided for @timelineAskedByMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen sordun'**
+  String get timelineAskedByMe;
+
+  /// No description provided for @timelineAskedByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sordu'**
+  String timelineAskedByPartner(String name);
+
+  /// No description provided for @timelineSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get timelineSaved;
+
+  /// No description provided for @timelineSavedByMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen sakladın'**
+  String get timelineSavedByMe;
+
+  /// No description provided for @timelineSavedByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sakladı'**
+  String timelineSavedByPartner(String name);
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizden notlar'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yaptıklarınızdan, olduğu gibi. Puan yok, yarış yok.'**
+  String get insightsLead;
+
+  /// No description provided for @insightsTotalAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{soruyu birlikte cevapladınız}}'**
+  String insightsTotalAnswered(int count);
+
+  /// No description provided for @insightsTotalGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{oyun bitirdiniz}}'**
+  String insightsTotalGames(int count);
+
+  /// No description provided for @insightsTotalGuides.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{rehber tamamladınız}}'**
+  String insightsTotalGuides(int count);
+
+  /// No description provided for @insightsTotalMemories.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{anı biriktirdiniz}}'**
+  String insightsTotalMemories(int count);
+
+  /// No description provided for @insightsTotalPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{fotoğraf eklediniz}}'**
+  String insightsTotalPhotos(int count);
+
+  /// No description provided for @insightsTotalSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{cevap sakladınız}}'**
+  String insightsTotalSaved(int count);
+
+  /// No description provided for @insightsMonthTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get insightsMonthTitle;
+
+  /// No description provided for @insightsMonthDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Bu ayın ilk ortak cevabı sizi bekliyor.} other{Bu ay {count} gün ikiniz de cevap verdiniz.}}'**
+  String insightsMonthDays(int count);
+
+  /// No description provided for @insightsMonthDaySemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}, ikiniz de cevapladınız'**
+  String insightsMonthDaySemantics(String date);
+
+  /// No description provided for @insightsMonthExtras.
+  ///
+  /// In tr, this message translates to:
+  /// **'{games} oyun · {guides} rehber · {memories} anı'**
+  String insightsMonthExtras(int games, int guides, int memories);
+
+  /// No description provided for @insightsThemesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok konuştuklarınız'**
+  String get insightsThemesTitle;
+
+  /// No description provided for @insightsThemesThisMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay en çok {pack} hakkında konuştunuz.'**
+  String insightsThemesThisMonth(String pack);
+
+  /// No description provided for @insightsThemeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} soru}}'**
+  String insightsThemeCount(int count);
+
+  /// No description provided for @insightsAlikeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benzer seçtikleriniz'**
+  String get insightsAlikeTitle;
+
+  /// No description provided for @insightsAlikeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeli sorularda aynı cevabı verdiğiniz yerler. Farklı seçimler de sohbetin ta kendisi.'**
+  String get insightsAlikeNote;
+
+  /// No description provided for @insightsAlikeLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{same}/{total} aynı seçim'**
+  String insightsAlikeLine(int same, int total);
+
+  /// No description provided for @insightsAlikeSimilar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çoğunlukla aynı'**
+  String get insightsAlikeSimilar;
+
+  /// No description provided for @insightsAlikeMixed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarı yarıya'**
+  String get insightsAlikeMixed;
+
+  /// No description provided for @insightsAlikeSurprise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sık sık şaşırtıcı'**
+  String get insightsAlikeSurprise;
+
+  /// No description provided for @insightsAlikeWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benzer seçimler için birkaç seçmeli soru daha gerekiyor.'**
+  String get insightsAlikeWaiting;
+
+  /// No description provided for @insightsLearnedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirinizden öğrendikleriniz'**
+  String get insightsLearnedTitle;
+
+  /// No description provided for @insightsLearnedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} yeni şey}}'**
+  String insightsLearnedCount(int count);
+
+  /// No description provided for @insightsLearnedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tutmayan tahminler ve “bunu bilmiyordum” dedikleriniz.'**
+  String get insightsLearnedNote;
+
+  /// No description provided for @insightsLearnedFromPrediction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin tutmadı'**
+  String get insightsLearnedFromPrediction;
+
+  /// No description provided for @insightsLearnedFromReaction.
+  ///
+  /// In tr, this message translates to:
+  /// **'“Bunu bilmiyordum”'**
+  String get insightsLearnedFromReaction;
+
+  /// No description provided for @insightsLearnedEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminler tutmadığında ya da “bunu bilmiyordum” dediğinizde burada birikecek.'**
+  String get insightsLearnedEmpty;
+
+  /// No description provided for @insightsFirstTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her şeyin başladığı soru'**
+  String get insightsFirstTitle;
+
+  /// No description provided for @insightsSparseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlarınız birikmeye başlıyor'**
+  String get insightsSparseTitle;
+
+  /// No description provided for @insightsSparseBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{İlk sorunuzu birlikte cevapladığınızda burada sizi anlatan notlar belirmeye başlayacak.} other{Şimdiye kadar {count} soruyu birlikte cevapladınız. Birkaç tane daha cevapladığınızda burada sizi anlatan notlar belirecek.}}'**
+  String insightsSparseBody(int count);
+
+  /// No description provided for @insightsSparseAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sorusuna git'**
+  String get insightsSparseAction;
+
+  /// No description provided for @insightsErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlarınız açılamadı'**
+  String get insightsErrorTitle;
+
+  /// No description provided for @insightsLearnedSentence.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Birbiriniz hakkında {count} yeni şey öğrendiniz.}}'**
+  String insightsLearnedSentence(int count);
+
+  /// No description provided for @savedUnsave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilenlerden çıkar'**
+  String get savedUnsave;
+
+  /// No description provided for @savedRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilenlerden çıkarıldı.'**
+  String get savedRemoved;
+
+  /// No description provided for @savedUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get savedUndo;
+
+  /// No description provided for @savedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} cevap}}'**
+  String savedCount(int count);
+
+  /// No description provided for @savedOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapları aç'**
+  String get savedOpen;
 }
 
 class _AppLocalizationsDelegate

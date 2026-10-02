@@ -13,15 +13,20 @@ import '../domain/us_catalog.dart';
 /// the timeline shows. Every method is one request; failures are mapped to
 /// [AppFailure].
 abstract interface class UsRepository {
-  /// One page of `timeline(p_before, p_before_id, p_limit)`, ordered by
+  /// One page of `timeline(p_before, p_before_id, p_limit, p_types)`, ordered by
   /// `at` descending, then id. To continue after a row, pass its `at` as
   /// [before] and its id as [beforeId]: rows sharing that instant are then
   /// neither skipped nor repeated. With [before] alone it is an exclusive
   /// upper bound on `at` (positioning at a date).
+  ///
+  /// [types] is `p_types`: the row types to return. It defaults to every
+  /// type this build renders ([timelineTypes]); pass a subset to read one
+  /// kind (e.g. `['memory']` for the recent memories strip).
   Future<List<TimelineEntry>> fetchTimeline({
     DateTime? before,
     String? beforeId,
     int limit,
+    List<String> types,
   });
 
   /// `insights(p_month)` for the month containing [month].
@@ -41,6 +46,7 @@ class SupabaseUsRepository implements UsRepository {
     DateTime? before,
     String? beforeId,
     int limit = 30,
+    List<String> types = timelineTypes,
   }) async {
     try {
       final json = await _client.rpc<Object?>(
@@ -49,6 +55,7 @@ class SupabaseUsRepository implements UsRepository {
           'p_before': before?.toUtc().toIso8601String(),
           'p_before_id': beforeId,
           'p_limit': limit,
+          'p_types': types,
         },
       );
       return parseTimelinePage(json);

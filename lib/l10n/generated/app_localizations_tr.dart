@@ -3292,4 +3292,352 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get memoryOpenPhotos => 'Fotoğrafları tam ekran aç';
+
+  @override
+  String usSinceDate(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String get usStoryStartsToday => 'Hikâyeniz bugün başlıyor';
+
+  @override
+  String get usUpcomingTitle => 'Yaklaşan';
+
+  @override
+  String get usDatesEmptyTitle => 'Unutulmaması gereken günler';
+
+  @override
+  String get usDatesEmptyBody =>
+      'Doğum günlerini, yıldönümünüzü ve size özel günleri ekleyin. Yaklaştıklarında burada belirsinler.';
+
+  @override
+  String get usDatesEmptyAction => 'Tarih ekle';
+
+  @override
+  String get usDateAdd => 'Yeni tarih';
+
+  @override
+  String usCountdownDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gün sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usCountdownMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ay sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String usCountdownSemantics(String title, String date, String distance) {
+    return '$title, $date, $distance';
+  }
+
+  @override
+  String get usMemoriesTitle => 'Anılar';
+
+  @override
+  String get usMemoriesEmptyTitle => 'İlk anınız burada duracak';
+
+  @override
+  String get usMemoriesEmptyBody =>
+      'Bir fotoğraf, bir yer, bir cümle. Biriktirdikleriniz yalnızca ikinize görünür.';
+
+  @override
+  String get usMemoriesSoloBody =>
+      'Şimdiden başlayabilirsin. Partnerin katıldığında anıların ortak alanınıza taşınır.';
+
+  @override
+  String get usMemoryNoPhoto => 'Fotoğrafsız anı';
+
+  @override
+  String get usInsightsTitle => 'Sizden notlar';
+
+  @override
+  String usInsightsAnsweredLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'soruyu birlikte cevapladınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usInsightsEarly =>
+      'Birkaç soru daha cevapladığınızda burada sizi anlatan küçük notlar belirecek.';
+
+  @override
+  String get usSavedEmptyTitle => 'Saklamak istediğiniz cevaplar';
+
+  @override
+  String get usSavedEmptyBody =>
+      'Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.';
+
+  @override
+  String get usStoryTitle => 'Hikâyemiz';
+
+  @override
+  String get usStorySubtitle => 'Birlikte yaptığınız her şey, kendi gününde.';
+
+  @override
+  String get timelineGuide => 'Rehber';
+
+  @override
+  String timelineGuideAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cevap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineAsk => 'Kendi sorunuz';
+
+  @override
+  String get timelineAskedByMe => 'Sen sordun';
+
+  @override
+  String timelineAskedByPartner(String name) {
+    return '$name sordu';
+  }
+
+  @override
+  String get timelineSaved => 'Kaydedildi';
+
+  @override
+  String get timelineSavedByMe => 'Sen sakladın';
+
+  @override
+  String timelineSavedByPartner(String name) {
+    return '$name sakladı';
+  }
+
+  @override
+  String get insightsTitle => 'Sizden notlar';
+
+  @override
+  String get insightsLead =>
+      'Birlikte yaptıklarınızdan, olduğu gibi. Puan yok, yarış yok.';
+
+  @override
+  String insightsTotalAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'soruyu birlikte cevapladınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'oyun bitirdiniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalGuides(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'rehber tamamladınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalMemories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'anı biriktirdiniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fotoğraf eklediniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsTotalSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cevap sakladınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsMonthTitle => 'Bu ay';
+
+  @override
+  String insightsMonthDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu ay $count gün ikiniz de cevap verdiniz.',
+      zero: 'Bu ayın ilk ortak cevabı sizi bekliyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsMonthDaySemantics(String date) {
+    return '$date, ikiniz de cevapladınız';
+  }
+
+  @override
+  String insightsMonthExtras(int games, int guides, int memories) {
+    return '$games oyun · $guides rehber · $memories anı';
+  }
+
+  @override
+  String get insightsThemesTitle => 'En çok konuştuklarınız';
+
+  @override
+  String insightsThemesThisMonth(String pack) {
+    return 'Bu ay en çok $pack hakkında konuştunuz.';
+  }
+
+  @override
+  String insightsThemeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsAlikeTitle => 'Benzer seçtikleriniz';
+
+  @override
+  String get insightsAlikeNote =>
+      'Seçmeli sorularda aynı cevabı verdiğiniz yerler. Farklı seçimler de sohbetin ta kendisi.';
+
+  @override
+  String insightsAlikeLine(int same, int total) {
+    return '$same/$total aynı seçim';
+  }
+
+  @override
+  String get insightsAlikeSimilar => 'Çoğunlukla aynı';
+
+  @override
+  String get insightsAlikeMixed => 'Yarı yarıya';
+
+  @override
+  String get insightsAlikeSurprise => 'Sık sık şaşırtıcı';
+
+  @override
+  String get insightsAlikeWaiting =>
+      'Benzer seçimler için birkaç seçmeli soru daha gerekiyor.';
+
+  @override
+  String get insightsLearnedTitle => 'Birbirinizden öğrendikleriniz';
+
+  @override
+  String insightsLearnedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yeni şey',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsLearnedNote =>
+      'Tutmayan tahminler ve “bunu bilmiyordum” dedikleriniz.';
+
+  @override
+  String get insightsLearnedFromPrediction => 'Tahmin tutmadı';
+
+  @override
+  String get insightsLearnedFromReaction => '“Bunu bilmiyordum”';
+
+  @override
+  String get insightsLearnedEmpty =>
+      'Tahminler tutmadığında ya da “bunu bilmiyordum” dediğinizde burada birikecek.';
+
+  @override
+  String get insightsFirstTitle => 'Her şeyin başladığı soru';
+
+  @override
+  String get insightsSparseTitle => 'Notlarınız birikmeye başlıyor';
+
+  @override
+  String insightsSparseBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Şimdiye kadar $count soruyu birlikte cevapladınız. Birkaç tane daha cevapladığınızda burada sizi anlatan notlar belirecek.',
+      zero: 'İlk sorunuzu birlikte cevapladığınızda burada sizi anlatan notlar belirmeye başlayacak.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightsSparseAction => 'Bugünün sorusuna git';
+
+  @override
+  String get insightsErrorTitle => 'Notlarınız açılamadı';
+
+  @override
+  String insightsLearnedSentence(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Birbiriniz hakkında $count yeni şey öğrendiniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get savedUnsave => 'Kaydedilenlerden çıkar';
+
+  @override
+  String get savedRemoved => 'Kaydedilenlerden çıkarıldı.';
+
+  @override
+  String get savedUndo => 'Geri al';
+
+  @override
+  String savedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cevap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get savedOpen => 'Cevapları aç';
 }

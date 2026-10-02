@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../memories/presentation/widgets/memory_photos.dart';
 import '../../domain/milestones.dart';
@@ -45,6 +47,7 @@ class TimelineRowView extends StatelessWidget {
     this.onOpenMemory,
     this.onOpenGame,
     this.onOpenIdeas,
+    this.onOpenGuide,
   });
 
   final UsRow row;
@@ -60,6 +63,9 @@ class TimelineRowView extends StatelessWidget {
 
   /// Opens the date ideas (a saved idea's entry).
   final VoidCallback? onOpenIdeas;
+
+  /// Opens a finished guide by its session (activity) id.
+  final ValueChanged<String>? onOpenGuide;
 
   @override
   Widget build(BuildContext context) => switch (row) {
@@ -93,6 +99,20 @@ class TimelineRowView extends StatelessWidget {
           partnerName: partnerName,
           onOpen: onOpenIdeas,
         ),
+        final GuideEntry e => _GuideContent(
+          entry: e,
+          onOpen: onOpenGuide == null ? null : () => onOpenGuide!(e.id),
+        ),
+        final AskEntry e => _AskContent(
+          entry: e,
+          partnerName: partnerName,
+          onOpen: () => onOpenAnswers(e.id),
+        ),
+        final SavedEntry e => _SavedContent(
+          entry: e,
+          partnerName: partnerName,
+          onOpen: () => onOpenAnswers(e.itemId),
+        ),
       },
     ),
     MilestoneRow(:final milestone, :final accent, :final followsMilestone) =>
@@ -105,8 +125,8 @@ class TimelineRowView extends StatelessWidget {
   };
 }
 
-/// "EKİM 2026": space above it, no rule. Milestones already draw the
-/// timeline's hairlines; a second set would turn the page into a grid.
+/// A month opens with its name large and the year quiet beside it, then a
+/// hairline running to the edge: a chapter break in the journal.
 class _MonthHeader extends StatelessWidget {
   const _MonthHeader({required this.month});
 
@@ -114,14 +134,34 @@ class _MonthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = monthTitle(_locale(context), month);
+    final colors = context.colors;
+    final type = context.type;
+    final locale = _locale(context);
+    final title = monthTitle(locale, month);
+    final name = DateFormat.MMMM(locale).format(month);
     return Padding(
       padding: const EdgeInsets.only(top: AtchaSpace.x3l),
       child: Semantics(
         header: true,
         label: title,
         excludeSemantics: true,
-        child: Eyebrow(title, color: context.colors.textPrimary),
+        child: Row(
+          children: [
+            Text(name, style: type.title3.copyWith(color: colors.textPrimary)),
+            const SizedBox(width: AtchaSpace.sm),
+            Text(
+              '${month.year}',
+              style: type.subhead.copyWith(color: colors.textTertiary),
+            ),
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Container(
+                height: AtchaSpace.hairline,
+                color: colors.borderSubtle,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -331,19 +371,18 @@ class _GameContent extends StatelessWidget {
       title,
       count,
     ].join('. ');
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Eyebrow.parts(eyebrow),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          title,
-          style: type.quote.copyWith(color: colors.textPrimary),
-          textScaler: AtchaType.displayScaler(context),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(count, style: type.caption.copyWith(color: colors.textTertiary)),
-      ],
+    final content = _WithObject(
+      object: AtchaObject.forGameType(entry.gameTypeId),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow.parts(eyebrow),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(count, style: type.caption.copyWith(color: colors.textTertiary)),
+        ],
+      ),
     );
     if (onOpen == null) {
       return Semantics(
@@ -457,19 +496,18 @@ class _IdeaContent extends StatelessWidget {
         : l10n.timelineIdeaSavedByPartner(
             partnerName ?? l10n.partnerFallbackName,
           );
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Eyebrow(l10n.timelineIdea),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          title,
-          style: type.quote.copyWith(color: colors.textPrimary),
-          textScaler: AtchaType.displayScaler(context),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(by, style: type.caption.copyWith(color: colors.textTertiary)),
-      ],
+    final content = _WithObject(
+      object: AtchaObject.lightBulb,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow(l10n.timelineIdea),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(by, style: type.caption.copyWith(color: colors.textTertiary)),
+        ],
+      ),
     );
     final label = [
       longDate(_locale(context), entry.day),
@@ -505,8 +543,7 @@ class _MilestoneView extends StatelessWidget {
   final bool accent;
   final ValueChanged<String> onOpenAnswers;
 
-  /// Follows another milestone: draw no rule above and sit right under the
-  /// previous one's rule.
+  /// Follows another milestone: the two sit closer together.
   final bool sharesRule;
 
   @override
@@ -521,9 +558,10 @@ class _MilestoneView extends StatelessWidget {
       l10n.milestoneSemantics(numeral, label, longDate(locale, milestone.date)),
       if (quote != null) l10n.quoted(quote),
     ].join('. ');
-    final entry = MilestoneEntry(
+    final moment = MilestoneMoment(
       numeral: numeral,
       label: label,
+      object: milestoneObject(milestone.kind),
       // A quoted milestone is dated by its quote; otherwise by itself.
       date: quote == null ? longDate(locale, milestone.date) : null,
       quote: quote,
@@ -531,24 +569,321 @@ class _MilestoneView extends StatelessWidget {
           ? null
           : longDate(locale, quoteDay),
       accent: accent,
-      ruleAbove: !sharesRule,
     );
     final itemId = milestone.itemId;
     return Padding(
-      padding: EdgeInsets.only(top: sharesRule ? 0 : AtchaSpace.x2l),
+      padding: EdgeInsets.only(
+        top: sharesRule ? AtchaSpace.md : AtchaSpace.x2l,
+      ),
       child: itemId == null
           ? Semantics(
               container: true,
               label: sentence,
               excludeSemantics: true,
-              child: entry,
+              child: moment,
             )
           : _PressableEntry(
               onPressed: () => onOpenAnswers(itemId),
               semanticLabel: sentence,
               semanticHint: l10n.timelineOpenAnswersHint,
-              child: entry,
+              child: moment,
             ),
+    );
+  }
+}
+
+/// The object a milestone carries.
+AtchaObject milestoneObject(MilestoneKind kind) => switch (kind) {
+  MilestoneKind.storyStart => AtchaObject.seedling,
+  MilestoneKind.connected => AtchaObject.link,
+  MilestoneKind.dayCount => AtchaObject.sparkles,
+  MilestoneKind.anniversary => AtchaObject.clinkingGlasses,
+  MilestoneKind.answersTogether => AtchaObject.glowingStar,
+  MilestoneKind.firstAnswer => AtchaObject.speechBalloon,
+  MilestoneKind.onThisDay => AtchaObject.hourglass,
+};
+
+/// A milestone as a full-width moment: glass with a soft glow (champagne
+/// for the newest), the number large, its object at the side, and a quote
+/// from that day when there is one.
+class MilestoneMoment extends StatelessWidget {
+  const MilestoneMoment({
+    super.key,
+    required this.numeral,
+    required this.label,
+    required this.object,
+    this.date,
+    this.quote,
+    this.quoteAttribution,
+    this.accent = false,
+  });
+
+  final String numeral;
+  final String label;
+  final AtchaObject object;
+  final String? date;
+  final String? quote;
+  final String? quoteAttribution;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final glow = accent ? colors.champagne : colors.rose;
+    return GlassSurface(
+      tint: glow.withValues(alpha: accent ? 0.10 : 0.05),
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.xl,
+        AtchaSpace.lg,
+        AtchaSpace.lg,
+        AtchaSpace.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      numeral,
+                      style: type.numeral.copyWith(
+                        color: accent ? colors.champagne : colors.textPrimary,
+                      ),
+                      textScaler: AtchaType.displayScaler(context),
+                    ),
+                    const SizedBox(height: AtchaSpace.xs),
+                    Eyebrow(label, color: colors.textSecondary),
+                    if (date case final d?) ...[
+                      const SizedBox(height: AtchaSpace.xs),
+                      Text(
+                        d,
+                        style: type.caption.copyWith(
+                          color: colors.textTertiary,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              ArtObject(object, size: 72, glowColor: glow),
+            ],
+          ),
+          if (quote case final q?) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            Text(
+              context.l10n.quoted(q),
+              style: type.quote.copyWith(
+                color: colors.textPrimary,
+                fontStyle: FontStyle.italic,
+              ),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+            if (quoteAttribution case final a?) ...[
+              const SizedBox(height: AtchaSpace.sm),
+              Text(a, style: type.caption.copyWith(color: colors.textTertiary)),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Text on the leading side, a 3D object on the trailing side.
+class _WithObject extends StatelessWidget {
+  const _WithObject({required this.object, required this.child});
+
+  final AtchaObject object;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: child),
+      const SizedBox(width: AtchaSpace.md),
+      ArtObject(object, size: 56),
+    ],
+  );
+}
+
+class _GuideContent extends StatelessWidget {
+  const _GuideContent({required this.entry, this.onOpen});
+
+  final GuideEntry entry;
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final title = entry.title.resolve(_language(context));
+    final category = guideCategoryLabel(l10n, entry.category);
+    final eyebrow = [l10n.timelineGuide, ?category];
+    final count = l10n.timelineGuideAnswers(entry.total);
+    final label = [
+      longDate(_locale(context), entry.day),
+      eyebrow.join(', '),
+      title,
+      count,
+    ].join('. ');
+    final content = _WithObject(
+      object: entry.art != null
+          ? AtchaObject.forArtKey(entry.art)
+          : AtchaObject.forGuideCategory(entry.category),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow.parts(eyebrow),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(count, style: type.caption.copyWith(color: colors.textTertiary)),
+        ],
+      ),
+    );
+    if (onOpen == null) {
+      return Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: content,
+      );
+    }
+    return _PressableEntry(
+      onPressed: onOpen!,
+      semanticLabel: label,
+      child: content,
+    );
+  }
+}
+
+/// A question one of you wrote: set in on a rose rule, the asker's voice.
+class _AskContent extends StatelessWidget {
+  const _AskContent({
+    required this.entry,
+    required this.onOpen,
+    this.partnerName,
+  });
+
+  final AskEntry entry;
+  final String? partnerName;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final prompt = entry.prompt.resolve(_language(context));
+    final by = entry.askedByMe
+        ? l10n.timelineAskedByMe
+        : l10n.timelineAskedByPartner(partnerName ?? l10n.partnerFallbackName);
+    return _PressableEntry(
+      onPressed: onOpen,
+      semanticLabel: [
+        longDate(_locale(context), entry.day),
+        l10n.timelineAsk,
+        prompt,
+        by,
+      ].join('. '),
+      semanticHint: l10n.timelineOpenAnswersHint,
+      child: Container(
+        padding: const EdgeInsetsDirectional.only(start: AtchaSpace.lg),
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+            start: BorderSide(
+              color: colors.rose.withValues(alpha: 0.6),
+              width: AtchaSpace.xxs,
+            ),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Eyebrow(l10n.timelineAsk, color: colors.rose),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              prompt,
+              style: type.quote.copyWith(color: colors.textPrimary),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            Text(by, style: type.caption.copyWith(color: colors.textTertiary)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A kept reveal: a small slip of paper in the journal.
+class _SavedContent extends StatelessWidget {
+  const _SavedContent({
+    required this.entry,
+    required this.onOpen,
+    this.partnerName,
+  });
+
+  final SavedEntry entry;
+  final String? partnerName;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final prompt = entry.prompt.resolve(_language(context));
+    final by = entry.savedByMe
+        ? l10n.timelineSavedByMe
+        : l10n.timelineSavedByPartner(partnerName ?? l10n.partnerFallbackName);
+    return PaperCard(
+      onPressed: onOpen,
+      semanticLabel: [
+        longDate(_locale(context), entry.day),
+        l10n.timelineSaved,
+        prompt,
+        by,
+      ].join('. '),
+      semanticHint: l10n.timelineOpenAnswersHint,
+      shadow: false,
+      tilt: -0.006,
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      child: Builder(
+        builder: (context) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  AtchaIcons.bookmarkFill,
+                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  color: context.colors.roseDeep,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(child: Eyebrow(l10n.timelineSaved)),
+              ],
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.quoted(prompt),
+              style: context.type.callout.copyWith(
+                color: context.ink,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              by,
+              style: context.type.caption.copyWith(color: context.inkTertiary),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
