@@ -20,6 +20,15 @@ ARM can differ by one color level in shader blends even when text and layout
 match. Keep reference comparisons on x86_64 when this happens; do not refresh
 unchanged references to accommodate the alternate architecture.
 
+With Flutter 3.47.5 (`6a19cca`, engine `af7e796`), the native ARM run completed
+750 tests successfully and failed four unchanged pixel comparisons:
+`gallery feedback`, `gallery feedback text 2.0`, `Today today_loading`, and
+`step 1 · name empty large`. The first three differences are confined to
+shimmer placeholders (1–2 RGB levels); the last is a one-level red difference
+in the disabled button fill. Text and layout match. ARM is useful for fast
+behavior checks and screenshot captures, but does not reproduce all x86_64
+reference fills; use the default x86_64 runner for a complete reference check.
+
 The script clones the SDK without its macOS engine cache and downloads Linux
 artifacts through Flutter's normal tool. Its app copy, SDK, packages, and build
 outputs live under ignored `tool/.stack/linux_flutter_<architecture>/`. Separate
