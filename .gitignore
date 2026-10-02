@@ -58,3 +58,6 @@ tool/e2e_web/package-lock.json
 
 # l10n helper lock
 lib/l10n/.l10n.lock
+
+# Screenshot harness output (tool/screenshots/run.sh); never committed
+/screenshots/

@@ -23,9 +23,13 @@ class FakeSessionRepository implements SessionRepository {
   @override
   Stream<String?> watchUserId() => _users.stream;
 
+  /// When set, [fetch] waits for it (the app's launch / splash state).
+  Completer<void>? fetchGate;
+
   @override
   Future<SessionSnapshot> fetch() async {
     fetchCount++;
+    await fetchGate?.future;
     final s = snapshot;
     if (s == null) throw StateError('signed out');
     return s;
