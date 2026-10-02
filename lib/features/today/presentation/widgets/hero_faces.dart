@@ -985,7 +985,7 @@ class TwoVoices extends StatelessWidget {
           const SizedBox(height: AtchaSpace.lg),
           Container(
             padding: const EdgeInsetsDirectional.only(start: AtchaSpace.lg),
-            
+
             decoration: BoxDecoration(
               border: BorderDirectional(
                 start: BorderSide(

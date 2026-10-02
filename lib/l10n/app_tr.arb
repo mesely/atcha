@@ -1587,5 +1587,48 @@
     }
   },
   "deckTalkAbout": "Ayrıldığınız yer",
-  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz."
+  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz.",
+  "askTitle": "Kendi sorunu sor",
+  "askLead": "Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.",
+  "askPrompt": "Sorun",
+  "askHint": "Birlikte neyi merak edelim?",
+  "askText": "Yazılı cevap",
+  "askChoice": "Seçenekler",
+  "askBinary": "İkisinden biri",
+  "askOption": "Seçenek {number}",
+  "askAddOption": "Seçenek ekle",
+  "askRemoveOption": "Son seçeneği kaldır",
+  "askSend": "Soruyu gönder",
+  "askRecent": "Aranızdaki sorular",
+  "askEmpty": "İlk soru senden gelsin.",
+  "askInvalid": "Sorunu ve seçeneklerini kontrol et. Seçenekler farklı olmalı.",
+  "askPartnerRequired": "Bu soruyu paylaşmak için önce partnerinle bağlan.",
+  "askPremium": "Kendi sorularınızı sormak Atcha Premium’a dahil.",
+  "askExplorePremium": "Premium’u keşfet",
+  "askYourTurn": "Sıra sende",
+  "askWaiting": "Partnerinin cevabı bekleniyor",
+  "askRevealed": "Birlikte açıldı",
+  "savedTitle": "Kaydedilenler",
+  "savedLead": "Birlikte saklamak istediğiniz cevaplar.",
+  "savedEmptyTitle": "Burada yerini bulacak.",
+  "savedEmptyBody": "Açtığınız bir cevaptaki yer imine dokun. İkinizin cevapları burada birlikte kalır.",
+  "savedMore": "Daha fazlasını göster",
+  "todayTogetherTitle": "Biraz daha biz",
+  "todayAskDetail": "Bu kez soru senden gelsin.",
+  "todaySavedDetail": "Dönüp okumak istediğiniz cevaplar.",
+  "@askOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "gameHowGuessFirst": "Önce {partner} ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.",
+  "@gameHowGuessFirst": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  }
 }

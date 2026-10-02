@@ -3955,6 +3955,180 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu tur birbirinizi ezbere bildiniz.'**
   String get deckNothingNew;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorunu sor'**
+  String get askTitle;
+
+  /// No description provided for @askLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.'**
+  String get askLead;
+
+  /// No description provided for @askPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorun'**
+  String get askPrompt;
+
+  /// No description provided for @askHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte neyi merak edelim?'**
+  String get askHint;
+
+  /// No description provided for @askText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazılı cevap'**
+  String get askText;
+
+  /// No description provided for @askChoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçenekler'**
+  String get askChoice;
+
+  /// No description provided for @askBinary.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkisinden biri'**
+  String get askBinary;
+
+  /// No description provided for @askOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçenek {number}'**
+  String askOption(int number);
+
+  /// No description provided for @askAddOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçenek ekle'**
+  String get askAddOption;
+
+  /// No description provided for @askRemoveOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son seçeneği kaldır'**
+  String get askRemoveOption;
+
+  /// No description provided for @askSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruyu gönder'**
+  String get askSend;
+
+  /// No description provided for @askRecent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aranızdaki sorular'**
+  String get askRecent;
+
+  /// No description provided for @askEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk soru senden gelsin.'**
+  String get askEmpty;
+
+  /// No description provided for @askInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorunu ve seçeneklerini kontrol et. Seçenekler farklı olmalı.'**
+  String get askInvalid;
+
+  /// No description provided for @askPartnerRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruyu paylaşmak için önce partnerinle bağlan.'**
+  String get askPartnerRequired;
+
+  /// No description provided for @askPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorularınızı sormak Atcha Premium’a dahil.'**
+  String get askPremium;
+
+  /// No description provided for @askExplorePremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium’u keşfet'**
+  String get askExplorePremium;
+
+  /// No description provided for @askYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get askYourTurn;
+
+  /// No description provided for @askWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerinin cevabı bekleniyor'**
+  String get askWaiting;
+
+  /// No description provided for @askRevealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte açıldı'**
+  String get askRevealed;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilenler'**
+  String get savedTitle;
+
+  /// No description provided for @savedLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte saklamak istediğiniz cevaplar.'**
+  String get savedLead;
+
+  /// No description provided for @savedEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada yerini bulacak.'**
+  String get savedEmptyTitle;
+
+  /// No description provided for @savedEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açtığınız bir cevaptaki yer imine dokun. İkinizin cevapları burada birlikte kalır.'**
+  String get savedEmptyBody;
+
+  /// No description provided for @savedMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazlasını göster'**
+  String get savedMore;
+
+  /// No description provided for @todayTogetherTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz daha biz'**
+  String get todayTogetherTitle;
+
+  /// No description provided for @todayAskDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kez soru senden gelsin.'**
+  String get todayAskDetail;
+
+  /// No description provided for @todaySavedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüp okumak istediğiniz cevaplar.'**
+  String get todaySavedDetail;
+
+  /// No description provided for @gameHowGuessFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce {partner} ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.'**
+  String gameHowGuessFirst(String partner);
 }
 
 class _AppLocalizationsDelegate

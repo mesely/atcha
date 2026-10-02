@@ -2439,4 +2439,99 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deckNothingNew => 'Bu tur birbirinizi ezbere bildiniz.';
+
+  @override
+  String get askTitle => 'Kendi sorunu sor';
+
+  @override
+  String get askLead =>
+      'Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.';
+
+  @override
+  String get askPrompt => 'Sorun';
+
+  @override
+  String get askHint => 'Birlikte neyi merak edelim?';
+
+  @override
+  String get askText => 'Yazılı cevap';
+
+  @override
+  String get askChoice => 'Seçenekler';
+
+  @override
+  String get askBinary => 'İkisinden biri';
+
+  @override
+  String askOption(int number) {
+    return 'Seçenek $number';
+  }
+
+  @override
+  String get askAddOption => 'Seçenek ekle';
+
+  @override
+  String get askRemoveOption => 'Son seçeneği kaldır';
+
+  @override
+  String get askSend => 'Soruyu gönder';
+
+  @override
+  String get askRecent => 'Aranızdaki sorular';
+
+  @override
+  String get askEmpty => 'İlk soru senden gelsin.';
+
+  @override
+  String get askInvalid =>
+      'Sorunu ve seçeneklerini kontrol et. Seçenekler farklı olmalı.';
+
+  @override
+  String get askPartnerRequired =>
+      'Bu soruyu paylaşmak için önce partnerinle bağlan.';
+
+  @override
+  String get askPremium => 'Kendi sorularınızı sormak Atcha Premium’a dahil.';
+
+  @override
+  String get askExplorePremium => 'Premium’u keşfet';
+
+  @override
+  String get askYourTurn => 'Sıra sende';
+
+  @override
+  String get askWaiting => 'Partnerinin cevabı bekleniyor';
+
+  @override
+  String get askRevealed => 'Birlikte açıldı';
+
+  @override
+  String get savedTitle => 'Kaydedilenler';
+
+  @override
+  String get savedLead => 'Birlikte saklamak istediğiniz cevaplar.';
+
+  @override
+  String get savedEmptyTitle => 'Burada yerini bulacak.';
+
+  @override
+  String get savedEmptyBody =>
+      'Açtığınız bir cevaptaki yer imine dokun. İkinizin cevapları burada birlikte kalır.';
+
+  @override
+  String get savedMore => 'Daha fazlasını göster';
+
+  @override
+  String get todayTogetherTitle => 'Biraz daha biz';
+
+  @override
+  String get todayAskDetail => 'Bu kez soru senden gelsin.';
+
+  @override
+  String get todaySavedDetail => 'Dönüp okumak istediğiniz cevaplar.';
+
+  @override
+  String gameHowGuessFirst(String partner) {
+    return 'Önce $partner ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.';
+  }
 }

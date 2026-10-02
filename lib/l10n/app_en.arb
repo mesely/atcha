@@ -642,5 +642,48 @@
   "deckLearnedAbout": "About {name}",
   "deckLearnedAboutYou": "{name} learned about you",
   "deckTalkAbout": "Where you split",
-  "deckNothingNew": "You knew each other by heart this round."
+  "deckNothingNew": "You knew each other by heart this round.",
+  "askTitle": "Ask your own question",
+  "askLead": "Write what you are curious about. Open your answers after you both reply.",
+  "askPrompt": "Your question",
+  "askHint": "What shall we wonder about together?",
+  "askText": "Written answer",
+  "askChoice": "Choices",
+  "askBinary": "Either one",
+  "askOption": "Option {number}",
+  "askAddOption": "Add option",
+  "askRemoveOption": "Remove last option",
+  "askSend": "Send question",
+  "askRecent": "Your questions",
+  "askEmpty": "Let the first question be yours.",
+  "askInvalid": "Check your question and options. Each option must be different.",
+  "askPartnerRequired": "Connect with your partner first to share this question.",
+  "askPremium": "Asking your own questions is included with Atcha Premium.",
+  "askExplorePremium": "Explore Premium",
+  "askYourTurn": "Your turn",
+  "askWaiting": "Waiting for your partner",
+  "askRevealed": "Opened together",
+  "savedTitle": "Saved answers",
+  "savedLead": "Answers you want to keep together.",
+  "savedEmptyTitle": "A place for your favourites.",
+  "savedEmptyBody": "Tap the bookmark on an opened answer. Both your answers stay together here.",
+  "savedMore": "Show more",
+  "todayTogetherTitle": "A little more us",
+  "todayAskDetail": "This time, you ask.",
+  "todaySavedDetail": "Answers worth returning to.",
+  "@askOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "gameHowGuessFirst": "First guess what {partner} would say. Then give your own answer. Once you both finish, reveal your answers together.",
+  "@gameHowGuessFirst": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  }
 }

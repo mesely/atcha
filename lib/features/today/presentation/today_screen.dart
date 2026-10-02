@@ -12,6 +12,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../custom_question/presentation/ask_screen.dart';
 import '../../notifications/presentation/push_prompt.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/data/answer_outbox.dart';
@@ -354,6 +355,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         const SizedBox(height: AtchaSpace.lg),
         secondary,
       ],
+      const SizedBox(height: AtchaSpace.x2l),
+      _TogetherModules(connected: session.isConnected),
       PushPromptOnFirstReveal(revealed: revealed),
     ];
   }
@@ -455,4 +458,113 @@ class _Header extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Quiet continuations under the daily ritual, using live custom-question state.
+class _TogetherModules extends ConsumerWidget {
+  const _TogetherModules({required this.connected});
+  final bool connected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).languageCode;
+    final questions = connected ? ref.watch(askedQuestionsProvider) : null;
+    final pending = questions?.value?.where((q) => !q.revealed).firstOrNull;
+    Future<void> open(String path) async {
+      await context.push(path);
+      if (context.mounted) ref.invalidate(askedQuestionsProvider);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.todayTogetherTitle,
+          style: context.type.title3.copyWith(
+            color: context.colors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        if (pending != null) ...[
+          AtchaCard(
+            onPressed: () => open(Routes.answer(pending.item.id)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Eyebrow.parts([
+                  pending.yourTurn ? l10n.askYourTurn : l10n.askWaiting,
+                ]),
+                const SizedBox(height: AtchaSpace.sm),
+                Text(
+                  pending.item.prompt.resolve(locale),
+                  style: context.type.headline.copyWith(
+                    color: context.colors.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.md),
+        ],
+        _SupportingLink(
+          title: l10n.askTitle,
+          detail: l10n.todayAskDetail,
+          icon: AtchaIcons.add,
+          onPressed: () => open(Routes.ask),
+        ),
+        const SizedBox(height: AtchaSpace.md),
+        _SupportingLink(
+          title: l10n.savedTitle,
+          detail: l10n.todaySavedDetail,
+          icon: AtchaIcons.bookmark,
+          onPressed: () => open(Routes.saved),
+        ),
+      ],
+    );
+  }
+}
+
+class _SupportingLink extends StatelessWidget {
+  const _SupportingLink({
+    required this.title,
+    required this.detail,
+    required this.icon,
+    required this.onPressed,
+  });
+  final String title;
+  final String detail;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => AtchaCard(
+    onPressed: onPressed,
+    child: Row(
+      children: [
+        Icon(icon, color: context.colors.textSecondary, size: AtchaIcons.size),
+        const SizedBox(width: AtchaSpace.lg),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: context.type.headline.copyWith(
+                  color: context.colors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: AtchaSpace.xs),
+              Text(
+                detail,
+                style: context.type.caption.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }

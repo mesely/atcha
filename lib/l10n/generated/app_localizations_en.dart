@@ -2462,4 +2462,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deckNothingNew => 'You knew each other by heart this round.';
+
+  @override
+  String get askTitle => 'Ask your own question';
+
+  @override
+  String get askLead =>
+      'Write what you are curious about. Open your answers after you both reply.';
+
+  @override
+  String get askPrompt => 'Your question';
+
+  @override
+  String get askHint => 'What shall we wonder about together?';
+
+  @override
+  String get askText => 'Written answer';
+
+  @override
+  String get askChoice => 'Choices';
+
+  @override
+  String get askBinary => 'Either one';
+
+  @override
+  String askOption(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get askAddOption => 'Add option';
+
+  @override
+  String get askRemoveOption => 'Remove last option';
+
+  @override
+  String get askSend => 'Send question';
+
+  @override
+  String get askRecent => 'Your questions';
+
+  @override
+  String get askEmpty => 'Let the first question be yours.';
+
+  @override
+  String get askInvalid =>
+      'Check your question and options. Each option must be different.';
+
+  @override
+  String get askPartnerRequired =>
+      'Connect with your partner first to share this question.';
+
+  @override
+  String get askPremium =>
+      'Asking your own questions is included with Atcha Premium.';
+
+  @override
+  String get askExplorePremium => 'Explore Premium';
+
+  @override
+  String get askYourTurn => 'Your turn';
+
+  @override
+  String get askWaiting => 'Waiting for your partner';
+
+  @override
+  String get askRevealed => 'Opened together';
+
+  @override
+  String get savedTitle => 'Saved answers';
+
+  @override
+  String get savedLead => 'Answers you want to keep together.';
+
+  @override
+  String get savedEmptyTitle => 'A place for your favourites.';
+
+  @override
+  String get savedEmptyBody =>
+      'Tap the bookmark on an opened answer. Both your answers stay together here.';
+
+  @override
+  String get savedMore => 'Show more';
+
+  @override
+  String get todayTogetherTitle => 'A little more us';
+
+  @override
+  String get todayAskDetail => 'This time, you ask.';
+
+  @override
+  String get todaySavedDetail => 'Answers worth returning to.';
+
+  @override
+  String gameHowGuessFirst(String partner) {
+    return 'First guess what $partner would say. Then give your own answer. Once you both finish, reveal your answers together.';
+  }
 }
