@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # An isolated, fresh Supabase CLI stack. Never stops the user's atcha project.
 set -euo pipefail
+umask 077
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 HERE="$ROOT/tool/local_stack"
 STATE="$ROOT/tool/.stack/docker"
@@ -34,6 +35,8 @@ mkdir -p "$PROJECT/supabase"
 rm -rf "$PROJECT/supabase/migrations" "$PROJECT/supabase/functions" "$PROJECT/supabase/templates" "$STATE/mail"
 mkdir -p "$STATE/mail"
 cp -R "$ROOT/supabase/migrations" "$ROOT/supabase/functions" "$ROOT/supabase/templates" "$PROJECT/supabase/"
+# Local/hosted credentials must never be inherited by verification functions.
+rm -f "$PROJECT/supabase/functions"/.env*
 cp "$ROOT/supabase/seed.sql" "$PROJECT/supabase/seed.sql"
 node "$HERE/docker_config.mjs" "$ROOT/supabase/config.toml" "$PROJECT/supabase/config.toml"
 
@@ -63,6 +66,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 const state = process.argv[2];
 const status = JSON.parse(fs.readFileSync(path.join(state, 'status.json'), 'utf8'));
+for (const key of ['API_URL', 'ANON_KEY', 'SERVICE_ROLE_KEY', 'DB_URL']) {
+  if (!status[key]) throw new Error(`Missing Supabase status field ${key}`);
+}
 fs.writeFileSync(path.join(state, 'env'), [
   `SUPABASE_URL=${status.API_URL}`,
   `SUPABASE_ANON_KEY=${status.ANON_KEY}`,
