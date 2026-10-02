@@ -290,7 +290,7 @@ void main() {
 
     shot(
       'viewer_middle',
-      note: 'Full screen: photo 4 of 6 (a portrait).',
+      note: 'Full screen: photo 5 of 6 (a portrait).',
       world: ScreenWorld.couple,
       at: Routes.photo('m1', 4),
     );
