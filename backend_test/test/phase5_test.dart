@@ -56,6 +56,10 @@ Future<void> _useOnboardingRun(String couple, {Connection? conn}) async {
   }
 }
 
+/// Every timeline row type; without p_types the RPC returns only the four
+/// Phase 4 types (N-03).
+const _allTypes = ['answer', 'game', 'guide', 'ask', 'memory', 'idea', 'saved'];
+
 const _weekKinds = [
   'check_in', 'question', 'would_you_rather', 'prediction', 'tiny_challenge', 'memory_prompt', 'conversation',
 ];
@@ -267,7 +271,7 @@ void main() {
       await expectCode(u.rpc('get_session', {'p_activity': act}), 'not_found');
       final dump = [
         await u.rpc('pack_catalog'),
-        await u.rpc('timeline', {'p_limit': 100}),
+        await u.rpc('timeline', {'p_types': _allTypes, 'p_limit': 100}),
         await u.rpc('list_sessions', {'p_kind': 'guide'}),
         await u.rpc('export_my_data'),
       ].toString();
@@ -342,7 +346,7 @@ void main() {
         await c.b.rpc('get_session', {'p_activity': act}),
         await c.b.select('answers?item_id=eq.${items[0]['id']}'),
         await c.b.rpc('list_sessions', {'p_kind': 'guide'}),
-        await c.b.rpc('timeline', {'p_limit': 100}),
+        await c.b.rpc('timeline', {'p_types': _allTypes, 'p_limit': 100}),
         await c.b.rpc('insights_overview'),
       ].toString();
       expect(dump, isNot(contains(secret)));
@@ -357,7 +361,7 @@ void main() {
       expect(done['completed_at'], isNotNull);
       expect(((done['items'] as List).first as Map)['outcome'], isNotNull);
       expect(await c.b.select('answers?item_id=eq.${items[0]['id']}&select=user_id'), hasLength(2));
-      final tl = (await _list(c.b, 'timeline', {'p_limit': 50})).where((e) => e['type'] == 'guide').toList();
+      final tl = (await _list(c.b, 'timeline', {'p_types': _allTypes, 'p_limit': 50})).where((e) => e['type'] == 'guide').toList();
       expect(tl.single['id'], act);
       expect(tl.single['data']['guide_id'], 't_guide_free');
       expect(tl.single['data']['title']['tr'], 'T rehber');
@@ -522,16 +526,16 @@ void main() {
       expect(open.single['created_by_me'], isFalse);
       expect([
         await c.b.select('answers?item_id=eq.$item'),
-        await c.b.rpc('timeline', {'p_limit': 100}),
+        await c.b.rpc('timeline', {'p_types': _allTypes, 'p_limit': 100}),
         await c.b.rpc('get_session', {'p_activity': r['activity_id']}),
         await c.b.rpc('insights_overview'),
       ].toString(), isNot(contains(secret)));
-      expect((await _list(c.b, 'timeline', {'p_limit': 100})).where((e) => e['type'] == 'ask'), isEmpty);
+      expect((await _list(c.b, 'timeline', {'p_types': _allTypes, 'p_limit': 100})).where((e) => e['type'] == 'ask'), isEmpty);
       await c.b.submit(item, {'text': 'b answer'});
       expect(await _outbox(c.a.id), [
         {'kind': 'reveal_ready', 'ref': item},
       ]);
-      final ask = (await _list(c.a, 'timeline', {'p_limit': 100})).firstWhere((e) => e['type'] == 'ask');
+      final ask = (await _list(c.a, 'timeline', {'p_types': _allTypes, 'p_limit': 100})).firstWhere((e) => e['type'] == 'ask');
       expect(ask['id'], item);
       expect(ask['data']['asked_by_me'], isTrue);
       expect(await c.b.select('answers?item_id=eq.$item&select=user_id'), hasLength(2));
@@ -589,7 +593,7 @@ void main() {
       expect([
         await x.a.select('activity_items?id=eq.${r['item_id']}'),
         await x.a.rpc('list_sessions', {'p_kind': 'custom'}),
-        await x.a.rpc('timeline', {'p_limit': 100}),
+        await x.a.rpc('timeline', {'p_types': _allTypes, 'p_limit': 100}),
       ].toString(), isNot(contains('GİZLİ ÇİFT SORUSU')));
     });
   });
@@ -616,14 +620,14 @@ void main() {
       expect(s['partner']['value'], {'text': 'A says'});
       expect(s['outcome'], isNotNull);
       expect((await c.a.select('saved_items?select=item_id,saved_by')).single, {'item_id': id, 'saved_by': c.a.id});
-      final tl = (await _list(c.b, 'timeline', {'p_limit': 50})).where((e) => e['type'] == 'saved').single;
+      final tl = (await _list(c.b, 'timeline', {'p_types': _allTypes, 'p_limit': 50})).where((e) => e['type'] == 'saved').single;
       expect(tl['data']['item_id'], id);
       expect(tl['data']['saved_by_me'], isFalse);
       final export = await _map(c.a, 'export_my_data');
       expect((export['saved_items'] as List).single['partner'], {'text': 'B says'});
       expect(await c.b.rpc('set_item_saved', {'p_item': id, 'p_saved': false}), isFalse);
       expect(await c.a.rpc('list_saved_items'), isEmpty);
-      expect((await _list(c.a, 'timeline', {'p_limit': 50})).where((e) => e['type'] == 'saved'), isEmpty);
+      expect((await _list(c.a, 'timeline', {'p_types': _allTypes, 'p_limit': 50})).where((e) => e['type'] == 'saved'), isEmpty);
     });
 
     test('works for game, guide and custom items', () async {
@@ -726,7 +730,7 @@ void main() {
       await d.rpc('accept_invite', {'p_code': code2});
       expect(await c.a.rpc('list_saved_items'), isEmpty);
       expect(await d.rpc('list_saved_items'), isEmpty);
-      expect((await d.rpc('timeline', {'p_limit': 100})).toString(), isNot(contains(id)));
+      expect((await d.rpc('timeline', {'p_types': _allTypes, 'p_limit': 100})).toString(), isNot(contains(id)));
     });
   });
 
@@ -967,6 +971,21 @@ void main() {
         expectRefused(r, what: call.key);
         expect(r.status, anyOf(401, 403, 404), reason: '${call.key} $r');
       }
+    });
+
+    test('N-03: new timeline row types are opt-in, so installed clients keep paging correctly', () async {
+      final c = await linkedCouple('N03');
+      final id = await _revealedGameItem(c);
+      await c.a.rpc('set_item_saved', {'p_item': id, 'p_saved': true});
+      final legacy = await _list(c.a, 'timeline', {'p_limit': 50});
+      expect(legacy.map((e) => e['type']).toSet(), {'game'});
+      final all = await _list(c.a, 'timeline', {'p_types': _allTypes, 'p_limit': 50});
+      expect(all.map((e) => e['type']).toSet(), {'game', 'saved'});
+      final dated = await _list(c.a, 'timeline', {
+        'p_before': DateTime.now().toUtc().add(const Duration(days: 1)).toIso8601String(),
+        'p_limit': 50,
+      });
+      expect(dated, hasLength(1), reason: 'the two-argument call shape still works');
     });
 
     test('list_sessions refuses unknown kinds', () async {

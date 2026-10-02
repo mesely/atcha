@@ -11,9 +11,18 @@
 --   saved   a saved reveal (id = saved_items.id, at = saved_at):
 --           {item_id, activity_id, kind, prompt, saved_by_me}
 -- Every question-like row is a revealed item, so nothing sealed appears.
+--
+-- N-03 (found in this pass): clients drop row types they don't know and
+-- treat a short page as the end of the history (`hasMore = page.length >=
+-- limit`). New row types would have silently truncated Biz for every app
+-- version already installed. So the new types are opt-in: p_types null
+-- means the four Phase 4 types; a client that renders more lists them,
+-- e.g. p_types => {answer,game,guide,ask,memory,idea,saved}.
 
+drop function if exists public.timeline(timestamptz, uuid, integer);
 create or replace function public.timeline(
-  p_before timestamptz default null, p_before_id uuid default null, p_limit integer default 30
+  p_before timestamptz default null, p_before_id uuid default null, p_limit integer default 30,
+  p_types text[] default null
 )
 returns jsonb
 language sql stable security definer set search_path = public as $$
@@ -65,13 +74,14 @@ language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('type', type, 'id', id, 'at', at, 'data', data) order by at desc, id), '[]'::jsonb)
   from (
     select * from entries
-    where p_before is null
-       or at < p_before
-       or (p_before_id is not null and at = p_before and id > p_before_id)
+    where type = any (coalesce(p_types, array['answer', 'game', 'memory', 'idea']))
+      and (p_before is null
+           or at < p_before
+           or (p_before_id is not null and at = p_before and id > p_before_id))
     order by at desc, id
     limit least(greatest(p_limit, 1), 100)
   ) page
 $$;
 
 revoke execute on all functions in schema public from public, anon;
-grant execute on function public.timeline(timestamptz, uuid, integer) to authenticated;
+grant execute on function public.timeline(timestamptz, uuid, integer, text[]) to authenticated;
