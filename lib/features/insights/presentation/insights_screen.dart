@@ -162,11 +162,33 @@ class _Totals extends StatelessWidget {
     final type = context.type;
     final l10n = context.l10n;
     final rest = [
-      (totals.games, l10n.insightsTotalGames(totals.games)),
-      (totals.guides, l10n.insightsTotalGuides(totals.guides)),
-      (totals.memories, l10n.insightsTotalMemories(totals.memories)),
-      (totals.photos, l10n.insightsTotalPhotos(totals.photos)),
-      (totals.saved, l10n.insightsTotalSaved(totals.saved)),
+      (
+        AtchaObject.gameDie,
+        totals.games,
+        l10n.insightsTotalGames(totals.games),
+        null,
+      ),
+      (
+        AtchaObject.openBook,
+        totals.guides,
+        l10n.insightsTotalGuides(totals.guides),
+        null,
+      ),
+      (
+        AtchaObject.camera,
+        totals.memories,
+        l10n.insightsTotalMemories(totals.memories),
+        totals.photos > 0
+            ? '${_number(context, totals.photos)} '
+                  '${l10n.insightsTotalPhotos(totals.photos)}'
+            : null,
+      ),
+      (
+        AtchaObject.bookmark,
+        totals.saved,
+        l10n.insightsTotalSaved(totals.saved),
+        null,
+      ),
     ];
     final answered = totals.answeredTogether;
     return Column(
@@ -203,13 +225,46 @@ class _Totals extends StatelessWidget {
         const SizedBox(height: AtchaSpace.xl),
         AtchaGrid(
           minTileWidth: 140,
-          maxColumns: 3,
+          maxColumns: 4,
           children: [
-            for (final (n, label) in rest)
-              GlassSurface(
-                borderRadius: AtchaRadius.mdAll,
-                padding: const EdgeInsets.all(AtchaSpace.lg),
-                child: StatNumber(value: _number(context, n), label: label),
+            for (final (object, n, label, detail) in rest)
+              MergeSemantics(
+                child: GlassSurface(
+                  borderRadius: AtchaRadius.mdAll,
+                  padding: const EdgeInsets.fromLTRB(
+                    AtchaSpace.lg,
+                    AtchaSpace.md,
+                    AtchaSpace.md,
+                    AtchaSpace.lg,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Transform.translate(
+                        offset: const Offset(-AtchaSpace.xs, 0),
+                        child: ArtObject(object, size: 48, glow: false),
+                      ),
+                      const SizedBox(height: AtchaSpace.xs),
+                      Text(
+                        _number(context, n),
+                        style: type.number.copyWith(color: colors.textPrimary),
+                      ),
+                      Text(
+                        label,
+                        style: type.footnote.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                      if (detail != null)
+                        Text(
+                          detail,
+                          style: type.caption.copyWith(
+                            color: colors.textTertiary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
           ],
         ),
