@@ -173,17 +173,17 @@ class TogetherModules extends ConsumerWidget {
           ).atchaEntrance(index: 2),
         const SizedBox(height: AtchaSpace.lg),
         if (connected)
-          _Entry(
+          LinkEntry(
             title: l10n.askTitle,
             detail: l10n.todayModuleAskBody(partner),
-            object: AtchaObject.speechBalloon,
+            leading: const _EntryObject(AtchaObject.speechBalloon),
             badge: premium ? null : l10n.todayModulePremium,
             onPressed: () => open(Routes.ask),
           ),
-        _Entry(
+        LinkEntry(
           title: l10n.savedTitle,
           detail: l10n.todaySavedDetail,
-          object: AtchaObject.bookmark,
+          leading: const _EntryObject(AtchaObject.bookmark),
           onPressed: () => open(Routes.saved),
           last: true,
         ),
@@ -546,102 +546,13 @@ class _GuideCard extends StatelessWidget {
   }
 }
 
-/// A light typographic entry: a small object, a title, a full sentence,
-/// a hairline between entries. No card.
-class _Entry extends StatelessWidget {
-  const _Entry({
-    required this.title,
-    required this.detail,
-    required this.object,
-    required this.onPressed,
-    this.badge,
-    this.last = false,
-  });
+/// A light entry's object: small, tipped back a little.
+class _EntryObject extends StatelessWidget {
+  const _EntryObject(this.object);
 
-  final String title;
-  final String detail;
   final AtchaObject object;
-  final String? badge;
-  final VoidCallback onPressed;
-  final bool last;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: [title, ?badge, detail].join('. '),
-      excludeChildSemantics: true,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: colors.borderSubtle),
-            bottom: last
-                ? BorderSide(color: colors.borderSubtle)
-                : BorderSide.none,
-          ),
-        ),
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
-        child: Row(
-          children: [
-            ArtObject(object, size: AtchaSpace.x3l + AtchaSpace.xs, tilt: -8),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    spacing: AtchaSpace.sm,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        title,
-                        style: type.headline.copyWith(
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                      if (badge != null)
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              AtchaIcons.crown,
-                              size: AtchaIcons.scaled(
-                                context,
-                                AtchaIcons.sizeSmall,
-                              ),
-                              color: colors.champagne,
-                            ),
-                            const SizedBox(width: AtchaSpace.xxs),
-                            Text(
-                              badge!,
-                              style: type.caption.copyWith(
-                                color: colors.champagne,
-                              ),
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    detail,
-                    style: type.subhead.copyWith(color: colors.textSecondary),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Icon(
-              AtchaIcons.chevron,
-              color: colors.textTertiary,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      ArtObject(object, size: AtchaSpace.x3l + AtchaSpace.xs, tilt: -8);
 }

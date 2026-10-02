@@ -979,5 +979,10 @@
   "onboardingDaysLabel": "Together",
   "connectCodeHint": "8 characters. Codes never use 0, O, 1 or I.",
   "connectCodeCount": "{count}/{total}",
-  "connectWaitingFor": "Waiting for your partner"
+  "connectWaitingFor": "Waiting for your partner",
+  "lockedWaitEyebrow": "While you wait",
+  "lockedWaitPlayTitle": "A game together",
+  "lockedWaitPlayBody": "Start a short round; they play when it's their turn.",
+  "lockedWaitMemoryTitle": "Add a memory",
+  "lockedWaitMemoryBody": "Keep a photo from today in your story."
 }

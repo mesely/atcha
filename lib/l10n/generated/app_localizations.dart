@@ -5893,6 +5893,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Partnerini bekliyoruz'**
   String get connectWaitingFor;
+
+  /// No description provided for @lockedWaitEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklerken'**
+  String get lockedWaitEyebrow;
+
+  /// No description provided for @lockedWaitPlayTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte bir oyun'**
+  String get lockedWaitPlayTitle;
+
+  /// No description provided for @lockedWaitPlayBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir tur başlat; sırası gelince o da oynar.'**
+  String get lockedWaitPlayBody;
+
+  /// No description provided for @lockedWaitMemoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir anı ekle'**
+  String get lockedWaitMemoryTitle;
+
+  /// No description provided for @lockedWaitMemoryBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.'**
+  String get lockedWaitMemoryBody;
 }
 
 class _AppLocalizationsDelegate

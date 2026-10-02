@@ -3778,4 +3778,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectWaitingFor => 'Waiting for your partner';
+
+  @override
+  String get lockedWaitEyebrow => 'While you wait';
+
+  @override
+  String get lockedWaitPlayTitle => 'A game together';
+
+  @override
+  String get lockedWaitPlayBody =>
+      'Start a short round; they play when it\'s their turn.';
+
+  @override
+  String get lockedWaitMemoryTitle => 'Add a memory';
+
+  @override
+  String get lockedWaitMemoryBody => 'Keep a photo from today in your story.';
 }

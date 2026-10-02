@@ -227,6 +227,42 @@ void main() {
     expect(find.byType(EnvelopeSlot), findsOneWidget);
   });
 
+  testWidgets('locked: while waiting, a game or a memory is one tap away; '
+      'gone once theirs is in', (tester) async {
+    final env = envFor(
+      Fixtures.text(status: s(my: true)),
+      answers: [Fixtures.myText1()],
+    );
+    await env.init();
+    final router = await pumpRitualApp(
+      tester,
+      env,
+      initialLocation: answerPath,
+    );
+    expect(find.text('Birlikte bir oyun'), findsOneWidget);
+    await tester.ensureVisible(find.text('Bir anı ekle'));
+    await tester.pump();
+    await tester.tap(find.text('Bir anı ekle'));
+    await settle(tester);
+    expect(router.state.uri.path, '/memories/new');
+    router.pop();
+    await settle(tester);
+    await tester.ensureVisible(find.text('Birlikte bir oyun'));
+    await tester.pump();
+    await tester.tap(find.text('Birlikte bir oyun'));
+    await settle(tester);
+    expect(router.state.uri.path, '/play');
+
+    final answered = envFor(
+      Fixtures.text(status: s(my: true, partner: true)),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await answered.init();
+    await pumpRitualApp(tester, answered, initialLocation: answerPath);
+    expect(find.text('Birlikte bir oyun'), findsNothing);
+    expect(find.text('Bir anı ekle'), findsNothing);
+  });
+
   testWidgets('prediction is saved by resubmitting value + guess', (
     tester,
   ) async {

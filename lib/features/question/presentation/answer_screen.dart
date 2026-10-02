@@ -678,6 +678,12 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
               : null,
           onPredict: _startPredicting,
           onDone: () => unawaited(Navigator.of(context).maybePop()),
+          onPlay: connected && !data.status.partnerAnswered
+              ? () => context.go(Routes.play)
+              : null,
+          onMemory: connected && !data.status.partnerAnswered
+              ? () => unawaited(context.push(Routes.newMemory))
+              : null,
         );
       case AnswerPhase.revealReady:
         return _RevealReadyBody(
@@ -1262,12 +1268,12 @@ class _GuessBody extends StatelessWidget {
           _StepEyebrow(step: step!, label: l10n.lockedYourGuess, rose: true)
         else
           Eyebrow(l10n.predictionEyebrow, color: colors.rose),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.md),
         Row(
           children: [
             SizedBox(
-              width: AtchaSpace.x4l + AtchaSpace.xl,
-              height: AtchaSpace.x4l + AtchaSpace.sm,
+              width: AtchaSpace.x4l + AtchaSpace.sm,
+              height: AtchaSpace.x3l + AtchaSpace.md,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -1277,7 +1283,7 @@ class _GuessBody extends StatelessWidget {
                     child: Avatar(
                       initial: partnerName,
                       role: AvatarRole.partner,
-                      size: AtchaSpace.x3l + AtchaSpace.xs,
+                      size: AtchaSpace.x3l - AtchaSpace.xs,
                     ),
                   ),
                   const Positioned(
@@ -1285,7 +1291,7 @@ class _GuessBody extends StatelessWidget {
                     top: -AtchaSpace.sm,
                     child: ArtObject(
                       AtchaObject.crystalBall,
-                      size: AtchaSpace.x4l,
+                      size: AtchaSpace.x3l + AtchaSpace.sm,
                       tilt: 10,
                     ),
                   ),
@@ -1307,11 +1313,11 @@ class _GuessBody extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: AtchaSpace.sm),
         Text(prompt, style: type.callout.copyWith(color: colors.textSecondary)),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.md),
         _YourSealedAnswer(name: myName, text: yourAnswer),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: AtchaSpace.lg),
         composer,
       ],
     );
@@ -1397,6 +1403,8 @@ class _LockedBody extends StatelessWidget {
     required this.predictLabel,
     required this.onPredict,
     required this.onDone,
+    this.onPlay,
+    this.onMemory,
   });
 
   final _FaceHeader header;
@@ -1413,6 +1421,11 @@ class _LockedBody extends StatelessWidget {
   final String? predictLabel;
   final VoidCallback onPredict;
   final VoidCallback onDone;
+
+  /// "Beklerken": something to do together while your partner hasn't
+  /// answered yet. Null hides the entries (solo, or theirs is in).
+  final VoidCallback? onPlay;
+  final VoidCallback? onMemory;
 
   @override
   Widget build(BuildContext context) {
@@ -1523,6 +1536,35 @@ class _LockedBody extends StatelessWidget {
             ],
           ),
         ),
+        if (onPlay != null || onMemory != null) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          Eyebrow(l10n.lockedWaitEyebrow),
+          const SizedBox(height: AtchaSpace.sm),
+          if (onPlay != null)
+            LinkEntry(
+              title: l10n.lockedWaitPlayTitle,
+              detail: l10n.lockedWaitPlayBody,
+              leading: const ArtObject(
+                AtchaObject.gameDie,
+                size: AtchaSpace.x3l + AtchaSpace.xs,
+                tilt: -8,
+              ),
+              onPressed: onPlay!,
+              last: onMemory == null,
+            ).atchaEntrance(index: 1),
+          if (onMemory != null)
+            LinkEntry(
+              title: l10n.lockedWaitMemoryTitle,
+              detail: l10n.lockedWaitMemoryBody,
+              leading: const ArtObject(
+                AtchaObject.camera,
+                size: AtchaSpace.x3l + AtchaSpace.xs,
+                tilt: 6,
+              ),
+              onPressed: onMemory!,
+              last: true,
+            ).atchaEntrance(index: 2),
+        ],
       ],
     );
   }

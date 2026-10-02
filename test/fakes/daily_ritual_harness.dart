@@ -154,6 +154,7 @@ Future<GoRouter> pumpRitualApp(
       GoRoute(path: Routes.connect, builder: (_, _) => stub('connect')),
       GoRoute(path: Routes.settings, builder: (_, _) => stub('settings')),
       GoRoute(path: Routes.play, builder: (_, _) => stub('play')),
+      GoRoute(path: Routes.newMemory, builder: (_, _) => stub('new memory')),
     ],
   );
   addTearDown(router.dispose);

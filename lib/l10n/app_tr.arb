@@ -2502,5 +2502,10 @@
       }
     }
   },
-  "connectWaitingFor": "Partnerini bekliyoruz"
+  "connectWaitingFor": "Partnerini bekliyoruz",
+  "lockedWaitEyebrow": "Beklerken",
+  "lockedWaitPlayTitle": "Birlikte bir oyun",
+  "lockedWaitPlayBody": "Kısa bir tur başlat; sırası gelince o da oynar.",
+  "lockedWaitMemoryTitle": "Bir anı ekle",
+  "lockedWaitMemoryBody": "Bugünden bir fotoğraf ikinizin hikâyesinde kalsın."
 }

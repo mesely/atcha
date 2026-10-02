@@ -421,3 +421,111 @@ class MediaTile extends StatelessWidget {
     );
   }
 }
+
+/// A light typographic entry: a small object, a title, a full sentence,
+/// a hairline between entries. No card. Use it for secondary invitations
+/// below a screen's main act ("Biraz daha biz", "Beklerken").
+class LinkEntry extends StatelessWidget {
+  const LinkEntry({
+    super.key,
+    required this.title,
+    required this.detail,
+    required this.leading,
+    required this.onPressed,
+    this.badge,
+    this.last = false,
+  });
+
+  final String title;
+  final String detail;
+
+  /// The small object on the leading edge (an `ArtObject`, about 52pt).
+  final Widget leading;
+
+  /// A champagne label beside the title, with a crown (e.g. "Premium").
+  final String? badge;
+  final VoidCallback onPressed;
+
+  /// Draws the closing hairline under the last entry of a run.
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: [title, ?badge, detail].join('. '),
+      excludeChildSemantics: true,
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: colors.borderSubtle),
+            bottom: last
+                ? BorderSide(color: colors.borderSubtle)
+                : BorderSide.none,
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: AtchaSpace.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        title,
+                        style: type.headline.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      if (badge != null)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              AtchaIcons.crown,
+                              size: AtchaIcons.scaled(
+                                context,
+                                AtchaIcons.sizeSmall,
+                              ),
+                              color: colors.champagne,
+                            ),
+                            const SizedBox(width: AtchaSpace.xxs),
+                            Text(
+                              badge!,
+                              style: type.caption.copyWith(
+                                color: colors.champagne,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    detail,
+                    style: type.subhead.copyWith(color: colors.textSecondary),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Icon(
+              AtchaIcons.chevron,
+              color: colors.textTertiary,
+              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

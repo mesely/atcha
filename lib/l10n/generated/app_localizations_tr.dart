@@ -3729,4 +3729,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get connectWaitingFor => 'Partnerini bekliyoruz';
+
+  @override
+  String get lockedWaitEyebrow => 'Beklerken';
+
+  @override
+  String get lockedWaitPlayTitle => 'Birlikte bir oyun';
+
+  @override
+  String get lockedWaitPlayBody =>
+      'Kısa bir tur başlat; sırası gelince o da oynar.';
+
+  @override
+  String get lockedWaitMemoryTitle => 'Bir anı ekle';
+
+  @override
+  String get lockedWaitMemoryBody =>
+      'Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.';
 }
