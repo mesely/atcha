@@ -39,6 +39,20 @@ void main() {
     );
 
     shot(
+      'store_available_photos_solo',
+      note: 'Selin alone with a photo: it opens for the partner later.',
+      world: () => ScreenWorld.solo()..avatarPhotos(mine: 'sunset_sea.jpg'),
+      at: paywall,
+    );
+
+    shot(
+      'store_loading',
+      note: 'Prices on their way from the store.',
+      world: () => ScreenWorld.couple()..store.productsGate = Completer<void>(),
+      at: paywall,
+    );
+
+    shot(
       'store_unavailable',
       note: 'No store on this device: honest, no invented price.',
       world: () => ScreenWorld.couple()..store.available = false,
@@ -73,6 +87,8 @@ void main() {
       world: ScreenWorld.couple,
       at: paywall,
       act: (s) async {
+        // Continue tapped; the store answers "pending" (Ask to Buy).
+        await s.tapText(s.t.premiumContinue, last: true, settle: false);
         s.world.store.emit(purchase(StorePurchaseStatus.pending));
         await s.settle();
       },
@@ -85,6 +101,8 @@ void main() {
           ScreenWorld.couple()..verifier.problem = PurchaseProblem.receiptInUse,
       at: paywall,
       act: (s) async {
+        await s.tapText(s.t.premiumYearly);
+        await s.tapText(s.t.premiumContinue, last: true, settle: false);
         s.world.store.emit(purchase(StorePurchaseStatus.purchased));
         await s.settle();
       },
@@ -108,10 +126,13 @@ void main() {
       world: ScreenWorld.couple,
       at: paywall,
       act: (s) async {
+        await s.tapText(s.t.premiumContinue, last: true, settle: false);
         s.world.entitlement.entitlement = s.world.verifier.result;
         s.world.store.emit(purchase(StorePurchaseStatus.purchased));
-        await s.pump();
-        await s.pump(const Duration(milliseconds: 1400));
+        // Frame by frame, so the entrances run and the toast stays up.
+        for (var i = 0; i < 10; i++) {
+          await s.pump(const Duration(milliseconds: 150));
+        }
       },
     );
   });

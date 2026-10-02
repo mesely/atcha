@@ -249,8 +249,9 @@ void main() {
       at: Routes.profile,
       act: (s) async {
         await s.tapText(s.t.profileAddPhoto, settle: false);
-        await s.pump();
-        await s.pump(const Duration(milliseconds: 600));
+        for (var i = 0; i < 6; i++) {
+          await s.pump(const Duration(milliseconds: 150));
+        }
       },
     );
 

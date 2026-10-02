@@ -41,8 +41,14 @@ class FakeStoreGateway implements StoreGateway {
   @override
   Future<bool> isAvailable() async => available;
 
+  /// When set, [products] waits for it (prices loading).
+  Completer<void>? productsGate;
+
   @override
-  Future<List<StoreProduct>> products() async => available ? _products : [];
+  Future<List<StoreProduct>> products() async {
+    await productsGate?.future;
+    return available ? _products : [];
+  }
 
   @override
   Stream<StorePurchase> get purchases => _updates.stream;
