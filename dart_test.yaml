@@ -3,3 +3,4 @@
 tags:
   e2e:
     timeout: 3m
+  golden: {}

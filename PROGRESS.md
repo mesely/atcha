@@ -48,6 +48,18 @@ than discarded and are superseded by the remote product work.
   run. Cold-start OTP 504 / edge timeout were surfaced; a repeated complete
   readiness proof passed, and startup now retries that proof up to three
   times without accepting a partial result.
+- The critic accepted the Premium disclosure fix. A second practical P2
+  moved prediction privacy copy into the scroll body above 1.5× text scale,
+  recovering decision space while keeping send/skip pinned. A real 360px
+  2× test selects the fourth guess and verifies distinct own/guess payloads.
+  Answer behavior: 22 passed; prediction 2× harness: 8 states passed.
+  Normal-scale harness still taps the guess on its initial fold and now
+  asserts the actual selected tile. Analyzer: exit 0.
+- Post-critic backend rerun: 227 passed, 0 failed/skipped, exit 0.
+  Post-critic Deno check/lint/fmt/test: all exit 0, 86 passed.
+- Final source web build: exit 0 (`--no-web-resources-cdn
+  --no-wasm-dry-run`); JavaScript release build, WASM trial compilation
+  omitted to fit local memory. Fresh-stack full E2E is now running.
 - Final full Flutter, screenshot, isolated backend, E2E and web verification
   are in progress. This is **not yet a release approval**. macOS golden
   raster differences are being classified; references have not been bulk

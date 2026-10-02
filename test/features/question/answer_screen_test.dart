@@ -15,6 +15,7 @@ import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
+import '../../helpers/pump.dart';
 
 /// The page breathes while waiting and the reveal is a 2.6 s ceremony:
 /// pump fixed frames instead of settling.
@@ -56,7 +57,11 @@ void main() {
     expect(button(tester, 'Mühürle ve gönder').onPressed, isNull);
     await tester.enterText(find.byType(EditableText), '   ');
     await tester.pump();
-    expect(button(tester, 'Mühürle ve gönder').onPressed, isNull, reason: 'blank');
+    expect(
+      button(tester, 'Mühürle ve gönder').onPressed,
+      isNull,
+      reason: 'blank',
+    );
 
     await tester.enterText(find.byType(EditableText), '  ${Fixtures.myText} ');
     await tester.pump();
@@ -93,7 +98,10 @@ void main() {
     await tester.pump();
     // The composer is still fading out; its button must be inert.
     if (find.text('Mühürle ve gönder').evaluate().isNotEmpty) {
-      await tester.tap(find.text('Mühürle ve gönder').first, warnIfMissed: false);
+      await tester.tap(
+        find.text('Mühürle ve gönder').first,
+        warnIfMissed: false,
+      );
     }
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -456,6 +464,52 @@ void main() {
     // Both picked Selman: you said "me", Hilal said "partner".
     expect(find.text('Selman'), findsNWidgets(2));
   });
+
+  testWidgets(
+    'prediction at 360px and 2×: scroll to the fourth guess and seal both distinct answers',
+    (tester) async {
+      final item = ActivityItem.fromJson({
+        ...Fixtures.itemJson(
+          format: 'choice',
+          prompt: 'Bugün en çok neye ihtiyacın var?',
+          options: [
+            Fixtures.option('a', 'Birlikte yürümek'),
+            Fixtures.option('b', 'Sarılmak'),
+            Fixtures.option('c', 'Her şeyi anlatmak'),
+            Fixtures.option('d', 'Sessizce yan yana olmak'),
+          ],
+        ),
+        'presentation': 'prediction',
+      });
+      final env = envFor(item);
+      await env.init();
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await pumpRitualApp(
+        tester,
+        env,
+        initialLocation: answerPath,
+        device: AtchaDevice.small,
+      );
+      await tester.ensureVisible(find.text('Sarılmak'));
+      await tester.tap(find.text('Sarılmak'));
+      await tester.pump();
+      await tester.tap(find.text('Devam: tahminin'));
+      await settle(tester);
+      expect(find.text('Senin cevabın'), findsOneWidget);
+      expect(find.text('Sarılmak'), findsNWidgets(2));
+      await tester.ensureVisible(find.text('Sessizce yan yana olmak'));
+      await tester.pump();
+      await tester.tap(find.text('Sessizce yan yana olmak'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Mühürle ve gönder'));
+      await settle(tester);
+      final params = env.server.calls.single.$2;
+      expect(params['p_value'], {'choice': 'b'});
+      expect(params['p_prediction'], {'choice': 'd'});
+    },
+  );
 
   testWidgets('accessibility: 2.0× text and a status live region', (
     tester,
