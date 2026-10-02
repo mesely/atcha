@@ -601,5 +601,21 @@
   "deckLearnedAbout": "About {name}",
   "deckLearnedAboutYou": "{name} learned about you",
   "deckTalkAbout": "Where you split",
-  "deckNothingNew": "You knew each other by heart this round."
+  "deckNothingNew": "You knew each other by heart this round.",
+  "introHowTitle": "How it works",
+  "introWithPartner": "Together with {name}",
+  "introPredict1": "Answer each question for yourself first.",
+  "introPredict2": "Then guess what {name} would say.",
+  "introGuess1": "Guess first: what would {name} say?",
+  "introGuess2": "Then give your own answer.",
+  "introWyr1": "Pick one of two for each question.",
+  "introSecret": "Your pick stays hidden; then it's your partner's turn.",
+  "introTot1": "Quick round: tap or swipe, and it moves on.",
+  "introTot2": "Don't overthink it, go with your gut.",
+  "introWho1": "Point at one of you for each question.",
+  "introWho2": "Will you both point at the same person?",
+  "introFlags1": "Read each situation.",
+  "introFlags2": "Red or green? Plant your flag.",
+  "introReveal": "When you've both finished, open the cards together.",
+  "gamePackMixedShort": "A bit of everything"
 }

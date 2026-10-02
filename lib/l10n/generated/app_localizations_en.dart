@@ -2322,4 +2322,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deckNothingNew => 'You knew each other by heart this round.';
+
+  @override
+  String get introHowTitle => 'How it works';
+
+  @override
+  String introWithPartner(String name) {
+    return 'Together with $name';
+  }
+
+  @override
+  String get introPredict1 => 'Answer each question for yourself first.';
+
+  @override
+  String introPredict2(String name) {
+    return 'Then guess what $name would say.';
+  }
+
+  @override
+  String introGuess1(String name) {
+    return 'Guess first: what would $name say?';
+  }
+
+  @override
+  String get introGuess2 => 'Then give your own answer.';
+
+  @override
+  String get introWyr1 => 'Pick one of two for each question.';
+
+  @override
+  String get introSecret =>
+      'Your pick stays hidden; then it\'s your partner\'s turn.';
+
+  @override
+  String get introTot1 => 'Quick round: tap or swipe, and it moves on.';
+
+  @override
+  String get introTot2 => 'Don\'t overthink it, go with your gut.';
+
+  @override
+  String get introWho1 => 'Point at one of you for each question.';
+
+  @override
+  String get introWho2 => 'Will you both point at the same person?';
+
+  @override
+  String get introFlags1 => 'Read each situation.';
+
+  @override
+  String get introFlags2 => 'Red or green? Plant your flag.';
+
+  @override
+  String get introReveal =>
+      'When you\'ve both finished, open the cards together.';
+
+  @override
+  String get gamePackMixedShort => 'A bit of everything';
 }

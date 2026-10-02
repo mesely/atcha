@@ -3709,6 +3709,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu tur birbirinizi ezbere bildiniz.'**
   String get deckNothingNew;
+
+  /// No description provided for @introHowTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl oynanır'**
+  String get introHowTitle;
+
+  /// No description provided for @introWithPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ile birlikte'**
+  String introWithPartner(String name);
+
+  /// No description provided for @introPredict1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda önce kendi cevabını ver.'**
+  String get introPredict1;
+
+  /// No description provided for @introPredict2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra {name} ne der, tahmin et.'**
+  String introPredict2(String name);
+
+  /// No description provided for @introGuess1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce tahmin et: {name} ne der?'**
+  String introGuess1(String name);
+
+  /// No description provided for @introGuess2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra kendi cevabını ver.'**
+  String get introGuess2;
+
+  /// No description provided for @introWyr1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda iki seçenekten birini seç.'**
+  String get introWyr1;
+
+  /// No description provided for @introSecret.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimin gizli kalır; sıra partnerine geçer.'**
+  String get introSecret;
+
+  /// No description provided for @introTot1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı tur: dokun ya da kaydır, sıradakine geçer.'**
+  String get introTot1;
+
+  /// No description provided for @introTot2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünme, içinden geleni seç.'**
+  String get introTot2;
+
+  /// No description provided for @introWho1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda ikinizden birini göster.'**
+  String get introWho1;
+
+  /// No description provided for @introWho2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakalım aynı kişiyi gösterecek misiniz?'**
+  String get introWho2;
+
+  /// No description provided for @introFlags1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her durumu oku.'**
+  String get introFlags1;
+
+  /// No description provided for @introFlags2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kırmızı mı, yeşil mi? Bayrağını dik.'**
+  String get introFlags2;
+
+  /// No description provided for @introReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bitirince kartları birlikte açın.'**
+  String get introReveal;
+
+  /// No description provided for @gamePackMixedShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsinden biraz'**
+  String get gamePackMixedShort;
 }
 
 class _AppLocalizationsDelegate
