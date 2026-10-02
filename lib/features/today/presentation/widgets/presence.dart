@@ -56,7 +56,7 @@ class PresenceLine extends StatelessWidget {
                       initial: partner,
                       role: AvatarRole.partner,
                       size: _size,
-                      waiting: partner == null || !partnerDone,
+                      waiting: partner == null,
                       breathe: partner != null && !partnerDone,
                       gapColor: gap,
                     ),

@@ -1210,9 +1210,6 @@ class _RevealReadyBody extends StatelessWidget {
 
 // ───────────────────────────── revealed ─────────────────────────────
 
-/// Largest text scale at which the reactions stay pinned in the thumb zone.
-const double _pinReactionsUpToScale = 1.3;
-
 class _RevealedBody extends StatelessWidget {
   const _RevealedBody({
     super.key,
@@ -1259,11 +1256,6 @@ class _RevealedBody extends StatelessWidget {
     final type = context.type;
     final l10n = context.l10n;
     final reacted = myReaction != null || myNote != null;
-    // At large text sizes a pinned 4-row reaction stack would leave no room
-    // for the answers; the reactions then follow the pair inline.
-    final pinned =
-        !reacted &&
-        MediaQuery.textScalerOf(context).scale(1) <= _pinReactionsUpToScale;
 
     final reactions = ReactionBar(
       selected: myReaction,
@@ -1286,24 +1278,6 @@ class _RevealedBody extends StatelessWidget {
     );
 
     return _Page(
-      // Before you react, the reactions wait in the thumb zone. After, the
-      // page settles into one calm read that ends on the closing line.
-      bottom: !pinned
-          ? null
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.todayRevealedCopy,
-                  style: type.bodySmall.copyWith(color: colors.textSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                reactions,
-                const SizedBox(height: AtchaSpace.xs),
-                note,
-              ],
-            ),
       children: [
         _PromptHeader(eyebrow: eyebrow, prompt: prompt),
         const SizedBox(height: AtchaSpace.x2l),
@@ -1328,7 +1302,7 @@ class _RevealedBody extends StatelessWidget {
           const SizedBox(height: AtchaSpace.x2l),
           predictions!,
         ],
-        if (!pinned && !reacted) ...[
+        if (!reacted) ...[
           const SizedBox(height: AtchaSpace.x2l),
           Text(
             l10n.todayRevealedCopy,
