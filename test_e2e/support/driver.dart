@@ -13,6 +13,7 @@ import 'package:atcha/app/app.dart';
 import 'package:atcha/core/offline/connectivity.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/supabase_providers.dart';
+import 'package:atcha/features/premium/data/store_gateway.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../test/fakes/fake_account.dart';
 import 'stack.dart';
 
 /// iPhone 15 class: 393 × 852 with Dynamic Island and home indicator.
@@ -74,13 +76,22 @@ class Driver {
 
   /// Pumps the real app (router, redirects, every repository) wired to
   /// [client]. Call again with a new client to simulate a restart.
-  Future<void> launch({List<Override> extra = const []}) async {
+  Future<void> launch({
+    List<Override> extra = const [],
+    StoreGateway? store,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           supabaseClientProvider.overrideWithValue(client),
+          // Widget tests have real HTTP but no native billing channel.
+          // Purchase scenarios inject transactions explicitly and still use
+          // the real server verifier; other flows expose an unavailable store.
+          storeGatewayProvider.overrideWithValue(
+            store ?? FakeStoreGateway(available: false),
+          ),
           connectivityProvider.overrideWith((ref) async* {
             yield _deviceOnline;
             yield* connectivity.stream;

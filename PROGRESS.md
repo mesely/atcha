@@ -1,6 +1,6 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-02. Branch: `claude/funny-davinci-32y33k` (authoritative)._
+_Last updated: 2026-10-03. Release candidate: `codex/release-candidate-finish`, based on authoritative `origin/claude/funny-davinci-32y33k` (`63a1a55`)._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
 ## Release-candidate continuation (2026-10-02)
@@ -19,9 +19,23 @@ than discarded and are superseded by the remote product work.
   Ask widget tests pass, including four-option submission at 360px and 2×
   text. Full-device Ask screenshots: 30 states passed, exit 0.
 - Today/question/custom targeted behavior tests: 82 passed, exit 0.
-- Saved direct-route bootstrap bug found by new widget coverage: wait for
-  the session before publishing an empty shelf, so loading/errors remain
-  visible. Regression verification in progress.
+- Saved direct-route bootstrap bug fixed: wait for the session before
+  publishing an empty shelf, so loading/errors remain visible. Insights,
+  Saved and Biz have 20 new behavior tests (loading/error/empty, correct
+  data, navigation, undo, pagination and shared changes), all passing.
+- Ask format choices stack into full-width rows at large text sizes to keep
+  their words intact at 2×. The six Ask tests pass; final analyzer exits 0.
+- Backend: 227 passed, 0 failed, 0 skipped with real Storage. Deno: 86
+  passed, check/lint/fmt exit 0. An isolated Docker stack preserves the
+  existing user stack and verifies real OTP, sessions, Storage and the
+  credential-free purchase refusal on startup. External store/FCM calls
+  remain mocked.
+- E2E widget harness now supplies an unavailable billing adapter unless a
+  purchase scenario explicitly injects transactions. HTTP, JWTs, server
+  persistence and purchase verification remain real. This fixes host-native
+  billing channel initialization in desktop widget tests.
+- Browser smoke now checks failures against the configured backend origin
+  and fails on console/page/backend errors. Final web execution is pending.
 - Final full Flutter, screenshot, isolated backend, E2E and web verification
   are in progress. This is **not yet a release approval**. macOS golden
   raster differences are being classified; references have not been bulk
@@ -39,7 +53,7 @@ see its commit message for every resolution and why.
 | B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | intro topic tiles sit under the pinned "Başla" bar; intro lacks the question/topic counts |
 | C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
 | D Memories + dates | Memories: photo-led gallery with month dividers, editorial detail, full-screen viewer, fast-save fix (other session, `a9593c7`); 'Anı ekle' moved into the gallery header (no overlap, `f91f385`). Important Dates: countdown hero, anniversary row, calendar tiles by month, art kind picker, recovered from the D worktree WIP (`6c814aa`), with the 29 Feb → 28 Feb plan tests | harness `memories`, `dates` (0 failures) |
-| E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); no widget tests yet for Insights/Saved screens |
+| E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); 20 new behavior tests pass; final visual review pending |
 | F Onboarding/auth/connect | Recovered and merged in `d2034b4` / `e4b5dbe`; 2× welcome and image decode fixes included | final independent review pending |
 | G Premium/settings/notifications | Merged in `63a1a55`; paywall, profile, consent, notification permission states and large-text fixes present | final complete verification pending |
 
