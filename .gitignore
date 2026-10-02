@@ -61,3 +61,6 @@ lib/l10n/.l10n.lock
 
 # Agent worktrees
 .claude/
+
+# Screenshot harness output (tool/screenshots/run.sh); never committed
+/screenshots/

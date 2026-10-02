@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:atcha/core/supabase/failure.dart';
@@ -24,8 +25,12 @@ class FakeMemoryRepository implements MemoryRepository {
   AppFailure? createFailure;
   var _seq = 0;
 
+  /// When set, [fetch] waits for it (to hold a loading state).
+  Completer<void>? gate;
+
   @override
   Future<Memory> fetch(String id) async {
+    await gate?.future;
     final m = memories[id];
     if (m == null) throw const BackendFailure(BackendCode.notFound);
     return m;
@@ -118,8 +123,16 @@ class FakeImportantDatesRepository implements ImportantDatesRepository {
   final created = <ImportantDateDraft>[];
   final deleted = <String>[];
 
+  /// When set, [fetch] waits for it (loading state) / throws it (error).
+  Completer<void>? gate;
+  AppFailure? fetchFailure;
+
   @override
-  Future<List<ImportantDate>> fetch() async => List.of(dates);
+  Future<List<ImportantDate>> fetch() async {
+    await gate?.future;
+    if (fetchFailure case final f?) throw f;
+    return List.of(dates);
+  }
 
   @override
   Future<void> create(

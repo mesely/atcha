@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/domain/date_idea.dart';
@@ -33,16 +35,22 @@ class FakePlayRepository implements PlayRepository {
   String nextActivityId = 'act-new';
   final started = <({String game, String? pack, String clientId})>[];
 
+  /// When set, reads wait for it (to hold a loading state).
+  Completer<void>? gate;
+
   @override
   Future<PlayCatalog> fetchCatalog() async {
+    await gate?.future;
     final f = catalogFailure;
     if (f != null) throw f;
     return catalog;
   }
 
   @override
-  Future<List<SessionSummary>> listSessions({int limit = 20}) async =>
-      summaries;
+  Future<List<SessionSummary>> listSessions({int limit = 20}) async {
+    await gate?.future;
+    return summaries;
+  }
 
   @override
   Future<String> startGame({
@@ -61,6 +69,7 @@ class FakePlayRepository implements PlayRepository {
 
   @override
   Future<GameSession> fetchSession(String activityId) async {
+    await gate?.future;
     final s = sessions[activityId];
     if (s == null) throw const BackendFailure(BackendCode.notFound);
     return s;
@@ -83,9 +92,16 @@ class FakeDateIdeasRepository implements DateIdeasRepository {
   AppFailure? saveFailure;
   final calls = <(String, bool)>[];
 
+  /// When set, [fetch] waits for it (loading state) / throws it (error).
+  Completer<void>? gate;
+  AppFailure? fetchFailure;
+
   @override
-  Future<DateIdeasData> fetch() async =>
-      DateIdeasData(ideas: ideas, saved: {...saved});
+  Future<DateIdeasData> fetch() async {
+    await gate?.future;
+    if (fetchFailure case final f?) throw f;
+    return DateIdeasData(ideas: ideas, saved: {...saved});
+  }
 
   @override
   Future<void> setSaved(String ideaId, {required bool saved}) async {
