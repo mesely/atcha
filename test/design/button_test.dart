@@ -11,9 +11,13 @@ Widget _page(Widget child) => Scaffold(
   ),
 );
 
+/// The scale the press is heading to (the widget's target).
 double _scaleOf(WidgetTester tester, String label) => tester
-    .widget<AnimatedScale>(
-      find.ancestor(of: find.text(label), matching: find.byType(AnimatedScale)),
+    .widget<AtchaPressScale>(
+      find.ancestor(
+        of: find.text(label),
+        matching: find.byType(AtchaPressScale),
+      ),
     )
     .scale;
 
@@ -28,7 +32,7 @@ double _renderedScale(WidgetTester tester, String label) => tester
             of: find
                 .ancestor(
                   of: find.text(label),
-                  matching: find.byType(AnimatedScale),
+                  matching: find.byType(AtchaPressScale),
                 )
                 .first,
             matching: find.byType(ScaleTransition),
@@ -39,7 +43,11 @@ double _renderedScale(WidgetTester tester, String label) => tester
     .value;
 
 void main() {
-  testWidgets('tap fires once and press scales to 0.98', (tester) async {
+  final pressScale = AtchaMotion.standard.pressScale;
+
+  testWidgets('tap fires once, press sinks, release springs back', (
+    tester,
+  ) async {
     var taps = 0;
     await pumpScreen(
       tester,
@@ -53,10 +61,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(_renderedScale(tester, 'Cevapla'), lessThan(1));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(_renderedScale(tester, 'Cevapla'), 0.98);
+    expect(_renderedScale(tester, 'Cevapla'), pressScale);
     await gesture.up();
     await tester.pump(const Duration(milliseconds: 200));
     expect(_scaleOf(tester, 'Cevapla'), 1);
+    // The spring has settled back to rest.
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(_renderedScale(tester, 'Cevapla'), closeTo(1, 0.002));
     expect(taps, 1);
   });
 
@@ -71,6 +82,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
     expect(_scaleOf(tester, 'Cevapla'), 1);
+    expect(_renderedScale(tester, 'Cevapla'), 1);
     await gesture.up();
   });
 
@@ -98,7 +110,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('disabled: no tap action, 38% opacity', (tester) async {
+  testWidgets('disabled: no tap action, muted label and veil', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpScreen(
       tester,
@@ -108,13 +120,18 @@ void main() {
       tester.getSemantics(_buttonNode),
       matchesSemantics(label: 'Gönder', isButton: true, hasEnabledState: true),
     );
-    final opacity = tester.widget<AnimatedOpacity>(
+    // The label recedes to 42 % of the ink; the pill becomes a faint veil.
+    final label = tester.widget<Text>(find.text('Gönder'));
+    expect(label.style!.color!.a, closeTo(0.42, 0.01));
+    final pill = tester.widget<AnimatedContainer>(
       find.descendant(
         of: find.byType(AtchaButton),
-        matching: find.byType(AnimatedOpacity),
+        matching: find.byType(AnimatedContainer),
       ),
     );
-    expect(opacity.opacity, 0.38);
+    final decoration = pill.decoration! as BoxDecoration;
+    expect(decoration.gradient, isNull);
+    expect(decoration.color!.a, lessThan(0.15));
     handle.dispose();
   });
 
