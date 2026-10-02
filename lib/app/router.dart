@@ -148,6 +148,18 @@ String? sessionRedirect(
   return null;
 }
 
+/// Every route is a [MaterialPage], so the theme's page transitions (and the
+/// wine backdrop they paint under each page) apply. Left to itself go_router
+/// can fall back to transition-less pages with nothing painted behind the
+/// transparent scaffolds.
+Page<void> _page(GoRouterState state, Widget child) => MaterialPage<void>(
+  key: state.pageKey,
+  name: state.name,
+  arguments: state.extra,
+  restorationId: state.pageKey.value,
+  child: child,
+);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
@@ -163,143 +175,179 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: Routes.splash,
-        builder: (context, _) => const SplashScreen(),
+        pageBuilder: (context, state) => _page(state, const SplashScreen()),
       ),
       GoRoute(
         path: Routes.welcome,
-        builder: (context, _) => const WelcomeScreen(),
+        pageBuilder: (context, state) => _page(state, const WelcomeScreen()),
       ),
-      GoRoute(path: Routes.auth, builder: (context, _) => const SignInScreen()),
+      GoRoute(
+        path: Routes.auth,
+        pageBuilder: (context, state) => _page(state, const SignInScreen()),
+      ),
       GoRoute(
         path: Routes.authCode,
-        builder: (context, state) =>
-            VerifyCodeScreen(email: state.uri.queryParameters['email'] ?? ''),
+        pageBuilder: (context, state) => _page(
+          state,
+          VerifyCodeScreen(email: state.uri.queryParameters['email'] ?? ''),
+        ),
       ),
       GoRoute(
         path: Routes.onboarding,
-        builder: (context, _) => const OnboardingScreen(),
+        pageBuilder: (context, state) => _page(state, const OnboardingScreen()),
       ),
       GoRoute(
         path: Routes.connect,
-        builder: (context, _) => const ConnectScreen(),
+        pageBuilder: (context, state) => _page(state, const ConnectScreen()),
       ),
       GoRoute(
         path: Routes.connected,
-        builder: (context, state) => PartnerConnectedScreen(
-          restored: state.uri.queryParameters['restored'] == '1',
+        pageBuilder: (context, state) => _page(
+          state,
+          PartnerConnectedScreen(
+            restored: state.uri.queryParameters['restored'] == '1',
+          ),
         ),
       ),
       GoRoute(
         path: '/join/:code',
-        builder: (context, state) =>
-            JoinScreen(code: state.pathParameters['code']!),
+        pageBuilder: (context, state) =>
+            _page(state, JoinScreen(code: state.pathParameters['code']!)),
       ),
       GoRoute(
         path: '/answer/:itemId',
-        builder: (context, state) =>
-            AnswerScreen(itemId: state.pathParameters['itemId']!),
+        pageBuilder: (context, state) =>
+            _page(state, AnswerScreen(itemId: state.pathParameters['itemId']!)),
       ),
       GoRoute(
         path: Routes.open,
-        builder: (context, _) => const OpenItemsScreen(),
+        pageBuilder: (context, state) => _page(state, const OpenItemsScreen()),
       ),
       GoRoute(
         path: Routes.settings,
-        builder: (context, _) => const SettingsScreen(),
+        pageBuilder: (context, state) => _page(state, const SettingsScreen()),
       ),
       GoRoute(
         path: Routes.notificationSettings,
-        builder: (context, _) => const NotificationSettingsScreen(),
+        pageBuilder: (context, state) =>
+            _page(state, const NotificationSettingsScreen()),
       ),
       GoRoute(
         path: Routes.profile,
-        builder: (context, _) => const ProfileScreen(),
+        pageBuilder: (context, state) => _page(state, const ProfileScreen()),
       ),
-      GoRoute(path: Routes.ask, builder: (context, _) => const AskScreen()),
-      GoRoute(path: Routes.saved, builder: (context, _) => const SavedScreen()),
+      GoRoute(
+        path: Routes.ask,
+        pageBuilder: (context, state) => _page(state, const AskScreen()),
+      ),
+      GoRoute(
+        path: Routes.saved,
+        pageBuilder: (context, state) => _page(state, const SavedScreen()),
+      ),
       GoRoute(
         path: Routes.insights,
-        builder: (context, _) => const InsightsScreen(),
+        pageBuilder: (context, state) => _page(state, const InsightsScreen()),
       ),
       GoRoute(
         path: Routes.themes,
-        builder: (context, _) => const ThemesScreen(),
+        pageBuilder: (context, state) => _page(state, const ThemesScreen()),
       ),
       GoRoute(
         path: '/play/theme/:packId',
-        builder: (context, state) =>
-            ThemeScreen(packId: state.pathParameters['packId']!),
+        pageBuilder: (context, state) =>
+            _page(state, ThemeScreen(packId: state.pathParameters['packId']!)),
       ),
       GoRoute(
         path: Routes.guides,
-        builder: (context, _) => const GuidesScreen(),
+        pageBuilder: (context, state) => _page(state, const GuidesScreen()),
       ),
       GoRoute(
         path: '/guides/session/:activityId',
-        builder: (context, state) =>
-            GuideSessionScreen(activityId: state.pathParameters['activityId']!),
+        pageBuilder: (context, state) => _page(
+          state,
+          GuideSessionScreen(activityId: state.pathParameters['activityId']!),
+        ),
       ),
       GoRoute(
         path: '/guides/:guideId',
-        builder: (context, state) =>
-            GuideScreen(guideId: state.pathParameters['guideId']!),
+        pageBuilder: (context, state) => _page(
+          state,
+          GuideScreen(guideId: state.pathParameters['guideId']!),
+        ),
       ),
       GoRoute(
         path: '/premium',
-        builder: (context, state) =>
-            PaywallScreen(source: state.uri.queryParameters['source']),
+        pageBuilder: (context, state) => _page(
+          state,
+          PaywallScreen(source: state.uri.queryParameters['source']),
+        ),
       ),
       GoRoute(
         path: Routes.dateIdeas,
-        builder: (context, _) => const DateIdeasScreen(),
+        pageBuilder: (context, state) => _page(state, const DateIdeasScreen()),
       ),
       GoRoute(
         path: '/play/game/:gameTypeId',
-        builder: (context, state) =>
-            GameScreen(gameTypeId: state.pathParameters['gameTypeId']!),
+        pageBuilder: (context, state) => _page(
+          state,
+          GameScreen(gameTypeId: state.pathParameters['gameTypeId']!),
+        ),
       ),
       GoRoute(
         path: '/play/session/:activityId',
-        builder: (context, state) =>
-            SessionScreen(activityId: state.pathParameters['activityId']!),
+        pageBuilder: (context, state) => _page(
+          state,
+          SessionScreen(activityId: state.pathParameters['activityId']!),
+        ),
       ),
       GoRoute(
         path: Routes.importantDates,
-        builder: (context, _) => const ImportantDatesScreen(),
+        pageBuilder: (context, state) =>
+            _page(state, const ImportantDatesScreen()),
       ),
       GoRoute(
         path: Routes.memories,
-        builder: (context, _) => const MemoriesScreen(),
+        pageBuilder: (context, state) => _page(state, const MemoriesScreen()),
       ),
       GoRoute(
         path: Routes.newMemory,
-        builder: (context, _) => const MemoryEditorScreen(),
+        pageBuilder: (context, state) =>
+            _page(state, const MemoryEditorScreen()),
       ),
       GoRoute(
         path: '/memories/:memoryId/photos/:index',
-        builder: (context, state) => PhotoViewerScreen(
-          memoryId: state.pathParameters['memoryId']!,
-          index: int.tryParse(state.pathParameters['index']!) ?? 0,
+        pageBuilder: (context, state) => _page(
+          state,
+          PhotoViewerScreen(
+            memoryId: state.pathParameters['memoryId']!,
+            index: int.tryParse(state.pathParameters['index']!) ?? 0,
+          ),
         ),
       ),
       GoRoute(
         path: '/memories/:memoryId',
-        builder: (context, state) =>
-            MemoryDetailScreen(memoryId: state.pathParameters['memoryId']!),
+        pageBuilder: (context, state) => _page(
+          state,
+          MemoryDetailScreen(memoryId: state.pathParameters['memoryId']!),
+        ),
       ),
       GoRoute(
         path: '/memories/:memoryId/edit',
-        builder: (context, state) =>
-            MemoryEditorScreen(memoryId: state.pathParameters['memoryId']),
+        pageBuilder: (context, state) => _page(
+          state,
+          MemoryEditorScreen(memoryId: state.pathParameters['memoryId']),
+        ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        pageBuilder: (context, state, shell) =>
+            _page(state, AppShell(shell: shell)),
         branches: [
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: Routes.today,
-                builder: (context, _) => const TodayScreen(),
+                pageBuilder: (context, state) =>
+                    _page(state, const TodayScreen()),
               ),
             ],
           ),
@@ -307,7 +355,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.play,
-                builder: (context, _) => const PlayScreen(),
+                pageBuilder: (context, state) =>
+                    _page(state, const PlayScreen()),
               ),
             ],
           ),
@@ -315,7 +364,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.us,
-                builder: (context, _) => const UsScreen(),
+                pageBuilder: (context, state) => _page(state, const UsScreen()),
               ),
             ],
           ),
