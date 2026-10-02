@@ -5,17 +5,23 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 
 ## Wave 2 status (live; update at every checkpoint)
 
-| Workstream | State | Evidence |
-|---|---|---|
-| A Today | Daily-format heroes (7 kinds), sealed envelopes, reveal, reactions, talk prompt, save, custom questions; art-led "Biraz daha biz" modules (your turn / countdown / guide / ask / saved); full revealed answers (fixed an ellipsis bug that clipped them to one line); agree/differ status pill | harness `today`, `answer` (0 failures); commit `680ee82` |
-| B Game rounds | Distinct grammar per family (WYR split, This/That swipe card, Who-more avatars, red/green flags, scenario card, predict/guess two-step), card-by-card reveal deck, discovery summary, sealed waiting | harness `rounds` (0 failures) |
-| C Play hub | Hub (your turn, featured game, 7 family tiles, themes, guides, date ideas, ask), game detail with art topic cards and the guess-first steps, themes, guides (catalog, intro, step player via the answer outbox), date ideas (art, 12 facets, saved shelf, sheet) | merged from the recovered Wave 2C worktree commits `7b20f62`, `01ea269` in `97ce080`; harness `play`, `guides`, `ideas` (0 failures) |
-| D Memories + dates | in progress (agent) | |
-| E Biz + insights + saved | in progress (agent) | |
-| F Onboarding/auth/connect | next | |
-| G Premium/settings/notifications | next | |
+Two sessions worked this branch in parallel on 2026-10-02 (01Ffsg, the
+original lead, and 01L2Eu, the takeover). `0fd76d2` reconciles both lines;
+see its commit message for every resolution and why.
 
-Verified at `680ee82`: `flutter analyze` clean; `flutter test` 704 passed.
+| Workstream | State | Open findings (from rendered screens) |
+|---|---|---|
+| A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, "Biraz daha biz" modules | modules are four near-identical wine tiles with corner art; subtitles truncate at 360 pt; lower half of unanswered states still thin |
+| B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | intro topic tiles sit under the pinned "Başla" bar; intro lacks the question/topic counts |
+| C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
+| D Memories + dates | not on the branch (the other session's agents never pushed); to do | |
+| E Biz + insights + saved | not on the branch; to do | |
+| F Onboarding/auth/connect | to do | |
+| G Premium/settings/notifications | to do | |
+
+Verified at `0fd76d2`: `flutter analyze` clean; `flutter test` 704 passed;
+harness `today`, `answer`, `rounds`, `play` render with no broken state
+(after `084b046`).
 
 ## Wave 2 takeover: recovery log (2026-10-02)
 
