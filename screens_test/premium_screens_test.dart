@@ -111,7 +111,7 @@ void main() {
         s.world.entitlement.entitlement = s.world.verifier.result;
         s.world.store.emit(purchase(StorePurchaseStatus.purchased));
         await s.pump();
-        await s.pump(const Duration(milliseconds: 600));
+        await s.pump(const Duration(milliseconds: 1400));
       },
     );
   });

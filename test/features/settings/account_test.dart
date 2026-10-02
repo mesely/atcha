@@ -12,6 +12,7 @@ import 'package:atcha/features/premium/data/store_gateway.dart';
 import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/premium/domain/store.dart';
 import 'package:atcha/features/premium/presentation/paywall_screen.dart';
+import 'package:atcha/features/premium/presentation/widgets/paywall_parts.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
@@ -198,11 +199,13 @@ void main() {
       expect(find.text('399,99 TL'), findsOneWidget);
       expect(find.text('49,99 TL'), findsOneWidget);
       // Monthly (the shorter commitment) is preselected.
-      final monthly = tester.widget<ChoiceOption>(
-        find.widgetWithText(ChoiceOption, 'Aylık'),
+      final monthly = tester.widget<PlanCard>(
+        find.widgetWithText(PlanCard, 'Aylık'),
       );
       expect(monthly.selected, isTrue);
       // The person picks yearly.
+      await tester.ensureVisible(find.text('Yıllık'));
+      await tester.pump();
       await tester.tap(find.text('Yıllık'));
       await tester.pump();
       await tester.tap(find.text('Devam et'));
@@ -215,6 +218,8 @@ void main() {
           AnalyticsEvent.purchaseStarted,
         ]),
       );
+      // Let the entrance staggers finish.
+      await tester.pump(const Duration(seconds: 2));
     });
 
     testWidgets('no store: honest message, nothing to buy, no invented price', (

@@ -2945,7 +2945,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumLead.
   ///
   /// In tr, this message translates to:
-  /// **'Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.'**
+  /// **'Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.'**
   String get premiumLead;
 
   /// No description provided for @premiumBenefitPacks.
@@ -2975,7 +2975,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumPlansTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Plan'**
+  /// **'Planını seç'**
   String get premiumPlansTitle;
 
   /// No description provided for @premiumMonthly.
@@ -5893,6 +5893,438 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Partnerini bekliyoruz'**
   String get connectWaitingFor;
+
+  /// No description provided for @premiumForBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biriniz alır, ikiniz de kullanırsınız.'**
+  String get premiumForBoth;
+
+  /// No description provided for @premiumForBothDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için ayrıca ödeme yok.'**
+  String premiumForBothDetail(String name);
+
+  /// No description provided for @premiumForBothSolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin bağlandığında onun için de açılır.'**
+  String get premiumForBothSolo;
+
+  /// No description provided for @premiumFeaturesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium\'la açılanlar'**
+  String get premiumFeaturesTitle;
+
+  /// No description provided for @premiumFeatThemes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm temalar'**
+  String get premiumFeatThemes;
+
+  /// No description provided for @premiumFeatThemesDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Para, aile, gelecek ve fazlası'**
+  String get premiumFeatThemesDetail;
+
+  /// No description provided for @premiumFeatRounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırsız tur'**
+  String get premiumFeatRounds;
+
+  /// No description provided for @premiumFeatRoundsDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günde iki turla sınırlı değil'**
+  String get premiumFeatRoundsDetail;
+
+  /// No description provided for @premiumFeatGuides.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberli sohbetler'**
+  String get premiumFeatGuides;
+
+  /// No description provided for @premiumFeatGuidesDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli konular, adım adım'**
+  String get premiumFeatGuidesDetail;
+
+  /// No description provided for @premiumFeatAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorularınız'**
+  String get premiumFeatAsk;
+
+  /// No description provided for @premiumFeatAskDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirinize özel sorular sorun'**
+  String get premiumFeatAskDetail;
+
+  /// No description provided for @premiumFeatIdeas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm buluşma fikirleri'**
+  String get premiumFeatIdeas;
+
+  /// No description provided for @premiumFeatIdeasDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evde, dışarıda ya da uzaktan'**
+  String get premiumFeatIdeasDetail;
+
+  /// No description provided for @premiumFeatPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırsız anı fotoğrafı'**
+  String get premiumFeatPhotos;
+
+  /// No description provided for @premiumFeatPhotosDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'50 fotoğraf sınırı kalkar'**
+  String get premiumFeatPhotosDetail;
+
+  /// No description provided for @premiumMonthlyDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her ay yenilenir'**
+  String get premiumMonthlyDetail;
+
+  /// No description provided for @premiumYearlyDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılda bir kez yenilenir'**
+  String get premiumYearlyDetail;
+
+  /// No description provided for @premiumPendingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onay bekleniyor'**
+  String get premiumPendingTitle;
+
+  /// No description provided for @premiumErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alım tamamlanmadı'**
+  String get premiumErrorTitle;
+
+  /// No description provided for @premiumRestoreTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Abonelik bulunamadı'**
+  String get premiumRestoreTitle;
+
+  /// No description provided for @premiumSuccessEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldiniz'**
+  String get premiumSuccessEyebrow;
+
+  /// No description provided for @premiumActiveUnlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinize açık olanlar'**
+  String get premiumActiveUnlocked;
+
+  /// No description provided for @premiumActiveManagedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aboneliği {name} yönetiyor.'**
+  String premiumActiveManagedBy(String name);
+
+  /// No description provided for @settingsHeaderDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Hikâyeniz bugün başladı} other{{count} gündür birlikte}}'**
+  String settingsHeaderDays(int count);
+
+  /// No description provided for @settingsHeaderSolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin henüz bağlanmadı'**
+  String get settingsHeaderSolo;
+
+  /// No description provided for @settingsHeaderEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilini düzenle'**
+  String get settingsHeaderEdit;
+
+  /// No description provided for @settingsCoupleNames.
+  ///
+  /// In tr, this message translates to:
+  /// **'{you} ve {partner}'**
+  String settingsCoupleNames(String you, String partner);
+
+  /// No description provided for @settingsSectionRelationship.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlişkiniz'**
+  String get settingsSectionRelationship;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap'**
+  String get settingsSectionAccount;
+
+  /// No description provided for @settingsNotifSummaryOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsNotifSummaryOn;
+
+  /// No description provided for @settingsNotifSummaryAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin bekliyor'**
+  String get settingsNotifSummaryAsk;
+
+  /// No description provided for @settingsNotifSummaryDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda kapalı'**
+  String get settingsNotifSummaryDenied;
+
+  /// No description provided for @settingsNotifSummaryUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get settingsNotifSummaryUnavailable;
+
+  /// No description provided for @settingsFlirtyExplain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.'**
+  String get settingsFlirtyExplain;
+
+  /// No description provided for @settingsFlirtyYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get settingsFlirtyYou;
+
+  /// No description provided for @settingsFlirtyStateOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsFlirtyStateOn;
+
+  /// No description provided for @settingsFlirtyStateOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get settingsFlirtyStateOff;
+
+  /// No description provided for @settingsFlirtyStateHidden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizli'**
+  String get settingsFlirtyStateHidden;
+
+  /// No description provided for @settingsFlirtyTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte'**
+  String get settingsFlirtyTogether;
+
+  /// No description provided for @settingsLicenses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lisanslar ve teşekkürler'**
+  String get settingsLicenses;
+
+  /// No description provided for @settingsLicensesDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazı tipleri, çizimler ve açık kaynak'**
+  String get settingsLicensesDetail;
+
+  /// No description provided for @settingsPremiumTeaser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm temalar, sınırsız tur, rehberli sohbetler'**
+  String get settingsPremiumTeaser;
+
+  /// No description provided for @settingsPremiumActiveDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için açık'**
+  String get settingsPremiumActiveDetail;
+
+  /// No description provided for @settingsPartnerLeftTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak alanınız kapandı'**
+  String get settingsPartnerLeftTitle;
+
+  /// No description provided for @settingsPartnerLeftBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.'**
+  String get settingsPartnerLeftBody;
+
+  /// No description provided for @settingsReconnect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden bağlan'**
+  String get settingsReconnect;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilin'**
+  String get profileTitle;
+
+  /// No description provided for @profileAddPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get profileAddPhoto;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı değiştir'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileRemovePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get profileRemovePhoto;
+
+  /// No description provided for @profilePhotoPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafını yalnızca {name} görür.'**
+  String profilePhotoPrivacy(String name);
+
+  /// No description provided for @profilePhotoPrivacySolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafını yalnızca partnerin görecek.'**
+  String get profilePhotoPrivacySolo;
+
+  /// No description provided for @profilePhotoClean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum ve diğer gizli bilgiler yüklemeden önce fotoğraftan silinir.'**
+  String get profilePhotoClean;
+
+  /// No description provided for @profileUploading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf yükleniyor…'**
+  String get profileUploading;
+
+  /// No description provided for @profilePhotoUpdated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafın güncellendi.'**
+  String get profilePhotoUpdated;
+
+  /// No description provided for @profilePhotoRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafın kaldırıldı.'**
+  String get profilePhotoRemoved;
+
+  /// No description provided for @profilePhotoDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA\'ya izin verebilirsin.'**
+  String get profilePhotoDenied;
+
+  /// No description provided for @profilePhotoUnreadable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf açılamadı. Başka bir tane dene.'**
+  String get profilePhotoUnreadable;
+
+  /// No description provided for @profilePhotoTooLarge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf çok büyük. Daha küçük bir tane dene.'**
+  String get profilePhotoTooLarge;
+
+  /// No description provided for @profileRemoveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafın kaldırılsın mı?'**
+  String get profileRemoveTitle;
+
+  /// No description provided for @profileRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerine adının baş harfi görünür.'**
+  String get profileRemoveBody;
+
+  /// No description provided for @profileRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get profileRemoveConfirm;
+
+  /// No description provided for @profilePhotoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil fotoğrafın'**
+  String get profilePhotoLabel;
+
+  /// No description provided for @profileEditPhotoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafını düzenle'**
+  String get profileEditPhotoLabel;
+
+  /// No description provided for @profileSectionAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakkında'**
+  String get profileSectionAbout;
+
+  /// No description provided for @notifLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca ikiniz için anlamlı olanlar. Gerisi sessiz kalır.'**
+  String get notifLead;
+
+  /// No description provided for @notifGrantedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefonda açık'**
+  String get notifGrantedTitle;
+
+  /// No description provided for @notifGrantedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangilerinin geleceğini aşağıdan seç.'**
+  String get notifGrantedDetail;
+
+  /// No description provided for @notifTypesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neler gelsin'**
+  String get notifTypesTitle;
+
+  /// No description provided for @notifDeniedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda izin verene kadar bu seçimler beklemede kalır.'**
+  String get notifDeniedNote;
+
+  /// No description provided for @pushPromptEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açıldı'**
+  String get pushPromptEyebrow;
 }
 
 class _AppLocalizationsDelegate
