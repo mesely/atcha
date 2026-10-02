@@ -866,5 +866,11 @@
   "todayModulePremium": "Premium",
   "todayModuleYourTurn": "Your turn · {done}/{total}",
   "deckSaid": "{name} said “{pick}”",
-  "todayModuleDateUnitLeft": "days to go"
+  "todayModuleDateUnitLeft": "days to go",
+  "askFor": "For {name}",
+  "askFormatLabel": "How will you answer?",
+  "askLockedSample": "When you picture us growing old together, what comes to mind first?",
+  "askAskedByYou": "You asked",
+  "askAskedByPartner": "{name} asked",
+  "askSoloLead": "Once your partner joins, questions travel between the two of you."
 }

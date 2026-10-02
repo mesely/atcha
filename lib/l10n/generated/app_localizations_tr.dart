@@ -3203,4 +3203,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayModuleDateUnitLeft => 'gün kaldı';
+
+  @override
+  String askFor(String name) {
+    return '$name için';
+  }
+
+  @override
+  String get askFormatLabel => 'Nasıl cevaplasınız?';
+
+  @override
+  String get askLockedSample =>
+      'Birlikte yaşlandığımızı düşününce aklına ilk ne geliyor?';
+
+  @override
+  String get askAskedByYou => 'Sen sordun';
+
+  @override
+  String askAskedByPartner(String name) {
+    return '$name sordu';
+  }
+
+  @override
+  String get askSoloLead =>
+      'Partnerin katılınca sorular ikinizin arasında gidip gelir.';
 }

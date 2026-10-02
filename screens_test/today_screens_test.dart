@@ -1,5 +1,47 @@
+import 'package:atcha/features/custom_question/domain/custom_question.dart';
+
 import '../test/fakes/daily_faces_fixtures.dart';
 import 'support/screens.dart';
+
+/// A question one of you asked, in the shape `list_custom_questions` returns.
+AskedQuestion asked(
+  String id,
+  String prompt, {
+  required bool byMe,
+  bool my = false,
+  bool partner = false,
+  bool revealed = false,
+}) => AskedQuestion.fromJson({
+  'id': 'act-$id',
+  'kind': 'custom',
+  'created_by_me': byMe,
+  'created_at': '2026-10-20T19:00:00Z',
+  'completed_at': revealed ? '2026-10-21T21:00:00Z' : null,
+  'item': {
+    'id': 'ask-$id',
+    'prompt': {'tr': prompt, 'en': prompt},
+    'format': 'text',
+    'my_answered': my || revealed,
+    'partner_answered': partner || revealed,
+    'revealed': revealed,
+  },
+});
+
+final askHistory = [
+  asked(
+    '3',
+    'Bu kış birlikte öğrenmek istediğin bir şey var mı?',
+    byMe: false,
+    partner: true,
+  ),
+  asked('2', 'Seni en son ne zaman çok güldürdüm?', byMe: true, my: true),
+  asked(
+    '1',
+    'Hayalindeki pazar sabahı nasıl başlıyor?',
+    byMe: true,
+    revealed: true,
+  ),
+];
 
 /// Bugün: the daily question in every state of the card, plus the earlier
 /// questions list and the loading / error / offline / empty frames.
@@ -117,6 +159,88 @@ void main() {
         await s.settle();
       },
       devices: {'iphone15'},
+    );
+
+    shot(
+      'supporting_modules_partner_asked',
+      note: 'Emre asked you his own question: it waits in "Biraz daha biz" '
+          'with his circle, above the countdown and the guide.',
+      world: () => today()
+        ..premium()
+        ..asks.asked = [askHistory.first],
+      at: Routes.today,
+      act: (s) => s.scrollTo(find.text(s.t.todayTogetherTitle)),
+    );
+
+    shot(
+      'ask_premium',
+      note: 'Kendi sorunu sor, premium: the question as a sheet passed to '
+          'Emre, three ways to answer, the questions between you.',
+      world: () => today()
+        ..premium()
+        ..asks.asked = askHistory,
+      at: Routes.ask,
+    );
+
+    shot(
+      'ask_premium_choice',
+      note: 'Writing a choice question: typed, three options.',
+      world: () => today()..premium(),
+      at: Routes.ask,
+      act: (s) async {
+        await s.type(
+          'Bir hafta sonu kaçsak nereye gideriz?',
+          field: find.byType(EditableText).first,
+        );
+        await s.tapText(s.t.askChoice);
+        await s.tapText(s.t.askAddOption);
+        final fields = find.byType(EditableText);
+        await s.type('Kaş', field: fields.at(1));
+        await s.type('Kapadokya', field: fields.at(2));
+        await s.type('Ayvalık', field: fields.at(3));
+        await s.unfocus();
+        expect(find.text('Ayvalık'), findsOneWidget);
+      },
+      fullPage: true,
+    );
+
+    shot(
+      'ask_locked_free',
+      note: 'Not premium: a sample question on the sheet, why, and the way '
+          'to Premium.',
+      world: today,
+      at: Routes.ask,
+    );
+
+    shot(
+      'ask_partner_required',
+      note: 'No partner yet: their place on the sheet is a waiting ring.',
+      world: ScreenWorld.solo,
+      at: Routes.ask,
+    );
+
+    shot(
+      'ask_from_today',
+      note: 'Tapping "Kendi sorunu sor" on Today opens the ask page.',
+      world: () => today()..premium(),
+      at: Routes.today,
+      act: (s) async {
+        await s.scrollTo(find.text(s.t.askTitle));
+        await s.tapText(s.t.askTitle);
+        expect(find.text(s.t.askFormatLabel), findsOneWidget);
+      },
+    );
+
+    shot(
+      'saved_from_today',
+      note: 'Tapping "Kaydedilenler" on Today opens the saved answers.',
+      world: today,
+      at: Routes.today,
+      act: (s) async {
+        await s.scrollTo(find.text(s.t.savedTitle));
+        await s.tapText(s.t.savedTitle);
+        expect(find.text(s.t.todayTogetherTitle), findsNothing);
+      },
     );
 
     shot(

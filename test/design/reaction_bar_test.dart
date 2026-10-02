@@ -91,6 +91,31 @@ void main() {
     expect(find.text('Hilal “Konuşalım” dedi.'), findsOneWidget);
   });
 
+  testWidgets('one row of four on a 360 pt phone; the partner wears theirs', (
+    tester,
+  ) async {
+    await pumpScreen(tester, const _Harness(), device: AtchaDevice.small);
+    final tops = {
+      for (final label in ['Sevdim', 'Ben de', 'Bilmiyordum', 'Konuşalım'])
+        tester.getTopLeft(find.text(label)).dy,
+    };
+    expect(tops, hasLength(1), reason: 'a single row');
+    // Their circle on their pick's disc, and once more beside the line.
+    expect(
+      find.byWidgetPredicate((w) => w is Avatar && w.initial == 'Hilal'),
+      findsNWidgets(2),
+    );
+  });
+
+  testWidgets('choosing lands with motion, then rests', (tester) async {
+    await pumpScreen(tester, const _Harness());
+    await tester.tap(find.text('Sevdim'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
   testWidgets('every target is at least 48×48', (tester) async {
     await pumpScreen(tester, const _Harness());
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

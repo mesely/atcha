@@ -560,7 +560,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       return _GuessBody(
         item: data.item,
         prompt: prompt,
+        myName: myName,
         partnerName: partnerName,
+        yourAnswer: quote(myValue, mine: true),
         composer: guessComposer(),
         actionLabel: l10n.guessSeal,
         onSubmit: AnswerRules.isValid(data.item, _trimmed(_prediction))
@@ -582,7 +584,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         return _GuessBody(
           item: data.item,
           prompt: prompt,
+          myName: myName,
           partnerName: partnerName,
+          yourAnswer: quote(_value!, mine: true),
           step: 2,
           composer: guessComposer(),
           actionLabel: l10n.answerSeal,
@@ -600,6 +604,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       return _ComposeBody(
         header: header,
         step: twoStep ? 1 : null,
+        short: data.item.format != AnswerFormat.text,
         composer: AnswerComposer(
           item: data.item,
           value: _value,
@@ -842,35 +847,55 @@ class _TopBar extends StatelessWidget {
 
 /// Scrollable content over a bottom action area in the thumb zone.
 class _Page extends StatelessWidget {
-  const _Page({required this.children, this.bottom});
+  const _Page({required this.children, this.bottom, this.fill = false});
 
   final List<Widget> children;
   final Widget? bottom;
 
+  /// The column fills the viewport (when it fits), so [children] may use
+  /// [Spacer]s to place a short composer instead of leaving a hole above
+  /// the action.
+  final bool fill;
+
+  static const _padding = EdgeInsets.fromLTRB(
+    AtchaSpace.gutter,
+    AtchaSpace.lg,
+    AtchaSpace.gutter,
+    AtchaSpace.x2l,
+  );
+
   @override
   Widget build(BuildContext context) {
+    Widget column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AtchaSpace.gutter,
-              AtchaSpace.lg,
-              AtchaSpace.gutter,
-              AtchaSpace.x2l,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AtchaSpace.readable,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              if (fill) {
+                column = ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - _padding.vertical,
+                  ),
+                  child: IntrinsicHeight(child: column),
+                );
+              }
+              return SingleChildScrollView(
+                padding: _padding,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AtchaSpace.readable,
+                    ),
+                    child: column,
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
-                ),
-              ),
-            ),
+              );
+            },
           ),
         ),
         if (bottom != null)
@@ -1129,6 +1154,7 @@ class _ComposeBody extends StatelessWidget {
     required this.onSubmit,
     this.actionIcon,
     this.step,
+    this.short = false,
   });
 
   final Widget header;
@@ -1141,9 +1167,14 @@ class _ComposeBody extends StatelessWidget {
   /// Set on a prediction day: this is step 1 of 2.
   final int? step;
 
+  /// A pick (options, scale, people) rather than writing: the composer is
+  /// placed in the free space, nearer the thumb.
+  final bool short;
+
   @override
   Widget build(BuildContext context) {
     return _Page(
+      fill: short,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1165,19 +1196,25 @@ class _ComposeBody extends StatelessWidget {
         ],
         header,
         const SizedBox(height: AtchaSpace.x2l),
+        if (short) const Spacer(),
         composer,
+        if (short) const Spacer(),
       ],
     );
   }
 }
 
 /// Your guess about your partner: the rose page. Their circle and the
-/// crystal ball lead; the question is asked about them, not you.
+/// crystal ball lead and the question is asked about them; your own answer
+/// sits sealed above the options, so "mine" and "what I think they chose"
+/// can't be confused.
 class _GuessBody extends StatelessWidget {
   const _GuessBody({
     required this.item,
     required this.prompt,
+    required this.myName,
     required this.partnerName,
+    required this.yourAnswer,
     required this.composer,
     required this.actionLabel,
     required this.onSubmit,
@@ -1187,7 +1224,9 @@ class _GuessBody extends StatelessWidget {
 
   final ActivityItem item;
   final String prompt;
+  final String myName;
   final String partnerName;
+  final String yourAnswer;
   final Widget composer;
   final String actionLabel;
   final VoidCallback? onSubmit;
@@ -1219,33 +1258,34 @@ class _GuessBody extends StatelessWidget {
         ],
       ),
       children: [
-        if (step != null) ...[
-          _StepEyebrow(step: step!, label: l10n.lockedYourGuess, rose: true),
-          const SizedBox(height: AtchaSpace.xl),
-        ],
+        if (step != null)
+          _StepEyebrow(step: step!, label: l10n.lockedYourGuess, rose: true)
+        else
+          Eyebrow(l10n.predictionEyebrow, color: colors.rose),
+        const SizedBox(height: AtchaSpace.lg),
         Row(
           children: [
             SizedBox(
-              width: AtchaSpace.x5l + AtchaSpace.x2l,
-              height: AtchaSpace.x5l,
+              width: AtchaSpace.x4l + AtchaSpace.xl,
+              height: AtchaSpace.x4l + AtchaSpace.sm,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
                   Positioned(
                     left: 0,
-                    top: AtchaSpace.sm,
+                    bottom: 0,
                     child: Avatar(
                       initial: partnerName,
                       role: AvatarRole.partner,
-                      size: AtchaSpace.x4l,
+                      size: AtchaSpace.x3l + AtchaSpace.xs,
                     ),
                   ),
                   const Positioned(
-                    left: AtchaSpace.x2l + AtchaSpace.lg,
+                    right: -AtchaSpace.sm,
                     top: -AtchaSpace.sm,
                     child: ArtObject(
                       AtchaObject.crystalBall,
-                      size: AtchaSpace.x5l,
+                      size: AtchaSpace.x4l,
                       tilt: 10,
                     ),
                   ),
@@ -1254,26 +1294,85 @@ class _GuessBody extends StatelessWidget {
             ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(
-              child: Eyebrow(l10n.predictionEyebrow, color: colors.rose),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  item.format == AnswerFormat.text
+                      ? l10n.guessTitleText(partnerName)
+                      : l10n.guessTitleChoice(partnerName),
+                  style: type.title2.copyWith(color: colors.textPrimary),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
             ),
           ],
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Semantics(
-          header: true,
-          child: Text(
-            item.format == AnswerFormat.text
-                ? l10n.guessTitleText(partnerName)
-                : l10n.guessTitleChoice(partnerName),
-            style: type.title2.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: AtchaSpace.md),
         Text(prompt, style: type.callout.copyWith(color: colors.textSecondary)),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: AtchaSpace.lg),
+        _YourSealedAnswer(name: myName, text: yourAnswer),
+        const SizedBox(height: AtchaSpace.xl),
         composer,
       ],
+    );
+  }
+}
+
+/// Your own answer, already decided, shown small and sealed while you
+/// guess theirs: your ivory circle, "Senin cevabın", the words, a lock.
+class _YourSealedAnswer extends StatelessWidget {
+  const _YourSealedAnswer({required this.name, required this.text});
+
+  final String name;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(
+          AtchaSpace.md,
+          AtchaSpace.sm,
+          AtchaSpace.md,
+          AtchaSpace.sm,
+        ),
+        decoration: BoxDecoration(
+          color: colors.glass,
+          borderRadius: AtchaRadius.mdAll,
+          border: Border.all(color: colors.glassBorder),
+        ),
+        child: Row(
+          children: [
+            Avatar(initial: name, size: AtchaSpace.xl + AtchaSpace.xs),
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.lockedYourCopy,
+                    style: type.caption.copyWith(color: colors.textTertiary),
+                  ),
+                  Text(
+                    text,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.bodyStrong.copyWith(color: colors.textPrimary),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Icon(
+              AtchaIcons.lock,
+              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+              color: colors.textTertiary,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -142,6 +142,9 @@ class TogetherModules extends ConsumerWidget {
           _TurnCard(
             eyebrow: pendingAsk.yourTurn ? l10n.askYourTurn : l10n.askWaiting,
             title: pendingAsk.item.prompt.resolve(locale),
+            detail: pendingAsk.askedByMe
+                ? null
+                : l10n.askAskedByPartner(partner),
             object: AtchaObject.thoughtBalloon,
             world: colors.family(AtchaFamily.whatWouldYouDo),
             partnerName: partner,
