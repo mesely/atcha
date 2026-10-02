@@ -54,7 +54,10 @@ page.on('requestfailed', (r) => {
   if (new URL(url).origin === BACKEND_ORIGIN) problems.push(`requestfailed: ${url} ${r.failure()?.errorText}`);
 });
 
+// Semantics appears before a route animation has finished. Capture the
+// settled page, rather than a filename attached to an intermediate frame.
 async function shot(name) {
+  await page.waitForTimeout(650);
   const file = path.join(SHOTS, `${String(++step).padStart(2, '0')}_${name}.png`);
   await page.screenshot({ path: file });
   console.log(`  screenshot ${file}`);

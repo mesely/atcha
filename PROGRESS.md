@@ -34,8 +34,10 @@ than discarded and are superseded by the remote product work.
   purchase scenario explicitly injects transactions. HTTP, JWTs, server
   persistence and purchase verification remain real. This fixes host-native
   billing channel initialization in desktop widget tests.
-- Browser smoke now checks failures against the configured backend origin
-  and fails on console/page/backend errors. Final web execution is pending.
+- Browser smoke checks failures against the configured backend origin and
+  fails on console/page/backend errors. Final execution passed without
+  reload recovery. Captures now wait for route transitions; the critic
+  spotted one intermediate onboarding frame, corrected on a passing rerun.
 - Independent visual critic found a practical paywall P2: the purchase CTA
   could appear before plan prices. The pinned footer now shows the selected
   plan, localized store price and renewal frequency. Plan cards stack the
@@ -64,6 +66,27 @@ than discarded and are superseded by the remote product work.
   are in progress. This is **not yet a release approval**. macOS golden
   raster differences are being classified; references have not been bulk
   regenerated.
+
+## Final verification record (2026-10-03; still completing)
+
+| Check | Current measured result | Exit / evidence |
+|---|---|---|
+| Analyzer on final application source | No issues found | 0; `/tmp/atcha-rc-analyze-complete.log` |
+| Backend, after critic fixes | 227 passed, 0 failed, 0 skipped; real Storage API | 0; `/tmp/atcha-rc-backend-post-critic.log` |
+| Deno, after critic fixes | check/lint/fmt clean; 86 passed | all 0; `/tmp/atcha-rc-deno-post-critic-*.log` |
+| Fresh-stack E2E, final source | 17 passed, 0 failed, 0 skipped | 0; `/tmp/atcha-rc-e2e-fresh-complete.log` |
+| Web release build | JavaScript, bundled CanvasKit; WASM dry-run omitted | 0; `/tmp/atcha-rc-web-build-final.log` |
+| Real Chromium smoke | Welcome → OTP → onboarding → Today; no browser errors or reload recovery | 0; `/tmp/atcha-rc-web-smoke-final.log`; `screenshots/web-smoke-final/` |
+| Complete Flutter on native ARM Linux | 750 passed; 4 pixel mismatches confined to ≤2 RGB levels in shimmer/disabled-button fills, no behavioral failure | 1; `tool/.stack/linux_flutter_arm64/full_final.log` |
+| Complete Flutter on reference x86 Linux | Pending single-worker final run; references and tolerance unchanged | pending |
+| Complete five-device screenshot matrix + final 2× captures | In progress | pending |
+| Independent visual review | Two practical P2 fixes accepted; a mid-transition browser capture was fixed and smoke rerun passed; remaining surfaces in progress | `docs/release-candidate-visual-review.md` |
+
+The first complete macOS suite and two earlier screenshot runs were interrupted;
+they are not counted as passing final verification. Mac-only font rasterization
+mismatches, native-ARM blend rounding, and cold-start service timeouts were surfaced,
+not hidden. Only `test/features/settings/goldens/paywall.png` was refreshed for
+the independently accepted price/renewal disclosure. No tolerance was loosened.
 
 ## Wave 2 status (live; update at every checkpoint)
 
@@ -117,7 +140,7 @@ verified checkpoint instead of at the end.
 | 2b. Flutter foundation: tokens, theme, full component library, l10n, core infra, router shell, golden harness | **Done** |
 | 3. Vertical slice: welcome → auth → onboarding → invite/join → Today → answer → locked → reveal → reaction → history | **Done**. Verified end to end against the real local backend |
 | 4. Expansion: games/prediction UI, memories, important dates, date ideas, premium, notifications, settings | **Done**. Verified against the real local backend (Storage API and the Deno `verify-purchase` included). O-11 and O-8 closed. |
-| 5–6. Polish, critic loops on rendered screens, final independent audits | Not started |
+| 5–6. Polish, critic loops on rendered screens, final independent audits | Wave 2 productization merged. Release-candidate polish and independent visual review are underway; see the continuation record above. Production service certification remains separate. |
 
 ## Important decisions
 
@@ -161,7 +184,7 @@ verified checkpoint instead of at the end.
 - `supabase/functions/` — Deno edge functions `verify-purchase`, `store-notifications`, `push-dispatch`, `media-janitor`, plus `_shared/`. Also `config.toml` and `functions/.env.example`. See `docs/monetization.md`.
 - `tool/local_stack/` — local Supabase-compatible stack: Postgres 16 + real GoTrue v2.170 + PostgREST v12.2.3 + a Node gateway on :54321. Optionally it also runs the real Storage API (`/opt/stack/storage`) and the Deno `verify-purchase` function (see `tool/local_stack/README.md`).
   - Start it with `tool/local_stack/start.sh`. It writes its keys to `tool/.stack/env` (gitignored).
-  - Docker image pulls are blocked in this sandbox, so `supabase start` is unavailable.
+  - Portable verification now uses `tool/local_stack/docker.sh`: a separate `atcha-verification` project with real Storage and Edge APIs. The original stack is preserved; see the README.
 - `backend_test/` — Dart package: integration and adversarial security tests over real HTTP with real JWTs.
 - `lib/` — Flutter foundation:
   - `app/` (env, app, router shell, deep links, placeholder screens)
@@ -174,7 +197,9 @@ verified checkpoint instead of at the end.
 - `android/`, `ios/`, `web/` — platform scaffolds. Android intent filters are set for `https://atcha.app/i/<code>` and `atcha://i/<code>`; the iOS URL scheme is `atcha`.
 - `docs/` — `architecture.md`, `design-system.md`, `security.md`, `security-test-report.md`, `monetization.md`, `content-guidelines.md`, and `research/` (paired, agape, between, synthesis).
 
-## Tests run (2026-10-02, all run personally in this session at commit time)
+## Historical Phase 4 verification (2026-10-02)
+
+These are earlier checkpoints, not the release-candidate results above.
 
 | Suite | Command | Result |
 |---|---|---|
@@ -207,7 +232,7 @@ verified checkpoint instead of at the end.
 - **External credentials missing** (documented, not invented): Supabase project URL/keys, Apple/Google sign-in, App Store / Play subscription products and API keys, FCM service account, `CRON_SECRET` + vault secrets.
 - **Test fixture:** `supabase/functions/_shared/testing/fixtures/openssl_leaf_TEST_ONLY.p8` is a throwaway test key; secret scanners may flag it.
 
-## Exact next steps
+## Historical Phase 4 next steps (superseded by the release-candidate continuation)
 
 1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`. The optional Storage API and Deno function: see `tool/local_stack/README.md`.
 2. **Phase 5.** Polish pass, including the Phase 3 and Phase 4 follow-ups above. Independent visual, HCI, accessibility, performance, content and security critics work on the rendered screens (goldens plus `test_e2e/screens/`) and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.
