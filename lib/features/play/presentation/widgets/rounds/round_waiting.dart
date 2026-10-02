@@ -44,7 +44,7 @@ class RoundWaiting extends StatelessWidget {
       title: gameTitle,
       onExit: onExit,
       bottom: bottom,
-      alignment: const Alignment(0, -0.2),
+      alignment: const Alignment(0, -0.1),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
