@@ -144,46 +144,54 @@ enum AtchaObject {
 
   /// Object for a date idea's `art` key (the shared art-key vocabulary).
   /// Unknown or missing keys fall back to [sparkles].
-  static AtchaObject forArtKey(String? key) => _artKeys[_norm(key)] ?? sparkles;
+  static AtchaObject forArtKey(String? key) =>
+      _index(_artKeys)[_norm(key)] ?? sparkles;
 
   /// Object for a content pack id (`gunluk`, `romantik`, …). Falls back to
   /// [thoughtBalloon].
   static AtchaObject forPack(String? packId) =>
-      _packs[_norm(packId)] ?? thoughtBalloon;
+      _index(_packs)[_norm(packId)] ?? thoughtBalloon;
 
   /// Object for a game family id (`predict`, `who_more`, …). Falls back to
   /// [gameDie].
-  static AtchaObject forGameType(String? id) => _games[_norm(id)] ?? gameDie;
+  static AtchaObject forGameType(String? id) =>
+      _index(_games)[_norm(id)] ?? gameDie;
 
   /// Object for an important date kind. Accepts the Dart enum (its `name`)
   /// or the SQL value: `birthday`, `anniversary`, `first_date`, `moving`,
   /// `custom`. Falls back to [spiralCalendar].
   static AtchaObject forDateKind(Object? kind) =>
-      _dateKinds[_norm(kind is Enum ? kind.name : kind?.toString())] ??
+      _index(_dateKinds)[_norm(kind is Enum ? kind.name : kind?.toString())] ??
       spiralCalendar;
 
   /// Object for a guide category (`conversation`, `appreciation`,
   /// `communication`, `trust`, `repair`, `ritual`). Falls back to
   /// [speechBalloon].
   static AtchaObject forGuideCategory(String? category) =>
-      _guides[_norm(category)] ?? speechBalloon;
+      _index(_guides)[_norm(category)] ?? speechBalloon;
 
   /// Object for a daily format (`question`, `prediction`,
   /// `would_you_rather`, `check_in`, `memory_prompt`, `tiny_challenge`,
   /// `conversation_prompt`). Falls back to [thoughtBalloon].
   static AtchaObject forDailyKind(String? kind) =>
-      _daily[_norm(kind)] ?? thoughtBalloon;
+      _index(_daily)[_norm(kind)] ?? thoughtBalloon;
 
   /// Object for a reaction kind (`heart`, `me_too`, `didnt_know`,
   /// `lets_talk`). Falls back to [redHeart].
   static AtchaObject forReaction(String? kind) =>
-      _reactions[_norm(kind)] ?? redHeart;
+      _index(_reactions)[_norm(kind)] ?? redHeart;
 }
 
 /// Lower-case, without `_`, `-` or spaces, so `first_date`, `firstDate` and
 /// `first-date` all match.
 String _norm(String? s) =>
     (s ?? '').toLowerCase().replaceAll(RegExp(r'[\s_\-]'), '');
+
+final _indexes = Expando<Map<String, AtchaObject>>();
+
+/// The table keyed by normalized ids, built once per table.
+Map<String, AtchaObject> _index(Map<String, AtchaObject> table) =>
+    _indexes[table] ??= {for (final e in table.entries) _norm(e.key): e.value};
 
 const _artKeys = <String, AtchaObject>{
   'coffee': AtchaObject.hotBeverage,
@@ -238,9 +246,9 @@ const _packs = <String, AtchaObject>{
   'anilar': AtchaObject.framedPicture,
   'derin': AtchaObject.waterWave,
   'iletisim': AtchaObject.speechBalloon,
-  'birlikteyasam': AtchaObject.oldKey,
-  'sosyalhayat': AtchaObject.clinkingGlasses,
-  'uzakmesafe': AtchaObject.airplane,
+  'birlikte_yasam': AtchaObject.oldKey,
+  'sosyal_hayat': AtchaObject.clinkingGlasses,
+  'uzak_mesafe': AtchaObject.airplane,
   'gelecek': AtchaObject.seedling,
   'para': AtchaObject.coin,
   'aile': AtchaObject.teapot,
@@ -252,21 +260,21 @@ const _packs = <String, AtchaObject>{
 
 const _games = <String, AtchaObject>{
   'predict': AtchaObject.crystalBall,
-  'whomore': AtchaObject.peopleHugging,
-  'wouldyourather': AtchaObject.balanceScale,
-  'thisorthat': AtchaObject.highVoltage,
-  'whatwouldyoudo': AtchaObject.compass,
-  'redgreen': AtchaObject.redFlag,
+  'who_more': AtchaObject.peopleHugging,
+  'would_you_rather': AtchaObject.balanceScale,
+  'this_or_that': AtchaObject.highVoltage,
+  'what_would_you_do': AtchaObject.compass,
+  'red_green': AtchaObject.redFlag,
   'guess': AtchaObject.magnifyingGlass,
 };
 
 const _dateKinds = <String, AtchaObject>{
   'birthday': AtchaObject.birthdayCake,
   'anniversary': AtchaObject.heartWithRibbon,
-  'firstdate': AtchaObject.heartWithArrow,
+  'first_date': AtchaObject.heartWithArrow,
   'moving': AtchaObject.package,
   'move': AtchaObject.package,
-  'movingday': AtchaObject.package,
+  'moving_day': AtchaObject.package,
   'custom': AtchaObject.spiralCalendar,
 };
 
@@ -283,20 +291,20 @@ const _daily = <String, AtchaObject>{
   'question': AtchaObject.thoughtBalloon,
   'prediction': AtchaObject.crystalBall,
   'predict': AtchaObject.crystalBall,
-  'wouldyourather': AtchaObject.balanceScale,
+  'would_you_rather': AtchaObject.balanceScale,
   'wyr': AtchaObject.balanceScale,
-  'checkin': AtchaObject.sunBehindCloud,
+  'check_in': AtchaObject.sunBehindCloud,
   'memory': AtchaObject.framedPicture,
-  'memoryprompt': AtchaObject.framedPicture,
+  'memory_prompt': AtchaObject.framedPicture,
   'challenge': AtchaObject.bullseye,
-  'tinychallenge': AtchaObject.bullseye,
+  'tiny_challenge': AtchaObject.bullseye,
   'conversation': AtchaObject.couchAndLamp,
-  'conversationprompt': AtchaObject.couchAndLamp,
+  'conversation_prompt': AtchaObject.couchAndLamp,
 };
 
 const _reactions = <String, AtchaObject>{
   'heart': AtchaObject.redHeart,
-  'metoo': AtchaObject.raisingHands,
-  'didntknow': AtchaObject.faceWithOpenMouth,
-  'letstalk': AtchaObject.speechBalloon,
+  'me_too': AtchaObject.raisingHands,
+  'didnt_know': AtchaObject.faceWithOpenMouth,
+  'lets_talk': AtchaObject.speechBalloon,
 };
