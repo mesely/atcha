@@ -3278,4 +3278,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String memoriesTileLabel(String title, String date) {
     return '$title, $date';
   }
+
+  @override
+  String memoryViewerCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String memoryViewerPhotoLabel(int index, int total) {
+    return 'Photo $index of $total';
+  }
+
+  @override
+  String memoryStorySignature(String name) {
+    return '— $name';
+  }
+
+  @override
+  String get memoryOpenPhotos => 'Open the photos full screen';
 }

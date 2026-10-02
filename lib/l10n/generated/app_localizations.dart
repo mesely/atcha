@@ -5269,6 +5269,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{title}, {date}'**
   String memoriesTileLabel(String title, String date);
+
+  /// No description provided for @memoryViewerCounter.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index} / {total}'**
+  String memoryViewerCounter(int index, int total);
+
+  /// No description provided for @memoryViewerPhotoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf {index}, toplam {total}'**
+  String memoryViewerPhotoLabel(int index, int total);
+
+  /// No description provided for @memoryStorySignature.
+  ///
+  /// In tr, this message translates to:
+  /// **'— {name}'**
+  String memoryStorySignature(String name);
+
+  /// No description provided for @memoryOpenPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları tam ekran aç'**
+  String get memoryOpenPhotos;
 }
 
 class _AppLocalizationsDelegate

@@ -2140,5 +2140,36 @@
         "type": "String"
       }
     }
-  }
+  },
+  "memoryViewerCounter": "{index} / {total}",
+  "@memoryViewerCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryViewerPhotoLabel": "Fotoğraf {index}, toplam {total}",
+  "@memoryViewerPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryStorySignature": "— {name}",
+  "@memoryStorySignature": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryOpenPhotos": "Fotoğrafları tam ekran aç"
 }

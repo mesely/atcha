@@ -255,6 +255,59 @@ void main() {
     );
 
     shot(
+      'detail_one_photo',
+      note: 'New Year: one photo, no story.',
+      world: ScreenWorld.couple,
+      at: Routes.memory('m3'),
+    );
+
+    shot(
+      'detail_few_photos',
+      note: 'Bozcaada: three photos (one portrait print in the strip).',
+      world: richGallery,
+      at: Routes.memory('g4'),
+    );
+
+    shot(
+      'gallery_opens_detail',
+      note: 'Tapping the Bozcaada tile in the gallery opens its page.',
+      world: richGallery,
+      at: Routes.memories,
+      act: (s) async {
+        await s.scrollTo(find.text('Bozcaada’da gün batımı'));
+        await s.tapText('Bozcaada’da gün batımı');
+        expect(find.text(s.t.memoryOpenPhotos), findsNothing);
+        expect(find.bySemanticsLabel(s.t.memoryOpenPhotos), findsOneWidget);
+      },
+    );
+
+    shot(
+      'viewer_first',
+      note: 'Full screen: the first Kaş photo, counter and title in glass.',
+      world: ScreenWorld.couple,
+      at: Routes.photo('m1', 0),
+    );
+
+    shot(
+      'viewer_middle',
+      note: 'Full screen: photo 4 of 6 (a portrait).',
+      world: ScreenWorld.couple,
+      at: Routes.photo('m1', 4),
+    );
+
+    shot(
+      'viewer_from_detail',
+      note: 'Tapping the second print on the Kaş page opens it full screen.',
+      world: ScreenWorld.couple,
+      at: kas,
+      act: (s) async {
+        await s.scrollTo(find.text(s.t.memoryPhotosTitle), alignment: 0.5);
+        await s.tapLabel(s.t.memoryPhotoOf(2));
+        expect(find.text(s.t.memoryViewerCounter(2, 6)), findsOneWidget);
+      },
+    );
+
+    shot(
       'detail_no_photos',
       note: 'A memory without photos.',
       world: ScreenWorld.couple,

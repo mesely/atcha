@@ -14,6 +14,7 @@ import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
+import 'package:atcha/features/memories/presentation/photo_viewer_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -372,6 +373,34 @@ void main() {
         tester,
         SpaceKit(),
         const MemoryDetailScreen(memoryId: 'not-mine'),
+      );
+      expect(find.text('Bu anı artık yok.'), findsOneWidget);
+    });
+  });
+
+  group('PhotoViewerScreen', () {
+    testWidgets('opens at the tapped photo and swipes through the set', (
+      tester,
+    ) async {
+      await pumpSpace(
+        tester,
+        SpaceKit(),
+        const PhotoViewerScreen(memoryId: 'm-1', index: 1),
+      );
+      expect(find.text('2 / 3'), findsOneWidget);
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('3 / 3'), findsOneWidget);
+    });
+
+    testWidgets('a memory that is gone reads as gone', (tester) async {
+      await pumpSpace(
+        tester,
+        SpaceKit(),
+        const PhotoViewerScreen(memoryId: 'not-mine', index: 0),
       );
       expect(find.text('Bu anı artık yok.'), findsOneWidget);
     });

@@ -875,5 +875,9 @@
   "memoriesEmptyBody": "A photo, a few lines, a small day. Everything you keep here is seen only by the two of you.",
   "memoriesEmptyAction": "Add your first memory",
   "memoriesLoadErrorTitle": "Couldn't load your memories.",
-  "memoriesTileLabel": "{title}, {date}"
+  "memoriesTileLabel": "{title}, {date}",
+  "memoryViewerCounter": "{index} / {total}",
+  "memoryViewerPhotoLabel": "Photo {index} of {total}",
+  "memoryStorySignature": "— {name}",
+  "memoryOpenPhotos": "Open the photos full screen"
 }
