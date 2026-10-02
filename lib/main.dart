@@ -7,9 +7,11 @@ import 'app/app.dart';
 import 'app/env.dart';
 import 'core/storage/preferences.dart';
 import 'core/supabase/secure_session_storage.dart';
+import 'design/art/art_licenses.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerArtLicenses();
 
   if (!Env.isComplete) {
     runApp(const ConfigErrorApp());
