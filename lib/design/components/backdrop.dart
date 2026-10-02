@@ -155,11 +155,18 @@ class _BackdropPainter extends CustomPainter {
       case AtchaBackdropVariant.calm:
         final main = tint ?? AtchaPalette.wine500;
         final c = _at(focus ?? const Alignment(0.9, -1.02), size);
-        _glow(canvas, bounds, c, reach * 0.95, [
-          main.withValues(alpha: 0.55),
-          main.withValues(alpha: 0.16),
-          main.withValues(alpha: 0),
-        ], const [0, 0.45, 1]);
+        _glow(
+          canvas,
+          bounds,
+          c,
+          reach * 0.95,
+          [
+            main.withValues(alpha: 0.62),
+            main.withValues(alpha: 0.18),
+            main.withValues(alpha: 0),
+          ],
+          const [0, 0.45, 1],
+        );
         // A warm ember low on the opposite side, for depth.
         _glow(canvas, bounds, Offset(-w * 0.1, h * 0.72), reach * 0.8, [
           AtchaPalette.wine700.withValues(alpha: 0.42),
@@ -173,28 +180,49 @@ class _BackdropPainter extends CustomPainter {
       case AtchaBackdropVariant.stage:
         final main = tint ?? AtchaPalette.wine500;
         final c = _at(focus ?? const Alignment(0, -0.28), size);
-        _glow(canvas, bounds, c, reach * 1.05, [
-          main.withValues(alpha: 0.72),
-          AtchaPalette.wine600.withValues(alpha: 0.28),
-          AtchaPalette.wine600.withValues(alpha: 0),
-        ], const [0, 0.42, 1]);
-        _glow(canvas, bounds, c, reach * 0.5, [
-          (tint ?? AtchaPalette.rose300).withValues(alpha: 0.12),
+        _glow(
+          canvas,
+          bounds,
+          c,
+          reach * 1.1,
+          [
+            main.withValues(alpha: 0.85),
+            AtchaPalette.wine600.withValues(alpha: 0.36),
+            AtchaPalette.wine600.withValues(alpha: 0),
+          ],
+          const [0, 0.45, 1],
+        );
+        _glow(canvas, bounds, c, reach * 0.6, [
+          (tint ?? AtchaPalette.rose300).withValues(alpha: 0.16),
           (tint ?? AtchaPalette.rose300).withValues(alpha: 0),
         ]);
         // Vignette: the corners fall away so the stage reads as lit.
-        _glow(canvas, bounds, Offset(w / 2, h * 0.42), reach * 1.25, [
-          AtchaPalette.wine950.withValues(alpha: 0),
-          AtchaPalette.wine950.withValues(alpha: 0),
-          AtchaPalette.wine950.withValues(alpha: 0.55),
-        ], const [0, 0.55, 1]);
+        _glow(
+          canvas,
+          bounds,
+          Offset(w / 2, h * 0.42),
+          reach * 1.25,
+          [
+            AtchaPalette.wine950.withValues(alpha: 0),
+            AtchaPalette.wine950.withValues(alpha: 0),
+            AtchaPalette.wine950.withValues(alpha: 0.55),
+          ],
+          const [0, 0.55, 1],
+        );
       case AtchaBackdropVariant.premium:
         final c = _at(focus ?? const Alignment(0, -1.05), size);
-        _glow(canvas, bounds, c, reach * 1.0, [
-          (tint ?? AtchaPalette.champagne).withValues(alpha: 0.26),
-          (tint ?? AtchaPalette.champagne).withValues(alpha: 0.07),
-          (tint ?? AtchaPalette.champagne).withValues(alpha: 0),
-        ], const [0, 0.4, 1]);
+        _glow(
+          canvas,
+          bounds,
+          c,
+          reach * 1.0,
+          [
+            (tint ?? AtchaPalette.champagne).withValues(alpha: 0.26),
+            (tint ?? AtchaPalette.champagne).withValues(alpha: 0.07),
+            (tint ?? AtchaPalette.champagne).withValues(alpha: 0),
+          ],
+          const [0, 0.4, 1],
+        );
         _glow(canvas, bounds, Offset(w * 0.5, h * 0.3), reach * 0.9, [
           AtchaPalette.wine500.withValues(alpha: 0.45),
           AtchaPalette.wine500.withValues(alpha: 0),

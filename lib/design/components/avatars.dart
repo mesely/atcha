@@ -6,6 +6,7 @@ import '../../core/text/tr_case.dart';
 import '../motion.dart';
 import '../theme.dart';
 import '../tokens.dart';
+import '../typography.dart';
 import 'pressable.dart';
 import 'surfaces.dart';
 
@@ -145,7 +146,8 @@ class Avatar extends StatelessWidget {
     final text = Text(
       letter,
       style: context.type.title3.copyWith(
-        fontFamily: size >= 40 ? 'InterDisplay' : null,
+        fontFamily: size >= 40 ? AtchaType.displayFamily : null,
+        fontWeight: FontWeight.w500,
         fontSize: size * 0.42,
         height: 1,
         letterSpacing: 0,

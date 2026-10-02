@@ -118,17 +118,16 @@ class _NavItems extends StatelessWidget {
       builder: (context, constraints) {
         final itemWidth = constraints.maxWidth / destinations.length;
         final indicatorWidth = horizontal ? itemWidth - AtchaSpace.xs : 60.0;
-        final indicatorHeight = horizontal ? 48.0 : 32.0;
         return Stack(
           children: [
             AnimatedPositioned(
               duration: motion.slow,
               curve: motion.snapCurve,
               left: itemWidth * currentIndex + (itemWidth - indicatorWidth) / 2,
-              top: horizontal ? null : AtchaSpace.sm - 2,
+              top: horizontal ? 0 : AtchaSpace.sm - 2,
               bottom: horizontal ? 0 : null,
               width: indicatorWidth,
-              height: indicatorHeight,
+              height: horizontal ? null : 32,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: AtchaRadius.pillAll,
@@ -211,9 +210,8 @@ class _NavItem extends StatelessWidget {
         destination.label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        textScaler: MediaQuery.textScalerOf(
-          context,
-        ).clamp(maxScaleFactor: AtchaNavBar.maxLabelScale),
+        textScaler: MediaQuery.textScalerOf(context)
+            .clamp(maxScaleFactor: AtchaNavBar.maxLabelScale),
       ),
     );
 

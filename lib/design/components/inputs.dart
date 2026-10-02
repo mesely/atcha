@@ -72,7 +72,9 @@ class _FieldShellState extends State<_FieldShell> {
         ? danger
         : focused
         ? ink.withValues(alpha: onPaper ? 0.55 : 0.6)
-        : (onPaper ? colors.paperBorder.withValues(alpha: 0.14) : colors.glassBorder);
+        : (onPaper
+              ? colors.paperBorder.withValues(alpha: 0.14)
+              : colors.glassBorder);
 
     return Opacity(
       opacity: widget.enabled ? 1 : 0.45,
@@ -101,7 +103,9 @@ class _FieldShellState extends State<_FieldShell> {
             ),
             decoration: BoxDecoration(
               color: ink.withValues(
-                alpha: onPaper ? (focused ? 0.06 : 0.045) : (focused ? 0.1 : 0.065),
+                alpha: onPaper
+                    ? (focused ? 0.06 : 0.045)
+                    : (focused ? 0.1 : 0.065),
               ),
               borderRadius: AtchaRadius.mdAll,
               border: Border.all(color: borderColor),
@@ -483,9 +487,9 @@ class _AtchaCodeFieldState extends State<AtchaCodeField>
     final boxes = LayoutBuilder(
       builder: (context, constraints) {
         const gap = AtchaSpace.sm;
-        final width = ((constraints.maxWidth - gap * (widget.length - 1)) /
-                widget.length)
-            .clamp(36.0, 56.0);
+        final width =
+            ((constraints.maxWidth - gap * (widget.length - 1)) / widget.length)
+                .clamp(36.0, 56.0);
         return Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -494,9 +498,11 @@ class _AtchaCodeFieldState extends State<AtchaCodeField>
               _CodeBox(
                 width: width,
                 char: i < text.length ? text[i] : null,
-                active: focused &&
+                active:
+                    focused &&
                     (i == text.length ||
-                        (i == widget.length - 1 && text.length == widget.length)),
+                        (i == widget.length - 1 &&
+                            text.length == widget.length)),
                 error: hasError,
                 ink: ink,
                 danger: danger,
@@ -576,7 +582,9 @@ class _CodeBox extends StatelessWidget {
         ? danger
         : active
         ? ink.withValues(alpha: 0.7)
-        : (onPaper ? colors.paperBorder.withValues(alpha: 0.14) : colors.glassBorder);
+        : (onPaper
+              ? colors.paperBorder.withValues(alpha: 0.14)
+              : colors.glassBorder);
     return AnimatedContainer(
       duration: context.motion.fast,
       width: width,
@@ -707,11 +715,15 @@ class ScalePicker extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: selected
                             ? fill
-                            : ink.withValues(alpha: state.highlighted ? 0.12 : 0.06),
+                            : ink.withValues(
+                                alpha: state.highlighted ? 0.12 : 0.06,
+                              ),
                         border: Border.all(
                           color: selected
                               ? fill
-                              : (onPaper ? colors.paperBorder : colors.glassBorder),
+                              : (onPaper
+                                    ? colors.paperBorder
+                                    : colors.glassBorder),
                         ),
                       ),
                       child: Text(
@@ -719,7 +731,9 @@ class ScalePicker extends StatelessWidget {
                         textScaler: TextScaler.noScaling,
                         style: type.title3.copyWith(
                           color: selected
-                              ? (onPaper ? colors.paperHighlight : colors.wine900)
+                              ? (onPaper
+                                    ? colors.paperHighlight
+                                    : colors.wine900)
                               : ink,
                           height: 1,
                         ),

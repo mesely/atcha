@@ -49,7 +49,11 @@ class StatusLine extends StatelessWidget {
         l10n.statusSending,
         context.inkTertiary,
       ),
-      StatusKind.sent => (AtchaIcons.sent, l10n.statusSent, context.inkTertiary),
+      StatusKind.sent => (
+        AtchaIcons.sent,
+        l10n.statusSent,
+        context.inkTertiary,
+      ),
       StatusKind.waiting => (
         AtchaIcons.waiting,
         l10n.statusWaiting,
@@ -233,12 +237,7 @@ class OfflineBanner extends StatelessWidget {
 /// A badge for an empty state or a feature tile: a duotone glyph on a soft
 /// glow disc.
 class IconBadge extends StatelessWidget {
-  const IconBadge({
-    super.key,
-    required this.icon,
-    this.color,
-    this.size = 72,
-  });
+  const IconBadge({super.key, required this.icon, this.color, this.size = 72});
 
   final IconData icon;
 
@@ -382,10 +381,7 @@ class EmptyState extends StatelessWidget {
         : CrossAxisAlignment.start;
     final textAlign = centered ? TextAlign.center : TextAlign.start;
     final visual =
-        art ??
-        (icon != null
-            ? IconBadge(icon: icon!)
-            : const AtchaMotif());
+        art ?? (icon != null ? IconBadge(icon: icon!) : const AtchaMotif());
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
       child: Column(
@@ -695,7 +691,11 @@ class AtchaToast extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: AtchaIcons.scaled(context, 18), color: tint),
+                    Icon(
+                      icon,
+                      size: AtchaIcons.scaled(context, 18),
+                      color: tint,
+                    ),
                     const SizedBox(width: AtchaSpace.sm + 2),
                   ],
                   Flexible(child: Text(message, style: textStyle)),
@@ -873,13 +873,14 @@ class CountBadge extends StatelessWidget {
           heightFactor: 1,
           child: Text(
             count > 99 ? '99+' : '$count',
-            textScaler: MediaQuery.textScalerOf(
-              context,
-            ).clamp(maxScaleFactor: 1.4),
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.4),
             style: context.type
                 .tabular(context.type.caption)
                 .copyWith(
-                  color: context.onPaper ? colors.paperHighlight : colors.wine900,
+                  color: context.onPaper
+                      ? colors.paperHighlight
+                      : colors.wine900,
                   fontWeight: FontWeight.w600,
                 ),
           ),

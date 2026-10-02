@@ -17,7 +17,7 @@ import 'typography.dart';
 /// Material is plumbing only: every visible default (selection colors,
 /// scrollbars, dialogs, sheets, tooltips, progress indicators, page
 /// transitions) is re-skinned from the tokens, and there is no ink.
-ThemeData buildAtchaTheme([Brightness brightness = Brightness.dark]) {
+ThemeData buildAtchaTheme([Brightness? brightness]) {
   const c = AtchaColors.wine;
   const t = AtchaType.standard;
 

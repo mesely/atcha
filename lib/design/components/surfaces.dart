@@ -19,8 +19,7 @@ class HeroScope extends InheritedWidget {
 
   /// True on paper.
   static bool isInverse(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<HeroScope>()?.inverse ??
-      false;
+      context.dependOnInheritedWidgetOfExactType<HeroScope>()?.inverse ?? false;
 
   @override
   bool updateShouldNotify(HeroScope oldWidget) => inverse != oldWidget.inverse;
@@ -167,10 +166,7 @@ class PaperCard extends StatelessWidget {
         padding: EdgeInsets.only(bottom: sheetPeek * stack),
         child: Stack(
           clipBehavior: Clip.none,
-          children: [
-            for (var d = stack; d >= 1; d--) sheet(d),
-            card,
-          ],
+          children: [for (var d = stack; d >= 1; d--) sheet(d), card],
         ),
       );
     }
@@ -226,7 +222,10 @@ class GlassSurface extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.center,
-          colors: [colors.glassHighlight, colors.glassHighlight.withValues(alpha: 0)],
+          colors: [
+            colors.glassHighlight,
+            colors.glassHighlight.withValues(alpha: 0),
+          ],
         ),
       ),
       child: padding == null ? child : Padding(padding: padding!, child: child),

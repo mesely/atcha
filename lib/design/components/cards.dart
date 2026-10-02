@@ -36,7 +36,9 @@ class Eyebrow extends StatelessWidget {
     final colors = context.colors;
     final label = Text(
       trUpper(text),
-      style: context.type.overline.copyWith(color: color ?? context.inkTertiary),
+      style: context.type.overline.copyWith(
+        color: color ?? context.inkTertiary,
+      ),
     );
     if (!accentDot) return label;
     return Row(
@@ -46,7 +48,9 @@ class Eyebrow extends StatelessWidget {
           width: 6,
           height: 6,
           decoration: BoxDecoration(
-            color: context.onPaper ? colors.accentOnInverse : colors.accentPrimary,
+            color: context.onPaper
+                ? colors.accentOnInverse
+                : colors.accentPrimary,
             shape: BoxShape.circle,
           ),
         ),

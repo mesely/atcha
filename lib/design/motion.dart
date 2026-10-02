@@ -46,7 +46,10 @@ class AtchaMotion {
 
   /// A spring with a small overshoot, for implicit animations of a
   /// selection (a thumb, a check, an indicator).
-  static const Curve snap = AtchaSpringCurve(stiffness: 420, dampingRatio: 0.72);
+  static const Curve snap = AtchaSpringCurve(
+    stiffness: 420,
+    dampingRatio: 0.72,
+  );
 
   /// A livelier spring for pops (a badge, a reaction landing).
   static const Curve pop = AtchaSpringCurve(stiffness: 300, dampingRatio: 0.55);
@@ -291,7 +294,12 @@ extension AtchaAnimate on Widget {
       if (reduced) return this;
       final half = AtchaMotion.standard.breathe ~/ 2;
       return animate(onPlay: (c) => c.repeat(reverse: true))
-          .scaleXY(begin: 1, end: 1 + depth, duration: half, curve: Curves.easeInOut)
+          .scaleXY(
+            begin: 1,
+            end: 1 + depth,
+            duration: half,
+            curve: Curves.easeInOut,
+          )
           .fade(begin: 0.82, end: 1, duration: half, curve: Curves.easeInOut);
     },
   );
@@ -301,13 +309,12 @@ extension AtchaAnimate on Widget {
   Widget atchaShimmer({Color? color, Duration? period}) => ReducedMotionBuilder(
     builder: (context, reduced) {
       if (reduced) return this;
-      return animate(onPlay: (c) => c.repeat())
-          .shimmer(
-            duration: period ?? const Duration(milliseconds: 1800),
-            color: color ?? const Color(0x33FBF5EE),
-            angle: 0.35,
-            size: 1.4,
-          );
+      return animate(onPlay: (c) => c.repeat()).shimmer(
+        duration: period ?? const Duration(milliseconds: 1800),
+        color: color ?? const Color(0x33FBF5EE),
+        angle: 0.35,
+        size: 1.4,
+      );
     },
   );
 }

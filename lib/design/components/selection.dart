@@ -237,7 +237,9 @@ class SegmentedControl<T> extends StatelessWidget {
                                   children: [
                                     if (s.icon != null) ...[
                                       Icon(
-                                        on ? AtchaIcons.fillOf(s.icon!) : s.icon,
+                                        on
+                                            ? AtchaIcons.fillOf(s.icon!)
+                                            : s.icon,
                                         size: 16,
                                         color: fg,
                                       ),
@@ -550,7 +552,11 @@ class AnswerOptionTile extends StatelessWidget {
             decoration: BoxDecoration(
               color: selected
                   ? selectedFill
-                  : ink.withValues(alpha: state.highlighted ? 0.1 : 0.055),
+                  : ink.withValues(
+                      alpha: onPaper
+                          ? (state.highlighted ? 0.07 : 0.035)
+                          : (state.highlighted ? 0.1 : 0.055),
+                    ),
               borderRadius: AtchaRadius.mdAll,
               border: Border.all(
                 color: selected
@@ -559,7 +565,10 @@ class AnswerOptionTile extends StatelessWidget {
                           (onPaper ? colors.paperBorder : colors.glassBorder)),
               ),
               boxShadow: selected && !onPaper
-                  ? colors.glowShadow(accent ?? colors.paperHighlight, strength: 0.5)
+                  ? colors.glowShadow(
+                      accent ?? colors.paperHighlight,
+                      strength: 0.5,
+                    )
                   : null,
             ),
             child: Row(
@@ -583,7 +592,9 @@ class AnswerOptionTile extends StatelessWidget {
                         duration: motion.fast,
                         style: type.body.copyWith(
                           color: fg,
-                          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                         ),
                         child: Text(label),
                       ),

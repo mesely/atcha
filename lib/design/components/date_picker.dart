@@ -103,9 +103,11 @@ class _AtchaDateSheetState extends State<AtchaDateSheet> {
                   dateOrder: DatePickerDateOrder.dmy,
                   backgroundColor: Colors.transparent,
                   // No platform band: ours sits beneath the wheel.
-                  selectionOverlayBuilder:
-                      (context, {required columnCount, required selectedIndex}) =>
-                          null,
+                  selectionOverlayBuilder: (
+                    context, {
+                    required columnCount,
+                    required selectedIndex,
+                  }) => null,
                   onDateTimeChanged: (d) => _selected = _clamp(d),
                 ),
               ),

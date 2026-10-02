@@ -162,7 +162,11 @@ class AtchaButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[
-          Icon(icon, size: AtchaIcons.scaled(context, compact ? 16 : 18), color: fg),
+          Icon(
+            icon,
+            size: AtchaIcons.scaled(context, compact ? 16 : 18),
+            color: fg,
+          ),
           const SizedBox(width: AtchaSpace.sm),
         ],
         Flexible(
@@ -201,7 +205,9 @@ class AtchaButton extends StatelessWidget {
         final fg = live ? skin.foreground : skin.disabledForeground;
         final overlay = state.pressed
             ? skin.pressTint
-            : (state.hovered ? skin.pressTint.withValues(alpha: skin.pressTint.a / 2) : null);
+            : (state.hovered
+                  ? skin.pressTint.withValues(alpha: skin.pressTint.a / 2)
+                  : null);
         return AnimatedContainer(
           duration: motion.fast,
           curve: motion.fastCurve,
@@ -216,14 +222,18 @@ class AtchaButton extends StatelessWidget {
             borderRadius: AtchaRadius.pillAll,
             color: live ? skin.fill : skin.disabledFill,
             gradient: live ? skin.gradient : null,
-            border: live && skin.border != null
-                ? Border.all(color: skin.border!)
-                : null,
+            border: switch (live ? skin.border : skin.disabledBorder) {
+              final color? => Border.all(color: color),
+              null => null,
+            },
             boxShadow: live && !compact ? skin.shadow : null,
           ),
           foregroundDecoration: overlay == null
               ? null
-              : BoxDecoration(borderRadius: AtchaRadius.pillAll, color: overlay),
+              : BoxDecoration(
+                  borderRadius: AtchaRadius.pillAll,
+                  color: overlay,
+                ),
           // heightFactor 1: centred within the minimum height, but never
           // taller than its label in a loose parent (Center, Expanded).
           child: Align(
@@ -250,6 +260,7 @@ class _ButtonSkin {
     required this.pressTint,
     required this.disabledFill,
     required this.disabledForeground,
+    this.disabledBorder,
     this.fill,
     this.gradient,
     this.border,
@@ -264,6 +275,7 @@ class _ButtonSkin {
   final Color pressTint;
   final Color disabledFill;
   final Color disabledForeground;
+  final Color? disabledBorder;
 
   static _ButtonSkin of(
     AtchaColors c,
@@ -324,6 +336,7 @@ class _ButtonSkin {
           pressTint: ink.withValues(alpha: 0.08),
           disabledFill: Colors.transparent,
           disabledForeground: disabledFg,
+          disabledBorder: onPaper ? c.paperBorder : c.glassBorder,
         );
       case AtchaButtonVariant.tertiary:
         return _ButtonSkin(
@@ -339,8 +352,9 @@ class _ButtonSkin {
           fill: danger.withValues(alpha: 0.08),
           border: danger.withValues(alpha: 0.32),
           pressTint: danger.withValues(alpha: 0.1),
-          disabledFill: Colors.transparent,
-          disabledForeground: danger.withValues(alpha: 0.42),
+          disabledFill: danger.withValues(alpha: 0.04),
+          disabledForeground: danger.withValues(alpha: 0.45),
+          disabledBorder: danger.withValues(alpha: 0.16),
         );
       case AtchaButtonVariant.premium:
         return _ButtonSkin(

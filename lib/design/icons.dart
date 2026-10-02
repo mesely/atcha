@@ -82,8 +82,8 @@ abstract final class AtchaIcons {
   static const IconData search = FPhosphorIcons.magnifyingGlass;
   static const IconData filter = FPhosphorIcons.slidersHorizontal;
   static const IconData calendar = FPhosphorIcons.calendarBlank;
-  static const IconData lock = FPhosphorIcons.lockSimple;
-  static const IconData unlock = FPhosphorIcons.lockSimpleOpen;
+  static const IconData lock = FPhosphorIcons.lock;
+  static const IconData unlock = FPhosphorIcons.lockOpen;
   static const IconData hidden = FPhosphorIcons.eyeSlash;
   static const IconData visible = FPhosphorIcons.eye;
   static const IconData image = FPhosphorIcons.image;
@@ -214,7 +214,7 @@ abstract final class AtchaIcons {
   static const IconData saveFill = FPhosphorFillIcons.bookmarkSimple;
   static const IconData bookmarkFill = FPhosphorFillIcons.bookmarkSimple;
   static const IconData starFill = FPhosphorFillIcons.star;
-  static const IconData lockFill = FPhosphorFillIcons.lockSimple;
+  static const IconData lockFill = FPhosphorFillIcons.lock;
   static const IconData notificationsFill = FPhosphorFillIcons.bell;
   static const IconData sparkleFill = FPhosphorFillIcons.sparkle;
   static const IconData crownFill = FPhosphorFillIcons.crownSimple;
@@ -226,104 +226,436 @@ abstract final class AtchaIcons {
 
   static const List<(IconData, IconData, AtchaDuotoneData?)> _glyphs = [
     (FPhosphorIcons.sun, FPhosphorFillIcons.sun, FPhosphorDuotoneIcons.sun),
-    (FPhosphorIcons.puzzlePiece, FPhosphorFillIcons.puzzlePiece, FPhosphorDuotoneIcons.puzzlePiece),
-    (FPhosphorIcons.intersect, FPhosphorFillIcons.intersect, FPhosphorDuotoneIcons.intersect),
-    (FPhosphorIcons.heart, FPhosphorFillIcons.heart, FPhosphorDuotoneIcons.heart),
+    (
+      FPhosphorIcons.puzzlePiece,
+      FPhosphorFillIcons.puzzlePiece,
+      FPhosphorDuotoneIcons.puzzlePiece,
+    ),
+    (
+      FPhosphorIcons.intersect,
+      FPhosphorFillIcons.intersect,
+      FPhosphorDuotoneIcons.intersect,
+    ),
+    (
+      FPhosphorIcons.heart,
+      FPhosphorFillIcons.heart,
+      FPhosphorDuotoneIcons.heart,
+    ),
     (FPhosphorIcons.hand, FPhosphorFillIcons.hand, FPhosphorDuotoneIcons.hand),
-    (FPhosphorIcons.lightbulb, FPhosphorFillIcons.lightbulb, FPhosphorDuotoneIcons.lightbulb),
-    (FPhosphorIcons.chatsCircle, FPhosphorFillIcons.chatsCircle, FPhosphorDuotoneIcons.chatsCircle),
-    (FPhosphorIcons.smiley, FPhosphorFillIcons.smiley, FPhosphorDuotoneIcons.smiley),
-    (FPhosphorIcons.circleNotch, FPhosphorFillIcons.circleNotch, FPhosphorDuotoneIcons.circleNotch),
-    (FPhosphorIcons.check, FPhosphorFillIcons.check, FPhosphorDuotoneIcons.check),
-    (FPhosphorIcons.clock, FPhosphorFillIcons.clock, FPhosphorDuotoneIcons.clock),
-    (FPhosphorIcons.warningCircle, FPhosphorFillIcons.warningCircle, FPhosphorDuotoneIcons.warningCircle),
-    (FPhosphorIcons.cloudSlash, FPhosphorFillIcons.cloudSlash, FPhosphorDuotoneIcons.cloudSlash),
-    (FPhosphorIcons.checkCircle, FPhosphorFillIcons.checkCircle, FPhosphorDuotoneIcons.checkCircle),
-    (FPhosphorIcons.warning, FPhosphorFillIcons.warning, FPhosphorDuotoneIcons.warning),
+    (
+      FPhosphorIcons.lightbulb,
+      FPhosphorFillIcons.lightbulb,
+      FPhosphorDuotoneIcons.lightbulb,
+    ),
+    (
+      FPhosphorIcons.chatsCircle,
+      FPhosphorFillIcons.chatsCircle,
+      FPhosphorDuotoneIcons.chatsCircle,
+    ),
+    (
+      FPhosphorIcons.smiley,
+      FPhosphorFillIcons.smiley,
+      FPhosphorDuotoneIcons.smiley,
+    ),
+    (
+      FPhosphorIcons.circleNotch,
+      FPhosphorFillIcons.circleNotch,
+      FPhosphorDuotoneIcons.circleNotch,
+    ),
+    (
+      FPhosphorIcons.check,
+      FPhosphorFillIcons.check,
+      FPhosphorDuotoneIcons.check,
+    ),
+    (
+      FPhosphorIcons.clock,
+      FPhosphorFillIcons.clock,
+      FPhosphorDuotoneIcons.clock,
+    ),
+    (
+      FPhosphorIcons.warningCircle,
+      FPhosphorFillIcons.warningCircle,
+      FPhosphorDuotoneIcons.warningCircle,
+    ),
+    (
+      FPhosphorIcons.cloudSlash,
+      FPhosphorFillIcons.cloudSlash,
+      FPhosphorDuotoneIcons.cloudSlash,
+    ),
+    (
+      FPhosphorIcons.checkCircle,
+      FPhosphorFillIcons.checkCircle,
+      FPhosphorDuotoneIcons.checkCircle,
+    ),
+    (
+      FPhosphorIcons.warning,
+      FPhosphorFillIcons.warning,
+      FPhosphorDuotoneIcons.warning,
+    ),
     (FPhosphorIcons.info, FPhosphorFillIcons.info, FPhosphorDuotoneIcons.info),
     (FPhosphorIcons.x, FPhosphorFillIcons.x, FPhosphorDuotoneIcons.x),
-    (FPhosphorIcons.caretLeft, FPhosphorFillIcons.caretLeft, FPhosphorDuotoneIcons.caretLeft),
-    (FPhosphorIcons.arrowRight, FPhosphorFillIcons.arrowRight, FPhosphorDuotoneIcons.arrowRight),
-    (FPhosphorIcons.caretRight, FPhosphorFillIcons.caretRight, FPhosphorDuotoneIcons.caretRight),
-    (FPhosphorIcons.caretDown, FPhosphorFillIcons.caretDown, FPhosphorDuotoneIcons.caretDown),
+    (
+      FPhosphorIcons.caretLeft,
+      FPhosphorFillIcons.caretLeft,
+      FPhosphorDuotoneIcons.caretLeft,
+    ),
+    (
+      FPhosphorIcons.arrowRight,
+      FPhosphorFillIcons.arrowRight,
+      FPhosphorDuotoneIcons.arrowRight,
+    ),
+    (
+      FPhosphorIcons.caretRight,
+      FPhosphorFillIcons.caretRight,
+      FPhosphorDuotoneIcons.caretRight,
+    ),
+    (
+      FPhosphorIcons.caretDown,
+      FPhosphorFillIcons.caretDown,
+      FPhosphorDuotoneIcons.caretDown,
+    ),
     (FPhosphorIcons.plus, FPhosphorFillIcons.plus, FPhosphorDuotoneIcons.plus),
-    (FPhosphorIcons.minus, FPhosphorFillIcons.minus, FPhosphorDuotoneIcons.minus),
-    (FPhosphorIcons.dotsThree, FPhosphorFillIcons.dotsThree, FPhosphorDuotoneIcons.dotsThree),
-    (FPhosphorIcons.dotsThreeVertical, FPhosphorFillIcons.dotsThreeVertical, FPhosphorDuotoneIcons.dotsThreeVertical),
-    (FPhosphorIcons.arrowClockwise, FPhosphorFillIcons.arrowClockwise, FPhosphorDuotoneIcons.arrowClockwise),
-    (FPhosphorIcons.gearSix, FPhosphorFillIcons.gearSix, FPhosphorDuotoneIcons.gearSix),
-    (FPhosphorIcons.magnifyingGlass, FPhosphorFillIcons.magnifyingGlass, FPhosphorDuotoneIcons.magnifyingGlass),
-    (FPhosphorIcons.slidersHorizontal, FPhosphorFillIcons.slidersHorizontal, FPhosphorDuotoneIcons.slidersHorizontal),
-    (FPhosphorIcons.calendarBlank, FPhosphorFillIcons.calendarBlank, FPhosphorDuotoneIcons.calendarBlank),
-    (FPhosphorIcons.lockSimple, FPhosphorFillIcons.lockSimple, FPhosphorDuotoneIcons.lockSimple),
-    (FPhosphorIcons.lockSimpleOpen, FPhosphorFillIcons.lockSimpleOpen, FPhosphorDuotoneIcons.lockSimpleOpen),
-    (FPhosphorIcons.eyeSlash, FPhosphorFillIcons.eyeSlash, FPhosphorDuotoneIcons.eyeSlash),
+    (
+      FPhosphorIcons.minus,
+      FPhosphorFillIcons.minus,
+      FPhosphorDuotoneIcons.minus,
+    ),
+    (
+      FPhosphorIcons.dotsThree,
+      FPhosphorFillIcons.dotsThree,
+      FPhosphorDuotoneIcons.dotsThree,
+    ),
+    (
+      FPhosphorIcons.dotsThreeVertical,
+      FPhosphorFillIcons.dotsThreeVertical,
+      FPhosphorDuotoneIcons.dotsThreeVertical,
+    ),
+    (
+      FPhosphorIcons.arrowClockwise,
+      FPhosphorFillIcons.arrowClockwise,
+      FPhosphorDuotoneIcons.arrowClockwise,
+    ),
+    (
+      FPhosphorIcons.gearSix,
+      FPhosphorFillIcons.gearSix,
+      FPhosphorDuotoneIcons.gearSix,
+    ),
+    (
+      FPhosphorIcons.magnifyingGlass,
+      FPhosphorFillIcons.magnifyingGlass,
+      FPhosphorDuotoneIcons.magnifyingGlass,
+    ),
+    (
+      FPhosphorIcons.slidersHorizontal,
+      FPhosphorFillIcons.slidersHorizontal,
+      FPhosphorDuotoneIcons.slidersHorizontal,
+    ),
+    (
+      FPhosphorIcons.calendarBlank,
+      FPhosphorFillIcons.calendarBlank,
+      FPhosphorDuotoneIcons.calendarBlank,
+    ),
+    (FPhosphorIcons.lock, FPhosphorFillIcons.lock, FPhosphorDuotoneIcons.lock),
+    (
+      FPhosphorIcons.lockOpen,
+      FPhosphorFillIcons.lockOpen,
+      FPhosphorDuotoneIcons.lockOpen,
+    ),
+    (
+      FPhosphorIcons.eyeSlash,
+      FPhosphorFillIcons.eyeSlash,
+      FPhosphorDuotoneIcons.eyeSlash,
+    ),
     (FPhosphorIcons.eye, FPhosphorFillIcons.eye, FPhosphorDuotoneIcons.eye),
-    (FPhosphorIcons.image, FPhosphorFillIcons.image, FPhosphorDuotoneIcons.image),
-    (FPhosphorIcons.imageBroken, FPhosphorFillIcons.imageBroken, FPhosphorDuotoneIcons.imageBroken),
+    (
+      FPhosphorIcons.image,
+      FPhosphorFillIcons.image,
+      FPhosphorDuotoneIcons.image,
+    ),
+    (
+      FPhosphorIcons.imageBroken,
+      FPhosphorFillIcons.imageBroken,
+      FPhosphorDuotoneIcons.imageBroken,
+    ),
     (FPhosphorIcons.copy, FPhosphorFillIcons.copy, FPhosphorDuotoneIcons.copy),
-    (FPhosphorIcons.export, FPhosphorFillIcons.export, FPhosphorDuotoneIcons.export),
+    (
+      FPhosphorIcons.export,
+      FPhosphorFillIcons.export,
+      FPhosphorDuotoneIcons.export,
+    ),
     (FPhosphorIcons.link, FPhosphorFillIcons.link, FPhosphorDuotoneIcons.link),
-    (FPhosphorIcons.mapPin, FPhosphorFillIcons.mapPin, FPhosphorDuotoneIcons.mapPin),
-    (FPhosphorIcons.pencilSimple, FPhosphorFillIcons.pencilSimple, FPhosphorDuotoneIcons.pencilSimple),
-    (FPhosphorIcons.trash, FPhosphorFillIcons.trash, FPhosphorDuotoneIcons.trash),
-    (FPhosphorIcons.envelopeSimple, FPhosphorFillIcons.envelopeSimple, FPhosphorDuotoneIcons.envelopeSimple),
-    (FPhosphorIcons.paperPlaneTilt, FPhosphorFillIcons.paperPlaneTilt, FPhosphorDuotoneIcons.paperPlaneTilt),
-    (FPhosphorIcons.arrowUpRight, FPhosphorFillIcons.arrowUpRight, FPhosphorDuotoneIcons.arrowUpRight),
-    (FPhosphorIcons.shuffle, FPhosphorFillIcons.shuffle, FPhosphorDuotoneIcons.shuffle),
-    (FPhosphorIcons.bookmarkSimple, FPhosphorFillIcons.bookmarkSimple, FPhosphorDuotoneIcons.bookmarkSimple),
-    (FPhosphorIcons.imageSquare, FPhosphorFillIcons.imageSquare, FPhosphorDuotoneIcons.imageSquare),
-    (FPhosphorIcons.images, FPhosphorFillIcons.images, FPhosphorDuotoneIcons.images),
-    (FPhosphorIcons.camera, FPhosphorFillIcons.camera, FPhosphorDuotoneIcons.camera),
-    (FPhosphorIcons.calendarHeart, FPhosphorFillIcons.calendarHeart, FPhosphorDuotoneIcons.calendarHeart),
-    (FPhosphorIcons.calendarPlus, FPhosphorFillIcons.calendarPlus, FPhosphorDuotoneIcons.calendarPlus),
-    (FPhosphorIcons.calendarCheck, FPhosphorFillIcons.calendarCheck, FPhosphorDuotoneIcons.calendarCheck),
-    (FPhosphorIcons.hourglassMedium, FPhosphorFillIcons.hourglassMedium, FPhosphorDuotoneIcons.hourglassMedium),
-    (FPhosphorIcons.timer, FPhosphorFillIcons.timer, FPhosphorDuotoneIcons.timer),
+    (
+      FPhosphorIcons.mapPin,
+      FPhosphorFillIcons.mapPin,
+      FPhosphorDuotoneIcons.mapPin,
+    ),
+    (
+      FPhosphorIcons.pencilSimple,
+      FPhosphorFillIcons.pencilSimple,
+      FPhosphorDuotoneIcons.pencilSimple,
+    ),
+    (
+      FPhosphorIcons.trash,
+      FPhosphorFillIcons.trash,
+      FPhosphorDuotoneIcons.trash,
+    ),
+    (
+      FPhosphorIcons.envelopeSimple,
+      FPhosphorFillIcons.envelopeSimple,
+      FPhosphorDuotoneIcons.envelopeSimple,
+    ),
+    (
+      FPhosphorIcons.paperPlaneTilt,
+      FPhosphorFillIcons.paperPlaneTilt,
+      FPhosphorDuotoneIcons.paperPlaneTilt,
+    ),
+    (
+      FPhosphorIcons.arrowUpRight,
+      FPhosphorFillIcons.arrowUpRight,
+      FPhosphorDuotoneIcons.arrowUpRight,
+    ),
+    (
+      FPhosphorIcons.shuffle,
+      FPhosphorFillIcons.shuffle,
+      FPhosphorDuotoneIcons.shuffle,
+    ),
+    (
+      FPhosphorIcons.bookmarkSimple,
+      FPhosphorFillIcons.bookmarkSimple,
+      FPhosphorDuotoneIcons.bookmarkSimple,
+    ),
+    (
+      FPhosphorIcons.imageSquare,
+      FPhosphorFillIcons.imageSquare,
+      FPhosphorDuotoneIcons.imageSquare,
+    ),
+    (
+      FPhosphorIcons.images,
+      FPhosphorFillIcons.images,
+      FPhosphorDuotoneIcons.images,
+    ),
+    (
+      FPhosphorIcons.camera,
+      FPhosphorFillIcons.camera,
+      FPhosphorDuotoneIcons.camera,
+    ),
+    (
+      FPhosphorIcons.calendarHeart,
+      FPhosphorFillIcons.calendarHeart,
+      FPhosphorDuotoneIcons.calendarHeart,
+    ),
+    (
+      FPhosphorIcons.calendarPlus,
+      FPhosphorFillIcons.calendarPlus,
+      FPhosphorDuotoneIcons.calendarPlus,
+    ),
+    (
+      FPhosphorIcons.calendarCheck,
+      FPhosphorFillIcons.calendarCheck,
+      FPhosphorDuotoneIcons.calendarCheck,
+    ),
+    (
+      FPhosphorIcons.hourglassMedium,
+      FPhosphorFillIcons.hourglassMedium,
+      FPhosphorDuotoneIcons.hourglassMedium,
+    ),
+    (
+      FPhosphorIcons.timer,
+      FPhosphorFillIcons.timer,
+      FPhosphorDuotoneIcons.timer,
+    ),
     (FPhosphorIcons.cake, FPhosphorFillIcons.cake, FPhosphorDuotoneIcons.cake),
     (FPhosphorIcons.gift, FPhosphorFillIcons.gift, FPhosphorDuotoneIcons.gift),
-    (FPhosphorIcons.quotes, FPhosphorFillIcons.quotes, FPhosphorDuotoneIcons.quotes),
-    (FPhosphorIcons.cardsThree, FPhosphorFillIcons.cardsThree, FPhosphorDuotoneIcons.cardsThree),
-    (FPhosphorIcons.compass, FPhosphorFillIcons.compass, FPhosphorDuotoneIcons.compass),
-    (FPhosphorIcons.lightbulbFilament, FPhosphorFillIcons.lightbulbFilament, FPhosphorDuotoneIcons.lightbulbFilament),
-    (FPhosphorIcons.mapTrifold, FPhosphorFillIcons.mapTrifold, FPhosphorDuotoneIcons.mapTrifold),
-    (FPhosphorIcons.target, FPhosphorFillIcons.target, FPhosphorDuotoneIcons.target),
-    (FPhosphorIcons.handPointing, FPhosphorFillIcons.handPointing, FPhosphorDuotoneIcons.handPointing),
-    (FPhosphorIcons.signpost, FPhosphorFillIcons.signpost, FPhosphorDuotoneIcons.signpost),
-    (FPhosphorIcons.arrowsLeftRight, FPhosphorFillIcons.arrowsLeftRight, FPhosphorDuotoneIcons.arrowsLeftRight),
-    (FPhosphorIcons.chatTeardropText, FPhosphorFillIcons.chatTeardropText, FPhosphorDuotoneIcons.chatTeardropText),
+    (
+      FPhosphorIcons.quotes,
+      FPhosphorFillIcons.quotes,
+      FPhosphorDuotoneIcons.quotes,
+    ),
+    (
+      FPhosphorIcons.cardsThree,
+      FPhosphorFillIcons.cardsThree,
+      FPhosphorDuotoneIcons.cardsThree,
+    ),
+    (
+      FPhosphorIcons.compass,
+      FPhosphorFillIcons.compass,
+      FPhosphorDuotoneIcons.compass,
+    ),
+    (
+      FPhosphorIcons.lightbulbFilament,
+      FPhosphorFillIcons.lightbulbFilament,
+      FPhosphorDuotoneIcons.lightbulbFilament,
+    ),
+    (
+      FPhosphorIcons.mapTrifold,
+      FPhosphorFillIcons.mapTrifold,
+      FPhosphorDuotoneIcons.mapTrifold,
+    ),
+    (
+      FPhosphorIcons.target,
+      FPhosphorFillIcons.target,
+      FPhosphorDuotoneIcons.target,
+    ),
+    (
+      FPhosphorIcons.handPointing,
+      FPhosphorFillIcons.handPointing,
+      FPhosphorDuotoneIcons.handPointing,
+    ),
+    (
+      FPhosphorIcons.signpost,
+      FPhosphorFillIcons.signpost,
+      FPhosphorDuotoneIcons.signpost,
+    ),
+    (
+      FPhosphorIcons.arrowsLeftRight,
+      FPhosphorFillIcons.arrowsLeftRight,
+      FPhosphorDuotoneIcons.arrowsLeftRight,
+    ),
+    (
+      FPhosphorIcons.chatTeardropText,
+      FPhosphorFillIcons.chatTeardropText,
+      FPhosphorDuotoneIcons.chatTeardropText,
+    ),
     (FPhosphorIcons.flag, FPhosphorFillIcons.flag, FPhosphorDuotoneIcons.flag),
-    (FPhosphorIcons.question, FPhosphorFillIcons.question, FPhosphorDuotoneIcons.question),
-    (FPhosphorIcons.thumbsUp, FPhosphorFillIcons.thumbsUp, FPhosphorDuotoneIcons.thumbsUp),
-    (FPhosphorIcons.thumbsDown, FPhosphorFillIcons.thumbsDown, FPhosphorDuotoneIcons.thumbsDown),
-    (FPhosphorIcons.trophy, FPhosphorFillIcons.trophy, FPhosphorDuotoneIcons.trophy),
-    (FPhosphorIcons.sparkle, FPhosphorFillIcons.sparkle, FPhosphorDuotoneIcons.sparkle),
-    (FPhosphorIcons.confetti, FPhosphorFillIcons.confetti, FPhosphorDuotoneIcons.confetti),
-    (FPhosphorIcons.crownSimple, FPhosphorFillIcons.crownSimple, FPhosphorDuotoneIcons.crownSimple),
+    (
+      FPhosphorIcons.question,
+      FPhosphorFillIcons.question,
+      FPhosphorDuotoneIcons.question,
+    ),
+    (
+      FPhosphorIcons.thumbsUp,
+      FPhosphorFillIcons.thumbsUp,
+      FPhosphorDuotoneIcons.thumbsUp,
+    ),
+    (
+      FPhosphorIcons.thumbsDown,
+      FPhosphorFillIcons.thumbsDown,
+      FPhosphorDuotoneIcons.thumbsDown,
+    ),
+    (
+      FPhosphorIcons.trophy,
+      FPhosphorFillIcons.trophy,
+      FPhosphorDuotoneIcons.trophy,
+    ),
+    (
+      FPhosphorIcons.sparkle,
+      FPhosphorFillIcons.sparkle,
+      FPhosphorDuotoneIcons.sparkle,
+    ),
+    (
+      FPhosphorIcons.confetti,
+      FPhosphorFillIcons.confetti,
+      FPhosphorDuotoneIcons.confetti,
+    ),
+    (
+      FPhosphorIcons.crownSimple,
+      FPhosphorFillIcons.crownSimple,
+      FPhosphorDuotoneIcons.crownSimple,
+    ),
     (FPhosphorIcons.star, FPhosphorFillIcons.star, FPhosphorDuotoneIcons.star),
-    (FPhosphorIcons.infinity, FPhosphorFillIcons.infinity, FPhosphorDuotoneIcons.infinity),
-    (FPhosphorIcons.handHeart, FPhosphorFillIcons.handHeart, FPhosphorDuotoneIcons.handHeart),
-    (FPhosphorIcons.chatCircle, FPhosphorFillIcons.chatCircle, FPhosphorDuotoneIcons.chatCircle),
-    (FPhosphorIcons.envelopeOpen, FPhosphorFillIcons.envelopeOpen, FPhosphorDuotoneIcons.envelopeOpen),
-    (FPhosphorIcons.microphone, FPhosphorFillIcons.microphone, FPhosphorDuotoneIcons.microphone),
+    (
+      FPhosphorIcons.infinity,
+      FPhosphorFillIcons.infinity,
+      FPhosphorDuotoneIcons.infinity,
+    ),
+    (
+      FPhosphorIcons.handHeart,
+      FPhosphorFillIcons.handHeart,
+      FPhosphorDuotoneIcons.handHeart,
+    ),
+    (
+      FPhosphorIcons.chatCircle,
+      FPhosphorFillIcons.chatCircle,
+      FPhosphorDuotoneIcons.chatCircle,
+    ),
+    (
+      FPhosphorIcons.envelopeOpen,
+      FPhosphorFillIcons.envelopeOpen,
+      FPhosphorDuotoneIcons.envelopeOpen,
+    ),
+    (
+      FPhosphorIcons.microphone,
+      FPhosphorFillIcons.microphone,
+      FPhosphorDuotoneIcons.microphone,
+    ),
     (FPhosphorIcons.bell, FPhosphorFillIcons.bell, FPhosphorDuotoneIcons.bell),
-    (FPhosphorIcons.bellSlash, FPhosphorFillIcons.bellSlash, FPhosphorDuotoneIcons.bellSlash),
-    (FPhosphorIcons.downloadSimple, FPhosphorFillIcons.downloadSimple, FPhosphorDuotoneIcons.downloadSimple),
-    (FPhosphorIcons.signOut, FPhosphorFillIcons.signOut, FPhosphorDuotoneIcons.signOut),
-    (FPhosphorIcons.linkBreak, FPhosphorFillIcons.linkBreak, FPhosphorDuotoneIcons.linkBreak),
-    (FPhosphorIcons.userMinus, FPhosphorFillIcons.userMinus, FPhosphorDuotoneIcons.userMinus),
-    (FPhosphorIcons.userCircle, FPhosphorFillIcons.userCircle, FPhosphorDuotoneIcons.userCircle),
-    (FPhosphorIcons.shieldCheck, FPhosphorFillIcons.shieldCheck, FPhosphorDuotoneIcons.shieldCheck),
-    (FPhosphorIcons.flame, FPhosphorFillIcons.flame, FPhosphorDuotoneIcons.flame),
-    (FPhosphorIcons.arrowCounterClockwise, FPhosphorFillIcons.arrowCounterClockwise, FPhosphorDuotoneIcons.arrowCounterClockwise),
-    (FPhosphorIcons.house, FPhosphorFillIcons.house, FPhosphorDuotoneIcons.house),
+    (
+      FPhosphorIcons.bellSlash,
+      FPhosphorFillIcons.bellSlash,
+      FPhosphorDuotoneIcons.bellSlash,
+    ),
+    (
+      FPhosphorIcons.downloadSimple,
+      FPhosphorFillIcons.downloadSimple,
+      FPhosphorDuotoneIcons.downloadSimple,
+    ),
+    (
+      FPhosphorIcons.signOut,
+      FPhosphorFillIcons.signOut,
+      FPhosphorDuotoneIcons.signOut,
+    ),
+    (
+      FPhosphorIcons.linkBreak,
+      FPhosphorFillIcons.linkBreak,
+      FPhosphorDuotoneIcons.linkBreak,
+    ),
+    (
+      FPhosphorIcons.userMinus,
+      FPhosphorFillIcons.userMinus,
+      FPhosphorDuotoneIcons.userMinus,
+    ),
+    (
+      FPhosphorIcons.userCircle,
+      FPhosphorFillIcons.userCircle,
+      FPhosphorDuotoneIcons.userCircle,
+    ),
+    (
+      FPhosphorIcons.shieldCheck,
+      FPhosphorFillIcons.shieldCheck,
+      FPhosphorDuotoneIcons.shieldCheck,
+    ),
+    (
+      FPhosphorIcons.flame,
+      FPhosphorFillIcons.flame,
+      FPhosphorDuotoneIcons.flame,
+    ),
+    (
+      FPhosphorIcons.arrowCounterClockwise,
+      FPhosphorFillIcons.arrowCounterClockwise,
+      FPhosphorDuotoneIcons.arrowCounterClockwise,
+    ),
+    (
+      FPhosphorIcons.house,
+      FPhosphorFillIcons.house,
+      FPhosphorDuotoneIcons.house,
+    ),
     (FPhosphorIcons.moon, FPhosphorFillIcons.moon, FPhosphorDuotoneIcons.moon),
-    (FPhosphorIcons.coffee, FPhosphorFillIcons.coffee, FPhosphorDuotoneIcons.coffee),
+    (
+      FPhosphorIcons.coffee,
+      FPhosphorFillIcons.coffee,
+      FPhosphorDuotoneIcons.coffee,
+    ),
     (FPhosphorIcons.wine, FPhosphorFillIcons.wine, FPhosphorDuotoneIcons.wine),
-    (FPhosphorIcons.filmSlate, FPhosphorFillIcons.filmSlate, FPhosphorDuotoneIcons.filmSlate),
-    (FPhosphorIcons.musicNotes, FPhosphorFillIcons.musicNotes, FPhosphorDuotoneIcons.musicNotes),
-    (FPhosphorIcons.personSimpleHike, FPhosphorFillIcons.personSimpleHike, FPhosphorDuotoneIcons.personSimpleHike),
-    (FPhosphorIcons.sunHorizon, FPhosphorFillIcons.sunHorizon, FPhosphorDuotoneIcons.sunHorizon),
+    (
+      FPhosphorIcons.filmSlate,
+      FPhosphorFillIcons.filmSlate,
+      FPhosphorDuotoneIcons.filmSlate,
+    ),
+    (
+      FPhosphorIcons.musicNotes,
+      FPhosphorFillIcons.musicNotes,
+      FPhosphorDuotoneIcons.musicNotes,
+    ),
+    (
+      FPhosphorIcons.personSimpleHike,
+      FPhosphorFillIcons.personSimpleHike,
+      FPhosphorDuotoneIcons.personSimpleHike,
+    ),
+    (
+      FPhosphorIcons.sunHorizon,
+      FPhosphorFillIcons.sunHorizon,
+      FPhosphorDuotoneIcons.sunHorizon,
+    ),
   ];
 
   /// The fill variant of a vocabulary icon (itself when it has none or is

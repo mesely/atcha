@@ -77,10 +77,12 @@ class StatNumber extends StatelessWidget {
           Text(
             value,
             textScaler: scaler,
-            style: type.tabular(style).copyWith(
-              color: color ?? context.ink,
-              fontFamily: style.fontFamily,
-            ),
+            style: type
+                .tabular(style)
+                .copyWith(
+                  color: color ?? context.ink,
+                  fontFamily: style.fontFamily,
+                ),
           ),
           SizedBox(height: size == StatSize.hero ? 0 : AtchaSpace.xxs),
           Row(

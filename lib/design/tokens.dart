@@ -316,11 +316,7 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
       blurRadius: 48,
       spreadRadius: -12,
     ),
-    BoxShadow(
-      color: Color(0x40100306),
-      offset: Offset(0, 3),
-      blurRadius: 8,
-    ),
+    BoxShadow(color: Color(0x40100306), offset: Offset(0, 3), blurRadius: 8),
   ];
 
   /// Floating layers (toasts, popovers, the wide-screen nav pill).

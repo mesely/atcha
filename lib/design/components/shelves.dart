@@ -36,41 +36,8 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = context.type;
-    final heading = Row(
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: AtchaIcons.scaled(context, 20), color: context.inkSecondary),
-          const SizedBox(width: AtchaSpace.sm),
-        ],
-        Flexible(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: type.title3.copyWith(color: context.ink)),
-          ),
-        ),
-      ],
-    );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: subtitle == null
-              ? heading
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    heading,
-                    const SizedBox(height: AtchaSpace.xxs),
-                    Text(
-                      subtitle!,
-                      style: type.subhead.copyWith(color: context.inkTertiary),
-                    ),
-                  ],
-                ),
-        ),
-        if (actionLabel != null && onAction != null)
-          AtchaPressable(
+    final action = actionLabel != null && onAction != null
+        ? AtchaPressable(
             onPressed: onAction,
             semanticLabel: actionLabel,
             excludeChildSemantics: true,
@@ -99,7 +66,39 @@ class SectionHeader extends StatelessWidget {
                 ),
               );
             },
+          )
+        : null;
+    final heading = Row(
+      children: [
+        if (icon != null) ...[
+          Icon(
+            icon,
+            size: AtchaIcons.scaled(context, 20),
+            color: context.inkSecondary,
           ),
+          const SizedBox(width: AtchaSpace.sm),
+        ],
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(title, style: type.title3.copyWith(color: context.ink)),
+          ),
+        ),
+        ?action,
+      ],
+    );
+    if (subtitle == null) return heading;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        heading,
+        // The 48 dp action target already adds air under the title.
+        SizedBox(height: action == null ? AtchaSpace.xxs : 0),
+        Text(
+          subtitle!,
+          style: type.subhead.copyWith(color: context.inkTertiary),
+        ),
       ],
     );
   }
@@ -340,7 +339,8 @@ class FeatureTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.lgAll,
-        gradient: world?.tileGradient ??
+        gradient:
+            world?.tileGradient ??
             LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -364,7 +364,10 @@ class FeatureTile extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [ink.withValues(alpha: 0.22), ink.withValues(alpha: 0)],
+                  colors: [
+                    ink.withValues(alpha: 0.22),
+                    ink.withValues(alpha: 0),
+                  ],
                 ),
               ),
             ),

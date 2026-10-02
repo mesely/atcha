@@ -74,7 +74,10 @@ class _MotifPainter extends CustomPainter {
       lens,
       Paint()
         ..shader = LinearGradient(
-          colors: [you.withValues(alpha: 0.22), partner.withValues(alpha: 0.32)],
+          colors: [
+            you.withValues(alpha: 0.22),
+            partner.withValues(alpha: 0.32),
+          ],
         ).createShader(lens.getBounds()),
     );
     canvas.drawPath(
