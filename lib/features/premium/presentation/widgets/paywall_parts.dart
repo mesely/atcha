@@ -53,11 +53,7 @@ List<PremiumFeature> premiumFeatures(
       l10n.premiumFeatIdeas,
       l10n.premiumFeatIdeasDetail,
     ),
-    f(
-      AtchaObject.camera,
-      l10n.premiumFeatPhotos,
-      l10n.premiumFeatPhotosDetail,
-    ),
+    f(AtchaObject.camera, l10n.premiumFeatPhotos, l10n.premiumFeatPhotosDetail),
   ];
 }
 
@@ -396,7 +392,9 @@ class PlanCard extends StatelessWidget {
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, state) {
         final ink = selected ? colors.onPaper : colors.textPrimary;
-        final inkSoft = selected ? colors.onPaperSecondary : colors.textTertiary;
+        final inkSoft = selected
+            ? colors.onPaperSecondary
+            : colors.textTertiary;
         return AnimatedContainer(
           duration: context.motion.base,
           curve: context.motion.curve,
@@ -484,11 +482,7 @@ class _PlanRadio extends StatelessWidget {
         ),
       ),
       child: selected
-          ? Icon(
-              AtchaIcons.check,
-              size: 14,
-              color: colors.champagne,
-            ).atchaPop()
+          ? Icon(AtchaIcons.check, size: 14, color: colors.champagne).atchaPop()
           : null,
     );
   }

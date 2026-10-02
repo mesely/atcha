@@ -1,8 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/storage/preferences.dart';
+import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/supabase/supabase_providers.dart';
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/memories/data/photo_picker.dart';
+import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/notifications/data/push_service.dart';
 import 'package:atcha/features/notifications/domain/push_route.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
@@ -16,8 +21,12 @@ import 'package:atcha/features/premium/presentation/widgets/paywall_parts.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
+import 'package:atcha/features/settings/data/avatar_repository.dart';
 import 'package:atcha/features/settings/data/export_sharer.dart';
 import 'package:atcha/features/settings/data/settings_repository.dart';
+import 'package:atcha/features/settings/domain/notification_prefs.dart';
+import 'package:atcha/features/settings/presentation/notification_settings_screen.dart';
+import 'package:atcha/features/settings/presentation/profile_screen.dart';
 import 'package:atcha/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,7 +36,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../fakes/fake_account.dart';
 import '../../fakes/fake_entitlement_repository.dart';
+import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
+import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/recording_analytics.dart';
 import '../../helpers/pump.dart';
 
@@ -44,6 +55,14 @@ class AccountKit {
   final sharer = FakeExportSharer();
   final push = FakePushService();
   final analytics = RecordingAnalytics();
+  final picker = FakePhotoPicker();
+  final processor = FakePhotoProcessor();
+  late final avatars = FakeAvatarRepository(userId: TestSessions.me)
+    // The server reports the new path in the session state.
+    ..onChanged = (path) => sessionRepo.snapshot = SessionSnapshot.fromJson({
+      ...sessionRepo.snapshot!.toJson(),
+      'avatar_path': path,
+    });
   final rpcs = <(String, Map<String, Object?>)>[];
 
   Future<List<Override>> overrides() async {
@@ -58,6 +77,9 @@ class AccountKit {
       settingsRepositoryProvider.overrideWithValue(settings),
       exportSharerProvider.overrideWithValue(sharer),
       pushServiceProvider.overrideWithValue(push),
+      photoPickerProvider.overrideWithValue(picker),
+      photoProcessorProvider.overrideWithValue(processor),
+      avatarRepositoryProvider.overrideWithValue(avatars),
       analyticsProvider.overrideWithValue(analytics),
       rpcInvokerProvider.overrideWithValue(
         (fn, params) async => rpcs.add((fn, params)),
@@ -362,29 +384,210 @@ void main() {
       expect(kit.sharer.shared.single.$1, 'atcha-2026-10-02.json');
     });
 
+    testWidgets('the header opens the profile; notifications show a summary', (
+      tester,
+    ) async {
+      final kit = AccountKit();
+      await pumpAccount(
+        tester,
+        kit,
+        const SettingsScreen(),
+        device: AtchaDevice.standard.withHeight(2000),
+      );
+      expect(find.text('Selman ve Hilal'), findsOneWidget);
+      expect(find.text('İzin bekliyor'), findsOneWidget);
+      // Name editing moved to the profile.
+      expect(find.text('Adın'), findsNothing);
+    });
+
+    testWidgets('licenses open the licenses page', (tester) async {
+      final kit = AccountKit();
+      await pumpAccount(
+        tester,
+        kit,
+        const SettingsScreen(),
+        device: AtchaDevice.standard.withHeight(2000),
+      );
+      await tester.tap(find.text('Lisanslar ve teşekkürler'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(LicensePage), findsOneWidget);
+    });
+  });
+
+  group('NotificationSettingsScreen', () {
+    testWidgets('switches save; asking for permission registers the device', (
+      tester,
+    ) async {
+      final kit = AccountKit();
+      await pumpAccount(
+        tester,
+        kit,
+        const NotificationSettingsScreen(),
+        device: AtchaDevice.standard.withHeight(1400),
+      );
+      await tester.tap(find.text('Nazik hatırlatma'));
+      await tester.pump();
+      expect(kit.settings.prefs.gentleReminder, isTrue);
+      await tester.tap(find.text('Bildirimlere izin ver'));
+      await tester.pump();
+      await tester.pump();
+      expect(kit.push.requests, 1);
+      expect(
+        kit.rpcs.where((r) => r.$1 == 'register_device').single.$2['p_token'],
+        'fcm-token-1234567890',
+      );
+      // The card follows the new permission.
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Bu telefonda açık'), findsOneWidget);
+    });
+
+    testWidgets('denied: says where to turn it on; choices still save', (
+      tester,
+    ) async {
+      final kit = AccountKit()..push.state = PushPermission.denied;
+      await pumpAccount(
+        tester,
+        kit,
+        const NotificationSettingsScreen(),
+        device: AtchaDevice.standard.withHeight(1400),
+      );
+      expect(find.text('Bildirimler kapalı'), findsOneWidget);
+      expect(find.text('Bildirimlere izin ver'), findsNothing);
+      await tester.tap(find.text('Özel günler'));
+      await tester.pump();
+      expect(kit.settings.prefs.milestones, isFalse);
+    });
+
+    testWidgets('a failed save puts the switch back and says why', (
+      tester,
+    ) async {
+      final kit = AccountKit()..push.state = PushPermission.granted;
+      kit.settings.failure = const OfflineFailure();
+      await pumpAccount(
+        tester,
+        kit,
+        const NotificationSettingsScreen(),
+        device: AtchaDevice.standard.withHeight(1400),
+      );
+      await tester.tap(find.text('Günün sorusu'));
+      await tester.pump();
+      await tester.pump();
+      expect(kit.settings.prefs, const NotificationPrefs());
+      final tile = tester.widget<AtchaSwitchTile>(
+        find.widgetWithText(AtchaSwitchTile, 'Günün sorusu'),
+      );
+      expect(tile.value, isTrue);
+    });
+  });
+
+  group('ProfileScreen', () {
     testWidgets(
-      'notification switches save; asking for permission registers the device',
+      'a picked photo is processed, uploaded, and the session refreshed',
       (tester) async {
         final kit = AccountKit();
-        await pumpAccount(
-          tester,
-          kit,
-          const SettingsScreen(),
-          device: AtchaDevice.standard.withHeight(2000),
-        );
-        await tester.tap(find.text('Nazik hatırlatma'));
-        await tester.pump();
-        expect(kit.settings.prefs.gentleReminder, isTrue);
-        await tester.tap(find.text('Bildirimlere izin ver'));
+        kit.picker.next = [Uint8List.fromList(List.filled(64, 7))];
+        await pumpAccount(tester, kit, const ProfileScreen());
+        expect(find.text('Fotoğraf ekle'), findsOneWidget);
+        expect(find.text('Fotoğrafı kaldır'), findsNothing);
+        final fetches = kit.sessionRepo.fetchCount;
+        await tester.tap(find.text('Fotoğraf ekle'));
         await tester.pump();
         await tester.pump();
-        expect(kit.push.requests, 1);
-        expect(
-          kit.rpcs.where((r) => r.$1 == 'register_device').single.$2['p_token'],
-          'fcm-token-1234567890',
-        );
+        await tester.pump();
+        expect(kit.avatars.uploaded, hasLength(1));
+        expect(kit.sessionRepo.fetchCount, greaterThan(fetches));
+        expect(kit.sessionRepo.snapshot!.avatarPath, kit.avatars.path);
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('Fotoğrafı değiştir'), findsOneWidget);
+        expect(find.text('Fotoğrafı kaldır'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 4));
       },
     );
+
+    testWidgets('an unreadable photo is explained and nothing is uploaded', (
+      tester,
+    ) async {
+      final kit = AccountKit();
+      kit.picker.next = [Uint8List.fromList(List.filled(64, 7))];
+      kit.processor.problem = PhotoProblem.unreadable;
+      await pumpAccount(tester, kit, const ProfileScreen());
+      await tester.tap(find.text('Fotoğraf ekle'));
+      await tester.pump();
+      await tester.pump();
+      expect(
+        find.text('Bu fotoğraf açılamadı. Başka bir tane dene.'),
+        findsOneWidget,
+      );
+      expect(kit.avatars.uploaded, isEmpty);
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('permission denied says how to allow it', (tester) async {
+      final kit = AccountKit();
+      kit.picker.denied = true;
+      await pumpAccount(tester, kit, const ProfileScreen());
+      await tester.tap(find.text('Fotoğraf ekle'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.textContaining('erişim izni yok'), findsOneWidget);
+      expect(kit.avatars.uploaded, isEmpty);
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('a failed upload keeps the old state and says why', (
+      tester,
+    ) async {
+      final kit = AccountKit();
+      kit.picker.next = [Uint8List.fromList(List.filled(64, 7))];
+      kit.avatars.failure = const OfflineFailure();
+      await pumpAccount(tester, kit, const ProfileScreen());
+      await tester.tap(find.text('Fotoğraf ekle'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.textContaining('Bağlantı yok'), findsOneWidget);
+      expect(kit.sessionRepo.snapshot!.avatarPath, isNull);
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('removing the photo asks, clears it and refreshes', (
+      tester,
+    ) async {
+      final kit = AccountKit(
+        session: SessionSnapshot.fromJson({
+          ...TestSessions.connected().toJson(),
+          'avatar_path': '${TestSessions.me}/avatar00000001.jpg',
+        }),
+      );
+      kit.avatars.path = '${TestSessions.me}/avatar00000001.jpg';
+      await pumpAccount(tester, kit, const ProfileScreen());
+      await tester.tap(find.text('Fotoğrafı kaldır'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fotoğrafın kaldırılsın mı?'), findsOneWidget);
+      await tester.tap(find.text('Kaldır'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+      expect(kit.avatars.path, isNull);
+      expect(kit.sessionRepo.snapshot!.avatarPath, isNull);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Fotoğraf ekle'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+    });
+
+    testWidgets('the name is edited here', (tester) async {
+      final kit = AccountKit();
+      await pumpAccount(tester, kit, const ProfileScreen());
+      await tester.tap(find.text('Adın'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText).last, 'Selo');
+      await tester.pump();
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(kit.settings.names, ['Selo']);
+    });
   });
 
   group('pushRoute', () {

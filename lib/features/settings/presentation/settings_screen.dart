@@ -8,19 +8,21 @@ import 'package:intl/intl.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../notifications/data/push_service.dart';
-import '../../notifications/presentation/push_coordinator.dart';
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/export_sharer.dart';
 import '../data/settings_repository.dart';
-import '../domain/notification_prefs.dart';
 import 'settings_providers.dart';
+import 'widgets/settings_parts.dart';
 
 /// Profile, partner link, question tone, notifications, premium and the
 /// privacy controls, grouped from most to least used. Every destructive
@@ -37,6 +39,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   String? _notice;
   bool _busy = false;
   bool _flirtyBusy = false;
+  bool _exporting = false;
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -81,48 +84,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _refreshSession() =>
       ref.read(sessionProvider.notifier).refresh();
 
-  Future<void> _editName(SessionSnapshot s) async {
-    final l10n = context.l10n;
-    final controller = TextEditingController(text: s.displayName);
-    final name = await showAtchaBottomSheet<String>(
-      context,
-      title: l10n.settingsNameSheet,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setSheet) {
-          final valid =
-              controller.text.trim().isNotEmpty &&
-              controller.text.trim().length <= 40;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AtchaTextField(
-                controller: controller,
-                label: l10n.settingsName,
-                maxLength: 40,
-                autofocus: true,
-                textCapitalization: TextCapitalization.words,
-                onChanged: (_) => setSheet(() {}),
-              ),
-              const SizedBox(height: AtchaSpace.xl),
-              AtchaButton.primary(
-                label: l10n.commonSave,
-                onPressed: valid
-                    ? () => Navigator.of(context).pop(controller.text.trim())
-                    : null,
-              ),
-            ],
-          );
-        },
-      ),
-    );
-    controller.dispose();
-    if (name == null || name == s.displayName) return;
-    if (await _run(() => _repo.updateDisplayName(name))) {
-      await _refreshSession();
-    }
-  }
-
   Future<void> _editStart(CoupleInfo couple) async {
     final picked = await showAtchaDatePicker(
       context,
@@ -152,24 +113,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (mounted) setState(() => _flirtyBusy = false);
   }
 
-  Future<void> _setPrefs(NotificationPrefs next) =>
-      _run(() => ref.read(notificationPrefsProvider.notifier).save(next));
-
-  Future<void> _askPush() async {
-    await ref.read(pushCoordinatorProvider).requestAndRegister();
-    ref.invalidate(pushPermissionProvider);
-  }
-
   Future<void> _export() async {
-    setState(() => _busy = true);
+    setState(() => _busy = _exporting = true);
     final ok = await _run(() async {
       final json = await _repo.exportData();
       final day = DateFormat('yyyy-MM-dd').format(ref.read(clockProvider)());
       await ref.read(exportSharerProvider).shareJson('atcha-$day.json', json);
     });
     if (!mounted) return;
-    setState(() => _busy = false);
-    if (ok) Toast.show(context, context.l10n.settingsExportReady);
+    setState(() => _busy = _exporting = false);
+    if (ok) {
+      unawaited(AtchaHaptics.success());
+      Toast.show(
+        context,
+        context.l10n.settingsExportReady,
+        kind: ToastKind.success,
+        bottomOffset: AtchaSpace.x3l,
+      );
+    }
   }
 
   Future<void> _unlink(SessionSnapshot s) async {
@@ -264,11 +225,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  void _openLicenses() {
+    final l10n = context.l10n;
+    // The art credits (Fluent, Noto); idempotent, normally done at launch.
+    registerArtLicenses();
+    showLicensePage(
+      context: context,
+      applicationName: 'ATCHA',
+      applicationLegalese: l10n.settingsLicensesDetail,
+      applicationIcon: const Padding(
+        padding: EdgeInsets.all(AtchaSpace.lg),
+        child: AtchaScene(AtchaIllustration.markIvory, width: 72),
+      ),
+    );
+  }
+
+  String _notificationSummary(PushPermission? permission) {
+    final l10n = context.l10n;
+    return switch (permission) {
+      PushPermission.granted => l10n.settingsNotifSummaryOn,
+      PushPermission.denied => l10n.settingsNotifSummaryDenied,
+      PushPermission.unavailable => l10n.settingsNotifSummaryUnavailable,
+      PushPermission.notDetermined => l10n.settingsNotifSummaryAsk,
+      null => '',
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final prefs = ref.watch(notificationPrefsProvider);
     final permission = ref.watch(pushPermissionProvider).value;
     final premium = ref.watch(isPremiumProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
@@ -283,157 +269,188 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
     }
     final couple = session.couple;
-    final partner = session.partner?.firstName ?? '';
+    final connected = session.isConnected;
+    final partnerFirst = session.partner?.firstName ?? '';
+    final partner = partnerFirst.isEmpty
+        ? l10n.partnerFallbackName
+        : partnerFirst;
     final flirtyNote = couple?.flirtyEnabled == true
         ? l10n.settingsFlirtyMutual
         : session.allowFlirty
         ? l10n.settingsFlirtyMine
         : l10n.settingsFlirtyOff;
-    final p = prefs.value;
+    final start = couple?.relationshipStart ?? couple?.connectedAt;
+    final today = ref.read(clockProvider)();
 
-    Widget section(String title) => Padding(
-      padding: const EdgeInsets.only(
-        top: AtchaSpace.x2l,
-        bottom: AtchaSpace.xs,
-      ),
-      child: SectionHeader(title: title),
-    );
+    Widget gap() => const SizedBox(height: AtchaSpace.xl);
 
     return AtchaPage(
       notice: _notice,
       children: [
         AtchaPageTitle(title: l10n.settingsTitle),
-        section(l10n.settingsSectionYou),
-        AtchaListTile(
-          leading: AtchaIcons.profile,
-          title: l10n.settingsName,
-          value: session.displayName,
-          onPressed: _busy ? null : () => _editName(session),
-        ),
+        const SizedBox(height: AtchaSpace.lg),
+        CoupleHeader(
+          yourName: session.me.firstName,
+          partnerName: connected ? partnerFirst : null,
+          yourImage: ref.watch(myAvatarImageProvider),
+          partnerImage: connected
+              ? ref.watch(partnerAvatarImageProvider)
+              : null,
+          title: connected
+              ? l10n.settingsCoupleNames(session.me.firstName, partner)
+              : session.displayName,
+          subtitle: connected
+              ? l10n.settingsHeaderDays(
+                  start == null ? 0 : daysTogether(start, today),
+                )
+              : couple == null
+              ? l10n.settingsHeaderEdit
+              : l10n.settingsHeaderSolo,
+          onPressed: () => context.push(Routes.profile),
+        ).atchaEntrance(),
         if (couple != null) ...[
-          AtchaListTile(
-            leading: AtchaIcons.anniversary,
-            title: l10n.settingsStartDate,
-            value: couple.relationshipStart == null
-                ? l10n.settingsStartDateEmpty
-                : DateFormat.yMMMd(locale).format(couple.relationshipStart!),
-            onPressed: _busy ? null : () => _editStart(couple),
-          ),
-          AtchaSwitchTile(
-            title: l10n.settingsLongDistance,
-            subtitle: l10n.settingsLongDistanceDetail,
-            value: couple.longDistance,
-            onChanged: _busy ? null : (v) => _setLongDistance(couple, v),
+          gap(),
+          AtchaListGroup(
+            title: l10n.settingsSectionRelationship,
+            children: [
+              AtchaListTile(
+                leading: AtchaIcons.anniversary,
+                title: l10n.settingsStartDate,
+                value: couple.relationshipStart == null
+                    ? l10n.settingsStartDateEmpty
+                    : DateFormat.yMMMd(locale)
+                          .format(couple.relationshipStart!),
+                onPressed: _busy ? null : () => _editStart(couple),
+              ),
+              AtchaSwitchTile(
+                leading: AtchaIcons.longDistance,
+                title: l10n.settingsLongDistance,
+                subtitle: l10n.settingsLongDistanceDetail,
+                value: couple.longDistance,
+                onChanged: _busy ? null : (v) => _setLongDistance(couple, v),
+              ),
+            ],
           ),
         ],
-        section(l10n.settingsSectionPartner),
-        if (session.isConnected) ...[
-          AtchaListTile(
-            leading: AtchaIcons.us,
-            title: l10n.settingsConnectedWith(
-              partner.isEmpty ? l10n.partnerFallbackName : partner,
-            ),
-            subtitle: couple?.connectedAt == null
-                ? null
-                : l10n.settingsConnectedSince(
-                    DateFormat.yMMMMd(locale).format(couple!.connectedAt!),
-                  ),
-          ),
-          AtchaListTile(
-            leading: AtchaIcons.unlink,
-            title: l10n.settingsUnlink,
-            destructive: true,
-            onPressed: _busy ? null : () => _unlink(session),
-          ),
-        ] else
-          AtchaListTile(
-            leading: AtchaIcons.link,
-            title: l10n.settingsInvite,
-            onPressed: () => context.push(Routes.connect),
-          ),
-        section(l10n.settingsSectionQuestions),
-        AtchaSwitchTile(
-          title: l10n.settingsFlirty,
-          subtitle: flirtyNote,
-          value: session.allowFlirty,
-          onChanged: _flirtyBusy ? null : _setFlirty,
-        ),
-        section(l10n.settingsSectionNotifications),
-        switch (permission) {
-          PushPermission.notDetermined => AtchaListTile(
-            leading: AtchaIcons.notifications,
-            title: l10n.settingsPushAllow,
-            subtitle: l10n.settingsPushAllowDetail,
-            onPressed: _askPush,
-          ),
-          PushPermission.denied => AtchaListTile(
-            leading: AtchaIcons.notificationsOff,
-            title: l10n.settingsPushDenied,
-            subtitle: l10n.settingsPushDeniedDetail,
-          ),
-          PushPermission.unavailable => AtchaListTile(
-            leading: AtchaIcons.notificationsOff,
-            title: l10n.settingsPushUnavailable,
-            subtitle: l10n.settingsPushUnavailableDetail,
-          ),
-          PushPermission.granted || null => const SizedBox.shrink(),
-        },
-        if (p != null) ...[
-          AtchaSwitchTile(
-            title: l10n.settingsNotifDaily,
-            value: p.dailyQuestion,
-            onChanged: (v) => _setPrefs(p.copyWith(dailyQuestion: v)),
-          ),
-          AtchaSwitchTile(
-            title: l10n.settingsNotifPartner,
-            subtitle: l10n.settingsNotifPartnerDetail,
-            value: p.partnerActivity,
-            onChanged: (v) => _setPrefs(p.copyWith(partnerActivity: v)),
-          ),
-          AtchaSwitchTile(
-            title: l10n.settingsNotifMilestones,
-            value: p.milestones,
-            onChanged: (v) => _setPrefs(p.copyWith(milestones: v)),
-          ),
-          AtchaSwitchTile(
-            title: l10n.settingsNotifReminder,
-            subtitle: l10n.settingsNotifReminderDetail,
-            value: p.gentleReminder,
-            onChanged: (v) => _setPrefs(p.copyWith(gentleReminder: v)),
-          ),
-        ] else if (prefs.hasError)
-          ErrorState(
-            compact: true,
-            message: mapError(prefs.error!).message(l10n),
-            onRetry: () => ref.invalidate(notificationPrefsProvider),
+        gap(),
+        if (couple == null)
+          // The shared space was closed (an unlink, by either of you).
+          PartnerLeftCard(
+            title: l10n.settingsPartnerLeftTitle,
+            body: l10n.settingsPartnerLeftBody,
+            actionLabel: l10n.settingsReconnect,
+            onAction: () => context.push(Routes.connect),
           )
         else
-          Skeleton(child: SkeletonBox.lines(3, height: 18)),
-        section(l10n.settingsSectionPremium),
-        AtchaListTile(
-          leading: AtchaIcons.premium,
+          AtchaListGroup(
+            title: l10n.settingsSectionPartner,
+            children: [
+              if (connected) ...[
+                AtchaListTile(
+                  leading: AtchaIcons.us,
+                  title: l10n.settingsConnectedWith(partner),
+                  subtitle: couple.connectedAt == null
+                      ? null
+                      : l10n.settingsConnectedSince(
+                          DateFormat.yMMMMd(locale).format(couple.connectedAt!),
+                        ),
+                ),
+                AtchaListTile(
+                  leading: AtchaIcons.unlink,
+                  title: l10n.settingsUnlink,
+                  destructive: true,
+                  onPressed: _busy ? null : () => _unlink(session),
+                ),
+              ] else
+                AtchaListTile(
+                  leading: AtchaIcons.link,
+                  title: l10n.settingsInvite,
+                  onPressed: () => context.push(Routes.connect),
+                ),
+            ],
+          ),
+        gap(),
+        AtchaListGroup(
+          title: l10n.settingsSectionQuestions,
+          children: [
+            AtchaSwitchTile(
+              leading: AtchaIcons.flirty,
+              title: l10n.settingsFlirty,
+              subtitle: flirtyNote,
+              value: session.allowFlirty,
+              onChanged: _flirtyBusy ? null : _setFlirty,
+            ),
+            if (connected)
+              FlirtyConsentPanel(
+                mine: session.allowFlirty,
+                mutual: couple?.flirtyEnabled == true,
+                partnerName: partner,
+              ),
+          ],
+        ),
+        gap(),
+        AtchaListGroup(
+          title: l10n.settingsSectionNotifications,
+          children: [
+            AtchaListTile(
+              leading:
+                  permission == PushPermission.denied ||
+                      permission == PushPermission.unavailable
+                  ? AtchaIcons.notificationsOff
+                  : AtchaIcons.notifications,
+              title: l10n.settingsSectionNotifications,
+              value: _notificationSummary(permission),
+              onPressed: () async {
+                await context.push(Routes.notificationSettings);
+                ref.invalidate(pushPermissionProvider);
+              },
+            ),
+          ],
+        ),
+        gap(),
+        PremiumEntry(
           title: l10n.settingsPremium,
+          subtitle: premium
+              ? l10n.settingsPremiumActiveDetail
+              : l10n.settingsPremiumTeaser,
           value: premium ? l10n.settingsPremiumOn : null,
           onPressed: () => context.push(Routes.premium(source: 'settings')),
         ),
-        section(l10n.settingsSectionData),
-        AtchaListTile(
-          leading: AtchaIcons.export,
-          title: l10n.settingsExport,
-          subtitle: l10n.settingsExportDetail,
-          onPressed: _busy ? null : _export,
+        gap(),
+        AtchaListGroup(
+          title: l10n.settingsSectionData,
+          children: [
+            AtchaListTile(
+              leading: AtchaIcons.export,
+              title: l10n.settingsExport,
+              subtitle: l10n.settingsExportDetail,
+              trailing: _exporting ? const AtchaSpinner(size: 16) : null,
+              onPressed: _busy ? null : _export,
+            ),
+            AtchaListTile(
+              leading: AtchaIcons.info,
+              title: l10n.settingsLicenses,
+              subtitle: l10n.settingsLicensesDetail,
+              onPressed: _openLicenses,
+            ),
+          ],
         ),
-        AtchaListTile(
-          leading: AtchaIcons.signOut,
-          title: l10n.settingsSignOut,
-          onPressed: _busy ? null : _signOut,
-        ),
-        AtchaListTile(
-          leading: AtchaIcons.deleteAccount,
-          title: l10n.settingsDeleteAccount,
-          destructive: true,
-          divider: false,
-          onPressed: _busy ? null : _deleteAccount,
+        gap(),
+        AtchaListGroup(
+          title: l10n.settingsSectionAccount,
+          children: [
+            AtchaListTile(
+              leading: AtchaIcons.signOut,
+              title: l10n.settingsSignOut,
+              onPressed: _busy ? null : _signOut,
+            ),
+            AtchaListTile(
+              leading: AtchaIcons.deleteAccount,
+              title: l10n.settingsDeleteAccount,
+              destructive: true,
+              onPressed: _busy ? null : _deleteAccount,
+            ),
+          ],
         ),
       ],
     );

@@ -163,24 +163,43 @@ class FakeAvatarRepository implements AvatarRepository {
   final uploaded = <ProcessedPhoto>[];
   var _seq = 0;
 
+  /// When set, [setAvatar] waits for it (the uploading state).
+  Completer<void>? gate;
+
+  /// Called whenever `profiles.avatar_path` changes, e.g. to mirror it into
+  /// a fake session the way the server's session state would.
+  void Function(String? path)? onChanged;
+
+  /// Overrides the signed URL for a path (e.g. fixture photos in renders).
+  String Function(String path)? urlFor;
+
   @override
   Future<String> setAvatar(ProcessedPhoto photo) async {
     if (photo.bytes.length > maxAvatarBytes) {
       throw const PhotoProcessingException(PhotoProblem.tooLarge);
     }
+    await gate?.future;
     final f = failure;
     if (f != null) throw f;
     uploaded.add(photo);
     _seq++;
-    return path = '$userId/avatar${_seq.toString().padLeft(8, '0')}.jpg';
+    final next = '$userId/avatar${_seq.toString().padLeft(8, '0')}.jpg';
+    path = next;
+    onChanged?.call(next);
+    return next;
   }
 
   @override
-  Future<void> clearAvatar() async => path = null;
+  Future<void> clearAvatar() async {
+    final f = failure;
+    if (f != null) throw f;
+    path = null;
+    onChanged?.call(null);
+  }
 
   @override
   Future<String> signedUrl(String path) async =>
-      'https://example.invalid/avatars/$path?token=t';
+      urlFor?.call(path) ?? 'https://example.invalid/avatars/$path?token=t';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
