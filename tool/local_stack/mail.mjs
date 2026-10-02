@@ -22,6 +22,7 @@ const mailDir = process.env.MAIL_DIR ?? path.join(root, 'tool/.stack/mail');
 const templatesDir = path.join(root, 'supabase/templates');
 const smtpPort = Number(process.env.MAIL_SMTP_PORT ?? 54325);
 const httpPort = Number(process.env.MAIL_HTTP_PORT ?? 54324);
+const bindHost = process.env.MAIL_BIND_HOST ?? '127.0.0.1';
 
 fs.mkdirSync(mailDir, { recursive: true });
 let seq = fs.readdirSync(mailDir).filter((f) => f.endsWith('.json')).length;
@@ -198,7 +199,7 @@ net
     });
     socket.on('error', () => {});
   })
-  .listen(smtpPort, '127.0.0.1');
+  .listen(smtpPort, bindHost);
 
 // ── HTTP ───────────────────────────────────────────────────────────────────
 http
@@ -224,4 +225,4 @@ http
     if (url.pathname === '/health') return res.writeHead(200).end('ok');
     res.writeHead(404).end();
   })
-  .listen(httpPort, '127.0.0.1');
+  .listen(httpPort, bindHost);
