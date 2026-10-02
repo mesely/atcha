@@ -36,6 +36,18 @@ than discarded and are superseded by the remote product work.
   billing channel initialization in desktop widget tests.
 - Browser smoke now checks failures against the configured backend origin
   and fails on console/page/backend errors. Final web execution is pending.
+- Independent visual critic found a practical paywall P2: the purchase CTA
+  could appear before plan prices. The pinned footer now shows the selected
+  plan, localized store price and renewal frequency. Plan cards stack the
+  price at large text sizes. Account behavior tests: 25 pass. Final Premium
+  phone 2× harness: 25 states pass; standard price disclosure: 2 states pass.
+  Only the intentional paywall reference will be accepted after independent
+  render review.
+- Full E2E after the billing-harness fix: 17 passed, 0 skipped, exit 0.
+  A new isolated database has now been created for the final fresh-stack
+  run. Cold-start OTP 504 / edge timeout were surfaced; a repeated complete
+  readiness proof passed, and startup now retries that proof up to three
+  times without accepting a partial result.
 - Final full Flutter, screenshot, isolated backend, E2E and web verification
   are in progress. This is **not yet a release approval**. macOS golden
   raster differences are being classified; references have not been bulk

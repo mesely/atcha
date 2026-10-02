@@ -249,6 +249,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final list = products.value ?? const [];
     // No plan is pushed: the shortest commitment comes first and selected.
     final selected = _selected ?? (list.isEmpty ? null : list.first.id);
+    final selectedProduct = list.where((p) => p.id == selected).firstOrNull;
     final storeDown = products.hasValue && list.isEmpty;
     // Without a store the reason sits right above the disabled button.
     final panel = storeDown
@@ -283,6 +284,27 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                     child: panel,
                   ),
           ),
+          if (selectedProduct != null) ...[
+            Text(
+              '${selectedProduct.isYearly ? l10n.premiumYearly : l10n.premiumMonthly} · ${selectedProduct.price}',
+              key: const ValueKey('premium_selected_plan'),
+              textAlign: TextAlign.center,
+              style: type.footnote.copyWith(
+                color: colors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.xs),
+            Text(
+              selectedProduct.isYearly
+                  ? l10n.premiumYearlyDetail
+                  : l10n.premiumMonthlyDetail,
+              key: const ValueKey('premium_selected_renewal'),
+              textAlign: TextAlign.center,
+              style: type.caption.copyWith(color: colors.textSecondary),
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+          ],
           AtchaButton.premium(
             label: l10n.premiumContinue,
             loading: _busy && !_restoring,

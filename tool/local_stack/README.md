@@ -38,7 +38,9 @@ macOS to avoid CPU contention and request timeouts in Docker.
 
 Startup verifies real OTP delivery and its HTML template, signs in with
 the emailed code, queries the Storage API, and checks the authenticated
-purchase refusal. Repeat these checks with
+purchase refusal. Cold-start template loading or edge compilation can
+briefly time out; startup retries the complete proof up to three times,
+then fails if any required service is still unavailable. Repeat these checks with
 `node tool/local_stack/verify.mjs "$ATCHA_STACK_ENV"`; the script restricts
 itself to localhost and prints outcomes without exposing keys or codes.
 
@@ -157,7 +159,11 @@ How it works (`test_e2e/support/`): the binding's fake HTTP is switched off;
 requests run in the root zone through `SwitchableNetwork`, which can "unplug"
 the device (requests go to a closed port, as on a dead network); the app's
 Supabase client is a plain `SupabaseClient` with PKCE and in-memory storage,
-injected through `supabaseClientProvider`; `Driver.until` alternates real
+injected through `supabaseClientProvider`. Native billing is unavailable in
+widget tests: the driver injects an unavailable store adapter; the purchase
+scenario explicitly supplies transactions and still calls the real server
+verifier. No App Store or Play purchase is simulated as a verified success.
+`Driver.until` alternates real
 time (sockets) with fake-clock frames. Screenshots with the real fonts land
 in `test_e2e/screens/` (gitignored). The suite skips itself when
 `tool/.stack/env` or the mail catcher is missing.

@@ -381,6 +381,7 @@ class PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    final stacked = MediaQuery.textScalerOf(context).scale(15) > 22.5;
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -395,6 +396,13 @@ class PlanCard extends StatelessWidget {
         final inkSoft = selected
             ? colors.onPaperSecondary
             : colors.textTertiary;
+        final priceLabel = Text(
+          price,
+          style: type.headline.copyWith(
+            color: ink,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        );
         return AnimatedContainer(
           duration: context.motion.base,
           curve: context.motion.curve,
@@ -439,17 +447,17 @@ class PlanCard extends StatelessWidget {
                         detail,
                         style: type.footnote.copyWith(color: inkSoft),
                       ),
+                      if (stacked) ...[
+                        const SizedBox(height: AtchaSpace.sm),
+                        priceLabel,
+                      ],
                     ],
                   ),
                 ),
-                const SizedBox(width: AtchaSpace.md),
-                Text(
-                  price,
-                  style: type.headline.copyWith(
-                    color: ink,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
+                if (!stacked) ...[
+                  const SizedBox(width: AtchaSpace.md),
+                  priceLabel,
+                ],
               ],
             ),
           ),

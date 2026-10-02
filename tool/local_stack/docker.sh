@@ -82,5 +82,15 @@ fs.writeFileSync(path.join(state, 'env'), [
 ].join('\n'), { mode: 0o600 });
 JS
 curl -fsS --max-time 5 http://127.0.0.1:55324/health >/dev/null
-node "$HERE/verify.mjs" "$STATE/env"
-echo "Fresh stack ready. Use ATCHA_STACK_ENV=$STATE/env for backend and Flutter E2E tests."
+# Cold Auth template loads and edge-runtime compilation may exceed one request
+# during startup. Every retry repeats the complete real-service proof.
+for attempt in 1 2 3; do
+  if node "$HERE/verify.mjs" "$STATE/env"; then
+    echo "Fresh stack ready. Use ATCHA_STACK_ENV=$STATE/env for backend and Flutter E2E tests."
+    exit 0
+  fi
+  echo "Live readiness attempt $attempt failed; services may still be warming."
+  sleep 1
+done
+echo 'Live service verification failed after three attempts.' >&2
+exit 1

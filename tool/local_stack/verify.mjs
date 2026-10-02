@@ -17,7 +17,7 @@ const request = (route, body, token) => fetch(`${env.SUPABASE_URL}${route}`, {
   method: body === undefined ? 'GET' : 'POST',
   headers: { ...headers, ...(token ? { authorization: `Bearer ${token}` } : {}) },
   ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  signal: AbortSignal.timeout(15000),
+  signal: AbortSignal.timeout(30000),
 });
 const health = await request('/auth/v1/health');
 assert.equal(health.status, 200, 'Auth must be healthy');
