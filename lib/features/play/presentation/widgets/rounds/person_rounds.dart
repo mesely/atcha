@@ -108,41 +108,60 @@ class PredictComposer extends StatelessWidget {
           ),
           const SizedBox(height: AtchaSpace.lg),
         ],
-        DashedOutline(
-          color: colors.rose.withValues(alpha: 0.7),
+        // Your partner's world: a rose card under their mark, leaning the
+        // other way from your ivory one.
+        Transform.rotate(
+          angle: 0.01,
           child: Container(
-            padding: const EdgeInsets.all(AtchaSpace.xl),
             decoration: BoxDecoration(
               borderRadius: AtchaRadius.lgAll,
               gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  colors.rose.withValues(alpha: 0.14),
-                  colors.wine900.withValues(alpha: 0.5),
-                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colors.roseLight, colors.rose],
               ),
+              boxShadow: [
+                ...colors.paperShadow,
+                ...colors.glowShadow(colors.rose, strength: 0.6),
+              ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                RoundStepLabel(
-                  label: l10n.roundStepGuess(turn.partnerName),
-                  color: colors.rose,
-                  leading: Avatar(
-                    initial: turn.partnerName,
-                    role: AvatarRole.partner,
-                    size: 22,
+            child: DashedOutline(
+              color: colors.roseDeep.withValues(alpha: 0.45),
+              child: Padding(
+                padding: const EdgeInsets.all(AtchaSpace.xl),
+                child: HeroScope(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Avatar(
+                            initial: turn.partnerName,
+                            role: AvatarRole.partner,
+                            size: 44,
+                          ),
+                          const SizedBox(width: AtchaSpace.md),
+                          Expanded(
+                            child: Text(
+                              l10n.roundStepGuess(turn.partnerName),
+                              style: type.headline.copyWith(
+                                color: colors.wine900,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AtchaSpace.lg),
+                      Text(
+                        turn.prompt(context),
+                        style: type.title3.copyWith(color: colors.onPaper),
+                      ),
+                      const SizedBox(height: AtchaSpace.xl),
+                      _PredictInput(turn: turn),
+                    ],
                   ),
                 ),
-                const SizedBox(height: AtchaSpace.lg),
-                Text(
-                  turn.prompt(context),
-                  style: type.title3.copyWith(color: colors.textPrimary),
-                ),
-                const SizedBox(height: AtchaSpace.xl),
-                _PredictInput(turn: turn),
-              ],
+              ),
             ),
           ),
         ),
@@ -218,7 +237,7 @@ class RoundOptionRow extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final fill = partner
-        ? (onPaper ? colors.roseDeep : colors.rose)
+        ? (onPaper ? colors.wine900 : colors.rose)
         : (onPaper ? colors.wine900 : colors.paperHighlight);
     final fillInk = partner
         ? (onPaper ? colors.paperHighlight : colors.wine900)
@@ -244,6 +263,11 @@ class RoundOptionRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? fill
+              : partner && onPaper
+              // Pills of light on the rose card: clearly there to tap.
+              ? colors.paperHighlight.withValues(
+                  alpha: state.highlighted ? 0.75 : 0.6,
+                )
               : ink.withValues(
                   alpha: state.highlighted ? 0.08 : (onPaper ? 0.04 : 0.06),
                 ),
@@ -253,6 +277,8 @@ class RoundOptionRow extends StatelessWidget {
                 ? fill
                 : partner && !onPaper
                 ? colors.rose.withValues(alpha: 0.3)
+                : partner
+                ? colors.roseDeep.withValues(alpha: 0.2)
                 : context.hairline,
           ),
         ),

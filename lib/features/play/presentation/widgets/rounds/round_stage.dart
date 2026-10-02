@@ -21,7 +21,7 @@ class RoundStage extends StatelessWidget {
     this.back = false,
     this.focus = const Alignment(0, -0.25),
     this.maxWidth = 560,
-    this.alignment = const Alignment(0, -0.35),
+    this.alignment = const Alignment(0, -0.2),
     this.scroll = true,
   });
 
@@ -70,40 +70,46 @@ class RoundStage extends StatelessWidget {
                   AtchaSpace.md,
                   0,
                 ),
-                child: Row(
-                  children: [
-                    AtchaBackButton(close: !back, onPressed: onExit),
-                    const SizedBox(width: AtchaSpace.sm),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (title != null)
-                            Semantics(
-                              header: true,
-                              child: Text(
-                                trUpper(title),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: context.type.overline.copyWith(
-                                  color: world.ink,
+                child: Center(
+                  child: ConstrainedBox(
+                    // On wide windows the top row stays with the play area.
+                    constraints: BoxConstraints(maxWidth: maxWidth + 96),
+                    child: Row(
+                      children: [
+                        AtchaBackButton(close: !back, onPressed: onExit),
+                        const SizedBox(width: AtchaSpace.sm),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (title != null)
+                                Semantics(
+                                  header: true,
+                                  child: Text(
+                                    trUpper(title),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: context.type.overline.copyWith(
+                                      color: world.ink,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          if (presence != null) ...[
-                            const SizedBox(height: AtchaSpace.xs),
-                            presence!,
-                          ],
-                        ],
-                      ),
+                              if (presence != null) ...[
+                                const SizedBox(height: AtchaSpace.xs),
+                                presence!,
+                              ],
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: AtchaSpace.sm),
+                        SizedBox(
+                          width: 52,
+                          child: Center(child: trailing ?? const SizedBox()),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: AtchaSpace.sm),
-                    SizedBox(
-                      width: 52,
-                      child: Center(child: trailing ?? const SizedBox()),
-                    ),
-                  ],
+                  ),
                 ),
               ),
               Expanded(

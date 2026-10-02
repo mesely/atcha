@@ -1688,5 +1688,56 @@
         "type": "String"
       }
     }
-  }
+  },
+  "introHowTitle": "Nasıl oynanır",
+  "introWithPartner": "{name} ile birlikte",
+  "@introWithPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "introPredict1": "Her soruda önce kendi cevabını ver.",
+  "introPredict2": "Sonra {name} ne der, tahmin et.",
+  "@introPredict2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "introGuess1": "Önce tahmin et: {name} ne der?",
+  "@introGuess1": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "introGuess2": "Sonra kendi cevabını ver.",
+  "introWyr1": "Her soruda iki seçenekten birini seç.",
+  "introSecret": "Seçimin gizli kalır; sıra partnerine geçer.",
+  "introTot1": "Hızlı tur: dokun ya da kaydır, sıradakine geçer.",
+  "introTot2": "Düşünme, içinden geleni seç.",
+  "introWho1": "Her soruda ikinizden birini göster.",
+  "introWho2": "Bakalım aynı kişiyi gösterecek misiniz?",
+  "introFlags1": "Her durumu oku.",
+  "introFlags2": "Kırmızı mı, yeşil mi? Bayrağını dik.",
+  "introReveal": "İkiniz de bitirince kartları birlikte açın.",
+  "gamePackMixedShort": "Hepsinden biraz",
+  "introStepYouAnswer": "Sen cevapla",
+  "introStepYouPick": "Sen seç",
+  "introStepThenYou": "Sonra sen",
+  "introStepGuessThem": "Onu tahmin et",
+  "introStepGuessFirst": "Önce tahmin",
+  "introStepThenPartner": "Sonra {name}",
+  "@introStepThenPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "introStepReveal": "Birlikte açın"
 }

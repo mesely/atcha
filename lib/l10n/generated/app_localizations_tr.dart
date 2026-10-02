@@ -2561,4 +2561,81 @@ class AppLocalizationsTr extends AppLocalizations {
   String todayModuleAskBody(String name) {
     return '$name için bir soru yaz; ikiniz de cevaplayınca açılır.';
   }
+
+  @override
+  String get introHowTitle => 'Nasıl oynanır';
+
+  @override
+  String introWithPartner(String name) {
+    return '$name ile birlikte';
+  }
+
+  @override
+  String get introPredict1 => 'Her soruda önce kendi cevabını ver.';
+
+  @override
+  String introPredict2(String name) {
+    return 'Sonra $name ne der, tahmin et.';
+  }
+
+  @override
+  String introGuess1(String name) {
+    return 'Önce tahmin et: $name ne der?';
+  }
+
+  @override
+  String get introGuess2 => 'Sonra kendi cevabını ver.';
+
+  @override
+  String get introWyr1 => 'Her soruda iki seçenekten birini seç.';
+
+  @override
+  String get introSecret => 'Seçimin gizli kalır; sıra partnerine geçer.';
+
+  @override
+  String get introTot1 => 'Hızlı tur: dokun ya da kaydır, sıradakine geçer.';
+
+  @override
+  String get introTot2 => 'Düşünme, içinden geleni seç.';
+
+  @override
+  String get introWho1 => 'Her soruda ikinizden birini göster.';
+
+  @override
+  String get introWho2 => 'Bakalım aynı kişiyi gösterecek misiniz?';
+
+  @override
+  String get introFlags1 => 'Her durumu oku.';
+
+  @override
+  String get introFlags2 => 'Kırmızı mı, yeşil mi? Bayrağını dik.';
+
+  @override
+  String get introReveal => 'İkiniz de bitirince kartları birlikte açın.';
+
+  @override
+  String get gamePackMixedShort => 'Hepsinden biraz';
+
+  @override
+  String get introStepYouAnswer => 'Sen cevapla';
+
+  @override
+  String get introStepYouPick => 'Sen seç';
+
+  @override
+  String get introStepThenYou => 'Sonra sen';
+
+  @override
+  String get introStepGuessThem => 'Onu tahmin et';
+
+  @override
+  String get introStepGuessFirst => 'Önce tahmin';
+
+  @override
+  String introStepThenPartner(String name) {
+    return 'Sonra $name';
+  }
+
+  @override
+  String get introStepReveal => 'Birlikte açın';
 }

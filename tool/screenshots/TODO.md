@@ -17,8 +17,6 @@ delete its line here.
 | today | Supporting modules (game turn waiting, upcoming date, on this day, guide) | Not built | none |
 | today | Per-format daily heroes (would-you-rather, check-in, prediction, memory prompt) | Needs the backend `presentation` kind; today every daily item renders the same card | `answer/compose_*` |
 | play | Theme / pack browser | Packs are listed only inside a game | `play/game_predict_free_full` |
-| play | Distinct round UI per family (WYR split, this-or-that swipe, who-more avatars, flags) | Every family uses the same composer | `rounds/<family>_answer` (all seven render, but look alike) |
-| play | Per-item reactions in results; card-by-card reveal deck | Results are one list | `rounds/<family>_results_full` |
 | play | Guides (conversations, appreciation, repair, rituals) | New feature, not built | none |
 | us | Saved answers shelf; memories gallery block; insight visuals | Not built | `us/rich_full` |
 | global | Illustrated empty states | Empty states are text only | `global/empty_*` |

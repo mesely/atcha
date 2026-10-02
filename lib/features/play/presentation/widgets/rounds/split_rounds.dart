@@ -31,18 +31,41 @@ class WouldYouRatherComposer extends StatelessWidget {
           textScaler: AtchaType.displayScaler(context),
         ),
         const SizedBox(height: AtchaSpace.x2l),
-        for (final (i, option) in options.take(2).indexed) ...[
-          if (i == 1) const SizedBox(height: AtchaSpace.md),
-          _WyrHalf(
-            turn: turn,
-            option: option,
-            index: i,
-            light: i == 0,
-            selected: picked == option.id,
-            dimmed: picked != null && picked != option.id,
-            medallion: i == 1,
-          ),
-        ],
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, option) in options.take(2).indexed) ...[
+                  if (i == 1) const SizedBox(height: AtchaSpace.md),
+                  _WyrHalf(
+                    turn: turn,
+                    option: option,
+                    index: i,
+                    light: i == 0,
+                    selected: picked == option.id,
+                    dimmed: picked != null && picked != option.id,
+                    medallion: i == 1,
+                  ),
+                ],
+              ],
+            ),
+            // The balance, weighing the two, perched on the first card.
+            Positioned(
+              top: -AtchaSpace.x2l,
+              right: -AtchaSpace.md,
+              child: IgnorePointer(
+                child: ArtObject(
+                  turn.look.object,
+                  size: 80,
+                  tilt: 10,
+                  glowColor: turn.look.world(context).ink,
+                ),
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -81,7 +104,8 @@ class _WyrHalf extends StatelessWidget {
         duration: motion.slow,
         curve: motion.snapCurve,
         width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 168),
+        alignment: Alignment.center,
+        constraints: const BoxConstraints(minHeight: 184),
         padding: const EdgeInsets.fromLTRB(
           AtchaSpace.xl,
           AtchaSpace.xl,
@@ -117,6 +141,7 @@ class _WyrHalf extends StatelessWidget {
           inverse: light,
           child: Builder(
             builder: (context) => Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   label,

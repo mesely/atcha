@@ -49,11 +49,12 @@ void main() {
   /// Swipes the results deck forward [pages] cards (sealed or not).
   Future<void> swipe(ShotContext s, int pages) async {
     for (var i = 0; i < pages; i++) {
-      await s.tester.drag(
+      await s.tester.fling(
         find.byKey(const ValueKey('round-deck')),
-        const Offset(-260, 0),
+        const Offset(-300, 0),
+        800,
       );
-      await s.pump(const Duration(milliseconds: 700));
+      await s.pump(const Duration(milliseconds: 1200));
     }
     await s.settle(max: const Duration(milliseconds: 1200));
   }
@@ -142,7 +143,7 @@ void main() {
         note: '$family: the summary card (what you found out).',
         world: () => roundWorld(family, revealed: true),
         at: at(family),
-        act: (s) => swipe(s, size),
+        act: (s) => swipe(s, size + 1),
         fullPage: true,
         devices: {'iphone15'},
       );
@@ -154,7 +155,10 @@ void main() {
       world: () => roundWorld('predict', revealed: true),
       at: at('predict'),
       act: (s) async {
-        await swipe(s, 2);
+        for (var i = 0; i < 2; i++) {
+          await s.tapText(s.t.deckOpen);
+          await s.tapText(s.t.deckNext);
+        }
         await s.tapText(s.t.deckOpen);
       },
     );
@@ -165,9 +169,12 @@ void main() {
       world: () => roundWorld('predict', revealed: true),
       at: at('predict'),
       act: (s) async {
-        await swipe(s, 2);
+        for (var i = 0; i < 2; i++) {
+          await s.tapText(s.t.deckOpen);
+          await s.tapText(s.t.deckNext);
+        }
         await s.tapText(s.t.deckOpen);
-        await s.tapText(s.t.deckJudgeClose);
+        await s.tapText(s.t.deckJudgeClose, last: true);
       },
     );
 
