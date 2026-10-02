@@ -26,7 +26,9 @@ String pushRoute(PushTap tap) {
   return switch (tap.kind) {
     'partner_answered' ||
     'reveal_ready' ||
-    'partner_reacted' when id != null => '/answer/$id',
+    'partner_reacted' ||
+    'question_asked' ||
+    'question_answered' when id != null => '/answer/$id',
     'game_started' ||
     'game_turn' ||
     'game_results' when id != null => '/play/session/$id',

@@ -420,7 +420,7 @@ void main() {
       final c = await linkedCouple('GdRate');
       await Db.sql('''
         insert into activities (couple_id, kind, guide_id, created_by)
-        select @c::uuid, 'guide', 't_guide_free', @u::uuid from generate_series(1, public.free_guides_per_day())''',
+        select @c::uuid, 'guide', 't_guide_free', @u::uuid from generate_series(1, public.guide_starts_per_day())''',
           {'c': c.id, 'u': c.a.id});
       await expectCode(c.a.rpc('start_guide', {'p_guide': 't_guide_free', 'p_client_id': uuid()}), 'rate_limited');
     });
@@ -964,7 +964,7 @@ void main() {
         'claim_activity_key': {'p_client_id': uuid(), 'p_couple': c.id, 'p_kind': 'game'},
         'pick_daily_question': {'p_couple': c.id, 'p_day': '2026-10-05'},
         'item_follow_up': {'p_item': uuid()},
-        'free_guides_per_day': {},
+        'guide_starts_per_day': {},
         'custom_questions_per_day': {},
       }.entries) {
         final r = await c.a.rest('POST', 'rpc/${call.key}', body: call.value);
@@ -1004,6 +1004,27 @@ void main() {
       expect(ids.toSet(), hasLength(1));
       final x = await linkedCouple('S18X');
       await expectCode(x.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': key}), 'invalid_request');
+    });
+  });
+
+  // ───────────────────────────────────────────────────────────────────────────
+  group('analytics', () {
+    test('Round 4 events and catalog keys are kept; content still is not', () async {
+      final u = await newUser('TrackR4');
+      await u.today();
+      const names = ['guide_started', 'guide_completed', 'item_saved', 'question_asked', 'theme_opened', 'insights_viewed'];
+      for (final name in names) {
+        await u.rpc('track', {
+          'p_name': name,
+          'p_props': {'guide_id': 'g_uc_guzel_sey', 'presentation': 'check_in', 'prompt': 'GİZLİ SORU', 'note': 'x'},
+        });
+      }
+      final rows = await Db.sql(
+          'select name, props from analytics_events where user_id = @u::uuid order by id', {'u': u.id});
+      expect(rows.map((r) => r[0]), names);
+      for (final r in rows) {
+        expect(r[1], {'guide_id': 'g_uc_guzel_sey', 'presentation': 'check_in'});
+      }
     });
   });
 

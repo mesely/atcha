@@ -134,7 +134,7 @@ alter table public.activities add column guide_steps jsonb;
 alter table public.activities add constraint activities_guide_check check ((kind = 'guide') = (guide_id is not null));
 create index activities_couple_guide on public.activities (couple_id, guide_id) where guide_id is not null;
 
-create or replace function public.free_guides_per_day() returns integer
+create or replace function public.guide_starts_per_day() returns integer
 language sql immutable as $$ select 20 $$;
 
 -- Steps with their index, as the client sees them.
@@ -244,7 +244,7 @@ begin
     select count(*) from activities
     where couple_id = v_couple and kind = 'guide'
       and (created_at at time zone (select timezone from couples where id = v_couple))::date = public.couple_day(v_couple)
-  ) >= public.free_guides_per_day() then
+  ) >= public.guide_starts_per_day() then
     raise exception 'rate_limited' using errcode = 'P0001';
   end if;
 
@@ -271,7 +271,7 @@ begin
 end $$;
 
 revoke execute on all functions in schema public from public, anon;
-revoke execute on function public.free_guides_per_day() from authenticated;
+revoke execute on function public.guide_starts_per_day() from authenticated;
 grant execute on function public.my_couple_allows_flirty() to authenticated;
 grant execute on function public.guide_catalog() to authenticated;
 grant execute on function public.get_guide(text) to authenticated;
