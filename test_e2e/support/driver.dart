@@ -324,14 +324,16 @@ class Driver {
     }
     // A route that is still animating in ignores pointers: wait until the
     // target can actually receive the tap.
-    if (hit.evaluate().isEmpty) {
-      await until(
-        () => finder.hitTestable().evaluate().isNotEmpty,
-        reason: 'tappable: ${finder.describeMatch(Plurality.one)}',
-      );
+    // Up to a few seconds: a label under a decorative overlay (an image
+    // card's gradient) is never itself hit-testable, yet its card takes the
+    // tap; then tap where it is, as a finger would.
+    final watch = Stopwatch()..start();
+    while (hit.evaluate().isEmpty &&
+        watch.elapsed < const Duration(seconds: 4)) {
+      await settle(rounds: 2);
       hit = finder.hitTestable();
     }
-    final target = hit.last;
+    final target = hit.evaluate().isNotEmpty ? hit.last : finder.last;
     await tester.ensureVisible(target);
     await tester.pump();
     await tester.tap(target);

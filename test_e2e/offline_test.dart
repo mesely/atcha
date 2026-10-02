@@ -123,12 +123,7 @@ void main() {
       final itemId = item['id']! as String;
 
       await d.tapText('Cevapla');
-      await answerInUi(
-        d,
-        item,
-        'Birlikte yemek yapmak.',
-        submit: false,
-      );
+      await answerInUi(d, item, 'Birlikte yemek yapmak.', submit: false);
       await d.goOffline();
       await d.tapText('Mühürle ve gönder');
       await d.untilText('Çevrimdışı, cevabın cihazında saklı');

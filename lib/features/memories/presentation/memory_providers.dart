@@ -211,6 +211,18 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
   Future<bool> save() async {
     final s = state.value;
     if (s == null || s.saving || !s.draft.isValid) return false;
+    // A save outlives a passing loss of listeners (the screen rebuilding or
+    // leaving while the photos upload): the memory row and every photo must
+    // land, never stop half way.
+    final keep = ref.keepAlive();
+    try {
+      return await _save(s);
+    } finally {
+      keep.close();
+    }
+  }
+
+  Future<bool> _save(MemoryEditorState s) async {
     _set(s.copyWith(saving: true, failure: () => null));
     var current = state.value!;
     try {
@@ -254,13 +266,18 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
   Future<bool> retryFailed() async {
     final s = state.value;
     if (s == null || s.saving || s.memoryId == null) return false;
-    _set(s.copyWith(saving: true, failure: () => null));
-    final ok = await _uploadPending();
-    _set((state.value ?? s).copyWith(saving: false));
-    ref
-      ..invalidate(usTimelineProvider)
-      ..invalidate(memoriesProvider);
-    return ok;
+    final keep = ref.keepAlive();
+    try {
+      _set(s.copyWith(saving: true, failure: () => null));
+      final ok = await _uploadPending();
+      _set((state.value ?? s).copyWith(saving: false));
+      ref
+        ..invalidate(usTimelineProvider)
+        ..invalidate(memoriesProvider);
+      return ok;
+    } finally {
+      keep.close();
+    }
   }
 
   Future<bool> _uploadPending() async {

@@ -71,6 +71,7 @@ void main() {
               'id, couple_id, title, category, memory_media(storage_path)',
             )
             .eq('title', 'Moda sahilinde gün batımı')
+            .eq('created_by', d.client.auth.currentUser!.id)
             .single(),
       );
       expect(memory['category'], 'date');
@@ -125,6 +126,12 @@ void main() {
       await d.untilText('Anıyı düzenle');
       await d.type('Moda sahilinde ilk gün batımımız');
       await d.tapText('Kaydet');
+      // The new title is in the editor's field too: wait for the editor to
+      // close, then for the detail page to show it.
+      await d.until(
+        () => !d.showsText('Anıyı düzenle'),
+        reason: 'editor closed after saving',
+      );
       await d.untilText('Moda sahilinde ilk gün batımımız');
 
       // Delete asks first; the photo file is queued for the janitor.
@@ -176,7 +183,16 @@ void main() {
       await d.untilText('Yeni gün');
       await d.type('Nil doğum günü');
       await d.tapText('Doğum günü');
+      await d.screenshot('p4_dates_00_sheet');
       await d.tapText('Kaydet');
+      // The typed title is in the sheet's field too: wait for the sheet to
+      // close and the day to reach the server.
+      await d.until(() => !d.showsText('Yeni gün'), reason: 'sheet closed');
+      await d.untilServer(
+        () async =>
+            (await b!.client.from('important_dates').select()).isNotEmpty,
+        reason: 'the date reached the server',
+      );
       await d.untilText('Nil doğum günü');
       await d.screenshot('p4_dates_01_list');
 
