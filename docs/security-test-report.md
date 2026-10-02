@@ -59,6 +59,28 @@ both, as they should, because they prove existing guarantees.
 - **`jobs.sql`:** `claim_media_deletions`, `complete_media_deletions` and `invoke_edge_function` are denied to `authenticated` (existing tests) and granted to `service_role` only. `on_purchase_activated` is trigger-only on the service-only `purchases` table, deduplicated per purchase. Its outbox row carries `kind` + the purchase id only.
 - **New functions** (`carry_over_solo_space`, `check_relationship_start`, `local_day`, `is_well_formed_invite_code`): the first two are not executable by clients (tested). The last two are pure helpers. `anon` holds EXECUTE on nothing (tested over all functions).
 
+## Round 3 — Phase 4 surface (2026-10-02)
+
+Suite: `backend_test/test/phase4_test.dart` (21 tests). The local stack now
+runs the real `supabase/storage-api` (v1.19) behind `/storage/v1`, so storage
+policies are exercised over HTTP with real JWTs, not only in SQL.
+
+| ID | Severity | Finding | Fix | Test(s) |
+|---|---|---|---|---|
+| O-11 → S-17 | Low (privacy) | A partner could see that the other had opted in to flirty questions before opting in themselves: `profiles.allow_flirty` was readable through `profiles_select`, and `get_session_state` returned `partner.allow_flirty`. | Consent moved to `tone_consents` (own row readable only, scoped to one couple). Writes go through `set_flirty_consent`. `couple_allows_flirty` needs both rows on the same couple. `get_session_state` returns only the caller's own flag and the mutual `flirty_enabled`. `profiles.allow_flirty` was dropped. Existing opt-ins were migrated. `20261001001200_settings.sql` | `phase4_test` *O-11* group (6 tests): *profiles no longer carry the preference*, *one side opting in reveals nothing to the partner, through any path* (profiles, session state, `tone_consents` select and `HEAD` count, `play_catalog`, `start_game` on a flirty pack, export), *nobody can write the other person's consent*, *both opting in enables flirty for both; either can switch it off*, *consent belongs to one relationship*, *an outsider learns nothing* |
+| O-8 → closed | Info | Storage policies had been verified in SQL only. | The real Storage API was added to the local stack. | `phase4_test` *storage* group: *members upload and read; outsiders cannot read, sign, write or delete*, *uploads must name a memory of the uploader's own couple and a safe file name*, *unlinking removes storage access for both partners at once*, *the partner's avatar is readable, a stranger's is not*. E2E `memories_test`: the stored object carries no GPS/EXIF/comment, the partner downloads it, an outsider is refused. |
+| N-01 | Low (UX/abuse) | Found by E2E: a game round sent one push per answered item, using daily-question copy ("answered today's question"). A 10-item round produced 10 notifications. | `notify_partner` sends `game_turn` once, when the caller has answered every item of the round, and `game_results` once, when every item is revealed. Both map to the `partner_activity` preference. Copy was added in `_shared/push_copy.ts`. `20261001001100_notifications.sql` | `phase4_test`: *a round notifies once per turn and once for results, never per item*, *the daily question still notifies per answer*; `push_copy_test.ts` |
+| N-02 | Low | An onboarded user could blank their display name with a direct `profiles` update. Partner screens and push copy assume a name. | Constraint `profiles_name_after_onboarding`. | `phase4_test`: *an onboarded user cannot blank their name* |
+| C-01 | Correctness (client) | Premium could go stale after the partner purchased, or after a renewal lapsed, until restart. | Entitlement is re-read on app resume and whenever Settings or the paywall opens (a game's pack list re-reads `play_catalog`, which carries `is_premium`). Store transactions delivered before sign-in stay queued. | Flutter `account_test`; E2E `account_test` |
+
+### New surface reviewed and verified as holding
+
+- **`play_catalog`:** packs are counts only. Premium packs are `locked` for free couples, and their questions stay gated by question RLS. Flirty packs are absent unless both partners consented. The RPC needs a session (`play_catalog` tests).
+- **`saved_date_ideas`:** members of the current couple read; there are no direct writes (insert, update and delete are refused). A premium idea cannot be saved by id from a free couple (`not_found`). Solo saves carry over on join. Unlinking hides them from both partners, and another couple sees nothing, either directly or through `timeline` (*saved date ideas* tests).
+- **Export:** includes the caller's own settings, saved ideas and dates. It contains nothing of another couple, and the partner's sealed answers are not included (*export* test plus the existing export tests).
+- **Photos:** EXIF/GPS/XMP/comments are removed on the device before upload (`stripJpegMetadata`, unit-tested on crafted JPEGs). The real-backend E2E checks the stored bytes.
+- **Purchases:** the client never decides premium. `completePurchase` runs only after `verify-purchase` returns 200. In the E2E run, the real Deno `verify-purchase` function (no store credentials locally, so it answers 503 `store_not_configured`) refuses a made-up transaction. The transaction is not completed, and premium does not move. Real Apple/Google verification was not run, because no credentials are available.
+
 ## Open / accepted
 
 | ID | Severity | Item |
@@ -66,14 +88,13 @@ both, as they should, because they prove existing guarantees.
 | O-3 | Low | Rate limit is per account. Mass sign-ups could parallelise guessing; hosted GoTrue needs signup rate limits/CAPTCHA. Codes have 40 bits and expire in 7 days. |
 | O-4 | Low | Access JWTs stay valid until expiry (1 h) after sign-out/deletion. A deleted user's token can't create or read data (FK + membership, tested); keep JWT expiry short on hosted. |
 | O-7 | Info | `register_device` lets a caller take over a token they already hold (intended device hand-over); tokens are never readable by others. |
-| O-8 | Info | The local stack has no Storage API; storage policies are verified at the SQL level as the Storage server evaluates them, not via uploads. |
 | O-10 | Info | A carried photo's `storage_path` still names the joiner's former solo couple id (dead, never reused, grants nothing). Orphaned objects a solo user uploaded without ever creating a row stay in the bucket (as before; no row → nobody can read them). |
-| O-11 | Info | `profiles.allow_flirty` of the partner is readable (documented in `get_session_state`): a partner learns the other opted in before they do. Product choice; revisit if opt-in should be private until mutual. |
+| R-1 | Info | Flirty consent: whoever opts in second learns that the other had opted in (the switch turns flirty on at once). Accepted: that is what mutual consent means. Whoever opts in first learns nothing until the other does. |
 
 ## Final run
 
 ```
 tool/local_stack/start.sh && cd backend_test && dart test
-00:32 +157: All tests passed!        # with supabase/seed.sql applied
-00:32 +157: All tests passed!        # ATCHA_SKIP_SEED=1
+00:37 +178: All tests passed!        # with supabase/seed.sql applied (2026-10-02)
+00:37 +178: All tests passed!        # ATCHA_SKIP_SEED=1
 ```

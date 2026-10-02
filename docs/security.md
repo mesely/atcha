@@ -75,12 +75,28 @@ and never writable. Clients can only create rows under their own couple's
 prefix and never update them, so the row rule grants nothing forgeable.
 `memory_media.storage_path` and `profiles.avatar_path` are held to the same
 shape, so traversal paths can't reach signing or the deletion janitor.
-*Tests:* `sql_policy_test`: *cross-couple paths are denied…*, *traversal and
+*Tests (real Storage API over HTTP):* `phase4_test` *storage* group. *SQL level:* `sql_policy_test`: *cross-couple paths are denied…*, *traversal and
 malformed names are denied*, *row-based media access needs an exact
 memory_media row…*, *ex-members lose storage access immediately*;
 `lifecycle_test`: *O-2 … its photo path stays readable by both partners and
 by no one else*; `space_test`: *rejects …*; `adversarial_test`:
 *avatar_path must point…*.
+
+**Preference inference (flirty questions).** Whether one partner opted in
+to flirty content is private until both have: consent lives in
+`tone_consents` (own row readable only, scoped to the current couple), and
+every path the partner can reach (profiles, `get_session_state`,
+`play_catalog`, `start_game`, export, `HEAD` counts) shows only the mutual
+result. Accepted residual: whoever opts in second sees flirty turn on, and so
+learns the other had opted in. That is mutual consent by definition. A new
+relationship starts from "no".
+*Tests:* `phase4_test` *O-11* group; E2E `account_test` *O-11…*.
+
+**Photo metadata.** Photos are re-encoded on the device and stripped of
+EXIF/GPS/XMP and comments (`stripJpegMetadata`) before upload. The picker
+asks for no extra metadata.
+*Tests:* Flutter `jpeg_metadata_test`; E2E `memories_test` checks the stored
+object's bytes.
 
 **Entitlement spoofing.** `purchases` is service-role only and is written by
 `verify-purchase` after store validation. Premium is recomputed in SQL on every

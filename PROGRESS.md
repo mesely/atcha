@@ -1,6 +1,6 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-01. Branch: `claude/determined-maxwell-fzslsj`._
+_Last updated: 2026-10-02. Branch: `claude/eloquent-maxwell-txder4`._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
 ## Phase status
@@ -11,7 +11,7 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 | 2a. Backend: schema, RLS, RPCs, storage policies, seed content, edge functions, local test stack, security tests | **Done** |
 | 2b. Flutter foundation: tokens, theme, full component library, l10n, core infra, router shell, golden harness | **Done** |
 | 3. Vertical slice: welcome → auth → onboarding → invite/join → Today → answer → locked → reveal → reaction → history | **Done**. Verified end to end against the real local backend |
-| 4. Expansion: games/prediction UI, memories, important dates, date ideas, premium, notifications, settings | **In progress**: 3 feature agents running (play+ideas, memories+dates, premium+settings+notifications) |
+| 4. Expansion: games/prediction UI, memories, important dates, date ideas, premium, notifications, settings | **Done**. Verified against the real local backend (Storage API and the Deno `verify-purchase` included). O-11 and O-8 closed. |
 | 5–6. Polish, critic loops on rendered screens, final independent audits | Not started |
 
 ## Important decisions
@@ -26,7 +26,15 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
   - Account deletion purges the shared space immediately.
 - **Premium:** one partner's verified purchase makes the whole couple premium (`couple_is_premium`). Entitlement is computed server-side only. Purchases are written only by the `verify-purchase` and `store-notifications` edge functions after real Apple/Google verification. There is no fake-success path, and missing credentials return 503.
   - **Free tier:** daily ritual, 2 games/day, 6 free packs (gunluk, eglenceli, romantik, anilar, derin, iletisim), 50 photos.
+  - **Client purchase flow:** one app-wide `PurchaseCoordinator`: store → `verify-purchase` → `completePurchase` only after a 200 → re-read the entitlement. Transactions that arrive while signed out stay queued. The entitlement is re-read on resume and when Settings or the paywall opens. Prices are the store's strings; the monthly plan is preselected.
 - **Notifications:** an outbox table feeds the `push-dispatch` edge function, which sends via FCM. Copy is rendered server-side from `kind` plus the partner's first name only, never answer content, and is neutral with no guilt.
+  - Game rounds notify once per turn (`game_turn`) and once for results (`game_results`), never per item.
+  - The app asks for push permission once, after the first reveal.
+  - Firebase is initialised only with `--dart-define=PUSH_ENABLED=true`. Taps route via `{kind, ref_id}`.
+- **Flirty consent (O-11):** private until both opt in. Stored in `tone_consents` (own row only), scoped to one relationship. The partner sees only the mutual result. The residual inference (whoever opts in second learns the first had) is accepted as what mutual consent means.
+- **Photos:** re-encoded on device, then EXIF/GPS/XMP/comments are stripped (`stripJpegMetadata`) before upload. Signed URLs only.
+- **Results as discovery:** prediction rounds show "things you learned" (misses) as the headline. Scores count judged guesses only, in half points ("Çok yakın" = ½). Nothing ranks the partners.
+- **Destructive actions:** unlinking is two steps: an explanation with an export offer, then typing "kaldır". Account deletion requires typing "sil".
 - **Navigation:** 3 tabs, **Bugün / Oyna / Biz**. Profile and settings open from the couple mark. Premium is never a tab and never appears in a reveal.
 - **Client stack:**
   - Flutter 3.47.5 / Dart 3.13.
@@ -40,13 +48,13 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
 
 ## Files and architecture created
 
-- `supabase/migrations/` — 9 migrations (100 core … 900 jobs). The RPC/JSON contracts are listed in `docs/architecture.md`.
+- `supabase/migrations/` — 12 migrations (100 core … 900 jobs, then Phase 4: `001000_play`, `001100_notifications`, `001200_settings`). The RPC/JSON contracts are listed in `docs/architecture.md`.
 - `supabase/seed.sql` — curated Turkish corpus, idempotent:
   - 7 game types, 16 packs, 426 questions (70 daily, 356 game), 41 date ideas.
   - Ends with a self-check block.
   - Guidelines: `docs/content-guidelines.md`.
 - `supabase/functions/` — Deno edge functions `verify-purchase`, `store-notifications`, `push-dispatch`, `media-janitor`, plus `_shared/`. Also `config.toml` and `functions/.env.example`. See `docs/monetization.md`.
-- `tool/local_stack/` — local Supabase-compatible stack: Postgres 16 + real GoTrue v2.170 + PostgREST v12.2.3 + a Node gateway on :54321.
+- `tool/local_stack/` — local Supabase-compatible stack: Postgres 16 + real GoTrue v2.170 + PostgREST v12.2.3 + a Node gateway on :54321. Optionally it also runs the real Storage API (`/opt/stack/storage`) and the Deno `verify-purchase` function (see `tool/local_stack/README.md`).
   - Start it with `tool/local_stack/start.sh`. It writes its keys to `tool/.stack/env` (gitignored).
   - Docker image pulls are blocked in this sandbox, so `supabase start` is unavailable.
 - `backend_test/` — Dart package: integration and adversarial security tests over real HTTP with real JWTs.
@@ -55,27 +63,29 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
   - `core/` (failure mapping, offline outbox, analytics, Turkish casing, secure session storage, clock, prefs)
   - `design/` (tokens, typography, theme, ~35 components)
   - `l10n/` (tr/en ARB)
-- `test/` — unit, widget and golden tests. Goldens are PNGs in `test/goldens/`, rendered with real fonts.
+  - Phase 4 features: `play/` (catalog, rounds, results), `dates/` (date ideas, important dates), `memories/` (editor, detail, photo pipeline), `premium/` (store gateway, verifier, coordinator, paywall), `settings/`, `notifications/` (push service, routing, first-reveal prompt). Shared page scaffold `design/components/page.dart` and date picker `date_picker.dart`.
+- `test/` — unit, widget and golden tests. Goldens are PNGs (260) next to their tests, rendered with real fonts.
+- `test_e2e/` — real-backend E2E: 9 Phase 3 scenarios plus Phase 4 `play_test`, `memories_test` and `account_test` (8). The scenario list is in `tool/local_stack/README.md`.
 - `android/`, `ios/`, `web/` — platform scaffolds. Android intent filters are set for `https://atcha.app/i/<code>` and `atcha://i/<code>`; the iOS URL scheme is `atcha`.
 - `docs/` — `architecture.md`, `design-system.md`, `security.md`, `security-test-report.md`, `monetization.md`, `content-guidelines.md`, and `research/` (paired, agape, between, synthesis).
 
-## Tests already run (results as reported by the runs in this session)
+## Tests run (2026-10-02, all run personally in this session at commit time)
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend integration + security | `tool/local_stack/start.sh && (cd backend_test && dart test)` | **157 passed, 0 failed**, with and without the seed. Round 1 found 17 failures against the original migrations; rounds 1–2 fixed S-01…S-13 (log in `docs/security-test-report.md`). |
-| Edge functions | `cd supabase/functions && deno task test` | **85 passed, 0 failed**. `deno check`, `deno lint` and `deno fmt --check` are clean. Store/FCM calls are mocked; nothing was run against real Apple/Google/FCM. |
-| Flutter | `flutter test` | **515 passed** (unit, widget, ~200 goldens), lead-verified after Phase 3 |
-| Real-backend E2E | `tool/local_stack/start.sh && flutter test test_e2e` | **9 passed**, lead-verified on a fresh stack. Covers: two users, OTP sign-in via the SMTP catcher, onboarding, invite, answer, sealed partner answer, reveal, reaction, history, offline + restart outbox, invite edge cases, adversarial (double tap, session revoked, foreign item links) |
-| Web smoke | `tool/e2e_web/smoke.mjs` (see `tool/local_stack/README.md`) | Pass in Chromium against the local stack (welcome → OTP → onboarding → Today). One web-only input issue open (below) |
-| Flutter analyzer | `flutter analyze` | **No issues found**. Re-verified at checkpoint time. |
-| Seed | `psql … -f supabase/seed.sql`, applied twice | Applies cleanly and is idempotent; the self-check block passes |
+| Flutter analyzer | `flutter analyze` | **No issues found** |
+| Flutter | `flutter test` | **582 passed, 0 failed** (unit, widget, goldens). It was 515 after Phase 3. |
+| Backend integration + security | `tool/local_stack/start.sh && (cd backend_test && dart test)` | **178 passed, 0 failed, 0 skipped**, both with the seed and with `ATCHA_SKIP_SEED=1`. The stack ran with `STORAGE_MODE=api`, so the real Storage API tests ran. Adds `phase4_test` (21). Log: `docs/security-test-report.md` round 3. |
+| Edge functions | `cd supabase/functions && DENO_CERT=… deno task test` | **85 passed, 0 failed**. `deno check`, `deno lint` (46 files) and `deno fmt --check` (47 files) are clean. Store/FCM calls are mocked; nothing was run against real Apple/Google/FCM. |
+| Real-backend E2E | fresh `tool/local_stack/start.sh`, then `flutter test test_e2e --concurrency=1` | **17 passed, 0 skipped** (Phase 3: 9; Phase 4: play 1, memories 2, account 5). The stack ran with `STORAGE_MODE=api` and `FUNCTIONS_MODE=deno`. |
+| Web smoke | `tool/e2e_web/smoke.mjs` (see `tool/local_stack/README.md`) | **Pass** in Chromium (welcome → OTP → onboarding → Today). The known semantics input issue was seen again and recovered by reload. Phase 4 screens are not covered by the web smoke. |
+| Seed | applied by every `start.sh` | Applies cleanly; the self-check block passes |
 
 ## Known issues / open items
 
 - **Security items:** O-1, O-2 (lead decision: solo memories/photos/dates carry into the shared space; older unrevealed solo answers are discarded), O-5, O-6 and O-9 are closed. S-13 (concurrent join → raw 23505) is fixed. `item_outcome` has `partner_prediction_similarity`. `timeline` takes an `(at, id)` cursor. Details: `docs/security-test-report.md` (round 2).
-  - Still open: O-3 (hosted GoTrue needs signup rate limits or CAPTCHA), O-4 (JWT expiry), plus the info items O-7, O-8, O-10 and O-11.
-- **Storage policies** are tested in SQL only, because the local stack has no Storage API.
+  - Round 3 (Phase 4) closed O-11 (private flirty consent) and O-8 (real Storage API tests). It also fixed per-item game push spam and blank names after onboarding.
+  - Still open: O-3 (hosted GoTrue needs signup rate limits or CAPTCHA), O-4 (JWT expiry), the info items O-7 and O-10, and the accepted residual R-1 (flirty inference by the second opt-in).
 - **Visual:** the foundation-era weaknesses were fixed centrally (hidden-answer bars, segmented control, Oyna icon → puzzle, welcome brand moment, scrim, dark accent `#CC5D62`, invisible accent on the inverse hero). Still open: the CupertinoDatePicker grey selection band; the MediaTile "+N" slab.
 - **Phase 3 follow-ups (scheduled for Phase 5 polish):**
   - The "Sen" avatar initial comes from the label, not the user's name.
@@ -83,18 +93,17 @@ The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `do
   - Device vs couple timezone: answer screen "BUGÜN" label, closing line and some milestone dates use the device day instead of the couple's day.
   - The own-invite-code message is styled like an error.
   - Web with semantics on: the onboarding name field may ignore typing after the code screen until reload (engine-level).
+- **Phase 4 follow-ups (for Phase 5):**
+  - Instrument Sans has no ₺ (U+20BA). Store prices rely on the platform font fallback on devices, and goldens would show tofu (test prices use "TL"). Consider bundling a fallback with ₺.
+  - Real store/FCM paths are untested end to end: there are no App Store / Play products or FCM credentials. `verify-purchase` was exercised only up to `store_not_configured`.
+  - The web smoke covers the Phase 3 flow only. On web, purchases and push are disabled by design.
+  - Photo re-encoding (`flutter_image_compress`) is native-only. E2E and web run the metadata stripper without re-encoding.
 - **Not set up yet:** iOS Associated Domains entitlement, launcher icon, splash.
 - **External credentials missing** (documented, not invented): Supabase project URL/keys, Apple/Google sign-in, App Store / Play subscription products and API keys, FCM service account, `CRON_SECRET` + vault secrets.
 - **Test fixture:** `supabase/functions/_shared/testing/fixtures/openssl_leaf_TEST_ONLY.p8` is a throwaway test key; secret scanners may flag it.
-- **Client note:** hide pack `gunluk` (daily-only) from Play pack lists, because `start_game` would return `no_content`.
 
 ## Exact next steps
 
-1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`.
-2. **Phase 4 (in progress).** Routes and stub screens exist in `lib/app/router.dart`; the entitlement contract is in `lib/features/premium/{domain,data}`. Feature agents own:
-   - `lib/features/play` + `dates/date_ideas_*` (migration `…001000_play.sql`)
-   - `lib/features/memories` + `dates/important_dates_*` (migration `…001100_memories.sql`)
-   - `lib/features/{premium,settings,notifications}` (migration `…001200_settings.sql`, O-11 fix)
-   When they report: lead-verify analyze, `flutter test`, backend suite, `flutter test test_e2e`; review the goldens; commit.
-3. **Phase 5.** Polish pass including the Phase 3 follow-ups above. Independent Visual, HCI, accessibility, performance, content and security critic agents work on the rendered screens and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.
-4. **Phase 6.** Independent final audits (product, visual, 7-principle, HCI, architecture, backend, security, privacy, accessibility, performance, localization, monetization, QA, release). Fix blockers and re-audit.
+1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`. The optional Storage API and Deno function: see `tool/local_stack/README.md`.
+2. **Phase 5.** Polish pass, including the Phase 3 and Phase 4 follow-ups above. Independent visual, HCI, accessibility, performance, content and security critics work on the rendered screens (goldens plus `test_e2e/screens/`) and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.
+3. **Phase 6.** Independent final audits (product, visual, 7-principle, HCI, architecture, backend, security, privacy, accessibility, performance, localization, monetization, QA, release). Fix blockers and re-audit.
