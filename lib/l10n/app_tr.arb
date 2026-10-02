@@ -1340,5 +1340,97 @@
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
   "sessionResultsJudging": "Tahminler açıldı.",
-  "commonSeeAll": "Tümü"
+  "commonSeeAll": "Tümü",
+  "roundOr": "ya da",
+  "roundPartnerNotStarted": "{name} henüz başlamadı",
+  "@roundPartnerNotStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundPartnerProgress": "{name} · {done}/{total}",
+  "@roundPartnerProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundPartnerDone": "{name} bitirdi, seni bekliyor",
+  "@roundPartnerDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundStepYou": "Senin cevabın",
+  "roundStepYouShort": "Sen",
+  "roundStepGuess": "Sence {name} ne dedi?",
+  "@roundStepGuess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundStepSemantics": "{total} adımdan {index}. adım",
+  "@roundStepSemantics": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTotHint": "Dokun ya da kaydır; seçince sıradakine geçer",
+  "roundTotHintButton": "Birine dokun, sonra gönder",
+  "roundWhoHint": "İkinizden birini seç",
+  "roundFlagAsk": "Sence bu hangisi?",
+  "roundScenarioEyebrow": "Senaryo {index}",
+  "@roundScenarioEyebrow": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "roundScenarioYou": "Sen ne yapardın?",
+  "roundScenarioGuess": "Peki {name} ne yapardı?",
+  "@roundScenarioGuess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundYourPath": "Senin seçimin",
+  "roundGuessFirst": "Önce tahmin: {name} ne der?",
+  "@roundGuessFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roundGuessNowYou": "Şimdi sıra sende",
+  "roundSealedCount": "{count, plural, =1{1 cevabın mühürlendi} other{{count} cevabın mühürlendi}}",
+  "@roundSealedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roundSealedNote": "İkiniz de bitirince birlikte açılacak."
 }

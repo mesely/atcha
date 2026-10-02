@@ -2135,4 +2135,88 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commonSeeAll => 'Tümü';
+
+  @override
+  String get roundOr => 'ya da';
+
+  @override
+  String roundPartnerNotStarted(String name) {
+    return '$name henüz başlamadı';
+  }
+
+  @override
+  String roundPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String roundPartnerDone(String name) {
+    return '$name bitirdi, seni bekliyor';
+  }
+
+  @override
+  String get roundStepYou => 'Senin cevabın';
+
+  @override
+  String get roundStepYouShort => 'Sen';
+
+  @override
+  String roundStepGuess(String name) {
+    return 'Sence $name ne dedi?';
+  }
+
+  @override
+  String roundStepSemantics(int index, int total) {
+    return '$total adımdan $index. adım';
+  }
+
+  @override
+  String get roundTotHint => 'Dokun ya da kaydır; seçince sıradakine geçer';
+
+  @override
+  String get roundTotHintButton => 'Birine dokun, sonra gönder';
+
+  @override
+  String get roundWhoHint => 'İkinizden birini seç';
+
+  @override
+  String get roundFlagAsk => 'Sence bu hangisi?';
+
+  @override
+  String roundScenarioEyebrow(int index) {
+    return 'Senaryo $index';
+  }
+
+  @override
+  String get roundScenarioYou => 'Sen ne yapardın?';
+
+  @override
+  String roundScenarioGuess(String name) {
+    return 'Peki $name ne yapardı?';
+  }
+
+  @override
+  String get roundYourPath => 'Senin seçimin';
+
+  @override
+  String roundGuessFirst(String name) {
+    return 'Önce tahmin: $name ne der?';
+  }
+
+  @override
+  String get roundGuessNowYou => 'Şimdi sıra sende';
+
+  @override
+  String roundSealedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cevabın mühürlendi',
+      one: '1 cevabın mühürlendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundSealedNote => 'İkiniz de bitirince birlikte açılacak.';
 }

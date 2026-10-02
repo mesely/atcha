@@ -3445,6 +3445,126 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tümü'**
   String get commonSeeAll;
+
+  /// No description provided for @roundOr.
+  ///
+  /// In tr, this message translates to:
+  /// **'ya da'**
+  String get roundOr;
+
+  /// No description provided for @roundPartnerNotStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz başlamadı'**
+  String roundPartnerNotStarted(String name);
+
+  /// No description provided for @roundPartnerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} · {done}/{total}'**
+  String roundPartnerProgress(int done, int total, String name);
+
+  /// No description provided for @roundPartnerDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bitirdi, seni bekliyor'**
+  String roundPartnerDone(String name);
+
+  /// No description provided for @roundStepYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevabın'**
+  String get roundStepYou;
+
+  /// No description provided for @roundStepYouShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get roundStepYouShort;
+
+  /// No description provided for @roundStepGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence {name} ne dedi?'**
+  String roundStepGuess(String name);
+
+  /// No description provided for @roundStepSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} adımdan {index}. adım'**
+  String roundStepSemantics(int index, int total);
+
+  /// No description provided for @roundTotHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokun ya da kaydır; seçince sıradakine geçer'**
+  String get roundTotHint;
+
+  /// No description provided for @roundTotHintButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birine dokun, sonra gönder'**
+  String get roundTotHintButton;
+
+  /// No description provided for @roundWhoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizden birini seç'**
+  String get roundWhoHint;
+
+  /// No description provided for @roundFlagAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence bu hangisi?'**
+  String get roundFlagAsk;
+
+  /// No description provided for @roundScenarioEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo {index}'**
+  String roundScenarioEyebrow(int index);
+
+  /// No description provided for @roundScenarioYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen ne yapardın?'**
+  String get roundScenarioYou;
+
+  /// No description provided for @roundScenarioGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peki {name} ne yapardı?'**
+  String roundScenarioGuess(String name);
+
+  /// No description provided for @roundYourPath.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin seçimin'**
+  String get roundYourPath;
+
+  /// No description provided for @roundGuessFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce tahmin: {name} ne der?'**
+  String roundGuessFirst(String name);
+
+  /// No description provided for @roundGuessNowYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi sıra sende'**
+  String get roundGuessNowYou;
+
+  /// No description provided for @roundSealedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 cevabın mühürlendi} other{{count} cevabın mühürlendi}}'**
+  String roundSealedCount(int count);
+
+  /// No description provided for @roundSealedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bitirince birlikte açılacak.'**
+  String get roundSealedNote;
 }
 
 class _AppLocalizationsDelegate

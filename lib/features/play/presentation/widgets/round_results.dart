@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'rounds/round_look.dart';
+
 import '../../../../design/design.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../../question/domain/item_outcome.dart';
@@ -17,17 +19,25 @@ class RoundResults extends StatelessWidget {
   const RoundResults({
     super.key,
     required this.data,
+    required this.look,
     required this.gameTitle,
     required this.myName,
     required this.partnerName,
     required this.onOpenItem,
+    required this.onRefresh,
+    required this.onPlayAgain,
+    required this.onBackToPlay,
   });
 
   final GameRoundData data;
+  final RoundLook look;
   final String gameTitle;
   final String myName;
   final String partnerName;
   final ValueChanged<String> onOpenItem;
+  final Future<void> Function() onRefresh;
+  final VoidCallback onPlayAgain;
+  final VoidCallback onBackToPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -114,8 +124,22 @@ class RoundResults extends StatelessWidget {
       ];
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AtchaPage(
+      exit: AtchaPageExit.close,
+      onRefresh: onRefresh,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AtchaButton.primary(label: l10n.sessionPlayAgain, onPressed: onPlayAgain),
+          const SizedBox(height: AtchaSpace.sm),
+          AtchaButton.tertiary(
+            label: l10n.sessionBackToPlay,
+            expand: true,
+            onPressed: onBackToPlay,
+          ),
+        ],
+      ),
       children: [
         Eyebrow.parts([l10n.sessionResultsEyebrow, gameTitle]),
         const SizedBox(height: AtchaSpace.lg),

@@ -2158,4 +2158,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonSeeAll => 'See all';
+
+  @override
+  String get roundOr => 'or';
+
+  @override
+  String roundPartnerNotStarted(String name) {
+    return '$name hasn\'t started yet';
+  }
+
+  @override
+  String roundPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String roundPartnerDone(String name) {
+    return '$name is done and waiting for you';
+  }
+
+  @override
+  String get roundStepYou => 'Your answer';
+
+  @override
+  String get roundStepYouShort => 'You';
+
+  @override
+  String roundStepGuess(String name) {
+    return 'What do you think $name said?';
+  }
+
+  @override
+  String roundStepSemantics(int index, int total) {
+    return 'Step $index of $total';
+  }
+
+  @override
+  String get roundTotHint => 'Tap or swipe; it moves on once you pick';
+
+  @override
+  String get roundTotHintButton => 'Tap one, then send';
+
+  @override
+  String get roundWhoHint => 'Pick one of you';
+
+  @override
+  String get roundFlagAsk => 'Which is it to you?';
+
+  @override
+  String roundScenarioEyebrow(int index) {
+    return 'Scenario $index';
+  }
+
+  @override
+  String get roundScenarioYou => 'What would you do?';
+
+  @override
+  String roundScenarioGuess(String name) {
+    return 'And what would $name do?';
+  }
+
+  @override
+  String get roundYourPath => 'Your pick';
+
+  @override
+  String roundGuessFirst(String name) {
+    return 'Guess first: what would $name say?';
+  }
+
+  @override
+  String get roundGuessNowYou => 'Now it\'s your turn';
+
+  @override
+  String roundSealedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers sealed',
+      one: '1 answer sealed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundSealedNote => 'They open when you\'ve both finished.';
 }
