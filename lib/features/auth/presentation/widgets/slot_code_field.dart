@@ -144,7 +144,7 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
                 textScaler: MediaQuery.textScalerOf(context)
                     .clamp(maxScaleFactor: SlotCodeField.maxGlyphScale),
                 style: type
-                    .tabular(type.headline)
+                    .tabular(type.title2)
                     .copyWith(color: colors.textPrimary, height: 1),
               ),
       );

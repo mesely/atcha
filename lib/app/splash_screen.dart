@@ -28,7 +28,7 @@ class SplashScreen extends ConsumerWidget {
                     label: context.l10n.commonLoading,
                     child: Text(
                       context.l10n.appName,
-                      style: context.type.headline.copyWith(
+                      style: context.type.title2.copyWith(
                         color: context.colors.textPrimary,
                       ),
                     ),

@@ -28,7 +28,6 @@ class UsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).value;
     return Scaffold(
-      backgroundColor: context.colors.backgroundPrimary,
       body: switch (session) {
         null => const SizedBox.shrink(),
         final s when s.isConnected => _CoupleSpace(session: s),

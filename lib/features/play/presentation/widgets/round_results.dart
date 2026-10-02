@@ -102,7 +102,7 @@ class RoundResults extends StatelessWidget {
             result.mode == CompareMode.who
                 ? l10n.sessionSameWhoHeadline(result.same, result.compared)
                 : l10n.sessionSameHeadline(result.same, result.compared),
-            style: type.headline.copyWith(color: colors.textPrimary),
+            style: type.title2.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),

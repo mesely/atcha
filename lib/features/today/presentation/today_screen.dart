@@ -263,6 +263,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       eyebrow: itemEyebrow(context, item, today: view.payload.day ?? now),
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
       partnerName: partnerName,
+      yourName: session.me.firstName,
       yourText: quote(myValue, isMine: true),
       partnerText: quote(theirs?.value, isMine: false),
       partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),

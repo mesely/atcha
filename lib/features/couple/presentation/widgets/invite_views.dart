@@ -227,7 +227,7 @@ class JoinProblemView extends StatelessWidget {
             child: Text(
               copy.title,
               textScaler: AtchaType.displayScaler(context),
-              style: type.headline.copyWith(color: colors.textPrimary),
+              style: type.title2.copyWith(color: colors.textPrimary),
             ),
           ),
           const SizedBox(height: AtchaSpace.md),

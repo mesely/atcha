@@ -106,7 +106,7 @@ class OpenItemsScreen extends ConsumerWidget {
                         header: true,
                         child: Text(
                           l10n.openTitle,
-                          style: type.headline.copyWith(
+                          style: type.title2.copyWith(
                             color: colors.textPrimary,
                           ),
                           textScaler: AtchaType.displayScaler(context),

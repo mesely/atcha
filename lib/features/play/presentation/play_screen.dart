@@ -134,7 +134,7 @@ class PlayScreen extends ConsumerWidget {
                 header: true,
                 child: Text(
                   l10n.playTitle,
-                  style: context.type.headline.copyWith(
+                  style: context.type.title2.copyWith(
                     color: context.colors.textPrimary,
                   ),
                   textScaler: AtchaType.displayScaler(context),
