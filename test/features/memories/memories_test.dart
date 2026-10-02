@@ -11,6 +11,7 @@ import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
+import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
@@ -297,6 +298,51 @@ void main() {
         );
       },
     );
+  });
+
+  group('MemoriesScreen', () {
+    testWidgets('the gallery shows the couple\'s memories by month', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      kit.memories.memories['m-2'] = Memory(
+        id: 'm-2',
+        title: 'Balkonda çay',
+        body: 'Sabaha kadar konuştuk.',
+        happenedOn: DateTime(2024, 5, 2),
+        category: MemoryCategory.moment,
+        createdBy: TestSessions.me,
+        photos: const [],
+      );
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Anılarınız'), findsOneWidget);
+      expect(find.text('2 anı  ·  3 fotoğraf'), findsOneWidget);
+      expect(find.text('Haziran  2024'), findsOneWidget);
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+      expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
+      expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
+    });
+
+    testWidgets('no memories: the invitation to add the first one', (
+      tester,
+    ) async {
+      final kit = SpaceKit()..memories.memories.clear();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('İlk anınızı birlikte saklayın.'), findsOneWidget);
+      expect(find.text('İlk anıyı ekle'), findsOneWidget);
+    });
+
+    testWidgets('a failed load offers a retry', (tester) async {
+      final kit = SpaceKit()..memories.listFailure = const OfflineFailure();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Anılar yüklenemedi.'), findsOneWidget);
+      kit.memories.listFailure = null;
+      await tester.tap(find.text('Tekrar dene'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+    });
   });
 
   group('MemoryDetailScreen', () {

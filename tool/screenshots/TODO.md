@@ -10,7 +10,6 @@ delete its line here.
 |---|---|---|---|
 | auth | Welcome story carousel | Welcome is one screen with two buttons | `auth/welcome` |
 | memories | Photo viewer (full screen, swipe, pinch) | No viewer: tapping a photo in the detail does nothing | `memories/detail` |
-| memories | Memories gallery and its empty state | No memories list; memories appear only as Biz timeline rows | `us/new_couple`, `us/rich_timeline` |
 | settings | "Partner left" message | When the partner unlinks, the app silently returns to solo | `settings/partner_left` (solo settings) |
 | settings | Profile header with avatars, avatar upload | Not built (backend and storage policy exist) | `settings/main` |
 | today | Talk prompt and "save" after the reveal | Not built (`saved_items` does not exist) | `today/reacted_with_note` |

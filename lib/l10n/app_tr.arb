@@ -2106,5 +2106,39 @@
         "type": "String"
       }
     }
+  },
+  "memoriesTitle": "Anılarınız",
+  "memoriesCount": "{count, plural, other{{count} anı}}",
+  "@memoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesPhotoCount": "{count, plural, other{{count} fotoğraf}}",
+  "@memoriesPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesOnlyYou": "Sadece ikinize görünür",
+  "memoriesAdd": "Anı ekle",
+  "memoriesEmptyTitle": "İlk anınızı birlikte saklayın.",
+  "memoriesEmptyBody": "Bir fotoğraf, birkaç satır, küçük bir gün. Buraya koyduğunuz her şey yalnızca ikinize görünür.",
+  "memoriesEmptyAction": "İlk anıyı ekle",
+  "memoriesLoadErrorTitle": "Anılar yüklenemedi.",
+  "memoriesTileLabel": "{title}, {date}",
+  "@memoriesTileLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

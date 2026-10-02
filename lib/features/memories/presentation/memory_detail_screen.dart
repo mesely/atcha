@@ -44,7 +44,9 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
     });
     try {
       await ref.read(memoryRepositoryProvider).delete(widget.memoryId);
-      ref.invalidate(usTimelineProvider);
+      ref
+        ..invalidate(usTimelineProvider)
+        ..invalidate(memoriesProvider);
       if (!mounted) return;
       await Navigator.of(context).maybePop();
     } on Object catch (e) {

@@ -865,5 +865,15 @@
   "todayModuleGuideContinue": "Guide · pick up where you left off",
   "todayModulePremium": "Premium",
   "todayModuleYourTurn": "Your turn · {done}/{total}",
-  "deckSaid": "{name} said “{pick}”"
+  "deckSaid": "{name} said “{pick}”",
+  "memoriesTitle": "Your memories",
+  "memoriesCount": "{count, plural, =1{1 memory} other{{count} memories}}",
+  "memoriesPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "memoriesOnlyYou": "Only the two of you can see them",
+  "memoriesAdd": "Add a memory",
+  "memoriesEmptyTitle": "Keep your first memory together.",
+  "memoriesEmptyBody": "A photo, a few lines, a small day. Everything you keep here is seen only by the two of you.",
+  "memoriesEmptyAction": "Add your first memory",
+  "memoriesLoadErrorTitle": "Couldn't load your memories.",
+  "memoriesTileLabel": "{title}, {date}"
 }

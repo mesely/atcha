@@ -7,24 +7,15 @@ import 'package:intl/intl.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/design.dart';
-import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/photo_picker.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
+import 'widgets/memory_category.dart';
 import 'widgets/memory_photos.dart';
 
-/// Category labels for the editor (every category, `moment` included).
-String memoryCategoryName(AppLocalizations l10n, MemoryCategory c) =>
-    switch (c) {
-      MemoryCategory.moment => l10n.memoryCategoryMoment,
-      MemoryCategory.trip => l10n.timelineMemoryTrip,
-      MemoryCategory.date => l10n.timelineMemoryDate,
-      MemoryCategory.home => l10n.timelineMemoryHome,
-      MemoryCategory.milestone => l10n.timelineMemoryMilestone,
-      MemoryCategory.other => l10n.memoryCategoryOther,
-    };
+export 'widgets/memory_category.dart' show memoryCategoryName;
 
 /// Creates or edits a memory: title, day, kind, an optional place label and
 /// story, and up to ten photos. Text saves first; photos then upload one by

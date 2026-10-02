@@ -12,6 +12,14 @@ import '../data/memory_repository.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 
+/// The couple's memories for the gallery, the most recent day first.
+/// Empty without a couple space (nothing to show yet).
+final memoriesProvider = FutureProvider.autoDispose<List<Memory>>((ref) async {
+  final coupleId = (await ref.watch(sessionProvider.future))?.couple?.id;
+  if (coupleId == null) return const [];
+  return ref.watch(memoryRepositoryProvider).list(coupleId: coupleId);
+}, retry: (_, _) => null);
+
 /// One memory for the detail screen.
 final memoryProvider = FutureProvider.autoDispose.family<Memory, String>(
   (ref, id) => ref.watch(memoryRepositoryProvider).fetch(id),
@@ -235,7 +243,9 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     }
     final ok = await _uploadPending();
     _set((state.value ?? current).copyWith(saving: false));
-    ref.invalidate(usTimelineProvider);
+    ref
+      ..invalidate(usTimelineProvider)
+      ..invalidate(memoriesProvider);
     if (memoryId != null) ref.invalidate(memoryProvider(memoryId!));
     return ok;
   }
@@ -247,7 +257,9 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     _set(s.copyWith(saving: true, failure: () => null));
     final ok = await _uploadPending();
     _set((state.value ?? s).copyWith(saving: false));
-    ref.invalidate(usTimelineProvider);
+    ref
+      ..invalidate(usTimelineProvider)
+      ..invalidate(memoriesProvider);
     return ok;
   }
 
@@ -309,6 +321,8 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     final id = state.value?.memoryId ?? memoryId;
     if (id == null) return;
     await _repo.delete(id);
-    ref.invalidate(usTimelineProvider);
+    ref
+      ..invalidate(usTimelineProvider)
+      ..invalidate(memoriesProvider);
   }
 }
