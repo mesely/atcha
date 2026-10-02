@@ -347,13 +347,17 @@ void main() {
       expect(row.keys.toSet(), {
         'id', 'activity_id', 'couple_id', 'position', 'question_id', 'pack_id', 'format', 'mode',
         'allow_prediction', 'prompt', 'options', 'scale_labels', 'tone', 'revealed_at', 'created_at',
+        // Reviewed (round 4): the daily presentation kind, an enum copied
+        // from the catalog row at pick time; never partner-authored.
+        'presentation',
       }, reason: 'a new column here must be reviewed for pre-reveal leaks');
       expect(row['revealed_at'], isNull);
       expect(row.toString(), isNot(contains(sealedSecret)));
       expect(row.toString(), isNot(contains(sealedGuess)));
       // The catalog row it was copied from says the same thing.
-      final q = await ca.b.select('questions?id=eq.${row['question_id']}&select=prompt');
+      final q = await ca.b.select('questions?id=eq.${row['question_id']}&select=prompt,presentation');
       expect(q.single['prompt'], row['prompt']);
+      expect(row['presentation'], q.single['presentation'] ?? 'question');
       for (final t in ['reactions', 'item_views', 'prediction_verdicts']) {
         expect(await ca.b.select('$t?item_id=eq.$sealedItem'), isEmpty, reason: t);
       }
