@@ -2150,12 +2150,6 @@ abstract class AppLocalizations {
   /// **'Sence {name} ne der?'**
   String sessionGuessStep(String name);
 
-  /// No description provided for @sessionGuessHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} için tahminin'**
-  String sessionGuessHint(String name);
-
   /// No description provided for @sessionNext.
   ///
   /// In tr, this message translates to:
@@ -2336,24 +2330,6 @@ abstract class AppLocalizations {
   /// **'Kaydet'**
   String get commonSave;
 
-  /// No description provided for @commonDelete.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sil'**
-  String get commonDelete;
-
-  /// No description provided for @commonEdit.
-  ///
-  /// In tr, this message translates to:
-  /// **'Düzenle'**
-  String get commonEdit;
-
-  /// No description provided for @commonAdd.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ekle'**
-  String get commonAdd;
-
   /// No description provided for @ideasTitle.
   ///
   /// In tr, this message translates to:
@@ -2378,12 +2354,6 @@ abstract class AppLocalizations {
   /// **'Kaydedilenler'**
   String get ideasSavedFilter;
 
-  /// No description provided for @ideasSavedCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, =0{Kaydedilen yok} other{{count} kayıtlı}}'**
-  String ideasSavedCount(int count);
-
   /// No description provided for @ideasSave.
   ///
   /// In tr, this message translates to:
@@ -2395,18 +2365,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kaydedildi'**
   String get ideasSavedState;
-
-  /// No description provided for @ideasSaveSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'{title}: kaydet'**
-  String ideasSaveSemantics(String title);
-
-  /// No description provided for @ideasUnsaveSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'{title}: kaydedildi, kaldırmak için dokun'**
-  String ideasUnsaveSemantics(String title);
 
   /// No description provided for @ideasEmptyTitle.
   ///

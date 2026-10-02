@@ -1381,11 +1381,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String sessionGuessHint(String name) {
-    return 'Your guess for $name';
-  }
-
-  @override
   String get sessionNext => 'Next';
 
   @override
@@ -1519,15 +1514,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSave => 'Save';
 
   @override
-  String get commonDelete => 'Delete';
-
-  @override
-  String get commonEdit => 'Edit';
-
-  @override
-  String get commonAdd => 'Add';
-
-  @override
   String get ideasTitle => 'Date ideas';
 
   @override
@@ -1541,31 +1527,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ideasSavedFilter => 'Saved';
 
   @override
-  String ideasSavedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count saved',
-      zero: 'None saved',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get ideasSave => 'Save';
 
   @override
   String get ideasSavedState => 'Saved';
-
-  @override
-  String ideasSaveSemantics(String title) {
-    return 'Save $title';
-  }
-
-  @override
-  String ideasUnsaveSemantics(String title) {
-    return '$title: saved, tap to remove';
-  }
 
   @override
   String get ideasEmptyTitle => 'No ideas match.';

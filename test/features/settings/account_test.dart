@@ -1,8 +1,8 @@
 import 'package:atcha/core/analytics/analytics.dart';
-import 'package:atcha/design/design.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/supabase_providers.dart';
 import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/notifications/data/push_service.dart';
 import 'package:atcha/features/notifications/domain/push_route.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';

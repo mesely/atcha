@@ -1362,11 +1362,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String sessionGuessHint(String name) {
-    return '$name için tahminin';
-  }
-
-  @override
   String get sessionNext => 'Devam';
 
   @override
@@ -1499,15 +1494,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonSave => 'Kaydet';
 
   @override
-  String get commonDelete => 'Sil';
-
-  @override
-  String get commonEdit => 'Düzenle';
-
-  @override
-  String get commonAdd => 'Ekle';
-
-  @override
   String get ideasTitle => 'Buluşma fikirleri';
 
   @override
@@ -1521,31 +1507,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ideasSavedFilter => 'Kaydedilenler';
 
   @override
-  String ideasSavedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count kayıtlı',
-      zero: 'Kaydedilen yok',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get ideasSave => 'Kaydet';
 
   @override
   String get ideasSavedState => 'Kaydedildi';
-
-  @override
-  String ideasSaveSemantics(String title) {
-    return '$title: kaydet';
-  }
-
-  @override
-  String ideasUnsaveSemantics(String title) {
-    return '$title: kaydedildi, kaldırmak için dokun';
-  }
 
   @override
   String get ideasEmptyTitle => 'Bu seçimle fikir yok.';

@@ -913,14 +913,6 @@
       }
     }
   },
-  "sessionGuessHint": "{name} için tahminin",
-  "@sessionGuessHint": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "sessionNext": "Devam",
   "sessionSend": "Gönder",
   "sessionPrivacy": "Cevapların, iki taraf da bitirene kadar gizli kalır.",
@@ -1052,39 +1044,12 @@
   "sessionLoadErrorTitle": "Tur yüklenemedi.",
   "commonBack": "Geri",
   "commonSave": "Kaydet",
-  "commonDelete": "Sil",
-  "commonEdit": "Düzenle",
-  "commonAdd": "Ekle",
   "ideasTitle": "Buluşma fikirleri",
   "ideasLead": "Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.",
   "ideasPlaceAll": "Hepsi",
   "ideasSavedFilter": "Kaydedilenler",
-  "ideasSavedCount": "{count, plural, =0{Kaydedilen yok} other{{count} kayıtlı}}",
-  "@ideasSavedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "ideasSave": "Kaydet",
   "ideasSavedState": "Kaydedildi",
-  "ideasSaveSemantics": "{title}: kaydet",
-  "@ideasSaveSemantics": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "ideasUnsaveSemantics": "{title}: kaydedildi, kaldırmak için dokun",
-  "@ideasUnsaveSemantics": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
   "ideasEmptyTitle": "Bu seçimle fikir yok.",
   "ideasEmptyMessage": "Bir filtreyi kaldırınca daha fazlası görünür.",
   "ideasClearFilters": "Filtreleri temizle",
