@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/physics.dart';
 
+import '../motion.dart';
 import '../theme.dart';
 import '../tokens.dart';
 
@@ -25,10 +26,15 @@ class AtchaPressState {
 
 /// The single tap primitive behind every ATCHA control.
 ///
-/// No ink: a press scales the control to 0.98 within `fast` and the builder
-/// tints it. Keyboard focus draws a `border.strong` ring. Enter/Space
-/// activate. Semantics and the 48 dp minimum target are handled here so no
-/// control can forget them.
+/// No ink. A press sinks the control to [pressScale] within ~110 ms of
+/// touch-down; on release it springs back with a hint of bounce
+/// ([AtchaPressScale]). The builder tints it. Keyboard focus draws a ring
+/// 3 dp outside the control. Enter/Space activate. Semantics and the 48 dp
+/// minimum target are handled here so no control can forget them.
+///
+/// [haptic] plays on activation: [AtchaHaptic.selection] for choices,
+/// toggles and reactions; none for plain buttons (screens add a light
+/// impact on submit themselves).
 class AtchaPressable extends StatefulWidget {
   const AtchaPressable({
     super.key,
@@ -45,8 +51,11 @@ class AtchaPressable extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.scaleOnPress = true,
+    this.pressScale,
     this.minSize = const Size.square(AtchaSpace.minTarget),
     this.selectionHaptic = false,
+    this.haptic = AtchaHaptic.none,
+    this.focusRingColor,
   });
 
   /// Null disables the control.
@@ -67,10 +76,21 @@ class AtchaPressable extends StatefulWidget {
   final FocusNode? focusNode;
   final bool autofocus;
   final bool scaleOnPress;
+
+  /// Overrides the press scale ([AtchaMotion.pressScale]; large surfaces
+  /// pass [AtchaMotion.pressScaleSubtle]).
+  final double? pressScale;
   final Size minSize;
 
-  /// Emit a light selection tick on press (choices, reactions, toggles).
+  /// Shorthand for `haptic: AtchaHaptic.selection`.
   final bool selectionHaptic;
+
+  /// Haptic played on activation.
+  final AtchaHaptic haptic;
+
+  /// Focus ring color; defaults to `border.strong` (ivory). Pass the paper
+  /// ink when the control sits on paper.
+  final Color? focusRingColor;
 
   @override
   State<AtchaPressable> createState() => _AtchaPressableState();
@@ -89,7 +109,10 @@ class _AtchaPressableState extends State<AtchaPressable> {
 
   void _activate() {
     if (!_enabled) return;
-    if (widget.selectionHaptic) HapticFeedback.selectionClick();
+    final haptic = widget.selectionHaptic
+        ? AtchaHaptic.selection
+        : widget.haptic;
+    haptic.play();
     widget.onPressed!();
   }
 
@@ -136,7 +159,10 @@ class _AtchaPressableState extends State<AtchaPressable> {
                   borderRadius: r == BorderRadius.zero
                       ? r
                       : r + BorderRadius.circular(gap + 2),
-                  border: Border.all(color: colors.borderStrong, width: 2),
+                  border: Border.all(
+                    color: widget.focusRingColor ?? colors.borderStrong,
+                    width: 2,
+                  ),
                 ),
               ),
             ),
@@ -145,10 +171,8 @@ class _AtchaPressableState extends State<AtchaPressable> {
     );
 
     if (widget.scaleOnPress) {
-      child = AnimatedScale(
-        scale: _pressed ? motion.pressScale : 1,
-        duration: motion.fast,
-        curve: motion.fastCurve,
+      child = AtchaPressScale(
+        scale: _pressed ? (widget.pressScale ?? motion.pressScale) : 1,
         child: child,
       );
     }
@@ -212,4 +236,63 @@ class _AtchaPressableState extends State<AtchaPressable> {
       ),
     );
   }
+}
+
+/// Animates its child's scale toward [scale]: sinking (a smaller target)
+/// eases out in ~110 ms; returning to 1 runs [AtchaMotion.pressSpring], a
+/// quick settle with a hint of bounce. Reduced motion: no scale at all.
+class AtchaPressScale extends StatefulWidget {
+  const AtchaPressScale({super.key, required this.scale, required this.child});
+
+  /// Target scale.
+  final double scale;
+  final Widget child;
+
+  @override
+  State<AtchaPressScale> createState() => _AtchaPressScaleState();
+}
+
+class _AtchaPressScaleState extends State<AtchaPressScale>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController.unbounded(
+    vsync: this,
+    value: widget.scale,
+  );
+
+  @override
+  void didUpdateWidget(AtchaPressScale oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.scale == widget.scale) return;
+    if (context.motion.reduced) {
+      _c.value = 1;
+      return;
+    }
+    if (widget.scale < _c.value) {
+      _c.animateTo(
+        widget.scale,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOut,
+      );
+    } else {
+      _c.animateWith(
+        SpringSimulation(
+          AtchaMotion.pressSpring,
+          _c.value,
+          widget.scale,
+          _c.velocity,
+          tolerance: const Tolerance(distance: 0.0005, velocity: 0.01),
+        ),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      ScaleTransition(scale: _c, child: widget.child);
 }

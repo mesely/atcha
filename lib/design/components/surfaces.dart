@@ -1,0 +1,302 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+
+import '../theme.dart';
+import '../tokens.dart';
+import 'pressable.dart';
+
+/// Marks a subtree as sitting on paper (the ivory card). Components inside
+/// ask [isInverse] (or `context.onPaper`) and flip to the dark wine ink:
+/// buttons, avatars, eyebrows, quotes, placeholder bars, the accent.
+///
+/// [PaperCard], [HeroCard] and a paper `QuestionCard` provide it.
+class HeroScope extends InheritedWidget {
+  const HeroScope({super.key, this.inverse = true, required super.child});
+
+  /// False takes a subtree back off paper (a wine chip on a paper card).
+  final bool inverse;
+
+  /// True on paper.
+  static bool isInverse(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<HeroScope>()?.inverse ?? false;
+
+  @override
+  bool updateShouldNotify(HeroScope oldWidget) => inverse != oldWidget.inverse;
+}
+
+/// Paper-aware color shorthands.
+extension AtchaPaperContext on BuildContext {
+  /// True inside a [PaperCard] (or any [HeroScope]).
+  bool get onPaper => HeroScope.isInverse(this);
+
+  /// Primary ink for the current surface: ivory on wine, wine on paper.
+  Color get ink => onPaper ? colors.onPaper : colors.textPrimary;
+
+  /// Secondary ink for the current surface.
+  Color get inkSecondary =>
+      onPaper ? colors.onPaperSecondary : colors.textSecondary;
+
+  /// Tertiary ink (meta) for the current surface.
+  Color get inkTertiary =>
+      onPaper ? colors.onPaperTertiary : colors.textTertiary;
+
+  /// Hairline for the current surface.
+  Color get hairline => onPaper ? colors.paperBorder : colors.borderSubtle;
+}
+
+/// The signature surface: an ivory paper card resting on the wine table,
+/// with a warm, low, soft shadow. Carries the thing you read or answer.
+///
+/// - [tilt] rotates it slightly (radians; ±0.01–0.03 reads as hand-placed).
+/// - [stack] draws one or two sheets peeking out below, like a deck.
+/// - [onPressed] makes the whole card one target (it sinks subtly).
+///
+/// Descendants are on paper ([HeroScope]): text defaults to the wine ink.
+class PaperCard extends StatelessWidget {
+  const PaperCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(AtchaSpace.xl),
+    this.borderRadius = AtchaRadius.lgAll,
+    this.tilt = 0,
+    this.stack = 0,
+    this.onPressed,
+    this.semanticLabel,
+    this.semanticHint,
+    this.width = double.infinity,
+    this.shadow = true,
+  }) : assert(stack >= 0 && stack <= 2);
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final BorderRadius borderRadius;
+
+  /// Rotation in radians.
+  final double tilt;
+
+  /// Sheets peeking out beneath (0–2).
+  final int stack;
+  final VoidCallback? onPressed;
+  final String? semanticLabel;
+  final String? semanticHint;
+
+  /// Defaults to filling the available width; pass null to wrap the child.
+  final double? width;
+
+  /// The resting shadow. Off for paper inside paper.
+  final bool shadow;
+
+  /// How far each stacked sheet peeks out below the card.
+  static const double sheetPeek = 9;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+
+    Widget face(bool pressed) => AnimatedContainer(
+      duration: context.motion.fast,
+      width: width,
+      padding: padding,
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: pressed
+              ? [colors.paper, colors.paperShade]
+              : [colors.paperHighlight, colors.paper],
+        ),
+        boxShadow: shadow ? colors.paperShadow : null,
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: borderRadius,
+        border: Border.all(color: colors.paperBorder),
+      ),
+      child: HeroScope(
+        child: IconTheme.merge(
+          data: IconThemeData(color: colors.onPaper),
+          child: DefaultTextStyle.merge(
+            style: type.body.copyWith(color: colors.onPaper),
+            child: child,
+          ),
+        ),
+      ),
+    );
+
+    Widget card = onPressed == null
+        ? face(false)
+        : AtchaPressable(
+            onPressed: onPressed,
+            borderRadius: borderRadius,
+            semanticLabel: semanticLabel,
+            semanticHint: semanticHint,
+            pressScale: context.motion.pressScaleSubtle,
+            focusRingColor: colors.textPrimary,
+            builder: (context, state) => face(state.pressed),
+          );
+
+    if (stack > 0) {
+      Widget sheet(int depth) {
+        final inset = AtchaSpace.md * depth;
+        return Positioned(
+          left: inset,
+          right: inset,
+          top: sheetPeek * depth,
+          bottom: -sheetPeek * depth,
+          child: Transform.rotate(
+            angle: (depth.isOdd ? 1 : -1) * 0.012,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: borderRadius,
+                color: Color.lerp(
+                  colors.paperShade,
+                  colors.wine500,
+                  0.1 * depth,
+                ),
+                boxShadow: shadow ? colors.paperShadow : null,
+              ),
+            ),
+          ),
+        );
+      }
+
+      card = Padding(
+        padding: EdgeInsets.only(bottom: sheetPeek * stack),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [for (var d = stack; d >= 1; d--) sheet(d), card],
+        ),
+      );
+    }
+
+    if (tilt != 0) card = Transform.rotate(angle: tilt, child: card);
+    return card;
+  }
+}
+
+/// Translucent wine over a blur, with a hairline edge and a faint sheen:
+/// the material of the nav bar, sheets, sticky headers and floating pills.
+///
+/// It needs something behind it to blur (the backdrop, content scrolling
+/// under it); over a flat fill it reads as a slightly lighter wine.
+class GlassSurface extends StatelessWidget {
+  const GlassSurface({
+    super.key,
+    required this.child,
+    this.borderRadius = AtchaRadius.lgAll,
+    this.padding,
+    this.blur = 24,
+    this.strong = false,
+    this.border = true,
+    this.shadow = false,
+    this.tint,
+  });
+
+  final Widget child;
+  final BorderRadius borderRadius;
+  final EdgeInsetsGeometry? padding;
+
+  /// Blur sigma.
+  final double blur;
+
+  /// Denser glass, for long text (sheets, dialogs).
+  final bool strong;
+
+  /// The hairline edge.
+  final bool border;
+
+  /// A floating shadow (pills that hover over content).
+  final bool shadow;
+
+  /// Replaces the glass fill (e.g. a family world's deep tint at alpha).
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    // The sheen: a faint ivory light on the top half.
+    Widget body = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.center,
+          colors: [
+            colors.glassHighlight,
+            colors.glassHighlight.withValues(alpha: 0),
+          ],
+        ),
+      ),
+      child: padding == null ? child : Padding(padding: padding!, child: child),
+    );
+    body = ClipRRect(
+      borderRadius: borderRadius,
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        child: ColoredBox(
+          color: tint ?? (strong ? colors.glassStrong : colors.glass),
+          child: body,
+        ),
+      ),
+    );
+    if (!border && !shadow) return body;
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        border: border ? Border.all(color: colors.glassBorder) : null,
+      ),
+      child: shadow
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: borderRadius,
+                boxShadow: colors.floatingShadow,
+              ),
+              child: body,
+            )
+          : body,
+    );
+  }
+}
+
+/// Which edge of a [GlassBar] carries the hairline.
+enum GlassEdge { top, bottom, none }
+
+/// Full-width glass strip: the bottom navigation, a sticky header. The
+/// hairline sits on the edge that meets the content ([edge]).
+class GlassBar extends StatelessWidget {
+  const GlassBar({
+    super.key,
+    required this.child,
+    this.edge = GlassEdge.top,
+    this.padding = EdgeInsets.zero,
+    this.blur = 28,
+  });
+
+  final Widget child;
+  final GlassEdge edge;
+  final EdgeInsetsGeometry padding;
+  final double blur;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final side = BorderSide(color: colors.glassBorder);
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.glass,
+            border: Border(
+              top: edge == GlassEdge.top ? side : BorderSide.none,
+              bottom: edge == GlassEdge.bottom ? side : BorderSide.none,
+            ),
+          ),
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+  }
+}

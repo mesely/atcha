@@ -43,7 +43,7 @@ class PlaceholderScreen extends StatelessWidget {
                 header: true,
                 child: Text(
                   title,
-                  style: context.type.headline.copyWith(
+                  style: context.type.title2.copyWith(
                     color: context.colors.textPrimary,
                   ),
                 ),

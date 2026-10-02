@@ -556,5 +556,6 @@
   "pushPromptBody": "Only what's useful: the question is ready, your partner answered, answers can open. Change it any time in Settings.",
   "pushPromptAllow": "Turn on notifications",
   "pushPromptLater": "Not now",
-  "sessionResultsJudging": "The guesses are open."
+  "sessionResultsJudging": "The guesses are open.",
+  "commonSeeAll": "See all"
 }

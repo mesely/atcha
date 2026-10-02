@@ -1,25 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 
 import '../icons.dart';
+import '../motion.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import 'avatars.dart';
-import 'cards.dart';
+import 'surfaces.dart';
 
 /// One side of a question: who it belongs to and (once revealed) the answer.
 @immutable
 class AnswerSide {
-  const AnswerSide({required this.name, required this.role, this.image});
+  const AnswerSide({
+    required this.name,
+    required this.role,
+    this.image,
+    this.initial,
+  });
 
   /// Display label: `context.l10n.you` for you, the partner's first name.
   final String name;
   final AvatarRole role;
   final ImageProvider? image;
+
+  /// The real name (or letter) behind the avatar's initial. Needed for you,
+  /// whose [name] is the label "Sen"; defaults to [name] for the partner.
+  final String? initial;
+
+  /// The initial's source: [initial], else the partner's name. Never the
+  /// "Sen" label.
+  String? get initialSource =>
+      initial ?? (role == AvatarRole.partner ? name : null);
 }
 
-/// Who an answer belongs to: their avatar and name as an eyebrow.
+/// Who an answer belongs to: their avatar and name.
 ///
 /// Shared by [AnswerQuote], [LockedAnswer] and the reveal, so every answer on
 /// every screen starts on the same line. [trailing] puts a quiet action
@@ -41,20 +55,24 @@ class AnswerHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inverse = HeroScope.isInverse(context);
     final identity = Row(
       children: [
-        AtchaAvatar(
-          name: side.name,
+        Avatar(
+          initial: side.initialSource,
           role: side.role,
           image: side.image,
           size: AtchaIcons.scaled(context, AtchaSpace.xl),
         ),
         const SizedBox(width: AtchaSpace.sm),
         Flexible(
-          child: Eyebrow(
+          child: Text(
             side.name,
-            color: inverse ? context.colors.textOnInverseSecondary : null,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.type.subhead.copyWith(
+              color: context.inkSecondary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],
@@ -206,15 +224,11 @@ class _QuoteText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final inverse = HeroScope.isInverse(context);
     return Text(
       text,
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
-      style: context.type.quote.copyWith(
-        color: inverse ? colors.textOnInverse : colors.textPrimary,
-      ),
+      style: context.type.quote.copyWith(color: context.ink),
     );
   }
 }
@@ -266,20 +280,20 @@ class PlaceholderLines extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final inverse = HeroScope.isInverse(context);
+    final inverse = context.onPaper;
     final tone = inverse ? colors.placeholderOnInverse : colors.placeholder;
     final dots = inverse
-        ? colors.textOnInverseSecondary.withValues(alpha: 0.7)
-        : colors.textTertiary.withValues(alpha: 0.6);
+        ? colors.onPaperTertiary.withValues(alpha: 0.6)
+        : colors.textTertiary.withValues(alpha: 0.7);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (var i = 0; i < _widths.length; i++)
           Padding(
-            // Bars sit on the quote's 30 dp rhythm so nothing jumps when the
+            // Bars sit on the quote's 28 dp rhythm so nothing jumps when the
             // text arrives.
-            padding: const EdgeInsets.symmetric(vertical: 9),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Opacity(
               opacity: lineOpacity[i],
               child: FractionallySizedBox(
@@ -332,7 +346,7 @@ class _DottedRulePainter extends CustomPainter {
 /// reveal.
 ///
 /// Sequence (900 ms): placeholder lines dissolve one by one → your quote
-/// fades up 8 dp → your partner's follows 180 ms later → one oxblood hairline
+/// fades up 8 dp → your partner's follows 180 ms later → one rose rule
 /// draws under the pair → a medium haptic. Reduced motion: a 120 ms
 /// crossfade, no travel. [animate] false renders the settled state.
 ///
@@ -385,7 +399,7 @@ class _RevealPairState extends State<RevealPair>
       _controller.duration = motion.reveal;
       _controller.forward().whenComplete(() {
         if (!mounted) return;
-        HapticFeedback.mediumImpact();
+        AtchaHaptics.medium();
         SemanticsService.sendAnnouncement(
           View.of(context),
           context.l10n.revealCompleted,
@@ -453,10 +467,24 @@ class _RevealPairState extends State<RevealPair>
                 child: Opacity(
                   opacity: reduced ? rule : 1,
                   child: Container(
-                    height: AtchaSpace.hairline,
-                    color: widget.accentRule
-                        ? context.colors.accentPrimary
-                        : context.colors.borderSubtle,
+                    height: widget.accentRule ? 1.5 : AtchaSpace.hairline,
+                    decoration: BoxDecoration(
+                      borderRadius: AtchaRadius.pillAll,
+                      gradient: widget.accentRule
+                          ? LinearGradient(
+                              colors: [
+                                context.onPaper
+                                    ? context.colors.accentOnInverse
+                                    : context.colors.accentPrimary,
+                                (context.onPaper
+                                        ? context.colors.accentOnInverse
+                                        : context.colors.accentPrimary)
+                                    .withValues(alpha: 0.15),
+                              ],
+                            )
+                          : null,
+                      color: widget.accentRule ? null : context.hairline,
+                    ),
                   ),
                 ),
               ),

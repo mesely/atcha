@@ -2155,4 +2155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionResultsJudging => 'The guesses are open.';
+
+  @override
+  String get commonSeeAll => 'See all';
 }

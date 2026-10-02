@@ -282,7 +282,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         const SizedBox(height: AtchaSpace.xl),
         Text(
           localized(context, item.prompt),
-          style: type.headline.copyWith(color: colors.textPrimary),
+          style: type.title2.copyWith(color: colors.textPrimary),
           textScaler: AtchaType.displayScaler(context),
         ),
         const SizedBox(height: AtchaSpace.x2l),

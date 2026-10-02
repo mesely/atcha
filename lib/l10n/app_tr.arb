@@ -1339,5 +1339,6 @@
   "pushPromptBody": "Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar'dan istediğin zaman değiştirebilirsin.",
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
-  "sessionResultsJudging": "Tahminler açıldı."
+  "sessionResultsJudging": "Tahminler açıldı.",
+  "commonSeeAll": "Tümü"
 }

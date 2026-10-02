@@ -426,7 +426,11 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     final eyebrow = itemEyebrow(context, data.item, today: today);
     final myName = _myName(session);
     final partnerName = _partnerName(session);
-    final you = AnswerSide(name: context.l10n.you, role: AvatarRole.you);
+    final you = AnswerSide(
+      name: context.l10n.you,
+      role: AvatarRole.you,
+      initial: myName,
+    );
     final partner = AnswerSide(name: partnerName, role: AvatarRole.partner);
     final connected = session?.isConnected ?? true;
     final myValue = pending?.value ?? data.mine?.value;
@@ -772,7 +776,7 @@ class _PromptHeader extends StatelessWidget {
           header: true,
           child: Text(
             prompt,
-            style: context.type.headline.copyWith(color: colors.textPrimary),
+            style: context.type.title2.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),

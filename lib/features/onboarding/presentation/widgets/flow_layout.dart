@@ -133,7 +133,7 @@ class FlowHeader extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: type.headline.copyWith(color: colors.textPrimary),
+            style: type.title2.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),

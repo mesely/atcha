@@ -26,12 +26,16 @@ class TodayHero extends StatelessWidget {
     this.partnerText,
     this.partnerReaction,
     this.onRetry,
+    this.yourName,
   });
 
   final TodayCardState card;
   final List<String> eyebrow;
   final String prompt;
   final String partnerName;
+
+  /// Your real first name: the initial on your avatar (never "Sen").
+  final String? yourName;
 
   /// Your answer as quoted (pending or delivered).
   final String? yourText;
@@ -49,7 +53,11 @@ class TodayHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final you = AnswerSide(name: l10n.you, role: AvatarRole.you);
+    final you = AnswerSide(
+      name: l10n.you,
+      role: AvatarRole.you,
+      initial: yourName,
+    );
     final partner = AnswerSide(name: partnerName, role: AvatarRole.partner);
     final answer = AtchaButton.primary(
       label: l10n.todayAnswer,

@@ -16,6 +16,15 @@ const _delegates = <LocalizationsDelegate<Object>>[
   GlobalCupertinoLocalizations.delegate,
 ];
 
+final ThemeData _theme = buildAtchaTheme();
+
+/// Starts decoding the backdrop grain before the first frame needs it, and
+/// lists the bundled fonts' licenses on the licenses page.
+void _prepareDesign() {
+  AtchaTextures.ensureLoaded();
+  registerAtchaFontLicenses();
+}
+
 /// Turkish first; English only when the device asks for it.
 Locale resolveAtchaLocale(Locale? device, Iterable<Locale> supported) =>
     device?.languageCode == 'en' ? const Locale('en') : const Locale('tr');
@@ -31,11 +40,13 @@ class AtchaApp extends ConsumerWidget {
       ..watch(purchaseCoordinatorProvider)
       // Keeps the device registered and opens tapped notifications.
       ..watch(pushCoordinatorProvider);
+    _prepareDesign();
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
-      theme: buildAtchaTheme(Brightness.light),
-      darkTheme: buildAtchaTheme(Brightness.dark),
+      // One identity theme in both system modes: the wine world.
+      theme: _theme,
+      color: AtchaPalette.wine900,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,
@@ -50,10 +61,11 @@ class ConfigErrorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _prepareDesign();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildAtchaTheme(Brightness.light),
-      darkTheme: buildAtchaTheme(Brightness.dark),
+      theme: _theme,
+      color: AtchaPalette.wine900,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,

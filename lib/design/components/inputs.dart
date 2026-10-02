@@ -5,9 +5,13 @@ import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import 'pressable.dart';
+import 'selection.dart';
+import 'surfaces.dart';
 
-/// Quiet filled shell shared by text inputs: `surface.secondary`, radius md,
-/// a `border.strong` hairline on focus, `error` with icon + text on error.
+/// Shell shared by text inputs: a faint veil with a hairline edge; on
+/// focus the edge brightens and a soft halo appears; on error a terracotta
+/// edge plus an icon and a line of text. Paper-aware: on a paper card the
+/// veil and edges switch to the wine ink.
 class _FieldShell extends StatefulWidget {
   const _FieldShell({
     required this.focusNode,
@@ -16,6 +20,7 @@ class _FieldShell extends StatefulWidget {
     this.error,
     this.footer,
     this.enabled = true,
+    this.leading,
   });
 
   final FocusNode focusNode;
@@ -24,6 +29,7 @@ class _FieldShell extends StatefulWidget {
   final String? error;
   final Widget? footer;
   final bool enabled;
+  final IconData? leading;
 
   @override
   State<_FieldShell> createState() => _FieldShellState();
@@ -57,14 +63,21 @@ class _FieldShellState extends State<_FieldShell> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    final onPaper = context.onPaper;
+    final ink = context.ink;
     final focused = widget.focusNode.hasFocus;
     final hasError = widget.error != null;
+    final danger = onPaper ? colors.roseDeep : colors.error;
     final borderColor = hasError
-        ? colors.error
-        : (focused ? colors.borderStrong : colors.surfaceSecondary);
+        ? danger
+        : focused
+        ? ink.withValues(alpha: onPaper ? 0.55 : 0.6)
+        : (onPaper
+              ? colors.paperBorder.withValues(alpha: 0.14)
+              : colors.glassBorder);
 
     return Opacity(
-      opacity: widget.enabled ? 1 : 0.38,
+      opacity: widget.enabled ? 1 : 0.45,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -72,7 +85,10 @@ class _FieldShellState extends State<_FieldShell> {
           if (widget.label != null) ...[
             Text(
               widget.label!,
-              style: type.bodySmall.copyWith(color: colors.textSecondary),
+              style: type.subhead.copyWith(
+                color: context.inkSecondary,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             const SizedBox(height: AtchaSpace.sm),
           ],
@@ -80,21 +96,46 @@ class _FieldShellState extends State<_FieldShell> {
             duration: context.motion.fast,
             padding: const EdgeInsets.symmetric(
               horizontal: AtchaSpace.lg,
-              vertical: AtchaSpace.md,
+              vertical: AtchaSpace.md + 2,
             ),
             constraints: const BoxConstraints(
               minHeight: AtchaSpace.buttonHeight,
             ),
             decoration: BoxDecoration(
-              color: colors.surfaceSecondary,
+              color: ink.withValues(
+                alpha: onPaper
+                    ? (focused ? 0.06 : 0.045)
+                    : (focused ? 0.1 : 0.065),
+              ),
               borderRadius: AtchaRadius.mdAll,
               border: Border.all(color: borderColor),
+              boxShadow: focused && !hasError
+                  ? [
+                      BoxShadow(
+                        color: ink.withValues(alpha: 0.08),
+                        spreadRadius: 4,
+                      ),
+                    ]
+                  : null,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                widget.child,
+                if (widget.leading == null)
+                  widget.child
+                else
+                  Row(
+                    children: [
+                      Icon(
+                        widget.leading,
+                        size: AtchaIcons.scaled(context, 20),
+                        color: context.inkTertiary,
+                      ),
+                      const SizedBox(width: AtchaSpace.md),
+                      Expanded(child: widget.child),
+                    ],
+                  ),
                 if (widget.footer != null) ...[
                   const SizedBox(height: AtchaSpace.sm),
                   widget.footer!,
@@ -113,15 +154,15 @@ class _FieldShellState extends State<_FieldShell> {
                     padding: const EdgeInsets.only(top: 1),
                     child: Icon(
                       AtchaIcons.failed,
-                      size: AtchaIcons.scaled(context, 14),
-                      color: colors.error,
+                      size: AtchaIcons.scaled(context, 15),
+                      color: danger,
                     ),
                   ),
                   const SizedBox(width: AtchaSpace.sm),
                   Expanded(
                     child: Text(
                       widget.error!,
-                      style: type.caption.copyWith(color: colors.error),
+                      style: type.footnote.copyWith(color: danger),
                     ),
                   ),
                 ],
@@ -149,7 +190,7 @@ InputDecoration atchaBareInputDecoration(BuildContext context, {String? hint}) {
     filled: false,
     contentPadding: EdgeInsets.zero,
     hintText: hint,
-    hintStyle: type.body.copyWith(color: context.colors.textTertiary),
+    hintStyle: type.body.copyWith(color: context.inkTertiary),
     border: InputBorder.none,
     enabledBorder: InputBorder.none,
     focusedBorder: InputBorder.none,
@@ -174,7 +215,7 @@ mixin _OwnedFocus<T extends StatefulWidget> on State<T> {
   }
 }
 
-/// Single-line text input.
+/// Single-line text input, on wine or on paper.
 class AtchaTextField extends StatefulWidget {
   const AtchaTextField({
     super.key,
@@ -193,6 +234,7 @@ class AtchaTextField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.autofocus = false,
+    this.leading,
   });
 
   final TextEditingController? controller;
@@ -211,6 +253,9 @@ class AtchaTextField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final bool autofocus;
 
+  /// A leading glyph inside the field (search, mail).
+  final IconData? leading;
+
   @override
   State<AtchaTextField> createState() => _AtchaTextFieldState();
 }
@@ -222,13 +267,14 @@ class _AtchaTextFieldState extends State<AtchaTextField>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final type = context.type;
+    final colors = context.colors;
     return _FieldShell(
       focusNode: focusNode,
       label: widget.label,
       error: widget.error,
       enabled: widget.enabled,
+      leading: widget.leading,
       child: TextField(
         controller: widget.controller,
         focusNode: focusNode,
@@ -241,18 +287,20 @@ class _AtchaTextFieldState extends State<AtchaTextField>
         autofocus: widget.autofocus,
         onChanged: widget.onChanged,
         onSubmitted: widget.onSubmitted,
+        cursorColor: context.onPaper ? colors.roseDeep : colors.rose,
         inputFormatters: [
           if (widget.maxLength != null)
             LengthLimitingTextInputFormatter(widget.maxLength),
         ],
-        style: type.body.copyWith(color: colors.textPrimary),
+        style: type.body.copyWith(color: context.ink),
         decoration: atchaBareInputDecoration(context, hint: widget.hint),
       ),
     );
   }
 }
 
-/// Multi-line answer composer: grows with its content, counts characters.
+/// Multi-line composer: grows with its content, counts characters. On
+/// wine or on paper.
 class AtchaTextArea extends StatefulWidget {
   const AtchaTextArea({
     super.key,
@@ -313,9 +361,7 @@ class _AtchaTextAreaState extends State<AtchaTextArea>
               textAlign: TextAlign.end,
               style: type
                   .tabular(type.caption)
-                  .copyWith(
-                    color: near ? colors.textPrimary : colors.textTertiary,
-                  ),
+                  .copyWith(color: near ? context.ink : context.inkTertiary),
             ),
           );
         },
@@ -330,15 +376,252 @@ class _AtchaTextAreaState extends State<AtchaTextArea>
         keyboardType: TextInputType.multiline,
         textCapitalization: TextCapitalization.sentences,
         onChanged: widget.onChanged,
+        cursorColor: context.onPaper ? colors.roseDeep : colors.rose,
         inputFormatters: [LengthLimitingTextInputFormatter(widget.maxLength)],
-        style: type.body.copyWith(color: colors.textPrimary),
+        style: type.body.copyWith(color: context.ink),
         decoration: atchaBareInputDecoration(context, hint: widget.hint),
       ),
     );
   }
 }
 
-/// Full-width selectable row with a radio-like indicator. 56 dp minimum.
+/// One-time code entry: [length] boxes over one hidden field, so typing,
+/// deleting, pasting and SMS autofill all work as in a normal field.
+///
+/// The active box brightens; filled boxes show the character in the code
+/// face (tabular, slashed zero). [error] shakes nothing: it tints the boxes
+/// terracotta and says what happened underneath.
+class AtchaCodeField extends StatefulWidget {
+  const AtchaCodeField({
+    super.key,
+    this.length = 6,
+    this.controller,
+    this.focusNode,
+    this.onChanged,
+    this.onCompleted,
+    this.error,
+    this.autofocus = false,
+    this.enabled = true,
+    this.keyboardType = TextInputType.number,
+    this.semanticLabel,
+  });
+
+  final int length;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final ValueChanged<String>? onChanged;
+
+  /// Called once every box is filled.
+  final ValueChanged<String>? onCompleted;
+  final String? error;
+  final bool autofocus;
+  final bool enabled;
+  final TextInputType keyboardType;
+  final String? semanticLabel;
+
+  @override
+  State<AtchaCodeField> createState() => _AtchaCodeFieldState();
+}
+
+class _AtchaCodeFieldState extends State<AtchaCodeField>
+    with _OwnedFocus<AtchaCodeField> {
+  TextEditingController? _ownedController;
+
+  TextEditingController get _controller =>
+      widget.controller ?? (_ownedController ??= TextEditingController());
+
+  @override
+  FocusNode? get externalFocusNode => widget.focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_changed);
+    focusNode.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_changed);
+    focusNode.removeListener(_changed);
+    _ownedController?.dispose();
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final onPaper = context.onPaper;
+    final ink = context.ink;
+    final text = _controller.text;
+    final focused = focusNode.hasFocus;
+    final danger = onPaper ? colors.roseDeep : colors.error;
+    final hasError = widget.error != null;
+
+    final field = Opacity(
+      opacity: 0,
+      child: TextField(
+        controller: _controller,
+        focusNode: focusNode,
+        enabled: widget.enabled,
+        autofocus: widget.autofocus,
+        keyboardType: widget.keyboardType,
+        autofillHints: const [AutofillHints.oneTimeCode],
+        showCursor: false,
+        enableInteractiveSelection: false,
+        inputFormatters: [LengthLimitingTextInputFormatter(widget.length)],
+        onChanged: (v) {
+          widget.onChanged?.call(v);
+          if (v.length == widget.length) widget.onCompleted?.call(v);
+        },
+        decoration: atchaBareInputDecoration(context),
+        style: const TextStyle(color: Colors.transparent),
+      ),
+    );
+
+    final boxes = LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = AtchaSpace.sm;
+        final width =
+            ((constraints.maxWidth - gap * (widget.length - 1)) / widget.length)
+                .clamp(36.0, 56.0);
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (var i = 0; i < widget.length; i++) ...[
+              if (i > 0) const SizedBox(width: gap),
+              _CodeBox(
+                width: width,
+                char: i < text.length ? text[i] : null,
+                active:
+                    focused &&
+                    (i == text.length ||
+                        (i == widget.length - 1 &&
+                            text.length == widget.length)),
+                error: hasError,
+                ink: ink,
+                danger: danger,
+                onPaper: onPaper,
+                style: type.code,
+              ),
+            ],
+          ],
+        );
+      },
+    );
+
+    return Opacity(
+      opacity: widget.enabled ? 1 : 0.45,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            label: widget.semanticLabel,
+            value: text,
+            textField: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.enabled ? focusNode.requestFocus : null,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  ExcludeSemantics(child: boxes),
+                  Positioned.fill(child: field),
+                ],
+              ),
+            ),
+          ),
+          if (hasError) ...[
+            const SizedBox(height: AtchaSpace.md),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                widget.error!,
+                textAlign: TextAlign.center,
+                style: type.footnote.copyWith(color: danger),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CodeBox extends StatelessWidget {
+  const _CodeBox({
+    required this.width,
+    required this.char,
+    required this.active,
+    required this.error,
+    required this.ink,
+    required this.danger,
+    required this.onPaper,
+    required this.style,
+  });
+
+  final double width;
+  final String? char;
+  final bool active;
+  final bool error;
+  final Color ink;
+  final Color danger;
+  final bool onPaper;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final border = error
+        ? danger
+        : active
+        ? ink.withValues(alpha: 0.7)
+        : (onPaper
+              ? colors.paperBorder.withValues(alpha: 0.14)
+              : colors.glassBorder);
+    return AnimatedContainer(
+      duration: context.motion.fast,
+      width: width,
+      height: width * 1.22,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: ink.withValues(alpha: char != null || active ? 0.1 : 0.055),
+        borderRadius: BorderRadius.circular(width * 0.28),
+        border: Border.all(color: border, width: active ? 1.5 : 1),
+      ),
+      child: char != null
+          ? Text(
+              char!,
+              textScaler: TextScaler.noScaling,
+              style: style.copyWith(
+                color: error ? danger : ink,
+                letterSpacing: 0,
+                fontSize: width * 0.52,
+                height: 1,
+              ),
+            )
+          : active
+          ? Container(
+              width: 2,
+              height: width * 0.5,
+              decoration: BoxDecoration(
+                color: onPaper ? colors.roseDeep : colors.rose,
+                borderRadius: AtchaRadius.pillAll,
+              ),
+            )
+          : null,
+    );
+  }
+}
+
+/// Full-width selectable answer row (legacy API; renders an
+/// [AnswerOptionTile]).
 class ChoiceOption extends StatelessWidget {
   const ChoiceOption({
     super.key,
@@ -346,6 +629,7 @@ class ChoiceOption extends StatelessWidget {
     required this.selected,
     required this.onPressed,
     this.detail,
+    this.leading,
   });
 
   final String label;
@@ -354,113 +638,20 @@ class ChoiceOption extends StatelessWidget {
 
   /// Optional quiet line under the label.
   final String? detail;
+  final Widget? leading;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final motion = context.motion;
-    return AtchaPressable(
-      onPressed: onPressed,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      selectionHaptic: true,
-      semanticLabel: detail == null ? label : '$label. $detail',
-      excludeChildSemantics: true,
-      minSize: const Size(double.infinity, AtchaSpace.buttonHeight),
-      builder: (context, state) => AnimatedOpacity(
-        duration: motion.fast,
-        opacity: state.enabled ? 1 : 0.38,
-        child: AnimatedContainer(
-          duration: motion.fast,
-          curve: motion.fastCurve,
-          constraints: const BoxConstraints(minHeight: AtchaSpace.buttonHeight),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.md,
-          ),
-          decoration: BoxDecoration(
-            color: state.highlighted
-                ? Color.alphaBlend(colors.pressOverlay, colors.surfacePrimary)
-                : colors.surfacePrimary,
-            borderRadius: AtchaRadius.mdAll,
-            border: Border.all(
-              color: selected ? colors.borderStrong : colors.borderSubtle,
-              width: selected ? 1.5 : AtchaSpace.hairline,
-            ),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: (selected ? type.bodyStrong : type.body).copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                    if (detail != null)
-                      Text(
-                        detail!,
-                        style: type.bodySmall.copyWith(
-                          color: colors.textTertiary,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.lg),
-              _RadioMark(selected: selected),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AnswerOptionTile(
+    label: label,
+    selected: selected,
+    onPressed: onPressed,
+    detail: detail,
+    leading: leading,
+  );
 }
 
-class _RadioMark extends StatelessWidget {
-  const _RadioMark({required this.selected});
-
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final motion = context.motion;
-    return AnimatedContainer(
-      duration: motion.fast,
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: selected ? colors.surfaceInverse : null,
-        border: Border.all(
-          color: selected ? colors.surfaceInverse : colors.textTertiary,
-          width: 1.5,
-        ),
-      ),
-      alignment: Alignment.center,
-      child: AnimatedScale(
-        duration: motion.fast,
-        scale: selected ? 1 : 0,
-        child: Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: colors.textOnInverse,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 1–[steps] scale with large circular targets and end labels.
+/// 1–[steps] scale with large circular targets and end labels. The chosen
+/// step becomes an ivory coin with a spring.
 class ScalePicker extends StatelessWidget {
   const ScalePicker({
     super.key,
@@ -483,7 +674,9 @@ class ScalePicker extends StatelessWidget {
     final type = context.type;
     final motion = context.motion;
     final l10n = context.l10n;
-    final labelStyle = type.caption.copyWith(color: colors.textTertiary);
+    final onPaper = context.onPaper;
+    final ink = context.ink;
+    final labelStyle = type.caption.copyWith(color: context.inkTertiary);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -507,30 +700,43 @@ class ScalePicker extends StatelessWidget {
                 excludeChildSemantics: true,
                 builder: (context, state) {
                   final selected = value == i;
-                  return AnimatedContainer(
-                    duration: motion.fast,
-                    width: 52,
-                    height: 52,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: selected
-                          ? colors.surfaceInverse
-                          : (state.highlighted ? colors.pressOverlay : null),
-                      border: Border.all(
+                  final fill = onPaper ? colors.wine900 : colors.paperHighlight;
+                  return AnimatedScale(
+                    duration: motion.slow,
+                    curve: motion.snapCurve,
+                    scale: selected ? 1.08 : 1,
+                    child: AnimatedContainer(
+                      duration: motion.base,
+                      curve: motion.curve,
+                      width: 52,
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
                         color: selected
-                            ? colors.surfaceInverse
-                            : colors.borderSubtle,
+                            ? fill
+                            : ink.withValues(
+                                alpha: state.highlighted ? 0.12 : 0.06,
+                              ),
+                        border: Border.all(
+                          color: selected
+                              ? fill
+                              : (onPaper
+                                    ? colors.paperBorder
+                                    : colors.glassBorder),
+                        ),
                       ),
-                    ),
-                    child: Text(
-                      '$i',
-                      textScaler: TextScaler.noScaling,
-                      style: type.quote.copyWith(
-                        color: selected
-                            ? colors.textOnInverse
-                            : colors.textPrimary,
-                        height: 1,
+                      child: Text(
+                        '$i',
+                        textScaler: TextScaler.noScaling,
+                        style: type.title3.copyWith(
+                          color: selected
+                              ? (onPaper
+                                    ? colors.paperHighlight
+                                    : colors.wine900)
+                              : ink,
+                          height: 1,
+                        ),
                       ),
                     ),
                   );

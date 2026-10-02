@@ -109,7 +109,7 @@ void main() {
     }
   });
 
-  testWidgets('avatars flip on the inverse surface', (tester) async {
+  testWidgets('avatars flip on paper', (tester) async {
     await pumpScreen(
       tester,
       const Scaffold(
@@ -118,7 +118,7 @@ void main() {
         ),
       ),
     );
-    const colors = AtchaColors.light;
+    const colors = AtchaColors.wine;
     final box = tester.widget<Container>(
       find
           .descendant(
@@ -128,7 +128,42 @@ void main() {
           .first,
     );
     final border = (box.decoration! as BoxDecoration).border! as Border;
-    expect(border.top.color, colors.textOnInverse);
+    // The partner's rose ring deepens so it still reads on ivory.
+    expect(border.top.color, colors.partnerOnPaper);
+  });
+
+  testWidgets('the you avatar never takes its initial from the "Sen" label', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      const Scaffold(
+        body: Column(
+          children: [
+            AnswerHeader(
+              side: AnswerSide(name: 'Sen', role: AvatarRole.you),
+            ),
+            AnswerHeader(
+              side: AnswerSide(
+                name: 'Sen',
+                role: AvatarRole.you,
+                initial: 'Selman',
+              ),
+            ),
+            AnswerHeader(side: partner),
+          ],
+        ),
+      ),
+    );
+    // No initial without a real name; the real name's letter with one; the
+    // partner's from their name.
+    expect(find.text('S'), findsOneWidget);
+    expect(find.text('H'), findsOneWidget);
+    final initials = tester
+        .widgetList<Avatar>(find.byType(Avatar))
+        .map((a) => Avatar.initialsOf(a.initial))
+        .toList();
+    expect(initials, ['', 'S', 'H']);
   });
 
   testWidgets('AnswerQuote collapses to maxLines with a trailing action', (
@@ -281,28 +316,26 @@ void main() {
     });
   }
 
-  test('dark accent meets 4.5:1 on the dark page and card', () {
-    double contrast(Color a, Color b) {
-      final la = a.computeLuminance();
-      final lb = b.computeLuminance();
-      final hi = la > lb ? la : lb;
-      final lo = la > lb ? lb : la;
-      return (hi + 0.05) / (lo + 0.05);
-    }
+  test(
+    'the rose accent meets 4.5:1 on the wine page and card, and on paper',
+    () {
+      double contrast(Color a, Color b) {
+        final la = a.computeLuminance();
+        final lb = b.computeLuminance();
+        final hi = la > lb ? la : lb;
+        final lo = la > lb ? lb : la;
+        return (hi + 0.05) / (lo + 0.05);
+      }
 
-    const dark = AtchaColors.dark;
-    expect(
-      contrast(dark.accentPrimary, dark.backgroundPrimary),
-      greaterThan(4.5),
-    );
-    expect(contrast(dark.accentPrimary, dark.surfacePrimary), greaterThan(4.5));
-    expect(contrast(dark.accentPrimary, dark.surfaceElevated), greaterThan(3));
-    const light = AtchaColors.light;
-    expect(
-      contrast(light.accentPrimary, light.surfacePrimary),
-      greaterThan(4.5),
-    );
-  });
+      const c = AtchaColors.wine;
+      expect(contrast(c.accentPrimary, c.backgroundPrimary), greaterThan(4.5));
+      expect(contrast(c.accentPrimary, c.surfacePrimary), greaterThan(4.5));
+      expect(contrast(c.accentPrimary, c.surfaceElevated), greaterThan(4.5));
+      expect(contrast(c.accentOnInverse, c.surfaceInverse), greaterThan(4.5));
+      // Light and dark system modes get the same identity palette.
+      expect(identical(AtchaColors.light, AtchaColors.dark), isTrue);
+    },
+  );
 }
 
 void _noop() {}
