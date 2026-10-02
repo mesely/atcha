@@ -5,11 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../dates/data/important_dates_repository.dart';
+import '../../dates/domain/important_date.dart' hide daysBetween;
+import '../../insights/presentation/insights_providers.dart';
+import '../../saved/presentation/saved_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/us_cache.dart';
 import '../data/us_repository.dart';
 import '../domain/calendar.dart';
-import '../domain/insight_facts.dart';
 import '../domain/milestones.dart';
 import '../domain/month_insights.dart';
 import '../domain/timeline_entry.dart';
@@ -21,6 +24,9 @@ const timelinePageSize = 30;
 
 /// Rows read around "a year ago today".
 const onThisDayPageSize = 10;
+
+/// Memories shown in the Biz photo strip.
+const recentMemoriesCount = 7;
 
 /// These providers surface their own errors (retry button, cached fallback),
 /// so Riverpod's automatic retry stays off: it would flicker the screen
@@ -56,6 +62,7 @@ class UsTimelineState {
     this.loadingMore = false,
     this.loadMoreError,
     this.stale = false,
+    this.recentMemories = const [],
   });
 
   /// Loaded entries in server order (newest `at` first), no duplicates.
@@ -71,6 +78,10 @@ class UsTimelineState {
   /// Showing the cached first page because the network failed.
   final bool stale;
 
+  /// The newest memories (by when they were added), for the photo strip.
+  /// Read with the first page, so a new or edited memory shows in both.
+  final List<MemoryEntry> recentMemories;
+
   UsTimelineState copyWith({
     List<TimelineEntry>? entries,
     bool? hasMore,
@@ -83,6 +94,7 @@ class UsTimelineState {
     loadingMore: loadingMore ?? this.loadingMore,
     loadMoreError: loadMoreError == null ? this.loadMoreError : loadMoreError(),
     stale: stale ?? this.stale,
+    recentMemories: recentMemories,
   );
 }
 
@@ -113,6 +125,7 @@ class UsTimelineController extends AsyncNotifier<UsTimelineState> {
         entries: _dedupe(cached),
         hasMore: cached.length >= timelinePageSize,
         stale: true,
+        recentMemories: _memoriesOf(cached),
       );
     }
   }
@@ -120,14 +133,21 @@ class UsTimelineController extends AsyncNotifier<UsTimelineState> {
   /// Fetches and caches the first page. Null when [gen] was superseded
   /// meanwhile (a build is never superseded by a refresh: both are fresh).
   Future<UsTimelineState?> _fetchFirst(String userId, [int? gen]) async {
-    final page = await ref
-        .read(usRepositoryProvider)
-        .fetchTimeline(limit: timelinePageSize);
+    final repo = ref.read(usRepositoryProvider);
+    // The memories strip is its own small read (memories only), so a
+    // busy month of answers never pushes the photos out of it. It is
+    // optional: without it the strip falls back to the page's memories.
+    final memories = repo
+        .fetchTimeline(limit: recentMemoriesCount, types: const ['memory'])
+        .then<List<TimelineEntry>?>((m) => m, onError: (Object _) => null);
+    final page = await repo.fetchTimeline(limit: timelinePageSize);
+    final recent = await memories;
     if (!ref.mounted || (gen != null && gen != _generation)) return null;
     unawaited(ref.read(usCacheProvider).saveFirstPage(userId, page));
     return UsTimelineState(
       entries: _dedupe(page),
       hasMore: page.length >= timelinePageSize,
+      recentMemories: _memoriesOf(recent ?? page),
     );
   }
 
@@ -190,7 +210,10 @@ class UsTimelineController extends AsyncNotifier<UsTimelineState> {
     ref
       ..invalidate(usTodayProvider)
       ..invalidate(usInsightsProvider)
-      ..invalidate(usOnThisDayProvider);
+      ..invalidate(usOnThisDayProvider)
+      ..invalidate(usUpcomingDatesProvider)
+      ..invalidate(insightsOverviewProvider)
+      ..invalidate(savedItemsProvider);
     try {
       final next = await _fetchFirst(userId, gen);
       if (next != null) state = AsyncData(next);
@@ -206,6 +229,9 @@ class UsTimelineController extends AsyncNotifier<UsTimelineState> {
   /// Retry after a failed first load.
   void retry() => ref.invalidateSelf();
 }
+
+List<MemoryEntry> _memoriesOf(List<TimelineEntry> entries) =>
+    entries.whereType<MemoryEntry>().take(recentMemoriesCount).toList();
 
 List<TimelineEntry> _dedupe(List<TimelineEntry> entries) {
   final seen = <String>{};
@@ -262,10 +288,31 @@ final usOnThisDayProvider = FutureProvider<AnswerEntry?>((ref) async {
         .fetchTimeline(
           before: onThisDayCursor(today),
           limit: onThisDayPageSize,
+          types: const ['answer'],
         );
     return findOnThisDay(page, today);
   } on Object {
     return null;
+  }
+}, retry: _noRetry);
+
+/// Important dates for the "Yaklaşan" shelf, soonest first. Null while
+/// loading; an empty list when they can't be read (the shelf then invites
+/// instead of erroring: dates are a secondary read on Biz).
+final usUpcomingDatesProvider = FutureProvider<List<ImportantDate>>((
+  ref,
+) async {
+  final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+  if (couple == null) return const [];
+  final today = ref.watch(usTodayProvider);
+  try {
+    final dates = await ref.read(importantDatesRepositoryProvider).fetch();
+    return [
+      for (final d in sortByNext(dates, today))
+        if (d.nextOccurrence(today) != null) d,
+    ];
+  } on Object {
+    return const [];
   }
 }, retry: _noRetry);
 
@@ -296,7 +343,6 @@ final usTimelineViewProvider = Provider<AsyncValue<UsTimelineView>>((ref) {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple));
   final today = ref.watch(usTodayProvider);
   final insights = ref.watch(usInsightsProvider).value;
-  final catalog = ref.watch(usCatalogProvider).value ?? UsCatalog.empty;
   final onThisDay = ref.watch(usOnThisDayProvider).value;
   return timeline.whenData((t) {
     final milestones = pastMilestones(
@@ -308,15 +354,13 @@ final usTimelineViewProvider = Provider<AsyncValue<UsTimelineView>>((ref) {
       answeredTogetherTotal: insights?.totals.answeredTogether,
       onThisDay: onThisDay,
     );
-    final facts = insights == null
-        ? const <InsightFact>[]
-        : insightFacts(insights, packTitles: catalog.packs);
+    // "Bu ay" lives in the insights teaser above the story now; the
+    // timeline is the story alone.
     return UsTimelineView(
       rows: buildTimelineRows(
         entries: t.entries,
         milestones: milestones,
         today: today,
-        facts: facts,
       ),
       isEmpty: t.entries.isEmpty,
       hasMore: t.hasMore,

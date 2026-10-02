@@ -32,6 +32,9 @@ class FakeUsRepository implements UsRepository {
 
   final List<DateTime?> timelineCalls = [];
 
+  /// The `p_types` of each timeline call, in order.
+  final List<List<String>> timelineTypeCalls = [];
+
   /// The `p_before_id` of each timeline call, in order.
   final List<String?> timelineCursorIds = [];
   int insightsCalls = 0;
@@ -50,8 +53,10 @@ class FakeUsRepository implements UsRepository {
     DateTime? before,
     String? beforeId,
     int limit = 30,
+    List<String> types = timelineTypes,
   }) async {
     timelineCalls.add(before);
+    timelineTypeCalls.add(types);
     timelineCursorIds.add(beforeId);
     await gate?.future;
     if (failure case final f?) throw f;
@@ -66,7 +71,7 @@ class FakeUsRepository implements UsRepository {
 
     final page = [
       for (final r in rows)
-        if (after(r)) r,
+        if (types.contains(r['type']) && after(r)) r,
     ].take(limit.clamp(1, 100));
     return parseTimelinePage(page.toList());
   }
@@ -242,6 +247,79 @@ abstract final class UsFixtures {
     },
   };
 
+  static Map<String, Object?> guide(
+    String id,
+    DateTime day, {
+    required String title,
+    String art = 'candle',
+    String category = 'appreciation',
+    int total = 3,
+  }) => {
+    'type': 'guide',
+    'id': id,
+    'at': DateTime.utc(day.year, day.month, day.day, 21).toIso8601String(),
+    'data': {
+      'guide_id': 'g-$id',
+      'title': {'tr': title, 'en': 'Guide $id'},
+      'art': art,
+      'category': category,
+      'total': total,
+    },
+  };
+
+  static Map<String, Object?> ask(
+    String id,
+    DateTime day, {
+    required String prompt,
+    bool byMe = true,
+  }) => {
+    'type': 'ask',
+    'id': id,
+    'at': DateTime.utc(day.year, day.month, day.day, 19).toIso8601String(),
+    'data': {
+      'prompt': {'tr': prompt, 'en': prompt},
+      'format': 'text',
+      'activity_id': 'a-$id',
+      'asked_by_me': byMe,
+    },
+  };
+
+  static Map<String, Object?> saved(
+    String id,
+    DateTime day, {
+    required String itemId,
+    required String prompt,
+    String kind = 'daily',
+    bool byMe = true,
+  }) => {
+    'type': 'saved',
+    'id': id,
+    'at': DateTime.utc(day.year, day.month, day.day, 22).toIso8601String(),
+    'data': {
+      'item_id': itemId,
+      'activity_id': 'a-$itemId',
+      'kind': kind,
+      'prompt': {'tr': prompt, 'en': prompt},
+      'saved_by_me': byMe,
+    },
+  };
+
+  static Map<String, Object?> idea(
+    String id,
+    DateTime day, {
+    required String title,
+    bool byMe = true,
+  }) => {
+    'type': 'idea',
+    'id': id,
+    'at': DateTime.utc(day.year, day.month, day.day, 18).toIso8601String(),
+    'data': {
+      'idea_id': 'i-$id',
+      'title': {'tr': title, 'en': title},
+      'saved_by_me': byMe,
+    },
+  };
+
   /// About 18 months of history since connecting: most days a daily
   /// question, a game every few days, a handful of memories, and an answer
   /// exactly a year before [today].
@@ -314,7 +392,75 @@ abstract final class UsFixtures {
           title: 'Yılbaşı, sadece ikimiz',
           location: 'Moda',
           byMe: false,
+          photos: 1,
         ),
+      )
+      ..add(
+        memory(
+          'm4',
+          DateTime(2026, 8, 15),
+          title: 'Bozcaada’da bisiklet',
+          location: 'Bozcaada',
+          category: 'trip',
+          photos: 4,
+        ),
+      )
+      ..add(
+        memory(
+          'm5',
+          DateTime(2026, 6, 21),
+          title: 'Yaz gündönümü pikniği',
+          location: 'Emirgan',
+          category: 'date',
+          byMe: false,
+          photos: 3,
+        ),
+      )
+      ..add(
+        memory(
+          'm6',
+          DateTime(2026, 3, 14),
+          title: 'Konser çıkışı, yağmurda',
+          category: 'date',
+        ),
+      )
+      ..add(guide('gd1', DateTime(2026, 10, 11), title: 'Üç güzel şey'))
+      ..add(
+        guide(
+          'gd2',
+          DateTime(2026, 7, 5),
+          title: 'Zor bir konuyu konuşmak',
+          art: 'letter',
+          category: 'communication',
+          total: 4,
+        ),
+      )
+      ..add(
+        ask(
+          'ak1',
+          DateTime(2026, 10, 20),
+          prompt: 'İlk tatilimizde en çok neye gülmüştük, hatırlıyor musun?',
+        ),
+      )
+      ..add(
+        ask(
+          'ak2',
+          DateTime(2026, 9, 28),
+          prompt: 'Bu kış birlikte öğrenmek istediğin bir şey var mı?',
+          byMe: false,
+        ),
+      )
+      ..add(
+        saved(
+          'sv1',
+          DateTime(2026, 10, 22),
+          itemId: 'q-kept-1',
+          prompt: 'Beni ilk gördüğünde aklından ne geçmişti?',
+          byMe: false,
+        ),
+      )
+      ..add(
+        idea('id1', DateTime(2026, 10, 9), title: 'Balkonda yıldız izlemek'),
       );
     return rows;
   }

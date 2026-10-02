@@ -16,6 +16,19 @@ enum MemoryCategory {
       values.firstWhere((c) => c.name == v, orElse: () => MemoryCategory.other);
 }
 
+/// Every row type this build renders, passed as `p_types` (a server called
+/// without it returns only the original four, so older builds never see a
+/// type they would drop).
+const timelineTypes = [
+  'answer',
+  'game',
+  'guide',
+  'ask',
+  'memory',
+  'idea',
+  'saved',
+];
+
 /// One row of the `timeline(p_before, p_limit)` RPC: something the couple
 /// made together, placed on the day it belongs to.
 ///
@@ -92,6 +105,43 @@ sealed class TimelineEntry {
           raw: json,
           ideaId: ideaId,
           title: LocalizedText.fromJson(d['title']),
+          savedByMe: d['saved_by_me'] == true,
+        );
+      case 'guide':
+        return GuideEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(at.toLocal()),
+          raw: json,
+          guideId: (d['guide_id'] as String?) ?? '',
+          title: LocalizedText.fromJson(d['title']),
+          art: d['art'] as String?,
+          category: d['category'] as String?,
+          total: (d['total'] as num?)?.toInt() ?? 0,
+        );
+      case 'ask':
+        return AskEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(at.toLocal()),
+          raw: json,
+          prompt: LocalizedText.fromJson(d['prompt']),
+          format: AnswerFormat.parse(d['format']),
+          activityId: d['activity_id'] as String?,
+          askedByMe: d['asked_by_me'] == true,
+        );
+      case 'saved':
+        final itemId = d['item_id'];
+        if (itemId is! String) return null;
+        return SavedEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(at.toLocal()),
+          raw: json,
+          itemId: itemId,
+          activityId: d['activity_id'] as String?,
+          kind: (d['kind'] as String?) ?? 'daily',
+          prompt: LocalizedText.fromJson(d['prompt']),
           savedByMe: d['saved_by_me'] == true,
         );
     }
@@ -221,6 +271,98 @@ final class IdeaEntry extends TimelineEntry {
   @override
   String get key => 'idea:$id';
 
+  @override
+  int get questionCount => 0;
+}
+
+/// A guide the two of you finished (every answer step revealed). [id] is
+/// the guide session's activity id.
+final class GuideEntry extends TimelineEntry {
+  const GuideEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.guideId,
+    required this.title,
+    required this.total,
+    this.art,
+    this.category,
+  });
+
+  final String guideId;
+  final LocalizedText title;
+
+  /// An art key from the shared vocabulary, or null.
+  final String? art;
+
+  /// `conversation`, `appreciation`, `communication`, `trust`, `repair`,
+  /// `ritual`.
+  final String? category;
+
+  /// Answer steps both of you answered.
+  final int total;
+
+  @override
+  String get key => 'guide:$id';
+
+  @override
+  int get questionCount => total;
+}
+
+/// A question one of you wrote for the other, answered and revealed. [id]
+/// is the item id.
+final class AskEntry extends TimelineEntry {
+  const AskEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.prompt,
+    required this.format,
+    required this.askedByMe,
+    this.activityId,
+  });
+
+  final LocalizedText prompt;
+  final AnswerFormat format;
+  final String? activityId;
+  final bool askedByMe;
+
+  @override
+  String get key => 'ask:$id';
+
+  @override
+  int get questionCount => 1;
+}
+
+/// A reveal one of you kept. [id] is the saved row, [at] when it was saved.
+final class SavedEntry extends TimelineEntry {
+  const SavedEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.itemId,
+    required this.kind,
+    required this.prompt,
+    required this.savedByMe,
+    this.activityId,
+  });
+
+  final String itemId;
+  final String? activityId;
+
+  /// The activity kind of the saved item: `daily`, `game`, `guide`, `custom`.
+  final String kind;
+  final LocalizedText prompt;
+  final bool savedByMe;
+
+  @override
+  String get key => 'saved:$id';
+
+  /// Saving adds nothing to "answered together": the answer is counted
+  /// where it was given.
   @override
   int get questionCount => 0;
 }

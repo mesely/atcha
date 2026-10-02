@@ -96,14 +96,22 @@ void main() {
       ),
       child: _routed(visited),
     );
-    await tester.tap(find.text('Beni ilk gördüğünde aklından ne geçmişti?'));
+    final answer = find.text('Beni ilk gördüğünde aklından ne geçmişti?');
+    await tester.scrollUntilVisible(
+      answer,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(answer.first);
     await tester.pumpAndSettle();
     expect(visited, ['/answer/e11']);
 
     final router = GoRouter.of(tester.element(find.byType(SizedBox).last));
     router.pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(CoupleMark));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 20000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PairedAvatars).first);
     await tester.pumpAndSettle();
     expect(visited.last, Routes.settings);
   });
@@ -139,6 +147,7 @@ void main() {
         repository: repo,
         prefs: await testPrefs(),
       ),
+      device: AtchaDevice.standard.withHeight(3200),
     );
     expect(find.text('Zaman çizginiz açılamadı'), findsOneWidget);
     repo.failure = null;
@@ -149,7 +158,7 @@ void main() {
     expect(find.text('Zaman çizginiz açılamadı'), findsNothing);
     expect(
       find.text('Beni ilk gördüğünde aklından ne geçmişti?'),
-      findsOneWidget,
+      findsWidgets,
     );
   });
 
@@ -186,5 +195,5 @@ void main() {
 }
 
 abstract final class AtchaDeviceTall {
-  static final device = AtchaDevice.standard.withHeight(2400);
+  static final device = AtchaDevice.standard.withHeight(3600);
 }

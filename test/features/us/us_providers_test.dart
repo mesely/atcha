@@ -239,7 +239,8 @@ void main() {
     },
   );
 
-  test('the view puts the year-ago quote first, with the accent', () async {
+  test('the view puts the year-ago quote first, with the accent; "Bu ay" '
+      'lives in the insights teaser, not the story', () async {
     final c = await container();
     await settle(c);
     await c.read(usOnThisDayProvider.future);
@@ -247,8 +248,8 @@ void main() {
     await pumpEventQueue();
     final rows = c.read(usTimelineViewProvider).requireValue.rows;
     expect(rows[0], isA<MonthHeaderRow>());
-    expect(rows[1], isA<InsightsRow>());
-    final milestone = rows[2] as MilestoneRow;
+    expect(rows.whereType<InsightsRow>(), isEmpty);
+    final milestone = rows[1] as MilestoneRow;
     expect(milestone.milestone.kind, MilestoneKind.onThisDay);
     expect(milestone.accent, isTrue);
     expect(rows.whereType<MilestoneRow>().where((r) => r.accent), hasLength(1));
