@@ -5749,6 +5749,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevapları aç'**
   String get savedOpen;
+
+  /// No description provided for @datesAnniversaryHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç tarihi Ayarlar\'da'**
+  String get datesAnniversaryHint;
+
+  /// No description provided for @datesDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{gün kaldı}}'**
+  String datesDaysLeft(int count);
+
+  /// No description provided for @datesFieldKind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne günü?'**
+  String get datesFieldKind;
+
+  /// No description provided for @datesLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get datesLater;
+
+  /// No description provided for @datesNextUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki gün'**
+  String get datesNextUp;
+
+  /// No description provided for @datesPastSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçenler'**
+  String get datesPastSection;
+
+  /// No description provided for @datesRecurringHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalıysa yalnızca bir kez hatırlanır.'**
+  String get datesRecurringHint;
+
+  /// No description provided for @datesThisMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get datesThisMonth;
+
+  /// No description provided for @datesTodayCheer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sizin gününüz.'**
+  String get datesTodayCheer;
+
+  /// No description provided for @datesYearCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}. yıl'**
+  String datesYearCount(int count);
 }
 
 class _AppLocalizationsDelegate

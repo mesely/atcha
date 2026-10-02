@@ -2444,5 +2444,29 @@
       }
     }
   },
-  "savedOpen": "Cevapları aç"
+  "savedOpen": "Cevapları aç",
+  "datesAnniversaryHint": "Başlangıç tarihi Ayarlar'da",
+  "datesDaysLeft": "{count, plural, other{gün kaldı}}",
+  "@datesDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesFieldKind": "Ne günü?",
+  "datesLater": "Sonra",
+  "datesNextUp": "Sıradaki gün",
+  "datesPastSection": "Geçenler",
+  "datesRecurringHint": "Kapalıysa yalnızca bir kez hatırlanır.",
+  "datesThisMonth": "Bu ay",
+  "datesTodayCheer": "Bugün sizin gününüz.",
+  "datesYearCount": "{count}. yıl",
+  "@datesYearCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

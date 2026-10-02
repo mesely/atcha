@@ -24,6 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/recording_analytics.dart';
+import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 
 class SpaceKit {
@@ -443,12 +444,23 @@ void main() {
     });
 
     testWidgets(
-      'list shows horizon distances; adding a date goes through the sheet',
+      'the next day counts down; the rest show horizon distances; adding a '
+      'date goes through the sheet',
       (tester) async {
         final kit = SpaceKit();
         await pumpSpace(tester, kit, const ImportantDatesScreen());
+        // The hero: Hilal's birthday in 18 days.
         expect(find.text('Hilal doğum günü'), findsOneWidget);
-        expect(find.text('3 hafta sonra'), findsOneWidget);
+        expect(find.text('18'), findsOneWidget);
+        expect(find.text('gün kaldı'), findsOneWidget);
+        // The relationship anniversary (14 May) on its own row.
+        expect(find.text('Yıldönümünüz'), findsOneWidget);
+        expect(find.text('7 ay sonra'), findsOneWidget);
+        // First date (2 March): later, its fourth year.
+        expect(find.text('5 ay sonra'), findsOneWidget);
+        // The first date's fourth year, and the couple's (2023 → 2027).
+        expect(find.textContaining('4. yıl'), findsNWidgets(2));
+        await tester.ensureVisible(find.text('Geçti'));
         expect(find.text('Geçti'), findsOneWidget);
         await tester.tap(find.text('Gün ekle'));
         await tester.pumpAndSettle();
@@ -462,6 +474,70 @@ void main() {
     );
   });
 
+  group('Important dates plan', () {
+    final today = DateTime(2026, 10, 24);
+    ImportantDate date(
+      String id,
+      DateTime day, {
+      DateKind kind = DateKind.custom,
+      bool recurring = true,
+    }) => ImportantDate(
+      id: id,
+      title: id,
+      date: day,
+      kind: kind,
+      recurring: recurring,
+    );
+
+    test('the soonest day leads; this month, later and passed follow', () {
+      final plan = planImportantDates(
+        [
+          date('later', DateTime(1990, 3, 8), kind: DateKind.birthday),
+          date('month', DateTime(2026, 10, 30), recurring: false),
+          date('next', DateTime(1996, 10, 26), kind: DateKind.birthday),
+          date('passed', DateTime(2026, 9, 12), recurring: false),
+          date('first', DateTime(2023, 11), kind: DateKind.anniversary),
+        ],
+        today,
+        relationshipStart: DateTime(2023, 11, 12),
+        anniversaryTitle: 'Yıldönümünüz',
+      );
+      expect(plan.hero!.title, 'next');
+      expect(plan.hero!.days, 2);
+      expect(plan.thisMonth.map((u) => u.title), ['month']);
+      expect(plan.later.map((u) => u.title), ['first', 'later']);
+      expect(plan.later.first.years, 3);
+      expect(plan.later.last.years, isNull, reason: 'no ages for birthdays');
+      expect(plan.past.map((d) => d.id), ['passed']);
+      expect(plan.anniversary!.title, 'Yıldönümünüz');
+      expect(plan.anniversary!.days, 19);
+      expect(plan.anniversary!.years, 3);
+    });
+
+    test('the anniversary takes the hero when it is next, today counts 0', () {
+      final plan = planImportantDates(
+        [date('later', DateTime(1990, 3, 8))],
+        DateTime(2026, 11, 12, 18),
+        relationshipStart: DateTime(2023, 11, 12),
+      );
+      expect(plan.hero!.isRelationship, isTrue);
+      expect(plan.hero!.days, 0);
+      expect(plan.anniversary, isNull);
+      expect(plan.later.map((u) => u.title), ['later']);
+    });
+
+    test('29 February falls on 28 February in other years; empty is empty', () {
+      final plan = planImportantDates([
+        date('leap', DateTime(2020, 2, 29)),
+      ], DateTime(2027, 2));
+      expect(plan.hero!.next, DateTime(2027, 2, 28));
+      expect(plan.hero!.days, 27);
+      final none = planImportantDates(const [], today);
+      expect(none.hero, isNull);
+      expect(none.anniversary, isNull);
+    });
+  });
+
   group('renders', () {
     testWidgets('editor, new', (tester) async {
       await pumpSpace(
@@ -472,6 +548,7 @@ void main() {
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
+      await settleImages(tester);
       await golden('memory_editor_new');
     });
 
@@ -483,6 +560,7 @@ void main() {
         device: AtchaDevice.standard.withHeight(1400),
         forGolden: true,
       );
+      await settleImages(tester);
       await golden('memory_editor_edit');
     });
 
@@ -495,6 +573,7 @@ void main() {
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
+      await settleImages(tester);
       await golden('memory_detail');
     });
 
@@ -506,6 +585,7 @@ void main() {
         brightness: Brightness.dark,
         forGolden: true,
       );
+      await settleImages(tester);
       await golden('memory_detail_dark');
     });
 
@@ -517,6 +597,7 @@ void main() {
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
+      await settleImages(tester);
       await golden('important_dates');
     });
 
@@ -529,6 +610,7 @@ void main() {
       );
       await tester.tap(find.text('Gün ekle'));
       await tester.pumpAndSettle();
+      await settleImages(tester);
       await golden('important_date_sheet');
     });
   });

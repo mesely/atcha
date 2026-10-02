@@ -955,5 +955,15 @@
   "savedRemoved": "Removed from saved.",
   "savedUndo": "Undo",
   "savedCount": "{count, plural, =1{1 answer} other{{count} answers}}",
-  "savedOpen": "Open the answers"
+  "savedOpen": "Open the answers",
+  "datesAnniversaryHint": "Start date lives in Settings",
+  "datesDaysLeft": "{count, plural, =1{day to go} other{days to go}}",
+  "datesFieldKind": "What kind of day?",
+  "datesLater": "Later",
+  "datesNextUp": "Next up",
+  "datesPastSection": "Passed",
+  "datesRecurringHint": "When off, it's remembered once.",
+  "datesThisMonth": "This month",
+  "datesTodayCheer": "Today is your day.",
+  "datesYearCount": "Year {count}"
 }

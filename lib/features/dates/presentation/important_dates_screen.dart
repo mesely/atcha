@@ -1,16 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/important_dates_repository.dart';
 import '../domain/important_date.dart';
+import 'important_dates/date_widgets.dart';
+import 'important_dates/important_date_sheet.dart';
+
+export 'important_dates/date_widgets.dart'
+    show dateKindIcon, dateKindLabel, distanceText;
+export 'important_dates/important_date_sheet.dart' show ImportantDateSheet;
 
 /// The couple's important dates, re-read when the couple changes.
 final importantDatesProvider = FutureProvider.autoDispose<List<ImportantDate>>((
@@ -20,37 +27,29 @@ final importantDatesProvider = FutureProvider.autoDispose<List<ImportantDate>>((
   return ref.watch(importantDatesRepositoryProvider).fetch();
 });
 
-String distanceText(AppLocalizations l10n, Distance d) => switch (d) {
-  DistanceToday() => l10n.datesToday,
-  DistanceTomorrow() => l10n.datesTomorrow,
-  DistanceDays(:final count) => l10n.datesInDays(count),
-  DistanceWeeks(:final count) => l10n.datesInWeeks(count),
-  DistanceMonths(:final count) => l10n.datesInMonths(count),
-};
-
-String dateKindLabel(AppLocalizations l10n, DateKind k) => switch (k) {
-  DateKind.anniversary => l10n.datesKindAnniversary,
-  DateKind.birthday => l10n.datesKindBirthday,
-  DateKind.custom => l10n.datesKindCustom,
-};
-
-IconData dateKindIcon(DateKind k) => switch (k) {
-  DateKind.anniversary => AtchaIcons.anniversary,
-  DateKind.birthday => AtchaIcons.birthday,
-  DateKind.custom => AtchaIcons.calendar,
-};
-
-/// Anniversaries, birthdays and special days, soonest first. Distances are
-/// a horizon ("3 hafta sonra"), never a countdown.
-class ImportantDatesScreen extends ConsumerWidget {
+/// Days that matter, made to feel like it: the next one as a countdown on
+/// paper, your own anniversary on glass, then this month, later and the
+/// one-off days that have passed (quieter). Distances are a horizon
+/// ("3 hafta sonra"), never a countdown to the hour.
+class ImportantDatesScreen extends ConsumerStatefulWidget {
   const ImportantDatesScreen({super.key});
 
-  Future<void> _openEditor(
-    BuildContext context,
-    WidgetRef ref, [
-    ImportantDate? existing,
-  ]) async {
+  @override
+  ConsumerState<ImportantDatesScreen> createState() =>
+      _ImportantDatesScreenState();
+}
+
+class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
+  /// Dates added by the last sheet, to welcome them with a pop.
+  Set<String> _fresh = const {};
+
+  Future<void> _openEditor([ImportantDate? existing]) async {
     final container = ProviderScope.containerOf(context);
+    final before = {
+      for (final d
+          in ref.read(importantDatesProvider).value ?? const <ImportantDate>[])
+        d.id,
+    };
     final changed = await showAtchaBottomSheet<bool>(
       context,
       title: existing == null
@@ -62,62 +61,54 @@ class ImportantDatesScreen extends ConsumerWidget {
         child: ImportantDateSheet(existing: existing),
       ),
     );
-    if (changed == true) ref.invalidate(importantDatesProvider);
+    if (changed != true || !mounted) return;
+    ref.invalidate(importantDatesProvider);
+    final after = await ref
+        .read(importantDatesProvider.future)
+        .catchError((Object _) => const <ImportantDate>[]);
+    if (!mounted) return;
+    final fresh = {
+      for (final d in after)
+        if (!before.contains(d.id)) d.id,
+    };
+    if (fresh.isNotEmpty) unawaited(AtchaHaptics.success());
+    setState(() => _fresh = fresh);
   }
 
+  void _openSettings() => context.push(Routes.settings);
+
+  Widget _welcome(String? id, Widget child) =>
+      id != null && _fresh.contains(id) ? child.atchaPop() : child;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final async = ref.watch(importantDatesProvider);
     final session = ref.watch(sessionProvider).value;
     final today = ref.watch(clockProvider)();
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final start = session?.couple?.relationshipStart;
     final dates = async.value;
 
-    String when(DateTime date, bool recurring) => [
-      recurring
-          ? DateFormat.MMMMd(locale).format(date)
-          : DateFormat.yMMMMd(locale).format(date),
-      recurring ? l10n.datesEveryYear : l10n.datesOnce,
-    ].join('  ·  ');
-
-    final rows = <Widget>[
-      if (start != null)
-        AtchaListTile(
-          leading: AtchaIcons.anniversary,
-          title: l10n.datesStoryAnniversary,
-          subtitle: l10n.datesStorySince(
-            DateFormat.yMMMMd(locale).format(start),
-          ),
-          // The start date itself is edited in Settings.
-          onPressed: () => context.push(Routes.settings),
-          value: distanceText(
-            l10n,
-            Distance.of(
-              daysBetween(
-                today,
-                nextOccurrenceOf(start, today, recurring: true)!,
-              ),
-            ),
-          ),
+    final List<Widget> content;
+    if (dates == null && async.hasError && !async.isLoading) {
+      content = [
+        ErrorState(
+          title: l10n.datesLoadErrorTitle,
+          message: mapError(async.error!).message(l10n),
+          onRetry: () => ref.invalidate(importantDatesProvider),
         ),
-      if (dates != null)
-        for (final d in sortByNext(dates, today))
-          AtchaListTile(
-            leading: dateKindIcon(d.kind),
-            title: d.title,
-            subtitle: when(d.date, d.recurring),
-            value: switch (d.nextOccurrence(today)) {
-              final next? => distanceText(
-                l10n,
-                Distance.of(daysBetween(today, next)),
-              ),
-              null => l10n.datesPast,
-            },
-            onPressed: () => _openEditor(context, ref, d),
-          ),
-    ];
+      ];
+    } else if (dates == null) {
+      content = const [_DatesSkeleton()];
+    } else {
+      final plan = planImportantDates(
+        dates,
+        today,
+        relationshipStart: start,
+        anniversaryTitle: l10n.datesStoryAnniversary,
+      );
+      content = _sections(context, plan, dates.isEmpty, start);
+    }
 
     return AtchaPage(
       onRefresh: () async {
@@ -129,197 +120,124 @@ class ImportantDatesScreen extends ConsumerWidget {
       bottom: AtchaButton.primary(
         label: l10n.datesAdd,
         icon: AtchaIcons.addDate,
-        onPressed: () => _openEditor(context, ref),
+        onPressed: _openEditor,
       ),
       children: [
-        AtchaPageTitle(title: l10n.datesTitle, lead: l10n.datesLead),
-        const SizedBox(height: AtchaSpace.x2l),
-        if (dates == null && async.hasError && !async.isLoading)
-          ErrorState(
-            title: l10n.datesLoadErrorTitle,
-            message: mapError(async.error!).message(l10n),
-            onRetry: () => ref.invalidate(importantDatesProvider),
-          )
-        else if (dates == null)
-          Skeleton(child: SkeletonBox.lines(4, height: 18))
-        else ...[
-          ...rows,
-          if (dates.isEmpty) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            EmptyState(
-              title: l10n.datesEmptyTitle,
-              message: l10n.datesEmptyMessage,
-            ),
-          ],
-        ],
+        AtchaPageTitle(title: l10n.datesTitle),
+        const SizedBox(height: AtchaSpace.xl),
+        ...content,
       ],
     );
   }
-}
 
-/// Add or edit one date. Pops `true` when something changed.
-class ImportantDateSheet extends ConsumerStatefulWidget {
-  const ImportantDateSheet({super.key, this.existing});
-
-  final ImportantDate? existing;
-
-  @override
-  ConsumerState<ImportantDateSheet> createState() => _ImportantDateSheetState();
-}
-
-class _ImportantDateSheetState extends ConsumerState<ImportantDateSheet> {
-  late final _title = TextEditingController(text: widget.existing?.title);
-  late ImportantDateDraft _draft;
-  bool _busy = false;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    final now = ref.read(clockProvider)();
-    _draft =
-        widget.existing?.toDraft() ??
-        ImportantDateDraft(
-          title: '',
-          date: DateTime(now.year, now.month, now.day),
-        );
-  }
-
-  @override
-  void dispose() {
-    _title.dispose();
-    super.dispose();
-  }
-
-  Future<void> _run(Future<void> Function() action) async {
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await action();
-      if (mounted) Navigator.of(context).pop(true);
-    } on Object catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = mapError(e).message(context.l10n);
-        });
-      }
-    }
-  }
-
-  Future<void> _save() {
-    final repo = ref.read(importantDatesRepositoryProvider);
-    final existing = widget.existing;
-    return _run(() async {
-      if (existing != null) {
-        await repo.update(existing.id, _draft);
-      } else {
-        final couple = (await ref.read(sessionProvider.future))?.couple?.id;
-        if (couple == null) throw const BackendFailure(BackendCode.notFound);
-        await repo.create(_draft, coupleId: couple);
-      }
-    });
-  }
-
-  Future<void> _delete() async {
+  List<Widget> _sections(
+    BuildContext context,
+    ImportantDatesPlan plan,
+    bool empty,
+    DateTime? start,
+  ) {
     final l10n = context.l10n;
-    final ok = await showAtchaConfirm(
-      context,
-      title: l10n.datesDeleteTitle,
-      message: l10n.datesDeleteBody,
-      confirmLabel: l10n.datesDeleteConfirm,
-      destructive: true,
-    );
-    if (!ok || !mounted) return;
-    await _run(
-      () => ref
-          .read(importantDatesRepositoryProvider)
-          .delete(widget.existing!.id),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final today = ref.read(clockProvider)();
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AtchaTextField(
-            controller: _title,
-            label: l10n.datesFieldTitle,
-            hint: l10n.datesTitleHint,
-            maxLength: ImportantDateRules.titleMax,
-            textCapitalization: TextCapitalization.sentences,
-            error: _error,
-            onChanged: (v) =>
-                setState(() => _draft = _draft.copyWith(title: v)),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaDateField(
-            label: l10n.datesFieldDate,
-            value: DateFormat.yMMMMd(locale).format(_draft.date),
-            onPressed: _busy
-                ? null
-                : () async {
-                    final picked = await showAtchaDatePicker(
-                      context,
-                      title: l10n.datesFieldDate,
-                      initial: _draft.date,
-                      first: ImportantDateRules.earliest,
-                      last: DateTime(today.year + 5, 12, 31),
-                    );
-                    if (picked != null) {
-                      setState(() => _draft = _draft.copyWith(date: picked));
-                    }
-                  },
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          SegmentedControl<DateKind>(
-            segments: [
-              for (final k in DateKind.values)
-                Segment(value: k, label: dateKindLabel(l10n, k)),
-            ],
-            selected: _draft.kind,
-            onChanged: (k) => setState(
-              () => _draft = _draft.copyWith(
-                kind: k,
-                // Birthdays and anniversaries come back every year.
-                recurring: k == DateKind.custom ? _draft.recurring : true,
-              ),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaSwitchTile(
-            title: l10n.datesRecurring,
-            value: _draft.recurring,
-            divider: false,
-            onChanged: _busy
-                ? null
-                : (v) => setState(() => _draft = _draft.copyWith(recurring: v)),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
-            label: l10n.commonSave,
-            loading: _busy,
-            onPressed: _draft.isValid && !_busy ? _save : null,
-          ),
-          if (widget.existing != null) ...[
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.tertiary(
-              label: l10n.datesDeleteConfirm,
-              icon: AtchaIcons.delete,
-              expand: true,
-              onPressed: _busy ? null : _delete,
-            ),
-          ],
-        ],
+    Widget row(UpcomingDay u) => _welcome(
+      u.date?.id,
+      DateRow(
+        key: ValueKey(u.date?.id),
+        title: u.title,
+        date: u.next,
+        kind: u.kind,
+        distance: distanceText(l10n, Distance.of(u.days)),
+        recurring: u.recurring,
+        soon: u.days <= 7,
+        years: u.years,
+        onPressed: () => _openEditor(u.date),
       ),
     );
+    final hero = plan.hero;
+    return [
+      if (hero != null) ...[
+        Padding(
+          // Room for the object leaning off the paper.
+          padding: const EdgeInsets.only(top: AtchaSpace.lg),
+          child: _welcome(
+            hero.date?.id,
+            CountdownHero(
+              day: hero,
+              onPressed: hero.isRelationship
+                  ? _openSettings
+                  : () => _openEditor(hero.date),
+            ),
+          ),
+        ).atchaEntrance(),
+        const SizedBox(height: AtchaSpace.x2l),
+      ],
+      if (plan.anniversary case final a?) ...[
+        AnniversaryRow(
+          day: a,
+          since: start!,
+          onPressed: _openSettings,
+        ).atchaEntrance(index: 1),
+        const SizedBox(height: AtchaSpace.x2l),
+      ],
+      if (empty)
+        EmptyState(
+          art: const AtchaScene(AtchaIllustration.emptyDates, width: 240),
+          title: l10n.datesEmptyTitle,
+          message: l10n.datesEmptyMessage,
+          centered: true,
+        ).atchaEntrance(index: 1),
+      if (plan.thisMonth.isNotEmpty) ...[
+        SectionHeader(title: l10n.datesThisMonth),
+        const SizedBox(height: AtchaSpace.sm),
+        ...plan.thisMonth.map(row),
+        const SizedBox(height: AtchaSpace.xl),
+      ],
+      if (plan.later.isNotEmpty) ...[
+        SectionHeader(title: l10n.datesLater),
+        const SizedBox(height: AtchaSpace.sm),
+        ...plan.later.map(row),
+        const SizedBox(height: AtchaSpace.xl),
+      ],
+      if (plan.past.isNotEmpty) ...[
+        SectionHeader(title: l10n.datesPastSection),
+        const SizedBox(height: AtchaSpace.sm),
+        for (final d in plan.past)
+          DateRow(
+            key: ValueKey(d.id),
+            title: d.title,
+            date: d.date,
+            kind: d.kind,
+            distance: l10n.datesPast,
+            recurring: false,
+            past: true,
+            onPressed: () => _openEditor(d),
+          ),
+        const SizedBox(height: AtchaSpace.xl),
+      ],
+    ];
   }
+}
+
+class _DatesSkeleton extends StatelessWidget {
+  const _DatesSkeleton();
+
+  @override
+  Widget build(BuildContext context) => Skeleton(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AtchaSpace.lg),
+        const SkeletonBox(height: 300, radius: AtchaRadius.lgAll),
+        const SizedBox(height: AtchaSpace.x2l),
+        for (var i = 0; i < 3; i++) ...[
+          const Row(
+            children: [
+              SkeletonBox(width: 52, height: 60),
+              SizedBox(width: AtchaSpace.lg),
+              Expanded(child: SkeletonBox(height: 18)),
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+        ],
+      ],
+    ),
+  );
 }

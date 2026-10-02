@@ -50,3 +50,16 @@ Future<void> expectScreenGolden(String name, AtchaDevice device) async {
     debugDisableShadows = true;
   }
 }
+
+/// Decodes every image on screen (3D art objects, photos) and repaints, so
+/// a golden never races asset decoding: in a long suite an image may already
+/// be cached, alone it may not, and the capture would differ.
+Future<void> settleImages(WidgetTester tester) async {
+  final elements = find.byType(Image).evaluate().toList();
+  await tester.runAsync(() async {
+    for (final element in elements) {
+      await precacheImage((element.widget as Image).image, element);
+    }
+  });
+  await tester.pump();
+}

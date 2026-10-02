@@ -3640,4 +3640,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get savedOpen => 'Cevapları aç';
+
+  @override
+  String get datesAnniversaryHint => 'Başlangıç tarihi Ayarlar\'da';
+
+  @override
+  String datesDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gün kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesFieldKind => 'Ne günü?';
+
+  @override
+  String get datesLater => 'Sonra';
+
+  @override
+  String get datesNextUp => 'Sıradaki gün';
+
+  @override
+  String get datesPastSection => 'Geçenler';
+
+  @override
+  String get datesRecurringHint => 'Kapalıysa yalnızca bir kez hatırlanır.';
+
+  @override
+  String get datesThisMonth => 'Bu ay';
+
+  @override
+  String get datesTodayCheer => 'Bugün sizin gününüz.';
+
+  @override
+  String datesYearCount(int count) {
+    return '$count. yıl';
+  }
 }

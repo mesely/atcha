@@ -3687,4 +3687,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedOpen => 'Open the answers';
+
+  @override
+  String get datesAnniversaryHint => 'Start date lives in Settings';
+
+  @override
+  String datesDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to go',
+      one: 'day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesFieldKind => 'What kind of day?';
+
+  @override
+  String get datesLater => 'Later';
+
+  @override
+  String get datesNextUp => 'Next up';
+
+  @override
+  String get datesPastSection => 'Passed';
+
+  @override
+  String get datesRecurringHint => 'When off, it\'s remembered once.';
+
+  @override
+  String get datesThisMonth => 'This month';
+
+  @override
+  String get datesTodayCheer => 'Today is your day.';
+
+  @override
+  String datesYearCount(int count) {
+    return 'Year $count';
+  }
 }
