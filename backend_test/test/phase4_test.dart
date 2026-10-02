@@ -31,7 +31,8 @@ Map _pack(Map<String, dynamic> catalog, String game, String pack) {
 }
 
 bool get _realStorage {
-  for (final p in ['../tool/.stack/env', 'tool/.stack/env']) {
+  final override = Platform.environment['ATCHA_STACK_ENV'];
+  for (final p in [if (override != null) override, '../tool/.stack/env', 'tool/.stack/env']) {
     final f = File(p);
     if (f.existsSync()) return f.readAsLinesSync().contains('STORAGE_MODE=api');
   }

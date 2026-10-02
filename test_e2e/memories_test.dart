@@ -19,8 +19,11 @@ import 'support/stack.dart';
 
 final _skip =
     StackEnv.skipReason() ??
-    (File(StackEnv.path).existsSync() &&
-            !File(StackEnv.path).readAsLinesSync().contains('STORAGE_MODE=api')
+    (File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+                .existsSync() &&
+            !File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+                .readAsLinesSync()
+                .contains('STORAGE_MODE=api')
         ? 'Storage API not running (STORAGE_MODE=stub)'
         : null);
 

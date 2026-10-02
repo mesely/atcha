@@ -25,8 +25,11 @@ import 'support/stack.dart';
 final _skip = StackEnv.skipReason();
 
 bool _stackHas(String line) =>
-    File(StackEnv.path).existsSync() &&
-    File(StackEnv.path).readAsLinesSync().contains(line);
+    File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+        .existsSync() &&
+    File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+        .readAsLinesSync()
+        .contains(line);
 
 Future<void> openSettings(Driver d) async {
   await d.tapLabel('Profil ve ayarlar');

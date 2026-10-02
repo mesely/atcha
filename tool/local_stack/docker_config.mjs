@@ -31,8 +31,8 @@ token_verifications = 10000
 enabled = true
 host = "host.docker.internal"
 port = 55325
-user = ""
-pass = ""
+user = "mail"
+pass = "mail"
 admin_email = "no-reply@atcha.local"
 sender_name = "ATCHA"
 `;

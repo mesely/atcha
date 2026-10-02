@@ -37,9 +37,21 @@ cp -R "$ROOT/supabase/migrations" "$ROOT/supabase/functions" "$ROOT/supabase/tem
 cp "$ROOT/supabase/seed.sql" "$PROJECT/supabase/seed.sql"
 node "$HERE/docker_config.mjs" "$ROOT/supabase/config.toml" "$PROJECT/supabase/config.toml"
 
-MAIL_DIR="$STATE/mail" MAIL_HTTP_PORT=55324 MAIL_SMTP_PORT=55325 MAIL_BIND_HOST=0.0.0.0 \
-  nohup node "$HERE/mail.mjs" </dev/null >"$STATE/mail.log" 2>&1 &
-echo $! >"$STATE/mail.pid"
+node --input-type=module - "$HERE" "$STATE" <<'JS'
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+const [here, state] = process.argv.slice(2);
+const log = fs.openSync(path.join(state, 'mail.log'), 'a');
+const mail = spawn(process.execPath, [path.join(here, 'mail.mjs')], {
+  detached: true,
+  stdio: ['ignore', log, log],
+  env: { ...process.env, MAIL_DIR: path.join(state, 'mail'),
+    MAIL_HTTP_PORT: '55324', MAIL_SMTP_PORT: '55325', MAIL_BIND_HOST: '0.0.0.0' },
+});
+fs.writeFileSync(path.join(state, 'mail.pid'), String(mail.pid));
+mail.unref();
+JS
 echo "Starting isolated verification services (logs: tool/.stack/docker/start.log)."
 if ! "$CLI" start --workdir "$PROJECT" >"$STATE/start.log" 2>&1; then
   echo "Supabase startup failed; see $STATE/start.log" >&2
