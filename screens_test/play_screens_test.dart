@@ -1,72 +1,90 @@
+import 'support/play_world.dart';
 import 'support/screens.dart';
 
-/// Oyna: the tab, a game's detail with its packs, and date ideas. Rounds
-/// are in rounds_screens_test.dart.
+/// Oyna: the hub, a game's detail with its packs, themes. Rounds are in
+/// rounds_screens_test.dart, guides in guides_screens_test.dart, date
+/// ideas in ideas_screens_test.dart.
 void main() {
+  ScreenWorld couple() => ScreenWorld.couple()..seedPlay();
+  ScreenWorld premium() => ScreenWorld.couple()
+    ..premium()
+    ..seedPlay(premium: true);
+
   surface('play', () {
     shot(
       'home_free',
-      note: 'Free couple: featured game, rounds in progress, other games.',
-      world: ScreenWorld.couple,
+      note: 'Free couple: your turn, featured game, families, shelves.',
+      world: couple,
       at: Routes.play,
     );
 
     shot(
       'home_free_full',
       note: 'The whole Play tab, free couple.',
-      world: ScreenWorld.couple,
+      world: couple,
       at: Routes.play,
       fullPage: true,
       devices: {'iphone15'},
     );
 
     shot(
-      'home_premium',
-      note: 'Premium couple: nothing locked.',
-      world: () => ScreenWorld.couple()..premium(),
+      'home_your_turn',
+      note: 'A round and a guide wait for you.',
+      world: () => couple()
+        ..guides.summaries = [
+          PlayShowcase.guideSummary('g_ilk_zamanlar', myAnswered: 1),
+        ],
       at: Routes.play,
     );
 
     shot(
+      'home_premium_full',
+      note: 'Premium couple: nothing locked.',
+      world: premium,
+      at: Routes.play,
+      fullPage: true,
+      devices: {'iphone15'},
+    );
+
+    shot(
       'home_solo',
-      note: 'No partner yet.',
-      world: ScreenWorld.solo,
+      note: 'No partner yet: the invitation, then themes, guides, ideas.',
+      world: () => ScreenWorld.solo()..seedPlay(),
       at: Routes.play,
     );
 
     shot(
       'home_no_rounds',
-      note: 'Connected, no rounds started yet.',
-      world: () => ScreenWorld.couple()..play.summaries = [],
+      note: 'Connected, nothing waiting: the hero leads.',
+      world: () => couple()..play.summaries = [],
       at: Routes.play,
     );
 
     shot(
       'home_loading',
       note: 'Catalog loading.',
-      world: () => ScreenWorld.couple()..play.gate = Completer<void>(),
+      world: () => couple()..play.gate = Completer<void>(),
       at: Routes.play,
     );
 
     shot(
       'home_error',
       note: 'Catalog failed to load.',
-      world: () =>
-          ScreenWorld.couple()..play.catalogFailure = const OfflineFailure(),
+      world: () => couple()..play.catalogFailure = const OfflineFailure(),
       at: Routes.play,
     );
 
     shot(
       'game_predict_free',
-      note: 'Game detail with the pack picker; premium packs locked.',
-      world: ScreenWorld.couple,
+      note: 'Game detail: the family stage, how it works, packs as art.',
+      world: couple,
       at: Routes.game('predict'),
     );
 
     shot(
       'game_predict_free_full',
-      note: 'Game detail, every pack.',
-      world: ScreenWorld.couple,
+      note: 'Game detail, every pack (premium ones locked).',
+      world: couple,
       at: Routes.game('predict'),
       fullPage: true,
       devices: {'iphone15'},
@@ -75,14 +93,14 @@ void main() {
     shot(
       'game_predict_premium',
       note: 'Game detail for a premium couple.',
-      world: () => ScreenWorld.couple()..premium(),
+      world: premium,
       at: Routes.game('predict'),
     );
 
     shot(
       'game_free_limit',
-      note: 'Start refused: today’s free rounds are used up.',
-      world: () => ScreenWorld.couple()
+      note: 'Start refused: today’s free rounds are used up, said kindly.',
+      world: () => couple()
         ..play.startFailure = const BackendFailure(
           BackendCode.freeLimitReached,
         ),
@@ -93,70 +111,65 @@ void main() {
     shot(
       'game_red_green',
       note: 'Another family: Kırmızı Bayrak / Yeşil Bayrak.',
-      world: ScreenWorld.couple,
+      world: couple,
       at: Routes.game('red_green'),
     );
 
     shot(
       'game_solo',
       note: 'Game detail without a partner: invite first.',
-      world: ScreenWorld.solo,
+      world: () => ScreenWorld.solo()..seedPlay(),
       at: Routes.game('who_more'),
     );
 
     shot(
-      'ideas_all',
-      note: 'Date ideas: every idea a free couple can read, 3 saved.',
-      world: ScreenWorld.couple,
-      at: Routes.dateIdeas,
+      'themes',
+      note: 'Every theme, grouped by tone.',
+      world: couple,
+      at: Routes.themes,
     );
 
     shot(
-      'ideas_filtered',
-      note: 'Outside + romantic.',
-      world: ScreenWorld.couple,
-      at: Routes.dateIdeas,
-      act: (s) async {
-        await s.tapText(s.t.ideasTagDisarida);
-        await s.tapText(s.t.ideasTagRomantik);
-      },
-    );
-
-    shot(
-      'ideas_no_match',
-      note: 'Filters that match nothing.',
-      world: ScreenWorld.couple,
-      at: Routes.dateIdeas,
-      act: (s) async {
-        await s.tapText(s.t.ideasTagUzakMesafe);
-        await s.tapText(s.t.ideasTagKisa);
-        await s.tapText(s.t.ideasTagYemek);
-      },
-    );
-
-    shot(
-      'ideas_saved',
-      note: 'Only the saved ideas.',
-      world: ScreenWorld.couple,
-      at: Routes.dateIdeas,
-      act: (s) => s.tap(find.textContaining(s.t.ideasSavedFilter).first),
-    );
-
-    shot(
-      'ideas_saved_empty',
-      note: 'Nothing saved yet.',
-      world: () => ScreenWorld.couple()..ideas.saved.clear(),
-      at: Routes.dateIdeas,
-      act: (s) => s.tap(find.textContaining(s.t.ideasSavedFilter).first),
-    );
-
-    shot(
-      'ideas_premium_full',
-      note: 'Premium couple: all ideas, about four screens of the list.',
-      world: () => ScreenWorld.couple()..premium(),
-      at: Routes.dateIdeas,
+      'themes_full',
+      note: 'Every theme, the whole page.',
+      world: couple,
+      at: Routes.themes,
       fullPage: true,
       devices: {'iphone15'},
+    );
+
+    shot(
+      'theme_open',
+      note: 'An open theme: play it as any family, its guides.',
+      world: couple,
+      at: Routes.theme('romantik'),
+    );
+
+    shot(
+      'theme_open_full',
+      note: 'An open theme, the whole page.',
+      world: couple,
+      at: Routes.theme('romantik'),
+      fullPage: true,
+      devices: {'iphone15'},
+    );
+
+    shot(
+      'theme_locked',
+      note: 'A premium theme for a free couple.',
+      world: couple,
+      at: Routes.theme('para'),
+    );
+
+    shot(
+      'theme_free_limit',
+      note: 'Starting from a theme when today’s free rounds are used up.',
+      world: () => couple()
+        ..play.startFailure = const BackendFailure(
+          BackendCode.freeLimitReached,
+        ),
+      at: Routes.theme('romantik'),
+      act: (s) => s.tapText('Hangimiz Daha...?'),
     );
   });
 }

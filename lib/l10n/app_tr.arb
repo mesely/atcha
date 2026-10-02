@@ -1340,5 +1340,297 @@
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
   "sessionResultsJudging": "Tahminler açıldı.",
-  "commonSeeAll": "Tümü"
+  "commonSeeAll": "Tümü",
+  "playHubYourTurnTitle": "Sıra sende",
+  "playHubYourTurnSubtitle": "Seni bekleyen turlar ve rehberler",
+  "playHubKindRound": "Tur",
+  "playHubKindGuide": "Rehber",
+  "playHubGamesTitle": "Oyunlar",
+  "playHubGamesSubtitle": "Yedi ayrı oyun, aynı merak",
+  "playHubThemesTitle": "Temalar",
+  "playHubThemesSubtitle": "Bir konu seçin, istediğiniz oyunla oynayın",
+  "playHubGuidesTitle": "Rehberler",
+  "playHubGuidesSubtitle": "Acele etmeden, adım adım birlikte",
+  "playHubIdeasSubtitle": "Birlikte yapacak küçük şeyler",
+  "playHubIdeasMore": "{count, plural, other{+{count} fikir}}",
+  "@playHubIdeasMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playHubAskTitle": "Kendi sorunu sor",
+  "playHubAskBody": "Aklındaki soruyu yaz. İkiniz de cevaplayınca birlikte açılır.",
+  "playHubSoloEyebrow": "Önce davet",
+  "playHubGameItems": "{count, plural, other{{count} soru}}",
+  "@playHubGameItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playHubThemeMeta": "{tone} · {count} soru",
+  "@playHubThemeMeta": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideCategoryConversation": "Sohbet",
+  "guideCategoryAppreciation": "Teşekkür",
+  "guideCategoryCommunication": "İletişim",
+  "guideCategoryTrust": "Güven",
+  "guideCategoryRepair": "Onarım",
+  "guideCategoryRitual": "Ritüel",
+  "guideMinutes": "{count} dk",
+  "@guideMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepCount": "{count, plural, other{{count} adım}}",
+  "@guideStepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideCompletedBadge": "Tamamladınız",
+  "guideInProgressBadge": "Devam ediyor",
+  "guidesTitle": "Rehberler",
+  "guidesLead": "Birlikte, acele etmeden yapılan kısa sohbetler ve küçük ritüeller. Her biri 5–15 dakika.",
+  "guidesFeaturedEyebrow": "Bu akşam için",
+  "guidesContinueEyebrow": "Kaldığınız yerden",
+  "guidesLoadErrorTitle": "Rehberler yüklenemedi.",
+  "guidesEmptyTitle": "Henüz rehber yok.",
+  "guidesEmptyMessage": "Yeni rehberler eklendikçe burada görünecek.",
+  "guideStepsTitle": "Adımlar",
+  "guideStepRead": "Birlikte okuyun",
+  "guideStepTogether": "Birlikte yapın",
+  "guideStepAnswer": "İkiniz de cevaplayın",
+  "guideStepAnswerHint": "Cevaplar ikiniz de yazınca açılır.",
+  "guideStart": "Rehbere başla",
+  "guideContinue": "Devam et",
+  "guideUnlock": "Premium ile aç",
+  "guideLockedNote": "Bu rehber Premium'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.",
+  "guideToneTitle": "Bu rehber ikinizin onayını bekliyor.",
+  "guideToneMessage": "Flörtöz içerikler, ikiniz de Ayarlar'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.",
+  "guideToneAction": "Ayarlara git",
+  "guideNotFoundTitle": "Bu rehber artık yok.",
+  "guideLoadErrorTitle": "Rehber yüklenemedi.",
+  "guideBackToGuides": "Rehberlere dön",
+  "guideSessionProgress": "{index}/{total}",
+  "@guideSessionProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideSessionProgressSemantics": "Adım {index} / {total}",
+  "@guideSessionProgressSemantics": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideReadEyebrow": "Okuyun",
+  "guideTogetherEyebrow": "Birlikte",
+  "guideAnswerEyebrow": "Sadece senin cevabın",
+  "guideNext": "Devam",
+  "guideFinish": "Bitir",
+  "guideTimerStart": "Süreyi başlat",
+  "guideTimerPause": "Duraklat",
+  "guideTimerResume": "Sürdür",
+  "guideTimerDone": "Süre doldu",
+  "guideTimerSemantics": "Kalan süre {time}",
+  "@guideTimerSemantics": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSealedTitle": "Cevabın mühürlendi.",
+  "guideSealedBody": "{name} cevaplayınca ikiniz de görürsünüz. Bu arada devam edebilirsin.",
+  "@guideSealedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideReadyTitle": "İkiniz de cevapladınız.",
+  "guideReadyBody": "Hazır olunca cevapları birlikte açın.",
+  "guideReveal": "Cevapları aç",
+  "guideSave": "Kaydet",
+  "guideSaved": "Kaydedildi",
+  "guideDoneTitle": "Birlikte tamamladınız.",
+  "guideDoneBody": "{count, plural, other{{count} cevap birlikte açıldı. Kaydettikleriniz Biz'de sizi bekliyor.}}",
+  "@guideDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideWaitingTitle": "Senin kısmın tamam.",
+  "guideWaitingBody": "{name} bitirince cevaplar ikiniz için açılır.",
+  "@guideWaitingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guidePartnerProgress": "{name} · {done}/{total}",
+  "@guidePartnerProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideBackToPlay": "Oyna'ya dön",
+  "guideAnswersTitle": "Cevaplarınız",
+  "themesTitle": "Temalar",
+  "themesLead": "Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.",
+  "themesLoadErrorTitle": "Temalar yüklenemedi.",
+  "themeToneLightTitle": "Hafif ve eğlenceli",
+  "themeToneDeepTitle": "Derin sohbetler",
+  "themeToneFlirtyTitle": "Sadece ikiniz",
+  "themeQuestions": "{count, plural, other{{count} soru}}",
+  "@themeQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "themePlayAsTitle": "Bu temayı şöyle oynayın",
+  "themeFullRound": "Tam tur",
+  "themeShortRound": "Kısa tur",
+  "themeGuidesTitle": "Bu temanın rehberleri",
+  "themeLockedTitle": "Bu tema Premium'da.",
+  "themeLockedBody": "Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.",
+  "themeNotFoundTitle": "Bu tema artık yok.",
+  "gameHowTitle": "Nasıl oynanır",
+  "gameHowPredict1": "Her soruda önce kendin için cevapla.",
+  "gameHowPredict2": "Sonra {name} ne der, tahmin et.",
+  "@gameHowPredict2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHowPredict3": "İkiniz de bitirince tahminler birlikte açılır.",
+  "gameHowMatch1": "Her soruda seçimini yap.",
+  "gameHowMatch2": "Partnerin de kendi seçimini yapar, birbirinizi görmeden.",
+  "gameHowMatch3": "Bitince aynı yerde buluşup buluşmadığınızı görün.",
+  "gameHowWho1": "Her soruda ikinizden birini seç.",
+  "gameHowWho2": "Partnerin de seçer, birbirinizi görmeden.",
+  "gameHowWho3": "Bitince aynı kişiyi gösterip göstermediğinizi görün.",
+  "gamePackPick": "Bir konu seçin",
+  "gameMeta": "{questions} soru · {packs} konu",
+  "@gameMeta": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "packs": {
+        "type": "int"
+      }
+    }
+  },
+  "gameFreeToday": "Ücretsiz planda günde {count} tur. Premium ile sınırsız.",
+  "@gameFreeToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLimitTitle": "Bugünlük bu kadar.",
+  "ideasFeaturedEyebrow": "Bu hafta için",
+  "ideasShortShelf": "Kısa ve tatlı",
+  "ideasShortShelfSubtitle": "Bir saatten kısa",
+  "ideasSavedShelf": "Kaydettikleriniz",
+  "ideasAllTitle": "Tüm fikirler",
+  "ideasResultCount": "{count, plural, other{{count} fikir}}",
+  "@ideasResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasMinutes": "{count} dk",
+  "@ideasMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasHours": "{count} sa",
+  "@ideasHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasBudgetFree": "Ücretsiz",
+  "ideasBudgetLow": "Düşük bütçe",
+  "ideasBudgetMid": "Orta bütçe",
+  "ideasLockedTitle": "{count, plural, other{Premium ile {count} fikir daha}}",
+  "@ideasLockedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasLockedBody": "Hafta sonu kaçamaklarından evde sürprizlere.",
+  "ideasSaveSemantics": "Kaydet: {title}",
+  "@ideasSaveSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ideasUnsaveSemantics": "Kaydedildi: {title}. Kaldırmak için dokun.",
+  "@ideasUnsaveSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ideasFiltersLabel": "Filtreler",
+  "ideasDetailTags": "Etiketler"
 }

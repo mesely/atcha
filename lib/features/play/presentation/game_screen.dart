@@ -6,19 +6,21 @@ import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../app/router.dart';
-import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../question/domain/activity_item.dart';
 import '../../session/presentation/session_controller.dart';
-import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
+import 'hub/game_start.dart';
+import 'hub/play_visuals.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 
-/// One game family: how it works, which topic, and "Başla". Locked topics
-/// stay visible and open the paywall; everything else is enforced again by
-/// `start_game`.
+/// One game family on its own stage: the family's world and object, how
+/// it works in three steps, the topics as art cards and "Başla". Locked
+/// topics stay visible and open the paywall; everything is enforced again
+/// by `start_game`.
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key, required this.gameTypeId});
 
@@ -45,28 +47,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     unawaited(Future.microtask(() => ref.invalidate(playCatalogProvider)));
   }
 
-  Future<void> _start(GameFamily game) async {
+  Future<void> _start(GameFamily game, String? pack) async {
     if (_starting) return;
     setState(() {
       _starting = true;
       _failure = null;
     });
     try {
-      final id = await ref
-          .read(playRepositoryProvider)
-          .startGame(gameTypeId: game.id, packId: _pack, clientId: _clientId);
-      unawaited(
-        ref
-            .read(analyticsProvider)
-            .track(
-              AnalyticsEvent.gameStarted,
-              props: {
-                AnalyticsProp.gameType: game.id,
-                AnalyticsProp.packId: _pack ?? 'mixed',
-              },
-            ),
+      final id = await startRound(
+        ref,
+        gameId: game.id,
+        packId: pack,
+        clientId: _clientId,
       );
-      ref.invalidate(playSessionsProvider);
       if (!mounted) return;
       // The next visit (a new round) gets a new id.
       _clientId = const Uuid().v4();
@@ -98,18 +91,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               onRetry: () => ref.invalidate(playCatalogProvider),
             )
           else
-            Skeleton(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SkeletonBox(width: 120, height: 12),
-                  const SizedBox(height: AtchaSpace.lg),
-                  const SkeletonBox(height: 34),
-                  const SizedBox(height: AtchaSpace.x2l),
-                  SkeletonBox.lines(4),
-                ],
-              ),
-            ),
+            const _GameSkeleton(),
         ],
       );
     }
@@ -126,30 +108,53 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       );
     }
 
+    final colors = context.colors;
+    final type = context.type;
+    final world = familyWorld(context, game.id);
     final partner = session?.partner?.firstName ?? '';
     final partnerName = partner.isEmpty ? l10n.partnerFallbackName : partner;
     final connected = session?.isConnected ?? false;
-    final how = switch (game.mode) {
-      CompareMode.predict => l10n.gameHowPredict(partnerName),
-      CompareMode.match => l10n.gameHowMatch,
-      CompareMode.who => l10n.gameHowWho,
+    final steps = switch (game.mode) {
+      CompareMode.predict => [
+        l10n.gameHowPredict1,
+        l10n.gameHowPredict2(partnerName),
+        l10n.gameHowPredict3,
+      ],
+      CompareMode.match => [
+        l10n.gameHowMatch1,
+        l10n.gameHowMatch2,
+        l10n.gameHowMatch3,
+      ],
+      CompareMode.who => [l10n.gameHowWho1, l10n.gameHowWho2, l10n.gameHowWho3],
     };
     final open = game.openPacks;
     final selected = _pack == null || open.any((p) => p.id == _pack)
         ? _pack
         : null;
+    // With one open topic, it is the choice.
+    final effective = open.length == 1 ? open.single.id : selected;
     final failure = _failure;
+    final planRefusal = isPlanRefusal(failure);
+    final action = failure == null || planRefusal
+        ? null
+        : refusalAction(context, failure);
 
     return AtchaPage(
-      notice: failure?.message(l10n),
+      backdrop: AtchaBackdropVariant.stage,
+      backdropTint: world.ink,
+      notice: planRefusal ? null : failure?.message(l10n),
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (failure != null && _actionFor(failure) != null) ...[
+          if (failure != null && planRefusal) ...[
+            FreeLimitCard(failure: failure).atchaEntrance(),
+            const SizedBox(height: AtchaSpace.md),
+          ],
+          if (action != null) ...[
             AtchaButton.tertiary(
-              label: _actionFor(failure)!.$1,
-              onPressed: _actionFor(failure)!.$2,
+              label: action.$1,
+              onPressed: action.$2,
               expand: true,
             ),
             const SizedBox(height: AtchaSpace.sm),
@@ -157,133 +162,211 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           if (!connected)
             AtchaButton.primary(
               label: l10n.gameInviteAction,
+              icon: AtchaIcons.send,
               onPressed: () => context.push(Routes.connect),
             )
           else
             AtchaButton.primary(
               label: l10n.gameStart,
+              trailingIcon: AtchaIcons.forward,
               loading: _starting,
-              onPressed: game.playable ? () => _start(game) : null,
+              haptic: AtchaHaptic.light,
+              onPressed: game.playable ? () => _start(game, effective) : null,
             ),
         ],
       ),
       children: [
-        AtchaPageTitle(
-          eyebrow: Eyebrow.parts([
-            playModeLabel(l10n, game.mode),
-            l10n.playRoundSize(game.roundSize),
-          ]),
-          title: localized(context, game.title),
-          lead: how,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Eyebrow.parts([
+                      playModeLabel(l10n, game.mode),
+                      l10n.playRoundSize(game.roundSize),
+                    ], color: world.ink),
+                    const SizedBox(height: AtchaSpace.sm + 2),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        localized(context, game.title),
+                        style: type.title1.copyWith(color: colors.textPrimary),
+                        textScaler: AtchaType.displayScaler(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Transform.translate(
+              offset: const Offset(AtchaSpace.lg, -AtchaSpace.sm),
+              child: ArtObject(
+                AtchaObject.forGameType(game.id),
+                size: 132,
+                tilt: -8,
+                glowColor: world.ink,
+                objectScale: 0.7,
+              ),
+            ).atchaEntrance(),
+          ],
         ),
-        const SizedBox(height: AtchaSpace.x2l),
-        SectionHeader(title: l10n.gamePackTitle),
-        const SizedBox(height: AtchaSpace.md),
-        if (open.length > 1) ...[
-          ChoiceOption(
-            label: l10n.gamePackMixed,
-            detail: l10n.gamePackMixedDetail,
-            selected: selected == null,
-            onPressed: () => setState(() => _pack = null),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-        ],
-        for (final pack in game.packs) ...[
-          if (pack.locked)
-            _LockedPack(pack: pack, gameId: game.id)
-          else
-            ChoiceOption(
-              label: localized(context, pack.title),
-              detail: l10n.gamePackQuestions(pack.questionCount),
-              selected:
-                  selected == pack.id || (open.length == 1 && selected == null),
-              onPressed: () => setState(() => _pack = pack.id),
-            ),
-          const SizedBox(height: AtchaSpace.sm),
-        ],
+        const SizedBox(height: AtchaSpace.sm),
+        Text(
+          localized(context, game.subtitle),
+          style: type.callout.copyWith(color: colors.textSecondary),
+        ),
+        const SizedBox(height: AtchaSpace.xs),
+        Text(
+          l10n.gameMeta(familyQuestionCount(game), open.length),
+          style: type.footnote.copyWith(color: colors.textTertiary),
+        ),
+        const SizedBox(height: AtchaSpace.xl),
+        _HowItWorks(steps: steps, ink: world.ink),
+        const SizedBox(height: atchaSectionGap),
+        SectionHeader(title: l10n.gamePackPick),
+        const SizedBox(height: AtchaSpace.lg),
+        AtchaGrid(
+          minTileWidth: 150,
+          maxColumns: 3,
+          children: [
+            if (open.length > 1)
+              PackChoiceCard(
+                title: l10n.gamePackMixed,
+                detail: l10n.gamePackMixedDetail,
+                object: AtchaObject.gameDie,
+                worldKey: 'mixed',
+                selected: selected == null,
+                onPressed: () => setState(() => _pack = null),
+              ),
+            for (final pack in game.packs)
+              PackChoiceCard(
+                title: localized(context, pack.title),
+                detail: pack.locked
+                    ? l10n.gamePackLockedHint
+                    : l10n.gamePackQuestions(pack.questionCount),
+                object: AtchaObject.forPack(pack.id),
+                worldKey: pack.id,
+                locked: pack.locked,
+                selected: !pack.locked && effective == pack.id,
+                onPressed: pack.locked
+                    ? () => context.push(Routes.premium(source: 'pack'))
+                    : () => setState(() => _pack = pack.id),
+              ),
+          ],
+        ),
         if (!data.isPremium && connected) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            l10n.playFreeNote(data.freeGamesPerDay),
-            style: context.type.caption.copyWith(
-              color: context.colors.textTertiary,
-            ),
+          const SizedBox(height: AtchaSpace.xl),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                AtchaIcons.countdown,
+                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                color: colors.textTertiary,
+              ),
+              const SizedBox(width: AtchaSpace.sm),
+              Expanded(
+                child: Text(
+                  l10n.gameFreeToday(data.freeGamesPerDay),
+                  style: type.footnote.copyWith(color: colors.textTertiary),
+                ),
+              ),
+            ],
           ),
         ],
       ],
     );
   }
-
-  /// The one way forward a refusal offers, if any.
-  (String, VoidCallback)? _actionFor(AppFailure failure) => switch (failure) {
-    BackendFailure(code: BackendCode.freeLimitReached) ||
-    BackendFailure(code: BackendCode.premiumRequired) => (
-      context.l10n.gameFreeLimitAction,
-      () => context.push(Routes.premium(source: 'game_limit')),
-    ),
-    BackendFailure(code: BackendCode.partnerRequired) => (
-      context.l10n.gameInviteAction,
-      () => context.push(Routes.connect),
-    ),
-    _ => null,
-  };
 }
 
-/// A premium topic a free couple can see but not open: the row leads to
-/// the paywall, never to a dead end.
-class _LockedPack extends StatelessWidget {
-  const _LockedPack({required this.pack, required this.gameId});
+/// Three numbered steps on glass, numbers in the family's ink.
+class _HowItWorks extends StatelessWidget {
+  const _HowItWorks({required this.steps, required this.ink});
 
-  final PackOption pack;
-  final String gameId;
+  final List<String> steps;
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
     final type = context.type;
-    final title = localized(context, pack.title);
-    return AtchaPressable(
-      onPressed: () => context.push(Routes.premium(source: 'pack')),
-      semanticLabel: '$title. ${l10n.gamePackLockedHint}',
-      excludeChildSemantics: true,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.lg,
-          vertical: AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          color: state.highlighted ? colors.pressOverlay : null,
-          borderRadius: AtchaRadius.mdAll,
-          border: Border.all(color: colors.borderSubtle),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: type.body.copyWith(color: colors.textSecondary),
+    final colors = context.colors;
+    return GlassSurface(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.lg,
+        AtchaSpace.lg,
+        AtchaSpace.lg,
+        AtchaSpace.lg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.gameHowTitle,
+            style: type.headline.copyWith(color: colors.textPrimary),
+          ),
+          for (final (i, s) in steps.indexed) ...[
+            const SizedBox(height: AtchaSpace.md),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: ink.withValues(alpha: 0.14),
+                    border: Border.all(color: ink.withValues(alpha: 0.5)),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    l10n.gamePackLockedHint,
-                    style: type.bodySmall.copyWith(color: colors.textTertiary),
+                  child: Text(
+                    '${i + 1}',
+                    style: type.caption.copyWith(color: ink),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Icon(
-              AtchaIcons.lock,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-              color: colors.textTertiary,
+                ),
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: AtchaSpace.xxs),
+                    child: Text(
+                      s,
+                      style: type.callout.copyWith(color: colors.textSecondary),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GameSkeleton extends StatelessWidget {
+  const _GameSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeleton(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SkeletonBox(
+            width: 120,
+            height: 120,
+            radius: AtchaRadius.pillAll,
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+          const SkeletonBox(width: 120, height: 12),
+          const SizedBox(height: AtchaSpace.lg),
+          const SkeletonBox(height: 34),
+          const SizedBox(height: AtchaSpace.x2l),
+          SkeletonBox.lines(4),
+        ],
       ),
     );
   }

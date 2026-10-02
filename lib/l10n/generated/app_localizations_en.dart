@@ -2158,4 +2158,459 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonSeeAll => 'See all';
+
+  @override
+  String get playHubYourTurnTitle => 'Your turn';
+
+  @override
+  String get playHubYourTurnSubtitle => 'Rounds and guides waiting for you';
+
+  @override
+  String get playHubKindRound => 'Round';
+
+  @override
+  String get playHubKindGuide => 'Guide';
+
+  @override
+  String get playHubGamesTitle => 'Games';
+
+  @override
+  String get playHubGamesSubtitle => 'Seven games, one curiosity';
+
+  @override
+  String get playHubThemesTitle => 'Themes';
+
+  @override
+  String get playHubThemesSubtitle => 'Pick a topic, play it with any game';
+
+  @override
+  String get playHubGuidesTitle => 'Guides';
+
+  @override
+  String get playHubGuidesSubtitle => 'Unhurried, step by step, together';
+
+  @override
+  String get playHubIdeasSubtitle => 'Little things to do together';
+
+  @override
+  String playHubIdeasMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count ideas',
+      one: '+1 idea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playHubAskTitle => 'Ask your own question';
+
+  @override
+  String get playHubAskBody =>
+      'Write the question on your mind. It opens once you\'ve both answered.';
+
+  @override
+  String get playHubSoloEyebrow => 'Invite first';
+
+  @override
+  String playHubGameItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playHubThemeMeta(String tone, int count) {
+    return '$tone · $count questions';
+  }
+
+  @override
+  String get guideCategoryConversation => 'Conversation';
+
+  @override
+  String get guideCategoryAppreciation => 'Appreciation';
+
+  @override
+  String get guideCategoryCommunication => 'Communication';
+
+  @override
+  String get guideCategoryTrust => 'Trust';
+
+  @override
+  String get guideCategoryRepair => 'Repair';
+
+  @override
+  String get guideCategoryRitual => 'Ritual';
+
+  @override
+  String guideMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String guideStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideCompletedBadge => 'Done';
+
+  @override
+  String get guideInProgressBadge => 'In progress';
+
+  @override
+  String get guidesTitle => 'Guides';
+
+  @override
+  String get guidesLead =>
+      'Short conversations and small rituals to do together, unhurried. Each takes 5–15 minutes.';
+
+  @override
+  String get guidesFeaturedEyebrow => 'For tonight';
+
+  @override
+  String get guidesContinueEyebrow => 'Pick up where you left off';
+
+  @override
+  String get guidesLoadErrorTitle => 'Guides couldn\'t load.';
+
+  @override
+  String get guidesEmptyTitle => 'No guides yet.';
+
+  @override
+  String get guidesEmptyMessage =>
+      'New guides will show up here as they\'re added.';
+
+  @override
+  String get guideStepsTitle => 'Steps';
+
+  @override
+  String get guideStepRead => 'Read together';
+
+  @override
+  String get guideStepTogether => 'Do it together';
+
+  @override
+  String get guideStepAnswer => 'You both answer';
+
+  @override
+  String get guideStepAnswerHint => 'Answers open once you\'ve both written.';
+
+  @override
+  String get guideStart => 'Start the guide';
+
+  @override
+  String get guideContinue => 'Continue';
+
+  @override
+  String get guideUnlock => 'Unlock with Premium';
+
+  @override
+  String get guideLockedNote =>
+      'This guide is part of Premium. From thank-yous to after an argument, every guide opens with Premium.';
+
+  @override
+  String get guideToneTitle => 'This guide waits for both of you to opt in.';
+
+  @override
+  String get guideToneMessage =>
+      'Flirty content shows once you\'ve both turned it on in Settings. Until then, it\'s shown to neither of you.';
+
+  @override
+  String get guideToneAction => 'Go to Settings';
+
+  @override
+  String get guideNotFoundTitle => 'This guide is no longer here.';
+
+  @override
+  String get guideLoadErrorTitle => 'The guide couldn\'t load.';
+
+  @override
+  String get guideBackToGuides => 'Back to guides';
+
+  @override
+  String guideSessionProgress(int index, int total) {
+    return '$index/$total';
+  }
+
+  @override
+  String guideSessionProgressSemantics(int index, int total) {
+    return 'Step $index of $total';
+  }
+
+  @override
+  String get guideReadEyebrow => 'Read';
+
+  @override
+  String get guideTogetherEyebrow => 'Together';
+
+  @override
+  String get guideAnswerEyebrow => 'Just your answer';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideFinish => 'Finish';
+
+  @override
+  String get guideTimerStart => 'Start the timer';
+
+  @override
+  String get guideTimerPause => 'Pause';
+
+  @override
+  String get guideTimerResume => 'Resume';
+
+  @override
+  String get guideTimerDone => 'Time\'s up';
+
+  @override
+  String guideTimerSemantics(String time) {
+    return 'Time left $time';
+  }
+
+  @override
+  String get guideSealedTitle => 'Your answer is sealed.';
+
+  @override
+  String guideSealedBody(String name) {
+    return 'When $name answers, you\'ll both see it. You can keep going meanwhile.';
+  }
+
+  @override
+  String get guideReadyTitle => 'You\'ve both answered.';
+
+  @override
+  String get guideReadyBody => 'Open the answers together when you\'re ready.';
+
+  @override
+  String get guideReveal => 'Open the answers';
+
+  @override
+  String get guideSave => 'Save';
+
+  @override
+  String get guideSaved => 'Saved';
+
+  @override
+  String get guideDoneTitle => 'You finished it together.';
+
+  @override
+  String guideDoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count answers opened together. What you saved waits for you in Us.',
+      one: '1 answer opened together. What you saved waits for you in Us.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideWaitingTitle => 'Your part is done.';
+
+  @override
+  String guideWaitingBody(String name) {
+    return 'Once $name finishes, the answers open for you both.';
+  }
+
+  @override
+  String guidePartnerProgress(String name, int done, int total) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String get guideBackToPlay => 'Back to Play';
+
+  @override
+  String get guideAnswersTitle => 'Your answers';
+
+  @override
+  String get themesTitle => 'Themes';
+
+  @override
+  String get themesLead =>
+      'Each theme is a topic. Play it with any game, as much as you like.';
+
+  @override
+  String get themesLoadErrorTitle => 'Themes couldn\'t load.';
+
+  @override
+  String get themeToneLightTitle => 'Light and playful';
+
+  @override
+  String get themeToneDeepTitle => 'Deep conversations';
+
+  @override
+  String get themeToneFlirtyTitle => 'Just the two of you';
+
+  @override
+  String themeQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themePlayAsTitle => 'Play this theme as';
+
+  @override
+  String get themeFullRound => 'Full round';
+
+  @override
+  String get themeShortRound => 'Short round';
+
+  @override
+  String get themeGuidesTitle => 'Guides in this theme';
+
+  @override
+  String get themeLockedTitle => 'This theme is part of Premium.';
+
+  @override
+  String get themeLockedBody =>
+      'Premium opens every theme, every game and every guide, without limits.';
+
+  @override
+  String get themeNotFoundTitle => 'This theme is no longer here.';
+
+  @override
+  String get gameHowTitle => 'How it works';
+
+  @override
+  String get gameHowPredict1 => 'Answer each question for yourself first.';
+
+  @override
+  String gameHowPredict2(String name) {
+    return 'Then guess what $name would say.';
+  }
+
+  @override
+  String get gameHowPredict3 =>
+      'When you\'ve both finished, the guesses open together.';
+
+  @override
+  String get gameHowMatch1 => 'Make your pick on each question.';
+
+  @override
+  String get gameHowMatch2 => 'Your partner picks too, without seeing yours.';
+
+  @override
+  String get gameHowMatch3 => 'Then see where you landed together.';
+
+  @override
+  String get gameHowWho1 => 'On each question, pick one of you.';
+
+  @override
+  String get gameHowWho2 => 'Your partner picks too, without seeing yours.';
+
+  @override
+  String get gameHowWho3 => 'Then see whether you pointed at the same person.';
+
+  @override
+  String get gamePackPick => 'Pick a topic';
+
+  @override
+  String gameMeta(int questions, int packs) {
+    return '$questions questions · $packs topics';
+  }
+
+  @override
+  String gameFreeToday(int count) {
+    return '$count rounds a day on the free plan. Unlimited with Premium.';
+  }
+
+  @override
+  String get gameLimitTitle => 'That\'s it for today.';
+
+  @override
+  String get ideasFeaturedEyebrow => 'For this week';
+
+  @override
+  String get ideasShortShelf => 'Short and sweet';
+
+  @override
+  String get ideasShortShelfSubtitle => 'Under an hour';
+
+  @override
+  String get ideasSavedShelf => 'Your saved ideas';
+
+  @override
+  String get ideasAllTitle => 'All ideas';
+
+  @override
+  String ideasResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ideasMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String ideasHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String get ideasBudgetFree => 'Free';
+
+  @override
+  String get ideasBudgetLow => 'Low budget';
+
+  @override
+  String get ideasBudgetMid => 'Mid budget';
+
+  @override
+  String ideasLockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more ideas with Premium',
+      one: '1 more idea with Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideasLockedBody => 'From weekend escapes to surprises at home.';
+
+  @override
+  String ideasSaveSemantics(String title) {
+    return 'Save: $title';
+  }
+
+  @override
+  String ideasUnsaveSemantics(String title) {
+    return 'Saved: $title. Tap to remove.';
+  }
+
+  @override
+  String get ideasFiltersLabel => 'Filters';
+
+  @override
+  String get ideasDetailTags => 'Tags';
 }

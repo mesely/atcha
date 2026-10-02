@@ -138,6 +138,22 @@ V = [
         ('walk', 'personSimpleHike', None),
         ('sunset', 'sunHorizon', None),
     ]),
+    ('Date idea facets and guide steps', [
+        ('outdoors', 'tree', 'Dışarıda.'),
+        ('free', 'gift', 'Ücretsiz.'),
+        ('lowBudget', 'coins', None),
+        ('midBudget', 'wallet', None),
+        ('food', 'forkKnife', None),
+        ('culture', 'maskHappy', None),
+        ('longDistance', 'globeHemisphereWest', None),
+        ('spontaneous', 'lightning', None),
+        ('fun', 'smiley', None),
+        ('stepRead', 'bookOpenText', 'A guide step to read.'),
+        ('stepTogether', 'usersThree', 'A guide step to do together.'),
+        ('stepAnswer', 'notePencil', 'A guide step answered privately.'),
+        ('ask', 'chatCircleDots', 'Kendi sorunu sor.'),
+        ('steps', 'stack', None),
+    ]),
 ]
 
 out = []
