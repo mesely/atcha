@@ -3,6 +3,29 @@
 _Last updated: 2026-10-02. Branch: `claude/eloquent-maxwell-txder4`._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
+## Wave 2 takeover: recovery log (2026-10-02)
+
+A new session took over after the Wave 2 sub-agents (B1 Today, B2 game rounds,
+B3 Play hub) were cut off by API limits. Forensic findings:
+
+| Source | Content | Decision |
+|---|---|---|
+| `main` `cba3319` | initial upload + brief | reference only |
+| `claude/determined-maxwell-fzslsj` `3f13f70` | Phase 3 / early Phase 4; strict ancestor of the next row | superseded, nothing unique |
+| `claude/eloquent-maxwell-txder4` `fe587d5` | Wave 1 (design system, art, Round 4 backend, harness), Wave 2 scaffolding, MaterialPage router fix | adopted as the base of `claude/funny-davinci-32y33k` (fast-forward) |
+| B1/B2/B3 worktrees | lived in `.claude/worktrees/` (gitignored) in the previous container | never pushed: no branch, PR, tag or stash exists on the remote. Not recoverable; Wave 2 restarts from the scaffolding |
+
+Baseline re-verified on the adopted commit in a fresh container (Flutter
+3.47.5, Deno 2.9.6, GoTrue v2.170.0, PostgREST v12.2.3, Storage API v1.19.3):
+`flutter analyze` clean; `flutter test` 697 passed; backend 227 passed, 0
+skipped (`STORAGE_MODE=api`); Deno 86 passed, check/lint/fmt clean; screenshot
+harness 379 PNGs, no broken render. Every screen still has its pre-Wave-2
+layout.
+
+Lesson applied: Wave 2 agents work in isolated worktrees, commit checkpoints
+as they go, and their branches are merged into the pushed branch at every
+verified checkpoint instead of at the end.
+
 ## Phase status
 
 | Phase | Status |
