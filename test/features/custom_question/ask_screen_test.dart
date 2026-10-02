@@ -24,11 +24,14 @@ Future<FakeCustomQuestionRepository> pumpAsk(
   SessionSnapshot? session,
   bool premium = true,
   List<AskedQuestion> asked = const [],
+  AtchaDevice device = AtchaDevice.standard,
+  double textScale = 1,
 }) async {
   final view = tester.view;
-  view.physicalSize =
-      AtchaDevice.standard.size * AtchaDevice.standard.pixelRatio;
-  view.devicePixelRatio = AtchaDevice.standard.pixelRatio;
+  view.physicalSize = device.size * device.pixelRatio;
+  view.devicePixelRatio = device.pixelRatio;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   addTearDown(view.reset);
 
   final repo = FakeCustomQuestionRepository(
@@ -112,6 +115,49 @@ void main() {
     expect(repo.drafts.single.options, ['Deniz', 'Dağ']);
     expect(find.text('answer ask-item-1'), findsOneWidget);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('choice sheet on 360px at $scale text: all four options send', (
+      tester,
+    ) async {
+      final repo = await pumpAsk(
+        tester,
+        device: AtchaDevice.small,
+        textScale: scale,
+      );
+      await tester.enterText(
+        find.byType(EditableText).first,
+        'Birlikte nereye gidelim?',
+      );
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Seçenekler'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Seçenekler'));
+      await tester.pump();
+      for (var i = 0; i < 2; i++) {
+        await tester.ensureVisible(find.text('Seçenek ekle'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Seçenek ekle'));
+        await tester.pump();
+      }
+      expect(find.byType(EditableText), findsNWidgets(5));
+      final send = find.widgetWithText(AtchaButton, 'Soruyu gönder');
+      for (var i = 1; i <= 4; i++) {
+        final field = find.byType(EditableText).at(i);
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+        await tester.enterText(field, 'Yer $i');
+        await tester.pump();
+      }
+      expect(tester.takeException(), isNull);
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(repo.drafts.single.options, ['Yer 1', 'Yer 2', 'Yer 3', 'Yer 4']);
+      expect(find.text('answer ask-item-1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('not premium: a sample sheet and the way to Premium', (
     tester,

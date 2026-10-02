@@ -51,9 +51,11 @@ class SavedItemsController extends AsyncNotifier<SavedItemsState> {
 
   @override
   Future<SavedItemsState> build() async {
-    final couple = ref.watch(
-      sessionProvider.select((s) => s.value?.couple?.id),
-    );
+    // Wait for the real session before publishing an empty shelf. A
+    // temporary empty value during bootstrap would be retained by Riverpod
+    // and mask the connected couple's first loading/error state.
+    final session = await ref.watch(sessionProvider.future);
+    final couple = session?.couple?.id;
     if (couple == null) return const SavedItemsState();
     // A reveal saved or forgotten elsewhere (Today, the answer screen)
     // changes the bookmark set: read the list again.

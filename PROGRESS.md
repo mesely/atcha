@@ -3,6 +3,30 @@
 _Last updated: 2026-10-02. Branch: `claude/funny-davinci-32y33k` (authoritative)._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
+## Release-candidate continuation (2026-10-02)
+
+Authoritative fetched checkpoint: `63a1a55` (Wave 2G merged). Current work is
+on `codex/release-candidate-finish`, based on that remote checkpoint. The
+older divergent local draft and uncommitted themes are preserved and pushed
+as `codex/preserved-local-20261002` (`6e567a3`); they were inspected rather
+than discarded and are superseded by the remote product work.
+
+- Reconstructed current state before editing; no workstream restarted.
+- Baseline analyzer: exit 0. Today/Answer/Premium/Settings phone harness:
+  214 states passed, exit 0.
+- Ask choice rows now live on the question paper, with ruled lines and
+  letter coins; spacing below the question counter is deliberate. All six
+  Ask widget tests pass, including four-option submission at 360px and 2×
+  text. Full-device Ask screenshots: 30 states passed, exit 0.
+- Today/question/custom targeted behavior tests: 82 passed, exit 0.
+- Saved direct-route bootstrap bug found by new widget coverage: wait for
+  the session before publishing an empty shelf, so loading/errors remain
+  visible. Regression verification in progress.
+- Final full Flutter, screenshot, isolated backend, E2E and web verification
+  are in progress. This is **not yet a release approval**. macOS golden
+  raster differences are being classified; references have not been bulk
+  regenerated.
+
 ## Wave 2 status (live; update at every checkpoint)
 
 Two sessions worked this branch in parallel on 2026-10-02 (01Ffsg, the
@@ -16,8 +40,8 @@ see its commit message for every resolution and why.
 | C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
 | D Memories + dates | Memories: photo-led gallery with month dividers, editorial detail, full-screen viewer, fast-save fix (other session, `a9593c7`); 'Anı ekle' moved into the gallery header (no overlap, `f91f385`). Important Dates: countdown hero, anniversary row, calendar tiles by month, art kind picker, recovered from the D worktree WIP (`6c814aa`), with the 29 Feb → 28 Feb plan tests | harness `memories`, `dates` (0 failures) |
 | E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); no widget tests yet for Insights/Saved screens |
-| F Onboarding/auth/connect | partial WIP salvaged on `claude/funny-davinci-32y33k-wip-f-onboarding` (not merged) | |
-| G Premium/settings/notifications | to do | |
+| F Onboarding/auth/connect | Recovered and merged in `d2034b4` / `e4b5dbe`; 2× welcome and image decode fixes included | final independent review pending |
+| G Premium/settings/notifications | Merged in `63a1a55`; paywall, profile, consent, notification permission states and large-text fixes present | final complete verification pending |
 
 Verified at `0fd76d2`: `flutter analyze` clean; `flutter test` 704 passed;
 harness `today`, `answer`, `rounds`, `play` render with no broken state

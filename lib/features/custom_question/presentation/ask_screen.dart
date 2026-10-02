@@ -135,10 +135,29 @@ class _AskScreenState extends ConsumerState<AskScreen> {
       sheet = _QuestionSheet(
         myName: myName,
         partnerName: partnerName,
-        child: _PromptField(
-          controller: _prompt,
-          enabled: !_sending,
-          onChanged: (_) => _changed(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _PromptField(
+              controller: _prompt,
+              enabled: !_sending,
+              onChanged: (_) => _changed(),
+            ),
+            if (_format != AskFormat.text) ...[
+              const SizedBox(height: AtchaSpace.lg),
+              for (
+                var i = 0;
+                i < (_format == AskFormat.binary ? 2 : _optionCount);
+                i++
+              )
+                _OptionField(
+                  index: i,
+                  controller: _options[i],
+                  enabled: !_sending,
+                  onChanged: (_) => _changed(),
+                ),
+            ],
+          ],
         ),
       );
     }
@@ -200,29 +219,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                   },
           ),
           if (_format != AskFormat.text) ...[
-            for (
-              var i = 0;
-              i < (_format == AskFormat.binary ? 2 : _optionCount);
-              i++
-            ) ...[
-              const SizedBox(height: AtchaSpace.md),
-              Row(
-                children: [
-                  _OptionLetter(index: i),
-                  const SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: AtchaTextField(
-                      controller: _options[i],
-                      maxLength: askOptionMax,
-                      hint: l10n.askOption(i + 1),
-                      enabled: !_sending,
-                      textCapitalization: TextCapitalization.sentences,
-                      onChanged: (_) => _changed(),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            const SizedBox(height: AtchaSpace.md),
             if (_format == AskFormat.choice)
               Wrap(
                 spacing: AtchaSpace.sm,
@@ -768,25 +765,88 @@ class _AskedRow extends StatelessWidget {
 }
 
 /// A, B, C, D in a small coin, the way the options will look when answered.
-class _OptionLetter extends StatelessWidget {
-  const _OptionLetter({required this.index});
+/// Options share the paper and ink of the question the partner receives.
+/// Letter coins keep their order clear while the ruling gives each line a
+/// generous target without separate input boxes.
+class _OptionField extends StatelessWidget {
+  const _OptionField({
+    required this.index,
+    required this.controller,
+    required this.enabled,
+    required this.onChanged,
+  });
 
   final int index;
+  final TextEditingController controller;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Container(
-      width: AtchaSpace.xl + AtchaSpace.xs,
-      height: AtchaSpace.xl + AtchaSpace.xs,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: colors.textPrimary.withValues(alpha: 0.1),
-      ),
-      child: Text(
-        String.fromCharCode(0x41 + index),
-        style: context.type.caption.copyWith(color: colors.textSecondary),
+    final label = context.l10n.askOption(index + 1);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: AtchaSpace.sm),
+            child: ExcludeSemantics(
+              child: Container(
+                width: AtchaSpace.xl + AtchaSpace.xs,
+                height: AtchaSpace.xl + AtchaSpace.xs,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colors.paperShade,
+                  border: Border.all(color: colors.paperBorder),
+                ),
+                child: Text(
+                  String.fromCharCode(0x41 + index),
+                  style: context.type.caption.copyWith(
+                    color: colors.onPaperSecondary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: AtchaSpace.md),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              enabled: enabled,
+              maxLength: askOptionMax,
+              maxLengthEnforcement: MaxLengthEnforcement.enforced,
+              minLines: 1,
+              maxLines: null,
+              textCapitalization: TextCapitalization.sentences,
+              style: context.type.body.copyWith(color: colors.onPaper),
+              cursorColor: colors.wine700,
+              decoration: atchaBareInputDecoration(context, hint: label)
+                  .copyWith(
+                    labelText: label,
+                    floatingLabelBehavior: FloatingLabelBehavior.never,
+                    hintStyle: context.type.body.copyWith(
+                      color: colors.onPaperTertiary,
+                    ),
+                    counterStyle: context.type.caption.copyWith(
+                      color: colors.onPaperTertiary,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: AtchaSpace.md,
+                    ),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: colors.paperBorder),
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: colors.roseDeep),
+                    ),
+                  ),
+              onChanged: onChanged,
+            ),
+          ),
+        ],
       ),
     );
   }
