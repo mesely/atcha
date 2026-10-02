@@ -1288,6 +1288,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playLoadErrorTitle => 'Oyunlar yüklenemedi.';
 
   @override
+  String get playThemesTitle => 'Temalar';
+
+  @override
+  String get playThemesLead =>
+      'Konuya göre oynayın. Her temada size özel sorular ve rehberler var.';
+
+  @override
+  String get playThemesFeatured => 'Öne çıkan';
+
+  @override
+  String get playThemesQuestions => 'soru';
+
+  @override
+  String get playThemesGames => 'oyun';
+
+  @override
+  String get playThemesGuides => 'rehber';
+
+  @override
+  String get playThemesPremium => 'Premium Temalar';
+
+  @override
+  String get playThemesEmptyTitle => 'Henüz tema yok';
+
+  @override
+  String get playThemesEmptyBody => 'İlk temalar yakında burada olacak.';
+
+  @override
+  String get playThemeStart => 'Oyna';
+
+  @override
+  String get playThemeGuides => 'Rehberler';
+
+  @override
   String get playModePredict => 'Tahmin';
 
   @override

@@ -2036,6 +2036,72 @@ abstract class AppLocalizations {
   /// **'Oyunlar yüklenemedi.'**
   String get playLoadErrorTitle;
 
+  /// No description provided for @playThemesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temalar'**
+  String get playThemesTitle;
+
+  /// No description provided for @playThemesLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuya göre oynayın. Her temada size özel sorular ve rehberler var.'**
+  String get playThemesLead;
+
+  /// No description provided for @playThemesFeatured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öne çıkan'**
+  String get playThemesFeatured;
+
+  /// No description provided for @playThemesQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'soru'**
+  String get playThemesQuestions;
+
+  /// No description provided for @playThemesGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'oyun'**
+  String get playThemesGames;
+
+  /// No description provided for @playThemesGuides.
+  ///
+  /// In tr, this message translates to:
+  /// **'rehber'**
+  String get playThemesGuides;
+
+  /// No description provided for @playThemesPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium Temalar'**
+  String get playThemesPremium;
+
+  /// No description provided for @playThemesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz tema yok'**
+  String get playThemesEmptyTitle;
+
+  /// No description provided for @playThemesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk temalar yakında burada olacak.'**
+  String get playThemesEmptyBody;
+
+  /// No description provided for @playThemeStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna'**
+  String get playThemeStart;
+
+  /// No description provided for @playThemeGuides.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberler'**
+  String get playThemeGuides;
+
   /// No description provided for @playModePredict.
   ///
   /// In tr, this message translates to:

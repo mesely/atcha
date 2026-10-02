@@ -1306,6 +1306,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playLoadErrorTitle => 'Couldn\'t load the games.';
 
   @override
+  String get playThemesTitle => 'Themes';
+
+  @override
+  String get playThemesLead =>
+      'Play by topic. Each theme has its own questions and guides.';
+
+  @override
+  String get playThemesFeatured => 'Featured';
+
+  @override
+  String get playThemesQuestions => 'questions';
+
+  @override
+  String get playThemesGames => 'games';
+
+  @override
+  String get playThemesGuides => 'guides';
+
+  @override
+  String get playThemesPremium => 'Premium Themes';
+
+  @override
+  String get playThemesEmptyTitle => 'No themes yet';
+
+  @override
+  String get playThemesEmptyBody => 'New themes are on their way.';
+
+  @override
+  String get playThemeStart => 'Play';
+
+  @override
+  String get playThemeGuides => 'Guides';
+
+  @override
   String get playModePredict => 'Prediction';
 
   @override
