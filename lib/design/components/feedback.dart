@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -6,12 +7,14 @@ import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import 'atcha_button.dart';
+import 'motif.dart';
 import 'pressable.dart';
+import 'surfaces.dart';
 
 /// Delivery state of something the user sent.
 enum StatusKind { sending, sent, waiting, failed, offline }
 
-/// One quiet line with an icon: never color alone.
+/// One quiet line with an icon: never color alone. Paper-aware.
 ///
 /// [detail] adds a second, secondary line under the label (aligned with the
 /// label's text, not the icon): what went wrong after "Gönderilemedi".
@@ -39,27 +42,24 @@ class StatusLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
+    final danger = context.onPaper ? colors.roseDeep : colors.error;
     final (IconData icon, String text, Color color) = switch (kind) {
       StatusKind.sending => (
         AtchaIcons.sending,
         l10n.statusSending,
-        colors.textTertiary,
+        context.inkTertiary,
       ),
-      StatusKind.sent => (
-        AtchaIcons.sent,
-        l10n.statusSent,
-        colors.textTertiary,
-      ),
+      StatusKind.sent => (AtchaIcons.sent, l10n.statusSent, context.inkTertiary),
       StatusKind.waiting => (
         AtchaIcons.waiting,
         l10n.statusWaiting,
-        colors.textSecondary,
+        context.inkSecondary,
       ),
-      StatusKind.failed => (AtchaIcons.failed, l10n.statusFailed, colors.error),
+      StatusKind.failed => (AtchaIcons.failed, l10n.statusFailed, danger),
       StatusKind.offline => (
         AtchaIcons.offline,
         l10n.statusOffline,
-        colors.textSecondary,
+        context.inkSecondary,
       ),
     };
 
@@ -107,10 +107,12 @@ class StatusLine extends StatelessWidget {
                           child: Text(
                             l10n.commonRetry,
                             style: context.type.caption.copyWith(
-                              color: colors.textPrimary,
+                              color: context.ink,
                               fontWeight: FontWeight.w600,
                               decoration: TextDecoration.underline,
-                              decorationColor: colors.textPrimary,
+                              decorationColor: context.ink.withValues(
+                                alpha: 0.5,
+                              ),
                             ),
                           ),
                         ),
@@ -138,7 +140,7 @@ class StatusLine extends StatelessWidget {
                   child: Text(
                     detail!,
                     style: context.type.caption.copyWith(
-                      color: colors.textSecondary,
+                      color: context.inkSecondary,
                     ),
                   ),
                 ),
@@ -174,7 +176,8 @@ class _SpinState extends State<_Spin> with SingleTickerProviderStateMixin {
       RotationTransition(turns: _c, child: widget.child);
 }
 
-/// Slim strip shown while the device is offline. Animates its own height.
+/// Slim glass strip shown while the device is offline. Animates its own
+/// height.
 class OfflineBanner extends StatelessWidget {
   const OfflineBanner({super.key, required this.visible});
 
@@ -193,23 +196,17 @@ class OfflineBanner extends StatelessWidget {
           : Semantics(
               liveRegion: true,
               container: true,
-              child: Container(
-                width: double.infinity,
+              child: GlassBar(
+                edge: GlassEdge.bottom,
                 padding: const EdgeInsets.symmetric(
                   horizontal: AtchaSpace.gutter,
                   vertical: AtchaSpace.md,
-                ),
-                decoration: BoxDecoration(
-                  color: colors.backgroundSecondary,
-                  border: Border(
-                    bottom: BorderSide(color: colors.borderSubtle),
-                  ),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.only(top: 1),
                       child: Icon(
                         AtchaIcons.offline,
                         size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
@@ -220,7 +217,7 @@ class OfflineBanner extends StatelessWidget {
                     Expanded(
                       child: Text(
                         context.l10n.offlineBanner,
-                        style: context.type.caption.copyWith(
+                        style: context.type.footnote.copyWith(
                           color: colors.textSecondary,
                         ),
                       ),
@@ -233,7 +230,119 @@ class OfflineBanner extends StatelessWidget {
   }
 }
 
-/// One serif line, one sentence, one action.
+/// A badge for an empty state or a feature tile: a duotone glyph on a soft
+/// glow disc.
+class IconBadge extends StatelessWidget {
+  const IconBadge({
+    super.key,
+    required this.icon,
+    this.color,
+    this.size = 72,
+  });
+
+  final IconData icon;
+
+  /// The glyph's hue (rose by default; a family world's ink).
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final hue = color ?? (context.onPaper ? colors.roseDeep : colors.rose);
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [hue.withValues(alpha: 0.2), hue.withValues(alpha: 0.05)],
+          ),
+          border: Border.all(color: hue.withValues(alpha: 0.18)),
+        ),
+        child: AtchaIcon(
+          icon,
+          variant: AtchaIconVariant.duotone,
+          size: size * 0.46,
+          color: hue,
+        ),
+      ),
+    );
+  }
+}
+
+/// How an [AtchaIcon] is drawn.
+enum AtchaIconVariant { regular, fill, duotone }
+
+/// A vocabulary icon in one of Phosphor's three styles. Duotone draws the
+/// background layer at [duotoneOpacity] of [color] (or in [secondaryColor]).
+class AtchaIcon extends StatelessWidget {
+  const AtchaIcon(
+    this.icon, {
+    super.key,
+    this.variant = AtchaIconVariant.regular,
+    this.size,
+    this.color,
+    this.secondaryColor,
+    this.duotoneOpacity = 0.3,
+    this.semanticLabel,
+  });
+
+  final IconData icon;
+  final AtchaIconVariant variant;
+  final double? size;
+  final Color? color;
+  final Color? secondaryColor;
+  final double duotoneOpacity;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? IconTheme.of(context).color ?? context.ink;
+    switch (variant) {
+      case AtchaIconVariant.regular:
+        return Icon(icon, size: size, color: c, semanticLabel: semanticLabel);
+      case AtchaIconVariant.fill:
+        return Icon(
+          AtchaIcons.fillOf(icon),
+          size: size,
+          color: c,
+          semanticLabel: semanticLabel,
+        );
+      case AtchaIconVariant.duotone:
+        final duo = AtchaIcons.duotoneOf(icon);
+        if (duo == null) {
+          return Icon(icon, size: size, color: c, semanticLabel: semanticLabel);
+        }
+        return Semantics(
+          label: semanticLabel,
+          child: ExcludeSemantics(
+            child: Stack(
+              children: [
+                if (duo.background case final background?)
+                  Icon(
+                    background,
+                    size: size,
+                    color:
+                        secondaryColor ??
+                        c.withValues(alpha: c.a * duotoneOpacity),
+                  ),
+                Icon(duo.foreground, size: size, color: c),
+              ],
+            ),
+          ),
+        );
+    }
+  }
+}
+
+/// An empty state: an art slot, a title, one sentence, one action.
+///
+/// [art] takes any widget (an illustration from the art set, a 3D object);
+/// without it, [icon] draws an [IconBadge], and without either the
+/// two-circle motif stands in.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
@@ -241,6 +350,10 @@ class EmptyState extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.art,
+    this.icon,
+    this.centered = false,
+    this.primaryAction = false,
   });
 
   final String title;
@@ -248,34 +361,62 @@ class EmptyState extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// The illustration slot (≤ 160 dp tall).
+  final Widget? art;
+
+  /// A duotone badge when there is no [art].
+  final IconData? icon;
+
+  /// Centre-aligned (a full-screen empty state) instead of start-aligned (a
+  /// section).
+  final bool centered;
+
+  /// The action as the screen's primary button instead of a quiet one.
+  final bool primaryAction;
+
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final type = context.type;
+    final align = centered
+        ? CrossAxisAlignment.center
+        : CrossAxisAlignment.start;
+    final textAlign = centered ? TextAlign.center : TextAlign.start;
+    final visual =
+        art ??
+        (icon != null
+            ? IconBadge(icon: icon!)
+            : const AtchaMotif());
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: align,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: AtchaSpace.x2l,
-            height: AtchaSpace.hairline,
-            color: colors.borderStrong,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 160),
+            child: visual,
           ),
           const SizedBox(height: AtchaSpace.xl),
           Semantics(
             header: true,
             child: Text(
               title,
-              style: type.headline.copyWith(color: colors.textPrimary),
+              textAlign: textAlign,
+              style: type.title3.copyWith(color: context.ink),
             ),
           ),
-          const SizedBox(height: AtchaSpace.md),
-          Text(message, style: type.body.copyWith(color: colors.textSecondary)),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            message,
+            textAlign: textAlign,
+            style: type.callout.copyWith(color: context.inkSecondary),
+          ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: AtchaSpace.xl),
-            AtchaButton.secondary(
+            AtchaButton(
+              variant: primaryAction
+                  ? AtchaButtonVariant.primary
+                  : AtchaButtonVariant.secondary,
               label: actionLabel!,
               onPressed: onAction,
               expand: false,
@@ -288,7 +429,8 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A failed load: what happened, and a way to try again.
+/// A failed load: what happened, and a way to try again. Calm: terracotta
+/// marks it, nothing flashes.
 ///
 /// [compact] is the inline variant for a failed section inside a screen.
 class ErrorState extends StatelessWidget {
@@ -310,29 +452,37 @@ class ErrorState extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
+    final danger = context.onPaper ? colors.roseDeep : colors.error;
 
     if (compact) {
       return Semantics(
         liveRegion: true,
         container: true,
         child: Container(
-          padding: const EdgeInsets.all(AtchaSpace.lg),
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.lg,
+            AtchaSpace.sm,
+            AtchaSpace.xs,
+            AtchaSpace.sm,
+          ),
+          constraints: const BoxConstraints(minHeight: AtchaSpace.buttonHeight),
           decoration: BoxDecoration(
             borderRadius: AtchaRadius.mdAll,
-            border: Border.all(color: colors.borderSubtle),
+            color: danger.withValues(alpha: 0.07),
+            border: Border.all(color: danger.withValues(alpha: 0.22)),
           ),
           child: Row(
             children: [
               Icon(
                 AtchaIcons.failed,
                 size: AtchaIcons.scaled(context, 18),
-                color: colors.textSecondary,
+                color: danger,
               ),
               const SizedBox(width: AtchaSpace.md),
               Expanded(
                 child: Text(
                   message,
-                  style: type.bodySmall.copyWith(color: colors.textSecondary),
+                  style: type.subhead.copyWith(color: context.inkSecondary),
                 ),
               ),
               if (onRetry != null)
@@ -356,16 +506,16 @@ class ErrorState extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(AtchaIcons.failed, size: 28, color: colors.textSecondary),
+            IconBadge(icon: AtchaIcons.failed, color: danger, size: 64),
             const SizedBox(height: AtchaSpace.xl),
             Text(
               title ?? l10n.errorTitle,
-              style: type.headline.copyWith(color: colors.textPrimary),
+              style: type.title3.copyWith(color: context.ink),
             ),
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: AtchaSpace.sm),
             Text(
               message,
-              style: type.body.copyWith(color: colors.textSecondary),
+              style: type.callout.copyWith(color: context.inkSecondary),
             ),
             if (onRetry != null) ...[
               const SizedBox(height: AtchaSpace.xl),
@@ -384,8 +534,8 @@ class ErrorState extends StatelessWidget {
   }
 }
 
-/// Loading placeholder: a slow, shimmer-free opacity pulse over
-/// [SkeletonBox]es. Static under reduced motion.
+/// Loading placeholder: [SkeletonBox]es under a slow wine shimmer (a soft
+/// light band sweeping across). Static under reduced motion.
 class Skeleton extends StatefulWidget {
   const Skeleton({super.key, required this.child});
 
@@ -399,7 +549,7 @@ class _SkeletonState extends State<Skeleton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1200),
+    duration: const Duration(milliseconds: 1600),
   );
 
   @override
@@ -408,9 +558,9 @@ class _SkeletonState extends State<Skeleton>
     if (context.motion.reduced) {
       _c
         ..stop()
-        ..value = 1;
+        ..value = 0.5;
     } else if (!_c.isAnimating) {
-      _c.repeat(reverse: true);
+      _c.repeat();
     }
   }
 
@@ -422,19 +572,33 @@ class _SkeletonState extends State<Skeleton>
 
   @override
   Widget build(BuildContext context) {
+    final reduced = context.motion.reduced;
     return Semantics(
       label: context.l10n.commonLoading,
       container: true,
       child: ExcludeSemantics(
-        child: FadeTransition(
-          opacity: _c.drive(
-            Tween<double>(
-              begin: 0.55,
-              end: 1,
-            ).chain(CurveTween(curve: Curves.easeInOut)),
-          ),
-          child: widget.child,
-        ),
+        child: reduced
+            ? widget.child
+            : AnimatedBuilder(
+                animation: _c,
+                child: widget.child,
+                builder: (context, child) => ShaderMask(
+                  blendMode: BlendMode.srcATop,
+                  shaderCallback: (bounds) {
+                    final t = _c.value * 2 - 0.5;
+                    return LinearGradient(
+                      begin: Alignment(-1 + t * 2 - 0.6, -0.3),
+                      end: Alignment(-1 + t * 2 + 0.6, 0.3),
+                      colors: const [
+                        Color(0x00FBF5EE),
+                        Color(0x14FBF5EE),
+                        Color(0x00FBF5EE),
+                      ],
+                    ).createShader(bounds);
+                  },
+                  child: child,
+                ),
+              ),
       ),
     );
   }
@@ -470,22 +634,19 @@ class SkeletonBox extends StatelessWidget {
   final BorderRadius radius;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: colors.isDark ? colors.surfaceSecondary : colors.borderSubtle,
-        borderRadius: radius,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    width: width,
+    height: height,
+    decoration: BoxDecoration(
+      color: context.ink.withValues(alpha: context.onPaper ? 0.07 : 0.08),
+      borderRadius: radius,
+    ),
+  );
 }
 
 enum ToastKind { neutral, success, error }
 
-/// The visual of a toast: an inverse floating pill. Use [Toast.show].
+/// The visual of a toast: a floating glass pill. Use [Toast.show].
 class AtchaToast extends StatelessWidget {
   const AtchaToast({
     super.key,
@@ -499,13 +660,14 @@ class AtchaToast extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final icon = switch (kind) {
-      ToastKind.neutral => null,
-      ToastKind.success => AtchaIcons.success,
-      ToastKind.error => AtchaIcons.failed,
+    final (IconData? icon, Color? tint) = switch (kind) {
+      ToastKind.neutral => (null, null),
+      ToastKind.success => (AtchaIcons.successFill, colors.sage),
+      ToastKind.error => (AtchaIcons.failed, colors.error),
     };
-    final textStyle = context.type.bodySmall.copyWith(
-      color: colors.textOnInverse,
+    final textStyle = context.type.subhead.copyWith(
+      color: colors.textPrimary,
+      fontWeight: FontWeight.w500,
     );
     // Toasts live in the root overlay, above any Material: without its own
     // DefaultTextStyle the text would inherit Flutter's fallback (yellow
@@ -515,29 +677,31 @@ class AtchaToast extends StatelessWidget {
       container: true,
       child: DefaultTextStyle(
         style: textStyle,
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.md,
-          ),
-          decoration: BoxDecoration(
-            color: colors.surfaceInverse,
-            borderRadius: AtchaRadius.mdAll,
-            boxShadow: colors.floatingShadow,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: AtchaIcons.scaled(context, 18),
-                  color: colors.textOnInverse,
-                ),
-                const SizedBox(width: AtchaSpace.md),
-              ],
-              Flexible(child: Text(message, style: textStyle)),
-            ],
+        child: ClipRRect(
+          borderRadius: AtchaRadius.pillAll,
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AtchaSpace.lg + 2,
+                vertical: AtchaSpace.md,
+              ),
+              decoration: BoxDecoration(
+                color: colors.wine700.withValues(alpha: 0.9),
+                borderRadius: AtchaRadius.pillAll,
+                border: Border.all(color: colors.glassBorder),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: AtchaIcons.scaled(context, 18), color: tint),
+                    const SizedBox(width: AtchaSpace.sm + 2),
+                  ],
+                  Flexible(child: Text(message, style: textStyle)),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -607,7 +771,7 @@ class _ToastPresenterState extends State<_ToastPresenter>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_c.status == AnimationStatus.dismissed && _timer == null) {
-      _c.duration = context.motion.base;
+      _c.duration = context.motion.slow;
       _c.forward();
       _timer = Timer(widget.duration, _dismiss);
     }
@@ -631,7 +795,11 @@ class _ToastPresenterState extends State<_ToastPresenter>
     final motion = context.motion;
     final bottom =
         MediaQuery.viewPaddingOf(context).bottom + widget.bottomOffset;
-    final curved = CurvedAnimation(parent: _c, curve: motion.curve);
+    final curved = CurvedAnimation(
+      parent: _c,
+      curve: motion.reduced ? Curves.linear : motion.snapCurve,
+      reverseCurve: Curves.easeIn,
+    );
     return Positioned(
       left: AtchaSpace.gutter,
       right: AtchaSpace.gutter,
@@ -641,12 +809,15 @@ class _ToastPresenterState extends State<_ToastPresenter>
         bottom: false,
         child: Center(
           child: FadeTransition(
-            opacity: curved,
+            opacity: CurvedAnimation(parent: _c, curve: Curves.easeOut),
             child: AnimatedBuilder(
               animation: curved,
               builder: (context, child) => Transform.translate(
-                offset: Offset(0, (1 - curved.value) * motion.fadeUpDistance),
-                child: child,
+                offset: Offset(0, (1 - curved.value) * motion.entranceDistance),
+                child: Transform.scale(
+                  scale: motion.reduced ? 1 : 0.94 + 0.06 * curved.value,
+                  child: child,
+                ),
               ),
               child: GestureDetector(
                 onTap: _dismiss,
@@ -660,7 +831,8 @@ class _ToastPresenterState extends State<_ToastPresenter>
   }
 }
 
-/// A neutral count. Never red: ATCHA doesn't manufacture urgency.
+/// A neutral count: an ivory pill with wine figures. Never red: ATCHA
+/// doesn't manufacture urgency. [CountBadge.dot] is a small rose dot.
 class CountBadge extends StatelessWidget {
   const CountBadge({super.key, required this.count}) : dot = false;
 
@@ -680,7 +852,7 @@ class CountBadge extends StatelessWidget {
           width: AtchaSpace.sm,
           height: AtchaSpace.sm,
           decoration: BoxDecoration(
-            color: colors.textPrimary,
+            color: context.onPaper ? colors.roseDeep : colors.rose,
             shape: BoxShape.circle,
           ),
         ),
@@ -691,9 +863,9 @@ class CountBadge extends StatelessWidget {
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs + 2),
         decoration: BoxDecoration(
-          color: colors.surfaceInverse,
+          color: context.onPaper ? colors.wine900 : colors.paperHighlight,
           borderRadius: AtchaRadius.pillAll,
         ),
         child: Center(
@@ -701,12 +873,13 @@ class CountBadge extends StatelessWidget {
           heightFactor: 1,
           child: Text(
             count > 99 ? '99+' : '$count',
-            textScaler: MediaQuery.textScalerOf(context)
-                .clamp(maxScaleFactor: 1.4),
+            textScaler: MediaQuery.textScalerOf(
+              context,
+            ).clamp(maxScaleFactor: 1.4),
             style: context.type
                 .tabular(context.type.caption)
                 .copyWith(
-                  color: colors.textOnInverse,
+                  color: context.onPaper ? colors.paperHighlight : colors.wine900,
                   fontWeight: FontWeight.w600,
                 ),
           ),
@@ -716,9 +889,9 @@ class CountBadge extends StatelessWidget {
   }
 }
 
-/// Pull-to-refresh in ATCHA ink: a thin primary-text arc on a flat
-/// elevated disc (no Material shadow, no theme-blue). Adaptive, so iOS gets
-/// its native activity indicator.
+/// Pull-to-refresh in ATCHA ink: a fine ivory arc on a raised wine disc
+/// (no Material shadow, no theme-blue). Adaptive, so iOS gets its native
+/// activity indicator.
 class AtchaRefresh extends StatelessWidget {
   const AtchaRefresh({
     super.key,
@@ -734,8 +907,8 @@ class AtchaRefresh extends StatelessWidget {
   /// e.g. below a pinned header.
   final double edgeOffset;
 
-  /// Stroke of the arc: the weight of the Lucide icons beside it.
-  static const double strokeWidth = AtchaSpace.hairline * 1.5;
+  /// Stroke of the arc.
+  static const double strokeWidth = 2;
 
   @override
   Widget build(BuildContext context) {

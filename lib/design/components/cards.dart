@@ -5,10 +5,15 @@ import '../theme.dart';
 import '../tokens.dart';
 import '../typography.dart';
 import 'pressable.dart';
+import 'surfaces.dart';
 
-/// Small uppercase register label: `BUGÜN · DERİN`.
+export 'surfaces.dart' show HeroScope;
+
+/// Small uppercase register label: `BUGÜN · DERİN`. Use sparingly: most
+/// sections want a typographic header (`SectionHeader`), not an overline.
 ///
 /// Always uppercased with Turkish rules. Pass the parts in natural case.
+/// Paper-aware.
 class Eyebrow extends StatelessWidget {
   const Eyebrow(this.text, {super.key, this.color, this.accentDot = false});
 
@@ -23,7 +28,7 @@ class Eyebrow extends StatelessWidget {
   final String text;
   final Color? color;
 
-  /// A small accent dot before the label, for the one peak on a screen.
+  /// A small rose dot before the label, for the one peak on a screen.
   final bool accentDot;
 
   @override
@@ -31,7 +36,7 @@ class Eyebrow extends StatelessWidget {
     final colors = context.colors;
     final label = Text(
       trUpper(text),
-      style: context.type.eyebrow.copyWith(color: color ?? colors.textTertiary),
+      style: context.type.overline.copyWith(color: color ?? context.inkTertiary),
     );
     if (!accentDot) return label;
     return Row(
@@ -41,9 +46,7 @@ class Eyebrow extends StatelessWidget {
           width: 6,
           height: 6,
           decoration: BoxDecoration(
-            color: HeroScope.isInverse(context)
-                ? colors.accentOnInverse
-                : colors.accentPrimary,
+            color: context.onPaper ? colors.accentOnInverse : colors.accentPrimary,
             shape: BoxShape.circle,
           ),
         ),
@@ -54,7 +57,9 @@ class Eyebrow extends StatelessWidget {
   }
 }
 
-/// Quiet card: `surface.primary` with a hairline, never a shadow.
+/// A quiet card on the wine: a faint ivory veil with a hairline edge and a
+/// lit top. For secondary content beside the paper focal point; never the
+/// focal point itself (that is [PaperCard]).
 class AtchaCard extends StatelessWidget {
   const AtchaCard({
     super.key,
@@ -79,35 +84,38 @@ class AtchaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    Widget card(Color fill) => AnimatedContainer(
+    Widget card(bool highlighted) => AnimatedContainer(
       duration: context.motion.fast,
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: fill,
         borderRadius: radius,
-        border: Border.all(color: colors.borderSubtle),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            colors.textPrimary.withValues(alpha: highlighted ? 0.1 : 0.065),
+            colors.textPrimary.withValues(alpha: highlighted ? 0.07 : 0.035),
+          ],
+        ),
+        border: Border.all(color: colors.glassBorder),
       ),
       child: child,
     );
-    if (onPressed == null) return card(colors.surfacePrimary);
+    if (onPressed == null) return card(false);
     return AtchaPressable(
       onPressed: onPressed,
       borderRadius: radius,
       semanticLabel: semanticLabel,
       semanticHint: semanticHint,
-      builder: (context, state) => card(
-        state.highlighted
-            ? Color.alphaBlend(colors.pressOverlay, colors.surfacePrimary)
-            : colors.surfacePrimary,
-      ),
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => card(state.highlighted),
     );
   }
 }
 
-/// The single inverse surface on a screen: the reveal-ready card, a hero.
-///
-/// Descendants can ask [HeroScope.isInverse] to flip their palette.
+/// The paper hero: the reveal-ready card, the hero of a game intro. A
+/// [PaperCard]; descendants are on paper ([HeroScope.isInverse]).
 class HeroCard extends StatelessWidget {
   const HeroCard({
     super.key,
@@ -116,6 +124,8 @@ class HeroCard extends StatelessWidget {
     this.onPressed,
     this.semanticLabel,
     this.semanticHint,
+    this.stack = 0,
+    this.tilt = 0,
   });
 
   final Widget child;
@@ -126,43 +136,31 @@ class HeroCard extends StatelessWidget {
   final String? semanticLabel;
   final String? semanticHint;
 
+  /// Sheets peeking out beneath (see [PaperCard.stack]).
+  final int stack;
+
+  /// See [PaperCard.tilt].
+  final double tilt;
+
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    Widget card(Color fill) => HeroScope(
-      child: AnimatedContainer(
-        duration: context.motion.fast,
-        width: double.infinity,
-        padding: padding,
-        decoration: BoxDecoration(color: fill, borderRadius: AtchaRadius.lgAll),
-        child: child,
-      ),
-    );
-    if (onPressed == null) return card(colors.surfaceInverse);
-    return AtchaPressable(
-      onPressed: onPressed,
-      borderRadius: AtchaRadius.lgAll,
-      semanticLabel: semanticLabel,
-      semanticHint: semanticHint,
-      builder: (context, state) => card(
-        state.highlighted
-            ? Color.alphaBlend(
-                colors.pressOverlayOnInverse,
-                colors.surfaceInverse,
-              )
-            : colors.surfaceInverse,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PaperCard(
+    padding: padding,
+    onPressed: onPressed,
+    semanticLabel: semanticLabel,
+    semanticHint: semanticHint,
+    stack: stack,
+    tilt: tilt,
+    child: child,
+  );
 }
 
-/// The short oxblood rule that marks a screen's emotional peak (the
-/// reveal-ready card). At most one per screen.
+/// The short rose rule that marks a screen's emotional peak (the
+/// reveal-ready card). At most one per screen. Deep rose on paper.
 class AccentRule extends StatelessWidget {
   const AccentRule({super.key});
 
   static const double width = AtchaSpace.x3l;
-  static const double thickness = AtchaSpace.hairline * 1.5;
+  static const double thickness = 2;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -170,28 +168,22 @@ class AccentRule extends StatelessWidget {
     child: Container(
       height: thickness,
       width: width,
-      color: HeroScope.isInverse(context)
-          ? context.colors.accentOnInverse
-          : context.colors.accentPrimary,
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.pillAll,
+        color: context.onPaper
+            ? context.colors.accentOnInverse
+            : context.colors.accentPrimary,
+      ),
     ),
   );
 }
 
-/// Marks a subtree as sitting on the inverse surface.
-class HeroScope extends InheritedWidget {
-  const HeroScope({super.key, required super.child});
-
-  static bool isInverse(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<HeroScope>() != null;
-
-  @override
-  bool updateShouldNotify(HeroScope oldWidget) => false;
-}
-
-/// Eyebrow → serif prompt → optional body → optional footer action.
+/// Eyebrow → prompt → optional body → optional footer action.
 ///
-/// The one card grammar every question and game item uses. [inverse] turns it
-/// into the reveal-ready hero.
+/// The card grammar for questions and game items. Default: a quiet wine
+/// card ([AtchaCard]). [inverse] puts it on paper as the reveal-ready
+/// hero: a [PaperCard] with one sheet stacked beneath (two answers sealed
+/// inside). New screens should compose [PaperCard] directly.
 class QuestionCard extends StatelessWidget {
   const QuestionCard({
     super.key,
@@ -212,16 +204,19 @@ class QuestionCard extends StatelessWidget {
   final String prompt;
   final Widget? body;
   final Widget? footer;
+
+  /// On paper (the reveal-ready hero).
   final bool inverse;
 
-  /// Display size (Today hero) instead of headline size (lists, games).
+  /// The large prompt (Today hero) instead of [AtchaType.title2].
   final bool hero;
 
-  /// 40 dp display at the standard phone's 297 dp text measure.
-  static const double _heroSizePerWidth = 0.135;
+  /// Hero prompt size per dp of measure: 30 at the standard phone's
+  /// 297 dp measure, easing toward 24 on compact phones.
+  static const double _heroSizePerWidth = 0.101;
 
-  /// The reveal-ready oxblood hairline under the prompt (the screen's one
-  /// accent element).
+  /// The reveal-ready rose rule under the prompt (the screen's one accent
+  /// element).
   final bool accentHairline;
 
   /// Makes the whole card one tap target (e.g. Today's closed day opens the
@@ -234,10 +229,8 @@ class QuestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
-    final onInverse = inverse;
-    final promptStyle = (hero ? type.display : type.headline).copyWith(
-      color: onInverse ? colors.textOnInverse : colors.textPrimary,
-    );
+    final promptColor = inverse ? colors.onPaper : colors.textPrimary;
+    final promptStyle = type.title2.copyWith(color: promptColor);
 
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,24 +238,24 @@ class QuestionCard extends StatelessWidget {
       children: [
         Eyebrow.parts(
           eyebrow,
-          color: onInverse ? colors.textOnInverseSecondary : null,
+          color: inverse ? colors.onPaperTertiary : colors.textTertiary,
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.md),
         Semantics(
           header: true,
           child: hero
               ? LayoutBuilder(
-                  // The hero size follows the measure: 40 on a standard
-                  // phone, easing toward 30 on compact ones, so a question
-                  // stays at three or four lines instead of five.
+                  // The hero size follows the measure, so a question stays
+                  // at three or four lines on every phone.
                   builder: (context, constraints) {
                     final size = (constraints.maxWidth * _heroSizePerWidth)
-                        .clamp(type.headline.fontSize!, type.display.fontSize!);
+                        .clamp(type.title2.fontSize!, type.title1.fontSize!);
                     return Text(
                       prompt,
                       style: promptStyle.copyWith(
                         fontSize: size,
-                        letterSpacing: -size * 0.015,
+                        height: 1.2,
+                        letterSpacing: -size * 0.018,
                       ),
                       textScaler: AtchaType.displayScaler(context),
                     );
@@ -291,6 +284,7 @@ class QuestionCard extends StatelessWidget {
         onPressed: onPressed,
         semanticLabel: semanticLabel,
         semanticHint: semanticHint,
+        stack: 1,
         child: column,
       );
     }

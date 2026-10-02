@@ -4,6 +4,7 @@ import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import '../typography.dart';
+import 'backdrop.dart';
 import 'feedback.dart';
 import 'navigation.dart';
 
@@ -12,9 +13,11 @@ import 'navigation.dart';
 enum AtchaPageExit { back, close }
 
 /// The frame of every pushed page (settings, a game, an editor, a detail):
-/// a top bar with the exit and optional actions, scrollable content at a
-/// readable measure, and an optional action area in the bottom thumb zone.
-/// Tab roots (Bugün / Oyna / Biz) have their own headers.
+/// the wine backdrop, a transparent top bar with the exit in a glass
+/// circle and optional actions, scrollable content in a reading column,
+/// and an optional action area in the bottom thumb zone.
+///
+/// Tab roots (Bugün / Oyna / Biz) compose their own headers.
 class AtchaPage extends StatelessWidget {
   const AtchaPage({
     super.key,
@@ -26,9 +29,13 @@ class AtchaPage extends StatelessWidget {
     this.notice,
     this.bottom,
     this.onRefresh,
+    this.title,
+    this.backdrop,
+    this.backdropTint,
+    this.maxWidth = AtchaSpace.readable,
     this.padding = const EdgeInsets.fromLTRB(
       AtchaSpace.gutter,
-      AtchaSpace.lg,
+      AtchaSpace.sm,
       AtchaSpace.gutter,
       AtchaSpace.x3l,
     ),
@@ -54,18 +61,31 @@ class AtchaPage extends StatelessWidget {
 
   /// Pull to refresh.
   final Future<void> Function()? onRefresh;
+
+  /// A small centred title in the bar (the large title goes in [children]
+  /// as an [AtchaPageTitle]).
+  final String? title;
+
+  /// Changes the mood of the page's backdrop (stage, premium). Null keeps
+  /// the route's calm backdrop.
+  final AtchaBackdropVariant? backdrop;
+
+  /// Tints the backdrop's glow (a family world's ink).
+  final Color? backdropTint;
+
+  /// Width of the content column ([AtchaSpace.hub] for galleries).
+  final double maxWidth;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     Widget content = ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: padding,
       children: [
         Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
+            constraints: BoxConstraints(maxWidth: maxWidth),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: children,
@@ -77,33 +97,45 @@ class AtchaPage extends StatelessWidget {
     if (onRefresh != null) {
       content = AtchaRefresh(onRefresh: onRefresh!, child: content);
     }
-    return Scaffold(
+    Widget page = Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AtchaSpace.lg,
-                AtchaSpace.sm,
-                AtchaSpace.lg,
+                AtchaSpace.md,
+                AtchaSpace.xs,
+                AtchaSpace.md,
                 0,
               ),
               child: Row(
                 children: [
-                  AtchaIconButton(
-                    icon: exit == AtchaPageExit.back
-                        ? AtchaIcons.back
-                        : AtchaIcons.close,
-                    semanticLabel:
-                        exitLabel ??
-                        (exit == AtchaPageExit.back
-                            ? l10n.commonBack
-                            : l10n.commonClose),
-                    onPressed: onExit ?? () => Navigator.of(context).maybePop(),
+                  AtchaBackButton(
+                    close: exit == AtchaPageExit.close,
+                    semanticLabel: exitLabel,
+                    onPressed: onExit,
                   ),
                   const SizedBox(width: AtchaSpace.sm),
-                  Expanded(child: _Notice(notice: notice)),
+                  Expanded(
+                    child: notice != null || title == null
+                        ? _Notice(notice: notice)
+                        : Semantics(
+                            header: true,
+                            child: Text(
+                              title!,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.type.headline.copyWith(
+                                color: context.colors.textPrimary,
+                              ),
+                            ),
+                          ),
+                  ),
+                  if (actions.isEmpty && title != null)
+                    const SizedBox(width: AtchaSpace.minTarget),
                   ...actions,
                 ],
               ),
@@ -130,6 +162,14 @@ class AtchaPage extends StatelessWidget {
         ),
       ),
     );
+    if (backdrop != null || backdropTint != null) {
+      page = AtchaBackdrop(
+        variant: backdrop ?? AtchaBackdropVariant.calm,
+        tint: backdropTint,
+        child: page,
+      );
+    }
+    return page;
   }
 }
 
@@ -171,8 +211,8 @@ class _Notice extends StatelessWidget {
   }
 }
 
-/// The heading block of a pushed page: optional eyebrow, the serif title,
-/// an optional lead paragraph.
+/// The heading block of a pushed page: optional eyebrow, the title, an
+/// optional lead paragraph.
 class AtchaPageTitle extends StatelessWidget {
   const AtchaPageTitle({
     super.key,
@@ -196,19 +236,22 @@ class AtchaPageTitle extends StatelessWidget {
       children: [
         if (eyebrow != null) ...[
           eyebrow!,
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: AtchaSpace.sm + 2),
         ],
         Semantics(
           header: true,
           child: Text(
             title,
-            style: type.headline.copyWith(color: colors.textPrimary),
+            style: type.title1.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
         if (lead != null) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Text(lead!, style: type.body.copyWith(color: colors.textSecondary)),
+          const SizedBox(height: AtchaSpace.sm + 2),
+          Text(
+            lead!,
+            style: type.callout.copyWith(color: colors.textSecondary),
+          ),
         ],
       ],
     );

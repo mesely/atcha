@@ -6,63 +6,113 @@ import '../tokens.dart';
 import 'feedback.dart';
 import 'pressable.dart';
 import 'selection.dart';
+import 'surfaces.dart';
 
-/// Section head: sans title, optional quiet trailing action.
-class SectionHeader extends StatelessWidget {
-  const SectionHeader({
-    super.key,
-    required this.title,
-    this.actionLabel,
-    this.onAction,
-  });
+/// A grouped list on a quiet veil, rows separated by inset hairlines (the
+/// settings pattern). Put [AtchaListTile]s and [AtchaSwitchTile]s in
+/// [children]; the group handles their dividers and inset.
+class AtchaListGroup extends StatelessWidget {
+  const AtchaListGroup({super.key, required this.children, this.title});
 
-  final String title;
-  final String? actionLabel;
-  final VoidCallback? onAction;
+  final List<Widget> children;
+
+  /// A small heading above the group.
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
-    return Row(
+    final group = Container(
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        color: context.ink.withValues(alpha: context.onPaper ? 0.04 : 0.055),
+        border: Border.all(
+          color: context.onPaper ? colors.paperBorder : colors.glassBorder,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
+      child: _InGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < children.length; i++)
+              _GroupRow(last: i == children.length - 1, child: children[i]),
+          ],
+        ),
+      ),
+    );
+    if (title == null) return group;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
+        Padding(
+          padding: const EdgeInsets.only(
+            left: AtchaSpace.xs,
+            bottom: AtchaSpace.sm,
+          ),
           child: Semantics(
             header: true,
             child: Text(
-              title,
-              style: type.title.copyWith(color: colors.textPrimary),
-            ),
-          ),
-        ),
-        if (actionLabel != null && onAction != null)
-          AtchaPressable(
-            onPressed: onAction,
-            semanticLabel: actionLabel,
-            excludeChildSemantics: true,
-            borderRadius: AtchaRadius.smAll,
-            builder: (context, state) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-              child: Center(
-                widthFactor: 1,
-                child: Text(
-                  actionLabel!,
-                  style: type.bodySmall.copyWith(
-                    color: state.highlighted
-                        ? colors.textPrimary
-                        : colors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              title!,
+              style: context.type.footnote.copyWith(
+                color: context.inkTertiary,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
+        ),
+        group,
       ],
     );
   }
 }
 
-/// Settings-style row. 56 dp minimum, hairline divider below by default.
+class _InGroup extends InheritedWidget {
+  const _InGroup({required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_InGroup>() != null;
+
+  @override
+  bool updateShouldNotify(_InGroup oldWidget) => false;
+}
+
+class _GroupRow extends InheritedWidget {
+  const _GroupRow({required this.last, required super.child});
+
+  final bool last;
+
+  static bool isLast(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_GroupRow>()?.last ?? false;
+
+  @override
+  bool updateShouldNotify(_GroupRow oldWidget) => last != oldWidget.last;
+}
+
+/// A leading glyph in a small rounded tile (settings rows).
+class _LeadingTile extends StatelessWidget {
+  const _LeadingTile({required this.icon, required this.color});
+
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 32,
+    height: 32,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      borderRadius: AtchaRadius.xsAll,
+      color: color.withValues(alpha: 0.12),
+    ),
+    child: Icon(icon, size: AtchaIcons.scaled(context, 18), color: color),
+  );
+}
+
+/// Settings-style row. 56 dp minimum, hairline divider below by default
+/// (inside an [AtchaListGroup] the group decides). Paper-aware.
 class AtchaListTile extends StatelessWidget {
   const AtchaListTile({
     super.key,
@@ -90,7 +140,7 @@ class AtchaListTile extends StatelessWidget {
   final bool? showChevron;
   final bool divider;
 
-  /// Error-colored title, for "delete account" style rows.
+  /// Terracotta title, for "delete account" style rows.
   final bool destructive;
 
   @override
@@ -98,7 +148,10 @@ class AtchaListTile extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final chevron = showChevron ?? (onPressed != null && trailing == null);
-    final titleColor = destructive ? colors.error : colors.textPrimary;
+    final danger = context.onPaper ? colors.roseDeep : colors.error;
+    final titleColor = destructive ? danger : context.ink;
+    final inGroup = _InGroup.of(context);
+    final showDivider = inGroup ? !_GroupRow.isLast(context) : divider;
 
     Widget row(AtchaPressState? state) => AnimatedContainer(
       duration: context.motion.fast,
@@ -106,31 +159,36 @@ class AtchaListTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
       decoration: BoxDecoration(
         color: state?.highlighted ?? false ? colors.pressOverlay : null,
-        border: divider
-            ? Border(bottom: BorderSide(color: colors.borderSubtle))
+        border: showDivider
+            ? Border(bottom: BorderSide(color: context.hairline))
             : null,
       ),
       child: Row(
         children: [
           if (leading != null) ...[
-            Icon(
-              leading,
-              size: AtchaIcons.scaled(context, AtchaIcons.size),
-              color: destructive ? colors.error : colors.textSecondary,
+            _LeadingTile(
+              icon: leading!,
+              color: destructive ? danger : context.ink,
             ),
-            const SizedBox(width: AtchaSpace.lg),
+            const SizedBox(width: AtchaSpace.md + 2),
           ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(title, style: type.body.copyWith(color: titleColor)),
+                Text(
+                  title,
+                  style: type.body.copyWith(
+                    color: titleColor,
+                    fontWeight: destructive ? FontWeight.w500 : null,
+                  ),
+                ),
                 if (subtitle != null) ...[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AtchaSpace.xxs),
                   Text(
                     subtitle!,
-                    style: type.bodySmall.copyWith(color: colors.textTertiary),
+                    style: type.subhead.copyWith(color: context.inkTertiary),
                   ),
                 ],
               ],
@@ -140,7 +198,7 @@ class AtchaListTile extends StatelessWidget {
             const SizedBox(width: AtchaSpace.md),
             Text(
               value!,
-              style: type.bodySmall.copyWith(color: colors.textTertiary),
+              style: type.subhead.copyWith(color: context.inkTertiary),
             ),
           ],
           if (trailing != null) ...[
@@ -151,8 +209,8 @@ class AtchaListTile extends StatelessWidget {
             const SizedBox(width: AtchaSpace.sm),
             Icon(
               AtchaIcons.chevron,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.textTertiary,
+              size: AtchaIcons.scaled(context, 16),
+              color: context.inkTertiary,
             ),
           ],
         ],
@@ -178,6 +236,7 @@ class AtchaSwitchTile extends StatelessWidget {
     required this.onChanged,
     this.subtitle,
     this.divider = true,
+    this.leading,
   });
 
   final String title;
@@ -185,11 +244,13 @@ class AtchaSwitchTile extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
   final bool divider;
+  final IconData? leading;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final type = context.type;
+    final inGroup = _InGroup.of(context);
+    final showDivider = inGroup ? !_GroupRow.isLast(context) : divider;
     return AtchaPressable(
       onPressed: onChanged == null ? null : () => onChanged!(!value),
       toggled: value,
@@ -199,32 +260,33 @@ class AtchaSwitchTile extends StatelessWidget {
       semanticLabel: subtitle == null ? title : '$title. $subtitle',
       excludeChildSemantics: true,
       builder: (context, state) => Opacity(
-        opacity: state.enabled ? 1 : 0.38,
+        opacity: state.enabled ? 1 : 0.45,
         child: Container(
           constraints: const BoxConstraints(minHeight: AtchaSpace.buttonHeight),
           padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
           decoration: BoxDecoration(
-            border: divider
-                ? Border(bottom: BorderSide(color: colors.borderSubtle))
+            border: showDivider
+                ? Border(bottom: BorderSide(color: context.hairline))
                 : null,
           ),
           child: Row(
             children: [
+              if (leading != null) ...[
+                _LeadingTile(icon: leading!, color: context.ink),
+                const SizedBox(width: AtchaSpace.md + 2),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      title,
-                      style: type.body.copyWith(color: colors.textPrimary),
-                    ),
+                    Text(title, style: type.body.copyWith(color: context.ink)),
                     if (subtitle != null) ...[
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AtchaSpace.xxs),
                       Text(
                         subtitle!,
-                        style: type.bodySmall.copyWith(
-                          color: colors.textTertiary,
+                        style: type.subhead.copyWith(
+                          color: context.inkTertiary,
                         ),
                       ),
                     ],
@@ -241,7 +303,7 @@ class AtchaSwitchTile extends StatelessWidget {
   }
 }
 
-/// Square photo tile for memories. Falls back to a quiet placeholder while
+/// Photo tile for memories. Falls back to a quiet placeholder while
 /// loading or when the image fails; [moreCount] overlays "+N".
 class MediaTile extends StatelessWidget {
   const MediaTile({
@@ -252,6 +314,7 @@ class MediaTile extends StatelessWidget {
     this.moreCount,
     this.aspectRatio = 1,
     this.loading = false,
+    this.borderRadius = AtchaRadius.mdAll,
   });
 
   final String semanticLabel;
@@ -260,12 +323,19 @@ class MediaTile extends StatelessWidget {
   final int? moreCount;
   final double aspectRatio;
   final bool loading;
+  final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final placeholder = Container(
-      color: colors.surfaceSecondary,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [colors.wine700, colors.wine800],
+        ),
+      ),
       alignment: Alignment.center,
       child: moreCount == null
           ? Icon(
@@ -290,7 +360,7 @@ class MediaTile extends StatelessWidget {
         frameBuilder: (context, child, frame, sync) =>
             frame == null && !sync ? placeholder : child,
         errorBuilder: (_, _, _) => Container(
-          color: colors.surfaceSecondary,
+          color: colors.wine800,
           alignment: Alignment.center,
           child: Icon(
             AtchaIcons.imageMissing,
@@ -304,25 +374,31 @@ class MediaTile extends StatelessWidget {
     final more = moreCount;
     final tile = AspectRatio(
       aspectRatio: aspectRatio,
-      child: ClipRRect(
-        borderRadius: AtchaRadius.mdAll,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            content,
-            if (more != null && more > 0)
-              ColoredBox(
-                color: colors.surfaceInverse.withValues(alpha: 0.55),
-                child: Center(
-                  child: Text(
-                    context.l10n.mediaTileMore(more),
-                    style: context.type.quote.copyWith(
-                      color: colors.textOnInverse,
+      child: Container(
+        foregroundDecoration: BoxDecoration(
+          borderRadius: borderRadius,
+          border: Border.all(color: colors.glassBorder),
+        ),
+        child: ClipRRect(
+          borderRadius: borderRadius,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              content,
+              if (more != null && more > 0)
+                ColoredBox(
+                  color: colors.wine950.withValues(alpha: 0.55),
+                  child: Center(
+                    child: Text(
+                      context.l10n.mediaTileMore(more),
+                      style: context.type.title2.copyWith(
+                        color: colors.textPrimary,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -339,6 +415,8 @@ class MediaTile extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: semanticLabel,
       excludeChildSemantics: true,
+      borderRadius: borderRadius,
+      pressScale: context.motion.pressScaleSubtle,
       builder: (context, state) => tile,
     );
   }

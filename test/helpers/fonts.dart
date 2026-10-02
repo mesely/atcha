@@ -1,29 +1,44 @@
+import 'package:atcha/design/textures.dart';
 import 'package:atcha/design/typography.dart';
 import 'package:flutter/services.dart';
 
-/// Lucide is bundled by its package; the 300 weight is the one AtchaIcons uses.
-const _lucideFamily = 'packages/lucide_icons_flutter/Lucide300';
-const _lucideAsset =
-    'packages/lucide_icons_flutter/assets/build_font/LucideVariable-w300.ttf';
+/// Phosphor (via forui_phosphor) is bundled by its package; AtchaIcons uses
+/// the regular, fill and duotone styles.
+const _phosphor = {
+  'packages/forui_phosphor/ForuiPhosphorIcons':
+      'packages/forui_phosphor/assets/regular.ttf',
+  'packages/forui_phosphor/ForuiPhosphorFillIcons':
+      'packages/forui_phosphor/assets/fill.ttf',
+  'packages/forui_phosphor/ForuiPhosphorDuotoneIcons':
+      'packages/forui_phosphor/assets/duotone.ttf',
+};
 
 bool _loaded = false;
 
 /// Registers the real app fonts with the test engine so goldens render
-/// Instrument Serif / Instrument Sans and Lucide glyphs instead of Ahem boxes.
+/// Inter, Inter Display, Fraunces and Phosphor glyphs instead of Ahem
+/// boxes, and decodes the backdrop grain so goldens include it.
 Future<void> loadAtchaFonts() async {
   if (_loaded) return;
   final families = <String, List<String>>{
-    AtchaType.serifFamily: [
-      'assets/fonts/InstrumentSerif-Regular.ttf',
-      'assets/fonts/InstrumentSerif-Italic.ttf',
-    ],
     AtchaType.sansFamily: [
-      'assets/fonts/InstrumentSans-Regular.ttf',
-      'assets/fonts/InstrumentSans-Medium.ttf',
-      'assets/fonts/InstrumentSans-SemiBold.ttf',
-      'assets/fonts/InstrumentSans-Bold.ttf',
+      'assets/fonts/Inter-Regular.ttf',
+      'assets/fonts/Inter-Italic.ttf',
+      'assets/fonts/Inter-Medium.ttf',
+      'assets/fonts/Inter-SemiBold.ttf',
+      'assets/fonts/Inter-Bold.ttf',
     ],
-    _lucideFamily: [_lucideAsset],
+    AtchaType.displayFamily: [
+      'assets/fonts/InterDisplay-Medium.ttf',
+      'assets/fonts/InterDisplay-SemiBold.ttf',
+    ],
+    AtchaType.momentFamily: [
+      'assets/fonts/Fraunces-Light.ttf',
+      'assets/fonts/Fraunces-LightItalic.ttf',
+    ],
+    AtchaType.momentDisplayFamily: ['assets/fonts/FrauncesDisplay-Light.ttf'],
+    for (final MapEntry(key: family, value: asset) in _phosphor.entries)
+      family: [asset],
   };
   for (final entry in families.entries) {
     final loader = FontLoader(entry.key);
@@ -32,5 +47,6 @@ Future<void> loadAtchaFonts() async {
     }
     await loader.load();
   }
+  await AtchaTextures.ensureLoaded();
   _loaded = true;
 }

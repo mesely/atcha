@@ -3439,6 +3439,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tahminler açıldı.'**
   String get sessionResultsJudging;
+
+  /// No description provided for @commonSeeAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get commonSeeAll;
 }
 
 class _AppLocalizationsDelegate

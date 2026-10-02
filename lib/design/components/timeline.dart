@@ -6,8 +6,9 @@ import '../theme.dart';
 import '../tokens.dart';
 import '../typography.dart';
 import 'cards.dart';
+import 'surfaces.dart';
 
-/// Timeline date column: a serif day numeral over a small uppercase month,
+/// Timeline date column: a day numeral over a small uppercase month,
 /// or over the weekday when [showWeekday] is set (inside a month section,
 /// where repeating the month would be noise: `12 / PZT`).
 class DateGutter extends StatelessWidget {
@@ -26,7 +27,6 @@ class DateGutter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final under = trUpper(
@@ -48,13 +48,13 @@ class DateGutter extends StatelessWidget {
           children: [
             Text(
               '${date.day}',
-              style: type.headline.copyWith(color: colors.textPrimary),
+              style: type.tabular(type.title2).copyWith(color: context.ink),
               textScaler: AtchaType.displayScaler(context),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AtchaSpace.xxs),
             Text(
               under,
-              style: type.eyebrow.copyWith(color: colors.textTertiary),
+              style: type.overline.copyWith(color: context.inkTertiary),
             ),
           ],
         ),
@@ -65,7 +65,7 @@ class DateGutter extends StatelessWidget {
 
 /// A milestone in the timeline: a large numeral, a small label, the date it
 /// happened, and (where one exists) a line quoted back from that day. The
-/// numeral is the screen's accent.
+/// numeral is the screen's accent (rose).
 ///
 /// Milestones are set off by hairlines above and below. Consecutive
 /// milestones share one: pass [ruleAbove] false for the second, so the
@@ -111,10 +111,10 @@ class MilestoneEntry extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             top: ruleAbove
-                ? BorderSide(color: colors.borderSubtle)
+                ? BorderSide(color: context.hairline)
                 : BorderSide.none,
             bottom: ruleBelow
-                ? BorderSide(color: colors.borderSubtle)
+                ? BorderSide(color: context.hairline)
                 : BorderSide.none,
           ),
         ),
@@ -124,17 +124,21 @@ class MilestoneEntry extends StatelessWidget {
             Text(
               numeral,
               style: type.numeral.copyWith(
-                color: accent ? colors.accentPrimary : colors.textPrimary,
+                color: accent
+                    ? (context.onPaper
+                          ? colors.accentOnInverse
+                          : colors.accentPrimary)
+                    : context.ink,
               ),
               textScaler: AtchaType.displayScaler(context),
             ),
             const SizedBox(height: AtchaSpace.sm),
-            Eyebrow(label, color: colors.textSecondary),
+            Eyebrow(label, color: context.inkSecondary),
             if (date != null) ...[
               const SizedBox(height: AtchaSpace.xs),
               Text(
                 date!,
-                style: type.caption.copyWith(color: colors.textTertiary),
+                style: type.caption.copyWith(color: context.inkTertiary),
               ),
             ],
             if (quote != null) ...[
@@ -142,7 +146,7 @@ class MilestoneEntry extends StatelessWidget {
               Text(
                 context.l10n.quoted(quote!),
                 style: type.quote.copyWith(
-                  color: colors.textPrimary,
+                  color: context.ink,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -150,7 +154,7 @@ class MilestoneEntry extends StatelessWidget {
                 const SizedBox(height: AtchaSpace.sm),
                 Text(
                   quoteAttribution!,
-                  style: type.caption.copyWith(color: colors.textTertiary),
+                  style: type.caption.copyWith(color: context.inkTertiary),
                 ),
               ],
             ],

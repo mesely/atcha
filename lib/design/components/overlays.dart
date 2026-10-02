@@ -5,9 +5,10 @@ import '../theme.dart';
 import '../tokens.dart';
 import 'atcha_button.dart';
 import 'inputs.dart';
+import 'surfaces.dart';
 
-/// Chrome of a bottom sheet: drag handle, optional serif title, content.
-/// Open one with [showAtchaBottomSheet].
+/// Chrome of a bottom sheet: dense glass with a grabber, an optional title
+/// and generous padding. Open one with [showAtchaBottomSheet].
 class AtchaBottomSheet extends StatelessWidget {
   const AtchaBottomSheet({super.key, required this.child, this.title});
 
@@ -21,21 +22,16 @@ class AtchaBottomSheet extends StatelessWidget {
     // sheet is shown outside showModalBottomSheet.
     return Material(
       type: MaterialType.transparency,
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.surfaceElevated,
-          borderRadius: AtchaRadius.lgTop,
-          boxShadow: colors.floatingShadow,
-          border: colors.isDark
-              ? Border(top: BorderSide(color: colors.borderSubtle))
-              : null,
-        ),
+      child: GlassSurface(
+        borderRadius: AtchaRadius.xlTop,
+        strong: true,
+        blur: 32,
         child: SafeArea(
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
               AtchaSpace.gutter,
-              AtchaSpace.md,
+              AtchaSpace.sm + 2,
               AtchaSpace.gutter,
               AtchaSpace.xl,
             ),
@@ -47,10 +43,10 @@ class AtchaBottomSheet extends StatelessWidget {
                   child: Semantics(
                     label: context.l10n.sheetDragHandle,
                     child: Container(
-                      width: AtchaSpace.x2l + AtchaSpace.xs,
-                      height: AtchaSpace.xs,
+                      width: 36,
+                      height: 5,
                       decoration: BoxDecoration(
-                        color: colors.borderSubtle,
+                        color: colors.textPrimary.withValues(alpha: 0.26),
                         borderRadius: AtchaRadius.pillAll,
                       ),
                     ),
@@ -62,7 +58,7 @@ class AtchaBottomSheet extends StatelessWidget {
                     header: true,
                     child: Text(
                       title!,
-                      style: context.type.headline.copyWith(
+                      style: context.type.title2.copyWith(
                         color: colors.textPrimary,
                       ),
                     ),
@@ -79,7 +75,7 @@ class AtchaBottomSheet extends StatelessWidget {
   }
 }
 
-/// Modal bottom sheet in ATCHA chrome (scrim, top radius lg, handle).
+/// Modal bottom sheet in ATCHA chrome (scrim, glass, grabber).
 Future<T?> showAtchaBottomSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -102,9 +98,11 @@ Future<T?> showAtchaBottomSheet<T>(
   );
 }
 
-/// Confirmation dialog. [typedConfirmation] requires the user to type a word
-/// (Turkish-insensitive to case) before the confirm action enables; used
-/// for irreversible actions such as unlinking.
+/// Confirmation dialog, set on paper: something you answer.
+///
+/// [typedConfirmation] requires the user to type a word (Turkish-insensitive
+/// to case) before the confirm action enables; used for irreversible
+/// actions such as unlinking.
 class AtchaDialog extends StatefulWidget {
   const AtchaDialog({
     super.key,
@@ -157,56 +155,58 @@ class _AtchaDialogState extends State<AtchaDialog> {
     // outside showDialog too (tests, inline previews).
     return Material(
       type: MaterialType.transparency,
-      child: Container(
+      child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
-        decoration: BoxDecoration(
-          color: colors.surfaceElevated,
-          borderRadius: AtchaRadius.lgAll,
-          boxShadow: colors.floatingShadow,
-          border: colors.floatingBorder,
-        ),
-        padding: const EdgeInsets.all(AtchaSpace.xl),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  widget.title,
-                  style: type.quote.copyWith(color: colors.textPrimary),
+        child: PaperCard(
+          width: null,
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.xl,
+            AtchaSpace.xl + 4,
+            AtchaSpace.xl,
+            AtchaSpace.lg,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    widget.title,
+                    style: type.title2.copyWith(color: colors.onPaper),
+                  ),
                 ),
-              ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
-                widget.message,
-                style: type.body.copyWith(color: colors.textSecondary),
-              ),
-              if (word != null) ...[
+                const SizedBox(height: AtchaSpace.sm + 2),
+                Text(
+                  widget.message,
+                  style: type.callout.copyWith(color: colors.onPaperSecondary),
+                ),
+                if (word != null) ...[
+                  const SizedBox(height: AtchaSpace.xl),
+                  AtchaTextField(
+                    controller: _controller,
+                    label: l10n.typeToConfirm(word),
+                    hint: word,
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ],
                 const SizedBox(height: AtchaSpace.xl),
-                AtchaTextField(
-                  controller: _controller,
-                  label: l10n.typeToConfirm(word),
-                  hint: word,
-                  onChanged: (_) => setState(() {}),
+                AtchaButton(
+                  label: widget.confirmLabel,
+                  variant: widget.destructive
+                      ? AtchaButtonVariant.destructive
+                      : AtchaButtonVariant.primary,
+                  onPressed: _confirmed ? widget.onConfirm : null,
+                ),
+                const SizedBox(height: AtchaSpace.xs),
+                AtchaButton.tertiary(
+                  label: widget.cancelLabel ?? l10n.commonCancel,
+                  onPressed: widget.onCancel,
+                  expand: true,
                 ),
               ],
-              const SizedBox(height: AtchaSpace.xl),
-              AtchaButton(
-                label: widget.confirmLabel,
-                variant: widget.destructive
-                    ? AtchaButtonVariant.destructive
-                    : AtchaButtonVariant.primary,
-                onPressed: _confirmed ? widget.onConfirm : null,
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              AtchaButton.tertiary(
-                label: widget.cancelLabel ?? l10n.commonCancel,
-                onPressed: widget.onCancel,
-                expand: true,
-              ),
-            ],
+            ),
           ),
         ),
       ),

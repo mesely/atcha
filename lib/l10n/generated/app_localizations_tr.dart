@@ -2132,4 +2132,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sessionResultsJudging => 'Tahminler açıldı.';
+
+  @override
+  String get commonSeeAll => 'Tümü';
 }
