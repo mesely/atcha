@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'activity_item.dart';
+
 /// How a prediction landed, as `item_outcome` reports it. Framed as
 /// discovery in the UI: a miss is a "Sürpriz", never "wrong".
 enum PredictionResult {
@@ -37,6 +39,7 @@ class ItemOutcome {
     this.partnerPrediction,
     this.myPredictionSimilarity,
     this.partnerPredictionSimilarity,
+    this.followUp,
   });
 
   factory ItemOutcome.fromJson(Map<String, Object?> json) => ItemOutcome(
@@ -47,6 +50,9 @@ class ItemOutcome {
         ?.toDouble(),
     partnerPredictionSimilarity: (json['partner_prediction_similarity'] as num?)
         ?.toDouble(),
+    followUp: json['follow_up'] is Map
+        ? LocalizedText.fromJson(json['follow_up'])
+        : null,
   );
 
   /// Both picked the same thing (structured formats only; null for text).
@@ -67,6 +73,10 @@ class ItemOutcome {
   /// hint; your verdict decides.
   final double? partnerPredictionSimilarity;
 
+  /// A curated "talk about it" prompt for this question, handed out only
+  /// after the reveal; null for most items.
+  final LocalizedText? followUp;
+
   bool get hasPredictions => myPrediction != null || partnerPrediction != null;
 
   ItemOutcome withPartnerPrediction(PredictionResult? result) => ItemOutcome(
@@ -75,6 +85,7 @@ class ItemOutcome {
     partnerPrediction: result,
     myPredictionSimilarity: myPredictionSimilarity,
     partnerPredictionSimilarity: partnerPredictionSimilarity,
+    followUp: followUp,
   );
 
   @override
@@ -84,7 +95,8 @@ class ItemOutcome {
       other.myPrediction == myPrediction &&
       other.partnerPrediction == partnerPrediction &&
       other.myPredictionSimilarity == myPredictionSimilarity &&
-      other.partnerPredictionSimilarity == partnerPredictionSimilarity;
+      other.partnerPredictionSimilarity == partnerPredictionSimilarity &&
+      other.followUp == followUp;
 
   @override
   int get hashCode => Object.hash(
@@ -93,5 +105,6 @@ class ItemOutcome {
     partnerPrediction,
     myPredictionSimilarity,
     partnerPredictionSimilarity,
+    followUp,
   );
 }

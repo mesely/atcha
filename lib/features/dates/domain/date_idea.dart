@@ -59,6 +59,8 @@ class DateIdea {
     required this.body,
     required this.tags,
     this.budget = 0,
+    this.art,
+    this.minutes,
   });
 
   factory DateIdea.fromJson(Map<String, Object?> json) => DateIdea(
@@ -70,6 +72,8 @@ class DateIdea {
         if (t is String) ?IdeaTag.parse(t),
     },
     budget: (json['budget'] as num?)?.toInt() ?? 0,
+    art: json['art'] as String?,
+    minutes: (json['minutes'] as num?)?.toInt(),
   );
 
   final String id;
@@ -79,6 +83,12 @@ class DateIdea {
 
   /// 0 free, 1 low, 2 medium.
   final int budget;
+
+  /// A key from the shared art vocabulary (`coffee`, `picnic`, …).
+  final String? art;
+
+  /// Rough duration in minutes; null when the catalog doesn't say.
+  final int? minutes;
 
   /// Every chosen filter applies (and), so adding one narrows the list.
   bool matches({IdeaTag? place, Set<IdeaTag> filters = const {}}) =>

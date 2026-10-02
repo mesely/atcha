@@ -28,7 +28,7 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
       final (ideas, saved) = await (
         _client
             .from('date_ideas')
-            .select('id, title, body, tags, budget')
+            .select('id, title, body, tags, budget, art, minutes')
             .order('sort_order'),
         _client.from('saved_date_ideas').select('idea_id'),
       ).wait;

@@ -17,6 +17,7 @@ class TodayPayload {
     required this.reactions,
     this.day,
     this.partner,
+    this.followUp,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -42,6 +43,9 @@ class TodayPayload {
       reactions: [
         for (final r in rows('reactions')) ReactionRecord.fromJson(r),
       ],
+      followUp: itemJson?['follow_up'] is Map
+          ? LocalizedText.fromJson(itemJson!['follow_up'])
+          : null,
     );
   }
 
@@ -66,6 +70,10 @@ class TodayPayload {
   final Person? partner;
   final List<AnswerRecord> answers;
   final List<ReactionRecord> reactions;
+
+  /// The "talk about it" prompt for today's question. The server sends it
+  /// only once the item is revealed; null before that and for most items.
+  final LocalizedText? followUp;
 
   Map<String, Object?> toJson() => raw;
 

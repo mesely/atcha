@@ -63,6 +63,61 @@ enum Tone {
       values.firstWhere((t) => t.name == v, orElse: () => Tone.light);
 }
 
+/// What an item belongs to (`activities.kind`). Unknown values from a newer
+/// server read as [daily].
+enum ActivityKind {
+  daily,
+  game,
+
+  /// A guided activity ("Rehberler").
+  guide,
+
+  /// A question one partner wrote for both (premium).
+  custom;
+
+  static ActivityKind parse(Object? v) =>
+      values.firstWhere((k) => k.name == v, orElse: () => ActivityKind.daily);
+}
+
+/// How a daily item is framed on Today (`activity_items.presentation`).
+/// Null for game, guide and custom items. Unknown values from a newer
+/// server read as [question], the classic card.
+enum DailyPresentation {
+  question('question'),
+
+  /// Answer for yourself, then guess your partner (the item allows a
+  /// prediction, added after the answer like the optional daily guess).
+  prediction('prediction'),
+
+  /// Two options, one pick (format binary).
+  wouldYouRather('would_you_rather'),
+
+  /// How are you, on a 1–5 scale with labels.
+  checkIn('check_in'),
+
+  /// A short memory, written down.
+  memoryPrompt('memory_prompt'),
+
+  /// Do this together today; the answer is a short reflection.
+  tinyChallenge('tiny_challenge'),
+
+  /// A slower question meant to be talked through.
+  conversation('conversation');
+
+  const DailyPresentation(this.wire);
+
+  final String wire;
+
+  /// Null for null (not a daily item); unknown strings read as [question].
+  static DailyPresentation? parse(Object? v) {
+    if (v == null) return null;
+    for (final p in values) {
+      if (p.wire == v) return p;
+    }
+    return question;
+  }
+}
+
 @immutable
 class ItemOption {
   const ItemOption({required this.id, required this.label});
@@ -170,6 +225,7 @@ class ActivityItem {
     this.scaleMax,
     this.day,
     this.position = 0,
+    this.presentation,
   });
 
   factory ActivityItem.fromJson(Map<String, Object?> json) {
@@ -191,6 +247,7 @@ class ActivityItem {
       scaleMax: labels is Map ? LocalizedText.fromJson(labels['max']) : null,
       day: _date(json['day']),
       position: (json['position'] as num?)?.toInt() ?? 0,
+      presentation: DailyPresentation.parse(json['presentation']),
       status: ItemStatus.fromJson(json),
     );
   }
@@ -209,6 +266,9 @@ class ActivityItem {
   final DateTime? day;
   final int position;
   final ItemStatus status;
+
+  /// How Today frames a daily item; null for game, guide and custom items.
+  final DailyPresentation? presentation;
 
   ItemOption? option(String id) {
     for (final o in options) {
@@ -231,6 +291,7 @@ class ActivityItem {
     scaleMax: scaleMax,
     day: day,
     position: position,
+    presentation: presentation,
     status: status,
   );
 }
@@ -349,7 +410,10 @@ enum ReactionKind {
   heart('heart'),
   meToo('me_too'),
   didntKnow('didnt_know'),
-  letsTalk('lets_talk');
+  letsTalk('lets_talk'),
+
+  /// "Güldüm": a funny answer deserves more than a heart.
+  laugh('laugh');
 
   const ReactionKind(this.wire);
 
