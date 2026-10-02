@@ -1587,5 +1587,106 @@
     }
   },
   "deckTalkAbout": "Ayrıldığınız yer",
-  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz."
+  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz.",
+  "scalePickHint": "Kendine en yakın yeri seç",
+  "scaleMiddle": "Tam ortada",
+  "answerSeal": "Mühürle ve gönder",
+  "answerNextGuess": "Devam: tahminin",
+  "answerSkipGuess": "Tahmin etmeden gönder",
+  "answerStepOf": "{step} / {total}",
+  "@answerStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guessTitleChoice": "Sence {name} ne seçti?",
+  "@guessTitleChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessTitleText": "Sence {name} ne yazdı?",
+  "@guessTitleText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessSeal": "Tahmini mühürle",
+  "guessPrivacy": "Tahminin de mühürlenir; cevaplar açılınca birlikte görürsünüz.",
+  "lockedYourCopy": "Senin cevabın",
+  "lockedYourGuess": "Tahminin",
+  "readyMoment": "İki zarf da hazır.",
+  "readyLead": "İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.",
+  "reactionYouSaid": "Sen: {reaction}",
+  "@reactionYouSaid": {
+    "placeholders": {
+      "reaction": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySeeAll": "Notlar ve tahminlerle birlikte aç",
+  "todayAlsoTitle": "Bugün ayrıca",
+  "todayModuleGame": "Yarım kalan tur",
+  "todayModuleGameWaiting": "{name} seni bekliyor",
+  "@todayModuleGameWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayModuleGameProgress": "{done}/{total}",
+  "@todayModuleGameProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleDate": "Yaklaşan gün",
+  "todayModuleDateToday": "Bugün!",
+  "todayModuleDateTomorrow": "Yarın",
+  "todayModuleDateDays": "{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}",
+  "@todayModuleDateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleDateUnit": "gün",
+  "todayModuleMemory": "Son anınız",
+  "todayModuleGuide": "Birlikte deneyin",
+  "todayModuleGuideMinutes": "{minutes} dk",
+  "@todayModuleGuideMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleAsk": "Sizin sorunuz",
+  "todayModuleAskPremium": "Premium",
+  "askTitle": "Kendi sorunu sor",
+  "todayModuleAskBody": "{name} için bir soru yaz; ikiniz de cevaplayınca açılır.",
+  "@todayModuleAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

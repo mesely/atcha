@@ -5,6 +5,8 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/question/domain/item_outcome.dart';
+import 'package:atcha/features/question/presentation/widgets/envelope.dart';
+import 'package:atcha/features/question/presentation/widgets/reveal_ceremony.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,6 +15,14 @@ import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
+
+/// The page breathes while waiting and the reveal is a 2.6 s ceremony:
+/// pump fixed frames instead of settling.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 34; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 
 void main() {
   const s = Fixtures.status;
@@ -43,14 +53,14 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
 
-    expect(button(tester, 'Gönder').onPressed, isNull);
+    expect(button(tester, 'Mühürle ve gönder').onPressed, isNull);
     await tester.enterText(find.byType(EditableText), '   ');
     await tester.pump();
-    expect(button(tester, 'Gönder').onPressed, isNull, reason: 'blank');
+    expect(button(tester, 'Mühürle ve gönder').onPressed, isNull, reason: 'blank');
 
     await tester.enterText(find.byType(EditableText), '  ${Fixtures.myText} ');
     await tester.pump();
-    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Mühürle ve gönder'));
     await tester.pump(); // one frame: the locked state is already up
     expect(find.text('Düzenle'), findsOneWidget);
     expect(find.text(Fixtures.myText), findsOneWidget);
@@ -78,12 +88,12 @@ void main() {
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
 
-    await tester.tap(find.text('Gönder'));
-    await tester.tap(find.text('Gönder'), warnIfMissed: false);
+    await tester.tap(find.text('Mühürle ve gönder'));
+    await tester.tap(find.text('Mühürle ve gönder'), warnIfMissed: false);
     await tester.pump();
     // The composer is still fading out; its button must be inert.
-    if (find.text('Gönder').evaluate().isNotEmpty) {
-      await tester.tap(find.text('Gönder').first, warnIfMissed: false);
+    if (find.text('Mühürle ve gönder').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Mühürle ve gönder').first, warnIfMissed: false);
     }
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -107,7 +117,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
-    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Mühürle ve gönder'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -130,7 +140,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text('Yarım kalan'), findsOneWidget);
-    expect(button(tester, 'Gönder').onPressed, isNotNull);
+    expect(button(tester, 'Mühürle ve gönder').onPressed, isNotNull);
   });
 
   testWidgets('choice: an option label is the answer; one tap selects', (
@@ -141,10 +151,11 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: '/answer/item-choice');
     await tester.tap(find.text('Erken bir yürüyüş'));
     await tester.pump();
-    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Mühürle ve gönder'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(env.server.calls.single.$2['p_value'], {'choice': 'b'});
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Erken bir yürüyüş'), findsOneWidget, reason: 'quoted');
   });
 
@@ -157,7 +168,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
 
     await tester.tap(find.text('Düzenle'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('Kaydet'), findsOneWidget);
     expect(
       button(tester, 'Kaydet').onPressed,
@@ -168,10 +179,10 @@ void main() {
     await tester.enterText(find.byType(EditableText), 'Başka bir akşam.');
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Vazgeç').first);
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('Değişiklikler silinsin mi?'), findsOneWidget);
     await tester.tap(find.text('Değişiklikleri sil'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(Fixtures.myText), findsOneWidget);
     expect(env.server.calls, isEmpty);
   });
@@ -186,7 +197,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.tap(find.text('Düzenle').first);
-    await tester.pumpAndSettle();
+    await settle(tester);
     await tester.enterText(find.byType(EditableText), 'Başka bir akşam.');
     await tester.pump();
     await tester.tap(find.text('Kaydet'));
@@ -213,7 +224,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text(Fixtures.myText), findsOneWidget);
     expect(find.text(Fixtures.partnerText), findsNothing);
-    expect(find.byType(LockedAnswer), findsOneWidget);
+    expect(find.byType(EnvelopeSlot), findsOneWidget);
   });
 
   testWidgets('prediction is saved by resubmitting value + guess', (
@@ -226,10 +237,10 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.tap(find.text('Hilal ne yazdı, tahmin et'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     await tester.enterText(find.byType(EditableText), Fixtures.myGuess);
     await tester.pump();
-    await tester.tap(find.text('Tahmini kaydet'));
+    await tester.tap(find.text('Tahmini mühürle'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     final params = env.server.calls.single.$2;
@@ -250,24 +261,17 @@ void main() {
     expect(find.text(Fixtures.partnerText), findsNothing);
 
     await tester.tap(find.text('Cevapları aç'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(Fixtures.myText), findsOneWidget);
     expect(find.text(Fixtures.partnerText), findsOneWidget);
     expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), hasLength(1));
     expect(env.analytics.names, contains(AnalyticsEvent.revealCompleted));
-    expect(
-      tester.widget<RevealPair>(find.byType(RevealPair)).accentRule,
-      isTrue,
-    );
+    expect(find.byType(VoiceCard), findsNWidgets(2));
 
     // React: optimistic, and the reaction takes over the accent.
     await tester.tap(find.text('Sevdim'));
     await tester.pump();
-    expect(
-      tester.widget<RevealPair>(find.byType(RevealPair)).accentRule,
-      isFalse,
-    );
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(env.answers.calls, contains(('react', 'item-1')));
     expect(env.analytics.names, contains(AnalyticsEvent.reactionAdded));
     expect(
@@ -287,7 +291,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.tap(find.text('Cevapları aç'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(Fixtures.partnerText), findsOneWidget);
     expect(env.answers.calls, contains(('markOpened', 'item-1')));
   });
@@ -311,7 +315,10 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text('Cevapları aç'), findsNothing);
-    expect(tester.widget<RevealPair>(find.byType(RevealPair)).animate, isFalse);
+    expect(
+      tester.widget<RevealCeremony>(find.byType(RevealCeremony)).animate,
+      isFalse,
+    );
     expect(find.text('Hilal “Ben de” dedi.'), findsOneWidget);
     expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), isEmpty);
   });
@@ -327,7 +334,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.tap(find.text('Sevdim'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(
       find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
       findsOne,
@@ -351,7 +358,7 @@ void main() {
     );
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('Cevapları aç'), findsOneWidget);
     expect(find.text('Cevaplar açıldı, artık değiştirilemez.'), findsOneWidget);
     expect(env.store.saved, isEmpty, reason: 'the refused entry is dropped');
@@ -368,8 +375,8 @@ void main() {
     );
     env.answers.error = null;
     await tester.tap(find.text('Tekrar dene'));
-    await tester.pumpAndSettle();
-    expect(find.text('Gönder'), findsOneWidget);
+    await settle(tester);
+    expect(find.text('Mühürle ve gönder'), findsOneWidget);
   });
 
   // Found by the real-backend E2E run (test_e2e/adversary_test.dart): a
@@ -386,7 +393,7 @@ void main() {
     expect(find.text('Bir aksilik oldu'), findsNothing);
     expect(find.text('Tekrar dene'), findsNothing);
     await tester.tap(find.text("Bugün'e dön"));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('Bu soru açılamıyor.'), findsNothing);
   });
 
@@ -424,7 +431,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
-    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Mühürle ve gönder'));
     await tester.pump();
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(milliseconds: 300));

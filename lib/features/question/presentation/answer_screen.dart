@@ -10,6 +10,7 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/outbox.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
@@ -23,9 +24,15 @@ import '../domain/pending_answer.dart';
 import 'answer_controller.dart';
 import 'answer_intent.dart';
 import 'answer_text.dart';
+import 'format_identity.dart';
+import 'saved_reveals.dart';
 import 'widgets/answer_composer.dart';
+import 'widgets/envelope.dart';
 import 'widgets/note_sheet.dart';
 import 'widgets/prediction_results.dart';
+import 'widgets/reveal_ceremony.dart';
+import 'widgets/save_toggle.dart';
+import 'widgets/talk_prompt.dart';
 
 /// How often a locked item re-checks whether the partner answered.
 const answerStatusPollInterval = Duration(seconds: 30);
@@ -52,6 +59,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   bool _seeded = false;
   bool _editing = false;
   bool _predicting = false;
+
+  /// Step 2 of a prediction day's composer (your guess).
+  bool _guessStep = false;
 
   /// What the composer held when editing started, to detect changes.
   AnswerValue? _editBaseline;
@@ -171,6 +181,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       _submittedId = null;
       _editing = false;
       _predicting = false;
+      _guessStep = false;
     });
     final userId = ref.read(sessionProvider).value?.userId;
     if (userId != null) {
@@ -252,6 +263,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   bool get _editDirty => _editing && _value != _editBaseline;
 
   Future<void> _close() async {
+    if (_guessStep) {
+      setState(() => _guessStep = false);
+      return;
+    }
     if (_editDirty) {
       final l10n = context.l10n;
       final discard = await showAtchaConfirm(
@@ -380,40 +395,117 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       body = _buildPhase(context, data, phase!, pending, session);
     }
 
+    final face = data == null ? null : DailyFace.of(data.item);
+    final guessing = _predicting || _guessStep;
+    final colors = context.colors;
+    final glow = phase == AnswerPhase.revealReady
+        ? colors.champagne
+        : guessing
+        ? colors.rose
+        : (face?.accent(colors) ?? colors.rose);
+
     return PopScope(
-      canPop: !_editing && !_predicting,
+      canPop: !_editing && !_predicting && !_guessStep,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_close());
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _TopBar(
-                notice: _notice,
-                onClose: _close,
-                closeLabel: _editing || _predicting
-                    ? context.l10n.commonCancel
-                    : context.l10n.commonClose,
-              ),
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: context.motion.base,
-                  switchInCurve: context.motion.curve,
-                  switchOutCurve: context.motion.curve,
-                  child: KeyedSubtree(
-                    key: ValueKey((phase, _editing, _predicting, data == null)),
-                    child: body,
+        body: Stack(
+          children: [
+            // The stage light, in the format's hue (rose while guessing,
+            // champagne when the envelopes are ready).
+            Positioned(
+              top: -AtchaSpace.x5l,
+              left: 0,
+              right: 0,
+              height: AtchaSpace.x5l * 6,
+              child: IgnorePointer(
+                child: AnimatedContainer(
+                  duration: context.motion.slow,
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(0.6, -0.2),
+                      radius: 0.8,
+                      colors: [
+                        glow.withValues(alpha: 0.16),
+                        glow.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+            SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _TopBar(
+                    notice: _notice,
+                    onClose: _close,
+                    back: _guessStep,
+                    closeLabel: _guessStep
+                        ? context.l10n.commonBack
+                        : _editing || _predicting
+                        ? context.l10n.commonCancel
+                        : context.l10n.commonClose,
+                    trailing: data != null && phase == AnswerPhase.revealed
+                        ? _saveButton(data)
+                        : null,
+                  ),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: context.motion.slow,
+                      switchInCurve: context.motion.curve,
+                      switchOutCurve: context.motion.curve,
+                      child: KeyedSubtree(
+                        key: ValueKey((
+                          phase,
+                          _editing,
+                          _predicting,
+                          _guessStep,
+                          data == null,
+                        )),
+                        child: body,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+
+  /// Keep a revealed answer in your shared history, confirmed in place.
+  Widget _saveButton(AnswerData data) {
+    final saved =
+        ref.watch(savedRevealsProvider).value?.contains(data.item.id) ?? false;
+    return SaveToggle(
+      saved: saved,
+      compact: true,
+      onPressed: () async {
+        try {
+          await ref
+              .read(savedRevealsProvider.notifier)
+              .toggle(data.item.id, presentation: data.item.presentation?.wire);
+        } on Object catch (e) {
+          if (mounted) _showFailure(e);
+        }
+      },
+    );
+  }
+
+  /// Prediction days ask in two steps before anything is sent: your own
+  /// answer, then your guess about your partner. Only while the guess can
+  /// still be blind (your partner hasn't answered).
+  bool _twoStep(AnswerData data, bool connected) =>
+      connected &&
+      !_editing &&
+      data.item.presentation == DailyPresentation.prediction &&
+      data.item.allowPrediction &&
+      !data.status.partnerAnswered;
 
   Widget _buildPhase(
     BuildContext context,
@@ -422,21 +514,24 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     PendingAnswer? pending,
     SessionSnapshot? session,
   ) {
+    final l10n = context.l10n;
     final today = ref.read(clockProvider)();
     final eyebrow = itemEyebrow(context, data.item, today: today);
+    final face = DailyFace.of(data.item);
     final myName = _myName(session);
     final partnerName = _partnerName(session);
-    final you = AnswerSide(
-      name: context.l10n.you,
-      role: AvatarRole.you,
-      initial: myName,
-    );
-    final partner = AnswerSide(name: partnerName, role: AvatarRole.partner);
     final connected = session?.isConnected ?? true;
     final myValue = pending?.value ?? data.mine?.value;
     final myPrediction = pending != null
         ? pending.prediction
         : data.mine?.prediction;
+    final prompt = data.item.prompt.resolve(_lang(context));
+    final header = _FaceHeader(
+      face: face,
+      parts: [face.label(context), eyebrow.last],
+      prompt: prompt,
+      date: eyebrow.first,
+    );
 
     String quote(AnswerValue v, {required bool mine}) => answerText(
       context,
@@ -446,26 +541,28 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       otherName: mine ? partnerName : myName,
     );
 
+    Widget guessComposer() => AnswerComposer(
+      item: data.item,
+      value: _prediction,
+      textController: _predictionText,
+      yourName: myName,
+      partnerName: partnerName,
+      predicting: true,
+      autofocus: data.item.format == AnswerFormat.text,
+      onChanged: (v) {
+        setState(() => _prediction = v);
+        _saveDraft();
+      },
+    );
+
+    // Guessing after you answered (question days, from the locked page).
     if (_predicting && phase == AnswerPhase.locked && myValue != null) {
-      return _ComposeBody(
-        eyebrow: [context.l10n.predictionEyebrow, eyebrow.last],
-        prompt: data.item.prompt.resolve(_lang(context)),
-        lead: context.l10n.predictionLead(partnerName),
-        composer: AnswerComposer(
-          item: data.item,
-          value: _prediction,
-          textController: _predictionText,
-          yourName: myName,
-          partnerName: partnerName,
-          predicting: true,
-          autofocus: true,
-          onChanged: (v) {
-            setState(() => _prediction = v);
-            _saveDraft();
-          },
-        ),
-        reassurance: context.l10n.predictionPrivacy,
-        actionLabel: context.l10n.predictionSave,
+      return _GuessBody(
+        item: data.item,
+        prompt: prompt,
+        partnerName: partnerName,
+        composer: guessComposer(),
+        actionLabel: l10n.guessSeal,
         onSubmit: AnswerRules.isValid(data.item, _trimmed(_prediction))
             ? () => _submit(
                 data: data,
@@ -478,15 +575,38 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     }
 
     if (phase == AnswerPhase.compose || _editing) {
+      final twoStep = _twoStep(data, connected);
+      final valueValid = AnswerRules.isValid(data.item, _trimmed(_value));
+      // Step 2 of a prediction day: the guess, then one seal for both.
+      if (twoStep && _guessStep && valueValid) {
+        return _GuessBody(
+          item: data.item,
+          prompt: prompt,
+          partnerName: partnerName,
+          step: 2,
+          composer: guessComposer(),
+          actionLabel: l10n.answerSeal,
+          onSubmit: AnswerRules.isValid(data.item, _trimmed(_prediction))
+              ? () => _submit(
+                  data: data,
+                  value: _value!,
+                  prediction: _prediction,
+                  firstAnswer: true,
+                )
+              : null,
+          onSkip: () => _submit(data: data, value: _value!, firstAnswer: true),
+        );
+      }
       return _ComposeBody(
-        eyebrow: [...eyebrow, if (_editing) context.l10n.answerEditingEyebrow],
-        prompt: data.item.prompt.resolve(_lang(context)),
+        header: header,
+        step: twoStep ? 1 : null,
         composer: AnswerComposer(
           item: data.item,
           value: _value,
           textController: _text,
           yourName: myName,
           partnerName: partnerName,
+          accent: face.accent(context.colors),
           autofocus: data.item.format == AnswerFormat.text,
           onChanged: (v) {
             setState(() => _value = v);
@@ -494,20 +614,26 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           },
         ),
         reassurance: connected
-            ? context.l10n.answerPrivacy(partnerName)
-            : context.l10n.answerPrivacySolo,
+            ? l10n.answerPrivacy(partnerName)
+            : l10n.answerPrivacySolo,
         actionLabel: _editing
-            ? context.l10n.answerSaveEdit
-            : context.l10n.answerSubmit,
-        onSubmit:
-            AnswerRules.isValid(data.item, _trimmed(_value)) &&
-                (!_editing || _editDirty)
-            ? () => _submit(
-                data: data,
-                value: _value!,
-                prediction: _editing ? myPrediction : null,
-                firstAnswer: !_editing,
-              )
+            ? l10n.answerSaveEdit
+            : twoStep
+            ? l10n.answerNextGuess
+            : l10n.answerSeal,
+        actionIcon: _editing || twoStep ? null : AtchaIcons.letter,
+        onSubmit: valueValid && (!_editing || _editDirty)
+            ? twoStep
+                  ? () {
+                      unawaited(AtchaHaptics.selection());
+                      setState(() => _guessStep = true);
+                    }
+                  : () => _submit(
+                      data: data,
+                      value: _value!,
+                      prediction: _editing ? myPrediction : null,
+                      firstAnswer: !_editing,
+                    )
             : null,
       );
     }
@@ -521,10 +647,8 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
             myPrediction == null &&
             !data.status.partnerAnswered;
         return _LockedBody(
-          eyebrow: eyebrow,
-          prompt: data.item.prompt.resolve(_lang(context)),
-          you: you,
-          partner: partner,
+          header: header,
+          partnerName: partnerName,
           yourText: myValue == null ? '' : quote(myValue, mine: true),
           predictionText: myPrediction == null
               ? null
@@ -532,10 +656,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           partnerAnswered: data.status.partnerAnswered,
           connected: connected,
           copy: !connected
-              ? context.l10n.todaySoloAnsweredCopy
+              ? l10n.todaySoloAnsweredCopy
               : data.status.partnerAnswered
-              ? context.l10n.todayAlmostCopy(partnerName)
-              : context.l10n.todayYouAnsweredCopy(partnerName),
+              ? l10n.todayAlmostCopy(partnerName)
+              : l10n.presenceYouAnswered(partnerName),
           pending: pending,
           onRetry: pending == null || pending.outboxId.isEmpty
               ? null
@@ -552,8 +676,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         );
       case AnswerPhase.revealReady:
         return _RevealReadyBody(
-          eyebrow: eyebrow,
-          prompt: data.item.prompt.resolve(_lang(context)),
+          header: header,
           busy: _revealBusy,
           onReveal: _reveal,
         );
@@ -565,12 +688,13 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         final outcome = data.outcome;
         return _RevealedBody(
           key: ValueKey('revealed-$_itemId'),
-          eyebrow: eyebrow,
-          prompt: data.item.prompt.resolve(_lang(context)),
-          you: you,
-          partner: partner,
+          header: header,
+          myName: myName,
+          partnerName: partnerName,
           yourText: mine == null ? '' : quote(mine.value, mine: true),
           partnerText: theirs == null ? '' : quote(theirs.value, mine: false),
+          short: data.item.format != AnswerFormat.text,
+          same: outcome?.same ?? _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
           onRevealed: () => unawaited(_controller.revealFinished()),
           predictions: outcome == null || !outcome.hasPredictions
@@ -582,9 +706,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                   mine: outcome.myPrediction == null || mine?.prediction == null
                       ? null
                       : PredictionLine(
-                          caption: context.l10n.predictionYourGuessAbout(
-                            partnerName,
-                          ),
+                          caption: l10n.predictionYourGuessAbout(partnerName),
                           guess: quote(mine!.prediction!, mine: false),
                           result: outcome.myPrediction!,
                         ),
@@ -593,9 +715,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                           theirs?.prediction == null
                       ? null
                       : PredictionLine(
-                          caption: context.l10n.predictionTheirGuess(
-                            partnerName,
-                          ),
+                          caption: l10n.predictionTheirGuess(partnerName),
                           guess: quote(theirs!.prediction!, mine: true),
                           result: outcome.partnerPrediction!,
                         ),
@@ -605,16 +725,25 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                 ),
           myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
           partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
-          partnerName: partnerName,
           myNote: myReaction?.note,
           partnerNote: partnerReaction?.note,
+          followUp: outcome?.followUp?.resolve(_lang(context)),
           closing: _isToday(data.item, today)
-              ? context.l10n.todayReactedCopy
-              : context.l10n.revealClosingPast,
+              ? l10n.todayReactedCopy
+              : l10n.revealClosingPast,
           onReact: _react,
           onNote: () => _editNote(myReaction?.note),
         );
     }
+  }
+
+  /// Both landed on the same thing (structured formats only).
+  static bool? _same(ActivityItem item, AnswerValue? a, AnswerValue? b) {
+    if (a == null || b == null || item.format == AnswerFormat.text) {
+      return null;
+    }
+    if (a is WhoAnswer && b is WhoAnswer) return a.pick != b.pick;
+    return a == b;
   }
 
   static String _lang(BuildContext context) =>
@@ -640,11 +769,19 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
 // ───────────────────────────── frame ─────────────────────────────
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onClose, required this.closeLabel, this.notice});
+  const _TopBar({
+    required this.onClose,
+    required this.closeLabel,
+    this.notice,
+    this.back = false,
+    this.trailing,
+  });
 
   final VoidCallback onClose;
   final String closeLabel;
   final String? notice;
+  final bool back;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -658,8 +795,9 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           AtchaIconButton(
-            icon: AtchaIcons.close,
+            icon: back ? AtchaIcons.back : AtchaIcons.close,
             semanticLabel: closeLabel,
+            style: AtchaIconButtonStyle.glass,
             onPressed: onClose,
           ),
           const SizedBox(width: AtchaSpace.sm),
@@ -695,6 +833,7 @@ class _TopBar extends StatelessWidget {
                     ),
             ),
           ),
+          ?trailing,
         ],
       ),
     );
@@ -756,29 +895,88 @@ class _Page extends StatelessWidget {
   }
 }
 
-/// Eyebrow + serif prompt, the header every phase shares.
-class _PromptHeader extends StatelessWidget {
-  const _PromptHeader({required this.eyebrow, required this.prompt});
+/// The format's eyebrow and the prompt on the wine, the format's object
+/// beside them. A tiny challenge shows its task small and asks its
+/// reflection large.
+class _FaceHeader extends StatelessWidget {
+  const _FaceHeader({
+    required this.face,
+    required this.parts,
+    required this.prompt,
+    required this.date,
+    this.compact = false,
+  });
 
-  final List<String> eyebrow;
+  final DailyFace face;
+  final List<String> parts;
   final String prompt;
+  final String date;
+  final bool compact;
+
+  _FaceHeader get small => _FaceHeader(
+    face: face,
+    parts: parts,
+    prompt: prompt,
+    date: date,
+    compact: true,
+  );
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Column(
+    final type = context.type;
+    final accent = face.accent(colors);
+    final challenge = face == DailyFace.tinyChallenge
+        ? splitChallenge(prompt)
+        : null;
+    final title = challenge?.$2 ?? prompt;
+    final art = compact ? AtchaSpace.x4l : AtchaSpace.x5l;
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
       children: [
-        Eyebrow.parts(eyebrow),
-        const SizedBox(height: AtchaSpace.lg),
-        Semantics(
-          header: true,
-          child: Text(
-            prompt,
-            style: context.type.title2.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: AtchaSpace.sm,
+                    height: AtchaSpace.sm,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent,
+                    ),
+                  ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  Flexible(child: Eyebrow.parts(parts)),
+                ],
+              ),
+              if (challenge != null) ...[
+                const SizedBox(height: AtchaSpace.md),
+                Text(
+                  challenge.$1,
+                  style: type.subhead.copyWith(color: colors.textSecondary),
+                ),
+              ],
+              SizedBox(height: compact ? AtchaSpace.sm : AtchaSpace.md),
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: (compact ? type.title3 : type.title2).copyWith(
+                    color: colors.textPrimary,
+                  ),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
+            ],
           ),
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        Transform.translate(
+          offset: const Offset(AtchaSpace.sm, -AtchaSpace.md),
+          child: ArtObject(face.object, size: art, tilt: 8, glowColor: accent),
         ),
       ],
     );
@@ -847,75 +1045,31 @@ class _ErrorBody extends StatelessWidget {
 
 // ───────────────────────────── compose ─────────────────────────────
 
-class _ComposeBody extends StatelessWidget {
-  const _ComposeBody({
-    required this.eyebrow,
-    required this.prompt,
-    required this.composer,
-    required this.reassurance,
-    required this.actionLabel,
-    required this.onSubmit,
-    this.lead,
-  });
+/// A lock and one line: what stays private until when.
+class _Reassurance extends StatelessWidget {
+  const _Reassurance({required this.text});
 
-  final List<String> eyebrow;
-  final String prompt;
-  final String? lead;
-  final Widget composer;
-  final String reassurance;
-  final String actionLabel;
-  final VoidCallback? onSubmit;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
-    return _Page(
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 1),
-                child: Icon(
-                  AtchaIcons.lock,
-                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                  color: colors.textTertiary,
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.sm),
-              Expanded(
-                child: Text(
-                  reassurance,
-                  style: type.caption.copyWith(color: colors.textTertiary),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          AtchaButton.primary(label: actionLabel, onPressed: onSubmit),
-        ],
-      ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        QuestionCard(
-          eyebrow: eyebrow,
-          prompt: prompt,
-          hero: false,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (lead != null) ...[
-                Text(
-                  lead!,
-                  style: type.body.copyWith(color: colors.textSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.lg),
-              ],
-              composer,
-            ],
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Icon(
+            AtchaIcons.lock,
+            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+            color: colors.textTertiary,
+          ),
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        Expanded(
+          child: Text(
+            text,
+            style: context.type.caption.copyWith(color: colors.textTertiary),
           ),
         ),
       ],
@@ -923,14 +1077,215 @@ class _ComposeBody extends StatelessWidget {
   }
 }
 
+/// Step badge for the two-step prediction: `1 / 2 · CEVABIN`.
+class _StepEyebrow extends StatelessWidget {
+  const _StepEyebrow({
+    required this.step,
+    required this.label,
+    this.rose = false,
+  });
+
+  final int step;
+  final String label;
+  final bool rose;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Row(
+      children: [
+        for (var i = 1; i <= 2; i++) ...[
+          if (i > 1) const SizedBox(width: AtchaSpace.xs),
+          AnimatedContainer(
+            duration: context.motion.base,
+            width: i == step ? AtchaSpace.lg + AtchaSpace.xs : AtchaSpace.sm,
+            height: AtchaSpace.xs + AtchaSpace.xxs,
+            decoration: BoxDecoration(
+              borderRadius: AtchaRadius.pillAll,
+              color: i == step
+                  ? (rose ? colors.rose : colors.textPrimary)
+                  : colors.textPrimary.withValues(alpha: 0.2),
+            ),
+          ),
+        ],
+        const SizedBox(width: AtchaSpace.md),
+        Flexible(
+          child: Eyebrow.parts([
+            context.l10n.answerStepOf(step, 2),
+            label,
+          ], color: rose ? colors.rose : null),
+        ),
+      ],
+    );
+  }
+}
+
+class _ComposeBody extends StatelessWidget {
+  const _ComposeBody({
+    required this.header,
+    required this.composer,
+    required this.reassurance,
+    required this.actionLabel,
+    required this.onSubmit,
+    this.actionIcon,
+    this.step,
+  });
+
+  final Widget header;
+  final Widget composer;
+  final String reassurance;
+  final String actionLabel;
+  final IconData? actionIcon;
+  final VoidCallback? onSubmit;
+
+  /// Set on a prediction day: this is step 1 of 2.
+  final int? step;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Page(
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Reassurance(text: reassurance),
+          const SizedBox(height: AtchaSpace.md),
+          AtchaButton.primary(
+            label: actionLabel,
+            icon: actionIcon,
+            trailingIcon: step != null ? AtchaIcons.forward : null,
+            onPressed: onSubmit,
+          ),
+        ],
+      ),
+      children: [
+        if (step != null) ...[
+          _StepEyebrow(step: step!, label: context.l10n.lockedYourCopy),
+          const SizedBox(height: AtchaSpace.xl),
+        ],
+        header,
+        const SizedBox(height: AtchaSpace.x2l),
+        composer,
+      ],
+    );
+  }
+}
+
+/// Your guess about your partner: the rose page. Their circle and the
+/// crystal ball lead; the question is asked about them, not you.
+class _GuessBody extends StatelessWidget {
+  const _GuessBody({
+    required this.item,
+    required this.prompt,
+    required this.partnerName,
+    required this.composer,
+    required this.actionLabel,
+    required this.onSubmit,
+    this.step,
+    this.onSkip,
+  });
+
+  final ActivityItem item;
+  final String prompt;
+  final String partnerName;
+  final Widget composer;
+  final String actionLabel;
+  final VoidCallback? onSubmit;
+  final int? step;
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    return _Page(
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Reassurance(text: l10n.guessPrivacy),
+          const SizedBox(height: AtchaSpace.md),
+          AtchaButton.primary(
+            label: actionLabel,
+            icon: AtchaIcons.letter,
+            onPressed: onSubmit,
+          ),
+          if (onSkip != null)
+            AtchaButton.tertiary(
+              label: l10n.answerSkipGuess,
+              onPressed: onSkip,
+            ),
+        ],
+      ),
+      children: [
+        if (step != null) ...[
+          _StepEyebrow(step: step!, label: l10n.lockedYourGuess, rose: true),
+          const SizedBox(height: AtchaSpace.xl),
+        ],
+        Row(
+          children: [
+            SizedBox(
+              width: AtchaSpace.x5l + AtchaSpace.x2l,
+              height: AtchaSpace.x5l,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned(
+                    left: 0,
+                    top: AtchaSpace.sm,
+                    child: Avatar(
+                      initial: partnerName,
+                      role: AvatarRole.partner,
+                      size: AtchaSpace.x4l,
+                    ),
+                  ),
+                  const Positioned(
+                    left: AtchaSpace.x2l + AtchaSpace.lg,
+                    top: -AtchaSpace.sm,
+                    child: ArtObject(
+                      AtchaObject.crystalBall,
+                      size: AtchaSpace.x5l,
+                      tilt: 10,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Eyebrow(l10n.predictionEyebrow, color: colors.rose),
+            ),
+          ],
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        Semantics(
+          header: true,
+          child: Text(
+            item.format == AnswerFormat.text
+                ? l10n.guessTitleText(partnerName)
+                : l10n.guessTitleChoice(partnerName),
+            style: type.title2.copyWith(color: colors.textPrimary),
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        Text(prompt, style: type.callout.copyWith(color: colors.textSecondary)),
+        const SizedBox(height: AtchaSpace.x2l),
+        composer,
+      ],
+    );
+  }
+}
+
 // ───────────────────────────── locked ─────────────────────────────
 
+/// Sealed: your envelope beside your partner's place. Your own words stay
+/// readable for you (and editable) on a quiet veil below.
 class _LockedBody extends StatelessWidget {
   const _LockedBody({
-    required this.eyebrow,
-    required this.prompt,
-    required this.you,
-    required this.partner,
+    required this.header,
+    required this.partnerName,
     required this.yourText,
     required this.predictionText,
     required this.partnerAnswered,
@@ -945,10 +1300,8 @@ class _LockedBody extends StatelessWidget {
     required this.onDone,
   });
 
-  final List<String> eyebrow;
-  final String prompt;
-  final AnswerSide you;
-  final AnswerSide partner;
+  final _FaceHeader header;
+  final String partnerName;
   final String yourText;
   final String? predictionText;
   final bool partnerAnswered;
@@ -973,32 +1326,94 @@ class _LockedBody extends StatelessWidget {
       bottom: predictLabel != null
           ? AtchaButton.secondary(
               label: predictLabel!,
-              icon: AtchaIcons.didntKnow,
+              icon: AtchaIcons.predict,
               onPressed: onPredict,
             )
           : AtchaButton.secondary(label: l10n.commonDone, onPressed: onDone),
       children: [
-        QuestionCard(
-          eyebrow: eyebrow,
-          prompt: prompt,
-          hero: false,
-          body: Column(
+        header.small,
+        const SizedBox(height: AtchaSpace.x2l),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = envelopeWidthFor(constraints.maxWidth);
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SealedEnvelope(
+                  owner: EnvelopeOwner.you,
+                  width: width,
+                  tilt: -0.05,
+                  semanticLabel: l10n.sealedYours,
+                ).atchaPop(),
+                if (connected) ...[
+                  const SizedBox(width: AtchaSpace.lg),
+                  if (partnerAnswered)
+                    SealedEnvelope(
+                      owner: EnvelopeOwner.partner,
+                      width: width,
+                      tilt: 0.05,
+                      semanticLabel: l10n.sealedTheirs(partnerName),
+                    )
+                  else
+                    EnvelopeSlot(partnerName: partnerName, width: width),
+                ],
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: AtchaSpace.xl),
+        Semantics(
+          liveRegion: true,
+          child: Column(
+            children: [
+              Text(
+                l10n.sealedYours,
+                textAlign: TextAlign.center,
+                style: type.title3.copyWith(color: colors.textPrimary),
+              ),
+              const SizedBox(height: AtchaSpace.xs),
+              Text(
+                copy,
+                textAlign: TextAlign.center,
+                style: type.callout.copyWith(color: colors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+        if (status != null) ...[
+          const SizedBox(height: AtchaSpace.md),
+          Center(child: status),
+        ],
+        const SizedBox(height: AtchaSpace.x2l),
+        AtchaCard(
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.lg,
+            AtchaSpace.md,
+            AtchaSpace.sm,
+            AtchaSpace.lg,
+          ),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AnswerQuote(
-                side: you,
-                text: yourText,
-                maxLines: 4,
-                trailing: AtchaButton.tertiary(
-                  label: l10n.answerEdit,
-                  compact: true,
-                  onPressed: onEdit,
+              Row(
+                children: [
+                  Expanded(child: Eyebrow(l10n.lockedYourCopy)),
+                  AtchaButton.tertiary(
+                    label: l10n.answerEdit,
+                    compact: true,
+                    onPressed: onEdit,
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: AtchaSpace.sm),
+                child: Text(
+                  yourText,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.body.copyWith(color: colors.textPrimary),
                 ),
               ),
-              if (status != null) ...[
-                const SizedBox(height: AtchaSpace.md),
-                status,
-              ],
               if (predictionText != null) ...[
                 const SizedBox(height: AtchaSpace.lg),
                 _PredictionPeek(
@@ -1006,20 +1421,6 @@ class _LockedBody extends StatelessWidget {
                   onEdit: onEditPrediction,
                 ),
               ],
-              if (connected) ...[
-                const SizedBox(height: AtchaSpace.x2l),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: AtchaSpace.x3l,
-                  ),
-                  child: LockedAnswer(side: partner, answered: partnerAnswered),
-                ),
-              ],
-              const SizedBox(height: AtchaSpace.xl),
-              Text(
-                copy,
-                style: type.bodySmall.copyWith(color: colors.textSecondary),
-              ),
             ],
           ),
         ),
@@ -1059,10 +1460,10 @@ class _PredictionPeek extends StatelessWidget {
     final type = context.type;
     final l10n = context.l10n;
     return Container(
-      padding: const EdgeInsetsDirectional.only(start: AtchaSpace.lg),
+      padding: const EdgeInsetsDirectional.only(start: AtchaSpace.md),
       decoration: BoxDecoration(
         border: BorderDirectional(
-          start: BorderSide(color: colors.borderSubtle),
+          start: BorderSide(color: colors.rose, width: AtchaSpace.xxs),
         ),
       ),
       child: Row(
@@ -1075,7 +1476,7 @@ class _PredictionPeek extends StatelessWidget {
                 children: [
                   Text(
                     l10n.predictionYours,
-                    style: type.caption.copyWith(color: colors.textTertiary),
+                    style: type.caption.copyWith(color: colors.rose),
                   ),
                   const SizedBox(height: AtchaSpace.xs),
                   Text(
@@ -1102,18 +1503,15 @@ class _PredictionPeek extends StatelessWidget {
 
 // ───────────────────────────── reveal-ready ─────────────────────────────
 
-/// The screen's single inverse surface, full height so "Cevapları aç" sits
-/// in the thumb zone; one oxblood hairline is the only accent.
+/// Both envelopes in, lit from behind: the breath before the reveal.
 class _RevealReadyBody extends StatelessWidget {
   const _RevealReadyBody({
-    required this.eyebrow,
-    required this.prompt,
+    required this.header,
     required this.busy,
     required this.onReveal,
   });
 
-  final List<String> eyebrow;
-  final String prompt;
+  final _FaceHeader header;
   final bool busy;
   final VoidCallback onReveal;
 
@@ -1122,88 +1520,44 @@ class _RevealReadyBody extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.gutter,
-        AtchaSpace.lg,
-        AtchaSpace.gutter,
-        AtchaSpace.lg,
+    return _Page(
+      bottom: AtchaButton.primary(
+        label: l10n.todayReveal,
+        icon: AtchaIcons.letter,
+        loading: busy,
+        haptic: AtchaHaptic.medium,
+        onPressed: onReveal,
       ),
-      child: HeroCard(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.xl,
-          AtchaSpace.x2l,
-          AtchaSpace.xl,
-          AtchaSpace.xl,
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Eyebrow.parts(
-                      eyebrow,
-                      color: colors.textOnInverseSecondary,
-                    ),
-                    const SizedBox(height: AtchaSpace.lg),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        prompt,
-                        style: type.display.copyWith(
-                          color: colors.textOnInverse,
-                        ),
-                        textScaler: AtchaType.displayScaler(context),
-                      ),
-                    ),
-                    const Spacer(),
-                    const SizedBox(height: AtchaSpace.x2l),
-                    // Both answers, still closed: the lines the reveal
-                    // dissolves into words. Position tells you from them.
-                    const ExcludeSemantics(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          PlaceholderLines(),
-                          SizedBox(height: AtchaSpace.lg),
-                          Padding(
-                            padding: EdgeInsetsDirectional.only(
-                              start: AtchaSpace.x3l,
-                            ),
-                            child: PlaceholderLines(),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    const SizedBox(height: AtchaSpace.x2l),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        l10n.todayBothAnsweredCopy,
-                        style: type.body.copyWith(
-                          color: colors.textOnInverseSecondary,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AtchaSpace.xl),
-                    const AccentRule(),
-                    const SizedBox(height: AtchaSpace.x2l),
-                    AtchaButton.primary(
-                      label: l10n.todayReveal,
-                      loading: busy,
-                      onPressed: onReveal,
-                    ),
-                  ],
-                ),
-              ),
+      children: [
+        header.small,
+        const SizedBox(height: AtchaSpace.x3l),
+        Center(
+          child: LayoutBuilder(
+            builder: (context, constraints) => EnvelopePairReady(
+              width: envelopeWidthFor(constraints.maxWidth) + AtchaSpace.lg,
             ),
           ),
         ),
-      ),
+        const SizedBox(height: AtchaSpace.x2l),
+        Semantics(
+          liveRegion: true,
+          child: Column(
+            children: [
+              Text(
+                l10n.readyMoment,
+                textAlign: TextAlign.center,
+                style: type.momentSmall.copyWith(color: colors.textPrimary),
+              ),
+              const SizedBox(height: AtchaSpace.md),
+              Text(
+                l10n.readyLead,
+                textAlign: TextAlign.center,
+                style: type.callout.copyWith(color: colors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -1213,42 +1567,49 @@ class _RevealReadyBody extends StatelessWidget {
 /// Largest text scale at which the reactions stay pinned in the thumb zone.
 const double _pinReactionsUpToScale = 1.3;
 
+/// After the reveal: the two voices (unveiled by the ceremony the first
+/// time), what they share, the guesses, your reaction landing, the notes,
+/// the talk prompt and the day's closing line.
 class _RevealedBody extends StatelessWidget {
   const _RevealedBody({
     super.key,
-    required this.eyebrow,
-    required this.prompt,
-    required this.you,
-    required this.partner,
+    required this.header,
+    required this.myName,
+    required this.partnerName,
     required this.yourText,
     required this.partnerText,
+    required this.short,
+    required this.same,
     required this.animate,
     required this.onRevealed,
     required this.predictions,
     required this.myReaction,
     required this.partnerReaction,
-    required this.partnerName,
     required this.myNote,
     required this.partnerNote,
+    required this.followUp,
     required this.closing,
     required this.onReact,
     required this.onNote,
   });
 
-  final List<String> eyebrow;
-  final String prompt;
-  final AnswerSide you;
-  final AnswerSide partner;
+  final _FaceHeader header;
+  final String myName;
+  final String partnerName;
   final String yourText;
   final String partnerText;
+
+  /// Picks (options, scale, people) rather than written answers.
+  final bool short;
+  final bool? same;
   final bool animate;
   final VoidCallback onRevealed;
   final Widget? predictions;
   final AtchaReaction? myReaction;
   final AtchaReaction? partnerReaction;
-  final String partnerName;
   final String? myNote;
   final String? partnerNote;
+  final String? followUp;
   final String closing;
   final ValueChanged<AtchaReaction?> onReact;
   final VoidCallback onNote;
@@ -1260,16 +1621,19 @@ class _RevealedBody extends StatelessWidget {
     final l10n = context.l10n;
     final reacted = myReaction != null || myNote != null;
     // At large text sizes a pinned 4-row reaction stack would leave no room
-    // for the answers; the reactions then follow the pair inline.
+    // for the answers; the reactions then follow the pair inline. While the
+    // ceremony plays nothing waits in the thumb zone.
     final pinned =
         !reacted &&
+        !animate &&
         MediaQuery.textScalerOf(context).scale(1) <= _pinReactionsUpToScale;
 
     final reactions = ReactionBar(
       selected: myReaction,
       onChanged: onReact,
-      partnerName: partnerName,
-      partnerReaction: partnerReaction,
+      // Once you reacted, the moment above already says theirs.
+      partnerName: myReaction == null ? partnerName : null,
+      partnerReaction: myReaction == null ? partnerReaction : null,
     );
     // Tertiary buttons carry their own inset; pull the label to the gutter.
     final note = Transform.translate(
@@ -1283,6 +1647,71 @@ class _RevealedBody extends StatelessWidget {
           onPressed: onNote,
         ),
       ),
+    );
+
+    final after = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (same != null) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          AgreeLine(same: same!),
+        ],
+        if (partnerNote != null) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          _Note(label: [l10n.revealNoteLabel, partnerName], text: partnerNote!),
+        ],
+        if (myNote != null) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          _Note(label: [l10n.revealNoteLabel, l10n.you], text: myNote!),
+        ],
+        if (predictions != null) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          GlassSurface(
+            padding: const EdgeInsets.all(AtchaSpace.xl),
+            child: predictions!,
+          ),
+        ],
+        if (myReaction != null) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          ReactionMoment(
+            reaction: myReaction!,
+            partnerName: partnerName,
+            partnerReaction: partnerReaction,
+          ),
+        ],
+        if (!pinned) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          if (!reacted) ...[
+            Text(
+              l10n.todayRevealedCopy,
+              style: type.bodySmall.copyWith(color: colors.textSecondary),
+            ),
+            const SizedBox(height: AtchaSpace.md),
+          ],
+          reactions,
+          const SizedBox(height: AtchaSpace.xs),
+          note,
+        ],
+        if (followUp != null && followUp!.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          TalkPromptCard(question: followUp!),
+        ],
+        if (reacted) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              closing,
+              textAlign: TextAlign.center,
+              style: type.momentSmall.copyWith(
+                color: colors.textPrimary,
+                fontSize: type.title2.fontSize,
+                height: type.title2.height,
+              ),
+            ),
+          ),
+        ],
+      ],
     );
 
     return _Page(
@@ -1305,54 +1734,31 @@ class _RevealedBody extends StatelessWidget {
               ],
             ),
       children: [
-        _PromptHeader(eyebrow: eyebrow, prompt: prompt),
-        const SizedBox(height: AtchaSpace.x2l),
-        RevealPair(
-          you: you,
-          yourAnswer: yourText,
-          partner: partner,
-          partnerAnswer: partnerText,
+        header.small,
+        const SizedBox(height: AtchaSpace.md),
+        RevealCeremony(
           animate: animate,
-          accentRule: myReaction == null,
           onRevealed: onRevealed,
+          sideBySide: short,
+          motifLabel: l10n.revealCompleted,
+          yours: VoiceCard(
+            name: myName,
+            label: l10n.you,
+            role: AvatarRole.you,
+            text: yourText,
+            reaction: myReaction,
+            short: short,
+          ),
+          theirs: VoiceCard(
+            name: partnerName,
+            label: partnerName,
+            role: AvatarRole.partner,
+            text: partnerText,
+            reaction: partnerReaction,
+            short: short,
+          ),
+          after: after,
         ),
-        if (partnerNote != null) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          _Note(label: [l10n.revealNoteLabel, partnerName], text: partnerNote!),
-        ],
-        if (myNote != null) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          _Note(label: [l10n.revealNoteLabel, l10n.you], text: myNote!),
-        ],
-        if (predictions != null) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          predictions!,
-        ],
-        if (!pinned && !reacted) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          Text(
-            l10n.todayRevealedCopy,
-            style: type.bodySmall.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          reactions,
-          const SizedBox(height: AtchaSpace.xs),
-          note,
-        ],
-        if (reacted) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          reactions,
-          const SizedBox(height: AtchaSpace.xs),
-          note,
-          const SizedBox(height: AtchaSpace.x2l),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              closing,
-              style: type.quote.copyWith(color: colors.textPrimary),
-            ),
-          ),
-        ],
       ],
     );
   }

@@ -31,7 +31,7 @@ void main() {
 
     await tester.tap(find.text('Cevapla'));
     await tester.pumpAndSettle();
-    expect(find.text('Gönder'), findsOneWidget);
+    expect(find.text('Mühürle ve gönder'), findsOneWidget);
     final (event, props) = env.analytics.events.single;
     expect(event, AnalyticsEvent.dailyActivityOpened);
     expect(props, {
@@ -136,7 +136,10 @@ void main() {
     await pumpRitualApp(tester, env);
 
     await tester.tap(find.text('Cevapları aç'));
-    await tester.pumpAndSettle();
+    // The reveal is a 2.6 s ceremony: pump through it.
+    for (var i = 0; i < 34; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
     expect(find.text(Fixtures.partnerText), findsOneWidget);
     expect(env.answers.calls, contains(('markOpened', 'item-1')));
@@ -159,7 +162,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText), Fixtures.myText);
       await tester.pump();
-      await tester.tap(find.text('Gönder'));
+      await tester.tap(find.text('Mühürle ve gönder'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.bySemanticsLabel('Kapat'));

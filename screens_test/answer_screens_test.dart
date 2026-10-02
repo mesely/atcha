@@ -1,3 +1,4 @@
+import '../test/fakes/daily_faces_fixtures.dart';
 import 'support/screens.dart';
 
 /// The answer screen: the composer for every format, the prediction step,
@@ -40,7 +41,181 @@ void main() {
     Showcase.answer('item-$daily', partner, {'text': Showcase.partnerAnswer}),
   ];
 
+  /// A world with the [face] daily item on the answer screen.
+  ScreenWorld faceAnswering(
+    String face, {
+    bool my = false,
+    bool theirs = false,
+    bool opened = false,
+    bool reacted = false,
+  }) {
+    final world = ScreenWorld.couple();
+    final item = DailyFaces.item(
+      face,
+      my: my,
+      partner: theirs,
+      revealed: my && theirs,
+      myOpened: opened,
+    );
+    final id = item.id;
+    world.answers.put(item);
+    if (my) {
+      world.answers.answers.add(
+        AnswerRecord.fromJson(DailyFaces.myAnswerJson(face)),
+      );
+    }
+    if (my && theirs) {
+      world.answers.answers.add(
+        AnswerRecord.fromJson(DailyFaces.partnerAnswerJson(face)),
+      );
+      final follow = DailyFaces.followUp(face);
+      world.answers.outcomes[id] = ItemOutcome(
+        same: face == DailyFaces.wouldYouRather
+            ? true
+            : face == DailyFaces.checkIn || face == DailyFaces.prediction
+            ? false
+            : null,
+        myPrediction: face == DailyFaces.prediction
+            ? PredictionResult.hit
+            : null,
+        partnerPrediction: face == DailyFaces.prediction
+            ? PredictionResult.miss
+            : null,
+        followUp: follow,
+      );
+    }
+    if (reacted) {
+      world.answers.reactions.addAll([
+        Showcase.reaction(id, me, kind: 'heart'),
+        Showcase.reaction(id, partner, kind: 'me_too'),
+      ]);
+    }
+    world.saved.savable.add(id);
+    return world;
+  }
+
+  String faceAt(String face) => Routes.answer(DailyFaces.itemId(face));
+
   surface('answer', () {
+    shot(
+      'prediction_step1_mine',
+      note: 'Prediction day, step 1 of 2: your own answer.',
+      world: () => faceAnswering(DailyFaces.prediction)
+        ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
+      at: faceAt(DailyFaces.prediction),
+    );
+
+    shot(
+      'prediction_step2_guess',
+      note: 'Prediction day, step 2 of 2: what Emre picked (rose).',
+      world: () => faceAnswering(DailyFaces.prediction)
+        ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
+      at: faceAt(DailyFaces.prediction),
+      act: (s) async {
+        await s.tapText(s.t.answerNextGuess);
+        await s.tapText('Her şeyi anlatmak');
+      },
+    );
+
+    shot(
+      'compose_wyr_daily',
+      note: 'Would-you-rather day: the split, B chosen.',
+      world: () => faceAnswering(DailyFaces.wouldYouRather)
+        ..draft(DailyFaces.itemId(DailyFaces.wouldYouRather), {'choice': 'b'}),
+      at: faceAt(DailyFaces.wouldYouRather),
+    );
+
+    shot(
+      'compose_check_in',
+      note: 'Check-in day: five coins, 4 chosen.',
+      world: () => faceAnswering(DailyFaces.checkIn)
+        ..draft(DailyFaces.itemId(DailyFaces.checkIn), {'scale': 4}),
+      at: faceAt(DailyFaces.checkIn),
+    );
+
+    shot(
+      'compose_tiny_challenge',
+      note: 'Tiny challenge: the task small, the reflection asked large.',
+      world: () => faceAnswering(DailyFaces.tinyChallenge),
+      at: faceAt(DailyFaces.tinyChallenge),
+    );
+
+    shot(
+      'compose_memory',
+      note: 'Memory prompt on letter paper, a line written.',
+      world: () => faceAnswering(DailyFaces.memoryPrompt)
+        ..draft(DailyFaces.itemId(DailyFaces.memoryPrompt), {
+          'text': 'Ceketinin cebinden çıkan iki vapur jetonu.',
+        }),
+      at: faceAt(DailyFaces.memoryPrompt),
+    );
+
+    shot(
+      'reveal_ceremony_midway',
+      note: 'The ceremony, 1.1 s in: circles met, your answer unveiling.',
+      world: () => faceAnswering(
+        DailyFaces.conversation,
+        my: true,
+        theirs: true,
+      ),
+      at: faceAt(DailyFaces.conversation),
+      act: (s) async {
+        await s.tapText(s.t.todayReveal, settle: false);
+        await s.pump(const Duration(milliseconds: 700));
+      },
+    );
+
+    shot(
+      'reveal_ceremony_end',
+      note: 'Right after the ceremony: both voices, reactions waiting.',
+      world: () => faceAnswering(
+        DailyFaces.conversation,
+        my: true,
+        theirs: true,
+      ),
+      at: faceAt(DailyFaces.conversation),
+      act: (s) async {
+        await s.tapText(s.t.todayReveal, settle: false);
+        await s.pump(const Duration(seconds: 3));
+        await s.settle();
+      },
+    );
+
+    for (final face in [
+      DailyFaces.wouldYouRather,
+      DailyFaces.checkIn,
+      DailyFaces.prediction,
+      DailyFaces.conversation,
+    ]) {
+      shot(
+        'revealed_face_$face',
+        note: 'Revealed ($face), reacted: voices, outcome, talk prompt.',
+        world: () => faceAnswering(
+          face,
+          my: true,
+          theirs: true,
+          opened: true,
+          reacted: true,
+        ),
+        at: faceAt(face),
+        fullPage: true,
+        devices: {'iphone15'},
+      );
+    }
+
+    shot(
+      'revealed_saved',
+      note: 'Saved to your shared history: the bookmark confirms in place.',
+      world: () => faceAnswering(
+        DailyFaces.memoryPrompt,
+        my: true,
+        theirs: true,
+        opened: true,
+      ),
+      at: faceAt(DailyFaces.memoryPrompt),
+      act: (s) => s.tapLabel(s.t.revealSave),
+    );
+
     shot(
       'compose_text_empty',
       note: 'Text answer, nothing typed.',
