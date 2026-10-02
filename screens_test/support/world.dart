@@ -13,8 +13,11 @@ import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/features/auth/data/auth_repository.dart';
 import 'package:atcha/features/couple/data/couple_repository.dart';
 import 'package:atcha/features/couple/data/invite_sharer.dart';
+import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
+import 'package:atcha/features/guides/data/guides_repository.dart';
+import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
@@ -22,6 +25,7 @@ import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/notifications/data/push_service.dart';
 import 'package:atcha/features/notifications/presentation/push_prompt.dart';
 import 'package:atcha/features/onboarding/data/onboarding_repository.dart';
+import 'package:atcha/features/play/data/pack_catalog_repository.dart';
 import 'package:atcha/features/play/data/play_repository.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
 import 'package:atcha/features/premium/data/purchase_verifier.dart';
@@ -30,8 +34,10 @@ import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/data/answer_repository.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:atcha/features/saved/data/saved_items_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
+import 'package:atcha/features/settings/data/avatar_repository.dart';
 import 'package:atcha/features/settings/data/export_sharer.dart';
 import 'package:atcha/features/settings/data/settings_repository.dart';
 import 'package:atcha/features/today/data/today_repository.dart';
@@ -44,8 +50,10 @@ import '../../test/fakes/fake_account.dart';
 import '../../test/fakes/fake_answer_repository.dart';
 import '../../test/fakes/fake_entitlement_repository.dart';
 import '../../test/fakes/fake_flow_repositories.dart';
+import '../../test/fakes/fake_guides_repository.dart';
 import '../../test/fakes/fake_outbox.dart';
 import '../../test/fakes/fake_play_repository.dart';
+import '../../test/fakes/fake_round4_repositories.dart';
 import '../../test/fakes/fake_session_repository.dart';
 import '../../test/fakes/fake_space_repositories.dart';
 import '../../test/fakes/fake_today_repository.dart';
@@ -136,6 +144,19 @@ class ScreenWorld {
   final picker = FakePhotoPicker();
   final processor = FakePhotoProcessor();
   final dates = FakeImportantDatesRepository(Showcase.importantDates());
+
+  // Round 4 surfaces (guides, saved reveals, insights, themes, asking,
+  // avatars), pre-filled with the RPC-shaped fixtures.
+  final guides = FakeGuidesRepository();
+  final saved = FakeSavedItemsRepository(
+    items: [Round4Fixtures.savedItem()],
+  );
+  final insights = FakeInsightsRepository(overview: Round4Fixtures.insights());
+  final packs = FakePackCatalogRepository(
+    catalog: Round4Fixtures.packCatalog(),
+  );
+  final asks = FakeCustomQuestionRepository();
+  final avatars = FakeAvatarRepository(userId: Showcase.me);
 
   final entitlement = FakeEntitlementRepository();
   final store = FakeStoreGateway();
@@ -239,6 +260,8 @@ class ScreenWorld {
       expiresAt: DateTime(2027, 10, 24),
     );
     play.catalog = Showcase.catalog(premium: true);
+    packs.catalog = Round4Fixtures.packCatalog(premium: true);
+    guides.catalog = GuideFixtures.catalog(premium: true);
     ideas.ideas = Showcase.dateIdeas(premium: true);
   }
 
@@ -287,6 +310,12 @@ class ScreenWorld {
       photoPickerProvider.overrideWithValue(picker),
       photoProcessorProvider.overrideWithValue(processor),
       importantDatesRepositoryProvider.overrideWithValue(dates),
+      guidesRepositoryProvider.overrideWithValue(guides),
+      savedItemsRepositoryProvider.overrideWithValue(saved),
+      insightsRepositoryProvider.overrideWithValue(insights),
+      packCatalogRepositoryProvider.overrideWithValue(packs),
+      customQuestionRepositoryProvider.overrideWithValue(asks),
+      avatarRepositoryProvider.overrideWithValue(avatars),
       entitlementRepositoryProvider.overrideWithValue(entitlement),
       storeGatewayProvider.overrideWithValue(store),
       purchaseVerifierProvider.overrideWithValue(verifier),

@@ -107,6 +107,7 @@ class SessionSnapshot {
     required this.displayName,
     required this.onboarded,
     required this.allowFlirty,
+    this.avatarPath,
     this.couple,
     this.partner,
     this.pendingInvite,
@@ -123,6 +124,7 @@ class SessionSnapshot {
       displayName: (json['display_name'] as String?) ?? '',
       onboarded: json['onboarded'] == true,
       allowFlirty: json['allow_flirty'] == true,
+      avatarPath: json['avatar_path'] as String?,
       couple: couple == null ? null : CoupleInfo.fromJson(couple),
       partner: partner == null ? null : Person.fromJson(partner),
       pendingInvite: invite == null ? null : PendingInvite.fromJson(invite),
@@ -133,11 +135,15 @@ class SessionSnapshot {
   final String displayName;
   final bool onboarded;
   final bool allowFlirty;
+
+  /// Your own `profiles.avatar_path` (`<your id>/<name>.jpg`), if set.
+  final String? avatarPath;
   final CoupleInfo? couple;
   final Person? partner;
   final PendingInvite? pendingInvite;
 
-  Person get me => Person(id: userId, displayName: displayName);
+  Person get me =>
+      Person(id: userId, displayName: displayName, avatarPath: avatarPath);
   bool get isConnected => couple?.isConnected == true && partner != null;
 
   Map<String, Object?> toJson() => {
@@ -145,6 +151,7 @@ class SessionSnapshot {
     'display_name': displayName,
     'onboarded': onboarded,
     'allow_flirty': allowFlirty,
+    'avatar_path': avatarPath,
     'couple': couple?.toJson(),
     'partner': partner?.toJson(),
     'pending_invite': pendingInvite?.toJson(),

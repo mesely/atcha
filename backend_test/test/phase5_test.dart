@@ -1058,6 +1058,10 @@ void main() {
       expectNoData(await c.a.rest('PATCH', 'profiles?id=eq.${c.a.id}', body: {'avatar_path': path}));
       final partner = (await _map(c.b, 'get_session_state'))['partner'] as Map;
       expect(partner['avatar_path'], path);
+      expect((await _map(c.a, 'get_session_state'))['avatar_path'], path,
+          reason: 'your own avatar is in your session snapshot');
+      expect((await _map(c.b, 'get_session_state'))['avatar_path'], isNull,
+          reason: 'the partner\'s snapshot carries their own (unset) avatar, not yours');
       expect(await read(c.b, path), 200);
       expect(await sign(c.b, path), 200);
       final x = await linkedCouple('AvFlowX');

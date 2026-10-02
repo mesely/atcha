@@ -9,19 +9,31 @@ import '../features/auth/presentation/welcome_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
 import '../features/couple/presentation/connected_moment.dart';
 import '../features/couple/presentation/join_screen.dart';
+import '../features/custom_question/presentation/ask_screen.dart';
 import '../features/dates/presentation/date_ideas_screen.dart';
 import '../features/dates/presentation/important_dates_screen.dart';
+import '../features/guides/presentation/guide_screen.dart';
+import '../features/guides/presentation/guide_session_screen.dart';
+import '../features/guides/presentation/guides_screen.dart';
+import '../features/insights/presentation/insights_screen.dart';
+import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
 import '../features/memories/presentation/memory_editor_screen.dart';
+import '../features/memories/presentation/photo_viewer_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/play/presentation/game_screen.dart';
 import '../features/play/presentation/play_screen.dart';
 import '../features/play/presentation/session_screen.dart';
+import '../features/play/presentation/theme_screen.dart';
+import '../features/play/presentation/themes_screen.dart';
 import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
+import '../features/saved/presentation/saved_screen.dart';
 import '../features/session/domain/session_snapshot.dart';
 import '../features/session/presentation/session_controller.dart';
+import '../features/settings/presentation/notification_settings_screen.dart';
+import '../features/settings/presentation/profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/us/presentation/us_screen.dart';
@@ -45,11 +57,25 @@ abstract final class Routes {
   static const dateIdeas = '/play/ideas';
   static const importantDates = '/dates';
   static const newMemory = '/memories/new';
+  static const memories = '/memories';
+  static const themes = '/play/themes';
+  static const guides = '/guides';
+  static const ask = '/ask';
+  static const saved = '/saved';
+  static const insights = '/insights';
+  static const notificationSettings = '/settings/notifications';
+  static const profile = '/settings/profile';
 
   static String game(String gameTypeId) => '/play/game/$gameTypeId';
   static String session(String activityId) => '/play/session/$activityId';
   static String memory(String memoryId) => '/memories/$memoryId';
   static String editMemory(String memoryId) => '/memories/$memoryId/edit';
+  static String photo(String memoryId, int index) =>
+      '/memories/$memoryId/photos/$index';
+  static String theme(String packId) => '/play/theme/$packId';
+  static String guide(String guideId) => '/guides/$guideId';
+  static String guideSession(String activityId) =>
+      '/guides/session/$activityId';
   static String premium({String? source}) => Uri(
     path: '/premium',
     queryParameters: source == null ? null : {'source': source},
@@ -182,6 +208,43 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, _) => const SettingsScreen(),
       ),
       GoRoute(
+        path: Routes.notificationSettings,
+        builder: (context, _) => const NotificationSettingsScreen(),
+      ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (context, _) => const ProfileScreen(),
+      ),
+      GoRoute(path: Routes.ask, builder: (context, _) => const AskScreen()),
+      GoRoute(path: Routes.saved, builder: (context, _) => const SavedScreen()),
+      GoRoute(
+        path: Routes.insights,
+        builder: (context, _) => const InsightsScreen(),
+      ),
+      GoRoute(
+        path: Routes.themes,
+        builder: (context, _) => const ThemesScreen(),
+      ),
+      GoRoute(
+        path: '/play/theme/:packId',
+        builder: (context, state) =>
+            ThemeScreen(packId: state.pathParameters['packId']!),
+      ),
+      GoRoute(
+        path: Routes.guides,
+        builder: (context, _) => const GuidesScreen(),
+      ),
+      GoRoute(
+        path: '/guides/session/:activityId',
+        builder: (context, state) =>
+            GuideSessionScreen(activityId: state.pathParameters['activityId']!),
+      ),
+      GoRoute(
+        path: '/guides/:guideId',
+        builder: (context, state) =>
+            GuideScreen(guideId: state.pathParameters['guideId']!),
+      ),
+      GoRoute(
         path: '/premium',
         builder: (context, state) =>
             PaywallScreen(source: state.uri.queryParameters['source']),
@@ -205,8 +268,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, _) => const ImportantDatesScreen(),
       ),
       GoRoute(
+        path: Routes.memories,
+        builder: (context, _) => const MemoriesScreen(),
+      ),
+      GoRoute(
         path: Routes.newMemory,
         builder: (context, _) => const MemoryEditorScreen(),
+      ),
+      GoRoute(
+        path: '/memories/:memoryId/photos/:index',
+        builder: (context, state) => PhotoViewerScreen(
+          memoryId: state.pathParameters['memoryId']!,
+          index: int.tryParse(state.pathParameters['index']!) ?? 0,
+        ),
       ),
       GoRoute(
         path: '/memories/:memoryId',
@@ -266,6 +340,8 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
+      // Tab content scrolls under the glass navigation bar.
+      extendBody: true,
       // Shows "Bağlandınız" once when the partner joins while the tabs are
       // open (the inviter's side of the link).
       body: ConnectedMomentListener(

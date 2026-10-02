@@ -564,12 +564,23 @@ class AnswerOptionTile extends StatelessWidget {
                     : (accent?.withValues(alpha: 0.35) ??
                           (onPaper ? colors.paperBorder : colors.glassBorder)),
               ),
-              boxShadow: selected && !onPaper
-                  ? colors.glowShadow(
-                      accent ?? colors.paperHighlight,
-                      strength: 0.5,
-                    )
-                  : null,
+              // Always the same shadow list, only the color changes: the
+              // snap curve overshoots, and lerping a shadow to or from null
+              // would pass through a negative blur radius.
+              boxShadow: [
+                for (final glow in colors.glowShadow(
+                  accent ?? colors.paperHighlight,
+                  strength: 0.5,
+                ))
+                  BoxShadow(
+                    color: selected && !onPaper
+                        ? glow.color
+                        : glow.color.withValues(alpha: 0),
+                    offset: glow.offset,
+                    blurRadius: glow.blurRadius,
+                    spreadRadius: glow.spreadRadius,
+                  ),
+              ],
             ),
             child: Row(
               children: [
