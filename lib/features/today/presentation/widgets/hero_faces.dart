@@ -1070,19 +1070,39 @@ class AgreeLine extends StatelessWidget {
     final ink = context.onPaper
         ? Color.lerp(base, colors.onPaper, 0.55)!
         : base;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        LensGlyph(together: same, color: ink),
-        const SizedBox(width: AtchaSpace.sm),
-        Text(
-          same ? l10n.voicesSame : l10n.voicesDiffer,
-          style: context.type.footnote.copyWith(
-            color: ink,
-            fontWeight: FontWeight.w600,
-          ),
+    // A soft tinted pill, not a control: a check when you landed together,
+    // a sparkle when you didn't (a difference is something to talk about).
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.md,
+          vertical: AtchaSpace.xs + 2,
         ),
-      ],
+        decoration: BoxDecoration(
+          color: base.withValues(alpha: context.onPaper ? 0.16 : 0.14),
+          borderRadius: AtchaRadius.pillAll,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              same ? AtchaIcons.checkFill : AtchaIcons.sparkleFill,
+              size: AtchaIcons.sizeSmall,
+              color: ink,
+            ),
+            const SizedBox(width: AtchaSpace.xs + 2),
+            Flexible(
+              child: Text(
+                same ? l10n.voicesSame : l10n.voicesDiffer,
+                style: context.type.footnote.copyWith(
+                  color: ink,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -1184,7 +1204,9 @@ class _TextVoice extends StatelessWidget {
           Text(
             text,
             maxLines: maxLines,
-            overflow: TextOverflow.ellipsis,
+            // Ellipsis without maxLines would clip to one line: the full
+            // answer is the point of the reveal.
+            overflow: maxLines == null ? null : TextOverflow.ellipsis,
             style: type.callout.copyWith(color: colors.onPaper),
           ),
         ],

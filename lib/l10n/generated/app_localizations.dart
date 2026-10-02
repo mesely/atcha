@@ -4861,6 +4861,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sonra kendi cevabını ver.'**
   String get gameHowGuess2;
+
+  /// No description provided for @todayModuleDateToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get todayModuleDateToday;
+
+  /// No description provided for @todayModuleDateTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get todayModuleDateTomorrow;
+
+  /// No description provided for @todayModuleDateDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün kaldı'**
+  String todayModuleDateDays(int days);
+
+  /// No description provided for @todayModuleGuideMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber · {minutes} dk'**
+  String todayModuleGuideMinutes(int minutes);
+
+  /// No description provided for @todayModuleGuideContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber · kaldığınız yerden'**
+  String get todayModuleGuideContinue;
+
+  /// No description provided for @todayModulePremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium'**
+  String get todayModulePremium;
+
+  /// No description provided for @todayModuleYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende · {done}/{total}'**
+  String todayModuleYourTurn(int done, int total);
 }
 
 class _AppLocalizationsDelegate

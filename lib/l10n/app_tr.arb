@@ -1931,5 +1931,36 @@
       }
     }
   },
-  "gameHowGuess2": "Sonra kendi cevabını ver."
+  "gameHowGuess2": "Sonra kendi cevabını ver.",
+  "todayModuleDateToday": "Bugün",
+  "todayModuleDateTomorrow": "Yarın",
+  "todayModuleDateDays": "{days} gün kaldı",
+  "@todayModuleDateDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleGuideMinutes": "Rehber · {minutes} dk",
+  "@todayModuleGuideMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleGuideContinue": "Rehber · kaldığınız yerden",
+  "todayModulePremium": "Premium",
+  "todayModuleYourTurn": "Sıra sende · {done}/{total}",
+  "@todayModuleYourTurn": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

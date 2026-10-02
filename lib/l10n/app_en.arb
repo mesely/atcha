@@ -807,5 +807,12 @@
   "ideasFiltersLabel": "Filters",
   "ideasDetailTags": "Tags",
   "gameHowGuess1": "For each question, first guess what {name} would say.",
-  "gameHowGuess2": "Then give your own answer."
+  "gameHowGuess2": "Then give your own answer.",
+  "todayModuleDateToday": "Today",
+  "todayModuleDateTomorrow": "Tomorrow",
+  "todayModuleDateDays": "In {days} days",
+  "todayModuleGuideMinutes": "Guide · {minutes} min",
+  "todayModuleGuideContinue": "Guide · pick up where you left off",
+  "todayModulePremium": "Premium",
+  "todayModuleYourTurn": "Your turn · {done}/{total}"
 }

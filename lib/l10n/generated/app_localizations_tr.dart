@@ -2994,4 +2994,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gameHowGuess2 => 'Sonra kendi cevabını ver.';
+
+  @override
+  String get todayModuleDateToday => 'Bugün';
+
+  @override
+  String get todayModuleDateTomorrow => 'Yarın';
+
+  @override
+  String todayModuleDateDays(int days) {
+    return '$days gün kaldı';
+  }
+
+  @override
+  String todayModuleGuideMinutes(int minutes) {
+    return 'Rehber · $minutes dk';
+  }
+
+  @override
+  String get todayModuleGuideContinue => 'Rehber · kaldığınız yerden';
+
+  @override
+  String get todayModulePremium => 'Premium';
+
+  @override
+  String todayModuleYourTurn(int done, int total) {
+    return 'Sıra sende · $done/$total';
+  }
 }
