@@ -2135,4 +2135,144 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commonSeeAll => 'Tümü';
+
+  @override
+  String get faceQuestion => 'Günün sorusu';
+
+  @override
+  String get faceWouldYouRather => 'Hangisi?';
+
+  @override
+  String get faceCheckIn => 'Nasılsın?';
+
+  @override
+  String get facePrediction => 'Tahmin günü';
+
+  @override
+  String get faceTinyChallenge => 'Minik görev';
+
+  @override
+  String get faceMemory => 'Bir anı';
+
+  @override
+  String get faceConversation => 'Sohbet';
+
+  @override
+  String get faceActionPick => 'Seçimini yap';
+
+  @override
+  String get faceActionCheckIn => 'Yerini işaretle';
+
+  @override
+  String get faceActionPredict => 'Başla';
+
+  @override
+  String get faceActionChallenge => 'Yaptım, yazayım';
+
+  @override
+  String get faceActionMemory => 'Anlat';
+
+  @override
+  String get faceOr => 'ya da';
+
+  @override
+  String get faceChallengeThen => 'Sonra yaz';
+
+  @override
+  String get faceConversationHint => 'Önce yazın, sonra yüz yüze konuşun.';
+
+  @override
+  String get faceStepYou => 'Kendin için cevapla';
+
+  @override
+  String faceStepPartner(String name) {
+    return '$name ne seçer, tahmin et';
+  }
+
+  @override
+  String faceStepPartnerText(String name) {
+    return '$name ne yazar, tahmin et';
+  }
+
+  @override
+  String todayGreeting(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get todayGreetingMorning => 'Günaydın';
+
+  @override
+  String get todayGreetingDay => 'İyi günler';
+
+  @override
+  String get todayGreetingEvening => 'İyi akşamlar';
+
+  @override
+  String get todayGreetingNight => 'İyi geceler';
+
+  @override
+  String get presenceNeither => 'İkinizi de bekliyor';
+
+  @override
+  String presencePartnerAnswered(String name) {
+    return '$name cevapladı, sıra sende';
+  }
+
+  @override
+  String presenceYouAnswered(String name) {
+    return '$name cevaplayınca ikisi birlikte açılır';
+  }
+
+  @override
+  String get presenceAlmost => 'Cevabın yolda; ulaşınca ikisi birlikte açılır';
+
+  @override
+  String get presenceBoth => 'İkiniz de cevapladınız. Birlikte açın.';
+
+  @override
+  String get presenceRevealed => 'Cevaplar açıldı. Bir tepki bırak.';
+
+  @override
+  String get presenceSolo => 'Partnerin katılınca birlikte açacaksınız';
+
+  @override
+  String get presenceSoloSealed =>
+      'Mühürlü; partnerin katılınca birlikte açacaksınız';
+
+  @override
+  String get sealedYours => 'Cevabın mühürlendi';
+
+  @override
+  String sealedTheirs(String name) {
+    return '$name cevabını mühürledi';
+  }
+
+  @override
+  String get voicesSame => 'Aynı yerdesiniz';
+
+  @override
+  String get voicesDiffer => 'Farklı seçtiniz';
+
+  @override
+  String get revealSave => 'Kaydet';
+
+  @override
+  String get revealSaved => 'Kaydedildi';
+
+  @override
+  String get talkTitle => 'Bunu konuşun';
+
+  @override
+  String get talkHint => 'Bu akşam, yazmadan: biriniz sorsun, diğeri anlatsın.';
+
+  @override
+  String faceGuessText(String name) {
+    return 'Tahmin et: $name ne yazdı?';
+  }
+
+  @override
+  String faceGuessChoice(String name) {
+    return 'Tahmin et: $name ne seçti?';
+  }
 }

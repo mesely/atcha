@@ -3445,6 +3445,252 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tümü'**
   String get commonSeeAll;
+
+  /// No description provided for @faceQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu'**
+  String get faceQuestion;
+
+  /// No description provided for @faceWouldYouRather.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi?'**
+  String get faceWouldYouRather;
+
+  /// No description provided for @faceCheckIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasılsın?'**
+  String get faceCheckIn;
+
+  /// No description provided for @facePrediction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin günü'**
+  String get facePrediction;
+
+  /// No description provided for @faceTinyChallenge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Minik görev'**
+  String get faceTinyChallenge;
+
+  /// No description provided for @faceMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir anı'**
+  String get faceMemory;
+
+  /// No description provided for @faceConversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet'**
+  String get faceConversation;
+
+  /// No description provided for @faceActionPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimini yap'**
+  String get faceActionPick;
+
+  /// No description provided for @faceActionCheckIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerini işaretle'**
+  String get faceActionCheckIn;
+
+  /// No description provided for @faceActionPredict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get faceActionPredict;
+
+  /// No description provided for @faceActionChallenge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptım, yazayım'**
+  String get faceActionChallenge;
+
+  /// No description provided for @faceActionMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlat'**
+  String get faceActionMemory;
+
+  /// No description provided for @faceOr.
+  ///
+  /// In tr, this message translates to:
+  /// **'ya da'**
+  String get faceOr;
+
+  /// No description provided for @faceChallengeThen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra yaz'**
+  String get faceChallengeThen;
+
+  /// No description provided for @faceConversationHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce yazın, sonra yüz yüze konuşun.'**
+  String get faceConversationHint;
+
+  /// No description provided for @faceStepYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendin için cevapla'**
+  String get faceStepYou;
+
+  /// No description provided for @faceStepPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ne seçer, tahmin et'**
+  String faceStepPartner(String name);
+
+  /// No description provided for @faceStepPartnerText.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ne yazar, tahmin et'**
+  String faceStepPartnerText(String name);
+
+  /// No description provided for @todayGreeting.
+  ///
+  /// In tr, this message translates to:
+  /// **'{greeting}, {name}'**
+  String todayGreeting(String greeting, String name);
+
+  /// No description provided for @todayGreetingMorning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günaydın'**
+  String get todayGreetingMorning;
+
+  /// No description provided for @todayGreetingDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi günler'**
+  String get todayGreetingDay;
+
+  /// No description provided for @todayGreetingEvening.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi akşamlar'**
+  String get todayGreetingEvening;
+
+  /// No description provided for @todayGreetingNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi geceler'**
+  String get todayGreetingNight;
+
+  /// No description provided for @presenceNeither.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizi de bekliyor'**
+  String get presenceNeither;
+
+  /// No description provided for @presencePartnerAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı, sıra sende'**
+  String presencePartnerAnswered(String name);
+
+  /// No description provided for @presenceYouAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevaplayınca ikisi birlikte açılır'**
+  String presenceYouAnswered(String name);
+
+  /// No description provided for @presenceAlmost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın yolda; ulaşınca ikisi birlikte açılır'**
+  String get presenceAlmost;
+
+  /// No description provided for @presenceBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız. Birlikte açın.'**
+  String get presenceBoth;
+
+  /// No description provided for @presenceRevealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açıldı. Bir tepki bırak.'**
+  String get presenceRevealed;
+
+  /// No description provided for @presenceSolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca birlikte açacaksınız'**
+  String get presenceSolo;
+
+  /// No description provided for @presenceSoloSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürlü; partnerin katılınca birlikte açacaksınız'**
+  String get presenceSoloSealed;
+
+  /// No description provided for @sealedYours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın mühürlendi'**
+  String get sealedYours;
+
+  /// No description provided for @sealedTheirs.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevabını mühürledi'**
+  String sealedTheirs(String name);
+
+  /// No description provided for @voicesSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı yerdesiniz'**
+  String get voicesSame;
+
+  /// No description provided for @voicesDiffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı seçtiniz'**
+  String get voicesDiffer;
+
+  /// No description provided for @revealSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get revealSave;
+
+  /// No description provided for @revealSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get revealSaved;
+
+  /// No description provided for @talkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu konuşun'**
+  String get talkTitle;
+
+  /// No description provided for @talkHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam, yazmadan: biriniz sorsun, diğeri anlatsın.'**
+  String get talkHint;
+
+  /// No description provided for @faceGuessText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin et: {name} ne yazdı?'**
+  String faceGuessText(String name);
+
+  /// No description provided for @faceGuessChoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin et: {name} ne seçti?'**
+  String faceGuessChoice(String name);
 }
 
 class _AppLocalizationsDelegate

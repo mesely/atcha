@@ -2158,4 +2158,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonSeeAll => 'See all';
+
+  @override
+  String get faceQuestion => 'Today\'s question';
+
+  @override
+  String get faceWouldYouRather => 'Would you rather';
+
+  @override
+  String get faceCheckIn => 'Check-in';
+
+  @override
+  String get facePrediction => 'Prediction day';
+
+  @override
+  String get faceTinyChallenge => 'Tiny challenge';
+
+  @override
+  String get faceMemory => 'A memory';
+
+  @override
+  String get faceConversation => 'Conversation';
+
+  @override
+  String get faceActionPick => 'Make your pick';
+
+  @override
+  String get faceActionCheckIn => 'Mark where you are';
+
+  @override
+  String get faceActionPredict => 'Start';
+
+  @override
+  String get faceActionChallenge => 'Done, let me write';
+
+  @override
+  String get faceActionMemory => 'Tell it';
+
+  @override
+  String get faceOr => 'or';
+
+  @override
+  String get faceChallengeThen => 'Then write';
+
+  @override
+  String get faceConversationHint => 'Write first, then talk it through.';
+
+  @override
+  String get faceStepYou => 'Answer for yourself';
+
+  @override
+  String faceStepPartner(String name) {
+    return 'Guess what $name picks';
+  }
+
+  @override
+  String faceStepPartnerText(String name) {
+    return 'Guess what $name writes';
+  }
+
+  @override
+  String todayGreeting(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get todayGreetingMorning => 'Good morning';
+
+  @override
+  String get todayGreetingDay => 'Good afternoon';
+
+  @override
+  String get todayGreetingEvening => 'Good evening';
+
+  @override
+  String get todayGreetingNight => 'Good night';
+
+  @override
+  String get presenceNeither => 'Waiting for you both';
+
+  @override
+  String presencePartnerAnswered(String name) {
+    return '$name answered, your turn';
+  }
+
+  @override
+  String presenceYouAnswered(String name) {
+    return 'Opens together once $name answers';
+  }
+
+  @override
+  String get presenceAlmost => 'Yours is on its way; then both open together';
+
+  @override
+  String get presenceBoth => 'You both answered. Open them together.';
+
+  @override
+  String get presenceRevealed => 'The answers are open. Leave a reaction.';
+
+  @override
+  String get presenceSolo => 'You\'ll open it together once your partner joins';
+
+  @override
+  String get presenceSoloSealed =>
+      'Sealed; you\'ll open it together once your partner joins';
+
+  @override
+  String get sealedYours => 'Your answer is sealed';
+
+  @override
+  String sealedTheirs(String name) {
+    return '$name sealed their answer';
+  }
+
+  @override
+  String get voicesSame => 'Same page';
+
+  @override
+  String get voicesDiffer => 'You chose differently';
+
+  @override
+  String get revealSave => 'Save';
+
+  @override
+  String get revealSaved => 'Saved';
+
+  @override
+  String get talkTitle => 'Talk about this';
+
+  @override
+  String get talkHint => 'Tonight, out loud: one of you asks, the other tells.';
+
+  @override
+  String faceGuessText(String name) {
+    return 'Guess: what did $name write?';
+  }
+
+  @override
+  String faceGuessChoice(String name) {
+    return 'Guess: what did $name pick?';
+  }
 }
