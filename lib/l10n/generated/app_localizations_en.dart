@@ -3229,4 +3229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String deckSaid(String name, String pick) {
     return '$name said “$pick”';
   }
+
+  @override
+  String get todayModuleDateUnitLeft => 'days to go';
 }

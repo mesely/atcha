@@ -5209,6 +5209,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} “{pick}” dedi'**
   String deckSaid(String name, String pick);
+
+  /// No description provided for @todayModuleDateUnitLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün kaldı'**
+  String get todayModuleDateUnitLeft;
 }
 
 class _AppLocalizationsDelegate

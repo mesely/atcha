@@ -865,5 +865,6 @@
   "todayModuleGuideContinue": "Guide · pick up where you left off",
   "todayModulePremium": "Premium",
   "todayModuleYourTurn": "Your turn · {done}/{total}",
-  "deckSaid": "{name} said “{pick}”"
+  "deckSaid": "{name} said “{pick}”",
+  "todayModuleDateUnitLeft": "days to go"
 }

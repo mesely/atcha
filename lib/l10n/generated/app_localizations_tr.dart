@@ -3200,4 +3200,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String deckSaid(String name, String pick) {
     return '$name “$pick” dedi';
   }
+
+  @override
+  String get todayModuleDateUnitLeft => 'gün kaldı';
 }

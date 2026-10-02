@@ -1621,9 +1621,8 @@ class _RevealedBody extends StatelessWidget {
     final reactions = ReactionBar(
       selected: myReaction,
       onChanged: onReact,
-      // Once you reacted, the moment above already says theirs.
-      partnerName: myReaction == null ? partnerName : null,
-      partnerReaction: myReaction == null ? partnerReaction : null,
+      partnerName: partnerName,
+      partnerReaction: partnerReaction,
     );
     // Tertiary buttons carry their own inset; pull the label to the gutter.
     final note = Transform.translate(
@@ -1659,14 +1658,6 @@ class _RevealedBody extends StatelessWidget {
           GlassSurface(
             padding: const EdgeInsets.all(AtchaSpace.xl),
             child: predictions!,
-          ),
-        ],
-        if (myReaction != null) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          ReactionMoment(
-            reaction: myReaction!,
-            partnerName: partnerName,
-            partnerReaction: partnerReaction,
           ),
         ],
         const SizedBox(height: AtchaSpace.xl),
