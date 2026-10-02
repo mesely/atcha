@@ -18,6 +18,10 @@ const coupleMediaBucket = 'couple-media';
 abstract interface class MemoryRepository {
   Future<Memory> fetch(String id);
 
+  /// The couple's memories, most recent day first (then newest added),
+  /// with their photo rows. RLS returns only the caller's couple.
+  Future<List<Memory>> list({int limit = MemoryRules.galleryLimit});
+
   /// Creates the memory in [coupleId]'s space and returns its id.
   Future<String> create(MemoryDraft draft, {required String coupleId});
 
@@ -72,6 +76,18 @@ class SupabaseMemoryRepository implements MemoryRepository {
     if (row == null) throw const BackendFailure(BackendCode.notFound);
     return Memory.fromJson(row);
   });
+
+  @override
+  Future<List<Memory>> list({int limit = MemoryRules.galleryLimit}) =>
+      _guard(() async {
+        final rows = await _client
+            .from('memories')
+            .select(_columns)
+            .order('happened_on', ascending: false)
+            .order('created_at', ascending: false)
+            .limit(limit);
+        return [for (final r in rows) Memory.fromJson(r)];
+      });
 
   @override
   Future<String> create(MemoryDraft draft, {required String coupleId}) =>

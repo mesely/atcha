@@ -10,6 +10,9 @@ abstract final class MemoryRules {
   static const bodyMax = 2000;
   static const locationMax = 80;
   static const photosPerMemory = 10;
+
+  /// How many memories the gallery reads at once.
+  static const galleryLimit = 500;
   static final earliest = DateTime(1940);
 }
 

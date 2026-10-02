@@ -2,34 +2,28 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/design.dart';
-import '../../../l10n/generated/app_localizations.dart';
+import '../../dates/presentation/important_dates/date_widgets.dart'
+    show CalendarTile;
 import '../../session/presentation/session_controller.dart';
 import '../data/photo_picker.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
+import 'memory_visuals.dart';
 import 'widgets/memory_photos.dart';
 
-/// Category labels for the editor (every category, `moment` included).
-String memoryCategoryName(AppLocalizations l10n, MemoryCategory c) =>
-    switch (c) {
-      MemoryCategory.moment => l10n.memoryCategoryMoment,
-      MemoryCategory.trip => l10n.timelineMemoryTrip,
-      MemoryCategory.date => l10n.timelineMemoryDate,
-      MemoryCategory.home => l10n.timelineMemoryHome,
-      MemoryCategory.milestone => l10n.timelineMemoryMilestone,
-      MemoryCategory.other => l10n.memoryCategoryOther,
-    };
+export 'memory_visuals.dart' show memoryCategoryName;
 
-/// Creates or edits a memory: title, day, kind, an optional place label and
-/// story, and up to ten photos. Text saves first; photos then upload one by
-/// one, and any that fail stay here with a retry while the memory itself is
-/// already saved.
+/// Creates or edits a memory, photo first: the pictures, a name, the day,
+/// what kind of moment it was, an optional place and story. Photos are
+/// re-encoded and stripped of location and device data on this device
+/// before they leave it. Text saves first; photos then upload one by one,
+/// each showing its own state, and any that fail stay here with a retry
+/// while the memory itself is already saved.
 class MemoryEditorScreen extends ConsumerStatefulWidget {
   const MemoryEditorScreen({super.key, this.memoryId});
 
@@ -46,7 +40,14 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   final _body = TextEditingController();
   bool _seeded = false;
   bool _picking = false;
+  bool _permissionDenied = false;
   String? _notice;
+
+  /// Set once the editor decided to close on its own (a finished save,
+  /// "Bitti"): the discard guard must not stop that pop, even when the
+  /// last built frame still showed unsaved changes (a save that completes
+  /// within one frame never builds its `saving` frame).
+  bool _leaving = false;
 
   MemoryEditorController get _controller =>
       ref.read(memoryEditorProvider(widget.memoryId).notifier);
@@ -90,6 +91,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     setState(() {
       _picking = true;
       _notice = null;
+      _permissionDenied = false;
     });
     try {
       final raw = await ref
@@ -106,6 +108,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
         }
       }
       _controller.addPhotos(processed);
+      if (processed.isNotEmpty) unawaited(AtchaHaptics.selection());
       if (problem != null && mounted) {
         setState(
           () => _notice = problem == PhotoProblem.tooLarge
@@ -114,7 +117,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
         );
       }
     } on PhotoPermissionDenied {
-      if (mounted) setState(() => _notice = l10n.memoryPhotoPermission);
+      if (mounted) setState(() => _permissionDenied = true);
     } on Object {
       if (mounted) setState(() => _notice = l10n.memoryPhotoUnreadable);
     } finally {
@@ -128,8 +131,9 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     if (!mounted) return;
     final s = ref.read(memoryEditorProvider(widget.memoryId)).value;
     if (ok) {
+      unawaited(AtchaHaptics.success());
       Toast.show(context, context.l10n.memorySaved, kind: ToastKind.success);
-      await Navigator.of(context).maybePop();
+      _leave();
     } else if (s != null && s.saved && s.failedCount > 0) {
       setState(
         () => _notice = context.l10n.memoryPhotosPartialFail(s.failedCount),
@@ -137,7 +141,17 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     }
   }
 
+  /// Closes the editor without asking: everything worth keeping is saved.
+  void _leave() {
+    _leaving = true;
+    // Navigator.pop, not maybePop: the guard of the last built frame may
+    // predate the save, and pop does not consult it.
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) navigator.pop();
+  }
+
   Future<void> _close(MemoryEditorState? s) async {
+    if (_leaving) return;
     if (s != null && s.dirty && !s.saving) {
       final l10n = context.l10n;
       final discard = await showAtchaConfirm(
@@ -149,7 +163,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
       );
       if (!discard || !mounted) return;
     }
-    await Navigator.of(context).maybePop();
+    _leave();
   }
 
   @override
@@ -189,12 +203,11 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     _seed(s);
 
     final draft = s.draft;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final failedOnly = s.saved && s.failedCount > 0;
     final notice = _notice ?? s.failure?.message(l10n);
 
     return PopScope(
-      canPop: !s.dirty || s.saving,
+      canPop: _leaving || !s.dirty || s.saving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_close(s));
       },
@@ -209,6 +222,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                 children: [
                   AtchaButton.primary(
                     label: l10n.memoryPhotoRetry,
+                    icon: AtchaIcons.retry,
                     loading: s.saving,
                     onPressed: _controller.retryFailed,
                   ),
@@ -216,117 +230,423 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                   AtchaButton.tertiary(
                     label: l10n.memoryDone,
                     expand: true,
-                    onPressed: () => Navigator.of(context).maybePop(),
+                    onPressed: s.saving ? null : _leave,
                   ),
                 ],
               )
             : AtchaButton.primary(
                 label: l10n.memorySave,
                 loading: s.saving,
+                haptic: AtchaHaptic.light,
                 onPressed: draft.isValid && (s.dirty || s.memoryId == null)
                     ? _save
                     : null,
               ),
         children: [
           AtchaPageTitle(title: title),
-          const SizedBox(height: AtchaSpace.x2l),
-          AtchaTextField(
+          const SizedBox(height: AtchaSpace.xl),
+          _TitleField(
             controller: _title,
-            label: l10n.memoryFieldTitle,
-            hint: l10n.memoryTitleHint,
-            maxLength: MemoryRules.titleMax,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.next,
+            enabled: !s.saving,
             onChanged: (v) => _edit((d) => d.copyWith(title: v)),
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaDateField(
-            label: l10n.memoryFieldDate,
-            value: DateFormat.yMMMMd(locale).format(draft.happenedOn),
+          const SizedBox(height: AtchaSpace.xl),
+          _PhotosSection(
+            state: s,
+            picking: _picking,
+            onAdd: () => _addPhotos(s),
+            onRemove: _controller.removePhoto,
+            onRetry: _controller.retryFailed,
+          ),
+          if (_permissionDenied) ...[
+            const SizedBox(height: AtchaSpace.md),
+            _PermissionCard(onRetry: () => _addPhotos(s)),
+          ],
+          const SizedBox(height: AtchaSpace.md),
+          const _PrivacyNote(),
+          const SizedBox(height: AtchaSpace.x2l),
+          _DateTile(
+            day: draft.happenedOn,
             onPressed: s.saving ? null : () => _pickDate(draft),
           ),
           const SizedBox(height: AtchaSpace.xl),
-          Text(
-            l10n.memoryFieldCategory,
-            style: context.type.caption.copyWith(
-              color: context.colors.textTertiary,
+          _Label(l10n.memoryFieldCategory),
+          const SizedBox(height: AtchaSpace.sm),
+          AbsorbPointer(
+            absorbing: s.saving,
+            child: Wrap(
+              spacing: AtchaSpace.sm,
+              runSpacing: AtchaSpace.sm,
+              children: [
+                for (final c in MemoryCategory.values)
+                  AtchaChip(
+                    label: memoryCategoryName(l10n, c),
+                    icon: memoryCategoryIcon(c),
+                    selected: draft.category == c,
+                    // Not disabled while saving (a disabled selected chip
+                    // loses its label); taps are absorbed instead.
+                    onPressed: () => _edit((d) => d.copyWith(category: c)),
+                  ),
+              ],
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final c in MemoryCategory.values)
-                AtchaChip(
-                  label: memoryCategoryName(l10n, c),
-                  selected: draft.category == c,
-                  onPressed: () => _edit((d) => d.copyWith(category: c)),
-                ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.x2l),
-          Row(
-            children: [
-              Expanded(child: SectionHeader(title: l10n.memoryPhotosTitle)),
-              Text(
-                l10n.memoryPhotosCount(
-                  s.photos.length,
-                  MemoryRules.photosPerMemory,
-                ),
-                style: context.type.caption.copyWith(
-                  color: context.colors.textTertiary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: AtchaSpace.sm,
-            crossAxisSpacing: AtchaSpace.sm,
-            children: [
-              for (final (i, p) in s.photos.indexed)
-                EditorPhotoTile(
-                  key: ValueKey(p.isLocal ? p.key : p.remote!.id),
-                  photo: p,
-                  index: i,
-                  onRemove: s.saving ? null : () => _controller.removePhoto(p),
-                  onRetry: s.saving ? null : _controller.retryFailed,
-                ),
-              if (s.canAddPhotos)
-                AddPhotoTile(
-                  onPressed: s.saving || _picking ? null : () => _addPhotos(s),
-                ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          _Note(icon: AtchaIcons.lock, text: l10n.memoryPhotoPrivacy),
           const SizedBox(height: AtchaSpace.x2l),
           AtchaTextField(
             controller: _location,
             label: l10n.memoryFieldLocation,
             hint: l10n.memoryLocationHint,
+            leading: AtchaIcons.location,
             maxLength: MemoryRules.locationMax,
+            enabled: !s.saving,
             textCapitalization: TextCapitalization.words,
             onChanged: (v) => _edit((d) => d.copyWith(locationLabel: v)),
           ),
           const SizedBox(height: AtchaSpace.sm),
-          _Note(icon: AtchaIcons.location, text: l10n.memoryLocationNote),
+          _Note(icon: AtchaIcons.privacy, text: l10n.memoryLocationNote),
           const SizedBox(height: AtchaSpace.xl),
           AtchaTextArea(
             controller: _body,
             label: l10n.memoryFieldBody,
             hint: l10n.memoryBodyHint,
             maxLength: MemoryRules.bodyMax,
+            enabled: !s.saving,
             onChanged: (v) => _edit((d) => d.copyWith(body: v)),
           ),
+          const SizedBox(height: AtchaSpace.lg),
         ],
       ),
     );
   }
+}
+
+/// The name, set large like the title it will become.
+class _TitleField extends StatelessWidget {
+  const _TitleField({
+    required this.controller,
+    required this.onChanged,
+    required this.enabled,
+  });
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final type = context.type;
+    final colors = context.colors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Label(l10n.memoryFieldTitle),
+        const SizedBox(height: AtchaSpace.xs),
+        TextField(
+          controller: controller,
+          enabled: enabled,
+          maxLength: MemoryRules.titleMax,
+          maxLines: null,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
+          cursorColor: colors.rose,
+          style: type.title2.copyWith(color: colors.textPrimary),
+          decoration:
+              atchaBareInputDecoration(
+                context,
+                hint: l10n.memoryTitlePlaceholder,
+              ).copyWith(
+                hintStyle: type.title2.copyWith(color: colors.textTertiary),
+              ),
+          onChanged: onChanged,
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        Container(height: 1, color: colors.borderSubtle),
+      ],
+    );
+  }
+}
+
+class _PhotosSection extends StatelessWidget {
+  const _PhotosSection({
+    required this.state,
+    required this.picking,
+    required this.onAdd,
+    required this.onRemove,
+    required this.onRetry,
+  });
+
+  final MemoryEditorState state;
+  final bool picking;
+  final VoidCallback onAdd;
+  final void Function(EditorPhoto) onRemove;
+  final VoidCallback onRetry;
+
+  static const _height = 168.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final s = state;
+    final colors = context.colors;
+    final canAdd = s.canAddPhotos && !s.saving && !picking;
+    final count = Text(
+      l10n.memoryPhotosCount(s.photos.length, MemoryRules.photosPerMemory),
+      style: context.type
+          .tabular(context.type.caption)
+          .copyWith(color: colors.textTertiary),
+    );
+    if (s.photos.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: _Label(l10n.memoryPhotosTitle)),
+              count,
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          AddPhotoTile(large: true, onPressed: canAdd ? onAdd : null),
+        ],
+      );
+    }
+    final local = [
+      for (final p in s.photos)
+        if (p.isLocal) p,
+    ];
+    final uploading = s.saving && s.saved && local.isNotEmpty;
+    final total = s.photos.length;
+    final done = total - local.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _Label(l10n.memoryPhotosTitle)),
+            count,
+          ],
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        SizedBox(
+          height: _height,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            children: [
+              for (final (i, p) in s.photos.indexed) ...[
+                if (i > 0) const SizedBox(width: AtchaSpace.sm),
+                SizedBox(
+                  width: _height * 0.78,
+                  child: EditorPhotoTile(
+                    key: ValueKey(p.isLocal ? p.key : p.remote!.id),
+                    photo: p,
+                    index: i,
+                    saving: s.saving,
+                    onRemove: s.saving ? null : () => onRemove(p),
+                    onRetry: s.saving ? null : onRetry,
+                  ).atchaPop(),
+                ),
+              ],
+              if (s.canAddPhotos) ...[
+                const SizedBox(width: AtchaSpace.sm),
+                SizedBox(
+                  width: _height * 0.6,
+                  child: AddPhotoTile(onPressed: canAdd ? onAdd : null),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (uploading) ...[
+          const SizedBox(height: AtchaSpace.md),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.memoryUploadProgress(done, total),
+              style: context.type.caption.copyWith(color: colors.textSecondary),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          AtchaProgressBar(value: total == 0 ? 0 : done / total),
+        ],
+      ],
+    );
+  }
+}
+
+/// No photo permission: what happened and how to fix it, where the photos
+/// would be.
+class _PermissionCard extends StatelessWidget {
+  const _PermissionCard({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    return Semantics(
+      liveRegion: true,
+      child: GlassSurface(
+        strong: true,
+        padding: const EdgeInsets.all(AtchaSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  AtchaIcons.lock,
+                  size: AtchaIcons.scaled(context, AtchaIcons.size),
+                  color: colors.terracotta,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(
+                  child: Text(
+                    l10n.memoryPermissionTitle,
+                    style: context.type.headline.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.memoryPhotoPermission,
+              style: context.type.subhead.copyWith(color: colors.textSecondary),
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            AtchaButton.secondary(
+              label: l10n.commonRetry,
+              icon: AtchaIcons.retry,
+              compact: true,
+              expand: false,
+              onPressed: onRetry,
+            ),
+          ],
+        ),
+      ),
+    ).atchaEntrance();
+  }
+}
+
+class _PrivacyNote extends StatelessWidget {
+  const _PrivacyNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: AtchaSpace.xxs),
+          child: Icon(
+            AtchaIcons.lockFill,
+            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+            color: colors.rose,
+          ),
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '${l10n.memoryPrivacyTitle}. ',
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontWeight: context.type.bodyStrong.fontWeight,
+                  ),
+                ),
+                TextSpan(text: l10n.memoryPhotoPrivacy),
+              ],
+            ),
+            style: context.type.footnote.copyWith(color: colors.textTertiary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The day, as a calendar leaf and in words.
+class _DateTile extends StatelessWidget {
+  const _DateTile({required this.day, required this.onPressed});
+
+  final DateTime day;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final words = memoryLongDay(context, day);
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: l10n.memoryFieldDate,
+      semanticValue: words,
+      excludeChildSemantics: true,
+      borderRadius: AtchaRadius.lgAll,
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.fast,
+        padding: const EdgeInsets.all(AtchaSpace.md),
+        decoration: BoxDecoration(
+          color: state.highlighted
+              ? Color.alphaBlend(colors.pressOverlay, colors.glass)
+              : colors.glass,
+          borderRadius: AtchaRadius.lgAll,
+          border: Border.all(color: colors.borderSubtle),
+        ),
+        child: Row(
+          children: [
+            CalendarTile(date: day),
+            const SizedBox(width: AtchaSpace.lg),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.memoryFieldDate,
+                    style: context.type.caption.copyWith(
+                      color: colors.textTertiary,
+                    ),
+                  ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    words,
+                    style: context.type.bodyStrong.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              AtchaIcons.edit,
+              size: AtchaIcons.sizeSmall,
+              color: colors.textTertiary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Label extends StatelessWidget {
+  const _Label(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: context.type.caption.copyWith(color: context.colors.textTertiary),
+  );
 }
 
 class _Note extends StatelessWidget {

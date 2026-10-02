@@ -148,9 +148,7 @@ class ScreenWorld {
   // Round 4 surfaces (guides, saved reveals, insights, themes, asking,
   // avatars), pre-filled with the RPC-shaped fixtures.
   final guides = FakeGuidesRepository();
-  final saved = FakeSavedItemsRepository(
-    items: [Round4Fixtures.savedItem()],
-  );
+  final saved = FakeSavedItemsRepository(items: [Round4Fixtures.savedItem()]);
   final insights = FakeInsightsRepository(overview: Round4Fixtures.insights());
   final packs = FakePackCatalogRepository(
     catalog: Round4Fixtures.packCatalog(),
@@ -380,6 +378,12 @@ class FixturePhotoMemoryRepository extends FakeMemoryRepository {
     return super.create(draft, coupleId: coupleId);
   }
 
+  /// When set, uploads after the first [uploadGateAfter] wait for it (a
+  /// photo caught mid-upload, the rest queued behind it).
+  Completer<void>? uploadGate;
+  int uploadGateAfter = 0;
+  var _uploadCalls = 0;
+
   @override
   Future<MemoryPhoto> addPhoto({
     required String coupleId,
@@ -387,6 +391,7 @@ class FixturePhotoMemoryRepository extends FakeMemoryRepository {
     required ProcessedPhoto photo,
     required int position,
   }) async {
+    if (_uploadCalls++ >= uploadGateAfter) await uploadGate?.future;
     final stored = await super.addPhoto(
       coupleId: coupleId,
       memoryId: memoryId,

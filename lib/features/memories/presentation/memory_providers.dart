@@ -12,6 +12,13 @@ import '../data/memory_repository.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 
+/// The couple's memories for the gallery (and Biz), most recent first.
+/// Re-read when the couple changes; the editor and delete invalidate it.
+final memoriesProvider = FutureProvider.autoDispose<List<Memory>>((ref) async {
+  ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+  return ref.watch(memoryRepositoryProvider).list();
+}, retry: (_, _) => null);
+
 /// One memory for the detail screen.
 final memoryProvider = FutureProvider.autoDispose.family<Memory, String>(
   (ref, id) => ref.watch(memoryRepositoryProvider).fetch(id),
@@ -235,8 +242,7 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     }
     final ok = await _uploadPending();
     _set((state.value ?? current).copyWith(saving: false));
-    ref.invalidate(usTimelineProvider);
-    if (memoryId != null) ref.invalidate(memoryProvider(memoryId!));
+    _invalidateReaders(current.memoryId!);
     return ok;
   }
 
@@ -247,8 +253,16 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     _set(s.copyWith(saving: true, failure: () => null));
     final ok = await _uploadPending();
     _set((state.value ?? s).copyWith(saving: false));
-    ref.invalidate(usTimelineProvider);
+    _invalidateReaders(s.memoryId!);
     return ok;
+  }
+
+  /// Everything that shows this memory reads it again.
+  void _invalidateReaders(String id) {
+    ref
+      ..invalidate(usTimelineProvider)
+      ..invalidate(memoriesProvider)
+      ..invalidate(memoryProvider(id));
   }
 
   Future<bool> _uploadPending() async {
@@ -309,6 +323,8 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     final id = state.value?.memoryId ?? memoryId;
     if (id == null) return;
     await _repo.delete(id);
-    ref.invalidate(usTimelineProvider);
+    ref
+      ..invalidate(usTimelineProvider)
+      ..invalidate(memoriesProvider);
   }
 }

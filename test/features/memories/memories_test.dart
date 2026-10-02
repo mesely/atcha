@@ -11,8 +11,11 @@ import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
+import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
+import 'package:atcha/features/memories/presentation/photo_viewer_screen.dart';
+import 'package:atcha/features/memories/presentation/widgets/memory_mosaic.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -137,6 +140,8 @@ void main() {
           find.byType(EditableText).first,
           '  Deniz kenarı  ',
         );
+        await tester.pump();
+        await tester.ensureVisible(find.text('Seyahat'));
         await tester.pump();
         await tester.tap(find.text('Seyahat'));
         await tester.pump();
@@ -315,12 +320,23 @@ void main() {
     });
 
     testWidgets(
-      'list shows horizon distances; adding a date goes through the sheet',
+      'the next day counts down; the rest show horizon distances; adding a '
+      'date goes through the sheet',
       (tester) async {
         final kit = SpaceKit();
         await pumpSpace(tester, kit, const ImportantDatesScreen());
+        // The hero: Hilal's birthday in 18 days.
         expect(find.text('Hilal doğum günü'), findsOneWidget);
-        expect(find.text('3 hafta sonra'), findsOneWidget);
+        expect(find.text('18'), findsOneWidget);
+        expect(find.text('gün kaldı'), findsOneWidget);
+        // The relationship anniversary (14 May) on its own row.
+        expect(find.text('Yıldönümünüz'), findsOneWidget);
+        expect(find.text('7 ay sonra'), findsOneWidget);
+        // First date (2 March): later, its fourth year.
+        expect(find.text('5 ay sonra'), findsOneWidget);
+        // The first date's fourth year, and the couple's (2023 → 2027).
+        expect(find.textContaining('4. yıl'), findsNWidgets(2));
+        await tester.ensureVisible(find.text('Geçti'));
         expect(find.text('Geçti'), findsOneWidget);
         await tester.tap(find.text('Gün ekle'));
         await tester.pumpAndSettle();
@@ -332,6 +348,271 @@ void main() {
         expect(find.text('Nişan'), findsOneWidget);
       },
     );
+  });
+
+  group('MemoryEditorScreen leaving', () {
+    Future<void> pushEditor(WidgetTester tester, SpaceKit kit) async {
+      await pumpSpace(
+        tester,
+        kit,
+        Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MemoryEditorScreen(),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni anı'), findsOneWidget);
+    }
+
+    testWidgets(
+      'a save that finishes within one frame closes the editor with the '
+      'toast only, never the discard dialog',
+      (tester) async {
+        final kit = SpaceKit();
+        await pushEditor(tester, kit);
+        await tester.enterText(find.byType(EditableText).first, 'Kahvaltı');
+        await tester.pump();
+        // The fakes answer within the same frame: no `saving` frame is
+        // ever built before the editor pops.
+        await tester.ensureVisible(find.text('Kaydet'));
+        await tester.tap(find.text('Kaydet'));
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(kit.memories.created, hasLength(1));
+        expect(find.text('Değişiklikler silinsin mi?'), findsNothing);
+        expect(find.text('Yeni anı'), findsNothing, reason: 'editor closed');
+        expect(find.text('Anı kaydedildi.'), findsOneWidget);
+        expect(find.text('open'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 4));
+      },
+    );
+
+    testWidgets('closing with unsaved changes still asks first', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      await pushEditor(tester, kit);
+      await tester.enterText(find.byType(EditableText).first, 'Yarım');
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Değişiklikler silinsin mi?'), findsOneWidget);
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni anı'), findsOneWidget, reason: 'stayed');
+      await tester.tap(find.bySemanticsLabel('Kapat'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Değişiklikleri sil'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni anı'), findsNothing);
+      expect(kit.memories.created, isEmpty);
+    });
+
+    testWidgets('an untouched editor closes without asking', (tester) async {
+      final kit = SpaceKit();
+      await pushEditor(tester, kit);
+      await tester.tap(find.bySemanticsLabel('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Değişiklikler silinsin mi?'), findsNothing);
+      expect(find.text('open'), findsOneWidget);
+    });
+  });
+
+  group('Memories gallery', () {
+    Memory memory(String id, String title, DateTime day, {int photos = 0}) =>
+        Memory(
+          id: id,
+          title: title,
+          happenedOn: day,
+          category: MemoryCategory.moment,
+          createdBy: TestSessions.partnerId,
+          photos: [
+            for (var i = 0; i < photos; i++)
+              MemoryPhoto(
+                id: '$id-$i',
+                storagePath: 'c-1/$id/$i.jpg',
+                position: i,
+              ),
+          ],
+        );
+
+    test('chapters group by month and never leave a lone tile', () {
+      final chapters = memoryChapters([
+        memory('a', 'A', DateTime(2026, 10, 5)),
+        memory('b', 'B', DateTime(2026, 9, 7)),
+        memory('c', 'C', DateTime(2026, 8, 21)),
+        memory('d', 'D', DateTime(2026, 8, 2)),
+        memory('e', 'E', DateTime(2026, 6, 14)),
+        memory('f', 'F', DateTime(2026, 6, 2)),
+        memory('g', 'G', DateTime(2026, 5, 30)),
+        memory('h', 'H', DateTime(2025, 11, 12)),
+      ]);
+      expect(
+        [for (final c in chapters) c.memories.map((m) => m.id).join()],
+        ['abcd', 'efgh'],
+      );
+      expect(chapters.first.newest, DateTime(2026, 10));
+      expect(chapters.first.oldest, DateTime(2026, 8));
+      expect(chapters.last.oldest, DateTime(2025, 11));
+    });
+
+    test('the mosaic plan uses every tile, in rhythm, wider on desktop', () {
+      for (final width in [342.0, 600.0, 1100.0]) {
+        for (var n = 1; n <= 13; n++) {
+          final plan = planMosaic(n, width);
+          expect(plan.fold(0, (sum, s) => sum + s.count), n);
+        }
+      }
+      expect(planMosaic(9, 342), [
+        MosaicShape.featureStart,
+        MosaicShape.pair,
+        MosaicShape.featureEnd,
+        MosaicShape.wide,
+      ]);
+      expect(planMosaic(7, 1100), [MosaicShape.featureStart, MosaicShape.quad]);
+      expect(
+        planMosaic(6, 342).toSet(),
+        isNot(equals({MosaicShape.pair})),
+        reason: 'never a grid of identical tiles',
+      );
+    });
+
+    testWidgets('the latest photo memory leads; the rest follow as tiles', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      kit.memories.memories
+        ..['m-2'] = memory('m-2', 'Ev partisi', DateTime(2024, 5, 2))
+        ..['m-3'] = memory('m-3', 'Sahilde', DateTime(2024, 4, 9), photos: 2);
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(tester.takeException(), isNull);
+      // The hero: the most recent memory with photos.
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+      expect(find.text('Son anınız'), findsOneWidget);
+      expect(find.text('3 anı  ·  5 fotoğraf'), findsOneWidget);
+      // A paper card and a photo tile, under one chapter header.
+      expect(find.text('Mayıs – Nisan 2024'), findsOneWidget);
+      expect(find.text('Ev partisi'), findsOneWidget);
+      expect(find.text('Sahilde'), findsOneWidget);
+      expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
+    });
+
+    testWidgets('no memories: the art and one invitation', (tester) async {
+      final kit = SpaceKit()..memories.memories.clear();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('İlk anınızı birlikte saklayın'), findsOneWidget);
+      expect(find.text('İlk anıyı ekle'), findsOneWidget);
+      expect(find.bySemanticsLabel('Anı ekle'), findsNothing);
+    });
+
+    testWidgets('a failed load says so and retries', (tester) async {
+      final kit = SpaceKit()..memories.listFailure = const OfflineFailure();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Anılar yüklenemedi.'), findsOneWidget);
+      kit.memories.listFailure = null;
+      await tester.tap(find.text('Tekrar dene'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('İlk konserimiz'), findsOneWidget);
+    });
+  });
+
+  group('PhotoViewerScreen', () {
+    testWidgets('pages through the photos with a counter and a close', (
+      tester,
+    ) async {
+      await pumpSpace(
+        tester,
+        SpaceKit(),
+        const PhotoViewerScreen(memoryId: 'm-1', index: 1),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('2 / 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Fotoğraf 2 / 3'), findsWidgets);
+      expect(find.bySemanticsLabel('Kapat'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(-300, 0), 1200);
+      await tester.pumpAndSettle();
+      expect(find.text('3 / 3'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(300, 0), 1200);
+      await tester.fling(find.byType(PageView), const Offset(300, 0), 1200);
+      await tester.pumpAndSettle();
+      expect(find.text('1 / 3'), findsOneWidget);
+    });
+  });
+
+  group('Important dates plan', () {
+    final today = DateTime(2026, 10, 24);
+    ImportantDate date(
+      String id,
+      DateTime day, {
+      DateKind kind = DateKind.custom,
+      bool recurring = true,
+    }) => ImportantDate(
+      id: id,
+      title: id,
+      date: day,
+      kind: kind,
+      recurring: recurring,
+    );
+
+    test('the soonest day leads; this month, later and passed follow', () {
+      final plan = planImportantDates(
+        [
+          date('later', DateTime(1990, 3, 8), kind: DateKind.birthday),
+          date('month', DateTime(2026, 10, 30), recurring: false),
+          date('next', DateTime(1996, 10, 26), kind: DateKind.birthday),
+          date('passed', DateTime(2026, 9, 12), recurring: false),
+          date('first', DateTime(2023, 11), kind: DateKind.anniversary),
+        ],
+        today,
+        relationshipStart: DateTime(2023, 11, 12),
+        anniversaryTitle: 'Yıldönümünüz',
+      );
+      expect(plan.hero!.title, 'next');
+      expect(plan.hero!.days, 2);
+      expect(plan.thisMonth.map((u) => u.title), ['month']);
+      expect(plan.later.map((u) => u.title), ['first', 'later']);
+      expect(plan.later.first.years, 3);
+      expect(plan.later.last.years, isNull, reason: 'no ages for birthdays');
+      expect(plan.past.map((d) => d.id), ['passed']);
+      expect(plan.anniversary!.title, 'Yıldönümünüz');
+      expect(plan.anniversary!.days, 19);
+      expect(plan.anniversary!.years, 3);
+    });
+
+    test('the anniversary takes the hero when it is next, today counts 0', () {
+      final plan = planImportantDates(
+        [date('later', DateTime(1990, 3, 8))],
+        DateTime(2026, 11, 12, 18),
+        relationshipStart: DateTime(2023, 11, 12),
+      );
+      expect(plan.hero!.isRelationship, isTrue);
+      expect(plan.hero!.days, 0);
+      expect(plan.anniversary, isNull);
+      expect(plan.later.map((u) => u.title), ['later']);
+    });
+
+    test('29 February falls on 28 February in other years; empty is empty', () {
+      final plan = planImportantDates([
+        date('leap', DateTime(2020, 2, 29)),
+      ], DateTime(2027, 2));
+      expect(plan.hero!.next, DateTime(2027, 2, 28));
+      expect(plan.hero!.days, 27);
+      final none = planImportantDates(const [], today);
+      expect(none.hero, isNull);
+      expect(none.anniversary, isNull);
+    });
   });
 
   group('renders', () {

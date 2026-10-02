@@ -180,3 +180,134 @@ List<ImportantDate> sortByNext(List<ImportantDate> dates, DateTime today) {
   ]..sort((a, b) => b.date.compareTo(a.date));
   return [...upcoming, ...past];
 }
+
+/// One upcoming day as the screen shows it: a stored date, or the
+/// couple's own anniversary (from `couples.relationship_start`).
+@immutable
+class UpcomingDay {
+  const UpcomingDay({
+    required this.title,
+    required this.kind,
+    required this.next,
+    required this.days,
+    required this.recurring,
+    this.date,
+    this.years,
+  });
+
+  /// Null for the relationship anniversary.
+  final ImportantDate? date;
+  final String title;
+  final DateKind kind;
+  final DateTime next;
+
+  /// Whole days from today ([next] − today), 0 on the day.
+  final int days;
+  final bool recurring;
+
+  /// Which anniversary this is ("3. yıl"), for anniversaries whose first
+  /// year is known; null otherwise.
+  final int? years;
+
+  bool get isRelationship => date == null;
+}
+
+/// The important-dates screen, planned: the next day as the hero, the rest
+/// of this month, later, passed one-off dates, and the relationship
+/// anniversary on its own row (unless it is the hero).
+@immutable
+class ImportantDatesPlan {
+  const ImportantDatesPlan({
+    this.hero,
+    this.anniversary,
+    this.thisMonth = const [],
+    this.later = const [],
+    this.past = const [],
+  });
+
+  final UpcomingDay? hero;
+
+  /// The relationship anniversary when it is not the hero.
+  final UpcomingDay? anniversary;
+  final List<UpcomingDay> thisMonth;
+  final List<UpcomingDay> later;
+  final List<ImportantDate> past;
+}
+
+int? _yearsOf(DateTime first, DateTime next) {
+  final n = next.year - first.year;
+  return n > 0 ? n : null;
+}
+
+/// Plans [dates] for [today]. [relationshipStart] adds the couple's own
+/// anniversary, titled [anniversaryTitle]. Ties keep the anniversary first,
+/// then the stored dates soonest first.
+ImportantDatesPlan planImportantDates(
+  List<ImportantDate> dates,
+  DateTime today, {
+  DateTime? relationshipStart,
+  String anniversaryTitle = '',
+}) {
+  final day = DateTime(today.year, today.month, today.day);
+  final upcoming = <UpcomingDay>[];
+  UpcomingDay? relationship;
+  if (relationshipStart != null) {
+    final next = nextOccurrenceOf(relationshipStart, day, recurring: true)!;
+    relationship = UpcomingDay(
+      title: anniversaryTitle,
+      kind: DateKind.anniversary,
+      next: next,
+      days: daysBetween(day, next),
+      recurring: true,
+      years: _yearsOf(relationshipStart, next),
+    );
+    upcoming.add(relationship);
+  }
+  final past = <ImportantDate>[];
+  for (final d in sortByNext(dates, day)) {
+    final next = d.nextOccurrence(day);
+    if (next == null) {
+      past.add(d);
+      continue;
+    }
+    upcoming.add(
+      UpcomingDay(
+        date: d,
+        title: d.title,
+        kind: d.kind,
+        next: next,
+        days: daysBetween(day, next),
+        recurring: d.recurring,
+        years: d.kind == DateKind.anniversary && d.recurring
+            ? _yearsOf(d.date, next)
+            : null,
+      ),
+    );
+  }
+  // Stable: equal days keep insertion order (the anniversary first).
+  final ordered = [for (final (i, u) in upcoming.indexed) (i, u)]
+    ..sort((a, b) {
+      final c = a.$2.next.compareTo(b.$2.next);
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  final sorted = [for (final e in ordered) e.$2];
+  final hero = sorted.isEmpty ? null : sorted.first;
+  final rest = [
+    for (final u in sorted.skip(1))
+      if (!u.isRelationship) u,
+  ];
+  bool sameMonth(DateTime d) => d.year == day.year && d.month == day.month;
+  return ImportantDatesPlan(
+    hero: hero,
+    anniversary: identical(hero, relationship) ? null : relationship,
+    thisMonth: [
+      for (final u in rest)
+        if (sameMonth(u.next)) u,
+    ],
+    later: [
+      for (final u in rest)
+        if (!sameMonth(u.next)) u,
+    ],
+    past: past,
+  );
+}

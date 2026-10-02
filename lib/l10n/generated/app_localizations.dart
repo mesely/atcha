@@ -4861,6 +4861,180 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sonra kendi cevabını ver.'**
   String get gameHowGuess2;
+
+  /// No description provided for @memoriesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılarımız'**
+  String get memoriesTitle;
+
+  /// No description provided for @memoriesLatest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son anınız'**
+  String get memoriesLatest;
+
+  /// No description provided for @memoriesCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} anı}}'**
+  String memoriesCount(int count);
+
+  /// No description provided for @memoriesPhotoCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} fotoğraf}}'**
+  String memoriesPhotoCount(int count);
+
+  /// No description provided for @memoriesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anınızı birlikte saklayın'**
+  String get memoriesEmptyTitle;
+
+  /// No description provided for @memoriesEmptyMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir fotoğraf, bir yer, birkaç cümle. Yalnızca ikinizin göreceği küçük bir arşiv.'**
+  String get memoriesEmptyMessage;
+
+  /// No description provided for @memoriesEmptyAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anıyı ekle'**
+  String get memoriesEmptyAction;
+
+  /// No description provided for @memoriesLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar yüklenemedi.'**
+  String get memoriesLoadErrorTitle;
+
+  /// No description provided for @memoriesOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anıyı aç: {title}'**
+  String memoriesOpen(String title);
+
+  /// No description provided for @photoViewerCounter.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index} / {total}'**
+  String photoViewerCounter(int index, int total);
+
+  /// No description provided for @photoViewerLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf {index} / {total}'**
+  String photoViewerLabel(int index, int total);
+
+  /// No description provided for @photoViewerOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları tam ekranda aç'**
+  String get photoViewerOpen;
+
+  /// No description provided for @memoryAddPhotoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} fotoğraf. Konum ve cihaz bilgileri yüklemeden önce silinir.'**
+  String memoryAddPhotoHint(int max);
+
+  /// No description provided for @memoryPhotoQueued.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırada'**
+  String get memoryPhotoQueued;
+
+  /// No description provided for @memoryUploadProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} fotoğraf yüklendi'**
+  String memoryUploadProgress(int done, int total);
+
+  /// No description provided for @memoryPermissionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarına ulaşamıyoruz'**
+  String get memoryPermissionTitle;
+
+  /// No description provided for @memoryPrivacyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca ikiniz'**
+  String get memoryPrivacyTitle;
+
+  /// No description provided for @memoryStoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyesi'**
+  String get memoryStoryTitle;
+
+  /// No description provided for @memoryTitlePlaceholder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu anıya bir ad verin'**
+  String get memoryTitlePlaceholder;
+
+  /// No description provided for @datesNextUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki gün'**
+  String get datesNextUp;
+
+  /// No description provided for @datesDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{gün kaldı}}'**
+  String datesDaysLeft(int count);
+
+  /// No description provided for @datesTodayCheer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sizin gününüz.'**
+  String get datesTodayCheer;
+
+  /// No description provided for @datesThisMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get datesThisMonth;
+
+  /// No description provided for @datesLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get datesLater;
+
+  /// No description provided for @datesPastSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçenler'**
+  String get datesPastSection;
+
+  /// No description provided for @datesYearCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}. yıl'**
+  String datesYearCount(int count);
+
+  /// No description provided for @datesAnniversaryHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç tarihi Ayarlar\'da'**
+  String get datesAnniversaryHint;
+
+  /// No description provided for @datesFieldKind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne günü?'**
+  String get datesFieldKind;
+
+  /// No description provided for @datesRecurringHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalıysa yalnızca bir kez hatırlanır.'**
+  String get datesRecurringHint;
 }
 
 class _AppLocalizationsDelegate

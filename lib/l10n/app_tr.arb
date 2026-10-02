@@ -1931,5 +1931,106 @@
       }
     }
   },
-  "gameHowGuess2": "Sonra kendi cevabını ver."
+  "gameHowGuess2": "Sonra kendi cevabını ver.",
+  "memoriesTitle": "Anılarımız",
+  "memoriesLatest": "Son anınız",
+  "memoriesCount": "{count, plural, other{{count} anı}}",
+  "@memoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesPhotoCount": "{count, plural, other{{count} fotoğraf}}",
+  "@memoriesPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesEmptyTitle": "İlk anınızı birlikte saklayın",
+  "memoriesEmptyMessage": "Bir fotoğraf, bir yer, birkaç cümle. Yalnızca ikinizin göreceği küçük bir arşiv.",
+  "memoriesEmptyAction": "İlk anıyı ekle",
+  "memoriesLoadErrorTitle": "Anılar yüklenemedi.",
+  "memoriesOpen": "Anıyı aç: {title}",
+  "@memoriesOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "photoViewerCounter": "{index} / {total}",
+  "@photoViewerCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "photoViewerLabel": "Fotoğraf {index} / {total}",
+  "@photoViewerLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "photoViewerOpen": "Fotoğrafları tam ekranda aç",
+  "memoryAddPhotoHint": "En fazla {max} fotoğraf. Konum ve cihaz bilgileri yüklemeden önce silinir.",
+  "@memoryAddPhotoHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryPhotoQueued": "Sırada",
+  "memoryUploadProgress": "{done}/{total} fotoğraf yüklendi",
+  "@memoryUploadProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryPermissionTitle": "Fotoğraflarına ulaşamıyoruz",
+  "memoryPrivacyTitle": "Yalnızca ikiniz",
+  "memoryStoryTitle": "Hikâyesi",
+  "memoryTitlePlaceholder": "Bu anıya bir ad verin",
+  "datesNextUp": "Sıradaki gün",
+  "datesDaysLeft": "{count, plural, other{gün kaldı}}",
+  "@datesDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesTodayCheer": "Bugün sizin gününüz.",
+  "datesThisMonth": "Bu ay",
+  "datesLater": "Sonra",
+  "datesPastSection": "Geçenler",
+  "datesYearCount": "{count}. yıl",
+  "@datesYearCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesAnniversaryHint": "Başlangıç tarihi Ayarlar'da",
+  "datesFieldKind": "Ne günü?",
+  "datesRecurringHint": "Kapalıysa yalnızca bir kez hatırlanır."
 }

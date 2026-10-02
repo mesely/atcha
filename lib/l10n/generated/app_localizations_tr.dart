@@ -2994,4 +2994,125 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gameHowGuess2 => 'Sonra kendi cevabını ver.';
+
+  @override
+  String get memoriesTitle => 'Anılarımız';
+
+  @override
+  String get memoriesLatest => 'Son anınız';
+
+  @override
+  String memoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoriesPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoriesEmptyTitle => 'İlk anınızı birlikte saklayın';
+
+  @override
+  String get memoriesEmptyMessage =>
+      'Bir fotoğraf, bir yer, birkaç cümle. Yalnızca ikinizin göreceği küçük bir arşiv.';
+
+  @override
+  String get memoriesEmptyAction => 'İlk anıyı ekle';
+
+  @override
+  String get memoriesLoadErrorTitle => 'Anılar yüklenemedi.';
+
+  @override
+  String memoriesOpen(String title) {
+    return 'Anıyı aç: $title';
+  }
+
+  @override
+  String photoViewerCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String photoViewerLabel(int index, int total) {
+    return 'Fotoğraf $index / $total';
+  }
+
+  @override
+  String get photoViewerOpen => 'Fotoğrafları tam ekranda aç';
+
+  @override
+  String memoryAddPhotoHint(int max) {
+    return 'En fazla $max fotoğraf. Konum ve cihaz bilgileri yüklemeden önce silinir.';
+  }
+
+  @override
+  String get memoryPhotoQueued => 'Sırada';
+
+  @override
+  String memoryUploadProgress(int done, int total) {
+    return '$done/$total fotoğraf yüklendi';
+  }
+
+  @override
+  String get memoryPermissionTitle => 'Fotoğraflarına ulaşamıyoruz';
+
+  @override
+  String get memoryPrivacyTitle => 'Yalnızca ikiniz';
+
+  @override
+  String get memoryStoryTitle => 'Hikâyesi';
+
+  @override
+  String get memoryTitlePlaceholder => 'Bu anıya bir ad verin';
+
+  @override
+  String get datesNextUp => 'Sıradaki gün';
+
+  @override
+  String datesDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gün kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesTodayCheer => 'Bugün sizin gününüz.';
+
+  @override
+  String get datesThisMonth => 'Bu ay';
+
+  @override
+  String get datesLater => 'Sonra';
+
+  @override
+  String get datesPastSection => 'Geçenler';
+
+  @override
+  String datesYearCount(int count) {
+    return '$count. yıl';
+  }
+
+  @override
+  String get datesAnniversaryHint => 'Başlangıç tarihi Ayarlar\'da';
+
+  @override
+  String get datesFieldKind => 'Ne günü?';
+
+  @override
+  String get datesRecurringHint => 'Kapalıysa yalnızca bir kez hatırlanır.';
 }

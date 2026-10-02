@@ -67,11 +67,7 @@ void main() {
       reactions: [
         if (reacted) ...[
           {'item_id': itemId, 'user_id': Showcase.me, 'kind': 'heart'},
-          {
-            'item_id': itemId,
-            'user_id': Showcase.partnerId,
-            'kind': 'me_too',
-          },
+          {'item_id': itemId, 'user_id': Showcase.partnerId, 'kind': 'me_too'},
         ],
       ],
     );

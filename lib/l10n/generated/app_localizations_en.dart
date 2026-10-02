@@ -3021,4 +3021,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameHowGuess2 => 'Then give your own answer.';
+
+  @override
+  String get memoriesTitle => 'Our memories';
+
+  @override
+  String get memoriesLatest => 'Most recent';
+
+  @override
+  String memoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count memories',
+      one: '1 memory',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoriesPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoriesEmptyTitle => 'Keep your first memory together';
+
+  @override
+  String get memoriesEmptyMessage =>
+      'A photo, a place, a few lines. A small archive only the two of you will see.';
+
+  @override
+  String get memoriesEmptyAction => 'Add your first memory';
+
+  @override
+  String get memoriesLoadErrorTitle => 'Couldn\'t load your memories.';
+
+  @override
+  String memoriesOpen(String title) {
+    return 'Open memory: $title';
+  }
+
+  @override
+  String photoViewerCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String photoViewerLabel(int index, int total) {
+    return 'Photo $index of $total';
+  }
+
+  @override
+  String get photoViewerOpen => 'Open photos full screen';
+
+  @override
+  String memoryAddPhotoHint(int max) {
+    return 'Up to $max photos. Location and device data are removed before upload.';
+  }
+
+  @override
+  String get memoryPhotoQueued => 'Queued';
+
+  @override
+  String memoryUploadProgress(int done, int total) {
+    return '$done of $total photos uploaded';
+  }
+
+  @override
+  String get memoryPermissionTitle => 'We can\'t reach your photos';
+
+  @override
+  String get memoryPrivacyTitle => 'Only the two of you';
+
+  @override
+  String get memoryStoryTitle => 'The story';
+
+  @override
+  String get memoryTitlePlaceholder => 'Give this memory a name';
+
+  @override
+  String get datesNextUp => 'Next up';
+
+  @override
+  String datesDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to go',
+      one: 'day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesTodayCheer => 'Today is your day.';
+
+  @override
+  String get datesThisMonth => 'This month';
+
+  @override
+  String get datesLater => 'Later';
+
+  @override
+  String get datesPastSection => 'Passed';
+
+  @override
+  String datesYearCount(int count) {
+    return 'Year $count';
+  }
+
+  @override
+  String get datesAnniversaryHint => 'Start date lives in Settings';
+
+  @override
+  String get datesFieldKind => 'What kind of day?';
+
+  @override
+  String get datesRecurringHint => 'When off, it\'s remembered once.';
 }

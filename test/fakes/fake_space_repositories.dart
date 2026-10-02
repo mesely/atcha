@@ -25,8 +25,20 @@ class FakeMemoryRepository implements MemoryRepository {
   AppFailure? createFailure;
   var _seq = 0;
 
-  /// When set, [fetch] waits for it (to hold a loading state).
+  /// When set, [fetch] and [list] wait for it (to hold a loading state).
   Completer<void>? gate;
+
+  /// When set, [list] throws it (the gallery's error state).
+  AppFailure? listFailure;
+
+  @override
+  Future<List<Memory>> list({int limit = MemoryRules.galleryLimit}) async {
+    await gate?.future;
+    if (listFailure case final f?) throw f;
+    final all = memories.values.toList()
+      ..sort((a, b) => b.happenedOn.compareTo(a.happenedOn));
+    return all.take(limit).toList();
+  }
 
   @override
   Future<Memory> fetch(String id) async {
