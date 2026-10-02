@@ -1637,4 +1637,268 @@ class AppLocalizationsEn extends AppLocalizations {
   String timelineIdeaSavedByPartner(String name) {
     return '$name saved it';
   }
+
+  @override
+  String get memoryNewTitle => 'New memory';
+
+  @override
+  String get memoryEditTitle => 'Edit memory';
+
+  @override
+  String get memoryFieldTitle => 'Title';
+
+  @override
+  String get memoryTitleHint => 'Our first concert';
+
+  @override
+  String get memoryFieldDate => 'When';
+
+  @override
+  String get memoryDateSheetTitle => 'When did it happen?';
+
+  @override
+  String get memoryFieldCategory => 'What kind of memory?';
+
+  @override
+  String get memoryCategoryMoment => 'Moment';
+
+  @override
+  String get memoryCategoryOther => 'Other';
+
+  @override
+  String get memoryFieldLocation => 'Place (optional)';
+
+  @override
+  String get memoryLocationHint => 'By the seaside';
+
+  @override
+  String get memoryLocationNote =>
+      'Only what you type is kept; no location data is collected.';
+
+  @override
+  String get memoryFieldBody => 'The story (optional)';
+
+  @override
+  String get memoryBodyHint => 'What stayed with you from that day…';
+
+  @override
+  String get memoryPhotosTitle => 'Photos';
+
+  @override
+  String memoryPhotosCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get memoryAddPhoto => 'Add photo';
+
+  @override
+  String get memoryRemovePhoto => 'Remove photo';
+
+  @override
+  String get memoryPhotoPrivacy =>
+      'Photos are visible only to the two of you. Location and device details are removed before upload.';
+
+  @override
+  String get memoryPhotoUploading => 'Uploading';
+
+  @override
+  String get memoryPhotoFailed => 'Couldn\'t upload';
+
+  @override
+  String get memoryPhotoRetry => 'Try again';
+
+  @override
+  String get memoryPhotoUnreadable =>
+      'This photo couldn\'t be opened. Try another one.';
+
+  @override
+  String get memoryPhotoTooLarge => 'This photo is too large.';
+
+  @override
+  String get memoryPhotoPermission =>
+      'ATCHA can\'t access your photos. You can allow it in Settings.';
+
+  @override
+  String memoryPhotosPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Memory saved; $count photos couldn\'t upload.',
+      one: 'Memory saved; 1 photo couldn\'t upload.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memorySave => 'Save';
+
+  @override
+  String get memoryDone => 'Done';
+
+  @override
+  String get memorySaved => 'Memory saved.';
+
+  @override
+  String get memoryDiscardTitle => 'Discard changes?';
+
+  @override
+  String get memoryDiscardBody => 'Changes you haven\'t saved will be lost.';
+
+  @override
+  String get memoryDiscardConfirm => 'Discard';
+
+  @override
+  String get memoryDeleteTitle => 'Delete this memory?';
+
+  @override
+  String get memoryDeleteBody =>
+      'It\'s deleted for both of you, with its photos. This can\'t be undone.';
+
+  @override
+  String get memoryDeleteConfirm => 'Delete memory';
+
+  @override
+  String get memoryEditAction => 'Edit';
+
+  @override
+  String get memoryDeleteAction => 'Delete';
+
+  @override
+  String get memoryNotFoundTitle => 'This memory is gone.';
+
+  @override
+  String get memoryNotFoundBody =>
+      'It may have been deleted or belong to another space.';
+
+  @override
+  String get memoryLoadErrorTitle => 'Couldn\'t load the memory.';
+
+  @override
+  String memoryPhotoOf(int index) {
+    return 'Photo $index';
+  }
+
+  @override
+  String get datesTitle => 'Important dates';
+
+  @override
+  String get datesLead =>
+      'Anniversaries, birthdays and any day that matters to you. The next one shows at the top of Us.';
+
+  @override
+  String get datesAdd => 'Add a date';
+
+  @override
+  String get datesEmptyTitle => 'No dates yet.';
+
+  @override
+  String get datesEmptyMessage =>
+      'Add birthdays or your first date; you\'ll see a quiet note as they come up.';
+
+  @override
+  String get datesKindAnniversary => 'Anniversary';
+
+  @override
+  String get datesKindBirthday => 'Birthday';
+
+  @override
+  String get datesKindCustom => 'Special day';
+
+  @override
+  String get datesEveryYear => 'Every year';
+
+  @override
+  String get datesOnce => 'Once';
+
+  @override
+  String get datesToday => 'Today';
+
+  @override
+  String get datesTomorrow => 'Tomorrow';
+
+  @override
+  String datesInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String datesInWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count weeks',
+      one: 'in 1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String datesInMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count months',
+      one: 'in 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesPast => 'Past';
+
+  @override
+  String get datesSheetNew => 'New date';
+
+  @override
+  String get datesSheetEdit => 'Edit date';
+
+  @override
+  String get datesFieldTitle => 'Name';
+
+  @override
+  String get datesTitleHint => 'Our first date';
+
+  @override
+  String get datesFieldDate => 'Date';
+
+  @override
+  String get datesRecurring => 'Repeat every year';
+
+  @override
+  String get datesDeleteTitle => 'Delete this date?';
+
+  @override
+  String get datesDeleteBody => 'It\'s removed for both of you.';
+
+  @override
+  String get datesDeleteConfirm => 'Delete date';
+
+  @override
+  String get datesLoadErrorTitle => 'Couldn\'t load the dates.';
+
+  @override
+  String get usAddMemory => 'Add a memory';
+
+  @override
+  String usHorizonImportant(String title, String distance) {
+    return '$title · $distance';
+  }
+
+  @override
+  String get usDatesLink => 'Important dates';
+
+  @override
+  String get datesStoryAnniversary => 'Your anniversary';
+
+  @override
+  String datesStorySince(String date) {
+    return 'Since $date';
+  }
 }

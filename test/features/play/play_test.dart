@@ -6,7 +6,6 @@ import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';

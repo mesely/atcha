@@ -2539,6 +2539,438 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} kaydetti'**
   String timelineIdeaSavedByPartner(String name);
+
+  /// No description provided for @memoryNewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni anı'**
+  String get memoryNewTitle;
+
+  /// No description provided for @memoryEditTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anıyı düzenle'**
+  String get memoryEditTitle;
+
+  /// No description provided for @memoryFieldTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlık'**
+  String get memoryFieldTitle;
+
+  /// No description provided for @memoryTitleHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk konserimiz'**
+  String get memoryTitleHint;
+
+  /// No description provided for @memoryFieldDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman'**
+  String get memoryFieldDate;
+
+  /// No description provided for @memoryDateSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman oldu?'**
+  String get memoryDateSheetTitle;
+
+  /// No description provided for @memoryFieldCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne tür bir anı?'**
+  String get memoryFieldCategory;
+
+  /// No description provided for @memoryCategoryMoment.
+  ///
+  /// In tr, this message translates to:
+  /// **'An'**
+  String get memoryCategoryMoment;
+
+  /// No description provided for @memoryCategoryOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get memoryCategoryOther;
+
+  /// No description provided for @memoryFieldLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yer (isteğe bağlı)'**
+  String get memoryFieldLocation;
+
+  /// No description provided for @memoryLocationHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadıköy rıhtımı'**
+  String get memoryLocationHint;
+
+  /// No description provided for @memoryLocationNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece yazdığın kadarı kaydedilir; konum bilgisi alınmaz.'**
+  String get memoryLocationNote;
+
+  /// No description provided for @memoryFieldBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyesi (isteğe bağlı)'**
+  String get memoryFieldBody;
+
+  /// No description provided for @memoryBodyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'O gün aklınızda kalanlar…'**
+  String get memoryBodyHint;
+
+  /// No description provided for @memoryPhotosTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar'**
+  String get memoryPhotosTitle;
+
+  /// No description provided for @memoryPhotosCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}/{max}'**
+  String memoryPhotosCount(int count, int max);
+
+  /// No description provided for @memoryAddPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get memoryAddPhoto;
+
+  /// No description provided for @memoryRemovePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get memoryRemovePhoto;
+
+  /// No description provided for @memoryPhotoPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar sadece ikinize görünür. Yüklemeden önce konum ve cihaz bilgileri silinir.'**
+  String get memoryPhotoPrivacy;
+
+  /// No description provided for @memoryPhotoUploading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükleniyor'**
+  String get memoryPhotoUploading;
+
+  /// No description provided for @memoryPhotoFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüklenemedi'**
+  String get memoryPhotoFailed;
+
+  /// No description provided for @memoryPhotoRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get memoryPhotoRetry;
+
+  /// No description provided for @memoryPhotoUnreadable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf açılamadı. Başka bir tane dene.'**
+  String get memoryPhotoUnreadable;
+
+  /// No description provided for @memoryPhotoTooLarge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğraf çok büyük.'**
+  String get memoryPhotoTooLarge;
+
+  /// No description provided for @memoryPhotoPermission.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarına erişim izni yok. Ayarlar\'dan ATCHA için fotoğraf iznini açabilirsin.'**
+  String get memoryPhotoPermission;
+
+  /// No description provided for @memoryPhotosPartialFail.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{Anı kaydedildi; 1 fotoğraf yüklenemedi.} other{Anı kaydedildi; {count} fotoğraf yüklenemedi.}}'**
+  String memoryPhotosPartialFail(int count);
+
+  /// No description provided for @memorySave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get memorySave;
+
+  /// No description provided for @memoryDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get memoryDone;
+
+  /// No description provided for @memorySaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı kaydedildi.'**
+  String get memorySaved;
+
+  /// No description provided for @memoryDiscardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler silinsin mi?'**
+  String get memoryDiscardTitle;
+
+  /// No description provided for @memoryDiscardBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydetmediğin değişiklikler kaybolacak.'**
+  String get memoryDiscardBody;
+
+  /// No description provided for @memoryDiscardConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikleri sil'**
+  String get memoryDiscardConfirm;
+
+  /// No description provided for @memoryDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu anı silinsin mi?'**
+  String get memoryDeleteTitle;
+
+  /// No description provided for @memoryDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarıyla birlikte ikiniz için de silinir. Geri alınamaz.'**
+  String get memoryDeleteBody;
+
+  /// No description provided for @memoryDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anıyı sil'**
+  String get memoryDeleteConfirm;
+
+  /// No description provided for @memoryEditAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get memoryEditAction;
+
+  /// No description provided for @memoryDeleteAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get memoryDeleteAction;
+
+  /// No description provided for @memoryNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu anı artık yok.'**
+  String get memoryNotFoundTitle;
+
+  /// No description provided for @memoryNotFoundBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silinmiş ya da bu alana ait olmayabilir.'**
+  String get memoryNotFoundBody;
+
+  /// No description provided for @memoryLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı yüklenemedi.'**
+  String get memoryLoadErrorTitle;
+
+  /// No description provided for @memoryPhotoOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index}. fotoğraf'**
+  String memoryPhotoOf(int index);
+
+  /// No description provided for @datesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli günler'**
+  String get datesTitle;
+
+  /// No description provided for @datesLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümleri, doğum günleri ve sizin için anlamı olan her gün. Yaklaşanlar Biz\'in başında görünür.'**
+  String get datesLead;
+
+  /// No description provided for @datesAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün ekle'**
+  String get datesAdd;
+
+  /// No description provided for @datesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bir gün eklemediniz.'**
+  String get datesEmptyTitle;
+
+  /// No description provided for @datesEmptyMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğum günlerini ya da ilk buluşmanızı ekleyin; yaklaşınca sakin bir hatırlatma görürsünüz.'**
+  String get datesEmptyMessage;
+
+  /// No description provided for @datesKindAnniversary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümü'**
+  String get datesKindAnniversary;
+
+  /// No description provided for @datesKindBirthday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğum günü'**
+  String get datesKindBirthday;
+
+  /// No description provided for @datesKindCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel gün'**
+  String get datesKindCustom;
+
+  /// No description provided for @datesEveryYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her yıl'**
+  String get datesEveryYear;
+
+  /// No description provided for @datesOnce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kez'**
+  String get datesOnce;
+
+  /// No description provided for @datesToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get datesToday;
+
+  /// No description provided for @datesTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get datesTomorrow;
+
+  /// No description provided for @datesInDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} gün sonra}}'**
+  String datesInDays(int count);
+
+  /// No description provided for @datesInWeeks.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} hafta sonra}}'**
+  String datesInWeeks(int count);
+
+  /// No description provided for @datesInMonths.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} ay sonra}}'**
+  String datesInMonths(int count);
+
+  /// No description provided for @datesPast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçti'**
+  String get datesPast;
+
+  /// No description provided for @datesSheetNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni gün'**
+  String get datesSheetNew;
+
+  /// No description provided for @datesSheetEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü düzenle'**
+  String get datesSheetEdit;
+
+  /// No description provided for @datesFieldTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adı'**
+  String get datesFieldTitle;
+
+  /// No description provided for @datesTitleHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk buluşmamız'**
+  String get datesTitleHint;
+
+  /// No description provided for @datesFieldDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih'**
+  String get datesFieldDate;
+
+  /// No description provided for @datesRecurring.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her yıl tekrarlansın'**
+  String get datesRecurring;
+
+  /// No description provided for @datesDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün silinsin mi?'**
+  String get datesDeleteTitle;
+
+  /// No description provided for @datesDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için de listeden kalkar.'**
+  String get datesDeleteBody;
+
+  /// No description provided for @datesDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günü sil'**
+  String get datesDeleteConfirm;
+
+  /// No description provided for @datesLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günler yüklenemedi.'**
+  String get datesLoadErrorTitle;
+
+  /// No description provided for @usAddMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı ekle'**
+  String get usAddMemory;
+
+  /// No description provided for @usHorizonImportant.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} · {distance}'**
+  String usHorizonImportant(String title, String distance);
+
+  /// No description provided for @usDatesLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli günler'**
+  String get usDatesLink;
+
+  /// No description provided for @datesStoryAnniversary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümünüz'**
+  String get datesStoryAnniversary;
+
+  /// No description provided for @datesStorySince.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç · {date}'**
+  String datesStorySince(String date);
 }
 
 class _AppLocalizationsDelegate

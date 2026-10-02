@@ -180,6 +180,14 @@ AppFailure mapError(Object error) {
       return UnknownFailure(
         transient: status != null && status >= 500 && status <= 599,
       );
+    case StorageException(:final statusCode):
+      final status = int.tryParse(statusCode ?? '');
+      if (status == 401) {
+        return const AuthFailure(AuthFailureKind.sessionExpired);
+      }
+      return UnknownFailure(
+        transient: status != null && status >= 500 && status <= 599,
+      );
     case AuthRetryableFetchException():
       return const OfflineFailure();
     case AuthSessionMissingException():

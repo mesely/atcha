@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
+import '../../../memories/presentation/widgets/memory_photos.dart';
 import '../../domain/milestones.dart';
 import '../../domain/timeline_entry.dart';
 import '../../domain/timeline_rows.dart';
@@ -41,12 +42,24 @@ class TimelineRowView extends StatelessWidget {
     required this.catalog,
     required this.onOpenAnswers,
     this.partnerName,
+    this.onOpenMemory,
+    this.onOpenGame,
+    this.onOpenIdeas,
   });
 
   final UsRow row;
   final UsCatalog catalog;
   final String? partnerName;
   final ValueChanged<String> onOpenAnswers;
+
+  /// Opens a memory by id.
+  final ValueChanged<String>? onOpenMemory;
+
+  /// Opens a finished round by its activity id.
+  final ValueChanged<String>? onOpenGame;
+
+  /// Opens the date ideas (a saved idea's entry).
+  final VoidCallback? onOpenIdeas;
 
   @override
   Widget build(BuildContext context) => switch (row) {
@@ -65,10 +78,20 @@ class TimelineRowView extends StatelessWidget {
           entry: e,
           onOpen: () => onOpenAnswers(e.id),
         ),
-        final GameEntry e => _GameContent(entry: e, catalog: catalog),
+        final GameEntry e => _GameContent(
+          entry: e,
+          catalog: catalog,
+          onOpen: onOpenGame == null ? null : () => onOpenGame!(e.id),
+        ),
         final MemoryEntry e => _MemoryContent(
           entry: e,
           partnerName: partnerName,
+          onOpen: onOpenMemory == null ? null : () => onOpenMemory!(e.id),
+        ),
+        final IdeaEntry e => _IdeaContent(
+          entry: e,
+          partnerName: partnerName,
+          onOpen: onOpenIdeas,
         ),
       },
     ),
@@ -283,10 +306,11 @@ class _AnswerContent extends StatelessWidget {
 }
 
 class _GameContent extends StatelessWidget {
-  const _GameContent({required this.entry, required this.catalog});
+  const _GameContent({required this.entry, required this.catalog, this.onOpen});
 
   final GameEntry entry;
   final UsCatalog catalog;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -301,38 +325,48 @@ class _GameContent extends StatelessWidget {
         : catalog.packs[entry.packId]?.resolve(lang);
     final count = l10n.timelineGameQuestions(entry.total);
     final eyebrow = [l10n.timelineGame, ?pack];
-    return Semantics(
-      container: true,
-      label: [
-        longDate(_locale(context), entry.day),
-        eyebrow.join(', '),
-        title,
-        count,
-      ].join('. '),
-      excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Eyebrow.parts(eyebrow),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            title,
-            style: type.quote.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          Text(count, style: type.caption.copyWith(color: colors.textTertiary)),
-        ],
-      ),
+    final label = [
+      longDate(_locale(context), entry.day),
+      eyebrow.join(', '),
+      title,
+      count,
+    ].join('. ');
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow.parts(eyebrow),
+        const SizedBox(height: AtchaSpace.sm),
+        Text(
+          title,
+          style: type.quote.copyWith(color: colors.textPrimary),
+          textScaler: AtchaType.displayScaler(context),
+        ),
+        const SizedBox(height: AtchaSpace.md),
+        Text(count, style: type.caption.copyWith(color: colors.textTertiary)),
+      ],
+    );
+    if (onOpen == null) {
+      return Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: content,
+      );
+    }
+    return _PressableEntry(
+      onPressed: onOpen!,
+      semanticLabel: label,
+      child: content,
     );
   }
 }
 
 class _MemoryContent extends StatelessWidget {
-  const _MemoryContent({required this.entry, this.partnerName});
+  const _MemoryContent({required this.entry, this.partnerName, this.onOpen});
 
   final MemoryEntry entry;
   final String? partnerName;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -345,46 +379,116 @@ class _MemoryContent extends StatelessWidget {
         ? l10n.timelineMemoryByMe
         : l10n.timelineMemoryByPartner(partnerName ?? l10n.partnerFallbackName);
     final meta = [author, ?entry.locationLabel].join('  ·  ');
-    return Semantics(
-      container: true,
-      label: [
-        longDate(_locale(context), entry.day),
-        eyebrow.join(', '),
-        entry.title,
-        ?entry.body,
-        meta,
-      ].join('. '),
-      excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Eyebrow.parts(eyebrow),
-          const SizedBox(height: AtchaSpace.md),
-          if (entry.photoCount > 0) ...[
+    final label = [
+      longDate(_locale(context), entry.day),
+      eyebrow.join(', '),
+      entry.title,
+      ?entry.body,
+      meta,
+    ].join('. ');
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow.parts(eyebrow),
+        const SizedBox(height: AtchaSpace.md),
+        if (entry.photoCount > 0) ...[
+          if (entry.coverPath case final path?)
+            StoredPhoto(
+              path: path,
+              semanticLabel: l10n.timelineMemoryPhoto(entry.title),
+              aspectRatio: _coverAspectRatio,
+            )
+          else
             MediaTile(
               semanticLabel: l10n.timelineMemoryPhoto(entry.title),
               aspectRatio: _coverAspectRatio,
             ),
-            const SizedBox(height: AtchaSpace.md),
-          ],
-          Text(
-            entry.title,
-            style: type.quote.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-          if (entry.body case final body?) ...[
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              body,
-              maxLines: _memoryBodyLines,
-              overflow: TextOverflow.ellipsis,
-              style: type.bodySmall.copyWith(color: colors.textSecondary),
-            ),
-          ],
           const SizedBox(height: AtchaSpace.md),
-          _MemoryMeta(author: author, location: entry.locationLabel),
         ],
-      ),
+        Text(
+          entry.title,
+          style: type.quote.copyWith(color: colors.textPrimary),
+          textScaler: AtchaType.displayScaler(context),
+        ),
+        if (entry.body case final body?) ...[
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            body,
+            maxLines: _memoryBodyLines,
+            overflow: TextOverflow.ellipsis,
+            style: type.bodySmall.copyWith(color: colors.textSecondary),
+          ),
+        ],
+        const SizedBox(height: AtchaSpace.md),
+        _MemoryMeta(author: author, location: entry.locationLabel),
+      ],
+    );
+    if (onOpen == null) {
+      return Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: content,
+      );
+    }
+    return _PressableEntry(
+      onPressed: onOpen!,
+      semanticLabel: label,
+      child: content,
+    );
+  }
+}
+
+class _IdeaContent extends StatelessWidget {
+  const _IdeaContent({required this.entry, this.partnerName, this.onOpen});
+
+  final IdeaEntry entry;
+  final String? partnerName;
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final title = entry.title.resolve(_language(context));
+    final by = entry.savedByMe
+        ? l10n.timelineIdeaSavedByMe
+        : l10n.timelineIdeaSavedByPartner(
+            partnerName ?? l10n.partnerFallbackName,
+          );
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow(l10n.timelineIdea),
+        const SizedBox(height: AtchaSpace.sm),
+        Text(
+          title,
+          style: type.quote.copyWith(color: colors.textPrimary),
+          textScaler: AtchaType.displayScaler(context),
+        ),
+        const SizedBox(height: AtchaSpace.md),
+        Text(by, style: type.caption.copyWith(color: colors.textTertiary)),
+      ],
+    );
+    final label = [
+      longDate(_locale(context), entry.day),
+      l10n.timelineIdea,
+      title,
+      by,
+    ].join('. ');
+    if (onOpen == null) {
+      return Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: content,
+      );
+    }
+    return _PressableEntry(
+      onPressed: onOpen!,
+      semanticLabel: label,
+      child: content,
     );
   }
 }

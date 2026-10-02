@@ -1,6 +1,9 @@
 import 'package:atcha/core/offline/connectivity.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/features/dates/data/important_dates_repository.dart';
+import 'package:atcha/features/dates/domain/important_date.dart';
+import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/us/data/us_repository.dart';
@@ -12,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../fakes/fake_session_repository.dart';
+import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
 import '../../helpers/pump.dart';
 
@@ -30,12 +34,17 @@ List<Override> usOverrides({
   required SharedPreferences prefs,
   bool online = true,
   DateTime? now,
+  List<ImportantDate> dates = const [],
 }) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
   sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
   usRepositoryProvider.overrideWithValue(repository),
   clockProvider.overrideWithValue(() => now ?? UsFixtures.today),
   isOnlineProvider.overrideWithValue(online),
+  importantDatesRepositoryProvider.overrideWithValue(
+    FakeImportantDatesRepository(List.of(dates)),
+  ),
+  memoryRepositoryProvider.overrideWithValue(FakeMemoryRepository()),
 ];
 
 /// Pumps [UsScreen] (or [child]) with the given overrides.

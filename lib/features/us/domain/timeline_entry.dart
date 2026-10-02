@@ -82,6 +82,18 @@ sealed class TimelineEntry {
           coverPath: d['cover_path'] as String?,
           photoCount: (d['photo_count'] as num?)?.toInt() ?? 0,
         );
+      case 'idea':
+        final ideaId = d['idea_id'];
+        if (ideaId is! String) return null;
+        return IdeaEntry(
+          id: id,
+          at: instant,
+          day: calendarDay(at.toLocal()),
+          raw: json,
+          ideaId: ideaId,
+          title: LocalizedText.fromJson(d['title']),
+          savedByMe: d['saved_by_me'] == true,
+        );
     }
     return null;
   }
@@ -185,6 +197,29 @@ final class MemoryEntry extends TimelineEntry {
 
   @override
   String get key => 'memory:$id';
+
+  @override
+  int get questionCount => 0;
+}
+
+/// A date idea the couple saved for later.
+final class IdeaEntry extends TimelineEntry {
+  const IdeaEntry({
+    required super.id,
+    required super.at,
+    required super.day,
+    required super.raw,
+    required this.ideaId,
+    required this.title,
+    required this.savedByMe,
+  });
+
+  final String ideaId;
+  final LocalizedText title;
+  final bool savedByMe;
+
+  @override
+  String get key => 'idea:$id';
 
   @override
   int get questionCount => 0;

@@ -1618,4 +1618,264 @@ class AppLocalizationsTr extends AppLocalizations {
   String timelineIdeaSavedByPartner(String name) {
     return '$name kaydetti';
   }
+
+  @override
+  String get memoryNewTitle => 'Yeni anı';
+
+  @override
+  String get memoryEditTitle => 'Anıyı düzenle';
+
+  @override
+  String get memoryFieldTitle => 'Başlık';
+
+  @override
+  String get memoryTitleHint => 'İlk konserimiz';
+
+  @override
+  String get memoryFieldDate => 'Ne zaman';
+
+  @override
+  String get memoryDateSheetTitle => 'Ne zaman oldu?';
+
+  @override
+  String get memoryFieldCategory => 'Ne tür bir anı?';
+
+  @override
+  String get memoryCategoryMoment => 'An';
+
+  @override
+  String get memoryCategoryOther => 'Diğer';
+
+  @override
+  String get memoryFieldLocation => 'Yer (isteğe bağlı)';
+
+  @override
+  String get memoryLocationHint => 'Kadıköy rıhtımı';
+
+  @override
+  String get memoryLocationNote =>
+      'Sadece yazdığın kadarı kaydedilir; konum bilgisi alınmaz.';
+
+  @override
+  String get memoryFieldBody => 'Hikâyesi (isteğe bağlı)';
+
+  @override
+  String get memoryBodyHint => 'O gün aklınızda kalanlar…';
+
+  @override
+  String get memoryPhotosTitle => 'Fotoğraflar';
+
+  @override
+  String memoryPhotosCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get memoryAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get memoryRemovePhoto => 'Fotoğrafı kaldır';
+
+  @override
+  String get memoryPhotoPrivacy =>
+      'Fotoğraflar sadece ikinize görünür. Yüklemeden önce konum ve cihaz bilgileri silinir.';
+
+  @override
+  String get memoryPhotoUploading => 'Yükleniyor';
+
+  @override
+  String get memoryPhotoFailed => 'Yüklenemedi';
+
+  @override
+  String get memoryPhotoRetry => 'Tekrar dene';
+
+  @override
+  String get memoryPhotoUnreadable =>
+      'Bu fotoğraf açılamadı. Başka bir tane dene.';
+
+  @override
+  String get memoryPhotoTooLarge => 'Bu fotoğraf çok büyük.';
+
+  @override
+  String get memoryPhotoPermission =>
+      'Fotoğraflarına erişim izni yok. Ayarlar\'dan ATCHA için fotoğraf iznini açabilirsin.';
+
+  @override
+  String memoryPhotosPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Anı kaydedildi; $count fotoğraf yüklenemedi.',
+      one: 'Anı kaydedildi; 1 fotoğraf yüklenemedi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memorySave => 'Kaydet';
+
+  @override
+  String get memoryDone => 'Bitti';
+
+  @override
+  String get memorySaved => 'Anı kaydedildi.';
+
+  @override
+  String get memoryDiscardTitle => 'Değişiklikler silinsin mi?';
+
+  @override
+  String get memoryDiscardBody => 'Kaydetmediğin değişiklikler kaybolacak.';
+
+  @override
+  String get memoryDiscardConfirm => 'Değişiklikleri sil';
+
+  @override
+  String get memoryDeleteTitle => 'Bu anı silinsin mi?';
+
+  @override
+  String get memoryDeleteBody =>
+      'Fotoğraflarıyla birlikte ikiniz için de silinir. Geri alınamaz.';
+
+  @override
+  String get memoryDeleteConfirm => 'Anıyı sil';
+
+  @override
+  String get memoryEditAction => 'Düzenle';
+
+  @override
+  String get memoryDeleteAction => 'Sil';
+
+  @override
+  String get memoryNotFoundTitle => 'Bu anı artık yok.';
+
+  @override
+  String get memoryNotFoundBody => 'Silinmiş ya da bu alana ait olmayabilir.';
+
+  @override
+  String get memoryLoadErrorTitle => 'Anı yüklenemedi.';
+
+  @override
+  String memoryPhotoOf(int index) {
+    return '$index. fotoğraf';
+  }
+
+  @override
+  String get datesTitle => 'Önemli günler';
+
+  @override
+  String get datesLead =>
+      'Yıldönümleri, doğum günleri ve sizin için anlamı olan her gün. Yaklaşanlar Biz\'in başında görünür.';
+
+  @override
+  String get datesAdd => 'Gün ekle';
+
+  @override
+  String get datesEmptyTitle => 'Henüz bir gün eklemediniz.';
+
+  @override
+  String get datesEmptyMessage =>
+      'Doğum günlerini ya da ilk buluşmanızı ekleyin; yaklaşınca sakin bir hatırlatma görürsünüz.';
+
+  @override
+  String get datesKindAnniversary => 'Yıldönümü';
+
+  @override
+  String get datesKindBirthday => 'Doğum günü';
+
+  @override
+  String get datesKindCustom => 'Özel gün';
+
+  @override
+  String get datesEveryYear => 'Her yıl';
+
+  @override
+  String get datesOnce => 'Bir kez';
+
+  @override
+  String get datesToday => 'Bugün';
+
+  @override
+  String get datesTomorrow => 'Yarın';
+
+  @override
+  String datesInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String datesInWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hafta sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String datesInMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ay sonra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesPast => 'Geçti';
+
+  @override
+  String get datesSheetNew => 'Yeni gün';
+
+  @override
+  String get datesSheetEdit => 'Günü düzenle';
+
+  @override
+  String get datesFieldTitle => 'Adı';
+
+  @override
+  String get datesTitleHint => 'İlk buluşmamız';
+
+  @override
+  String get datesFieldDate => 'Tarih';
+
+  @override
+  String get datesRecurring => 'Her yıl tekrarlansın';
+
+  @override
+  String get datesDeleteTitle => 'Bu gün silinsin mi?';
+
+  @override
+  String get datesDeleteBody => 'İkiniz için de listeden kalkar.';
+
+  @override
+  String get datesDeleteConfirm => 'Günü sil';
+
+  @override
+  String get datesLoadErrorTitle => 'Günler yüklenemedi.';
+
+  @override
+  String get usAddMemory => 'Anı ekle';
+
+  @override
+  String usHorizonImportant(String title, String distance) {
+    return '$title · $distance';
+  }
+
+  @override
+  String get usDatesLink => 'Önemli günler';
+
+  @override
+  String get datesStoryAnniversary => 'Yıldönümünüz';
+
+  @override
+  String datesStorySince(String date) {
+    return 'Başlangıç · $date';
+  }
 }

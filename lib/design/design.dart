@@ -5,6 +5,7 @@ export 'components/answers.dart';
 export 'components/atcha_button.dart';
 export 'components/avatars.dart';
 export 'components/cards.dart';
+export 'components/date_picker.dart';
 export 'components/feedback.dart';
 export 'components/inputs.dart';
 export 'components/lists.dart';

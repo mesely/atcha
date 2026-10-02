@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
@@ -93,81 +92,19 @@ class StartDateField extends StatelessWidget {
   }
 }
 
-/// Opens the date wheel in an ATCHA sheet. The platform wheel is the
-/// familiar way to pick a past date (Jakob's law); only its type is ours.
+/// Opens the date wheel for the relationship start: any day from 1940 up
+/// to today.
 Future<DateTime?> pickStartDate(
   BuildContext context, {
   required DateTime? initial,
   required DateTime today,
-}) => showAtchaBottomSheet<DateTime>(
+}) => showAtchaDatePicker(
   context,
   title: context.l10n.onboardingDateSheetTitle,
-  builder: (context) => StartDateSheet(initial: initial, today: today),
+  initial: initial,
+  first: earliestStartDate,
+  last: today,
 );
 
 /// Earliest start date the server accepts (`complete_onboarding`).
 final earliestStartDate = DateTime(1940);
-
-class StartDateSheet extends StatefulWidget {
-  const StartDateSheet({super.key, required this.initial, required this.today});
-
-  final DateTime? initial;
-  final DateTime today;
-
-  /// Height of the wheel: five rows of the default item extent.
-  static const double wheelHeight = 216;
-
-  @override
-  State<StartDateSheet> createState() => _StartDateSheetState();
-}
-
-class _StartDateSheetState extends State<StartDateSheet> {
-  late final DateTime _max = DateUtils.dateOnly(widget.today);
-  late DateTime _selected = _clamp(widget.initial ?? _max);
-
-  DateTime _clamp(DateTime d) {
-    final day = DateUtils.dateOnly(d);
-    if (day.isAfter(_max)) return _max;
-    if (day.isBefore(earliestStartDate)) return earliestStartDate;
-    return day;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(
-          height: StartDateSheet.wheelHeight,
-          child: CupertinoTheme(
-            data: CupertinoThemeData(
-              brightness: colors.brightness,
-              textTheme: CupertinoTextThemeData(
-                dateTimePickerTextStyle: type.title.copyWith(
-                  color: colors.textPrimary,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ),
-            child: CupertinoDatePicker(
-              mode: CupertinoDatePickerMode.date,
-              initialDateTime: _selected,
-              minimumDate: earliestStartDate,
-              maximumDate: _max,
-              dateOrder: DatePickerDateOrder.dmy,
-              onDateTimeChanged: (d) => _selected = _clamp(d),
-            ),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton.primary(
-          label: context.l10n.commonDone,
-          onPressed: () => Navigator.of(context).pop(_selected),
-        ),
-      ],
-    );
-  }
-}

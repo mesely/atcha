@@ -8,6 +8,8 @@ import '../../../app/router.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/design.dart';
+import '../../dates/domain/important_date.dart';
+import '../../dates/presentation/important_dates_screen.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/us_catalog.dart';
@@ -50,6 +52,28 @@ Widget _padded(BuildContext context, Widget child) => SliverPadding(
 
 const _soloAlignment = AlignmentDirectional(-1, -0.35);
 
+/// How far ahead an important date replaces the milestone horizon.
+const _upcomingWindowDays = 30;
+
+/// The soonest important date within [_upcomingWindowDays], in words.
+String? _upcoming(
+  BuildContext context,
+  List<ImportantDate>? dates,
+  DateTime today,
+) {
+  if (dates == null || dates.isEmpty) return null;
+  final next = sortByNext(dates, today).first;
+  final day = next.nextOccurrence(today);
+  if (day == null) return null;
+  final days = daysBetween(today, day);
+  if (days > _upcomingWindowDays) return null;
+  final l10n = context.l10n;
+  return l10n.usHorizonImportant(
+    next.title,
+    distanceText(l10n, Distance.of(days)),
+  );
+}
+
 void _openSettings(BuildContext context) => context.push(Routes.settings);
 
 class _CoupleSpace extends ConsumerWidget {
@@ -71,6 +95,11 @@ class _CoupleSpace extends ConsumerWidget {
     final side = _sideInset(context);
 
     void openAnswers(String itemId) => context.push(Routes.answer(itemId));
+    final upcoming = _upcoming(
+      context,
+      ref.watch(importantDatesProvider).value,
+      ref.watch(usTodayProvider),
+    );
 
     final timeline = <Widget>[
       if (data != null) ...[
@@ -86,6 +115,9 @@ class _CoupleSpace extends ConsumerWidget {
                 catalog: catalog,
                 partnerName: session.partner?.firstName,
                 onOpenAnswers: openAnswers,
+                onOpenMemory: (id) => context.push(Routes.memory(id)),
+                onOpenGame: (id) => context.push(Routes.session(id)),
+                onOpenIdeas: () => context.push(Routes.dateIdeas),
               );
             },
           ),
@@ -167,7 +199,10 @@ class _CoupleSpace extends ConsumerWidget {
                   yourName: session.me.firstName,
                   partnerName: session.partner?.firstName,
                   clock: clock,
+                  upcoming: upcoming,
                   onMarkPressed: () => _openSettings(context),
+                  onAddMemory: () => context.push(Routes.newMemory),
+                  onDatesPressed: () => context.push(Routes.importantDates),
                 ),
               ),
             ),
@@ -213,6 +248,8 @@ class _SoloSpace extends ConsumerWidget {
                 yourName: session.me.firstName,
                 clock: clock,
                 onMarkPressed: () => _openSettings(context),
+                onAddMemory: () => context.push(Routes.newMemory),
+                onDatesPressed: () => context.push(Routes.importantDates),
               ),
             ),
           ),

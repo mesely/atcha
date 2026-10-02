@@ -1120,5 +1120,139 @@
         "type": "String"
       }
     }
+  },
+  "memoryNewTitle": "Yeni anı",
+  "memoryEditTitle": "Anıyı düzenle",
+  "memoryFieldTitle": "Başlık",
+  "memoryTitleHint": "İlk konserimiz",
+  "memoryFieldDate": "Ne zaman",
+  "memoryDateSheetTitle": "Ne zaman oldu?",
+  "memoryFieldCategory": "Ne tür bir anı?",
+  "memoryCategoryMoment": "An",
+  "memoryCategoryOther": "Diğer",
+  "memoryFieldLocation": "Yer (isteğe bağlı)",
+  "memoryLocationHint": "Kadıköy rıhtımı",
+  "memoryLocationNote": "Sadece yazdığın kadarı kaydedilir; konum bilgisi alınmaz.",
+  "memoryFieldBody": "Hikâyesi (isteğe bağlı)",
+  "memoryBodyHint": "O gün aklınızda kalanlar…",
+  "memoryPhotosTitle": "Fotoğraflar",
+  "memoryPhotosCount": "{count}/{max}",
+  "@memoryPhotosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryAddPhoto": "Fotoğraf ekle",
+  "memoryRemovePhoto": "Fotoğrafı kaldır",
+  "memoryPhotoPrivacy": "Fotoğraflar sadece ikinize görünür. Yüklemeden önce konum ve cihaz bilgileri silinir.",
+  "memoryPhotoUploading": "Yükleniyor",
+  "memoryPhotoFailed": "Yüklenemedi",
+  "memoryPhotoRetry": "Tekrar dene",
+  "memoryPhotoUnreadable": "Bu fotoğraf açılamadı. Başka bir tane dene.",
+  "memoryPhotoTooLarge": "Bu fotoğraf çok büyük.",
+  "memoryPhotoPermission": "Fotoğraflarına erişim izni yok. Ayarlar'dan ATCHA için fotoğraf iznini açabilirsin.",
+  "memoryPhotosPartialFail": "{count, plural, =1{Anı kaydedildi; 1 fotoğraf yüklenemedi.} other{Anı kaydedildi; {count} fotoğraf yüklenemedi.}}",
+  "@memoryPhotosPartialFail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memorySave": "Kaydet",
+  "memoryDone": "Bitti",
+  "memorySaved": "Anı kaydedildi.",
+  "memoryDiscardTitle": "Değişiklikler silinsin mi?",
+  "memoryDiscardBody": "Kaydetmediğin değişiklikler kaybolacak.",
+  "memoryDiscardConfirm": "Değişiklikleri sil",
+  "memoryDeleteTitle": "Bu anı silinsin mi?",
+  "memoryDeleteBody": "Fotoğraflarıyla birlikte ikiniz için de silinir. Geri alınamaz.",
+  "memoryDeleteConfirm": "Anıyı sil",
+  "memoryEditAction": "Düzenle",
+  "memoryDeleteAction": "Sil",
+  "memoryNotFoundTitle": "Bu anı artık yok.",
+  "memoryNotFoundBody": "Silinmiş ya da bu alana ait olmayabilir.",
+  "memoryLoadErrorTitle": "Anı yüklenemedi.",
+  "memoryPhotoOf": "{index}. fotoğraf",
+  "@memoryPhotoOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "datesTitle": "Önemli günler",
+  "datesLead": "Yıldönümleri, doğum günleri ve sizin için anlamı olan her gün. Yaklaşanlar Biz'in başında görünür.",
+  "datesAdd": "Gün ekle",
+  "datesEmptyTitle": "Henüz bir gün eklemediniz.",
+  "datesEmptyMessage": "Doğum günlerini ya da ilk buluşmanızı ekleyin; yaklaşınca sakin bir hatırlatma görürsünüz.",
+  "datesKindAnniversary": "Yıldönümü",
+  "datesKindBirthday": "Doğum günü",
+  "datesKindCustom": "Özel gün",
+  "datesEveryYear": "Her yıl",
+  "datesOnce": "Bir kez",
+  "datesToday": "Bugün",
+  "datesTomorrow": "Yarın",
+  "datesInDays": "{count, plural, other{{count} gün sonra}}",
+  "@datesInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesInWeeks": "{count, plural, other{{count} hafta sonra}}",
+  "@datesInWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesInMonths": "{count, plural, other{{count} ay sonra}}",
+  "@datesInMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "datesPast": "Geçti",
+  "datesSheetNew": "Yeni gün",
+  "datesSheetEdit": "Günü düzenle",
+  "datesFieldTitle": "Adı",
+  "datesTitleHint": "İlk buluşmamız",
+  "datesFieldDate": "Tarih",
+  "datesRecurring": "Her yıl tekrarlansın",
+  "datesDeleteTitle": "Bu gün silinsin mi?",
+  "datesDeleteBody": "İkiniz için de listeden kalkar.",
+  "datesDeleteConfirm": "Günü sil",
+  "datesLoadErrorTitle": "Günler yüklenemedi.",
+  "usAddMemory": "Anı ekle",
+  "usHorizonImportant": "{title} · {distance}",
+  "@usHorizonImportant": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "usDatesLink": "Önemli günler",
+  "datesStoryAnniversary": "Yıldönümünüz",
+  "datesStorySince": "Başlangıç · {date}",
+  "@datesStorySince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
