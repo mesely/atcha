@@ -128,7 +128,7 @@ void main() {
         await tester.pump();
         await tester.tap(find.text('Devam'));
         await settle(tester);
-        expect(find.text('SENCE HİLAL NE DEDİ?'), findsOneWidget);
+        expect(find.text('Sence Hilal ne dedi?'), findsOneWidget);
         // Your answer stays visible, folded away, above the guess.
         expect(find.text('Evde film'), findsNWidgets(2));
         expect(
