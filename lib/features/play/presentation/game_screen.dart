@@ -537,7 +537,7 @@ class _PackTile extends StatelessWidget {
       builder: (context, state) => AnimatedContainer(
         duration: motion.slow,
         curve: motion.snapCurve,
-        height: 148,
+        constraints: const BoxConstraints(minHeight: 148),
         padding: const EdgeInsets.all(AtchaSpace.lg),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
@@ -583,7 +583,7 @@ class _PackTile extends StatelessWidget {
                         color: selected ? colors.wine700 : ink,
                       ),
                     ),
-                  const Spacer(),
+                  const SizedBox(height: AtchaSpace.lg),
                   Text(
                     title,
                     maxLines: 1,
