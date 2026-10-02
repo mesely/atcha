@@ -3048,4 +3048,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String todayModuleYourTurn(int done, int total) {
     return 'Your turn · $done/$total';
   }
+
+  @override
+  String deckSaid(String name, String pick) {
+    return '$name said “$pick”';
+  }
 }

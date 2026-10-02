@@ -100,9 +100,10 @@ class RoundSummary extends StatelessWidget {
             role: null,
             name: '',
             prompt: localized(context, item.prompt),
-            text:
-                '$myName: ${text(mine, mineSide: true)}  ·  '
-                '$partnerName: ${text(theirs, mineSide: false)}',
+            text: [
+              l10n.deckSaid(myName, text(mine, mineSide: true)),
+              l10n.deckSaid(partnerName, text(theirs, mineSide: false)),
+            ].join('\n'),
           ),
         );
       }

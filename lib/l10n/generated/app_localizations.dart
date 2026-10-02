@@ -4903,6 +4903,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıra sende · {done}/{total}'**
   String todayModuleYourTurn(int done, int total);
+
+  /// No description provided for @deckSaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} “{pick}” dedi'**
+  String deckSaid(String name, String pick);
 }
 
 class _AppLocalizationsDelegate

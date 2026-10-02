@@ -1962,5 +1962,16 @@
         "type": "int"
       }
     }
+  },
+  "deckSaid": "{name} “{pick}” dedi",
+  "@deckSaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pick": {
+        "type": "String"
+      }
+    }
   }
 }

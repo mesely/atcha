@@ -3021,4 +3021,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String todayModuleYourTurn(int done, int total) {
     return 'Sıra sende · $done/$total';
   }
+
+  @override
+  String deckSaid(String name, String pick) {
+    return '$name “$pick” dedi';
+  }
 }
