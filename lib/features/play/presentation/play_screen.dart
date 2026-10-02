@@ -1,22 +1,30 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../dates/presentation/ideas/date_ideas_controller.dart';
+import '../../guides/domain/guide.dart';
+import '../../guides/presentation/guide_providers.dart';
 import '../../session/domain/session_snapshot.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/game_session.dart';
 import '../domain/play_catalog.dart';
+import 'hub/hub_cards.dart';
+import 'hub/hub_sections.dart';
+import 'hub/play_visuals.dart';
+import 'hub/theme_providers.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 
-/// Oyna: one recommended game (the prediction family, ATCHA's signature),
-/// rounds that are waiting, the other families, and date ideas. Locked
-/// packs read as locked; the paywall opens only from them.
+/// Oyna, a content destination: what waits for you, one featured game on
+/// its own stage, all seven families, themes, guides, date ideas and
+/// asking your own question. Secondary shelves stay secondary; locked
+/// things read as locked and lead to the paywall only from themselves.
 class PlayScreen extends ConsumerWidget {
   const PlayScreen({super.key});
 
@@ -24,17 +32,17 @@ class PlayScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).value;
     final catalog = ref.watch(playCatalogProvider);
-    final sessions = ref.watch(playSessionsProvider).value ?? const [];
     final l10n = context.l10n;
-    final side = math.max(
-      AtchaSpace.gutter,
-      (MediaQuery.sizeOf(context).width - AtchaSpace.readable) / 2,
-    );
+    final side = hubSide(context);
 
     Future<void> refresh() async {
       ref
         ..invalidate(playCatalogProvider)
-        ..invalidate(playSessionsProvider);
+        ..invalidate(playSessionsProvider)
+        ..invalidate(packCatalogProvider)
+        ..invalidate(guideCatalogProvider)
+        ..invalidate(guideSessionsProvider)
+        ..invalidate(dateIdeasProvider);
       await ref
           .read(playCatalogProvider.future)
           .catchError((Object _) => PlayCatalog.empty);
@@ -42,72 +50,87 @@ class PlayScreen extends ConsumerWidget {
 
     final connected = session?.isConnected ?? false;
     final data = catalog.value;
+    Widget padded(Widget child) => Padding(
+      padding: EdgeInsets.symmetric(horizontal: side),
+      child: child,
+    );
+
     final List<Widget> body;
     if (data == null) {
       body = [
         if (catalog.hasError && !catalog.isLoading)
-          Padding(
-            padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-            child: ErrorState(
-              title: l10n.playLoadErrorTitle,
-              message: mapError(catalog.error!).message(l10n),
-              onRetry: refresh,
+          padded(
+            Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+              child: ErrorState(
+                title: l10n.playLoadErrorTitle,
+                message: mapError(catalog.error!).message(l10n),
+                onRetry: refresh,
+              ),
             ),
           )
         else
-          const _PlaySkeleton(),
+          padded(const _HubSkeleton()),
       ];
     } else {
       body = [
         if (!connected) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          EmptyState(
-            title: l10n.playSoloTitle,
-            message: l10n.playSoloMessage,
-            actionLabel: l10n.playSoloAction,
-            onAction: () => context.push(Routes.connect),
-          ),
+          const SizedBox(height: AtchaSpace.xl),
+          padded(const _SoloInvite()),
         ] else ...[
+          _YourTurn(catalog: data, side: side),
           if (data.featured case final featured?) ...[
-            const SizedBox(height: AtchaSpace.x2l),
-            _FeaturedGame(game: featured),
-          ],
-          if (_activeRounds(sessions) case final rounds
-              when rounds.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.x3l),
-            SectionHeader(title: l10n.playInProgress),
-            const SizedBox(height: AtchaSpace.sm),
-            for (final (i, s) in rounds.indexed)
-              _RoundRow(
-                summary: s,
-                catalog: data,
-                partnerName: _partnerName(context, session),
-                divider: i < rounds.length - 1,
+            const SizedBox(height: AtchaSpace.xl),
+            padded(
+              FeaturedGameHero(
+                game: featured,
+                onPressed: () => context.push(Routes.game(featured.id)),
               ),
+            ),
           ],
-          if (data.others.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.x3l),
-            SectionHeader(title: l10n.playOtherGames),
-            const SizedBox(height: AtchaSpace.sm),
-            for (final (i, g) in data.others.indexed)
-              _GameRow(game: g, divider: i < data.others.length - 1),
-          ],
+          const SizedBox(height: atchaSectionGap),
+          padded(
+            SectionHeader(
+              title: l10n.playHubGamesTitle,
+              subtitle: l10n.playHubGamesSubtitle,
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+          padded(
+            AtchaGrid(
+              minTileWidth: 150,
+              maxColumns: 4,
+              children: [
+                for (final g in data.others)
+                  FamilyTile(
+                    game: g,
+                    onPressed: () => context.push(Routes.game(g.id)),
+                  ),
+              ],
+            ),
+          ),
         ],
-        const SizedBox(height: AtchaSpace.x3l),
-        SectionHeader(title: l10n.playTogetherTitle),
-        const SizedBox(height: AtchaSpace.sm),
-        AtchaListTile(
-          title: l10n.playDateIdeasRow,
-          subtitle: l10n.playDateIdeasCount(data.dateIdeasAvailable),
-          onPressed: () => context.push(Routes.dateIdeas),
-          divider: false,
-        ),
+        _ThemesShelf(side: side),
+        _GuidesShelf(side: side),
+        _IdeasShelf(side: side, catalog: data),
+        if (connected) ...[
+          const SizedBox(height: atchaSectionGap),
+          padded(
+            AskEntry(
+              locked: !data.isPremium,
+              onPressed: () => context.push(Routes.ask),
+            ),
+          ),
+        ],
         if (connected && !data.isPremium) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          Text(
-            l10n.playFreeNote(data.freeGamesPerDay),
-            style: context.type.caption.copyWith(
-              color: context.colors.textTertiary,
+          const SizedBox(height: AtchaSpace.xl),
+          padded(
+            Text(
+              l10n.playFreeNote(data.freeGamesPerDay),
+              textAlign: TextAlign.center,
+              style: context.type.caption.copyWith(
+                color: context.colors.textTertiary,
+              ),
             ),
           ),
         ],
@@ -122,31 +145,15 @@ class PlayScreen extends ConsumerWidget {
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(
-              side,
+              0,
               AtchaSpace.lg,
-              side,
-              AtchaSpace.x3l,
+              0,
+              AtchaSpace.navBarHeight +
+                  AtchaSpace.x3l +
+                  MediaQuery.paddingOf(context).bottom,
             ),
             children: [
-              _Header(session: session),
-              const SizedBox(height: AtchaSpace.x2l),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.playTitle,
-                  style: context.type.title2.copyWith(
-                    color: context.colors.textPrimary,
-                  ),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
-                l10n.playLead,
-                style: context.type.body.copyWith(
-                  color: context.colors.textSecondary,
-                ),
-              ),
+              padded(_Header(session: session)),
               ...body,
             ],
           ),
@@ -154,43 +161,44 @@ class PlayScreen extends ConsumerWidget {
       ),
     );
   }
-
-  /// In-progress rounds, yours to play first; at most three.
-  static List<SessionSummary> _activeRounds(List<SessionSummary> all) {
-    final open =
-        [
-          for (final s in all)
-            if (!s.completed && s.total > 0) s,
-        ]..sort((a, b) {
-          if (a.yourTurn != b.yourTurn) return a.yourTurn ? -1 : 1;
-          return b.createdAt.compareTo(a.createdAt);
-        });
-    return open.take(3).toList();
-  }
-
-  static String _partnerName(BuildContext context, SessionSnapshot? s) {
-    final name = s?.partner?.firstName ?? '';
-    return name.isEmpty ? context.l10n.partnerFallbackName : name;
-  }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends ConsumerWidget {
   const _Header({required this.session});
 
   final SessionSnapshot? session;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final partner = session?.partner?.firstName;
     return Row(
       children: [
-        Expanded(child: Eyebrow(context.l10n.navPlay)),
-        // The mark carries its own 8 dp hit slop; pull it to the gutter.
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.playTitle,
+                  style: context.type.title1.copyWith(
+                    color: context.colors.textPrimary,
+                  ),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AtchaSpace.md),
         Transform.translate(
-          offset: const Offset(AtchaSpace.sm, 0),
-          child: CoupleMark(
+          offset: const Offset(AtchaSpace.xs, 0),
+          child: PairedAvatars(
             yourName: session?.me.firstName ?? '',
             partnerName: partner == null || partner.isEmpty ? null : partner,
+            yourImage: ref.watch(myAvatarImageProvider),
+            partnerImage: ref.watch(partnerAvatarImageProvider),
             onPressed: () => context.push(Routes.settings),
           ),
         ),
@@ -199,124 +207,319 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// The one recommended game: the screen's single inverse surface.
-class _FeaturedGame extends StatelessWidget {
-  const _FeaturedGame({required this.game});
-
-  final GameFamily game;
+/// Without a partner, games wait; the invitation takes their place.
+class _SoloInvite extends StatelessWidget {
+  const _SoloInvite();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final title = localized(context, game.title);
-    return HeroCard(
-      onPressed: () => context.push(Routes.game(game.id)),
-      semanticLabel: title,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Eyebrow.parts([
-            l10n.playFeaturedEyebrow,
-            l10n.playRoundSize(game.roundSize),
-          ]),
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            title,
-            style: type.display.copyWith(color: colors.textOnInverse),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            localized(context, game.subtitle),
-            style: type.body.copyWith(color: colors.textOnInverseSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
-            label: l10n.playStart,
-            onPressed: () => context.push(Routes.game(game.id)),
-          ),
-        ],
+    return PaperCard(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.xl,
+        AtchaSpace.lg,
+        AtchaSpace.xl,
+        AtchaSpace.xl,
+      ),
+      child: Builder(
+        builder: (context) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Center(
+              child: AtchaScene(AtchaIllustration.connect, height: 150),
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            Eyebrow(l10n.playHubSoloEyebrow),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.playSoloTitle,
+              style: context.type.title2.copyWith(color: context.ink),
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.playSoloMessage,
+              style: context.type.callout.copyWith(color: context.inkSecondary),
+            ),
+            const SizedBox(height: AtchaSpace.xl),
+            AtchaButton.primary(
+              label: l10n.playSoloAction,
+              icon: AtchaIcons.send,
+              onPressed: () => context.push(Routes.connect),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _GameRow extends StatelessWidget {
-  const _GameRow({required this.game, required this.divider});
+/// "Sıra sende": rounds and guides waiting for you (or with results to
+/// open). Nothing at all when nothing waits.
+class _YourTurn extends ConsumerWidget {
+  const _YourTurn({required this.catalog, required this.side});
 
-  final GameFamily game;
-  final bool divider;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AtchaListTile(
-      title: localized(context, game.title),
-      subtitle: localized(context, game.subtitle),
-      value: game.playable
-          ? l10n.playRoundSize(game.roundSize)
-          : l10n.playLockedPremium,
-      onPressed: () => context.push(Routes.game(game.id)),
-      divider: divider,
-    );
-  }
-}
-
-class _RoundRow extends StatelessWidget {
-  const _RoundRow({
-    required this.summary,
-    required this.catalog,
-    required this.partnerName,
-    required this.divider,
-  });
-
-  final SessionSummary summary;
   final PlayCatalog catalog;
-  final String partnerName;
-  final bool divider;
+  final double side;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final game = catalog.game(summary.gameTypeId);
-    final status = summary.yourTurn
-        ? l10n.playYourTurn(summary.myAnswered, summary.total)
-        : summary.partnerAnswered >= summary.total
-        ? l10n.playResultsReady
-        : l10n.playPartnerTurn(
-            summary.partnerAnswered,
-            summary.total,
-            partnerName,
-          );
-    return AtchaListTile(
+    final rounds = ref.watch(playSessionsProvider).value ?? const [];
+    final guides = ref.watch(guideSessionsProvider).value ?? const [];
+    final entries = [
+      for (final r in rounds) ?_roundEntry(context, r),
+      for (final g in guides) ?_guideEntry(context, g),
+    ]..sort((a, b) => a.yourTurn == b.yourTurn ? 0 : (a.yourTurn ? -1 : 1));
+    if (entries.isEmpty) return const SizedBox.shrink();
+
+    final cards = [
+      for (final e in entries.take(6))
+        TurnCard(entry: e, onPressed: () => context.push(e.route)),
+    ];
+    final growth = textGrowth(context, max: 1.6);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AtchaSpace.xl),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: SectionHeader(
+            title: l10n.playHubYourTurnTitle,
+            icon: AtchaIcons.sparkle,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.md),
+        if (cards.length == 1 || context.breakpoint.isWide)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: side),
+            child: AtchaGrid(minTileWidth: 300, maxColumns: 3, children: cards),
+          )
+        else
+          AtchaShelf.children(
+            itemWidth: atchaShelfItemWidth(context, fraction: 0.8, max: 340),
+            height: 96 * growth,
+            padding: EdgeInsets.symmetric(horizontal: side),
+            children: cards,
+          ),
+      ],
+    );
+  }
+
+  TurnEntry? _roundEntry(BuildContext context, SessionSummary s) {
+    if (s.completed || s.total == 0) return null;
+    final l10n = context.l10n;
+    final ready = s.myAnswered >= s.total && s.partnerAnswered >= s.total;
+    if (!s.yourTurn && !ready) return null;
+    final game = catalog.game(s.gameTypeId);
+    return TurnEntry(
+      id: s.id,
+      kind: l10n.playHubKindRound,
       title: game == null ? l10n.timelineGame : localized(context, game.title),
-      subtitle: status,
-      onPressed: () => context.push(Routes.session(summary.id)),
-      divider: divider,
+      object: AtchaObject.forGameType(s.gameTypeId),
+      ink: familyWorld(context, s.gameTypeId).ink,
+      status: ready
+          ? l10n.playResultsReady
+          : l10n.playYourTurn(s.myAnswered, s.total),
+      progress: s.total == 0 ? 0 : s.myAnswered / s.total,
+      route: Routes.session(s.id),
+      yourTurn: !ready,
+    );
+  }
+
+  TurnEntry? _guideEntry(BuildContext context, GuideSessionSummary g) {
+    if (g.completed || g.total == 0) return null;
+    final l10n = context.l10n;
+    final ready = g.myAnswered >= g.total && g.partnerAnswered >= g.total;
+    if (!g.yourTurn && !ready) return null;
+    return TurnEntry(
+      id: g.id,
+      kind: l10n.playHubKindGuide,
+      title: localized(context, g.title),
+      object: guideObject(g.art, g.category),
+      ink: context.colors.rose,
+      status: ready
+          ? l10n.playResultsReady
+          : l10n.playYourTurn(g.myAnswered, g.total),
+      progress: g.myAnswered / g.total,
+      route: Routes.guideSession(g.id),
+      yourTurn: !ready,
     );
   }
 }
 
-class _PlaySkeleton extends StatelessWidget {
-  const _PlaySkeleton();
+class _ThemesShelf extends ConsumerWidget {
+  const _ThemesShelf({required this.side});
+
+  final double side;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
+    if (packs.isEmpty) return const SizedBox.shrink();
+    final growth = textGrowth(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: atchaSectionGap),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: SectionHeader(
+            title: l10n.playHubThemesTitle,
+            subtitle: l10n.playHubThemesSubtitle,
+            actionLabel: l10n.commonSeeAll,
+            onAction: () => context.push(Routes.themes),
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        ShelfOrGrid(
+          side: side,
+          itemWidth: 148,
+          minTileWidth: 150,
+          height: 132 + 54 * growth,
+          children: [
+            for (final p in packs)
+              ThemeCard(
+                pack: p,
+                onPressed: () => context.push(Routes.theme(p.id)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _GuidesShelf extends ConsumerWidget {
+  const _GuidesShelf({required this.side});
+
+  final double side;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
+    if (guides.isEmpty) return const SizedBox.shrink();
+    // Open ones first, so the shelf leads with something you can start.
+    final ordered = [
+      ...guides.where((g) => !g.locked),
+      ...guides.where((g) => g.locked),
+    ];
+    final growth = textGrowth(context);
+    final wide = context.breakpoint.isWide;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: atchaSectionGap),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: SectionHeader(
+            title: l10n.playHubGuidesTitle,
+            subtitle: l10n.playHubGuidesSubtitle,
+            actionLabel: l10n.commonSeeAll,
+            onAction: () => context.push(Routes.guides),
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        ShelfOrGrid(
+          side: side,
+          itemWidth: atchaShelfItemWidth(context, fraction: 0.78, max: 320),
+          minTileWidth: 300,
+          maxGridItems: 6,
+          height: 88 + 110 * growth,
+          runSpacing: AtchaSpace.lg,
+          children: [
+            for (final g in ordered)
+              GuideCard(
+                guide: g,
+                expand: !wide,
+                onPressed: () => context.push(Routes.guide(g.id)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _IdeasShelf extends ConsumerWidget {
+  const _IdeasShelf({required this.side, required this.catalog});
+
+  final double side;
+  final PlayCatalog catalog;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final ideas = ref.watch(dateIdeasProvider).value?.ideas ?? const [];
+    const shown = 6;
+    void open() => context.push(Routes.dateIdeas);
+    final growth = textGrowth(context);
+    final more = ideas.length - shown;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: atchaSectionGap),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: SectionHeader(
+            title: l10n.ideasTitle,
+            subtitle: l10n.playHubIdeasSubtitle,
+            actionLabel: l10n.commonSeeAll,
+            onAction: open,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        if (ideas.isNotEmpty)
+          ShelfOrGrid(
+            side: side,
+            itemWidth: 132,
+            minTileWidth: 140,
+            maxGridItems: shown + 1,
+            height: 116 + 52 * growth,
+            children: [
+              for (final i in ideas.take(shown))
+                IdeaTeaserCard(idea: i, onPressed: open),
+              if (more > 0)
+                MoreIdeasCard(
+                  label: l10n.playHubIdeasMore(more),
+                  onPressed: open,
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _HubSkeleton extends StatelessWidget {
+  const _HubSkeleton();
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+      padding: const EdgeInsets.only(top: AtchaSpace.xl),
       child: Skeleton(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SkeletonBox(height: 260, radius: AtchaRadius.lgAll),
-            const SizedBox(height: AtchaSpace.x3l),
-            const SkeletonBox(width: 140, height: 18),
+            const SkeletonBox(height: 380, radius: AtchaRadius.xlAll),
+            const SizedBox(height: atchaSectionGap),
+            const SkeletonBox(width: 120, height: 20),
             const SizedBox(height: AtchaSpace.lg),
-            for (var i = 0; i < 3; i++) ...[
-              SkeletonBox.lines(2),
-              const SizedBox(height: AtchaSpace.xl),
+            for (var r = 0; r < 2; r++) ...[
+              const Row(
+                children: [
+                  Expanded(
+                    child: SkeletonBox(height: 200, radius: AtchaRadius.lgAll),
+                  ),
+                  SizedBox(width: AtchaSpace.md),
+                  Expanded(
+                    child: SkeletonBox(height: 200, radius: AtchaRadius.lgAll),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AtchaSpace.md),
             ],
           ],
         ),

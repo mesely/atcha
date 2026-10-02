@@ -4129,6 +4129,738 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Önce {partner} ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.'**
   String gameHowGuessFirst(String partner);
+
+  /// No description provided for @playHubYourTurnTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get playHubYourTurnTitle;
+
+  /// No description provided for @playHubYourTurnSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni bekleyen turlar ve rehberler'**
+  String get playHubYourTurnSubtitle;
+
+  /// No description provided for @playHubKindRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur'**
+  String get playHubKindRound;
+
+  /// No description provided for @playHubKindGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber'**
+  String get playHubKindGuide;
+
+  /// No description provided for @playHubGamesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get playHubGamesTitle;
+
+  /// No description provided for @playHubGamesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedi ayrı oyun, aynı merak'**
+  String get playHubGamesSubtitle;
+
+  /// No description provided for @playHubThemesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temalar'**
+  String get playHubThemesTitle;
+
+  /// No description provided for @playHubThemesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir konu seçin, istediğiniz oyunla oynayın'**
+  String get playHubThemesSubtitle;
+
+  /// No description provided for @playHubGuidesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberler'**
+  String get playHubGuidesTitle;
+
+  /// No description provided for @playHubGuidesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acele etmeden, adım adım birlikte'**
+  String get playHubGuidesSubtitle;
+
+  /// No description provided for @playHubIdeasSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yapacak küçük şeyler'**
+  String get playHubIdeasSubtitle;
+
+  /// No description provided for @playHubIdeasMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{+{count} fikir}}'**
+  String playHubIdeasMore(int count);
+
+  /// No description provided for @playHubAskTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorunu sor'**
+  String get playHubAskTitle;
+
+  /// No description provided for @playHubAskBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklındaki soruyu yaz. İkiniz de cevaplayınca birlikte açılır.'**
+  String get playHubAskBody;
+
+  /// No description provided for @playHubSoloEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce davet'**
+  String get playHubSoloEyebrow;
+
+  /// No description provided for @playHubGameItems.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} soru}}'**
+  String playHubGameItems(int count);
+
+  /// No description provided for @playHubThemeMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tone} · {count} soru'**
+  String playHubThemeMeta(String tone, int count);
+
+  /// No description provided for @guideCategoryConversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet'**
+  String get guideCategoryConversation;
+
+  /// No description provided for @guideCategoryAppreciation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkür'**
+  String get guideCategoryAppreciation;
+
+  /// No description provided for @guideCategoryCommunication.
+  ///
+  /// In tr, this message translates to:
+  /// **'İletişim'**
+  String get guideCategoryCommunication;
+
+  /// No description provided for @guideCategoryTrust.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güven'**
+  String get guideCategoryTrust;
+
+  /// No description provided for @guideCategoryRepair.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onarım'**
+  String get guideCategoryRepair;
+
+  /// No description provided for @guideCategoryRitual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritüel'**
+  String get guideCategoryRitual;
+
+  /// No description provided for @guideMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk'**
+  String guideMinutes(int count);
+
+  /// No description provided for @guideStepCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} adım}}'**
+  String guideStepCount(int count);
+
+  /// No description provided for @guideCompletedBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamladınız'**
+  String get guideCompletedBadge;
+
+  /// No description provided for @guideInProgressBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam ediyor'**
+  String get guideInProgressBadge;
+
+  /// No description provided for @guidesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberler'**
+  String get guidesTitle;
+
+  /// No description provided for @guidesLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte, acele etmeden yapılan kısa sohbetler ve küçük ritüeller. Her biri 5–15 dakika.'**
+  String get guidesLead;
+
+  /// No description provided for @guidesFeaturedEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam için'**
+  String get guidesFeaturedEyebrow;
+
+  /// No description provided for @guidesContinueEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığınız yerden'**
+  String get guidesContinueEyebrow;
+
+  /// No description provided for @guidesLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberler yüklenemedi.'**
+  String get guidesLoadErrorTitle;
+
+  /// No description provided for @guidesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz rehber yok.'**
+  String get guidesEmptyTitle;
+
+  /// No description provided for @guidesEmptyMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rehberler eklendikçe burada görünecek.'**
+  String get guidesEmptyMessage;
+
+  /// No description provided for @guideStepsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adımlar'**
+  String get guideStepsTitle;
+
+  /// No description provided for @guideStepRead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte okuyun'**
+  String get guideStepRead;
+
+  /// No description provided for @guideStepTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yapın'**
+  String get guideStepTogether;
+
+  /// No description provided for @guideStepAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevaplayın'**
+  String get guideStepAnswer;
+
+  /// No description provided for @guideStepAnswerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar ikiniz de yazınca açılır.'**
+  String get guideStepAnswerHint;
+
+  /// No description provided for @guideStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehbere başla'**
+  String get guideStart;
+
+  /// No description provided for @guideContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get guideContinue;
+
+  /// No description provided for @guideUnlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium ile aç'**
+  String get guideUnlock;
+
+  /// No description provided for @guideLockedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rehber Premium\'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.'**
+  String get guideLockedNote;
+
+  /// No description provided for @guideToneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rehber ikinizin onayını bekliyor.'**
+  String get guideToneTitle;
+
+  /// No description provided for @guideToneMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Flörtöz içerikler, ikiniz de Ayarlar\'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.'**
+  String get guideToneMessage;
+
+  /// No description provided for @guideToneAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlara git'**
+  String get guideToneAction;
+
+  /// No description provided for @guideNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu rehber artık yok.'**
+  String get guideNotFoundTitle;
+
+  /// No description provided for @guideLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber yüklenemedi.'**
+  String get guideLoadErrorTitle;
+
+  /// No description provided for @guideBackToGuides.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberlere dön'**
+  String get guideBackToGuides;
+
+  /// No description provided for @guideSessionProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index}/{total}'**
+  String guideSessionProgress(int index, int total);
+
+  /// No description provided for @guideSessionProgressSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {index} / {total}'**
+  String guideSessionProgressSemantics(int index, int total);
+
+  /// No description provided for @guideReadEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuyun'**
+  String get guideReadEyebrow;
+
+  /// No description provided for @guideTogetherEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte'**
+  String get guideTogetherEyebrow;
+
+  /// No description provided for @guideAnswerEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece senin cevabın'**
+  String get guideAnswerEyebrow;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get guideNext;
+
+  /// No description provided for @guideFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get guideFinish;
+
+  /// No description provided for @guideTimerStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi başlat'**
+  String get guideTimerStart;
+
+  /// No description provided for @guideTimerPause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get guideTimerPause;
+
+  /// No description provided for @guideTimerResume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürdür'**
+  String get guideTimerResume;
+
+  /// No description provided for @guideTimerDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu'**
+  String get guideTimerDone;
+
+  /// No description provided for @guideTimerSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre {time}'**
+  String guideTimerSemantics(String time);
+
+  /// No description provided for @guideSealedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın mühürlendi.'**
+  String get guideSealedTitle;
+
+  /// No description provided for @guideSealedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevaplayınca ikiniz de görürsünüz. Bu arada devam edebilirsin.'**
+  String guideSealedBody(String name);
+
+  /// No description provided for @guideReadyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız.'**
+  String get guideReadyTitle;
+
+  /// No description provided for @guideReadyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olunca cevapları birlikte açın.'**
+  String get guideReadyBody;
+
+  /// No description provided for @guideReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapları aç'**
+  String get guideReveal;
+
+  /// No description provided for @guideSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get guideSave;
+
+  /// No description provided for @guideSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get guideSaved;
+
+  /// No description provided for @guideDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte tamamladınız.'**
+  String get guideDoneTitle;
+
+  /// No description provided for @guideDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} cevap birlikte açıldı. Kaydettikleriniz Biz\'de sizi bekliyor.}}'**
+  String guideDoneBody(int count);
+
+  /// No description provided for @guideWaitingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin kısmın tamam.'**
+  String get guideWaitingTitle;
+
+  /// No description provided for @guideWaitingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bitirince cevaplar ikiniz için açılır.'**
+  String guideWaitingBody(String name);
+
+  /// No description provided for @guidePartnerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} · {done}/{total}'**
+  String guidePartnerProgress(String name, int done, int total);
+
+  /// No description provided for @guideBackToPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna\'ya dön'**
+  String get guideBackToPlay;
+
+  /// No description provided for @guideAnswersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız'**
+  String get guideAnswersTitle;
+
+  /// No description provided for @themesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temalar'**
+  String get themesTitle;
+
+  /// No description provided for @themesLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.'**
+  String get themesLead;
+
+  /// No description provided for @themesLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temalar yüklenemedi.'**
+  String get themesLoadErrorTitle;
+
+  /// No description provided for @themeToneLightTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif ve eğlenceli'**
+  String get themeToneLightTitle;
+
+  /// No description provided for @themeToneDeepTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derin sohbetler'**
+  String get themeToneDeepTitle;
+
+  /// No description provided for @themeToneFlirtyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece ikiniz'**
+  String get themeToneFlirtyTitle;
+
+  /// No description provided for @themeQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} soru}}'**
+  String themeQuestions(int count);
+
+  /// No description provided for @themePlayAsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu temayı şöyle oynayın'**
+  String get themePlayAsTitle;
+
+  /// No description provided for @themeFullRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam tur'**
+  String get themeFullRound;
+
+  /// No description provided for @themeShortRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa tur'**
+  String get themeShortRound;
+
+  /// No description provided for @themeGuidesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu temanın rehberleri'**
+  String get themeGuidesTitle;
+
+  /// No description provided for @themeLockedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tema Premium\'da.'**
+  String get themeLockedTitle;
+
+  /// No description provided for @themeLockedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.'**
+  String get themeLockedBody;
+
+  /// No description provided for @themeNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tema artık yok.'**
+  String get themeNotFoundTitle;
+
+  /// No description provided for @gameHowTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl oynanır'**
+  String get gameHowTitle;
+
+  /// No description provided for @gameHowPredict1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda önce kendin için cevapla.'**
+  String get gameHowPredict1;
+
+  /// No description provided for @gameHowPredict2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra {name} ne der, tahmin et.'**
+  String gameHowPredict2(String name);
+
+  /// No description provided for @gameHowPredict3.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bitirince tahminler birlikte açılır.'**
+  String get gameHowPredict3;
+
+  /// No description provided for @gameHowMatch1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda seçimini yap.'**
+  String get gameHowMatch1;
+
+  /// No description provided for @gameHowMatch2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin de kendi seçimini yapar, birbirinizi görmeden.'**
+  String get gameHowMatch2;
+
+  /// No description provided for @gameHowMatch3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitince aynı yerde buluşup buluşmadığınızı görün.'**
+  String get gameHowMatch3;
+
+  /// No description provided for @gameHowWho1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda ikinizden birini seç.'**
+  String get gameHowWho1;
+
+  /// No description provided for @gameHowWho2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin de seçer, birbirinizi görmeden.'**
+  String get gameHowWho2;
+
+  /// No description provided for @gameHowWho3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitince aynı kişiyi gösterip göstermediğinizi görün.'**
+  String get gameHowWho3;
+
+  /// No description provided for @gamePackPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir konu seçin'**
+  String get gamePackPick;
+
+  /// No description provided for @gameMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{questions} soru · {packs} konu'**
+  String gameMeta(int questions, int packs);
+
+  /// No description provided for @gameFreeToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz planda günde {count} tur. Premium ile sınırsız.'**
+  String gameFreeToday(int count);
+
+  /// No description provided for @gameLimitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük bu kadar.'**
+  String get gameLimitTitle;
+
+  /// No description provided for @ideasFeaturedEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta için'**
+  String get ideasFeaturedEyebrow;
+
+  /// No description provided for @ideasShortShelf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa ve tatlı'**
+  String get ideasShortShelf;
+
+  /// No description provided for @ideasShortShelfSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir saatten kısa'**
+  String get ideasShortShelfSubtitle;
+
+  /// No description provided for @ideasSavedShelf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydettikleriniz'**
+  String get ideasSavedShelf;
+
+  /// No description provided for @ideasAllTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm fikirler'**
+  String get ideasAllTitle;
+
+  /// No description provided for @ideasResultCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} fikir}}'**
+  String ideasResultCount(int count);
+
+  /// No description provided for @ideasMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk'**
+  String ideasMinutes(int count);
+
+  /// No description provided for @ideasHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sa'**
+  String ideasHours(int count);
+
+  /// No description provided for @ideasBudgetFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get ideasBudgetFree;
+
+  /// No description provided for @ideasBudgetLow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük bütçe'**
+  String get ideasBudgetLow;
+
+  /// No description provided for @ideasBudgetMid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta bütçe'**
+  String get ideasBudgetMid;
+
+  /// No description provided for @ideasLockedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Premium ile {count} fikir daha}}'**
+  String ideasLockedTitle(int count);
+
+  /// No description provided for @ideasLockedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu kaçamaklarından evde sürprizlere.'**
+  String get ideasLockedBody;
+
+  /// No description provided for @ideasSaveSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet: {title}'**
+  String ideasSaveSemantics(String title);
+
+  /// No description provided for @ideasUnsaveSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi: {title}. Kaldırmak için dokun.'**
+  String ideasUnsaveSemantics(String title);
+
+  /// No description provided for @ideasFiltersLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreler'**
+  String get ideasFiltersLabel;
+
+  /// No description provided for @ideasDetailTags.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiketler'**
+  String get ideasDetailTags;
+
+  /// No description provided for @gameHowGuess1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda önce {name} ne der, tahmin et.'**
+  String gameHowGuess1(String name);
+
+  /// No description provided for @gameHowGuess2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra kendi cevabını ver.'**
+  String get gameHowGuess2;
 }
 
 class _AppLocalizationsDelegate

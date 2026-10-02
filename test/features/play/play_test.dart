@@ -428,6 +428,12 @@ void main() {
           BackendCode.freeLimitReached,
         );
         await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
+        // Centered, so the pinned "Başla" bar can't cover the card.
+        await Scrollable.ensureVisible(
+          tester.element(find.text('Derin')),
+          alignment: 0.5,
+        );
+        await tester.pump();
         await tester.tap(find.text('Derin'));
         await tester.pump();
         await tester.tap(find.text('Başla'));
@@ -440,6 +446,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text("Premium'a bak"), findsOneWidget);
+        await tester.pump(const Duration(seconds: 1));
       },
     );
 
@@ -504,16 +511,21 @@ void main() {
         await tester.pump();
         expect(find.text('Bir müze ya da sergi'), findsNothing);
 
-        await tester.tap(find.text('Kaydet').first);
+        final save = find.bySemanticsLabel('Kaydet: Gün batımı yürüyüşü');
+        await tester.ensureVisible(save.first);
+        await tester.tap(save.first);
         await tester.pump();
         expect(kit.ideas.calls.single, ('di_gun_batimi', true));
-        expect(find.text('Kaydedildi'), findsOneWidget);
+        final saved = find.bySemanticsLabel(
+          'Kaydedildi: Gün batımı yürüyüşü. Kaldırmak için dokun.',
+        );
+        expect(saved, findsWidgets);
 
         kit.ideas.saveFailure = const OfflineFailure();
-        await tester.tap(find.text('Kaydedildi'));
+        await tester.tap(saved.first);
         await tester.pump();
         await tester.pump();
-        expect(find.text('Kaydedildi'), findsOneWidget, reason: 'reverted');
+        expect(saved, findsWidgets, reason: 'reverted');
       },
     );
 

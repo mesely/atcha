@@ -23,6 +23,9 @@ class FakeGuidesRepository implements GuidesRepository {
 
   AppFailure? catalogFailure;
 
+  /// Refusals of [fetchGuide] by guide id (e.g. `tone_not_enabled`).
+  final Map<String, AppFailure> guideFailures = {};
+
   /// Thrown by the next [startGuide].
   AppFailure? startFailure;
   String nextActivityId = 'guide-act-new';
@@ -38,6 +41,8 @@ class FakeGuidesRepository implements GuidesRepository {
 
   @override
   Future<Guide> fetchGuide(String guideId) async {
+    final refusal = guideFailures[guideId];
+    if (refusal != null) throw refusal;
     if (catalog.guide(guideId)?.locked ?? false) {
       throw const BackendFailure(BackendCode.premiumRequired);
     }
