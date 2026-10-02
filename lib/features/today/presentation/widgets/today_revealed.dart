@@ -133,25 +133,22 @@ class TodayRevealed extends StatelessWidget {
           _PartnerNote(name: partnerName, note: partnerNote!),
         ],
         const SizedBox(height: AtchaSpace.x2l),
-        if (reacted)
-          ReactionMoment(
-            reaction: myReaction!,
-            partnerName: partnerName,
-            partnerReaction: partnerReaction,
-          )
-        else ...[
+        if (!reacted) ...[
           Text(
             l10n.todayRevealedCopy,
             style: type.subhead.copyWith(color: colors.textSecondary),
           ),
-          const SizedBox(height: AtchaSpace.md),
-          ReactionBar(
-            selected: myReaction,
-            onChanged: onReact,
-            partnerName: partnerName,
-            partnerReaction: partnerReaction,
-          ),
+          const SizedBox(height: AtchaSpace.lg),
         ],
+        // Reacting lands right here (the chosen bubble springs and lights);
+        // your partner's pick wears their circle.
+        ReactionBar(
+          selected: myReaction,
+          onChanged: onReact,
+          partnerName: partnerName,
+          partnerReaction: partnerReaction,
+        ),
+        const SizedBox(height: AtchaSpace.md),
         const SizedBox(height: AtchaSpace.sm),
         TodaySecondaryLine(label: l10n.todaySeeAll, onPressed: onOpen),
       ],

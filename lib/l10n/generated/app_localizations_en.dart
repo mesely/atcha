@@ -3229,4 +3229,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String deckSaid(String name, String pick) {
     return '$name said “$pick”';
   }
+
+  @override
+  String get todayModuleDateUnitLeft => 'days to go';
+
+  @override
+  String askFor(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String get askFormatLabel => 'How will you answer?';
+
+  @override
+  String get askLockedSample =>
+      'When you picture us growing old together, what comes to mind first?';
+
+  @override
+  String get askAskedByYou => 'You asked';
+
+  @override
+  String askAskedByPartner(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get askSoloLead =>
+      'Once your partner joins, questions travel between the two of you.';
 }

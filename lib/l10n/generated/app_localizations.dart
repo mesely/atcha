@@ -5209,6 +5209,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} “{pick}” dedi'**
   String deckSaid(String name, String pick);
+
+  /// No description provided for @todayModuleDateUnitLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün kaldı'**
+  String get todayModuleDateUnitLeft;
+
+  /// No description provided for @askFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için'**
+  String askFor(String name);
+
+  /// No description provided for @askFormatLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl cevaplasınız?'**
+  String get askFormatLabel;
+
+  /// No description provided for @askLockedSample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yaşlandığımızı düşününce aklına ilk ne geliyor?'**
+  String get askLockedSample;
+
+  /// No description provided for @askAskedByYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen sordun'**
+  String get askAskedByYou;
+
+  /// No description provided for @askAskedByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sordu'**
+  String askAskedByPartner(String name);
+
+  /// No description provided for @askSoloLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca sorular ikinizin arasında gidip gelir.'**
+  String get askSoloLead;
 }
 
 class _AppLocalizationsDelegate

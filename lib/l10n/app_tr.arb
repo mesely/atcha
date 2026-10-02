@@ -2106,5 +2106,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "todayModuleDateUnitLeft": "gün kaldı",
+  "askFor": "{name} için",
+  "@askFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askFormatLabel": "Nasıl cevaplasınız?",
+  "askLockedSample": "Birlikte yaşlandığımızı düşününce aklına ilk ne geliyor?",
+  "askAskedByYou": "Sen sordun",
+  "askAskedByPartner": "{name} sordu",
+  "@askAskedByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askSoloLead": "Partnerin katılınca sorular ikinizin arasında gidip gelir."
 }

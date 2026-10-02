@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
@@ -92,78 +94,110 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     final questions = ref.watch(askedQuestionsProvider);
     final connected = session?.isConnected == true;
     final premium = entitlement.value?.isPremium == true;
-    final canWrite = connected && premium;
+    final canWrite =
+        connected && premium && !entitlement.isLoading && !entitlement.hasError;
     final locale = Localizations.localeOf(context).languageCode;
+    final myName = session?.me.firstName ?? '';
+    final partnerName = session?.partner?.firstName.isNotEmpty == true
+        ? session!.partner!.firstName
+        : l10n.partnerFallbackName;
+
+    final Widget sheet;
+    if (!connected) {
+      sheet = _QuestionSheet(
+        myName: myName,
+        partnerName: null,
+        tilt: -0.012,
+        child: _SheetMessage(
+          sample: l10n.askLockedSample,
+          message: l10n.askPartnerRequired,
+        ),
+      );
+    } else if (entitlement.isLoading) {
+      sheet = SkeletonBox.lines(3);
+    } else if (entitlement.hasError) {
+      sheet = ErrorState(
+        message: mapError(entitlement.error!).message(l10n),
+        onRetry: () => ref.invalidate(entitlementProvider),
+      );
+    } else if (!premium) {
+      sheet = _QuestionSheet(
+        myName: myName,
+        partnerName: partnerName,
+        tilt: -0.012,
+        child: _SheetMessage(
+          sample: l10n.askLockedSample,
+          message: l10n.askPremium,
+          premium: true,
+        ),
+      );
+    } else {
+      sheet = _QuestionSheet(
+        myName: myName,
+        partnerName: partnerName,
+        child: _PromptField(
+          controller: _prompt,
+          enabled: !_sending,
+          onChanged: (_) => _changed(),
+        ),
+      );
+    }
+
+    final Widget? action = !connected
+        ? AtchaButton.primary(
+            label: l10n.todayInvite,
+            icon: AtchaIcons.link,
+            onPressed: () => context.push(Routes.connect),
+          )
+        : canWrite
+        ? AtchaButton.primary(
+            label: l10n.askSend,
+            icon: AtchaIcons.send,
+            loading: _sending,
+            onPressed: _draft.isValid && !_sending ? _send : null,
+          )
+        : !premium && !entitlement.isLoading && !entitlement.hasError
+        ? AtchaButton.primary(
+            label: l10n.askExplorePremium,
+            icon: AtchaIcons.premium,
+            onPressed: () async {
+              await context.push(Routes.premium(source: 'custom_question'));
+              if (mounted) ref.invalidate(entitlementProvider);
+            },
+          )
+        : null;
+
     return AtchaPage(
-      title: l10n.askTitle,
       notice: _error,
+      bottom: action,
       onRefresh: () async {
         ref.invalidate(askedQuestionsProvider);
         await ref.read(askedQuestionsProvider.future);
       },
       children: [
-        AtchaPageTitle(title: l10n.askTitle, lead: l10n.askLead),
-        const SizedBox(height: AtchaSpace.xl),
-        if (!connected) ...[
-          Text(l10n.askPartnerRequired, style: context.type.body),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.primary(
-            label: l10n.todayInvite,
-            onPressed: () => context.push(Routes.connect),
-          ),
-        ] else if (entitlement.isLoading) ...[
-          SkeletonBox.lines(2),
-        ] else if (entitlement.hasError) ...[
-          ErrorState(
-            message: mapError(entitlement.error!).message(l10n),
-            onRetry: () => ref.invalidate(entitlementProvider),
-          ),
-        ] else if (!premium) ...[
+        AtchaPageTitle(
+          title: l10n.askTitle,
+          lead: connected ? l10n.askLead : l10n.askSoloLead,
+        ),
+        const SizedBox(height: AtchaSpace.x2l),
+        sheet,
+        if (canWrite) ...[
+          const SizedBox(height: AtchaSpace.x2l),
           Text(
-            l10n.askPremium,
-            style: context.type.body.copyWith(
-              color: context.colors.textSecondary,
+            l10n.askFormatLabel,
+            style: context.type.headline.copyWith(
+              color: context.colors.textPrimary,
             ),
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.primary(
-            label: l10n.askExplorePremium,
-            onPressed: () async {
-              await context.push(Routes.premium(source: 'custom_question'));
-              if (mounted) ref.invalidate(entitlementProvider);
-            },
-          ),
-        ],
-        if (canWrite) ...[
-          AtchaTextArea(
-            controller: _prompt,
-            maxLength: askPromptMax,
-            label: l10n.askPrompt,
-            hint: l10n.askHint,
-            enabled: !_sending,
-            onChanged: (_) => _changed(),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final format in AskFormat.values)
-                AtchaChip(
-                  label: switch (format) {
-                    AskFormat.text => l10n.askText,
-                    AskFormat.choice => l10n.askChoice,
-                    AskFormat.binary => l10n.askBinary,
+          const SizedBox(height: AtchaSpace.md),
+          _FormatPicker(
+            selected: _format,
+            onChanged: _sending
+                ? null
+                : (format) {
+                    _format = format;
+                    _changed();
                   },
-                  selected: _format == format,
-                  onPressed: _sending
-                      ? null
-                      : () {
-                          _format = format;
-                          _changed();
-                        },
-                ),
-            ],
           ),
           if (_format != AskFormat.text) ...[
             for (
@@ -172,106 +206,588 @@ class _AskScreenState extends ConsumerState<AskScreen> {
               i++
             ) ...[
               const SizedBox(height: AtchaSpace.md),
-              AtchaTextField(
-                controller: _options[i],
-                maxLength: askOptionMax,
-                label: l10n.askOption(i + 1),
-                enabled: !_sending,
-                onChanged: (_) => _changed(),
+              Row(
+                children: [
+                  _OptionLetter(index: i),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(
+                    child: AtchaTextField(
+                      controller: _options[i],
+                      maxLength: askOptionMax,
+                      hint: l10n.askOption(i + 1),
+                      enabled: !_sending,
+                      textCapitalization: TextCapitalization.sentences,
+                      onChanged: (_) => _changed(),
+                    ),
+                  ),
+                ],
               ),
             ],
-            if (_format == AskFormat.choice) ...[
-              if (_optionCount < 4)
-                AtchaButton.tertiary(
-                  label: l10n.askAddOption,
-                  onPressed: _sending
-                      ? null
-                      : () {
-                          _optionCount++;
-                          _changed();
-                        },
-                ),
-              if (_optionCount > 2)
-                AtchaButton.tertiary(
-                  label: l10n.askRemoveOption,
-                  onPressed: _sending
-                      ? null
-                      : () {
-                          _optionCount--;
-                          _changed();
-                        },
-                ),
-            ],
+            if (_format == AskFormat.choice)
+              Wrap(
+                spacing: AtchaSpace.sm,
+                children: [
+                  if (_optionCount < 4)
+                    AtchaButton.tertiary(
+                      label: l10n.askAddOption,
+                      icon: AtchaIcons.add,
+                      compact: true,
+                      onPressed: _sending
+                          ? null
+                          : () {
+                              _optionCount++;
+                              _changed();
+                            },
+                    ),
+                  if (_optionCount > 2)
+                    AtchaButton.tertiary(
+                      label: l10n.askRemoveOption,
+                      icon: AtchaIcons.remove,
+                      compact: true,
+                      onPressed: _sending
+                          ? null
+                          : () {
+                              _optionCount--;
+                              _changed();
+                            },
+                    ),
+                ],
+              ),
           ],
           if (_draft.problem != null && _prompt.text.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.md),
-            Text(
-              l10n.askInvalid,
-              style: context.type.caption.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ],
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
-            label: l10n.askSend,
-            loading: _sending,
-            onPressed: _draft.isValid && !_sending ? _send : null,
-          ),
-        ],
-        const SizedBox(height: AtchaSpace.x3l),
-        Text(l10n.askRecent, style: context.type.title3),
-        const SizedBox(height: AtchaSpace.lg),
-        ...questions.when(
-          loading: () => [SkeletonBox.lines(3)],
-          error: (e, _) => [
-            ErrorState(
-              message: mapError(e).message(l10n),
-              onRetry: () => ref.invalidate(askedQuestionsProvider),
-            ),
-          ],
-          data: (rows) => rows.isEmpty
-              ? [
-                  Text(
-                    l10n.askEmpty,
-                    style: context.type.body.copyWith(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  AtchaIcons.info,
+                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  color: context.colors.textSecondary,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(
+                  child: Text(
+                    l10n.askInvalid,
+                    style: context.type.footnote.copyWith(
                       color: context.colors.textSecondary,
                     ),
                   ),
-                ]
-              : [
-                  for (final row in rows) ...[
-                    AtchaCard(
-                      onPressed: () async {
-                        await context.push(Routes.answer(row.item.id));
-                        if (mounted) ref.invalidate(askedQuestionsProvider);
-                      },
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            row.item.prompt.resolve(locale),
-                            style: context.type.headline,
-                          ),
-                          const SizedBox(height: AtchaSpace.sm),
-                          Text(
-                            row.revealed
-                                ? l10n.askRevealed
-                                : row.yourTurn
-                                ? l10n.askYourTurn
-                                : l10n.askWaiting,
-                            style: context.type.caption.copyWith(
-                              color: context.colors.textSecondary,
-                            ),
-                          ),
-                        ],
+                ),
+              ],
+            ),
+          ],
+        ],
+        if (connected) ...[
+          const SizedBox(height: AtchaSpace.x3l),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.askRecent,
+              style: context.type.title3.copyWith(
+                color: context.colors.textPrimary,
+              ),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.md),
+          ...questions.when(
+            loading: () => [SkeletonBox.lines(3)],
+            error: (e, _) => [
+              ErrorState(
+                message: mapError(e).message(l10n),
+                onRetry: () => ref.invalidate(askedQuestionsProvider),
+                compact: true,
+              ),
+            ],
+            data: (rows) => rows.isEmpty
+                ? [
+                    Text(
+                      l10n.askEmpty,
+                      style: context.type.callout.copyWith(
+                        color: context.colors.textSecondary,
                       ),
                     ),
-                    const SizedBox(height: AtchaSpace.md),
+                  ]
+                : [
+                    for (final (i, row) in rows.indexed)
+                      _AskedRow(
+                        prompt: row.item.prompt.resolve(locale),
+                        askerName: row.askedByMe ? myName : partnerName,
+                        askedByMe: row.askedByMe,
+                        status: row.revealed
+                            ? _AskStatus.revealed
+                            : row.yourTurn
+                            ? _AskStatus.yourTurn
+                            : _AskStatus.waiting,
+                        last: i == rows.length - 1,
+                        onPressed: () async {
+                          await context.push(Routes.answer(row.item.id));
+                          if (mounted) ref.invalidate(askedQuestionsProvider);
+                        },
+                      ),
                   ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The question as a sheet of paper passed from you to your partner: your
+/// circle, an arrow, theirs ("Emre için"), and a speech balloon bleeding
+/// off the corner. Without a partner, their place is a waiting ring.
+class _QuestionSheet extends StatelessWidget {
+  const _QuestionSheet({
+    required this.myName,
+    required this.partnerName,
+    required this.child,
+    this.tilt = 0,
+  });
+
+  final String myName;
+  final String? partnerName;
+  final Widget child;
+  final double tilt;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PaperCard(
+          tilt: tilt,
+          stack: 1,
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.xl,
+            AtchaSpace.xl,
+            AtchaSpace.xl,
+            AtchaSpace.lg,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Avatar(initial: myName, size: AtchaSpace.x2l),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AtchaSpace.xs,
+                    ),
+                    child: Icon(
+                      AtchaIcons.forward,
+                      size: AtchaIcons.sizeSmall,
+                      color: colors.onPaperTertiary,
+                    ),
+                  ),
+                  Avatar(
+                    initial: partnerName,
+                    role: AvatarRole.partner,
+                    waiting: partnerName == null,
+                    size: AtchaSpace.x2l,
+                  ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  if (partnerName != null)
+                    Flexible(
+                      child: Text(
+                        l10n.askFor(partnerName!),
+                        style: type.subhead.copyWith(
+                          color: colors.roseDeep,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  // Room for the balloon in the corner.
+                  const SizedBox(width: AtchaSpace.x4l),
                 ],
+              ),
+              const SizedBox(height: AtchaSpace.lg),
+              child,
+            ],
+          ),
+        ),
+        const Positioned(
+          right: -AtchaSpace.md,
+          top: -AtchaSpace.x2l,
+          child: ArtObject(AtchaObject.speechBalloon, tilt: 10),
         ),
       ],
+    );
+  }
+}
+
+/// Where you write: bare ink on the paper, the question-sized type, the
+/// count in the corner.
+class _PromptField extends StatelessWidget {
+  const _PromptField({
+    required this.controller,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final TextEditingController controller;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final style = type.title3.copyWith(color: colors.onPaper);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: controller,
+          enabled: enabled,
+          minLines: 3,
+          maxLines: null,
+          maxLength: askPromptMax,
+          maxLengthEnforcement: MaxLengthEnforcement.enforced,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          style: style,
+          cursorColor: colors.wine700,
+          decoration: atchaBareInputDecoration(
+            context,
+            hint: l10n.askHint,
+          ).copyWith(hintStyle: style.copyWith(color: colors.onPaperTertiary)),
+          onChanged: onChanged,
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) {
+            final used = controller.text.characters.length;
+            return Semantics(
+              label: l10n.charactersRemaining(askPromptMax - used),
+              excludeSemantics: true,
+              child: Text(
+                '$used / $askPromptMax',
+                textAlign: TextAlign.end,
+                style: type
+                    .tabular(type.caption)
+                    .copyWith(color: colors.onPaperTertiary),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+/// A sheet you can't write on yet: a sample question, faded, and why.
+class _SheetMessage extends StatelessWidget {
+  const _SheetMessage({
+    required this.sample,
+    required this.message,
+    this.premium = false,
+  });
+
+  final String sample;
+  final String message;
+  final bool premium;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(
+          child: Text(
+            sample,
+            style: type.title3.copyWith(
+              color: colors.onPaper.withValues(alpha: 0.38),
+            ),
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        Divider(height: 1, color: colors.paperBorder),
+        const SizedBox(height: AtchaSpace.md),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Icon(
+                premium ? AtchaIcons.crownFill : AtchaIcons.link,
+                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                color: premium
+                    ? Color.lerp(colors.champagne, colors.onPaper, 0.45)
+                    : colors.onPaperSecondary,
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Expanded(
+              child: Text(
+                message,
+                style: type.subhead.copyWith(color: colors.onPaperSecondary),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Three ways to answer, as three small cards with their shape drawn in
+/// a glyph. The chosen one becomes paper.
+class _FormatPicker extends StatelessWidget {
+  const _FormatPicker({required this.selected, required this.onChanged});
+
+  final AskFormat selected;
+  final ValueChanged<AskFormat>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, format) in AskFormat.values.indexed) ...[
+          if (i > 0) const SizedBox(width: AtchaSpace.sm),
+          Expanded(
+            child: _FormatTile(
+              label: switch (format) {
+                AskFormat.text => l10n.askText,
+                AskFormat.choice => l10n.askChoice,
+                AskFormat.binary => l10n.askBinary,
+              },
+              icon: switch (format) {
+                AskFormat.text => AtchaIcons.stepAnswer,
+                AskFormat.choice => AtchaIcons.themes,
+                AskFormat.binary => AtchaIcons.thisOrThat,
+              },
+              selected: format == selected,
+              onPressed: onChanged == null ? null : () => onChanged!(format),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _FormatTile extends StatelessWidget {
+  const _FormatTile({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final motion = context.motion;
+    final ink = selected ? colors.onPaper : colors.textPrimary;
+    return AtchaPressable(
+      onPressed: onPressed,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      builder: (context, state) => AnimatedContainer(
+        duration: motion.base,
+        curve: motion.curve,
+        constraints: const BoxConstraints(
+          minHeight: AtchaSpace.x5l + AtchaSpace.sm,
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.sm,
+          vertical: AtchaSpace.md,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.mdAll,
+          color: selected
+              ? colors.paper
+              : colors.textPrimary.withValues(
+                  alpha: state.highlighted ? 0.1 : 0.05,
+                ),
+          border: Border.all(
+            color: selected ? colors.paperBorder : colors.glassBorder,
+          ),
+          boxShadow: selected ? colors.paperShadow : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              selected ? AtchaIcons.fillOf(icon) : icon,
+              size: AtchaIcons.scaled(context, AtchaIcons.size),
+              color: selected ? colors.roseDeep : colors.textSecondary,
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: context.type.footnote.copyWith(
+                color: ink,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum _AskStatus { yourTurn, waiting, revealed }
+
+/// One question between you: who asked it (their circle), the question,
+/// and where it stands. No card; hairlines between.
+class _AskedRow extends StatelessWidget {
+  const _AskedRow({
+    required this.prompt,
+    required this.askerName,
+    required this.askedByMe,
+    required this.status,
+    required this.last,
+    required this.onPressed,
+  });
+
+  final String prompt;
+  final String askerName;
+  final bool askedByMe;
+  final _AskStatus status;
+  final bool last;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final (statusLabel, statusColor, statusIcon) = switch (status) {
+      _AskStatus.yourTurn => (
+        l10n.askYourTurn,
+        colors.rose,
+        AtchaIcons.stepAnswer,
+      ),
+      _AskStatus.waiting => (
+        l10n.askWaiting,
+        colors.textTertiary,
+        AtchaIcons.waiting,
+      ),
+      _AskStatus.revealed => (
+        l10n.askRevealed,
+        colors.sage,
+        AtchaIcons.success,
+      ),
+    };
+    final asker = askedByMe
+        ? l10n.askAskedByYou
+        : l10n.askAskedByPartner(askerName);
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: '$asker. $prompt. $statusLabel',
+      excludeChildSemantics: true,
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => Container(
+        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.lg),
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: colors.borderSubtle),
+            bottom: last
+                ? BorderSide(color: colors.borderSubtle)
+                : BorderSide.none,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Avatar(
+              initial: askerName,
+              role: askedByMe ? AvatarRole.you : AvatarRole.partner,
+              size: AtchaSpace.x2l,
+            ),
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    asker,
+                    style: type.caption.copyWith(color: colors.textTertiary),
+                  ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    prompt,
+                    style: type.headline.copyWith(color: colors.textPrimary),
+                  ),
+                  const SizedBox(height: AtchaSpace.sm),
+                  Row(
+                    children: [
+                      Icon(
+                        statusIcon,
+                        size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                        color: statusColor,
+                      ),
+                      const SizedBox(width: AtchaSpace.xs),
+                      Flexible(
+                        child: Text(
+                          statusLabel,
+                          style: type.footnote.copyWith(
+                            color: statusColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.lg),
+              child: Icon(
+                AtchaIcons.chevron,
+                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                color: colors.textTertiary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A, B, C, D in a small coin, the way the options will look when answered.
+class _OptionLetter extends StatelessWidget {
+  const _OptionLetter({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      width: AtchaSpace.xl + AtchaSpace.xs,
+      height: AtchaSpace.xl + AtchaSpace.xs,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: colors.textPrimary.withValues(alpha: 0.1),
+      ),
+      child: Text(
+        String.fromCharCode(0x41 + index),
+        style: context.type.caption.copyWith(color: colors.textSecondary),
+      ),
     );
   }
 }

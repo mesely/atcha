@@ -113,7 +113,11 @@ void main() {
       at: faceAt(DailyFaces.prediction),
       act: (s) async {
         await s.tapText(s.t.answerNextGuess);
-        await s.tapText('Her şeyi anlatmak');
+        // Tap where a thumb would, without ensureVisible scrolling the
+        // page to put the option at the top.
+        await s.tester.tap(find.text('Her şeyi anlatmak'));
+        await s.settle();
+        expect(find.text(s.t.lockedYourCopy), findsOneWidget);
       },
     );
 

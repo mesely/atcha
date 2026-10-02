@@ -1,0 +1,170 @@
+import 'package:atcha/app/router.dart';
+import 'package:atcha/design/design.dart';
+import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
+import 'package:atcha/features/custom_question/domain/custom_question.dart';
+import 'package:atcha/features/custom_question/presentation/ask_screen.dart';
+import 'package:atcha/features/premium/data/entitlement_repository.dart';
+import 'package:atcha/features/premium/domain/entitlement.dart';
+import 'package:atcha/features/session/domain/session_snapshot.dart';
+import 'package:atcha/features/session/presentation/session_controller.dart';
+import 'package:atcha/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../fakes/daily_ritual_harness.dart';
+import '../../fakes/fake_round4_repositories.dart';
+import '../../fakes/fake_session_repository.dart';
+import '../../helpers/pump.dart';
+
+Future<FakeCustomQuestionRepository> pumpAsk(
+  WidgetTester tester, {
+  SessionSnapshot? session,
+  bool premium = true,
+  List<AskedQuestion> asked = const [],
+}) async {
+  final view = tester.view;
+  view.physicalSize =
+      AtchaDevice.standard.size * AtchaDevice.standard.pixelRatio;
+  view.devicePixelRatio = AtchaDevice.standard.pixelRatio;
+  addTearDown(view.reset);
+
+  final repo = FakeCustomQuestionRepository(
+    premium: premium,
+    asked: [...asked],
+  );
+  Widget stub(String name) => Scaffold(body: Center(child: Text(name)));
+  final router = GoRouter(
+    initialLocation: Routes.ask,
+    routes: [
+      GoRoute(path: Routes.ask, builder: (_, _) => const AskScreen()),
+      GoRoute(
+        path: '/answer/:itemId',
+        builder: (_, state) => stub('answer ${state.pathParameters['itemId']}'),
+      ),
+      GoRoute(path: Routes.connect, builder: (_, _) => stub('connect')),
+      GoRoute(path: '/premium', builder: (_, _) => stub('premium')),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: [
+        sessionProvider.overrideWith(
+          () => FixedSession(session ?? TestSessions.connected()),
+        ),
+        entitlementProvider.overrideWith(
+          (ref) async => premium
+              ? const Entitlement(isPremium: true, purchasedByMe: true)
+              : Entitlement.free,
+        ),
+        customQuestionRepositoryProvider.overrideWithValue(repo),
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: buildAtchaTheme(Brightness.light),
+        locale: const Locale('tr'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        routerConfig: router,
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  return repo;
+}
+
+void main() {
+  testWidgets('premium: write, pick a format, send, land on the answer', (
+    tester,
+  ) async {
+    final repo = await pumpAsk(tester);
+    final send = find.widgetWithText(AtchaButton, 'Soruyu gönder');
+    expect(tester.widget<AtchaButton>(send).onPressed, isNull);
+
+    await tester.enterText(
+      find.byType(EditableText).first,
+      'Bu hafta seni en çok ne mutlu etti?',
+    );
+    await tester.pump();
+    expect(find.textContaining('için'), findsOneWidget, reason: 'for partner');
+
+    // Two options: the binary format shows exactly two fields.
+    await tester.tap(find.text('İkisinden biri'));
+    await tester.pump();
+    expect(find.byType(EditableText), findsNWidgets(3));
+    await tester.enterText(find.byType(EditableText).at(1), 'Deniz');
+    await tester.enterText(find.byType(EditableText).at(2), 'Dağ');
+    await tester.pump();
+
+    await tester.tap(send);
+    await tester.pumpAndSettle();
+    expect(repo.drafts.single.format, AskFormat.binary);
+    expect(repo.drafts.single.options, ['Deniz', 'Dağ']);
+    expect(find.text('answer ask-item-1'), findsOneWidget);
+  });
+
+  testWidgets('not premium: a sample sheet and the way to Premium', (
+    tester,
+  ) async {
+    await pumpAsk(tester, premium: false);
+    expect(find.byType(EditableText), findsNothing);
+    expect(
+      find.text('Kendi sorularınızı sormak Atcha Premium’a dahil.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Premium’u keşfet'));
+    await tester.pumpAndSettle();
+    expect(find.text('premium'), findsOneWidget);
+  });
+
+  testWidgets('no partner: the invite, nothing to write yet', (tester) async {
+    await pumpAsk(tester, session: TestSessions.solo());
+    expect(find.byType(EditableText), findsNothing);
+    expect(
+      find.text('Bu soruyu paylaşmak için önce partnerinle bağlan.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Partnerini davet et'));
+    await tester.pumpAndSettle();
+    expect(find.text('connect'), findsOneWidget);
+  });
+
+  testWidgets('the questions between you say who asked and where they stand', (
+    tester,
+  ) async {
+    AskedQuestion q(String id, {required bool byMe, bool revealed = false}) =>
+        AskedQuestion.fromJson({
+          'id': 'act-$id',
+          'created_by_me': byMe,
+          'created_at': '2026-10-01T10:00:00Z',
+          'item': {
+            'id': 'item-$id',
+            'prompt': {'tr': 'Soru $id', 'en': 'Q $id'},
+            'format': 'text',
+            'my_answered': revealed,
+            'partner_answered': true,
+            'revealed': revealed,
+          },
+        });
+    await pumpAsk(
+      tester,
+      asked: [q('1', byMe: false), q('2', byMe: true, revealed: true)],
+    );
+    await tester.ensureVisible(find.text('Soru 2'));
+    await tester.pump();
+    expect(find.text('Sıra sende'), findsOneWidget);
+    expect(find.text('Birlikte açıldı'), findsOneWidget);
+    expect(find.text('Sen sordun'), findsOneWidget);
+    expect(find.textContaining('sordu'), findsNWidgets(2));
+  });
+}
