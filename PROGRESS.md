@@ -14,9 +14,9 @@ see its commit message for every resolution and why.
 | A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, "Biraz daha biz" modules | modules are four near-identical wine tiles with corner art; subtitles truncate at 360 pt; lower half of unanswered states still thin |
 | B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | intro topic tiles sit under the pinned "Başla" bar; intro lacks the question/topic counts |
 | C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
-| D Memories + dates | not on the branch (the other session's agents never pushed); to do | |
-| E Biz + insights + saved | not on the branch; to do | |
-| F Onboarding/auth/connect | to do | |
+| D Memories + dates | Memories: photo-led gallery with month dividers, editorial detail, full-screen viewer, fast-save fix (other session, `a9593c7`); 'Anı ekle' moved into the gallery header (no overlap, `f91f385`). Important Dates: countdown hero, anniversary row, calendar tiles by month, art kind picker, recovered from the D worktree WIP (`6c814aa`), with the 29 Feb → 28 Feb plan tests | harness `memories`, `dates` (0 failures) |
+| E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); no widget tests yet for Insights/Saved screens |
+| F Onboarding/auth/connect | partial WIP salvaged on `claude/funny-davinci-32y33k-wip-f-onboarding` (not merged) | |
 | G Premium/settings/notifications | to do | |
 
 Verified at `0fd76d2`: `flutter analyze` clean; `flutter test` 704 passed;
@@ -150,3 +150,10 @@ verified checkpoint instead of at the end.
 1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`. The optional Storage API and Deno function: see `tool/local_stack/README.md`.
 2. **Phase 5.** Polish pass, including the Phase 3 and Phase 4 follow-ups above. Independent visual, HCI, accessibility, performance, content and security critics work on the rendered screens (goldens plus `test_e2e/screens/`) and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.
 3. **Phase 6.** Independent final audits (product, visual, 7-principle, HCI, architecture, backend, security, privacy, accessibility, performance, localization, monetization, QA, release). Fix blockers and re-audit.
+
+### Recovery branches (2026-10-02 evening)
+
+Agent worktrees cut off by API limits had their uncommitted work committed and
+pushed as `claude/funny-davinci-32y33k-wip-d-memories-dates` (dates taken,
+memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
+(to continue). Verified at `f91f385`: analyze clean, `flutter test` 719 passed.
