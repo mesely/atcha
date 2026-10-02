@@ -310,7 +310,13 @@ on conflict (id) do update set mode = excluded.mode, round_size = excluded.round
 insert into public.content_packs (id, title, description, tone, is_premium, sort_order) values
   ('t_daily',   '{"tr":"T günlük"}',  '{"tr":"t"}', 'light', false, 900),
   ('t_free',    '{"tr":"T ücretsiz"}','{"tr":"t"}', 'light', false, 901),
-  ('t_premium', '{"tr":"T premium"}', '{"tr":"t"}', 'deep',  true,  902)
+  ('t_premium', '{"tr":"T premium"}', '{"tr":"t"}', 'deep',  true,  902),
+  ('t_flirty',  '{"tr":"T flörtöz"}', '{"tr":"t"}', 'flirty', false, 903)
+on conflict (id) do update set is_premium = excluded.is_premium, tone = excluded.tone, is_active = true;
+
+insert into public.date_ideas (id, title, body, tags, budget, is_premium, sort_order) values
+  ('t_idea_free', '{"tr":"T ücretsiz fikir"}', '{"tr":"t"}', array['evde'], 0, false, 900),
+  ('t_idea_prem', '{"tr":"T premium fikir"}',  '{"tr":"t"}', array['disarida'], 2, true, 901)
 on conflict (id) do update set is_premium = excluded.is_premium, is_active = true;
 
 insert into public.questions (id, pack_id, game_type_id, format, prompt, options, scale_labels, tone, daily_rank) values
@@ -332,7 +338,9 @@ insert into public.questions (id, pack_id, game_type_id, format, prompt, options
   ('t_ps_scale', 't_free', 't_pscale', 'scale', '{"tr":"T ne kadar yorgunsun?"}', null,
      '{"min":{"tr":"Hiç"},"max":{"tr":"Çok"}}', 'light', null),
   ('t_pt_text', 't_free', 't_ptext', 'text', '{"tr":"T en sevdiğin yemek?"}', null, null, 'light', null),
-  ('t_who_1', 't_free', 't_who', 'who', '{"tr":"T hangimiz daha dağınık?"}', null, null, 'light', null)
+  ('t_who_1', 't_free', 't_who', 'who', '{"tr":"T hangimiz daha dağınık?"}', null, null, 'light', null),
+  ('t_flirty_1', 't_flirty', 't_match', 'binary', '{"tr":"T FLÖRTÖZ soru"}',
+     '[{"id":"y","label":{"tr":"Evet"}},{"id":"n","label":{"tr":"Hayır"}}]', null, 'flirty', null)
 on conflict (id) do update set pack_id = excluded.pack_id, game_type_id = excluded.game_type_id,
   format = excluded.format, options = excluded.options, daily_rank = excluded.daily_rank, is_active = true;
 ''', queryMode: QueryMode.simple);

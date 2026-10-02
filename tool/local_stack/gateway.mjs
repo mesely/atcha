@@ -1,5 +1,6 @@
 // Minimal API gateway for the local test stack. Plays the role Kong plays in a
-// Supabase deployment: routes /auth/v1 to GoTrue and /rest/v1 to PostgREST,
+// Supabase deployment: routes /auth/v1 to GoTrue, /rest/v1 to PostgREST and
+// /storage/v1 to the Storage API (when installed),
 // and answers CORS for browser clients (the Flutter web build) the way
 // Kong's cors plugin does. GoTrue alone rejects the `apikey` header in
 // preflights, so without this the web app cannot sign in.
@@ -8,6 +9,7 @@ import http from 'node:http';
 const routes = [
   ['/auth/v1', Number(process.env.AUTH_PORT ?? 9999)],
   ['/rest/v1', Number(process.env.REST_PORT ?? 3000)],
+  ['/storage/v1', Number(process.env.STORAGE_PORT ?? 5000)],
 ];
 const port = Number(process.env.GATEWAY_PORT ?? 54321);
 

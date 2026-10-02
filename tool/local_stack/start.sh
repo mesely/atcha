@@ -13,6 +13,10 @@
 #
 # Requires: Postgres 16 server on :5432 (superuser postgres/postgres), node,
 # and the GoTrue + PostgREST binaries in $STACK_BIN (default /opt/stack).
+# Optional: the Supabase Storage API (supabase/storage-api, a Node app) in
+# $STACK_BIN/storage. With it, /storage/v1 serves real uploads, signed URLs
+# and the storage RLS policies; without it, a SQL stub of the storage schema
+# keeps the migrations applicable (policies then checked in SQL only).
 set -euo pipefail
 shopt -s nullglob
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -25,7 +29,7 @@ export PGPASSWORD=postgres
 PSQL="psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -q"
 
 stop() {
-  for p in gotrue postgrest gateway mail; do
+  for p in gotrue postgrest gateway mail storage; do
     if [[ -f "$STATE/$p.pid" ]]; then kill "$(cat "$STATE/$p.pid")" 2>/dev/null || true; rm -f "$STATE/$p.pid"; fi
   done
   pkill -x postgrest 2>/dev/null || true
@@ -33,6 +37,7 @@ stop() {
   fuser -k -n tcp 54321 >/dev/null 2>&1 || true
   fuser -k -n tcp 54324 >/dev/null 2>&1 || true
   fuser -k -n tcp 54325 >/dev/null 2>&1 || true
+  fuser -k -n tcp "${STORAGE_PORT:-5000}" >/dev/null 2>&1 || true
   sleep 0.5
 }
 if [[ "${1:-}" == "stop" ]]; then stop; exit 0; fi
@@ -79,6 +84,34 @@ export GOTRUE_MAILER_SUBJECTS_CONFIRMATION="ATCHA doğrulama kodun"
 (cd "$STACK_BIN" && ./auth migrate >"$STATE/gotrue-migrate.log" 2>&1)
 $PSQL -d $DB -f "$HERE/post_auth.sql"
 
+ANON_KEY="$(node "$HERE/jwt.mjs" "$JWT_SECRET" anon)"
+SERVICE_KEY="$(node "$HERE/jwt.mjs" "$JWT_SECRET" service_role)"
+STORAGE_PORT="${STORAGE_PORT:-5000}"
+if [[ -f "$STACK_BIN/storage/dist/start/server.js" ]]; then
+  # The real Storage API runs its own migrations (storage schema, RLS on
+  # storage.objects) on boot; ours (buckets + policies) need them first.
+  rm -rf "$STATE/storage" && mkdir -p "$STATE/storage"
+  (cd "$STACK_BIN/storage" && exec env -i PATH="$PATH" HOME="$HOME" NODE_ENV=production \
+    ANON_KEY="$ANON_KEY" SERVICE_KEY="$SERVICE_KEY" AUTH_JWT_SECRET="$JWT_SECRET" PGRST_JWT_SECRET="$JWT_SECRET" \
+    DATABASE_URL="postgres://supabase_storage_admin:storage_admin@127.0.0.1:5432/$DB" DB_INSTALL_ROLES=false \
+    DATABASE_SEARCH_PATH=storage,public,extensions DB_SEARCH_PATH=storage,public,extensions \
+    STORAGE_BACKEND=file FILE_STORAGE_BACKEND_PATH="$STATE/storage" STORAGE_FILE_BACKEND_PATH="$STATE/storage" \
+    TENANT_ID=stub REGION=local GLOBAL_S3_BUCKET=stub FILE_SIZE_LIMIT=52428800 \
+    SERVER_PORT="$STORAGE_PORT" PORT="$STORAGE_PORT" SERVER_HOST=127.0.0.1 \
+    nohup node dist/start/server.js </dev/null >"$STATE/storage.log" 2>&1) </dev/null >/dev/null 2>&1 &
+  echo $! >"$STATE/storage.pid"
+  for i in $(seq 1 100); do
+    curl -sf --max-time 2 -o /dev/null "http://127.0.0.1:$STORAGE_PORT/status" && break
+    sleep 0.3
+  done
+  curl -sf --max-time 2 -o /dev/null "http://127.0.0.1:$STORAGE_PORT/status" || { echo "Storage API failed to start; see $STATE/storage.log" >&2; exit 1; }
+  $PSQL -d $DB -f "$HERE/storage_grants.sql"
+  STORAGE_MODE=api
+else
+  $PSQL -d $DB -f "$HERE/storage_stub.sql"
+  STORAGE_MODE=stub
+fi
+
 for f in "$ROOT"/supabase/migrations/*.sql; do $PSQL -d $DB -f "$f"; done
 # ATCHA_SKIP_SEED=1 skips seed.sql (backend_test brings its own fixtures).
 if [[ -f "$ROOT/supabase/seed.sql" && "${ATCHA_SKIP_SEED:-0}" != "1" ]]; then $PSQL -d $DB -f "$ROOT/supabase/seed.sql"; fi
@@ -102,11 +135,9 @@ export PGRST_SERVER_HOST=127.0.0.1
 export PGRST_DB_EXTRA_SEARCH_PATH=public,extensions
 nohup "$STACK_BIN/postgrest" </dev/null >"$STATE/postgrest.log" 2>&1 &
 echo $! >"$STATE/postgrest.pid"
-nohup node "$HERE/gateway.mjs" </dev/null >"$STATE/gateway.log" 2>&1 &
+STORAGE_PORT="$STORAGE_PORT" nohup node "$HERE/gateway.mjs" </dev/null >"$STATE/gateway.log" 2>&1 &
 echo $! >"$STATE/gateway.pid"
 
-ANON_KEY="$(node "$HERE/jwt.mjs" "$JWT_SECRET" anon)"
-SERVICE_KEY="$(node "$HERE/jwt.mjs" "$JWT_SECRET" service_role)"
 cat >"$STATE/env" <<ENV
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_ANON_KEY=$ANON_KEY
@@ -114,6 +145,7 @@ SUPABASE_SERVICE_ROLE_KEY=$SERVICE_KEY
 DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/$DB
 MAIL_URL=$MAIL_HTTP
 MAIL_DIR=$STATE/mail
+STORAGE_MODE=$STORAGE_MODE
 ENV
 for i in $(seq 1 50); do
   if curl -sf --max-time 2 http://127.0.0.1:54321/auth/v1/health >/dev/null && curl -sf --max-time 2 -o /dev/null http://127.0.0.1:54321/rest/v1/ -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" && curl -sf --max-time 2 -o /dev/null "$MAIL_HTTP/health"; then

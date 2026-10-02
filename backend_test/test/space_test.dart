@@ -248,7 +248,7 @@ void main() {
   });
 
   test('profiles: own whitelisted columns only', () async {
-    await c.a.client.from('profiles').update({'display_name': 'Ayşe K.', 'allow_flirty': true}).eq('id', c.a.id);
+    await c.a.client.from('profiles').update({'display_name': 'Ayşe K.'}).eq('id', c.a.id);
     expect((await c.b.rpc('get_session_state') as Map)['partner']['display_name'], 'Ayşe K.');
     final r = await c.a.rest('PATCH', 'profiles?id=eq.${c.a.id}', body: {'onboarded_at': null});
     expectRefused(r, what: 'onboarded_at is not client-writable');
