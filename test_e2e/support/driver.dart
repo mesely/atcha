@@ -322,7 +322,16 @@ class Driver {
       await tester.pump();
       hit = finder.hitTestable();
     }
-    final target = hit.evaluate().isNotEmpty ? hit.last : finder.last;
+    // A route that is still animating in ignores pointers: wait until the
+    // target can actually receive the tap.
+    if (hit.evaluate().isEmpty) {
+      await until(
+        () => finder.hitTestable().evaluate().isNotEmpty,
+        reason: 'tappable: ${finder.describeMatch(Plurality.one)}',
+      );
+      hit = finder.hitTestable();
+    }
+    final target = hit.last;
     await tester.ensureVisible(target);
     await tester.pump();
     await tester.tap(target);

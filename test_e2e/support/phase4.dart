@@ -160,7 +160,7 @@ Future<void> answerRoundItemInUi(
   await _fill(d, item, 'Deniz cevabı $index', option: index);
   if (item['mode'] == 'predict') {
     await d.tapText('Devam');
-    await d.untilShows('NE DER?');
+    await d.untilShows('ne dedi?');
     await d.settle(rounds: 8);
     await _fill(d, item, 'Deniz tahmini $index', option: index + 1);
   }

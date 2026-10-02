@@ -34,9 +34,7 @@ void main() {
 
       await d.launch();
       await landOnToday(d);
-      await d.untilText(
-        'Deniz cevapladı. Seninki de gelince ikisi birlikte açılır.',
-      );
+      await d.untilText('Deniz cevapladı, sıra sende');
       expect(d.showsText(bText), isFalse);
       d.expectCleanFrame();
       await d.screenshot('c01_today_partner_answered');
@@ -125,7 +123,7 @@ void main() {
       final itemId = item['id']! as String;
 
       await d.tapText('Cevapla');
-      final mine = await answerInUi(
+      await answerInUi(
         d,
         item,
         'Birlikte yemek yapmak.',
@@ -142,10 +140,9 @@ void main() {
         () => submitsSent(d) >= 1,
         reason: 'queued answer flushed after relaunch',
       );
-      await d.untilText(
-        'Cevabın hazır. Fırat cevaplayınca ikisi birlikte açılacak.',
-      );
-      expect(d.showsText(mine), isTrue);
+      await d.untilText('Fırat cevaplayınca ikisi birlikte açılır');
+      // Sealed on Today (an envelope, not a quote); the row below holds it.
+      expect(d.showsText('Cevabın mühürlendi'), isTrue);
       final rows = await d.api(
         () => admin.answers(itemId: itemId, userId: aId),
       );

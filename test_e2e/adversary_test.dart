@@ -80,7 +80,7 @@ void main() {
       final item = await todayItem(d);
       final itemId = item['id']! as String;
       await d.tapText('Cevapla');
-      final mine = await answerInUi(d, item, 'Sabah kahvesi.', submit: false);
+      await answerInUi(d, item, 'Sabah kahvesi.', submit: false);
 
       await tester.tap(find.text('Mühürle ve gönder').last);
       // Android back / iOS swipe in the same frame as the tap.
@@ -97,12 +97,12 @@ void main() {
             (await admin.answers(itemId: itemId, userId: aId)).length == 1,
         reason: 'the answer reached the server after leaving the screen',
       );
-      await d.untilText(
-        'Cevabın hazır. Mert cevaplayınca ikisi birlikte açılacak.',
-      );
+      await d.untilText('Mert cevaplayınca ikisi birlikte açılır');
       await d.screenshot('x01_today_after_back_mid_submit');
+      // Today seals it (an envelope, not a quote); the row above holds the
+      // text.
       expect(
-        d.showsText(mine),
+        d.showsText('Cevabın mühürlendi'),
         isTrue,
         reason: '${d.visibleTexts().join(' | ')}\n${d.network.log.join('\n')}',
       );

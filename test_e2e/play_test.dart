@@ -83,14 +83,27 @@ void main() {
 
       // B plays; A's results open, led by what they found out.
       await partnerPlaysRound(d, b, items);
-      await pullToRefresh(d);
-      await d.untilShows('Birlikte ');
+      // The waiting screen follows B live into the reveal deck. Walk it the
+      // way a person does: open each card, go on, then to the summary.
+      await d.untilText('Kartı aç');
+      await d.screenshot('p4_play_04b_deck_sealed');
+      for (var i = 0; i < items.length; i++) {
+        await d.tapText('Kartı aç');
+        await d.settle(rounds: 8);
+        if (i == 0) await d.screenshot('p4_play_04c_deck_open');
+        await d.tapText(
+          i < items.length - 1 ? 'Sonraki kart' : 'Neler keşfettik?',
+        );
+        await d.settle(rounds: 8);
+      }
+      await d.untilShows('BU TURDA');
       expect(
         d.showsText('yeni şey öğrendiniz') ||
-            d.showsText('Bu turda sürpriz yok.') ||
+            d.showsText('Bu tur birbirinizi ezbere bildiniz.') ||
             // Free-text guesses still await verdicts: no claim either way.
-            d.showsText('Tahminler açıldı.'),
+            d.showsText('değerlendirilmeyi bekliyor'),
         isTrue,
+        reason: d.visibleTexts().join(' | '),
       );
       await d.screenshot('p4_play_05_results');
       for (final item in items) {
