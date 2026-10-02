@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/storage/preferences.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../data/push_service.dart';
 import 'push_coordinator.dart';
@@ -47,35 +48,64 @@ class _PushPromptOnFirstRevealState
     if (permission != PushPermission.notDetermined || !mounted) return;
     await prefs.setBool(pushPromptShownKey, true);
     if (!mounted) return;
-    final l10n = context.l10n;
     final allow = await showAtchaBottomSheet<bool>(
       context,
-      title: l10n.pushPromptTitle,
-      builder: (sheet) => Column(
+      builder: (sheet) => const _PushAsk(),
+    );
+    if (allow == true) {
+      await ref.read(pushCoordinatorProvider).requestAndRegister();
+    }
+  }
+}
+
+/// The ask itself: a love letter arriving, one line of why, one choice.
+class _PushAsk extends StatelessWidget {
+  const _PushAsk();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    return SingleChildScrollView(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const Center(child: AtchaLottie(AtchaAnimation.loveLetter, size: 84))
+              .atchaPop(),
+          const SizedBox(height: AtchaSpace.lg),
+          Center(child: Eyebrow(l10n.pushPromptEyebrow, color: colors.rose)),
+          const SizedBox(height: AtchaSpace.sm),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.pushPromptTitle,
+              textAlign: TextAlign.center,
+              style: type.title2.copyWith(color: colors.textPrimary),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.md),
           Text(
             l10n.pushPromptBody,
-            style: sheet.type.body.copyWith(color: sheet.colors.textSecondary),
+            textAlign: TextAlign.center,
+            style: type.body.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: AtchaSpace.xl),
           AtchaButton.primary(
             label: l10n.pushPromptAllow,
             icon: AtchaIcons.notifications,
-            onPressed: () => Navigator.of(sheet).pop(true),
+            haptic: AtchaHaptic.light,
+            onPressed: () => Navigator.of(context).pop(true),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: AtchaSpace.xs),
           AtchaButton.tertiary(
             label: l10n.pushPromptLater,
             expand: true,
-            onPressed: () => Navigator.of(sheet).pop(false),
+            onPressed: () => Navigator.of(context).pop(false),
           ),
         ],
       ),
     );
-    if (allow == true) {
-      await ref.read(pushCoordinatorProvider).requestAndRegister();
-    }
   }
 }

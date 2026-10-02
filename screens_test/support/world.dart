@@ -265,6 +265,36 @@ class ScreenWorld {
     ideas.ideas = Showcase.dateIdeas(premium: true);
   }
 
+  /// Profile photos from `screens_test/fixtures/photos`: yours ([mine])
+  /// and/or Emre's ([partner]). Also makes uploads and removals in a shot
+  /// reach the session, the way `get_session_state` would report them; a
+  /// photo uploaded in the shot shows as [uploadAs].
+  void avatarPhotos({
+    String? mine,
+    String? partner,
+    String uploadAs = 'cat.jpg',
+  }) {
+    const myPath = '${Showcase.me}/fixture0001.jpg';
+    const partnerPath = '${Showcase.partnerId}/fixture0002.jpg';
+    final json = sessions.snapshot!.toJson();
+    if (mine != null) {
+      json['avatar_path'] = myPath;
+      avatars.path = myPath;
+    }
+    final partnerJson = json['partner'];
+    if (partner != null && partnerJson is Map<String, Object?>) {
+      partnerJson['avatar_path'] = partnerPath;
+    }
+    sessions.snapshot = SessionSnapshot.fromJson(json);
+    final files = {myPath: ?mine, partnerPath: ?partner};
+    avatars
+      ..urlFor = ((path) => fixturePhotoUrl(files[path] ?? uploadAs))
+      ..onChanged = (path) => sessions.snapshot = SessionSnapshot.fromJson({
+        ...sessions.snapshot!.toJson(),
+        'avatar_path': path,
+      });
+  }
+
   Future<List<Override>> overrides() async {
     final preferences = await mockPreferences(prefs);
     for (final seed in beforeLaunch) {

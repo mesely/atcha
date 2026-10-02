@@ -3,18 +3,23 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/entitlement_repository.dart';
 import '../data/purchase_coordinator.dart';
 import '../data/store_gateway.dart';
 import '../domain/entitlement.dart';
 import '../domain/store.dart';
+import 'widgets/paywall_parts.dart';
 
 /// Store products with their store-localized prices; empty when the store
 /// is unavailable.
@@ -35,6 +40,17 @@ String purchaseProblemText(AppLocalizations l10n, PurchaseProblem p) =>
       PurchaseProblem.unknown => l10n.premiumUnknownError,
     };
 
+/// What the paywall has to say about the last purchase or restore.
+enum _NoticeKind { pending, failed, nothingToRestore }
+
+@immutable
+class _Notice {
+  const _Notice(this.kind, this.message);
+
+  final _NoticeKind kind;
+  final String message;
+}
+
 /// Opened only from locked content or Settings, never before the first
 /// reveal or inside one. Prices are the store's; premium starts only when
 /// the server has verified the purchase.
@@ -51,7 +67,9 @@ class PaywallScreen extends ConsumerStatefulWidget {
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   String? _selected;
   bool _busy = false;
-  String? _notice;
+  bool _restoring = false;
+  bool _celebrate = false;
+  _Notice? _notice;
   StreamSubscription<PurchaseOutcome>? _outcomes;
   Timer? _restoreTimeout;
 
@@ -87,15 +105,28 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     _restoreTimeout?.cancel();
     setState(() {
       _busy = false;
+      _restoring = false;
       _notice = switch (o) {
         PurchaseVerified() => null,
-        PurchasePending() => l10n.premiumPending,
+        PurchasePending() => _Notice(_NoticeKind.pending, l10n.premiumPending),
         PurchaseCanceled() => null,
-        PurchaseFailed(:final problem) => purchaseProblemText(l10n, problem),
+        PurchaseFailed(:final problem) => _Notice(
+          problem == PurchaseProblem.pending
+              ? _NoticeKind.pending
+              : _NoticeKind.failed,
+          purchaseProblemText(l10n, problem),
+        ),
       };
+      if (o is PurchaseVerified && o.entitlement.isPremium) _celebrate = true;
     });
     if (o is PurchaseVerified && o.entitlement.isPremium) {
-      Toast.show(context, l10n.premiumWelcome, kind: ToastKind.success);
+      unawaited(AtchaHaptics.success());
+      Toast.show(
+        context,
+        l10n.premiumWelcome,
+        kind: ToastKind.success,
+        bottomOffset: AtchaSpace.x5l + AtchaSpace.x3l,
+      );
     }
   }
 
@@ -119,7 +150,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _notice = context.l10n.premiumStoreUnavailable;
+          _notice = _Notice(
+            _NoticeKind.failed,
+            context.l10n.premiumStoreUnavailable,
+          );
         });
       }
     }
@@ -128,6 +162,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Future<void> _restore() async {
     setState(() {
       _busy = true;
+      _restoring = true;
       _notice = null;
     });
     try {
@@ -138,7 +173,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         if (mounted && _busy) {
           setState(() {
             _busy = false;
-            _notice = context.l10n.premiumNothingToRestore;
+            _restoring = false;
+            _notice = _Notice(
+              _NoticeKind.nothingToRestore,
+              context.l10n.premiumNothingToRestore,
+            );
           });
         }
       });
@@ -146,7 +185,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _notice = context.l10n.premiumStoreUnavailable;
+          _restoring = false;
+          _notice = _Notice(
+            _NoticeKind.failed,
+            context.l10n.premiumStoreUnavailable,
+          );
         });
       }
     }
@@ -166,173 +209,397 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
+  Widget? _noticePanel(AppLocalizations l10n) {
+    final n = _notice;
+    if (n == null) return null;
+    return PurchaseStatusPanel(
+      key: ValueKey(n.message),
+      object: switch (n.kind) {
+        _NoticeKind.pending => AtchaObject.hourglass,
+        _NoticeKind.failed => AtchaObject.thoughtBalloon,
+        _NoticeKind.nothingToRestore => AtchaObject.magnifyingGlass,
+      },
+      title: switch (n.kind) {
+        _NoticeKind.pending => l10n.premiumPendingTitle,
+        _NoticeKind.failed => l10n.premiumErrorTitle,
+        _NoticeKind.nothingToRestore => l10n.premiumRestoreTitle,
+      },
+      message: n.message,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
     final entitlement = ref.watch(entitlementProvider).value;
     if (entitlement != null && entitlement.isPremium) {
-      return _ActivePremium(entitlement: entitlement, onManage: _manage);
+      return ActivePremium(
+        entitlement: entitlement,
+        onManage: _manage,
+        celebrate: _celebrate,
+      );
     }
+    final session = ref.watch(sessionProvider).value;
+    final partner = session?.isConnected == true
+        ? session?.partner?.firstName
+        : null;
     final products = ref.watch(storeProductsProvider);
     final list = products.value ?? const [];
     // No plan is pushed: the shortest commitment comes first and selected.
     final selected = _selected ?? (list.isEmpty ? null : list.first.id);
     final storeDown = products.hasValue && list.isEmpty;
+    // Without a store the reason sits right above the disabled button.
+    final panel = storeDown
+        ? PurchaseStatusPanel(
+            object: AtchaObject.satelliteAntenna,
+            title: l10n.premiumStoreUnavailableShort,
+            message: l10n.premiumStoreUnavailable,
+            action: AtchaButton.secondary(
+              label: l10n.commonRetry,
+              icon: AtchaIcons.retry,
+              compact: true,
+              onPressed: () => ref.invalidate(storeProductsProvider),
+            ),
+          )
+        : _noticePanel(l10n);
 
     return AtchaPage(
       exit: AtchaPageExit.close,
-      notice: _notice,
+      backdrop: AtchaBackdropVariant.premium,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AtchaButton.primary(
+          AnimatedSize(
+            duration: context.motion.base,
+            curve: context.motion.curve,
+            alignment: Alignment.bottomCenter,
+            child: panel == null
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.only(bottom: AtchaSpace.md),
+                    child: panel,
+                  ),
+          ),
+          AtchaButton.premium(
             label: l10n.premiumContinue,
-            loading: _busy,
+            loading: _busy && !_restoring,
             onPressed: selected == null || _busy ? null : () => _buy(selected),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: AtchaSpace.xs),
           AtchaButton.tertiary(
             label: l10n.premiumRestore,
             expand: true,
+            compact: true,
+            loading: _restoring,
             onPressed: _busy || storeDown ? null : _restore,
           ),
         ],
       ),
       children: [
-        AtchaPageTitle(
-          eyebrow: Eyebrow(l10n.premiumEyebrow),
+        PaywallHero(
+          eyebrow: l10n.premiumEyebrow,
           title: l10n.premiumTitle,
           lead: l10n.premiumLead,
         ),
-        const SizedBox(height: AtchaSpace.x2l),
-        for (final b in [
-          l10n.premiumBenefitPacks,
-          l10n.premiumBenefitRounds,
-          l10n.premiumBenefitPhotos,
-          l10n.premiumBenefitIdeas,
-        ]) ...[_Benefit(text: b), const SizedBox(height: AtchaSpace.md)],
         const SizedBox(height: AtchaSpace.xl),
-        SectionHeader(title: l10n.premiumPlansTitle),
+        ForBothNote(
+          yourName: session?.me.firstName ?? '',
+          partnerName: partner,
+          yourImage: ref.watch(myAvatarImageProvider),
+          partnerImage: partner == null
+              ? null
+              : ref.watch(partnerAvatarImageProvider),
+          title: l10n.premiumForBoth,
+          detail: partner == null
+              ? l10n.premiumForBothSolo
+              : l10n.premiumForBothDetail(partner),
+        ),
+        const SizedBox(height: AtchaSpace.x2l),
+        SectionHeader(title: l10n.premiumFeaturesTitle),
         const SizedBox(height: AtchaSpace.md),
+        PremiumFeatureShelf(features: premiumFeatures(context)),
+        const SizedBox(height: AtchaSpace.x2l),
+        if (!storeDown) ...[
+          SectionHeader(title: l10n.premiumPlansTitle),
+          const SizedBox(height: AtchaSpace.md),
+        ],
         if (products.isLoading && !products.hasValue)
           Skeleton(
             child: Column(
               children: [
                 for (var i = 0; i < 2; i++) ...[
-                  const SkeletonBox(height: 64, radius: AtchaRadius.mdAll),
+                  const SkeletonBox(height: 76, radius: AtchaRadius.lgAll),
                   const SizedBox(height: AtchaSpace.sm),
                 ],
               ],
             ),
           )
-        else if (storeDown)
-          StatusLine(
-            kind: StatusKind.offline,
-            label: l10n.premiumStoreUnavailableShort,
-            detail: l10n.premiumStoreUnavailable,
-            onRetry: () => ref.invalidate(storeProductsProvider),
-          )
-        else
+        else if (!storeDown)
           for (final p in list) ...[
-            ChoiceOption(
-              label: p.isYearly ? l10n.premiumYearly : l10n.premiumMonthly,
+            PlanCard(
+              title: p.isYearly ? l10n.premiumYearly : l10n.premiumMonthly,
+              detail: p.isYearly
+                  ? l10n.premiumYearlyDetail
+                  : l10n.premiumMonthlyDetail,
               // The store's own localized price; never written by the app.
-              detail: p.price,
+              price: p.price,
               selected: p.id == selected,
               onPressed: _busy ? null : () => setState(() => _selected = p.id),
             ),
-            const SizedBox(height: AtchaSpace.sm),
+            const SizedBox(height: AtchaSpace.sm + 2),
           ],
         const SizedBox(height: AtchaSpace.lg),
         Text(
           l10n.premiumTerms,
-          style: context.type.caption.copyWith(
-            color: context.colors.textTertiary,
-          ),
+          textAlign: TextAlign.center,
+          style: type.footnote.copyWith(color: colors.textTertiary),
         ),
       ],
     );
   }
 }
 
-class _Benefit extends StatelessWidget {
-  const _Benefit({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: Icon(
-            AtchaIcons.check,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: colors.textPrimary,
-          ),
-        ),
-        const SizedBox(width: AtchaSpace.md),
-        Expanded(
-          child: Text(
-            text,
-            style: context.type.body.copyWith(color: colors.textPrimary),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Already premium: who opened it and until when; no price, no guilt.
-class _ActivePremium extends ConsumerWidget {
-  const _ActivePremium({required this.entitlement, required this.onManage});
+/// Already premium: a champagne moment, the membership, and what is now
+/// open to the two of you. No price, no guilt.
+class ActivePremium extends ConsumerWidget {
+  const ActivePremium({
+    super.key,
+    required this.entitlement,
+    required this.onManage,
+    this.celebrate = false,
+  });
 
   final Entitlement entitlement;
   final VoidCallback onManage;
+
+  /// Just bought in this visit: a short celebration.
+  final bool celebrate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final partner = ref.watch(sessionProvider).value?.partner?.firstName ?? '';
+    final type = context.type;
+    final session = ref.watch(sessionProvider).value;
+    final partnerName = session?.partner?.firstName;
+    final partner = partnerName == null || partnerName.isEmpty
+        ? l10n.partnerFallbackName
+        : partnerName;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final expires = entitlement.expiresAt;
     final who = entitlement.purchasedByMe
         ? l10n.premiumActiveByMe
-        : l10n.premiumActiveByPartner(
-            partner.isEmpty ? l10n.partnerFallbackName : partner,
-          );
+        : l10n.premiumActiveByPartner(partner);
     final when = expires == null
         ? null
         : (entitlement.willRenew ? l10n.premiumRenews : l10n.premiumEnds)(
             DateFormat.yMMMMd(locale).format(expires.toLocal()),
           );
+    final plan = switch (entitlement.productId) {
+      PremiumProducts.yearly => l10n.premiumYearly,
+      PremiumProducts.monthly => l10n.premiumMonthly,
+      _ => null,
+    };
+
+    void open(PremiumFeature f) {
+      final route = f.route;
+      if (route == null) return;
+      if (route == Routes.play) {
+        context.go(route);
+      } else {
+        unawaited(context.push<Object?>(route));
+      }
+    }
+
     return AtchaPage(
       exit: AtchaPageExit.close,
+      backdrop: AtchaBackdropVariant.premium,
       bottom: entitlement.purchasedByMe
           ? AtchaButton.secondary(
               label: l10n.premiumManage,
+              icon: AtchaIcons.external,
               onPressed: onManage,
             )
           : null,
       children: [
-        AtchaPageTitle(
-          eyebrow: Eyebrow(l10n.premiumEyebrow, accentDot: true),
+        PaywallHero(
+          eyebrow: celebrate ? l10n.premiumSuccessEyebrow : l10n.premiumEyebrow,
           title: l10n.premiumActiveTitle,
           lead: who,
+          overlay: celebrate
+              ? const Positioned(
+                  right: AtchaSpace.lg,
+                  top: 0,
+                  child: AtchaLottie(
+                    AtchaAnimation.partyPopper,
+                    size: 72,
+                    repeat: false,
+                  ),
+                )
+              : null,
         ),
-        if (when != null) ...[
-          const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.xl),
+        _Membership(
+          plan: plan,
+          when: when,
+          footer: entitlement.purchasedByMe || session?.isConnected != true
+              ? null
+              : l10n.premiumActiveManagedBy(partner),
+          yourName: session?.me.firstName ?? '',
+          partnerName: session?.isConnected == true ? partnerName : null,
+          yourImage: ref.watch(myAvatarImageProvider),
+          partnerImage: ref.watch(partnerAvatarImageProvider),
+        ).atchaEntrance(index: 1),
+        const SizedBox(height: AtchaSpace.x2l),
+        SectionHeader(title: l10n.premiumActiveUnlocked),
+        const SizedBox(height: AtchaSpace.md),
+        PremiumFeatureGrid(
+          unlocked: true,
+          onOpen: open,
+          features: premiumFeatures(
+            context,
+            routes: const {
+              AtchaObject.artistPalette: Routes.themes,
+              AtchaObject.gameDie: Routes.play,
+              AtchaObject.speechBalloon: Routes.guides,
+              AtchaObject.loveLetter: Routes.ask,
+              AtchaObject.hotBeverage: Routes.dateIdeas,
+              AtchaObject.camera: Routes.memories,
+            },
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        if (!entitlement.purchasedByMe)
           Text(
-            when,
-            style: context.type.body.copyWith(color: colors.textSecondary),
+            l10n.premiumTerms,
+            textAlign: TextAlign.center,
+            style: type.footnote.copyWith(color: colors.textTertiary),
+          ),
+      ],
+    );
+  }
+}
+
+/// The membership card: champagne edge, the plan, the renewal line and the
+/// two of you.
+class _Membership extends StatelessWidget {
+  const _Membership({
+    required this.plan,
+    required this.when,
+    required this.footer,
+    required this.yourName,
+    required this.partnerName,
+    this.yourImage,
+    this.partnerImage,
+  });
+
+  final String? plan;
+  final String? when;
+  final String? footer;
+  final String yourName;
+  final String? partnerName;
+  final ImageProvider? yourImage;
+  final ImageProvider? partnerImage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        border: Border.all(color: colors.champagne.withValues(alpha: 0.45)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            colors.champagne.withValues(alpha: 0.16),
+            colors.wine800.withValues(alpha: 0.4),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.champagne.withValues(alpha: 0.10),
+            blurRadius: 32,
+            offset: const Offset(0, 12),
           ),
         ],
-      ],
+      ),
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                AtchaIcons.crownFill,
+                size: AtchaIcons.scaled(context, 20),
+                color: colors.champagne,
+              ),
+              const SizedBox(width: AtchaSpace.sm),
+              Expanded(
+                child: Text(
+                  l10n.settingsPremium,
+                  style: type.headline.copyWith(color: colors.textPrimary),
+                ),
+              ),
+              if (plan != null)
+                Text(
+                  plan!,
+                  style: type.subhead.copyWith(
+                    color: colors.champagne,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
+          ),
+          if (when != null) ...[
+            const SizedBox(height: AtchaSpace.md),
+            Row(
+              children: [
+                Icon(
+                  AtchaIcons.calendar,
+                  size: AtchaIcons.scaled(context, 16),
+                  color: colors.textTertiary,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(
+                  child: Text(
+                    when!,
+                    style: type.subhead.copyWith(color: colors.textSecondary),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: AtchaSpace.md),
+          Container(height: AtchaSpace.hairline, color: colors.glassBorder),
+          const SizedBox(height: AtchaSpace.md),
+          Row(
+            children: [
+              PairedAvatars(
+                yourName: yourName,
+                partnerName: partnerName,
+                yourImage: yourImage,
+                partnerImage: partnerImage,
+                size: 30,
+                partnerWaiting: partnerName == null,
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: Text(
+                  footer ?? l10n.settingsPremiumActiveDetail,
+                  style: type.footnote.copyWith(color: colors.textSecondary),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

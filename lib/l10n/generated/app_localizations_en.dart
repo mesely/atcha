@@ -1875,7 +1875,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'One of you is enough: Premium opens for both. The daily question, your answers and your memories always stay free.';
+      'The daily question, your answers and memories stay free. Premium opens much more to explore together.';
 
   @override
   String get premiumBenefitPacks =>
@@ -1891,7 +1891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumBenefitIdeas => 'Every date idea';
 
   @override
-  String get premiumPlansTitle => 'Plan';
+  String get premiumPlansTitle => 'Choose a plan';
 
   @override
   String get premiumMonthly => 'Monthly';
@@ -3794,4 +3794,248 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockedWaitMemoryBody => 'Keep a photo from today in your story.';
+
+  @override
+  String get premiumForBoth => 'One of you buys it, both of you get it.';
+
+  @override
+  String premiumForBothDetail(String name) {
+    return 'Nothing extra to pay for $name.';
+  }
+
+  @override
+  String get premiumForBothSolo =>
+      'When your partner joins, it opens for them too.';
+
+  @override
+  String get premiumFeaturesTitle => 'What Premium opens';
+
+  @override
+  String get premiumFeatThemes => 'Every theme';
+
+  @override
+  String get premiumFeatThemesDetail => 'Money, family, the future and more';
+
+  @override
+  String get premiumFeatRounds => 'Unlimited rounds';
+
+  @override
+  String get premiumFeatRoundsDetail => 'Not just two a day';
+
+  @override
+  String get premiumFeatGuides => 'Guided talks';
+
+  @override
+  String get premiumFeatGuidesDetail => 'Big topics, step by step';
+
+  @override
+  String get premiumFeatAsk => 'Your own questions';
+
+  @override
+  String get premiumFeatAskDetail => 'Ask what only you two would ask';
+
+  @override
+  String get premiumFeatIdeas => 'Every date idea';
+
+  @override
+  String get premiumFeatIdeasDetail => 'At home, out, or apart';
+
+  @override
+  String get premiumFeatPhotos => 'Unlimited memory photos';
+
+  @override
+  String get premiumFeatPhotosDetail => 'No 50-photo limit';
+
+  @override
+  String get premiumMonthlyDetail => 'Renews every month';
+
+  @override
+  String get premiumYearlyDetail => 'Renews once a year';
+
+  @override
+  String get premiumPendingTitle => 'Waiting for approval';
+
+  @override
+  String get premiumErrorTitle => 'The purchase didn\'t go through';
+
+  @override
+  String get premiumRestoreTitle => 'No subscription found';
+
+  @override
+  String get premiumSuccessEyebrow => 'Welcome';
+
+  @override
+  String get premiumActiveUnlocked => 'Open to you both';
+
+  @override
+  String premiumActiveManagedBy(String name) {
+    return '$name manages the subscription.';
+  }
+
+  @override
+  String settingsHeaderDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days together',
+      one: '1 day together',
+      zero: 'Your story starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsHeaderSolo => 'Your partner hasn\'t joined yet';
+
+  @override
+  String get settingsHeaderEdit => 'Edit your profile';
+
+  @override
+  String settingsCoupleNames(String you, String partner) {
+    return '$you & $partner';
+  }
+
+  @override
+  String get settingsSectionRelationship => 'Your relationship';
+
+  @override
+  String get settingsSectionAccount => 'Account';
+
+  @override
+  String get settingsNotifSummaryOn => 'On';
+
+  @override
+  String get settingsNotifSummaryAsk => 'Not allowed yet';
+
+  @override
+  String get settingsNotifSummaryDenied => 'Off on this phone';
+
+  @override
+  String get settingsNotifSummaryUnavailable => 'Unavailable';
+
+  @override
+  String get settingsFlirtyExplain =>
+      'Your choice stays private. Your partner only finds out once you\'ve both turned it on; they never see that you turned it on alone.';
+
+  @override
+  String get settingsFlirtyYou => 'You';
+
+  @override
+  String get settingsFlirtyStateOn => 'On';
+
+  @override
+  String get settingsFlirtyStateOff => 'Off';
+
+  @override
+  String get settingsFlirtyStateHidden => 'Private';
+
+  @override
+  String get settingsFlirtyTogether => 'Together';
+
+  @override
+  String get settingsLicenses => 'Licenses and credits';
+
+  @override
+  String get settingsLicensesDetail => 'Fonts, artwork and open source';
+
+  @override
+  String get settingsPremiumTeaser =>
+      'Every theme, unlimited rounds, guided talks';
+
+  @override
+  String get settingsPremiumActiveDetail => 'Open for you both';
+
+  @override
+  String get settingsPartnerLeftTitle => 'Your shared space is closed';
+
+  @override
+  String get settingsPartnerLeftBody =>
+      'The link was removed. If the same two of you reconnect within 30 days, everything comes back.';
+
+  @override
+  String get settingsReconnect => 'Reconnect';
+
+  @override
+  String get profileTitle => 'Your profile';
+
+  @override
+  String get profileAddPhoto => 'Add a photo';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileRemovePhoto => 'Remove photo';
+
+  @override
+  String profilePhotoPrivacy(String name) {
+    return 'Only $name can see your photo.';
+  }
+
+  @override
+  String get profilePhotoPrivacySolo =>
+      'Only your partner will see your photo.';
+
+  @override
+  String get profilePhotoClean =>
+      'Location and other hidden details are removed from the photo before it\'s uploaded.';
+
+  @override
+  String get profileUploading => 'Uploading photo…';
+
+  @override
+  String get profilePhotoUpdated => 'Your photo is updated.';
+
+  @override
+  String get profilePhotoRemoved => 'Your photo is removed.';
+
+  @override
+  String get profilePhotoDenied =>
+      'ATCHA can\'t reach your photos. You can allow it in your phone\'s settings.';
+
+  @override
+  String get profilePhotoUnreadable =>
+      'This photo couldn\'t be opened. Try another one.';
+
+  @override
+  String get profilePhotoTooLarge =>
+      'This photo is too large. Try a smaller one.';
+
+  @override
+  String get profileRemoveTitle => 'Remove your photo?';
+
+  @override
+  String get profileRemoveBody => 'Your initial shows instead.';
+
+  @override
+  String get profileRemoveConfirm => 'Remove';
+
+  @override
+  String get profilePhotoLabel => 'Your profile photo';
+
+  @override
+  String get profileEditPhotoLabel => 'Edit your photo';
+
+  @override
+  String get profileSectionAbout => 'About you';
+
+  @override
+  String get notifLead =>
+      'Only what matters to you two. Everything else stays quiet.';
+
+  @override
+  String get notifGrantedTitle => 'On for this phone';
+
+  @override
+  String get notifGrantedDetail => 'Choose below which ones arrive.';
+
+  @override
+  String get notifTypesTitle => 'What to send';
+
+  @override
+  String get notifDeniedNote =>
+      'These wait until you allow notifications on the phone.';
+
+  @override
+  String get pushPromptEyebrow => 'Answers revealed';
 }

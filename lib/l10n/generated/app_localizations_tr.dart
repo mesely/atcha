@@ -1852,7 +1852,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.';
+      'Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.';
 
   @override
   String get premiumBenefitPacks =>
@@ -1868,7 +1868,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumBenefitIdeas => 'Tüm buluşma fikirleri';
 
   @override
-  String get premiumPlansTitle => 'Plan';
+  String get premiumPlansTitle => 'Planını seç';
 
   @override
   String get premiumMonthly => 'Aylık';
@@ -3746,4 +3746,247 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lockedWaitMemoryBody =>
       'Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.';
+
+  @override
+  String get premiumForBoth => 'Biriniz alır, ikiniz de kullanırsınız.';
+
+  @override
+  String premiumForBothDetail(String name) {
+    return '$name için ayrıca ödeme yok.';
+  }
+
+  @override
+  String get premiumForBothSolo =>
+      'Partnerin bağlandığında onun için de açılır.';
+
+  @override
+  String get premiumFeaturesTitle => 'Premium\'la açılanlar';
+
+  @override
+  String get premiumFeatThemes => 'Tüm temalar';
+
+  @override
+  String get premiumFeatThemesDetail => 'Para, aile, gelecek ve fazlası';
+
+  @override
+  String get premiumFeatRounds => 'Sınırsız tur';
+
+  @override
+  String get premiumFeatRoundsDetail => 'Günde iki turla sınırlı değil';
+
+  @override
+  String get premiumFeatGuides => 'Rehberli sohbetler';
+
+  @override
+  String get premiumFeatGuidesDetail => 'Önemli konular, adım adım';
+
+  @override
+  String get premiumFeatAsk => 'Kendi sorularınız';
+
+  @override
+  String get premiumFeatAskDetail => 'Birbirinize özel sorular sorun';
+
+  @override
+  String get premiumFeatIdeas => 'Tüm buluşma fikirleri';
+
+  @override
+  String get premiumFeatIdeasDetail => 'Evde, dışarıda ya da uzaktan';
+
+  @override
+  String get premiumFeatPhotos => 'Sınırsız anı fotoğrafı';
+
+  @override
+  String get premiumFeatPhotosDetail => '50 fotoğraf sınırı kalkar';
+
+  @override
+  String get premiumMonthlyDetail => 'Her ay yenilenir';
+
+  @override
+  String get premiumYearlyDetail => 'Yılda bir kez yenilenir';
+
+  @override
+  String get premiumPendingTitle => 'Onay bekleniyor';
+
+  @override
+  String get premiumErrorTitle => 'Satın alım tamamlanmadı';
+
+  @override
+  String get premiumRestoreTitle => 'Abonelik bulunamadı';
+
+  @override
+  String get premiumSuccessEyebrow => 'Hoş geldiniz';
+
+  @override
+  String get premiumActiveUnlocked => 'İkinize açık olanlar';
+
+  @override
+  String premiumActiveManagedBy(String name) {
+    return 'Aboneliği $name yönetiyor.';
+  }
+
+  @override
+  String settingsHeaderDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gündür birlikte',
+      zero: 'Hikâyeniz bugün başladı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsHeaderSolo => 'Partnerin henüz bağlanmadı';
+
+  @override
+  String get settingsHeaderEdit => 'Profilini düzenle';
+
+  @override
+  String settingsCoupleNames(String you, String partner) {
+    return '$you ve $partner';
+  }
+
+  @override
+  String get settingsSectionRelationship => 'İlişkiniz';
+
+  @override
+  String get settingsSectionAccount => 'Hesap';
+
+  @override
+  String get settingsNotifSummaryOn => 'Açık';
+
+  @override
+  String get settingsNotifSummaryAsk => 'İzin bekliyor';
+
+  @override
+  String get settingsNotifSummaryDenied => 'Telefonda kapalı';
+
+  @override
+  String get settingsNotifSummaryUnavailable => 'Yok';
+
+  @override
+  String get settingsFlirtyExplain =>
+      'Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.';
+
+  @override
+  String get settingsFlirtyYou => 'Sen';
+
+  @override
+  String get settingsFlirtyStateOn => 'Açık';
+
+  @override
+  String get settingsFlirtyStateOff => 'Kapalı';
+
+  @override
+  String get settingsFlirtyStateHidden => 'Gizli';
+
+  @override
+  String get settingsFlirtyTogether => 'Birlikte';
+
+  @override
+  String get settingsLicenses => 'Lisanslar ve teşekkürler';
+
+  @override
+  String get settingsLicensesDetail => 'Yazı tipleri, çizimler ve açık kaynak';
+
+  @override
+  String get settingsPremiumTeaser =>
+      'Tüm temalar, sınırsız tur, rehberli sohbetler';
+
+  @override
+  String get settingsPremiumActiveDetail => 'İkiniz için açık';
+
+  @override
+  String get settingsPartnerLeftTitle => 'Ortak alanınız kapandı';
+
+  @override
+  String get settingsPartnerLeftBody =>
+      'Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.';
+
+  @override
+  String get settingsReconnect => 'Yeniden bağlan';
+
+  @override
+  String get profileTitle => 'Profilin';
+
+  @override
+  String get profileAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get profileChangePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get profileRemovePhoto => 'Fotoğrafı kaldır';
+
+  @override
+  String profilePhotoPrivacy(String name) {
+    return 'Fotoğrafını yalnızca $name görür.';
+  }
+
+  @override
+  String get profilePhotoPrivacySolo =>
+      'Fotoğrafını yalnızca partnerin görecek.';
+
+  @override
+  String get profilePhotoClean =>
+      'Konum ve diğer gizli bilgiler yüklemeden önce fotoğraftan silinir.';
+
+  @override
+  String get profileUploading => 'Fotoğraf yükleniyor…';
+
+  @override
+  String get profilePhotoUpdated => 'Fotoğrafın güncellendi.';
+
+  @override
+  String get profilePhotoRemoved => 'Fotoğrafın kaldırıldı.';
+
+  @override
+  String get profilePhotoDenied =>
+      'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA\'ya izin verebilirsin.';
+
+  @override
+  String get profilePhotoUnreadable =>
+      'Bu fotoğraf açılamadı. Başka bir tane dene.';
+
+  @override
+  String get profilePhotoTooLarge =>
+      'Bu fotoğraf çok büyük. Daha küçük bir tane dene.';
+
+  @override
+  String get profileRemoveTitle => 'Fotoğrafın kaldırılsın mı?';
+
+  @override
+  String get profileRemoveBody => 'Yerine adının baş harfi görünür.';
+
+  @override
+  String get profileRemoveConfirm => 'Kaldır';
+
+  @override
+  String get profilePhotoLabel => 'Profil fotoğrafın';
+
+  @override
+  String get profileEditPhotoLabel => 'Fotoğrafını düzenle';
+
+  @override
+  String get profileSectionAbout => 'Hakkında';
+
+  @override
+  String get notifLead =>
+      'Yalnızca ikiniz için anlamlı olanlar. Gerisi sessiz kalır.';
+
+  @override
+  String get notifGrantedTitle => 'Bu telefonda açık';
+
+  @override
+  String get notifGrantedDetail => 'Hangilerinin geleceğini aşağıdan seç.';
+
+  @override
+  String get notifTypesTitle => 'Neler gelsin';
+
+  @override
+  String get notifDeniedNote =>
+      'Telefonda izin verene kadar bu seçimler beklemede kalır.';
+
+  @override
+  String get pushPromptEyebrow => 'Cevaplar açıldı';
 }

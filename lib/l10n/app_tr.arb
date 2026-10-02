@@ -1222,12 +1222,12 @@
   },
   "premiumEyebrow": "ATCHA Premium",
   "premiumTitle": "Birlikte daha derine.",
-  "premiumLead": "Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.",
+  "premiumLead": "Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.",
   "premiumBenefitPacks": "Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
   "premiumBenefitRounds": "Günde ikiden fazla oyun turu",
   "premiumBenefitPhotos": "50 fotoğraf sınırı olmadan anılar",
   "premiumBenefitIdeas": "Tüm buluşma fikirleri",
-  "premiumPlansTitle": "Plan",
+  "premiumPlansTitle": "Planını seç",
   "premiumMonthly": "Aylık",
   "premiumYearly": "Yıllık",
   "premiumContinue": "Devam et",
@@ -2507,5 +2507,115 @@
   "lockedWaitPlayTitle": "Birlikte bir oyun",
   "lockedWaitPlayBody": "Kısa bir tur başlat; sırası gelince o da oynar.",
   "lockedWaitMemoryTitle": "Bir anı ekle",
-  "lockedWaitMemoryBody": "Bugünden bir fotoğraf ikinizin hikâyesinde kalsın."
+  "lockedWaitMemoryBody": "Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.",
+  "premiumForBoth": "Biriniz alır, ikiniz de kullanırsınız.",
+  "premiumForBothDetail": "{name} için ayrıca ödeme yok.",
+  "@premiumForBothDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumForBothSolo": "Partnerin bağlandığında onun için de açılır.",
+  "premiumFeaturesTitle": "Premium'la açılanlar",
+  "premiumFeatThemes": "Tüm temalar",
+  "premiumFeatThemesDetail": "Para, aile, gelecek ve fazlası",
+  "premiumFeatRounds": "Sınırsız tur",
+  "premiumFeatRoundsDetail": "Günde iki turla sınırlı değil",
+  "premiumFeatGuides": "Rehberli sohbetler",
+  "premiumFeatGuidesDetail": "Önemli konular, adım adım",
+  "premiumFeatAsk": "Kendi sorularınız",
+  "premiumFeatAskDetail": "Birbirinize özel sorular sorun",
+  "premiumFeatIdeas": "Tüm buluşma fikirleri",
+  "premiumFeatIdeasDetail": "Evde, dışarıda ya da uzaktan",
+  "premiumFeatPhotos": "Sınırsız anı fotoğrafı",
+  "premiumFeatPhotosDetail": "50 fotoğraf sınırı kalkar",
+  "premiumMonthlyDetail": "Her ay yenilenir",
+  "premiumYearlyDetail": "Yılda bir kez yenilenir",
+  "premiumPendingTitle": "Onay bekleniyor",
+  "premiumErrorTitle": "Satın alım tamamlanmadı",
+  "premiumRestoreTitle": "Abonelik bulunamadı",
+  "premiumSuccessEyebrow": "Hoş geldiniz",
+  "premiumActiveUnlocked": "İkinize açık olanlar",
+  "premiumActiveManagedBy": "Aboneliği {name} yönetiyor.",
+  "@premiumActiveManagedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsHeaderDays": "{count, plural, =0{Hikâyeniz bugün başladı} other{{count} gündür birlikte}}",
+  "@settingsHeaderDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHeaderSolo": "Partnerin henüz bağlanmadı",
+  "settingsHeaderEdit": "Profilini düzenle",
+  "settingsCoupleNames": "{you} ve {partner}",
+  "@settingsCoupleNames": {
+    "placeholders": {
+      "you": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionRelationship": "İlişkiniz",
+  "settingsSectionAccount": "Hesap",
+  "settingsNotifSummaryOn": "Açık",
+  "settingsNotifSummaryAsk": "İzin bekliyor",
+  "settingsNotifSummaryDenied": "Telefonda kapalı",
+  "settingsNotifSummaryUnavailable": "Yok",
+  "settingsFlirtyExplain": "Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.",
+  "settingsFlirtyYou": "Sen",
+  "settingsFlirtyStateOn": "Açık",
+  "settingsFlirtyStateOff": "Kapalı",
+  "settingsFlirtyStateHidden": "Gizli",
+  "settingsFlirtyTogether": "Birlikte",
+  "settingsLicenses": "Lisanslar ve teşekkürler",
+  "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
+  "settingsPremiumTeaser": "Tüm temalar, sınırsız tur, rehberli sohbetler",
+  "settingsPremiumActiveDetail": "İkiniz için açık",
+  "settingsPartnerLeftTitle": "Ortak alanınız kapandı",
+  "settingsPartnerLeftBody": "Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.",
+  "settingsReconnect": "Yeniden bağlan",
+  "profileTitle": "Profilin",
+  "profileAddPhoto": "Fotoğraf ekle",
+  "profileChangePhoto": "Fotoğrafı değiştir",
+  "profileRemovePhoto": "Fotoğrafı kaldır",
+  "profilePhotoPrivacy": "Fotoğrafını yalnızca {name} görür.",
+  "@profilePhotoPrivacy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePhotoPrivacySolo": "Fotoğrafını yalnızca partnerin görecek.",
+  "profilePhotoClean": "Konum ve diğer gizli bilgiler yüklemeden önce fotoğraftan silinir.",
+  "profileUploading": "Fotoğraf yükleniyor…",
+  "profilePhotoUpdated": "Fotoğrafın güncellendi.",
+  "profilePhotoRemoved": "Fotoğrafın kaldırıldı.",
+  "profilePhotoDenied": "Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA'ya izin verebilirsin.",
+  "profilePhotoUnreadable": "Bu fotoğraf açılamadı. Başka bir tane dene.",
+  "profilePhotoTooLarge": "Bu fotoğraf çok büyük. Daha küçük bir tane dene.",
+  "profileRemoveTitle": "Fotoğrafın kaldırılsın mı?",
+  "profileRemoveBody": "Yerine adının baş harfi görünür.",
+  "profileRemoveConfirm": "Kaldır",
+  "profilePhotoLabel": "Profil fotoğrafın",
+  "profileEditPhotoLabel": "Fotoğrafını düzenle",
+  "profileSectionAbout": "Hakkında",
+  "notifLead": "Yalnızca ikiniz için anlamlı olanlar. Gerisi sessiz kalır.",
+  "notifGrantedTitle": "Bu telefonda açık",
+  "notifGrantedDetail": "Hangilerinin geleceğini aşağıdan seç.",
+  "notifTypesTitle": "Neler gelsin",
+  "notifDeniedNote": "Telefonda izin verene kadar bu seçimler beklemede kalır.",
+  "pushPromptEyebrow": "Cevaplar açıldı"
 }
