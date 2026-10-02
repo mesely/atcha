@@ -42,6 +42,15 @@ purchase refusal. Repeat these checks with
 `node tool/local_stack/verify.mjs "$ATCHA_STACK_ENV"`; the script restricts
 itself to localhost and prints outcomes without exposing keys or codes.
 
+For the web smoke runner below, export the isolated stack's values before
+building and launching it:
+
+```sh
+set -a
+source "$ATCHA_STACK_ENV"
+set +a
+```
+
 Edge function checks also need Deno on `PATH`:
 
 ```sh

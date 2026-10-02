@@ -5,7 +5,7 @@
 set -euo pipefail
 email="${1:?usage: latest_code.sh <email> [timeout-seconds]}"
 deadline=$(( $(date +%s) + ${2:-10} ))
-url="http://127.0.0.1:${MAIL_HTTP_PORT:-54324}/code"
+url="${MAIL_URL:-http://127.0.0.1:${MAIL_HTTP_PORT:-54324}}/code"
 while (( $(date +%s) <= deadline )); do
   if code="$(curl -sf --get --data-urlencode "to=$email" "$url")"; then echo "$code"; exit 0; fi
   sleep 0.3
