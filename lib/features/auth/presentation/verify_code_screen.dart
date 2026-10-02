@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
 import '../data/auth_repository.dart';
@@ -22,6 +23,9 @@ class VerifyCodeScreen extends ConsumerStatefulWidget {
   final String email;
 
   static const codeLength = 6;
+
+  /// The envelope on its glow at the head of the screen.
+  static const double artSize = AtchaSpace.x5l + AtchaSpace.xl;
 
   @override
   ConsumerState<VerifyCodeScreen> createState() => _VerifyCodeScreenState();
@@ -130,23 +134,28 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
             loading: _verifying,
             onPressed: complete ? _verify : null,
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: AtchaSpace.xs),
           AtchaButton.tertiary(
             label: l10n.authChangeEmail,
+            icon: AtchaIcons.edit,
             expand: true,
             onPressed: _verifying ? null : _changeEmail,
           ),
         ],
         children: [
-          FlowHeader(title: l10n.authCodeTitle),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            l10n.authCodeSentTo,
-            style: type.body.copyWith(color: colors.textSecondary),
+          FlowHeader(
+            art: const ArtObject(
+              AtchaObject.lockedWithKey,
+              size: VerifyCodeScreen.artSize,
+              tilt: 6,
+            ),
+            title: l10n.authCodeTitle,
+            body: l10n.authCodeSentTo,
           ),
-          Text(
-            widget.email,
-            style: type.bodyStrong.copyWith(color: colors.textPrimary),
+          const SizedBox(height: AtchaSpace.md),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _EmailChip(email: widget.email),
           ),
           const SizedBox(height: AtchaSpace.x2l),
           SlotCodeField(
@@ -167,29 +176,36 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
           ),
           const SizedBox(height: AtchaSpace.xl),
           if (_resent && _cooldown.isActive) ...[
-            StatusLine(kind: StatusKind.sent, label: l10n.authCodeResent),
+            FieldMessage(l10n.authCodeResent, tone: FlowTone.success),
             const SizedBox(height: AtchaSpace.sm),
           ],
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: _cooldown.isActive
-                ? _CooldownLine(seconds: _cooldown.secondsLeft)
-                : Transform.translate(
-                    // Text buttons carry inner padding; this lines the label
-                    // up with the text above and below.
-                    offset: const Offset(-AtchaSpace.md, 0),
-                    child: AtchaButton.tertiary(
-                      label: l10n.authResend,
-                      compact: true,
-                      loading: _resending,
-                      onPressed: _verifying ? null : _resend,
+            child: AnimatedSwitcher(
+              duration: context.motion.base,
+              child: _cooldown.isActive
+                  ? _CooldownLine(
+                      seconds: _cooldown.secondsLeft,
+                      total: _cooldown.length.inSeconds,
+                    )
+                  : Transform.translate(
+                      // Text buttons carry inner padding; this lines the
+                      // label up with the text above and below.
+                      offset: const Offset(-AtchaSpace.md, 0),
+                      child: AtchaButton.tertiary(
+                        label: l10n.authResend,
+                        icon: AtchaIcons.retry,
+                        compact: true,
+                        loading: _resending,
+                        onPressed: _verifying ? null : _resend,
+                      ),
                     ),
-                  ),
+            ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: AtchaSpace.xs),
           Text(
             l10n.authCodeSpamHint,
-            style: type.caption.copyWith(color: colors.textTertiary),
+            style: type.footnote.copyWith(color: colors.textTertiary),
           ),
         ],
       ),
@@ -197,34 +213,82 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
   }
 }
 
-/// "Yeni kod 42 sn sonra": the wait made visible, in tabular figures so the
-/// line doesn't jitter as it counts.
+/// The address the code went to, as a quiet glass pill.
+class _EmailChip extends StatelessWidget {
+  const _EmailChip({required this.email});
+
+  final String email;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return GlassSurface(
+      borderRadius: AtchaRadius.pillAll,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AtchaSpace.md,
+        vertical: AtchaSpace.sm,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            AtchaIcons.mail,
+            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+            color: colors.rose,
+          ),
+          const SizedBox(width: AtchaSpace.sm),
+          Flexible(
+            child: Text(
+              email,
+              overflow: TextOverflow.ellipsis,
+              style: context.type.bodyStrong.copyWith(
+                color: colors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Yeni kod 42 sn sonra": the wait made visible as a small ring that
+/// empties, in tabular figures so the line doesn't jitter as it counts.
 class _CooldownLine extends StatelessWidget {
-  const _CooldownLine({required this.seconds});
+  const _CooldownLine({required this.seconds, required this.total});
 
   final int seconds;
+  final int total;
+
+  static const ringStroke = 2.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    final ring = AtchaIcons.scaled(context, AtchaIcons.sizeSmall);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AtchaSpace.minTarget),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            AtchaIcons.waiting,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: colors.textTertiary,
+          SizedBox.square(
+            dimension: ring,
+            child: CircularProgressIndicator(
+              value: total == 0 ? 0 : seconds / total,
+              strokeWidth: ringStroke,
+              strokeCap: StrokeCap.round,
+              color: colors.rose,
+              backgroundColor: colors.textPrimary.withValues(alpha: 0.12),
+            ),
           ),
           const SizedBox(width: AtchaSpace.sm),
           Flexible(
             child: Text(
               context.l10n.authResendIn(seconds),
               style: type
-                  .tabular(type.bodySmall)
-                  .copyWith(color: colors.textTertiary),
+                  .tabular(type.subhead)
+                  .copyWith(color: colors.textSecondary),
             ),
           ),
         ],

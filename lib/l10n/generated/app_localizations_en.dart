@@ -3727,4 +3727,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String datesYearCount(int count) {
     return 'Year $count';
   }
+
+  @override
+  String get welcomeStoryBody1 =>
+      'One question a day, just for the two of you.';
+
+  @override
+  String get welcomeStoryTitle2 => 'Answer on your own first.';
+
+  @override
+  String get welcomeStoryBody2 =>
+      'Your answer is sealed. No one sees it until your partner has written theirs too.';
+
+  @override
+  String get welcomeStoryTitle3 => 'Then open them together.';
+
+  @override
+  String get welcomeStoryBody3 =>
+      'Once you\'ve both written, the answers open at the same moment. Laugh, be surprised, talk.';
+
+  @override
+  String get welcomeStoryTitle4 => 'Watch your story grow.';
+
+  @override
+  String get welcomeStoryBody4 =>
+      'Answers, memories and the days that matter gather in one place that\'s yours.';
+
+  @override
+  String welcomePage(int page, int total) {
+    return 'Story $page of $total';
+  }
+
+  @override
+  String get onboardingNamePreview => 'This is how your partner will see you.';
+
+  @override
+  String get onboardingDateEmpty =>
+      'Pick one and we\'ll show how many days you\'ve been together.';
+
+  @override
+  String get onboardingDaysLabel => 'Together';
+
+  @override
+  String get connectCodeHint => '8 characters. Codes never use 0, O, 1 or I.';
+
+  @override
+  String connectCodeCount(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String get connectWaitingFor => 'Waiting for your partner';
 }

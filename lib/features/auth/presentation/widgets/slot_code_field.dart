@@ -50,8 +50,14 @@ class SlotCodeField extends StatefulWidget {
   /// Called when the last slot fills.
   final ValueChanged<String>? onCompleted;
 
-  /// Slot height: roomy enough for the serif glyph at 1.3× text.
+  /// Tallest a slot gets: roomy enough for the glyph at 1.3× text.
   static const double slotHeight = AtchaSpace.x4l;
+
+  /// Narrow slots (8 on a small phone) stay at least this tall.
+  static const double minSlotHeight = AtchaSpace.x3l + AtchaSpace.xs;
+
+  /// Height to width of a slot.
+  static const double slotAspect = 1.25;
 
   /// The glyph grows with the user's text size up to here; the slots are a
   /// fixed grid.
@@ -113,52 +119,113 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    final motion = context.motion;
+    final ink = context.ink;
     final text = widget.controller.text;
     final focused = _focus.hasFocus;
     final hasError = widget.error != null;
     final active = text.length.clamp(0, widget.length - 1);
+    final danger = context.onPaper ? colors.roseDeep : colors.terracotta;
 
-    Widget slot(int i) {
+    Widget slot(int i, double height) {
       final char = i < text.length ? text[i] : '';
       final isActive = focused && widget.enabled && i == active;
       final border = hasError
-          ? colors.error
-          : (isActive ? colors.borderStrong : colors.surfaceSecondary);
+          ? danger.withValues(alpha: 0.8)
+          : isActive
+          ? ink.withValues(alpha: 0.7)
+          : (context.onPaper
+                ? colors.paperBorder.withValues(alpha: 0.14)
+                : colors.glassBorder);
       return AnimatedContainer(
-        duration: context.motion.fast,
-        curve: context.motion.fastCurve,
-        height: SlotCodeField.slotHeight,
+        duration: motion.fast,
+        curve: motion.fastCurve,
+        height: height,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: colors.surfaceSecondary,
-          borderRadius: AtchaRadius.smAll,
+          color: ink.withValues(
+            alpha: char.isNotEmpty || isActive ? 0.1 : 0.055,
+          ),
+          borderRadius: AtchaRadius.mdAll,
           border: Border.all(
             color: border,
             width: isActive ? SlotCodeField.activeStroke : AtchaSpace.hairline,
           ),
         ),
-        child: char.isEmpty
-            ? (isActive ? _Caret(color: colors.textPrimary) : null)
-            : Text(
-                char,
-                textScaler: MediaQuery.textScalerOf(context)
-                    .clamp(maxScaleFactor: SlotCodeField.maxGlyphScale),
-                style: type
-                    .tabular(type.title2)
-                    .copyWith(color: colors.textPrimary, height: 1),
-              ),
+        child: AnimatedSwitcher(
+          duration: motion.fast,
+          switchInCurve: motion.snapCurve,
+          transitionBuilder: (child, animation) => ScaleTransition(
+            scale: Tween(
+              begin: motion.reduced ? 1.0 : 0.6,
+              end: 1.0,
+            ).animate(animation),
+            child: FadeTransition(opacity: animation, child: child),
+          ),
+          child: char.isEmpty
+              ? (isActive
+                    ? _Caret(
+                        key: const ValueKey('caret'),
+                        color: context.onPaper ? colors.roseDeep : colors.rose,
+                      )
+                    : const SizedBox.shrink())
+              : Text(
+                  char,
+                  key: ValueKey('$i$char'),
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: SlotCodeField.maxGlyphScale),
+                  style: type
+                      .tabular(type.title2)
+                      .copyWith(color: hasError ? danger : ink, height: 1),
+                ),
+        ),
       );
     }
 
     final group = widget.groupSize;
-    final slots = <Widget>[];
-    for (var i = 0; i < widget.length; i++) {
-      if (i > 0) {
-        final groupBreak = group != null && i % group == 0;
-        slots.add(SizedBox(width: groupBreak ? AtchaSpace.lg : AtchaSpace.sm));
-      }
-      slots.add(Expanded(child: slot(i)));
-    }
+    final groups = group == null ? 1 : (widget.length / group).ceil();
+    final gaps = widget.length - groups;
+    final slotsRow = LayoutBuilder(
+      builder: (context, constraints) {
+        final slotWidth =
+            (constraints.maxWidth -
+                gaps * AtchaSpace.sm -
+                (groups - 1) * AtchaSpace.lg) /
+            widget.length;
+        final height = (slotWidth * SlotCodeField.slotAspect).clamp(
+          SlotCodeField.minSlotHeight,
+          SlotCodeField.slotHeight,
+        );
+        final slots = <Widget>[];
+        for (var i = 0; i < widget.length; i++) {
+          if (i > 0) {
+            final groupBreak = group != null && i % group == 0;
+            slots.add(
+              groupBreak
+                  ? SizedBox(
+                      width: AtchaSpace.lg,
+                      child: Center(
+                        child: Container(
+                          width: AtchaSpace.sm,
+                          height: AtchaSpace.xxs,
+                          decoration: BoxDecoration(
+                            color: ink.withValues(alpha: 0.3),
+                            borderRadius: AtchaRadius.pillAll,
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(width: AtchaSpace.sm),
+            );
+          }
+          slots.add(Expanded(child: slot(i, height)));
+        }
+        return SizedBox(
+          height: height,
+          child: Row(children: slots),
+        );
+      },
+    );
 
     return Opacity(
       opacity: widget.enabled ? 1 : SlotCodeField.disabledOpacity,
@@ -166,47 +233,42 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            height: SlotCodeField.slotHeight,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: ExcludeSemantics(child: Row(children: slots)),
-                ),
-                Positioned.fill(
-                  child: TextSelectionTheme(
-                    data: const TextSelectionThemeData(
-                      selectionColor: Colors.transparent,
-                    ),
-                    child: Semantics(
-                      label: widget.semanticLabel,
-                      child: TextField(
-                        controller: widget.controller,
-                        focusNode: _focus,
-                        enabled: widget.enabled,
-                        autofocus: widget.autofocus,
-                        keyboardType: widget.keyboardType,
-                        textCapitalization: widget.textCapitalization,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: widget.autofillHints,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        showCursor: false,
-                        expands: true,
-                        maxLines: null,
-                        inputFormatters: [
-                          ...widget.inputFormatters,
-                          LengthLimitingTextInputFormatter(widget.length),
-                        ],
-                        onChanged: _onChanged,
-                        style: type.body.copyWith(color: Colors.transparent),
-                        decoration: atchaBareInputDecoration(context),
-                      ),
+          Stack(
+            children: [
+              ExcludeSemantics(child: slotsRow),
+              Positioned.fill(
+                child: TextSelectionTheme(
+                  data: const TextSelectionThemeData(
+                    selectionColor: Colors.transparent,
+                  ),
+                  child: Semantics(
+                    label: widget.semanticLabel,
+                    child: TextField(
+                      controller: widget.controller,
+                      focusNode: _focus,
+                      enabled: widget.enabled,
+                      autofocus: widget.autofocus,
+                      keyboardType: widget.keyboardType,
+                      textCapitalization: widget.textCapitalization,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: widget.autofillHints,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      showCursor: false,
+                      expands: true,
+                      maxLines: null,
+                      inputFormatters: [
+                        ...widget.inputFormatters,
+                        LengthLimitingTextInputFormatter(widget.length),
+                      ],
+                      onChanged: _onChanged,
+                      style: type.body.copyWith(color: Colors.transparent),
+                      decoration: atchaBareInputDecoration(context),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           if (hasError) ...[
             const SizedBox(height: AtchaSpace.md),
@@ -220,14 +282,14 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
 
 /// A static caret in the active slot: no blinking, nothing perpetual.
 class _Caret extends StatelessWidget {
-  const _Caret({required this.color});
+  const _Caret({super.key, required this.color});
 
   final Color color;
 
   @override
   Widget build(BuildContext context) => Container(
-    width: SlotCodeField.activeStroke,
-    height: AtchaSpace.x2l,
+    width: AtchaSpace.xxs,
+    height: AtchaSpace.xl,
     decoration: BoxDecoration(color: color, borderRadius: AtchaRadius.pillAll),
   );
 }

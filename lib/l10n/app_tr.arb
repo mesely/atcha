@@ -2468,5 +2468,39 @@
         "type": "int"
       }
     }
-  }
+  },
+  "welcomeStoryBody1": "Günde tek bir soru, yalnızca ikiniz için.",
+  "welcomeStoryTitle2": "Önce kendin cevapla.",
+  "welcomeStoryBody2": "Cevabın mühürlenir. Partnerin de yazana kadar kimse göremez.",
+  "welcomeStoryTitle3": "Sonra birlikte açın.",
+  "welcomeStoryBody3": "İkiniz de yazınca cevaplar aynı anda açılır. Gülün, şaşırın, konuşun.",
+  "welcomeStoryTitle4": "Hikâyeniz büyüsün.",
+  "welcomeStoryBody4": "Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde birikir.",
+  "welcomePage": "Hikâye {page}/{total}",
+  "@welcomePage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingNamePreview": "Partnerin seni böyle görecek.",
+  "onboardingDateEmpty": "Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.",
+  "onboardingDaysLabel": "Birlikte",
+  "connectCodeHint": "8 karakter. Kodlarda 0, O, 1 ve I yok.",
+  "connectCodeCount": "{count}/{total}",
+  "@connectCodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "connectWaitingFor": "Partnerini bekliyoruz"
 }

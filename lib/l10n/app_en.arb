@@ -965,5 +965,19 @@
   "datesRecurringHint": "When off, it's remembered once.",
   "datesThisMonth": "This month",
   "datesTodayCheer": "Today is your day.",
-  "datesYearCount": "Year {count}"
+  "datesYearCount": "Year {count}",
+  "welcomeStoryBody1": "One question a day, just for the two of you.",
+  "welcomeStoryTitle2": "Answer on your own first.",
+  "welcomeStoryBody2": "Your answer is sealed. No one sees it until your partner has written theirs too.",
+  "welcomeStoryTitle3": "Then open them together.",
+  "welcomeStoryBody3": "Once you've both written, the answers open at the same moment. Laugh, be surprised, talk.",
+  "welcomeStoryTitle4": "Watch your story grow.",
+  "welcomeStoryBody4": "Answers, memories and the days that matter gather in one place that's yours.",
+  "welcomePage": "Story {page} of {total}",
+  "onboardingNamePreview": "This is how your partner will see you.",
+  "onboardingDateEmpty": "Pick one and we'll show how many days you've been together.",
+  "onboardingDaysLabel": "Together",
+  "connectCodeHint": "8 characters. Codes never use 0, O, 1 or I.",
+  "connectCodeCount": "{count}/{total}",
+  "connectWaitingFor": "Waiting for your partner"
 }
