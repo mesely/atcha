@@ -14,6 +14,7 @@ import '../../../design/design.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
+import 'hub/play_visuals.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
@@ -195,7 +196,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         Center(
           child: ArtObject(
             look.object,
-            size: 176,
+            size: 144,
             tilt: -8,
             glowColor: world.ink,
           ).atchaEntrance(),
@@ -227,13 +228,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           textAlign: TextAlign.center,
           style: type.callout.copyWith(color: colors.textSecondary),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: AtchaSpace.xs),
+        Text(
+          l10n.gameMeta(familyQuestionCount(game), game.openPacks.length),
+          textAlign: TextAlign.center,
+          style: type.footnote.copyWith(color: colors.textSecondary),
+        ),
+        const SizedBox(height: AtchaSpace.xl),
         _HowItWorks(
           look: look,
           myName: me.isEmpty ? l10n.you : me,
           partnerName: partnerName,
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: AtchaSpace.xl),
         SectionHeader(title: l10n.gamePackTitle),
         const SizedBox(height: AtchaSpace.md),
         LayoutBuilder(
