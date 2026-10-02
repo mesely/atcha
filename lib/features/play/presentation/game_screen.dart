@@ -228,7 +228,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           style: type.callout.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: AtchaSpace.x2l),
-        _HowItWorks(look: look, partnerName: partnerName),
+        _HowItWorks(
+          look: look,
+          myName: me.isEmpty ? l10n.you : me,
+          partnerName: partnerName,
+        ),
         const SizedBox(height: AtchaSpace.x2l),
         SectionHeader(title: l10n.gamePackTitle),
         const SizedBox(height: AtchaSpace.md),
@@ -303,11 +307,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   };
 }
 
-/// How a round of this family goes, in three short steps.
+/// How a round of this family goes, drawn rather than listed: your card
+/// (ivory), your partner's (rose), then the two circles meeting for the
+/// reveal. Guess plays the rose card first. One line under it says what
+/// makes this family different.
 class _HowItWorks extends StatelessWidget {
-  const _HowItWorks({required this.look, required this.partnerName});
+  const _HowItWorks({
+    required this.look,
+    required this.myName,
+    required this.partnerName,
+  });
 
   final RoundLook look;
+  final String myName;
   final String partnerName;
 
   @override
@@ -316,60 +328,172 @@ class _HowItWorks extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final ink = look.world(context).ink;
-    final steps = switch (look.grammar) {
-      RoundGrammar.predict || RoundGrammar.scenario => [
-        l10n.introPredict1,
-        l10n.introPredict2(partnerName),
-      ],
-      RoundGrammar.guess => [l10n.introGuess1(partnerName), l10n.introGuess2],
-      RoundGrammar.wouldYouRather => [l10n.introWyr1, l10n.introSecret],
-      RoundGrammar.thisOrThat => [l10n.introTot1, l10n.introTot2],
-      RoundGrammar.whoMore => [l10n.introWho1, l10n.introWho2],
-      RoundGrammar.flags => [l10n.introFlags1, l10n.introFlags2],
-    }..add(l10n.introReveal);
-    return GlassSurface(
-      padding: const EdgeInsets.all(AtchaSpace.xl),
+    final predicts =
+        look.grammar == RoundGrammar.predict ||
+        look.grammar == RoundGrammar.scenario;
+    final you = _MiniStep(
+      card: _MiniCard(
+        role: AvatarRole.you,
+        name: myName,
+        glyph: _glyph(look.family),
+        ink: ink,
+      ),
+      caption: look.guessFirst
+          ? l10n.introStepThenYou
+          : predicts
+          ? l10n.introStepYouAnswer
+          : l10n.introStepYouPick,
+    );
+    final partner = _MiniStep(
+      card: _MiniCard(
+        role: AvatarRole.partner,
+        name: partnerName,
+        glyph: _glyph(look.family),
+        ink: ink,
+      ),
+      caption: look.guessFirst
+          ? l10n.introStepGuessFirst
+          : predicts
+          ? l10n.introStepGuessThem
+          : l10n.introStepThenPartner(partnerName),
+    );
+    final reveal = _MiniStep(
+      card: const SizedBox(
+        height: 84,
+        child: Center(child: AtchaMotif(size: 44)),
+      ),
+      caption: l10n.introStepReveal,
+    );
+    final steps = look.guessFirst
+        ? [partner, you, reveal]
+        : [you, partner, reveal];
+    final tip = switch (look.grammar) {
+      RoundGrammar.predict ||
+      RoundGrammar.scenario => l10n.introPredict2(partnerName),
+      RoundGrammar.guess => l10n.introGuess1(partnerName),
+      RoundGrammar.wouldYouRather => l10n.introSecret,
+      RoundGrammar.thisOrThat => l10n.introTot1,
+      RoundGrammar.whoMore => l10n.introWho2,
+      RoundGrammar.flags => l10n.introFlags2,
+    };
+
+    return Semantics(
+      container: true,
+      label:
+          '${l10n.introHowTitle}. ${steps.map((s) => s.caption).join(', ')}. $tip',
+      excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.introHowTitle,
-            style: type.headline.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          for (final (i, step) in steps.indexed) ...[
-            if (i > 0) const SizedBox(height: AtchaSpace.md),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 28,
-                  height: 28,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: ink.withValues(alpha: 0.16),
-                    border: Border.all(color: ink.withValues(alpha: 0.6)),
-                  ),
-                  child: Text(
-                    '${i + 1}',
-                    style: type.caption.copyWith(color: ink),
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: Text(
-                      step,
-                      style: type.subhead.copyWith(color: colors.textPrimary),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, step) in steps.indexed) ...[
+                if (i > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: Icon(
+                      AtchaIcons.chevron,
+                      size: AtchaIcons.sizeSmall,
+                      color: ink.withValues(alpha: 0.7),
                     ),
                   ),
-                ),
+                Expanded(child: step.atchaEntrance(index: i + 1)),
               ],
-            ),
-          ],
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+          Text(
+            tip,
+            textAlign: TextAlign.center,
+            style: type.subhead.copyWith(color: colors.textSecondary),
+          ),
         ],
+      ),
+    );
+  }
+
+  static IconData _glyph(AtchaFamily family) => switch (family) {
+    AtchaFamily.predict => AtchaIcons.predict,
+    AtchaFamily.whoMore => AtchaIcons.whoMore,
+    AtchaFamily.wouldYouRather => AtchaIcons.wouldYouRather,
+    AtchaFamily.thisOrThat => AtchaIcons.thisOrThat,
+    AtchaFamily.whatWouldYouDo => AtchaIcons.whatWouldYouDo,
+    AtchaFamily.redGreen => AtchaIcons.redGreen,
+    AtchaFamily.guess => AtchaIcons.guess,
+    AtchaFamily.guides => AtchaIcons.guides,
+  };
+}
+
+class _MiniStep extends StatelessWidget {
+  const _MiniStep({required this.card, required this.caption});
+
+  final Widget card;
+  final String caption;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      card,
+      const SizedBox(height: AtchaSpace.sm),
+      Text(
+        caption,
+        textAlign: TextAlign.center,
+        style: context.type.caption.copyWith(color: context.colors.textPrimary),
+      ),
+    ],
+  );
+}
+
+/// A tiny card in the round's grammar: ivory paper for you, rose for your
+/// partner, each with its owner's mark.
+class _MiniCard extends StatelessWidget {
+  const _MiniCard({
+    required this.role,
+    required this.name,
+    required this.glyph,
+    required this.ink,
+  });
+
+  final AvatarRole role;
+  final String name;
+  final IconData glyph;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final mine = role == AvatarRole.you;
+    return Transform.rotate(
+      angle: mine ? -0.06 : 0.06,
+      child: Container(
+        width: 64,
+        height: 84,
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.smAll,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: mine
+                ? [colors.paperHighlight, colors.paper]
+                : [colors.roseLight, colors.rose],
+          ),
+          boxShadow: colors.paperShadow,
+        ),
+        child: HeroScope(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Avatar(initial: name, role: role, size: 30),
+              const SizedBox(height: AtchaSpace.sm),
+              Icon(
+                glyph,
+                size: AtchaIcons.sizeSmall,
+                color: mine ? colors.onPaperTertiary : colors.wine700,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

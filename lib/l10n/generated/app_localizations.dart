@@ -3805,6 +3805,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hepsinden biraz'**
   String get gamePackMixedShort;
+
+  /// No description provided for @introStepYouAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen cevapla'**
+  String get introStepYouAnswer;
+
+  /// No description provided for @introStepYouPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen seç'**
+  String get introStepYouPick;
+
+  /// No description provided for @introStepThenYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra sen'**
+  String get introStepThenYou;
+
+  /// No description provided for @introStepGuessThem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onu tahmin et'**
+  String get introStepGuessThem;
+
+  /// No description provided for @introStepGuessFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce tahmin'**
+  String get introStepGuessFirst;
+
+  /// No description provided for @introStepThenPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra {name}'**
+  String introStepThenPartner(String name);
+
+  /// No description provided for @introStepReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte açın'**
+  String get introStepReveal;
 }
 
 class _AppLocalizationsDelegate

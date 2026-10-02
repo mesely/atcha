@@ -2353,4 +2353,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gamePackMixedShort => 'Hepsinden biraz';
+
+  @override
+  String get introStepYouAnswer => 'Sen cevapla';
+
+  @override
+  String get introStepYouPick => 'Sen seç';
+
+  @override
+  String get introStepThenYou => 'Sonra sen';
+
+  @override
+  String get introStepGuessThem => 'Onu tahmin et';
+
+  @override
+  String get introStepGuessFirst => 'Önce tahmin';
+
+  @override
+  String introStepThenPartner(String name) {
+    return 'Sonra $name';
+  }
+
+  @override
+  String get introStepReveal => 'Birlikte açın';
 }

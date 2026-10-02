@@ -428,6 +428,8 @@ void main() {
           BackendCode.freeLimitReached,
         );
         await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
+        await tester.ensureVisible(find.text('Derin'));
+        await tester.pump();
         await tester.tap(find.text('Derin'));
         await tester.pump();
         await tester.tap(find.text('Başla'));

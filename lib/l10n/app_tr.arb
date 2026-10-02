@@ -1524,5 +1524,19 @@
   "introFlags1": "Her durumu oku.",
   "introFlags2": "Kırmızı mı, yeşil mi? Bayrağını dik.",
   "introReveal": "İkiniz de bitirince kartları birlikte açın.",
-  "gamePackMixedShort": "Hepsinden biraz"
+  "gamePackMixedShort": "Hepsinden biraz",
+  "introStepYouAnswer": "Sen cevapla",
+  "introStepYouPick": "Sen seç",
+  "introStepThenYou": "Sonra sen",
+  "introStepGuessThem": "Onu tahmin et",
+  "introStepGuessFirst": "Önce tahmin",
+  "introStepThenPartner": "Sonra {name}",
+  "@introStepThenPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "introStepReveal": "Birlikte açın"
 }

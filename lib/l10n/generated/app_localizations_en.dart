@@ -2378,4 +2378,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamePackMixedShort => 'A bit of everything';
+
+  @override
+  String get introStepYouAnswer => 'You answer';
+
+  @override
+  String get introStepYouPick => 'You pick';
+
+  @override
+  String get introStepThenYou => 'Then you';
+
+  @override
+  String get introStepGuessThem => 'Guess them';
+
+  @override
+  String get introStepGuessFirst => 'Guess first';
+
+  @override
+  String introStepThenPartner(String name) {
+    return 'Then $name';
+  }
+
+  @override
+  String get introStepReveal => 'Open together';
 }

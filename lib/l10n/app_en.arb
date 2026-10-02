@@ -617,5 +617,12 @@
   "introFlags1": "Read each situation.",
   "introFlags2": "Red or green? Plant your flag.",
   "introReveal": "When you've both finished, open the cards together.",
-  "gamePackMixedShort": "A bit of everything"
+  "gamePackMixedShort": "A bit of everything",
+  "introStepYouAnswer": "You answer",
+  "introStepYouPick": "You pick",
+  "introStepThenYou": "Then you",
+  "introStepGuessThem": "Guess them",
+  "introStepGuessFirst": "Guess first",
+  "introStepThenPartner": "Then {name}",
+  "introStepReveal": "Open together"
 }
