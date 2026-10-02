@@ -26,7 +26,7 @@ void main() {
 
     expect(find.text(Fixtures.textPrompt), findsOneWidget);
     expect(find.text('Cevapla'), findsOneWidget);
-    expect(find.text('Hilal cevaplayana kadar cevabın gizli kalır.'), findsOne);
+    expect(find.text('İkinizi de bekliyor'), findsOne);
     expect(env.today.lastTimezone, 'Europe/Istanbul');
 
     await tester.tap(find.text('Cevapla'));
@@ -56,7 +56,7 @@ void main() {
     await pumpRitualApp(tester, env);
 
     expect(
-      find.text('Hilal cevapladı. Seninki de gelince ikisi birlikte açılır.'),
+      find.text('Hilal cevapladı, sıra sende'),
       findsOneWidget,
     );
     expect(find.byType(OfflineBanner), findsOneWidget);
@@ -80,6 +80,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cevapla'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('waiting on the partner: re-checks every 30 s while visible', (
@@ -95,7 +96,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
     final before = repo.fetchCount;
-    expect(find.text('Beklerken: Hilal ne yazdı, tahmin et.'), findsOneWidget);
+    expect(find.text('Tahmin et: Hilal ne yazdı?'), findsOneWidget);
 
     await tester.pump(todayPollInterval);
     await tester.pump();
@@ -162,10 +163,13 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.bySemanticsLabel('Kapat'));
-      await tester.pumpAndSettle();
+      // Waiting breathes forever: pump fixed frames, never settle.
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
 
       expect(find.text('Cevapla'), findsNothing);
-      expect(find.text(Fixtures.myText), findsOneWidget);
+      expect(find.text('Cevabın mühürlendi'), findsOneWidget);
       expect(find.text('Bağlantı bekleniyor'), findsOneWidget);
       expect(env.server.calls, isEmpty, reason: 'nothing leaves while offline');
     },
@@ -181,9 +185,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
     expect(
-      find.text(
-        'Cevabın saklanacak. Partnerin katılınca birlikte açacaksınız.',
-      ),
+      find.text('Partnerin katılınca birlikte açacaksınız'),
       findsOneWidget,
     );
     await tester.tap(find.text('Partnerini davet et'));

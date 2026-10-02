@@ -10,18 +10,23 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/presentation/push_prompt.dart';
+import '../../question/data/answer_draft_store.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../question/presentation/answer_text.dart';
+import '../../question/presentation/saved_reveals.dart';
+import '../../question/presentation/widgets/talk_prompt.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
+import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
@@ -104,6 +109,34 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     if (mounted) unawaited(_today.refresh());
   }
 
+  /// Tapping an option on the paper: the composer opens with it chosen
+  /// (a draft, so nothing is sent until you seal it).
+  Future<void> _pick(ActivityItem item, AnswerValue value) async {
+    final userId = ref.read(sessionProvider).value?.userId;
+    if (userId != null) {
+      await ref
+          .read(answerDraftStoreProvider)
+          .write(userId, item.id, AnswerDraft(value: value));
+    }
+    if (mounted) await _openItem(item);
+  }
+
+  Future<void> _toggleSave(ActivityItem item) async {
+    try {
+      await ref
+          .read(savedRevealsProvider.notifier)
+          .toggle(item.id, presentation: item.presentation?.wire);
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final today = ref.watch(todayControllerProvider);
@@ -142,6 +175,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     });
 
     final offline = !online || (view?.offline ?? false);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
       body: SafeArea(
@@ -155,11 +189,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 onRefresh: _today.refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: EdgeInsets.fromLTRB(
                     AtchaSpace.gutter,
                     AtchaSpace.lg,
                     AtchaSpace.gutter,
-                    AtchaSpace.x3l,
+                    AtchaSpace.x3l + bottomInset,
                   ),
                   children: [
                     Center(
@@ -226,7 +260,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     if (item == null || card == null || session == null) {
       return [
         const SizedBox(height: AtchaSpace.x2l),
-        EmptyState(title: l10n.todayEmptyTitle, message: l10n.todayEmptyBody),
+        EmptyState(
+          title: l10n.todayEmptyTitle,
+          message: l10n.todayEmptyBody,
+          art: const ArtObject(
+            AtchaObject.hourglass,
+            size: AtchaSpace.x5l * 1.5,
+          ),
+        ),
       ];
     }
 
@@ -255,22 +296,43 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             answererName: isMine ? myName : partnerName,
             otherName: isMine ? partnerName : myName,
           );
-    final partnerReaction = view.payload.reactionOf(session.partner?.id ?? '');
-    final now = ref.read(clockProvider)();
+    final myReaction = view.payload.reactionOf(session.userId);
+    final partnerReaction = view.payload.reactionOf(
+      session.partner?.id ?? theirs?.userId ?? '',
+    );
+    final revealed =
+        card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
+    final saved =
+        revealed &&
+        (ref.watch(savedRevealsProvider).value?.contains(item.id) ?? false);
+    final eyebrow = itemEyebrow(
+      context,
+      item,
+      today: view.payload.day ?? ref.read(clockProvider)(),
+    );
 
     final hero = TodayHero(
       card: card,
-      eyebrow: itemEyebrow(context, item, today: view.payload.day ?? now),
+      item: item,
+      // The day is in the header; the paper keeps the register only.
+      eyebrow: [eyebrow.last],
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
+      yourName: myName,
       partnerName: partnerName,
-      yourName: session.me.firstName,
       yourText: quote(myValue, isMine: true),
       partnerText: quote(theirs?.value, isMine: false),
+      same: revealed ? _same(item, myValue, theirs?.value) : null,
+      myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
       partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
+      partnerNote: partnerReaction?.note,
+      saved: saved,
+      onToggleSave: revealed ? () => unawaited(_toggleSave(item)) : null,
       onAnswer: () => _openItem(item),
+      onPick: (value) => unawaited(_pick(item, value)),
       onReveal: () => _openItem(item, intent: AnswerIntentKind.reveal),
       onOpen: () => _openItem(item),
       onEdit: () => _openItem(item, intent: AnswerIntentKind.edit),
+      onPredict: () => _openItem(item, intent: AnswerIntentKind.predict),
       onRetry: card.pending == null
           ? null
           : () => unawaited(
@@ -278,28 +340,38 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ),
     );
 
-    final secondary = _secondary(context, card, item, view, partnerName);
+    final followUp = view.payload.followUp?.resolve(
+      Localizations.localeOf(context).languageCode,
+    );
+    final secondary = _secondary(context, card, view);
     return [
       hero,
+      if (revealed && followUp != null && followUp.isNotEmpty) ...[
+        const SizedBox(height: AtchaSpace.x2l),
+        TalkPromptCard(question: followUp).atchaEntrance(index: 1),
+      ],
       if (secondary != null) ...[
         const SizedBox(height: AtchaSpace.lg),
         secondary,
       ],
-      PushPromptOnFirstReveal(
-        revealed:
-            card.stage == TodayStage.revealed ||
-            card.stage == TodayStage.reacted,
-      ),
+      PushPromptOnFirstReveal(revealed: revealed),
     ];
+  }
+
+  /// Both landed on the same thing (structured formats only).
+  static bool? _same(ActivityItem item, AnswerValue? a, AnswerValue? b) {
+    if (a == null || b == null || item.format == AnswerFormat.text) {
+      return null;
+    }
+    if (a is WhoAnswer && b is WhoAnswer) return a.pick != b.pick;
+    return a == b;
   }
 
   /// At most one quiet line under the hero.
   Widget? _secondary(
     BuildContext context,
     TodayCardState card,
-    ActivityItem item,
     TodayView view,
-    String partnerName,
   ) {
     final l10n = context.l10n;
     final open = view.payload.openCount;
@@ -309,31 +381,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         onPressed: () => context.push(Routes.connect),
       );
     }
-    if (card.stage == TodayStage.youAnswered && card.canPredict) {
-      return TodaySecondaryLine(
-        label: item.format == AnswerFormat.text
-            ? l10n.todayPredictLine(partnerName)
-            : l10n.todayPredictLineChoice(partnerName),
-        onPressed: () => _openItem(item, intent: AnswerIntentKind.predict),
-      );
-    }
     if (open > 0) {
       return TodaySecondaryLine(
         label: l10n.todayOpenCount(open),
         onPressed: () => context.push(Routes.open),
       );
     }
-    if (card.stage == TodayStage.reacted) {
-      return TodaySecondaryLine(
-        label: l10n.todayPlayMore,
-        onPressed: () => context.go(Routes.play),
-      );
-    }
     return null;
   }
 }
 
-/// Quiet date eyebrow on the left, the couple mark on the right.
+/// The date as a quiet eyebrow, a warm greeting by name, and the two of
+/// you as overlapping circles (the way into profile and settings).
 class _Header extends ConsumerWidget {
   const _Header({
     required this.day,
@@ -347,30 +406,51 @@ class _Header extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final date = day ?? ref.read(clockProvider)();
+    final now = ref.read(clockProvider)();
+    final date = day ?? now;
     final partner = session?.partner?.firstName;
+    final name = session?.me.firstName ?? '';
+    final greeting = switch (now.hour) {
+      >= 5 && < 12 => l10n.todayGreetingMorning,
+      >= 12 && < 18 => l10n.todayGreetingDay,
+      >= 18 && < 23 => l10n.todayGreetingEvening,
+      _ => l10n.todayGreetingNight,
+    };
     return Row(
       children: [
         Expanded(
-          child: Semantics(
-            header: true,
-            label: DateFormat.yMMMMEEEEd(locale).format(date),
-            excludeSemantics: true,
-            child: Eyebrow.parts([
-              DateFormat.MMMMd(locale).format(date),
-              DateFormat.EEEE(locale).format(date),
-            ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                label: DateFormat.yMMMMEEEEd(locale).format(date),
+                excludeSemantics: true,
+                child: Eyebrow.parts([
+                  DateFormat.MMMMd(locale).format(date),
+                  DateFormat.EEEE(locale).format(date),
+                ]),
+              ),
+              const SizedBox(height: AtchaSpace.xs),
+              Semantics(
+                header: true,
+                child: Text(
+                  name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
+                  style: context.type.title2.copyWith(
+                    color: context.colors.textPrimary,
+                  ),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
+            ],
           ),
         ),
-        // The mark carries its own 8 dp hit slop; pull it to the gutter.
-        Transform.translate(
-          offset: const Offset(AtchaSpace.sm, 0),
-          child: CoupleMark(
-            yourName: session?.me.firstName ?? '',
-            partnerName: partner == null || partner.isEmpty ? null : partner,
-            onPressed: onMark,
-          ),
+        const SizedBox(width: AtchaSpace.md),
+        PairedAvatars(
+          yourName: name,
+          partnerName: partner == null || partner.isEmpty ? null : partner,
+          onPressed: onMark,
         ),
       ],
     );

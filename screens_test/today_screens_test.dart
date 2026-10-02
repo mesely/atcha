@@ -1,3 +1,4 @@
+import '../test/fakes/daily_faces_fixtures.dart';
 import 'support/screens.dart';
 
 /// Bugün: the daily question in every state of the card, plus the earlier
@@ -38,7 +39,64 @@ void main() {
     Showcase.partnerDailyAnswerJson(),
   ];
 
+  /// Today with the [face] daily item in the given state.
+  ScreenWorld faceWorld(
+    String face, {
+    bool my = false,
+    bool partner = false,
+    bool opened = false,
+    bool reacted = false,
+  }) {
+    final world = ScreenWorld.couple();
+    final both = my && partner;
+    final item = DailyFaces.itemJson(
+      face,
+      my: my,
+      partner: partner,
+      revealed: both,
+      myOpened: opened,
+      partnerOpened: opened,
+    );
+    final itemId = DailyFaces.itemId(face);
+    world.today.payload = Showcase.todayPayload(
+      item: item,
+      answers: [
+        if (my) DailyFaces.myAnswerJson(face),
+        if (both) DailyFaces.partnerAnswerJson(face),
+      ],
+      reactions: [
+        if (reacted) ...[
+          {'item_id': itemId, 'user_id': Showcase.me, 'kind': 'heart'},
+          {
+            'item_id': itemId,
+            'user_id': Showcase.partnerId,
+            'kind': 'me_too',
+          },
+        ],
+      ],
+    );
+    world.answers.put(ActivityItem.fromJson(item));
+    world.saved.savable.add(itemId);
+    return world;
+  }
+
   surface('today', () {
+    for (final face in DailyFaces.all) {
+      shot(
+        'face_${face}_invite',
+        note: 'Format hero ($face): neither of you answered yet.',
+        world: () => faceWorld(face),
+        at: Routes.today,
+      );
+      shot(
+        'face_${face}_revealed',
+        note: 'Format hero ($face): both answers opened.',
+        world: () => faceWorld(face, my: true, partner: true, opened: true),
+        at: Routes.today,
+        fullPage: true,
+      );
+    }
+
     shot(
       'neither_answered',
       note: 'Neither of you answered yet; two earlier questions are open.',

@@ -1340,5 +1340,105 @@
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
   "sessionResultsJudging": "Tahminler açıldı.",
-  "commonSeeAll": "Tümü"
+  "commonSeeAll": "Tümü",
+  "faceQuestion": "Günün sorusu",
+  "faceWouldYouRather": "Hangisi?",
+  "faceCheckIn": "Nasılsın?",
+  "facePrediction": "Tahmin günü",
+  "faceTinyChallenge": "Minik görev",
+  "faceMemory": "Bir anı",
+  "faceConversation": "Sohbet",
+  "faceActionPick": "Seçimini yap",
+  "faceActionCheckIn": "Yerini işaretle",
+  "faceActionPredict": "Başla",
+  "faceActionChallenge": "Yaptım, yazayım",
+  "faceActionMemory": "Anlat",
+  "faceOr": "ya da",
+  "faceChallengeThen": "Sonra yaz",
+  "faceConversationHint": "Önce yazın, sonra yüz yüze konuşun.",
+  "faceStepYou": "Kendin için cevapla",
+  "faceStepPartner": "{name} ne seçer, tahmin et",
+  "@faceStepPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "faceStepPartnerText": "{name} ne yazar, tahmin et",
+  "@faceStepPartnerText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayGreeting": "{greeting}, {name}",
+  "@todayGreeting": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayGreetingMorning": "Günaydın",
+  "todayGreetingDay": "İyi günler",
+  "todayGreetingEvening": "İyi akşamlar",
+  "todayGreetingNight": "İyi geceler",
+  "presenceNeither": "İkinizi de bekliyor",
+  "presencePartnerAnswered": "{name} cevapladı, sıra sende",
+  "@presencePartnerAnswered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presenceYouAnswered": "{name} cevaplayınca ikisi birlikte açılır",
+  "@presenceYouAnswered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presenceAlmost": "Cevabın yolda; ulaşınca ikisi birlikte açılır",
+  "presenceBoth": "İkiniz de cevapladınız. Birlikte açın.",
+  "presenceRevealed": "Cevaplar açıldı. Bir tepki bırak.",
+  "presenceSolo": "Partnerin katılınca birlikte açacaksınız",
+  "presenceSoloSealed": "Mühürlü; partnerin katılınca birlikte açacaksınız",
+  "sealedYours": "Cevabın mühürlendi",
+  "sealedTheirs": "{name} cevabını mühürledi",
+  "@sealedTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesSame": "Aynı yerdesiniz",
+  "voicesDiffer": "Farklı seçtiniz",
+  "revealSave": "Kaydet",
+  "revealSaved": "Kaydedildi",
+  "talkTitle": "Bunu konuşun",
+  "talkHint": "Bu akşam, yazmadan: biriniz sorsun, diğeri anlatsın.",
+  "faceGuessText": "Tahmin et: {name} ne yazdı?",
+  "@faceGuessText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "faceGuessChoice": "Tahmin et: {name} ne seçti?",
+  "@faceGuessChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
