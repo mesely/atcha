@@ -63,13 +63,7 @@ void main() {
       final itemId = item['id']! as String;
       final prompt = promptOf(item);
       await d.untilText(prompt);
-      expect(
-        d.showsText(
-          'Cevabın saklanacak. Partnerin katılınca birlikte '
-          'açacaksınız.',
-        ),
-        isTrue,
-      );
+      expect(d.showsText('Partnerin katılınca birlikte açacaksınız'), isTrue);
       expect(d.showsText('Partnerini davet et'), isTrue);
       d.expectCleanFrame();
       await d.screenshot('a07_today_solo');
@@ -85,7 +79,7 @@ void main() {
         submit: false,
       );
       await d.screenshot('a09_compose_filled');
-      await d.tapText('Gönder');
+      await d.tapText('Mühürle ve gönder');
       await d.untilText(
         'Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.',
       );
@@ -105,9 +99,10 @@ void main() {
 
       await d.tapText('Tamam');
       await d.untilLocation('/today');
-      await d.untilText(
-        'Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.',
-      );
+      // Today's own sealed line (the answer screen's sentence is still in the
+      // tree while its route pops), then let the transition finish.
+      await d.untilText('Mühürlü; partnerin katılınca birlikte açacaksınız');
+      await d.settle(rounds: 10);
 
       // ── B joins with the code from A's screen ─────────────────────────
       b = await d.api(() => Partner.create(env, 'Burak'));
@@ -135,9 +130,7 @@ void main() {
       d.expectCleanFrame();
       await d.tapText('Devam et');
       await d.untilLocation('/today');
-      await d.untilText(
-        'Cevabın hazır. Burak cevaplayınca ikisi birlikte açılacak.',
-      );
+      await d.untilText('Burak cevaplayınca ikisi birlikte açılır');
       await d.screenshot('a12_today_waiting_for_b');
 
       // ── B answers (via the API) ───────────────────────────────────────
@@ -156,7 +149,7 @@ void main() {
       // ── A: resume → state 4 (both answered) → reveal ──────────────────
       await d.backgroundAndResume();
       await d.untilText('Cevapları aç');
-      expect(d.showsText('İkiniz de cevapladınız.'), isTrue);
+      expect(d.showsText('İkiniz de cevapladınız. Birlikte açın.'), isTrue);
       if (bItem['format'] == 'text') {
         expect(
           d.showsText(bText),

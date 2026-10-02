@@ -34,7 +34,7 @@ void main() {
       await answerInUi(d, item, 'Uzun bir telefon konuşması.', submit: false);
 
       // Two taps inside one frame, before anything rebuilds.
-      final send = find.text('Gönder');
+      final send = find.text('Mühürle ve gönder');
       await tester.tap(send.last);
       await tester.tap(send.last, warnIfMissed: false);
       await tester.pump();
@@ -82,7 +82,7 @@ void main() {
       await d.tapText('Cevapla');
       final mine = await answerInUi(d, item, 'Sabah kahvesi.', submit: false);
 
-      await tester.tap(find.text('Gönder').last);
+      await tester.tap(find.text('Mühürle ve gönder').last);
       // Android back / iOS swipe in the same frame as the tap.
       await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
         SystemChannels.navigation.name,

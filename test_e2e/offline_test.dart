@@ -51,7 +51,7 @@ void main() {
         submit: false,
       );
       await d.goOffline();
-      await d.tapText('Gönder');
+      await d.tapText('Mühürle ve gönder');
       await d.untilText('Çevrimdışı, cevabın cihazında saklı');
       expect(d.showsText(mine), isTrue, reason: 'the answer stays on screen');
       expect(d.showsText(bText), isFalse);
@@ -132,7 +132,7 @@ void main() {
         submit: false,
       );
       await d.goOffline();
-      await d.tapText('Gönder');
+      await d.tapText('Mühürle ve gönder');
       await d.untilText('Çevrimdışı, cevabın cihazında saklı');
 
       // Killed while offline, opened again later with a connection.

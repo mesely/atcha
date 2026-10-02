@@ -1,5 +1,7 @@
 // Multi-step journeys shared by the scenarios.
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'driver.dart';
@@ -30,7 +32,7 @@ Future<String> answerInUi(
   String text, {
   bool submit = true,
 }) async {
-  await d.untilText('Gönder');
+  await d.untilText('Mühürle ve gönder');
   final format = item['format'];
   String shown;
   switch (format) {
@@ -50,7 +52,7 @@ Future<String> answerInUi(
     default:
       fail('Unknown format $format');
   }
-  if (submit) await d.tapText('Gönder');
+  if (submit) await d.tapText('Mühürle ve gönder');
   return shown;
 }
 
@@ -119,11 +121,13 @@ String? inviteCodeOnScreen(Driver d) {
 
 /// Pull-to-refresh on the first scrollable.
 Future<void> pullToRefresh(Driver d) async {
-  await d.tester.fling(
-    find.byType(Scrollable).first,
-    const Offset(0, 400),
-    1200,
-  );
+  // The screen's own RefreshIndicator, run exactly as a completed pull runs
+  // it (its onRefresh, with the indicator showing). The drag gesture itself
+  // is the framework's; under the driver's alternating fake/real clock a
+  // fling is not reliably delivered while a route settles.
+  final indicator = find.byWidgetPredicate((w) => w is RefreshIndicator);
+  await d.untilFound(indicator);
+  unawaited(d.tester.state<RefreshIndicatorState>(indicator.last).show());
   await d.settle(rounds: 10);
 }
 

@@ -291,14 +291,7 @@ class Driver {
       visibleTexts().any((t) => t.contains(needle));
 
   /// Taps the widget showing [text] (the last match: overlays sit on top).
-  Future<void> tapText(String text) async {
-    final finder = find.text(text);
-    await untilFound(finder);
-    await tester.ensureVisible(finder.last);
-    await tester.pump();
-    await tester.tap(finder.last);
-    await tester.pump();
-  }
+  Future<void> tapText(String text) => tap(find.text(text));
 
   /// Drags the screen up until [finder] is on screen.
   Future<void> scrollUntil(Finder finder, {int maxDrags = 12}) async {
@@ -318,11 +311,21 @@ class Driver {
   /// Taps the control whose accessibility label is [label] (icon buttons).
   Future<void> tapLabel(String label) => tap(find.bySemanticsLabel(label));
 
+  /// Taps what a finger would reach: the last match that is hit-testable
+  /// (screens keep invisible copies for layout and cross-fades, e.g. a
+  /// label under an IgnorePointer), scrolling it into view first.
   Future<void> tap(Finder finder) async {
     await untilFound(finder);
-    await tester.ensureVisible(finder.last);
+    var hit = finder.hitTestable();
+    if (hit.evaluate().isEmpty) {
+      await tester.ensureVisible(finder.last);
+      await tester.pump();
+      hit = finder.hitTestable();
+    }
+    final target = hit.evaluate().isNotEmpty ? hit.last : finder.last;
+    await tester.ensureVisible(target);
     await tester.pump();
-    await tester.tap(finder.last);
+    await tester.tap(target);
     await tester.pump();
   }
 
