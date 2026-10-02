@@ -1223,4 +1223,418 @@ class AppLocalizationsEn extends AppLocalizations {
   String quoted(String text) {
     return '“$text”';
   }
+
+  @override
+  String get playTitle => 'Play together';
+
+  @override
+  String get playLead =>
+      'Short rounds, big discoveries. You both play first, then the answers open together.';
+
+  @override
+  String get playSoloTitle => 'Games are for the two of you.';
+
+  @override
+  String get playSoloMessage =>
+      'Once your partner joins, you can play together and see how well you know each other.';
+
+  @override
+  String get playSoloAction => 'Invite your partner';
+
+  @override
+  String get playFeaturedEyebrow => 'Signature game';
+
+  @override
+  String get playStart => 'Play';
+
+  @override
+  String playRoundSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playOtherGames => 'More games';
+
+  @override
+  String get playInProgress => 'Rounds in progress';
+
+  @override
+  String playYourTurn(int done, int total) {
+    return 'Your turn · $done/$total';
+  }
+
+  @override
+  String playPartnerTurn(int done, int total, String name) {
+    return '$name is playing · $done/$total';
+  }
+
+  @override
+  String get playResultsReady => 'Results are ready';
+
+  @override
+  String get playLockedPremium => 'Premium';
+
+  @override
+  String get playTogetherTitle => 'Do something together';
+
+  @override
+  String get playDateIdeasRow => 'Date ideas';
+
+  @override
+  String playDateIdeasCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playFreeNote(int count) {
+    return 'On the free plan you can play $count rounds a day.';
+  }
+
+  @override
+  String get playLoadErrorTitle => 'Couldn\'t load the games.';
+
+  @override
+  String get playModePredict => 'Prediction';
+
+  @override
+  String get playModeMatch => 'Match';
+
+  @override
+  String get playModeWho => 'Which of us';
+
+  @override
+  String get gamePackTitle => 'Topic';
+
+  @override
+  String get gamePackMixed => 'Mixed';
+
+  @override
+  String get gamePackMixedDetail => 'Questions from every open topic.';
+
+  @override
+  String gamePackQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gamePackLockedHint => 'Opens with Premium';
+
+  @override
+  String get gameStart => 'Start';
+
+  @override
+  String gameHowPredict(String name) {
+    return 'For each question, answer for yourself first, then guess what $name will say. Results open when you\'ve both finished.';
+  }
+
+  @override
+  String get gameHowMatch =>
+      'You both choose; when you\'ve both finished, see where you landed.';
+
+  @override
+  String get gameHowWho =>
+      'For each question, pick one of you. Will you point at the same person?';
+
+  @override
+  String get gameFreeLimitAction => 'See Premium';
+
+  @override
+  String get gameInviteAction => 'Invite your partner';
+
+  @override
+  String get gameNotFoundTitle => 'This game is no longer available.';
+
+  @override
+  String sessionProgress(int index, int total) {
+    return '$index/$total';
+  }
+
+  @override
+  String sessionProgressSemantics(int index, int total) {
+    return 'Question $index of $total';
+  }
+
+  @override
+  String get sessionYouStep => 'You';
+
+  @override
+  String sessionGuessStep(String name) {
+    return 'What will $name say?';
+  }
+
+  @override
+  String sessionGuessHint(String name) {
+    return 'Your guess for $name';
+  }
+
+  @override
+  String get sessionNext => 'Next';
+
+  @override
+  String get sessionSend => 'Send';
+
+  @override
+  String get sessionPrivacy =>
+      'Your answers stay hidden until you\'ve both finished.';
+
+  @override
+  String get sessionWaitingTitle => 'Your round is done.';
+
+  @override
+  String sessionWaitingBody(String name) {
+    return 'It\'s $name\'s turn. When they play too, the results open for both of you.';
+  }
+
+  @override
+  String sessionPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String get sessionBackToPlay => 'Back to Play';
+
+  @override
+  String get sessionSending => 'Sending';
+
+  @override
+  String get sessionQueued => 'Will be sent when you\'re back online';
+
+  @override
+  String get sessionResultsEyebrow => 'Results';
+
+  @override
+  String sessionTogether(String score, int total) {
+    return 'Together $score/$total';
+  }
+
+  @override
+  String sessionDiscoveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You learned $count new things.',
+      one: 'You learned 1 new thing.',
+      zero: 'No surprises this round.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPartnerKnewYou(String score, int total, String name) {
+    return '$name knew you $score/$total';
+  }
+
+  @override
+  String sessionYouKnewPartner(String score, int total) {
+    return 'You knew them $score/$total';
+  }
+
+  @override
+  String sessionPendingJudge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guesses are waiting to be judged.',
+      one: '1 guess is waiting to be judged.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionSameHeadline(int same, int total) {
+    return 'You landed in the same place on $same of $total.';
+  }
+
+  @override
+  String sessionSameWhoHeadline(int same, int total) {
+    return 'You pointed at the same person on $same of $total.';
+  }
+
+  @override
+  String sessionDifferentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count where you differ are worth talking about.',
+      one: 'The 1 where you differ is worth talking about.',
+      zero: 'You thought alike on every one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionItemSame => 'Same';
+
+  @override
+  String get sessionItemDifferent => 'Different';
+
+  @override
+  String get sessionYourGuess => 'Your guess';
+
+  @override
+  String sessionTheirGuess(String name) {
+    return '$name guessed';
+  }
+
+  @override
+  String get sessionJudge => 'Judge';
+
+  @override
+  String get sessionOpenItemHint => 'Opens the answers and reactions';
+
+  @override
+  String get sessionPlayAgain => 'Another round';
+
+  @override
+  String get sessionNotFoundTitle => 'This round can\'t be opened.';
+
+  @override
+  String get sessionNotFoundBody => 'The link may be old or broken.';
+
+  @override
+  String get sessionLoadErrorTitle => 'Couldn\'t load the round.';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonAdd => 'Add';
+
+  @override
+  String get ideasTitle => 'Date ideas';
+
+  @override
+  String get ideasLead =>
+      'Small things to do together. You choose where and when.';
+
+  @override
+  String get ideasPlaceAll => 'All';
+
+  @override
+  String get ideasSavedFilter => 'Saved';
+
+  @override
+  String ideasSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved',
+      zero: 'None saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideasSave => 'Save';
+
+  @override
+  String get ideasSavedState => 'Saved';
+
+  @override
+  String ideasSaveSemantics(String title) {
+    return 'Save $title';
+  }
+
+  @override
+  String ideasUnsaveSemantics(String title) {
+    return '$title: saved, tap to remove';
+  }
+
+  @override
+  String get ideasEmptyTitle => 'No ideas match.';
+
+  @override
+  String get ideasEmptyMessage => 'Remove a filter to see more.';
+
+  @override
+  String get ideasClearFilters => 'Clear filters';
+
+  @override
+  String get ideasSavedEmptyTitle => 'You haven\'t saved any ideas yet.';
+
+  @override
+  String get ideasSavedEmptyMessage =>
+      'Save an idea you like; you\'ll both see it here and in Us.';
+
+  @override
+  String ideasLocked(int count) {
+    return '$count more ideas with Premium';
+  }
+
+  @override
+  String get ideasLoadErrorTitle => 'Couldn\'t load the ideas.';
+
+  @override
+  String get ideasTagEvde => 'At home';
+
+  @override
+  String get ideasTagDisarida => 'Outside';
+
+  @override
+  String get ideasTagUcretsiz => 'Free';
+
+  @override
+  String get ideasTagDusukButce => 'Low budget';
+
+  @override
+  String get ideasTagOrtaButce => 'Mid budget';
+
+  @override
+  String get ideasTagKisa => 'Short';
+
+  @override
+  String get ideasTagSpontane => 'Spontaneous';
+
+  @override
+  String get ideasTagRomantik => 'Romantic';
+
+  @override
+  String get ideasTagEglenceli => 'Fun';
+
+  @override
+  String get ideasTagYemek => 'Food';
+
+  @override
+  String get ideasTagKultur => 'Culture';
+
+  @override
+  String get ideasTagUzakMesafe => 'Long distance';
+
+  @override
+  String get timelineIdea => 'Idea';
+
+  @override
+  String get timelineIdeaSavedByMe => 'You saved it';
+
+  @override
+  String timelineIdeaSavedByPartner(String name) {
+    return '$name saved it';
+  }
 }

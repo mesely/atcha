@@ -1207,4 +1207,415 @@ class AppLocalizationsTr extends AppLocalizations {
   String quoted(String text) {
     return '“$text”';
   }
+
+  @override
+  String get playTitle => 'Birlikte oynayın';
+
+  @override
+  String get playLead =>
+      'Kısa turlar, büyük keşifler. Önce ikiniz de oynarsınız, sonra cevaplar birlikte açılır.';
+
+  @override
+  String get playSoloTitle => 'Oyunlar ikiniz için.';
+
+  @override
+  String get playSoloMessage =>
+      'Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.';
+
+  @override
+  String get playSoloAction => 'Partnerini davet et';
+
+  @override
+  String get playFeaturedEyebrow => 'İmza oyun';
+
+  @override
+  String get playStart => 'Oyna';
+
+  @override
+  String playRoundSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playOtherGames => 'Diğer oyunlar';
+
+  @override
+  String get playInProgress => 'Devam eden turlar';
+
+  @override
+  String playYourTurn(int done, int total) {
+    return 'Sıra sende · $done/$total';
+  }
+
+  @override
+  String playPartnerTurn(int done, int total, String name) {
+    return '$name oynuyor · $done/$total';
+  }
+
+  @override
+  String get playResultsReady => 'Sonuçlar hazır';
+
+  @override
+  String get playLockedPremium => 'Premium';
+
+  @override
+  String get playTogetherTitle => 'Birlikte yapın';
+
+  @override
+  String get playDateIdeasRow => 'Buluşma fikirleri';
+
+  @override
+  String playDateIdeasCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playFreeNote(int count) {
+    return 'Ücretsiz planda günde $count tur oynayabilirsiniz.';
+  }
+
+  @override
+  String get playLoadErrorTitle => 'Oyunlar yüklenemedi.';
+
+  @override
+  String get playModePredict => 'Tahmin';
+
+  @override
+  String get playModeMatch => 'Eşleşme';
+
+  @override
+  String get playModeWho => 'Hangimiz';
+
+  @override
+  String get gamePackTitle => 'Konu';
+
+  @override
+  String get gamePackMixed => 'Karışık';
+
+  @override
+  String get gamePackMixedDetail => 'Açık konuların hepsinden sorular.';
+
+  @override
+  String gamePackQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gamePackLockedHint => 'Premium ile açılır';
+
+  @override
+  String get gameStart => 'Başla';
+
+  @override
+  String gameHowPredict(String name) {
+    return 'Her soruda önce kendin için cevapla, sonra $name ne der, tahmin et. İkiniz de bitirince sonuçlar açılır.';
+  }
+
+  @override
+  String get gameHowMatch =>
+      'İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.';
+
+  @override
+  String get gameHowWho =>
+      'Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?';
+
+  @override
+  String get gameFreeLimitAction => 'Premium\'a bak';
+
+  @override
+  String get gameInviteAction => 'Partnerini davet et';
+
+  @override
+  String get gameNotFoundTitle => 'Bu oyun artık yok.';
+
+  @override
+  String sessionProgress(int index, int total) {
+    return '$index/$total';
+  }
+
+  @override
+  String sessionProgressSemantics(int index, int total) {
+    return '$total sorudan $index. soru';
+  }
+
+  @override
+  String get sessionYouStep => 'Sen';
+
+  @override
+  String sessionGuessStep(String name) {
+    return 'Sence $name ne der?';
+  }
+
+  @override
+  String sessionGuessHint(String name) {
+    return '$name için tahminin';
+  }
+
+  @override
+  String get sessionNext => 'Devam';
+
+  @override
+  String get sessionSend => 'Gönder';
+
+  @override
+  String get sessionPrivacy =>
+      'Cevapların, iki taraf da bitirene kadar gizli kalır.';
+
+  @override
+  String get sessionWaitingTitle => 'Senin turun tamam.';
+
+  @override
+  String sessionWaitingBody(String name) {
+    return 'Sıra $name tarafında. O da oynayınca sonuçlar ikiniz için birlikte açılacak.';
+  }
+
+  @override
+  String sessionPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String get sessionBackToPlay => 'Oyna\'ya dön';
+
+  @override
+  String get sessionSending => 'Gönderiliyor';
+
+  @override
+  String get sessionQueued => 'Bağlantı gelince gönderilecek';
+
+  @override
+  String get sessionResultsEyebrow => 'Sonuçlar';
+
+  @override
+  String sessionTogether(String score, int total) {
+    return 'Birlikte $score/$total';
+  }
+
+  @override
+  String sessionDiscoveries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yeni şey öğrendiniz.',
+      one: '1 yeni şey öğrendiniz.',
+      zero: 'Bu turda sürpriz yok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPartnerKnewYou(String score, int total, String name) {
+    return '$name seni $score/$total bildi';
+  }
+
+  @override
+  String sessionYouKnewPartner(String score, int total) {
+    return 'Sen onu $score/$total bildin';
+  }
+
+  @override
+  String sessionPendingJudge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tahmin değerlendirilmeyi bekliyor.',
+      one: '1 tahmin değerlendirilmeyi bekliyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionSameHeadline(int same, int total) {
+    return '$total sorunun $same tanesinde aynı yerdesiniz.';
+  }
+
+  @override
+  String sessionSameWhoHeadline(int same, int total) {
+    return '$total sorunun $same tanesinde aynı kişiyi gösterdiniz.';
+  }
+
+  @override
+  String sessionDifferentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ayrıldığınız $count soru, konuşmaya değer.',
+      zero: 'Hepsinde aynı düşündünüz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionItemSame => 'Aynı';
+
+  @override
+  String get sessionItemDifferent => 'Farklı';
+
+  @override
+  String get sessionYourGuess => 'Senin tahminin';
+
+  @override
+  String sessionTheirGuess(String name) {
+    return '$name tahmin etti';
+  }
+
+  @override
+  String get sessionJudge => 'Değerlendir';
+
+  @override
+  String get sessionOpenItemHint => 'Cevapları ve tepkileri açar';
+
+  @override
+  String get sessionPlayAgain => 'Bir tur daha';
+
+  @override
+  String get sessionNotFoundTitle => 'Bu tur açılamıyor.';
+
+  @override
+  String get sessionNotFoundBody => 'Bağlantı eskimiş ya da hatalı olabilir.';
+
+  @override
+  String get sessionLoadErrorTitle => 'Tur yüklenemedi.';
+
+  @override
+  String get commonBack => 'Geri';
+
+  @override
+  String get commonSave => 'Kaydet';
+
+  @override
+  String get commonDelete => 'Sil';
+
+  @override
+  String get commonEdit => 'Düzenle';
+
+  @override
+  String get commonAdd => 'Ekle';
+
+  @override
+  String get ideasTitle => 'Buluşma fikirleri';
+
+  @override
+  String get ideasLead =>
+      'Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.';
+
+  @override
+  String get ideasPlaceAll => 'Hepsi';
+
+  @override
+  String get ideasSavedFilter => 'Kaydedilenler';
+
+  @override
+  String ideasSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kayıtlı',
+      zero: 'Kaydedilen yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideasSave => 'Kaydet';
+
+  @override
+  String get ideasSavedState => 'Kaydedildi';
+
+  @override
+  String ideasSaveSemantics(String title) {
+    return '$title: kaydet';
+  }
+
+  @override
+  String ideasUnsaveSemantics(String title) {
+    return '$title: kaydedildi, kaldırmak için dokun';
+  }
+
+  @override
+  String get ideasEmptyTitle => 'Bu seçimle fikir yok.';
+
+  @override
+  String get ideasEmptyMessage =>
+      'Bir filtreyi kaldırınca daha fazlası görünür.';
+
+  @override
+  String get ideasClearFilters => 'Filtreleri temizle';
+
+  @override
+  String get ideasSavedEmptyTitle => 'Henüz kaydettiğiniz bir fikir yok.';
+
+  @override
+  String get ideasSavedEmptyMessage =>
+      'Beğendiğiniz fikri kaydedin; ikiniz de burada ve Biz\'de görürsünüz.';
+
+  @override
+  String ideasLocked(int count) {
+    return 'Premium ile $count fikir daha';
+  }
+
+  @override
+  String get ideasLoadErrorTitle => 'Fikirler yüklenemedi.';
+
+  @override
+  String get ideasTagEvde => 'Evde';
+
+  @override
+  String get ideasTagDisarida => 'Dışarıda';
+
+  @override
+  String get ideasTagUcretsiz => 'Ücretsiz';
+
+  @override
+  String get ideasTagDusukButce => 'Düşük bütçe';
+
+  @override
+  String get ideasTagOrtaButce => 'Orta bütçe';
+
+  @override
+  String get ideasTagKisa => 'Kısa';
+
+  @override
+  String get ideasTagSpontane => 'Spontane';
+
+  @override
+  String get ideasTagRomantik => 'Romantik';
+
+  @override
+  String get ideasTagEglenceli => 'Eğlenceli';
+
+  @override
+  String get ideasTagYemek => 'Yemek';
+
+  @override
+  String get ideasTagKultur => 'Kültür';
+
+  @override
+  String get ideasTagUzakMesafe => 'Uzak mesafe';
+
+  @override
+  String get timelineIdea => 'Fikir';
+
+  @override
+  String get timelineIdeaSavedByMe => 'Sen kaydettin';
+
+  @override
+  String timelineIdeaSavedByPartner(String name) {
+    return '$name kaydetti';
+  }
 }

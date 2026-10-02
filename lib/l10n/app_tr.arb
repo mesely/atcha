@@ -789,5 +789,336 @@
         "type": "String"
       }
     }
+  },
+  "playTitle": "Birlikte oynayın",
+  "playLead": "Kısa turlar, büyük keşifler. Önce ikiniz de oynarsınız, sonra cevaplar birlikte açılır.",
+  "playSoloTitle": "Oyunlar ikiniz için.",
+  "playSoloMessage": "Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.",
+  "playSoloAction": "Partnerini davet et",
+  "playFeaturedEyebrow": "İmza oyun",
+  "playStart": "Oyna",
+  "playRoundSize": "{count, plural, other{{count} soru}}",
+  "@playRoundSize": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playOtherGames": "Diğer oyunlar",
+  "playInProgress": "Devam eden turlar",
+  "playYourTurn": "Sıra sende · {done}/{total}",
+  "@playYourTurn": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playPartnerTurn": "{name} oynuyor · {done}/{total}",
+  "@playPartnerTurn": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playResultsReady": "Sonuçlar hazır",
+  "playLockedPremium": "Premium",
+  "playTogetherTitle": "Birlikte yapın",
+  "playDateIdeasRow": "Buluşma fikirleri",
+  "playDateIdeasCount": "{count, plural, other{{count} fikir}}",
+  "@playDateIdeasCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playFreeNote": "Ücretsiz planda günde {count} tur oynayabilirsiniz.",
+  "@playFreeNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playLoadErrorTitle": "Oyunlar yüklenemedi.",
+  "playModePredict": "Tahmin",
+  "playModeMatch": "Eşleşme",
+  "playModeWho": "Hangimiz",
+  "gamePackTitle": "Konu",
+  "gamePackMixed": "Karışık",
+  "gamePackMixedDetail": "Açık konuların hepsinden sorular.",
+  "gamePackQuestions": "{count, plural, other{{count} soru}}",
+  "@gamePackQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePackLockedHint": "Premium ile açılır",
+  "gameStart": "Başla",
+  "gameHowPredict": "Her soruda önce kendin için cevapla, sonra {name} ne der, tahmin et. İkiniz de bitirince sonuçlar açılır.",
+  "@gameHowPredict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHowMatch": "İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.",
+  "gameHowWho": "Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?",
+  "gameFreeLimitAction": "Premium'a bak",
+  "gameInviteAction": "Partnerini davet et",
+  "gameNotFoundTitle": "Bu oyun artık yok.",
+  "sessionProgress": "{index}/{total}",
+  "@sessionProgress": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionProgressSemantics": "{total} sorudan {index}. soru",
+  "@sessionProgressSemantics": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionYouStep": "Sen",
+  "sessionGuessStep": "Sence {name} ne der?",
+  "@sessionGuessStep": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionGuessHint": "{name} için tahminin",
+  "@sessionGuessHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionNext": "Devam",
+  "sessionSend": "Gönder",
+  "sessionPrivacy": "Cevapların, iki taraf da bitirene kadar gizli kalır.",
+  "sessionWaitingTitle": "Senin turun tamam.",
+  "sessionWaitingBody": "Sıra {name} tarafında. O da oynayınca sonuçlar ikiniz için birlikte açılacak.",
+  "@sessionWaitingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPartnerProgress": "{name} · {done}/{total}",
+  "@sessionPartnerProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBackToPlay": "Oyna'ya dön",
+  "sessionSending": "Gönderiliyor",
+  "sessionQueued": "Bağlantı gelince gönderilecek",
+  "sessionResultsEyebrow": "Sonuçlar",
+  "sessionTogether": "Birlikte {score}/{total}",
+  "@sessionTogether": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDiscoveries": "{count, plural, =0{Bu turda sürpriz yok.} =1{1 yeni şey öğrendiniz.} other{{count} yeni şey öğrendiniz.}}",
+  "@sessionDiscoveries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPartnerKnewYou": "{name} seni {score}/{total} bildi",
+  "@sessionPartnerKnewYou": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionYouKnewPartner": "Sen onu {score}/{total} bildin",
+  "@sessionYouKnewPartner": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPendingJudge": "{count, plural, =1{1 tahmin değerlendirilmeyi bekliyor.} other{{count} tahmin değerlendirilmeyi bekliyor.}}",
+  "@sessionPendingJudge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionSameHeadline": "{total} sorunun {same} tanesinde aynı yerdesiniz.",
+  "@sessionSameHeadline": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionSameWhoHeadline": "{total} sorunun {same} tanesinde aynı kişiyi gösterdiniz.",
+  "@sessionSameWhoHeadline": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDifferentNote": "{count, plural, =0{Hepsinde aynı düşündünüz.} other{Ayrıldığınız {count} soru, konuşmaya değer.}}",
+  "@sessionDifferentNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionItemSame": "Aynı",
+  "sessionItemDifferent": "Farklı",
+  "sessionYourGuess": "Senin tahminin",
+  "sessionTheirGuess": "{name} tahmin etti",
+  "@sessionTheirGuess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionJudge": "Değerlendir",
+  "sessionOpenItemHint": "Cevapları ve tepkileri açar",
+  "sessionPlayAgain": "Bir tur daha",
+  "sessionNotFoundTitle": "Bu tur açılamıyor.",
+  "sessionNotFoundBody": "Bağlantı eskimiş ya da hatalı olabilir.",
+  "sessionLoadErrorTitle": "Tur yüklenemedi.",
+  "commonBack": "Geri",
+  "commonSave": "Kaydet",
+  "commonDelete": "Sil",
+  "commonEdit": "Düzenle",
+  "commonAdd": "Ekle",
+  "ideasTitle": "Buluşma fikirleri",
+  "ideasLead": "Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.",
+  "ideasPlaceAll": "Hepsi",
+  "ideasSavedFilter": "Kaydedilenler",
+  "ideasSavedCount": "{count, plural, =0{Kaydedilen yok} other{{count} kayıtlı}}",
+  "@ideasSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasSave": "Kaydet",
+  "ideasSavedState": "Kaydedildi",
+  "ideasSaveSemantics": "{title}: kaydet",
+  "@ideasSaveSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ideasUnsaveSemantics": "{title}: kaydedildi, kaldırmak için dokun",
+  "@ideasUnsaveSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ideasEmptyTitle": "Bu seçimle fikir yok.",
+  "ideasEmptyMessage": "Bir filtreyi kaldırınca daha fazlası görünür.",
+  "ideasClearFilters": "Filtreleri temizle",
+  "ideasSavedEmptyTitle": "Henüz kaydettiğiniz bir fikir yok.",
+  "ideasSavedEmptyMessage": "Beğendiğiniz fikri kaydedin; ikiniz de burada ve Biz'de görürsünüz.",
+  "ideasLocked": "Premium ile {count} fikir daha",
+  "@ideasLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasLoadErrorTitle": "Fikirler yüklenemedi.",
+  "ideasTagEvde": "Evde",
+  "ideasTagDisarida": "Dışarıda",
+  "ideasTagUcretsiz": "Ücretsiz",
+  "ideasTagDusukButce": "Düşük bütçe",
+  "ideasTagOrtaButce": "Orta bütçe",
+  "ideasTagKisa": "Kısa",
+  "ideasTagSpontane": "Spontane",
+  "ideasTagRomantik": "Romantik",
+  "ideasTagEglenceli": "Eğlenceli",
+  "ideasTagYemek": "Yemek",
+  "ideasTagKultur": "Kültür",
+  "ideasTagUzakMesafe": "Uzak mesafe",
+  "timelineIdea": "Fikir",
+  "timelineIdeaSavedByMe": "Sen kaydettin",
+  "timelineIdeaSavedByPartner": "{name} kaydetti",
+  "@timelineIdeaSavedByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

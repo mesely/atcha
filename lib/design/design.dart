@@ -10,6 +10,7 @@ export 'components/inputs.dart';
 export 'components/lists.dart';
 export 'components/navigation.dart';
 export 'components/overlays.dart';
+export 'components/page.dart';
 export 'components/pressable.dart';
 export 'components/reaction_bar.dart';
 export 'components/selection.dart';

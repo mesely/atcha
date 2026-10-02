@@ -1921,6 +1921,624 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'“{text}”'**
   String quoted(String text);
+
+  /// No description provided for @playTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte oynayın'**
+  String get playTitle;
+
+  /// No description provided for @playLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa turlar, büyük keşifler. Önce ikiniz de oynarsınız, sonra cevaplar birlikte açılır.'**
+  String get playLead;
+
+  /// No description provided for @playSoloTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar ikiniz için.'**
+  String get playSoloTitle;
+
+  /// No description provided for @playSoloMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.'**
+  String get playSoloMessage;
+
+  /// No description provided for @playSoloAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerini davet et'**
+  String get playSoloAction;
+
+  /// No description provided for @playFeaturedEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'İmza oyun'**
+  String get playFeaturedEyebrow;
+
+  /// No description provided for @playStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna'**
+  String get playStart;
+
+  /// No description provided for @playRoundSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} soru}}'**
+  String playRoundSize(int count);
+
+  /// No description provided for @playOtherGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer oyunlar'**
+  String get playOtherGames;
+
+  /// No description provided for @playInProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam eden turlar'**
+  String get playInProgress;
+
+  /// No description provided for @playYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende · {done}/{total}'**
+  String playYourTurn(int done, int total);
+
+  /// No description provided for @playPartnerTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} oynuyor · {done}/{total}'**
+  String playPartnerTurn(int done, int total, String name);
+
+  /// No description provided for @playResultsReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçlar hazır'**
+  String get playResultsReady;
+
+  /// No description provided for @playLockedPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium'**
+  String get playLockedPremium;
+
+  /// No description provided for @playTogetherTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yapın'**
+  String get playTogetherTitle;
+
+  /// No description provided for @playDateIdeasRow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma fikirleri'**
+  String get playDateIdeasRow;
+
+  /// No description provided for @playDateIdeasCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} fikir}}'**
+  String playDateIdeasCount(int count);
+
+  /// No description provided for @playFreeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz planda günde {count} tur oynayabilirsiniz.'**
+  String playFreeNote(int count);
+
+  /// No description provided for @playLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar yüklenemedi.'**
+  String get playLoadErrorTitle;
+
+  /// No description provided for @playModePredict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin'**
+  String get playModePredict;
+
+  /// No description provided for @playModeMatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşme'**
+  String get playModeMatch;
+
+  /// No description provided for @playModeWho.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangimiz'**
+  String get playModeWho;
+
+  /// No description provided for @gamePackTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu'**
+  String get gamePackTitle;
+
+  /// No description provided for @gamePackMixed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık'**
+  String get gamePackMixed;
+
+  /// No description provided for @gamePackMixedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık konuların hepsinden sorular.'**
+  String get gamePackMixedDetail;
+
+  /// No description provided for @gamePackQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} soru}}'**
+  String gamePackQuestions(int count);
+
+  /// No description provided for @gamePackLockedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium ile açılır'**
+  String get gamePackLockedHint;
+
+  /// No description provided for @gameStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get gameStart;
+
+  /// No description provided for @gameHowPredict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda önce kendin için cevapla, sonra {name} ne der, tahmin et. İkiniz de bitirince sonuçlar açılır.'**
+  String gameHowPredict(String name);
+
+  /// No description provided for @gameHowMatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.'**
+  String get gameHowMatch;
+
+  /// No description provided for @gameHowWho.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?'**
+  String get gameHowWho;
+
+  /// No description provided for @gameFreeLimitAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium\'a bak'**
+  String get gameFreeLimitAction;
+
+  /// No description provided for @gameInviteAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerini davet et'**
+  String get gameInviteAction;
+
+  /// No description provided for @gameNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu oyun artık yok.'**
+  String get gameNotFoundTitle;
+
+  /// No description provided for @sessionProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{index}/{total}'**
+  String sessionProgress(int index, int total);
+
+  /// No description provided for @sessionProgressSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} sorudan {index}. soru'**
+  String sessionProgressSemantics(int index, int total);
+
+  /// No description provided for @sessionYouStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get sessionYouStep;
+
+  /// No description provided for @sessionGuessStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence {name} ne der?'**
+  String sessionGuessStep(String name);
+
+  /// No description provided for @sessionGuessHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için tahminin'**
+  String sessionGuessHint(String name);
+
+  /// No description provided for @sessionNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get sessionNext;
+
+  /// No description provided for @sessionSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get sessionSend;
+
+  /// No description provided for @sessionPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapların, iki taraf da bitirene kadar gizli kalır.'**
+  String get sessionPrivacy;
+
+  /// No description provided for @sessionWaitingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin turun tamam.'**
+  String get sessionWaitingTitle;
+
+  /// No description provided for @sessionWaitingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {name} tarafında. O da oynayınca sonuçlar ikiniz için birlikte açılacak.'**
+  String sessionWaitingBody(String name);
+
+  /// No description provided for @sessionPartnerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} · {done}/{total}'**
+  String sessionPartnerProgress(int done, int total, String name);
+
+  /// No description provided for @sessionBackToPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna\'ya dön'**
+  String get sessionBackToPlay;
+
+  /// No description provided for @sessionSending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderiliyor'**
+  String get sessionSending;
+
+  /// No description provided for @sessionQueued.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı gelince gönderilecek'**
+  String get sessionQueued;
+
+  /// No description provided for @sessionResultsEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçlar'**
+  String get sessionResultsEyebrow;
+
+  /// No description provided for @sessionTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte {score}/{total}'**
+  String sessionTogether(String score, int total);
+
+  /// No description provided for @sessionDiscoveries.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Bu turda sürpriz yok.} =1{1 yeni şey öğrendiniz.} other{{count} yeni şey öğrendiniz.}}'**
+  String sessionDiscoveries(int count);
+
+  /// No description provided for @sessionPartnerKnewYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni {score}/{total} bildi'**
+  String sessionPartnerKnewYou(String score, int total, String name);
+
+  /// No description provided for @sessionYouKnewPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen onu {score}/{total} bildin'**
+  String sessionYouKnewPartner(String score, int total);
+
+  /// No description provided for @sessionPendingJudge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 tahmin değerlendirilmeyi bekliyor.} other{{count} tahmin değerlendirilmeyi bekliyor.}}'**
+  String sessionPendingJudge(int count);
+
+  /// No description provided for @sessionSameHeadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} sorunun {same} tanesinde aynı yerdesiniz.'**
+  String sessionSameHeadline(int same, int total);
+
+  /// No description provided for @sessionSameWhoHeadline.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} sorunun {same} tanesinde aynı kişiyi gösterdiniz.'**
+  String sessionSameWhoHeadline(int same, int total);
+
+  /// No description provided for @sessionDifferentNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Hepsinde aynı düşündünüz.} other{Ayrıldığınız {count} soru, konuşmaya değer.}}'**
+  String sessionDifferentNote(int count);
+
+  /// No description provided for @sessionItemSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı'**
+  String get sessionItemSame;
+
+  /// No description provided for @sessionItemDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı'**
+  String get sessionItemDifferent;
+
+  /// No description provided for @sessionYourGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tahminin'**
+  String get sessionYourGuess;
+
+  /// No description provided for @sessionTheirGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} tahmin etti'**
+  String sessionTheirGuess(String name);
+
+  /// No description provided for @sessionJudge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendir'**
+  String get sessionJudge;
+
+  /// No description provided for @sessionOpenItemHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapları ve tepkileri açar'**
+  String get sessionOpenItemHint;
+
+  /// No description provided for @sessionPlayAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tur daha'**
+  String get sessionPlayAgain;
+
+  /// No description provided for @sessionNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tur açılamıyor.'**
+  String get sessionNotFoundTitle;
+
+  /// No description provided for @sessionNotFoundBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı eskimiş ya da hatalı olabilir.'**
+  String get sessionNotFoundBody;
+
+  /// No description provided for @sessionLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur yüklenemedi.'**
+  String get sessionLoadErrorTitle;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get commonBack;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get commonSave;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get commonDelete;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get commonEdit;
+
+  /// No description provided for @commonAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get commonAdd;
+
+  /// No description provided for @ideasTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma fikirleri'**
+  String get ideasTitle;
+
+  /// No description provided for @ideasLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.'**
+  String get ideasLead;
+
+  /// No description provided for @ideasPlaceAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi'**
+  String get ideasPlaceAll;
+
+  /// No description provided for @ideasSavedFilter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilenler'**
+  String get ideasSavedFilter;
+
+  /// No description provided for @ideasSavedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Kaydedilen yok} other{{count} kayıtlı}}'**
+  String ideasSavedCount(int count);
+
+  /// No description provided for @ideasSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get ideasSave;
+
+  /// No description provided for @ideasSavedState.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get ideasSavedState;
+
+  /// No description provided for @ideasSaveSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}: kaydet'**
+  String ideasSaveSemantics(String title);
+
+  /// No description provided for @ideasUnsaveSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}: kaydedildi, kaldırmak için dokun'**
+  String ideasUnsaveSemantics(String title);
+
+  /// No description provided for @ideasEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seçimle fikir yok.'**
+  String get ideasEmptyTitle;
+
+  /// No description provided for @ideasEmptyMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir filtreyi kaldırınca daha fazlası görünür.'**
+  String get ideasEmptyMessage;
+
+  /// No description provided for @ideasClearFilters.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreleri temizle'**
+  String get ideasClearFilters;
+
+  /// No description provided for @ideasSavedEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kaydettiğiniz bir fikir yok.'**
+  String get ideasSavedEmptyTitle;
+
+  /// No description provided for @ideasSavedEmptyMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beğendiğiniz fikri kaydedin; ikiniz de burada ve Biz\'de görürsünüz.'**
+  String get ideasSavedEmptyMessage;
+
+  /// No description provided for @ideasLocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium ile {count} fikir daha'**
+  String ideasLocked(int count);
+
+  /// No description provided for @ideasLoadErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fikirler yüklenemedi.'**
+  String get ideasLoadErrorTitle;
+
+  /// No description provided for @ideasTagEvde.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evde'**
+  String get ideasTagEvde;
+
+  /// No description provided for @ideasTagDisarida.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışarıda'**
+  String get ideasTagDisarida;
+
+  /// No description provided for @ideasTagUcretsiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get ideasTagUcretsiz;
+
+  /// No description provided for @ideasTagDusukButce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük bütçe'**
+  String get ideasTagDusukButce;
+
+  /// No description provided for @ideasTagOrtaButce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta bütçe'**
+  String get ideasTagOrtaButce;
+
+  /// No description provided for @ideasTagKisa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa'**
+  String get ideasTagKisa;
+
+  /// No description provided for @ideasTagSpontane.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spontane'**
+  String get ideasTagSpontane;
+
+  /// No description provided for @ideasTagRomantik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Romantik'**
+  String get ideasTagRomantik;
+
+  /// No description provided for @ideasTagEglenceli.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eğlenceli'**
+  String get ideasTagEglenceli;
+
+  /// No description provided for @ideasTagYemek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemek'**
+  String get ideasTagYemek;
+
+  /// No description provided for @ideasTagKultur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kültür'**
+  String get ideasTagKultur;
+
+  /// No description provided for @ideasTagUzakMesafe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzak mesafe'**
+  String get ideasTagUzakMesafe;
+
+  /// No description provided for @timelineIdea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fikir'**
+  String get timelineIdea;
+
+  /// No description provided for @timelineIdeaSavedByMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen kaydettin'**
+  String get timelineIdeaSavedByMe;
+
+  /// No description provided for @timelineIdeaSavedByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kaydetti'**
+  String timelineIdeaSavedByPartner(String name);
 }
 
 class _AppLocalizationsDelegate

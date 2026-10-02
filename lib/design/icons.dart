@@ -68,4 +68,26 @@ abstract final class AtchaIcons {
   static const IconData visible = LucideIcons.eye300;
   static const IconData mail = LucideIcons.mail300;
   static const IconData expand = LucideIcons.chevronDown300;
+
+  // Keeping, memories, dates.
+  static const IconData save = LucideIcons.bookmark300;
+  static const IconData saved = LucideIcons.bookmarkCheck300;
+  static const IconData addPhoto = LucideIcons.imagePlus300;
+  static const IconData camera = LucideIcons.camera300;
+  static const IconData anniversary = LucideIcons.calendarHeart300;
+  static const IconData addDate = LucideIcons.calendarPlus300;
+  static const IconData birthday = LucideIcons.cake300;
+
+  // Account and settings.
+  static const IconData notifications = LucideIcons.bell300;
+  static const IconData notificationsOff = LucideIcons.bellOff300;
+  static const IconData premium = LucideIcons.gem300;
+  static const IconData export = LucideIcons.download300;
+  static const IconData signOut = LucideIcons.logOut300;
+  static const IconData unlink = LucideIcons.unlink300;
+  static const IconData deleteAccount = LucideIcons.userX300;
+  static const IconData profile = LucideIcons.user300;
+  static const IconData privacy = LucideIcons.shieldCheck300;
+  static const IconData flirty = LucideIcons.flame300;
+  static const IconData restore = LucideIcons.rotateCcw300;
 }

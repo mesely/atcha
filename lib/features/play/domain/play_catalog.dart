@@ -1,0 +1,144 @@
+import 'package:flutter/foundation.dart';
+
+import '../../question/domain/activity_item.dart';
+
+/// A content pack as one game family offers it (`play_catalog`). Premium
+/// packs a free couple can't open still show, marked [locked]; their
+/// questions stay on the server.
+@immutable
+class PackOption {
+  const PackOption({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.tone,
+    required this.isPremium,
+    required this.locked,
+    required this.questionCount,
+  });
+
+  factory PackOption.fromJson(Map<String, Object?> json) => PackOption(
+    id: json['id']! as String,
+    title: LocalizedText.fromJson(json['title']),
+    description: LocalizedText.fromJson(json['description']),
+    tone: Tone.parse(json['tone']),
+    isPremium: json['is_premium'] == true,
+    locked: json['locked'] == true,
+    questionCount: (json['question_count'] as num?)?.toInt() ?? 0,
+  );
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText description;
+  final Tone tone;
+  final bool isPremium;
+  final bool locked;
+  final int questionCount;
+}
+
+/// One game family (Beni Ne Kadar Tanıyorsun?, Hangimiz Daha…?, …). Rows in
+/// `game_types`: new families need no app release.
+@immutable
+class GameFamily {
+  const GameFamily({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.mode,
+    required this.roundSize,
+    required this.packs,
+  });
+
+  factory GameFamily.fromJson(Map<String, Object?> json) => GameFamily(
+    id: json['id']! as String,
+    title: LocalizedText.fromJson(json['title']),
+    subtitle: LocalizedText.fromJson(json['subtitle']),
+    mode: CompareMode.parse(json['mode']),
+    roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
+    packs: [
+      for (final p in (json['packs'] as List?) ?? const [])
+        PackOption.fromJson((p as Map).cast<String, Object?>()),
+    ],
+  );
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText subtitle;
+  final CompareMode mode;
+  final int roundSize;
+  final List<PackOption> packs;
+
+  /// Packs this couple can start now.
+  List<PackOption> get openPacks => [
+    for (final p in packs)
+      if (!p.locked) p,
+  ];
+
+  /// A family is playable when at least one of its packs is open.
+  bool get playable => openPacks.isNotEmpty;
+
+  /// The prediction family: each partner answers and guesses the other.
+  bool get isPrediction => mode == CompareMode.predict;
+}
+
+/// What the Play tab can offer this couple.
+@immutable
+class PlayCatalog {
+  const PlayCatalog({
+    required this.isPremium,
+    required this.freeGamesPerDay,
+    required this.games,
+    this.dateIdeasAvailable = 0,
+    this.dateIdeasLocked = 0,
+  });
+
+  factory PlayCatalog.fromJson(Map<String, Object?> json) {
+    final ideas = (json['date_ideas'] as Map?)?.cast<String, Object?>();
+    return PlayCatalog(
+      isPremium: json['is_premium'] == true,
+      freeGamesPerDay: (json['free_games_per_day'] as num?)?.toInt() ?? 2,
+      games: [
+        for (final g in (json['games'] as List?) ?? const [])
+          GameFamily.fromJson((g as Map).cast<String, Object?>()),
+      ],
+      dateIdeasAvailable: (ideas?['available'] as num?)?.toInt() ?? 0,
+      dateIdeasLocked: (ideas?['locked'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  static const empty = PlayCatalog(
+    isPremium: false,
+    freeGamesPerDay: 2,
+    games: [],
+  );
+
+  final bool isPremium;
+  final int freeGamesPerDay;
+  final List<GameFamily> games;
+  final int dateIdeasAvailable;
+  final int dateIdeasLocked;
+
+  GameFamily? game(String id) {
+    for (final g in games) {
+      if (g.id == id) return g;
+    }
+    return null;
+  }
+
+  /// The signature mechanic leads the tab: the first prediction family.
+  GameFamily? get featured {
+    for (final g in games) {
+      if (g.isPrediction && g.playable) return g;
+    }
+    return games.isEmpty ? null : games.first;
+  }
+
+  /// Everything but [featured], in catalog order.
+  List<GameFamily> get others {
+    final f = featured;
+    return [
+      for (final g in games)
+        if (g.id != f?.id) g,
+    ];
+  }
+}

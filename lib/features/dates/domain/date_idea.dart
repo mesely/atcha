@@ -1,0 +1,101 @@
+import 'package:flutter/foundation.dart';
+
+import '../../question/domain/activity_item.dart';
+
+/// Facets a date idea can carry (`date_ideas.tags`). Places come first,
+/// then cost, then mood. Unknown tags from a newer catalog are ignored.
+enum IdeaTag {
+  evde,
+  disarida,
+  ucretsiz,
+  dusukButce('dusuk_butce'),
+  ortaButce('orta_butce'),
+  kisa,
+  spontane,
+  romantik,
+  eglenceli,
+  yemek,
+  kultur,
+  uzakMesafe('uzak_mesafe');
+
+  const IdeaTag([this._wire]);
+
+  final String? _wire;
+
+  String get wire => _wire ?? name;
+
+  static IdeaTag? parse(String v) {
+    for (final t in values) {
+      if (t.wire == v) return t;
+    }
+    return null;
+  }
+
+  /// Where it happens: shown as a two-way choice, not as chips.
+  static const places = [evde, disarida];
+
+  /// What you can narrow by beside the place, kept to the six that split the catalog most usefully: two rows of
+  /// chips, not a wall.
+  static const filters = [
+    ucretsiz,
+    kisa,
+    romantik,
+    eglenceli,
+    yemek,
+    uzakMesafe,
+  ];
+
+  /// Shown on cards (beyond the filters) so an idea reads fully.
+  static const display = [...places, ...filters, kultur, spontane];
+}
+
+/// An activity idea. Never a venue: ATCHA describes something to do, the
+/// couple picks where.
+@immutable
+class DateIdea {
+  const DateIdea({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.tags,
+    this.budget = 0,
+  });
+
+  factory DateIdea.fromJson(Map<String, Object?> json) => DateIdea(
+    id: json['id']! as String,
+    title: LocalizedText.fromJson(json['title']),
+    body: LocalizedText.fromJson(json['body']),
+    tags: {
+      for (final t in (json['tags'] as List?) ?? const [])
+        if (t is String) ?IdeaTag.parse(t),
+    },
+    budget: (json['budget'] as num?)?.toInt() ?? 0,
+  );
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText body;
+  final Set<IdeaTag> tags;
+
+  /// 0 free, 1 low, 2 medium.
+  final int budget;
+
+  /// Every chosen filter applies (and), so adding one narrows the list.
+  bool matches({IdeaTag? place, Set<IdeaTag> filters = const {}}) =>
+      (place == null || tags.contains(place)) && tags.containsAll(filters);
+}
+
+/// The ideas readable for this couple (premium ones only when premium; the
+/// `date_ideas` policy decides) and the ones they kept.
+@immutable
+class DateIdeasData {
+  const DateIdeasData({required this.ideas, required this.saved});
+
+  final List<DateIdea> ideas;
+
+  /// Saved idea ids.
+  final Set<String> saved;
+
+  DateIdeasData withSaved(Set<String> next) =>
+      DateIdeasData(ideas: ideas, saved: next);
+}

@@ -1,0 +1,318 @@
+import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
+import 'package:atcha/features/play/domain/game_session.dart';
+import 'package:atcha/features/play/domain/round_result.dart';
+import 'package:atcha/features/play/presentation/game_screen.dart';
+import 'package:atcha/features/play/presentation/play_screen.dart';
+import 'package:atcha/features/play/presentation/session_screen.dart';
+import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/fake_play_repository.dart';
+import '../../fakes/fake_session_repository.dart';
+import 'play_test_harness.dart';
+
+void main() {
+  group('RoundResult', () {
+    test('prediction rounds count per direction, close as half, misses as discoveries', () {
+      final (session, _) = PlayFixtures.revealedRound();
+      final r = RoundResult.of(session);
+      expect(r.isPrediction, isTrue);
+      // Mine: hit, miss, hit, close, hit = 3.5; theirs: miss, hit, hit, miss, hit = 3.
+      expect(r.myHalfPoints, 7);
+      expect(r.partnerHalfPoints, 6);
+      expect(r.togetherHalfPoints, 13);
+      expect(r.togetherOutOf, 10);
+      expect(r.surprises, 3);
+      expect(formatHalfPoints(r.togetherHalfPoints), '6,5');
+      expect(formatHalfPoints(6), '3');
+    });
+
+    test('unjudged free-text guesses are pending, not misses', () {
+      final session = PlayFixtures.round(
+        revealed: true,
+        outcomes: {
+          for (var i = 0; i < 5; i++)
+            'it-$i': {'my_prediction': 'pending', 'partner_prediction': 'hit'},
+        },
+      );
+      final r = RoundResult.of(session);
+      expect(r.pendingJudgements, 5);
+      expect(r.surprises, 0);
+      expect(r.myHalfPoints, 0);
+    });
+
+    test('match rounds count where you landed together', () {
+      final session = PlayFixtures.round(
+        revealed: true,
+        mode: 'match',
+        outcomes: {
+          for (var i = 0; i < 5; i++) 'it-$i': {'same': i < 3},
+        },
+      );
+      final r = RoundResult.of(session);
+      expect(r.isPrediction, isFalse);
+      expect((r.same, r.compared), (3, 5));
+    });
+  });
+
+  group('sessionPhase', () {
+    test('play while something is unanswered, waiting after, results when all open', () {
+      expect(
+        sessionPhase(PlayFixtures.round(myAnswered: 2), {}),
+        SessionPhase.play,
+      );
+      expect(
+        sessionPhase(PlayFixtures.round(myAnswered: 2), {
+          'it-2',
+          'it-3',
+          'it-4',
+        }),
+        SessionPhase.waiting,
+        reason: 'answers on their way count as given',
+      );
+      expect(
+        sessionPhase(PlayFixtures.round(myAnswered: 5, partnerAnswered: 3), {}),
+        SessionPhase.waiting,
+      );
+      expect(
+        sessionPhase(PlayFixtures.round(revealed: true), {}),
+        SessionPhase.results,
+      );
+      expect(nextItem(PlayFixtures.round(myAnswered: 2), {'it-2'})!.id, 'it-3');
+    });
+  });
+
+  group('SessionScreen', () {
+    testWidgets(
+      'a prediction item takes your answer, then your guess, and sends both once',
+      (tester) async {
+        final kit = PlayKit(
+          play: FakePlayRepository(sessions: {'act-1': PlayFixtures.round()}),
+        );
+        await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+        expect(find.text('1/5'), findsOneWidget);
+
+        await tester.tap(find.text('Evde film'));
+        await tester.pump();
+        await tester.tap(find.text('Devam'));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.textContaining('HİLAL NE DER'), findsOneWidget);
+        expect(
+          kit.server.calls,
+          isEmpty,
+          reason: 'nothing leaves before the guess',
+        );
+
+        await tester.tap(find.text('Uzun bir yürüyüş'));
+        await tester.pump();
+        // A double tap on "Gönder" sends one answer.
+        await tester.tap(find.text('Gönder'));
+        await tester.tap(find.text('Gönder'), warnIfMissed: false);
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        final submits = kit.server.calls
+            .where((c) => c.$1 == 'submit_answer')
+            .toList();
+        expect(submits, hasLength(1));
+        expect(submits.single.$2['p_item'], 'it-0');
+        expect(submits.single.$2['p_value'], {'choice': 'b'});
+        expect(submits.single.$2['p_prediction'], {'choice': 'a'});
+        expect(
+          find.text('2/5'),
+          findsOneWidget,
+          reason: 'the round moves on at once',
+        );
+      },
+    );
+
+    testWidgets('answering everything offline shows the honest queued state', (
+      tester,
+    ) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': PlayFixtures.round(myAnswered: 4)},
+        ),
+      )..online = false;
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      await tester.tap(find.text('Evde film'));
+      await tester.pump();
+      await tester.tap(find.text('Devam'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text('Evde film'));
+      await tester.pump();
+      await tester.tap(find.text('Gönder'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Senin turun tamam.'), findsOneWidget);
+      expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
+      expect(kit.server.calls, isEmpty);
+    });
+
+    testWidgets(
+      'waiting names whose turn it is and how far they are, without content',
+      (tester) async {
+        final kit = PlayKit(
+          play: FakePlayRepository(
+            sessions: {
+              'act-1': PlayFixtures.round(myAnswered: 5, partnerAnswered: 2),
+            },
+          ),
+        );
+        await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+        expect(find.text('Senin turun tamam.'), findsOneWidget);
+        expect(find.text('Hilal · 2/5'), findsOneWidget);
+      },
+    );
+
+    testWidgets('results lead with discoveries and never name a winner', (
+      tester,
+    ) async {
+      final (session, answers) = PlayFixtures.revealedRound();
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': session},
+          answers: answers,
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      expect(find.text('3 yeni şey öğrendiniz.'), findsOneWidget);
+      expect(find.text('Birlikte 6,5/10'), findsOneWidget);
+      expect(find.textContaining('Hilal seni 3/5 bildi'), findsOneWidget);
+      for (final word in ['kazandı', 'Kazanan', 'yanlış', 'Yanlış']) {
+        expect(find.textContaining(word), findsNothing);
+      }
+    });
+
+    testWidgets(
+      'a link to another couple\'s round reads as "can\'t be opened"',
+      (tester) async {
+        await pumpPlay(
+          tester,
+          PlayKit(),
+          const SessionScreen(activityId: 'nope'),
+        );
+        expect(find.text('Bu tur açılamıyor.'), findsOneWidget);
+      },
+    );
+  });
+
+  group('GameScreen', () {
+    testWidgets(
+      'start sends the chosen topic and a client id; a refusal explains itself',
+      (tester) async {
+        final kit = PlayKit();
+        kit.play.startFailure = const BackendFailure(
+          BackendCode.freeLimitReached,
+        );
+        await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
+        await tester.tap(find.text('Derin'));
+        await tester.pump();
+        await tester.tap(find.text('Başla'));
+        await tester.pump();
+        await tester.pump();
+        expect(kit.play.started.single.pack, 'derin');
+        expect(kit.play.started.single.clientId, isNotEmpty);
+        expect(
+          find.text('Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.'),
+          findsOneWidget,
+        );
+        expect(find.text("Premium'a bak"), findsOneWidget);
+      },
+    );
+
+    testWidgets('locked topics stay visible but cannot be chosen', (
+      tester,
+    ) async {
+      await pumpPlay(
+        tester,
+        PlayKit(),
+        const GameScreen(gameTypeId: 'predict'),
+      );
+      expect(find.text('Para'), findsOneWidget);
+      expect(find.text('Premium ile açılır'), findsNWidgets(2));
+    });
+
+    testWidgets('without a partner the action is the invite', (tester) async {
+      await pumpPlay(
+        tester,
+        PlayKit(session: TestSessions.solo()),
+        const GameScreen(gameTypeId: 'predict'),
+      );
+      expect(find.text('Başla'), findsNothing);
+      expect(find.text('Partnerini davet et'), findsOneWidget);
+    });
+  });
+
+  group('PlayScreen', () {
+    testWidgets('solo: games wait for the partner; ideas stay open', (
+      tester,
+    ) async {
+      await pumpPlay(
+        tester,
+        PlayKit(session: TestSessions.solo()),
+        const PlayScreen(),
+      );
+      expect(find.text('Oyunlar ikiniz için.'), findsOneWidget);
+      expect(find.text('Buluşma fikirleri'), findsOneWidget);
+      expect(find.text('Beni Ne Kadar Tanıyorsun?'), findsNothing);
+    });
+
+    testWidgets('premium couples see no free-tier note', (tester) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(catalog: PlayFixtures.catalog(premium: true)),
+      );
+      await pumpPlay(tester, kit, const PlayScreen());
+      expect(find.textContaining('Ücretsiz planda'), findsNothing);
+    });
+  });
+
+  group('DateIdeasScreen', () {
+    testWidgets(
+      'filters narrow (and); saving is optimistic and reverts on refusal',
+      (tester) async {
+        final kit = PlayKit();
+        await pumpPlay(tester, kit, const DateIdeasScreen());
+        expect(find.text('Uzun bir kahvaltı'), findsOneWidget);
+        await tester.tap(find.text('Dışarıda'));
+        await tester.pump();
+        expect(find.text('Uzun bir kahvaltı'), findsNothing);
+        expect(find.text('Gün batımı yürüyüşü'), findsOneWidget);
+        await tester.tap(find.text('Romantik'));
+        await tester.pump();
+        expect(find.text('Bir müze ya da sergi'), findsNothing);
+
+        await tester.tap(find.text('Kaydet').first);
+        await tester.pump();
+        expect(kit.ideas.calls.single, ('di_gun_batimi', true));
+        expect(find.text('Kaydedildi'), findsOneWidget);
+
+        kit.ideas.saveFailure = const OfflineFailure();
+        await tester.tap(find.text('Kaydedildi'));
+        await tester.pump();
+        await tester.pump();
+        expect(find.text('Kaydedildi'), findsOneWidget, reason: 'reverted');
+      },
+    );
+
+    testWidgets('saved-only with nothing saved explains how saving works', (
+      tester,
+    ) async {
+      await pumpPlay(tester, PlayKit(), const DateIdeasScreen());
+      await tester.tap(find.text('Kaydedilenler'));
+      await tester.pump();
+      expect(find.text('Henüz kaydettiğiniz bir fikir yok.'), findsOneWidget);
+    });
+  });
+
+  test('item helpers used by fixtures parse', () {
+    final item = PlayFixtures.item('x', 0, prompt: 'p');
+    expect(item.format, AnswerFormat.choice);
+    expect(item.mode, CompareMode.predict);
+  });
+}
