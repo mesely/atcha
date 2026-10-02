@@ -99,11 +99,11 @@ void main() {
 
     shot(
       'supporting_modules',
-      note: 'Under the hero: Emre waiting in a game, a date, a memory, a '
-          'guide, asking your own question.',
+      note: 'Under the hero, "Biraz daha biz": your turn in a game, a date, '
+          'a guide, asking your own question, saved answers.',
       world: today,
       at: Routes.today,
-      act: (s) => s.scrollTo(find.text(s.t.todayAlsoTitle)),
+      act: (s) => s.scrollTo(find.text(s.t.todayTogetherTitle)),
     );
 
     shot(
@@ -112,8 +112,8 @@ void main() {
       world: () => today()..premium(),
       at: Routes.today,
       act: (s) async {
-        await s.scrollTo(find.text(s.t.todayAlsoTitle));
-        await s.tester.ensureVisible(find.text(s.t.todayModuleMemory));
+        await s.scrollTo(find.text(s.t.todayTogetherTitle));
+        await s.tester.ensureVisible(find.text(s.t.askTitle));
         await s.settle();
       },
       devices: {'iphone15'},
