@@ -230,7 +230,7 @@ class MetaRow extends StatelessWidget {
                 Icon(icon, size: AtchaIcons.scaled(context, 14), color: fg),
                 const SizedBox(width: AtchaSpace.xs),
               ],
-              Text(text, style: textStyle),
+              Flexible(child: Text(text, style: textStyle)),
             ],
           ),
       ],

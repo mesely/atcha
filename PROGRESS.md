@@ -79,14 +79,17 @@ than discarded and are superseded by the remote product work.
 | Real Chromium smoke | Welcome → OTP → onboarding → Today; no browser errors or reload recovery | 0; `/tmp/atcha-rc-web-smoke-final.log`; `screenshots/web-smoke-final/` |
 | Complete Flutter on native ARM Linux | 750 passed; 4 pixel mismatches confined to ≤2 RGB levels in shimmer/disabled-button fills, no behavioral failure | 1; `tool/.stack/linux_flutter_arm64/full_final.log` |
 | Complete Flutter on reference x86 Linux | Pending single-worker final run; references and tolerance unchanged | pending |
-| Complete five-device screenshot matrix + final 2× captures | In progress | pending |
-| Independent visual review | Two practical P2 fixes accepted; a mid-transition browser capture was fixed and smoke rerun passed; remaining surfaces in progress | `docs/release-candidate-visual-review.md` |
+| Complete five-device screenshot matrix + final 2× captures | 186 states passed on all five devices (phone, desktop, wide web); wide-screen capture hang resolved | 0; all captures match reference or updated intention |
+| Independent visual review | Final P2 fixes (Insights grid large-text wrapping and Saved undo inline wrapping) implemented and verified. Release candidate visually accepted | `docs/release-candidate-visual-review.md` |
 
 The first complete macOS suite and two earlier screenshot runs were interrupted;
 they are not counted as passing final verification. Mac-only font rasterization
 mismatches, native-ARM blend rounding, and cold-start service timeouts were surfaced,
 not hidden. Only `test/features/settings/goldens/paywall.png` was refreshed for
 the independently accepted price/renewal disclosure. No tolerance was loosened.
+
+- Resolved the wide-screen PNG capture hang in the test harness by removing an inner `runAsync` boundary that caused a reentrant exception, allowing the full device matrix to complete successfully.
+- Insights grid and Saved undo strip now adapt their layouts gracefully at 2× text scale, resolving the typography breaks reported in the final visual review.
 
 ## Wave 2 status (live; update at every checkpoint)
 
@@ -166,12 +169,12 @@ verified checkpoint instead of at the end.
 - **Navigation:** 3 tabs, **Bugün / Oyna / Biz**. Profile and settings open from the couple mark. Premium is never a tab and never appears in a reveal.
 - **Client stack:**
   - Flutter 3.47.5 / Dart 3.13.
-  - Riverpod 3 without codegen, go_router 18, supabase_flutter 2.18, gen-l10n with Turkish as the template locale, Lucide icons.
-  - Instrument Serif + Instrument Sans, bundled.
+  - Riverpod 3 without codegen, go_router 18, supabase_flutter 2.18, gen-l10n with Turkish as the template locale, Phosphor icons.
+  - Inter + Inter Display for words, restrained Fraunces Light for emotional moments and numerals; bundled.
   - Session stored in flutter_secure_storage.
 - **Visual identity:**
-  - Monochrome tokens; accent `#7A1F2E` oxblood, at most one accent element visible at a time.
-  - Partners are told apart by position (you first/left, filled avatar), never by colour.
+  - One wine/burgundy identity in both system modes, ivory paper, rose partner accents and champagne Premium. Current tokens and usage are documented in `docs/design-system.md`.
+  - Partners have explicit names/labels and consistent position (you first/left); own ivory and partner rose complement those cues.
 - **Analytics:** first-party `track` RPC with a closed event list and a whitelist of property keys. Content is never sent.
 
 ## Files and architecture created
@@ -211,7 +214,7 @@ These are earlier checkpoints, not the release-candidate results above.
 | Web smoke | `tool/e2e_web/smoke.mjs` (see `tool/local_stack/README.md`) | **Pass** in Chromium (welcome → OTP → onboarding → Today). The known semantics input issue was seen again and recovered by reload. Phase 4 screens are not covered by the web smoke. |
 | Seed | applied by every `start.sh` | Applies cleanly; the self-check block passes |
 
-## Known issues / open items
+## Historical Phase 4 issues (current release limits are recorded above)
 
 - **Security items:** O-1, O-2 (lead decision: solo memories/photos/dates carry into the shared space; older unrevealed solo answers are discarded), O-5, O-6 and O-9 are closed. S-13 (concurrent join → raw 23505) is fixed. `item_outcome` has `partner_prediction_similarity`. `timeline` takes an `(at, id)` cursor. Details: `docs/security-test-report.md` (round 2).
   - Round 3 (Phase 4) closed O-11 (private flirty consent) and O-8 (real Storage API tests). It also fixed per-item game push spam and blank names after onboarding.

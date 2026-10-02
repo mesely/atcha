@@ -14,12 +14,15 @@ import '../../fakes/biz_fixtures.dart';
 import '../../fakes/fake_flow_repositories.dart';
 import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
+import '../../helpers/pump.dart';
 import '../us/us_test_harness.dart';
 
 Future<void> _pumpInsights(
   WidgetTester tester,
   FakeInsightsRepository repository, {
   Widget child = const InsightsScreen(),
+  AtchaDevice device = AtchaDevice.standard,
+  double textScale = 1,
 }) async => pumpUs(
   tester,
   overrides: [
@@ -32,6 +35,8 @@ Future<void> _pumpInsights(
     analyticsProvider.overrideWithValue(FakeAnalytics()),
   ],
   child: child,
+  device: device,
+  textScale: textScale,
 );
 
 GoRouter _router() => GoRouter(
@@ -50,6 +55,31 @@ GoRouter _router() => GoRouter(
 );
 
 void main() {
+  testWidgets('large text keeps shared totals readable on a compact phone', (
+    tester,
+  ) async {
+    await _pumpInsights(
+      tester,
+      FakeInsightsRepository(overview: BizFixtures.richOverview()),
+      device: AtchaDevice.small,
+      textScale: 2,
+    );
+    final games = find.text('oyun bitirdiniz');
+    final guides = find.text('rehber tamamladınız');
+    await tester.ensureVisible(guides);
+    await tester.pump();
+    // The related counts retain their labels, with enough width for whole
+    // words instead of squeezing accessible text into two narrow columns.
+    expect(games, findsOneWidget);
+    expect(guides, findsOneWidget);
+    expect(tester.getSize(guides).width, greaterThan(240));
+    expect(
+      tester.getTopLeft(guides).dy,
+      greaterThan(tester.getBottomLeft(games).dy),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('loading waits for the repository, then shows the shared total', (
     tester,
   ) async {

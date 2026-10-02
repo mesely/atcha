@@ -10,7 +10,8 @@ STATE="${ATCHA_FLUTTER_STATE:-$ROOT/tool/.stack/linux_flutter_$ARCH}"
 PACKAGE_CACHE="${ATCHA_FLUTTER_PUB_CACHE:-$STATE/pub-cache}"
 IMAGE="atcha-flutter-linux:$ARCH-verification"
 CONCURRENCY="${ATCHA_FLUTTER_CONCURRENCY:-2}"
-OUTPUT_ARGS=()
+# A nonempty default also works with macOS Bash 3.2's nounset array handling.
+OUTPUT_ARGS=(--env SCREENS_OUT=)
 if [[ -n "${SCREENS_OUT:-}" ]]; then
   mkdir -p "$SCREENS_OUT"
   OUTPUT_ARGS=(--mount "type=bind,source=$(cd "$SCREENS_OUT" && pwd),target=/screenshots" --env SCREENS_OUT=/screenshots)
