@@ -18,7 +18,7 @@ dart test test/adversarial_test.dart # one file
 `start.sh` applies `supabase/seed.sql` when present; `ATCHA_SKIP_SEED=1
 tool/local_stack/start.sh` skips it. The tests do not depend on the seed: each
 run upserts its own catalog (game types, packs, daily/premium questions, all
-ids prefixed `t_`) and signs up fresh users (`t_<run>_…@atcha.test`), so runs
+ids prefixed `t_`, including one daily item per format and three guides) and signs up fresh users (`t_<run>_…@atcha.test`), so runs
 can repeat without a restart. `ATCHA_STACK_ENV` overrides the env file path
 (default `../tool/.stack/env`).
 
@@ -46,6 +46,8 @@ can repeat without a restart. `ATCHA_STACK_ENV` overrides the env file path
 | `sql_policy_test.dart` | `can_access_media_path`, avatars, `storage.objects` policies, TRUNCATE, default function privileges |
 | `analytics_test.dart` | `track` whitelist and per-user hourly cap, outbox has no content |
 | `race_test.dart` | simultaneous answers, parallel first launch, one joiner accepting two invites at once |
+| `phase4_test.dart` | O-11 private flirty opt-in, `play_catalog`, saved date ideas, export, per-round notifications, real Storage API uploads |
+| `phase5_test.dart` | Round 4: daily formats and the weekday rotation, guides (catalog, premium bodies, O-11, sessions, pushes, keys), custom questions, saved reveals (isolation, lifecycle, races), reactions on every item kind, `insights_overview` (sealed answers never count), `pack_catalog`, date idea art, privileges, S-18, N-03, avatars over the real Storage API |
 
 Findings and fixes: `docs/security-test-report.md`. Threat model:
 `docs/security.md`.
