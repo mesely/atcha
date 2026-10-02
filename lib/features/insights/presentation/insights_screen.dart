@@ -76,8 +76,9 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       body = _rich(context, data);
     }
 
+    // The large page title below names the page; a top-bar title would
+    // repeat it.
     return AtchaPage(
-      title: l10n.insightsTitle,
       onRefresh: refresh,
       children: [
         AtchaPageTitle(title: l10n.insightsTitle, lead: l10n.insightsLead),

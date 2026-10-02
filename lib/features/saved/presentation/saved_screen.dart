@@ -195,8 +195,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       ];
     }
 
+    // The large page title below names the page; a top-bar title would
+    // repeat it.
     return AtchaPage(
-      title: l10n.savedTitle,
       onRefresh: refresh,
       children: [
         AtchaPageTitle(title: l10n.savedTitle, lead: l10n.savedLead),
