@@ -114,18 +114,14 @@ class ButtonsPage extends StatelessWidget {
           focusNode: focusNode,
         ),
         _gap,
-        const Row(
-          children: [
-            Expanded(
-              child: AtchaButton.destructive(
-                label: 'Bağlantıyı kaldır',
-                onPressed: _noop,
-                compact: true,
-              ),
-            ),
-            SizedBox(width: AtchaSpace.md),
-            AtchaButton.tertiary(label: 'Şimdilik geç', onPressed: _noop),
-          ],
+        const AtchaButton.destructive(
+          label: 'Bağlantıyı kaldır',
+          onPressed: _noop,
+          compact: true,
+        ),
+        _gap,
+        const Center(
+          child: AtchaButton.tertiary(label: 'Şimdilik geç', onPressed: _noop),
         ),
         _gap,
         const AtchaButton.premium(

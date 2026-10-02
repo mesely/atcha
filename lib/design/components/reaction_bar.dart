@@ -97,9 +97,19 @@ class ReactionBar extends StatelessWidget {
               final icon = AtchaIcons.scaled(context, AtchaIcons.size);
               final quarter = (width - gap * 3) / 4;
               final half = (width - gap) / 2;
-              final columns = widest(type.caption) <= quarter - AtchaSpace.lg
+              // Measured at the selected weight (600), the widest a label
+              // ever gets, plus the 1.5 dp selected border on both sides,
+              // so selecting never breaks a label mid-word.
+              const bold = FontWeight.w600;
+              final columns =
+                  widest(type.caption.copyWith(fontWeight: bold)) <=
+                      quarter - AtchaSpace.lg - 3
                   ? 4
-                  : widest(type.subhead) + icon + AtchaSpace.sm * 3 <= half
+                  : widest(type.subhead.copyWith(fontWeight: bold)) +
+                            icon +
+                            AtchaSpace.sm * 3 +
+                            3 <=
+                        half
                   ? 2
                   : 1;
 

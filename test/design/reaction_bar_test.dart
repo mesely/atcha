@@ -108,11 +108,16 @@ void main() {
   });
 
   for (final scale in [1.0, 1.5, 2.0]) {
-    for (final device in [AtchaDevice.small, AtchaDevice.standard]) {
+    for (final device in [
+      AtchaDevice.small,
+      AtchaDevice.standard,
+      AtchaDevice.large,
+    ]) {
       testWidgets('no overflow at ${scale}x on ${device.name}', (tester) async {
         await pumpScreen(
           tester,
-          const _Harness(),
+          // The longest label selected (bold) is the widest case.
+          const _Harness(initial: AtchaReaction.didntKnow),
           device: device,
           textScale: scale,
         );
