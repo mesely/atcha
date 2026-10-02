@@ -3691,6 +3691,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tahmin et: {name} ne seçti?'**
   String faceGuessChoice(String name);
+
+  /// No description provided for @scalePickHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendine en yakın yeri seç'**
+  String get scalePickHint;
+
+  /// No description provided for @scaleMiddle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam ortada'**
+  String get scaleMiddle;
+
+  /// No description provided for @answerSeal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürle ve gönder'**
+  String get answerSeal;
+
+  /// No description provided for @answerNextGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam: tahminin'**
+  String get answerNextGuess;
+
+  /// No description provided for @answerSkipGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin etmeden gönder'**
+  String get answerSkipGuess;
+
+  /// No description provided for @answerStepOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{step} / {total}'**
+  String answerStepOf(int step, int total);
+
+  /// No description provided for @guessTitleChoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence {name} ne seçti?'**
+  String guessTitleChoice(String name);
+
+  /// No description provided for @guessTitleText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence {name} ne yazdı?'**
+  String guessTitleText(String name);
+
+  /// No description provided for @guessSeal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini mühürle'**
+  String get guessSeal;
+
+  /// No description provided for @guessPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin de mühürlenir; cevaplar açılınca birlikte görürsünüz.'**
+  String get guessPrivacy;
+
+  /// No description provided for @lockedYourCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevabın'**
+  String get lockedYourCopy;
+
+  /// No description provided for @lockedYourGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin'**
+  String get lockedYourGuess;
+
+  /// No description provided for @readyMoment.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki zarf da hazır.'**
+  String get readyMoment;
+
+  /// No description provided for @readyLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.'**
+  String get readyLead;
+
+  /// No description provided for @reactionYouSaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen: {reaction}'**
+  String reactionYouSaid(String reaction);
+
+  /// No description provided for @todaySeeAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlar ve tahminlerle birlikte aç'**
+  String get todaySeeAll;
 }
 
 class _AppLocalizationsDelegate

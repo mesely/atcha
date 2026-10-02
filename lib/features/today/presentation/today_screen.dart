@@ -15,6 +15,7 @@ import '../../../design/design.dart';
 import '../../notifications/presentation/push_prompt.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/data/answer_outbox.dart';
+import '../../question/data/answer_repository.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
@@ -28,6 +29,7 @@ import '../domain/today_payload.dart';
 import 'today_controller.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
+import 'widgets/today_revealed.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
 const todayPollInterval = Duration(seconds: 30);
@@ -119,6 +121,47 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           .write(userId, item.id, AnswerDraft(value: value));
     }
     if (mounted) await _openItem(item);
+  }
+
+  /// Your reaction as you just tapped it, until Today's next read has it.
+  (String, AtchaReaction?)? _reactionOverride;
+
+  /// Reacting right on Today: optimistic, reverted (and said) on failure.
+  Future<void> _react(
+    ActivityItem item,
+    AtchaReaction? reaction, {
+    String? note,
+  }) async {
+    final before = _reactionOverride;
+    setState(() => _reactionOverride = (item.id, reaction));
+    try {
+      await ref
+          .read(answerRepositoryProvider)
+          .react(
+            item.id,
+            kind: ReactionKind.parse(reaction?.apiValue),
+            note: note,
+          );
+      if (reaction != null) {
+        unawaited(
+          ref
+              .read(analyticsProvider)
+              .track(
+                AnalyticsEvent.reactionAdded,
+                props: {AnalyticsProp.format: item.format.name},
+              ),
+        );
+      }
+      await _today.refresh();
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _reactionOverride = before);
+      Toast.show(
+        context,
+        mapError(e).message(context.l10n),
+        kind: ToastKind.error,
+      );
+    }
   }
 
   Future<void> _toggleSave(ActivityItem item) async {
@@ -297,6 +340,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             otherName: isMine ? partnerName : myName,
           );
     final myReaction = view.payload.reactionOf(session.userId);
+    final myReactionShown = _reactionOverride?.$1 == item.id
+        ? _reactionOverride!.$2
+        : AtchaReaction.fromApi(myReaction?.kind?.wire);
     final partnerReaction = view.payload.reactionOf(
       session.partner?.id ?? theirs?.userId ?? '',
     );
@@ -311,44 +357,80 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       today: view.payload.day ?? ref.read(clockProvider)(),
     );
 
-    final hero = TodayHero(
-      card: card,
-      item: item,
-      // The day is in the header; the paper keeps the register only.
-      eyebrow: [eyebrow.last],
-      prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
-      yourName: myName,
-      partnerName: partnerName,
-      yourText: quote(myValue, isMine: true),
-      partnerText: quote(theirs?.value, isMine: false),
-      same: revealed ? _same(item, myValue, theirs?.value) : null,
-      myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
-      partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
-      partnerNote: partnerReaction?.note,
-      saved: saved,
-      onToggleSave: revealed ? () => unawaited(_toggleSave(item)) : null,
-      onAnswer: () => _openItem(item),
-      onPick: (value) => unawaited(_pick(item, value)),
-      onReveal: () => _openItem(item, intent: AnswerIntentKind.reveal),
-      onOpen: () => _openItem(item),
-      onEdit: () => _openItem(item, intent: AnswerIntentKind.edit),
-      onPredict: () => _openItem(item, intent: AnswerIntentKind.predict),
-      onRetry: card.pending == null
-          ? null
-          : () => unawaited(
-              ref.read(answerOutboxProvider).retry(card.pending!.outboxId),
-            ),
-    );
+    final lang = Localizations.localeOf(context).languageCode;
+    final prompt = item.prompt.resolve(lang);
+    final same = revealed ? _same(item, myValue, theirs?.value) : null;
+    final Widget hero;
+    if (revealed) {
+      hero = TodayRevealed(
+        item: item,
+        eyebrow: [eyebrow.last],
+        prompt: prompt,
+        yourName: myName,
+        partnerName: partnerName,
+        yourText: quote(myValue, isMine: true) ?? '',
+        partnerText: quote(theirs?.value, isMine: false) ?? '',
+        same: same,
+        myReaction: myReactionShown,
+        partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
+        partnerNote: partnerReaction?.note,
+        saved: saved,
+        onToggleSave: () => unawaited(_toggleSave(item)),
+        onReact: (r) => unawaited(_react(item, r, note: myReaction?.note)),
+        onOpen: () => _openItem(item),
+      );
+    } else {
+      hero = TodayHero(
+        card: card,
+        item: item,
+        // The day is in the header; the paper keeps the register only.
+        eyebrow: [eyebrow.last],
+        prompt: item.prompt.resolve(
+          Localizations.localeOf(context).languageCode,
+        ),
+        yourName: myName,
+        partnerName: partnerName,
+        yourText: quote(myValue, isMine: true),
+        partnerText: quote(theirs?.value, isMine: false),
+        same: revealed ? _same(item, myValue, theirs?.value) : null,
+        myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
+        partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
+        partnerNote: partnerReaction?.note,
+        saved: saved,
+        onToggleSave: revealed ? () => unawaited(_toggleSave(item)) : null,
+        onAnswer: () => _openItem(item),
+        onPick: (value) => unawaited(_pick(item, value)),
+        onReveal: () => _openItem(item, intent: AnswerIntentKind.reveal),
+        onOpen: () => _openItem(item),
+        onEdit: () => _openItem(item, intent: AnswerIntentKind.edit),
+        onPredict: () => _openItem(item, intent: AnswerIntentKind.predict),
+        onRetry: card.pending == null
+            ? null
+            : () => unawaited(
+                ref.read(answerOutboxProvider).retry(card.pending!.outboxId),
+              ),
+      );
+    }
 
-    final followUp = view.payload.followUp?.resolve(
-      Localizations.localeOf(context).languageCode,
-    );
+    final followUp = view.payload.followUp?.resolve(lang);
     final secondary = _secondary(context, card, view);
     return [
       hero,
       if (revealed && followUp != null && followUp.isNotEmpty) ...[
         const SizedBox(height: AtchaSpace.x2l),
         TalkPromptCard(question: followUp).atchaEntrance(index: 1),
+      ],
+      if (card.stage == TodayStage.reacted || myReactionShown != null) ...[
+        const SizedBox(height: AtchaSpace.x2l),
+        Text(
+          l10n.todayReactedCopy,
+          textAlign: TextAlign.center,
+          style: context.type.momentSmall.copyWith(
+            color: context.colors.textSecondary,
+            fontSize: context.type.title3.fontSize,
+            height: context.type.title3.height,
+          ),
+        ),
       ],
       if (secondary != null) ...[
         const SizedBox(height: AtchaSpace.lg),

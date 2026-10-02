@@ -5,6 +5,7 @@ import '../../../../design/design.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/format_identity.dart';
 import '../../../question/presentation/widgets/envelope.dart';
+import '../../../question/presentation/widgets/reveal_ceremony.dart';
 import '../../domain/today_card_state.dart';
 
 /// Prompt sizing: short prompts get the big title, long ones stay calm.
@@ -750,14 +751,6 @@ class PolaroidWindow extends StatelessWidget {
 
 // ───────────────────────────── sealed ─────────────────────────────
 
-/// Two envelopes side by side in [available] width, never wider than the
-/// envelope's natural size.
-double envelopeWidthFor(double available) {
-  const natural = AtchaSpace.x5l + AtchaSpace.x3l;
-  final fit = (available - AtchaSpace.lg) / 2 - AtchaSpace.sm;
-  return fit < natural ? fit : natural;
-}
-
 /// Your sealed envelope beside your partner's: theirs sealed too, or an
 /// empty dashed place with their breathing ring.
 class SealedPair extends StatelessWidget {
@@ -853,46 +846,6 @@ class SealedPair extends StatelessWidget {
           StatusLine(kind: status, onRetry: onRetry),
         ],
       ],
-    );
-  }
-}
-
-/// Both answers in, both seals lit: the moment before the reveal.
-class EnvelopePairReady extends StatelessWidget {
-  const EnvelopePairReady({super.key, this.yourName, this.partnerName});
-
-  final String? yourName;
-  final String? partnerName;
-
-  @override
-  Widget build(BuildContext context) {
-    const width = AtchaSpace.x5l + AtchaSpace.x3l + AtchaSpace.sm;
-    return SizedBox(
-      height: width * SealedEnvelope.aspect + AtchaSpace.lg,
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: [
-          Transform.translate(
-            offset: const Offset(-width * 0.36, 0),
-            child: const SealedEnvelope(
-              owner: EnvelopeOwner.you,
-              width: width,
-              glow: true,
-              tilt: -0.08,
-            ),
-          ),
-          Transform.translate(
-            offset: const Offset(width * 0.36, AtchaSpace.sm),
-            child: const SealedEnvelope(
-              owner: EnvelopeOwner.partner,
-              width: width,
-              glow: true,
-              tilt: 0.07,
-            ),
-          ),
-        ],
-      ).atchaBreathe(depth: 0.025),
     );
   }
 }
@@ -1055,38 +1008,6 @@ class TwoVoices extends StatelessWidget {
   }
 }
 
-/// Agree / differ, said once and gently: sage when you landed on the same
-/// thing, terracotta when you didn't. Ink-darkened so it reads on paper.
-class AgreeLine extends StatelessWidget {
-  const AgreeLine({super.key, required this.same});
-
-  final bool same;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final base = same ? colors.sage : colors.terracotta;
-    final ink = context.onPaper
-        ? Color.lerp(base, colors.onPaper, 0.55)!
-        : base;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        LensGlyph(together: same, color: ink),
-        const SizedBox(width: AtchaSpace.sm),
-        Text(
-          same ? l10n.voicesSame : l10n.voicesDiffer,
-          style: context.type.footnote.copyWith(
-            color: ink,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _PickVoice extends StatelessWidget {
   const _PickVoice({
     required this.name,
@@ -1213,49 +1134,4 @@ class _ReactionMark extends StatelessWidget {
       ).atchaPop(),
     );
   }
-}
-
-/// The brand's two circles as a tiny glyph: overlapping when you landed on
-/// the same thing, apart when you didn't.
-class LensGlyph extends StatelessWidget {
-  const LensGlyph({super.key, required this.together, required this.color});
-
-  final bool together;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final h = AtchaIcons.scaled(context, AtchaIcons.sizeSmall);
-    return CustomPaint(
-      size: Size(h * 1.7, h),
-      painter: _LensPainter(together: together, color: color),
-    );
-  }
-}
-
-class _LensPainter extends CustomPainter {
-  const _LensPainter({required this.together, required this.color});
-
-  final bool together;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = size.height * 0.42;
-    final cy = size.height / 2;
-    final gap = together ? r * 0.9 : r * 2.3;
-    final mid = size.width / 2;
-    final a = Offset(mid - gap / 2, cy);
-    final b = Offset(mid + gap / 2, cy);
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.height * 0.11;
-    canvas.drawCircle(a, r, Paint()..color = color.withValues(alpha: 0.85));
-    canvas.drawCircle(b, r, stroke);
-  }
-
-  @override
-  bool shouldRepaint(_LensPainter old) =>
-      old.together != together || old.color != color;
 }

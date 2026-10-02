@@ -5,6 +5,7 @@ import '../../../../design/design.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/format_identity.dart';
 import '../../../question/presentation/widgets/envelope.dart';
+import '../../../question/presentation/widgets/save_toggle.dart';
 import '../../domain/today_card_state.dart';
 import 'hero_faces.dart';
 import 'presence.dart';
@@ -411,78 +412,6 @@ class _Foot extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-/// The bookmark that keeps a revealed answer in your shared history. The
-/// confirmation is in place: the glyph fills and says so.
-class SaveToggle extends StatelessWidget {
-  const SaveToggle({super.key, required this.saved, required this.onPressed});
-
-  final bool saved;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final ink = context.onPaper ? colors.onPaper : colors.textPrimary;
-    return AtchaPressable(
-      onPressed: onPressed,
-      selected: saved,
-      semanticLabel: saved ? l10n.revealSaved : l10n.revealSave,
-      excludeChildSemantics: true,
-      haptic: AtchaHaptic.selection,
-      borderRadius: AtchaRadius.pillAll,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.base,
-        curve: context.motion.snapCurve,
-        height: AtchaSpace.buttonHeight,
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.pillAll,
-          color: saved
-              ? colors.roseDeep.withValues(alpha: context.onPaper ? 0.1 : 0.2)
-              : Colors.transparent,
-          border: Border.all(
-            color: saved
-                ? colors.roseDeep.withValues(alpha: 0.4)
-                : ink.withValues(alpha: 0.18),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              saved ? AtchaIcons.bookmarkFill : AtchaIcons.bookmark,
-              size: AtchaIcons.scaled(context, AtchaIcons.size),
-              color: saved
-                  ? (context.onPaper ? colors.roseDeep : colors.rose)
-                  : ink,
-            ),
-            AnimatedSize(
-              duration: context.motion.base,
-              curve: context.motion.curve,
-              child: saved
-                  ? Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: AtchaSpace.sm,
-                      ),
-                      child: Text(
-                        l10n.revealSaved,
-                        style: context.type.buttonSmall.copyWith(
-                          color: context.onPaper
-                              ? colors.roseDeep
-                              : colors.rose,
-                        ),
-                      ),
-                    )
-                  : const SizedBox.shrink(),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

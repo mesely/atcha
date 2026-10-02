@@ -1440,5 +1440,52 @@
         "type": "String"
       }
     }
-  }
+  },
+  "scalePickHint": "Kendine en yakın yeri seç",
+  "scaleMiddle": "Tam ortada",
+  "answerSeal": "Mühürle ve gönder",
+  "answerNextGuess": "Devam: tahminin",
+  "answerSkipGuess": "Tahmin etmeden gönder",
+  "answerStepOf": "{step} / {total}",
+  "@answerStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guessTitleChoice": "Sence {name} ne seçti?",
+  "@guessTitleChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessTitleText": "Sence {name} ne yazdı?",
+  "@guessTitleText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessSeal": "Tahmini mühürle",
+  "guessPrivacy": "Tahminin de mühürlenir; cevaplar açılınca birlikte görürsünüz.",
+  "lockedYourCopy": "Senin cevabın",
+  "lockedYourGuess": "Tahminin",
+  "readyMoment": "İki zarf da hazır.",
+  "readyLead": "İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.",
+  "reactionYouSaid": "Sen: {reaction}",
+  "@reactionYouSaid": {
+    "placeholders": {
+      "reaction": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySeeAll": "Notlar ve tahminlerle birlikte aç"
 }

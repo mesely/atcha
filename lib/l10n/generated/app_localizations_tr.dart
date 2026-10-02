@@ -2275,4 +2275,62 @@ class AppLocalizationsTr extends AppLocalizations {
   String faceGuessChoice(String name) {
     return 'Tahmin et: $name ne seçti?';
   }
+
+  @override
+  String get scalePickHint => 'Kendine en yakın yeri seç';
+
+  @override
+  String get scaleMiddle => 'Tam ortada';
+
+  @override
+  String get answerSeal => 'Mühürle ve gönder';
+
+  @override
+  String get answerNextGuess => 'Devam: tahminin';
+
+  @override
+  String get answerSkipGuess => 'Tahmin etmeden gönder';
+
+  @override
+  String answerStepOf(int step, int total) {
+    return '$step / $total';
+  }
+
+  @override
+  String guessTitleChoice(String name) {
+    return 'Sence $name ne seçti?';
+  }
+
+  @override
+  String guessTitleText(String name) {
+    return 'Sence $name ne yazdı?';
+  }
+
+  @override
+  String get guessSeal => 'Tahmini mühürle';
+
+  @override
+  String get guessPrivacy =>
+      'Tahminin de mühürlenir; cevaplar açılınca birlikte görürsünüz.';
+
+  @override
+  String get lockedYourCopy => 'Senin cevabın';
+
+  @override
+  String get lockedYourGuess => 'Tahminin';
+
+  @override
+  String get readyMoment => 'İki zarf da hazır.';
+
+  @override
+  String get readyLead =>
+      'İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.';
+
+  @override
+  String reactionYouSaid(String reaction) {
+    return 'Sen: $reaction';
+  }
+
+  @override
+  String get todaySeeAll => 'Notlar ve tahminlerle birlikte aç';
 }

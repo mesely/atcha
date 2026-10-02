@@ -253,8 +253,9 @@ class EnvelopeSlot extends StatelessWidget {
                 textScaler: TextScaler.noScaling,
                 style: context.type.title3.copyWith(
                   fontSize: h * 0.18,
-                  color: (onPaper ? colors.roseDeep : colors.rose)
-                      .withValues(alpha: 0.7),
+                  color: (onPaper ? colors.roseDeep : colors.rose).withValues(
+                    alpha: 0.7,
+                  ),
                 ),
               ),
             ],
@@ -299,4 +300,53 @@ class _DashedFramePainter extends CustomPainter {
   @override
   bool shouldRepaint(_DashedFramePainter old) =>
       old.color != color || old.radius != radius;
+}
+
+/// Two envelopes side by side in [available] width, never wider than the
+/// envelope's natural size.
+double envelopeWidthFor(double available) {
+  const natural = AtchaSpace.x5l + AtchaSpace.x3l;
+  final fit = (available - AtchaSpace.lg) / 2 - AtchaSpace.sm;
+  return fit < natural ? fit : natural;
+}
+
+/// Both answers in, both seals lit: the moment before the reveal.
+class EnvelopePairReady extends StatelessWidget {
+  const EnvelopePairReady({
+    super.key,
+    this.width = AtchaSpace.x5l + AtchaSpace.x3l + AtchaSpace.sm,
+  });
+
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: width * SealedEnvelope.aspect + AtchaSpace.lg,
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Transform.translate(
+            offset: Offset(-width * 0.36, 0),
+            child: SealedEnvelope(
+              owner: EnvelopeOwner.you,
+              width: width,
+              glow: true,
+              tilt: -0.08,
+            ),
+          ),
+          Transform.translate(
+            offset: Offset(width * 0.36, AtchaSpace.sm),
+            child: SealedEnvelope(
+              owner: EnvelopeOwner.partner,
+              width: width,
+              glow: true,
+              tilt: 0.07,
+            ),
+          ),
+        ],
+      ).atchaBreathe(depth: 0.025),
+    );
+  }
 }

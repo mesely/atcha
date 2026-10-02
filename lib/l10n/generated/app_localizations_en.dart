@@ -2298,4 +2298,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String faceGuessChoice(String name) {
     return 'Guess: what did $name pick?';
   }
+
+  @override
+  String get scalePickHint => 'Pick the spot closest to you';
+
+  @override
+  String get scaleMiddle => 'Right in the middle';
+
+  @override
+  String get answerSeal => 'Seal and send';
+
+  @override
+  String get answerNextGuess => 'Next: your guess';
+
+  @override
+  String get answerSkipGuess => 'Send without a guess';
+
+  @override
+  String answerStepOf(int step, int total) {
+    return '$step / $total';
+  }
+
+  @override
+  String guessTitleChoice(String name) {
+    return 'What do you think $name picked?';
+  }
+
+  @override
+  String guessTitleText(String name) {
+    return 'What do you think $name wrote?';
+  }
+
+  @override
+  String get guessSeal => 'Seal your guess';
+
+  @override
+  String get guessPrivacy =>
+      'Your guess is sealed too; you\'ll see it together when the answers open.';
+
+  @override
+  String get lockedYourCopy => 'Your answer';
+
+  @override
+  String get lockedYourGuess => 'Your guess';
+
+  @override
+  String get readyMoment => 'Both envelopes are in.';
+
+  @override
+  String get readyLead =>
+      'You both answered. Open them together, at the same moment if you\'re side by side.';
+
+  @override
+  String reactionYouSaid(String reaction) {
+    return 'You: $reaction';
+  }
+
+  @override
+  String get todaySeeAll => 'Open with notes and guesses';
 }
