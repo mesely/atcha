@@ -2298,4 +2298,168 @@ class AppLocalizationsEn extends AppLocalizations {
   String faceGuessChoice(String name) {
     return 'Guess: what did $name pick?';
   }
+
+  @override
+  String get roundOr => 'or';
+
+  @override
+  String roundPartnerNotStarted(String name) {
+    return '$name hasn\'t started yet';
+  }
+
+  @override
+  String roundPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String roundPartnerDone(String name) {
+    return '$name is done and waiting for you';
+  }
+
+  @override
+  String get roundStepYou => 'Your answer';
+
+  @override
+  String get roundStepYouShort => 'You';
+
+  @override
+  String roundStepGuess(String name) {
+    return 'What do you think $name said?';
+  }
+
+  @override
+  String roundStepSemantics(int index, int total) {
+    return 'Step $index of $total';
+  }
+
+  @override
+  String get roundTotHint => 'Tap or swipe; it moves on once you pick';
+
+  @override
+  String get roundTotHintButton => 'Tap one, then send';
+
+  @override
+  String get roundWhoHint => 'Pick one of you';
+
+  @override
+  String get roundFlagAsk => 'Which is it to you?';
+
+  @override
+  String roundScenarioEyebrow(int index) {
+    return 'Scenario $index';
+  }
+
+  @override
+  String get roundScenarioYou => 'What would you do?';
+
+  @override
+  String roundScenarioGuess(String name) {
+    return 'And what would $name do?';
+  }
+
+  @override
+  String get roundYourPath => 'Your pick';
+
+  @override
+  String roundGuessFirst(String name) {
+    return 'Guess first: what would $name say?';
+  }
+
+  @override
+  String get roundGuessNowYou => 'Now it\'s your turn';
+
+  @override
+  String roundSealedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers sealed',
+      one: '1 answer sealed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundSealedNote => 'They open when you\'ve both finished.';
+
+  @override
+  String deckCardOf(int index, int total) {
+    return 'Card $index/$total';
+  }
+
+  @override
+  String get deckSealedHint => 'You both answered. Tap to open.';
+
+  @override
+  String get deckOpen => 'Open the card';
+
+  @override
+  String get deckNext => 'Next card';
+
+  @override
+  String get deckToSummary => 'What did we find?';
+
+  @override
+  String get deckPrevious => 'Previous card';
+
+  @override
+  String get deckSame => 'Same place';
+
+  @override
+  String get deckDifferent => 'You split';
+
+  @override
+  String get deckWhoSame => 'Same person';
+
+  @override
+  String get deckWhoDifferent => 'Different people';
+
+  @override
+  String get deckYourVerdict => 'Your call';
+
+  @override
+  String deckJudgeAsk(String name) {
+    return 'How well did $name know you?';
+  }
+
+  @override
+  String get deckJudgeHit => 'Got it';
+
+  @override
+  String get deckJudgeClose => 'So close';
+
+  @override
+  String get deckJudgeMiss => 'Not quite';
+
+  @override
+  String get deckSaveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get deckLeaveNote => 'Leave a note';
+
+  @override
+  String get deckSummaryEyebrow => 'This round';
+
+  @override
+  String get deckLearnedTitle => 'What you found out';
+
+  @override
+  String get deckTalkTitle => 'Worth talking about';
+
+  @override
+  String deckLearnedAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String deckLearnedAboutYou(String name) {
+    return '$name learned about you';
+  }
+
+  @override
+  String get deckTalkAbout => 'Where you split';
+
+  @override
+  String get deckNothingNew => 'You knew each other by heart this round.';
 }

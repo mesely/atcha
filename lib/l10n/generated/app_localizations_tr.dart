@@ -2275,4 +2275,168 @@ class AppLocalizationsTr extends AppLocalizations {
   String faceGuessChoice(String name) {
     return 'Tahmin et: $name ne seçti?';
   }
+
+  @override
+  String get roundOr => 'ya da';
+
+  @override
+  String roundPartnerNotStarted(String name) {
+    return '$name henüz başlamadı';
+  }
+
+  @override
+  String roundPartnerProgress(int done, int total, String name) {
+    return '$name · $done/$total';
+  }
+
+  @override
+  String roundPartnerDone(String name) {
+    return '$name bitirdi, seni bekliyor';
+  }
+
+  @override
+  String get roundStepYou => 'Senin cevabın';
+
+  @override
+  String get roundStepYouShort => 'Sen';
+
+  @override
+  String roundStepGuess(String name) {
+    return 'Sence $name ne dedi?';
+  }
+
+  @override
+  String roundStepSemantics(int index, int total) {
+    return '$total adımdan $index. adım';
+  }
+
+  @override
+  String get roundTotHint => 'Dokun ya da kaydır; seçince sıradakine geçer';
+
+  @override
+  String get roundTotHintButton => 'Birine dokun, sonra gönder';
+
+  @override
+  String get roundWhoHint => 'İkinizden birini seç';
+
+  @override
+  String get roundFlagAsk => 'Sence bu hangisi?';
+
+  @override
+  String roundScenarioEyebrow(int index) {
+    return 'Senaryo $index';
+  }
+
+  @override
+  String get roundScenarioYou => 'Sen ne yapardın?';
+
+  @override
+  String roundScenarioGuess(String name) {
+    return 'Peki $name ne yapardı?';
+  }
+
+  @override
+  String get roundYourPath => 'Senin seçimin';
+
+  @override
+  String roundGuessFirst(String name) {
+    return 'Önce tahmin: $name ne der?';
+  }
+
+  @override
+  String get roundGuessNowYou => 'Şimdi sıra sende';
+
+  @override
+  String roundSealedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cevabın mühürlendi',
+      one: '1 cevabın mühürlendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundSealedNote => 'İkiniz de bitirince birlikte açılacak.';
+
+  @override
+  String deckCardOf(int index, int total) {
+    return 'Kart $index/$total';
+  }
+
+  @override
+  String get deckSealedHint => 'İkiniz de cevapladınız. Açmak için dokun.';
+
+  @override
+  String get deckOpen => 'Kartı aç';
+
+  @override
+  String get deckNext => 'Sonraki kart';
+
+  @override
+  String get deckToSummary => 'Neler keşfettik?';
+
+  @override
+  String get deckPrevious => 'Önceki kart';
+
+  @override
+  String get deckSame => 'Aynı yerdesiniz';
+
+  @override
+  String get deckDifferent => 'Ayrı düştünüz';
+
+  @override
+  String get deckWhoSame => 'Aynı kişi';
+
+  @override
+  String get deckWhoDifferent => 'Farklı kişiler';
+
+  @override
+  String get deckYourVerdict => 'Senin kararın';
+
+  @override
+  String deckJudgeAsk(String name) {
+    return '$name seni ne kadar bildi?';
+  }
+
+  @override
+  String get deckJudgeHit => 'Bildi';
+
+  @override
+  String get deckJudgeClose => 'Çok yakın';
+
+  @override
+  String get deckJudgeMiss => 'Bilemedi';
+
+  @override
+  String get deckSaveFailed => 'Kaydedilemedi. Bir daha dene.';
+
+  @override
+  String get deckLeaveNote => 'Not bırak';
+
+  @override
+  String get deckSummaryEyebrow => 'Bu turda';
+
+  @override
+  String get deckLearnedTitle => 'Öğrendikleriniz';
+
+  @override
+  String get deckTalkTitle => 'Konuşmaya değer';
+
+  @override
+  String deckLearnedAbout(String name) {
+    return '$name hakkında';
+  }
+
+  @override
+  String deckLearnedAboutYou(String name) {
+    return '$name senin hakkında öğrendi';
+  }
+
+  @override
+  String get deckTalkAbout => 'Ayrıldığınız yer';
+
+  @override
+  String get deckNothingNew => 'Bu tur birbirinizi ezbere bildiniz.';
 }

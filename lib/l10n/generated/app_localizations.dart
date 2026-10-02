@@ -3691,6 +3691,270 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tahmin et: {name} ne seçti?'**
   String faceGuessChoice(String name);
+
+  /// No description provided for @roundOr.
+  ///
+  /// In tr, this message translates to:
+  /// **'ya da'**
+  String get roundOr;
+
+  /// No description provided for @roundPartnerNotStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz başlamadı'**
+  String roundPartnerNotStarted(String name);
+
+  /// No description provided for @roundPartnerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} · {done}/{total}'**
+  String roundPartnerProgress(int done, int total, String name);
+
+  /// No description provided for @roundPartnerDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bitirdi, seni bekliyor'**
+  String roundPartnerDone(String name);
+
+  /// No description provided for @roundStepYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevabın'**
+  String get roundStepYou;
+
+  /// No description provided for @roundStepYouShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get roundStepYouShort;
+
+  /// No description provided for @roundStepGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence {name} ne dedi?'**
+  String roundStepGuess(String name);
+
+  /// No description provided for @roundStepSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} adımdan {index}. adım'**
+  String roundStepSemantics(int index, int total);
+
+  /// No description provided for @roundTotHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokun ya da kaydır; seçince sıradakine geçer'**
+  String get roundTotHint;
+
+  /// No description provided for @roundTotHintButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birine dokun, sonra gönder'**
+  String get roundTotHintButton;
+
+  /// No description provided for @roundWhoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizden birini seç'**
+  String get roundWhoHint;
+
+  /// No description provided for @roundFlagAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sence bu hangisi?'**
+  String get roundFlagAsk;
+
+  /// No description provided for @roundScenarioEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo {index}'**
+  String roundScenarioEyebrow(int index);
+
+  /// No description provided for @roundScenarioYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen ne yapardın?'**
+  String get roundScenarioYou;
+
+  /// No description provided for @roundScenarioGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peki {name} ne yapardı?'**
+  String roundScenarioGuess(String name);
+
+  /// No description provided for @roundYourPath.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin seçimin'**
+  String get roundYourPath;
+
+  /// No description provided for @roundGuessFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce tahmin: {name} ne der?'**
+  String roundGuessFirst(String name);
+
+  /// No description provided for @roundGuessNowYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi sıra sende'**
+  String get roundGuessNowYou;
+
+  /// No description provided for @roundSealedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 cevabın mühürlendi} other{{count} cevabın mühürlendi}}'**
+  String roundSealedCount(int count);
+
+  /// No description provided for @roundSealedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bitirince birlikte açılacak.'**
+  String get roundSealedNote;
+
+  /// No description provided for @deckCardOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart {index}/{total}'**
+  String deckCardOf(int index, int total);
+
+  /// No description provided for @deckSealedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız. Açmak için dokun.'**
+  String get deckSealedHint;
+
+  /// No description provided for @deckOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı aç'**
+  String get deckOpen;
+
+  /// No description provided for @deckNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki kart'**
+  String get deckNext;
+
+  /// No description provided for @deckToSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neler keşfettik?'**
+  String get deckToSummary;
+
+  /// No description provided for @deckPrevious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kart'**
+  String get deckPrevious;
+
+  /// No description provided for @deckSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı yerdesiniz'**
+  String get deckSame;
+
+  /// No description provided for @deckDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı düştünüz'**
+  String get deckDifferent;
+
+  /// No description provided for @deckWhoSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı kişi'**
+  String get deckWhoSame;
+
+  /// No description provided for @deckWhoDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı kişiler'**
+  String get deckWhoDifferent;
+
+  /// No description provided for @deckYourVerdict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin kararın'**
+  String get deckYourVerdict;
+
+  /// No description provided for @deckJudgeAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni ne kadar bildi?'**
+  String deckJudgeAsk(String name);
+
+  /// No description provided for @deckJudgeHit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildi'**
+  String get deckJudgeHit;
+
+  /// No description provided for @deckJudgeClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok yakın'**
+  String get deckJudgeClose;
+
+  /// No description provided for @deckJudgeMiss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilemedi'**
+  String get deckJudgeMiss;
+
+  /// No description provided for @deckSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilemedi. Bir daha dene.'**
+  String get deckSaveFailed;
+
+  /// No description provided for @deckLeaveNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not bırak'**
+  String get deckLeaveNote;
+
+  /// No description provided for @deckSummaryEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turda'**
+  String get deckSummaryEyebrow;
+
+  /// No description provided for @deckLearnedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrendikleriniz'**
+  String get deckLearnedTitle;
+
+  /// No description provided for @deckTalkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmaya değer'**
+  String get deckTalkTitle;
+
+  /// No description provided for @deckLearnedAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hakkında'**
+  String deckLearnedAbout(String name);
+
+  /// No description provided for @deckLearnedAboutYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} senin hakkında öğrendi'**
+  String deckLearnedAboutYou(String name);
+
+  /// No description provided for @deckTalkAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıldığınız yer'**
+  String get deckTalkAbout;
+
+  /// No description provided for @deckNothingNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tur birbirinizi ezbere bildiniz.'**
+  String get deckNothingNew;
 }
 
 class _AppLocalizationsDelegate

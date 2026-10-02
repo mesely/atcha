@@ -184,9 +184,12 @@ void main() {
       tester,
       kit,
       const SessionScreen(activityId: 'act-1'),
-      device: AtchaDevice.standard.withHeight(1700),
       forGolden: true,
     );
+    await tester.tap(find.text('Kartı aç'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(tester.takeException(), isNull);
     await golden('round_results', AtchaDevice.standard);
   });

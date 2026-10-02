@@ -7,6 +7,7 @@ import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/play/data/play_repository.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
 import 'package:atcha/features/premium/domain/entitlement.dart';
+import 'package:atcha/features/question/data/answer_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:flutter/widgets.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_entitlement_repository.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_play_repository.dart';
@@ -40,6 +42,9 @@ class PlayKit {
   final FakePlayRepository play;
   final FakeDateIdeasRepository ideas;
   final FakeEntitlementRepository entitlement;
+
+  /// Reactions, verdicts and "opened" marks from the results deck.
+  final answers = FakeAnswerRepository();
   final server = FakeRpcServer();
   final analytics = RecordingAnalytics();
   bool online = true;
@@ -53,6 +58,7 @@ class PlayKit {
         FakeSessionRepository(session),
       ),
       playRepositoryProvider.overrideWithValue(play),
+      answerRepositoryProvider.overrideWithValue(answers),
       dateIdeasRepositoryProvider.overrideWithValue(ideas),
       entitlementRepositoryProvider.overrideWithValue(entitlement),
       outboxProvider.overrideWithValue(

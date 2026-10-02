@@ -6,6 +6,8 @@ import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:atcha/features/question/domain/item_outcome.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';
@@ -87,21 +89,48 @@ void main() {
   });
 
   group('SessionScreen', () {
+    Future<void> settle(WidgetTester tester, [int frames = 8]) async {
+      for (var i = 0; i < frames; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    GameSession binaryRound(String gameTypeId) => GameSession(
+      id: 'act-1',
+      gameTypeId: gameTypeId,
+      createdAt: DateTime(2026, 10, 2),
+      outcomes: const {},
+      items: [
+        for (var i = 0; i < 3; i++)
+          PlayFixtures.item(
+            'it-$i',
+            i,
+            prompt: 'Çay mı, kahve mi? $i',
+            format: 'binary',
+            mode: 'match',
+            options: const [('a', 'Çay'), ('b', 'Kahve')],
+          ),
+      ],
+    );
+
     testWidgets(
-      'a prediction item takes your answer, then your guess, and sends both once',
+      'a prediction item takes your answer, then your guess on a separate '
+      'step, and sends both once',
       (tester) async {
         final kit = PlayKit(
           play: FakePlayRepository(sessions: {'act-1': PlayFixtures.round()}),
         );
         await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
         expect(find.text('1/5'), findsOneWidget);
+        expect(find.text('SENİN CEVABIN'), findsOneWidget);
 
         await tester.tap(find.text('Evde film'));
         await tester.pump();
         await tester.tap(find.text('Devam'));
-        await tester.pump(const Duration(milliseconds: 400));
-        await tester.pump(const Duration(milliseconds: 400));
-        expect(find.textContaining('HİLAL NE DER'), findsOneWidget);
+        await settle(tester);
+        expect(find.text('SENCE HİLAL NE DEDİ?'), findsOneWidget);
+        // Your answer stays visible, folded away, above the guess.
+        expect(find.text('Evde film'), findsNWidgets(2));
         expect(
           kit.server.calls,
           isEmpty,
@@ -113,9 +142,7 @@ void main() {
         // A double tap on "Gönder" sends one answer.
         await tester.tap(find.text('Gönder'));
         await tester.tap(find.text('Gönder'), warnIfMissed: false);
-        for (var i = 0; i < 6; i++) {
-          await tester.pump(const Duration(milliseconds: 100));
-        }
+        await settle(tester);
         final submits = kit.server.calls
             .where((c) => c.$1 == 'submit_answer')
             .toList();
@@ -128,8 +155,132 @@ void main() {
           findsOneWidget,
           reason: 'the round moves on at once',
         );
+        expect(
+          find.text('SENİN CEVABIN'),
+          findsOneWidget,
+          reason: 'the next card starts on your own answer, nothing picked',
+        );
       },
     );
+
+    testWidgets('Guess asks for the guess first, then your own answer', (
+      tester,
+    ) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': PlayFixtures.round(gameTypeId: 'guess')},
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      expect(find.text('ÖNCE TAHMİN: HİLAL NE DER?'), findsOneWidget);
+      await tester.tap(find.text('Evde film'));
+      await tester.pump();
+      await tester.tap(find.text('Devam'));
+      await settle(tester);
+      expect(find.text('ŞİMDİ SIRA SENDE'), findsOneWidget);
+      await tester.tap(find.text('Uzun bir yürüyüş'));
+      await tester.pump();
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      final submit = kit.server.calls.singleWhere(
+        (c) => c.$1 == 'submit_answer',
+      );
+      expect(submit.$2['p_value'], {'choice': 'a'});
+      expect(submit.$2['p_prediction'], {'choice': 'b'});
+    });
+
+    testWidgets('This or That is quick-fire: a tap sends after a beat, and '
+        'a second tap in that beat changes your mind', (tester) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': binaryRound('this_or_that')},
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      expect(find.text('Gönder'), findsNothing);
+      await tester.tap(find.text('Çay'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Kahve'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(kit.server.calls, isEmpty);
+      await settle(tester);
+      final submit = kit.server.calls.singleWhere(
+        (c) => c.$1 == 'submit_answer',
+      );
+      expect(submit.$2['p_value'], {'choice': 'b'});
+      expect(find.text('Çay mı, kahve mi? 1'), findsOneWidget);
+    });
+
+    testWidgets('with a screen reader, This or That waits for "Gönder"', (
+      tester,
+    ) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': binaryRound('this_or_that')},
+        ),
+      );
+      await pumpPlay(
+        tester,
+        kit,
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(accessibleNavigation: true),
+            child: const SessionScreen(activityId: 'act-1'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Çay'));
+      await settle(tester, 12);
+      expect(kit.server.calls, isEmpty);
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      expect(
+        kit.server.calls.where((c) => c.$1 == 'submit_answer'),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('Would You Rather sends on "Gönder" with the side you took', (
+      tester,
+    ) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': binaryRound('would_you_rather')},
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      expect(find.text('ya da'), findsOneWidget);
+      await tester.tap(find.text('Kahve'));
+      await settle(tester);
+      expect(kit.server.calls, isEmpty);
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      final submit = kit.server.calls.singleWhere(
+        (c) => c.$1 == 'submit_answer',
+      );
+      expect(submit.$2['p_value'], {'choice': 'b'});
+    });
+
+    testWidgets('Who-more is a choice between the two of you, by name', (
+      tester,
+    ) async {
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {
+            'act-1': PlayFixtures.round(gameTypeId: 'who_more', mode: 'who'),
+          },
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      await tester.tap(find.text('Hilal').last);
+      await tester.pump();
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      final submit = kit.server.calls.singleWhere(
+        (c) => c.$1 == 'submit_answer',
+      );
+      expect(submit.$2['p_value'], {'who': 'partner'});
+    });
 
     testWidgets('answering everything offline shows the honest queued state', (
       tester,
@@ -143,14 +294,11 @@ void main() {
       await tester.tap(find.text('Evde film'));
       await tester.pump();
       await tester.tap(find.text('Devam'));
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.tap(find.text('Evde film'));
+      await settle(tester);
+      await tester.tap(find.text('Evde film').last);
       await tester.pump();
       await tester.tap(find.text('Gönder'));
-      for (var i = 0; i < 6; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+      await settle(tester);
       expect(find.text('Senin turun tamam.'), findsOneWidget);
       expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
       expect(kit.server.calls, isEmpty);
@@ -169,12 +317,77 @@ void main() {
         await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
         expect(find.text('Senin turun tamam.'), findsOneWidget);
         expect(find.text('Hilal · 2/5'), findsOneWidget);
+        expect(find.text('5 cevabın mühürlendi'), findsOneWidget);
       },
     );
 
-    testWidgets('results lead with discoveries and never name a winner', (
-      tester,
-    ) async {
+    testWidgets(
+      'results are a deck: cards open one by one and end in discoveries, '
+      'never a winner',
+      (tester) async {
+        final (session, answers) = PlayFixtures.revealedRound();
+        final kit = PlayKit(
+          play: FakePlayRepository(
+            sessions: {'act-1': session},
+            answers: answers,
+          ),
+        );
+        await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+        expect(find.text('Kartı aç'), findsOneWidget);
+        // Sealed: no answer is on screen yet.
+        expect(find.text('Evde film'), findsNothing);
+        for (var i = 0; i < 5; i++) {
+          await tester.tap(find.text('Kartı aç'));
+          await settle(tester, 12);
+          expect(kit.answers.calls, contains(('markOpened', 'it-$i')));
+          await tester.tap(
+            find.text(i == 4 ? 'Neler keşfettik?' : 'Sonraki kart'),
+          );
+          await settle(tester);
+        }
+        expect(find.text('3 yeni şey öğrendiniz.'), findsOneWidget);
+        expect(find.text('Birlikte 6,5/10'), findsOneWidget);
+        expect(find.text('Öğrendikleriniz'), findsOneWidget);
+        for (final word in ['kazandı', 'Kazanan', 'yanlış', 'Yanlış', 'uyum']) {
+          expect(find.textContaining(word), findsNothing);
+        }
+        expect(find.text('Bir tur daha'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a free-text guess about you waits for your verdict; close '
+        'is half a point', (tester) async {
+      final (session, answers) = PlayFixtures.revealedRound();
+      final pending = GameSession(
+        id: session.id,
+        gameTypeId: session.gameTypeId,
+        items: session.items,
+        createdAt: session.createdAt,
+        outcomes: {
+          ...session.outcomes,
+          'it-0': session.outcomes['it-0']!.withPartnerPrediction(
+            PredictionResult.pending,
+          ),
+        },
+      );
+      final kit = PlayKit(
+        play: FakePlayRepository(
+          sessions: {'act-1': pending},
+          answers: answers,
+        ),
+      );
+      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
+      await tester.tap(find.text('Kartı aç'));
+      await settle(tester, 12);
+      expect(find.text('Hilal seni ne kadar bildi?'), findsOneWidget);
+      await tester.ensureVisible(find.text('Çok yakın').last);
+      await tester.tap(find.text('Çok yakın').last);
+      await settle(tester);
+      expect(kit.answers.calls, contains(('judge:close', 'it-0')));
+      expect(find.text('Hilal seni ne kadar bildi?'), findsNothing);
+    });
+
+    testWidgets('an opened card takes a reaction', (tester) async {
       final (session, answers) = PlayFixtures.revealedRound();
       final kit = PlayKit(
         play: FakePlayRepository(
@@ -183,12 +396,14 @@ void main() {
         ),
       );
       await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
-      expect(find.text('3 yeni şey öğrendiniz.'), findsOneWidget);
-      expect(find.text('Birlikte 6,5/10'), findsOneWidget);
-      expect(find.textContaining('Hilal seni 3/5 bildi'), findsOneWidget);
-      for (final word in ['kazandı', 'Kazanan', 'yanlış', 'Yanlış']) {
-        expect(find.textContaining(word), findsNothing);
-      }
+      expect(find.text('Ben de'), findsNothing);
+      await tester.tap(find.text('Kartı aç'));
+      await settle(tester, 12);
+      await tester.ensureVisible(find.text('Ben de'));
+      await tester.tap(find.text('Ben de'));
+      await settle(tester);
+      expect(kit.answers.calls, contains(('react', 'it-0')));
+      expect(kit.answers.reactions.single.kind, ReactionKind.meToo);
     });
 
     testWidgets(
