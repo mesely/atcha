@@ -67,43 +67,45 @@ class _PushAsk extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Center(child: AtchaLottie(AtchaAnimation.loveLetter, size: 84))
-            .atchaPop(),
-        const SizedBox(height: AtchaSpace.lg),
-        Center(child: Eyebrow(l10n.pushPromptEyebrow, color: colors.rose)),
-        const SizedBox(height: AtchaSpace.sm),
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.pushPromptTitle,
-            textAlign: TextAlign.center,
-            style: type.title2.copyWith(color: colors.textPrimary),
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Center(child: AtchaLottie(AtchaAnimation.loveLetter, size: 84))
+              .atchaPop(),
+          const SizedBox(height: AtchaSpace.lg),
+          Center(child: Eyebrow(l10n.pushPromptEyebrow, color: colors.rose)),
+          const SizedBox(height: AtchaSpace.sm),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.pushPromptTitle,
+              textAlign: TextAlign.center,
+              style: type.title2.copyWith(color: colors.textPrimary),
+            ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          l10n.pushPromptBody,
-          textAlign: TextAlign.center,
-          style: type.body.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton.primary(
-          label: l10n.pushPromptAllow,
-          icon: AtchaIcons.notifications,
-          haptic: AtchaHaptic.light,
-          onPressed: () => Navigator.of(context).pop(true),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        AtchaButton.tertiary(
-          label: l10n.pushPromptLater,
-          expand: true,
-          onPressed: () => Navigator.of(context).pop(false),
-        ),
-      ],
+          const SizedBox(height: AtchaSpace.md),
+          Text(
+            l10n.pushPromptBody,
+            textAlign: TextAlign.center,
+            style: type.body.copyWith(color: colors.textSecondary),
+          ),
+          const SizedBox(height: AtchaSpace.xl),
+          AtchaButton.primary(
+            label: l10n.pushPromptAllow,
+            icon: AtchaIcons.notifications,
+            haptic: AtchaHaptic.light,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          AtchaButton.tertiary(
+            label: l10n.pushPromptLater,
+            expand: true,
+            onPressed: () => Navigator.of(context).pop(false),
+          ),
+        ],
+      ),
     );
   }
 }

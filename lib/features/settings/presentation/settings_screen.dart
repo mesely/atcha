@@ -138,29 +138,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final proceed = await showAtchaBottomSheet<bool>(
       context,
       title: l10n.settingsUnlinkTitle,
-      builder: (sheet) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.settingsUnlinkBody,
-            style: sheet.type.body.copyWith(color: sheet.colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.secondary(
-            label: l10n.settingsUnlinkExportFirst,
-            icon: AtchaIcons.export,
-            onPressed: () {
-              Navigator.of(sheet).pop(false);
-              unawaited(_export());
-            },
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaButton.destructive(
-            label: l10n.settingsUnlink,
-            onPressed: () => Navigator.of(sheet).pop(true),
-          ),
-        ],
+      // Scrolls when large text makes it taller than the screen.
+      builder: (sheet) => SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.settingsUnlinkBody,
+              style: sheet.type.body.copyWith(
+                color: sheet.colors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.xl),
+            AtchaButton.secondary(
+              label: l10n.settingsUnlinkExportFirst,
+              icon: AtchaIcons.export,
+              onPressed: () {
+                Navigator.of(sheet).pop(false);
+                unawaited(_export());
+              },
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            AtchaButton.destructive(
+              label: l10n.settingsUnlink,
+              onPressed: () => Navigator.of(sheet).pop(true),
+            ),
+          ],
+        ),
       ),
     );
     if (proceed != true || !mounted) return;
@@ -283,6 +288,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final today = ref.read(clockProvider)();
 
     Widget gap() => const SizedBox(height: AtchaSpace.xl);
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final startText = couple?.relationshipStart == null
+        ? l10n.settingsStartDateEmpty
+        : DateFormat.yMMMd(locale).format(couple!.relationshipStart!);
 
     return AtchaPage(
       notice: _notice,
@@ -316,10 +325,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               AtchaListTile(
                 leading: AtchaIcons.anniversary,
                 title: l10n.settingsStartDate,
-                value: couple.relationshipStart == null
-                    ? l10n.settingsStartDateEmpty
-                    : DateFormat.yMMMd(locale)
-                          .format(couple.relationshipStart!),
+                // Large text: the value moves under the title, where it
+                // has the row's full width.
+                value: largeText ? null : startText,
+                subtitle: largeText ? startText : null,
                 onPressed: _busy ? null : () => _editStart(couple),
               ),
               AtchaSwitchTile(
@@ -399,7 +408,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ? AtchaIcons.notificationsOff
                   : AtchaIcons.notifications,
               title: l10n.settingsSectionNotifications,
-              value: _notificationSummary(permission),
+              value: largeText ? null : _notificationSummary(permission),
+              subtitle: largeText ? _notificationSummary(permission) : null,
               onPressed: () async {
                 await context.push(Routes.notificationSettings);
                 ref.invalidate(pushPermissionProvider);

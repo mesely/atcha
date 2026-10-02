@@ -148,7 +148,9 @@ class ScreenWorld {
   // Round 4 surfaces (guides, saved reveals, insights, themes, asking,
   // avatars), pre-filled with the RPC-shaped fixtures.
   final guides = FakeGuidesRepository();
-  final saved = FakeSavedItemsRepository(items: [Round4Fixtures.savedItem()]);
+  final saved = FakeSavedItemsRepository(
+    items: [Round4Fixtures.savedItem()],
+  );
   final insights = FakeInsightsRepository(overview: Round4Fixtures.insights());
   final packs = FakePackCatalogRepository(
     catalog: Round4Fixtures.packCatalog(),

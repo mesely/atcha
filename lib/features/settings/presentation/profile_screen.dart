@@ -160,6 +160,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final image = _uploading ? preview : (hasPhoto ? stored ?? preview : null);
     final busy = _uploading || _removing;
     final partner = session.isConnected ? session.partner?.firstName : null;
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
 
     return AtchaPage(
       notice: _notice,
@@ -225,7 +226,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             AtchaListTile(
               leading: AtchaIcons.profile,
               title: l10n.settingsName,
-              value: session.displayName,
+              value: largeText ? null : session.displayName,
+              subtitle: largeText ? session.displayName : null,
               onPressed: busy ? null : () => _editName(session),
             ),
           ],
