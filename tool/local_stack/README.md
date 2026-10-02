@@ -36,8 +36,10 @@ Keys and URLs land in `tool/.stack/env` (gitignored): `SUPABASE_URL`,
   `storage_grants.sql`, then our migrations. Without it, `storage_stub.sql`
   creates just enough of the `storage` schema for the migrations, and
   storage policies are only checked in SQL. The storage tests in
-  `backend_test/test/phase4_test.dart` and `test_e2e/memories_test.dart`
-  skip themselves when `STORAGE_MODE=stub`.
+  `backend_test/test/phase4_test.dart`, the avatar tests in
+  `backend_test/test/phase5_test.dart` and `test_e2e/memories_test.dart`
+  skip themselves when `STORAGE_MODE=stub`. A release run must show
+  `STORAGE_MODE=api` and zero skipped tests.
 - **Edge functions.** If `deno` is on the `PATH`, `verify-purchase` is served
   under `/functions/v1`. Behind a TLS-intercepting proxy, set
   `DENO_CERT=<ca bundle>`. The purchase E2E test skips itself when
@@ -61,8 +63,9 @@ Locally the per-address resend interval is 1 s (production: 60 s); set
 
 `start.sh` recreates the database: anything running against the stack at
 that moment (another test run, the app) loses its data and sessions.
-`backend_test` adds its own fixture content (prompts starting with `T `);
-restart the stack before a UI run if you want only the seeded questions.
+`backend_test` adds its own fixture content (prompts starting with `T `:
+daily items in every format, guides `t_guide_*`, packs `t_*`); restart the
+stack before a UI run if you want only the seeded content.
 
 ## Layer 1: backend integration and security tests
 

@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../supabase/supabase_providers.dart';
 
-/// Product events. Mirrors the `analytics_events.name` check constraint in
-/// `supabase/migrations/20261001000800_account.sql`; anything else is
+/// Product events. Mirrors the `analytics_events.name` check constraint
+/// (`supabase/migrations/20261002001300_analytics.sql`); anything else is
 /// dropped server-side, so it can't be expressed here.
 enum AnalyticsEvent {
   onboardingStarted('onboarding_started'),
@@ -24,7 +24,13 @@ enum AnalyticsEvent {
   purchaseCancelled('purchase_cancelled'),
   purchaseRestored('purchase_restored'),
   notificationOpened('notification_opened'),
-  dateIdeaSaved('date_idea_saved');
+  dateIdeaSaved('date_idea_saved'),
+  guideStarted('guide_started'),
+  guideCompleted('guide_completed'),
+  itemSaved('item_saved'),
+  questionAsked('question_asked'),
+  themeOpened('theme_opened'),
+  insightsViewed('insights_viewed');
 
   const AnalyticsEvent(this.wire);
 
@@ -41,7 +47,13 @@ enum AnalyticsProp {
   step('step'),
   format('format'),
   productId('product_id'),
-  count('count');
+  count('count'),
+
+  /// A guide's catalog id (`g_…`), never anything the couple wrote.
+  guideId('guide_id'),
+
+  /// A daily item's format (`check_in`, `would_you_rather`, …).
+  presentation('presentation');
 
   const AnalyticsProp(this.wire);
 

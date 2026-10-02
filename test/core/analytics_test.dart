@@ -46,18 +46,28 @@ void main() {
         'format',
         'product_id',
         'count',
+        // Round 4 (20261002001300_analytics.sql): catalog ids only.
+        'guide_id',
+        'presentation',
       });
     });
   });
 
   test('event names match the SQL check constraint', () {
-    expect(AnalyticsEvent.values.length, 19);
+    expect(AnalyticsEvent.values.length, 25);
     expect(
       AnalyticsEvent.values.map((e) => e.wire),
       containsAll([
         'onboarding_started',
         'reveal_completed',
         'date_idea_saved',
+        // Round 4 (20261002001300_analytics.sql).
+        'guide_started',
+        'guide_completed',
+        'item_saved',
+        'question_asked',
+        'theme_opened',
+        'insights_viewed',
       ]),
     );
     for (final e in AnalyticsEvent.values) {

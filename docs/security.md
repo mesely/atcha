@@ -50,14 +50,20 @@ acceptance…*, *own invite*, *already connected*, *invite rows are private…*;
 
 **Premature reveal.** `answers` RLS returns the partner's row only when both
 active members have answered (`is_item_revealed`). Status RPCs return booleans
-only; `item_outcome`, reactions, timeline, insights and export include an item
-only after reveal. Empty or malformed answers are rejected, so "answering with
+only; `item_outcome`, reactions, timeline, insights, `insights_overview`,
+`list_saved_items`, `saved_items` and export include an item only after
+reveal (the definer RPCs re-check it per row). The "talk about it" follow-up
+is not on `activity_items` at all; it is handed out by `get_today` and
+`item_outcome` only after the reveal. Empty or malformed answers are rejected, so "answering with
 nothing" cannot trigger a reveal. Answers cannot be edited after reveal and the
 client cannot write `answers` or `activity_items.revealed_at` directly.
 PostgREST embeds (`activity_items?select=*,answers(*)`, `!inner` filters,
 nested `activities → activity_items → answers`) run each embedded relation
 under its own RLS, row by row; `activity_items` holds only catalog snapshots
-(prompt, options, …), nothing partner-authored.
+(prompt, options, presentation, …), nothing sealed. One deliberate exception
+to "catalog": a custom question's prompt and options are written by the
+asking partner. They are the question itself, meant to be read by both
+before answering, never an answer.
 *Tests:* `adversarial_test`: *PostgREST filters, or=, embeds never return the
 sealed answer*, *embedded resources are filtered row by row…* (with positive
 controls), *activity_items rows carry no partner-authored data…*, *RPCs never
@@ -75,7 +81,13 @@ and never writable. Clients can only create rows under their own couple's
 prefix and never update them, so the row rule grants nothing forgeable.
 `memory_media.storage_path` and `profiles.avatar_path` are held to the same
 shape, so traversal paths can't reach signing or the deletion janitor.
-*Tests (real Storage API over HTTP):* `phase4_test` *storage* group. *SQL level:* `sql_policy_test`: *cross-couple paths are denied…*, *traversal and
+Replacing or clearing an avatar queues the old object for the janitor
+(`profiles_avatar_replaced`); the path constraint means it can only ever be
+the owner's own object.
+*Tests (real Storage API over HTTP):* `phase4_test` *storage* group;
+`phase5_test` *avatars* group (partner reads and signs, outsiders and
+ex-partners cannot, no uploads into another folder, replaced and deleted
+avatars are queued). *SQL level:* `sql_policy_test`: *cross-couple paths are denied…*, *traversal and
 malformed names are denied*, *row-based media access needs an exact
 memory_media row…*, *ex-members lose storage access immediately*;
 `lifecycle_test`: *O-2 … its photo path stays readable by both partners and
@@ -90,7 +102,13 @@ every path the partner can reach (profiles, `get_session_state`,
 result. Accepted residual: whoever opts in second sees flirty turn on, and so
 learns the other had opted in. That is mutual consent by definition. A new
 relationship starts from "no".
-*Tests:* `phase4_test` *O-11* group; E2E `account_test` *O-11…*.
+The same rule covers the Round 4 surface: `guide_catalog`, `get_guide`,
+`start_guide`, the `guides` table and its `HEAD` counts, `pack_catalog`
+(flirty packs and flirty-tone questions or guides inside other packs are not
+counted) and the daily rotation all depend on the mutual result only.
+*Tests:* `phase4_test` *O-11* group; `phase5_test` *O-11: a flirty guide…*,
+*O-11: one-sided consent changes nothing…* (pack_catalog), *O-11: a flirty
+daily item needs both partners…*; E2E `account_test` *O-11…*.
 
 **Photo metadata.** Photos are re-encoded on the device and stripped of
 EXIF/GPS/XMP and comments (`stripJpegMetadata`) before upload. The picker
@@ -100,10 +118,19 @@ object's bytes.
 
 **Entitlement spoofing.** `purchases` is service-role only and is written by
 `verify-purchase` after store validation. Premium is recomputed in SQL on every
-gated action (`couple_is_premium`, question RLS) and is never a client flag.
+gated action (`couple_is_premium`, question RLS, guide RLS, `ask_partner`) and
+is never a client flag. Premium guide bodies (`guides.steps`) follow the
+question rule: the `guides_read` policy returns a premium guide only to a
+premium couple; `guide_catalog` and `pack_catalog` return metadata and
+counts; `get_guide`/`start_guide` answer `premium_required`. A guide a couple
+started while premium keeps its step snapshot on their own activity, like a
+question snapshot on `activity_items`.
 *Tests:* `entitlement_test`: *clients cannot write purchases*, *expired
 purchase → not premium*, *purchase by A → B sees…*; `games_test`: *premium
-pack → premium_required*.
+pack → premium_required*; `phase5_test`: *premium guide bodies are unreadable
+for a free couple through every path*, *a started premium guide stays
+readable after premium lapses…*, *premium only, and only with a partner*
+(custom questions).
 
 **Session theft.** GoTrue issues short-lived HS256 JWTs. PostgREST rejects
 tampered, re-signed, `alg:none` and expired tokens. After account deletion, a
@@ -128,7 +155,8 @@ Error messages are stable codes, never row content.
 answer text).
 
 **Analytics leakage.** `track` accepts a closed set of event names and
-whitelisted scalar keys up to 64 characters. Everything else is dropped, and
+whitelisted scalar keys up to 64 characters (Round 4 adds six event names and
+the `guide_id`/`presentation` keys, both catalog identifiers). Everything else is dropped, and
 clients cannot read analytics. At most 300 events per user per rolling hour
 (table growth / abuse); the excess is dropped silently.
 *Tests:* `analytics_test`: *track keeps whitelisted scalar keys…*, *unknown
@@ -153,14 +181,49 @@ in the couple's zone. Both are enforced by triggers on every write path.
 *Tests:* `space_test`: *…valid timezone only*, *relationship_start: direct
 writes follow the onboarding rule*.
 
-**Replay.** `submit_answer` and `start_game` take a client `client_id`. A
-retry returns the current state without a second write, and a `client_id`
-belonging to someone else is refused. Used, cancelled and superseded invite
+**Replay.** `submit_answer`, `start_game`, `start_guide` and `ask_partner`
+take a client `client_id`. A retry returns the current state without a second
+write, and a `client_id` belonging to someone else (or to another kind of
+activity) is refused with `invalid_request`. Activity keys are serialized per
+key (`claim_activity_key`, advisory lock), so two racing taps get one
+activity and never a raw `23505` (S-18). Used, cancelled and superseded invite
 codes are dead.
 *Tests:* `couple_flow_test`: *B answers → revealed; retry with the same
 client_id is idempotent*; `games_test`: *…client_id retry is idempotent*;
 `adversarial_test`: *idempotency keys cannot be used…*; `invite_attack_test`:
-*a used code cannot be replayed*.
+*a used code cannot be replayed*; `phase5_test`: *S-18…*, *idempotent by
+client id, also when two taps race…* (guides), *idempotent and race-safe by
+client id* (custom questions).
+
+**Partner-written content (custom questions).** The only text one partner
+writes for the other to read before answering. `ask_partner` is premium,
+needs a linked partner, refuses `<`/`>` outright (no markup can reach any
+renderer), strips control characters, folds whitespace, caps the prompt at
+200 and options at 60 characters, and allows 10 per couple per day
+(serialized per couple, so a burst can't slip past the count). Push copy for
+it names the partner only, never the question.
+*Tests:* `phase5_test` *custom questions* group.
+
+**Saved reveals.** `saved_items` is couple-owned, readable only by active
+members and only while the item is revealed, and written only by
+`set_item_saved`, which accepts only a revealed item of the caller's own
+couple (`not_found` otherwise, no oracle). It follows the couple's lifecycle:
+gone for both at unlink, back on a restore by the same two people, never
+visible to a new partner, purged with the couple.
+*Tests:* `phase5_test` *saved reveals* group.
+
+**Insights.** `insights_overview` reads only revealed items of the current
+couple and outcomes through `item_outcome` (null for anything sealed), so a
+sealed answer cannot move any number; prediction results are pooled for the
+couple, so the numbers never rank one partner against the other.
+*Tests:* `phase5_test` *sealed answers never move a number…*.
+
+**Client compatibility.** New timeline row types are opt-in (`p_types`), so
+app versions already installed, which drop unknown rows and read a short
+page as the end of the history, keep paging correctly (N-03). New enum values
+(`laugh`, presentation kinds, push kinds) degrade to "unknown, ignored" in
+older builds.
+*Tests:* `phase5_test` *N-03…*.
 
 ## Availability
 

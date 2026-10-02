@@ -81,6 +81,42 @@ policies are exercised over HTTP with real JWTs, not only in SQL.
 - **Photos:** EXIF/GPS/XMP/comments are removed on the device before upload (`stripJpegMetadata`, unit-tested on crafted JPEGs). The real-backend E2E checks the stored bytes.
 - **Purchases:** the client never decides premium. `completePurchase` runs only after `verify-purchase` returns 200. In the E2E run, the real Deno `verify-purchase` function (no store credentials locally, so it answers 503 `store_not_configured`) refuses a made-up transaction. The transaction is not completed, and premium does not move. Real Apple/Google verification was not run, because no credentials are available.
 
+## Round 4 — productization surface (2026-10-02)
+
+Suite: `backend_test/test/phase5_test.dart` (49 tests) plus deliberate
+updates to existing tests (below). New surface: daily formats and rotation,
+guides, custom questions, saved reveals, post-reveal follow-ups and the
+`laugh` reaction, `insights_overview`, `pack_catalog`, date idea art and
+duration, avatar replacement, analytics names. Thirteen migrations,
+`20261002000100` … `20261002001300`.
+
+| ID | Severity | Finding | Fix | Test(s) |
+|---|---|---|---|---|
+| S-18 | Low | `start_game` looked a `client_id` up only within the caller's couple, then inserted. Two taps racing with the same key both missed the lookup and the loser got a raw `23505 activities_client_id_key` (schema names to the client, the S-10 class); a key another couple had used failed the same way. Confirmed failing before the fix (the old function returned the raw 23505). | `claim_activity_key(client_id, couple, kind)`: per-key advisory lock, then the existing activity (same couple and kind) or `invalid_request`. Used by `start_game`, `start_guide`, `ask_partner`. `20261002000300_activity_keys.sql` | `phase5_test`: *S-18…*, *idempotent by client id, also when two taps race…*, *idempotent and race-safe by client id* |
+| N-03 | Low (data loss, UX) | Found in design review: installed clients drop timeline rows of unknown types and compute `hasMore` from the parsed page length. Adding `guide`/`ask`/`saved` rows would have silently truncated Biz for every app version already in the field. | New row types are opt-in: `timeline(…, p_types)`; null keeps the four Phase 4 types. The 2- and 3-argument call shapes still work. `20261002001100_timeline.sql` | `phase5_test`: *N-03…* |
+| N-04 | Low (UX/abuse) | Found in review: a reaction on each item of a five-item round sent five `partner_reacted` pushes (N-01 fixed answers, not reactions). Confirmed failing before the fix. | On game and guide activities, at most one `partner_reacted` per activity, reacting partner and couple day (ref: the first reacted item). The daily question keeps one per item (it has one). `20261002000400_notifications.sql` | `phase5_test`: *reacting to several items of one round sends one push per partner and day* |
+| D-01 | Design | The reveal rule had to hold for three new item sources. | Guides and custom questions create ordinary `activity_items`; answers, reveal, reactions, outcomes and saving reuse the existing RPCs and RLS unchanged. `activity_items` gained one column, `presentation` (catalog enum), reviewed and pinned. | `adversarial_test` (updated pin), `phase5_test`: *a guide round…sealed until both answered…*, *both answer, sealed until the reveal…* |
+
+### New surface reviewed and verified as holding
+
+- **Couple isolation.** Another couple and an unlinked user get `not_found` from `get_session`, `submit_answer`, `set_item_saved` on guide, custom and saved items; `saved_items`, `activities.guide_steps`, `activity_items` of a custom question, `list_saved_items`, `list_sessions(guide|custom)`, `timeline`, `insights_overview` return nothing of theirs; `HEAD` counts on `saved_items` are `*/0`.
+- **Sealed answers.** A sealed guide answer, custom answer, daily answer with a guess and game answer with a guess never appear in `get_session`, `answers`, `list_sessions`, `timeline`, `insights_overview` or `list_saved_items`; reacting to or saving a sealed item is `not_found`. `insights_overview` for both partners is byte-identical before and after one partner answers four new items alone (positive control: the partner answering moves it).
+- **Premium.** A free couple cannot read premium guide steps through the table (rows, `HEAD`, `cs.` JSON filters), `guide_catalog`, `get_guide`, `start_guide`, `pack_catalog`, `timeline`, `list_sessions`, export, or another couple's started session; `ask_partner` is `premium_required`. A guide started while premium stays readable after the purchase lapses (snapshot), and a new one is refused.
+- **O-11.** One partner opting in changes nothing in `guide_catalog`, `get_guide`/`start_guide` (`tone_not_enabled`), the `guides` table and its `HEAD` count, `pack_catalog` (byte-identical, including counts of flirty-tone questions inside other packs) or the daily pick; mutual consent turns each on, and either side switches it off.
+- **Direct writes.** `guides`, `saved_items` and `activities` refuse inserts, updates and deletes from clients. Guide steps are validated by a constraint (3–7 steps, 1–4 answer steps, tr+en everywhere, option shapes), and art keys by `is_art_key()`.
+- **Custom questions.** Length limits, `<`/`>` refusal, option rules (count, length, duplicates, types), 10 per couple day, idempotency; the asker answering first sends no second push.
+- **Saved reveals lifecycle.** Unlink hides them for both; the same two people restoring get them back; a new partner sees none; concurrent saves end in one row without errors; keyset pages with identical `saved_at` neither skip nor repeat.
+- **Daily rotation.** Onboarding run in rank order, then the weekday pattern (Mon → Sun verified against `daily_presentation_for`); tiny challenges only with a partner; the snapshot and `allow_prediction` follow the format; the follow-up prompt never sits on `activity_items` and appears only after the reveal.
+- **Privileges.** `anon` executes none of the new functions; `claim_activity_key`, `pick_daily_question`, `item_follow_up` and the per-day limit helpers are denied to `authenticated`; the global "anon executes nothing" test still passes over every function.
+- **Analytics.** The six new event names and the `guide_id`/`presentation` keys are kept; content keys sent alongside are still dropped.
+- **Avatars (real Storage API).** Upload into the own folder only; the partner reads and signs it; an outsider and an ex-partner cannot; replacing or clearing queues the old object; account deletion queues the current one.
+
+### Deliberate updates to existing tests
+
+- `adversarial_test` *activity_items rows carry no partner-authored data before reveal*: the pinned column set gains `presentation` after review (an enum copied from the catalog row at pick time), and the test now also asserts it equals the catalog row.
+- Flutter `test/core/analytics_test.dart`: the whitelist mirrors gain the six event names and two keys of `20261002001300_analytics.sql`.
+- `support/harness.dart`: Round 4 fixtures (one daily item per format at ranks far above the onboarding run, a mixed-tone pack on its own game type so `t_match` rounds are unaffected, three guides, art on the fixture ideas). No existing test changed behaviour; all 178 pass unchanged otherwise.
+
 ## Open / accepted
 
 | ID | Severity | Item |
@@ -90,11 +126,16 @@ policies are exercised over HTTP with real JWTs, not only in SQL.
 | O-7 | Info | `register_device` lets a caller take over a token they already hold (intended device hand-over); tokens are never readable by others. |
 | O-10 | Info | A carried photo's `storage_path` still names the joiner's former solo couple id (dead, never reused, grants nothing). Orphaned objects a solo user uploaded without ever creating a row stay in the bucket (as before; no row → nobody can read them). |
 | R-1 | Info | Flirty consent: whoever opts in second learns that the other had opted in (the switch turns flirty on at once). Accepted: that is what mutual consent means. Whoever opts in first learns nothing until the other does. |
+| R-2 | Info | Custom questions are free text one partner writes for the other, inside their own couple. Beyond length, markup and rate limits there is no moderation; accepted for a two-person private space (the app must render the prompt as plain text, never as markup). |
+| R-3 | Info | A premium guide's `intro` (the card teaser) is visible to free couples by design, like a pack description; its steps are not. |
+| P-1 | Info (performance) | `insights_overview` evaluates `item_outcome` once per revealed item of the couple. Fine at today's volumes; materialize per-item outcomes if a couple's history reaches many thousands of items. |
 
 ## Final run
 
 ```
 tool/local_stack/start.sh && cd backend_test && dart test
-00:37 +178: All tests passed!        # with supabase/seed.sql applied (2026-10-02)
-00:37 +178: All tests passed!        # ATCHA_SKIP_SEED=1
+00:53 +227: All tests passed!        # with supabase/seed.sql applied (178 existing + 49 phase5)
+ATCHA_SKIP_SEED=1 tool/local_stack/start.sh && cd backend_test && dart test
+00:55 +227: All tests passed!        # ATCHA_SKIP_SEED=1
 ```
+Both with `STORAGE_MODE=api` and `FUNCTIONS_MODE=deno`; nothing skipped.

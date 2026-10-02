@@ -10,6 +10,11 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('game_started'), 'Hilal yeni bir oyun başlattı.');
   assertEquals(tr('game_turn'), 'Hilal oyundaki turunu tamamladı.');
   assertEquals(tr('game_results'), 'Oyunun sonuçları açılmaya hazır.');
+  assertEquals(tr('guide_started'), 'Hilal bir rehber başlattı.');
+  assertEquals(tr('guide_turn'), 'Hilal rehberdeki cevaplarını tamamladı.');
+  assertEquals(tr('guide_results'), 'Rehberdeki cevaplar açılmaya hazır.');
+  assertEquals(tr('question_asked'), 'Hilal sana bir soru sordu.');
+  assertEquals(tr('question_answered'), 'Hilal sorduğun soruyu cevapladı.');
   assertEquals(tr('partner_joined'), 'Hilal katıldı. Artık ikiniz de buradasınız.');
   assertEquals(tr('partner_left'), 'Ortak alanınız kapatıldı.');
   assertEquals(tr('anniversary'), 'Bugün sizin için özel bir gün.');
@@ -22,6 +27,38 @@ Deno.test('push copy: English strings exist for every kind and are natural', () 
   assertEquals(renderPushCopy('partner_answered', 'Can', 'en'), "Can answered today's question.");
   assertEquals(renderPushCopy('premium_shared', 'Can', 'en'), 'Can unlocked Premium for both of you.');
   for (const k of PUSH_KINDS) assert(renderPushCopy(k, 'Can', 'en').length > 5, k);
+});
+
+Deno.test('push copy: every kind the outbox accepts has copy in both locales', () => {
+  // Mirrors notification_outbox_kind_check (20261002000400_notifications.sql).
+  const outboxKinds = [
+    'daily_ready',
+    'partner_answered',
+    'reveal_ready',
+    'partner_reacted',
+    'game_started',
+    'game_turn',
+    'game_results',
+    'guide_started',
+    'guide_turn',
+    'guide_results',
+    'question_asked',
+    'question_answered',
+    'partner_joined',
+    'partner_left',
+    'anniversary',
+    'milestone',
+    'gentle_reminder',
+    'premium_shared',
+  ];
+  assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
+  for (const k of PUSH_KINDS) {
+    assert(pushTemplates().tr[k].length > 5, k);
+    assert(pushTemplates().en[k].length > 5, k);
+  }
+  // Guide and custom-question copy names no content, only the partner.
+  assertEquals(renderPushCopy('question_asked', 'Can Yılmaz', 'en'), 'Can asked you a question.');
+  assertEquals(renderPushCopy('guide_results', 'Can', 'tr').includes('Can'), false);
 });
 
 Deno.test('push copy: tone rules — no guilt words, no "bekliyor", no emoji, no exclamation', () => {

@@ -344,10 +344,73 @@ insert into public.questions (id, pack_id, game_type_id, format, prompt, options
 on conflict (id) do update set pack_id = excluded.pack_id, game_type_id = excluded.game_type_id,
   format = excluded.format, options = excluded.options, daily_rank = excluded.daily_rank, is_active = true;
 ''', queryMode: QueryMode.simple);
+    await c.execute(_round4Fixtures, queryMode: QueryMode.simple);
   } finally {
     await c.close();
   }
 }
+
+/// Round 4 fixtures (daily formats, guides, a mixed-tone pack). Daily items
+/// rank far above the onboarding run (<= 14), so the first two days of every
+/// fresh couple still get t_daily_text and t_daily_choice.
+const _round4Fixtures = r'''
+-- Its own game type, so t_match rounds (and their tests) never draw from it.
+insert into public.game_types (id, title, subtitle, mode, round_size, sort_order) values
+  ('t_mix', '{"tr":"T karışık oyun"}', '{"tr":"t"}', 'match', 2, 905)
+on conflict (id) do update set mode = excluded.mode, round_size = excluded.round_size, is_active = true;
+
+insert into public.content_packs (id, title, description, tone, is_premium, sort_order, art) values
+  ('t_mixed', '{"tr":"T karışık"}', '{"tr":"t"}', 'light', false, 904, 'puzzle')
+on conflict (id) do update set is_premium = excluded.is_premium, tone = excluded.tone, is_active = true, art = excluded.art;
+
+update public.questions set follow_up = '{"tr":"T SONRA KONUŞ","en":"T TALK LATER"}' where id = 't_daily_text';
+
+insert into public.questions (id, pack_id, game_type_id, format, prompt, options, scale_labels, tone, daily_rank, presentation, follow_up) values
+  ('t_daily_q2', 't_daily', null, 'text', '{"tr":"T düz soru","en":"T plain question"}', null, null, 'light', 900000, 'question', null),
+  ('t_daily_wyr', 't_daily', null, 'binary', '{"tr":"T deniz mi dağ mı?","en":"T sea or mountain?"}',
+     '[{"id":"a","label":{"tr":"Deniz","en":"Sea"}},{"id":"b","label":{"tr":"Dağ","en":"Mountain"}}]', null, 'light', 900001, 'would_you_rather', null),
+  ('t_daily_checkin', 't_daily', null, 'scale', '{"tr":"T bugün nasılsın?","en":"T how are you?"}', null,
+     '{"min":{"tr":"Yorgun","en":"Tired"},"max":{"tr":"İyi","en":"Good"}}', 'light', 900002, 'check_in', null),
+  ('t_daily_pred', 't_daily', null, 'choice', '{"tr":"T kahve mi çay mı, tahmin et","en":"T coffee or tea, guess"}',
+     '[{"id":"a","label":{"tr":"Kahve","en":"Coffee"}},{"id":"b","label":{"tr":"Çay","en":"Tea"}}]', null, 'light', 900003, 'prediction', null),
+  ('t_daily_memory', 't_daily', null, 'text', '{"tr":"T ilk buluşma","en":"T first date"}', null, null, 'light', 900004, 'memory_prompt', null),
+  ('t_daily_challenge', 't_daily', null, 'text', '{"tr":"T bugün birlikte yürüyün","en":"T walk together"}', null, null, 'light', 900005, 'tiny_challenge', null),
+  ('t_daily_convo', 't_daily', null, 'text', '{"tr":"T derin sohbet","en":"T deep talk"}', null, null, 'deep', 900006, 'conversation',
+     '{"tr":"T SOHBET DEVAMI","en":"T TALK MORE"}'),
+  ('t_daily_flirty', 't_daily', null, 'text', '{"tr":"T FLÖRTÖZ GÜNLÜK","en":"T FLIRTY DAILY"}', null, null, 'flirty', 900007, 'question', null),
+  ('t_mix_1', 't_mixed', 't_mix', 'binary', '{"tr":"T karışık 1"}',
+     '[{"id":"a","label":{"tr":"A"}},{"id":"b","label":{"tr":"B"}}]', null, 'light', null, null, null),
+  ('t_mix_flirty', 't_mixed', 't_mix', 'binary', '{"tr":"T KARIŞIK FLÖRTÖZ"}',
+     '[{"id":"a","label":{"tr":"A"}},{"id":"b","label":{"tr":"B"}}]', null, 'flirty', null, null, null)
+on conflict (id) do update set pack_id = excluded.pack_id, game_type_id = excluded.game_type_id, format = excluded.format,
+  options = excluded.options, scale_labels = excluded.scale_labels, tone = excluded.tone, daily_rank = excluded.daily_rank,
+  presentation = excluded.presentation, follow_up = excluded.follow_up, is_active = true;
+
+update public.date_ideas set art = 'coffee', minutes = 30 where id = 't_idea_free';
+update public.date_ideas set art = 'theatre', minutes = 180 where id = 't_idea_prem';
+
+insert into public.guides (id, pack_id, category, title, subtitle, intro, minutes, tone, is_premium, art, sort_order, steps) values
+  ('t_guide_free', 't_free', 'conversation', '{"tr":"T rehber","en":"T guide"}', '{"tr":"T alt","en":"T sub"}',
+   '{"tr":"T giriş","en":"T intro"}', 5, 'light', false, 'coffee', 900,
+   '[{"kind":"read","body":{"tr":"T OKU","en":"T READ"}},
+     {"kind":"answer","prompt":{"tr":"T rehber metin sorusu","en":"T guide text"},"format":"text"},
+     {"kind":"together","title":{"tr":"T birlikte","en":"T together"},"body":{"tr":"T BİRLİKTE","en":"T TOGETHER"},"timer_seconds":60},
+     {"kind":"answer","prompt":{"tr":"T rehber seçim","en":"T guide choice"},"format":"choice",
+      "options":[{"id":"a","label":{"tr":"A","en":"A"}},{"id":"b","label":{"tr":"B","en":"B"}}]}]'),
+  ('t_guide_prem', 't_premium', 'repair', '{"tr":"T premium rehber","en":"T premium guide"}', '{"tr":"T alt","en":"T sub"}',
+   '{"tr":"T premium giriş","en":"T premium intro"}', 10, 'deep', true, 'tea', 901,
+   '[{"kind":"read","body":{"tr":"T PREMIUM REHBER GİZLİ OKUMA","en":"T PREMIUM SECRET READ"}},
+     {"kind":"together","body":{"tr":"T PREMIUM REHBER GİZLİ BİRLİKTE","en":"T PREMIUM SECRET TOGETHER"}},
+     {"kind":"answer","prompt":{"tr":"T PREMIUM REHBER GİZLİ SORU","en":"T PREMIUM SECRET PROMPT"},"format":"scale",
+      "scale_labels":{"min":{"tr":"Az","en":"Low"},"max":{"tr":"Çok","en":"High"}}}]'),
+  ('t_guide_flirty', 't_flirty', 'ritual', '{"tr":"T flörtöz rehber","en":"T flirty guide"}', '{"tr":"T alt","en":"T sub"}',
+   '{"tr":"T FLÖRTÖZ GİRİŞ","en":"T FLIRTY INTRO"}', 5, 'flirty', false, 'wine', 902,
+   '[{"kind":"read","body":{"tr":"T FLÖRTÖZ OKU","en":"T FLIRTY READ"}},
+     {"kind":"together","body":{"tr":"T FLÖRTÖZ BİRLİKTE","en":"T FLIRTY TOGETHER"}},
+     {"kind":"answer","prompt":{"tr":"T FLÖRTÖZ SORU","en":"T FLIRTY PROMPT"},"format":"text"}]')
+on conflict (id) do update set pack_id = excluded.pack_id, is_premium = excluded.is_premium, tone = excluded.tone,
+  steps = excluded.steps, is_active = true;
+''';
 
 /// Grants [user] an active subscription exactly as the verify-purchase edge
 /// function does: a service-role insert into `purchases`.
