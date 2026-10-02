@@ -1,9 +1,16 @@
-"""Generates lib/design/icons.dart from one vocabulary table."""
-import re
+"""Generates lib/design/icons.dart from one vocabulary table.
+
+Usage: python3 tool/design/gen_icons.py lib/design/icons.dart && dart format lib/design/icons.dart
+Reads forui_phosphor from the pub cache to check every glyph exists.
+"""
+import glob
+import os
 import sys
 
-DUO = open('/root/.pub-cache/hosted/pub.dev/forui_phosphor-0.27.0/lib/src/duotone.g.dart').read()
-REG = open('/root/.pub-cache/hosted/pub.dev/forui_phosphor-0.27.0/lib/src/regular.g.dart').read()
+_cache = os.environ.get('PUB_CACHE', os.path.expanduser('~/.pub-cache'))
+_pkg = sorted(glob.glob(f'{_cache}/hosted/pub.dev/forui_phosphor-*'))[-1]
+DUO = open(f'{_pkg}/lib/src/duotone.g.dart').read()
+REG = open(f'{_pkg}/lib/src/regular.g.dart').read()
 
 # (section, [(name, phosphor, doc)])
 V = [
