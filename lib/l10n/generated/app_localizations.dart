@@ -3787,6 +3787,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Notlar ve tahminlerle birlikte aç'**
   String get todaySeeAll;
+
+  /// No description provided for @todayAlsoTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün ayrıca'**
+  String get todayAlsoTitle;
+
+  /// No description provided for @todayModuleGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarım kalan tur'**
+  String get todayModuleGame;
+
+  /// No description provided for @todayModuleGameWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni bekliyor'**
+  String todayModuleGameWaiting(String name);
+
+  /// No description provided for @todayModuleGameProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total}'**
+  String todayModuleGameProgress(int done, int total);
+
+  /// No description provided for @todayModuleDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşan gün'**
+  String get todayModuleDate;
+
+  /// No description provided for @todayModuleDateToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün!'**
+  String get todayModuleDateToday;
+
+  /// No description provided for @todayModuleDateTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get todayModuleDateTomorrow;
+
+  /// No description provided for @todayModuleDateDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}'**
+  String todayModuleDateDays(int count);
+
+  /// No description provided for @todayModuleDateUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün'**
+  String get todayModuleDateUnit;
+
+  /// No description provided for @todayModuleMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son anınız'**
+  String get todayModuleMemory;
+
+  /// No description provided for @todayModuleGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte deneyin'**
+  String get todayModuleGuide;
+
+  /// No description provided for @todayModuleGuideMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk'**
+  String todayModuleGuideMinutes(int minutes);
+
+  /// No description provided for @todayModuleAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizin sorunuz'**
+  String get todayModuleAsk;
+
+  /// No description provided for @todayModuleAskPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium'**
+  String get todayModuleAskPremium;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorunu sor'**
+  String get askTitle;
+
+  /// No description provided for @todayModuleAskBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için bir soru yaz; ikiniz de cevaplayınca açılır.'**
+  String todayModuleAskBody(String name);
 }
 
 class _AppLocalizationsDelegate

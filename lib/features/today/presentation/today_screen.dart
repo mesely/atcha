@@ -27,8 +27,10 @@ import '../../session/presentation/session_controller.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
+import 'today_modules.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
+import 'widgets/today_modules_shelf.dart';
 import 'widgets/today_revealed.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
@@ -233,37 +235,72 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(
-                    AtchaSpace.gutter,
+                    0,
                     AtchaSpace.lg,
-                    AtchaSpace.gutter,
+                    0,
                     AtchaSpace.x3l + bottomInset,
                   ),
                   children: [
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: AtchaSpace.readable,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _Header(
-                              day: view?.payload.day,
-                              session: session,
-                              onMark: () => context.push(Routes.settings),
-                            ),
-                            const SizedBox(height: AtchaSpace.x2l),
-                            ..._content(context, today, card, pending, session),
-                          ],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AtchaSpace.gutter,
+                      ),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: AtchaSpace.readable,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _Header(
+                                day: view?.payload.day,
+                                session: session,
+                                onMark: () => context.push(Routes.settings),
+                              ),
+                              const SizedBox(height: AtchaSpace.x2l),
+                              ..._content(
+                                context,
+                                today,
+                                card,
+                                pending,
+                                session,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
+                    ?_modules(context, view, session),
                   ],
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// "Bugün ayrıca": the shelf under the hero, for a linked couple, once
+  /// the day's item is on screen.
+  Widget? _modules(
+    BuildContext context,
+    TodayView? view,
+    SessionSnapshot? session,
+  ) {
+    if (view == null || session == null || !session.isConnected) return null;
+    final modules = ref.watch(todayModulesProvider).value;
+    if (modules == null) return null;
+    final partner = session.partner?.firstName ?? '';
+    return Padding(
+      padding: const EdgeInsets.only(top: AtchaSpace.xl),
+      child: TodayModulesShelf(
+        modules: modules,
+        partnerName: partner.isEmpty
+            ? context.l10n.partnerFallbackName
+            : partner,
+        showAsk: true,
       ),
     );
   }

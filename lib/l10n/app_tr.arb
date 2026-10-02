@@ -1487,5 +1487,59 @@
       }
     }
   },
-  "todaySeeAll": "Notlar ve tahminlerle birlikte aç"
+  "todaySeeAll": "Notlar ve tahminlerle birlikte aç",
+  "todayAlsoTitle": "Bugün ayrıca",
+  "todayModuleGame": "Yarım kalan tur",
+  "todayModuleGameWaiting": "{name} seni bekliyor",
+  "@todayModuleGameWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayModuleGameProgress": "{done}/{total}",
+  "@todayModuleGameProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleDate": "Yaklaşan gün",
+  "todayModuleDateToday": "Bugün!",
+  "todayModuleDateTomorrow": "Yarın",
+  "todayModuleDateDays": "{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}",
+  "@todayModuleDateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleDateUnit": "gün",
+  "todayModuleMemory": "Son anınız",
+  "todayModuleGuide": "Birlikte deneyin",
+  "todayModuleGuideMinutes": "{minutes} dk",
+  "@todayModuleGuideMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayModuleAsk": "Sizin sorunuz",
+  "todayModuleAskPremium": "Premium",
+  "askTitle": "Kendi sorunu sor",
+  "todayModuleAskBody": "{name} için bir soru yaz; ikiniz de cevaplayınca açılır.",
+  "@todayModuleAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

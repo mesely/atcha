@@ -614,5 +614,21 @@
   "readyMoment": "Both envelopes are in.",
   "readyLead": "You both answered. Open them together, at the same moment if you're side by side.",
   "reactionYouSaid": "You: {reaction}",
-  "todaySeeAll": "Open with notes and guesses"
+  "todaySeeAll": "Open with notes and guesses",
+  "todayAlsoTitle": "Also today",
+  "todayModuleGame": "A round in progress",
+  "todayModuleGameWaiting": "{name} is waiting for you",
+  "todayModuleGameProgress": "{done}/{total}",
+  "todayModuleDate": "Coming up",
+  "todayModuleDateToday": "Today!",
+  "todayModuleDateTomorrow": "Tomorrow",
+  "todayModuleDateDays": "{count, plural, =1{1 day to go} other{{count} days to go}}",
+  "todayModuleDateUnit": "days",
+  "todayModuleMemory": "Your latest memory",
+  "todayModuleGuide": "Try it together",
+  "todayModuleGuideMinutes": "{minutes} min",
+  "todayModuleAsk": "Your own question",
+  "todayModuleAskPremium": "Premium",
+  "askTitle": "Ask your own question",
+  "todayModuleAskBody": "Write a question for {name}; it opens once you've both answered."
 }

@@ -2356,4 +2356,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todaySeeAll => 'Open with notes and guesses';
+
+  @override
+  String get todayAlsoTitle => 'Also today';
+
+  @override
+  String get todayModuleGame => 'A round in progress';
+
+  @override
+  String todayModuleGameWaiting(String name) {
+    return '$name is waiting for you';
+  }
+
+  @override
+  String todayModuleGameProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get todayModuleDate => 'Coming up';
+
+  @override
+  String get todayModuleDateToday => 'Today!';
+
+  @override
+  String get todayModuleDateTomorrow => 'Tomorrow';
+
+  @override
+  String todayModuleDateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days to go',
+      one: '1 day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayModuleDateUnit => 'days';
+
+  @override
+  String get todayModuleMemory => 'Your latest memory';
+
+  @override
+  String get todayModuleGuide => 'Try it together';
+
+  @override
+  String todayModuleGuideMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get todayModuleAsk => 'Your own question';
+
+  @override
+  String get todayModuleAskPremium => 'Premium';
+
+  @override
+  String get askTitle => 'Ask your own question';
+
+  @override
+  String todayModuleAskBody(String name) {
+    return 'Write a question for $name; it opens once you\'ve both answered.';
+  }
 }

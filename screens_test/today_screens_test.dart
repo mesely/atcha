@@ -98,6 +98,28 @@ void main() {
     }
 
     shot(
+      'supporting_modules',
+      note: 'Under the hero: Emre waiting in a game, a date, a memory, a '
+          'guide, asking your own question.',
+      world: today,
+      at: Routes.today,
+      act: (s) => s.scrollTo(find.text(s.t.todayAlsoTitle)),
+    );
+
+    shot(
+      'supporting_modules_premium',
+      note: 'Premium couple: asking is open (no crown).',
+      world: () => today()..premium(),
+      at: Routes.today,
+      act: (s) async {
+        await s.scrollTo(find.text(s.t.todayAlsoTitle));
+        await s.tester.ensureVisible(find.text(s.t.todayModuleMemory));
+        await s.settle();
+      },
+      devices: {'iphone15'},
+    );
+
+    shot(
       'neither_answered',
       note: 'Neither of you answered yet; two earlier questions are open.',
       world: today,

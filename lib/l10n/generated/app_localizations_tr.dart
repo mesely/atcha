@@ -2333,4 +2333,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todaySeeAll => 'Notlar ve tahminlerle birlikte aç';
+
+  @override
+  String get todayAlsoTitle => 'Bugün ayrıca';
+
+  @override
+  String get todayModuleGame => 'Yarım kalan tur';
+
+  @override
+  String todayModuleGameWaiting(String name) {
+    return '$name seni bekliyor';
+  }
+
+  @override
+  String todayModuleGameProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get todayModuleDate => 'Yaklaşan gün';
+
+  @override
+  String get todayModuleDateToday => 'Bugün!';
+
+  @override
+  String get todayModuleDateTomorrow => 'Yarın';
+
+  @override
+  String todayModuleDateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün kaldı',
+      one: '1 gün kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayModuleDateUnit => 'gün';
+
+  @override
+  String get todayModuleMemory => 'Son anınız';
+
+  @override
+  String get todayModuleGuide => 'Birlikte deneyin';
+
+  @override
+  String todayModuleGuideMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get todayModuleAsk => 'Sizin sorunuz';
+
+  @override
+  String get todayModuleAskPremium => 'Premium';
+
+  @override
+  String get askTitle => 'Kendi sorunu sor';
+
+  @override
+  String todayModuleAskBody(String name) {
+    return '$name için bir soru yaz; ikiniz de cevaplayınca açılır.';
+  }
 }
