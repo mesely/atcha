@@ -426,6 +426,71 @@ void main() {
     });
   });
 
+  group('game notifications', () {
+    Future<List<Map<String, dynamic>>> outbox(String userId) async {
+      final rows = await Db.sql(
+        'select kind, ref_id::text from notification_outbox where user_id = @u::uuid order by id',
+        {'u': userId},
+      );
+      return [
+        for (final r in rows) {'kind': r[0], 'ref': r[1]},
+      ];
+    }
+
+    test(
+      'a round notifies once per turn and once for results, never per item',
+      () async {
+        final c = await linkedCouple('GameNote');
+        await Db.sql(
+          'delete from notification_outbox where user_id in (@a::uuid, @b::uuid)',
+          {'a': c.a.id, 'b': c.b.id},
+        );
+        final act =
+            await c.a.rpc('start_game', {
+                  'p_game_type': 't_match',
+                  'p_pack': 't_free',
+                  'p_client_id': uuid(),
+                })
+                as String;
+        final items =
+            ((await c.a.rpc('get_session', {'p_activity': act}) as Map)['items']
+                    as List)
+                .cast<Map>();
+        expect(items, hasLength(3));
+        expect(await outbox(c.b.id), [
+          {'kind': 'game_started', 'ref': act},
+        ]);
+
+        for (final (i, item) in items.indexed) {
+          await c.b.submit(item['id'] as String, answerFor(item, variant: i));
+        }
+        expect(await outbox(c.a.id), [
+          {'kind': 'game_turn', 'ref': act},
+        ], reason: 'one push when B finished the round, none per item');
+
+        for (final (i, item) in items.indexed) {
+          await c.a.submit(item['id'] as String, answerFor(item, variant: i));
+        }
+        expect(await outbox(c.b.id), [
+          {'kind': 'game_started', 'ref': act},
+          {'kind': 'game_results', 'ref': act},
+        ], reason: 'one push when every item is open');
+      },
+    );
+
+    test('the daily question still notifies per answer', () async {
+      final c = await linkedCouple('DailyNote');
+      await Db.sql('delete from notification_outbox where user_id = @a::uuid', {
+        'a': c.a.id,
+      });
+      final item = (await c.b.today())['item'] as Map;
+      await c.b.submit(item['id'] as String, answerFor(item));
+      expect((await outbox(c.a.id)).map((r) => r['kind']), [
+        'partner_answered',
+      ]);
+    });
+  });
+
   group('storage (real Storage API)', () {
     final h = http.Client();
     tearDownAll(h.close);

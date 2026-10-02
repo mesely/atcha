@@ -22,6 +22,11 @@ abstract final class Env {
     'AUTH_GOOGLE_ENABLED',
   );
 
+  /// Push through Firebase Cloud Messaging, only when the build includes the
+  /// Firebase config files (`google-services.json`, `GoogleService-Info.plist`)
+  /// and says so (`--dart-define=PUSH_ENABLED=true`). See docs/release.md.
+  static const pushEnabled = bool.fromEnvironment('PUSH_ENABLED');
+
   /// Names of the defines that are missing or malformed.
   static List<String> get problems => [
     if (Uri.tryParse(supabaseUrl)?.hasScheme != true) 'SUPABASE_URL',

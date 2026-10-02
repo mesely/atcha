@@ -1878,4 +1878,290 @@ class AppLocalizationsTr extends AppLocalizations {
   String datesStorySince(String date) {
     return 'Başlangıç · $date';
   }
+
+  @override
+  String get premiumEyebrow => 'ATCHA Premium';
+
+  @override
+  String get premiumTitle => 'Birlikte daha derine.';
+
+  @override
+  String get premiumLead =>
+      'Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.';
+
+  @override
+  String get premiumBenefitPacks =>
+      'Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası';
+
+  @override
+  String get premiumBenefitRounds => 'Günde ikiden fazla oyun turu';
+
+  @override
+  String get premiumBenefitPhotos => '50 fotoğraf sınırı olmadan anılar';
+
+  @override
+  String get premiumBenefitIdeas => 'Tüm buluşma fikirleri';
+
+  @override
+  String get premiumPlansTitle => 'Plan';
+
+  @override
+  String get premiumMonthly => 'Aylık';
+
+  @override
+  String get premiumYearly => 'Yıllık';
+
+  @override
+  String get premiumContinue => 'Devam et';
+
+  @override
+  String get premiumRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get premiumTerms =>
+      'Abonelik, iptal edilene kadar her dönemin sonunda yenilenir. İstediğin zaman App Store ya da Google Play ayarlarından iptal edebilirsin; dönem sonuna kadar açık kalır.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Mağaza şu anda yanıt vermiyor. Fiyatları görebilmek için birazdan tekrar dene.';
+
+  @override
+  String get premiumStoreUnavailableShort => 'Mağazaya ulaşılamıyor';
+
+  @override
+  String get premiumPending =>
+      'Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.';
+
+  @override
+  String get premiumReceiptInUse =>
+      'Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.';
+
+  @override
+  String get premiumInvalid =>
+      'Satın alım doğrulanamadı. Ücret alındıysa destekle iletişime geç.';
+
+  @override
+  String get premiumTryLater =>
+      'Satın alım şu anda doğrulanamıyor. Ücret alındıysa endişelenme; birazdan otomatik olarak yeniden denenecek.';
+
+  @override
+  String get premiumUnknownError => 'Satın alım tamamlanamadı. Ücret alınmadı.';
+
+  @override
+  String get premiumNothingToRestore =>
+      'Geri yüklenecek bir abonelik bulunamadı.';
+
+  @override
+  String get premiumActiveTitle => 'Premium açık.';
+
+  @override
+  String get premiumActiveByMe => 'Premium\'u ikiniz için sen açtın.';
+
+  @override
+  String premiumActiveByPartner(String name) {
+    return '$name Premium\'u ikiniz için açtı.';
+  }
+
+  @override
+  String premiumRenews(String date) {
+    return '$date tarihinde yenilenecek.';
+  }
+
+  @override
+  String premiumEnds(String date) {
+    return 'Yenileme kapalı; $date tarihine kadar açık.';
+  }
+
+  @override
+  String get premiumManage => 'Aboneliği yönet';
+
+  @override
+  String get premiumWelcome => 'Premium ikiniz için açıldı.';
+
+  @override
+  String get settingsSectionYou => 'Siz';
+
+  @override
+  String get settingsName => 'Adın';
+
+  @override
+  String get settingsNameSheet => 'Sana nasıl seslenelim?';
+
+  @override
+  String get settingsStartDate => 'Birlikte başladığınız gün';
+
+  @override
+  String get settingsStartDateEmpty => 'Eklenmedi';
+
+  @override
+  String get settingsLongDistance => 'Uzak mesafe';
+
+  @override
+  String get settingsLongDistanceDetail =>
+      'Uzak mesafe soruları ve fikirleri öne çıkar.';
+
+  @override
+  String get settingsSectionPartner => 'Partner';
+
+  @override
+  String settingsConnectedWith(String name) {
+    return '$name ile bağlısınız';
+  }
+
+  @override
+  String settingsConnectedSince(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String get settingsInvite => 'Partnerini davet et';
+
+  @override
+  String get settingsUnlink => 'Bağlantıyı kaldır';
+
+  @override
+  String get settingsUnlinkTitle => 'Bağlantıyı kaldırmak üzeresin';
+
+  @override
+  String get settingsUnlinkBody =>
+      'Ortak alanınız ikiniz için de hemen kapanır: cevaplar, oyunlar, anılar ve fotoğraflar artık görünmez. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir; sonra kalıcı olarak silinir.';
+
+  @override
+  String get settingsUnlinkExportFirst => 'Önce verilerimi indir';
+
+  @override
+  String get settingsUnlinkConfirmTitle => 'Bağlantı kaldırılsın mı?';
+
+  @override
+  String get settingsUnlinkConfirmBody =>
+      'Partnerin de ortak alana erişemeyecek.';
+
+  @override
+  String get settingsUnlinkWord => 'kaldır';
+
+  @override
+  String get settingsUnlinked => 'Bağlantı kaldırıldı.';
+
+  @override
+  String get settingsSectionQuestions => 'Sorular';
+
+  @override
+  String get settingsFlirty => 'Flörtöz sorular';
+
+  @override
+  String get settingsFlirtyOff =>
+      'İkiniz de açarsanız gelir. Partnerin seçimini göremez.';
+
+  @override
+  String get settingsFlirtyMine =>
+      'Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.';
+
+  @override
+  String get settingsFlirtyMutual =>
+      'İkiniz de açtınız. Flörtöz sorular gelebilir.';
+
+  @override
+  String get settingsSectionNotifications => 'Bildirimler';
+
+  @override
+  String get settingsPushAllow => 'Bildirimlere izin ver';
+
+  @override
+  String get settingsPushAllowDetail =>
+      'Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.';
+
+  @override
+  String get settingsPushDenied => 'Bildirimler kapalı';
+
+  @override
+  String get settingsPushDeniedDetail =>
+      'Telefonunun ayarlarından ATCHA için açabilirsin.';
+
+  @override
+  String get settingsPushUnavailable => 'Bu sürümde bildirim yok';
+
+  @override
+  String get settingsPushUnavailableDetail =>
+      'Bildirim altyapısı bu kurulumda yapılandırılmamış.';
+
+  @override
+  String get settingsNotifDaily => 'Günün sorusu';
+
+  @override
+  String get settingsNotifPartner => 'Partnerinin hareketleri';
+
+  @override
+  String get settingsNotifPartnerDetail =>
+      'Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.';
+
+  @override
+  String get settingsNotifMilestones => 'Özel günler';
+
+  @override
+  String get settingsNotifReminder => 'Nazik hatırlatma';
+
+  @override
+  String get settingsNotifReminderDetail =>
+      'Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.';
+
+  @override
+  String get settingsSectionPremium => 'Premium';
+
+  @override
+  String get settingsPremium => 'ATCHA Premium';
+
+  @override
+  String get settingsPremiumOn => 'Açık';
+
+  @override
+  String get settingsSectionData => 'Gizlilik ve veriler';
+
+  @override
+  String get settingsExport => 'Verilerimi indir';
+
+  @override
+  String get settingsExportDetail =>
+      'Cevaplar, anılar, önemli günler ve 7 gün geçerli fotoğraf bağlantıları (JSON).';
+
+  @override
+  String get settingsExportReady => 'Verilerin hazır.';
+
+  @override
+  String get settingsSignOut => 'Çıkış yap';
+
+  @override
+  String get settingsSignOutTitle => 'Çıkış yapılsın mı?';
+
+  @override
+  String get settingsSignOutBody =>
+      'Hiçbir şey silinmez; tekrar giriş yaptığında her şey burada.';
+
+  @override
+  String get settingsDeleteAccount => 'Hesabımı sil';
+
+  @override
+  String get settingsDeleteTitle => 'Hesabın silinsin mi?';
+
+  @override
+  String get settingsDeleteBody =>
+      'Hesabın ve ortak alanınız kalıcı olarak silinir: cevaplar, oyunlar, anılar ve fotoğraflar. Partnerin alanın kapatıldığını görür. Aboneliğin varsa mağaza ayarlarından ayrıca iptal etmelisin. Bu işlem geri alınamaz.';
+
+  @override
+  String get settingsDeleteWord => 'sil';
+
+  @override
+  String get settingsDeleteConfirm => 'Hesabımı kalıcı olarak sil';
+
+  @override
+  String get pushPromptTitle => 'Cevaplar açılınca haber verelim mi?';
+
+  @override
+  String get pushPromptBody =>
+      'Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar\'dan istediğin zaman değiştirebilirsin.';
+
+  @override
+  String get pushPromptAllow => 'Bildirimleri aç';
+
+  @override
+  String get pushPromptLater => 'Şimdi değil';
 }

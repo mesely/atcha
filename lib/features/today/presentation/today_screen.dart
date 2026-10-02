@@ -11,6 +11,7 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/design.dart';
+import '../../notifications/presentation/push_prompt.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
@@ -283,6 +284,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         const SizedBox(height: AtchaSpace.lg),
         secondary,
       ],
+      PushPromptOnFirstReveal(
+        revealed:
+            card.stage == TodayStage.revealed ||
+            card.stage == TodayStage.reacted,
+      ),
     ];
   }
 

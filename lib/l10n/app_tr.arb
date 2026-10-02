@@ -1254,5 +1254,124 @@
         "type": "String"
       }
     }
-  }
+  },
+  "premiumEyebrow": "ATCHA Premium",
+  "premiumTitle": "Birlikte daha derine.",
+  "premiumLead": "Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.",
+  "premiumBenefitPacks": "Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
+  "premiumBenefitRounds": "Günde ikiden fazla oyun turu",
+  "premiumBenefitPhotos": "50 fotoğraf sınırı olmadan anılar",
+  "premiumBenefitIdeas": "Tüm buluşma fikirleri",
+  "premiumPlansTitle": "Plan",
+  "premiumMonthly": "Aylık",
+  "premiumYearly": "Yıllık",
+  "premiumContinue": "Devam et",
+  "premiumRestore": "Satın alımları geri yükle",
+  "premiumTerms": "Abonelik, iptal edilene kadar her dönemin sonunda yenilenir. İstediğin zaman App Store ya da Google Play ayarlarından iptal edebilirsin; dönem sonuna kadar açık kalır.",
+  "premiumStoreUnavailable": "Mağaza şu anda yanıt vermiyor. Fiyatları görebilmek için birazdan tekrar dene.",
+  "premiumStoreUnavailableShort": "Mağazaya ulaşılamıyor",
+  "premiumPending": "Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.",
+  "premiumReceiptInUse": "Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.",
+  "premiumInvalid": "Satın alım doğrulanamadı. Ücret alındıysa destekle iletişime geç.",
+  "premiumTryLater": "Satın alım şu anda doğrulanamıyor. Ücret alındıysa endişelenme; birazdan otomatik olarak yeniden denenecek.",
+  "premiumUnknownError": "Satın alım tamamlanamadı. Ücret alınmadı.",
+  "premiumNothingToRestore": "Geri yüklenecek bir abonelik bulunamadı.",
+  "premiumActiveTitle": "Premium açık.",
+  "premiumActiveByMe": "Premium'u ikiniz için sen açtın.",
+  "premiumActiveByPartner": "{name} Premium'u ikiniz için açtı.",
+  "@premiumActiveByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumRenews": "{date} tarihinde yenilenecek.",
+  "@premiumRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumEnds": "Yenileme kapalı; {date} tarihine kadar açık.",
+  "@premiumEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumManage": "Aboneliği yönet",
+  "premiumWelcome": "Premium ikiniz için açıldı.",
+  "settingsSectionYou": "Siz",
+  "settingsName": "Adın",
+  "settingsNameSheet": "Sana nasıl seslenelim?",
+  "settingsStartDate": "Birlikte başladığınız gün",
+  "settingsStartDateEmpty": "Eklenmedi",
+  "settingsLongDistance": "Uzak mesafe",
+  "settingsLongDistanceDetail": "Uzak mesafe soruları ve fikirleri öne çıkar.",
+  "settingsSectionPartner": "Partner",
+  "settingsConnectedWith": "{name} ile bağlısınız",
+  "@settingsConnectedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConnectedSince": "{date} tarihinden beri",
+  "@settingsConnectedSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsInvite": "Partnerini davet et",
+  "settingsUnlink": "Bağlantıyı kaldır",
+  "settingsUnlinkTitle": "Bağlantıyı kaldırmak üzeresin",
+  "settingsUnlinkBody": "Ortak alanınız ikiniz için de hemen kapanır: cevaplar, oyunlar, anılar ve fotoğraflar artık görünmez. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir; sonra kalıcı olarak silinir.",
+  "settingsUnlinkExportFirst": "Önce verilerimi indir",
+  "settingsUnlinkConfirmTitle": "Bağlantı kaldırılsın mı?",
+  "settingsUnlinkConfirmBody": "Partnerin de ortak alana erişemeyecek.",
+  "settingsUnlinkWord": "kaldır",
+  "settingsUnlinked": "Bağlantı kaldırıldı.",
+  "settingsSectionQuestions": "Sorular",
+  "settingsFlirty": "Flörtöz sorular",
+  "settingsFlirtyOff": "İkiniz de açarsanız gelir. Partnerin seçimini göremez.",
+  "settingsFlirtyMine": "Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.",
+  "settingsFlirtyMutual": "İkiniz de açtınız. Flörtöz sorular gelebilir.",
+  "settingsSectionNotifications": "Bildirimler",
+  "settingsPushAllow": "Bildirimlere izin ver",
+  "settingsPushAllowDetail": "Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.",
+  "settingsPushDenied": "Bildirimler kapalı",
+  "settingsPushDeniedDetail": "Telefonunun ayarlarından ATCHA için açabilirsin.",
+  "settingsPushUnavailable": "Bu sürümde bildirim yok",
+  "settingsPushUnavailableDetail": "Bildirim altyapısı bu kurulumda yapılandırılmamış.",
+  "settingsNotifDaily": "Günün sorusu",
+  "settingsNotifPartner": "Partnerinin hareketleri",
+  "settingsNotifPartnerDetail": "Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.",
+  "settingsNotifMilestones": "Özel günler",
+  "settingsNotifReminder": "Nazik hatırlatma",
+  "settingsNotifReminderDetail": "Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.",
+  "settingsSectionPremium": "Premium",
+  "settingsPremium": "ATCHA Premium",
+  "settingsPremiumOn": "Açık",
+  "settingsSectionData": "Gizlilik ve veriler",
+  "settingsExport": "Verilerimi indir",
+  "settingsExportDetail": "Cevaplar, anılar, önemli günler ve 7 gün geçerli fotoğraf bağlantıları (JSON).",
+  "settingsExportReady": "Verilerin hazır.",
+  "settingsSignOut": "Çıkış yap",
+  "settingsSignOutTitle": "Çıkış yapılsın mı?",
+  "settingsSignOutBody": "Hiçbir şey silinmez; tekrar giriş yaptığında her şey burada.",
+  "settingsDeleteAccount": "Hesabımı sil",
+  "settingsDeleteTitle": "Hesabın silinsin mi?",
+  "settingsDeleteBody": "Hesabın ve ortak alanınız kalıcı olarak silinir: cevaplar, oyunlar, anılar ve fotoğraflar. Partnerin alanın kapatıldığını görür. Aboneliğin varsa mağaza ayarlarından ayrıca iptal etmelisin. Bu işlem geri alınamaz.",
+  "settingsDeleteWord": "sil",
+  "settingsDeleteConfirm": "Hesabımı kalıcı olarak sil",
+  "pushPromptTitle": "Cevaplar açılınca haber verelim mi?",
+  "pushPromptBody": "Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "pushPromptAllow": "Bildirimleri aç",
+  "pushPromptLater": "Şimdi değil"
 }

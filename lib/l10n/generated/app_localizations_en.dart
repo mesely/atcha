@@ -1901,4 +1901,290 @@ class AppLocalizationsEn extends AppLocalizations {
   String datesStorySince(String date) {
     return 'Since $date';
   }
+
+  @override
+  String get premiumEyebrow => 'ATCHA Premium';
+
+  @override
+  String get premiumTitle => 'Go deeper, together.';
+
+  @override
+  String get premiumLead =>
+      'One of you is enough: Premium opens for both. The daily question, your answers and your memories always stay free.';
+
+  @override
+  String get premiumBenefitPacks =>
+      'Every topic pack: Money, Family, Future, Jealousy, Marriage and more';
+
+  @override
+  String get premiumBenefitRounds => 'More than two game rounds a day';
+
+  @override
+  String get premiumBenefitPhotos => 'Memories without the 50-photo limit';
+
+  @override
+  String get premiumBenefitIdeas => 'Every date idea';
+
+  @override
+  String get premiumPlansTitle => 'Plan';
+
+  @override
+  String get premiumMonthly => 'Monthly';
+
+  @override
+  String get premiumYearly => 'Yearly';
+
+  @override
+  String get premiumContinue => 'Continue';
+
+  @override
+  String get premiumRestore => 'Restore purchases';
+
+  @override
+  String get premiumTerms =>
+      'The subscription renews at the end of each period until cancelled. Cancel any time in App Store or Google Play settings; it stays on until the period ends.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'The store isn\'t responding right now. Try again shortly to see prices.';
+
+  @override
+  String get premiumStoreUnavailableShort => 'Store unavailable';
+
+  @override
+  String get premiumPending =>
+      'Your payment is being processed by the store. Premium opens on its own once it\'s confirmed.';
+
+  @override
+  String get premiumReceiptInUse =>
+      'The subscription on this store account belongs to another ATCHA account.';
+
+  @override
+  String get premiumInvalid =>
+      'The purchase couldn\'t be verified. If you were charged, contact support.';
+
+  @override
+  String get premiumTryLater =>
+      'The purchase can\'t be verified right now. If you were charged, don\'t worry; it will be retried automatically.';
+
+  @override
+  String get premiumUnknownError =>
+      'The purchase couldn\'t be completed. You weren\'t charged.';
+
+  @override
+  String get premiumNothingToRestore => 'No subscription found to restore.';
+
+  @override
+  String get premiumActiveTitle => 'Premium is on.';
+
+  @override
+  String get premiumActiveByMe => 'You opened Premium for both of you.';
+
+  @override
+  String premiumActiveByPartner(String name) {
+    return '$name opened Premium for both of you.';
+  }
+
+  @override
+  String premiumRenews(String date) {
+    return 'Renews on $date.';
+  }
+
+  @override
+  String premiumEnds(String date) {
+    return 'Renewal is off; on until $date.';
+  }
+
+  @override
+  String get premiumManage => 'Manage subscription';
+
+  @override
+  String get premiumWelcome => 'Premium is on for both of you.';
+
+  @override
+  String get settingsSectionYou => 'You two';
+
+  @override
+  String get settingsName => 'Your name';
+
+  @override
+  String get settingsNameSheet => 'What should we call you?';
+
+  @override
+  String get settingsStartDate => 'The day you got together';
+
+  @override
+  String get settingsStartDateEmpty => 'Not set';
+
+  @override
+  String get settingsLongDistance => 'Long distance';
+
+  @override
+  String get settingsLongDistanceDetail =>
+      'Brings long-distance questions and ideas forward.';
+
+  @override
+  String get settingsSectionPartner => 'Partner';
+
+  @override
+  String settingsConnectedWith(String name) {
+    return 'Connected with $name';
+  }
+
+  @override
+  String settingsConnectedSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get settingsInvite => 'Invite your partner';
+
+  @override
+  String get settingsUnlink => 'Unlink';
+
+  @override
+  String get settingsUnlinkTitle => 'You\'re about to unlink';
+
+  @override
+  String get settingsUnlinkBody =>
+      'Your shared space closes for both of you right away: answers, games, memories and photos are no longer visible. If the same two of you reconnect within 30 days, everything comes back; after that it is deleted for good.';
+
+  @override
+  String get settingsUnlinkExportFirst => 'Download my data first';
+
+  @override
+  String get settingsUnlinkConfirmTitle => 'Unlink now?';
+
+  @override
+  String get settingsUnlinkConfirmBody =>
+      'Your partner will lose access to the shared space too.';
+
+  @override
+  String get settingsUnlinkWord => 'unlink';
+
+  @override
+  String get settingsUnlinked => 'Unlinked.';
+
+  @override
+  String get settingsSectionQuestions => 'Questions';
+
+  @override
+  String get settingsFlirty => 'Flirty questions';
+
+  @override
+  String get settingsFlirtyOff =>
+      'They start only if you both turn them on. Your partner can\'t see your choice.';
+
+  @override
+  String get settingsFlirtyMine =>
+      'Your side is on. They start if your partner turns them on too; they can\'t see your choice.';
+
+  @override
+  String get settingsFlirtyMutual =>
+      'You\'ve both turned them on. Flirty questions can appear.';
+
+  @override
+  String get settingsSectionNotifications => 'Notifications';
+
+  @override
+  String get settingsPushAllow => 'Allow notifications';
+
+  @override
+  String get settingsPushAllowDetail =>
+      'Only the useful ones: the question is ready, your partner answered, answers can open.';
+
+  @override
+  String get settingsPushDenied => 'Notifications are off';
+
+  @override
+  String get settingsPushDeniedDetail =>
+      'You can turn them on for ATCHA in your phone\'s settings.';
+
+  @override
+  String get settingsPushUnavailable => 'No notifications in this build';
+
+  @override
+  String get settingsPushUnavailableDetail =>
+      'Push isn\'t configured in this installation.';
+
+  @override
+  String get settingsNotifDaily => 'Today\'s question';
+
+  @override
+  String get settingsNotifPartner => 'Your partner\'s activity';
+
+  @override
+  String get settingsNotifPartnerDetail =>
+      'When they answer, when answers can open, when it\'s your turn in a game.';
+
+  @override
+  String get settingsNotifMilestones => 'Special days';
+
+  @override
+  String get settingsNotifReminder => 'Gentle reminder';
+
+  @override
+  String get settingsNotifReminderDetail =>
+      'In the evening, if you haven\'t answered that day. Off by default.';
+
+  @override
+  String get settingsSectionPremium => 'Premium';
+
+  @override
+  String get settingsPremium => 'ATCHA Premium';
+
+  @override
+  String get settingsPremiumOn => 'On';
+
+  @override
+  String get settingsSectionData => 'Privacy and data';
+
+  @override
+  String get settingsExport => 'Download my data';
+
+  @override
+  String get settingsExportDetail =>
+      'Answers, memories, dates and photo links valid for 7 days (JSON).';
+
+  @override
+  String get settingsExportReady => 'Your data is ready.';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsSignOutTitle => 'Sign out?';
+
+  @override
+  String get settingsSignOutBody =>
+      'Nothing is deleted; everything is here when you sign back in.';
+
+  @override
+  String get settingsDeleteAccount => 'Delete my account';
+
+  @override
+  String get settingsDeleteTitle => 'Delete your account?';
+
+  @override
+  String get settingsDeleteBody =>
+      'Your account and your shared space are deleted for good: answers, games, memories and photos. Your partner will see the space was closed. If you have a subscription, cancel it separately in your store settings. This can\'t be undone.';
+
+  @override
+  String get settingsDeleteWord => 'delete';
+
+  @override
+  String get settingsDeleteConfirm => 'Delete my account for good';
+
+  @override
+  String get pushPromptTitle => 'Should we let you know when answers open?';
+
+  @override
+  String get pushPromptBody =>
+      'Only what\'s useful: the question is ready, your partner answered, answers can open. Change it any time in Settings.';
+
+  @override
+  String get pushPromptAllow => 'Turn on notifications';
+
+  @override
+  String get pushPromptLater => 'Not now';
 }

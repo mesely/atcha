@@ -2971,6 +2971,510 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başlangıç · {date}'**
   String datesStorySince(String date);
+
+  /// No description provided for @premiumEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'ATCHA Premium'**
+  String get premiumEyebrow;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte daha derine.'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birinizin alması yeter: Premium ikiniz için açılır. Günlük soru, cevaplar ve anılarınız her zaman ücretsiz kalır.'**
+  String get premiumLead;
+
+  /// No description provided for @premiumBenefitPacks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası'**
+  String get premiumBenefitPacks;
+
+  /// No description provided for @premiumBenefitRounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günde ikiden fazla oyun turu'**
+  String get premiumBenefitRounds;
+
+  /// No description provided for @premiumBenefitPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'50 fotoğraf sınırı olmadan anılar'**
+  String get premiumBenefitPhotos;
+
+  /// No description provided for @premiumBenefitIdeas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm buluşma fikirleri'**
+  String get premiumBenefitIdeas;
+
+  /// No description provided for @premiumPlansTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan'**
+  String get premiumPlansTitle;
+
+  /// No description provided for @premiumMonthly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylık'**
+  String get premiumMonthly;
+
+  /// No description provided for @premiumYearly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıllık'**
+  String get premiumYearly;
+
+  /// No description provided for @premiumContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get premiumContinue;
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımları geri yükle'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumTerms.
+  ///
+  /// In tr, this message translates to:
+  /// **'Abonelik, iptal edilene kadar her dönemin sonunda yenilenir. İstediğin zaman App Store ya da Google Play ayarlarından iptal edebilirsin; dönem sonuna kadar açık kalır.'**
+  String get premiumTerms;
+
+  /// No description provided for @premiumStoreUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza şu anda yanıt vermiyor. Fiyatları görebilmek için birazdan tekrar dene.'**
+  String get premiumStoreUnavailable;
+
+  /// No description provided for @premiumStoreUnavailableShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağazaya ulaşılamıyor'**
+  String get premiumStoreUnavailableShort;
+
+  /// No description provided for @premiumPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.'**
+  String get premiumPending;
+
+  /// No description provided for @premiumReceiptInUse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.'**
+  String get premiumReceiptInUse;
+
+  /// No description provided for @premiumInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alım doğrulanamadı. Ücret alındıysa destekle iletişime geç.'**
+  String get premiumInvalid;
+
+  /// No description provided for @premiumTryLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alım şu anda doğrulanamıyor. Ücret alındıysa endişelenme; birazdan otomatik olarak yeniden denenecek.'**
+  String get premiumTryLater;
+
+  /// No description provided for @premiumUnknownError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alım tamamlanamadı. Ücret alınmadı.'**
+  String get premiumUnknownError;
+
+  /// No description provided for @premiumNothingToRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri yüklenecek bir abonelik bulunamadı.'**
+  String get premiumNothingToRestore;
+
+  /// No description provided for @premiumActiveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium açık.'**
+  String get premiumActiveTitle;
+
+  /// No description provided for @premiumActiveByMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium\'u ikiniz için sen açtın.'**
+  String get premiumActiveByMe;
+
+  /// No description provided for @premiumActiveByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} Premium\'u ikiniz için açtı.'**
+  String premiumActiveByPartner(String name);
+
+  /// No description provided for @premiumRenews.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihinde yenilenecek.'**
+  String premiumRenews(String date);
+
+  /// No description provided for @premiumEnds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenileme kapalı; {date} tarihine kadar açık.'**
+  String premiumEnds(String date);
+
+  /// No description provided for @premiumManage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aboneliği yönet'**
+  String get premiumManage;
+
+  /// No description provided for @premiumWelcome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium ikiniz için açıldı.'**
+  String get premiumWelcome;
+
+  /// No description provided for @settingsSectionYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Siz'**
+  String get settingsSectionYou;
+
+  /// No description provided for @settingsName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın'**
+  String get settingsName;
+
+  /// No description provided for @settingsNameSheet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sana nasıl seslenelim?'**
+  String get settingsNameSheet;
+
+  /// No description provided for @settingsStartDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte başladığınız gün'**
+  String get settingsStartDate;
+
+  /// No description provided for @settingsStartDateEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklenmedi'**
+  String get settingsStartDateEmpty;
+
+  /// No description provided for @settingsLongDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzak mesafe'**
+  String get settingsLongDistance;
+
+  /// No description provided for @settingsLongDistanceDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzak mesafe soruları ve fikirleri öne çıkar.'**
+  String get settingsLongDistanceDetail;
+
+  /// No description provided for @settingsSectionPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partner'**
+  String get settingsSectionPartner;
+
+  /// No description provided for @settingsConnectedWith.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ile bağlısınız'**
+  String settingsConnectedWith(String name);
+
+  /// No description provided for @settingsConnectedSince.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihinden beri'**
+  String settingsConnectedSince(String date);
+
+  /// No description provided for @settingsInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerini davet et'**
+  String get settingsInvite;
+
+  /// No description provided for @settingsUnlink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kaldır'**
+  String get settingsUnlink;
+
+  /// No description provided for @settingsUnlinkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kaldırmak üzeresin'**
+  String get settingsUnlinkTitle;
+
+  /// No description provided for @settingsUnlinkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak alanınız ikiniz için de hemen kapanır: cevaplar, oyunlar, anılar ve fotoğraflar artık görünmez. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir; sonra kalıcı olarak silinir.'**
+  String get settingsUnlinkBody;
+
+  /// No description provided for @settingsUnlinkExportFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce verilerimi indir'**
+  String get settingsUnlinkExportFirst;
+
+  /// No description provided for @settingsUnlinkConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kaldırılsın mı?'**
+  String get settingsUnlinkConfirmTitle;
+
+  /// No description provided for @settingsUnlinkConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin de ortak alana erişemeyecek.'**
+  String get settingsUnlinkConfirmBody;
+
+  /// No description provided for @settingsUnlinkWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'kaldır'**
+  String get settingsUnlinkWord;
+
+  /// No description provided for @settingsUnlinked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kaldırıldı.'**
+  String get settingsUnlinked;
+
+  /// No description provided for @settingsSectionQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular'**
+  String get settingsSectionQuestions;
+
+  /// No description provided for @settingsFlirty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Flörtöz sorular'**
+  String get settingsFlirty;
+
+  /// No description provided for @settingsFlirtyOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de açarsanız gelir. Partnerin seçimini göremez.'**
+  String get settingsFlirtyOff;
+
+  /// No description provided for @settingsFlirtyMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.'**
+  String get settingsFlirtyMine;
+
+  /// No description provided for @settingsFlirtyMutual.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de açtınız. Flörtöz sorular gelebilir.'**
+  String get settingsFlirtyMutual;
+
+  /// No description provided for @settingsSectionNotifications.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler'**
+  String get settingsSectionNotifications;
+
+  /// No description provided for @settingsPushAllow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimlere izin ver'**
+  String get settingsPushAllow;
+
+  /// No description provided for @settingsPushAllowDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.'**
+  String get settingsPushAllowDetail;
+
+  /// No description provided for @settingsPushDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler kapalı'**
+  String get settingsPushDenied;
+
+  /// No description provided for @settingsPushDeniedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonunun ayarlarından ATCHA için açabilirsin.'**
+  String get settingsPushDeniedDetail;
+
+  /// No description provided for @settingsPushUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sürümde bildirim yok'**
+  String get settingsPushUnavailable;
+
+  /// No description provided for @settingsPushUnavailableDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim altyapısı bu kurulumda yapılandırılmamış.'**
+  String get settingsPushUnavailableDetail;
+
+  /// No description provided for @settingsNotifDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu'**
+  String get settingsNotifDaily;
+
+  /// No description provided for @settingsNotifPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerinin hareketleri'**
+  String get settingsNotifPartner;
+
+  /// No description provided for @settingsNotifPartnerDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.'**
+  String get settingsNotifPartnerDetail;
+
+  /// No description provided for @settingsNotifMilestones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel günler'**
+  String get settingsNotifMilestones;
+
+  /// No description provided for @settingsNotifReminder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nazik hatırlatma'**
+  String get settingsNotifReminder;
+
+  /// No description provided for @settingsNotifReminderDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.'**
+  String get settingsNotifReminderDetail;
+
+  /// No description provided for @settingsSectionPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium'**
+  String get settingsSectionPremium;
+
+  /// No description provided for @settingsPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'ATCHA Premium'**
+  String get settingsPremium;
+
+  /// No description provided for @settingsPremiumOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsPremiumOn;
+
+  /// No description provided for @settingsSectionData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik ve veriler'**
+  String get settingsSectionData;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verilerimi indir'**
+  String get settingsExport;
+
+  /// No description provided for @settingsExportDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar, anılar, önemli günler ve 7 gün geçerli fotoğraf bağlantıları (JSON).'**
+  String get settingsExportDetail;
+
+  /// No description provided for @settingsExportReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verilerin hazır.'**
+  String get settingsExportReady;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yap'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignOutTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yapılsın mı?'**
+  String get settingsSignOutTitle;
+
+  /// No description provided for @settingsSignOutBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiçbir şey silinmez; tekrar giriş yaptığında her şey burada.'**
+  String get settingsSignOutBody;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabımı sil'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın silinsin mi?'**
+  String get settingsDeleteTitle;
+
+  /// No description provided for @settingsDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın ve ortak alanınız kalıcı olarak silinir: cevaplar, oyunlar, anılar ve fotoğraflar. Partnerin alanın kapatıldığını görür. Aboneliğin varsa mağaza ayarlarından ayrıca iptal etmelisin. Bu işlem geri alınamaz.'**
+  String get settingsDeleteBody;
+
+  /// No description provided for @settingsDeleteWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'sil'**
+  String get settingsDeleteWord;
+
+  /// No description provided for @settingsDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabımı kalıcı olarak sil'**
+  String get settingsDeleteConfirm;
+
+  /// No description provided for @pushPromptTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açılınca haber verelim mi?'**
+  String get pushPromptTitle;
+
+  /// No description provided for @pushPromptBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar\'dan istediğin zaman değiştirebilirsin.'**
+  String get pushPromptBody;
+
+  /// No description provided for @pushPromptAllow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimleri aç'**
+  String get pushPromptAllow;
+
+  /// No description provided for @pushPromptLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get pushPromptLater;
 }
 
 class _AppLocalizationsDelegate

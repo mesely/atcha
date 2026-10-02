@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../design/design.dart';
+import '../features/notifications/presentation/push_coordinator.dart';
+import '../features/premium/data/purchase_coordinator.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'env.dart';
 import 'router.dart';
@@ -23,6 +25,12 @@ class AtchaApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // App-wide: store transactions can arrive at any time (renewals,
+    // Ask-to-Buy approvals, restores) and are verified with the server.
+    ref
+      ..watch(purchaseCoordinatorProvider)
+      // Keeps the device registered and opens tapped notifications.
+      ..watch(pushCoordinatorProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
