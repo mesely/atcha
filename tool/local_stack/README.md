@@ -36,6 +36,12 @@ function and refuses with `503 store_not_configured` without credentials.
 `SUPABASE_BIN` can select a CLI executable. Run one UI suite at a time on
 macOS to avoid CPU contention and request timeouts in Docker.
 
+Startup verifies real OTP delivery and its HTML template, signs in with
+the emailed code, queries the Storage API, and checks the authenticated
+purchase refusal. Repeat these checks with
+`node tool/local_stack/verify.mjs "$ATCHA_STACK_ENV"`; the script restricts
+itself to localhost and prints outcomes without exposing keys or codes.
+
 Edge function checks also need Deno on `PATH`:
 
 ```sh

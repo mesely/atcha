@@ -82,4 +82,5 @@ fs.writeFileSync(path.join(state, 'env'), [
 ].join('\n'), { mode: 0o600 });
 JS
 curl -fsS --max-time 5 http://127.0.0.1:55324/health >/dev/null
+node "$HERE/verify.mjs" "$STATE/env"
 echo "Fresh stack ready. Use ATCHA_STACK_ENV=$STATE/env for backend and Flutter E2E tests."
