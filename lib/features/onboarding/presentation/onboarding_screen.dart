@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../couple/domain/invite.dart';
 import '../../couple/presentation/connected_moment.dart';
 import '../../couple/presentation/widgets/enter_code_panel.dart';
 import '../../couple/presentation/widgets/invite_panel.dart';
+import '../../couple/presentation/widgets/pair_mark.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
@@ -32,6 +34,12 @@ class OnboardingScreen extends ConsumerWidget {
   /// Steps: 0 name, 1 us (start date), 2 connect.
   static const connectStep = 2;
   static const nameMaxLength = 40;
+
+  /// The art object at the head of a step.
+  static const double artSize = AtchaSpace.x5l + AtchaSpace.xl;
+
+  /// The small object on the long-distance tile.
+  static const double tileArtSize = AtchaSpace.x3l + AtchaSpace.sm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -349,12 +357,14 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       ],
       children: [
         FlowHeader(
+          art: _NamePreview(name: _name.text.trim()),
           title: l10n.onboardingNameTitle,
           body: l10n.onboardingNameBody,
         ),
         const SizedBox(height: AtchaSpace.x2l),
         AutofillGroup(
           child: AtchaTextField(
+            leading: AtchaIcons.profile,
             controller: _name,
             hint: l10n.onboardingNameHint,
             autofillHints: const [AutofillHints.givenName],
@@ -388,20 +398,48 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
         ),
       ],
       children: [
-        FlowHeader(title: l10n.onboardingUsTitle, body: l10n.onboardingUsBody),
+        FlowHeader(
+          art: const ArtObject(
+            AtchaObject.spiralCalendar,
+            size: OnboardingScreen.artSize,
+          ),
+          title: l10n.onboardingUsTitle,
+          body: l10n.onboardingUsBody,
+        ),
         const SizedBox(height: AtchaSpace.x2l),
         StartDateField(
           value: _draft.relationshipStart,
           today: _today,
           onPressed: _pickDate,
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        AtchaSwitchTile(
-          title: l10n.onboardingLongDistance,
-          subtitle: l10n.onboardingLongDistanceDetail,
-          value: _draft.longDistance,
-          divider: false,
-          onChanged: (v) => _update(_draft.copyWith(longDistance: v)),
+        const SizedBox(height: AtchaSpace.lg),
+        GlassSurface(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AtchaSpace.md,
+            AtchaSpace.xs,
+            AtchaSpace.lg,
+            AtchaSpace.xs,
+          ),
+          child: Row(
+            children: [
+              ArtObject(
+                AtchaObject.airplane,
+                size: OnboardingScreen.tileArtSize,
+                shadow: false,
+                glowColor: context.colors.champagne,
+              ),
+              const SizedBox(width: AtchaSpace.xs),
+              Expanded(
+                child: AtchaSwitchTile(
+                  title: l10n.onboardingLongDistance,
+                  subtitle: l10n.onboardingLongDistanceDetail,
+                  value: _draft.longDistance,
+                  divider: false,
+                  onChanged: (v) => _update(_draft.copyWith(longDistance: v)),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -458,6 +496,29 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       ),
     };
   }
+}
+
+/// Your circle, set with the initial of the name as it is typed, beside
+/// the empty circle your partner will fill: the brand mark, half drawn.
+class _NamePreview extends StatelessWidget {
+  const _NamePreview({required this.name});
+
+  final String name;
+
+  static const double size = AtchaSpace.x4l + AtchaSpace.sm;
+
+  @override
+  Widget build(BuildContext context) => FlowGlow(
+    child: Padding(
+      padding: const EdgeInsets.all(AtchaSpace.sm),
+      child: PairMark(
+        size: size,
+        yourName: name.isEmpty ? null : name,
+        reserveTravel: false,
+        semanticLabel: name.isEmpty ? null : context.l10n.onboardingNamePreview,
+      ),
+    ),
+  );
 }
 
 /// Back arrow and the three-segment progress line.

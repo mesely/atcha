@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart' show PageView;
+
 import 'support/screens.dart';
 
 /// Welcome, sign-in and the e-mail code.
@@ -8,10 +10,33 @@ void main() {
   surface('auth', () {
     shot(
       'welcome',
-      note: 'First launch, signed out.',
+      note: 'First launch, signed out: story page 1, one question a day.',
       world: ScreenWorld.signedOut,
       at: Routes.welcome,
     );
+
+    for (final (page, note) in [
+      (2, 'Story page 2: answer privately, it stays sealed.'),
+      (3, 'Story page 3: reveal together.'),
+      (4, 'Story page 4: your story grows.'),
+    ]) {
+      shot(
+        'welcome_$page',
+        note: note,
+        world: ScreenWorld.signedOut,
+        at: Routes.welcome,
+        act: (s) async {
+          for (var i = 1; i < page; i++) {
+            await s.tester.fling(
+              find.byType(PageView),
+              const Offset(-300, 0),
+              1000,
+            );
+            await s.settle();
+          }
+        },
+      );
+    }
 
     shot(
       'sign_in_idle',

@@ -3021,4 +3021,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String todayModuleYourTurn(int done, int total) {
     return 'Sıra sende · $done/$total';
   }
+
+  @override
+  String get welcomeStoryBody1 => 'Günde tek bir soru, yalnızca ikiniz için.';
+
+  @override
+  String get welcomeStoryTitle2 => 'Önce kendin cevapla.';
+
+  @override
+  String get welcomeStoryBody2 =>
+      'Cevabın mühürlenir. Partnerin de yazana kadar kimse göremez.';
+
+  @override
+  String get welcomeStoryTitle3 => 'Sonra birlikte açın.';
+
+  @override
+  String get welcomeStoryBody3 =>
+      'İkiniz de yazınca cevaplar aynı anda açılır. Gülün, şaşırın, konuşun.';
+
+  @override
+  String get welcomeStoryTitle4 => 'Hikâyeniz büyüsün.';
+
+  @override
+  String get welcomeStoryBody4 =>
+      'Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde birikir.';
+
+  @override
+  String welcomePage(int page, int total) {
+    return 'Hikâye $page/$total';
+  }
+
+  @override
+  String get onboardingNamePreview => 'Partnerin seni böyle görecek.';
+
+  @override
+  String get onboardingDateEmpty =>
+      'Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.';
+
+  @override
+  String get onboardingDaysLabel => 'Birlikte';
+
+  @override
+  String get connectCodeHint => '8 karakter. Kodlarda 0, O, 1 ve I yok.';
+
+  @override
+  String connectCodeCount(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String get connectWaitingFor => 'Partnerini bekliyoruz';
 }

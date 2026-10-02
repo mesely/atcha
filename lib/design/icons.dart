@@ -195,6 +195,10 @@ abstract final class AtchaIcons {
   static const IconData home = FPhosphorIcons.house;
   static const IconData moon = FPhosphorIcons.moon;
 
+  // Sign-in providers (their marks, filled).
+  static const IconData apple = FPhosphorFillIcons.appleLogo;
+  static const IconData google = FPhosphorFillIcons.googleLogo;
+
   // Moods and things (date ideas, art captions).
   static const IconData coffee = FPhosphorIcons.coffee;
   static const IconData wine = FPhosphorIcons.wine;

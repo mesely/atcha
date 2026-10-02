@@ -253,8 +253,9 @@ class EnvelopeSlot extends StatelessWidget {
                 textScaler: TextScaler.noScaling,
                 style: context.type.title3.copyWith(
                   fontSize: h * 0.18,
-                  color: (onPaper ? colors.roseDeep : colors.rose)
-                      .withValues(alpha: 0.7),
+                  color: (onPaper ? colors.roseDeep : colors.rose).withValues(
+                    alpha: 0.7,
+                  ),
                 ),
               ),
             ],

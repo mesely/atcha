@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/env.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
 import '../data/auth_repository.dart';
@@ -19,6 +20,9 @@ class SignInScreen extends ConsumerStatefulWidget {
 
   /// Providers to offer. Null: whatever this build enables.
   final List<SocialProvider>? providers;
+
+  /// The key on its glow at the head of the screen.
+  static const double artSize = AtchaSpace.x5l + AtchaSpace.xl;
 
   static List<SocialProvider> get enabledProviders => [
     if (Env.appleSignInEnabled &&
@@ -128,12 +132,22 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         actions: [
           AtchaButton.primary(
             label: l10n.authSendCode,
+            icon: AtchaIcons.send,
             loading: _sending,
+            haptic: AtchaHaptic.light,
             onPressed: _valid && _socialBusy == null ? _send : null,
           ),
         ],
         children: [
-          FlowHeader(title: l10n.authEmailTitle, body: l10n.authEmailBody),
+          FlowHeader(
+            art: ArtObject(
+              AtchaObject.oldKey,
+              size: SignInScreen.artSize,
+              glowColor: context.colors.champagne,
+            ),
+            title: l10n.authEmailTitle,
+            body: l10n.authEmailBody,
+          ),
           const SizedBox(height: AtchaSpace.x2l),
           AutofillGroup(
             child: AtchaTextField(
@@ -141,6 +155,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               focusNode: _focus,
               label: l10n.authEmailLabel,
               hint: l10n.authEmailHint,
+              leading: AtchaIcons.mail,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.go,
               autofillHints: const [AutofillHints.email],
@@ -151,22 +166,33 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               onSubmitted: (_) => _send(),
             ),
           ),
-          if (_error != null) ...[
-            const SizedBox(height: AtchaSpace.md),
-            FieldMessage(_error!),
-          ],
-          const SizedBox(height: AtchaSpace.xl),
+          AnimatedSize(
+            duration: context.motion.base,
+            curve: context.motion.curve,
+            alignment: Alignment.topCenter,
+            child: _error == null
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.only(top: AtchaSpace.lg),
+                    child: FlowNotice(message: _error!),
+                  ),
+          ),
+          const SizedBox(height: AtchaSpace.lg),
           _PrivacyNote(text: l10n.authPrivacyNote),
           if (providers.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.x2l),
             _OrDivider(label: l10n.authOrDivider),
-            const SizedBox(height: AtchaSpace.x2l),
+            const SizedBox(height: AtchaSpace.xl),
             for (final (i, provider) in providers.indexed) ...[
               if (i > 0) const SizedBox(height: AtchaSpace.md),
               AtchaButton.secondary(
                 label: switch (provider) {
                   SocialProvider.apple => l10n.authContinueApple,
                   SocialProvider.google => l10n.authContinueGoogle,
+                },
+                icon: switch (provider) {
+                  SocialProvider.apple => AtchaIcons.apple,
+                  SocialProvider.google => AtchaIcons.google,
                 },
                 loading: _socialBusy == provider,
                 onPressed: _sending ? null : () => _social(provider),
@@ -191,18 +217,18 @@ class _PrivacyNote extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 1),
+          padding: const EdgeInsets.only(top: AtchaSpace.xxs),
           child: Icon(
-            AtchaIcons.lock,
+            AtchaIcons.privacy,
             size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: colors.textTertiary,
+            color: colors.rose,
           ),
         ),
         const SizedBox(width: AtchaSpace.sm),
         Expanded(
           child: Text(
             text,
-            style: context.type.caption.copyWith(color: colors.textTertiary),
+            style: context.type.footnote.copyWith(color: colors.textTertiary),
           ),
         ),
       ],

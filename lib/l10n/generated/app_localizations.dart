@@ -4903,6 +4903,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıra sende · {done}/{total}'**
   String todayModuleYourTurn(int done, int total);
+
+  /// No description provided for @welcomeStoryBody1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günde tek bir soru, yalnızca ikiniz için.'**
+  String get welcomeStoryBody1;
+
+  /// No description provided for @welcomeStoryTitle2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce kendin cevapla.'**
+  String get welcomeStoryTitle2;
+
+  /// No description provided for @welcomeStoryBody2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın mühürlenir. Partnerin de yazana kadar kimse göremez.'**
+  String get welcomeStoryBody2;
+
+  /// No description provided for @welcomeStoryTitle3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra birlikte açın.'**
+  String get welcomeStoryTitle3;
+
+  /// No description provided for @welcomeStoryBody3.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de yazınca cevaplar aynı anda açılır. Gülün, şaşırın, konuşun.'**
+  String get welcomeStoryBody3;
+
+  /// No description provided for @welcomeStoryTitle4.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyeniz büyüsün.'**
+  String get welcomeStoryTitle4;
+
+  /// No description provided for @welcomeStoryBody4.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde birikir.'**
+  String get welcomeStoryBody4;
+
+  /// No description provided for @welcomePage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâye {page}/{total}'**
+  String welcomePage(int page, int total);
+
+  /// No description provided for @onboardingNamePreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin seni böyle görecek.'**
+  String get onboardingNamePreview;
+
+  /// No description provided for @onboardingDateEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.'**
+  String get onboardingDateEmpty;
+
+  /// No description provided for @onboardingDaysLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte'**
+  String get onboardingDaysLabel;
+
+  /// No description provided for @connectCodeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'8 karakter. Kodlarda 0, O, 1 ve I yok.'**
+  String get connectCodeHint;
+
+  /// No description provided for @connectCodeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}/{total}'**
+  String connectCodeCount(int count, int total);
+
+  /// No description provided for @connectWaitingFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerini bekliyoruz'**
+  String get connectWaitingFor;
 }
 
 class _AppLocalizationsDelegate
