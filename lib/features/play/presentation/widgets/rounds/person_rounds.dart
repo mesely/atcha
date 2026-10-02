@@ -244,6 +244,10 @@ class RoundOptionRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? fill
+              : partner && !onPaper
+              ? colors.wine900.withValues(
+                  alpha: state.highlighted ? 0.82 : 0.68,
+                )
               : ink.withValues(
                   alpha: state.highlighted ? 0.08 : (onPaper ? 0.04 : 0.06),
                 ),
@@ -252,7 +256,7 @@ class RoundOptionRow extends StatelessWidget {
             color: selected
                 ? fill
                 : partner && !onPaper
-                ? colors.rose.withValues(alpha: 0.3)
+                ? colors.rose.withValues(alpha: 0.65)
                 : context.hairline,
           ),
         ),
@@ -277,12 +281,22 @@ class RoundOptionRow extends StatelessWidget {
             const SizedBox(width: AtchaSpace.sm),
             AnimatedSwitcher(
               duration: motion.base,
-              child: Icon(
-                selected ? AtchaIcons.checkFill : AtchaIcons.check,
-                key: ValueKey(selected),
-                size: AtchaIcons.size,
-                color: selected ? fillInk : ink.withValues(alpha: 0.0),
-              ),
+              child: selected
+                  ? Icon(
+                      AtchaIcons.checkFill,
+                      key: const ValueKey(true),
+                      size: AtchaIcons.size,
+                      color: fillInk,
+                    )
+                  : Container(
+                      key: const ValueKey(false),
+                      width: AtchaIcons.size,
+                      height: AtchaIcons.size,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: context.inkSecondary),
+                      ),
+                    ),
             ),
           ],
         ),

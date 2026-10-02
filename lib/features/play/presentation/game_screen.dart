@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../question/domain/activity_item.dart';
 import '../../session/presentation/session_controller.dart';
@@ -15,6 +16,7 @@ import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
+import 'widgets/rounds/round_look.dart';
 
 /// One game family: how it works, which topic, and "Başla". Locked topics
 /// stay visible and open the paywall; everything else is enforced again by
@@ -129,11 +131,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final partner = session?.partner?.firstName ?? '';
     final partnerName = partner.isEmpty ? l10n.partnerFallbackName : partner;
     final connected = session?.isConnected ?? false;
-    final how = switch (game.mode) {
-      CompareMode.predict => l10n.gameHowPredict(partnerName),
-      CompareMode.match => l10n.gameHowMatch,
-      CompareMode.who => l10n.gameHowWho,
-    };
+    final look = RoundLook.of(game.id);
+    final how = look.guessFirst
+        ? l10n.gameHowGuessFirst(partnerName)
+        : switch (game.mode) {
+            CompareMode.predict => l10n.gameHowPredict(partnerName),
+            CompareMode.match => l10n.gameHowMatch,
+            CompareMode.who => l10n.gameHowWho,
+          };
     final open = game.openPacks;
     final selected = _pack == null || open.any((p) => p.id == _pack)
         ? _pack
@@ -168,14 +173,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ],
       ),
       children: [
-        AtchaPageTitle(
-          eyebrow: Eyebrow.parts([
-            playModeLabel(l10n, game.mode),
-            l10n.playRoundSize(game.roundSize),
-          ]),
-          title: localized(context, game.title),
-          lead: how,
+        Row(
+          children: [
+            Expanded(
+              child: Eyebrow.parts([
+                playModeLabel(l10n, game.mode),
+                l10n.playRoundSize(game.roundSize),
+              ]),
+            ),
+            ArtObject(
+              AtchaObject.forGameType(game.id),
+              tilt: 8,
+              glowColor: look.world(context).ink,
+            ),
+          ],
         ),
+        AtchaPageTitle(title: localized(context, game.title), lead: how),
         const SizedBox(height: AtchaSpace.x2l),
         SectionHeader(title: l10n.gamePackTitle),
         const SizedBox(height: AtchaSpace.md),
