@@ -11,17 +11,24 @@ see its commit message for every resolution and why.
 
 | Workstream | State | Open findings (from rendered screens) |
 |---|---|---|
-| A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, "Biraz daha biz" modules | modules are four near-identical wine tiles with corner art; subtitles truncate at 360 pt; lower half of unanswered states still thin |
-| B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | intro topic tiles sit under the pinned "Başla" bar; intro lacks the question/topic counts |
-| C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
-| D Memories + dates | Memories: photo-led gallery with month dividers, editorial detail, full-screen viewer, fast-save fix (other session, `a9593c7`); 'Anı ekle' moved into the gallery header (no overlap, `f91f385`). Important Dates: countdown hero, anniversary row, calendar tiles by month, art kind picker, recovered from the D worktree WIP (`6c814aa`), with the 29 Feb → 28 Feb plan tests | harness `memories`, `dates` (0 failures) |
-| E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); no widget tests yet for Insights/Saved screens |
-| F Onboarding/auth/connect | partial WIP salvaged on `claude/funny-davinci-32y33k-wip-f-onboarding` (not merged) | |
-| G Premium/settings/notifications | to do | |
+| A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, editorial "Biraz daha biz" spread. Nits closed in `c1146bb` (guess step fits four options above the iPhone fold; sealed wait ends with a "Beklerken" run: a game or a memory) and `81f8f55` (custom-question options written on the question's paper, not form fields) | small Android 360: option D of a four-option guess peeks above the bottom bar (page scrolls) |
+| B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | critic pass pending |
+| C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | critic pass pending |
+| D Memories + dates | Photo-led gallery with month dividers, editorial detail, full-screen viewer; "Anı ekle" in the header; a save keeps its controller alive until every photo lands (`11de860`). Important Dates: countdown hero, anniversary row, calendar tiles, art kind picker; 29 Feb → 28 Feb plan tests | done |
+| E Biz + insights + saved | Biz hero, upcoming strip, memories strip, insights + saved teasers, timeline; Insights (no scores); Saved (editorial cards, undo). Widget tests for both screens (`89773f8`) | done |
+| F Onboarding/auth/connect | Merged `d2034b4` + `e4b5dbe`: tests follow the new layout, welcome copy keeps room at 2x text, goldens settle their art | done |
+| G Premium/settings/notifications | Merged `63a1a55` (agent branch on `e4b5dbe`): paywall (champagne hero, for-both note, feature shelf, plan cards, status panels, active state), settings (couple header, grouped sections, private flirty consent as two circles, partner-left card, licenses), notification screen with permission states, profile photo upload/remove, restyled push prompt. Purchase flow unchanged (verify before complete, launch queue, refresh on open); "kaldır"/"sil" confirmations unchanged | savings not shown (StoreProduct has no raw price) |
 
-Verified at `0fd76d2`: `flutter analyze` clean; `flutter test` 704 passed;
-harness `today`, `answer`, `rounds`, `play` render with no broken state
-(after `084b046`).
+Verified at `63a1a55` (after the G merge): `flutter analyze` clean;
+`flutter test` 730 passed. Fresh-stack E2E 17/17 at `11de860`
+(`STORAGE_MODE=api`, `FUNCTIONS_MODE=deno`). Golden handling: every diff
+is classified (A intentional / B environment / C harness / D wrong state /
+E regression) and only A updates are committed; the image-decode race
+(class C) is fixed by `settleImages()` before every screen golden.
+
+Next: full-device harness → independent visual critic → fixes → full
+verification (backend with/without seed, Deno, fresh E2E, web smoke) →
+docs.
 
 ## Wave 2 takeover: recovery log (2026-10-02)
 
