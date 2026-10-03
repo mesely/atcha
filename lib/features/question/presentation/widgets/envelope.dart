@@ -160,7 +160,16 @@ class _EnvelopePainter extends CustomPainter {
       }
     }
     wax.close();
-    canvas.drawShadow(wax, shadow, w * 0.02, false);
+    // The seal's shadow is a blurred copy, not canvas.drawShadow: Skia's
+    // shadow fallback for this lobed (non-convex) outline never finished
+    // rasterizing at 1x under a rotation (the web layouts froze on it).
+    final lift = w * 0.02;
+    canvas.drawPath(
+      wax.shift(Offset(0, lift * 0.5)),
+      Paint()
+        ..color = shadow
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, lift * 0.5),
+    );
     canvas.drawPath(
       wax,
       Paint()
