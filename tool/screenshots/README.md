@@ -19,6 +19,20 @@ SCREENS_DEVICES=full tool/screenshots/run.sh # all five devices
 tool/screenshots/run.sh rounds -- --plain-name predict   # filter states
 ```
 
+### The full sweep (all five devices, both themes)
+
+```sh
+tool/screenshots/sweep.sh                    # both themes, every surface, five devices
+SWEEP_THEMES=yellow tool/screenshots/sweep.sh today
+```
+
+One `flutter test` process per surface, each under a timeout
+(`SWEEP_TIMEOUT`, default 900 s); a surface that times out is retried one
+device at a time. Every batch is a row in `screenshots/_sweep.md` (and
+`screenshots/yellow/_sweep.md`): result, tests passed/failed, PNGs, time.
+Exits non-zero if any batch failed or timed out. (Running every surface on
+every device in one process grew until it stalled; batching fixed that.)
+
 `run.sh` removes the surface's previous PNGs (unless you filter), runs
 `flutter test --no-pub screens_test/<surface>_screens_test.dart`, then builds
 the sheets. Plain `flutter test screens_test` (or one file) works too; then
