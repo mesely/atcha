@@ -1,8 +1,11 @@
 # ATCHA design system
 
-The wine world: deep burgundy, ivory paper, rose for the partner,
-champagne for premium, Inter for every word and one restrained serif for a
-few emotional moments. `docs/design-direction.md` holds the intent; this
+Two themes, one language. **Bordo** (red, the default): a deep, lit
+ruby/berry world, ivory paper, rose for the partner, champagne for
+premium. **Güneş** (yellow): a light, sunlit world of #F8CD5E and its
+paler tints, white-cream paper, coral warmth, deep amber ink, gold for
+premium. Inter for every word and one restrained serif for a few
+emotional moments. `docs/design-direction.md` holds the intent; this
 file holds the exact tokens, components and rules. Binding for every
 screen. Feature code never uses raw values: import
 `package:atcha/design/design.dart` and read `context.colors`,
@@ -11,10 +14,13 @@ screen. Feature code never uses raw values: import
 
 ## How the system is wired
 
-- **One identity theme.** `buildAtchaTheme()` returns the same wine theme
-  for light and dark system modes (`ThemeData.brightness` is dark in both,
-  so status-bar icons and keyboards are light). `lib/app/app.dart` passes a
-  single `theme`.
+- **Two themes, chosen on the device.** `buildAtchaTheme(variant)` builds
+  red (`ThemeData.brightness` dark: light status-bar icons) or yellow
+  (brightness light: dark icons). The choice is a device setting
+  (`themeChoiceProvider` in `lib/app/theme_choice.dart`, stored in
+  SharedPreferences under `design.theme`, never sent to the server);
+  Settings → Görünüm switches it live. It is not tied to the system's
+  light/dark mode.
 - **Every route sits on the backdrop.** Scaffolds are transparent; the
   theme's page transitions (`AtchaPageTransitionsBuilder`) paint an
   `AtchaBackdrop` (gradient, glows, grain) beneath each page, so a pushed
@@ -41,130 +47,109 @@ screen. Feature code never uses raw values: import
 
 ## Color
 
-### Palette (`AtchaPalette`, the only place hex values live)
+### Themes and tones (`AtchaTones`, the only place hex values live)
 
-| Token | Hex | Use |
+A theme is one `AtchaTones` set; `AtchaColors.fromTones` derives every role
+from it, and `AtchaPalette` keeps the red set as constants for const
+contexts. Two groups of tones:
+
+- **World roles**: the page itself. `world`, `worldRaised`,
+  `worldTop/Mid/Bottom` (the backdrop gradient), `glowMain`/`glowSecond`
+  (its two lights), `textPrimary/Secondary/Tertiary`, `line`, glass
+  (`glassBase`, `glassAlpha`, `glassSheen`), `accent` (warmth that reads on
+  the world), `champagneOnWorld`, `sageOnWorld`, `terracottaOnWorld`, the
+  main action (`actionTop/Bottom`, `onAction`), the selected state
+  (`selectedFill`, `onSelected`) and your circle (`youFill`, `onYou`).
+- **Deep ramp, warm tints, paper**: `w950…w500` (ink, dark fills, scrims
+  over photos, shadows; in red also the world), `rose300/rose200/blush100`
+  (pale warmth: fills, veils, glows), `roseDeep` (warmth on paper),
+  `ivory50/100/200` (paper), `champagne` (premium gold as a fill),
+  `onPaper…`, `shadow`, `inkTop/inkBottom` (actions on paper) and one
+  `(ink, tile)` pair per game family.
+
+| Role | Bordo (red) | Güneş (yellow) |
 |---|---|---|
-| wine950 | `#170609` | deepest: glass base, scrim, gaps |
-| wine900 | `#22090F` | app background (`background.primary`) |
-| wine850 | `#2B0D15` | background secondary, top of the gradient |
-| wine800 | `#361220` | surface |
-| wine700 | `#4A1A2B` | raised surface, sheets, toasts |
-| wine600 | `#64253A` | strong border, pressed |
-| wine500 | `#84324C` | deep rose, the glow behind a stage |
-| rose300 | `#E7A9B0` | partner, warmth, reactions, the accent |
-| rose200 | `#F2C9CB` | light rose |
-| blush100 | `#F8E3E0` | blush tint |
-| roseDeep | `#A44A62` | rose that reads on paper (partner ring, accent on paper) |
-| ivory50 | `#FBF5EE` | primary text on wine, lit edge of paper, primary button |
-| ivory100 | `#F4EADF` | paper |
-| ivory200 | `#E9DACA` | paper in shade, stacked sheets |
-| champagne | `#E9C38F` | premium, celebration (sparingly) |
-| sage | `#9DBF9E` | agree, green flag, success |
-| terracotta | `#E08A6D` | differ, red flag, error (never alarming) |
-| textSecondaryOnWine | `#D9C4BE` | |
-| textTertiaryOnWine | `#A88E8C` | |
-| onPaper | `#2A0E17` | text on paper |
-| onPaperSecondary | `#6B4A50` | |
-| onPaperTertiary | `#7D5C62` | meta on paper (added for 4.9:1) |
+| world / top → bottom | `#330B1C` / `#5A1631` → `#2D0A17` | `#FFF0C9` / `#FFF8E4` → `#FDE5A6` |
+| glow main / second | `#B4345A` / `#88254A` | `#F8CD5E` / `#F9B98A` |
+| text primary / secondary / tertiary | `#FFF8F2` / `#EED6DB` / `#C9A6B1` | `#3A2405` / `#5E4119` / `#76552A` |
+| accent (partner, warmth) | `#F4A9BA` | `#A0361F` |
+| main action (gradient → words) | `#FFF3EF`→`#F6D2D9` / `#360B1A` | `#A65A14`→`#7A400B` / `#FFF8EA` |
+| selected fill / words | `#FCE6EA` / `#360B1A` | `#F8CD5E` / `#3A2405` |
+| your circle / initial | `#FFF1EC` / `#360B1A` | `#6E3D0C` / `#FFF8EA` |
+| paper / ink on paper | `#F8EDE3` / `#2E0A19` | `#FFFCF4` / `#3A2405` |
+| ink (actions on paper) | `#7A2042`→`#4A1028` | `#A65A14`→`#7A400B` |
+| premium on world / as fill | `#F0C890` / `#F0C890` | `#8A5A00` / `#F2B33D` |
+
+Red keeps its deep, romantic world; its whites are softened: the main
+action, selected states and your circle are blush-lit rather than stark
+ivory, and paper carries a warm wash (`paperGradient`).
 
 ### Roles (`AtchaColors`, `context.colors`)
 
-The historic fields stay so feature code compiles; they now mean:
+Use the role that says what the color is *for*; then both themes are
+right:
 
-| Field | Value | Meaning now |
-|---|---|---|
-| backgroundPrimary / Secondary | wine900 / wine850 | page colors (the backdrop paints them) |
-| surfacePrimary / Secondary / Elevated | wine800 / `#3E1525` / wine700 | solid wine surfaces |
-| **surfaceInverse** | ivory100 | **paper** |
-| textPrimary / Secondary / Tertiary | ivory50 / `#D9C4BE` / `#A88E8C` | text on wine |
-| **textOnInverse / textOnInverseSecondary** | onPaper / onPaperSecondary | **ink on paper** |
-| borderSubtle | ivory 12 % | hairlines on wine |
-| borderStrong | ivory50 | focus ring, strong outline |
-| accentPrimary / accentSubtle | rose300 / rose 14 % | the one accent per view |
-| accentOnInverse | roseDeep | the accent on paper |
-| success / warning / error | sage / champagne / terracotta | always with icon and text |
-| scrim | wine950 60 % | behind sheets and dialogs |
+| You are drawing… | Use |
+|---|---|
+| words, icons on the page | `textPrimary/Secondary/Tertiary`, or `context.ink…` (follows paper and photos) |
+| warmth on the page (partner ring, selected reaction, an eyebrow) | `rose` (`accentPrimary`) |
+| a warm **fill** under dark words (partner card, warm pill) | `roseFill`, `roseLight` |
+| words on a `rose` fill | `onRose` |
+| the main action on the page | `actionGradient` + `onAction` (AtchaButton.primary does this) |
+| a selected chip, coin or tile on the page | `selectedFill` + `onSelected` |
+| an action or dark fill on paper | `ink`, `inkGradient` (+ `paperHighlight` words) |
+| a ring that parts a circle from the page | `backgroundPrimary` |
+| a raised tile/placeholder on the page | `surfacePrimary`, `raisedGradient` |
+| a family's ink used as a fill | words: `onFamilyInk` |
+| words over a photo | `photoScrim(a)` under, `onPhoto` on top; controls over a cover inside `PhotoScope` |
+| art (not photos) fading into the page | `settle(a)` |
+| shadows | `shade(a)`, `paperShadow`, `floatingShadow`, `glowShadow(c)` |
+| premium | words/icons `champagne`; fills `champagneFill` + `onChampagne` |
+| your circle | `you` + `onYou`; partner ring `partner` (`partnerOnPaper` on paper) |
 
-New roles (getters): `paper`, `paperHighlight`, `paperShade`, `onPaper`,
-`onPaperSecondary`, `onPaperTertiary`, `paperBorder`; `glass`,
-`glassStrong`, `glassBorder`, `glassHighlight`; `glow`, `glowRose`,
-`glowChampagne`; `rose`, `roseLight`, `roseDeep`, `blush`, `champagne`,
-`sage`, `terracotta`; `you` (ivory), `partner` (rose), `partnerOnPaper`;
-the wine ramp `wine950…wine500`; `placeholder(OnInverse)`,
-`pressOverlay(OnInverse)`.
+Avoid the fixed ramp (`wine950…wine500`) for anything that depends on the
+page: it is deep in both themes (fine for ink on paper, scrims over photos
+and dark fills on paper), but on yellow's light page a "world-colored"
+`wine900` would be a dark block.
 
-Depth: `paperShadow` (a wide warm low shadow plus a tight contact shadow),
-`floatingShadow` (toasts, floating pills, the wide nav pill),
-`glowShadow(color)` (a soft colored halo: the premium button, a selected
-tile), `floatingBorder`.
+Also: `paper`, `paperHighlight`, `paperShade`, `paperBorder`,
+`paperGradient`; `glass`, `glassStrong`, `glassBorder`, `glassHighlight`;
+`glow`, `glowRose`, `glowChampagne`; `heroGradient`; `isLight`;
+`placeholder(OnInverse)`, `pressOverlay(OnInverse)`.
 
-**Accents, deliberately:** at most one strong accent per view. Rose means
-the partner and warmth (partner ring, selected reaction, the reveal rule,
-switches). Champagne means premium and celebration only. Sage and
-terracotta only where meaning needs them (agree/differ, flags, success,
-error). Information never relies on color alone.
+**Accents, deliberately:** at most one strong accent per view. Rose/coral
+means the partner and warmth. Premium gold means premium and celebration
+only. Sage and terracotta only where meaning needs them (agree/differ,
+flags, success, error). Information never relies on color alone.
+
+**Art:** SVG scenes are drawn in the red tones; on the light world
+`AtchaScene` re-inks them at load (ivory → white, rose → coral, champagne
+→ gold, wine → amber, shadow → warm brown). 3D objects (`ArtObject`) take
+the theme's glow and shadow. The welcome mark uses `markWine` on yellow.
 
 ### Family worlds
 
-`colors.family(AtchaFamily.x)` → `AtchaFamilyWorld(ink, deep)`, plus
-`glow` (ink at 22 %) and `tileGradient`. Restrained on purpose: tiles stay
-wine, only warmed 14 % toward the family's hue. Use `ink` for the tile's
-duotone glyph, a selected outline, `ProgressDots(color:)`; `deep` /
-`tileGradient` for the tile; `glow` (or `AtchaBackdrop(tint: ink)`) for the
-family's stage. `AtchaFamily.fromKey('who_more')` maps catalog keys.
-
-| Family | Ink | Hue |
-|---|---|---|
-| predict | `#D9A6C6` | mauve |
-| who_more | `#E7A9B0` | rose |
-| would_you_rather | `#E9C38F` | champagne |
-| this_or_that | `#EDA383` | apricot |
-| what_would_you_do | `#C2A8D8` | lavender |
-| red_green | `#A9C8A6` | sage |
-| guess | `#9FC6C4` | mist |
-| guides | `#E9DACA` | ivory |
+`colors.family(AtchaFamily.x)` → `AtchaFamilyWorld(ink, deep, base)`, plus
+`glow` and `tileGradient`. Red: pale inks on deep tiles (the world warmed
+20 % toward the ink). Yellow: deep inks on pale tiles (peach, lilac, sage,
+aqua, gold, rose, cream). Use `ink` for glyphs, outlines and dots,
+`deep`/`tileGradient` for the tile, `glow` (or `AtchaBackdrop(tint: ink)`;
+the backdrop lifts a deep tint toward the light on yellow) for the stage.
+`AtchaFamily.fromKey('who_more')` maps catalog keys.
 
 ### Contrast
 
-Enforced by `test/design/contrast_test.dart` (body text ≥ 4.5:1, large
-text and icons ≥ 3:1); the table is printed by `tool/design/contrast.py`.
+Enforced per theme by `test/design/contrast_test.dart`: body text ≥ 4.5:1,
+large text and icons ≥ 3:1, for words on the world (top, middle, bottom),
+on raised surfaces and glass; accents on the world; paper inks; both ends
+of the main action and ink gradients; premium; selected states; your
+circle; rose fills; words over a photo scrim; and every family's ink on
+the world and its tile, words on the tile and words on the ink.
+`tool/design/contrast.py` prints the red table.
 
-| Foreground | On | Ratio | Minimum |
-|---|---|---|---|
-| text.primary (ivory50) `#FBF5EE` | wine900 / wine800 / wine700 / glass | 17.41 / 15.34 / 13.16 / 17.93 | 4.5:1 |
-| text.secondary `#D9C4BE` | wine900 / wine700 | 11.30 / 8.54 | 4.5:1 |
-| text.tertiary `#A88E8C` | wine900 / wine800 / wine700 / glass | 6.21 / 5.47 / 4.69 / 6.39 | 4.5:1 |
-| rose (accent) `#E7A9B0` | wine900 / wine700 | 9.61 / 7.26 | 4.5:1 |
-| champagne `#E9C38F` | wine900 | 11.37 | 4.5:1 |
-| sage `#9DBF9E` | wine900 | 9.32 | 4.5:1 |
-| terracotta (error) `#E08A6D` | wine900 / wine700 | 7.20 / 5.45 | 4.5:1 |
-| onPaper `#2A0E17` | paper / paperShade | 15.07 / 13.08 | 4.5:1 |
-| onPaperSecondary `#6B4A50` | paper | 6.50 | 4.5:1 |
-| onPaperTertiary `#7D5C62` | paper | 4.94 | 4.5:1 |
-| roseDeep (accent on paper) `#A44A62` | paper | 4.73 | 4.5:1 |
-| primary label wine900 `#22090F` | ivory50 | 17.41 | 4.5:1 |
-| primary on paper: ivory50 `#FBF5EE` | wine700 | 13.16 | 4.5:1 |
-| premium label wine900 `#22090F` | champagne | 11.37 | 4.5:1 |
-| reaction selected: rose `#E7A9B0` | rose 14 % on wine900 | 7.49 | 4.5:1 |
-| partner ring (non-text) `#E7A9B0` | wine900 | 9.61 | 3:1 |
-| partner ring on paper (non-text) `#A44A62` | paper | 4.73 | 3:1 |
-
-| Family | Ink | Deep | Ink on wine900 | Ink on its tile | Ivory on its tile |
-|---|---|---|---|---|---|
-| predict | `#D9A6C6` | `#43222E` | 9.17 | 6.78 | 12.87 |
-| whoMore | `#E7A9B0` | `#45232B` | 9.61 | 7.00 | 12.69 |
-| wouldYouRather | `#E9C38F` | `#462626` | 11.37 | 8.09 | 12.39 |
-| thisOrThat | `#EDA383` | `#462224` | 9.13 | 6.71 | 12.81 |
-| whatWouldYouDo | `#C2A8D8` | `#402330` | 8.87 | 6.59 | 12.92 |
-| redGreen | `#A9C8A6` | `#3D2729` | 10.32 | 7.56 | 12.76 |
-| guess | `#9FC6C4` | `#3B272E` | 10.19 | 7.49 | 12.80 |
-| guides | `#E9DACA` | `#462A2E` | 13.78 | 9.41 | 11.89 |
-
-Notes: text.tertiary is for meta (captions, timestamps) and stays off
-wine600 and pressed states. Hairlines (ivory 10–12 %) are decorative;
-inputs and tiles are identified by their fill plus hairline, and focus
-always brightens the edge to ivory 60 %.
+Notes: text tertiary is for meta (captions, timestamps). Hairlines are
+decorative; inputs and tiles are identified by their fill plus hairline,
+and focus always strengthens the edge.
 
 ## Typography (`AtchaType`, `context.type`)
 
