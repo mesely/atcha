@@ -395,10 +395,22 @@ unless noted.
 
 ### Feedback and overlays
 
-- **`EmptyState({title, message, actionLabel, onAction, art, icon,
-  centered, primaryAction})`**: `art` is a widget slot for the art set;
-  without it `icon` draws an `IconBadge`, and without either the motif
-  stands in.
+- **`EmptyState({title, message, actionLabel, onAction, art, motif, icon,
+  centered, primaryAction})`**: `art` is a widget slot (bespoke art via
+  `AtchaEmptyStateArt`, a scene, an object); without it `motif` draws a
+  state motif, `icon` an `IconBadge`, and without any the two circles
+  stand in.
+- **`AtchaStateMotif(kind, {size, progress})`** (`lib/design/art/`): the
+  utility states drawn from the two circles: loading, offline, error,
+  success, completion, no partner, no insights, saved, milestone,
+  countdown, missing. Decorative; theme- and paper-aware; static under
+  reduced motion. For state scale (≈ 40 px and up): below that small
+  slots keep their Phosphor icon. `AtchaSpinner` / `AtchaPairLoader` is
+  the busy state of every button and inline load.
+- **Bespoke art** (`AtchaArt`, `AtchaHeroArt`, `AtchaEmptyStateArt`,
+  registry `AtchaArtwork`): the 56-image library, the current theme's
+  twin, sized before decode, decoded at drawn size; see
+  `docs/asset-integration.md`.
 - `ErrorState({message, onRetry, title, compact})`, `StatusLine({kind,
   label, detail, onRetry})`, `OfflineBanner` (glass strip), `CountBadge`
   (ivory, never red; `.dot()` rose).
@@ -498,8 +510,24 @@ Removed: `lucide_icons_flutter`.
   One render per page: both system modes share the theme (a test checks
   that light and dark produce the same theme).
 - `test/design/contrast_test.dart` enforces the contrast table.
-- Regenerate: `flutter test --update-goldens test/design`; feature
-  goldens live in `test/features/*/goldens`.
+- `test/design/art/artwork_registry_test.dart` holds the art library's
+  spec, manifest, size table, files, pubspec and registry together;
+  `state_motif_test.dart` renders every motif in both themes, on the world
+  and on paper.
+- Feature goldens live in `test/features/*/goldens`.
+
+**Golden policy.** A failing golden is never accepted wholesale with
+`--update-goldens`. Each diff is looked at (old and new side by side) and
+classified:
+
+| class | meaning | action |
+|---|---|---|
+| A | intentional art or theme change | accept that golden by name (`--plain-name`), say why in the commit |
+| B | intentional layout change | accept by name, say why |
+| C | decode or timing race (an image not decoded yet, a mid-animation frame) | fix the test (`settleImages`, a settled pump), never accept |
+| D | regression | fix the code |
+
+Accepted diffs are listed in the commit message by golden name.
 
 ## Tools
 
