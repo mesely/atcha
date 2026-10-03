@@ -396,6 +396,11 @@ unless noted.
 - **`FeatureTile({title, subtitle, icon, art, world, onPressed, locked,
   badge, height})`**: a family-world tile with a duotone glyph or an art
   slot (top right, may bleed), a quiet champagne lock for premium.
+- **`LinkEntry({title, detail, leading, onPressed, badge, last})`**: a
+  light typographic invitation (a small art object, a headline, a full
+  sentence, hairlines between entries, no card) for secondary actions
+  under a screen's main act: Today's "Biraz daha biz", the sealed
+  answer's "Beklerken".
 - **`StatNumber({value, label, size: medium|large|hero, icon, color})`**,
   `StatNumber.hero` (the Fraunces days-together numeral).
 - **`ProgressOrbit({progress, partnerProgress, size, center})`**: your
