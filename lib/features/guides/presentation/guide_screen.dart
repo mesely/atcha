@@ -167,7 +167,15 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
             title,
             textAlign: TextAlign.center,
             style: type.display.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
+            // Full column width; at large text it eases back so no word
+            // breaks inside itself.
+            textScaler: AtchaType.wordSafeDisplayScaler(
+              context,
+              text: title,
+              style: type.display,
+              maxWidth:
+                  MediaQuery.sizeOf(context).width - AtchaSpace.gutter * 2,
+            ),
           ),
         ),
         const SizedBox(height: AtchaSpace.sm),

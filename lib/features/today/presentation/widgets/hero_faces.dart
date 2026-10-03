@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
@@ -15,15 +17,30 @@ TextStyle _promptStyle(BuildContext context, String prompt) {
   return style.copyWith(color: context.colors.onPaper);
 }
 
-Widget _prompt(BuildContext context, String prompt, {TextStyle? style}) =>
-    Semantics(
-      header: true,
-      child: Text(
-        prompt,
-        style: style ?? _promptStyle(context, prompt),
-        textScaler: AtchaType.displayScaler(context),
+Widget _prompt(BuildContext context, String prompt, {TextStyle? style}) {
+  final effective = style ?? _promptStyle(context, prompt);
+  // The hero paper spans the Today column with xl padding each side; at
+  // large text the prompt eases back so no word breaks inside itself.
+  final width =
+      math.min(
+        MediaQuery.sizeOf(context).width - AtchaSpace.gutter * 2,
+        AtchaSpace.readable,
+      ) -
+      AtchaSpace.xl * 2;
+  return Semantics(
+    header: true,
+    child: Text(
+      prompt,
+      style: effective,
+      textScaler: AtchaType.wordSafeDisplayScaler(
+        context,
+        text: prompt,
+        style: effective,
+        maxWidth: width,
       ),
-    );
+    ),
+  );
+}
 
 // ───────────────────────────── invite ─────────────────────────────
 
@@ -820,26 +837,46 @@ class SealedPair extends StatelessWidget {
           },
         ),
         const SizedBox(height: AtchaSpace.lg),
-        Row(
-          children: [
-            Icon(
-              AtchaIcons.lockFill,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-              color: colors.onPaperSecondary,
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Expanded(
-              child: Text(
-                l10n.sealedYours,
-                style: type.subhead.copyWith(color: colors.onPaper),
-              ),
-            ),
-            AtchaButton.tertiary(
+        Builder(
+          builder: (context) {
+            final sealed = Row(
+              children: [
+                Icon(
+                  AtchaIcons.lockFill,
+                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  color: colors.onPaperSecondary,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(
+                  child: Text(
+                    l10n.sealedYours,
+                    style: type.subhead.copyWith(color: colors.onPaper),
+                  ),
+                ),
+              ],
+            );
+            final edit = AtchaButton.tertiary(
               label: l10n.answerEdit,
               compact: true,
               onPressed: onEdit,
-            ),
-          ],
+            );
+            // Large text: the line keeps its width, the action goes under.
+            if (MediaQuery.textScalerOf(context).scale(13) > 19.5) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  sealed,
+                  Align(alignment: AlignmentDirectional.centerEnd, child: edit),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: sealed),
+                edit,
+              ],
+            );
+          },
         ),
         if (status != null) ...[
           const SizedBox(height: AtchaSpace.xs),

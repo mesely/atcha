@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -998,7 +999,21 @@ class _FaceHeader extends StatelessWidget {
                   style: (compact ? type.title3 : type.title2).copyWith(
                     color: colors.textPrimary,
                   ),
-                  textScaler: AtchaType.displayScaler(context),
+                  // The title's width is the page column minus the art
+                  // slot; at large text it eases back so no word breaks.
+                  textScaler: AtchaType.wordSafeDisplayScaler(
+                    context,
+                    text: title,
+                    style: compact ? type.title3 : type.title2,
+                    maxWidth:
+                        math.min(
+                          MediaQuery.sizeOf(context).width -
+                              AtchaSpace.gutter * 2,
+                          AtchaSpace.readable,
+                        ) -
+                        AtchaSpace.sm -
+                        art,
+                  ),
                 ),
               ),
             ],
