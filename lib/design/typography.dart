@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// The type scale. **Inter for everything**, Inter Display (the large
@@ -240,4 +242,32 @@ class AtchaType {
   /// Text scaler for display styles, clamped to [displayMaxScale].
   static TextScaler displayScaler(BuildContext context) =>
       MediaQuery.textScalerOf(context).clamp(maxScaleFactor: displayMaxScale);
+
+  /// [displayScaler], eased back (never below 1.0×) just enough that the
+  /// longest word of [text] in [style] fits [maxWidth]: large text grows a
+  /// display title, but never so far that a word breaks in the middle.
+  static TextScaler wordSafeDisplayScaler(
+    BuildContext context, {
+    required String text,
+    required TextStyle style,
+    required double maxWidth,
+  }) {
+    final scaler = displayScaler(context);
+    final factor = scaler.scale(1);
+    if (factor <= 1 || !maxWidth.isFinite) return scaler;
+    final direction = Directionality.of(context);
+    var widest = 0.0;
+    for (final word in text.split(RegExp(r'\s+'))) {
+      if (word.isEmpty) continue;
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: style),
+        textDirection: direction,
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    if (widest == 0 || widest * factor <= maxWidth) return scaler;
+    return TextScaler.linear(math.max(1, maxWidth / widest));
+  }
 }

@@ -185,8 +185,25 @@ Latin Extended, all OpenType features kept) and bundled with
 
 `tabular(style)` switches any style to tabular figures. Scalers:
 `AtchaType.displayScaler` (display styles stop at 1.6×) and
-`heroNumeralScaler` (1.0–1.2×). Every style scales with the user's text
-size; layouts must survive 2.0×. Turkish uppercase: always `trUpper()`.
+`heroNumeralScaler` (1.0–1.2×). `wordSafeDisplayScaler` eases a display
+title back (never below 1.0×) just enough that its longest word fits the
+line: Turkish words are long, and a title never breaks inside one. Every
+style scales with the user's text size; layouts must survive 2.0×.
+Turkish uppercase: always `trUpper()`.
+
+**Large text (2.0×) layout rules.** Never clip, shrink or cap body text
+to make a layout fit. Instead:
+- *Content-sized, not estimated:* a shelf of cards whose words set their
+  height uses `AtchaShelf(height: null)` (laid out once, stretched to the
+  tallest card), never `base + k × growth`.
+- *Stack at large text:* a row that pairs words with an action (header
+  plus button, expiry plus "Kopyala", month plus count) switches to a
+  stacked layout above 1.5× (`textScaler.scale(13) > 19.5`, the shared
+  threshold) or when measured words don't fit.
+- *Fewer columns:* grids of titled tiles double their minimum tile width
+  at large text, so titles wrap between words.
+- Check with `SCREENS_TEXT_SCALE=2 SWEEP_OUT=screenshots/text2
+  tool/screenshots/sweep.sh`; an overflow fails the shot.
 
 **The serif decision.** Instrument Serif, Fraunces (soft and regular) and
 Newsreader were rendered side by side on wine and on paper (numerals,

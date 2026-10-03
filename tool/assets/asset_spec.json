@@ -445,7 +445,7 @@
    "integration_targets": [
     "Play: game card, game intro, results (family red_green)"
    ],
-   "requirements": "No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "requirements": "Choose the clean abstract two-signal version (not the presentation board). No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
    "output": "assets/atcha/games/red_green_red.webp"
   },
   {
@@ -459,7 +459,7 @@
    "integration_targets": [
     "Play: game card, game intro, results (family red_green)"
    ],
-   "requirements": "No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "requirements": "Choose the clean abstract two-signal version (not the presentation board). No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
    "output": "assets/atcha/games/red_green_sun.webp"
   },
   {
@@ -501,7 +501,7 @@
    "integration_targets": [
     "Play: signature game card, game intro, results (family predict)"
    ],
-   "requirements": "No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "requirements": "Choose two partner forms with three knowledge tiles. No text, no palette board, no quiz title; distinct from mini_quiz.",
    "output": "assets/atcha/games/predict_red.webp"
   },
   {
@@ -515,7 +515,7 @@
    "integration_targets": [
     "Play: signature game card, game intro, results (family predict)"
    ],
-   "requirements": "No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "requirements": "Choose two partner forms with three knowledge tiles. No text, no palette board, no quiz title; distinct from mini_quiz.",
    "output": "assets/atcha/games/predict_sun.webp"
   },
   {
@@ -529,7 +529,7 @@
    "integration_targets": [
     "welcome story page 1"
    ],
-   "requirements": "No wine glasses, people, hearts, rings or wedding clichés.",
+   "requirements": "Choose two separated abstract partner forms. No wine glasses, people, hearts, rings or wedding clichés.",
    "output": "assets/atcha/onboarding/welcome_red.webp"
   },
   {
@@ -543,7 +543,7 @@
    "integration_targets": [
     "welcome story page 1"
    ],
-   "requirements": "No wine glasses, people, hearts, rings or wedding clichés.",
+   "requirements": "Choose two separated abstract partner forms. No wine glasses, people, hearts, rings or wedding clichés.",
    "output": "assets/atcha/onboarding/welcome_sun.webp"
   },
   {
@@ -557,7 +557,7 @@
    "integration_targets": [
     "welcome story page 2"
    ],
-   "requirements": "Not a complete atom/Saturn orbit.",
+   "requirements": "Choose ONE partial, open ritual orbit. Not a complete atom/Saturn orbit.",
    "output": "assets/atcha/onboarding/daily_ritual_red.webp"
   },
   {
@@ -571,7 +571,7 @@
    "integration_targets": [
     "welcome story page 2"
    ],
-   "requirements": "Not a complete atom/Saturn orbit.",
+   "requirements": "Choose ONE partial, open ritual orbit. Not a complete atom/Saturn orbit.",
    "output": "assets/atcha/onboarding/daily_ritual_sun.webp"
   },
   {
@@ -615,7 +615,7 @@
     "connect screen",
     "join preview"
    ],
-   "requirements": "Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "requirements": "Choose low abstract pebble forms joined by one genuine connection path. Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
    "output": "assets/atcha/onboarding/invite_red.webp"
   },
   {
@@ -631,7 +631,7 @@
     "connect screen",
     "join preview"
    ],
-   "requirements": "Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "requirements": "Choose low abstract pebble forms joined by one genuine connection path. Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
    "output": "assets/atcha/onboarding/invite_sun.webp"
   },
   {
@@ -673,7 +673,7 @@
    "integration_targets": [
     "important dates: empty"
    ],
-   "requirements": "Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "requirements": "Choose two thin overlapping tokens. Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
    "output": "assets/atcha/dates/dates_empty_red.webp"
   },
   {
@@ -687,7 +687,7 @@
    "integration_targets": [
     "important dates: empty"
    ],
-   "requirements": "Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "requirements": "Choose two thin overlapping tokens. Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
    "output": "assets/atcha/dates/dates_empty_sun.webp"
   },
   {
@@ -702,7 +702,7 @@
     "saved answers: empty",
     "date ideas: saved empty"
    ],
-   "requirements": "No text, palette board, bookmarks, stars or hearts.",
+   "requirements": "Choose a clean standalone cradle/pocket (not an explanatory board). No text, palette board, bookmarks, stars or hearts.",
    "output": "assets/atcha/saved/saved_empty_red.webp"
   },
   {
@@ -717,7 +717,7 @@
     "saved answers: empty",
     "date ideas: saved empty"
    ],
-   "requirements": "No text, palette board, bookmarks, stars or hearts.",
+   "requirements": "Choose a clean standalone cradle/pocket (not an explanatory board). No text, palette board, bookmarks, stars or hearts.",
    "output": "assets/atcha/saved/saved_empty_sun.webp"
   },
   {
@@ -761,7 +761,7 @@
    "integration_targets": [
     "date ideas: header / featured"
    ],
-   "requirements": "Final version without branching flowchart connectors.",
+   "requirements": "Choose two partners with three discovery possibilities. Final version without branching flowchart connectors.",
    "output": "assets/atcha/ideas/ideas_hero_red.webp"
   },
   {
@@ -775,7 +775,7 @@
    "integration_targets": [
     "date ideas: header / featured"
    ],
-   "requirements": "Final version without branching flowchart connectors.",
+   "requirements": "Choose two partners with three discovery possibilities. Final version without branching flowchart connectors.",
    "output": "assets/atcha/ideas/ideas_hero_sun.webp"
   },
   {
@@ -790,7 +790,7 @@
     "paywall hero",
     "premium active hero"
    ],
-   "requirements": "Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "requirements": "Choose two Atcha pebble/shell partner forms under EXACTLY ONE elegant open shared halo (no multiple orbit lines, not Saturn). Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
    "output": "assets/atcha/premium/premium_hero_red.webp"
   },
   {
@@ -805,7 +805,7 @@
     "paywall hero",
     "premium active hero"
    ],
-   "requirements": "Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "requirements": "Choose two Atcha pebble/shell partner forms under EXACTLY ONE elegant open shared halo (no multiple orbit lines, not Saturn). Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
    "output": "assets/atcha/premium/premium_hero_sun.webp"
   }
  ]

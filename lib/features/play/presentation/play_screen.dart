@@ -98,7 +98,11 @@ class PlayScreen extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.lg),
           padded(
             AtchaGrid(
-              minTileWidth: 150,
+              // Large text: one family per row, so titles break between
+              // words, never inside one.
+              minTileWidth: MediaQuery.textScalerOf(context).scale(13) > 19.5
+                  ? 300
+                  : 150,
               maxColumns: 4,
               children: [
                 for (final g in data.others)
@@ -409,7 +413,6 @@ class _GuidesShelf extends ConsumerWidget {
       ...guides.where((g) => !g.locked),
       ...guides.where((g) => g.locked),
     ];
-    final growth = textGrowth(context);
     final wide = context.breakpoint.isWide;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -430,7 +433,7 @@ class _GuidesShelf extends ConsumerWidget {
           itemWidth: atchaShelfItemWidth(context, fraction: 0.78, max: 320),
           minTileWidth: 300,
           maxGridItems: 6,
-          height: 88 + 110 * growth,
+          // The cards' words set the shelf's height (2x text grows it).
           runSpacing: AtchaSpace.lg,
           children: [
             for (final g in ordered)

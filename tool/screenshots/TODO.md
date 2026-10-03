@@ -1,31 +1,22 @@
 # Screenshot harness: states not coverable yet
 
-States the brief asks for that the current app (before the wave-2 redesign)
-does not have. Add a `shot(...)` for each as soon as the surface exists, and
-delete its line here.
-
-## Missing screens or UI
-
-| Surface | State | Why it is missing | Proxy shot today |
-|---|---|---|---|
-| auth | Welcome story carousel | Welcome is one screen with two buttons | `auth/welcome` |
-| settings | "Partner left" message | When the partner unlinks, the app silently returns to solo | `settings/partner_left` (solo settings) |
-| settings | Profile header with avatars, avatar upload | Not built (backend and storage policy exist) | `settings/main` |
-| play | Theme / pack browser | Packs are listed only inside a game | `play/game_predict_free_full` |
-| play | Guides (conversations, appreciation, repair, rituals) | New feature, not built | none |
-| us | Saved answers shelf; memories gallery block; insight visuals | Not built | `us/rich_full` |
-| global | Illustrated empty states | Empty states are text only | `global/empty_*` |
+Every state the brief asked the harness for now has a `shot(...)`: the
+welcome story pages, partner left, the profile header and avatar upload,
+themes and theme detail, guides, the Saved shelf, the memories gallery and
+insights, illustrated empty states, store loading. Add a line here when a
+new state can't be rendered yet, and delete it once it can.
 
 ## Coverable later with more fake support
 
 | State | What it needs |
 |---|---|
 | Notification preferences failing to load | `FakeSettingsRepository` fetch failure (the fake only fails writes) |
-| Paywall while store products load | a gate on `FakeStoreGateway.products` |
 | Onboarding name save failing | `FakeOnboardingRepository.failSave` shot (supported; not yet declared) |
 | Text composer with the keyboard up | a fake keyboard inset (`viewInsets`) and a drawn keyboard; Flutter tests cannot render the system keyboard |
 
-## Findings from the first full run (pre-redesign app)
+## Limits of the evidence
 
-None open. (The memory-editor fast-save race is fixed: a successful save
-leaves past the discard guard; see `memories_test.dart`.)
+- A `fullPage` shot is height-capped (7200 px at @2): at 2× text the bottom
+  of very long pages (the Play hub's guides shelf, Insights) is not in the
+  PNG. Those sections are covered by the overflow check (an overflow fails
+  the shot) and by phone-height shots of the same widgets.

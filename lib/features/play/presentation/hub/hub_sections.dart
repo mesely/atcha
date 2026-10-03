@@ -212,10 +212,17 @@ class FeaturedGameHero extends StatelessWidget {
                   SizedBox(height: wide ? AtchaSpace.x4l : 128),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 520),
-                    child: Text(
-                      title,
-                      style: type.display.copyWith(color: colors.textPrimary),
-                      textScaler: AtchaType.displayScaler(context),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => Text(
+                        title,
+                        style: type.display.copyWith(color: colors.textPrimary),
+                        textScaler: AtchaType.wordSafeDisplayScaler(
+                          context,
+                          text: title,
+                          style: type.display,
+                          maxWidth: constraints.maxWidth,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: AtchaSpace.sm),
@@ -447,7 +454,7 @@ class ShelfOrGrid extends StatelessWidget {
     super.key,
     required this.children,
     required this.itemWidth,
-    required this.height,
+    this.height,
     required this.side,
     this.minTileWidth,
     this.maxGridItems = 12,
@@ -457,7 +464,9 @@ class ShelfOrGrid extends StatelessWidget {
 
   final List<Widget> children;
   final double itemWidth;
-  final double height;
+
+  /// Shelf height on phones; null sizes the shelf to its tallest card.
+  final double? height;
   final double side;
   final double? minTileWidth;
   final int maxGridItems;

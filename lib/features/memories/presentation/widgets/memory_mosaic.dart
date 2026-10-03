@@ -573,46 +573,95 @@ class _MonthDivider extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return Semantics(
-      header: true,
-      child: Row(
+    final title = Text.rich(
+      TextSpan(
         children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(text: DateFormat.MMMM(locale).format(month)),
-                const TextSpan(text: '  '),
-                TextSpan(
-                  text: '${month.year}',
-                  style: TextStyle(
-                    color: colors.textTertiary,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
+          TextSpan(text: DateFormat.MMMM(locale).format(month)),
+          const TextSpan(text: '  '),
+          TextSpan(
+            text: '${month.year}',
+            style: TextStyle(
+              color: colors.textTertiary,
+              fontWeight: FontWeight.w400,
             ),
-            style: type.title2.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(width: AtchaSpace.md),
-          Expanded(
-            child: Container(
-              height: 1,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    colors.textPrimary.withValues(alpha: 0.2),
-                    colors.textPrimary.withValues(alpha: 0.04),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: AtchaSpace.md),
-          Text(
-            context.l10n.memoriesCount(count),
-            style: type.caption.copyWith(color: colors.textTertiary),
           ),
         ],
+      ),
+      style: type.title2.copyWith(color: colors.textPrimary),
+    );
+    final countText = context.l10n.memoriesCount(count);
+    final countStyle = type.caption.copyWith(color: colors.textTertiary);
+    final countLabel = Text(countText, style: countStyle);
+    final rule = Container(
+      height: 1,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            colors.textPrimary.withValues(alpha: 0.2),
+            colors.textPrimary.withValues(alpha: 0.04),
+          ],
+        ),
+      ),
+    );
+    return Semantics(
+      header: true,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // One line while the month, a short rule and the count fit;
+          // at large text the count and the rule move under the month.
+          final scaler = MediaQuery.textScalerOf(context);
+          final direction = Directionality.of(context);
+          double widthOf(InlineSpan span) {
+            final painter = TextPainter(
+              text: span,
+              textDirection: direction,
+              textScaler: scaler,
+              maxLines: 1,
+            )..layout();
+            final w = painter.width;
+            painter.dispose();
+            return w;
+          }
+
+          final needed =
+              widthOf(
+                TextSpan(
+                  text:
+                      '${DateFormat.MMMM(locale).format(month)}  '
+                      '${month.year}',
+                  style: type.title2,
+                ),
+              ) +
+              widthOf(TextSpan(text: countText, style: countStyle)) +
+              AtchaSpace.md * 2 +
+              AtchaSpace.xl;
+          if (needed <= constraints.maxWidth) {
+            return Row(
+              children: [
+                title,
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(child: rule),
+                const SizedBox(width: AtchaSpace.md),
+                countLabel,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              title,
+              const SizedBox(height: AtchaSpace.xs),
+              Row(
+                children: [
+                  Flexible(child: countLabel),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(child: rule),
+                ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

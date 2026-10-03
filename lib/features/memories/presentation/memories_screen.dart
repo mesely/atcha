@@ -113,6 +113,87 @@ class _Header extends StatelessWidget {
     final type = context.type;
     final list = memories;
     final photos = list?.fold<int>(0, (n, m) => n + m.photos.length) ?? 0;
+    final title = Semantics(
+      header: true,
+      child: LayoutBuilder(
+        builder: (context, constraints) => Text(
+          l10n.memoriesTitle,
+          style: type.title1.copyWith(color: colors.textPrimary),
+          textScaler: AtchaType.wordSafeDisplayScaler(
+            context,
+            text: l10n.memoriesTitle,
+            style: type.title1,
+            maxWidth: constraints.maxWidth,
+          ),
+        ),
+      ),
+    );
+    final avatars = ExcludeSemantics(
+      child: PairedAvatars(
+        yourName: people.myName,
+        partnerName: people.partnerName,
+        yourImage: people.myImage,
+        partnerImage: people.partnerImage,
+        size: 40,
+      ),
+    );
+    final add = onAdd == null
+        ? null
+        : AtchaPillButton(
+            label: l10n.memoriesAdd,
+            icon: AtchaIcons.add,
+            onPressed: onAdd!,
+          );
+    final facts = <Widget>[
+      if (list != null)
+        Text(
+          [
+            l10n.memoriesCount(list.length),
+            if (photos > 0) l10n.memoriesPhotoCount(photos),
+          ].join('  ·  '),
+          style: type.callout.copyWith(color: colors.textSecondary),
+        ),
+      const SizedBox(height: AtchaSpace.xs),
+      Row(
+        children: [
+          Icon(
+            AtchaIcons.lock,
+            size: AtchaIcons.scaled(context, 14),
+            color: colors.textTertiary,
+          ),
+          const SizedBox(width: AtchaSpace.xs),
+          Flexible(
+            child: Text(
+              l10n.memoriesOnlyYou,
+              style: type.caption.copyWith(color: colors.textTertiary),
+            ),
+          ),
+        ],
+      ),
+    ];
+    // At large text the words take the full width (a title never breaks
+    // inside a word) and the action moves under them.
+    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    if (stacked) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: title),
+                const SizedBox(width: AtchaSpace.md),
+                avatars,
+              ],
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            ...facts,
+            if (add != null) ...[const SizedBox(height: AtchaSpace.lg), add],
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
       child: Row(
@@ -122,42 +203,9 @@ class _Header extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.memoriesTitle,
-                    style: type.title1.copyWith(color: colors.textPrimary),
-                    textScaler: AtchaType.displayScaler(context),
-                  ),
-                ),
+                title,
                 const SizedBox(height: AtchaSpace.sm),
-                if (list != null)
-                  Text(
-                    [
-                      l10n.memoriesCount(list.length),
-                      if (photos > 0) l10n.memoriesPhotoCount(photos),
-                    ].join('  ·  '),
-                    style: type.callout.copyWith(color: colors.textSecondary),
-                  ),
-                const SizedBox(height: AtchaSpace.xs),
-                Row(
-                  children: [
-                    Icon(
-                      AtchaIcons.lock,
-                      size: AtchaIcons.scaled(context, 14),
-                      color: colors.textTertiary,
-                    ),
-                    const SizedBox(width: AtchaSpace.xs),
-                    Flexible(
-                      child: Text(
-                        l10n.memoriesOnlyYou,
-                        style: type.caption.copyWith(
-                          color: colors.textTertiary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                ...facts,
               ],
             ),
           ),
@@ -165,23 +213,8 @@ class _Header extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              ExcludeSemantics(
-                child: PairedAvatars(
-                  yourName: people.myName,
-                  partnerName: people.partnerName,
-                  yourImage: people.myImage,
-                  partnerImage: people.partnerImage,
-                  size: 40,
-                ),
-              ),
-              if (onAdd != null) ...[
-                const SizedBox(height: AtchaSpace.md),
-                AtchaPillButton(
-                  label: l10n.memoriesAdd,
-                  icon: AtchaIcons.add,
-                  onPressed: onAdd!,
-                ),
-              ],
+              avatars,
+              if (add != null) ...[const SizedBox(height: AtchaSpace.md), add],
             ],
           ),
         ],

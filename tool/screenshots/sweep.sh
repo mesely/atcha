@@ -11,8 +11,11 @@
 #   SWEEP_THEMES=red tool/screenshots/sweep.sh one theme
 #   SWEEP_DEVICES=iphone15,web_desktop …       other devices (default: all five)
 #   SWEEP_TIMEOUT=900 …                        seconds per batch (default 900)
+#   SWEEP_OUT=screenshots/text2 SCREENS_TEXT_SCALE=2 …  a 2x text pass, kept
+#                                              apart from the 1x renders
 #
-# Output: screenshots/ (red) and screenshots/yellow/ (GÜNEŞ), as run.sh.
+# Output: screenshots/ (red) and screenshots/yellow/ (GÜNEŞ), as run.sh, or
+# the same two under SWEEP_OUT.
 # Exits non-zero if any batch failed or timed out, after writing every
 # summary and contact sheet.
 set -uo pipefail
@@ -77,11 +80,12 @@ run_batch() {
   return "$rc"
 }
 
+base="${SWEEP_OUT:-$root/screenshots}"
 for theme in "${themes[@]}"; do
   if [[ $theme == yellow ]]; then
-    out="$root/screenshots/yellow"
+    out="$base/yellow"
   else
-    out="$root/screenshots"
+    out="$base"
   fi
   mkdir -p "$out"
   rm -rf "$out/_sweep_logs"
