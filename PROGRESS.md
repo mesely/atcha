@@ -24,9 +24,20 @@ Two coherent themes on one token architecture; see `docs/design-system.md`
 - **Switch:** `themeChoiceProvider` (device-only, SharedPreferences
   `design.theme`), Settings → Görünüm with live previews; harness renders
   either theme (`SCREENS_THEME=yellow` → `screenshots/yellow/`).
-- **Verified:** contrast table role-based and passing for both themes;
-  theme-choice tests; analyzer clean. Goldens and both-theme contact sheets:
-  in progress (see below).
+- **Verified (this container, after `99eae26`):** `flutter analyze` clean;
+  `flutter test` 851 passed (contrast table now per theme, theme-choice
+  tests); 201 goldens re-captured after classification (edge-map check:
+  199 palette-only, 2 checked by eye, all class A; one class-C image race
+  fixed in `expectFlowGolden`); full phone harness in both themes, 631
+  shots each, 0 failures (`screenshots/` and `screenshots/yellow/`); E2E
+  on a fresh stack (real Storage API, Deno functions) 17/17.
+- **Proof sheets** (gitignored, regenerate with the harness):
+  `screenshots/theme_compare_1..4.png` (key screens, Bordo | Güneş) and
+  `screenshots/theme_red_before_after.png` (red before → after, from the
+  golden history).
+- **Known limits:** SVG scenes are re-inked, not redrawn, for yellow (the
+  asset phase should draw light-world variants); the full five-device
+  matrix was not re-run in this phase (phone devices only).
 
 Interrupted earlier run (not counted): the full five-device harness on the
 merged tree hung at shot 1283 for ~85 min and the test runner crashed
