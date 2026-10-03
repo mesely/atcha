@@ -3,6 +3,66 @@
 A Supabase-compatible backend on this machine, plus the three layers of
 tests that run against it.
 
+## Portable Docker verification (macOS or Linux)
+
+With Docker running, Node.js and the Supabase CLI on `PATH`, this starts a
+separate `atcha-verification` project with real Storage and Edge APIs. It
+applies every migration and the seed to a fresh database. The existing
+`atcha` Supabase project and its data are preserved.
+
+```sh
+tool/local_stack/docker.sh start
+export ATCHA_STACK_ENV="$PWD/tool/.stack/docker/env"
+(cd backend_test && dart test)
+
+# Backend tests add fixtures. Recreate only the verification project before UI tests.
+tool/local_stack/docker.sh start
+flutter test test_e2e --concurrency=1
+
+tool/local_stack/docker.sh stop
+```
+
+The isolated API uses `127.0.0.1:55321`; Postgres uses `:55322`. Real email
+codes are delivered to the dependency-free mail catcher on SMTP `:55325`
+and HTTP `:55324`, with JSON messages under `tool/.stack/docker/mail/`.
+The catcher binds all local interfaces so Docker can reach
+`host.docker.internal`; stop the verification stack when finished.
+
+Runtime state, logs, local keys and copied source all stay in the ignored
+`tool/.stack/docker/` directory. The wrapper never inherits an existing
+`supabase/functions/.env`; Apple/Google sign-in providers are disabled in
+the isolated configuration. Store verification still executes the real
+function and refuses with `503 store_not_configured` without credentials.
+`SUPABASE_BIN` can select a CLI executable. Run one UI suite at a time on
+macOS to avoid CPU contention and request timeouts in Docker.
+
+Startup verifies real OTP delivery and its HTML template, signs in with
+the emailed code, queries the Storage API, and checks the authenticated
+purchase refusal. Cold-start template loading or edge compilation can
+briefly time out; startup retries the complete proof up to three times,
+then fails if any required service is still unavailable. Repeat these checks with
+`node tool/local_stack/verify.mjs "$ATCHA_STACK_ENV"`; the script restricts
+itself to localhost and prints outcomes without exposing keys or codes.
+
+For the web smoke runner below, export the isolated stack's values before
+building and launching it:
+
+```sh
+set -a
+source "$ATCHA_STACK_ENV"
+set +a
+```
+
+Edge function checks also need Deno on `PATH`:
+
+```sh
+cd supabase/functions
+deno task check
+deno task lint
+deno fmt --check
+deno task test
+```
+
 ## The stack
 
 ```sh
@@ -99,7 +159,11 @@ How it works (`test_e2e/support/`): the binding's fake HTTP is switched off;
 requests run in the root zone through `SwitchableNetwork`, which can "unplug"
 the device (requests go to a closed port, as on a dead network); the app's
 Supabase client is a plain `SupabaseClient` with PKCE and in-memory storage,
-injected through `supabaseClientProvider`; `Driver.until` alternates real
+injected through `supabaseClientProvider`. Native billing is unavailable in
+widget tests: the driver injects an unavailable store adapter; the purchase
+scenario explicitly supplies transactions and still calls the real server
+verifier. No App Store or Play purchase is simulated as a verified success.
+`Driver.until` alternates real
 time (sockets) with fake-clock frames. Screenshots with the real fonts land
 in `test_e2e/screens/` (gitignored). The suite skips itself when
 `tool/.stack/env` or the mail catcher is missing.

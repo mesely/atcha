@@ -530,30 +530,44 @@ class _FormatPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (i, format) in AskFormat.values.indexed) ...[
-          if (i > 0) const SizedBox(width: AtchaSpace.sm),
-          Expanded(
-            child: _FormatTile(
-              label: switch (format) {
-                AskFormat.text => l10n.askText,
-                AskFormat.choice => l10n.askChoice,
-                AskFormat.binary => l10n.askBinary,
-              },
-              icon: switch (format) {
-                AskFormat.text => AtchaIcons.stepAnswer,
-                AskFormat.choice => AtchaIcons.themes,
-                AskFormat.binary => AtchaIcons.thisOrThat,
-              },
-              selected: format == selected,
-              onPressed: onChanged == null ? null : () => onChanged!(format),
-            ),
-          ),
-        ],
-      ],
-    );
+    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    final tiles = [
+      for (final format in AskFormat.values)
+        _FormatTile(
+          label: switch (format) {
+            AskFormat.text => l10n.askText,
+            AskFormat.choice => l10n.askChoice,
+            AskFormat.binary => l10n.askBinary,
+          },
+          icon: switch (format) {
+            AskFormat.text => AtchaIcons.stepAnswer,
+            AskFormat.choice => AtchaIcons.themes,
+            AskFormat.binary => AtchaIcons.thisOrThat,
+          },
+          selected: format == selected,
+          horizontal: stacked,
+          onPressed: onChanged == null ? null : () => onChanged!(format),
+        ),
+    ];
+    return stacked
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, tile) in tiles.indexed) ...[
+                if (i > 0) const SizedBox(height: AtchaSpace.sm),
+                tile,
+              ],
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, tile) in tiles.indexed) ...[
+                if (i > 0) const SizedBox(width: AtchaSpace.sm),
+                Expanded(child: tile),
+              ],
+            ],
+          );
   }
 }
 
@@ -563,12 +577,14 @@ class _FormatTile extends StatelessWidget {
     required this.icon,
     required this.selected,
     required this.onPressed,
+    this.horizontal = false,
   });
 
   final String label;
   final IconData icon;
   final bool selected;
   final VoidCallback? onPressed;
+  final bool horizontal;
 
   @override
   Widget build(BuildContext context) {
@@ -604,25 +620,47 @@ class _FormatTile extends StatelessWidget {
           ),
           boxShadow: selected ? colors.paperShadow : null,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              selected ? AtchaIcons.fillOf(icon) : icon,
-              size: AtchaIcons.scaled(context, AtchaIcons.size),
-              color: selected ? colors.roseDeep : colors.textSecondary,
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: context.type.footnote.copyWith(
-                color: ink,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        child: horizontal
+            ? Row(
+                children: [
+                  Icon(
+                    selected ? AtchaIcons.fillOf(icon) : icon,
+                    size: AtchaIcons.scaled(context, AtchaIcons.size),
+                    color: selected ? colors.roseDeep : colors.textSecondary,
+                  ),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: context.type.footnote.copyWith(
+                        color: ink,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    selected ? AtchaIcons.fillOf(icon) : icon,
+                    size: AtchaIcons.scaled(context, AtchaIcons.size),
+                    color: selected ? colors.roseDeep : colors.textSecondary,
+                  ),
+                  const SizedBox(height: AtchaSpace.sm),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: context.type.footnote.copyWith(
+                      color: ink,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -795,6 +833,8 @@ class _SheetOptions extends StatelessWidget {
                     enabled: enabled,
                     maxLength: askOptionMax,
                     maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                    minLines: 1,
+                    maxLines: null,
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: i == controllers.length - 1
                         ? TextInputAction.done

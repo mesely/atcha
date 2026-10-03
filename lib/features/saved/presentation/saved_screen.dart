@@ -356,6 +356,24 @@ class _UndoStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    final icon = Icon(
+      AtchaIcons.bookmark,
+      size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+      color: context.colors.textTertiary,
+    );
+    final message = Text(
+      l10n.savedRemoved,
+      style: context.type.subhead.copyWith(
+        color: context.colors.textSecondary,
+      ),
+    );
+    final action = AtchaButton.tertiary(
+      label: l10n.savedUndo,
+      icon: AtchaIcons.restore,
+      onPressed: onUndo,
+      compact: true,
+    );
     return GlassSurface(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AtchaSpace.lg,
@@ -363,30 +381,23 @@ class _UndoStrip extends StatelessWidget {
         AtchaSpace.xs,
         AtchaSpace.xs,
       ),
-      child: Row(
-        children: [
-          Icon(
-            AtchaIcons.bookmark,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: context.colors.textTertiary,
-          ),
-          const SizedBox(width: AtchaSpace.sm),
-          Expanded(
-            child: Text(
-              l10n.savedRemoved,
-              style: context.type.subhead.copyWith(
-                color: context.colors.textSecondary,
-              ),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                message,
+                Row(children: [icon, const Spacer(), action]),
+              ],
+            )
+          : Row(
+              children: [
+                icon,
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(child: message),
+                action,
+              ],
             ),
-          ),
-          AtchaButton.tertiary(
-            label: l10n.savedUndo,
-            icon: AtchaIcons.restore,
-            onPressed: onUndo,
-            compact: true,
-          ),
-        ],
-      ),
     );
   }
 }

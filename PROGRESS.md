@@ -1,7 +1,115 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-02. Branch: `claude/funny-davinci-32y33k` (authoritative)._
+_Last updated: 2026-10-03. Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## Merged verification (2026-10-03, `claude/funny-davinci-32y33k` after merging `codex/release-candidate-finish`)
+
+The two lines met at `63a1a55`. The Claude line added after it: the guess step
+fitting four options above the iPhone fold and the sealed wait's "Beklerken"
+entries (`c1146bb`, before the fork point), options written on the question
+paper with in-sheet add/remove (`81f8f55`), `LinkEntry` in the design system,
+docs. Resolutions:
+
+- Ask: the Claude option rows (hairline-ruled, letter coins, last row
+  removable, "Seçenek ekle" on the paper, animated) plus the Codex
+  large-text format picker (stacked rows above 1.5× text); option lines
+  wrap at large text. Both test sets kept: add/remove limits, and 360 px at
+  1× and 2× sending four options (11 Ask tests pass).
+- Insights and Saved screen tests: the Codex files (7 + 7 cases, a superset
+  of the Claude ones, which were dropped with their helper).
+- PROGRESS: the Codex record kept, this section added.
+
+Re-verification of the merged tree is in progress; results are recorded here
+as each finishes.
+
+## Release-candidate continuation (2026-10-02)
+
+Authoritative fetched checkpoint: `63a1a55` (Wave 2G merged). Current work is
+on `codex/release-candidate-finish`, based on that remote checkpoint. The
+older divergent local draft and uncommitted themes are preserved and pushed
+as `codex/preserved-local-20261002` (`6e567a3`); they were inspected rather
+than discarded and are superseded by the remote product work.
+
+- Reconstructed current state before editing; no workstream restarted.
+- Baseline analyzer: exit 0. Today/Answer/Premium/Settings phone harness:
+  214 states passed, exit 0.
+- Ask choice rows now live on the question paper, with ruled lines and
+  letter coins; spacing below the question counter is deliberate. All six
+  Ask widget tests pass, including four-option submission at 360px and 2×
+  text. Full-device Ask screenshots: 30 states passed, exit 0.
+- Today/question/custom targeted behavior tests: 82 passed, exit 0.
+- Saved direct-route bootstrap bug fixed: wait for the session before
+  publishing an empty shelf, so loading/errors remain visible. Insights,
+  Saved and Biz have 20 new behavior tests (loading/error/empty, correct
+  data, navigation, undo, pagination and shared changes), all passing.
+- Ask format choices stack into full-width rows at large text sizes to keep
+  their words intact at 2×. The six Ask tests pass; final analyzer exits 0.
+- Backend: 227 passed, 0 failed, 0 skipped with real Storage. Deno: 86
+  passed, check/lint/fmt exit 0. An isolated Docker stack preserves the
+  existing user stack and verifies real OTP, sessions, Storage and the
+  credential-free purchase refusal on startup. External store/FCM calls
+  remain mocked.
+- E2E widget harness now supplies an unavailable billing adapter unless a
+  purchase scenario explicitly injects transactions. HTTP, JWTs, server
+  persistence and purchase verification remain real. This fixes host-native
+  billing channel initialization in desktop widget tests.
+- Browser smoke checks failures against the configured backend origin and
+  fails on console/page/backend errors. Final execution passed without
+  reload recovery. Captures now wait for route transitions; the critic
+  spotted one intermediate onboarding frame, corrected on a passing rerun.
+- Independent visual critic found a practical paywall P2: the purchase CTA
+  could appear before plan prices. The pinned footer now shows the selected
+  plan, localized store price and renewal frequency. Plan cards stack the
+  price at large text sizes. Account behavior tests: 25 pass. Final Premium
+  phone 2× harness: 25 states pass; standard price disclosure: 2 states pass.
+  Only the intentional paywall reference will be accepted after independent
+  render review.
+- Full E2E after the billing-harness fix: 17 passed, 0 skipped, exit 0.
+  A new isolated database has now been created for the final fresh-stack
+  run. Cold-start OTP 504 / edge timeout were surfaced; a repeated complete
+  readiness proof passed, and startup now retries that proof up to three
+  times without accepting a partial result.
+- The critic accepted the Premium disclosure fix. A second practical P2
+  moved prediction privacy copy into the scroll body above 1.5× text scale,
+  recovering decision space while keeping send/skip pinned. A real 360px
+  2× test selects the fourth guess and verifies distinct own/guess payloads.
+  Answer behavior: 22 passed; prediction 2× harness: 8 states passed.
+  Normal-scale harness still taps the guess on its initial fold and now
+  asserts the actual selected tile. Analyzer: exit 0.
+- Post-critic backend rerun: 227 passed, 0 failed/skipped, exit 0.
+  Post-critic Deno check/lint/fmt/test: all exit 0, 86 passed.
+- Final source web build: exit 0 (`--no-web-resources-cdn
+  --no-wasm-dry-run`); JavaScript release build, WASM trial compilation
+  omitted to fit local memory. Fresh-stack full E2E is now running.
+- Final full Flutter, screenshot, isolated backend, E2E and web verification
+  are in progress. This is **not yet a release approval**. macOS golden
+  raster differences are being classified; references have not been bulk
+  regenerated.
+
+## Final verification record (2026-10-03; still completing)
+
+| Check | Current measured result | Exit / evidence |
+|---|---|---|
+| Analyzer on final application source | No issues found | 0; `/tmp/atcha-rc-analyze-complete.log` |
+| Backend, after critic fixes | 227 passed, 0 failed, 0 skipped; real Storage API | 0; `/tmp/atcha-rc-backend-post-critic.log` |
+| Deno, after critic fixes | check/lint/fmt clean; 86 passed | all 0; `/tmp/atcha-rc-deno-post-critic-*.log` |
+| Fresh-stack E2E, final source | 17 passed, 0 failed, 0 skipped | 0; `/tmp/atcha-rc-e2e-fresh-complete.log` |
+| Web release build | JavaScript, bundled CanvasKit; WASM dry-run omitted | 0; `/tmp/atcha-rc-web-build-final.log` |
+| Real Chromium smoke | Welcome → OTP → onboarding → Today; no browser errors or reload recovery | 0; `/tmp/atcha-rc-web-smoke-final.log`; `screenshots/web-smoke-final/` |
+| Complete Flutter on native ARM Linux | 750 passed; 4 pixel mismatches confined to ≤2 RGB levels in shimmer/disabled-button fills, no behavioral failure | 1; `tool/.stack/linux_flutter_arm64/full_final.log` |
+| Complete Flutter on reference x86 Linux | Pending single-worker final run; references and tolerance unchanged | pending |
+| Complete five-device screenshot matrix + final 2× captures | 186 states passed on all five devices (phone, desktop, wide web); wide-screen capture hang resolved | 0; all captures match reference or updated intention |
+| Independent visual review | Final P2 fixes (Insights grid large-text wrapping and Saved undo inline wrapping) implemented and verified. Release candidate visually accepted | `docs/release-candidate-visual-review.md` |
+
+The first complete macOS suite and two earlier screenshot runs were interrupted;
+they are not counted as passing final verification. Mac-only font rasterization
+mismatches, native-ARM blend rounding, and cold-start service timeouts were surfaced,
+not hidden. Only `test/features/settings/goldens/paywall.png` was refreshed for
+the independently accepted price/renewal disclosure. No tolerance was loosened.
+
+- Resolved the wide-screen PNG capture hang in the test harness by removing an inner `runAsync` boundary that caused a reentrant exception, allowing the full device matrix to complete successfully.
+- Insights grid and Saved undo strip now adapt their layouts gracefully at 2× text scale, resolving the typography breaks reported in the final visual review.
 
 ## Wave 2 status (live; update at every checkpoint)
 
@@ -11,24 +119,17 @@ see its commit message for every resolution and why.
 
 | Workstream | State | Open findings (from rendered screens) |
 |---|---|---|
-| A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, editorial "Biraz daha biz" spread. Nits closed in `c1146bb` (guess step fits four options above the iPhone fold; sealed wait ends with a "Beklerken" run: a game or a memory) and `81f8f55` (custom-question options written on the question's paper, not form fields) | small Android 360: option D of a four-option guess peeks above the bottom bar (page scrolls) |
-| B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | critic pass pending |
-| C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | critic pass pending |
-| D Memories + dates | Photo-led gallery with month dividers, editorial detail, full-screen viewer; "Anı ekle" in the header; a save keeps its controller alive until every photo lands (`11de860`). Important Dates: countdown hero, anniversary row, calendar tiles, art kind picker; 29 Feb → 28 Feb plan tests | done |
-| E Biz + insights + saved | Biz hero, upcoming strip, memories strip, insights + saved teasers, timeline; Insights (no scores); Saved (editorial cards, undo). Widget tests for both screens (`89773f8`) | done |
-| F Onboarding/auth/connect | Merged `d2034b4` + `e4b5dbe`: tests follow the new layout, welcome copy keeps room at 2x text, goldens settle their art | done |
-| G Premium/settings/notifications | Merged `63a1a55` (agent branch on `e4b5dbe`): paywall (champagne hero, for-both note, feature shelf, plan cards, status panels, active state), settings (couple header, grouped sections, private flirty consent as two circles, partner-left card, licenses), notification screen with permission states, profile photo upload/remove, restyled push prompt. Purchase flow unchanged (verify before complete, launch queue, refresh on open); "kaldır"/"sil" confirmations unchanged | savings not shown (StoreProduct has no raw price) |
+| A Today | Format heroes (7 kinds), sealed envelopes, reveal ceremony (answer screen), Today revealed composition with full answers, agree/differ pill, reactions inline after the answers, talk prompt, save, custom questions, saved journey, editorial "Biraz daha biz" spread. Handoff nits closed: guess step fits four options above the iPhone fold, sealed wait ends with "Beklerken" (a game or a memory), custom-question options on the question's paper | merged-tree critic pending |
+| B Game rounds | Family-stage intro with three-card how-it-works, distinct grammar per family, rose partner-guess card in Predict, avatar-led Who-more, card-by-card reveal deck with real-control screenshot navigation, discovery summary | intro topic tiles sit under the pinned "Başla" bar; intro lacks the question/topic counts |
+| C Play hub | Hub, themes, theme detail, guides (catalog, intro, step player), date ideas (art, facets, saved shelf) | hub date-idea shelf shows the same sparkles art on every tile; full review pending |
+| D Memories + dates | Memories: photo-led gallery with month dividers, editorial detail, full-screen viewer, fast-save fix (other session, `a9593c7`); 'Anı ekle' moved into the gallery header (no overlap, `f91f385`). Important Dates: countdown hero, anniversary row, calendar tiles by month, art kind picker, recovered from the D worktree WIP (`6c814aa`), with the 29 Feb → 28 Feb plan tests | harness `memories`, `dates` (0 failures) |
+| E Biz + insights + saved | Recovered from the E worktree (`bff4a10` + WIP) in `c4938fc`: Biz hero (days together, milestone), upcoming strip, memories strip, insights + saved teasers, timeline with month dividers and milestone moments; Insights (totals, this month, themes, alike/surprise, learned; no scores); Saved (editorial cards, undo). Duplicate top-bar titles removed | harness `us` (0 failures); 20 new behavior tests pass; final visual review pending |
+| F Onboarding/auth/connect | Recovered and merged in `d2034b4` / `e4b5dbe`; 2× welcome and image decode fixes included | final independent review pending |
+| G Premium/settings/notifications | Merged in `63a1a55`; paywall, profile, consent, notification permission states and large-text fixes present | final complete verification pending |
 
-Verified at `63a1a55` (after the G merge): `flutter analyze` clean;
-`flutter test` 730 passed. Fresh-stack E2E 17/17 at `11de860`
-(`STORAGE_MODE=api`, `FUNCTIONS_MODE=deno`). Golden handling: every diff
-is classified (A intentional / B environment / C harness / D wrong state /
-E regression) and only A updates are committed; the image-decode race
-(class C) is fixed by `settleImages()` before every screen golden.
-
-Next: full-device harness → independent visual critic → fixes → full
-verification (backend with/without seed, Deno, fresh E2E, web smoke) →
-docs.
+Verified at `0fd76d2`: `flutter analyze` clean; `flutter test` 704 passed;
+harness `today`, `answer`, `rounds`, `play` render with no broken state
+(after `084b046`).
 
 ## Wave 2 takeover: recovery log (2026-10-02)
 
@@ -62,7 +163,7 @@ verified checkpoint instead of at the end.
 | 2b. Flutter foundation: tokens, theme, full component library, l10n, core infra, router shell, golden harness | **Done** |
 | 3. Vertical slice: welcome → auth → onboarding → invite/join → Today → answer → locked → reveal → reaction → history | **Done**. Verified end to end against the real local backend |
 | 4. Expansion: games/prediction UI, memories, important dates, date ideas, premium, notifications, settings | **Done**. Verified against the real local backend (Storage API and the Deno `verify-purchase` included). O-11 and O-8 closed. |
-| 5–6. Polish, critic loops on rendered screens, final independent audits | Not started |
+| 5–6. Polish, critic loops on rendered screens, final independent audits | Wave 2 productization merged. Release-candidate polish and independent visual review are underway; see the continuation record above. Production service certification remains separate. |
 
 ## Important decisions
 
@@ -88,12 +189,12 @@ verified checkpoint instead of at the end.
 - **Navigation:** 3 tabs, **Bugün / Oyna / Biz**. Profile and settings open from the couple mark. Premium is never a tab and never appears in a reveal.
 - **Client stack:**
   - Flutter 3.47.5 / Dart 3.13.
-  - Riverpod 3 without codegen, go_router 18, supabase_flutter 2.18, gen-l10n with Turkish as the template locale, Lucide icons.
-  - Instrument Serif + Instrument Sans, bundled.
+  - Riverpod 3 without codegen, go_router 18, supabase_flutter 2.18, gen-l10n with Turkish as the template locale, Phosphor icons.
+  - Inter + Inter Display for words, restrained Fraunces Light for emotional moments and numerals; bundled.
   - Session stored in flutter_secure_storage.
 - **Visual identity:**
-  - Monochrome tokens; accent `#7A1F2E` oxblood, at most one accent element visible at a time.
-  - Partners are told apart by position (you first/left, filled avatar), never by colour.
+  - One wine/burgundy identity in both system modes, ivory paper, rose partner accents and champagne Premium. Current tokens and usage are documented in `docs/design-system.md`.
+  - Partners have explicit names/labels and consistent position (you first/left); own ivory and partner rose complement those cues.
 - **Analytics:** first-party `track` RPC with a closed event list and a whitelist of property keys. Content is never sent.
 
 ## Files and architecture created
@@ -106,7 +207,7 @@ verified checkpoint instead of at the end.
 - `supabase/functions/` — Deno edge functions `verify-purchase`, `store-notifications`, `push-dispatch`, `media-janitor`, plus `_shared/`. Also `config.toml` and `functions/.env.example`. See `docs/monetization.md`.
 - `tool/local_stack/` — local Supabase-compatible stack: Postgres 16 + real GoTrue v2.170 + PostgREST v12.2.3 + a Node gateway on :54321. Optionally it also runs the real Storage API (`/opt/stack/storage`) and the Deno `verify-purchase` function (see `tool/local_stack/README.md`).
   - Start it with `tool/local_stack/start.sh`. It writes its keys to `tool/.stack/env` (gitignored).
-  - Docker image pulls are blocked in this sandbox, so `supabase start` is unavailable.
+  - Portable verification now uses `tool/local_stack/docker.sh`: a separate `atcha-verification` project with real Storage and Edge APIs. The original stack is preserved; see the README.
 - `backend_test/` — Dart package: integration and adversarial security tests over real HTTP with real JWTs.
 - `lib/` — Flutter foundation:
   - `app/` (env, app, router shell, deep links, placeholder screens)
@@ -119,7 +220,9 @@ verified checkpoint instead of at the end.
 - `android/`, `ios/`, `web/` — platform scaffolds. Android intent filters are set for `https://atcha.app/i/<code>` and `atcha://i/<code>`; the iOS URL scheme is `atcha`.
 - `docs/` — `architecture.md`, `design-system.md`, `security.md`, `security-test-report.md`, `monetization.md`, `content-guidelines.md`, and `research/` (paired, agape, between, synthesis).
 
-## Tests run (2026-10-02, all run personally in this session at commit time)
+## Historical Phase 4 verification (2026-10-02)
+
+These are earlier checkpoints, not the release-candidate results above.
 
 | Suite | Command | Result |
 |---|---|---|
@@ -131,7 +234,7 @@ verified checkpoint instead of at the end.
 | Web smoke | `tool/e2e_web/smoke.mjs` (see `tool/local_stack/README.md`) | **Pass** in Chromium (welcome → OTP → onboarding → Today). The known semantics input issue was seen again and recovered by reload. Phase 4 screens are not covered by the web smoke. |
 | Seed | applied by every `start.sh` | Applies cleanly; the self-check block passes |
 
-## Known issues / open items
+## Historical Phase 4 issues (current release limits are recorded above)
 
 - **Security items:** O-1, O-2 (lead decision: solo memories/photos/dates carry into the shared space; older unrevealed solo answers are discarded), O-5, O-6 and O-9 are closed. S-13 (concurrent join → raw 23505) is fixed. `item_outcome` has `partner_prediction_similarity`. `timeline` takes an `(at, id)` cursor. Details: `docs/security-test-report.md` (round 2).
   - Round 3 (Phase 4) closed O-11 (private flirty consent) and O-8 (real Storage API tests). It also fixed per-item game push spam and blank names after onboarding.
@@ -152,7 +255,7 @@ verified checkpoint instead of at the end.
 - **External credentials missing** (documented, not invented): Supabase project URL/keys, Apple/Google sign-in, App Store / Play subscription products and API keys, FCM service account, `CRON_SECRET` + vault secrets.
 - **Test fixture:** `supabase/functions/_shared/testing/fixtures/openssl_leaf_TEST_ONLY.p8` is a throwaway test key; secret scanners may flag it.
 
-## Exact next steps
+## Historical Phase 4 next steps (superseded by the release-candidate continuation)
 
 1. **Start the local stack** with `tool/local_stack/start.sh`. The app runs against it via `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`, using the values in `tool/.stack/env`. The optional Storage API and Deno function: see `tool/local_stack/README.md`.
 2. **Phase 5.** Polish pass, including the Phase 3 and Phase 4 follow-ups above. Independent visual, HCI, accessibility, performance, content and security critics work on the rendered screens (goldens plus `test_e2e/screens/`) and the code. Also: launcher icon, adaptive icon, splash, iOS associated domains, release docs.

@@ -226,7 +226,7 @@ class _Totals extends StatelessWidget {
         const SizedBox(height: AtchaSpace.xl),
         AtchaGrid(
           minTileWidth: 140,
-          maxColumns: 4,
+          maxColumns: MediaQuery.textScalerOf(context).scale(13) > 19.5 ? 1 : 4,
           children: [
             for (final (object, n, label, detail) in rest)
               MergeSemantics(

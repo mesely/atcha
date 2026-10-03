@@ -9,7 +9,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:atcha/features/premium/data/store_gateway.dart';
 import 'package:atcha/features/premium/domain/store.dart';
 import 'package:atcha/features/settings/data/export_sharer.dart';
 import 'package:flutter/widgets.dart';
@@ -25,8 +24,11 @@ import 'support/stack.dart';
 final _skip = StackEnv.skipReason();
 
 bool _stackHas(String line) =>
-    File(StackEnv.path).existsSync() &&
-    File(StackEnv.path).readAsLinesSync().contains(line);
+    File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+        .existsSync() &&
+    File(Platform.environment['ATCHA_STACK_ENV'] ?? StackEnv.path)
+        .readAsLinesSync()
+        .contains(line);
 
 Future<void> openSettings(Driver d) async {
   await d.tapLabel('Profil ve ayarlar');
@@ -205,7 +207,7 @@ void main() {
     try {
       final aId = await signUpAndOnboardApi(d, 'Onur');
       b = await linkPartnerApi(d, 'Su');
-      await d.launch(extra: [storeGatewayProvider.overrideWithValue(store)]);
+      await d.launch(store: store);
       await landOnToday(d);
       unawaited(d.router.push<Object?>('/premium?source=e2e'));
       await d.untilText('Birlikte daha derine.');

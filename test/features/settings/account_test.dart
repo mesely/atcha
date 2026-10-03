@@ -107,6 +107,7 @@ Future<void> pumpAccount(
   Widget child, {
   AtchaDevice device = AtchaDevice.standard,
   Brightness brightness = Brightness.light,
+  double textScale = 1,
   bool forGolden = false,
 }) async {
   await pumpScreen(
@@ -114,6 +115,7 @@ Future<void> pumpAccount(
     ProviderScope(overrides: await kit.overrides(), child: child),
     device: device,
     brightness: brightness,
+    textScale: textScale,
     forGolden: forGolden,
   );
   for (var i = 0; i < 6; i++) {
@@ -225,11 +227,23 @@ void main() {
         find.widgetWithText(PlanCard, 'Aylık'),
       );
       expect(monthly.selected, isTrue);
+      final footer = find.byKey(const ValueKey('premium_selected_plan'));
+      expect(tester.widget<Text>(footer).data, 'Aylık · 49,99 TL');
+      expect(tester.getRect(footer).bottom, lessThan(852 - 34));
       // The person picks yearly.
       await tester.ensureVisible(find.text('Yıllık'));
       await tester.pump();
       await tester.tap(find.text('Yıllık'));
       await tester.pump();
+      expect(tester.widget<Text>(footer).data, 'Yıllık · 399,99 TL');
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('premium_selected_renewal')),
+            )
+            .data,
+        'Yılda bir kez yenilenir',
+      );
       await tester.tap(find.text('Devam et'));
       await tester.pump();
       expect(kit.store.bought, [PremiumProducts.yearly]);
@@ -243,6 +257,33 @@ void main() {
       // Let the entrance staggers finish.
       await tester.pump(const Duration(seconds: 2));
     });
+
+    testWidgets(
+      'selected price and recurrence stay visible at 360px and 2× text',
+      (tester) async {
+        final kit = AccountKit();
+        await pumpAccount(
+          tester,
+          kit,
+          const PaywallScreen(),
+          device: AtchaDevice.small,
+          textScale: 2,
+        );
+        final price = find.byKey(const ValueKey('premium_selected_plan'));
+        final recurrence = find.byKey(
+          const ValueKey('premium_selected_renewal'),
+        );
+        expect(tester.widget<Text>(price).data, 'Aylık · 49,99 TL');
+        expect(tester.widget<Text>(recurrence).data, 'Her ay yenilenir');
+        expect(tester.getRect(price).top, greaterThan(24));
+        expect(tester.getRect(recurrence).bottom, lessThan(690 - 16));
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text('Devam et'));
+        await tester.pump();
+        expect(kit.store.bought, [PremiumProducts.monthly]);
+        await tester.pump(const Duration(seconds: 2));
+      },
+    );
 
     testWidgets('no store: honest message, nothing to buy, no invented price', (
       tester,

@@ -135,8 +135,14 @@ class ShotContext {
   /// short-lived things (toasts) on screen: it pumps 400 ms only.
   Future<void> tap(Finder finder, {bool settle = true}) async {
     final target = _one(finder);
-    await tester.ensureVisible(target);
-    await tester.pump();
+    // Preserve a visible control's position. Aligning horizontal rails to
+    // their leading edge can move a target beneath an overlay or outside
+    // the centered reading column's hit region on wide screens.
+    if (target.hitTestable().evaluate().isEmpty) {
+      await Scrollable.ensureVisible(tester.element(target), alignment: 0.5);
+      await tester.pump();
+    }
+    expect(target.hitTestable(), findsOneWidget);
     await tester.tap(target);
     if (settle) {
       await this.settle();

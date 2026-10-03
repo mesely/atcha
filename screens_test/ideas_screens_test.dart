@@ -1,3 +1,5 @@
+import 'package:atcha/design/components/selection.dart';
+
 import 'support/play_world.dart';
 import 'support/screens.dart';
 
@@ -31,6 +33,17 @@ void main() {
       act: (s) async {
         await s.tapText(s.t.ideasTagDisarida);
         await s.tapText(s.t.ideasTagRomantik);
+        for (final label in [s.t.ideasTagDisarida, s.t.ideasTagRomantik]) {
+          expect(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is AtchaChip &&
+                  widget.label == label &&
+                  widget.selected,
+            ),
+            findsOneWidget,
+          );
+        }
       },
     );
 
@@ -43,6 +56,22 @@ void main() {
         await s.tapText(s.t.ideasTagUzakMesafe);
         await s.tapText(s.t.ideasTagKultur);
         await s.tapText(s.t.ideasTagYemek);
+        for (final label in [
+          s.t.ideasTagUzakMesafe,
+          s.t.ideasTagKultur,
+          s.t.ideasTagYemek,
+        ]) {
+          expect(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is AtchaChip &&
+                  widget.label == label &&
+                  widget.selected,
+            ),
+            findsOneWidget,
+          );
+        }
+        expect(find.text(s.t.ideasEmptyTitle), findsOneWidget);
       },
     );
 

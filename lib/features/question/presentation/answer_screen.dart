@@ -1244,13 +1244,16 @@ class _GuessBody extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
+    final inlineReassurance = MediaQuery.textScalerOf(context).scale(13) > 19.5;
     return _Page(
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Reassurance(text: l10n.guessPrivacy),
-          const SizedBox(height: AtchaSpace.md),
+          if (!inlineReassurance) ...[
+            _Reassurance(text: l10n.guessPrivacy),
+            const SizedBox(height: AtchaSpace.md),
+          ],
           AtchaButton.primary(
             label: actionLabel,
             icon: AtchaIcons.letter,
@@ -1319,6 +1322,10 @@ class _GuessBody extends StatelessWidget {
         _YourSealedAnswer(name: myName, text: yourAnswer),
         const SizedBox(height: AtchaSpace.lg),
         composer,
+        if (inlineReassurance) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          _Reassurance(text: l10n.guessPrivacy),
+        ],
       ],
     );
   }

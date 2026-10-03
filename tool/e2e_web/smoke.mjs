@@ -8,6 +8,7 @@
 //   APP_URL=http://127.0.0.1:8080 node tool/e2e_web/smoke.mjs
 // Env:
 //   APP_URL            where build/web is served (default http://127.0.0.1:8080)
+//   SUPABASE_URL       backend origin to check for failed requests
 //   MAIL_URL           mail catcher HTTP API (default http://127.0.0.1:54324)
 //   SHOTS_DIR          screenshots (default /tmp/atcha-e2e-web)
 //   PLAYWRIGHT_MODULES a node_modules directory holding `playwright`, when it
@@ -26,6 +27,7 @@ const { chromium } = require('playwright');
 
 const APP_URL = process.env.APP_URL ?? 'http://127.0.0.1:8080';
 const MAIL_URL = process.env.MAIL_URL ?? 'http://127.0.0.1:54324';
+const BACKEND_ORIGIN = new URL(process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321').origin;
 const SHOTS = process.env.SHOTS_DIR ?? '/tmp/atcha-e2e-web';
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -49,10 +51,13 @@ page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
 page.on('requestfailed', (r) => {
   const url = r.url();
   // Flutter probes optional assets; only backend failures matter here.
-  if (url.includes(':54321')) problems.push(`requestfailed: ${url} ${r.failure()?.errorText}`);
+  if (new URL(url).origin === BACKEND_ORIGIN) problems.push(`requestfailed: ${url} ${r.failure()?.errorText}`);
 });
 
+// Semantics appears before a route animation has finished. Capture the
+// settled page, rather than a filename attached to an intermediate frame.
 async function shot(name) {
+  await page.waitForTimeout(650);
   const file = path.join(SHOTS, `${String(++step).padStart(2, '0')}_${name}.png`);
   await page.screenshot({ path: file });
   console.log(`  screenshot ${file}`);
@@ -165,6 +170,8 @@ try {
     console.log('Problems seen in the browser:');
     for (const p of problems) console.log(`  ${p}`);
   }
+  const failures = problems.filter((p) => !p.startsWith('name field ignored input'));
+  if (failures.length) throw new Error(`browser errors: ${failures.join('; ')}`);
   console.log('PASS: welcome → email code → onboarding → Today on the web build');
 } catch (e) {
   await shot('failure').catch(() => {});

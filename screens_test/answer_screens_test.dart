@@ -1,3 +1,5 @@
+import 'package:atcha/design/design.dart' show AnswerOptionTile;
+
 import '../test/fakes/daily_faces_fixtures.dart';
 import 'support/screens.dart';
 
@@ -100,24 +102,38 @@ void main() {
     shot(
       'prediction_step1_mine',
       note: 'Prediction day, step 1 of 2: your own answer.',
-      world: () => faceAnswering(DailyFaces.prediction)
-        ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
+      world: () =>
+          faceAnswering(DailyFaces.prediction)
+            ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
       at: faceAt(DailyFaces.prediction),
     );
 
     shot(
       'prediction_step2_guess',
       note: 'Prediction day, step 2 of 2: what Emre picked (rose).',
-      world: () => faceAnswering(DailyFaces.prediction)
-        ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
+      world: () =>
+          faceAnswering(DailyFaces.prediction)
+            ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
       at: faceAt(DailyFaces.prediction),
       act: (s) async {
         await s.tapText(s.t.answerNextGuess);
-        // Tap where a thumb would, without ensureVisible scrolling the
-        // page to put the option at the top.
+        // At standard text, prove the option is on the initial fold. Large
+        // text intentionally scrolls; use the real visible control there.
+        if (double.parse(screenSetting('SCREENS_TEXT_SCALE', '1')) > 1.5) {
+          await s.tester.ensureVisible(find.text('Her şeyi anlatmak'));
+          await s.tester.pump();
+        }
         await s.tester.tap(find.text('Her şeyi anlatmak'));
         await s.settle();
         expect(find.text(s.t.lockedYourCopy), findsOneWidget);
+        expect(
+          s.tester
+              .widget<AnswerOptionTile>(
+                find.widgetWithText(AnswerOptionTile, 'Her şeyi anlatmak'),
+              )
+              .selected,
+          isTrue,
+        );
       },
     );
 
@@ -132,8 +148,9 @@ void main() {
     shot(
       'compose_check_in',
       note: 'Check-in day: five coins, 4 chosen.',
-      world: () => faceAnswering(DailyFaces.checkIn)
-        ..draft(DailyFaces.itemId(DailyFaces.checkIn), {'scale': 4}),
+      world: () =>
+          faceAnswering(DailyFaces.checkIn)
+            ..draft(DailyFaces.itemId(DailyFaces.checkIn), {'scale': 4}),
       at: faceAt(DailyFaces.checkIn),
     );
 
@@ -157,11 +174,8 @@ void main() {
     shot(
       'reveal_ceremony_midway',
       note: 'The ceremony, 1.1 s in: circles met, your answer unveiling.',
-      world: () => faceAnswering(
-        DailyFaces.conversation,
-        my: true,
-        theirs: true,
-      ),
+      world: () =>
+          faceAnswering(DailyFaces.conversation, my: true, theirs: true),
       at: faceAt(DailyFaces.conversation),
       act: (s) async {
         await s.tapText(s.t.todayReveal, settle: false);
@@ -172,11 +186,8 @@ void main() {
     shot(
       'reveal_ceremony_end',
       note: 'Right after the ceremony: both voices, reactions waiting.',
-      world: () => faceAnswering(
-        DailyFaces.conversation,
-        my: true,
-        theirs: true,
-      ),
+      world: () =>
+          faceAnswering(DailyFaces.conversation, my: true, theirs: true),
       at: faceAt(DailyFaces.conversation),
       act: (s) async {
         await s.tapText(s.t.todayReveal, settle: false);
