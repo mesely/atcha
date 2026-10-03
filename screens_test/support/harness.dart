@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:atcha/app/app.dart';
 import 'package:atcha/app/router.dart';
+import 'package:atcha/app/theme_choice.dart';
+import 'package:atcha/design/tokens.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -323,10 +325,14 @@ Future<void> _render(
       ..platformBrightnessTestValue = brightness;
 
     final overrides = await world.overrides();
+    final theme = AtchaThemeVariant.fromKey(screenSetting('SCREENS_THEME', ''));
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),
-        overrides: overrides,
+        overrides: [
+          ...overrides,
+          themeChoiceProvider.overrideWith(() => _StartTheme(theme)),
+        ],
         // Errors are states to look at, not something to retry into a
         // loading frame.
         retry: (_, _) => null,
@@ -470,4 +476,15 @@ String _describe(Object error) {
   final text = error is FlutterError ? error.toStringDeep() : '$error';
   final lines = text.split('\n').where((l) => l.trim().isNotEmpty).take(8);
   return lines.join('\n');
+}
+
+/// Starts the app in the theme `SCREENS_THEME` names (red by default);
+/// choosing another in Settings still works.
+class _StartTheme extends ThemeChoiceController {
+  _StartTheme(this.initial);
+
+  final AtchaThemeVariant initial;
+
+  @override
+  AtchaThemeVariant build() => initial;
 }

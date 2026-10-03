@@ -138,7 +138,10 @@ class ReactionBar extends StatelessWidget {
                           _ReactionBubble(
                             reaction: r,
                             selected: selected == r,
-                            dimmed: selected != null && selected != r && partnerPick != r,
+                            dimmed:
+                                selected != null &&
+                                selected != r &&
+                                partnerPick != r,
                             partnerName: partnerPick == r ? partnerName : null,
                             onPressed: enabled ? () => tap(r) : null,
                           ),

@@ -241,7 +241,7 @@ class _FlowHarnessState extends ConsumerState<_FlowHarness> {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
     debugShowCheckedModeBanner: false,
-    theme: buildAtchaTheme(Brightness.light),
+    theme: buildAtchaTheme(),
     locale: const Locale('tr'),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [

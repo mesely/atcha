@@ -118,7 +118,7 @@ void main() {
         ),
       ),
     );
-    const colors = AtchaColors.wine;
+    final colors = AtchaColors.wine;
     final box = tester.widget<Container>(
       find
           .descendant(
@@ -327,7 +327,7 @@ void main() {
         return (hi + 0.05) / (lo + 0.05);
       }
 
-      const c = AtchaColors.wine;
+      final c = AtchaColors.wine;
       expect(contrast(c.accentPrimary, c.backgroundPrimary), greaterThan(4.5));
       expect(contrast(c.accentPrimary, c.surfacePrimary), greaterThan(4.5));
       expect(contrast(c.accentPrimary, c.surfaceElevated), greaterThan(4.5));

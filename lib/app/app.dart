@@ -8,6 +8,7 @@ import '../features/premium/data/purchase_coordinator.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'env.dart';
 import 'router.dart';
+import 'theme_choice.dart';
 
 const _delegates = <LocalizationsDelegate<Object>>[
   AppLocalizations.delegate,
@@ -16,7 +17,9 @@ const _delegates = <LocalizationsDelegate<Object>>[
   GlobalCupertinoLocalizations.delegate,
 ];
 
-final ThemeData _theme = buildAtchaTheme();
+final _themes = {
+  for (final v in AtchaThemeVariant.values) v: buildAtchaTheme(v),
+};
 
 /// Starts decoding the backdrop grain before the first frame needs it, and
 /// lists the bundled fonts' licenses on the licenses page.
@@ -41,12 +44,14 @@ class AtchaApp extends ConsumerWidget {
       // Keeps the device registered and opens tapped notifications.
       ..watch(pushCoordinatorProvider);
     _prepareDesign();
+    final variant = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
-      // One identity theme in both system modes: the wine world.
-      theme: _theme,
-      color: AtchaPalette.wine900,
+      // The chosen theme in both system modes (it is not a light/dark
+      // pair: both themes are a lit world with paper on it).
+      theme: _themes[variant],
+      color: AtchaColors.forVariant(variant).wine900,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,
@@ -64,8 +69,8 @@ class ConfigErrorApp extends StatelessWidget {
     _prepareDesign();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: _theme,
-      color: AtchaPalette.wine900,
+      theme: _themes[AtchaThemeVariant.red],
+      color: AtchaColors.red.wine900,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,

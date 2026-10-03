@@ -68,7 +68,7 @@ Future<FakeCustomQuestionRepository> pumpAsk(
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: buildAtchaTheme(Brightness.light),
+        theme: buildAtchaTheme(),
         locale: const Locale('tr'),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [

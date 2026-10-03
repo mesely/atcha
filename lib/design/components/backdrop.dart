@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../textures.dart';
+import '../theme.dart';
 import '../tokens.dart';
 
 /// The mood of an [AtchaBackdrop].
@@ -75,6 +76,7 @@ class AtchaBackdrop extends StatelessWidget {
         valueListenable: AtchaTextures.grain,
         builder: (context, image, _) => CustomPaint(
           painter: _BackdropPainter(
+            tones: context.colors.tones,
             variant: variant,
             tint: tint,
             focus: focus,
@@ -97,12 +99,14 @@ class AtchaBackdrop extends StatelessWidget {
 
 class _BackdropPainter extends CustomPainter {
   _BackdropPainter({
+    required this.tones,
     required this.variant,
     required this.tint,
     required this.focus,
     required this.grain,
   });
 
+  final AtchaTones tones;
   final AtchaBackdropVariant variant;
   final Color? tint;
   final Alignment? focus;
@@ -142,18 +146,18 @@ class _BackdropPainter extends CustomPainter {
         ..shader = ui.Gradient.linear(
           Offset.zero,
           Offset(0, h),
-          const [
-            AtchaPalette.wine850,
-            AtchaPalette.wine900,
-            AtchaPalette.wine950,
+          [
+            Color.lerp(tones.w800, tones.w700, 0.35)!,
+            tones.w850,
+            Color.lerp(tones.w900, tones.w950, 0.6)!,
           ],
-          const [0, 0.48, 1],
+          const [0, 0.45, 1],
         ),
     );
 
     switch (variant) {
       case AtchaBackdropVariant.calm:
-        final main = tint ?? AtchaPalette.wine500;
+        final main = tint ?? tones.w500;
         final c = _at(focus ?? const Alignment(0.9, -1.02), size);
         _glow(
           canvas,
@@ -167,18 +171,31 @@ class _BackdropPainter extends CustomPainter {
           ],
           const [0, 0.45, 1],
         );
-        // A warm ember low on the opposite side, for depth.
-        _glow(canvas, bounds, Offset(-w * 0.1, h * 0.72), reach * 0.8, [
-          AtchaPalette.wine700.withValues(alpha: 0.42),
-          AtchaPalette.wine700.withValues(alpha: 0),
+        // A warm ember low on the opposite side: depth, and the second
+        // light of the room (rose in red, apricot in yellow).
+        _glow(
+          canvas,
+          bounds,
+          Offset(-w * 0.1, h * 0.72),
+          reach * 0.8,
+          [
+            tones.w600.withValues(alpha: 0.4),
+            tones.w700.withValues(alpha: 0.16),
+            tones.w700.withValues(alpha: 0),
+          ],
+          const [0, 0.5, 1],
+        );
+        _glow(canvas, bounds, Offset(-w * 0.05, h * 0.78), reach * 0.45, [
+          tones.rose300.withValues(alpha: tint == null ? 0.07 : 0.04),
+          tones.rose300.withValues(alpha: 0),
         ]);
-        // The faintest rose bloom inside the main glow.
+        // A warm bloom inside the main glow.
         _glow(canvas, bounds, c, reach * 0.42, [
-          AtchaPalette.rose300.withValues(alpha: tint == null ? 0.07 : 0.04),
-          AtchaPalette.rose300.withValues(alpha: 0),
+          tones.rose300.withValues(alpha: tint == null ? 0.1 : 0.05),
+          tones.rose300.withValues(alpha: 0),
         ]);
       case AtchaBackdropVariant.stage:
-        final main = tint ?? AtchaPalette.wine500;
+        final main = tint ?? tones.w500;
         final c = _at(focus ?? const Alignment(0, -0.28), size);
         _glow(
           canvas,
@@ -187,14 +204,14 @@ class _BackdropPainter extends CustomPainter {
           reach * 1.1,
           [
             main.withValues(alpha: 0.85),
-            AtchaPalette.wine600.withValues(alpha: 0.36),
-            AtchaPalette.wine600.withValues(alpha: 0),
+            tones.w600.withValues(alpha: 0.36),
+            tones.w600.withValues(alpha: 0),
           ],
           const [0, 0.45, 1],
         );
         _glow(canvas, bounds, c, reach * 0.6, [
-          (tint ?? AtchaPalette.rose300).withValues(alpha: 0.16),
-          (tint ?? AtchaPalette.rose300).withValues(alpha: 0),
+          (tint ?? tones.rose300).withValues(alpha: 0.16),
+          (tint ?? tones.rose300).withValues(alpha: 0),
         ]);
         // Vignette: the corners fall away so the stage reads as lit.
         _glow(
@@ -203,9 +220,9 @@ class _BackdropPainter extends CustomPainter {
           Offset(w / 2, h * 0.42),
           reach * 1.25,
           [
-            AtchaPalette.wine950.withValues(alpha: 0),
-            AtchaPalette.wine950.withValues(alpha: 0),
-            AtchaPalette.wine950.withValues(alpha: 0.55),
+            tones.w950.withValues(alpha: 0),
+            tones.w950.withValues(alpha: 0),
+            tones.w950.withValues(alpha: 0.55),
           ],
           const [0, 0.55, 1],
         );
@@ -217,19 +234,19 @@ class _BackdropPainter extends CustomPainter {
           c,
           reach * 1.0,
           [
-            (tint ?? AtchaPalette.champagne).withValues(alpha: 0.26),
-            (tint ?? AtchaPalette.champagne).withValues(alpha: 0.07),
-            (tint ?? AtchaPalette.champagne).withValues(alpha: 0),
+            (tint ?? tones.champagne).withValues(alpha: 0.26),
+            (tint ?? tones.champagne).withValues(alpha: 0.07),
+            (tint ?? tones.champagne).withValues(alpha: 0),
           ],
           const [0, 0.4, 1],
         );
         _glow(canvas, bounds, Offset(w * 0.5, h * 0.3), reach * 0.9, [
-          AtchaPalette.wine500.withValues(alpha: 0.45),
-          AtchaPalette.wine500.withValues(alpha: 0),
+          tones.w500.withValues(alpha: 0.45),
+          tones.w500.withValues(alpha: 0),
         ]);
         _glow(canvas, bounds, Offset(w * 0.5, h * 1.05), reach * 0.8, [
-          AtchaPalette.wine700.withValues(alpha: 0.5),
-          AtchaPalette.wine700.withValues(alpha: 0),
+          tones.w700.withValues(alpha: 0.5),
+          tones.w700.withValues(alpha: 0),
         ]);
     }
 
@@ -255,6 +272,7 @@ class _BackdropPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BackdropPainter old) =>
+      old.tones != tones ||
       old.variant != variant ||
       old.tint != tint ||
       old.focus != focus ||

@@ -88,8 +88,8 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildAtchaTheme(Brightness.light),
-      darkTheme: buildAtchaTheme(Brightness.dark),
+      theme: buildAtchaTheme(),
+      darkTheme: buildAtchaTheme(),
       themeMode: brightness == Brightness.dark
           ? ThemeMode.dark
           : ThemeMode.light,

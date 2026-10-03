@@ -291,14 +291,10 @@ class _ButtonSkin {
         if (onPaper) {
           return _ButtonSkin(
             foreground: c.paperHighlight,
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [c.wine700, c.wine900],
-            ),
+            gradient: c.inkGradient,
             shadow: [
               BoxShadow(
-                color: c.wine900.withValues(alpha: 0.28),
+                color: c.ink.withValues(alpha: 0.32),
                 blurRadius: 16,
                 spreadRadius: -6,
                 offset: const Offset(0, 8),
@@ -469,8 +465,8 @@ class AtchaIconButton extends StatelessWidget {
           ),
           AtchaIconButtonStyle.filled => (
             state.highlighted
-                ? (onPaper ? colors.wine700 : colors.paper)
-                : (onPaper ? colors.wine900 : colors.paperHighlight),
+                ? (onPaper ? colors.tones.inkTop : colors.paper)
+                : (onPaper ? colors.ink : colors.paperHighlight),
             onPaper ? colors.paperHighlight : colors.wine900,
             null,
           ),

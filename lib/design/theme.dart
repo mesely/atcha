@@ -17,43 +17,44 @@ import 'typography.dart';
 /// Material is plumbing only: every visible default (selection colors,
 /// scrollbars, dialogs, sheets, tooltips, progress indicators, page
 /// transitions) is re-skinned from the tokens, and there is no ink.
-ThemeData buildAtchaTheme([Brightness? brightness]) {
-  const c = AtchaColors.wine;
+ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
+  final c = AtchaColors.forVariant(variant);
+  final p = c.tones;
   const t = AtchaType.standard;
 
-  const scheme = ColorScheme(
+  final scheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: AtchaPalette.ivory50,
-    onPrimary: AtchaPalette.wine900,
-    primaryContainer: AtchaPalette.wine700,
-    onPrimaryContainer: AtchaPalette.ivory50,
-    secondary: AtchaPalette.rose300,
-    onSecondary: AtchaPalette.wine900,
-    secondaryContainer: AtchaPalette.wine600,
-    onSecondaryContainer: AtchaPalette.ivory50,
-    tertiary: AtchaPalette.champagne,
-    onTertiary: AtchaPalette.wine900,
-    tertiaryContainer: AtchaPalette.wine700,
-    onTertiaryContainer: AtchaPalette.champagne,
-    error: AtchaPalette.terracotta,
-    onError: AtchaPalette.wine900,
-    surface: AtchaPalette.wine900,
-    onSurface: AtchaPalette.ivory50,
-    onSurfaceVariant: AtchaPalette.textSecondaryOnWine,
-    surfaceDim: AtchaPalette.wine950,
-    surfaceBright: AtchaPalette.wine700,
-    surfaceContainerLowest: AtchaPalette.wine950,
-    surfaceContainerLow: AtchaPalette.wine850,
-    surfaceContainer: AtchaPalette.wine800,
-    surfaceContainerHigh: AtchaPalette.wine700,
-    surfaceContainerHighest: AtchaPalette.wine600,
-    inverseSurface: AtchaPalette.ivory100,
-    onInverseSurface: AtchaPalette.onPaper,
-    inversePrimary: AtchaPalette.wine500,
-    outline: Color(0x52FBF5EE),
-    outlineVariant: Color(0x1FFBF5EE),
-    shadow: Color(0xFF100306),
-    scrim: Color(0x99170609),
+    primary: p.ivory50,
+    onPrimary: p.w900,
+    primaryContainer: p.w700,
+    onPrimaryContainer: p.ivory50,
+    secondary: p.rose300,
+    onSecondary: p.w900,
+    secondaryContainer: p.w600,
+    onSecondaryContainer: p.ivory50,
+    tertiary: p.champagne,
+    onTertiary: p.w900,
+    tertiaryContainer: p.w700,
+    onTertiaryContainer: p.champagne,
+    error: p.terracotta,
+    onError: p.w900,
+    surface: p.w900,
+    onSurface: p.ivory50,
+    onSurfaceVariant: p.textSecondary,
+    surfaceDim: p.w950,
+    surfaceBright: p.w700,
+    surfaceContainerLowest: p.w950,
+    surfaceContainerLow: p.w850,
+    surfaceContainer: p.w800,
+    surfaceContainerHigh: p.w700,
+    surfaceContainerHighest: p.w600,
+    inverseSurface: p.ivory100,
+    onInverseSurface: p.onPaper,
+    inversePrimary: p.w500,
+    outline: p.ivory50.withValues(alpha: 0.32),
+    outlineVariant: p.ivory50.withValues(alpha: 0.12),
+    shadow: p.shadow,
+    scrim: c.scrim,
     surfaceTint: Colors.transparent,
   );
 
@@ -285,7 +286,7 @@ ThemeData buildAtchaTheme([Brightness? brightness]) {
         TargetPlatform.windows: AtchaPageTransitionsBuilder.sharedAxis(),
       },
     ),
-    extensions: const [c],
+    extensions: [c],
   );
 }
 
@@ -305,12 +306,12 @@ class AtchaPageTransitionsBuilder extends PageTransitionsBuilder {
   final bool _cupertino;
 
   static const PageTransitionsBuilder _ios = CupertinoPageTransitionsBuilder();
-  static const PageTransitionsBuilder _axis = SharedAxisPageTransitionsBuilder(
-    transitionType: SharedAxisTransitionType.horizontal,
-    fillColor: AtchaPalette.wine900,
-  );
+  static const PageTransitionsBuilder _axisTimings =
+      SharedAxisPageTransitionsBuilder(
+        transitionType: SharedAxisTransitionType.horizontal,
+      );
 
-  PageTransitionsBuilder get _inner => _cupertino ? _ios : _axis;
+  PageTransitionsBuilder get _inner => _cupertino ? _ios : _axisTimings;
 
   @override
   DelegatedTransitionBuilder? get delegatedTransition =>
@@ -329,13 +330,21 @@ class AtchaPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => _inner.buildTransitions<T>(
-    route,
-    context,
-    animation,
-    secondaryAnimation,
-    AtchaBackdrop(child: child),
-  );
+  ) =>
+      (_cupertino
+              ? _ios
+              // The fill behind the fade is the current theme's world.
+              : SharedAxisPageTransitionsBuilder(
+                  transitionType: SharedAxisTransitionType.horizontal,
+                  fillColor: context.colors.wine900,
+                ))
+          .buildTransitions<T>(
+            route,
+            context,
+            animation,
+            secondaryAnimation,
+            AtchaBackdrop(child: child),
+          );
 }
 
 /// Shorthands used throughout the UI.

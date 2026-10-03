@@ -17,7 +17,27 @@ Color over(Color fg, Color bg) => Color.alphaBlend(fg, bg);
 /// The contrast table in docs/design-system.md, enforced: body text ≥ 4.5:1,
 /// large text and icons ≥ 3:1.
 void main() {
-  const c = AtchaColors.wine;
+  for (final variant in AtchaThemeVariant.values) {
+    group(
+      '${variant.name} theme',
+      () => _checks(AtchaColors.forVariant(variant)),
+    );
+  }
+
+  test('each theme builds dark-structured (light words on a lit world)', () {
+    for (final variant in AtchaThemeVariant.values) {
+      final theme = buildAtchaTheme(variant);
+      expect(theme.brightness, Brightness.dark);
+      expect(theme.extension<AtchaColors>()!.variant, variant);
+    }
+    expect(
+      buildAtchaTheme().extension<AtchaColors>()!.variant,
+      AtchaThemeVariant.red,
+    );
+  });
+}
+
+void _checks(AtchaColors c) {
   const body = 4.5;
   const large = 3.0;
 
@@ -86,15 +106,4 @@ void main() {
       );
     });
   }
-
-  test('both system brightnesses build the same identity theme', () {
-    final light = buildAtchaTheme(Brightness.light);
-    final dark = buildAtchaTheme(Brightness.dark);
-    final unspecified = buildAtchaTheme();
-    expect(light.brightness, Brightness.dark);
-    expect(dark.brightness, Brightness.dark);
-    expect(light.extension<AtchaColors>(), dark.extension<AtchaColors>());
-    expect(light.colorScheme, dark.colorScheme);
-    expect(unspecified.colorScheme, dark.colorScheme);
-  });
 }

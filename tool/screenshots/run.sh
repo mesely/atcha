@@ -6,6 +6,9 @@
 #   tool/screenshots/run.sh today play         some surfaces
 #   SCREENS_DEVICES=full tool/screenshots/run.sh
 #   tool/screenshots/run.sh rounds -- --plain-name predict
+#   SCREENS_THEME=yellow tool/screenshots/run.sh today
+#                                              the golden theme, into
+#                                              screenshots/yellow/
 #                                              extra `flutter test` args
 #
 # A surface's previous PNGs are removed first (renamed states don't linger)
@@ -53,9 +56,15 @@ else
   done
 fi
 
+# The yellow theme renders into its own tree, so both sets coexist.
+if [[ ${SCREENS_THEME:-red} == yellow && -z ${SCREENS_OUT:-} ]]; then
+  export SCREENS_OUT="$root/screenshots/yellow"
+fi
+out="${SCREENS_OUT:-$root/screenshots}"
+
 if [[ ${#extra[@]} -eq 0 ]]; then
   for s in "${surfaces[@]}"; do
-    rm -rf "screenshots/$s"
+    rm -rf "${out:?}/$s"
   done
 fi
 

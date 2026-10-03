@@ -24,12 +24,13 @@ from __future__ import annotations
 import json
 import sys
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-SHOTS = ROOT / 'screenshots'
+SHOTS = Path(os.environ['SCREENS_OUT']) if os.environ.get('SCREENS_OUT') else ROOT / 'screenshots'
 SHEETS = SHOTS / '_sheets'
 
 CELL_W = 360          # width of one column
