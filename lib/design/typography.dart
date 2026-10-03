@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 /// The type scale. **Inter for everything**, Inter Display (the large
@@ -256,18 +254,41 @@ class AtchaType {
     final factor = scaler.scale(1);
     if (factor <= 1 || !maxWidth.isFinite) return scaler;
     final direction = Directionality.of(context);
-    var widest = 0.0;
-    for (final word in text.split(RegExp(r'\s+'))) {
-      if (word.isEmpty) continue;
-      final painter = TextPainter(
-        text: TextSpan(text: word, style: style),
-        textDirection: direction,
-        maxLines: 1,
-      )..layout();
-      widest = math.max(widest, painter.width);
-      painter.dispose();
+    final words = [
+      for (final w in text.split(RegExp(r'\s+')))
+        if (w.isNotEmpty) w,
+    ];
+    if (words.isEmpty) return scaler;
+    // Measured, not extrapolated: letter spacing doesn't grow with the
+    // font size, so a word's width isn't linear in the scale.
+    bool fits(double k) {
+      for (final word in words) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: style),
+          textDirection: direction,
+          textScaler: TextScaler.linear(k),
+          maxLines: 1,
+        )..layout();
+        final width = painter.width;
+        painter.dispose();
+        // A pixel of slack: a word exactly as wide as the line can wrap.
+        if (width > maxWidth - 1) return false;
+      }
+      return true;
     }
-    if (widest == 0 || widest * factor <= maxWidth) return scaler;
-    return TextScaler.linear(math.max(1, maxWidth / widest));
+
+    if (fits(factor)) return scaler;
+    if (!fits(1)) return const TextScaler.linear(1);
+    var lo = 1.0;
+    var hi = factor;
+    for (var i = 0; i < 8; i++) {
+      final mid = (lo + hi) / 2;
+      if (fits(mid)) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    return TextScaler.linear(lo);
   }
 }

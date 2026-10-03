@@ -559,10 +559,23 @@ class _GentleTimerState extends State<_GentleTimer> {
             center: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  done ? l10n.guideTimerDone : _format(_left),
-                  style: (done ? context.type.headline : context.type.numeral)
-                      .copyWith(color: colors.textPrimary),
+                // The time is drawn inside the ring: it grows a little
+                // with text size (like the hero numeral) and never wraps.
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AtchaSpace.xl,
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      done ? l10n.guideTimerDone : _format(_left),
+                      maxLines: 1,
+                      textScaler: AtchaType.heroNumeralScaler(context),
+                      style:
+                          (done ? context.type.headline : context.type.numeral)
+                              .copyWith(color: colors.textPrimary),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -576,7 +589,7 @@ class _GentleTimerState extends State<_GentleTimer> {
                 : started
                 ? l10n.guideTimerResume
                 : l10n.guideTimerStart,
-            icon: _running ? AtchaIcons.remove : AtchaIcons.timer,
+            icon: _running ? AtchaIcons.pause : AtchaIcons.timer,
             expand: false,
             compact: true,
             onPressed: _toggle,

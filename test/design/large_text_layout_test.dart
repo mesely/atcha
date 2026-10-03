@@ -5,6 +5,7 @@ import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/memories/presentation/widgets/memory_mosaic.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/question/presentation/widgets/answer_composer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,12 +28,12 @@ void main() {
               'id': 'g-$i',
               'category': 'appreciation',
               'title': {'tr': title},
-              'subtitle': {
+              'subtitle': const {
                 'tr':
                     'Bu haftadan birbirinize üç küçük şey anlatın, '
                     'acele etmeden.',
               },
-              'intro': {'tr': ''},
+              'intro': const {'tr': ''},
               'minutes': 10,
               'tone': 'light',
               'art': '',
@@ -133,6 +134,39 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.textContaining('2026'), findsWidgets);
       });
+    });
+  }
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('would-you-rather halves at ${scale}x, 360 pt', (tester) async {
+      await pumpScreen(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: SplitComposer(
+              labels: const [
+                'Mum ışığında akşam yemeği',
+                'Yıldızların altında piknik',
+              ],
+              selected: 0,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+        device: AtchaDevice.small,
+        textScale: scale,
+      );
+      expect(tester.takeException(), isNull);
+      final a = tester.getRect(find.text('Mum ışığında akşam yemeği'));
+      final b = tester.getRect(find.text('Yıldızların altında piknik'));
+      if (scale > 1.5) {
+        // Stacked: each option has the full width, B under A.
+        expect(b.top, greaterThan(a.bottom));
+      } else {
+        // Side by side, as designed.
+        expect(b.left, greaterThan(a.right));
+      }
     });
   }
 }

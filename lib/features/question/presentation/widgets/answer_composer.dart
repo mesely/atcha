@@ -330,29 +330,41 @@ class SplitComposer extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     const disc = AtchaSpace.x3l;
+    Widget half(int i) => _SplitHalf(
+      label: labels[i],
+      side: i,
+      selected: selected == i,
+      dimmed: selected != null && selected != i,
+      accent: accent,
+      onPressed: () => onSelected(i),
+    );
+    // Large text: the halves stack (each option gets the full width, so a
+    // word never breaks inside itself); "ya da" sits between them.
+    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
     return Stack(
       alignment: Alignment.center,
       children: [
-        IntrinsicHeight(
-          child: Row(
+        if (stacked)
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              for (var i = 0; i < 2; i++) ...[
-                if (i == 1) const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: _SplitHalf(
-                    label: labels[i],
-                    side: i,
-                    selected: selected == i,
-                    dimmed: selected != null && selected != i,
-                    accent: accent,
-                    onPressed: () => onSelected(i),
-                  ),
-                ),
-              ],
+              IntrinsicHeight(child: half(0)),
+              const SizedBox(height: AtchaSpace.md),
+              IntrinsicHeight(child: half(1)),
             ],
+          )
+        else
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: half(0)),
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(child: half(1)),
+              ],
+            ),
           ),
-        ),
         IgnorePointer(
           child: Container(
             width: disc,

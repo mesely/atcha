@@ -422,16 +422,41 @@ class KindTile extends StatelessWidget {
     required this.kind,
     required this.selected,
     required this.onPressed,
+    this.horizontal = false,
   });
 
   final DateKind kind;
   final bool selected;
   final VoidCallback? onPressed;
 
+  /// The object beside the label, full width: the large-text form, where
+  /// three tiles in a row would break their words.
+  final bool horizontal;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final label = dateKindLabel(context.l10n, kind);
+    Widget object(double size) => AnimatedScale(
+      scale: selected ? 1.08 : 1,
+      duration: context.motion.base,
+      curve: context.motion.snapCurve,
+      child: ArtObject(
+        AtchaObject.forDateKind(kind),
+        size: size,
+        glow: !selected,
+        objectScale: 0.72,
+      ),
+    );
+    Widget text(TextAlign align) => Text(
+      label,
+      textAlign: align,
+      maxLines: 2,
+      style: context.type.subhead.copyWith(
+        color: selected ? colors.onPaper : colors.textSecondary,
+        fontWeight: selected ? context.type.bodyStrong.fontWeight : null,
+      ),
+    );
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: label,
@@ -442,12 +467,17 @@ class KindTile extends StatelessWidget {
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.base,
         curve: context.motion.curve,
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.xs,
-          AtchaSpace.sm,
-          AtchaSpace.xs,
-          AtchaSpace.md,
-        ),
+        padding: horizontal
+            ? const EdgeInsets.symmetric(
+                horizontal: AtchaSpace.md,
+                vertical: AtchaSpace.sm,
+              )
+            : const EdgeInsets.fromLTRB(
+                AtchaSpace.xs,
+                AtchaSpace.sm,
+                AtchaSpace.xs,
+                AtchaSpace.md,
+              ),
         decoration: BoxDecoration(
           color: selected ? colors.paper : colors.glass,
           borderRadius: AtchaRadius.mdAll,
@@ -456,34 +486,22 @@ class KindTile extends StatelessWidget {
           ),
           boxShadow: selected ? colors.paperShadow : null,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedScale(
-              scale: selected ? 1.08 : 1,
-              duration: context.motion.base,
-              curve: context.motion.snapCurve,
-              child: ArtObject(
-                AtchaObject.forDateKind(kind),
-                size: 64,
-                glow: !selected,
-                objectScale: 0.72,
+        child: horizontal
+            ? Row(
+                children: [
+                  object(44),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(child: text(TextAlign.start)),
+                ],
+              )
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  object(64),
+                  const SizedBox(height: AtchaSpace.xs),
+                  text(TextAlign.center),
+                ],
               ),
-            ),
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              style: context.type.subhead.copyWith(
-                color: selected ? colors.onPaper : colors.textSecondary,
-                fontWeight: selected
-                    ? context.type.bodyStrong.fontWeight
-                    : null,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
