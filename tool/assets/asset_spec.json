@@ -1,0 +1,812 @@
+{
+ "version": 1,
+ "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
+ "entries": [
+  {
+   "id": 1,
+   "twin": 2,
+   "key": "connected_moment",
+   "theme": "red",
+   "category": "connected",
+   "name": "Connected moment",
+   "purpose": "Two people have entered a shared space: the successful partner connection.",
+   "integration_targets": [
+    "couple/connected moment (PartnerConnectedMoment)",
+    "onboarding connected step"
+   ],
+   "requirements": "Not Welcome, not Invite: the arrival.",
+   "output": "assets/atcha/connected/connected_moment_red.webp"
+  },
+  {
+   "id": 2,
+   "twin": 1,
+   "key": "connected_moment",
+   "theme": "sun",
+   "category": "connected",
+   "name": "Connected moment",
+   "purpose": "Two people have entered a shared space: the successful partner connection.",
+   "integration_targets": [
+    "couple/connected moment (PartnerConnectedMoment)",
+    "onboarding connected step"
+   ],
+   "requirements": "Not Welcome, not Invite: the arrival.",
+   "output": "assets/atcha/connected/connected_moment_sun.webp"
+  },
+  {
+   "id": 3,
+   "twin": 4,
+   "key": "waiting_sealed",
+   "theme": "red",
+   "category": "today",
+   "name": "Waiting / sealed answer",
+   "purpose": "Answers exist but are not mutually revealed: private, sealed, anticipatory, not anxious.",
+   "integration_targets": [
+    "answer: locked/sealed state",
+    "Today: you answered, waiting for partner"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/waiting_sealed_red.webp"
+  },
+  {
+   "id": 4,
+   "twin": 3,
+   "key": "waiting_sealed",
+   "theme": "sun",
+   "category": "today",
+   "name": "Waiting / sealed answer",
+   "purpose": "Answers exist but are not mutually revealed: private, sealed, anticipatory, not anxious.",
+   "integration_targets": [
+    "answer: locked/sealed state",
+    "Today: you answered, waiting for partner"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/waiting_sealed_sun.webp"
+  },
+  {
+   "id": 5,
+   "twin": 6,
+   "key": "reveal",
+   "theme": "red",
+   "category": "today",
+   "name": "Reveal event",
+   "purpose": "Both answered; something shared is opening. An emotional peak.",
+   "integration_targets": [
+    "answer: reveal ready / reveal ceremony",
+    "Today: reveal ready"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/reveal_red.webp"
+  },
+  {
+   "id": 6,
+   "twin": 5,
+   "key": "reveal",
+   "theme": "sun",
+   "category": "today",
+   "name": "Reveal event",
+   "purpose": "Both answered; something shared is opening. An emotional peak.",
+   "integration_targets": [
+    "answer: reveal ready / reveal ceremony",
+    "Today: reveal ready"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/reveal_sun.webp"
+  },
+  {
+   "id": 7,
+   "twin": 8,
+   "key": "premium_support",
+   "theme": "red",
+   "category": "premium",
+   "name": "Premium support visual",
+   "purpose": "Secondary premium artwork (feature support, membership card support). Never competes with premium_hero.",
+   "integration_targets": [
+    "premium: active membership / secondary support (optional)"
+   ],
+   "requirements": "Secondary to #55/#56.",
+   "output": "assets/atcha/premium/premium_support_red.webp"
+  },
+  {
+   "id": 8,
+   "twin": 7,
+   "key": "premium_support",
+   "theme": "sun",
+   "category": "premium",
+   "name": "Premium support visual",
+   "purpose": "Secondary premium artwork (feature support, membership card support). Never competes with premium_hero.",
+   "integration_targets": [
+    "premium: active membership / secondary support (optional)"
+   ],
+   "requirements": "Secondary to #55/#56.",
+   "output": "assets/atcha/premium/premium_support_sun.webp"
+  },
+  {
+   "id": 9,
+   "twin": 10,
+   "key": "memories_empty",
+   "theme": "red",
+   "category": "memories",
+   "name": "Empty memories",
+   "purpose": "Memories empty state; quiet, yields to photographs once content exists.",
+   "integration_targets": [
+    "memories gallery: empty"
+   ],
+   "requirements": "Must not overpower future photographs.",
+   "output": "assets/atcha/memories/memories_empty_red.webp"
+  },
+  {
+   "id": 10,
+   "twin": 9,
+   "key": "memories_empty",
+   "theme": "sun",
+   "category": "memories",
+   "name": "Empty memories",
+   "purpose": "Memories empty state; quiet, yields to photographs once content exists.",
+   "integration_targets": [
+    "memories gallery: empty"
+   ],
+   "requirements": "Must not overpower future photographs.",
+   "output": "assets/atcha/memories/memories_empty_sun.webp"
+  },
+  {
+   "id": 11,
+   "twin": 12,
+   "key": "daily_question",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: daily question",
+   "purpose": "The main daily question activity hero.",
+   "integration_targets": [
+    "Today hero for DailyFace.question",
+    "answer compose header (question)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/daily_question_red.webp"
+  },
+  {
+   "id": 12,
+   "twin": 11,
+   "key": "daily_question",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: daily question",
+   "purpose": "The main daily question activity hero.",
+   "integration_targets": [
+    "Today hero for DailyFace.question",
+    "answer compose header (question)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/daily_question_sun.webp"
+  },
+  {
+   "id": 13,
+   "twin": 14,
+   "key": "prediction",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: prediction",
+   "purpose": "Partner prediction / anticipation daily activity.",
+   "integration_targets": [
+    "Today hero for DailyFace.prediction",
+    "answer guess step"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/prediction_red.webp"
+  },
+  {
+   "id": 14,
+   "twin": 13,
+   "key": "prediction",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: prediction",
+   "purpose": "Partner prediction / anticipation daily activity.",
+   "integration_targets": [
+    "Today hero for DailyFace.prediction",
+    "answer guess step"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/prediction_sun.webp"
+  },
+  {
+   "id": 15,
+   "twin": 16,
+   "key": "mini_quiz",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: mini quiz / discovery",
+   "purpose": "Small discovery activity (the daily quick pick).",
+   "integration_targets": [
+    "Today hero for DailyFace.wouldYouRather (daily binary)"
+   ],
+   "requirements": "Must not look like the full Know Your Partner game (#35/#36).",
+   "output": "assets/atcha/today/mini_quiz_red.webp"
+  },
+  {
+   "id": 16,
+   "twin": 15,
+   "key": "mini_quiz",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: mini quiz / discovery",
+   "purpose": "Small discovery activity (the daily quick pick).",
+   "integration_targets": [
+    "Today hero for DailyFace.wouldYouRather (daily binary)"
+   ],
+   "requirements": "Must not look like the full Know Your Partner game (#35/#36).",
+   "output": "assets/atcha/today/mini_quiz_sun.webp"
+  },
+  {
+   "id": 17,
+   "twin": 18,
+   "key": "check_in",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: relationship check-in",
+   "purpose": "Calm, relational emotional check-in; never diagnostic.",
+   "integration_targets": [
+    "Today hero for DailyFace.checkIn"
+   ],
+   "requirements": "No pseudo-medical dashboard language.",
+   "output": "assets/atcha/today/check_in_red.webp"
+  },
+  {
+   "id": 18,
+   "twin": 17,
+   "key": "check_in",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: relationship check-in",
+   "purpose": "Calm, relational emotional check-in; never diagnostic.",
+   "integration_targets": [
+    "Today hero for DailyFace.checkIn"
+   ],
+   "requirements": "No pseudo-medical dashboard language.",
+   "output": "assets/atcha/today/check_in_sun.webp"
+  },
+  {
+   "id": 19,
+   "twin": 20,
+   "key": "tiny_challenge",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: tiny challenge",
+   "purpose": "A small shared micro-activity; playful but mature.",
+   "integration_targets": [
+    "Today hero for DailyFace.tinyChallenge"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/tiny_challenge_red.webp"
+  },
+  {
+   "id": 20,
+   "twin": 19,
+   "key": "tiny_challenge",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: tiny challenge",
+   "purpose": "A small shared micro-activity; playful but mature.",
+   "integration_targets": [
+    "Today hero for DailyFace.tinyChallenge"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/tiny_challenge_sun.webp"
+  },
+  {
+   "id": 21,
+   "twin": 22,
+   "key": "conversation",
+   "theme": "red",
+   "category": "today",
+   "name": "Conversation / memory prompt",
+   "purpose": "Reflective shared prompt, quieter.",
+   "integration_targets": [
+    "Today hero for DailyFace.conversation and DailyFace.memoryPrompt",
+    "guides (reflective) where it helps"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/conversation_red.webp"
+  },
+  {
+   "id": 22,
+   "twin": 21,
+   "key": "conversation",
+   "theme": "sun",
+   "category": "today",
+   "name": "Conversation / memory prompt",
+   "purpose": "Reflective shared prompt, quieter.",
+   "integration_targets": [
+    "Today hero for DailyFace.conversation and DailyFace.memoryPrompt",
+    "guides (reflective) where it helps"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/conversation_sun.webp"
+  },
+  {
+   "id": 23,
+   "twin": 24,
+   "key": "would_you_rather",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Would You Rather",
+   "purpose": "Distinct family hero for Hangisini Seçerdin?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family would_you_rather)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/would_you_rather_red.webp"
+  },
+  {
+   "id": 24,
+   "twin": 23,
+   "key": "would_you_rather",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Would You Rather",
+   "purpose": "Distinct family hero for Hangisini Seçerdin?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family would_you_rather)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/would_you_rather_sun.webp"
+  },
+  {
+   "id": 25,
+   "twin": 26,
+   "key": "this_or_that",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: This or That",
+   "purpose": "Distinct family hero for Bu mu, O mu?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family this_or_that)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/this_or_that_red.webp"
+  },
+  {
+   "id": 26,
+   "twin": 25,
+   "key": "this_or_that",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: This or That",
+   "purpose": "Distinct family hero for Bu mu, O mu?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family this_or_that)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/this_or_that_sun.webp"
+  },
+  {
+   "id": 27,
+   "twin": 28,
+   "key": "guess",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Partner prediction",
+   "purpose": "Distinct family hero for Tahmin Et (quick guesses about each other).",
+   "integration_targets": [
+    "Play: game card, game intro, results (family guess)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/guess_red.webp"
+  },
+  {
+   "id": 28,
+   "twin": 27,
+   "key": "guess",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Partner prediction",
+   "purpose": "Distinct family hero for Tahmin Et (quick guesses about each other).",
+   "integration_targets": [
+    "Play: game card, game intro, results (family guess)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/guess_sun.webp"
+  },
+  {
+   "id": 29,
+   "twin": 30,
+   "key": "who_more",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Hangimiz Daha...?",
+   "purpose": "Distinct family hero for Hangimiz Daha...?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family who_more)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/who_more_red.webp"
+  },
+  {
+   "id": 30,
+   "twin": 29,
+   "key": "who_more",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Hangimiz Daha...?",
+   "purpose": "Distinct family hero for Hangimiz Daha...?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family who_more)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/who_more_sun.webp"
+  },
+  {
+   "id": 31,
+   "twin": 32,
+   "key": "red_green",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Red / Green flag",
+   "purpose": "Two abstract semantic signal forms; clean standalone art.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family red_green)"
+   ],
+   "requirements": "No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "output": "assets/atcha/games/red_green_red.webp"
+  },
+  {
+   "id": 32,
+   "twin": 31,
+   "key": "red_green",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Red / Green flag",
+   "purpose": "Two abstract semantic signal forms; clean standalone art.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family red_green)"
+   ],
+   "requirements": "No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "output": "assets/atcha/games/red_green_sun.webp"
+  },
+  {
+   "id": 33,
+   "twin": 34,
+   "key": "what_would_you_do",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Scenario (Sen Olsan Ne Yapardın?)",
+   "purpose": "Distinct scenario family hero.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family what_would_you_do)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/what_would_you_do_red.webp"
+  },
+  {
+   "id": 34,
+   "twin": 33,
+   "key": "what_would_you_do",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Scenario (Sen Olsan Ne Yapardın?)",
+   "purpose": "Distinct scenario family hero.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family what_would_you_do)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/what_would_you_do_sun.webp"
+  },
+  {
+   "id": 35,
+   "twin": 36,
+   "key": "predict",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Know Your Partner (Beni Ne Kadar Tanıyorsun?)",
+   "purpose": "Two larger partner forms and three small knowledge tiles between them.",
+   "integration_targets": [
+    "Play: signature game card, game intro, results (family predict)"
+   ],
+   "requirements": "No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "output": "assets/atcha/games/predict_red.webp"
+  },
+  {
+   "id": 36,
+   "twin": 35,
+   "key": "predict",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Know Your Partner (Beni Ne Kadar Tanıyorsun?)",
+   "purpose": "Two larger partner forms and three small knowledge tiles between them.",
+   "integration_targets": [
+    "Play: signature game card, game intro, results (family predict)"
+   ],
+   "requirements": "No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "output": "assets/atcha/games/predict_sun.webp"
+  },
+  {
+   "id": 37,
+   "twin": 38,
+   "key": "welcome",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: welcome",
+   "purpose": "Two separate abstract partner forms, not touching, a warm shared glow forming between them.",
+   "integration_targets": [
+    "welcome story page 1"
+   ],
+   "requirements": "No wine glasses, people, hearts, rings or wedding clichés.",
+   "output": "assets/atcha/onboarding/welcome_red.webp"
+  },
+  {
+   "id": 38,
+   "twin": 37,
+   "key": "welcome",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: welcome",
+   "purpose": "Two separate abstract partner forms, not touching, a warm shared glow forming between them.",
+   "integration_targets": [
+    "welcome story page 1"
+   ],
+   "requirements": "No wine glasses, people, hearts, rings or wedding clichés.",
+   "output": "assets/atcha/onboarding/welcome_sun.webp"
+  },
+  {
+   "id": 39,
+   "twin": 40,
+   "key": "daily_ritual",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: daily ritual",
+   "purpose": "Two partner forms, a central ritual element, one partial/open recurring orbit.",
+   "integration_targets": [
+    "welcome story page 2"
+   ],
+   "requirements": "Not a complete atom/Saturn orbit.",
+   "output": "assets/atcha/onboarding/daily_ritual_red.webp"
+  },
+  {
+   "id": 40,
+   "twin": 39,
+   "key": "daily_ritual",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: daily ritual",
+   "purpose": "Two partner forms, a central ritual element, one partial/open recurring orbit.",
+   "integration_targets": [
+    "welcome story page 2"
+   ],
+   "requirements": "Not a complete atom/Saturn orbit.",
+   "output": "assets/atcha/onboarding/daily_ritual_sun.webp"
+  },
+  {
+   "id": 41,
+   "twin": 42,
+   "key": "answer_separately",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: answer separately",
+   "purpose": "Two shells, each holding its own private answer; no shared reveal yet.",
+   "integration_targets": [
+    "welcome story page 3"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/onboarding/answer_separately_red.webp"
+  },
+  {
+   "id": 42,
+   "twin": 41,
+   "key": "answer_separately",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: answer separately",
+   "purpose": "Two shells, each holding its own private answer; no shared reveal yet.",
+   "integration_targets": [
+    "welcome story page 3"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/onboarding/answer_separately_sun.webp"
+  },
+  {
+   "id": 43,
+   "twin": 44,
+   "key": "invite",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: partner invite / connect",
+   "purpose": "Two low abstract pebble forms with one gentle open connection path from one toward the other.",
+   "integration_targets": [
+    "onboarding connect step (invite)",
+    "connect screen",
+    "join preview"
+   ],
+   "requirements": "Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "output": "assets/atcha/onboarding/invite_red.webp"
+  },
+  {
+   "id": 44,
+   "twin": 43,
+   "key": "invite",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: partner invite / connect",
+   "purpose": "Two low abstract pebble forms with one gentle open connection path from one toward the other.",
+   "integration_targets": [
+    "onboarding connect step (invite)",
+    "connect screen",
+    "join preview"
+   ],
+   "requirements": "Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "output": "assets/atcha/onboarding/invite_sun.webp"
+  },
+  {
+   "id": 45,
+   "twin": 46,
+   "key": "shared_history",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: shared history",
+   "purpose": "Two partner forms and three gently accumulated history layers.",
+   "integration_targets": [
+    "welcome story page 4"
+   ],
+   "requirements": "Not a chart, staircase or productivity visual.",
+   "output": "assets/atcha/onboarding/shared_history_red.webp"
+  },
+  {
+   "id": 46,
+   "twin": 45,
+   "key": "shared_history",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: shared history",
+   "purpose": "Two partner forms and three gently accumulated history layers.",
+   "integration_targets": [
+    "welcome story page 4"
+   ],
+   "requirements": "Not a chart, staircase or productivity visual.",
+   "output": "assets/atcha/onboarding/shared_history_sun.webp"
+  },
+  {
+   "id": 47,
+   "twin": 48,
+   "key": "dates_empty",
+   "theme": "red",
+   "category": "dates",
+   "name": "Empty important dates",
+   "purpose": "Two thin overlapping date/memory tokens.",
+   "integration_targets": [
+    "important dates: empty"
+   ],
+   "requirements": "Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "output": "assets/atcha/dates/dates_empty_red.webp"
+  },
+  {
+   "id": 48,
+   "twin": 47,
+   "key": "dates_empty",
+   "theme": "sun",
+   "category": "dates",
+   "name": "Empty important dates",
+   "purpose": "Two thin overlapping date/memory tokens.",
+   "integration_targets": [
+    "important dates: empty"
+   ],
+   "requirements": "Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "output": "assets/atcha/dates/dates_empty_sun.webp"
+  },
+  {
+   "id": 49,
+   "twin": 50,
+   "key": "saved_empty",
+   "theme": "red",
+   "category": "saved",
+   "name": "Empty saved",
+   "purpose": "One soft open cradle/pocket with an intentionally empty inner space.",
+   "integration_targets": [
+    "saved answers: empty",
+    "date ideas: saved empty"
+   ],
+   "requirements": "No text, palette board, bookmarks, stars or hearts.",
+   "output": "assets/atcha/saved/saved_empty_red.webp"
+  },
+  {
+   "id": 50,
+   "twin": 49,
+   "key": "saved_empty",
+   "theme": "sun",
+   "category": "saved",
+   "name": "Empty saved",
+   "purpose": "One soft open cradle/pocket with an intentionally empty inner space.",
+   "integration_targets": [
+    "saved answers: empty",
+    "date ideas: saved empty"
+   ],
+   "requirements": "No text, palette board, bookmarks, stars or hearts.",
+   "output": "assets/atcha/saved/saved_empty_sun.webp"
+  },
+  {
+   "id": 51,
+   "twin": 52,
+   "key": "memories_hero",
+   "theme": "red",
+   "category": "memories",
+   "name": "Shared memories hero",
+   "purpose": "Two partner pebbles and three abstract memory layers accumulating.",
+   "integration_targets": [
+    "memories: editorial support (header when few memories)",
+    "Biz memories teaser"
+   ],
+   "requirements": "No Polaroids, frames, camera or cloud; photos stay the lead.",
+   "output": "assets/atcha/memories/memories_hero_red.webp"
+  },
+  {
+   "id": 52,
+   "twin": 51,
+   "key": "memories_hero",
+   "theme": "sun",
+   "category": "memories",
+   "name": "Shared memories hero",
+   "purpose": "Two partner pebbles and three abstract memory layers accumulating.",
+   "integration_targets": [
+    "memories: editorial support (header when few memories)",
+    "Biz memories teaser"
+   ],
+   "requirements": "No Polaroids, frames, camera or cloud; photos stay the lead.",
+   "output": "assets/atcha/memories/memories_hero_sun.webp"
+  },
+  {
+   "id": 53,
+   "twin": 54,
+   "key": "ideas_hero",
+   "theme": "red",
+   "category": "ideas",
+   "name": "Date ideas discovery hero",
+   "purpose": "Two larger partner pebbles and three smaller discovery possibilities, gently arranged.",
+   "integration_targets": [
+    "date ideas: header / featured"
+   ],
+   "requirements": "Final version without branching flowchart connectors.",
+   "output": "assets/atcha/ideas/ideas_hero_red.webp"
+  },
+  {
+   "id": 54,
+   "twin": 53,
+   "key": "ideas_hero",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "Date ideas discovery hero",
+   "purpose": "Two larger partner pebbles and three smaller discovery possibilities, gently arranged.",
+   "integration_targets": [
+    "date ideas: header / featured"
+   ],
+   "requirements": "Final version without branching flowchart connectors.",
+   "output": "assets/atcha/ideas/ideas_hero_sun.webp"
+  },
+  {
+   "id": 55,
+   "twin": 56,
+   "key": "premium_hero",
+   "theme": "red",
+   "category": "premium",
+   "name": "Atcha Plus primary hero",
+   "purpose": "Two pebble/shell partner forms and exactly one elegant open shared halo.",
+   "integration_targets": [
+    "paywall hero",
+    "premium active hero"
+   ],
+   "requirements": "Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "output": "assets/atcha/premium/premium_hero_red.webp"
+  },
+  {
+   "id": 56,
+   "twin": 55,
+   "key": "premium_hero",
+   "theme": "sun",
+   "category": "premium",
+   "name": "Atcha Plus primary hero",
+   "purpose": "Two pebble/shell partner forms and exactly one elegant open shared halo.",
+   "integration_targets": [
+    "paywall hero",
+    "premium active hero"
+   ],
+   "requirements": "Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "output": "assets/atcha/premium/premium_hero_sun.webp"
+  }
+ ]
+}
