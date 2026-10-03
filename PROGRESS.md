@@ -20,8 +20,27 @@ docs. Resolutions:
   of the Claude ones, which were dropped with their helper).
 - PROGRESS: the Codex record kept, this section added.
 
-Re-verification of the merged tree is in progress; results are recorded here
-as each finishes.
+Re-verification of the merged tree (this container: Linux x86_64, Flutter
+3.47.5, local stack with the real Storage API and Deno functions):
+
+| Check | Result |
+|---|---|
+| `flutter analyze` | no issues |
+| `flutter test` at `af7edca` (merge) | 758 passed, 0 failed |
+| Backend, seeded stack | 227 passed, 0 failed, 0 skipped (`STORAGE_MODE=api`) |
+| Backend, `ATCHA_SKIP_SEED=1` fresh stack | 227 passed, 0 failed, 0 skipped |
+| Deno `check` / `lint` / `fmt --check` / `test` | clean / clean / clean / 86 passed |
+| E2E on a fresh seeded stack (`--concurrency=1`) | 17 passed, 0 failed, 0 skipped |
+| Full-device screenshot harness | running |
+| Web smoke | pending |
+
+After the merge: the connected moment (Codex critic P3 "quiet") got a
+bloom, two popping objects and a "what's waiting now" veil (`34008e0`;
+7 connected goldens re-captured, class A, the 2× one checked by eye).
+The older open notes are closed: game intros show question/topic counts
+(the topic shelf scrolling under the pinned "Başla" is ordinary page
+scroll with a default topic selected), and the hub's date-idea shelf has
+distinct art per idea.
 
 ## Release-candidate continuation (2026-10-02)
 
