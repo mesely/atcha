@@ -113,6 +113,41 @@ void main() {
     expect(find.text('answer ask-item-1'), findsOneWidget);
   });
 
+  testWidgets('choice: options on the sheet, up to four, the last one '
+      'removable', (tester) async {
+    final repo = await pumpAsk(tester);
+    await tester.enterText(
+      find.byType(EditableText).first,
+      'Bir hafta sonu kaçsak nereye gideriz?',
+    );
+    await tester.tap(find.text('Seçenekler'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EditableText), findsNWidgets(3));
+    expect(find.bySemanticsLabel('Son seçeneği kaldır'), findsNothing);
+
+    for (var i = 0; i < 2; i++) {
+      await tester.ensureVisible(find.bySemanticsLabel('Seçenek ekle'));
+      await tester.tap(find.bySemanticsLabel('Seçenek ekle'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byType(EditableText), findsNWidgets(5));
+    expect(find.bySemanticsLabel('Seçenek ekle'), findsNothing, reason: 'max 4');
+
+    await tester.ensureVisible(find.bySemanticsLabel('Son seçeneği kaldır'));
+    await tester.tap(find.bySemanticsLabel('Son seçeneği kaldır'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EditableText), findsNWidgets(4));
+
+    for (final (i, text) in ['Kaş', 'Kapadokya', 'Ayvalık'].indexed) {
+      await tester.enterText(find.byType(EditableText).at(i + 1), text);
+    }
+    await tester.pump();
+    await tester.tap(find.widgetWithText(AtchaButton, 'Soruyu gönder'));
+    await tester.pumpAndSettle();
+    expect(repo.drafts.single.format, AskFormat.choice);
+    expect(repo.drafts.single.options, ['Kaş', 'Kapadokya', 'Ayvalık']);
+  });
+
   testWidgets('not premium: a sample sheet and the way to Premium', (
     tester,
   ) async {

@@ -132,13 +132,49 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         ),
       );
     } else {
+      final optionCount = switch (_format) {
+        AskFormat.text => 0,
+        AskFormat.binary => 2,
+        AskFormat.choice => _optionCount,
+      };
       sheet = _QuestionSheet(
         myName: myName,
         partnerName: partnerName,
-        child: _PromptField(
-          controller: _prompt,
-          enabled: !_sending,
-          onChanged: (_) => _changed(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _PromptField(
+              controller: _prompt,
+              enabled: !_sending,
+              minLines: optionCount == 0 ? 3 : 2,
+              onChanged: (_) => _changed(),
+            ),
+            AnimatedSize(
+              duration: context.motion.base,
+              curve: context.motion.curve,
+              alignment: Alignment.topCenter,
+              child: optionCount == 0
+                  ? const SizedBox(width: double.infinity)
+                  : _SheetOptions(
+                      controllers: _options.take(optionCount).toList(),
+                      enabled: !_sending,
+                      onChanged: _changed,
+                      onAdd: _format == AskFormat.choice && optionCount < 4
+                          ? () {
+                              _optionCount++;
+                              _changed();
+                            }
+                          : null,
+                      onRemoveLast:
+                          _format == AskFormat.choice && optionCount > 2
+                          ? () {
+                              _optionCount--;
+                              _changed();
+                            }
+                          : null,
+                    ),
+            ),
+          ],
         ),
       );
     }
@@ -199,61 +235,6 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                     _changed();
                   },
           ),
-          if (_format != AskFormat.text) ...[
-            for (
-              var i = 0;
-              i < (_format == AskFormat.binary ? 2 : _optionCount);
-              i++
-            ) ...[
-              const SizedBox(height: AtchaSpace.md),
-              Row(
-                children: [
-                  _OptionLetter(index: i),
-                  const SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: AtchaTextField(
-                      controller: _options[i],
-                      maxLength: askOptionMax,
-                      hint: l10n.askOption(i + 1),
-                      enabled: !_sending,
-                      textCapitalization: TextCapitalization.sentences,
-                      onChanged: (_) => _changed(),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            if (_format == AskFormat.choice)
-              Wrap(
-                spacing: AtchaSpace.sm,
-                children: [
-                  if (_optionCount < 4)
-                    AtchaButton.tertiary(
-                      label: l10n.askAddOption,
-                      icon: AtchaIcons.add,
-                      compact: true,
-                      onPressed: _sending
-                          ? null
-                          : () {
-                              _optionCount++;
-                              _changed();
-                            },
-                    ),
-                  if (_optionCount > 2)
-                    AtchaButton.tertiary(
-                      label: l10n.askRemoveOption,
-                      icon: AtchaIcons.remove,
-                      compact: true,
-                      onPressed: _sending
-                          ? null
-                          : () {
-                              _optionCount--;
-                              _changed();
-                            },
-                    ),
-                ],
-              ),
-          ],
           if (_draft.problem != null && _prompt.text.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.md),
             Row(
@@ -424,11 +405,13 @@ class _PromptField extends StatelessWidget {
     required this.controller,
     required this.enabled,
     required this.onChanged,
+    this.minLines = 3,
   });
 
   final TextEditingController controller;
   final bool enabled;
   final ValueChanged<String> onChanged;
+  final int minLines;
 
   @override
   Widget build(BuildContext context) {
@@ -442,7 +425,7 @@ class _PromptField extends StatelessWidget {
         TextField(
           controller: controller,
           enabled: enabled,
-          minLines: 3,
+          minLines: minLines,
           maxLines: null,
           maxLength: askPromptMax,
           maxLengthEnforcement: MaxLengthEnforcement.enforced,
@@ -767,7 +750,125 @@ class _AskedRow extends StatelessWidget {
   }
 }
 
-/// A, B, C, D in a small coin, the way the options will look when answered.
+/// The options, written on the question's own paper below a hairline, the
+/// way your partner will read them: a letter coin and your words on each
+/// ruled line, the last one removable, a quiet "Seçenek ekle" under them.
+class _SheetOptions extends StatelessWidget {
+  const _SheetOptions({
+    required this.controllers,
+    required this.enabled,
+    required this.onChanged,
+    this.onAdd,
+    this.onRemoveLast,
+  });
+
+  final List<TextEditingController> controllers;
+  final bool enabled;
+  final VoidCallback onChanged;
+  final VoidCallback? onAdd;
+  final VoidCallback? onRemoveLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final rule = colors.onPaper.withValues(alpha: 0.1);
+    final style = type.bodyStrong.copyWith(color: colors.onPaper);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AtchaSpace.sm),
+        for (final (i, controller) in controllers.indexed)
+          Container(
+            constraints: const BoxConstraints(minHeight: AtchaSpace.x3l),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: rule)),
+            ),
+            child: Row(
+              children: [
+                _OptionLetter(index: i),
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    enabled: enabled,
+                    maxLength: askOptionMax,
+                    maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                    textCapitalization: TextCapitalization.sentences,
+                    textInputAction: i == controllers.length - 1
+                        ? TextInputAction.done
+                        : TextInputAction.next,
+                    style: style,
+                    cursorColor: colors.wine700,
+                    decoration:
+                        atchaBareInputDecoration(
+                          context,
+                          hint: l10n.askOption(i + 1),
+                        ).copyWith(
+                          hintStyle: type.body.copyWith(
+                            color: colors.onPaperTertiary,
+                          ),
+                        ),
+                    onChanged: (_) => onChanged(),
+                  ),
+                ),
+                if (i == controllers.length - 1 && onRemoveLast != null)
+                  AtchaIconButton(
+                    icon: AtchaIcons.close,
+                    semanticLabel: l10n.askRemoveOption,
+                    size: AtchaSpace.x2l,
+                    onPressed: enabled ? onRemoveLast : null,
+                  ),
+              ],
+            ),
+          ),
+        if (onAdd != null)
+          AtchaPressable(
+            onPressed: enabled ? onAdd : null,
+            semanticLabel: l10n.askAddOption,
+            excludeChildSemantics: true,
+            builder: (context, state) => Container(
+              constraints: const BoxConstraints(minHeight: AtchaSpace.x3l),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: rule)),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: AtchaSpace.xl + AtchaSpace.xs,
+                    height: AtchaSpace.xl + AtchaSpace.xs,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: colors.roseDeep.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Icon(
+                      AtchaIcons.add,
+                      size: AtchaIcons.sizeSmall,
+                      color: colors.roseDeep,
+                    ),
+                  ),
+                  const SizedBox(width: AtchaSpace.md),
+                  Text(
+                    l10n.askAddOption,
+                    style: type.subhead.copyWith(
+                      color: colors.roseDeep,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A, B, C, D in a small wine coin on the paper, the way the options will
+/// look when answered.
 class _OptionLetter extends StatelessWidget {
   const _OptionLetter({required this.index});
 
@@ -782,11 +883,15 @@ class _OptionLetter extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.textPrimary.withValues(alpha: 0.1),
+        color: colors.onPaper.withValues(alpha: 0.08),
       ),
       child: Text(
         String.fromCharCode(0x41 + index),
-        style: context.type.caption.copyWith(color: colors.textSecondary),
+        textScaler: TextScaler.noScaling,
+        style: context.type.caption.copyWith(
+          color: colors.roseDeep,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
