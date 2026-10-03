@@ -352,6 +352,7 @@ class _ErrorPage extends ConsumerWidget {
           ),
           BackendFailure(code: BackendCode.notFound) => EmptyState(
             title: l10n.guideNotFoundTitle,
+            motif: AtchaStateKind.missing,
             message: l10n.sessionNotFoundBody,
             actionLabel: l10n.guideBackToGuides,
             onAction: () => context.go(Routes.guides),

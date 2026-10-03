@@ -91,6 +91,7 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
           if (failure == const BackendFailure(BackendCode.notFound))
             EmptyState(
               title: l10n.memoryNotFoundTitle,
+              motif: AtchaStateKind.missing,
               message: l10n.memoryNotFoundBody,
             )
           else if (failure != null && !async.isLoading)

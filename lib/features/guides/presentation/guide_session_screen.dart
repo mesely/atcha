@@ -114,6 +114,7 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
             if (notFound)
               EmptyState(
                 title: l10n.guideNotFoundTitle,
+                motif: AtchaStateKind.missing,
                 message: l10n.sessionNotFoundBody,
                 actionLabel: l10n.guideBackToGuides,
                 onAction: () => context.go(Routes.guides),

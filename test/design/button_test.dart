@@ -1,3 +1,4 @@
+import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -152,7 +153,7 @@ void main() {
     final idleSize = tester.getSize(find.byType(AtchaButton));
     await pumpScreen(tester, build(loading: true));
     expect(tester.getSize(find.byType(AtchaButton)), idleSize);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(AtchaPairLoader), findsOneWidget);
     await tester.tap(find.byType(AtchaButton), warnIfMissed: false);
     expect(taps, 0);
     expect(

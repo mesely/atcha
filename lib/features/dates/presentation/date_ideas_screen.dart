@@ -147,7 +147,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         EmptyState(
           title: l10n.ideasSavedEmptyTitle,
           message: l10n.ideasSavedEmptyMessage,
-          icon: AtchaIcons.save,
+          motif: AtchaStateKind.saved,
           actionLabel: l10n.ideasPlaceAll,
           onAction: () => setState(() => _view = _View.all),
         ),

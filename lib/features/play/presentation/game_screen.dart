@@ -121,6 +121,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         children: [
           EmptyState(
             title: l10n.gameNotFoundTitle,
+            motif: AtchaStateKind.missing,
             message: l10n.sessionNotFoundBody,
             actionLabel: l10n.sessionBackToPlay,
             onAction: () => context.go(Routes.play),

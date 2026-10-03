@@ -1063,6 +1063,7 @@ class _ErrorBody extends StatelessWidget {
         if (failure case BackendFailure(code: BackendCode.notFound))
           EmptyState(
             title: l10n.answerNotFoundTitle,
+            motif: AtchaStateKind.missing,
             message: l10n.answerNotFoundBody,
             actionLabel: l10n.joinBackToToday,
             onAction: () => context.go(Routes.today),

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -146,6 +147,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             if (notFound)
               EmptyState(
                 title: l10n.sessionNotFoundTitle,
+                motif: AtchaStateKind.missing,
                 message: l10n.sessionNotFoundBody,
                 actionLabel: l10n.sessionBackToPlay,
                 onAction: () => context.go(Routes.play),
