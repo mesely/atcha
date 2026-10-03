@@ -2617,5 +2617,9 @@
   "notifGrantedDetail": "Hangilerinin geleceğini aşağıdan seç.",
   "notifTypesTitle": "Neler gelsin",
   "notifDeniedNote": "Telefonda izin verene kadar bu seçimler beklemede kalır.",
-  "pushPromptEyebrow": "Cevaplar açıldı"
+  "pushPromptEyebrow": "Cevaplar açıldı",
+  "connectedNextEyebrow": "Şimdi sizi bekleyenler",
+  "connectedNextDaily": "Bugünün sorusu ikinizi bekliyor",
+  "connectedNextPlay": "Birlikte oynayacağınız oyunlar açıldı",
+  "connectedNextUs": "Anılarınız ve önemli günleriniz Biz'de birikecek"
 }

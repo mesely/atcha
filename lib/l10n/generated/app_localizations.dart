@@ -6355,6 +6355,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevaplar açıldı'**
   String get pushPromptEyebrow;
+
+  /// No description provided for @connectedNextEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi sizi bekleyenler'**
+  String get connectedNextEyebrow;
+
+  /// No description provided for @connectedNextDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sorusu ikinizi bekliyor'**
+  String get connectedNextDaily;
+
+  /// No description provided for @connectedNextPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte oynayacağınız oyunlar açıldı'**
+  String get connectedNextPlay;
+
+  /// No description provided for @connectedNextUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılarınız ve önemli günleriniz Biz\'de birikecek'**
+  String get connectedNextUs;
 }
 
 class _AppLocalizationsDelegate

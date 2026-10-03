@@ -10,6 +10,7 @@ import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/time/clock.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
 import '../../session/domain/session_snapshot.dart';
@@ -160,6 +161,8 @@ class PartnerConnectedMoment extends StatefulWidget {
 
 class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
     with SingleTickerProviderStateMixin {
+  static const _markSize = AtchaSpace.x5l + AtchaSpace.md;
+
   late final AnimationController _c = AnimationController(vsync: this)
     ..addListener(_maybeHaptic);
   bool _tapped = false;
@@ -236,20 +239,72 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
         Center(
           child: AnimatedBuilder(
             animation: _c,
-            builder: (context, _) => Opacity(
-              opacity: reduced ? _c.value : 1,
-              child: PairMark(
-                size: AtchaSpace.x4l + AtchaSpace.lg,
-                yourName: widget.yourName,
-                partnerName: widget.partnerName,
-                together: reduced ? 1 : meet.value,
-                lens: reduced ? 1 : lens.value,
-                semanticLabel: l10n.connectedPairLabel(
-                  widget.yourName,
-                  widget.partnerName,
+            builder: (context, _) {
+              final bloom = reduced ? _c.value : lens.value;
+              return SizedBox(
+                height: _markSize * 1.9,
+                child: Stack(
+                  alignment: Alignment.center,
+                  clipBehavior: Clip.none,
+                  children: [
+                    // The warm light the meeting circles give off.
+                    IgnorePointer(
+                      child: Opacity(
+                        opacity: bloom,
+                        child: Container(
+                          width: _markSize * 3.4,
+                          height: _markSize * 1.9,
+                          decoration: BoxDecoration(
+                            gradient: RadialGradient(
+                              colors: [
+                                colors.rose.withValues(alpha: 0.4),
+                                colors.rose.withValues(alpha: 0),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Opacity(
+                      opacity: reduced ? _c.value : 1,
+                      child: PairMark(
+                        size: _markSize,
+                        yourName: widget.yourName,
+                        partnerName: widget.partnerName,
+                        together: reduced ? 1 : meet.value,
+                        lens: reduced ? 1 : lens.value,
+                        semanticLabel: l10n.connectedPairLabel(
+                          widget.yourName,
+                          widget.partnerName,
+                        ),
+                      ),
+                    ),
+                    // Two small objects pop out of the meeting point.
+                    for (final (object, dx, dy, tilt) in [
+                      (AtchaObject.partyPopper, -1.08, -0.5, -14.0),
+                      (AtchaObject.sparkles, 1.08, -0.58, 12.0),
+                    ])
+                      Transform.translate(
+                        offset: Offset(
+                          dx * _markSize * bloom,
+                          dy * _markSize * bloom,
+                        ),
+                        child: Opacity(
+                          opacity: bloom,
+                          child: Transform.scale(
+                            scale: 0.4 + 0.6 * bloom,
+                            child: ArtObject(
+                              object,
+                              size: AtchaSpace.x3l,
+                              tilt: tilt,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
         const SizedBox(height: AtchaSpace.xl),
@@ -283,9 +338,71 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
             style: type.body.copyWith(color: colors.textSecondary),
           ),
         ),
+        // Supplementary: at large text the moment keeps its words and its
+        // one action on screen instead.
+        if (!widget.restored &&
+            MediaQuery.textScalerOf(context).scale(10) <= 15) ...[
+          const SizedBox(height: AtchaSpace.x2l),
+          FadeUp(
+            animation: line,
+            distance: motion.fadeUpDistance,
+            child: _WhatsNext(
+              entries: [
+                (AtchaObject.loveLetter, l10n.connectedNextDaily),
+                (AtchaObject.gameDie, l10n.connectedNextPlay),
+                (AtchaObject.camera, l10n.connectedNextUs),
+              ],
+            ),
+          ),
+        ],
         // Lifts the group to the optical centre, above the true middle.
         const SizedBox(height: AtchaSpace.x3l),
       ],
+    );
+  }
+}
+
+/// What the link just opened, on a quiet veil under the headline: three
+/// short lines, each with its object. Not buttons; "Devam et" is the one
+/// way on.
+class _WhatsNext extends StatelessWidget {
+  const _WhatsNext({required this.entries});
+
+  final List<(AtchaObject, String)> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return GlassSurface(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.lg,
+        AtchaSpace.md,
+        AtchaSpace.lg,
+        AtchaSpace.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Eyebrow(context.l10n.connectedNextEyebrow),
+          for (final (object, text) in entries)
+            Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.md),
+              child: Row(
+                children: [
+                  ArtObject(object, size: AtchaSpace.x2l + AtchaSpace.xs),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: type.subhead.copyWith(color: colors.textPrimary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

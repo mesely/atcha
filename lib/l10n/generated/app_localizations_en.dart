@@ -4038,4 +4038,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pushPromptEyebrow => 'Answers revealed';
+
+  @override
+  String get connectedNextEyebrow => 'Waiting for you now';
+
+  @override
+  String get connectedNextDaily => 'Today\'s question is waiting for you both';
+
+  @override
+  String get connectedNextPlay => 'Games to play together are open';
+
+  @override
+  String get connectedNextUs => 'Your memories and dates will gather in Us';
 }

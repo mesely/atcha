@@ -3989,4 +3989,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pushPromptEyebrow => 'Cevaplar açıldı';
+
+  @override
+  String get connectedNextEyebrow => 'Şimdi sizi bekleyenler';
+
+  @override
+  String get connectedNextDaily => 'Bugünün sorusu ikinizi bekliyor';
+
+  @override
+  String get connectedNextPlay => 'Birlikte oynayacağınız oyunlar açıldı';
+
+  @override
+  String get connectedNextUs =>
+      'Anılarınız ve önemli günleriniz Biz\'de birikecek';
 }

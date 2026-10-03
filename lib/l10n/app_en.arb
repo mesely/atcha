@@ -1056,5 +1056,9 @@
   "notifGrantedDetail": "Choose below which ones arrive.",
   "notifTypesTitle": "What to send",
   "notifDeniedNote": "These wait until you allow notifications on the phone.",
-  "pushPromptEyebrow": "Answers revealed"
+  "pushPromptEyebrow": "Answers revealed",
+  "connectedNextEyebrow": "Waiting for you now",
+  "connectedNextDaily": "Today's question is waiting for you both",
+  "connectedNextPlay": "Games to play together are open",
+  "connectedNextUs": "Your memories and dates will gather in Us"
 }
