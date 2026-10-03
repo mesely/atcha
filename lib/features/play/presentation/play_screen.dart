@@ -226,7 +226,11 @@ class _SoloInvite extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Center(
-              child: AtchaScene(AtchaIllustration.connect, height: 150),
+              child: AtchaArt(
+                AtchaArtwork.invite,
+                maxHeight: 150,
+                fallback: AtchaScene(AtchaIllustration.connect, height: 150),
+              ),
             ),
             const SizedBox(height: AtchaSpace.md),
             Eyebrow(l10n.playHubSoloEyebrow),

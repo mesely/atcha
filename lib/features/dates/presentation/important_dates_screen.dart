@@ -179,7 +179,11 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
       ],
       if (empty)
         EmptyState(
-          art: const AtchaScene(AtchaIllustration.emptyDates, width: 240),
+          art: const AtchaEmptyStateArt(
+            AtchaArtwork.datesEmpty,
+            maxHeight: 160,
+            fallback: AtchaScene(AtchaIllustration.emptyDates, width: 240),
+          ),
           title: l10n.datesEmptyTitle,
           message: l10n.datesEmptyMessage,
           centered: true,

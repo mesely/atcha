@@ -147,7 +147,14 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         EmptyState(
           title: l10n.ideasSavedEmptyTitle,
           message: l10n.ideasSavedEmptyMessage,
-          motif: AtchaStateKind.saved,
+          art: const AtchaEmptyStateArt(
+            AtchaArtwork.savedEmpty,
+            maxHeight: 120,
+            fallback: AtchaStateMotif(
+              AtchaStateKind.saved,
+              size: AtchaStateMotifSize.state,
+            ),
+          ),
           actionLabel: l10n.ideasPlaceAll,
           onAction: () => setState(() => _view = _View.all),
         ),

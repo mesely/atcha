@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -206,22 +208,27 @@ class _Empty extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: AtchaSpace.xl),
-            Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                const AtchaScene(AtchaIllustration.emptyMemories, width: 300),
-                Positioned(
-                  right: -AtchaSpace.sm,
-                  bottom: -AtchaSpace.lg,
-                  child: ArtObject(
-                    AtchaObject.camera,
-                    size: 92,
-                    tilt: 12,
-                    glowColor: colors.rose,
+            AtchaArt(
+              AtchaArtwork.memoriesEmpty,
+              width: 300,
+              maxHeight: math.min(240, MediaQuery.sizeOf(context).height * 0.3),
+              fallback: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  const AtchaScene(AtchaIllustration.emptyMemories, width: 300),
+                  Positioned(
+                    right: -AtchaSpace.sm,
+                    bottom: -AtchaSpace.lg,
+                    child: ArtObject(
+                      AtchaObject.camera,
+                      size: 92,
+                      tilt: 12,
+                      glowColor: colors.rose,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ).atchaEntrance(),
             const SizedBox(height: AtchaSpace.x3l),
             Semantics(
