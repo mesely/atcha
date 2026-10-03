@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/golden.dart' show settleImages;
 import '../helpers/pump.dart';
 import 'fake_flow_repositories.dart';
 import 'fake_session_repository.dart';
@@ -151,6 +152,8 @@ Future<void> expectFlowGolden(
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
   }
+  // Decode the art before capturing (image loads are async).
+  await settleImages(tester);
   try {
     await expectLater(
       find.byType(WidgetsApp).first,

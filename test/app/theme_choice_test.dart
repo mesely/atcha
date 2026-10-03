@@ -1,8 +1,8 @@
 import 'package:atcha/app/theme_choice.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/design/design.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/widgets.dart' show Brightness;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
