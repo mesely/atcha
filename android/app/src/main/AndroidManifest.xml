@@ -1,7 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Declared here, not only inherited from plugins' manifests. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="atcha"
+        android:label="Atcha"
         android:name="${applicationName}"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
@@ -37,6 +41,13 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="atcha" android:host="i"/>
+            </intent-filter>
+            <!-- Sign-in returns (OAuth, email links): atcha://auth/callback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="atcha" android:host="auth"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
