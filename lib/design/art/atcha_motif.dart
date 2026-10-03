@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../theme.dart';
 import 'art_palette.dart';
 import 'atcha_scene.dart';
 
@@ -78,38 +79,49 @@ class AtchaRevealMotif extends StatelessWidget {
     super.key,
     required this.progress,
     this.size = AtchaMotifLayers.canvas,
-    this.youColor = ArtPalette.ivory50,
-    this.partnerColor = ArtPalette.rose300,
-    this.lensColors = const [
-      Color(0xFFFBE7C6),
-      ArtPalette.champagne,
-      ArtPalette.rose300,
-    ],
-    this.glowColor = ArtPalette.champagne,
+    this.youColor,
+    this.partnerColor,
+    this.lensColors,
+    this.glowColor,
     this.semanticLabel,
   });
 
   /// 0 = apart, 1 = met. Values outside 0..1 are clamped.
   final double progress;
   final Size size;
-  final Color youColor;
-  final Color partnerColor;
+
+  /// Defaults: the original ivory, rose and champagne on a deep world;
+  /// the theme's circle, warmth and gold on a light world.
+  final Color? youColor;
+  final Color? partnerColor;
 
   /// Top-to-bottom gradient of the lens.
-  final List<Color> lensColors;
-  final Color glowColor;
+  final List<Color>? lensColors;
+  final Color? glowColor;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final light = colors.isLight;
     final paint = CustomPaint(
       size: size,
       painter: RevealMotifPainter(
         progress: progress.clamp(0.0, 1.0),
-        youColor: youColor,
-        partnerColor: partnerColor,
-        lensColors: lensColors,
-        glowColor: glowColor,
+        youColor: youColor ?? (light ? colors.you : ArtPalette.ivory50),
+        partnerColor:
+            partnerColor ?? (light ? colors.rose : ArtPalette.rose300),
+        lensColors:
+            lensColors ??
+            (light
+                ? [colors.champagneFill, colors.roseFill, colors.rose]
+                : const [
+                    Color(0xFFFBE7C6),
+                    ArtPalette.champagne,
+                    ArtPalette.rose300,
+                  ]),
+        glowColor:
+            glowColor ?? (light ? colors.champagneFill : ArtPalette.champagne),
       ),
     );
     final label = semanticLabel;
