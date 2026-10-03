@@ -75,7 +75,16 @@ class FirebasePushService implements PushService {
 
   Future<bool> _init() => _ready ??= () async {
     try {
-      if (Firebase.apps.isEmpty) await Firebase.initializeApp();
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp(
+          options: firebaseOptionsFrom(
+            apiKey: Env.firebaseApiKey,
+            appId: Env.firebaseAppId,
+            senderId: Env.firebaseSenderId,
+            projectId: Env.firebaseProjectId,
+          ),
+        );
+      }
       return true;
     } on Object {
       return false;
@@ -142,6 +151,23 @@ class FirebasePushService implements PushService {
       : Platform.isIOS || Platform.isMacOS
       ? 'ios'
       : 'android';
+}
+
+/// Firebase options from the build's defines, or null (all four needed) to
+/// let Firebase read the platform config files instead.
+FirebaseOptions? firebaseOptionsFrom({
+  required String apiKey,
+  required String appId,
+  required String senderId,
+  required String projectId,
+}) {
+  if ([apiKey, appId, senderId, projectId].any((v) => v.isEmpty)) return null;
+  return FirebaseOptions(
+    apiKey: apiKey,
+    appId: appId,
+    messagingSenderId: senderId,
+    projectId: projectId,
+  );
 }
 
 final pushServiceProvider = Provider<PushService>(

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/env.dart';
+import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
@@ -199,6 +200,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
             ],
           ],
+          // Last, so the form and the sign-in options keep the fold.
+          const SizedBox(height: AtchaSpace.md),
+          const LegalLinks(),
         ],
       ),
     );

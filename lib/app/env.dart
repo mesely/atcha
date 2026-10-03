@@ -22,10 +22,34 @@ abstract final class Env {
     'AUTH_GOOGLE_ENABLED',
   );
 
-  /// Push through Firebase Cloud Messaging, only when the build includes the
-  /// Firebase config files (`google-services.json`, `GoogleService-Info.plist`)
-  /// and says so (`--dart-define=PUSH_ENABLED=true`). See docs/release.md.
+  /// Push through Firebase Cloud Messaging, only when the build says so
+  /// (`--dart-define=PUSH_ENABLED=true`) and Firebase can start: from the
+  /// `FIREBASE_*` defines below, or the platform config files
+  /// (`google-services.json`, `GoogleService-Info.plist`). See
+  /// docs/release-candidate.md.
   static const pushEnabled = bool.fromEnvironment('PUSH_ENABLED');
+
+  /// The Firebase app of this platform's build (the app id differs per
+  /// platform). All four set: push starts with these options and needs no
+  /// config files.
+  static const firebaseApiKey = String.fromEnvironment('FIREBASE_API_KEY');
+  static const firebaseAppId = String.fromEnvironment('FIREBASE_APP_ID');
+  static const firebaseSenderId = String.fromEnvironment(
+    'FIREBASE_MESSAGING_SENDER_ID',
+  );
+  static const firebaseProjectId = String.fromEnvironment(
+    'FIREBASE_PROJECT_ID',
+  );
+
+  /// The legal pages the stores require (hosted on the web).
+  static const privacyPolicyUrl = String.fromEnvironment(
+    'PRIVACY_POLICY_URL',
+    defaultValue: 'https://atcha.app/privacy',
+  );
+  static const termsUrl = String.fromEnvironment(
+    'TERMS_URL',
+    defaultValue: 'https://atcha.app/terms',
+  );
 
   /// Names of the defines that are missing or malformed.
   static List<String> get problems => [

@@ -4068,4 +4068,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsThemeNote => 'Changes on this device only.';
+
+  @override
+  String get legalPrivacy => 'Privacy Policy';
+
+  @override
+  String get legalTerms => 'Terms of Use';
+
+  @override
+  String get settingsLegalDetail => 'Opens on atcha.app';
 }

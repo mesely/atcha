@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../design/art/art.dart';
@@ -379,6 +380,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           textAlign: TextAlign.center,
           style: type.footnote.copyWith(color: colors.textTertiary),
         ),
+        const LegalLinks(),
       ],
     );
   }

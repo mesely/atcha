@@ -1,3 +1,7 @@
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,6 +16,7 @@ import 'design/art/art_licenses.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerArtLicenses();
+  await _portraitOnPhones();
 
   if (!Env.isComplete) {
     runApp(const ConfigErrorApp());
@@ -37,4 +42,16 @@ Future<void> main() async {
       child: const AtchaApp(),
     ),
   );
+}
+
+/// Phones stay upright (the layouts are designed and checked in portrait;
+/// iOS also says so in Info.plist); tablets and desktops rotate freely.
+Future<void> _portraitOnPhones() async {
+  if (kIsWeb) return; // A browser window is not a phone to rotate.
+  final views = PlatformDispatcher.instance.views;
+  if (views.isEmpty) return;
+  final view = views.first;
+  final shortest = view.physicalSize.shortestSide / view.devicePixelRatio;
+  if (shortest >= 600) return;
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 }
