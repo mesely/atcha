@@ -1,0 +1,370 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import '../theme.dart';
+import '../tokens.dart';
+import 'atcha_artwork_data.g.dart';
+
+/// Where a piece of the bespoke Atcha art lives in the product.
+enum AtchaArtworkCategory {
+  connected,
+  today,
+  premium,
+  memories,
+  games,
+  onboarding,
+  dates,
+  saved,
+  ideas,
+}
+
+/// The bespoke Atcha art library (56 images: 28 concepts, each drawn once for
+/// BORDO and once for GÜNEŞ). Feature code names the *concept*; the current
+/// theme picks the file. Selection and processing: `docs/final-asset-
+/// selection.md`, `docs/asset-integration.md`.
+enum AtchaArtwork {
+  connectedMoment(1, AtchaArtworkCategory.connected, 'connected_moment'),
+  waitingSealed(3, AtchaArtworkCategory.today, 'waiting_sealed'),
+  reveal(5, AtchaArtworkCategory.today, 'reveal'),
+  premiumSupport(7, AtchaArtworkCategory.premium, 'premium_support'),
+  memoriesEmpty(9, AtchaArtworkCategory.memories, 'memories_empty'),
+  dailyQuestion(11, AtchaArtworkCategory.today, 'daily_question'),
+  prediction(13, AtchaArtworkCategory.today, 'prediction'),
+  miniQuiz(15, AtchaArtworkCategory.today, 'mini_quiz'),
+  checkIn(17, AtchaArtworkCategory.today, 'check_in'),
+  tinyChallenge(19, AtchaArtworkCategory.today, 'tiny_challenge'),
+  conversation(21, AtchaArtworkCategory.today, 'conversation'),
+  gameWouldYouRather(23, AtchaArtworkCategory.games, 'would_you_rather'),
+  gameThisOrThat(25, AtchaArtworkCategory.games, 'this_or_that'),
+  gameGuess(27, AtchaArtworkCategory.games, 'guess'),
+  gameWhoMore(29, AtchaArtworkCategory.games, 'who_more'),
+  gameRedGreen(31, AtchaArtworkCategory.games, 'red_green'),
+  gameWhatWouldYouDo(33, AtchaArtworkCategory.games, 'what_would_you_do'),
+  gamePredict(35, AtchaArtworkCategory.games, 'predict'),
+  welcome(37, AtchaArtworkCategory.onboarding, 'welcome'),
+  dailyRitual(39, AtchaArtworkCategory.onboarding, 'daily_ritual'),
+  answerSeparately(41, AtchaArtworkCategory.onboarding, 'answer_separately'),
+  invite(43, AtchaArtworkCategory.onboarding, 'invite'),
+  sharedHistory(45, AtchaArtworkCategory.onboarding, 'shared_history'),
+  datesEmpty(47, AtchaArtworkCategory.dates, 'dates_empty'),
+  savedEmpty(49, AtchaArtworkCategory.saved, 'saved_empty'),
+  memoriesHero(51, AtchaArtworkCategory.memories, 'memories_hero'),
+  ideasHero(53, AtchaArtworkCategory.ideas, 'ideas_hero'),
+  premiumHero(55, AtchaArtworkCategory.premium, 'premium_hero');
+
+  const AtchaArtwork(this.redId, this.category, this.key);
+
+  /// The BORDO image's number in the art library (odd); GÜNEŞ is [sunId].
+  final int redId;
+  final AtchaArtworkCategory category;
+
+  /// File stem shared by both themes.
+  final String key;
+
+  int get sunId => redId + 1;
+
+  /// The production file for [variant].
+  String assetFor(AtchaThemeVariant variant) =>
+      'assets/atcha/${category.name}/${key}_'
+      '${variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp';
+
+  /// Pixel size of the production file (from the build manifest), or null
+  /// while the art is not built yet.
+  Size? sizeFor(AtchaThemeVariant variant) {
+    final s = atchaArtworkSizes[assetFor(variant)];
+    return s == null ? null : Size(s.$1.toDouble(), s.$2.toDouble());
+  }
+
+  /// Width over height of the art in [variant] (the twin's, or 1.5 when
+  /// neither is built), so a layout reserves the right space before decode.
+  double aspectFor(AtchaThemeVariant variant) {
+    final s =
+        sizeFor(variant) ??
+        sizeFor(
+          variant == AtchaThemeVariant.red
+              ? AtchaThemeVariant.yellow
+              : AtchaThemeVariant.red,
+        );
+    return s == null ? 1.5 : s.width / s.height;
+  }
+
+  /// Whether this concept's art has been built for [variant].
+  bool isBuilt(AtchaThemeVariant variant) =>
+      atchaArtworkSizes.containsKey(assetFor(variant));
+
+  /// The game family's hero, by catalog key (`who_more`, `red_green`, …).
+  static AtchaArtwork? forGameType(String? key) => switch (key) {
+    'predict' => gamePredict,
+    'who_more' => gameWhoMore,
+    'would_you_rather' => gameWouldYouRather,
+    'this_or_that' => gameThisOrThat,
+    'what_would_you_do' => gameWhatWouldYouDo,
+    'red_green' => gameRedGreen,
+    'guess' => gameGuess,
+    _ => null,
+  };
+}
+
+/// Decode buckets (physical pixels): a few fixed widths so the same art at
+/// nearby sizes shares one decoded image instead of many.
+const _decodeBuckets = [240, 360, 540, 720, 1080, 1440];
+
+int _bucketFor(double physicalWidth, int max) {
+  for (final b in _decodeBuckets) {
+    if (b >= physicalWidth) return math.min(b, max);
+  }
+  return max;
+}
+
+/// The image provider for [artwork] in [variant], decoded at most
+/// [physicalWidth] wide (rounded up to a shared bucket).
+ImageProvider atchaArtworkImage(
+  AtchaArtwork artwork,
+  AtchaThemeVariant variant, {
+  required double physicalWidth,
+}) {
+  final path = artwork.assetFor(variant);
+  final max = artwork.sizeFor(variant)?.width.round() ?? 1440;
+  return ResizeImage(
+    AssetImage(path),
+    width: _bucketFor(physicalWidth, max),
+    policy: ResizeImagePolicy.fit,
+  );
+}
+
+/// Warms the decoded art for the next likely state (call after the first
+/// frame, for one or two images, never for the whole library).
+Future<void> precacheAtchaArtwork(
+  BuildContext context,
+  Iterable<AtchaArtwork> artworks, {
+  required double logicalWidth,
+}) async {
+  final variant = context.colors.variant;
+  final dpr = MediaQuery.devicePixelRatioOf(context);
+  for (final a in artworks) {
+    if (!a.isBuilt(variant)) continue;
+    await precacheImage(
+      atchaArtworkImage(a, variant, physicalWidth: logicalWidth * dpr),
+      context,
+      onError: (_, _) {},
+    );
+  }
+}
+
+/// A piece of the Atcha art for the current theme.
+///
+/// * Sized by its layout: give it a width (or let it fill), and it keeps the
+///   art's aspect ratio; [maxHeight] caps it on short screens.
+/// * Decoded at the size it is drawn ([atchaArtworkImage]), never at the
+///   source size.
+/// * Cross-fades when the theme switches, and pre-decodes the other theme's
+///   twin once shown, so a switch does not flash empty.
+/// * Decorative unless [semanticLabel] is given.
+/// * [fadeBottom] dissolves the lower part into the page (for heroes that
+///   sit above text); the art's own edges are already feathered at build.
+/// * [fallback] stands in while a concept's art is not built yet.
+class AtchaArt extends StatefulWidget {
+  const AtchaArt(
+    this.artwork, {
+    super.key,
+    this.width,
+    this.maxHeight,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
+    this.semanticLabel,
+    this.fadeBottom = 0,
+    this.fadeTop = 0,
+    this.fallback,
+  });
+
+  final AtchaArtwork artwork;
+  final double? width;
+  final double? maxHeight;
+  final BoxFit fit;
+  final Alignment alignment;
+  final String? semanticLabel;
+
+  /// Share of the height (0–1) faded out at the bottom / top.
+  final double fadeBottom;
+  final double fadeTop;
+  final Widget? fallback;
+
+  @override
+  State<AtchaArt> createState() => _AtchaArtState();
+}
+
+class _AtchaArtState extends State<AtchaArt> {
+  AtchaThemeVariant? _warmedTwinFor;
+
+  void _warmTwin(AtchaThemeVariant variant, double physicalWidth) {
+    if (_warmedTwinFor == variant) return;
+    _warmedTwinFor = variant;
+    final twin = variant == AtchaThemeVariant.red
+        ? AtchaThemeVariant.yellow
+        : AtchaThemeVariant.red;
+    if (!widget.artwork.isBuilt(twin)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      precacheImage(
+        atchaArtworkImage(widget.artwork, twin, physicalWidth: physicalWidth),
+        context,
+        onError: (_, _) {},
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final variant = context.colors.variant;
+    final built = widget.artwork.isBuilt(variant);
+    if (!built && widget.fallback != null) return widget.fallback!;
+    final aspect = widget.artwork.aspectFor(variant);
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var w =
+            widget.width ??
+            (constraints.hasBoundedWidth ? constraints.maxWidth : 320.0);
+        if (constraints.hasBoundedWidth) w = math.min(w, constraints.maxWidth);
+        var h = w / aspect;
+        final cap = math.min(
+          widget.maxHeight ?? double.infinity,
+          constraints.hasBoundedHeight
+              ? constraints.maxHeight
+              : double.infinity,
+        );
+        if (h > cap) {
+          h = cap;
+          if (widget.fit == BoxFit.contain) w = h * aspect;
+        }
+        if (built) _warmTwin(variant, w * dpr);
+
+        Widget image = built
+            ? Image(
+                key: ValueKey(widget.artwork.assetFor(variant)),
+                image: atchaArtworkImage(
+                  widget.artwork,
+                  variant,
+                  physicalWidth: w * dpr,
+                ),
+                width: w,
+                height: h,
+                fit: widget.fit,
+                alignment: widget.alignment,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+                errorBuilder: (context, error, stack) =>
+                    widget.fallback ?? SizedBox(width: w, height: h),
+              )
+            : SizedBox(key: const ValueKey('unbuilt'), width: w, height: h);
+
+        if (widget.fadeBottom > 0 || widget.fadeTop > 0) {
+          image = ShaderMask(
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (rect) => LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: const [
+                Color(0x00FFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0x00FFFFFF),
+              ],
+              stops: [0, widget.fadeTop, 1 - widget.fadeBottom, 1],
+            ).createShader(rect),
+            child: image,
+          );
+        }
+
+        image = AnimatedSwitcher(
+          duration: context.motion.base,
+          switchInCurve: context.motion.curve,
+          switchOutCurve: context.motion.curve,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.center,
+            children: [...previous, ?current],
+          ),
+          child: image,
+        );
+
+        final label = widget.semanticLabel;
+        return SizedBox(
+          width: w,
+          height: h,
+          child: label == null
+              ? ExcludeSemantics(child: image)
+              : Semantics(image: true, label: label, child: image),
+        );
+      },
+    );
+  }
+}
+
+/// A hero: the dominant art of a screen or state, with a soft dissolve into
+/// the page beneath it, sized to yield on short screens (at most
+/// [heightFraction] of the viewport, never above [maxHeight]).
+class AtchaHeroArt extends StatelessWidget {
+  const AtchaHeroArt(
+    this.artwork, {
+    super.key,
+    this.heightFraction = 0.36,
+    this.maxHeight = 340,
+    this.fadeBottom = 0.18,
+    this.semanticLabel,
+    this.fallback,
+  });
+
+  final AtchaArtwork artwork;
+  final double heightFraction;
+  final double maxHeight;
+  final double fadeBottom;
+  final String? semanticLabel;
+  final Widget? fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    final viewport = MediaQuery.sizeOf(context).height;
+    return Center(
+      child: AtchaArt(
+        artwork,
+        maxHeight: math.min(maxHeight, viewport * heightFraction),
+        fadeBottom: fadeBottom,
+        semanticLabel: semanticLabel,
+        fallback: fallback,
+      ),
+    );
+  }
+}
+
+/// The quiet art of an empty state: smaller than a hero, never louder than
+/// the words that explain the state.
+class AtchaEmptyStateArt extends StatelessWidget {
+  const AtchaEmptyStateArt(
+    this.artwork, {
+    super.key,
+    this.maxHeight = 200,
+    this.fallback,
+  });
+
+  final AtchaArtwork artwork;
+  final double maxHeight;
+  final Widget? fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    final viewport = MediaQuery.sizeOf(context).height;
+    return AtchaArt(
+      artwork,
+      maxHeight: math.min(maxHeight, viewport * 0.26),
+      fallback: fallback,
+    );
+  }
+}
+
+/// Spacing helper for compositions that let a hero overlap the content
+/// below it by a little (the art's dissolved lower edge sits under the
+/// title): a negative space that never exceeds [AtchaSpace.x2l].
+double atchaHeroOverlap(double heroHeight) =>
+    -math.min(AtchaSpace.x2l, heroHeight * 0.12);
