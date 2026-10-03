@@ -112,7 +112,6 @@ class _NavItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final motion = context.motion;
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -131,7 +130,7 @@ class _NavItems extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: AtchaRadius.pillAll,
-                  color: colors.textPrimary.withValues(alpha: 0.1),
+                  color: context.veil(0.1),
                 ),
               ),
             ),

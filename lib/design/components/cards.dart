@@ -98,8 +98,8 @@ class AtchaCard extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            colors.textPrimary.withValues(alpha: highlighted ? 0.1 : 0.065),
-            colors.textPrimary.withValues(alpha: highlighted ? 0.07 : 0.035),
+            context.veil(highlighted ? 0.1 : 0.065),
+            context.veil(highlighted ? 0.07 : 0.035),
           ],
         ),
         border: Border.all(color: colors.glassBorder),

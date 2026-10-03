@@ -222,7 +222,7 @@ class _Look {
       rose: rose,
       fill: selected
           ? rose.withValues(alpha: onPaper ? 0.16 : 0.2)
-          : context.ink.withValues(alpha: hot ? 0.12 : 0.06),
+          : context.veil(hot ? 0.12 : 0.06),
       border: selected
           ? rose.withValues(alpha: 0.75)
           : (onPaper ? colors.paperBorder : colors.glassBorder),

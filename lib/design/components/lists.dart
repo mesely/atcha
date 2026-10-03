@@ -25,7 +25,7 @@ class AtchaListGroup extends StatelessWidget {
     final group = Container(
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.lgAll,
-        color: context.ink.withValues(alpha: context.onPaper ? 0.04 : 0.055),
+        color: context.veil(context.onPaper ? 0.04 : 0.055),
         border: Border.all(
           color: context.onPaper ? colors.paperBorder : colors.glassBorder,
         ),

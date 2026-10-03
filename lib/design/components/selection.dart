@@ -66,7 +66,7 @@ class AtchaChip extends StatelessWidget {
             decoration: BoxDecoration(
               color: selected
                   ? selectedFill
-                  : ink.withValues(alpha: state.highlighted ? 0.12 : 0.06),
+                  : context.veil(state.highlighted ? 0.12 : 0.06),
               borderRadius: AtchaRadius.pillAll,
               border: Border.all(
                 color: selected
@@ -151,7 +151,7 @@ class SegmentedControl<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AtchaSpace.xs),
       decoration: BoxDecoration(
-        color: ink.withValues(alpha: onPaper ? 0.06 : 0.07),
+        color: context.veil(onPaper ? 0.06 : 0.07),
         borderRadius: AtchaRadius.pillAll,
         border: Border.all(
           color: onPaper ? colors.paperBorder : colors.glassBorder,
@@ -178,10 +178,7 @@ class SegmentedControl<T> extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: onPaper
                             ? [colors.paperHighlight, colors.paperHighlight]
-                            : [
-                                colors.textPrimary.withValues(alpha: 0.2),
-                                colors.textPrimary.withValues(alpha: 0.13),
-                              ],
+                            : [context.veil(0.2), context.veil(0.13)],
                       ),
                       border: Border.all(
                         color: onPaper

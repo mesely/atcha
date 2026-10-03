@@ -67,6 +67,16 @@ extension AtchaPaperContext on BuildContext {
       ? colors.onPhoto.withValues(alpha: 0.72)
       : colors.textTertiary;
 
+  /// A translucent fill for a surface on the current ground (a field, a
+  /// chip, a segment, a card, a list group): a breath of the ink on a deep
+  /// world, on paper and over photos; milky white on a light world, where
+  /// a dark veil would read as dirt.
+  Color veil(double alpha) => !onPaper && !onPhoto && colors.isLight
+      ? colors.paperHighlight.withValues(
+          alpha: (0.42 + alpha * 3.2).clamp(0.0, 0.92),
+        )
+      : ink.withValues(alpha: alpha);
+
   /// Hairline for the current surface.
   Color get hairline => onPaper
       ? colors.paperBorder

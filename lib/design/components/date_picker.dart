@@ -78,7 +78,7 @@ class _AtchaDateSheetState extends State<AtchaDateSheet> {
               Container(
                 height: AtchaDateSheet.rowHeight,
                 decoration: BoxDecoration(
-                  color: colors.textPrimary.withValues(alpha: 0.07),
+                  color: context.veil(0.07),
                   borderRadius: AtchaRadius.smAll,
                   border: Border.all(color: colors.glassBorder),
                 ),
@@ -156,7 +156,7 @@ class AtchaDateField extends StatelessWidget {
           vertical: AtchaSpace.md,
         ),
         decoration: BoxDecoration(
-          color: ink.withValues(alpha: state.highlighted ? 0.1 : 0.065),
+          color: context.veil(state.highlighted ? 0.1 : 0.065),
           borderRadius: AtchaRadius.mdAll,
           border: Border.all(
             color: context.onPaper

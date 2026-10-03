@@ -102,10 +102,8 @@ class _FieldShellState extends State<_FieldShell> {
               minHeight: AtchaSpace.buttonHeight,
             ),
             decoration: BoxDecoration(
-              color: ink.withValues(
-                alpha: onPaper
-                    ? (focused ? 0.06 : 0.045)
-                    : (focused ? 0.1 : 0.065),
+              color: context.veil(
+                onPaper ? (focused ? 0.06 : 0.045) : (focused ? 0.1 : 0.065),
               ),
               borderRadius: AtchaRadius.mdAll,
               border: Border.all(color: borderColor),
@@ -591,7 +589,7 @@ class _CodeBox extends StatelessWidget {
       height: width * 1.22,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: ink.withValues(alpha: char != null || active ? 0.1 : 0.055),
+        color: context.veil(char != null || active ? 0.1 : 0.055),
         borderRadius: BorderRadius.circular(width * 0.28),
         border: Border.all(color: border, width: active ? 1.5 : 1),
       ),

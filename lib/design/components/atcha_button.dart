@@ -283,8 +283,15 @@ class _ButtonSkin {
     required bool onPaper,
   }) {
     final ink = onPaper ? c.onPaper : c.textPrimary;
-    final veil = ink.withValues(alpha: onPaper ? 0.06 : 0.08);
-    final disabledFill = ink.withValues(alpha: onPaper ? 0.07 : 0.1);
+    // Milky white on a light world, a breath of ink elsewhere (see
+    // `BuildContext.veil`).
+    Color veilOf(double alpha) => !onPaper && c.isLight
+        ? c.paperHighlight.withValues(
+            alpha: (0.42 + alpha * 3.2).clamp(0, 0.92),
+          )
+        : ink.withValues(alpha: alpha);
+    final veil = veilOf(onPaper ? 0.06 : 0.08);
+    final disabledFill = veilOf(onPaper ? 0.07 : 0.1);
     final disabledFg = ink.withValues(alpha: 0.42);
     switch (variant) {
       case AtchaButtonVariant.primary:
@@ -458,7 +465,7 @@ class AtchaIconButton extends StatelessWidget {
             outlined ? context.hairline : null,
           ),
           AtchaIconButtonStyle.glass => (
-            ink.withValues(alpha: state.highlighted ? 0.16 : 0.1),
+            context.veil(state.highlighted ? 0.16 : 0.1),
             ink,
             onPaper ? colors.paperBorder : colors.glassBorder,
           ),

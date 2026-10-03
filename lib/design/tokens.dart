@@ -544,7 +544,7 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
       success = t.sageOnWorld,
       warning = t.champagneOnWorld,
       error = t.terracottaOnWorld,
-      scrim = t.shadow.withValues(alpha: t.isLight ? 0.38 : 0.62);
+      scrim = t.shadow.withValues(alpha: t.isLight ? 0.24 : 0.62);
 
   /// The red theme: night wine. The identity, and the default.
   static final AtchaColors red = AtchaColors.fromTones(
