@@ -159,7 +159,7 @@ class FlirtyConsentPanel extends StatelessWidget {
                     painter: _ConsentCirclesPainter(
                       mine: mine,
                       mutual: mutual,
-                      you: colors.paperHighlight,
+                      you: colors.you,
                       partner: colors.rose,
                       lens: colors.champagne,
                       outline: colors.textTertiary,

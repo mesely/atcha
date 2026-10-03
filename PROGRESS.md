@@ -3,6 +3,35 @@
 _Last updated: 2026-10-03. Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
+## Theme phase (2026-10-03): Bordo + Güneş
+
+Two coherent themes on one token architecture; see `docs/design-system.md`
+("Themes and tones", "Roles").
+
+- **Bordo (red, default):** the lit ruby/berry world kept as reviewed
+  ("bordo zaten yeterince iyi"); harsh whites softened into blush-lit
+  gradients (main action, selected states, your circle) and a warm wash on
+  paper.
+- **Güneş (yellow):** per review, a light, vivid theme built on #F8CD5E and
+  its paler tints (world `#FFF8E4`→`#FDE5A6`, honey glow), deep honey
+  words, coral warmth, white-cream paper, deep amber ink for actions,
+  richer gold for Premium.
+- **Architecture:** `AtchaTones` carries explicit world roles; new roles
+  for what the dark world used to imply (onPhoto/photoScrim/PhotoScope,
+  settle, roseFill, onRose, onFamilyInk, shade, veil, actionGradient,
+  selectedFill, you/onYou). ~100 feature sites moved off fixed wine steps.
+  SVG scenes re-ink on the light world; ArtObject follows the theme.
+- **Switch:** `themeChoiceProvider` (device-only, SharedPreferences
+  `design.theme`), Settings → Görünüm with live previews; harness renders
+  either theme (`SCREENS_THEME=yellow` → `screenshots/yellow/`).
+- **Verified:** contrast table role-based and passing for both themes;
+  theme-choice tests; analyzer clean. Goldens and both-theme contact sheets:
+  in progress (see below).
+
+Interrupted earlier run (not counted): the full five-device harness on the
+merged tree hung at shot 1283 for ~85 min and the test runner crashed
+loading `answer`/`today`; phone-device runs per surface are unaffected.
+
 ## Merged verification (2026-10-03, `claude/funny-davinci-32y33k` after merging `codex/release-candidate-finish`)
 
 The two lines met at `63a1a55`. The Claude line added after it: the guess step
