@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../theme.dart';
 import 'art_palette.dart';
 import 'atcha_object.dart';
 
@@ -21,8 +22,8 @@ class ArtObject extends StatelessWidget {
     this.glow = true,
     this.tilt = -6,
     this.shadow = true,
-    this.glowColor = ArtPalette.rose300,
-    this.shadowColor = ArtPalette.wine950,
+    this.glowColor,
+    this.shadowColor,
     this.objectScale = 0.64,
     this.semanticLabel,
   });
@@ -41,8 +42,11 @@ class ArtObject extends StatelessWidget {
   /// Draws the contact shadow under the object.
   final bool shadow;
 
-  final Color glowColor;
-  final Color shadowColor;
+  /// Defaults to the theme's pale warmth.
+  final Color? glowColor;
+
+  /// Defaults to the theme's warm shadow tone.
+  final Color? shadowColor;
 
   /// Object size as a share of [size].
   final double objectScale;
@@ -63,8 +67,8 @@ class ArtObject extends StatelessWidget {
       dimension: size,
       child: CustomPaint(
         painter: _TreatmentPainter(
-          glow: glow ? glowColor : null,
-          shadow: shadow ? shadowColor : null,
+          glow: glow ? (glowColor ?? context.colors.glowRose) : null,
+          shadow: shadow ? (shadowColor ?? context.colors.tones.shadow) : null,
           objectScale: objectScale,
         ),
         child: Align(

@@ -194,7 +194,7 @@ class _NavItem extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: colors.rose,
-                border: Border.all(color: colors.wine900, width: 1.5),
+                border: Border.all(color: colors.backgroundPrimary, width: 1.5),
               ),
             ),
           ),

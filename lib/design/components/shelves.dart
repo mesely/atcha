@@ -344,7 +344,7 @@ class FeatureTile extends StatelessWidget {
             LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [colors.wine700, colors.wine850],
+              colors: colors.raisedGradient.colors,
             ),
         border: Border.all(
           color: highlighted
@@ -437,13 +437,13 @@ class FeatureTile extends StatelessWidget {
                   vertical: AtchaSpace.xxs,
                 ),
                 decoration: BoxDecoration(
-                  color: colors.paperHighlight,
+                  color: colors.selectedFill,
                   borderRadius: AtchaRadius.pillAll,
                 ),
                 child: Text(
                   badge!,
                   style: type.caption.copyWith(
-                    color: colors.wine900,
+                    color: colors.onSelected,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

@@ -131,6 +131,14 @@ class _BackdropPainter extends CustomPainter {
 
   Offset _at(Alignment a, Size size) => a.alongSize(size);
 
+  /// A family tint as light: as is on a deep world; lifted toward the
+  /// light on a light world, where a deep ink would read as a stain.
+  Color? _tinted(Color? tint) => tint == null
+      ? null
+      : tones.isLight
+      ? Color.lerp(tint, tones.worldTop, 0.55)
+      : tint;
+
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
@@ -146,18 +154,14 @@ class _BackdropPainter extends CustomPainter {
         ..shader = ui.Gradient.linear(
           Offset.zero,
           Offset(0, h),
-          [
-            Color.lerp(tones.w800, tones.w700, 0.35)!,
-            tones.w850,
-            Color.lerp(tones.w900, tones.w950, 0.6)!,
-          ],
+          [tones.worldTop, tones.worldMid, tones.worldBottom],
           const [0, 0.45, 1],
         ),
     );
 
     switch (variant) {
       case AtchaBackdropVariant.calm:
-        final main = tint ?? tones.w500;
+        final main = _tinted(tint) ?? tones.glowMain;
         final c = _at(focus ?? const Alignment(0.9, -1.02), size);
         _glow(
           canvas,
@@ -179,9 +183,9 @@ class _BackdropPainter extends CustomPainter {
           Offset(-w * 0.1, h * 0.72),
           reach * 0.8,
           [
-            tones.w600.withValues(alpha: 0.4),
-            tones.w700.withValues(alpha: 0.16),
-            tones.w700.withValues(alpha: 0),
+            tones.glowSecond.withValues(alpha: tones.isLight ? 0.34 : 0.4),
+            tones.glowSecond.withValues(alpha: 0.12),
+            tones.glowSecond.withValues(alpha: 0),
           ],
           const [0, 0.5, 1],
         );
@@ -195,7 +199,9 @@ class _BackdropPainter extends CustomPainter {
           tones.rose300.withValues(alpha: 0),
         ]);
       case AtchaBackdropVariant.stage:
-        final main = tint ?? tones.w500;
+        // Corners fall to the deep world in red, to warm gold in yellow.
+        final vignette = tones.isLight ? tones.glowMain : tones.w950;
+        final main = _tinted(tint) ?? tones.glowMain;
         final c = _at(focus ?? const Alignment(0, -0.28), size);
         _glow(
           canvas,
@@ -204,14 +210,14 @@ class _BackdropPainter extends CustomPainter {
           reach * 1.1,
           [
             main.withValues(alpha: 0.85),
-            tones.w600.withValues(alpha: 0.36),
-            tones.w600.withValues(alpha: 0),
+            tones.glowSecond.withValues(alpha: 0.36),
+            tones.glowSecond.withValues(alpha: 0),
           ],
           const [0, 0.45, 1],
         );
         _glow(canvas, bounds, c, reach * 0.6, [
-          (tint ?? tones.rose300).withValues(alpha: 0.16),
-          (tint ?? tones.rose300).withValues(alpha: 0),
+          (_tinted(tint) ?? tones.rose300).withValues(alpha: 0.16),
+          (_tinted(tint) ?? tones.rose300).withValues(alpha: 0),
         ]);
         // Vignette: the corners fall away so the stage reads as lit.
         _glow(
@@ -220,9 +226,9 @@ class _BackdropPainter extends CustomPainter {
           Offset(w / 2, h * 0.42),
           reach * 1.25,
           [
-            tones.w950.withValues(alpha: 0),
-            tones.w950.withValues(alpha: 0),
-            tones.w950.withValues(alpha: 0.55),
+            vignette.withValues(alpha: 0),
+            vignette.withValues(alpha: 0),
+            vignette.withValues(alpha: tones.isLight ? 0.28 : 0.55),
           ],
           const [0, 0.55, 1],
         );
@@ -241,12 +247,12 @@ class _BackdropPainter extends CustomPainter {
           const [0, 0.4, 1],
         );
         _glow(canvas, bounds, Offset(w * 0.5, h * 0.3), reach * 0.9, [
-          tones.w500.withValues(alpha: 0.45),
-          tones.w500.withValues(alpha: 0),
+          tones.glowMain.withValues(alpha: 0.45),
+          tones.glowMain.withValues(alpha: 0),
         ]);
         _glow(canvas, bounds, Offset(w * 0.5, h * 1.05), reach * 0.8, [
-          tones.w700.withValues(alpha: 0.5),
-          tones.w700.withValues(alpha: 0),
+          tones.glowSecond.withValues(alpha: 0.5),
+          tones.glowSecond.withValues(alpha: 0),
         ]);
     }
 
@@ -265,7 +271,9 @@ class _BackdropPainter extends CustomPainter {
             matrix,
             filterQuality: FilterQuality.none,
           )
-          ..color = const Color(0xFF000000).withValues(alpha: _grainOpacity),
+          ..color = const Color(0xFF000000).withValues(
+            alpha: tones.isLight ? _grainOpacity * 0.5 : _grainOpacity,
+          ),
       );
     }
   }

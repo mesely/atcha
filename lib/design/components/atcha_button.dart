@@ -305,22 +305,21 @@ class _ButtonSkin {
             disabledForeground: disabledFg,
           );
         }
+        // The main action on the world: a lit gradient (blush-lit ivory
+        // in red, deep amber in yellow) with a warm halo.
         return _ButtonSkin(
-          foreground: c.wine900,
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [c.paperHighlight, c.paper],
-          ),
+          foreground: c.onAction,
+          gradient: c.actionGradient,
           shadow: [
             BoxShadow(
-              color: c.wine950.withValues(alpha: 0.55),
+              color: c.shade(0.55),
               blurRadius: 24,
               spreadRadius: -8,
               offset: const Offset(0, 12),
             ),
+            ...c.glowShadow(c.isLight ? c.action : c.rose, strength: 0.5),
           ],
-          pressTint: c.wine900.withValues(alpha: 0.08),
+          pressTint: c.onAction.withValues(alpha: 0.08),
           disabledFill: disabledFill,
           disabledForeground: disabledFg,
         );
@@ -354,17 +353,17 @@ class _ButtonSkin {
         );
       case AtchaButtonVariant.premium:
         return _ButtonSkin(
-          foreground: c.wine900,
+          foreground: c.onChampagne,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color.lerp(c.champagne, c.paperHighlight, 0.35)!,
-              c.champagne,
+              Color.lerp(c.champagneFill, c.paperHighlight, 0.35)!,
+              c.champagneFill,
             ],
           ),
-          shadow: c.glowShadow(c.champagne, strength: 1.2),
-          pressTint: c.wine900.withValues(alpha: 0.08),
+          shadow: c.glowShadow(c.champagneFill, strength: 1.2),
+          pressTint: c.onChampagne.withValues(alpha: 0.08),
           disabledFill: disabledFill,
           disabledForeground: disabledFg,
         );
@@ -465,9 +464,15 @@ class AtchaIconButton extends StatelessWidget {
           ),
           AtchaIconButtonStyle.filled => (
             state.highlighted
-                ? (onPaper ? colors.tones.inkTop : colors.paper)
-                : (onPaper ? colors.ink : colors.paperHighlight),
-            onPaper ? colors.paperHighlight : colors.wine900,
+                ? (onPaper
+                      ? colors.tones.inkTop
+                      : Color.lerp(
+                          colors.selectedFill,
+                          colors.onSelected,
+                          0.08,
+                        )!)
+                : (onPaper ? colors.ink : colors.selectedFill),
+            onPaper ? colors.paperHighlight : colors.onSelected,
             null,
           ),
         };
@@ -518,7 +523,7 @@ class AtchaPillButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
-    final fg = glass ? colors.textPrimary : colors.wine900;
+    final fg = glass ? colors.textPrimary : colors.onAction;
     final row = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -563,13 +568,13 @@ class AtchaPillButton extends StatelessWidget {
                   padding: padding,
                   decoration: BoxDecoration(
                     borderRadius: AtchaRadius.pillAll,
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: state.highlighted
-                          ? [colors.paper, colors.paperShade]
-                          : [colors.paperHighlight, colors.paper],
-                    ),
+                    gradient: state.highlighted
+                        ? LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [colors.action, colors.action],
+                          )
+                        : colors.actionGradient,
                     boxShadow: colors.floatingShadow,
                   ),
                   child: row,

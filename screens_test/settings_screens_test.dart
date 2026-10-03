@@ -36,6 +36,28 @@ void main() {
     );
 
     shot(
+      'appearance',
+      note: 'Görünüm: both themes previewed in their own colors, the '
+          'current one checked.',
+      world: withPhotos,
+      at: Routes.settings,
+      act: (s) => s.scrollTo(find.text(s.t.settingsSectionAppearance)),
+    );
+
+    shot(
+      'appearance_switched',
+      note: 'Tapping the other theme (real control): the whole page turns '
+          'to it at once.',
+      world: withPhotos,
+      at: Routes.settings,
+      act: (s) async {
+        await s.scrollTo(find.text(s.t.settingsSectionAppearance));
+        await s.tapText(s.t.settingsThemeYellow);
+        await s.settle();
+      },
+    );
+
+    shot(
       'notifications_summary',
       note: 'The notifications row and the premium entry.',
       world: withPhotos,

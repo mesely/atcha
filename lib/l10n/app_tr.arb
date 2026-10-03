@@ -2621,5 +2621,11 @@
   "connectedNextEyebrow": "Şimdi sizi bekleyenler",
   "connectedNextDaily": "Bugünün sorusu ikinizi bekliyor",
   "connectedNextPlay": "Birlikte oynayacağınız oyunlar açıldı",
-  "connectedNextUs": "Anılarınız ve önemli günleriniz Biz'de birikecek"
+  "connectedNextUs": "Anılarınız ve önemli günleriniz Biz'de birikecek",
+  "settingsSectionAppearance": "Görünüm",
+  "settingsThemeRed": "Bordo",
+  "settingsThemeRedDetail": "Gece şarabı, gül ve fildişi",
+  "settingsThemeYellow": "Güneş",
+  "settingsThemeYellowDetail": "Bal, şeftali ve krem",
+  "settingsThemeNote": "Yalnızca bu cihazda değişir."
 }

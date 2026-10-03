@@ -540,7 +540,7 @@ class _Membership extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             colors.champagne.withValues(alpha: 0.16),
-            colors.wine800.withValues(alpha: 0.4),
+            colors.surfacePrimary.withValues(alpha: 0.4),
           ],
         ),
         boxShadow: [

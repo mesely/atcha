@@ -519,7 +519,7 @@ class _Stop extends StatelessWidget {
               border: Border.all(color: colors.onPaper.withValues(alpha: 0.18)),
               boxShadow: [
                 BoxShadow(
-                  color: colors.wine950.withValues(alpha: 0.12),
+                  color: colors.shade(0.12),
                   blurRadius: AtchaSpace.sm,
                   offset: const Offset(0, AtchaSpace.xxs),
                 ),

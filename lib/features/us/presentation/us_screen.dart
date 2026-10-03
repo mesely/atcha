@@ -70,9 +70,7 @@ class _BizSpace extends ConsumerWidget {
     final timeline = connected ? ref.watch(usTimelineProvider) : null;
     final stale = timeline?.value?.stale ?? false;
     // Reading the controller would start the timeline; solo has none.
-    final controller = connected
-        ? ref.read(usTimelineProvider.notifier)
-        : null;
+    final controller = connected ? ref.read(usTimelineProvider.notifier) : null;
 
     Future<void> openDates() async {
       await context.push(Routes.importantDates);

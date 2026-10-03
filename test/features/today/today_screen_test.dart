@@ -55,10 +55,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
 
-    expect(
-      find.text('Hilal cevapladı, sıra sende'),
-      findsOneWidget,
-    );
+    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
     expect(find.byType(OfflineBanner), findsOneWidget);
     expect(find.textContaining('Çevrimdışısın'), findsOneWidget);
     expect(env.today.fetchCount, greaterThanOrEqualTo(1));

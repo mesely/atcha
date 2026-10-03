@@ -332,7 +332,7 @@ class _MonthDays extends ConsumerWidget {
               '$day',
               style: type.caption.copyWith(
                 color: on
-                    ? colors.wine900
+                    ? colors.onRose
                     : (future
                           ? colors.textTertiary.withValues(alpha: 0.5)
                           : colors.textTertiary),
@@ -447,7 +447,9 @@ class _Themes extends StatelessWidget {
                       const SizedBox(height: AtchaSpace.sm),
                       AtchaProgressBar(
                         value: t.count / top,
-                        color: i == 0 ? colors.rose : colors.roseLight,
+                        color: i == 0
+                            ? colors.rose
+                            : colors.rose.withValues(alpha: 0.55),
                       ),
                     ],
                   ),

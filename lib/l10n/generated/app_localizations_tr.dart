@@ -4002,4 +4002,22 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get connectedNextUs =>
       'Anılarınız ve önemli günleriniz Biz\'de birikecek';
+
+  @override
+  String get settingsSectionAppearance => 'Görünüm';
+
+  @override
+  String get settingsThemeRed => 'Bordo';
+
+  @override
+  String get settingsThemeRedDetail => 'Gece şarabı, gül ve fildişi';
+
+  @override
+  String get settingsThemeYellow => 'Güneş';
+
+  @override
+  String get settingsThemeYellowDetail => 'Bal, şeftali ve krem';
+
+  @override
+  String get settingsThemeNote => 'Yalnızca bu cihazda değişir.';
 }

@@ -23,40 +23,46 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
   const t = AtchaType.standard;
 
   final scheme = ColorScheme(
-    brightness: Brightness.dark,
-    primary: p.ivory50,
-    onPrimary: p.w900,
-    primaryContainer: p.w700,
-    onPrimaryContainer: p.ivory50,
-    secondary: p.rose300,
-    onSecondary: p.w900,
-    secondaryContainer: p.w600,
-    onSecondaryContainer: p.ivory50,
-    tertiary: p.champagne,
-    onTertiary: p.w900,
-    tertiaryContainer: p.w700,
-    onTertiaryContainer: p.champagne,
-    error: p.terracotta,
-    onError: p.w900,
-    surface: p.w900,
-    onSurface: p.ivory50,
-    onSurfaceVariant: p.textSecondary,
-    surfaceDim: p.w950,
-    surfaceBright: p.w700,
-    surfaceContainerLowest: p.w950,
-    surfaceContainerLow: p.w850,
-    surfaceContainer: p.w800,
-    surfaceContainerHigh: p.w700,
-    surfaceContainerHighest: p.w600,
+    brightness: c.brightness,
+    primary: c.textPrimary,
+    onPrimary: c.backgroundPrimary,
+    primaryContainer: c.surfaceElevated,
+    onPrimaryContainer: c.textPrimary,
+    secondary: c.rose,
+    onSecondary: c.backgroundPrimary,
+    secondaryContainer: c.surfaceSecondary,
+    onSecondaryContainer: c.textPrimary,
+    tertiary: c.champagne,
+    onTertiary: c.backgroundPrimary,
+    tertiaryContainer: c.surfaceElevated,
+    onTertiaryContainer: c.champagne,
+    error: c.error,
+    onError: c.backgroundPrimary,
+    surface: c.backgroundPrimary,
+    onSurface: c.textPrimary,
+    onSurfaceVariant: c.textSecondary,
+    surfaceDim: p.worldBottom,
+    surfaceBright: c.surfaceElevated,
+    surfaceContainerLowest: p.worldBottom,
+    surfaceContainerLow: c.backgroundSecondary,
+    surfaceContainer: c.surfacePrimary,
+    surfaceContainerHigh: c.surfaceSecondary,
+    surfaceContainerHighest: c.surfaceElevated,
     inverseSurface: p.ivory100,
     onInverseSurface: p.onPaper,
-    inversePrimary: p.w500,
-    outline: p.ivory50.withValues(alpha: 0.32),
-    outlineVariant: p.ivory50.withValues(alpha: 0.12),
+    inversePrimary: p.glowMain,
+    outline: p.line.withValues(alpha: 0.32),
+    outlineVariant: p.line.withValues(alpha: 0.12),
     shadow: p.shadow,
     scrim: c.scrim,
     surfaceTint: Colors.transparent,
   );
+
+  // Status bar and system icons follow the world: light icons on red,
+  // dark icons on the sunlit yellow.
+  final overlay = c.isLight
+      ? SystemUiOverlayStyle.dark
+      : SystemUiOverlayStyle.light;
 
   TextStyle tint(TextStyle style, Color color) => style.copyWith(color: color);
 
@@ -93,7 +99,7 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
 
   return ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: c.brightness,
     colorScheme: scheme,
     fontFamily: AtchaType.sansFamily,
     textTheme: textTheme,
@@ -130,7 +136,7 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
       titleSpacing: AtchaSpace.gutter,
       titleTextStyle: tint(t.headline, c.textPrimary),
       iconTheme: IconThemeData(color: c.textPrimary, size: 22),
-      systemOverlayStyle: SystemUiOverlayStyle.light,
+      systemOverlayStyle: overlay,
     ),
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: c.rose,
@@ -147,9 +153,9 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
       mainAxisMargin: 6,
     ),
     cupertinoOverrideTheme: CupertinoThemeData(
-      brightness: Brightness.dark,
+      brightness: c.brightness,
       primaryColor: c.rose,
-      primaryContrastingColor: c.wine900,
+      primaryContrastingColor: c.backgroundPrimary,
       scaffoldBackgroundColor: c.backgroundPrimary,
       barBackgroundColor: c.glass,
       textTheme: CupertinoTextThemeData(
@@ -239,8 +245,8 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: quietButton.copyWith(
-        backgroundColor: WidgetStatePropertyAll(c.paperHighlight),
-        foregroundColor: WidgetStatePropertyAll(c.wine900),
+        backgroundColor: WidgetStatePropertyAll(c.action),
+        foregroundColor: WidgetStatePropertyAll(c.onAction),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -257,7 +263,9 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
       ),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStatePropertyAll(c.paperHighlight),
+      thumbColor: WidgetStatePropertyAll(
+        c.isLight ? c.paper : c.paperHighlight,
+      ),
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.rose : c.surfaceElevated,
       ),
@@ -267,7 +275,7 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
       fillColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.rose : Colors.transparent,
       ),
-      checkColor: WidgetStatePropertyAll(c.wine900),
+      checkColor: WidgetStatePropertyAll(c.backgroundPrimary),
       side: BorderSide(color: c.textTertiary, width: 1.5),
       shape: const RoundedRectangleBorder(borderRadius: AtchaRadius.xsAll),
     ),
@@ -336,7 +344,7 @@ class AtchaPageTransitionsBuilder extends PageTransitionsBuilder {
               // The fill behind the fade is the current theme's world.
               : SharedAxisPageTransitionsBuilder(
                   transitionType: SharedAxisTransitionType.horizontal,
-                  fillColor: context.colors.wine900,
+                  fillColor: context.colors.backgroundPrimary,
                 ))
           .buildTransitions<T>(
             route,

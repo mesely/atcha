@@ -700,7 +700,7 @@ class ScalePicker extends StatelessWidget {
                 excludeChildSemantics: true,
                 builder: (context, state) {
                   final selected = value == i;
-                  final fill = onPaper ? colors.wine900 : colors.paperHighlight;
+                  final fill = onPaper ? colors.ink : colors.selectedFill;
                   return AnimatedScale(
                     duration: motion.slow,
                     curve: motion.snapCurve,
@@ -733,7 +733,7 @@ class ScalePicker extends StatelessWidget {
                           color: selected
                               ? (onPaper
                                     ? colors.paperHighlight
-                                    : colors.wine900)
+                                    : colors.onSelected)
                               : ink,
                           height: 1,
                         ),

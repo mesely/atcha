@@ -158,7 +158,7 @@ class FeaturedGameHero extends StatelessWidget {
             colors: [
               Color.lerp(world.deep, world.ink, 0.22)!,
               world.deep,
-              Color.lerp(world.deep, colors.wine950, 0.5)!,
+              Color.lerp(world.deep, colors.tones.worldBottom, 0.5)!,
             ],
             stops: const [0, 0.5, 1],
           ),

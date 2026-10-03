@@ -49,7 +49,7 @@ class SealedEnvelope extends StatelessWidget {
             : [colors.paperHighlight, colors.paperShade],
         flap: onPaper ? colors.paper : colors.paperHighlight,
         line: colors.onPaper.withValues(alpha: 0.12),
-        shadow: colors.wine950.withValues(alpha: onPaper ? 0.22 : 0.5),
+        shadow: colors.shade(onPaper ? 0.22 : 0.5),
         seal: owner == EnvelopeOwner.you
             ? [colors.wine600, colors.wine900]
             : [colors.rose, colors.roseDeep],

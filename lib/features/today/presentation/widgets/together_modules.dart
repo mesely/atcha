@@ -382,7 +382,7 @@ class _Countdown extends StatelessWidget {
             end: Alignment.bottomLeft,
             colors: [
               Color.lerp(world.deep, colors.rose, 0.16)!,
-              Color.lerp(world.deep, colors.wine900, 0.45)!,
+              Color.lerp(world.deep, colors.backgroundPrimary, 0.45)!,
             ],
           ),
           border: Border.all(color: colors.rose.withValues(alpha: 0.28)),
@@ -431,7 +431,9 @@ class _Countdown extends StatelessWidget {
                             child: Text(
                               l10n.todayModuleDateUnitLeft,
                               style: type.subhead.copyWith(
-                                color: colors.roseLight,
+                                color: colors.isLight
+                                    ? colors.rose
+                                    : colors.roseLight,
                               ),
                             ),
                           ),

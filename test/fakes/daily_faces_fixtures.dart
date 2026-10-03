@@ -129,10 +129,7 @@ abstract final class DailyFaces {
   /// Selin's and Emre's answers (and guesses on prediction days).
   static final Map<String, (Map<String, Object?>, Map<String, Object?>)>
   _answers = {
-    question: (
-      {'text': Showcase.myAnswer},
-      {'text': Showcase.partnerAnswer},
-    ),
+    question: ({'text': Showcase.myAnswer}, {'text': Showcase.partnerAnswer}),
     wouldYouRather: ({'choice': 'b'}, {'choice': 'b'}),
     checkIn: ({'scale': 4}, {'scale': 2}),
     prediction: ({'choice': 'b'}, {'choice': 'c'}),

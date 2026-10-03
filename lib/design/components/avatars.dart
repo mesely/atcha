@@ -86,7 +86,7 @@ class Avatar extends StatelessWidget {
         ),
       );
     } else if (role == AvatarRole.you) {
-      final ink = onPaper ? colors.paperHighlight : colors.wine900;
+      final ink = onPaper ? colors.paperHighlight : colors.onYou;
       face = Container(
         width: size,
         height: size,
@@ -98,8 +98,11 @@ class Avatar extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: onPaper
-                ? [colors.wine700, colors.wine900]
-                : [colors.paperHighlight, colors.paperShade],
+                ? [colors.tones.inkTop, colors.ink]
+                : [
+                    Color.lerp(colors.you, colors.paperHighlight, 0.3)!,
+                    colors.you,
+                  ],
           ),
         ),
         child: _content(context, letter, ink),
@@ -305,7 +308,7 @@ class PairedAvatars extends StatelessWidget {
               initial: yourName,
               image: yourImage,
               size: size,
-              gapColor: onPaper ? colors.paper : colors.wine900,
+              gapColor: onPaper ? colors.paper : colors.backgroundPrimary,
             ),
           ),
         ],

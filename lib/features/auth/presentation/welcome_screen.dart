@@ -233,7 +233,12 @@ class _Wordmark extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const AtchaScene(AtchaIllustration.markIvory, width: markWidth),
+          AtchaScene(
+            context.colors.isLight
+                ? AtchaIllustration.markWine
+                : AtchaIllustration.markIvory,
+            width: markWidth,
+          ),
           const SizedBox(width: AtchaSpace.sm),
           Text(
             context.l10n.appName,
@@ -290,9 +295,9 @@ class _StoryPage extends StatelessWidget {
             // way first, so the lines never slide under the page dots.
             (constraints.maxHeight -
                     textReserve *
-                        MediaQuery.textScalerOf(
-                          context,
-                        ).clamp(maxScaleFactor: 2.2).scale(1)) *
+                        MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 2.2)
+                            .scale(1)) *
                 ratio,
           ),
         );

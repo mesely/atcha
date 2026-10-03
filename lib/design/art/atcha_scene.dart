@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../theme.dart';
+
 /// ATCHA's original illustrations in the two-circle motif (project-owned).
 ///
 /// Every scene has a transparent background and is drawn for the wine
@@ -115,8 +117,12 @@ class AtchaScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final light = context.colors.isLight;
     final picture = SvgPicture.asset(
       illustration.assetPath,
+      // The scenes are drawn in the red theme's tones; on a light world
+      // they are re-inked so their shapes keep their edges.
+      colorMapper: light ? const _LightWorldInks() : null,
       fit: fit,
       alignment: alignment,
       semanticsLabel: semanticLabel,
@@ -130,5 +136,44 @@ class AtchaScene extends StatelessWidget {
       height: height,
       child: AspectRatio(aspectRatio: illustration.aspectRatio, child: picture),
     );
+  }
+}
+
+/// Re-inks a scene for a light world (the yellow theme): ivory shapes turn
+/// white, rose turns coral, champagne turns gold, wine turns amber and the
+/// deep shadows turn warm brown. Alpha is kept.
+class _LightWorldInks extends ColorMapper {
+  const _LightWorldInks();
+
+  static const _map = <int, int>{
+    0xFBF5EE: 0xFFFFFF, // ivory50
+    0xF4EADF: 0xFFFCF4, // ivory100
+    0xE9DACA: 0xF6E7CB, // ivory200
+    0xE7A9B0: 0xEE8A6A, // rose300 → coral
+    0xF2C9CB: 0xF8B898, // rose200
+    0xC98790: 0xD9714F,
+    0xE9C38F: 0xF2B33D, // champagne → gold
+    0xFBE7C6: 0xFCE3A0,
+    0x84324C: 0xC4812E, // wine500 → amber
+    0x7A2D46: 0xB06A1E,
+    0x64253A: 0x9A5A18,
+    0x4A1A2B: 0x7A4511,
+    0x361220: 0x62350D,
+    0x2A0E17: 0x3A2405, // ink
+    0x170609: 0x6B4510, // shadow
+    0xE08A6D: 0xE0703F,
+  };
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final rgb = color.toARGB32() & 0xFFFFFF;
+    final to = _map[rgb];
+    if (to == null) return color;
+    return Color((color.toARGB32() & 0xFF000000) | to);
   }
 }

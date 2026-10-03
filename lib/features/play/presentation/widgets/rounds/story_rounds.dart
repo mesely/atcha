@@ -198,7 +198,7 @@ class _FlagTile extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: [
                 color.withValues(alpha: selected ? 0.34 : 0.14),
-                colors.wine900.withValues(alpha: 0.6),
+                colors.backgroundPrimary.withValues(alpha: 0.6),
               ],
             ),
             border: Border.all(
@@ -468,7 +468,7 @@ class _Paths extends StatelessWidget {
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: selected ? accent : colors.wine850,
+                              color: selected ? accent : colors.surfacePrimary,
                               border: Border.all(
                                 color: accent.withValues(
                                   alpha: selected ? 1 : 0.5,
@@ -478,7 +478,11 @@ class _Paths extends StatelessWidget {
                             child: Text(
                               optionLetter(i),
                               style: type.headline.copyWith(
-                                color: selected ? colors.wine900 : accent,
+                                color: selected
+                                    ? (turn.guessing
+                                          ? colors.onRose
+                                          : colors.onFamilyInk)
+                                    : accent,
                               ),
                             ),
                           ),
@@ -523,7 +527,9 @@ class _Paths extends StatelessWidget {
                                                   : type.body)
                                               .copyWith(
                                                 color: selected
-                                                    ? colors.wine900
+                                                    ? (turn.guessing
+                                                          ? colors.onRose
+                                                          : colors.onPaper)
                                                     : colors.textPrimary,
                                               ),
                                     ),
@@ -539,7 +545,9 @@ class _Paths extends StatelessWidget {
                                         : AtchaIcons.chevron,
                                     size: AtchaIcons.sizeSmall,
                                     color: selected
-                                        ? colors.wine900
+                                        ? (turn.guessing
+                                              ? colors.onRose
+                                              : colors.onPaper)
                                         : colors.textTertiary,
                                   ),
                                 ],
@@ -690,7 +698,7 @@ class GuessMeter extends StatelessWidget {
                       segment: world.ink,
                       track: colors.textPrimary.withValues(alpha: 0.1),
                       needle: needle,
-                      hub: colors.wine900,
+                      hub: colors.backgroundPrimary,
                     ),
                     child: SizedBox.fromSize(
                       size: size,
@@ -745,7 +753,7 @@ class GuessMeter extends StatelessWidget {
                       '$i',
                       style: type.bodyStrong.copyWith(
                         color: value == i
-                            ? colors.wine900
+                            ? (turn.guessing ? colors.onRose : colors.onPaper)
                             : colors.textSecondary,
                       ),
                     ),
@@ -888,7 +896,7 @@ class _GuessGrid extends StatelessWidget {
                               ? lit
                               : Color.lerp(
                                   world.deep,
-                                  colors.wine900,
+                                  colors.backgroundPrimary,
                                   state.highlighted ? 0.2 : 0.4,
                                 ),
                           border: Border.all(
@@ -906,7 +914,11 @@ class _GuessGrid extends StatelessWidget {
                             Text(
                               optionLetter(i),
                               style: type.title1.copyWith(
-                                color: selected ? colors.wine900 : world.ink,
+                                color: selected
+                                    ? (turn.guessing
+                                          ? colors.onRose
+                                          : colors.onPaper)
+                                    : world.ink,
                               ),
                             ),
                             const SizedBox(height: AtchaSpace.sm),
@@ -914,7 +926,9 @@ class _GuessGrid extends StatelessWidget {
                               label,
                               style: type.subhead.copyWith(
                                 color: selected
-                                    ? colors.wine900
+                                    ? (turn.guessing
+                                          ? colors.onRose
+                                          : colors.onPaper)
                                     : colors.textPrimary,
                                 fontWeight: selected
                                     ? FontWeight.w600

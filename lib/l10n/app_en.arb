@@ -1060,5 +1060,11 @@
   "connectedNextEyebrow": "Waiting for you now",
   "connectedNextDaily": "Today's question is waiting for you both",
   "connectedNextPlay": "Games to play together are open",
-  "connectedNextUs": "Your memories and dates will gather in Us"
+  "connectedNextUs": "Your memories and dates will gather in Us",
+  "settingsSectionAppearance": "Appearance",
+  "settingsThemeRed": "Burgundy",
+  "settingsThemeRedDetail": "Night wine, rose and ivory",
+  "settingsThemeYellow": "Sunlight",
+  "settingsThemeYellowDetail": "Honey, peach and cream",
+  "settingsThemeNote": "Changes on this device only."
 }

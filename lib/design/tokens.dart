@@ -25,12 +25,44 @@ enum AtchaThemeVariant {
 /// with [AtchaPalette] (the red set as constants, for const contexts);
 /// everything else reads roles through [AtchaColors] (`context.colors`).
 ///
-/// The `w…` ramp is the world (named after the original wine ramp: `w950`
-/// is the deepest, `w500` the glow). `rose…` is warmth and the partner,
-/// `ivory…` words and paper.
+/// Two groups:
+///
+/// * The **world roles**: the page itself (its gradient and glows, the
+///   words on it, the accents that must read on it, the main action, the
+///   selected state, glass). Red is a deep, lit world with light words;
+///   yellow is a light, sunlit world with deep words.
+/// * The **deep ramp** (`w950`…`w500`), the **warm tints** (`rose…`) and
+///   **paper** (`ivory…`, `onPaper…`): ink, dark fills, scrims over photos,
+///   shadows, pale fills and glows. In red the deep ramp is also the world.
 @immutable
 class AtchaTones {
   const AtchaTones({
+    required this.brightness,
+    required this.world,
+    required this.worldRaised,
+    required this.worldTop,
+    required this.worldMid,
+    required this.worldBottom,
+    required this.glowMain,
+    required this.glowSecond,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.textTertiary,
+    required this.line,
+    required this.glassBase,
+    required this.glassAlpha,
+    required this.glassSheen,
+    required this.accent,
+    required this.champagneOnWorld,
+    required this.sageOnWorld,
+    required this.terracottaOnWorld,
+    required this.actionTop,
+    required this.actionBottom,
+    required this.onAction,
+    required this.selectedFill,
+    required this.onSelected,
+    required this.youFill,
+    required this.onYou,
     required this.w950,
     required this.w900,
     required this.w850,
@@ -48,8 +80,6 @@ class AtchaTones {
     required this.champagne,
     required this.sage,
     required this.terracotta,
-    required this.textSecondary,
-    required this.textTertiary,
     required this.onPaper,
     required this.onPaperSecondary,
     required this.onPaperTertiary,
@@ -59,6 +89,65 @@ class AtchaTones {
     required this.worlds,
   });
 
+  // ── World roles ────────────────────────────────────────────────────────
+
+  /// Dark: light words on a deep world (red). Light: deep words on a light
+  /// world (yellow). Drives system chrome (status bar icons, keyboards).
+  final Brightness brightness;
+
+  /// The page color (behind everything; rings that part a circle from the
+  /// page use it).
+  final Color world;
+
+  /// A surface raised on the world (cards, tiles, list groups).
+  final Color worldRaised;
+
+  /// The backdrop: lit top, middle, settled bottom.
+  final Color worldTop;
+  final Color worldMid;
+  final Color worldBottom;
+
+  /// The backdrop's main light and its second, lower light.
+  final Color glowMain;
+  final Color glowSecond;
+
+  /// Words on the world.
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color textTertiary;
+
+  /// Hairlines on the world (used at low opacity).
+  final Color line;
+
+  /// Glass on the world: a tint at [glassAlpha] over a blur, with a sheen.
+  final Color glassBase;
+  final double glassAlpha;
+  final Color glassSheen;
+
+  /// Warmth that reads on the world: the partner, a selected reaction, an
+  /// eyebrow.
+  final Color accent;
+
+  /// Premium, success and error as words and icons on the world.
+  final Color champagneOnWorld;
+  final Color sageOnWorld;
+  final Color terracottaOnWorld;
+
+  /// The main action on the world: a lit fill and its words.
+  final Color actionTop;
+  final Color actionBottom;
+  final Color onAction;
+
+  /// The selected state on the world (a chosen chip, a picked tile).
+  final Color selectedFill;
+  final Color onSelected;
+
+  /// You: the filled circle, and the initial on it.
+  final Color youFill;
+  final Color onYou;
+
+  // ── Deep ramp, warm tints, paper ───────────────────────────────────────
+
   final Color w950;
   final Color w900;
   final Color w850;
@@ -66,6 +155,8 @@ class AtchaTones {
   final Color w700;
   final Color w600;
   final Color w500;
+
+  /// Pale warmth: fills, veils, glows (light in both themes).
   final Color rose300;
   final Color rose200;
   final Color blush100;
@@ -75,11 +166,11 @@ class AtchaTones {
   final Color ivory50;
   final Color ivory100;
   final Color ivory200;
+
+  /// Premium gold as a fill (buttons, plan edges, celebration).
   final Color champagne;
   final Color sage;
   final Color terracotta;
-  final Color textSecondary;
-  final Color textTertiary;
   final Color onPaper;
   final Color onPaperSecondary;
   final Color onPaperTertiary;
@@ -92,12 +183,38 @@ class AtchaTones {
   final Color inkTop;
   final Color inkBottom;
 
-  /// One world per game family: (ink, deep).
+  /// One world per game family: (ink, tile).
   final Map<AtchaFamily, (Color, Color)> worlds;
 
-  /// Night wine: ruby and berry depth, richer and warmer than the first
-  /// wine palette (which leaned toward black).
+  /// Night wine: ruby and berry depth, lit, never near-black. Light words;
+  /// the main action is a blush-lit ivory rather than stark white.
   static const red = AtchaTones(
+    brightness: Brightness.dark,
+    world: AtchaPalette.wine900,
+    worldRaised: AtchaPalette.wine800,
+    worldTop: Color(0xFF5A1631),
+    worldMid: AtchaPalette.wine850,
+    worldBottom: Color(0xFF2D0A17),
+    glowMain: AtchaPalette.wine500,
+    glowSecond: AtchaPalette.wine600,
+    textPrimary: AtchaPalette.ivory50,
+    textSecondary: AtchaPalette.textSecondaryOnWine,
+    textTertiary: AtchaPalette.textTertiaryOnWine,
+    line: AtchaPalette.ivory50,
+    glassBase: AtchaPalette.wine950,
+    glassAlpha: 0.6,
+    glassSheen: Color(0x14FFF8F2),
+    accent: AtchaPalette.rose300,
+    champagneOnWorld: AtchaPalette.champagne,
+    sageOnWorld: AtchaPalette.sage,
+    terracottaOnWorld: AtchaPalette.terracotta,
+    actionTop: Color(0xFFFFF3EF),
+    actionBottom: Color(0xFFF6D2D9),
+    onAction: AtchaPalette.wine900,
+    selectedFill: Color(0xFFFCE6EA),
+    onSelected: AtchaPalette.wine900,
+    youFill: Color(0xFFFFF1EC),
+    onYou: AtchaPalette.wine900,
     w950: AtchaPalette.wine950,
     w900: AtchaPalette.wine900,
     w850: AtchaPalette.wine850,
@@ -115,8 +232,6 @@ class AtchaTones {
     champagne: AtchaPalette.champagne,
     sage: AtchaPalette.sage,
     terracotta: AtchaPalette.terracotta,
-    textSecondary: AtchaPalette.textSecondaryOnWine,
-    textTertiary: AtchaPalette.textTertiaryOnWine,
     onPaper: AtchaPalette.onPaper,
     onPaperSecondary: AtchaPalette.onPaperSecondary,
     onPaperTertiary: AtchaPalette.onPaperTertiary,
@@ -135,9 +250,35 @@ class AtchaTones {
     },
   );
 
-  /// Golden hour: honey and amber depth lit from above, apricot warmth,
-  /// cream paper, saffron gold. Soft, never lemon.
+  /// Sunlit: a light world of #F8CD5E and its paler tints, deep honey
+  /// words, coral warmth, white-cream paper, deep amber ink for actions.
   static const yellow = AtchaTones(
+    brightness: Brightness.light,
+    world: Color(0xFFFFF0C9),
+    worldRaised: Color(0xFFFFF9E8),
+    worldTop: Color(0xFFFFF8E4),
+    worldMid: Color(0xFFFFF0C9),
+    worldBottom: Color(0xFFFDE5A6),
+    glowMain: Color(0xFFF8CD5E),
+    glowSecond: Color(0xFFF9B98A),
+    textPrimary: Color(0xFF3A2405),
+    textSecondary: Color(0xFF5E4119),
+    textTertiary: Color(0xFF76552A),
+    line: Color(0xFF3A2405),
+    glassBase: Color(0xFFFFFDF5),
+    glassAlpha: 0.62,
+    glassSheen: Color(0x80FFFFFF),
+    accent: Color(0xFFA0361F),
+    champagneOnWorld: Color(0xFF8A5A00),
+    sageOnWorld: Color(0xFF4F6B2A),
+    terracottaOnWorld: Color(0xFFB03A22),
+    actionTop: Color(0xFFA65A14),
+    actionBottom: Color(0xFF7A400B),
+    onAction: Color(0xFFFFF8EA),
+    selectedFill: Color(0xFFF8CD5E),
+    onSelected: Color(0xFF3A2405),
+    youFill: Color(0xFF6E3D0C),
+    onYou: Color(0xFFFFF8EA),
     w950: Color(0xFF2C1505),
     w900: Color(0xFF402008),
     w850: Color(0xFF502A0A),
@@ -145,33 +286,31 @@ class AtchaTones {
     w700: Color(0xFF733F0F),
     w600: Color(0xFFA45F16),
     w500: Color(0xFFDE8E22),
-    rose300: Color(0xFFF7B392),
-    rose200: Color(0xFFFBD0B6),
+    rose300: Color(0xFFF9B98A),
+    rose200: Color(0xFFFBD3B5),
     blush100: Color(0xFFFEEBDC),
-    roseDeep: Color(0xFF9C4A23),
-    ivory50: Color(0xFFFFFAF0),
-    ivory100: Color(0xFFFAF0DF),
-    ivory200: Color(0xFFF0DFC4),
-    champagne: Color(0xFFF7D383),
+    roseDeep: Color(0xFFA63C28),
+    ivory50: Color(0xFFFFFDF7),
+    ivory100: Color(0xFFFFFCF4),
+    ivory200: Color(0xFFF8EEDB),
+    champagne: Color(0xFFF2B33D),
     sage: Color(0xFFC2D7A0),
-    terracotta: Color(0xFFFBB08A),
-    textSecondary: Color(0xFFF6E4CC),
-    textTertiary: Color(0xFFE3C29A),
-    onPaper: Color(0xFF3A220B),
-    onPaperSecondary: Color(0xFF6B4C2C),
-    onPaperTertiary: Color(0xFF7E5E3C),
-    shadow: Color(0xFF140A03),
+    terracotta: Color(0xFFF8AA84),
+    onPaper: Color(0xFF3A2405),
+    onPaperSecondary: Color(0xFF5E4119),
+    onPaperTertiary: Color(0xFF76552A),
+    shadow: Color(0xFF6B4510),
     inkTop: Color(0xFFA65A14),
     inkBottom: Color(0xFF7A400B),
     worlds: {
-      AtchaFamily.predict: (Color(0xFFF2ADC4), Color(0xFF70442F)),
-      AtchaFamily.whoMore: (Color(0xFFF7B392), Color(0xFF714525)),
-      AtchaFamily.wouldYouRather: (Color(0xFFF7D383), Color(0xFF714C22)),
-      AtchaFamily.thisOrThat: (Color(0xFFF9BE80), Color(0xFF724822)),
-      AtchaFamily.whatWouldYouDo: (Color(0xFFDABDEB), Color(0xFF6C4737)),
-      AtchaFamily.redGreen: (Color(0xFFC2D7A0), Color(0xFF674D28)),
-      AtchaFamily.guess: (Color(0xFFADD7CC), Color(0xFF634D31)),
-      AtchaFamily.guides: (Color(0xFFF0DFC4), Color(0xFF704E2F)),
+      AtchaFamily.predict: (Color(0xFFA23D6B), Color(0xFFF9DDEA)),
+      AtchaFamily.whoMore: (Color(0xFFAE4430), Color(0xFFFDE0D2)),
+      AtchaFamily.wouldYouRather: (Color(0xFF865800), Color(0xFFFCEAB4)),
+      AtchaFamily.thisOrThat: (Color(0xFFA04F12), Color(0xFFFDE3C6)),
+      AtchaFamily.whatWouldYouDo: (Color(0xFF6B4596), Color(0xFFEEE3F7)),
+      AtchaFamily.redGreen: (Color(0xFF4C6A2A), Color(0xFFE5EFD2)),
+      AtchaFamily.guess: (Color(0xFF2F6A60), Color(0xFFDAF0E9)),
+      AtchaFamily.guides: (Color(0xFF7A5A2E), Color(0xFFF6EAD5)),
     },
   );
 
@@ -180,12 +319,40 @@ class AtchaTones {
     AtchaThemeVariant.yellow => yellow,
   };
 
+  bool get isLight => brightness == Brightness.light;
+
   /// Blends every tone toward [other] (theme switches animate).
   AtchaTones lerp(AtchaTones other, double t) {
     if (identical(this, other) || t <= 0) return this;
     if (t >= 1) return other;
     Color l(Color a, Color b) => Color.lerp(a, b, t)!;
     return AtchaTones(
+      brightness: t < 0.5 ? brightness : other.brightness,
+      world: l(world, other.world),
+      worldRaised: l(worldRaised, other.worldRaised),
+      worldTop: l(worldTop, other.worldTop),
+      worldMid: l(worldMid, other.worldMid),
+      worldBottom: l(worldBottom, other.worldBottom),
+      glowMain: l(glowMain, other.glowMain),
+      glowSecond: l(glowSecond, other.glowSecond),
+      textPrimary: l(textPrimary, other.textPrimary),
+      textSecondary: l(textSecondary, other.textSecondary),
+      textTertiary: l(textTertiary, other.textTertiary),
+      line: l(line, other.line),
+      glassBase: l(glassBase, other.glassBase),
+      glassAlpha: glassAlpha + (other.glassAlpha - glassAlpha) * t,
+      glassSheen: l(glassSheen, other.glassSheen),
+      accent: l(accent, other.accent),
+      champagneOnWorld: l(champagneOnWorld, other.champagneOnWorld),
+      sageOnWorld: l(sageOnWorld, other.sageOnWorld),
+      terracottaOnWorld: l(terracottaOnWorld, other.terracottaOnWorld),
+      actionTop: l(actionTop, other.actionTop),
+      actionBottom: l(actionBottom, other.actionBottom),
+      onAction: l(onAction, other.onAction),
+      selectedFill: l(selectedFill, other.selectedFill),
+      onSelected: l(onSelected, other.onSelected),
+      youFill: l(youFill, other.youFill),
+      onYou: l(onYou, other.onYou),
       w950: l(w950, other.w950),
       w900: l(w900, other.w900),
       w850: l(w850, other.w850),
@@ -203,8 +370,6 @@ class AtchaTones {
       champagne: l(champagne, other.champagne),
       sage: l(sage, other.sage),
       terracotta: l(terracotta, other.terracotta),
-      textSecondary: l(textSecondary, other.textSecondary),
-      textTertiary: l(textTertiary, other.textTertiary),
       onPaper: l(onPaper, other.onPaper),
       onPaperSecondary: l(onPaperSecondary, other.onPaperSecondary),
       onPaperTertiary: l(onPaperTertiary, other.onPaperTertiary),
@@ -357,28 +522,29 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// Builds the roles of one theme from its tones.
   AtchaColors.fromTones(this.variant, AtchaTones t)
     : tones = t,
-      // Dark: system chrome (status bar icons, keyboards) reads light.
-      brightness = Brightness.dark,
-      backgroundPrimary = t.w900,
-      backgroundSecondary = t.w850,
-      surfacePrimary = t.w800,
-      surfaceSecondary = Color.lerp(t.w800, t.w700, 0.4)!,
-      surfaceElevated = t.w700,
+      brightness = t.brightness,
+      backgroundPrimary = t.world,
+      backgroundSecondary = t.worldMid,
+      surfacePrimary = t.worldRaised,
+      surfaceSecondary = t.isLight
+          ? Color.lerp(t.worldRaised, t.ivory50, 0.5)!
+          : Color.lerp(t.w800, t.w700, 0.4)!,
+      surfaceElevated = t.isLight ? t.ivory50 : t.w700,
       surfaceInverse = t.ivory100,
-      textPrimary = t.ivory50,
+      textPrimary = t.textPrimary,
       textSecondary = t.textSecondary,
       textTertiary = t.textTertiary,
       textOnInverse = t.onPaper,
       textOnInverseSecondary = t.onPaperSecondary,
-      // Ivory at 13 %: a hairline that warms with the world beneath it.
-      borderSubtle = t.ivory50.withValues(alpha: 0.13),
-      borderStrong = t.ivory50,
-      accentPrimary = t.rose300,
-      accentSubtle = t.rose300.withValues(alpha: 0.16),
-      success = t.sage,
-      warning = t.champagne,
-      error = t.terracotta,
-      scrim = t.w950.withValues(alpha: 0.62);
+      // A hairline that warms with the world beneath it.
+      borderSubtle = t.line.withValues(alpha: t.isLight ? 0.12 : 0.13),
+      borderStrong = t.textPrimary,
+      accentPrimary = t.accent,
+      accentSubtle = t.accent.withValues(alpha: t.isLight ? 0.12 : 0.16),
+      success = t.sageOnWorld,
+      warning = t.champagneOnWorld,
+      error = t.terracottaOnWorld,
+      scrim = t.shadow.withValues(alpha: t.isLight ? 0.38 : 0.62);
 
   /// The red theme: night wine. The identity, and the default.
   static final AtchaColors red = AtchaColors.fromTones(
@@ -474,32 +640,69 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
 
   /// Translucent world for the nav bar, sheets and sticky headers (drawn
   /// over a blur).
-  Color get glass => tones.w950.withValues(alpha: 0.62);
+  Color get glass => tones.glassBase.withValues(alpha: tones.glassAlpha);
 
   /// Denser glass for sheets and dialogs that carry long text.
-  Color get glassStrong => tones.w900.withValues(alpha: 0.88);
+  Color get glassStrong => (tones.isLight ? tones.glassBase : tones.w900)
+      .withValues(alpha: tones.isLight ? 0.94 : 0.88);
 
   /// Hairline edge of glass.
-  Color get glassBorder => tones.ivory50.withValues(alpha: 0.11);
+  Color get glassBorder =>
+      tones.line.withValues(alpha: tones.isLight ? 0.1 : 0.11);
 
   /// The sheen on the top of a glass surface.
-  Color get glassHighlight => tones.ivory50.withValues(alpha: 0.07);
+  Color get glassHighlight => tones.glassSheen;
 
   // ---------------------------------------------------------------------
   // Glow and accents.
 
   /// The deep glow behind a stage.
-  Color get glow => tones.w500;
+  Color get glow => tones.glowMain;
   Color get glowRose => tones.rose300;
   Color get glowChampagne => tones.champagne;
 
-  Color get rose => tones.rose300;
+  /// Warmth on the world: words, icons, rings (the partner).
+  Color get rose => tones.accent;
+
+  /// Pale warmth: fills and veils (dark words on it).
   Color get roseLight => tones.rose200;
+
+  /// Warmth as a fill under dark words (the partner's card, a warm pill).
+  Color get roseFill => tones.rose300;
   Color get roseDeep => tones.roseDeep;
   Color get blush => tones.blush100;
-  Color get champagne => tones.champagne;
-  Color get sage => tones.sage;
-  Color get terracotta => tones.terracotta;
+
+  /// Premium as words and icons on the world.
+  Color get champagne => tones.champagneOnWorld;
+
+  /// Premium gold as a fill (its words: [onChampagne]).
+  Color get champagneFill => tones.champagne;
+
+  /// Words and glyphs on a family world's ink used as a fill (pale inks
+  /// in red, deep inks in yellow).
+  Color get onFamilyInk => tones.isLight ? tones.ivory50 : tones.w900;
+
+  /// Words and glyphs on a [rose] fill.
+  Color get onRose => tones.isLight ? tones.ivory50 : tones.w900;
+  Color get onChampagne => tones.isLight ? tones.onPaper : tones.w900;
+  Color get sage => tones.sageOnWorld;
+  Color get terracotta => tones.terracottaOnWorld;
+
+  /// Is this a light world (deep words)?
+  bool get isLight => tones.isLight;
+
+  /// The main action on the world: a lit fill and its words.
+  LinearGradient get actionGradient => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [tones.actionTop, tones.actionBottom],
+  );
+  Color get action => tones.actionBottom;
+  Color get onAction => tones.onAction;
+
+  /// The selected state on the world.
+  Color get selectedFill => tones.selectedFill;
+  Color get onSelected => tones.onSelected;
 
   /// The world ramp, for the rare composition that needs a specific step.
   /// (Named after the red theme's wine; in yellow it is the honey ramp.)
@@ -538,9 +741,11 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
     colors: [tones.inkTop, tones.inkBottom],
   );
 
-  /// You: filled ivory. Your partner: a warm ring.
-  Color get you => tones.ivory50;
-  Color get partner => tones.rose300;
+  /// You: a filled circle ([onYou] for your initial). Your partner: a warm
+  /// ring.
+  Color get you => tones.youFill;
+  Color get onYou => tones.onYou;
+  Color get partner => tones.accent;
 
   /// The partner's ring on paper.
   Color get partnerOnPaper => tones.roseDeep;
@@ -548,7 +753,7 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// The world of a game family.
   AtchaFamilyWorld family(AtchaFamily family) {
     final (ink, deep) = tones.worlds[family]!;
-    return AtchaFamilyWorld(ink: ink, deep: deep, base: tones.w850);
+    return AtchaFamilyWorld(ink: ink, deep: deep, base: tones.worldMid);
   }
 
   // ---------------------------------------------------------------------
@@ -580,6 +785,10 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
     ),
   ];
 
+  /// A warm shadow tone at [alpha] (softer on a light world).
+  Color shade(double alpha) =>
+      tones.shadow.withValues(alpha: tones.isLight ? alpha * 0.5 : alpha);
+
   /// Hairline border for floating layers.
   Border? get floatingBorder => Border.all(color: glassBorder);
 
@@ -596,6 +805,19 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
 
   /// The accent on paper: deep warmth, so it reads on ivory.
   Color get accentOnInverse => tones.roseDeep;
+
+  /// Words over a photo (on [photoScrim]): light in both themes.
+  Color get onPhoto => tones.ivory50;
+
+  /// The darkening laid over a photo so words read on it (deep in both
+  /// themes).
+  Color photoScrim(double alpha) => tones.w950.withValues(alpha: alpha);
+
+  /// Settles art (not photos) toward the world so words read over it:
+  /// the deep world in red, the light world in yellow.
+  Color settle(double alpha) => tones.isLight
+      ? tones.worldTop.withValues(alpha: alpha * 0.9)
+      : tones.w950.withValues(alpha: alpha);
 
   /// Written-but-hidden placeholder bars on the world.
   Color get placeholder => textPrimary.withValues(alpha: 0.14);

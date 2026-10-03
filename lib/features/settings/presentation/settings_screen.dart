@@ -418,6 +418,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
         ),
         gap(),
+        const ThemeChoice(),
+        gap(),
         PremiumEntry(
           title: l10n.settingsPremium,
           subtitle: premium

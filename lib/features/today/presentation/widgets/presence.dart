@@ -33,7 +33,7 @@ class PresenceLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
-    final gap = context.onPaper ? colors.paper : colors.wine900;
+    final gap = context.onPaper ? colors.paper : colors.backgroundPrimary;
     final partner = partnerName;
     return Semantics(
       liveRegion: true,
@@ -117,16 +117,22 @@ class _Marked extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: context.onPaper ? colors.wine700 : colors.paperHighlight,
+              color: context.onPaper
+                  ? colors.tones.inkTop
+                  : colors.selectedFill,
               border: Border.all(
-                color: context.onPaper ? colors.paper : colors.wine900,
+                color: context.onPaper
+                    ? colors.paper
+                    : colors.backgroundPrimary,
                 width: AtchaSpace.xxs,
               ),
             ),
             child: Icon(
               AtchaIcons.check,
               size: AtchaSpace.sm + AtchaSpace.xxs,
-              color: context.onPaper ? colors.paperHighlight : colors.wine900,
+              color: context.onPaper
+                  ? colors.paperHighlight
+                  : colors.onSelected,
             ),
           ).atchaPop(),
         ),

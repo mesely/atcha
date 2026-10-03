@@ -318,9 +318,9 @@ class _AvatarStage extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.wine950.withValues(alpha: 0.55),
+                color: colors.photoScrim(0.55),
               ),
-              child: AtchaSpinner(color: colors.textPrimary, size: 28),
+              child: AtchaSpinner(color: colors.onPhoto, size: 28),
             ),
           Positioned(
             right: AtchaSpace.lg,
@@ -328,7 +328,7 @@ class _AvatarStage extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: colors.wine900, width: 3),
+                border: Border.all(color: colors.backgroundPrimary, width: 3),
               ),
               child: AtchaIconButton(
                 icon: AtchaIcons.camera,

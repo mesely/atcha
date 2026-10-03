@@ -292,7 +292,7 @@ class _PhotoTile extends StatelessWidget {
         borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: colors.wine950.withValues(alpha: 0.45),
+            color: colors.shade(0.45),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -315,8 +315,8 @@ class _PhotoTile extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   stops: feature ? const [0.35, 1] : const [0.3, 1],
                   colors: [
-                    colors.wine950.withValues(alpha: 0),
-                    colors.wine950.withValues(alpha: feature ? 0.86 : 0.8),
+                    colors.photoScrim(0),
+                    colors.photoScrim(feature ? 0.86 : 0.8),
                   ],
                 ),
               ),
@@ -351,7 +351,7 @@ class _PhotoTile extends StatelessWidget {
                         if (feature) ...[
                           Eyebrow(
                             memoryCategoryName(l10n, memory.category),
-                            color: colors.textSecondary,
+                            color: colors.onPhoto.withValues(alpha: 0.85),
                           ),
                           const SizedBox(height: AtchaSpace.sm),
                         ],
@@ -359,7 +359,7 @@ class _PhotoTile extends StatelessWidget {
                           memory.title,
                           maxLines: small ? 1 : 2,
                           overflow: TextOverflow.ellipsis,
-                          style: titleStyle.copyWith(color: colors.textPrimary),
+                          style: titleStyle.copyWith(color: colors.onPhoto),
                           textScaler: feature
                               ? AtchaType.displayScaler(context)
                               : null,
@@ -370,7 +370,9 @@ class _PhotoTile extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: (feature ? type.subhead : type.caption)
-                              .copyWith(color: colors.textSecondary),
+                              .copyWith(
+                                color: colors.onPhoto.withValues(alpha: 0.85),
+                              ),
                         ),
                       ],
                     ),

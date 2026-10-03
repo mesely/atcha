@@ -209,12 +209,12 @@ class PackChoiceCard extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: colors.paperHighlight,
+                        color: colors.selectedFill,
                       ),
                       child: Icon(
                         AtchaIcons.checkFill,
                         size: 16,
-                        color: colors.wine900,
+                        color: colors.onSelected,
                       ),
                     ).atchaPop(),
                   ),

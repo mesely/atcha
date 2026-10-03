@@ -190,13 +190,16 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
                       AtchaSpace.md,
                       0,
                     ),
-                    child: Row(
-                      children: [
-                        const AtchaBackButton(),
-                        const SizedBox(width: AtchaSpace.sm),
-                        Expanded(child: _Notice(text: _notice)),
-                        ...actions,
-                      ],
+                    child: _OverPhoto(
+                      over: hasPhotos && !wide,
+                      child: Row(
+                        children: [
+                          const AtchaBackButton(),
+                          const SizedBox(width: AtchaSpace.sm),
+                          Expanded(child: _Notice(text: _notice)),
+                          ...actions,
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -325,10 +328,7 @@ class _Hero extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        colors.wine950.withValues(alpha: 0.55),
-                        colors.wine950.withValues(alpha: 0),
-                      ],
+                      colors: [colors.photoScrim(0.55), colors.photoScrim(0)],
                     ),
                   ),
                 ),
@@ -339,9 +339,10 @@ class _Hero extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     stops: const [0.4, 1],
+                    // The photo dissolves into the page.
                     colors: [
-                      colors.wine900.withValues(alpha: 0),
-                      colors.wine900.withValues(alpha: 0.78),
+                      colors.backgroundPrimary.withValues(alpha: 0),
+                      colors.backgroundPrimary.withValues(alpha: 0.78),
                     ],
                   ),
                 ),
@@ -657,7 +658,7 @@ class _PhotoStrip extends StatelessWidget {
                   borderRadius: AtchaRadius.mdAll,
                   boxShadow: [
                     BoxShadow(
-                      color: context.colors.wine950.withValues(alpha: 0.4),
+                      color: context.colors.shade(0.4),
                       blurRadius: 14,
                       offset: const Offset(0, 6),
                     ),
@@ -702,4 +703,15 @@ class _DetailSkeleton extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// The top bar's controls over the cover photo read light in every theme.
+class _OverPhoto extends StatelessWidget {
+  const _OverPhoto({required this.over, required this.child});
+
+  final bool over;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => over ? PhotoScope(child: child) : child;
 }

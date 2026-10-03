@@ -364,9 +364,7 @@ class _UndoStrip extends StatelessWidget {
     );
     final message = Text(
       l10n.savedRemoved,
-      style: context.type.subhead.copyWith(
-        color: context.colors.textSecondary,
-      ),
+      style: context.type.subhead.copyWith(color: context.colors.textSecondary),
     );
     final action = AtchaButton.tertiary(
       label: l10n.savedUndo,

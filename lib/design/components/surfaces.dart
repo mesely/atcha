@@ -26,23 +26,53 @@ class HeroScope extends InheritedWidget {
 }
 
 /// Paper-aware color shorthands.
+/// Marks a subtree that sits over a photo (behind a scrim): controls and
+/// words inside use light ink in every theme ([AtchaColors.onPhoto]).
+class PhotoScope extends InheritedWidget {
+  const PhotoScope({super.key, required super.child});
+
+  static bool isOver(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PhotoScope>() != null;
+
+  @override
+  bool updateShouldNotify(PhotoScope oldWidget) => false;
+}
+
 extension AtchaPaperContext on BuildContext {
   /// True inside a [PaperCard] (or any [HeroScope]).
   bool get onPaper => HeroScope.isInverse(this);
 
-  /// Primary ink for the current surface: ivory on wine, wine on paper.
-  Color get ink => onPaper ? colors.onPaper : colors.textPrimary;
+  /// Over a photo ([PhotoScope]), and not on paper inside it.
+  bool get onPhoto => !onPaper && PhotoScope.isOver(this);
+
+  /// Primary ink for the current surface: the world's words, ink on paper,
+  /// light over a photo.
+  Color get ink => onPaper
+      ? colors.onPaper
+      : onPhoto
+      ? colors.onPhoto
+      : colors.textPrimary;
 
   /// Secondary ink for the current surface.
-  Color get inkSecondary =>
-      onPaper ? colors.onPaperSecondary : colors.textSecondary;
+  Color get inkSecondary => onPaper
+      ? colors.onPaperSecondary
+      : onPhoto
+      ? colors.onPhoto.withValues(alpha: 0.85)
+      : colors.textSecondary;
 
   /// Tertiary ink (meta) for the current surface.
-  Color get inkTertiary =>
-      onPaper ? colors.onPaperTertiary : colors.textTertiary;
+  Color get inkTertiary => onPaper
+      ? colors.onPaperTertiary
+      : onPhoto
+      ? colors.onPhoto.withValues(alpha: 0.72)
+      : colors.textTertiary;
 
   /// Hairline for the current surface.
-  Color get hairline => onPaper ? colors.paperBorder : colors.borderSubtle;
+  Color get hairline => onPaper
+      ? colors.paperBorder
+      : onPhoto
+      ? colors.onPhoto.withValues(alpha: 0.2)
+      : colors.borderSubtle;
 }
 
 /// The signature surface: an ivory paper card resting on the wine table,
@@ -101,13 +131,15 @@ class PaperCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: pressed
-              ? [colors.paper, colors.paperShade]
-              : [colors.paperHighlight, colors.paper],
-        ),
+        // A warm wash rather than flat white: lit top-left, a breath of
+        // blush (peach in yellow) at the far corner.
+        gradient: pressed
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [colors.paper, colors.paperShade],
+              )
+            : colors.paperGradient,
         boxShadow: shadow ? colors.paperShadow : null,
       ),
       foregroundDecoration: BoxDecoration(
@@ -152,8 +184,8 @@ class PaperCard extends StatelessWidget {
                 borderRadius: borderRadius,
                 color: Color.lerp(
                   colors.paperShade,
-                  colors.wine500,
-                  0.1 * depth,
+                  colors.glow,
+                  (colors.isLight ? 0.14 : 0.1) * depth,
                 ),
                 boxShadow: shadow ? colors.paperShadow : null,
               ),

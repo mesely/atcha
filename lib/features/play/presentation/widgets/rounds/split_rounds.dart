@@ -121,7 +121,7 @@ class _WyrHalf extends StatelessWidget {
                 ? [colors.paperHighlight, colors.paper]
                 : [
                     Color.lerp(world.deep, champagne, selected ? 0.22 : 0.08)!,
-                    colors.wine900,
+                    colors.backgroundPrimary,
                   ],
           ),
           border: Border.all(
@@ -175,7 +175,7 @@ class _WyrHalf extends StatelessWidget {
                 child: Icon(
                   AtchaIcons.check,
                   size: AtchaIcons.sizeSmall,
-                  color: colors.wine900,
+                  color: colors.onFamilyInk,
                 ),
               ),
             ),
@@ -240,7 +240,7 @@ class _OrMedallion extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colors.wine900,
+          color: colors.backgroundPrimary,
           border: Border.all(color: color, width: 1.5),
           boxShadow: colors.floatingShadow,
         ),
@@ -395,7 +395,8 @@ class _TotHalf extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final motion = context.motion;
-    final apricot = turn.look.world(context).ink;
+    final world = turn.look.world(context);
+    final apricot = world.ink;
     final label = turn.optionLabel(context, option);
     const big = Radius.circular(AtchaRadius.xl);
     const small = Radius.circular(AtchaRadius.sm);
@@ -427,8 +428,12 @@ class _TotHalf extends StatelessWidget {
               colors: selected
                   ? [colors.paperHighlight, colors.paper]
                   : warm
-                  ? [apricot, Color.lerp(apricot, colors.wine600, 0.45)!]
-                  : [colors.wine700, colors.wine900],
+                  // The warm option in the family's hue: its ink as light
+                  // on a deep world, its pale tile on a light world.
+                  ? (colors.isLight
+                        ? [Color.lerp(world.deep, apricot, 0.16)!, world.deep]
+                        : [apricot, Color.lerp(apricot, colors.wine600, 0.45)!])
+                  : colors.raisedGradient.colors,
             ),
             border: warm || selected
                 ? null
@@ -457,7 +462,7 @@ class _TotHalf extends StatelessWidget {
                     child: Icon(
                       AtchaIcons.check,
                       size: AtchaIcons.size,
-                      color: colors.wine900,
+                      color: colors.onFamilyInk,
                     ),
                   ),
                 ),
@@ -466,8 +471,10 @@ class _TotHalf extends StatelessWidget {
                   label: label,
                   shrink: dimmed,
                   style: style.copyWith(
-                    color: selected || warm
-                        ? colors.wine900
+                    color: selected
+                        ? colors.onPaper
+                        : warm
+                        ? (colors.isLight ? apricot : colors.onFamilyInk)
                         : colors.textPrimary,
                   ),
                 ),

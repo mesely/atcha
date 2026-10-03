@@ -333,7 +333,7 @@ class MediaTile extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.wine700, colors.wine800],
+          colors: colors.raisedGradient.colors,
         ),
       ),
       alignment: Alignment.center,
@@ -360,7 +360,7 @@ class MediaTile extends StatelessWidget {
         frameBuilder: (context, child, frame, sync) =>
             frame == null && !sync ? placeholder : child,
         errorBuilder: (_, _, _) => Container(
-          color: colors.wine800,
+          color: colors.surfacePrimary,
           alignment: Alignment.center,
           child: Icon(
             AtchaIcons.imageMissing,
@@ -387,12 +387,12 @@ class MediaTile extends StatelessWidget {
               content,
               if (more != null && more > 0)
                 ColoredBox(
-                  color: colors.wine950.withValues(alpha: 0.55),
+                  color: colors.photoScrim(0.55),
                   child: Center(
                     child: Text(
                       context.l10n.mediaTileMore(more),
                       style: context.type.title2.copyWith(
-                        color: colors.textPrimary,
+                        color: colors.onPhoto,
                       ),
                     ),
                   ),

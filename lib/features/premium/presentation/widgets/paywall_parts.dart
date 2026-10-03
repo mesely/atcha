@@ -481,10 +481,10 @@ class _PlanRadio extends StatelessWidget {
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? colors.wine800 : Colors.transparent,
+        color: selected ? colors.ink : Colors.transparent,
         border: Border.all(
           color: selected
-              ? colors.wine800
+              ? colors.ink
               : colors.textPrimary.withValues(alpha: 0.4),
           width: 1.5,
         ),

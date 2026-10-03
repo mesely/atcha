@@ -683,7 +683,9 @@ class AtchaToast extends StatelessWidget {
                 vertical: AtchaSpace.md,
               ),
               decoration: BoxDecoration(
-                color: colors.wine700.withValues(alpha: 0.9),
+                color: colors.isLight
+                    ? colors.paperHighlight.withValues(alpha: 0.96)
+                    : colors.wine700.withValues(alpha: 0.9),
                 borderRadius: AtchaRadius.pillAll,
                 border: Border.all(color: colors.glassBorder),
               ),
@@ -865,7 +867,7 @@ class CountBadge extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
         padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs + 2),
         decoration: BoxDecoration(
-          color: context.onPaper ? colors.wine900 : colors.paperHighlight,
+          color: context.onPaper ? colors.ink : colors.selectedFill,
           borderRadius: AtchaRadius.pillAll,
         ),
         child: Center(
@@ -880,7 +882,7 @@ class CountBadge extends StatelessWidget {
                 .copyWith(
                   color: context.onPaper
                       ? colors.paperHighlight
-                      : colors.wine900,
+                      : colors.onSelected,
                   fontWeight: FontWeight.w600,
                 ),
           ),

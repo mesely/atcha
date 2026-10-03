@@ -118,7 +118,7 @@ class ArtPanel extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: [
               Color.lerp(world.deep, world.ink, 0.10)!,
-              Color.lerp(world.deep, colors.wine900, 0.45)!,
+              Color.lerp(world.deep, colors.backgroundPrimary, 0.45)!,
             ],
           ),
         ),
@@ -184,7 +184,9 @@ class LockBadge extends StatelessWidget {
           ? EdgeInsets.zero
           : const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
       decoration: BoxDecoration(
-        color: colors.wine950.withValues(alpha: 0.72),
+        color: colors.isLight
+            ? colors.paperHighlight.withValues(alpha: 0.9)
+            : colors.wine950.withValues(alpha: 0.72),
         borderRadius: AtchaRadius.pillAll,
         border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
       ),

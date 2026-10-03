@@ -148,7 +148,10 @@ class _CardBack extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color.lerp(world.deep, world.ink, 0.12)!, colors.wine900],
+            colors: [
+              Color.lerp(world.deep, world.ink, 0.12)!,
+              colors.backgroundPrimary,
+            ],
           ),
           border: Border.all(color: world.ink.withValues(alpha: 0.4)),
           boxShadow: colors.floatingShadow,

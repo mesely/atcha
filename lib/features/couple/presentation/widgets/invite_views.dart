@@ -57,9 +57,7 @@ class InviteCodeCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: AtchaScene(AtchaIllustration.connect, width: sceneWidth),
-        ),
+        Center(child: AtchaScene(AtchaIllustration.connect, width: sceneWidth)),
         Transform.translate(
           offset: const Offset(0, -sceneOverlap),
           child: PaperCard(
@@ -286,12 +284,8 @@ class JoinProblemView extends StatelessWidget {
         size: artSize,
         glowColor: colors.champagne,
       ),
-      JoinProblem.invalid ||
-      JoinProblem.malformed ||
-      JoinProblem.unavailable => const ArtObject(
-        AtchaObject.magnifyingGlass,
-        size: artSize,
-      ),
+      JoinProblem.invalid || JoinProblem.malformed || JoinProblem.unavailable =>
+        const ArtObject(AtchaObject.magnifyingGlass, size: artSize),
       JoinProblem.own => const AtchaScene(
         AtchaIllustration.connect,
         width: sceneWidth,

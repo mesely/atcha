@@ -4050,4 +4050,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectedNextUs => 'Your memories and dates will gather in Us';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsThemeRed => 'Burgundy';
+
+  @override
+  String get settingsThemeRedDetail => 'Night wine, rose and ivory';
+
+  @override
+  String get settingsThemeYellow => 'Sunlight';
+
+  @override
+  String get settingsThemeYellowDetail => 'Honey, peach and cream';
+
+  @override
+  String get settingsThemeNote => 'Changes on this device only.';
 }

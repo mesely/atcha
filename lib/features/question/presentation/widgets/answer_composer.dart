@@ -365,7 +365,10 @@ class SplitComposer extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [colors.wine600, colors.wine800],
               ),
-              border: Border.all(color: colors.wine900, width: AtchaSpace.xs),
+              border: Border.all(
+                color: colors.backgroundPrimary,
+                width: AtchaSpace.xs,
+              ),
               boxShadow: colors.floatingShadow,
             ),
             child: Text(
@@ -696,7 +699,7 @@ class _Coin extends StatelessWidget {
                       colors.textPrimary.withValues(
                         alpha: state.highlighted ? 0.14 : 0.08,
                       ),
-                      colors.wine900,
+                      colors.backgroundPrimary,
                     ),
               border: Border.all(
                 color: selected

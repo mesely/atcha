@@ -483,7 +483,7 @@ class _MiniCard extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: mine
                 ? [colors.paperHighlight, colors.paper]
-                : [colors.roseLight, colors.rose],
+                : [colors.roseLight, colors.roseFill],
           ),
           boxShadow: colors.paperShadow,
         ),

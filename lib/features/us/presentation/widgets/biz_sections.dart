@@ -426,7 +426,7 @@ class _MemoryTile extends ConsumerWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.wine700, colors.wine800],
+          colors: colors.raisedGradient.colors,
         ),
       ),
     );
@@ -460,10 +460,7 @@ class _MemoryTile extends ConsumerWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     stops: const [0.45, 1],
-                    colors: [
-                      colors.wine950.withValues(alpha: 0),
-                      colors.wine950.withValues(alpha: 0.78),
-                    ],
+                    colors: [colors.photoScrim(0), colors.photoScrim(0.78)],
                   ),
                 ),
               ),
@@ -480,7 +477,7 @@ class _MemoryTile extends ConsumerWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: (lead ? type.headline : type.footnote).copyWith(
-                        color: colors.textPrimary,
+                        color: colors.onPhoto,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -491,7 +488,7 @@ class _MemoryTile extends ConsumerWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: type.caption.copyWith(
-                          color: colors.textSecondary,
+                          color: colors.onPhoto.withValues(alpha: 0.85),
                         ),
                       ),
                     ],

@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/theme_choice.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 
@@ -429,4 +431,225 @@ class PartnerLeftCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "Görünüm": the two themes side by side, each previewed in its own
+/// colors (its world, a slip of paper, its main action), the chosen one
+/// checked. A device choice; the partner keeps theirs.
+class ThemeChoice extends ConsumerWidget {
+  const ThemeChoice({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    final chosen = ref.watch(themeChoiceProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(
+            left: AtchaSpace.xs,
+            bottom: AtchaSpace.sm,
+          ),
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.settingsSectionAppearance,
+              style: type.footnote.copyWith(
+                color: colors.textTertiary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, v) in AtchaThemeVariant.values.indexed) ...[
+              if (i > 0) const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: _ThemeSwatch(
+                  variant: v,
+                  title: switch (v) {
+                    AtchaThemeVariant.red => l10n.settingsThemeRed,
+                    AtchaThemeVariant.yellow => l10n.settingsThemeYellow,
+                  },
+                  detail: switch (v) {
+                    AtchaThemeVariant.red => l10n.settingsThemeRedDetail,
+                    AtchaThemeVariant.yellow => l10n.settingsThemeYellowDetail,
+                  },
+                  selected: v == chosen,
+                  onPressed: () =>
+                      ref.read(themeChoiceProvider.notifier).choose(v),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        Padding(
+          padding: const EdgeInsets.only(left: AtchaSpace.xs),
+          child: Text(
+            l10n.settingsThemeNote,
+            style: type.caption.copyWith(color: colors.textTertiary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ThemeSwatch extends StatelessWidget {
+  const _ThemeSwatch({
+    required this.variant,
+    required this.title,
+    required this.detail,
+    required this.selected,
+    required this.onPressed,
+  });
+
+  final AtchaThemeVariant variant;
+  final String title;
+  final String detail;
+  final bool selected;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final here = context.colors;
+    final type = context.type;
+    // The preview is painted in the swatch's own theme.
+    final c = AtchaColors.forVariant(variant);
+    final t = c.tones;
+    return AtchaPressable(
+      onPressed: onPressed,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: '$title. $detail',
+      excludeChildSemantics: true,
+      borderRadius: AtchaRadius.lgAll,
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.base,
+        curve: context.motion.curve,
+        padding: const EdgeInsets.all(AtchaSpace.xs),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.lgAll,
+          border: Border.all(
+            color: selected ? here.rose : here.borderSubtle,
+            width: selected ? 2 : 1,
+          ),
+          boxShadow: selected
+              ? here.glowShadow(here.rose, strength: 0.6)
+              : null,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 1.25,
+              child: Container(
+                padding: const EdgeInsets.all(AtchaSpace.md),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AtchaRadius.lg - 4),
+                  gradient: RadialGradient(
+                    center: const Alignment(0.8, -0.9),
+                    radius: 1.3,
+                    colors: [
+                      Color.lerp(t.glowMain, t.worldTop, 0.35)!,
+                      t.worldMid,
+                      t.worldBottom,
+                    ],
+                    stops: const [0, 0.55, 1],
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        _dot(t.youFill, null),
+                        Transform.translate(
+                          offset: const Offset(-5, 0),
+                          child: _dot(null, t.accent),
+                        ),
+                        const Spacer(),
+                        if (selected)
+                          Icon(
+                            AtchaIcons.checkFill,
+                            size: AtchaIcons.sizeSmall,
+                            color: t.accent,
+                          ),
+                      ],
+                    ),
+                    const Spacer(),
+                    // A slip of paper and the main action.
+                    Container(
+                      height: AtchaSpace.lg,
+                      decoration: BoxDecoration(
+                        borderRadius: AtchaRadius.xsAll,
+                        gradient: c.paperGradient,
+                        boxShadow: [
+                          BoxShadow(
+                            color: c.shade(0.3),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AtchaSpace.xs + 2),
+                    FractionallySizedBox(
+                      widthFactor: 0.62,
+                      child: Container(
+                        height: AtchaSpace.md,
+                        decoration: BoxDecoration(
+                          borderRadius: AtchaRadius.pillAll,
+                          gradient: c.actionGradient,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AtchaSpace.sm,
+                AtchaSpace.sm,
+                AtchaSpace.sm,
+                AtchaSpace.xs,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: type.headline.copyWith(color: here.textPrimary),
+                  ),
+                  Text(
+                    detail,
+                    style: type.caption.copyWith(color: here.textSecondary),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dot(Color? fill, Color? ring) => Container(
+    width: 16,
+    height: 16,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: fill,
+      border: ring == null ? null : Border.all(color: ring, width: 1.5),
+    ),
+  );
 }

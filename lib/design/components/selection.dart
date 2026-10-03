@@ -37,8 +37,8 @@ class AtchaChip extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final ink = context.ink;
-    final selectedFill = onPaper ? colors.wine900 : colors.paperHighlight;
-    final selectedInk = onPaper ? colors.paperHighlight : colors.wine900;
+    final selectedFill = onPaper ? colors.ink : colors.selectedFill;
+    final selectedInk = onPaper ? colors.paperHighlight : colors.onSelected;
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -190,9 +190,7 @@ class SegmentedControl<T> extends StatelessWidget {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: colors.wine950.withValues(
-                            alpha: onPaper ? 0.12 : 0.35,
-                          ),
+                          color: colors.shade(onPaper ? 0.12 : 0.35),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -327,7 +325,7 @@ class AtchaSwitch extends StatelessWidget {
             color: colors.paperHighlight,
             boxShadow: [
               BoxShadow(
-                color: colors.wine950.withValues(alpha: 0.35),
+                color: colors.shade(0.35),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
@@ -447,8 +445,10 @@ class _CheckMark extends StatelessWidget {
     final colors = context.colors;
     final motion = context.motion;
     final onPaper = context.onPaper;
-    final fill = onPaper ? colors.wine900 : colors.rose;
-    final glyph = onPaper ? colors.paperHighlight : colors.wine900;
+    final fill = onPaper ? colors.ink : colors.rose;
+    final glyph = onPaper || colors.isLight
+        ? colors.paperHighlight
+        : colors.onSelected;
     final radius = round
         ? AtchaRadius.pillAll
         : BorderRadius.circular(size * 0.3);
@@ -519,10 +519,10 @@ class AnswerOptionTile extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final ink = context.ink;
-    final selectedFill = onPaper ? colors.wine900 : colors.paperHighlight;
-    final selectedInk = onPaper ? colors.paperHighlight : colors.wine900;
+    final selectedFill = onPaper ? colors.ink : colors.selectedFill;
+    final selectedInk = onPaper ? colors.paperHighlight : colors.onSelected;
     final selectedInkSecondary = onPaper
-        ? colors.textSecondary
+        ? colors.paperHighlight.withValues(alpha: 0.82)
         : colors.onPaperSecondary;
 
     return AtchaPressable(

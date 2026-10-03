@@ -64,7 +64,7 @@ class _Placeholder extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.wine700, colors.wine800],
+          colors: colors.raisedGradient.colors,
         ),
       ),
       child: icon

@@ -43,11 +43,9 @@ class IdeaSaveButton extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: saved
-                  ? colors.paperHighlight
-                  : colors.wine950.withValues(alpha: 0.55),
+              color: saved ? colors.selectedFill : colors.photoScrim(0.55),
               border: Border.all(
-                color: saved ? colors.paperHighlight : colors.glassBorder,
+                color: saved ? colors.selectedFill : colors.glassBorder,
               ),
             ),
             child: AnimatedSwitcher(
@@ -65,7 +63,7 @@ class IdeaSaveButton extends StatelessWidget {
                 saved ? AtchaIcons.saved : AtchaIcons.save,
                 key: ValueKey(saved),
                 size: 18,
-                color: saved ? colors.wine900 : colors.textPrimary,
+                color: saved ? colors.onSelected : colors.onPhoto,
               ),
             ),
           ),
@@ -198,10 +196,7 @@ class IdeaFeatureCard extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          colors.wine950.withValues(alpha: 0),
-                          colors.wine950.withValues(alpha: 0.55),
-                        ],
+                        colors: [colors.settle(0), colors.settle(0.55)],
                         stops: const [0.35, 1],
                       ),
                     ),
@@ -300,7 +295,7 @@ class LockedIdeasCard extends StatelessWidget {
               colors.champagne.withValues(
                 alpha: state.highlighted ? 0.2 : 0.13,
               ),
-              colors.wine850.withValues(alpha: 0.6),
+              colors.surfacePrimary.withValues(alpha: 0.6),
             ],
           ),
           border: Border.all(color: colors.champagne.withValues(alpha: 0.3)),

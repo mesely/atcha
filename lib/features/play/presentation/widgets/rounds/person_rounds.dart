@@ -118,11 +118,11 @@ class PredictComposer extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [colors.roseLight, colors.rose],
+                colors: [colors.roseLight, colors.roseFill],
               ),
               boxShadow: [
                 ...colors.paperShadow,
-                ...colors.glowShadow(colors.rose, strength: 0.6),
+                ...colors.glowShadow(colors.roseFill, strength: 0.6),
               ],
             ),
             child: DashedOutline(
@@ -237,11 +237,11 @@ class RoundOptionRow extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final fill = partner
-        ? (onPaper ? colors.wine900 : colors.rose)
-        : (onPaper ? colors.wine900 : colors.paperHighlight);
+        ? (onPaper ? colors.ink : colors.rose)
+        : (onPaper ? colors.ink : colors.selectedFill);
     final fillInk = partner
-        ? (onPaper ? colors.paperHighlight : colors.wine900)
-        : (onPaper ? colors.paperHighlight : colors.wine900);
+        ? (onPaper ? colors.paperHighlight : colors.onSelected)
+        : (onPaper ? colors.paperHighlight : colors.onSelected);
     final ink = context.ink;
     return AtchaPressable(
       onPressed: onPressed,
@@ -269,7 +269,7 @@ class RoundOptionRow extends StatelessWidget {
                   alpha: state.highlighted ? 0.75 : 0.6,
                 )
               : partner
-              ? colors.wine900.withValues(
+              ? colors.backgroundPrimary.withValues(
                   alpha: state.highlighted ? 0.82 : 0.68,
                 )
               : ink.withValues(

@@ -116,26 +116,29 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: colors.wine950,
-        body: memory == null
-            ? Stack(
-                fit: StackFit.expand,
-                children: [
-                  body,
-                  const Positioned(
-                    left: 0,
-                    top: 0,
-                    child: SafeArea(
-                      child: Padding(
-                        padding: EdgeInsets.all(AtchaSpace.md),
-                        child: AtchaBackButton(close: true),
+      // The viewer is a dark room for the photo in every theme.
+      child: PhotoScope(
+        child: Scaffold(
+          backgroundColor: colors.photoScrim(1),
+          body: memory == null
+              ? Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    body,
+                    const Positioned(
+                      left: 0,
+                      top: 0,
+                      child: SafeArea(
+                        child: Padding(
+                          padding: EdgeInsets.all(AtchaSpace.md),
+                          child: AtchaBackButton(close: true),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              )
-            : body,
+                  ],
+                )
+              : body,
+        ),
       ),
     );
   }
@@ -177,7 +180,7 @@ class _Page extends ConsumerWidget {
       label: label,
       child: PhotoView(
         imageProvider: NetworkImage(url),
-        backgroundDecoration: BoxDecoration(color: colors.wine950),
+        backgroundDecoration: BoxDecoration(color: colors.photoScrim(1)),
         minScale: PhotoViewComputedScale.contained,
         maxScale: PhotoViewComputedScale.covered * 3,
         initialScale: PhotoViewComputedScale.contained,
@@ -236,10 +239,7 @@ class _Chrome extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      colors.wine950.withValues(alpha: 0.7),
-                      colors.wine950.withValues(alpha: 0),
-                    ],
+                    colors: [colors.photoScrim(0.7), colors.photoScrim(0)],
                   ),
                 ),
                 child: SafeArea(
@@ -273,7 +273,7 @@ class _Chrome extends StatelessWidget {
                                 l10n.memoryViewerCounter(index + 1, total),
                                 style: type
                                     .tabular(type.buttonSmall)
-                                    .copyWith(color: colors.textPrimary),
+                                    .copyWith(color: colors.onPhoto),
                               ),
                             ),
                           ),
@@ -294,10 +294,7 @@ class _Chrome extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
-                    colors: [
-                      colors.wine950.withValues(alpha: 0.85),
-                      colors.wine950.withValues(alpha: 0),
-                    ],
+                    colors: [colors.photoScrim(0.85), colors.photoScrim(0)],
                   ),
                 ),
                 child: SafeArea(
@@ -317,15 +314,13 @@ class _Chrome extends StatelessWidget {
                           memory.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: type.headline.copyWith(
-                            color: colors.textPrimary,
-                          ),
+                          style: type.headline.copyWith(color: colors.onPhoto),
                         ),
                         const SizedBox(height: AtchaSpace.xs),
                         Text(
                           meta,
                           style: type.caption.copyWith(
-                            color: colors.textSecondary,
+                            color: colors.onPhoto.withValues(alpha: 0.85),
                           ),
                         ),
                         if (total > 1) ...[
@@ -367,8 +362,8 @@ class _Dots extends StatelessWidget {
               height: 6,
               decoration: BoxDecoration(
                 color: i == index
-                    ? colors.textPrimary
-                    : colors.textPrimary.withValues(alpha: 0.28),
+                    ? colors.onPhoto
+                    : colors.onPhoto.withValues(alpha: 0.28),
                 borderRadius: AtchaRadius.pillAll,
               ),
             ),

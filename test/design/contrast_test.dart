@@ -24,16 +24,18 @@ void main() {
     );
   }
 
-  test('each theme builds dark-structured (light words on a lit world)', () {
-    for (final variant in AtchaThemeVariant.values) {
-      final theme = buildAtchaTheme(variant);
-      expect(theme.brightness, Brightness.dark);
-      expect(theme.extension<AtchaColors>()!.variant, variant);
-    }
+  test('red is a deep world (dark chrome), yellow a light one', () {
+    expect(buildAtchaTheme().brightness, Brightness.dark);
     expect(
-      buildAtchaTheme().extension<AtchaColors>()!.variant,
-      AtchaThemeVariant.red,
+      buildAtchaTheme(AtchaThemeVariant.yellow).brightness,
+      Brightness.light,
     );
+    for (final variant in AtchaThemeVariant.values) {
+      expect(
+        buildAtchaTheme(variant).extension<AtchaColors>()!.variant,
+        variant,
+      );
+    }
   });
 }
 
@@ -41,60 +43,76 @@ void _checks(AtchaColors c) {
   const body = 4.5;
   const large = 3.0;
 
-  final glass = over(c.glass, c.wine900);
+  final world = c.backgroundPrimary;
+  final glass = over(c.glass, world);
   final paper = c.paper;
+  final t = c.tones;
 
   final pairs = <(String, Color, Color, double)>[
-    // Text on wine.
-    ('text.primary on wine900', c.textPrimary, c.wine900, body),
-    ('text.primary on wine800 (surface)', c.textPrimary, c.wine800, body),
-    ('text.primary on wine700 (raised)', c.textPrimary, c.wine700, body),
+    // Words on the world (its lit top and settled bottom too).
+    ('text.primary on world', c.textPrimary, world, body),
+    ('text.primary on world top', c.textPrimary, t.worldTop, body),
+    ('text.primary on world bottom', c.textPrimary, t.worldBottom, body),
+    ('text.primary on surface', c.textPrimary, c.surfacePrimary, body),
+    ('text.primary on raised', c.textPrimary, c.surfaceElevated, body),
     ('text.primary on glass', c.textPrimary, glass, body),
-    ('text.secondary on wine900', c.textSecondary, c.wine900, body),
-    ('text.secondary on wine700', c.textSecondary, c.wine700, body),
-    ('text.tertiary on wine900', c.textTertiary, c.wine900, body),
-    ('text.tertiary on wine800', c.textTertiary, c.wine800, body),
-    ('text.tertiary on wine700', c.textTertiary, c.wine700, body),
+    ('text.secondary on world', c.textSecondary, world, body),
+    ('text.secondary on raised', c.textSecondary, c.surfaceElevated, body),
+    ('text.tertiary on world', c.textTertiary, world, body),
+    ('text.tertiary on world bottom', c.textTertiary, t.worldBottom, body),
+    ('text.tertiary on surface', c.textTertiary, c.surfacePrimary, body),
+    ('text.tertiary on raised', c.textTertiary, c.surfaceElevated, body),
     ('text.tertiary on glass', c.textTertiary, glass, body),
-    // Accents on wine.
-    ('rose on wine900', c.rose, c.wine900, body),
-    ('rose on wine700', c.rose, c.wine700, body),
-    ('champagne on wine900', c.champagne, c.wine900, body),
-    ('sage on wine900', c.sage, c.wine900, body),
-    ('terracotta (error) on wine900', c.terracotta, c.wine900, body),
-    ('terracotta (error) on wine700', c.terracotta, c.wine700, body),
+    // Accents on the world.
+    ('rose on world', c.rose, world, body),
+    ('rose on raised', c.rose, c.surfaceElevated, body),
+    ('champagne on world', c.champagne, world, body),
+    ('sage on world', c.sage, world, body),
+    ('terracotta (error) on world', c.terracotta, world, body),
+    ('terracotta (error) on raised', c.terracotta, c.surfaceElevated, body),
     // Paper.
     ('onPaper on paper', c.onPaper, paper, body),
     ('onPaper on paperShade', c.onPaper, c.paperShade, body),
     ('onPaperSecondary on paper', c.onPaperSecondary, paper, body),
     ('onPaperTertiary on paper', c.onPaperTertiary, paper, body),
     ('roseDeep (accent on paper) on paper', c.roseDeep, paper, body),
-    // Buttons.
-    ('primary: wine900 on ivory', c.wine900, c.paperHighlight, body),
-    ('primary on paper: ivory on wine700', c.paperHighlight, c.wine700, body),
-    ('premium: wine900 on champagne', c.wine900, c.champagne, body),
+    // Buttons: the main action (both ends of its gradient), ink on paper,
+    // premium.
+    ('action words on action top', c.onAction, t.actionTop, body),
+    ('action words on action bottom', c.onAction, t.actionBottom, body),
+    ('ivory on ink top', c.paperHighlight, t.inkTop, body),
+    ('ivory on ink bottom', c.paperHighlight, t.inkBottom, body),
+    ('premium words on premium gold', c.onChampagne, c.champagneFill, body),
     // Selected states.
-    ('chip selected: wine900 on ivory', c.wine900, c.paperHighlight, body),
+    ('selected words on selected fill', c.onSelected, c.selectedFill, body),
+    ('your initial on your circle', c.onYou, c.you, body),
+    ('words on a rose fill', c.onRose, c.rose, body),
+    ('onPaper on a warm card', c.onPaper, c.roseFill, body),
     (
-      'reaction selected: rose on rose 14 % veil',
+      'reaction selected: rose on rose veil',
       c.rose,
-      over(c.rose.withValues(alpha: 0.14), c.wine900),
+      over(c.rose.withValues(alpha: 0.14), world),
       body,
     ),
+    // Over photos (scrim at 55 %).
+    ('words over a photo scrim', c.onPhoto, c.photoScrim(0.55), body),
     // Icons and large text (3:1).
     ('nav inactive icon: text.tertiary on glass', c.textTertiary, glass, large),
-    ('partner ring: rose on wine900', c.partner, c.wine900, large),
-    ('partner ring on paper: roseDeep', c.partnerOnPaper, paper, large),
-    ('switch on: rose track vs wine900', c.rose, c.wine900, large),
+    ('partner ring on world', c.partner, world, large),
+    ('partner ring on paper', c.partnerOnPaper, paper, large),
+    ('your circle on world', c.you, world, large),
+    ('switch on: rose track vs world', c.rose, world, large),
   ];
 
-  // Family worlds: ink on wine and ivory titles on their tiles.
+  // Family worlds: ink on the world and on its tile, words on the tile,
+  // and words on the ink used as a fill.
   for (final family in AtchaFamily.values) {
-    final world = c.family(family);
+    final w = c.family(family);
     pairs
-      ..add(('${family.name} ink on wine900', world.ink, c.wine900, body))
-      ..add(('${family.name} ink on its tile', world.ink, world.deep, body))
-      ..add(('ivory on ${family.name} tile', c.textPrimary, world.deep, body));
+      ..add(('${family.name} ink on world', w.ink, world, body))
+      ..add(('${family.name} ink on its tile', w.ink, w.deep, body))
+      ..add(('words on ${family.name} tile', c.textPrimary, w.deep, body))
+      ..add(('words on ${family.name} ink', c.onFamilyInk, w.ink, body));
   }
 
   for (final (name, fg, bg, min) in pairs) {

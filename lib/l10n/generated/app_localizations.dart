@@ -6379,6 +6379,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Anılarınız ve önemli günleriniz Biz\'de birikecek'**
   String get connectedNextUs;
+
+  /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get settingsSectionAppearance;
+
+  /// No description provided for @settingsThemeRed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bordo'**
+  String get settingsThemeRed;
+
+  /// No description provided for @settingsThemeRedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece şarabı, gül ve fildişi'**
+  String get settingsThemeRedDetail;
+
+  /// No description provided for @settingsThemeYellow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güneş'**
+  String get settingsThemeYellow;
+
+  /// No description provided for @settingsThemeYellowDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bal, şeftali ve krem'**
+  String get settingsThemeYellowDetail;
+
+  /// No description provided for @settingsThemeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca bu cihazda değişir.'**
+  String get settingsThemeNote;
 }
 
 class _AppLocalizationsDelegate
