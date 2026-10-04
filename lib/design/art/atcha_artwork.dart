@@ -368,3 +368,43 @@ class AtchaEmptyStateArt extends StatelessWidget {
 /// title): a negative space that never exceeds [AtchaSpace.x2l].
 double atchaHeroOverlap(double heroHeight) =>
     -math.min(AtchaSpace.x2l, heroHeight * 0.12);
+
+/// Art on a light paper card: a rounded window whose backing is the art's
+/// own painted backdrop, so a feathered edge has nothing to show against
+/// and the art reads as a deliberate picture, not a dark blob on cream.
+class AtchaArtWindow extends StatelessWidget {
+  const AtchaArtWindow(
+    this.artwork, {
+    super.key,
+    this.height = 150,
+    this.fallback,
+  });
+
+  final AtchaArtwork artwork;
+  final double height;
+  final Widget? fallback;
+
+  /// The backdrops the art was painted on (build manifest edge colors).
+  static const _redBacking = Color(0xFF340916);
+  static const _sunBacking = Color(0xFFFBF3E2);
+
+  @override
+  Widget build(BuildContext context) {
+    final variant = context.colors.variant;
+    if (!artwork.isBuilt(variant) && fallback != null) return fallback!;
+    final backing = variant == AtchaThemeVariant.red
+        ? _redBacking
+        : _sunBacking;
+    return ClipRRect(
+      borderRadius: AtchaRadius.mdAll,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: backing),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Center(child: AtchaArt(artwork, maxHeight: height)),
+        ),
+      ),
+    );
+  }
+}

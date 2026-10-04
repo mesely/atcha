@@ -95,18 +95,30 @@ class TodayHero extends StatelessWidget {
   bool get _revealed =>
       card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
 
-  /// The bespoke art for this moment of the ritual: the daily question
+  /// The bespoke art for this moment of the ritual: the day's question
   /// while it waits for answers, the sealed letter while yours waits for
-  /// theirs, the opening shell when both can open. Null for the other
-  /// faces and after the reveal (the answers are the picture then).
+  /// theirs, the opening shell when both can open. Null after the reveal
+  /// (the answers are the picture then) and for the polaroid, which is its
+  /// own picture.
   AtchaArtwork? get _stageArt {
     if (_revealed) return null;
     if (card.stage == TodayStage.bothAnswered) return AtchaArtwork.reveal;
     if (_invite) {
-      return face == DailyFace.question ? AtchaArtwork.dailyQuestion : null;
+      return face == DailyFace.memoryPrompt ? null : _faceArt;
     }
     return AtchaArtwork.waitingSealed;
   }
+
+  /// The face's own art once built (#13–#22); until then every face shows
+  /// the daily question's (#11/#12).
+  AtchaArtwork get _faceArt => switch (face) {
+    DailyFace.question || DailyFace.memoryPrompt => AtchaArtwork.dailyQuestion,
+    DailyFace.prediction => AtchaArtwork.prediction,
+    DailyFace.wouldYouRather => AtchaArtwork.miniQuiz,
+    DailyFace.checkIn => AtchaArtwork.checkIn,
+    DailyFace.tinyChallenge => AtchaArtwork.tinyChallenge,
+    DailyFace.conversation => AtchaArtwork.conversation,
+  };
 
   /// Tallest the stage art gets: a band above the paper that leaves the
   /// paper's action above the fold on a small phone.
@@ -121,9 +133,12 @@ class TodayHero extends StatelessWidget {
     final polaroid = _invite && face == DailyFace.memoryPrompt;
     // One focal point: where the bespoke art stands above the paper, the
     // object leaning over its corner steps aside.
-    final stageArt = _stageArt;
-    final bespoke =
-        stageArt != null && stageArt.isBuilt(context.colors.variant);
+    final variant = context.colors.variant;
+    var stageArt = _stageArt;
+    if (stageArt != null && !stageArt.isBuilt(variant) && _invite) {
+      stageArt = AtchaArtwork.dailyQuestion;
+    }
+    final bespoke = stageArt != null && stageArt.isBuilt(variant);
     final corner = !polaroid && !bespoke;
 
     final paper = PaperCard(

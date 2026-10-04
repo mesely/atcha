@@ -229,11 +229,10 @@ class _SoloInvite extends StatelessWidget {
         builder: (context) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Center(
-              child: AtchaArt(
-                AtchaArtwork.invite,
-                maxHeight: 150,
-                fallback: AtchaScene(AtchaIllustration.connect, height: 150),
+            const AtchaArtWindow(
+              AtchaArtwork.invite,
+              fallback: Center(
+                child: AtchaScene(AtchaIllustration.connect, height: 150),
               ),
             ),
             const SizedBox(height: AtchaSpace.md),
