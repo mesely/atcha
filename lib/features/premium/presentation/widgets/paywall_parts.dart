@@ -81,18 +81,26 @@ class PaywallHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    // The bespoke Atcha Plus hero (#55/56) stands a little taller than the
+    // drawn scene it replaces.
+    final bespoke = AtchaArtwork.premiumHero.isBuilt(colors.variant);
+    final height = bespoke ? sceneHeight + AtchaSpace.x2l : sceneHeight;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
-          height: sceneHeight,
+          height: height,
           child: Stack(
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: [
-              AtchaScene(
-                AtchaIllustration.paywallHero,
-                height: sceneHeight,
+              AtchaArt(
+                AtchaArtwork.premiumHero,
+                maxHeight: height,
+                fallback: AtchaScene(
+                  AtchaIllustration.paywallHero,
+                  height: sceneHeight,
+                ),
               ).atchaEntrance(),
               ?overlay,
             ],

@@ -1,0 +1,253 @@
+{
+ "37": {
+  "file": "37v2.jpeg",
+  "reason": "Two separate frosted pebble forms, not touching, warm shared glow between them: exactly the brief.",
+  "rejected": {
+   "37.jpeg": "wine glasses (explicitly forbidden) and baked-in caption text/swatches"
+  },
+  "mode": "B",
+  "crop": [
+   0.18,
+   0.05,
+   0.82,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "38": {
+  "file": "38.jpeg",
+  "reason": "Only candidate; same two-pebble geometry as 37v2 in amber/champagne glass on cream.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.18,
+   0.05,
+   0.82,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "43": {
+  "file": "43v2.jpeg",
+  "reason": "Two low pebble forms joined by one soft light path; no figures, no text.",
+  "rejected": {
+   "43.jpeg": "humanoid figure forms (forbidden) and baked-in caption text"
+  },
+  "mode": "B",
+  "crop": [
+   0.0,
+   0.28,
+   1.0,
+   0.72
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "44": {
+  "file": "44.jpeg",
+  "reason": "Only candidate; amber/clear pebbles with the same single light path as 43v2. Its amber-to-cream backdrop is keyed out against a per-row model so the pebbles, the light path and their shadows sit on the light page.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.0,
+   0.28,
+   1.0,
+   0.72
+  ],
+  "feather": 0.05,
+  "feather_shape": "rect",
+  "key_model": "rows",
+  "key_low": 14,
+  "key_high": 48
+ },
+ "3": {
+  "file": "3v2.jpeg",
+  "reason": "Envelope square to the frame with an interlocking two-part seal: the same geometry as its twin #4.",
+  "rejected": {
+   "3.jpeg": "tilted envelope with a split-disc seal; does not match the twin's composition"
+  },
+  "mode": "A",
+  "crop": [
+   0.12,
+   0.0,
+   0.88,
+   1.0
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "4": {
+  "file": "4.jpeg",
+  "reason": "Only candidate; cream envelope with an interlocking honey seal.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.12,
+   0.0,
+   0.88,
+   1.0
+  ],
+  "feather": 0.14,
+  "feather_shape": "rect"
+ },
+ "5": {
+  "file": "5.jpeg",
+  "reason": "Only candidate; a frosted shell opening around a glowing core.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.17,
+   0.02,
+   0.83,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "6": {
+  "file": "6v4.jpeg",
+  "reason": "Same opening-shell geometry and framing as #5, re-lit in honey glass.",
+  "rejected": {
+   "6.jpeg": "portrait, small subject, different framing from #5",
+   "6v2.jpeg": "square crop and a pink-beige backdrop gradient; core reads as a fried egg",
+   "6v3.jpeg": "square crop, backdrop gradient, core too small"
+  },
+  "mode": "B",
+  "crop": [
+   0.17,
+   0.02,
+   0.83,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "9": {
+  "file": "9.jpeg",
+  "reason": "Only candidate; a quiet frosted frame with the two-circle mark, empty for photographs to come.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.97
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "10": {
+  "file": "10v2.jpeg",
+  "reason": "Solid honey glass frame with a single two-circle mark: closest to #9.",
+  "rejected": {
+   "10.jpeg": "thin open frame with repeated dot pairs on every side; busier than #9"
+  },
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.97
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "11": {
+  "file": "11.jpeg",
+  "reason": "Only candidate; two curved panels facing each other around one small pearl.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "12": {
+  "file": "12.jpeg",
+  "reason": "Only candidate; the same panels in honey and cream glass.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "35": {
+  "file": "35v2.jpeg",
+  "reason": "Two larger partner forms with three small knowledge tiles between them; no text.",
+  "rejected": {
+   "35.jpeg": "title text and a palette swatch bar baked into the image"
+  },
+  "mode": "A",
+  "crop": [
+   0.04,
+   0.12,
+   0.96,
+   0.92
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 14,
+  "key_high": 52
+ },
+ "36": {
+  "file": "36.jpeg",
+  "reason": "Only candidate; matches 35v2's composition in amber and blush glass.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.04,
+   0.12,
+   0.96,
+   0.92
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "55": {
+  "file": "55v3.png",
+  "reason": "Two pebble/shell forms under exactly one open halo; same framing as #56.",
+  "rejected": {
+   "55.jpeg": "torus/donut forms with multiple orbit lines (explicitly forbidden)",
+   "55v2.jpeg": "halo broken into two separate arcs: not one shared halo"
+  },
+  "mode": "B",
+  "crop": [
+   0.12,
+   0.0,
+   0.82,
+   1.0
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "56": {
+  "file": "56.png",
+  "reason": "Only candidate; same single halo and forms as 55v3 in honey and peach. Its dark amber vignette is keyed out against a fitted backdrop model; the glass and the halo keep their glow on the light page.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.12,
+   0.0,
+   0.82,
+   1.0
+  ],
+  "feather": 0.05,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 22,
+  "key_high": 70
+ }
+}

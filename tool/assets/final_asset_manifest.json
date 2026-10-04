@@ -1,0 +1,2520 @@
+{
+ "version": 1,
+ "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
+ "selected": 16,
+ "total": 56,
+ "entries": [
+  {
+   "id": 1,
+   "twin": 2,
+   "key": "connected_moment",
+   "theme": "red",
+   "category": "connected",
+   "name": "Connected moment",
+   "purpose": "Two people have entered a shared space: the successful partner connection.",
+   "integration_targets": [
+    "couple/connected moment (PartnerConnectedMoment)",
+    "onboarding connected step"
+   ],
+   "requirements": "Not Welcome, not Invite: the arrival.",
+   "output": "assets/atcha/connected/connected_moment_red.webp",
+   "candidates": [
+    {
+     "id": 1,
+     "file": "1.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1524807,
+     "sha256": "f257277b0c6eae93cfc9444e85d4c6fbe03e6d56a34b68e563e846fbb028b99b",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 1,
+     "file": "1v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1600516,
+     "sha256": "41b6fb8e1e951868aa41fa31a2487c287587bb82f41c94d3bd1d22f6559c5125",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 1,
+     "file": "1v3.jpeg",
+     "variant": 3,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1388136,
+     "sha256": "b9821d47a267d4c9a7b40265de8ef7e61e45ccb92114e82ab3575fa60327fb99",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 2,
+   "twin": 1,
+   "key": "connected_moment",
+   "theme": "sun",
+   "category": "connected",
+   "name": "Connected moment",
+   "purpose": "Two people have entered a shared space: the successful partner connection.",
+   "integration_targets": [
+    "couple/connected moment (PartnerConnectedMoment)",
+    "onboarding connected step"
+   ],
+   "requirements": "Not Welcome, not Invite: the arrival.",
+   "output": "assets/atcha/connected/connected_moment_sun.webp",
+   "candidates": [
+    {
+     "id": 2,
+     "file": "2.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1699190,
+     "sha256": "8ccc15d357309165480fbf3fdce642e1c2a039b6af129cd0ea9a23aa0ba0579f",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 3,
+   "twin": 4,
+   "key": "waiting_sealed",
+   "theme": "red",
+   "category": "today",
+   "name": "Waiting / sealed answer",
+   "purpose": "Answers exist but are not mutually revealed: private, sealed, anticipatory, not anxious.",
+   "integration_targets": [
+    "answer: locked/sealed state",
+    "Today: you answered, waiting for partner"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/waiting_sealed_red.webp",
+   "candidates": [
+    {
+     "id": 3,
+     "file": "3.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1961829,
+     "sha256": "e1aa7adfda00d8297bbb67fd18dc81563d3292a565b71b7544b8fdc07b322b8d",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 3,
+     "file": "3v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1711597,
+     "sha256": "8332c4d92772eccb59d7effffe01360520c248eb59f037e901c3986589b84838",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "3v2.jpeg",
+    "reason": "Envelope square to the frame with an interlocking two-part seal: the same geometry as its twin #4.",
+    "rejected": {
+     "3.jpeg": "tilted envelope with a split-disc seal; does not match the twin's composition"
+    },
+    "mode": "A",
+    "crop": [
+     0.12,
+     0.0,
+     0.88,
+     1.0
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "3v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "8332c4d92772eccb59d7effffe01360520c248eb59f037e901c3986589b84838"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1034,
+    "mode": "RGBA",
+    "bytes": 153146,
+    "sha256": "a9acaf60f24e86866c9d584905cc88ca281a127523d8677ad0db5686f8440477",
+    "edge_color": "#310C18"
+   }
+  },
+  {
+   "id": 4,
+   "twin": 3,
+   "key": "waiting_sealed",
+   "theme": "sun",
+   "category": "today",
+   "name": "Waiting / sealed answer",
+   "purpose": "Answers exist but are not mutually revealed: private, sealed, anticipatory, not anxious.",
+   "integration_targets": [
+    "answer: locked/sealed state",
+    "Today: you answered, waiting for partner"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/waiting_sealed_sun.webp",
+   "candidates": [
+    {
+     "id": 4,
+     "file": "4.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1997598,
+     "sha256": "e2fbc0cc4dd0cbf4bb993839786ed3a1d7df9f23c9fb406f76276aaef9740463",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "4.jpeg",
+    "reason": "Only candidate; cream envelope with an interlocking honey seal.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.12,
+     0.0,
+     0.88,
+     1.0
+    ],
+    "feather": 0.14,
+    "feather_shape": "rect"
+   },
+   "source": {
+    "file": "4.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "e2fbc0cc4dd0cbf4bb993839786ed3a1d7df9f23c9fb406f76276aaef9740463"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1034,
+    "mode": "RGBA",
+    "bytes": 62392,
+    "sha256": "8319349fef91e38c80b58757ecfae3950e9f9da0f7d84c20657e20af3857d6d6",
+    "edge_color": "#FBF5E9"
+   }
+  },
+  {
+   "id": 5,
+   "twin": 6,
+   "key": "reveal",
+   "theme": "red",
+   "category": "today",
+   "name": "Reveal event",
+   "purpose": "Both answered; something shared is opening. An emotional peak.",
+   "integration_targets": [
+    "answer: reveal ready / reveal ceremony",
+    "Today: reveal ready"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/reveal_red.webp",
+   "candidates": [
+    {
+     "id": 5,
+     "file": "5.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1963038,
+     "sha256": "fc1200404f564a954cc020380ce87fc678ab1ea1f7563193dc5e9fb0bc9b6f19",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "5.jpeg",
+    "reason": "Only candidate; a frosted shell opening around a glowing core.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.17,
+     0.02,
+     0.83,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "5.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "fc1200404f564a954cc020380ce87fc678ab1ea1f7563193dc5e9fb0bc9b6f19"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1142,
+    "mode": "RGBA",
+    "bytes": 95398,
+    "sha256": "31d1f7316b648f4122aad993957dd57b60d8335a72daa57093aa9796234f20d9",
+    "edge_color": "#360C16"
+   }
+  },
+  {
+   "id": 6,
+   "twin": 5,
+   "key": "reveal",
+   "theme": "sun",
+   "category": "today",
+   "name": "Reveal event",
+   "purpose": "Both answered; something shared is opening. An emotional peak.",
+   "integration_targets": [
+    "answer: reveal ready / reveal ceremony",
+    "Today: reveal ready"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/reveal_sun.webp",
+   "candidates": [
+    {
+     "id": 6,
+     "file": "6.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1434410,
+     "sha256": "e8d2b1cbcc5af9536604fc061d9b2fab80827336c5bae2bb800445f7be56ae2a",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 6,
+     "file": "6v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1954117,
+     "sha256": "4e8ae8db6f043515d7f3610fc2d4ff6c9b7a79185aa3ca528bc2cc4ca5c6ab50",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 6,
+     "file": "6v3.jpeg",
+     "variant": 3,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2048,
+     "height": 2048,
+     "bytes": 1485662,
+     "sha256": "0763b85ac7030b06ce56795fe1ee6f644e4a2f70d337e840e03d5934aa8eedc2",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 6,
+     "file": "6v4.jpeg",
+     "variant": 4,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1315646,
+     "sha256": "7aaa2aca20fb866467438ba9830ddcbf3c4c1c80526a56ac67dd8139ecfe0b82",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "6v4.jpeg",
+    "reason": "Same opening-shell geometry and framing as #5, re-lit in honey glass.",
+    "rejected": {
+     "6.jpeg": "portrait, small subject, different framing from #5",
+     "6v2.jpeg": "square crop and a pink-beige backdrop gradient; core reads as a fried egg",
+     "6v3.jpeg": "square crop, backdrop gradient, core too small"
+    },
+    "mode": "B",
+    "crop": [
+     0.17,
+     0.02,
+     0.83,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "6v4.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "7aaa2aca20fb866467438ba9830ddcbf3c4c1c80526a56ac67dd8139ecfe0b82"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1142,
+    "mode": "RGBA",
+    "bytes": 95450,
+    "sha256": "13983a53d6469882d6601909d424e6b16767a10b56b07460d1f751c863a537cf",
+    "edge_color": "#F8EFDE"
+   }
+  },
+  {
+   "id": 7,
+   "twin": 8,
+   "key": "premium_support",
+   "theme": "red",
+   "category": "premium",
+   "name": "Premium support visual",
+   "purpose": "Secondary premium artwork (feature support, membership card support). Never competes with premium_hero.",
+   "integration_targets": [
+    "premium: active membership / secondary support (optional)"
+   ],
+   "requirements": "Secondary to #55/#56.",
+   "output": "assets/atcha/premium/premium_support_red.webp",
+   "candidates": [
+    {
+     "id": 7,
+     "file": "7.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1916440,
+     "sha256": "14cf9cab7759499dc7223e7a9c5c2a39e8ca12923cd309f2350cf0b55ad43c40",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 7,
+     "file": "7v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1910113,
+     "sha256": "fdc9244130bc38f8526de941218703752fff34f930f8300fca371d35c8a0401b",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 7,
+     "file": "7v3.jpeg",
+     "variant": 3,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1601568,
+     "sha256": "a2a89b8dfe7010d230b399d8d7951827408112b835d5ac162e01c3c0730b5697",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 7,
+     "file": "7v4.jpeg",
+     "variant": 4,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1598932,
+     "sha256": "0cefb83eb55d7b04871d392d3d647fd183c92afce55d01b14f3a528a29059574",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 8,
+   "twin": 7,
+   "key": "premium_support",
+   "theme": "sun",
+   "category": "premium",
+   "name": "Premium support visual",
+   "purpose": "Secondary premium artwork (feature support, membership card support). Never competes with premium_hero.",
+   "integration_targets": [
+    "premium: active membership / secondary support (optional)"
+   ],
+   "requirements": "Secondary to #55/#56.",
+   "output": "assets/atcha/premium/premium_support_sun.webp",
+   "candidates": [
+    {
+     "id": 8,
+     "file": "8.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1990704,
+     "sha256": "3b7691a25b23e40ec8e601a3f23a42acf645cc935c4ba4537d6e0caeeeeab21b",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 9,
+   "twin": 10,
+   "key": "memories_empty",
+   "theme": "red",
+   "category": "memories",
+   "name": "Empty memories",
+   "purpose": "Memories empty state; quiet, yields to photographs once content exists.",
+   "integration_targets": [
+    "memories gallery: empty"
+   ],
+   "requirements": "Must not overpower future photographs.",
+   "output": "assets/atcha/memories/memories_empty_red.webp",
+   "candidates": [
+    {
+     "id": 9,
+     "file": "9.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1893526,
+     "sha256": "790e67f337b7286554212e3b72039f09f110338b95c6a0e5be83e091ce525aac",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "9.jpeg",
+    "reason": "Only candidate; a quiet frosted frame with the two-circle mark, empty for photographs to come.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.97
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "9.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "790e67f337b7286554212e3b72039f09f110338b95c6a0e5be83e091ce525aac"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1204,
+    "mode": "RGBA",
+    "bytes": 99496,
+    "sha256": "8230d6a773b9d1c24c964edc71d78b9383e09f0b659a54b32b0c66c4cc1a9f6c",
+    "edge_color": "#4D1228"
+   }
+  },
+  {
+   "id": 10,
+   "twin": 9,
+   "key": "memories_empty",
+   "theme": "sun",
+   "category": "memories",
+   "name": "Empty memories",
+   "purpose": "Memories empty state; quiet, yields to photographs once content exists.",
+   "integration_targets": [
+    "memories gallery: empty"
+   ],
+   "requirements": "Must not overpower future photographs.",
+   "output": "assets/atcha/memories/memories_empty_sun.webp",
+   "candidates": [
+    {
+     "id": 10,
+     "file": "10.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1915449,
+     "sha256": "5f4543aed2bccdf17ed0b90e553348f8bd498939630fdecb698fcb6f345fcb30",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 10,
+     "file": "10v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1183180,
+     "sha256": "5db06fa2bad2d5e3606924207c6dbddfd02efa833f49ff5729a27f75f8f9f382",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "10v2.jpeg",
+    "reason": "Solid honey glass frame with a single two-circle mark: closest to #9.",
+    "rejected": {
+     "10.jpeg": "thin open frame with repeated dot pairs on every side; busier than #9"
+    },
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.97
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "10v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "5db06fa2bad2d5e3606924207c6dbddfd02efa833f49ff5729a27f75f8f9f382"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1204,
+    "mode": "RGBA",
+    "bytes": 107814,
+    "sha256": "d9d0797c0a2e987a6d50ca7016b34bb4c50b2cc15a2d2448dedf21019ef2aa08",
+    "edge_color": "#FEF5E4"
+   }
+  },
+  {
+   "id": 11,
+   "twin": 12,
+   "key": "daily_question",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: daily question",
+   "purpose": "The main daily question activity hero.",
+   "integration_targets": [
+    "Today hero for DailyFace.question",
+    "answer compose header (question)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/daily_question_red.webp",
+   "candidates": [
+    {
+     "id": 11,
+     "file": "11.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1605350,
+     "sha256": "3dc83a016f28996d8ff7fd5aff4fda13cd54e2ee248ebe95ec02e15d37cc0a7d",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "11.jpeg",
+    "reason": "Only candidate; two curved panels facing each other around one small pearl.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "11.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "3dc83a016f28996d8ff7fd5aff4fda13cd54e2ee248ebe95ec02e15d37cc0a7d"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1217,
+    "mode": "RGBA",
+    "bytes": 97768,
+    "sha256": "99d40998d3e65288f4ea9b17cca9e33d3c609b540d2e72a15d1dc6df02e31a08",
+    "edge_color": "#320815"
+   }
+  },
+  {
+   "id": 12,
+   "twin": 11,
+   "key": "daily_question",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: daily question",
+   "purpose": "The main daily question activity hero.",
+   "integration_targets": [
+    "Today hero for DailyFace.question",
+    "answer compose header (question)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/daily_question_sun.webp",
+   "candidates": [
+    {
+     "id": 12,
+     "file": "12.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1661541,
+     "sha256": "495e61f7042f8eb81cd1a4b9d8b5595ae744c1bb1ca9344ebd267f17cb8ce8d2",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "12.jpeg",
+    "reason": "Only candidate; the same panels in honey and cream glass.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "12.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "495e61f7042f8eb81cd1a4b9d8b5595ae744c1bb1ca9344ebd267f17cb8ce8d2"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1217,
+    "mode": "RGBA",
+    "bytes": 95814,
+    "sha256": "cdadc9bd913b88efdc7c28c342d23224fa1cf1a0e94b8dfc936670ea39891597",
+    "edge_color": "#FEF7E1"
+   }
+  },
+  {
+   "id": 13,
+   "twin": 14,
+   "key": "prediction",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: prediction",
+   "purpose": "Partner prediction / anticipation daily activity.",
+   "integration_targets": [
+    "Today hero for DailyFace.prediction",
+    "answer guess step"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/prediction_red.webp",
+   "candidates": [
+    {
+     "id": 13,
+     "file": "13.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 2597364,
+     "sha256": "23407ec23cd0837afe33d2c4f6f79f304fab7126bdc54cc2c62c896bdd3afa79",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 14,
+   "twin": 13,
+   "key": "prediction",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: prediction",
+   "purpose": "Partner prediction / anticipation daily activity.",
+   "integration_targets": [
+    "Today hero for DailyFace.prediction",
+    "answer guess step"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/prediction_sun.webp",
+   "candidates": [
+    {
+     "id": 14,
+     "file": "14.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1951528,
+     "sha256": "b1e8378b6d8c3cb8e2e51c03009b103c690f156866697f86af9b09df0a0be7a7",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 15,
+   "twin": 16,
+   "key": "mini_quiz",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: mini quiz / discovery",
+   "purpose": "Small discovery activity (the daily quick pick).",
+   "integration_targets": [
+    "Today hero for DailyFace.wouldYouRather (daily binary)"
+   ],
+   "requirements": "Must not look like the full Know Your Partner game (#35/#36).",
+   "output": "assets/atcha/today/mini_quiz_red.webp",
+   "candidates": [
+    {
+     "id": 15,
+     "file": "15.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1828803,
+     "sha256": "0e68de3914c4bf2d1b0a27cc3fb9ac5233c1eefda38be48230668b22879a2c4f",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 16,
+   "twin": 15,
+   "key": "mini_quiz",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: mini quiz / discovery",
+   "purpose": "Small discovery activity (the daily quick pick).",
+   "integration_targets": [
+    "Today hero for DailyFace.wouldYouRather (daily binary)"
+   ],
+   "requirements": "Must not look like the full Know Your Partner game (#35/#36).",
+   "output": "assets/atcha/today/mini_quiz_sun.webp",
+   "candidates": [
+    {
+     "id": 16,
+     "file": "16.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1685115,
+     "sha256": "83e714ab5c447c411cdaf2d2253fb890cae84a2e29c6edb080252bc4a5996d49",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 17,
+   "twin": 18,
+   "key": "check_in",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: relationship check-in",
+   "purpose": "Calm, relational emotional check-in; never diagnostic.",
+   "integration_targets": [
+    "Today hero for DailyFace.checkIn"
+   ],
+   "requirements": "No pseudo-medical dashboard language.",
+   "output": "assets/atcha/today/check_in_red.webp",
+   "candidates": [
+    {
+     "id": 17,
+     "file": "17.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1876004,
+     "sha256": "60d631494687c547877ade34f0f872b64696b4cfd4772be6bd20e0a7e3bd75e8",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 17,
+     "file": "17v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1731549,
+     "sha256": "227839cc45290d10cfd71fbbfc6b380725d6c349c886704dd5f5f515954da382",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 18,
+   "twin": 17,
+   "key": "check_in",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: relationship check-in",
+   "purpose": "Calm, relational emotional check-in; never diagnostic.",
+   "integration_targets": [
+    "Today hero for DailyFace.checkIn"
+   ],
+   "requirements": "No pseudo-medical dashboard language.",
+   "output": "assets/atcha/today/check_in_sun.webp",
+   "candidates": [
+    {
+     "id": 18,
+     "file": "18.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1896150,
+     "sha256": "49378929627190093e2b3bf5a22ea08dd6896d19b6df53b23f7dd877fa272263",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 19,
+   "twin": 20,
+   "key": "tiny_challenge",
+   "theme": "red",
+   "category": "today",
+   "name": "Today: tiny challenge",
+   "purpose": "A small shared micro-activity; playful but mature.",
+   "integration_targets": [
+    "Today hero for DailyFace.tinyChallenge"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/tiny_challenge_red.webp",
+   "candidates": [
+    {
+     "id": 19,
+     "file": "19.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1862904,
+     "sha256": "6f14831a39a4ec76594bfd4d4ca287d7b8a2dba1520beae5ec339d7c175cf287",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 19,
+     "file": "19v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1449227,
+     "sha256": "aa458cbc3960f0a4f58828d9d3973edf81a4e235838091163014e161b68ebe3a",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 19,
+     "file": "19v3.jpeg",
+     "variant": 3,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1372324,
+     "sha256": "3214d7bcb735639813a04573d9c8eb9a561f0df44ed0f7c724512f0d5326254c",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 20,
+   "twin": 19,
+   "key": "tiny_challenge",
+   "theme": "sun",
+   "category": "today",
+   "name": "Today: tiny challenge",
+   "purpose": "A small shared micro-activity; playful but mature.",
+   "integration_targets": [
+    "Today hero for DailyFace.tinyChallenge"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/tiny_challenge_sun.webp",
+   "candidates": [
+    {
+     "id": 20,
+     "file": "20.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1485322,
+     "sha256": "5a245378479e6d3a7bf6e658b4bb923e1ae23d63ebe49ff5b7bb3b897b77b80c",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 21,
+   "twin": 22,
+   "key": "conversation",
+   "theme": "red",
+   "category": "today",
+   "name": "Conversation / memory prompt",
+   "purpose": "Reflective shared prompt, quieter.",
+   "integration_targets": [
+    "Today hero for DailyFace.conversation and DailyFace.memoryPrompt",
+    "guides (reflective) where it helps"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/conversation_red.webp",
+   "candidates": [
+    {
+     "id": 21,
+     "file": "21.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1442822,
+     "sha256": "180620a3e1f718de726aa6a0e4669cb8b93eee83506e81e2250791399aebcba7",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 21,
+     "file": "21v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1356469,
+     "sha256": "3908766dd127a0566fc0c8847ff28715199ed84e2bd157e90396acb40ecd83d3",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 22,
+   "twin": 21,
+   "key": "conversation",
+   "theme": "sun",
+   "category": "today",
+   "name": "Conversation / memory prompt",
+   "purpose": "Reflective shared prompt, quieter.",
+   "integration_targets": [
+    "Today hero for DailyFace.conversation and DailyFace.memoryPrompt",
+    "guides (reflective) where it helps"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/today/conversation_sun.webp",
+   "candidates": [
+    {
+     "id": 22,
+     "file": "22.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1477379,
+     "sha256": "6576773ce7153a11e0c9bef9abedcfec5e808bae672ef2b7ae092ef39317ef02",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 23,
+   "twin": 24,
+   "key": "would_you_rather",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Would You Rather",
+   "purpose": "Distinct family hero for Hangisini Seçerdin?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family would_you_rather)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/would_you_rather_red.webp",
+   "candidates": [
+    {
+     "id": 23,
+     "file": "23.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1751000,
+     "sha256": "a6a8c9c466581b5d265d5b601098a56f22b9e5c7e3b90f9f13aef3679799995e",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 24,
+   "twin": 23,
+   "key": "would_you_rather",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Would You Rather",
+   "purpose": "Distinct family hero for Hangisini Seçerdin?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family would_you_rather)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/would_you_rather_sun.webp",
+   "candidates": [
+    {
+     "id": 24,
+     "file": "24.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1767743,
+     "sha256": "e987656407990a9e424a99ef8414cdbfc908301b70248feab387c7afa207c644",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 25,
+   "twin": 26,
+   "key": "this_or_that",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: This or That",
+   "purpose": "Distinct family hero for Bu mu, O mu?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family this_or_that)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/this_or_that_red.webp",
+   "candidates": [
+    {
+     "id": 25,
+     "file": "25.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1534098,
+     "sha256": "cbd17f2c3e58bf0ed8c9438be39bf24d9cbbad4f0e53629cf7f2f3908190e082",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 26,
+   "twin": 25,
+   "key": "this_or_that",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: This or That",
+   "purpose": "Distinct family hero for Bu mu, O mu?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family this_or_that)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/this_or_that_sun.webp",
+   "candidates": [
+    {
+     "id": 26,
+     "file": "26.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1876676,
+     "sha256": "2a8ec1cf9e7c0e167a98a3c9f63154c44d02ee1a48a37c2b12cb7e80b2fc2ac7",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 27,
+   "twin": 28,
+   "key": "guess",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Partner prediction",
+   "purpose": "Distinct family hero for Tahmin Et (quick guesses about each other).",
+   "integration_targets": [
+    "Play: game card, game intro, results (family guess)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/guess_red.webp",
+   "candidates": [
+    {
+     "id": 27,
+     "file": "27.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1936441,
+     "sha256": "6aa894f1ad2f21e226881c13cd5150f082680bfd85995d4bc87281eaf304f1a5",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 27,
+     "file": "27v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1721829,
+     "sha256": "a48670f3ab8b6513de368d4dba11bfbdc0b536d6421572ecd29bab0748efe14d",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 27,
+     "file": "27v3.jpeg",
+     "variant": 3,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1363128,
+     "sha256": "b4abeee09d1f93ff53881e0a34e31443e3efb82a85db672a03fcdb6a140ea06b",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 28,
+   "twin": 27,
+   "key": "guess",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Partner prediction",
+   "purpose": "Distinct family hero for Tahmin Et (quick guesses about each other).",
+   "integration_targets": [
+    "Play: game card, game intro, results (family guess)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/guess_sun.webp",
+   "candidates": [
+    {
+     "id": 28,
+     "file": "28.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1451471,
+     "sha256": "6e6a93e37b2dd0478ae566062f5690243cba05a3b5cea44fdd073c7363834925",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 29,
+   "twin": 30,
+   "key": "who_more",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Hangimiz Daha...?",
+   "purpose": "Distinct family hero for Hangimiz Daha...?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family who_more)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/who_more_red.webp",
+   "candidates": [
+    {
+     "id": 29,
+     "file": "29.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1717483,
+     "sha256": "ac37aacdd3b2ac285d3d0d2bbd0982ce500b2435df635358447d49bc6b5de59b",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 29,
+     "file": "29v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1802691,
+     "sha256": "28f926a5c995ea2d750ba3e94eda580c22279857bb4d03b7528e55b94329381b",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 30,
+   "twin": 29,
+   "key": "who_more",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Hangimiz Daha...?",
+   "purpose": "Distinct family hero for Hangimiz Daha...?",
+   "integration_targets": [
+    "Play: game card, game intro, results (family who_more)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/who_more_sun.webp",
+   "candidates": [
+    {
+     "id": 30,
+     "file": "30.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1544926,
+     "sha256": "f08f85c31a802a469084bd8a26c552d53b39e12cba444029ff805231aca2fdc2",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 31,
+   "twin": 32,
+   "key": "red_green",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Red / Green flag",
+   "purpose": "Two abstract semantic signal forms; clean standalone art.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family red_green)"
+   ],
+   "requirements": "Choose the clean abstract two-signal version (not the presentation board). No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "output": "assets/atcha/games/red_green_red.webp",
+   "candidates": [
+    {
+     "id": 31,
+     "file": "31.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 2133739,
+     "sha256": "4e444872889eacee2be00c918de21a82a407ba7726cce329ec86ec720be72c09",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 31,
+     "file": "31v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1898383,
+     "sha256": "624835fda356e880caeddff968fd88b4de753c084791b4240c2d4898a440f877",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 32,
+   "twin": 31,
+   "key": "red_green",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Red / Green flag",
+   "purpose": "Two abstract semantic signal forms; clean standalone art.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family red_green)"
+   ],
+   "requirements": "Choose the clean abstract two-signal version (not the presentation board). No explanatory text, no palette board, not literal fabric flags; SUN keeps a restrained sage on the healthy side.",
+   "output": "assets/atcha/games/red_green_sun.webp",
+   "candidates": [
+    {
+     "id": 32,
+     "file": "32.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 2003050,
+     "sha256": "c448a80e7ddf97052618a424023ef28acfe677a793278ee5eb1b7496df66cbb7",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 33,
+   "twin": 34,
+   "key": "what_would_you_do",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Scenario (Sen Olsan Ne Yapardın?)",
+   "purpose": "Distinct scenario family hero.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family what_would_you_do)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/what_would_you_do_red.webp",
+   "candidates": [
+    {
+     "id": 33,
+     "file": "33.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1837012,
+     "sha256": "0a9dc0dc9d355082e556e7246b1dbea9a78bb84fb780611d425b85d23d8325ac",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 34,
+   "twin": 33,
+   "key": "what_would_you_do",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Scenario (Sen Olsan Ne Yapardın?)",
+   "purpose": "Distinct scenario family hero.",
+   "integration_targets": [
+    "Play: game card, game intro, results (family what_would_you_do)"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/games/what_would_you_do_sun.webp",
+   "candidates": [
+    {
+     "id": 34,
+     "file": "34.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 2044368,
+     "sha256": "7fd6251363c73b20f7d68462564715f0daf22ea85773ca74d20d54abb78244eb",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 35,
+   "twin": 36,
+   "key": "predict",
+   "theme": "red",
+   "category": "games",
+   "name": "Game: Know Your Partner (Beni Ne Kadar Tanıyorsun?)",
+   "purpose": "Two larger partner forms and three small knowledge tiles between them.",
+   "integration_targets": [
+    "Play: signature game card, game intro, results (family predict)"
+   ],
+   "requirements": "Choose two partner forms with three knowledge tiles. No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "output": "assets/atcha/games/predict_red.webp",
+   "candidates": [
+    {
+     "id": 35,
+     "file": "35.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1740636,
+     "sha256": "ba25888c6f3fa62faa8308f6df216842276c47bbf033cc262118c95ab90908ff",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 35,
+     "file": "35v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1937041,
+     "sha256": "d36daca8bfe96cc5028e17b4852e734b2a34ba961f5efc660fcd963028413c4d",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "35v2.jpeg",
+    "reason": "Two larger partner forms with three small knowledge tiles between them; no text.",
+    "rejected": {
+     "35.jpeg": "title text and a palette swatch bar baked into the image"
+    },
+    "mode": "A",
+    "crop": [
+     0.04,
+     0.12,
+     0.96,
+     0.92
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 14,
+    "key_high": 52
+   },
+   "source": {
+    "file": "35v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "d36daca8bfe96cc5028e17b4852e734b2a34ba961f5efc660fcd963028413c4d"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 683,
+    "mode": "RGBA",
+    "bytes": 83418,
+    "sha256": "6599229d2a455f1ef2ee690e2868025bbf987d1074bb981bd49065eea859bc62",
+    "edge_color": "#340619"
+   }
+  },
+  {
+   "id": 36,
+   "twin": 35,
+   "key": "predict",
+   "theme": "sun",
+   "category": "games",
+   "name": "Game: Know Your Partner (Beni Ne Kadar Tanıyorsun?)",
+   "purpose": "Two larger partner forms and three small knowledge tiles between them.",
+   "integration_targets": [
+    "Play: signature game card, game intro, results (family predict)"
+   ],
+   "requirements": "Choose two partner forms with three knowledge tiles. No text, no palette board, no quiz title; distinct from mini_quiz.",
+   "output": "assets/atcha/games/predict_sun.webp",
+   "candidates": [
+    {
+     "id": 36,
+     "file": "36.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1921668,
+     "sha256": "281bb5c20931e48c566a04e2a9d9249020d175209407201204f938069cd49417",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "36.jpeg",
+    "reason": "Only candidate; matches 35v2's composition in amber and blush glass.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.04,
+     0.12,
+     0.96,
+     0.92
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "36.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "281bb5c20931e48c566a04e2a9d9249020d175209407201204f938069cd49417"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 683,
+    "mode": "RGBA",
+    "bytes": 55794,
+    "sha256": "c9883268cfba7d8f21655858e76c834519e9311525062913c4dcf044fc92e9f2",
+    "edge_color": "#F7EDDE"
+   }
+  },
+  {
+   "id": 37,
+   "twin": 38,
+   "key": "welcome",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: welcome",
+   "purpose": "Two separate abstract partner forms, not touching, a warm shared glow forming between them.",
+   "integration_targets": [
+    "welcome story page 1"
+   ],
+   "requirements": "Choose two separated abstract partner forms. No wine glasses, people, hearts, rings or wedding clichés.",
+   "output": "assets/atcha/onboarding/welcome_red.webp",
+   "candidates": [
+    {
+     "id": 37,
+     "file": "37.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1865098,
+     "sha256": "5874cbe816aea097899080c4bbe386fd30fe09f9729232cd8e8311632381a3e7",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 37,
+     "file": "37v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1875381,
+     "sha256": "b0b9cdc1d0e22c6ff1e5bd2cfe2fa8776ac2c5c73e1b18d777e024685c751107",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "37v2.jpeg",
+    "reason": "Two separate frosted pebble forms, not touching, warm shared glow between them: exactly the brief.",
+    "rejected": {
+     "37.jpeg": "wine glasses (explicitly forbidden) and baked-in caption text/swatches"
+    },
+    "mode": "B",
+    "crop": [
+     0.18,
+     0.05,
+     0.82,
+     0.95
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "37v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "b0b9cdc1d0e22c6ff1e5bd2cfe2fa8776ac2c5c73e1b18d777e024685c751107"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1104,
+    "mode": "RGBA",
+    "bytes": 90750,
+    "sha256": "3633a0181fae33f87b3e5cc6bc4cf2f6d0c83df173b8f2b754c68bc69082faea",
+    "edge_color": "#360817"
+   }
+  },
+  {
+   "id": 38,
+   "twin": 37,
+   "key": "welcome",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: welcome",
+   "purpose": "Two separate abstract partner forms, not touching, a warm shared glow forming between them.",
+   "integration_targets": [
+    "welcome story page 1"
+   ],
+   "requirements": "Choose two separated abstract partner forms. No wine glasses, people, hearts, rings or wedding clichés.",
+   "output": "assets/atcha/onboarding/welcome_sun.webp",
+   "candidates": [
+    {
+     "id": 38,
+     "file": "38.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1408,
+     "height": 768,
+     "bytes": 393452,
+     "sha256": "be936fc8791e69c2abd40218ca04dd429d9ec8b26f188a552472d4dd0ebc3fe6",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "38.jpeg",
+    "reason": "Only candidate; same two-pebble geometry as 37v2 in amber/champagne glass on cream.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.18,
+     0.05,
+     0.82,
+     0.95
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "38.jpeg",
+    "width": 1408,
+    "height": 768,
+    "sha256": "be936fc8791e69c2abd40218ca04dd429d9ec8b26f188a552472d4dd0ebc3fe6"
+   },
+   "output_info": {
+    "width": 902,
+    "height": 692,
+    "mode": "RGBA",
+    "bytes": 32950,
+    "sha256": "77fb2fec2caae39491fc93dd2eeeb4cc7bf67d9897375830ac50407bc6ef9f2b",
+    "edge_color": "#F4EEDF"
+   }
+  },
+  {
+   "id": 39,
+   "twin": 40,
+   "key": "daily_ritual",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: daily ritual",
+   "purpose": "Two partner forms, a central ritual element, one partial/open recurring orbit.",
+   "integration_targets": [
+    "welcome story page 2"
+   ],
+   "requirements": "Choose ONE partial, open ritual orbit. Not a complete atom/Saturn orbit.",
+   "output": "assets/atcha/onboarding/daily_ritual_red.webp",
+   "candidates": [
+    {
+     "id": 39,
+     "file": "39.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1840971,
+     "sha256": "92aafe33537283ef85304c74574720c9404817fd4a41ac72a058ce7199d5d153",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 39,
+     "file": "39v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1372157,
+     "sha256": "cfb679654bae257d06a733f51b63829dd069e3029e74a4bd0de23c4d491f6126",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 40,
+   "twin": 39,
+   "key": "daily_ritual",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: daily ritual",
+   "purpose": "Two partner forms, a central ritual element, one partial/open recurring orbit.",
+   "integration_targets": [
+    "welcome story page 2"
+   ],
+   "requirements": "Choose ONE partial, open ritual orbit. Not a complete atom/Saturn orbit.",
+   "output": "assets/atcha/onboarding/daily_ritual_sun.webp",
+   "candidates": [
+    {
+     "id": 40,
+     "file": "40.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1497811,
+     "sha256": "6ee1ad36b25b8be65846121db72455c6dfd9fc95c1ebc98339b583442480cb86",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 41,
+   "twin": 42,
+   "key": "answer_separately",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: answer separately",
+   "purpose": "Two shells, each holding its own private answer; no shared reveal yet.",
+   "integration_targets": [
+    "welcome story page 3"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/onboarding/answer_separately_red.webp",
+   "candidates": [
+    {
+     "id": 41,
+     "file": "41.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1724053,
+     "sha256": "ce0552b68219e8376691fbfdedfc1202e6a5839819ae19bd08a88191434275f9",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 42,
+   "twin": 41,
+   "key": "answer_separately",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: answer separately",
+   "purpose": "Two shells, each holding its own private answer; no shared reveal yet.",
+   "integration_targets": [
+    "welcome story page 3"
+   ],
+   "requirements": "",
+   "output": "assets/atcha/onboarding/answer_separately_sun.webp",
+   "candidates": [
+    {
+     "id": 42,
+     "file": "42.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1921900,
+     "sha256": "c98cbdf123f628d3cb758b26e0973eb2198d65fb0d81515fd4e4ffe06f2f43e4",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 43,
+   "twin": 44,
+   "key": "invite",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: partner invite / connect",
+   "purpose": "Two low abstract pebble forms with one gentle open connection path from one toward the other.",
+   "integration_targets": [
+    "onboarding connect step (invite)",
+    "connect screen",
+    "join preview"
+   ],
+   "requirements": "Choose low abstract pebble forms joined by one genuine connection path. Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "output": "assets/atcha/onboarding/invite_red.webp",
+   "candidates": [
+    {
+     "id": 43,
+     "file": "43.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1898491,
+     "sha256": "54fba2dc430227bb5bd8716ee7524fc2bba0cd97436a992019ef394141c6d201",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 43,
+     "file": "43v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1407195,
+     "sha256": "7c01832691a6164f431db75281dcdf6b98cfc41743115c6fb6fca4cafebb5ae5",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "43v2.jpeg",
+    "reason": "Two low pebble forms joined by one soft light path; no figures, no text.",
+    "rejected": {
+     "43.jpeg": "humanoid figure forms (forbidden) and baked-in caption text"
+    },
+    "mode": "B",
+    "crop": [
+     0.0,
+     0.28,
+     1.0,
+     0.72
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "43v2.jpeg",
+    "width": 1536,
+    "height": 2752,
+    "sha256": "7c01832691a6164f431db75281dcdf6b98cfc41743115c6fb6fca4cafebb5ae5"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1134,
+    "mode": "RGBA",
+    "bytes": 109638,
+    "sha256": "0bd34a742d3269cdf8198ef5ba7dc0ae3699e7f5c62621de82d45d29773ec0a8",
+    "edge_color": "#350917"
+   }
+  },
+  {
+   "id": 44,
+   "twin": 43,
+   "key": "invite",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: partner invite / connect",
+   "purpose": "Two low abstract pebble forms with one gentle open connection path from one toward the other.",
+   "integration_targets": [
+    "onboarding connect step (invite)",
+    "connect screen",
+    "join preview"
+   ],
+   "requirements": "Choose low abstract pebble forms joined by one genuine connection path. Pebbles, not humanoid figures; no arrow, cable, Wi-Fi, QR or floating S-line.",
+   "output": "assets/atcha/onboarding/invite_sun.webp",
+   "candidates": [
+    {
+     "id": 44,
+     "file": "44.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 1536,
+     "height": 2752,
+     "bytes": 1440793,
+     "sha256": "6e093db3d42acd89e1847772fb3e5cbe3d6f48ef1da3c7f8e037be35bbbfa4f6",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "44.jpeg",
+    "reason": "Only candidate; amber/clear pebbles with the same single light path as 43v2. Its amber-to-cream backdrop is keyed out against a per-row model so the pebbles, the light path and their shadows sit on the light page.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.0,
+     0.28,
+     1.0,
+     0.72
+    ],
+    "feather": 0.05,
+    "feather_shape": "rect",
+    "key_model": "rows",
+    "key_low": 14,
+    "key_high": 48
+   },
+   "source": {
+    "file": "44.jpeg",
+    "width": 1536,
+    "height": 2752,
+    "sha256": "6e093db3d42acd89e1847772fb3e5cbe3d6f48ef1da3c7f8e037be35bbbfa4f6"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1134,
+    "mode": "RGBA",
+    "bytes": 205618,
+    "sha256": "9d19fea088a657ec7d2f73ef27357a364650fcf9b77cd495a06208204701dded",
+    "edge_color": "#C77F37"
+   }
+  },
+  {
+   "id": 45,
+   "twin": 46,
+   "key": "shared_history",
+   "theme": "red",
+   "category": "onboarding",
+   "name": "Onboarding: shared history",
+   "purpose": "Two partner forms and three gently accumulated history layers.",
+   "integration_targets": [
+    "welcome story page 4"
+   ],
+   "requirements": "Not a chart, staircase or productivity visual.",
+   "output": "assets/atcha/onboarding/shared_history_red.webp",
+   "candidates": [
+    {
+     "id": 45,
+     "file": "45.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1608032,
+     "sha256": "d63dd22a79c8f40553936b5c7d3e9b056b0f0ac28474836d547a7d710ad8a8a0",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 46,
+   "twin": 45,
+   "key": "shared_history",
+   "theme": "sun",
+   "category": "onboarding",
+   "name": "Onboarding: shared history",
+   "purpose": "Two partner forms and three gently accumulated history layers.",
+   "integration_targets": [
+    "welcome story page 4"
+   ],
+   "requirements": "Not a chart, staircase or productivity visual.",
+   "output": "assets/atcha/onboarding/shared_history_sun.webp",
+   "candidates": [
+    {
+     "id": 46,
+     "file": "46.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1969073,
+     "sha256": "cddd85281d8b23b8913b6e22a872d7266b2882f23325718528c99bc4a8f15b68",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 47,
+   "twin": 48,
+   "key": "dates_empty",
+   "theme": "red",
+   "category": "dates",
+   "name": "Empty important dates",
+   "purpose": "Two thin overlapping date/memory tokens.",
+   "integration_targets": [
+    "important dates: empty"
+   ],
+   "requirements": "Choose two thin overlapping tokens. Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "output": "assets/atcha/dates/dates_empty_red.webp",
+   "candidates": [
+    {
+     "id": 47,
+     "file": "47.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1690812,
+     "sha256": "a12fae83f70bc57f42db2b501d27de4d57667e381b279bde934f2af72c2e8919",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 47,
+     "file": "47v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1354985,
+     "sha256": "990d31b6391bfa48c07f037caaba2fbd44002862a2e3e71bcb223b3b9975f945",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 48,
+   "twin": 47,
+   "key": "dates_empty",
+   "theme": "sun",
+   "category": "dates",
+   "name": "Empty important dates",
+   "purpose": "Two thin overlapping date/memory tokens.",
+   "integration_targets": [
+    "important dates: empty"
+   ],
+   "requirements": "Choose two thin overlapping tokens. Not the electronic plaque: no doorbell/sensor/thermostat look, big button, paired hardware dots or calendar grid.",
+   "output": "assets/atcha/dates/dates_empty_sun.webp",
+   "candidates": [
+    {
+     "id": 48,
+     "file": "48.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1182339,
+     "sha256": "e9464d816d122dfc2aeec6236beffec835a34ef9b9ca9566a74abcea220a166b",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 49,
+   "twin": 50,
+   "key": "saved_empty",
+   "theme": "red",
+   "category": "saved",
+   "name": "Empty saved",
+   "purpose": "One soft open cradle/pocket with an intentionally empty inner space.",
+   "integration_targets": [
+    "saved answers: empty",
+    "date ideas: saved empty"
+   ],
+   "requirements": "Choose a clean standalone cradle/pocket (not an explanatory board). No text, palette board, bookmarks, stars or hearts.",
+   "output": "assets/atcha/saved/saved_empty_red.webp",
+   "candidates": [
+    {
+     "id": 49,
+     "file": "49.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1748894,
+     "sha256": "6b85e7afce1a9719150c416b58a964b8ec7386b9491a66538e8dbb64fb776825",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 49,
+     "file": "49v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1608177,
+     "sha256": "1ea8727b08a1030676ba742005c899e5c3de4862af9c470ffa119d03f7178558",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 50,
+   "twin": 49,
+   "key": "saved_empty",
+   "theme": "sun",
+   "category": "saved",
+   "name": "Empty saved",
+   "purpose": "One soft open cradle/pocket with an intentionally empty inner space.",
+   "integration_targets": [
+    "saved answers: empty",
+    "date ideas: saved empty"
+   ],
+   "requirements": "Choose a clean standalone cradle/pocket (not an explanatory board). No text, palette board, bookmarks, stars or hearts.",
+   "output": "assets/atcha/saved/saved_empty_sun.webp",
+   "candidates": [
+    {
+     "id": 50,
+     "file": "50.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1383492,
+     "sha256": "26bc76d3ac6735365577a2eb4d8ece1df49dfbf589ea6e0708b031d93a2d5c25",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 51,
+   "twin": 52,
+   "key": "memories_hero",
+   "theme": "red",
+   "category": "memories",
+   "name": "Shared memories hero",
+   "purpose": "Two partner pebbles and three abstract memory layers accumulating.",
+   "integration_targets": [
+    "memories: editorial support (header when few memories)",
+    "Biz memories teaser"
+   ],
+   "requirements": "No Polaroids, frames, camera or cloud; photos stay the lead.",
+   "output": "assets/atcha/memories/memories_hero_red.webp",
+   "candidates": [
+    {
+     "id": 51,
+     "file": "51.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1813985,
+     "sha256": "40cf47c2241cb584381cc093f8fa584d7dc1f78432a9e94a5b550c0e39b33f20",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 52,
+   "twin": 51,
+   "key": "memories_hero",
+   "theme": "sun",
+   "category": "memories",
+   "name": "Shared memories hero",
+   "purpose": "Two partner pebbles and three abstract memory layers accumulating.",
+   "integration_targets": [
+    "memories: editorial support (header when few memories)",
+    "Biz memories teaser"
+   ],
+   "requirements": "No Polaroids, frames, camera or cloud; photos stay the lead.",
+   "output": "assets/atcha/memories/memories_hero_sun.webp",
+   "candidates": [
+    {
+     "id": 52,
+     "file": "52.png",
+     "variant": 1,
+     "ext": "png",
+     "format": "PNG",
+     "width": 1672,
+     "height": 941,
+     "bytes": 1275416,
+     "sha256": "9f6896680af30fa234630141a0685378aa0067ddd12cf98e42899bc4279bb1f4",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 53,
+   "twin": 54,
+   "key": "ideas_hero",
+   "theme": "red",
+   "category": "ideas",
+   "name": "Date ideas discovery hero",
+   "purpose": "Two larger partner pebbles and three smaller discovery possibilities, gently arranged.",
+   "integration_targets": [
+    "date ideas: header / featured"
+   ],
+   "requirements": "Choose two partners with three discovery possibilities. Final version without branching flowchart connectors.",
+   "output": "assets/atcha/ideas/ideas_hero_red.webp",
+   "candidates": [
+    {
+     "id": 53,
+     "file": "53.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1732969,
+     "sha256": "cc9bef5f1f42984e1baeba1bb05126720190e29d304d2f625ac4d9615437f0dc",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 53,
+     "file": "53v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1239767,
+     "sha256": "817e2c01afabb4c915e967159e4747c1d541b7b23be9a730c151b1fe36a3e6a4",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 54,
+   "twin": 53,
+   "key": "ideas_hero",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "Date ideas discovery hero",
+   "purpose": "Two larger partner pebbles and three smaller discovery possibilities, gently arranged.",
+   "integration_targets": [
+    "date ideas: header / featured"
+   ],
+   "requirements": "Choose two partners with three discovery possibilities. Final version without branching flowchart connectors.",
+   "output": "assets/atcha/ideas/ideas_hero_sun.webp",
+   "candidates": [
+    {
+     "id": 54,
+     "file": "54.png",
+     "variant": 1,
+     "ext": "png",
+     "format": "PNG",
+     "width": 1672,
+     "height": 941,
+     "bytes": 1182439,
+     "sha256": "8036b2c42d51fc7fe5c2358a44e0ac087e2f208e773536247021e272026a5501",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": null
+  },
+  {
+   "id": 55,
+   "twin": 56,
+   "key": "premium_hero",
+   "theme": "red",
+   "category": "premium",
+   "name": "Atcha Plus primary hero",
+   "purpose": "Two pebble/shell partner forms and exactly one elegant open shared halo.",
+   "integration_targets": [
+    "paywall hero",
+    "premium active hero"
+   ],
+   "requirements": "Choose two Atcha pebble/shell partner forms under EXACTLY ONE elegant open shared halo (no multiple orbit lines, not Saturn). Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "output": "assets/atcha/premium/premium_hero_red.webp",
+   "candidates": [
+    {
+     "id": 55,
+     "file": "55.jpeg",
+     "variant": 1,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 2023992,
+     "sha256": "c06c4ba271974ac280f51d82459a83de8bd25adb7c694cb5b403da0e7112607d",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 55,
+     "file": "55v2.jpeg",
+     "variant": 2,
+     "ext": "jpeg",
+     "format": "JPEG",
+     "width": 2816,
+     "height": 1536,
+     "bytes": 1636959,
+     "sha256": "f135870750fa494b0f8c8d083399950e5d469b11ca376fd6d98d566b0b6fed47",
+     "mode": "RGB",
+     "has_alpha": false
+    },
+    {
+     "id": 55,
+     "file": "55v3.png",
+     "variant": 3,
+     "ext": "png",
+     "format": "PNG",
+     "width": 1698,
+     "height": 926,
+     "bytes": 1373555,
+     "sha256": "a930079a60f2dd46861a2993eee1f059ab1b8a42050e463ef24997f7ef0a5448",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "55v3.png",
+    "reason": "Two pebble/shell forms under exactly one open halo; same framing as #56.",
+    "rejected": {
+     "55.jpeg": "torus/donut forms with multiple orbit lines (explicitly forbidden)",
+     "55v2.jpeg": "halo broken into two separate arcs: not one shared halo"
+    },
+    "mode": "B",
+    "crop": [
+     0.12,
+     0.0,
+     0.82,
+     1.0
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "55v3.png",
+    "width": 1698,
+    "height": 926,
+    "sha256": "a930079a60f2dd46861a2993eee1f059ab1b8a42050e463ef24997f7ef0a5448"
+   },
+   "output_info": {
+    "width": 1188,
+    "height": 926,
+    "mode": "RGBA",
+    "bytes": 67158,
+    "sha256": "65e726a639c4559501f2ae1115c32521a91dc6a0a28fdca4cde9f32366490488",
+    "edge_color": "#450D1A"
+   }
+  },
+  {
+   "id": 56,
+   "twin": 55,
+   "key": "premium_hero",
+   "theme": "sun",
+   "category": "premium",
+   "name": "Atcha Plus primary hero",
+   "purpose": "Two pebble/shell partner forms and exactly one elegant open shared halo.",
+   "integration_targets": [
+    "paywall hero",
+    "premium active hero"
+   ],
+   "requirements": "Choose two Atcha pebble/shell partner forms under EXACTLY ONE elegant open shared halo (no multiple orbit lines, not Saturn). Not the donut/torus multi-orbit version; no crowns, diamonds, stars, rings, coins, badges or glitter.",
+   "output": "assets/atcha/premium/premium_hero_sun.webp",
+   "candidates": [
+    {
+     "id": 56,
+     "file": "56.png",
+     "variant": 1,
+     "ext": "png",
+     "format": "PNG",
+     "width": 1698,
+     "height": 926,
+     "bytes": 1492112,
+     "sha256": "e9359dd2b9fbb7ef92d915ba02d54d05a711d6010e4f0d92eb494a32cff99937",
+     "mode": "RGB",
+     "has_alpha": false
+    }
+   ],
+   "selection": {
+    "file": "56.png",
+    "reason": "Only candidate; same single halo and forms as 55v3 in honey and peach. Its dark amber vignette is keyed out against a fitted backdrop model; the glass and the halo keep their glow on the light page.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.12,
+     0.0,
+     0.82,
+     1.0
+    ],
+    "feather": 0.05,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 22,
+    "key_high": 70
+   },
+   "source": {
+    "file": "56.png",
+    "width": 1698,
+    "height": 926,
+    "sha256": "e9359dd2b9fbb7ef92d915ba02d54d05a711d6010e4f0d92eb494a32cff99937"
+   },
+   "output_info": {
+    "width": 1188,
+    "height": 926,
+    "mode": "RGBA",
+    "bytes": 127214,
+    "sha256": "771bff5774250a1d3e9bf6c62446e8d713efc1d25cc565a7321f7f5544b5d897",
+    "edge_color": "#571C05"
+   }
+  }
+ ]
+}

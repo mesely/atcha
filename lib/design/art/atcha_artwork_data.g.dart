@@ -4,4 +4,21 @@
 // assets/atcha/, so layouts know each image's aspect ratio before it decodes.
 // A concept missing here is not built yet (AtchaArt shows its fallback).
 
-const atchaArtworkSizes = <String, (int, int)>{};
+const atchaArtworkSizes = <String, (int, int)>{
+  'assets/atcha/games/predict_red.webp': (1440, 683),
+  'assets/atcha/games/predict_sun.webp': (1440, 683),
+  'assets/atcha/memories/memories_empty_red.webp': (1440, 1204),
+  'assets/atcha/memories/memories_empty_sun.webp': (1440, 1204),
+  'assets/atcha/onboarding/invite_red.webp': (1440, 1134),
+  'assets/atcha/onboarding/invite_sun.webp': (1440, 1134),
+  'assets/atcha/onboarding/welcome_red.webp': (1440, 1104),
+  'assets/atcha/onboarding/welcome_sun.webp': (902, 692),
+  'assets/atcha/premium/premium_hero_red.webp': (1188, 926),
+  'assets/atcha/premium/premium_hero_sun.webp': (1188, 926),
+  'assets/atcha/today/daily_question_red.webp': (1440, 1217),
+  'assets/atcha/today/daily_question_sun.webp': (1440, 1217),
+  'assets/atcha/today/reveal_red.webp': (1440, 1142),
+  'assets/atcha/today/reveal_sun.webp': (1440, 1142),
+  'assets/atcha/today/waiting_sealed_red.webp': (1440, 1034),
+  'assets/atcha/today/waiting_sealed_sun.webp': (1440, 1034),
+};

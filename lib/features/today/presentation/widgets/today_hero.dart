@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
@@ -93,6 +95,23 @@ class TodayHero extends StatelessWidget {
   bool get _revealed =>
       card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
 
+  /// The bespoke art for this moment of the ritual: the daily question
+  /// while it waits for answers, the sealed letter while yours waits for
+  /// theirs, the opening shell when both can open. Null for the other
+  /// faces and after the reveal (the answers are the picture then).
+  AtchaArtwork? get _stageArt {
+    if (_revealed) return null;
+    if (card.stage == TodayStage.bothAnswered) return AtchaArtwork.reveal;
+    if (_invite) {
+      return face == DailyFace.question ? AtchaArtwork.dailyQuestion : null;
+    }
+    return AtchaArtwork.waitingSealed;
+  }
+
+  /// Tallest the stage art gets: a band above the paper that leaves the
+  /// paper's action above the fold on a small phone.
+  static const double stageArtMaxHeight = 190;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -100,6 +119,12 @@ class TodayHero extends StatelessWidget {
     final ready = card.stage == TodayStage.bothAnswered;
     const artSize = AtchaSpace.x5l + AtchaSpace.x2l;
     final polaroid = _invite && face == DailyFace.memoryPrompt;
+    // One focal point: where the bespoke art stands above the paper, the
+    // object leaning over its corner steps aside.
+    final stageArt = _stageArt;
+    final bespoke =
+        stageArt != null && stageArt.isBuilt(context.colors.variant);
+    final corner = !polaroid && !bespoke;
 
     final paper = PaperCard(
       stack: ready ? 2 : (_revealed ? 0 : 1),
@@ -125,7 +150,7 @@ class TodayHero extends StatelessWidget {
           Padding(
             // Leave the corner to the art object that leans over it.
             padding: EdgeInsetsDirectional.only(
-              end: polaroid ? 0 : artSize * 0.55,
+              end: corner ? artSize * 0.55 : 0,
             ),
             child: _FaceEyebrow(face: face, parts: eyebrow, accent: accent),
           ),
@@ -143,7 +168,7 @@ class TodayHero extends StatelessWidget {
       ),
     );
 
-    return Stack(
+    final staged = Stack(
       clipBehavior: Clip.none,
       children: [
         // The stage light: the format's hue pooled behind the paper.
@@ -182,10 +207,10 @@ class TodayHero extends StatelessWidget {
             ).atchaEntrance(),
           ),
         Padding(
-          padding: EdgeInsets.only(top: polaroid ? 0 : artSize * 0.3),
+          padding: EdgeInsets.only(top: corner ? artSize * 0.3 : 0),
           child: paper,
         ),
-        if (!polaroid)
+        if (corner)
           PositionedDirectional(
             top: -AtchaSpace.sm,
             end: -AtchaSpace.sm,
@@ -196,6 +221,23 @@ class TodayHero extends StatelessWidget {
               glowColor: ready ? colors.champagne : accent,
             ).atchaEntrance(),
           ),
+      ],
+    );
+    if (!bespoke) return staged;
+    final viewport = MediaQuery.sizeOf(context).height;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: AtchaArt(
+            stageArt,
+            key: ValueKey(stageArt),
+            maxHeight: math.min(stageArtMaxHeight, viewport * 0.24),
+            fadeBottom: 0.2,
+          ).atchaEntrance(),
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        staged,
       ],
     );
   }

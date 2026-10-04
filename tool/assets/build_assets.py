@@ -90,10 +90,41 @@ def feather_mask(w: int, h: int, feather: float, shape: str) -> Image.Image:
     return Image.fromarray((t * 255).astype(np.uint8), 'L')
 
 
-def key_out(rgb: np.ndarray, bg: tuple, low: float, high: float) -> Image.Image:
+def background_model(rgb: np.ndarray, kind: str, band: float = 0.04) -> np.ndarray:
+    """A per-pixel estimate of a graded backdrop, from the image border only
+    (the subject never touches it).
+
+    `rows`: each row's median of the left and right bands, blended across
+    the width (a vertical gradient, e.g. a backdrop fading into a floor).
+    `quad`: a quadratic surface in x, y fitted to the whole border band
+    (a radial vignette)."""
+    h, w, _ = rgb.shape
+    src = rgb.astype(np.float32)
+    b = max(2, int(min(h, w) * band))
+    if kind == 'rows':
+        left = np.median(src[:, :b], axis=1)
+        right = np.median(src[:, -b:], axis=1)
+        t = np.linspace(0, 1, w, dtype=np.float32)[None, :, None]
+        model = left[:, None, :] * (1 - t) + right[:, None, :] * t
+        return np.asarray(Image.fromarray(np.clip(model, 0, 255).astype(np.uint8))
+                          .filter(ImageFilter.GaussianBlur(b)), np.float32)
+    if kind == 'quad':
+        ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+        xs, ys = xs / w - 0.5, ys / h - 0.5
+        mask = np.zeros((h, w), bool)
+        mask[:b], mask[-b:], mask[:, :b], mask[:, -b:] = True, True, True, True
+        basis = np.stack([np.ones_like(xs), xs, ys, xs * xs, ys * ys, xs * ys], axis=-1)
+        coef, *_ = np.linalg.lstsq(basis[mask], src[mask], rcond=None)
+        return np.clip(basis @ coef, 0, 255)
+    raise SystemExit(f'unknown key_model {kind}')
+
+
+def key_out(rgb: np.ndarray, bg, low: float, high: float) -> Image.Image:
     """Mode A: alpha from the distance to the background color, a soft
     ramp between `low` and `high`, then de-spill (remove the background
-    tint from semi-transparent pixels) so no fringe of it remains."""
+    tint from semi-transparent pixels) so no fringe of it remains. `bg` is
+    one color, or a per-pixel model (`background_model`) for a graded
+    backdrop."""
     src = rgb.astype(np.float32)
     bgv = np.array(bg, np.float32)
     dist = np.sqrt(((src - bgv) ** 2).sum(axis=2))
@@ -133,7 +164,14 @@ def process(src_path: Path, sel: dict) -> tuple:
         if im.mode == 'RGBA' and sel.get('keep_alpha', True):
             out = im
         else:
-            out = key_out(rgb, tuple(sel.get('key_color', edge)), sel.get('key_low', 18), sel.get('key_high', 60))
+            model = sel.get('key_model')
+            bg = background_model(rgb, model) if model else tuple(sel.get('key_color', edge))
+            out = key_out(rgb, bg, sel.get('key_low', 18), sel.get('key_high', 60))
+            if sel.get('feather'):
+                # A last soft edge, so nothing the key left reaches the border.
+                mask = feather_mask(out.width, out.height, sel['feather'], sel.get('feather_shape', 'rect'))
+                alpha = np.minimum(np.asarray(mask), np.asarray(out.getchannel('A')))
+                out.putalpha(Image.fromarray(alpha))
     else:
         raise SystemExit(f'unknown mode {mode}')
     return out, edge

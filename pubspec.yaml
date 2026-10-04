@@ -57,6 +57,12 @@ flutter:
     - assets/art/scenes/
     - assets/art/textures/
     - assets/textures/
+    # Bespoke Atcha art (tool/assets/build_assets.py; docs/asset-integration.md).
+    - assets/atcha/games/
+    - assets/atcha/memories/
+    - assets/atcha/onboarding/
+    - assets/atcha/premium/
+    - assets/atcha/today/
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-Fraunces.txt
 

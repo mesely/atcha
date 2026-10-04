@@ -126,12 +126,38 @@ infinity sign, so small functional slots (the offline strip, the
 milestone pill, toasts) keep their Phosphor icon. The loader is the one
 small motif; it reads because it moves.
 
-## Status
+## Status (MVP, 2026-10-04)
 
-The 56 source files live on the designer's machine and have not been
-pushed to `atcha-asset-sources` yet, so no concept is built: the size
-table is empty and every wired screen shows its fallback. The pipeline,
-registry, widgets, tests and the fallback wiring are in place; selection,
-build and the layout-sensitive placements (Today heroes, Play family
-heroes, premium hero, connected moment, waiting/reveal) follow once the
-files arrive.
+The sources are on the designer's Mac (`assets_raw/`, never committed).
+The eight MVP pairs are selected (by eye, from the inventory sheets, against
+the criteria in `asset_spec.json`), built and placed; the record per ID is
+`docs/final-asset-selection.md`, the choices `tool/assets/selection.json`.
+
+| pair | concept | chosen | mode | where it shows |
+|---|---|---|---|---|
+| 37/38 | `welcome` | 37v2 / 38 | B ellipse | welcome story page 1 |
+| 43/44 | `invite` | 43v2 / 44 | B / A (`rows` backdrop model) | connect screen, onboarding invite, Biz and Play solo invites, join preview |
+| 11/12 | `dailyQuestion` | 11 / 12 | B ellipse | Today, question face, before both answered (band above the paper) |
+| 3/4 | `waitingSealed` | 3v2 / 4 | A / B rect | Today, your answer sealed |
+| 5/6 | `reveal` | 5 / 6v4 | B ellipse | Today, both answered (ready to open); welcome story page 3 |
+| 35/36 | `gamePredict` | 35v2 / 36 | A / B ellipse | Play featured game "Beni Ne Kadar Tanıyorsun?" |
+| 55/56 | `premiumHero` | 55v3 / 56 | B / A (`quad` backdrop model) | paywall and Premium active hero |
+| 9/10 | `memoriesEmpty` | 9 / 10v2 | B ellipse | Memories, empty |
+
+Two GÜNEŞ sources (#44, #56) were painted on dark amber backdrops that read
+as a dark block on the light page. Mode A gained an optional `key_model`
+(`rows`: per-row border medians for a vertical gradient; `quad`: a quadratic
+surface fitted to the border for a vignette): the key ramp and de-spill run
+against that per-pixel backdrop, so glass, the light path, glow and contact
+shadows survive. Uniform dark backdrops (#3 envelope, #35 game) use the
+plain mode A key so no darker rectangle shows on lighter surfaces.
+
+Where a bespoke Today image stands above the paper, the 3D object that
+leaned over the paper's corner steps aside (one focal point); other daily
+faces keep their object until their art (#13–#22) lands.
+
+Post-MVP: the other 40 images (connected moment 1/2, premium support 7/8,
+the other daily faces 13–22, the other game families 23–34, daily ritual
+39/40, answer separately 41/42 and shared history 45/46 on welcome pages 2
+and 4, dates/saved empty 47–50, memories hero 51/52, ideas hero 53/54), and
+the answer screen's sealed/reveal placements of #3/#5.

@@ -143,6 +143,10 @@ class FeaturedGameHero extends StatelessWidget {
     final world = familyWorld(context, game.id);
     final title = localized(context, game.title);
     final wide = context.breakpoint.isWide;
+    // The family's bespoke hero (the flagship "Beni Ne Kadar Tanıyorsun?"
+    // first), in place of the 3D object, when it is built.
+    final art = AtchaArtwork.forGameType(game.id);
+    final bespoke = art != null && art.isBuilt(colors.variant);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: title,
@@ -184,17 +188,31 @@ class FeaturedGameHero extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              right: wide ? AtchaSpace.x2l : -AtchaSpace.x2l,
-              top: wide ? AtchaSpace.lg : -AtchaSpace.lg,
-              child: ArtObject(
-                AtchaObject.forGameType(game.id),
-                size: wide ? 240 : 210,
-                tilt: -10,
-                glowColor: world.ink,
-                objectScale: 0.72,
+            if (bespoke && wide)
+              Positioned(
+                right: AtchaSpace.x2l,
+                top: AtchaSpace.lg,
+                child: AtchaArt(art, width: 400, maxHeight: 200),
+              )
+            else if (bespoke)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: AtchaSpace.x2l,
+                child: AtchaArt(art, maxHeight: 180, fadeBottom: 0.22),
+              )
+            else
+              Positioned(
+                right: wide ? AtchaSpace.x2l : -AtchaSpace.x2l,
+                top: wide ? AtchaSpace.lg : -AtchaSpace.lg,
+                child: ArtObject(
+                  AtchaObject.forGameType(game.id),
+                  size: wide ? 240 : 210,
+                  tilt: -10,
+                  glowColor: world.ink,
+                  objectScale: 0.72,
+                ),
               ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AtchaSpace.xl,
@@ -209,7 +227,13 @@ class FeaturedGameHero extends StatelessWidget {
                     l10n.playFeaturedEyebrow,
                     l10n.playRoundSize(game.roundSize),
                   ], color: world.ink),
-                  SizedBox(height: wide ? AtchaSpace.x4l : 128),
+                  SizedBox(
+                    height: wide
+                        ? AtchaSpace.x4l
+                        : bespoke
+                        ? 172
+                        : 128,
+                  ),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 520),
                     child: LayoutBuilder(
