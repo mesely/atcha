@@ -120,8 +120,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Devam et'));
     await settle(tester);
-    await tester.tap(find.text('Sonra'));
-    await settle(tester);
+    // A joiner is not asked when the couple began: straight to the code.
+    expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
     expect(
       find.text('Partnerinin gönderdiği 8 karakterlik kodu yaz.'),
       findsOneWidget,

@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../design/design.dart';
-import '../../onboarding/data/onboarding_draft.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
@@ -100,10 +99,7 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
     if (mounted) context.go(Routes.connectedMoment(restored: result.restored));
   }
 
-  Future<void> _enterAnotherCode() async {
-    await ref.read(onboardingStoreProvider).setConnectIntent(ConnectMode.enter);
-    if (mounted) context.go(Routes.connect);
-  }
+  void _enterAnotherCode() => context.go(Routes.connectEnter);
 
   void _close() {
     final signedIn = ref.read(sessionProvider).value != null;

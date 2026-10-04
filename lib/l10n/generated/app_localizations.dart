@@ -6433,6 +6433,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'atcha.app\'te açılır'**
   String get settingsLegalDetail;
+
+  /// No description provided for @connectedSharedSpace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Artık aynı alandasınız.'**
+  String get connectedSharedSpace;
+
+  /// No description provided for @settingsHeaderNoDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç tarihinizi ekleyin'**
+  String get settingsHeaderNoDate;
 }
 
 class _AppLocalizationsDelegate

@@ -285,7 +285,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         : session.allowFlirty
         ? l10n.settingsFlirtyMine
         : l10n.settingsFlirtyOff;
-    final start = couple?.relationshipStart ?? couple?.connectedAt;
+    final start = couple?.relationshipStart;
     final today = ref.read(clockProvider)();
 
     Widget gap() => const SizedBox(height: AtchaSpace.xl);
@@ -310,9 +310,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ? l10n.settingsCoupleNames(session.me.firstName, partner)
               : session.displayName,
           subtitle: connected
-              ? l10n.settingsHeaderDays(
-                  start == null ? 0 : daysTogether(start, today),
-                )
+              ? start == null
+                    ? l10n.settingsHeaderNoDate
+                    : l10n.settingsHeaderDays(daysTogether(start, today))
               : couple == null
               ? l10n.settingsHeaderEdit
               : l10n.settingsHeaderSolo,

@@ -2630,5 +2630,7 @@
   "settingsThemeNote": "Yalnızca bu cihazda değişir.",
   "legalPrivacy": "Gizlilik Politikası",
   "legalTerms": "Kullanım Koşulları",
-  "settingsLegalDetail": "atcha.app'te açılır"
+  "settingsLegalDetail": "atcha.app'te açılır",
+  "connectedSharedSpace": "Artık aynı alandasınız.",
+  "settingsHeaderNoDate": "Başlangıç tarihinizi ekleyin"
 }

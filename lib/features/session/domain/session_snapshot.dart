@@ -54,7 +54,7 @@ class CoupleInfo {
     status: CoupleStatus.parse(json['status']),
     timezone: (json['timezone'] as String?) ?? 'Europe/Istanbul',
     relationshipStart: _date(json['relationship_start']),
-    connectedAt: _date(json['connected_at']),
+    connectedAt: _instant(json['connected_at']),
     longDistance: json['long_distance'] == true,
     flirtyEnabled: json['flirty_enabled'] == true,
   );
@@ -159,3 +159,7 @@ class SessionSnapshot {
 }
 
 DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;
+
+/// A timestamp, on this device's clock: `connected_at` 22:30 UTC is already
+/// the next day in Istanbul, and day counts read the calendar day.
+DateTime? _instant(Object? v) => _date(v)?.toLocal();

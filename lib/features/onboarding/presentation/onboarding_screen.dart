@@ -24,6 +24,10 @@ import 'widgets/flow_layout.dart';
 /// Three short steps, well under 90 seconds: your name, when you two began
 /// (optional), and connecting. Nothing else is asked up front.
 ///
+/// Someone who came to join a partner ("Davet kodum var", an invite link)
+/// skips the date: it belongs to the couple they are joining, so they go
+/// from their name straight to the code.
+///
 /// Finishing calls `complete_onboarding` and refreshes the session; the
 /// router then lands on Today, where the first question is waiting.
 class OnboardingScreen extends ConsumerWidget {
@@ -63,10 +67,18 @@ class _OnboardingFlow extends ConsumerStatefulWidget {
 
 /// The partner link happened inside onboarding.
 class _Linked {
-  const _Linked({required this.partnerName, required this.restored});
+  const _Linked({
+    required this.partnerName,
+    required this.restored,
+    this.joined = false,
+  });
 
   final String partnerName;
   final bool restored;
+
+  /// This user joined someone else's couple: only the shared couple's own
+  /// date may be shown, never this user's draft.
+  final bool joined;
 }
 
 class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
@@ -76,6 +88,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
   late ConnectMode _mode;
   String? _pendingCode;
   bool _savingName = false;
+  bool _savingCouple = false;
   bool _finishing = false;
 
   /// Why finishing failed (offline, …), shown above the actions.
@@ -95,14 +108,16 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
     final draft =
         saved ??
         OnboardingDraft(name: knownName, nameSaved: knownName.isNotEmpty);
-    _draft = draft.copyWith(
-      step: draft.step.clamp(0, OnboardingScreen.stepCount - 1),
-    );
-    _name = TextEditingController(text: _draft.name);
     _pendingCode = ref.read(pendingInviteCodeProvider);
     _mode = _pendingCode != null || _store.connectIntent == ConnectMode.enter
         ? ConnectMode.enter
         : ConnectMode.invite;
+    final step = draft.step.clamp(0, OnboardingScreen.stepCount - 1);
+    _draft = draft.copyWith(
+      // A joiner resuming on the date step goes on to the code.
+      step: _joining && step == 1 ? OnboardingScreen.connectStep : step,
+    );
+    _name = TextEditingController(text: _draft.name);
     // Linked already (joined, then the app closed before finishing).
     if (session.isConnected) {
       _linked = _Linked(
@@ -129,6 +144,12 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
   }
 
   DateTime get _today => ref.read(clockProvider)();
+
+  /// On the way to a partner's code: the date step is not theirs to answer.
+  bool get _joining => _mode == ConnectMode.enter;
+
+  /// The step after the name.
+  int get _afterName => _joining ? OnboardingScreen.connectStep : 1;
 
   void _update(OnboardingDraft draft) {
     setState(() => _draft = draft);
@@ -171,7 +192,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       if (!mounted) return;
       setState(() => _savingName = false);
     }
-    _goTo(1);
+    _goTo(_afterName);
   }
 
   Future<void> _pickDate() async {
@@ -185,24 +206,43 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
     }
   }
 
-  void _skipDate() {
-    _direction = 1;
-    _update(
-      _draft.copyWith(
-        clearRelationshipStart: true,
-        step: OnboardingScreen.connectStep,
-      ),
-    );
+  /// Leaves the date step: the answer goes to the couple right away, so a
+  /// partner who joins before this user finishes already shares it.
+  Future<void> _leaveDateStep({required bool skip}) async {
+    if (_savingCouple) return;
+    if (skip) _update(_draft.copyWith(clearRelationshipStart: true));
+    setState(() => _savingCouple = true);
+    try {
+      final repo = ref.read(onboardingRepositoryProvider);
+      await repo.saveCouple(
+        relationshipStart: _draft.relationshipStart,
+        longDistance: _draft.longDistance,
+        timezone: await repo.deviceTimezone(),
+      );
+    } on Object {
+      // Not fatal: complete_onboarding writes it again at the end.
+    }
+    if (!mounted) return;
+    setState(() => _savingCouple = false);
+    _goTo(OnboardingScreen.connectStep);
   }
 
   Future<void> _joined(JoinResult result, InvitePreview preview) async {
     claimConnectedMoment(ref, result.coupleId, ConnectedSource.joiner);
-    await ref.read(sessionProvider.notifier).refresh();
+    // The moment shows the couple as the server has it (the inviter's
+    // date), so wait for a snapshot that has the link in it.
+    final session = ref.read(sessionProvider.notifier);
+    for (var attempt = 0; attempt < 3; attempt++) {
+      await session.refresh();
+      if (!mounted) return;
+      if (ref.read(sessionProvider).value?.isConnected ?? false) break;
+    }
     if (!mounted) return;
     setState(
       () => _linked = _Linked(
         partnerName: preview.inviterFirstName,
         restored: result.restored,
+        joined: true,
       ),
     );
   }
@@ -239,7 +279,8 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
             relationshipStart: sharedStart == null
                 ? _draft.relationshipStart
                 : null,
-            longDistance: _draft.longDistance,
+            // A joiner never answered it; the couple keeps its own.
+            longDistance: _linked?.joined ?? false ? null : _draft.longDistance,
             timezone: timezone,
           );
       await ref.read(pendingInviteCodeProvider.notifier).clear();
@@ -264,7 +305,18 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
   }
 
   void _back() {
-    if (_draft.step > 0) _goTo(_draft.step - 1);
+    final step = _draft.step;
+    if (step == 0) return;
+    _goTo(step == OnboardingScreen.connectStep && _joining ? 0 : step - 1);
+  }
+
+  void _setMode(ConnectMode mode) {
+    setState(() {
+      _direction = mode == ConnectMode.enter ? 1 : -1;
+      _mode = mode;
+    });
+    // Resuming later opens the same half (and the same steps).
+    unawaited(_store.setConnectIntent(mode == ConnectMode.enter ? mode : null));
   }
 
   @override
@@ -272,14 +324,20 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
     final linked = _linked;
     if (linked != null) {
       final session = ref.watch(sessionProvider).value;
+      final shared = session != null && session.isConnected
+          ? session.couple?.relationshipStart
+          : null;
       return Scaffold(
         body: PartnerConnectedMoment(
           yourName: _draft.name,
           partnerName: linked.partnerName.isEmpty
               ? context.l10n.partnerFallbackName
               : linked.partnerName,
-          relationshipStart:
-              session?.couple?.relationshipStart ?? _draft.relationshipStart,
+          // The couple's own date; an inviter's draft only stands in for a
+          // date that has not reached the server yet.
+          relationshipStart: linked.joined
+              ? shared
+              : shared ?? _draft.relationshipStart,
           today: _today,
           restored: linked.restored,
           busy: _finishing,
@@ -303,7 +361,17 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
             bottom: false,
             child: Column(
               children: [
-                _ProgressBar(step: step, onBack: step > 0 ? _back : null),
+                _ProgressBar(
+                  current: step == 0
+                      ? 1
+                      : _joining
+                      ? 2
+                      : step + 1,
+                  total: _joining
+                      ? OnboardingScreen.stepCount - 1
+                      : OnboardingScreen.stepCount,
+                  onBack: step > 0 ? _back : null,
+                ),
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: motion.base,
@@ -386,15 +454,16 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       actions: [
         AtchaButton.primary(
           label: l10n.commonContinue,
+          loading: _savingCouple && _draft.relationshipStart != null,
           onPressed: _draft.relationshipStart == null
               ? null
-              : () => _goTo(OnboardingScreen.connectStep),
+              : () => _leaveDateStep(skip: false),
         ),
         const SizedBox(height: AtchaSpace.sm),
         AtchaButton.tertiary(
           label: l10n.onboardingLater,
           expand: true,
-          onPressed: _skipDate,
+          onPressed: _savingCouple ? null : () => _leaveDateStep(skip: true),
         ),
       ],
       children: [
@@ -468,10 +537,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
             Segment(value: ConnectMode.enter, label: l10n.connectSegmentEnter),
           ],
           selected: _mode,
-          onChanged: (mode) => setState(() {
-            _direction = mode == ConnectMode.enter ? 1 : -1;
-            _mode = mode;
-          }),
+          onChanged: _setMode,
         ),
       ],
     );
@@ -492,7 +558,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
         onJoined: _joined,
         notice: _finishError,
         onSkip: _finishing ? null : () => _finish('skipped'),
-        onShowOwnInvite: () => setState(() => _mode = ConnectMode.invite),
+        onShowOwnInvite: () => _setMode(ConnectMode.invite),
       ),
     };
   }
@@ -521,11 +587,16 @@ class _NamePreview extends StatelessWidget {
   );
 }
 
-/// Back arrow and the three-segment progress line.
+/// Back arrow and the progress line (three steps, two for a joiner).
 class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.step, required this.onBack});
+  const _ProgressBar({
+    required this.current,
+    required this.total,
+    required this.onBack,
+  });
 
-  final int step;
+  final int current;
+  final int total;
   final VoidCallback? onBack;
 
   @override
@@ -544,10 +615,7 @@ class _ProgressBar extends StatelessWidget {
         ),
         const SizedBox(width: AtchaSpace.sm),
         Expanded(
-          child: StepProgress(
-            current: step + 1,
-            total: OnboardingScreen.stepCount,
-          ),
+          child: StepProgress(current: current, total: total),
         ),
       ],
     ),

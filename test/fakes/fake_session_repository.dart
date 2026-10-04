@@ -26,9 +26,14 @@ class FakeSessionRepository implements SessionRepository {
   /// When set, [fetch] waits for it (the app's launch / splash state).
   Completer<void>? fetchGate;
 
+  /// Called on every [fetch] with the new [fetchCount], before it reads
+  /// [snapshot] (a test can change what this read returns).
+  void Function(int count)? onFetch;
+
   @override
   Future<SessionSnapshot> fetch() async {
     fetchCount++;
+    onFetch?.call(fetchCount);
     await fetchGate?.future;
     final s = snapshot;
     if (s == null) throw StateError('signed out');

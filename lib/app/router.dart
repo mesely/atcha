@@ -20,6 +20,7 @@ import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
 import '../features/memories/presentation/memory_editor_screen.dart';
 import '../features/memories/presentation/photo_viewer_screen.dart';
+import '../features/onboarding/data/onboarding_draft.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/play/presentation/game_screen.dart';
 import '../features/play/presentation/play_screen.dart';
@@ -48,6 +49,12 @@ abstract final class Routes {
   static const authCode = '/auth/code';
   static const onboarding = '/onboarding';
   static const connect = '/connect';
+
+  /// `/connect` opened on "Kodu gir": the user already has a partner's code.
+  static final connectEnter = Uri(
+    path: connect,
+    queryParameters: {'mode': ConnectMode.enter.name},
+  ).toString();
   static const connected = '/connected';
   static const today = '/today';
   static const play = '/play';
@@ -101,6 +108,10 @@ bool isAuthCallbackUri(Uri uri) =>
     uri.path == '/auth/callback' ||
     uri.path == '/callback';
 
+/// `?mode=` on `/connect`.
+ConnectMode? connectModeFromQuery(String? mode) =>
+    ConnectMode.values.where((m) => m.name == mode).firstOrNull;
+
 const _signedOutRoutes = {Routes.welcome, Routes.auth, Routes.authCode};
 
 /// Where the app must go for the current session, or null to stay.
@@ -112,11 +123,13 @@ const _signedOutRoutes = {Routes.welcome, Routes.auth, Routes.authCode};
 ///
 /// An onboarded user arriving at an entry screen with an invite code stashed
 /// from a link opened while signed out ([pendingInviteCode]) goes to that
-/// invite instead of Today.
+/// invite instead of Today. One who came in through "Davet kodum var"
+/// ([connectIntent]) and has no partner yet goes straight to code entry.
 String? sessionRedirect(
   AsyncValue<SessionSnapshot?> session,
   Uri uri, {
   String? pendingInviteCode,
+  ConnectMode? connectIntent,
 }) {
   final code = inviteCodeFromUri(uri);
   if (code != null) return Routes.join(code);
@@ -141,9 +154,11 @@ String? sessionRedirect(
   if (_signedOutRoutes.contains(location) ||
       location == Routes.onboarding ||
       location == Routes.splash) {
-    return pendingInviteCode == null
-        ? Routes.today
-        : Routes.join(pendingInviteCode);
+    if (pendingInviteCode != null) return Routes.join(pendingInviteCode);
+    if (connectIntent == ConnectMode.enter && !snapshot.isConnected) {
+      return Routes.connectEnter;
+    }
+    return Routes.today;
   }
   return null;
 }
@@ -171,6 +186,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ref.read(sessionProvider),
       state.uri,
       pendingInviteCode: ref.read(pendingInviteCodeProvider),
+      connectIntent: ref.read(onboardingStoreProvider).connectIntent,
     ),
     routes: [
       GoRoute(
@@ -198,7 +214,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.connect,
-        pageBuilder: (context, state) => _page(state, const ConnectScreen()),
+        pageBuilder: (context, state) => _page(
+          state,
+          ConnectScreen(
+            initialMode: connectModeFromQuery(
+              state.uri.queryParameters['mode'],
+            ),
+          ),
+        ),
       ),
       GoRoute(
         path: Routes.connected,

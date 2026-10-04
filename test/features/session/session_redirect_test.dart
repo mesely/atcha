@@ -1,4 +1,5 @@
 import 'package:atcha/app/router.dart';
+import 'package:atcha/features/onboarding/data/onboarding_draft.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +38,46 @@ void main() {
     }
     expect(sessionRedirect(s, u('/us')), isNull);
     expect(sessionRedirect(s, u('/answer/abc')), isNull);
+  });
+
+  test('"Davet kodum var" for an onboarded solo user opens code entry', () {
+    final solo = AsyncData(TestSessions.solo());
+    for (final path in [
+      '/',
+      '/welcome',
+      '/auth',
+      '/auth/code',
+      '/onboarding',
+    ]) {
+      expect(
+        sessionRedirect(solo, u(path), connectIntent: ConnectMode.enter),
+        '/connect?mode=enter',
+        reason: path,
+      );
+    }
+    // Nothing to join once linked; a stashed link still wins.
+    expect(
+      sessionRedirect(
+        AsyncData(TestSessions.connected()),
+        u('/auth'),
+        connectIntent: ConnectMode.enter,
+      ),
+      Routes.today,
+    );
+    expect(
+      sessionRedirect(
+        solo,
+        u('/auth'),
+        pendingInviteCode: 'H3LALX9Q',
+        connectIntent: ConnectMode.enter,
+      ),
+      '/join/H3LALX9Q',
+    );
+    expect(sessionRedirect(solo, u('/auth')), Routes.today);
+    expect(Routes.connectEnter, '/connect?mode=enter');
+    expect(connectModeFromQuery('enter'), ConnectMode.enter);
+    expect(connectModeFromQuery('invite'), ConnectMode.invite);
+    expect(connectModeFromQuery(null), isNull);
   });
 
   test('invite deep links always resolve to /join/<code>', () {

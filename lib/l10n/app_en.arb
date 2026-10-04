@@ -1069,5 +1069,7 @@
   "settingsThemeNote": "Changes on this device only.",
   "legalPrivacy": "Privacy Policy",
   "legalTerms": "Terms of Use",
-  "settingsLegalDetail": "Opens on atcha.app"
+  "settingsLegalDetail": "Opens on atcha.app",
+  "connectedSharedSpace": "You now share one space.",
+  "settingsHeaderNoDate": "Add the day you two began"
 }

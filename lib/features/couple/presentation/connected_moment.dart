@@ -216,11 +216,12 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
     final headline = widget.restored
         ? l10n.connectedRestoredTitle
         : l10n.connectedTitle;
+    // No shared date yet: say what happened, never a made-up day count.
     final detail = widget.restored
         ? l10n.connectedRestoredBody
-        : l10n.connectedDaysTogether(
-            start == null ? 0 : daysTogether(start, widget.today),
-          );
+        : start == null
+        ? l10n.connectedSharedSpace
+        : l10n.connectedDaysTogether(daysTogether(start, widget.today));
 
     return FlowLayout(
       centered: true,

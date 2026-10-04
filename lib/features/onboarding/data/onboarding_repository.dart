@@ -11,6 +11,16 @@ abstract interface class OnboardingRepository {
   /// invite already sees it.
   Future<void> saveDisplayName(String name);
 
+  /// Saves the "about us" answers to the caller's couple when they leave
+  /// that step (`save_onboarding_couple`), so a partner who joins with this
+  /// user's code while they still wait on the invite already shares the
+  /// date. Never replaces a date an active couple already has.
+  Future<void> saveCouple({
+    DateTime? relationshipStart,
+    bool? longDistance,
+    String? timezone,
+  });
+
   /// The device's IANA timezone (`Europe/Istanbul`), or null when the
   /// platform won't say. The daily question arrives at 09:00 in it.
   Future<String?> deviceTimezone();
@@ -34,6 +44,31 @@ class SupabaseOnboardingRepository implements OnboardingRepository {
           .from('profiles')
           .update({'display_name': name})
           .eq('id', uid);
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<void> saveCouple({
+    DateTime? relationshipStart,
+    bool? longDistance,
+    String? timezone,
+  }) async {
+    final start = relationshipStart;
+    try {
+      await _client.rpc<Object?>(
+        'save_onboarding_couple',
+        params: {
+          'p_relationship_start': start == null
+              ? null
+              : '${start.year.toString().padLeft(4, '0')}-'
+                    '${start.month.toString().padLeft(2, '0')}-'
+                    '${start.day.toString().padLeft(2, '0')}',
+          'p_long_distance': longDistance,
+          'p_timezone': timezone,
+        },
+      );
     } catch (e) {
       throw mapError(e);
     }

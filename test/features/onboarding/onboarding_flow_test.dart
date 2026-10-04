@@ -130,6 +130,11 @@ void main() {
   testWidgets('an invite link before onboarding: prefilled, previewed, '
       'joined, then the moment', (tester) async {
     final fakes = FlowFakes(session: FlowSessions.fresh());
+    fakes.couple.onAccepted = () => fakes.sessions.snapshot =
+        FlowSessions.joinedHilal(
+          fakes.sessions.snapshot!,
+          relationshipStart: DateTime(2023, 5, 14),
+        );
     final router = await pumpFlowApp(
       tester,
       fakes,
@@ -138,9 +143,8 @@ void main() {
     expect(router.state.uri.path, Routes.onboarding);
     expect(fakes.prefs.getString('invite.pending_code'), 'H3LALX9Q');
 
+    // No date step: the couple being joined has its own.
     await nameStep(tester);
-    await tester.tap(find.text('Sonra'));
-    await settle(tester);
 
     // Straight to whose invite it is: no typing, no extra tap.
     expect(fakes.couple.previewed, ['H3LALX9Q']);
@@ -151,7 +155,7 @@ void main() {
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('Hikâyeniz bugün başlıyor.'), findsOneWidget);
+    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
     final connected = fakes.analytics.events.where(
       (e) => e.$1 == AnalyticsEvent.partnerConnected,

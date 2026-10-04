@@ -105,11 +105,16 @@ class FakeCoupleRepository implements CoupleRepository {
     );
   }
 
+  /// Runs after a successful accept, like the server linking the couple
+  /// (tests point the session at the joined couple here).
+  void Function()? onAccepted;
+
   @override
   Future<JoinResult> acceptInvite(String code) async {
     accepted.add(code);
     if (acceptGate != null) await acceptGate!.future;
     if (acceptFailure != null) throw acceptFailure!;
+    onAccepted?.call();
     return JoinResult(coupleId: 'c-joined', restored: restored);
   }
 }
@@ -121,6 +126,19 @@ class FakeOnboardingRepository implements OnboardingRepository {
   @override
   Future<void> saveDisplayName(String name) async {
     savedNames.add(name);
+    if (failSave) throw const OfflineFailure();
+  }
+
+  /// `save_onboarding_couple` calls: (start, long distance).
+  final savedCouples = <(DateTime?, bool?)>[];
+
+  @override
+  Future<void> saveCouple({
+    DateTime? relationshipStart,
+    bool? longDistance,
+    String? timezone,
+  }) async {
+    savedCouples.add((relationshipStart, longDistance));
     if (failSave) throw const OfflineFailure();
   }
 

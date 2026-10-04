@@ -4077,4 +4077,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLegalDetail => 'Opens on atcha.app';
+
+  @override
+  String get connectedSharedSpace => 'You now share one space.';
+
+  @override
+  String get settingsHeaderNoDate => 'Add the day you two began';
 }

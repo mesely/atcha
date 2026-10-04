@@ -4029,4 +4029,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLegalDetail => 'atcha.app\'te açılır';
+
+  @override
+  String get connectedSharedSpace => 'Artık aynı alandasınız.';
+
+  @override
+  String get settingsHeaderNoDate => 'Başlangıç tarihinizi ekleyin';
 }

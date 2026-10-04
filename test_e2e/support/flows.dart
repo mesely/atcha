@@ -57,16 +57,18 @@ Future<String> answerInUi(
 }
 
 /// Signs up through the email-code screens, reading the code from the mail
-/// catcher. Ends on the first onboarding step.
+/// catcher. Ends on the first onboarding step. [entry] is the welcome
+/// button ("Başla", or "Davet kodum var" for a joiner).
 Future<void> signInWithEmailUi(
   Driver d,
   String email, {
   String? shotPrefix,
+  String entry = 'Başla',
 }) async {
   await d.untilText('Her gün biraz daha yakın.');
   await d.settle(rounds: 30);
   if (shotPrefix != null) await d.screenshot('${shotPrefix}01_welcome');
-  await d.tapText('Başla');
+  await d.tapText(entry);
 
   await d.untilText('E-postanla başlayalım.');
   await d.type(email);
@@ -81,6 +83,8 @@ Future<void> signInWithEmailUi(
     reason: 'sign-in code for $email in the mail catcher',
   );
   expect(code, matches(RegExp(r'^\d{6}$')));
+  // The code screen settles (send finished, field ready) before typing.
+  await d.settle(rounds: 10);
   if (shotPrefix != null) await d.screenshot('${shotPrefix}03_code');
   await d.type(code!);
   await d.untilText('Sana nasıl seslenelim?');

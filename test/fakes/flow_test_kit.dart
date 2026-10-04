@@ -12,6 +12,7 @@ import 'package:atcha/features/couple/data/invite_sharer.dart';
 import 'package:atcha/features/couple/presentation/connect_screen.dart';
 import 'package:atcha/features/couple/presentation/connected_moment.dart';
 import 'package:atcha/features/couple/presentation/join_screen.dart';
+import 'package:atcha/features/onboarding/data/onboarding_draft.dart';
 import 'package:atcha/features/onboarding/data/onboarding_repository.dart';
 import 'package:atcha/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
@@ -187,6 +188,7 @@ class _FlowHarnessState extends ConsumerState<_FlowHarness> {
       ref.read(sessionProvider),
       state.uri,
       pendingInviteCode: ref.read(pendingInviteCodeProvider),
+      connectIntent: ref.read(onboardingStoreProvider).connectIntent,
     ),
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SizedBox()),
@@ -201,7 +203,12 @@ class _FlowHarnessState extends ConsumerState<_FlowHarness> {
         path: Routes.onboarding,
         builder: (_, _) => const OnboardingScreen(),
       ),
-      GoRoute(path: Routes.connect, builder: (_, _) => const ConnectScreen()),
+      GoRoute(
+        path: Routes.connect,
+        builder: (_, state) => ConnectScreen(
+          initialMode: connectModeFromQuery(state.uri.queryParameters['mode']),
+        ),
+      ),
       GoRoute(
         path: Routes.connected,
         builder: (_, state) => PartnerConnectedScreen(
@@ -282,6 +289,26 @@ abstract final class FlowSessions {
       code: 'K7QM2XAB',
       expiresAt: DateTime(2026, 10, 8, 10),
     ),
+  );
+
+  /// [me] after joining Hilal's couple, as the server returns it: the
+  /// couple's own [relationshipStart] (Hilal's), whatever [me] had.
+  static SessionSnapshot joinedHilal(
+    SessionSnapshot me, {
+    DateTime? relationshipStart,
+  }) => SessionSnapshot(
+    userId: me.userId,
+    displayName: me.displayName,
+    onboarded: me.onboarded,
+    allowFlirty: me.allowFlirty,
+    couple: CoupleInfo(
+      id: 'c-joined',
+      status: CoupleStatus.active,
+      timezone: 'Europe/Istanbul',
+      relationshipStart: relationshipStart,
+      connectedAt: DateTime(2026, 10, 1, 9, 59),
+    ),
+    partner: const Person(id: TestSessions.partnerId, displayName: 'Hilal'),
   );
 
   /// Just linked with Hilal; together since 14 May 2023 (1.236 days on
