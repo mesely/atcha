@@ -1,0 +1,47 @@
+{
+  "catalog": "pass",
+  "seed_applications": 2,
+  "flutter_analyze": "no issues",
+  "backend": {
+    "passed": 232,
+    "failed": 0
+  },
+  "deno": {
+    "passed": 86,
+    "failed": 0,
+    "check_lint_fmt": "pass"
+  },
+  "flutter_targeted": {
+    "passed": 64,
+    "failed": 0
+  },
+  "linux_content_control": {
+    "passed": 897,
+    "failed": 0,
+    "exit_code": 0,
+    "source": "Committed application state plus exact final seed and generated fixture; separate copied checkout; original working tree untouched."
+  },
+  "linux_mixed_working_tree": {
+    "status": "interrupted_by_container_OOM",
+    "passed_before_interruption": 499,
+    "golden_failures_before_interruption": 13,
+    "failures": [
+      "/work/test/features/settings/account_test.dart: renders paywall, premium by partner [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich light small [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich light standard [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich light large [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich dark standard [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich timeline, tall canvas [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: rich text 2.0 [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: early couple, whole timeline [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: new couple [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: solo [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: loading [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: error [E]",
+      "/work/test/features/us/us_screen_golden_test.dart: offline with cached first page [E]"
+    ],
+    "complete_suite_result": false
+  },
+  "goldens_updated": false,
+  "production_deployed": false
+}

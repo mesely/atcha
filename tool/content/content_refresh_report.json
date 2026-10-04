@@ -1,0 +1,577 @@
+{
+  "seed_sha256": "e48a81455afe0a38d71dbb8663a03b27155f265b57a3be7846b6999184c4d4a0",
+  "overall": {
+    "before": 563,
+    "rewritten": 89,
+    "light_edits": 32,
+    "left_unchanged": 441,
+    "retired": 1,
+    "newly_added": 562,
+    "final_active_total": 1124,
+    "edited": 121,
+    "net_growth": 561,
+    "net_growth_percent": 99.64
+  },
+  "categories": [
+    {
+      "category": "Questions total",
+      "before": 486,
+      "rewritten": 73,
+      "light_edits": 20,
+      "left_unchanged": 392,
+      "retired": 1,
+      "newly_added": 499,
+      "final_active_total": 984
+    },
+    {
+      "category": "Daily total",
+      "before": 130,
+      "rewritten": 27,
+      "light_edits": 8,
+      "left_unchanged": 95,
+      "retired": 0,
+      "newly_added": 140,
+      "final_active_total": 270
+    },
+    {
+      "category": "Today question",
+      "before": 55,
+      "rewritten": 9,
+      "light_edits": 3,
+      "left_unchanged": 43,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 75
+    },
+    {
+      "category": "Today prediction",
+      "before": 10,
+      "rewritten": 3,
+      "light_edits": 0,
+      "left_unchanged": 7,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 30
+    },
+    {
+      "category": "Today would you rather",
+      "before": 11,
+      "rewritten": 0,
+      "light_edits": 0,
+      "left_unchanged": 11,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 31
+    },
+    {
+      "category": "Today check in",
+      "before": 10,
+      "rewritten": 4,
+      "light_edits": 0,
+      "left_unchanged": 6,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 30
+    },
+    {
+      "category": "Today tiny challenge",
+      "before": 12,
+      "rewritten": 2,
+      "light_edits": 4,
+      "left_unchanged": 6,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 32
+    },
+    {
+      "category": "Today memory prompt",
+      "before": 16,
+      "rewritten": 4,
+      "light_edits": 0,
+      "left_unchanged": 12,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 36
+    },
+    {
+      "category": "Today conversation",
+      "before": 16,
+      "rewritten": 5,
+      "light_edits": 1,
+      "left_unchanged": 10,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 36
+    },
+    {
+      "category": "Predict / Beni Ne Kadar Tanıyorsun",
+      "before": 69,
+      "rewritten": 12,
+      "light_edits": 4,
+      "left_unchanged": 53,
+      "retired": 0,
+      "newly_added": 75,
+      "final_active_total": 144
+    },
+    {
+      "category": "Hangimiz Daha",
+      "before": 54,
+      "rewritten": 6,
+      "light_edits": 1,
+      "left_unchanged": 47,
+      "retired": 0,
+      "newly_added": 49,
+      "final_active_total": 103
+    },
+    {
+      "category": "Hangisini Seçerdin",
+      "before": 54,
+      "rewritten": 5,
+      "light_edits": 1,
+      "left_unchanged": 48,
+      "retired": 0,
+      "newly_added": 45,
+      "final_active_total": 99
+    },
+    {
+      "category": "Bu mu O mu",
+      "before": 70,
+      "rewritten": 7,
+      "light_edits": 2,
+      "left_unchanged": 61,
+      "retired": 0,
+      "newly_added": 48,
+      "final_active_total": 118
+    },
+    {
+      "category": "Sen Olsan Ne Yapardın",
+      "before": 35,
+      "rewritten": 5,
+      "light_edits": 2,
+      "left_unchanged": 28,
+      "retired": 0,
+      "newly_added": 47,
+      "final_active_total": 82
+    },
+    {
+      "category": "Red Flag / Green Flag",
+      "before": 44,
+      "rewritten": 8,
+      "light_edits": 1,
+      "left_unchanged": 34,
+      "retired": 1,
+      "newly_added": 38,
+      "final_active_total": 81
+    },
+    {
+      "category": "Tahmin Et",
+      "before": 30,
+      "rewritten": 3,
+      "light_edits": 1,
+      "left_unchanged": 26,
+      "retired": 0,
+      "newly_added": 57,
+      "final_active_total": 87
+    },
+    {
+      "category": "Pack: Günlük",
+      "before": 61,
+      "rewritten": 7,
+      "light_edits": 3,
+      "left_unchanged": 51,
+      "retired": 0,
+      "newly_added": 83,
+      "final_active_total": 144
+    },
+    {
+      "category": "Pack: Eğlenceli",
+      "before": 54,
+      "rewritten": 6,
+      "light_edits": 1,
+      "left_unchanged": 47,
+      "retired": 0,
+      "newly_added": 24,
+      "final_active_total": 78
+    },
+    {
+      "category": "Pack: Romantik",
+      "before": 52,
+      "rewritten": 8,
+      "light_edits": 4,
+      "left_unchanged": 40,
+      "retired": 0,
+      "newly_added": 26,
+      "final_active_total": 78
+    },
+    {
+      "category": "Pack: Anılar",
+      "before": 46,
+      "rewritten": 6,
+      "light_edits": 1,
+      "left_unchanged": 39,
+      "retired": 0,
+      "newly_added": 31,
+      "final_active_total": 77
+    },
+    {
+      "category": "Pack: Derin",
+      "before": 55,
+      "rewritten": 16,
+      "light_edits": 2,
+      "left_unchanged": 37,
+      "retired": 0,
+      "newly_added": 21,
+      "final_active_total": 76
+    },
+    {
+      "category": "Pack: İletişim",
+      "before": 52,
+      "rewritten": 15,
+      "light_edits": 2,
+      "left_unchanged": 35,
+      "retired": 0,
+      "newly_added": 32,
+      "final_active_total": 84
+    },
+    {
+      "category": "Pack: Birlikte Yaşam",
+      "before": 20,
+      "rewritten": 0,
+      "light_edits": 2,
+      "left_unchanged": 18,
+      "retired": 0,
+      "newly_added": 27,
+      "final_active_total": 47
+    },
+    {
+      "category": "Pack: Sosyal Hayat",
+      "before": 15,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 14,
+      "retired": 0,
+      "newly_added": 32,
+      "final_active_total": 47
+    },
+    {
+      "category": "Pack: Uzak Mesafe",
+      "before": 18,
+      "rewritten": 2,
+      "light_edits": 0,
+      "left_unchanged": 16,
+      "retired": 0,
+      "newly_added": 28,
+      "final_active_total": 46
+    },
+    {
+      "category": "Pack: Gelecek",
+      "before": 16,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 15,
+      "retired": 0,
+      "newly_added": 27,
+      "final_active_total": 43
+    },
+    {
+      "category": "Pack: Para",
+      "before": 17,
+      "rewritten": 3,
+      "light_edits": 1,
+      "left_unchanged": 13,
+      "retired": 0,
+      "newly_added": 35,
+      "final_active_total": 52
+    },
+    {
+      "category": "Pack: Aile",
+      "before": 16,
+      "rewritten": 2,
+      "light_edits": 2,
+      "left_unchanged": 12,
+      "retired": 0,
+      "newly_added": 36,
+      "final_active_total": 52
+    },
+    {
+      "category": "Pack: Kariyer",
+      "before": 15,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 14,
+      "retired": 0,
+      "newly_added": 28,
+      "final_active_total": 43
+    },
+    {
+      "category": "Pack: Evlilik",
+      "before": 15,
+      "rewritten": 1,
+      "light_edits": 1,
+      "left_unchanged": 13,
+      "retired": 0,
+      "newly_added": 27,
+      "final_active_total": 42
+    },
+    {
+      "category": "Pack: Kıskançlık",
+      "before": 16,
+      "rewritten": 4,
+      "light_edits": 1,
+      "left_unchanged": 10,
+      "retired": 1,
+      "newly_added": 28,
+      "final_active_total": 43
+    },
+    {
+      "category": "Pack: Flörtöz",
+      "before": 18,
+      "rewritten": 0,
+      "light_edits": 0,
+      "left_unchanged": 18,
+      "retired": 0,
+      "newly_added": 14,
+      "final_active_total": 32
+    },
+    {
+      "category": "light tone",
+      "before": 308,
+      "rewritten": 34,
+      "light_edits": 15,
+      "left_unchanged": 259,
+      "retired": 0,
+      "newly_added": 251,
+      "final_active_total": 558
+    },
+    {
+      "category": "deep tone",
+      "before": 155,
+      "rewritten": 38,
+      "light_edits": 5,
+      "left_unchanged": 111,
+      "retired": 1,
+      "newly_added": 234,
+      "final_active_total": 389
+    },
+    {
+      "category": "flirty tone",
+      "before": 23,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 22,
+      "retired": 0,
+      "newly_added": 14,
+      "final_active_total": 37
+    },
+    {
+      "category": "Free questions",
+      "before": 320,
+      "rewritten": 58,
+      "light_edits": 13,
+      "left_unchanged": 249,
+      "retired": 0,
+      "newly_added": 217,
+      "final_active_total": 537
+    },
+    {
+      "category": "Premium questions",
+      "before": 166,
+      "rewritten": 15,
+      "light_edits": 7,
+      "left_unchanged": 143,
+      "retired": 1,
+      "newly_added": 282,
+      "final_active_total": 447
+    },
+    {
+      "category": "Guides total",
+      "before": 16,
+      "rewritten": 10,
+      "light_edits": 2,
+      "left_unchanged": 4,
+      "retired": 0,
+      "newly_added": 24,
+      "final_active_total": 40
+    },
+    {
+      "category": "Guides: appreciation",
+      "before": 2,
+      "rewritten": 1,
+      "light_edits": 1,
+      "left_unchanged": 0,
+      "retired": 0,
+      "newly_added": 3,
+      "final_active_total": 5
+    },
+    {
+      "category": "Guides: communication",
+      "before": 4,
+      "rewritten": 4,
+      "light_edits": 0,
+      "left_unchanged": 0,
+      "retired": 0,
+      "newly_added": 5,
+      "final_active_total": 9
+    },
+    {
+      "category": "Guides: conversation",
+      "before": 3,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 2,
+      "retired": 0,
+      "newly_added": 6,
+      "final_active_total": 9
+    },
+    {
+      "category": "Guides: repair",
+      "before": 1,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 0,
+      "retired": 0,
+      "newly_added": 2,
+      "final_active_total": 3
+    },
+    {
+      "category": "Guides: ritual",
+      "before": 4,
+      "rewritten": 2,
+      "light_edits": 1,
+      "left_unchanged": 1,
+      "retired": 0,
+      "newly_added": 6,
+      "final_active_total": 10
+    },
+    {
+      "category": "Guides: trust",
+      "before": 2,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 1,
+      "retired": 0,
+      "newly_added": 2,
+      "final_active_total": 4
+    },
+    {
+      "category": "Free guides",
+      "before": 6,
+      "rewritten": 3,
+      "light_edits": 2,
+      "left_unchanged": 1,
+      "retired": 0,
+      "newly_added": 8,
+      "final_active_total": 14
+    },
+    {
+      "category": "Premium guides",
+      "before": 10,
+      "rewritten": 7,
+      "light_edits": 0,
+      "left_unchanged": 3,
+      "retired": 0,
+      "newly_added": 16,
+      "final_active_total": 26
+    },
+    {
+      "category": "Date Ideas total",
+      "before": 61,
+      "rewritten": 6,
+      "light_edits": 10,
+      "left_unchanged": 45,
+      "retired": 0,
+      "newly_added": 39,
+      "final_active_total": 100
+    },
+    {
+      "category": "Free date ideas (budget 0)",
+      "before": 28,
+      "rewritten": 4,
+      "light_edits": 8,
+      "left_unchanged": 16,
+      "retired": 0,
+      "newly_added": 18,
+      "final_active_total": 46
+    },
+    {
+      "category": "Low-budget date ideas",
+      "before": 26,
+      "rewritten": 1,
+      "light_edits": 2,
+      "left_unchanged": 23,
+      "retired": 0,
+      "newly_added": 13,
+      "final_active_total": 39
+    },
+    {
+      "category": "Mid-budget date ideas",
+      "before": 7,
+      "rewritten": 1,
+      "light_edits": 0,
+      "left_unchanged": 6,
+      "retired": 0,
+      "newly_added": 8,
+      "final_active_total": 15
+    },
+    {
+      "category": "Long-distance date ideas",
+      "before": 12,
+      "rewritten": 1,
+      "light_edits": 5,
+      "left_unchanged": 6,
+      "retired": 0,
+      "newly_added": 18,
+      "final_active_total": 30
+    },
+    {
+      "category": "Free-access date ideas",
+      "before": 40,
+      "rewritten": 5,
+      "light_edits": 7,
+      "left_unchanged": 28,
+      "retired": 0,
+      "newly_added": 26,
+      "final_active_total": 66
+    },
+    {
+      "category": "Premium date ideas",
+      "before": 21,
+      "rewritten": 1,
+      "light_edits": 3,
+      "left_unchanged": 17,
+      "retired": 0,
+      "newly_added": 13,
+      "final_active_total": 34
+    },
+    {
+      "category": "Follow-ups",
+      "before": 27,
+      "rewritten": 10,
+      "light_edits": 0,
+      "left_unchanged": 17,
+      "retired": 0,
+      "newly_added": 51,
+      "final_active_total": 78
+    },
+    {
+      "category": "Option-based questions",
+      "before": 270,
+      "rewritten": 31,
+      "light_edits": 9,
+      "left_unchanged": 229,
+      "retired": 1,
+      "newly_added": 286,
+      "final_active_total": 555
+    },
+    {
+      "category": "Scale questions",
+      "before": 40,
+      "rewritten": 9,
+      "light_edits": 2,
+      "left_unchanged": 29,
+      "retired": 0,
+      "newly_added": 20,
+      "final_active_total": 60
+    }
+  ]
+}

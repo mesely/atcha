@@ -1,0 +1,19 @@
+{
+  "method": "Independent whole-catalog Turkish review plus complete-prompt-and-option similarity candidates. Similarity is a heuristic, not a semantic proof.",
+  "candidates": [
+    {"ids": ["pr_eglenceli_05", "d_094"], "decision": "rewrite", "reason": "Same lottery spending scenario. Predict now asks event-ticket priorities; Today preserves the lottery choice."},
+    {"ids": ["pr_uzak_mesafe_03", "d_066"], "decision": "keep", "reason": "First activity on reunion versus an outfit preference; different answer targets."},
+    {"ids": ["who_flortoz_01", "who_eglenceli_04"], "decision": "keep", "reason": "Flirting versus selfie frequency; similar sentence frame, distinct behaviors."}
+  ],
+  "additional_concept_repairs": [
+    "d_092 now asks about a sound after stress, not the same support needs as d_009",
+    "pr_anilar_01 now asks messaging time, not the remembered sentence in d_106",
+    "who_eglenceli_09 now asks elevator mistakes, not another navigation prompt",
+    "who_romantik_07 now asks first post-date message, not prolonging a date",
+    "gs_flortoz_03 now asks compliment subject, not another reaction to compliments",
+    "di_trenle_gunubirlik adds a destination-town bakery outing rather than an on-train storytelling game",
+    "di_kucuk_surpriz_teslim is now coordinated self-orders/taste comparison, not another surprise parcel",
+    "di_minik_foto_baski is now a bookmark craft, not another captioned album"
+  ],
+  "limitations": "Repeated natural frames remain where the format needs them. Distinct contexts across Today, games and guides are retained when the actual answer or activity differs. No heuristic can prove the absence of every semantic overlap."
+}

@@ -1937,34 +1937,25 @@ abstract final class SeedContent {
       'game_type_id': 'predict',
       'format': 'choice',
       'prompt': {
-        'tr': 'Yılbaşı piyangosunda büyük ikramiye sana çıksa ilk ne yaparsın?',
-        'en': 'If you won the New Year\'s lottery jackpot, what would you do first?',
+        'tr': 'Etkinliğe bilet alırken ilk neye bakarsın?',
+        'en': 'What do you check first when buying an event ticket?',
       },
       'options': [
         {
           'id': 'a',
-          'label': {
-            'tr': 'Kimseye söylemem, sessizce plan yaparım',
-            'en': 'Tell no one and quietly make plans',
-          },
+          'label': {'tr': 'Başlama saatine', 'en': 'Starting time'},
         },
         {
           'id': 'b',
-          'label': {
-            'tr': 'Hemen bir yolculuk ayarlarım',
-            'en': 'Book a trip right away',
-          },
+          'label': {'tr': 'Ulaşımına', 'en': 'How to get there'},
         },
         {
           'id': 'c',
-          'label': {
-            'tr': 'Sevdiklerimle paylaşırım',
-            'en': 'Share it with the people I love',
-          },
+          'label': {'tr': 'Fiyatına', 'en': 'Price'},
         },
         {
           'id': 'd',
-          'label': {'tr': 'İşten ayrılırım', 'en': 'Quit my job'},
+          'label': {'tr': 'Kimlerle gideceğime', 'en': 'Who I would go with'},
         },
       ],
       'scale_labels': null,

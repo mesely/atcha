@@ -1,0 +1,27 @@
+{
+  "stage": "Pre-final scan; dispositions and final lottery rewrite recorded in duplicate_review.json",
+  "threshold": 0.79,
+  "candidates": [
+    [
+      0.824,
+      "pr_eglenceli_05",
+      "d_094",
+      "yılbaşı piyangosunda büyük ikramiye sana çıksa ilk ne yaparsın? kimseye söylemem, sessizce plan yaparım hemen bir yolculuk ayarlarım sevdiklerimle paylaşırım i̇şten ayrılırım",
+      "piyangodan büyük ikramiye çıksa ilk ne yaparsın? kimseye söylemem, önce düşünürüm hemen bir yolculuk planlarım sevdiklerimle paylaşırım bir ev alırım"
+    ],
+    [
+      0.816,
+      "pr_uzak_mesafe_03",
+      "d_066",
+      "bir sonraki buluşmamızda ilk ne yapmak istersin? ",
+      "bir sonraki buluşmamızda üzerimde ne görmek isterdin? "
+    ],
+    [
+      0.806,
+      "who_flortoz_01",
+      "who_eglenceli_04",
+      "hangimiz daha çok flört eder? ",
+      "hangimiz daha çok selfie çeker? "
+    ]
+  ]
+}
