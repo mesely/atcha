@@ -141,6 +141,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ? _pack
         : null;
     final failure = _failure;
+    final blocked = failure == null ? null : _actionFor(failure);
     final colors = context.colors;
     final type = context.type;
 
@@ -152,15 +153,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (failure != null && _actionFor(failure) != null) ...[
-            AtchaButton.tertiary(
-              label: _actionFor(failure)!.$1,
-              onPressed: _actionFor(failure)!.$2,
-              expand: true,
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-          ],
-          if (!connected)
+          // A refusal with a way forward (the free rounds are used up, a
+          // partner is needed): that way is the action; starting again
+          // could only be refused again.
+          if (blocked != null)
+            AtchaButton.primary(label: blocked.$1, onPressed: blocked.$2)
+          else if (!connected)
             AtchaButton.primary(
               label: l10n.gameInviteAction,
               onPressed: () => context.push(Routes.connect),

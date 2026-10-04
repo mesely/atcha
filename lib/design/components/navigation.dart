@@ -63,7 +63,16 @@ class AtchaNavBar extends StatelessWidget {
       horizontal: wide,
     );
     if (!wide) {
+      final tones = context.colors.tones;
       return GlassBar(
+        // On the dark world the bar keeps a wine backing, so cream paper
+        // scrolling under it can't wash it grey and fade its labels.
+        color: tones.isLight
+            ? null
+            : Color.alphaBlend(
+                context.colors.glass,
+                tones.worldBottom.withValues(alpha: 0.82),
+              ),
         child: SafeArea(
           top: false,
           child: ConstrainedBox(
