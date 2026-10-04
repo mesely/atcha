@@ -1,0 +1,201 @@
+{
+  "questions": {
+    "pr_anilar_08": {
+      "prompt": {
+        "tr": "İlk konuşmalarımız sırasında genelde neredeydin?",
+        "en": "Where were you usually during our early conversations?"
+      }
+    },
+    "pr_evlilik_07": {
+      "prompt": {
+        "tr": "Bir kutlama sofrasında hangi tür yemek mutlaka olsun istersin?",
+        "en": "What kind of food would you definitely want at a celebration meal?"
+      }
+    },
+    "pr_birlikte_yasam_01": {
+      "prompt": {
+        "tr": "Evde tek başınayken hangisi sana iyi gelir?",
+        "en": "Which feels good when you are home alone?"
+      }
+    },
+    "gs_iletisim_04": {
+      "prompt": {
+        "tr": "Bir derdini anlatırken genelde nasıl başlarsın?",
+        "en": "How do you usually start sharing a concern?"
+      }
+    },
+    "gs_uzak_mesafe_03": {
+      "prompt": {
+        "tr": "Aramada yanında en çok hangi içecek olur?",
+        "en": "What drink do you most often have on a call?"
+      }
+    },
+    "pr_eglenceli_12": {
+      "prompt": {
+        "tr": "Küçükken ciddiye aldığın komik kural neyle ilgiliydi?",
+        "en": "What was a funny rule you took seriously as a child about?"
+      },
+      "follow_up": {
+        "tr": "O kural neydi?",
+        "en": "What was the rule?"
+      }
+    },
+    "gs_flortoz_03": {
+      "prompt": {
+        "tr": "Son aldığın iltifat ne hakkındaydı?",
+        "en": "What was your last compliment about?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Tarzım",
+            "en": "My style"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yaptığım bir iş",
+            "en": "Something I did"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir davranışım",
+            "en": "A way I behaved"
+          }
+        }
+      ]
+    },
+    "wwyd_birlikte_yasam_05": {
+      "prompt": {
+        "tr": "Birlikte yaşadığınızı düşün. Küçük bir eşya kayboldu; ikiniz de farklı yere koyduğunuzu hatırlıyorsunuz. Ne yaparsın?",
+        "en": "Imagine living together. A small item is missing, and you remember putting it in different places. What do you do?"
+      }
+    },
+    "wwyd_gelecek_02": {
+      "prompt": {
+        "tr": "Bir kurs ikinizin de ilgisini çekiyor ama size uygun ders saatleri farklı. Ne yaparsın?",
+        "en": "A course interests both of you, but different class times suit you. What do you do?"
+      }
+    },
+    "wwyd_para_05": {
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yakında benzerini ararım",
+            "en": "Look for similar nearby"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Daha ucuz bir teslimat seçerim",
+            "en": "Choose a cheaper delivery option"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Başka küçük fikir seçerim",
+            "en": "Choose another little idea"
+          }
+        }
+      ]
+    },
+    "d_221": {
+      "prompt": {
+        "tr": "Beni tanımaya başlarken seni şaşırtan bir özelliğim neydi?",
+        "en": "What trait of mine surprised you when you were getting to know me?"
+      }
+    },
+    "d_230": {
+      "prompt": {
+        "tr": "Benden gelen kısa bir mesajın gününü değiştirdiği bir anı hatırlıyor musun?",
+        "en": "Do you remember a short message from me that changed your day?"
+      }
+    },
+    "wyr_uzak_mesafe_04": {
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Adım adım arama",
+            "en": "Call through every step"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Pişirince aramada birlikte yemek",
+            "en": "Eat together on a call once it is ready"
+          }
+        }
+      ]
+    },
+    "wwyd_birlikte_yasam_04": {
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ayrı odaları planlarım",
+            "en": "Plan separate rooms"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bir toplantının saatini değiştirmeyi sorarım",
+            "en": "Ask about shifting one meeting"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kulaklıkla farklı köşe seçerim",
+            "en": "Choose another spot with headphones"
+          }
+        }
+      ]
+    }
+  },
+  "guides": {
+    "g_aile_daveti": {
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "Gerçek ya da olası bir davet seçin. Aileyle görüşmek istemiyorsanız başka bir yakınınızın davetini düşünebilirsiniz.",
+            "en": "Choose a real or possible invitation. If you do not want to see family, consider another loved one’s invitation."
+          }
+        },
+        {
+          "kind": "answer",
+          "prompt": {
+            "tr": "Bu ziyarette ne kadar kalmak sana rahat gelir?",
+            "en": "How long would you feel comfortable staying for this visit?"
+          },
+          "format": "text"
+        },
+        {
+          "kind": "answer",
+          "prompt": {
+            "tr": "Gitmek istemediğin bir gün olsa bunu nasıl söylemek istersin?",
+            "en": "How would you like to say if there were a day you did not want to go?"
+          },
+          "format": "text"
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Görüşmek istiyorsanız bir ziyaret planı kurun. Kabul, kısa ziyaret ya da başka gün seçeneklerinden ikinize uyanı seçip cevap cümlenizi yazın.",
+            "en": "If you want to meet, plan a visit. Choose accepting, a short visit or another day and write your reply."
+          }
+        }
+      ]
+    }
+  }
+}

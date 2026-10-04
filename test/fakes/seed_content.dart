@@ -30,7 +30,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 7,
+          'question_count': 12,
         },
         {
           'id': 'romantik',
@@ -41,7 +41,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 11,
         },
         {
           'id': 'anilar',
@@ -52,7 +52,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 11,
         },
         {
           'id': 'derin',
@@ -63,7 +63,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 7,
+          'question_count': 12,
         },
         {
           'id': 'iletisim',
@@ -74,7 +74,207 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 11,
+        },
+        {
+          'id': 'birlikte_yasam',
+          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
+          'description': {
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'sosyal_hayat',
+          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
+          'description': {
+            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
+            'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'uzak_mesafe',
+          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
+          'description': {
+            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
+            'en':
+                'The miles between you and the little things that shrink them.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'gelecek',
+          'title': {'tr': 'Gelecek', 'en': 'Future'},
+          'description': {
+            'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
+            'en': 'Dreams, plans and the things you\'ll do someday.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 11,
+        },
+        {
+          'id': 'para',
+          'title': {'tr': 'Para', 'en': 'Money'},
+          'description': {
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 11,
+        },
+        {
+          'id': 'aile',
+          'title': {'tr': 'Aile', 'en': 'Family'},
+          'description': {
+            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
+            'en': 'Family ties, boundaries and holiday plans.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'kariyer',
+          'title': {'tr': 'Kariyer', 'en': 'Career'},
+          'description': {
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'evlilik',
+          'title': {'tr': 'Evlilik', 'en': 'Marriage'},
+          'description': {
+            'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
+            'en': 'Expectations, wedding dreams and "someday" questions.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'kiskanclik',
+          'title': {'tr': 'Kıskançlık', 'en': 'Jealousy'},
+          'description': {
+            'tr': 'Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.',
+            'en': 'Who minds what, and how much. No judgment, just curiosity.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'flortoz',
+          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
+          'description': {
+            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
+            'en': 'A little bold, a little shy. Only if you both want it.',
+          },
+          'tone': 'flirty',
+          'is_premium': true,
+          'question_count': 5,
+        },
+      ],
+    },
+    {
+      'id': 'who_more',
+      'title': {'tr': 'Hangimiz Daha...?', 'en': 'Which of Us...?'},
+      'subtitle': {
+        'tr': 'Sen mi, o mu? İkiniz de seçin, sonra karşılaştırın.',
+        'en': 'You or them? You both pick, then compare.',
+      },
+      'mode': 'who',
+      'round_size': 5,
+      'packs': [
+        {
+          'id': 'eglenceli',
+          'title': {'tr': 'Eğlenceli', 'en': 'Fun'},
+          'description': {
+            'tr': 'Gülmek, şaşırmak ve birbirinizin tuhaflıklarını keşfetmek için.',
+            'en': 'For laughing, being surprised and discovering each other\'s quirks.',
+          },
+          'tone': 'light',
+          'is_premium': false,
+          'question_count': 11,
+        },
+        {
+          'id': 'romantik',
+          'title': {'tr': 'Romantik', 'en': 'Romantic'},
+          'description': {
+            'tr': 'Küçük jestler, büyük hisler ve sizi siz yapan anlar.',
+            'en': 'Small gestures, big feelings and the moments that make you who you are.',
+          },
+          'tone': 'light',
+          'is_premium': false,
+          'question_count': 8,
+        },
+        {
+          'id': 'anilar',
+          'title': {'tr': 'Anılar', 'en': 'Memories'},
+          'description': {
+            'tr': 'Birlikte biriktirdikleriniz; ilk mesajdan bugüne.',
+            'en': 'What you\'ve collected together, from the first message to today.',
+          },
+          'tone': 'light',
+          'is_premium': false,
+          'question_count': 8,
+        },
+        {
+          'id': 'derin',
+          'title': {'tr': 'Derin', 'en': 'Deep'},
+          'description': {
+            'tr': 'Acele etmeden, kahve soğurken konuşulacak sorular.',
+            'en': 'Questions to take slowly, while the coffee goes cold.',
+          },
+          'tone': 'deep',
+          'is_premium': false,
+          'question_count': 8,
+        },
+        {
+          'id': 'iletisim',
+          'title': {'tr': 'İletişim', 'en': 'Communication'},
+          'description': {
+            'tr': 'Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.',
+            'en': 'How you speak, how you listen and what happens when you disagree.',
+          },
+          'tone': 'deep',
+          'is_premium': false,
+          'question_count': 8,
+        },
+        {
+          'id': 'birlikte_yasam',
+          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
+          'description': {
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'sosyal_hayat',
+          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
+          'description': {
+            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
+            'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 7,
         },
         {
           'id': 'uzak_mesafe',
@@ -97,18 +297,18 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 6,
+          'question_count': 5,
         },
         {
           'id': 'para',
           'title': {'tr': 'Para', 'en': 'Money'},
           'description': {
-            'tr': 'Harcamak, biriktirmek ve hesabı kim öder meselesi.',
-            'en': 'Spending, saving and the question of who pays.',
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 6,
+          'question_count': 8,
         },
         {
           'id': 'aile',
@@ -125,8 +325,8 @@ abstract final class SeedContent {
           'id': 'kariyer',
           'title': {'tr': 'Kariyer', 'en': 'Career'},
           'description': {
-            'tr': 'İş, hırs, denge ve şehir değiştirme ihtimali.',
-            'en': 'Work, ambition, balance and the chance of moving cities.',
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
           },
           'tone': 'deep',
           'is_premium': true,
@@ -154,106 +354,6 @@ abstract final class SeedContent {
           'is_premium': true,
           'question_count': 5,
         },
-      ],
-    },
-    {
-      'id': 'who_more',
-      'title': {'tr': 'Hangimiz Daha...?', 'en': 'Which of Us...?'},
-      'subtitle': {
-        'tr': 'Sen mi, o mu? İkiniz de seçin, sonra karşılaştırın.',
-        'en': 'You or them? You both pick, then compare.',
-      },
-      'mode': 'who',
-      'round_size': 5,
-      'packs': [
-        {
-          'id': 'eglenceli',
-          'title': {'tr': 'Eğlenceli', 'en': 'Fun'},
-          'description': {
-            'tr': 'Gülmek, şaşırmak ve birbirinizin tuhaflıklarını keşfetmek için.',
-            'en': 'For laughing, being surprised and discovering each other\'s quirks.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 8,
-        },
-        {
-          'id': 'romantik',
-          'title': {'tr': 'Romantik', 'en': 'Romantic'},
-          'description': {
-            'tr': 'Küçük jestler, büyük hisler ve sizi siz yapan anlar.',
-            'en': 'Small gestures, big feelings and the moments that make you who you are.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 6,
-        },
-        {
-          'id': 'anilar',
-          'title': {'tr': 'Anılar', 'en': 'Memories'},
-          'description': {
-            'tr': 'Birlikte biriktirdikleriniz; ilk mesajdan bugüne.',
-            'en': 'What you\'ve collected together, from the first message to today.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 6,
-        },
-        {
-          'id': 'derin',
-          'title': {'tr': 'Derin', 'en': 'Deep'},
-          'description': {
-            'tr': 'Acele etmeden, kahve soğurken konuşulacak sorular.',
-            'en': 'Questions to take slowly, while the coffee goes cold.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 6,
-        },
-        {
-          'id': 'iletisim',
-          'title': {'tr': 'İletişim', 'en': 'Communication'},
-          'description': {
-            'tr': 'Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.',
-            'en': 'How you speak, how you listen and what happens when you disagree.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 6,
-        },
-        {
-          'id': 'birlikte_yasam',
-          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
-          'description': {
-            'tr': 'Bulaşıklar, kombi ayarı ve kişisel alan: ortak evin küçük meseleleri.',
-            'en': 'Dishes, the thermostat and personal space: the small stuff of a shared home.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 6,
-        },
-        {
-          'id': 'sosyal_hayat',
-          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
-          'description': {
-            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
-            'en': 'Friends, parties, social media and the joy of staying in.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'para',
-          'title': {'tr': 'Para', 'en': 'Money'},
-          'description': {
-            'tr': 'Harcamak, biriktirmek ve hesabı kim öder meselesi.',
-            'en': 'Spending, saving and the question of who pays.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 6,
-        },
         {
           'id': 'flortoz',
           'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
@@ -263,7 +363,7 @@ abstract final class SeedContent {
           },
           'tone': 'flirty',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 7,
         },
       ],
     },
@@ -286,7 +386,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 7,
+          'question_count': 9,
         },
         {
           'id': 'romantik',
@@ -297,7 +397,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 8,
         },
         {
           'id': 'anilar',
@@ -308,7 +408,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 7,
         },
         {
           'id': 'derin',
@@ -319,7 +419,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 8,
         },
         {
           'id': 'iletisim',
@@ -330,6 +430,17 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
+          'question_count': 7,
+        },
+        {
+          'id': 'birlikte_yasam',
+          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
+          'description': {
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
+          },
+          'tone': 'light',
+          'is_premium': true,
           'question_count': 5,
         },
         {
@@ -338,6 +449,18 @@ abstract final class SeedContent {
           'description': {
             'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
             'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 7,
+        },
+        {
+          'id': 'uzak_mesafe',
+          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
+          'description': {
+            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
+            'en':
+                'The miles between you and the little things that shrink them.',
           },
           'tone': 'light',
           'is_premium': true,
@@ -352,18 +475,40 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
+          'question_count': 7,
+        },
+        {
+          'id': 'para',
+          'title': {'tr': 'Para', 'en': 'Money'},
+          'description': {
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'aile',
+          'title': {'tr': 'Aile', 'en': 'Family'},
+          'description': {
+            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
+            'en': 'Family ties, boundaries and holiday plans.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
           'question_count': 5,
         },
         {
           'id': 'kariyer',
           'title': {'tr': 'Kariyer', 'en': 'Career'},
           'description': {
-            'tr': 'İş, hırs, denge ve şehir değiştirme ihtimali.',
-            'en': 'Work, ambition, balance and the chance of moving cities.',
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 7,
         },
         {
           'id': 'evlilik',
@@ -371,6 +516,17 @@ abstract final class SeedContent {
           'description': {
             'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
             'en': 'Expectations, wedding dreams and "someday" questions.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 7,
+        },
+        {
+          'id': 'kiskanclik',
+          'title': {'tr': 'Kıskançlık', 'en': 'Jealousy'},
+          'description': {
+            'tr': 'Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.',
+            'en': 'Who minds what, and how much. No judgment, just curiosity.',
           },
           'tone': 'deep',
           'is_premium': true,
@@ -385,7 +541,7 @@ abstract final class SeedContent {
           },
           'tone': 'flirty',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 7,
         },
       ],
     },
@@ -458,12 +614,23 @@ abstract final class SeedContent {
           'id': 'birlikte_yasam',
           'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
           'description': {
-            'tr': 'Bulaşıklar, kombi ayarı ve kişisel alan: ortak evin küçük meseleleri.',
-            'en': 'Dishes, the thermostat and personal space: the small stuff of a shared home.',
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
           },
           'tone': 'light',
           'is_premium': true,
           'question_count': 9,
+        },
+        {
+          'id': 'sosyal_hayat',
+          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
+          'description': {
+            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
+            'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 8,
         },
         {
           'id': 'uzak_mesafe',
@@ -474,6 +641,61 @@ abstract final class SeedContent {
                 'The miles between you and the little things that shrink them.',
           },
           'tone': 'light',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'gelecek',
+          'title': {'tr': 'Gelecek', 'en': 'Future'},
+          'description': {
+            'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
+            'en': 'Dreams, plans and the things you\'ll do someday.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'para',
+          'title': {'tr': 'Para', 'en': 'Money'},
+          'description': {
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'aile',
+          'title': {'tr': 'Aile', 'en': 'Family'},
+          'description': {
+            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
+            'en': 'Family ties, boundaries and holiday plans.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'kariyer',
+          'title': {'tr': 'Kariyer', 'en': 'Career'},
+          'description': {
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'evlilik',
+          'title': {'tr': 'Evlilik', 'en': 'Marriage'},
+          'description': {
+            'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
+            'en': 'Expectations, wedding dreams and "someday" questions.',
+          },
+          'tone': 'deep',
           'is_premium': true,
           'question_count': 8,
         },
@@ -509,6 +731,17 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
+          'question_count': 7,
+        },
+        {
+          'id': 'romantik',
+          'title': {'tr': 'Romantik', 'en': 'Romantic'},
+          'description': {
+            'tr': 'Küçük jestler, büyük hisler ve sizi siz yapan anlar.',
+            'en': 'Small gestures, big feelings and the moments that make you who you are.',
+          },
+          'tone': 'light',
+          'is_premium': false,
           'question_count': 5,
         },
         {
@@ -531,6 +764,28 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
+          'question_count': 8,
+        },
+        {
+          'id': 'birlikte_yasam',
+          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
+          'description': {
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'sosyal_hayat',
+          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
+          'description': {
+            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
+            'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
           'question_count': 5,
         },
         {
@@ -543,6 +798,28 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'gelecek',
+          'title': {'tr': 'Gelecek', 'en': 'Future'},
+          'description': {
+            'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
+            'en': 'Dreams, plans and the things you\'ll do someday.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'para',
+          'title': {'tr': 'Para', 'en': 'Money'},
+          'description': {
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
           'question_count': 5,
         },
         {
@@ -554,14 +831,25 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'kariyer',
           'title': {'tr': 'Kariyer', 'en': 'Career'},
           'description': {
-            'tr': 'İş, hırs, denge ve şehir değiştirme ihtimali.',
-            'en': 'Work, ambition, balance and the chance of moving cities.',
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 8,
+        },
+        {
+          'id': 'evlilik',
+          'title': {'tr': 'Evlilik', 'en': 'Marriage'},
+          'description': {
+            'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
+            'en': 'Expectations, wedding dreams and "someday" questions.',
           },
           'tone': 'deep',
           'is_premium': true,
@@ -576,7 +864,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
       ],
     },
@@ -613,7 +901,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'iletisim',
@@ -624,18 +912,18 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 6,
+          'question_count': 11,
         },
         {
           'id': 'birlikte_yasam',
           'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
           'description': {
-            'tr': 'Bulaşıklar, kombi ayarı ve kişisel alan: ortak evin küçük meseleleri.',
-            'en': 'Dishes, the thermostat and personal space: the small stuff of a shared home.',
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 10,
         },
         {
           'id': 'sosyal_hayat',
@@ -646,18 +934,30 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
+          'question_count': 10,
+        },
+        {
+          'id': 'uzak_mesafe',
+          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
+          'description': {
+            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
+            'en':
+                'The miles between you and the little things that shrink them.',
+          },
+          'tone': 'light',
+          'is_premium': true,
           'question_count': 5,
         },
         {
           'id': 'para',
           'title': {'tr': 'Para', 'en': 'Money'},
           'description': {
-            'tr': 'Harcamak, biriktirmek ve hesabı kim öder meselesi.',
-            'en': 'Spending, saving and the question of who pays.',
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 10,
         },
         {
           'id': 'aile',
@@ -668,7 +968,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 6,
+          'question_count': 11,
         },
         {
           'id': 'kiskanclik',
@@ -679,7 +979,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 6,
+          'question_count': 10,
         },
       ],
     },
@@ -702,7 +1002,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 7,
         },
         {
           'id': 'romantik',
@@ -713,7 +1013,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 7,
         },
         {
           'id': 'anilar',
@@ -724,7 +1024,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 7,
         },
         {
           'id': 'derin',
@@ -735,6 +1035,51 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
+          'question_count': 7,
+        },
+        {
+          'id': 'iletisim',
+          'title': {'tr': 'İletişim', 'en': 'Communication'},
+          'description': {
+            'tr': 'Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.',
+            'en': 'How you speak, how you listen and what happens when you disagree.',
+          },
+          'tone': 'deep',
+          'is_premium': false,
+          'question_count': 5,
+        },
+        {
+          'id': 'birlikte_yasam',
+          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
+          'description': {
+            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'sosyal_hayat',
+          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
+          'description': {
+            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
+            'en': 'Friends, parties, social media and the joy of staying in.',
+          },
+          'tone': 'light',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'uzak_mesafe',
+          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
+          'description': {
+            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
+            'en':
+                'The miles between you and the little things that shrink them.',
+          },
+          'tone': 'light',
+          'is_premium': true,
           'question_count': 5,
         },
         {
@@ -743,6 +1088,39 @@ abstract final class SeedContent {
           'description': {
             'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
             'en': 'Dreams, plans and the things you\'ll do someday.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 7,
+        },
+        {
+          'id': 'para',
+          'title': {'tr': 'Para', 'en': 'Money'},
+          'description': {
+            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+            'en': 'Small treats, different budgets and shared spending.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'aile',
+          'title': {'tr': 'Aile', 'en': 'Family'},
+          'description': {
+            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
+            'en': 'Family ties, boundaries and holiday plans.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'kariyer',
+          'title': {'tr': 'Kariyer', 'en': 'Career'},
+          'description': {
+            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+            'en': 'Work, school, busy weeks and fitting your plans together.',
           },
           'tone': 'deep',
           'is_premium': true,
@@ -756,6 +1134,28 @@ abstract final class SeedContent {
             'en': 'Expectations, wedding dreams and "someday" questions.',
           },
           'tone': 'deep',
+          'is_premium': true,
+          'question_count': 7,
+        },
+        {
+          'id': 'kiskanclik',
+          'title': {'tr': 'Kıskançlık', 'en': 'Jealousy'},
+          'description': {
+            'tr': 'Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.',
+            'en': 'Who minds what, and how much. No judgment, just curiosity.',
+          },
+          'tone': 'deep',
+          'is_premium': true,
+          'question_count': 5,
+        },
+        {
+          'id': 'flortoz',
+          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
+          'description': {
+            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
+            'en': 'A little bold, a little shy. Only if you both want it.',
+          },
+          'tone': 'flirty',
           'is_premium': true,
           'question_count': 5,
         },
@@ -815,8 +1215,8 @@ abstract final class SeedContent {
       'game_type_id': null,
       'format': 'text',
       'prompt': {
-        'tr': 'Beni üç kelimeyle anlatsan hangi üç kelimeyi seçerdin?',
-        'en': 'If you had to describe me in three words, which would you pick?',
+        'tr': 'Beni üç kelimeyle anlatsan ne derdin?',
+        'en': 'How would you describe me in three words?',
       },
       'options': null,
       'scale_labels': null,
@@ -941,8 +1341,8 @@ abstract final class SeedContent {
       'game_type_id': null,
       'format': 'text',
       'prompt': {
-        'tr': 'Benimle ilgili en sevdiğin küçük detay ne?',
-        'en': 'What\'s your favorite little detail about me?',
+        'tr': 'Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun?',
+        'en': 'What detail do you like about me that someone else might miss?',
       },
       'options': null,
       'scale_labels': null,
@@ -1133,8 +1533,8 @@ abstract final class SeedContent {
       'game_type_id': null,
       'format': 'text',
       'prompt': {
-        'tr': 'Sana kendini sevilmiş hissettiren en küçük şey ne?',
-        'en': 'What\'s the smallest thing that makes you feel loved?',
+        'tr': 'Sana yer ayırdığımı hangi küçük hareketimden anlarsın?',
+        'en': 'What small thing I do tells you I make room for you?',
       },
       'options': null,
       'scale_labels': null,
@@ -1309,8 +1709,8 @@ abstract final class SeedContent {
       'game_type_id': null,
       'format': 'text',
       'prompt': {
-        'tr': 'Moralin bozukken benden en çok neye ihtiyacın oluyor?',
-        'en': 'When you\'re feeling down, what do you need from me most?',
+        'tr': 'Yoğun bir günümde sana kısa cevap verirsem nasıl haber vermemi istersin?',
+        'en': 'If I send short replies on a busy day, how would you like me to let you know?',
       },
       'options': null,
       'scale_labels': null,
@@ -1476,12 +1876,12 @@ abstract final class SeedContent {
       'format': 'scale',
       'prompt': {
         'tr': 'Bir filmde ağlama ihtimalin ne kadar?',
-        'en': 'How likely are you to cry at a movie?',
+        'en': 'How likely are you to cry during a film?',
       },
       'options': null,
       'scale_labels': {
-        'min': {'tr': 'Asla', 'en': 'Never'},
-        'max': {'tr': 'Daha ilk sahnede', 'en': 'At the very first scene'},
+        'min': {'tr': 'Hiç olası değil', 'en': 'Very unlikely'},
+        'max': {'tr': 'Çok olası', 'en': 'Very likely'},
       },
       'tone': 'light',
     },
@@ -1491,34 +1891,28 @@ abstract final class SeedContent {
       'game_type_id': 'predict',
       'format': 'choice',
       'prompt': {
-        'tr': 'Bir davette seni en çok nerede bulurum?',
-        'en': 'At a party, where am I most likely to find you?',
+        'tr': 'Ev buluşmasında sana bir görev düşse hangisini alırsın?',
+        'en': 'If you had a role at a home gathering, which would you take?',
       },
       'options': [
         {
           'id': 'a',
-          'label': {
-            'tr': 'Mutfakta, yemeklerin başında',
-            'en': 'In the kitchen, by the food',
-          },
+          'label': {'tr': 'Müziği seçerim', 'en': 'Choose the music'},
         },
         {
           'id': 'b',
-          'label': {'tr': 'Dans pistinde', 'en': 'On the dance floor'},
+          'label': {
+            'tr': 'Atıştırmalıkları hazırlarım',
+            'en': 'Prepare snacks',
+          },
         },
         {
           'id': 'c',
-          'label': {
-            'tr': 'Bir köşede, derin bir sohbette',
-            'en': 'In a corner, deep in conversation',
-          },
+          'label': {'tr': 'Oyunu başlatırım', 'en': 'Start the game'},
         },
         {
           'id': 'd',
-          'label': {
-            'tr': 'Ev sahibinin kedisini severken',
-            'en': 'Petting the host\'s cat',
-          },
+          'label': {'tr': 'Gelenleri karşılarım', 'en': 'Welcome arrivals'},
         },
       ],
       'scale_labels': null,
@@ -1582,8 +1976,8 @@ abstract final class SeedContent {
       'game_type_id': 'who_more',
       'format': 'who',
       'prompt': {
-        'tr': 'Hangimiz daha romantik?',
-        'en': 'Which of us is more romantic?',
+        'tr': 'Hangimiz dönüş yolunu uzatıp biraz daha beraber kalmak ister?',
+        'en': 'Which of us wants to take the long way back to stay together a bit longer?',
       },
       'options': null,
       'scale_labels': null,
@@ -1978,36 +2372,30 @@ abstract final class SeedContent {
       'game_type_id': 'what_would_you_do',
       'format': 'choice',
       'prompt': {
-        'tr': 'Asansörde bir komşunla mahsur kaldın. Ne yaparsın?',
-        'en': 'You\'re stuck in an elevator with a neighbor. What do you do?',
+        'tr': 'Kafede siparişin yanlış geldi ama gelen de güzel görünüyor. Ne yaparsın?',
+        'en': 'Your cafe order is wrong, but the one you got looks good too. What do you do?',
       },
       'options': [
         {
           'id': 'a',
-          'label': {
-            'tr': 'Ortamı şakayla yumuşatırım',
-            'en': 'Lighten things up with jokes',
-          },
+          'label': {'tr': 'Siparişimi isterim', 'en': 'Ask for my order'},
         },
         {
           'id': 'b',
-          'label': {
-            'tr': 'Sakin sakin yardım beklerim',
-            'en': 'Calmly wait for help',
-          },
+          'label': {'tr': 'Bunu denemeyi seçerim', 'en': 'Choose to try this'},
         },
         {
           'id': 'c',
           'label': {
-            'tr': 'Alarma basıp telefona sarılırım',
-            'en': 'Hit the alarm and grab my phone',
+            'tr': 'Önce ne olduğunu sorarım',
+            'en': 'Ask what it is first',
           },
         },
         {
           'id': 'd',
           'label': {
-            'tr': 'Komşunun hayat hikâyesini dinlerim',
-            'en': 'Listen to my neighbor\'s life story',
+            'tr': 'Birlikte paylaşmayı öneririm',
+            'en': 'Suggest sharing it',
           },
         },
       ],
@@ -2059,36 +2447,36 @@ abstract final class SeedContent {
       'game_type_id': 'what_would_you_do',
       'format': 'choice',
       'prompt': {
-        'tr': 'Yanlışlıkla "Herkese yanıtla"ya basıp kişisel bir mesaj gönderdin. Ne yaparsın?',
-        'en': 'You accidentally hit "Reply all" on a personal message. What do you do?',
+        'tr': 'Arkadaş grubuna atacağın yemek fotoğrafını yanlışlıkla iş grubuna gönderdin. Ne yaparsın?',
+        'en': 'You sent a food photo meant for friends to your work group. What do you do?',
       },
       'options': [
         {
           'id': 'a',
           'label': {
-            'tr': 'Hemen bir özür mesajı atarım',
-            'en': 'Send an apology right away',
+            'tr': 'Silip kısa bir not yazarım',
+            'en': 'Delete it and add a short note',
           },
         },
         {
           'id': 'b',
           'label': {
-            'tr': 'Hiçbir şey olmamış gibi davranırım',
-            'en': 'Act like nothing happened',
+            'tr': 'Menü tavsiyesi diye şaka yaparım',
+            'en': 'Joke that it is a menu recommendation',
           },
         },
         {
           'id': 'c',
           'label': {
-            'tr': 'Gülüp geçerim, olan oldu',
-            'en': 'Laugh it off, what\'s done is done',
+            'tr': 'Bir özür emojisi bırakırım',
+            'en': 'Leave an apology emoji',
           },
         },
         {
           'id': 'd',
           'label': {
-            'tr': 'Telefonu kapatıp ortadan kaybolurum',
-            'en': 'Turn off my phone and disappear',
+            'tr': 'Açıklamadan silerim',
+            'en': 'Delete it without explaining',
           },
         },
       ],
@@ -2182,8 +2570,8 @@ abstract final class SeedContent {
       'game_type_id': 'red_green',
       'format': 'binary',
       'prompt': {
-        'tr': 'Partnerin için özel bir çalma listesi hazırlamak.',
-        'en': 'Making a playlist just for your partner.',
+        'tr': 'Çalma listesine her hafta ikiniz için yeni bir şarkı eklemek.',
+        'en': 'Adding a new song for the two of you to a playlist every week.',
       },
       'options': [
         {
@@ -2283,19 +2671,19 @@ abstract final class SeedContent {
       'options': [
         {
           'id': 'a',
-          'label': {'tr': 'Gerçek ismimle', 'en': 'My real name'},
+          'label': {'tr': 'Sadece adıyla', 'en': 'First name only'},
         },
         {
           'id': 'b',
-          'label': {'tr': 'Bir takma isimle', 'en': 'A nickname'},
+          'label': {'tr': 'Adı ve soyadıyla', 'en': 'First and last name'},
         },
         {
           'id': 'c',
-          'label': {'tr': 'İsim ve bir emojiyle', 'en': 'A name plus an emoji'},
+          'label': {'tr': 'Takma isimle', 'en': 'A nickname'},
         },
         {
           'id': 'd',
-          'label': {'tr': 'Söylemem, sır', 'en': 'Not telling, it\'s a secret'},
+          'label': {'tr': 'Adı ve bir emojiyle', 'en': 'Name and an emoji'},
         },
       ],
       'scale_labels': null,
@@ -2326,7 +2714,10 @@ abstract final class SeedContent {
       'options': [
         {
           'id': 'a',
-          'label': {'tr': 'Her yıl kutlarım', 'en': 'I celebrate every year'},
+          'label': {
+            'tr': 'Bir plan yapmayı severim',
+            'en': 'I like making a plan',
+          },
         },
         {
           'id': 'b',
@@ -2338,13 +2729,16 @@ abstract final class SeedContent {
         {
           'id': 'c',
           'label': {
-            'tr': 'Her gün Sevgililer Günü',
-            'en': 'Every day is Valentine\'s Day',
+            'tr': 'Sonraki sakin günü seçerim',
+            'en': 'I choose a quieter day after',
           },
         },
         {
           'id': 'd',
-          'label': {'tr': 'Pek önemsemem', 'en': 'I don\'t make much of it'},
+          'label': {
+            'tr': 'Pek önemsemem',
+            'en': 'I do not give it much importance',
+          },
         },
       ],
       'scale_labels': null,
@@ -2381,8 +2775,8 @@ abstract final class SeedContent {
       'id': 'di_evde_sinema',
       'title': {'tr': 'Evde sinema gecesi', 'en': 'Movie night at home'},
       'body': {
-        'tr': 'Işıkları kapatın, ikiniz de birer film önerin ve yazı turayla seçin. Patlamış mısır şart, telefonlar başka odada.',
-        'en': 'Turn off the lights, each suggest a movie and flip a coin. Popcorn is a must; phones stay in another room.',
+        'tr': 'Elinizdeki filmlerden birer tane önerip yazı turayla seçin. Işıkları kısın; isterseniz evdeki atıştırmalıkları da çıkarın.',
+        'en': 'Suggest a film each from what you already have access to and flip a coin. Dim the lights and bring out any snacks at home.',
       },
       'tags': ['evde', 'ucretsiz', 'eglenceli'],
       'budget': 0,
@@ -2420,8 +2814,8 @@ abstract final class SeedContent {
         'en': 'A letter for next year',
       },
       'body': {
-        'tr': 'Birbirinize birer mektup yazın, zarfa koyup üzerine bir yıl sonraki tarihi yazın. O güne kadar açmak yok.',
-        'en': 'Write each other a letter, seal it and write next year\'s date on the envelope. No opening until then.',
+        'tr': 'Bir yıl sonraki kendinize birer mektup yazın. Kâğıtta saklayın ya da ayrı dosyalara koyun; açacağınız günü birlikte seçin.',
+        'en': 'Write letters to your future selves for a year from now. Keep them on paper or in separate files and choose the opening date together.',
       },
       'tags': ['evde', 'ucretsiz', 'romantik', 'kisa', 'uzak_mesafe'],
       'budget': 0,
@@ -2492,8 +2886,8 @@ abstract final class SeedContent {
       'id': 'di_sorulu_yuruyus',
       'title': {'tr': 'Sorulu yürüyüş', 'en': 'Question walk'},
       'body': {
-        'tr': 'Uzun bir yürüyüşe çıkın ve her köşe başında sırayla birbirinize bir soru sorun. Tek kural: cevaplar en az iki cümle.',
-        'en': 'Go for a long walk and take turns asking a question at every corner. One rule: answers must be at least two sentences.',
+        'tr': 'Kısa bir yürüyüşe çıkın. Sırayla merak ettiğiniz bir şeyi sorun; kısa cevap da olur, konu uzarsa rotayı uzatırsınız.',
+        'en': 'Go for a short walk. Take turns asking something you are curious about. Short answers are fine; extend the route if the conversation grows.',
       },
       'tags': ['disarida', 'ucretsiz', 'eglenceli'],
       'budget': 0,
@@ -2503,8 +2897,8 @@ abstract final class SeedContent {
       'id': 'di_mutfakta_dans',
       'title': {'tr': 'Mutfakta dans', 'en': 'Kitchen dance'},
       'body': {
-        'tr': 'Yemek yaparken bir şarkı açın ve mutfakta dans edin. Ne kadar beceriksiz, o kadar iyi.',
-        'en': 'Put on a song while you cook and dance in the kitchen. The clumsier, the better.',
+        'tr': 'Yemek hazırlarken sevdiğiniz bir şarkıyı açın. Mutfakta yer varsa iki dakika dans edin; adımları bilmek gerekmiyor.',
+        'en': 'Put on a song you like while preparing food. If there is room, dance in the kitchen for two minutes; no need to know the steps.',
       },
       'tags': ['evde', 'ucretsiz', 'kisa', 'spontane', 'romantik'],
       'budget': 0,
@@ -2514,8 +2908,8 @@ abstract final class SeedContent {
       'id': 'di_kutu_oyunu_turnuvasi',
       'title': {'tr': 'Kutu oyunu turnuvası', 'en': 'Board game tournament'},
       'body': {
-        'tr': 'Evdeki oyunları çıkarıp üç turluk bir turnuva yapın. Kaybeden ertesi sabah kahveyi hazırlasın.',
-        'en': 'Pull out whatever games you have and play a three-round tournament. The loser makes coffee the next morning.',
+        'tr': 'Evdeki oyunları çıkarıp üç turluk bir turnuva yapın. Sonraki oyunu kaybeden seçsin.',
+        'en': 'Bring out games you own for a three-round tournament. Let the person who lost choose the next game.',
       },
       'tags': ['evde', 'ucretsiz', 'eglenceli'],
       'budget': 0,
@@ -2569,8 +2963,8 @@ abstract final class SeedContent {
       'id': 'di_portre',
       'title': {'tr': 'Birbirinizin portresi', 'en': 'Portraits of each other'},
       'body': {
-        'tr': 'Kâğıt, kalem ve on dakika: birbirinizin portresini çizin. Sergileme kısmı zorunlu.',
-        'en': 'Paper, a pen and ten minutes: draw each other\'s portraits. The exhibition part is mandatory.',
+        'tr': 'Kâğıt, kalem ve on dakika ayırın. Birbirinizin portresini çizip gösterin. Ne kadar benzediğinden çok hangi ayrıntıyı yakaladığınız konuşulsun.',
+        'en': 'Set aside paper, pencils and ten minutes. Draw each other and show your portraits. Focus on the detail you captured rather than how closely the drawing resembles them.',
       },
       'tags': ['evde', 'ucretsiz', 'eglenceli', 'kisa'],
       'budget': 0,
@@ -2580,8 +2974,8 @@ abstract final class SeedContent {
       'id': 'di_ilk_otobus',
       'title': {'tr': 'İlk gelen otobüs', 'en': 'The first bus that comes'},
       'body': {
-        'tr': 'Durağa gidin, gelen ilk otobüse binin ve beş durak sonra inin. Orada ne bulursanız akşamın planı o.',
-        'en': 'Go to a stop, get on the first bus that comes and get off five stops later. Whatever you find there is the plan.',
+        'tr': 'Bir toplu taşıma rotası seçin ve daha önce inmediğiniz bir durakta inin. Dönüş yolunu önceden kontrol edip çevrede kısa bir tur atın.',
+        'en': 'Choose a public transport route and get off at a stop you have not explored. Check the way back first, then take a short walk nearby.',
       },
       'tags': ['disarida', 'dusuk_butce', 'spontane', 'eglenceli'],
       'budget': 1,
@@ -2751,8 +3145,8 @@ abstract final class SeedContent {
       'id': 'di_tanistiginiz_yer',
       'title': {'tr': 'Tanıştığınız yere dönüş', 'en': 'Back to where you met'},
       'body': {
-        'tr': 'İlk tanıştığınız ya da ilk buluştuğunuz yere geri gidin ve o günü sırayla kendi gözünüzden anlatın.',
-        'en': 'Go back to where you first met or first went out, and take turns telling that day from your own point of view.',
+        'tr': 'Mümkünse ilk tanıştığınız yere dönüp o günü anlatın. Uzaktaysanız haritada açın ya da o güne ait bir fotoğraf üzerinden konuşun.',
+        'en': 'If possible, revisit where you first met and tell the story. If apart, open it on a map or talk over a photo from that day.',
       },
       'tags': ['disarida', 'ucretsiz', 'romantik', 'kisa'],
       'budget': 0,
@@ -2773,8 +3167,8 @@ abstract final class SeedContent {
       'id': 'di_uzaktan_surpriz_kutu',
       'title': {'tr': 'Uzaktan sürpriz kutu', 'en': 'A surprise box from afar'},
       'body': {
-        'tr': 'Partnerine küçük bir kutu gönder: bir koku, sevdiği bir atıştırmalık, el yazısıyla bir not. Kutuyu açarken görüntülü arayın.',
-        'en': 'Send your partner a small box: a scent, a favorite snack, a handwritten note. Video call while they open it.',
+        'tr': 'Önce uygun bir teslim gününü konuşun. Sonra küçük bir paket hazırlayın: sevdiği bir atıştırmalık ve bir not yeter. Açarken arayabilir ya da fotoğraf paylaşabilirsiniz.',
+        'en': 'Agree on a suitable delivery day first. Prepare a small parcel: a favorite snack and a note are enough. Call while opening it or share a photo.',
       },
       'tags': ['uzak_mesafe', 'dusuk_butce', 'romantik'],
       'budget': 1,
@@ -2795,8 +3189,8 @@ abstract final class SeedContent {
       'id': 'di_bir_gece_kamp',
       'title': {'tr': 'Bir gece kamp', 'en': 'One night camping'},
       'body': {
-        'tr': 'Şehre yakın bir kamp alanında bir gece geçirin. Ateşin başında sırayla birbiriniz hakkındaki ilk izlenimlerinizi anlatın.',
-        'en': 'Spend a night at a campsite near the city. By the fire, take turns sharing your first impressions of each other.',
+        'tr': 'Ekipmanınız varsa yakın bir kamp alanında bir gece planlayın. Ulaşım ve alan ücretini kontrol edin; akşam bir içecek eşliğinde günün en komik anını anlatın.',
+        'en': 'If you have equipment, plan a night at a nearby campsite. Check transport and site costs, then share the funniest moment of the day over a drink.',
       },
       'tags': ['disarida', 'orta_butce', 'romantik'],
       'budget': 2,
@@ -2822,6 +3216,724 @@ abstract final class SeedContent {
       },
       'tags': ['evde', 'dusuk_butce', 'romantik'],
       'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_bitki_buyutun',
+      'title': {
+        'tr': 'Birlikte bir bitki büyütün',
+        'en': 'Grow a plant together',
+      },
+      'body': {
+        'tr': 'Bir saksı, biraz toprak ve tohum alın; birlikte ekip ona bir isim koyun. Sulama sırasını küçük bir çizelgeye yazın.',
+        'en': 'Get a pot, some soil and seeds; plant them together and give it a name. Write the watering turns on a little chart.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'romantik'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_ev_yapimi_pizza',
+      'title': {'tr': 'Ev yapımı pizza gecesi', 'en': 'Homemade pizza night'},
+      'body': {
+        'tr': 'Hamuru birlikte yoğurun, sonra ikiniz de pizzanın yarısını kendi zevkinize göre hazırlayın. Pişince yarımları takas edin.',
+        'en': 'Knead the dough together, then each top half the pizza your own way. Once it\'s baked, swap halves.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'yemek', 'eglenceli'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_yapboz_aksami',
+      'title': {'tr': 'Yapboz akşamı', 'en': 'Puzzle evening'},
+      'body': {
+        'tr': 'Bin parçalık bir yapboz açın, yanına çay demleyin. Bitmezse masada kalsın; bir sonraki akşam kaldığınız yerden devam.',
+        'en': 'Open a thousand-piece puzzle and brew some tea. If it isn\'t finished, leave it on the table and carry on another evening.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'eglenceli'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_soru_kavanozu',
+      'title': {'tr': 'Soru kavanozu', 'en': 'A jar of questions'},
+      'body': {
+        'tr': 'İkiniz de kendi kavanozunuza onar soru koyun. Yemekte ya da aramada sırayla bir soru çekip birbirinize sorun.',
+        'en': 'Each put ten questions in your own jar. At dinner or on a call, take turns drawing one and asking each other.',
+      },
+      'tags': ['evde', 'ucretsiz', 'kisa', 'romantik', 'uzak_mesafe'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_tatli_yarismasi',
+      'title': {'tr': 'Tatlı yarışması', 'en': 'Dessert contest'},
+      'body': {
+        'tr': 'Aynı malzemelerle ikiniz de ayrı bir tatlı yapın. Hakem siz olmayın: bir arkadaşa ya da komşuya tattırın.',
+        'en': 'Using the same ingredients, each of you makes a different dessert. Don\'t judge it yourselves: let a friend or a neighbor taste.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'yemek', 'eglenceli'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_gece_yuruyusu',
+      'title': {'tr': 'Gece yürüyüşü', 'en': 'Night walk'},
+      'body': {
+        'tr': 'Akşam yemeğinden sonra, şehir sakinleşince kısa bir yürüyüşe çıkın. Yol boyunca ışığı yanan pencerelerin ardındaki hayatları uydurun.',
+        'en': 'After dinner, once the city quiets down, go for a short walk. Along the way, make up the lives behind the lit windows.',
+      },
+      'tags': ['disarida', 'ucretsiz', 'kisa', 'romantik', 'spontane'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_ayni_kitap',
+      'title': {'tr': 'Aynı kitabı okuyun', 'en': 'Read the same book'},
+      'body': {
+        'tr': 'İkinizde de bulunan ya da ödünç alabileceğiniz kısa bir kitap seçin. Her bölümden sonra aklınızda kalan bir cümleyi paylaşın; aynı hızda okumak şart değil.',
+        'en': 'Choose a short book you both own or can borrow. Share a line after each chapter; you do not have to read at the same pace.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'kultur', 'uzak_mesafe'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_birlikte_antrenman',
+      'title': {'tr': 'Birlikte antrenman', 'en': 'Work out together'},
+      'body': {
+        'tr': 'Yirmi dakikalık bir antrenman yapın: biriniz hareketleri seçsin, diğeri süreyi tutsun. Yarıda sırayı değiştirin.',
+        'en': 'Do a twenty-minute workout: one of you picks the moves, the other keeps time. Switch halfway.',
+      },
+      'tags': ['evde', 'ucretsiz', 'kisa', 'eglenceli'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kagit_mektup',
+      'title': {'tr': 'Postayla bir mektup', 'en': 'A letter by post'},
+      'body': {
+        'tr': 'Aynı şehirde bile olsanız birbirinize postayla kısa bir mektup gönderin. Zarfın içine küçük bir sürpriz koyun.',
+        'en': 'Even if you live in the same city, send each other a short letter by post. Tuck a little surprise into the envelope.',
+      },
+      'tags': ['uzak_mesafe', 'dusuk_butce', 'romantik'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_doga_yuruyusu',
+      'title': {'tr': 'Doğa yürüyüşü', 'en': 'A nature hike'},
+      'body': {
+        'tr': 'Şehre yakın bir patikada yarım günlük bir yürüyüş yapın. Yanınıza sandviç, su ve bir termos çay alın; manzarası güzel bir yerde mola verin.',
+        'en': 'Take a half-day hike on a trail near the city. Bring sandwiches, water and a thermos of tea, and stop somewhere with a view.',
+      },
+      'tags': ['disarida', 'dusuk_butce', 'romantik'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_evde_karaoke',
+      'title': {'tr': 'Evde karaoke', 'en': 'Karaoke at home'},
+      'body': {
+        'tr': 'Şarkı sözlerini ekrana açın ve sırayla en utandığınız şarkıları söyleyin. Puan yok, alkış bol.',
+        'en': 'Put the lyrics up on a screen and take turns singing the songs you\'re most embarrassed by. No scores, lots of applause.',
+      },
+      'tags': ['evde', 'ucretsiz', 'eglenceli', 'spontane'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_uzaktan_sabah_kahvesi',
+      'title': {'tr': 'Uzaktan sabah kahvesi', 'en': 'Morning coffee, apart'},
+      'body': {
+        'tr': 'İkinizin de rahat olduğu bir sabah saatinde aramayı açın. Evdeki çay ya da kahvenizle günün planlarını konuşun; beş dakika da yeter.',
+        'en': 'Call at a morning time that works for both of you. Talk about your plans over tea or coffee at home; five minutes is enough.',
+      },
+      'tags': ['uzak_mesafe', 'evde', 'ucretsiz', 'kisa'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_su_kenari',
+      'title': {'tr': 'Su kenarında yürüyüş', 'en': 'A walk by the water'},
+      'body': {
+        'tr': 'Su kenarında kısa bir yürüyüşe çıkın. Her biriniz bir ses seçin: dalga, rüzgâr, kuş… Dönüşte hangisinin aklınızda kaldığını konuşun.',
+        'en': 'Take a short waterside walk. Each choose a sound: waves, wind, birds. On the way back, talk about which stayed with you.',
+      },
+      'tags': ['disarida', 'ucretsiz', 'kisa', 'romantik'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_yeni_kart_oyunu',
+      'title': {'tr': 'Yeni bir kart oyunu', 'en': 'A new card game'},
+      'body': {
+        'tr': 'Elinizdeki kartlarla oynanan, ikinizin de bilmediği bir oyun öğrenin. İlk eli deneme sayın; kuralları karıştırmak da akşamın hikâyesi olsun.',
+        'en': 'Learn a game neither of you knows using cards you already own. Treat the first round as practice; muddled rules can be part of the story.',
+      },
+      'tags': ['evde', 'ucretsiz', 'eglenceli', 'kisa'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_tren_yolculugu',
+      'title': {'tr': 'Kısa bir tren yolculuğu', 'en': 'A short train ride'},
+      'body': {
+        'tr': 'Yakındaki bir kasabaya ya da şehrin öbür ucuna trenle gidin. Yol boyunca pencereden gördüklerinizden bir hikâye uydurun.',
+        'en': 'Take a train to a nearby town or the other side of the city. On the way, make up a story from what you see out of the window.',
+      },
+      'tags': ['disarida', 'dusuk_butce', 'spontane'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_uzaktan_oyun_gecesi',
+      'title': {'tr': 'Uzaktan oyun gecesi', 'en': 'Game night, apart'},
+      'body': {
+        'tr': 'Telefonda oynanan ücretsiz bir kelime ya da kart oyunu seçin. Sesli aramayı açık bırakıp üç el oynayın; sonraki oyunu sırayla seçin.',
+        'en': 'Choose a free word or card game on your phones. Keep a voice call open for three rounds and take turns choosing the next game.',
+      },
+      'tags': ['uzak_mesafe', 'ucretsiz', 'eglenceli'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_tek_cicek',
+      'title': {'tr': 'Birbirinize tek bir çiçek', 'en': 'One flower each'},
+      'body': {
+        'tr': 'Bir çiçekçiye ya da pazara gidin, birbiriniz için tek bir çiçek seçin ve neden onu seçtiğinizi anlatın.',
+        'en': 'Go to a florist or a market, choose one flower for each other and say why you picked it.',
+      },
+      'tags': ['disarida', 'dusuk_butce', 'romantik', 'kisa'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_ortak_album',
+      'title': {
+        'tr': 'Ortak bir fotoğraf albümü',
+        'en': 'A shared photo album',
+      },
+      'body': {
+        'tr': 'Telefonlarınızdaki ortak fotoğraflardan en sevdiğiniz yirmisini seçip bastırın. Her birinin altına tek cümlelik bir not yazın.',
+        'en': 'Pick your twenty favorite photos of the two of you and get them printed. Write a one-line note under each.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'romantik'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_evde_festival',
+      'title': {
+        'tr': 'Evde mini festival',
+        'en': 'A mini film festival at home',
+      },
+      'body': {
+        'tr': 'Bir tema seçin (bir yönetmen, bir ülke ya da bir on yıl) ve bir hafta sonu boyunca üç film izleyin. Her filmden sonra birer cümlelik eleştiri yazın.',
+        'en': 'Choose a theme (a director, a country or a decade) and watch three films over a weekend. After each one, write a one-line review.',
+      },
+      'tags': ['evde', 'ucretsiz', 'kultur'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_mum_isigi',
+      'title': {
+        'tr': 'Mum ışığında akşam yemeği',
+        'en': 'Dinner by candlelight',
+      },
+      'body': {
+        'tr': 'Sıradan bir hafta içi akşamını özel kılın: en güzel tabakları çıkarın, mum yakın, müziği açın. Menü basit olabilir; masa özenli olsun.',
+        'en': 'Make an ordinary weeknight special: bring out your nicest plates, light a candle, put on some music. The menu can be simple; the table should be lovely.',
+      },
+      'tags': ['evde', 'dusuk_butce', 'romantik', 'yemek'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_mahalle_harfleri',
+      'title': {
+        'tr': 'Mahallenin harfleri',
+        'en': 'Letters of the neighborhood',
+      },
+      'body': {
+        'tr': 'Bir harf seçip kısa yürüyüşte o harfle başlayan üç şey bulun. Her biriniz en şaşırtıcı bulduğunuzu gösterin.',
+        'en': 'Choose a letter and find three things starting with it on a short walk. Each show your most surprising find.',
+      },
+      'tags': ['disarida', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_pencere_manzarasi',
+      'title': {
+        'tr': 'İki pencere, iki manzara',
+        'en': 'Two windows, two views',
+      },
+      'body': {
+        'tr': 'Kendi pencerelerinizden gördüğünüz bir ayrıntıyı birbirinize tarif edin. Fotoğraf paylaşmak yerine öbürünün çizmesini isteyin.',
+        'en': 'Describe a detail from your windows to each other. Instead of sharing a photo, have the other draw it.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_ucretsiz_etkinlik',
+      'title': {
+        'tr': 'Mahallenin etkinlik takvimi',
+        'en': 'The neighborhood event calendar',
+      },
+      'body': {
+        'tr': 'Yakınınızdaki ücretsiz bir söyleşi ya da açık hava etkinliğine bakın. Tarihi, erişimi ve dönüş yolunu kontrol edip birlikte katılın.',
+        'en': 'Look for a nearby free talk or outdoor event. Check the date, access and way back, then attend together.',
+      },
+      'tags': ['disarida', 'kultur', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_raf_hikayesi',
+      'title': {'tr': 'Rafın hikâyesi', 'en': 'The shelf story'},
+      'body': {
+        'tr': 'Evdeki raftan üç eşya seçip birbirinize hikâyelerini anlatın. Uzaktaysanız aramada gösterin; özel kalmasını istediğiniz eşyayı seçmeyin.',
+        'en': 'Choose three shelf objects at home and tell their stories. Show them on a call if apart; leave private things out.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'romantik', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_ses_haritasi',
+      'title': {'tr': 'Ses haritası', 'en': 'A sound map'},
+      'body': {
+        'tr': 'Yakında kısa bir yürüyüş yapıp üç farklı sesi not edin. Eve dönünce duyduğunuz sesleri sırayla taklit edin; öbürü hangi ses olduğunu tahmin etsin.',
+        'en': 'Take a short nearby walk and note three sounds. Back home, take turns imitating the sounds and let the other guess each one.',
+      },
+      'tags': ['disarida', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_dolap_menusu',
+      'title': {'tr': 'Dolaptan çıkan menü', 'en': 'The cupboard menu'},
+      'body': {
+        'tr': 'Evdeki malzemelerden üç tanesini seçin ve onlarla bir öğün hazırlayın. Uzaktaysanız kendi dolaplarınızdaki menüleri aramada karşılaştırın.',
+        'en': 'Choose three ingredients you already have and make a meal. If apart, compare your cupboard menus on a call.',
+      },
+      'tags': ['evde', 'yemek', 'uzak_mesafe', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_iki_masalci',
+      'title': {'tr': 'İki kişilik hikâye', 'en': 'A story for two'},
+      'body': {
+        'tr': 'Biriniz bir cümleyle başlasın, diğeri devam etsin. On cümle sonra hikâyeye birlikte ad koyun; sesli aramada da oynanır.',
+        'en': 'One starts with a sentence and the other continues. After ten sentences, name the story together; it works on a voice call.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_bes_kare_gun',
+      'title': {'tr': 'Bugün beş kare', 'en': 'Today in five pictures'},
+      'body': {
+        'tr': 'Gününüzden beş sıradan fotoğraf seçip akşam aramada anlatın. Başkalarının yüzlerini ya da özel bilgilerini paylaşmadan kendi ayrıntılarınızı gösterin.',
+        'en': 'Choose five ordinary photos from your day and explain them on an evening call. Show your own details without sharing others’ faces or private information.',
+      },
+      'tags': ['uzak_mesafe', 'evde', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_haritada_hayal',
+      'title': {'tr': 'Haritada bir gün', 'en': 'A day on the map'},
+      'body': {
+        'tr': 'Gitmek istediğiniz bir yeri haritada açın. Bir yürüyüş rotası ve dinlenme durağı seçip gelecekteki bir güne not edin.',
+        'en': 'Open a place you would like to visit on a map. Choose a walking route and a rest stop and save them for a future day.',
+      },
+      'tags': ['uzak_mesafe', 'evde', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_ters_playlist',
+      'title': {
+        'tr': 'Benim için seç, ben senin için',
+        'en': 'Choose for me, I choose for you',
+      },
+      'body': {
+        'tr': 'Her biriniz öbürünün seveceğini düşündüğünüz üç şarkı seçin. Ayrı ayrı dinleyip akşam en şaşırtan seçimi konuşun.',
+        'en': 'Each choose three songs you think the other would like. Listen separately and discuss the most surprising choice in the evening.',
+      },
+      'tags': ['uzak_mesafe', 'evde', 'romantik', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kelime_defteri',
+      'title': {'tr': 'Bizim küçük sözlüğümüz', 'en': 'Our little dictionary'},
+      'body': {
+        'tr': 'Sadece sizin anladığınız beş söz ya da şakayı yazın. Her birinin ilk çıktığı anı hatırlamaya çalışın; mesajla da yapabilirsiniz.',
+        'en': 'Write five phrases or jokes only you understand. Try to recall where each began; messaging works too.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'romantik', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_esya_silueti',
+      'title': {
+        'tr': 'Eşyayı gölgesinden bil',
+        'en': 'Guess the object by its shadow',
+      },
+      'body': {
+        'tr': 'Evdeki küçük bir eşyayı ışığın önüne tutup yalnızca gölgesini gösterin. Öbürü tahmin etsin; görüntülü aramada sırayla oynayın.',
+        'en': 'Hold a small object in front of a light and show only its shadow. Let the other guess; take turns on video.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_semt_renkleri',
+      'title': {
+        'tr': 'Aynı renk, ayrı sokak',
+        'en': 'Same color, different streets',
+      },
+      'body': {
+        'tr': 'Bir renk seçip kendi çevrenizde o renkte üç ayrıntı bulun. Sonra fotoğrafları aramada gösterin; acele ya da yarış yok.',
+        'en': 'Choose a color and find three details of it around you. Show the photos on a call afterward; no rush or competition.',
+      },
+      'tags': ['disarida', 'uzak_mesafe', 'eglenceli', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_on_dakika_cizim',
+      'title': {'tr': 'Tek çizgilik çizimler', 'en': 'One-line drawings'},
+      'body': {
+        'tr': 'Kalemi kâğıttan kaldırmadan bir kupa, bir anahtar ya da bir bitki çizin. Çizimlerinizi gösterip neye benzettiğinizi konuşun.',
+        'en': 'Draw a mug, key or plant without lifting the pencil. Show your drawings and talk about what they resemble.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'eglenceli', 'kisa', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_sanal_sergi',
+      'title': {
+        'tr': 'Aynı esere iki bakış',
+        'en': 'Two views of the same artwork',
+      },
+      'body': {
+        'tr': 'Ücretsiz erişilen bir çevrimiçi sergiyi birlikte açın. Aynı eseri seçip farklı ekranlardan ilk fark ettiğiniz ayrıntıyı anlatın.',
+        'en': 'Open a free online exhibition together. Choose one artwork and describe the first detail you notice from your separate screens.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'kultur', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_tersten_rota',
+      'title': {
+        'tr': 'Bildik yolu tersten',
+        'en': 'A familiar route in reverse',
+      },
+      'body': {
+        'tr': 'Her zamanki kısa yürüyüş rotanızın ters yönünden başlayın. Daha önce fark etmediğiniz bir ayrıntıyı birbirinize gösterin.',
+        'en': 'Start your usual short walking route in the opposite direction. Show each other a detail you had not noticed.',
+      },
+      'tags': ['disarida', 'kisa', 'spontane', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kutuphanede_secim',
+      'title': {'tr': 'Ödünç kitap seçimi', 'en': 'Choosing books to borrow'},
+      'body': {
+        'tr': 'Yakınınızda ücretsiz halk kütüphanesi varsa gidip birbiriniz için bir kitap seçin. Üyelik ve ödünç koşullarını önceden kontrol edin.',
+        'en': 'If there is a free public library nearby, choose a book for each other. Check membership and borrowing conditions ahead.',
+      },
+      'tags': ['disarida', 'kultur', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_eski_tarif_notu',
+      'title': {
+        'tr': 'Tarifin kenarındaki not',
+        'en': 'The note beside the recipe',
+      },
+      'body': {
+        'tr': 'Evde zaten yaptığınız bir tarifi birlikte yazın. Yanına kişisel küçük püf noktanızı ekleyin; uzaktaysanız ayrı notları karşılaştırın.',
+        'en': 'Write down a recipe you already make. Add your personal little tip; compare notes if apart.',
+      },
+      'tags': ['evde', 'yemek', 'uzak_mesafe', 'ucretsiz'],
+      'budget': 0,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_bir_tatli_iki_kasik',
+      'title': {
+        'tr': 'Bir tatlı, iki yorum',
+        'en': 'One dessert, two opinions',
+      },
+      'body': {
+        'tr': 'Önceden küçük bir bütçe belirleyin. İkinizin de merak ettiği bir tatlıyı paylaşın ve ilk lokmadan sonra neye benzediğini söyleyin.',
+        'en': 'Set a small budget first. Share a dessert you are both curious about and describe what the first bite reminds you of.',
+      },
+      'tags': ['disarida', 'yemek', 'romantik', 'kisa', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_sahaf_kapaklari',
+      'title': {'tr': 'Sahafta kapak oyunu', 'en': 'The book-cover game'},
+      'body': {
+        'tr': 'Bir sahafta üç kapağa bakıp kitapların konusunu tahmin edin. Sonra arka kapakları okuyun; almak isterseniz önceden küçük bir sınır koyun.',
+        'en': 'Guess the plot of three books from their covers at a secondhand shop, then read the blurbs. Set a small limit first if buying.',
+      },
+      'tags': ['disarida', 'kultur', 'eglenceli', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_feribot_molasi',
+      'title': {'tr': 'Suyun üstünde bir mola', 'en': 'A break on the water'},
+      'body': {
+        'tr': 'Yakınınızda yolcu vapuru ya da feribot varsa kısa bir hat seçin. Gidiş dönüş ücretini ve saatleri kontrol edip manzarayı paylaşın.',
+        'en': 'If a passenger ferry is nearby, choose a short route. Check return fares and times, then enjoy the view together.',
+      },
+      'tags': ['disarida', 'romantik', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_firin_secimi',
+      'title': {
+        'tr': 'Fırından iki küçük keşif',
+        'en': 'Two little bakery discoveries',
+      },
+      'body': {
+        'tr': 'Mahallenizdeki fırında birer küçük şey seçin. Tanıdık olanla yeni olanı paylaşın; sonra hangisini yeniden alacağınızı konuşun.',
+        'en': 'Choose a small item each at a neighborhood bakery. Share a familiar one and a new one, then discuss what you would buy again.',
+      },
+      'tags': ['disarida', 'yemek', 'kisa', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kartpostal_yazisi',
+      'title': {'tr': 'Kendimize kartpostal', 'en': 'A postcard to ourselves'},
+      'body': {
+        'tr': 'Ucuz bir kartpostal ya da boş kart seçin. Bugünkü hâlinize birkaç satır yazın; uzaktaysanız birbirinize postayla gönderebilirsiniz.',
+        'en': 'Choose an inexpensive postcard or blank card. Write a few lines about today; mail them to each other if apart.',
+      },
+      'tags': ['evde', 'romantik', 'uzak_mesafe', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_cay_tadimi',
+      'title': {'tr': 'İki çay, iki fincan', 'en': 'Two teas, two cups'},
+      'body': {
+        'tr': 'Küçük paketlerde iki farklı çay seçin. Demleyip sırayla kokusunu ve tadını tarif edin; uzaktaysanız aynı çaylarla arama açın.',
+        'en': 'Choose two teas in small packs. Brew them and describe the aroma and taste; use the same teas on a call if apart.',
+      },
+      'tags': ['evde', 'yemek', 'uzak_mesafe', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_pazar_tek_urun',
+      'title': {'tr': 'Pazardan tek ürün', 'en': 'One market ingredient'},
+      'body': {
+        'tr': 'Semt pazarından mevsimlik tek bir ürün seçin. Eve dönüp onu iki farklı şekilde hazırlayın; önce ne kadar alacağınızı konuşun.',
+        'en': 'Choose one seasonal ingredient at a market. Prepare it two ways at home; agree on how much to buy first.',
+      },
+      'tags': ['disarida', 'yemek', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_minik_foto_baski',
+      'title': {'tr': 'Fotoğraftan ayraç', 'en': 'A bookmark from a photo'},
+      'body': {
+        'tr': 'İkinizin de beğendiği bir fotoğrafı küçük boy bastırın. Evdeki kâğıtla iki kitap ayracı yapın; uzaktaysanız aynı fotoğrafı ayrı ayrı kullanabilirsiniz.',
+        'en': 'Print a small photo you both like. Use paper at home to make two bookmarks; if apart, use the same photo separately.',
+      },
+      'tags': ['evde', 'romantik', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kucuk_surpriz_teslim',
+      'title': {
+        'tr': 'Aynı saatte küçük bir tat',
+        'en': 'A little taste at the same time',
+      },
+      'body': {
+        'tr': 'İkiniz de isterseniz küçük bir bütçe belirleyip kendi adresinize aynı türden bir tatlı söyleyin. Teslim saatleri farklıysa bekletmek yerine sonra aramada tadını konuşun.',
+        'en': 'If you both like, set a small budget and order the same kind of dessert to your own addresses. If deliveries differ, compare tastes on a call later instead of waiting.',
+      },
+      'tags': ['uzak_mesafe', 'yemek', 'romantik', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_iki_kisilik_simit',
+      'title': {
+        'tr': 'Yolda kahvaltı molası',
+        'en': 'A breakfast break on the way',
+      },
+      'body': {
+        'tr': 'Simit ya da küçük bir hamur işi alıp oturabileceğiniz yakın bir yere gidin. Çayınızı evden getirebilir, kısa bir sabah molası yapabilirsiniz.',
+        'en': 'Buy a simit or small pastry and head to a nearby place to sit. Bring tea from home for a short morning break.',
+      },
+      'tags': ['disarida', 'yemek', 'kisa', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kucuk_tohum_takas',
+      'title': {'tr': 'İki küçük saksı', 'en': 'Two little pots'},
+      'body': {
+        'tr': 'Birbiriniz için küçük bir bitki seçin. Ayrı şehirlerdeyseniz aynı türden alın; bir hafta sonra nasıl gittiğini fotoğrafla paylaşın.',
+        'en': 'Choose a small plant for each other. In different cities, buy the same kind and share a photo of its progress a week later.',
+      },
+      'tags': ['evde', 'uzak_mesafe', 'romantik', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_muze_kucuk_rota',
+      'title': {'tr': 'Müzede üç durak', 'en': 'Three museum stops'},
+      'body': {
+        'tr': 'Uygun ücretli bir müze bulup yalnızca üç eser seçin. Açılış saatini ve bilet koşulunu kontrol edin; çıkışta eserleri sıraya koyun.',
+        'en': 'Find an affordable museum and choose just three exhibits. Check opening hours and ticket terms, then rank your favorites afterward.',
+      },
+      'tags': ['disarida', 'kultur', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_iki_malzeme_tatli',
+      'title': {
+        'tr': 'İki malzemeyle tatlı',
+        'en': 'Dessert with two ingredients',
+      },
+      'body': {
+        'tr': 'Bütçenize uyan iki ana malzemeli bir tarif bulun. Birlikte ya da görüntülü aramada yapın; süslemenin malzemeleri artırmasına gerek yok.',
+        'en': 'Find a dessert with two main ingredients within your budget. Make it together or on video; decorating need not add more ingredients.',
+      },
+      'tags': ['evde', 'yemek', 'uzak_mesafe', 'dusuk_butce'],
+      'budget': 1,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_bowling_ilk_tur',
+      'title': {
+        'tr': 'Skordan önce ilk tur',
+        'en': 'The first round before the score',
+      },
+      'body': {
+        'tr': 'Uygun bir saat için bowling ya da benzeri bir oyun etkinliği seçin. Fiyatı önceden kontrol edin ve ilk turu sadece deneme sayın.',
+        'en': 'Choose bowling or a similar game at a suitable time. Check prices ahead and treat the first round as practice.',
+      },
+      'tags': ['disarida', 'eglenceli', 'orta_butce'],
+      'budget': 2,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_resim_atolyesi',
+      'title': {'tr': 'Birlikte renk denemesi', 'en': 'Trying colors together'},
+      'body': {
+        'tr': 'Başlangıç düzeyinde bir resim atölyesi bulun. Malzemelerin ücrete dahil olup olmadığını kontrol edin; ikiniz de aynı manzarayı farklı çizin.',
+        'en': 'Find a beginner painting workshop. Check whether materials are included and paint different versions of the same view.',
+      },
+      'tags': ['disarida', 'kultur', 'orta_butce'],
+      'budget': 2,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_matine_sohbeti',
+      'title': {'tr': 'Gündüz tiyatrosu', 'en': 'A daytime play'},
+      'body': {
+        'tr': 'Gündüz seanslı bir tiyatro oyunu seçin. Bileti ve dönüşü önceden planlayın; çıkınca aklınızda kalan sahneyi konuşun.',
+        'en': 'Choose a daytime theater performance. Plan tickets and travel ahead, then discuss the scene that stayed with you.',
+      },
+      'tags': ['disarida', 'kultur', 'orta_butce'],
+      'budget': 2,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_farkli_mutfak',
+      'title': {
+        'tr': 'Yeni bir mutfağa ilk bakış',
+        'en': 'A first taste of a new cuisine',
+      },
+      'body': {
+        'tr': 'İkinizin de pek bilmediği bir mutfaktan yemek deneyin. Menü ve bütçeye önceden bakıp paylaşabileceğiniz iki tabak seçin.',
+        'en': 'Try a cuisine neither knows well. Check the menu and budget first and choose two dishes you can share.',
+      },
+      'tags': ['disarida', 'yemek', 'orta_butce'],
+      'budget': 2,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_trenle_gunubirlik',
+      'title': {
+        'tr': 'Rayların götürdüğü kasaba',
+        'en': 'A town along the rails',
+      },
+      'body': {
+        'tr': 'Trenle ulaşabileceğiniz küçük bir kasaba seçin. Varınca bir yerel fırın ve kısa yürüyüş rotası keşfedin. Gidiş dönüş biletini ve saatleri önceden kontrol edin.',
+        'en': 'Choose a small town reachable by train. Discover a local bakery and a short walking route. Check return tickets and times beforehand.',
+      },
+      'tags': ['disarida', 'spontane', 'orta_butce'],
+      'budget': 2,
+      'is_premium': true,
+    },
+    {
+      'id': 'di_acik_hava_sinema',
+      'title': {'tr': 'Açık havada film', 'en': 'An outdoor film'},
+      'body': {
+        'tr': 'Mevsime uygun bir açık hava gösterimi bulun. Bilet, oturma düzeni ve hava durumuna bakın; yanınıza ince bir kat alın.',
+        'en': 'Find an outdoor screening suitable for the season. Check tickets, seating and weather, and bring a light layer.',
+      },
+      'tags': ['disarida', 'kultur', 'romantik', 'orta_butce'],
+      'budget': 2,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kahve_atolyesi',
+      'title': {
+        'tr': 'Kahvenin küçük ayrıntıları',
+        'en': 'The small details of coffee',
+      },
+      'body': {
+        'tr': 'Kısa bir kahve hazırlama atölyesine katılın. Sonra evde elinizdeki yöntemle bir fincan yapıp öğrendiğiniz tek ayrıntıyı deneyin.',
+        'en': 'Join a short coffee-making workshop. Later make a cup with what you have at home and try one detail you learned.',
+      },
+      'tags': ['disarida', 'yemek', 'orta_butce'],
+      'budget': 2,
+      'is_premium': false,
+    },
+    {
+      'id': 'di_kacis_oyunu',
+      'title': {
+        'tr': 'Birlikte ipucu arama',
+        'en': 'Looking for clues together',
+      },
+      'body': {
+        'tr': 'İkinizin de rahat edeceği bir bulmaca ya da kaçış oyunu etkinliği seçin. İçeriği ve kişi başı ücreti kontrol edin; çıkınca farklı fark ettiğiniz ipuçlarını konuşun.',
+        'en': 'Choose a puzzle or escape-game activity you both feel comfortable with. Check content and cost per person, then discuss the clues each noticed.',
+      },
+      'tags': ['disarida', 'eglenceli', 'orta_butce'],
+      'budget': 2,
       'is_premium': true,
     },
   ];

@@ -1,0 +1,1679 @@
+{
+  "game_types": {},
+  "content_packs": {},
+  "questions": {
+    "d_044": {
+      "prompt": {
+        "tr": "Kalabalık bir ortamda ne kadar rahat edersin?",
+        "en": "How comfortable are you in a crowded setting?"
+      },
+      "scale_labels": {
+        "min": {
+          "tr": "Pek rahat değilim",
+          "en": "Not very comfortable"
+        },
+        "max": {
+          "tr": "Çok rahatım",
+          "en": "Very comfortable"
+        }
+      }
+    },
+    "d_082": {
+      "prompt": {
+        "tr": "Bugün keyfin nasıl?",
+        "en": "How is your mood today?"
+      },
+      "scale_labels": {
+        "min": {
+          "tr": "Keyifsizim",
+          "en": "Feeling low"
+        },
+        "max": {
+          "tr": "Keyfim yerinde",
+          "en": "Feeling good"
+        }
+      }
+    },
+    "d_171": {
+      "prompt": {
+        "tr": "Bugün yeni bir plan yapmaya ne kadar hâlin var?",
+        "en": "How much energy do you have for a new plan today?"
+      },
+      "scale_labels": {
+        "min": {
+          "tr": "Hiç hâlim yok",
+          "en": "No energy for it"
+        },
+        "max": {
+          "tr": "Hazırım",
+          "en": "Ready for it"
+        }
+      }
+    },
+    "pr_eglenceli_02": {
+      "prompt": {
+        "tr": "Bir filmde ağlama ihtimalin ne kadar?",
+        "en": "How likely are you to cry during a film?"
+      },
+      "scale_labels": {
+        "min": {
+          "tr": "Hiç olası değil",
+          "en": "Very unlikely"
+        },
+        "max": {
+          "tr": "Çok olası",
+          "en": "Very likely"
+        }
+      }
+    },
+    "rg_kiskanclik_06": {
+      "prompt": {
+        "tr": "Partnerinin paylaşmak istediği eski bir ilişki anısını dinlemek.",
+        "en": "Listening to an old relationship memory your partner chooses to share."
+      }
+    },
+    "wwyd_birlikte_yasam_02": {
+      "prompt": {
+        "tr": "Birlikte yaşadığınızı düşün. Evde misafir kalacak ama senin sınav haftan. Ne yaparsın?",
+        "en": "Imagine living together. A guest will stay during your exam week. What do you do?"
+      }
+    },
+    "tot_aile_03": {
+      "prompt": {
+        "tr": "Aile ziyareti: bayramdan önce / bayramdan sonra?",
+        "en": "For family time: before the holiday or after the holiday?"
+      }
+    },
+    "tot_gelecek_07": {
+      "prompt": {
+        "tr": "Yaşayacağın yerde: her yere yürümek / iyi toplu taşıma?",
+        "en": "For future plans: walking distance or good public transport?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Her yere yürümek",
+            "en": "Walking everywhere"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "İyi toplu taşıma",
+            "en": "Good public transport"
+          }
+        }
+      ]
+    },
+    "tot_para_01": {
+      "prompt": {
+        "tr": "Market alışverişinde: listeyle alışveriş / raflara bakarak?",
+        "en": "For money and spending: shopping with a list or browsing shelves?"
+      }
+    },
+    "tot_para_02": {
+      "prompt": {
+        "tr": "Hediye için: tek büyük hediye / birkaç küçük hediye?",
+        "en": "For money and spending: one big gift or several small gifts?"
+      }
+    },
+    "tot_para_03": {
+      "prompt": {
+        "tr": "Harcama takibinde: günlük not / ay sonu özeti?",
+        "en": "For money and spending: daily notes or month-end summary?"
+      }
+    },
+    "tot_para_04": {
+      "prompt": {
+        "tr": "Bir alışverişte: kargo beklemek / gidip almak?",
+        "en": "For money and spending: waiting for delivery or picking it up?"
+      }
+    },
+    "tot_para_05": {
+      "prompt": {
+        "tr": "Bir eşya gerektiğinde: tamir ettirmek / ikinci el almak?",
+        "en": "For money and spending: repair it or buy secondhand?"
+      }
+    },
+    "tot_para_06": {
+      "prompt": {
+        "tr": "Birikim hedefinde: gezi için birikim / hobi için birikim?",
+        "en": "For money and spending: save for a trip or save for a hobby?"
+      }
+    },
+    "tot_para_07": {
+      "prompt": {
+        "tr": "Bütçe planında: haftalık bütçe / aylık bütçe?",
+        "en": "For money and spending: weekly budget or monthly budget?"
+      }
+    },
+    "tot_para_08": {
+      "prompt": {
+        "tr": "Bir hesabı paylaşırken: sırayla ödeme / o anda paylaşma?",
+        "en": "For money and spending: take turns paying or split it then?"
+      }
+    },
+    "tot_aile_01": {
+      "prompt": {
+        "tr": "Haberleşirken: kısa arama / uzun mesaj?",
+        "en": "For family time: a short call or a long message?"
+      }
+    },
+    "tot_aile_02": {
+      "prompt": {
+        "tr": "Aileyle görüşürken: ev ziyareti / dışarıda buluşma?",
+        "en": "For family time: home visit or meet outside?"
+      }
+    },
+    "tot_aile_04": {
+      "prompt": {
+        "tr": "Bir ziyarette: tarif öğrenmek / fotoğraflara bakmak?",
+        "en": "For family time: learn a recipe or look at photos?"
+      }
+    },
+    "tot_aile_05": {
+      "prompt": {
+        "tr": "Aile buluşmasında: hep aynı sofra / yeni bir yer?",
+        "en": "For family time: a familiar table or somewhere new?"
+      }
+    },
+    "tot_aile_06": {
+      "prompt": {
+        "tr": "Birlikte vakit geçirirken: birlikte yemek / birlikte yürüyüş?",
+        "en": "For family time: a meal together or a walk together?"
+      }
+    },
+    "tot_aile_07": {
+      "prompt": {
+        "tr": "Bir ziyaret planında: önceden saat / o gün haberleşme?",
+        "en": "For family time: set a time ahead or arrange it that day?"
+      }
+    },
+    "tot_aile_08": {
+      "prompt": {
+        "tr": "Aileyle bir akşam: hikâye dinlemek / oyun oynamak?",
+        "en": "For family time: listen to stories or play games?"
+      }
+    },
+    "tot_kariyer_01": {
+      "prompt": {
+        "tr": "Çalışırken: sessiz çalışma / müzikle çalışma?",
+        "en": "For work or study: work in quiet or work with music?"
+      }
+    },
+    "tot_kariyer_02": {
+      "prompt": {
+        "tr": "Yeni konu öğrenirken: sabah öğrenmek / akşam öğrenmek?",
+        "en": "For work or study: learn in the morning or learn in the evening?"
+      }
+    },
+    "tot_kariyer_03": {
+      "prompt": {
+        "tr": "Not alırken: kâğıt not / telefon notu?",
+        "en": "For work or study: paper notes or phone notes?"
+      }
+    },
+    "tot_kariyer_04": {
+      "prompt": {
+        "tr": "Mola düzeninde: tek uzun mola / birkaç kısa mola?",
+        "en": "For work or study: one long break or several short breaks?"
+      }
+    },
+    "tot_kariyer_05": {
+      "prompt": {
+        "tr": "Ders çalışırken: evde ders / kütüphanede ders?",
+        "en": "For work or study: study at home or study at a library?"
+      }
+    },
+    "tot_kariyer_06": {
+      "prompt": {
+        "tr": "İşe başlarken: önce kolay iş / önce zor iş?",
+        "en": "For work or study: easy task first or hard task first?"
+      }
+    },
+    "tot_kariyer_07": {
+      "prompt": {
+        "tr": "Fikir geliştirirken: yazarak düşünmek / konuşarak düşünmek?",
+        "en": "For work or study: think by writing or think by talking?"
+      }
+    },
+    "tot_kariyer_08": {
+      "prompt": {
+        "tr": "Öğrenme düzeninde: küçük çalışma grubu / kendi başına?",
+        "en": "For work or study: small study group or on your own?"
+      }
+    },
+    "tot_sosyal_hayat_01": {
+      "prompt": {
+        "tr": "Konsere giderken: konsere erken / başlama saatinde?",
+        "en": "For social plans: early to a concert or at starting time?"
+      }
+    },
+    "tot_sosyal_hayat_02": {
+      "prompt": {
+        "tr": "Arkadaşlarla: oyun buluşması / yemek buluşması?",
+        "en": "For social plans: game gathering or meal gathering?"
+      }
+    },
+    "tot_sosyal_hayat_03": {
+      "prompt": {
+        "tr": "Fotoğraf paylaşırken: story atmak / gruba göndermek?",
+        "en": "For social plans: post a story or send to the group?"
+      }
+    },
+    "tot_sosyal_hayat_04": {
+      "prompt": {
+        "tr": "Bir buluşmada: evde ağırlamak / dışarıda buluşmak?",
+        "en": "For social plans: host at home or meet outside?"
+      }
+    },
+    "tot_sosyal_hayat_05": {
+      "prompt": {
+        "tr": "Arkadaş planında: az kişi / büyük grup?",
+        "en": "For social plans: few people or a big group?"
+      }
+    },
+    "tot_sosyal_hayat_06": {
+      "prompt": {
+        "tr": "Bir araya gelince: uzun sofra / kısa kahve?",
+        "en": "For social plans: a long meal or a short coffee?"
+      }
+    },
+    "tot_sosyal_hayat_07": {
+      "prompt": {
+        "tr": "Buluşmada: yeni arkadaşlarla / eski dostlarla?",
+        "en": "For social plans: with new friends or with old friends?"
+      }
+    },
+    "tot_sosyal_hayat_08": {
+      "prompt": {
+        "tr": "Birlikte vakit geçirirken: bir etkinlik / sadece sohbet?",
+        "en": "For social plans: an activity or just chat?"
+      }
+    },
+    "tot_evlilik_01": {
+      "prompt": {
+        "tr": "Bir nikâh düşünsen: gündüz nikâhı / akşam nikâhı?",
+        "en": "For an imagined celebration: daytime ceremony or evening ceremony?"
+      }
+    },
+    "tot_evlilik_02": {
+      "prompt": {
+        "tr": "Bir davet hazırlasan: dijital davet / kâğıt davet?",
+        "en": "For an imagined celebration: digital invitation or paper invitation?"
+      }
+    },
+    "tot_evlilik_03": {
+      "prompt": {
+        "tr": "Bir kutlamanın tatlısı: küçük pasta / paylaşılan tatlı?",
+        "en": "For an imagined celebration: small cake or shared dessert?"
+      }
+    },
+    "tot_evlilik_04": {
+      "prompt": {
+        "tr": "Bir kutlamanın müziği: canlı müzik / kendi listemiz?",
+        "en": "For an imagined celebration: live music or our playlist?"
+      }
+    },
+    "tot_evlilik_05": {
+      "prompt": {
+        "tr": "Bir kutlamanın fotoğrafları: masa fotoğrafı / doğal kareler?",
+        "en": "For an imagined celebration: table photos or candid photos?"
+      }
+    },
+    "tot_evlilik_06": {
+      "prompt": {
+        "tr": "Bir kutlamada söz alsan: kısa konuşma / uzun teşekkür?",
+        "en": "For an imagined celebration: short speech or long thank-you?"
+      }
+    },
+    "tot_evlilik_07": {
+      "prompt": {
+        "tr": "Bir nikâhtan sonra: aynı gün gezi / sonra tatil?",
+        "en": "For an imagined celebration: trip that day or holiday later?"
+      }
+    },
+    "tot_evlilik_08": {
+      "prompt": {
+        "tr": "Bir kutlamanın yeri: bahçede kutlama / içeride kutlama?",
+        "en": "For an imagined celebration: garden celebration or indoor celebration?"
+      }
+    },
+    "tot_gelecek_01": {
+      "prompt": {
+        "tr": "Yaşamak istediğin yerde: şehre yakın / doğaya yakın?",
+        "en": "For future plans: near the city or near nature?"
+      }
+    },
+    "tot_gelecek_02": {
+      "prompt": {
+        "tr": "Yeni bir beceri için: yeni dil / yeni zanaat?",
+        "en": "For future plans: a new language or a new craft?"
+      }
+    },
+    "tot_gelecek_03": {
+      "prompt": {
+        "tr": "Bir taşınma düşünsen: bir yıllık deneme / kalıcı taşınma?",
+        "en": "For future plans: one-year trial or permanent move?"
+      }
+    },
+    "tot_gelecek_04": {
+      "prompt": {
+        "tr": "Hayalindeki evde: küçük bahçe / geniş balkon?",
+        "en": "For future plans: small garden or big balcony?"
+      }
+    },
+    "tot_gelecek_05": {
+      "prompt": {
+        "tr": "Gezi planında: uzun tek gezi / kısa birkaç gezi?",
+        "en": "For future plans: one long trip or several short trips?"
+      }
+    },
+    "tot_gelecek_06": {
+      "prompt": {
+        "tr": "Yeni bir uğraşta: birlikte proje / ayrı uğraşlar?",
+        "en": "For future plans: joint project or separate interests?"
+      }
+    },
+    "tot_gelecek_08": {
+      "prompt": {
+        "tr": "Gelecekte günlük hayatın: esnek takvim / sabit düzen?",
+        "en": "For future plans: flexible schedule or fixed routine?"
+      }
+    },
+    "pr_eglenceli_11": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kedilerle ilgili kural",
+            "en": "A rule about cats"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yemekle ilgili kural",
+            "en": "A rule about food"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Oyunla ilgili kural",
+            "en": "A rule about games"
+          }
+        }
+      ]
+    },
+    "pr_romantik_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Tuzlu bir şey",
+            "en": "Something savory"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Tatlı bir şey",
+            "en": "Something sweet"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Meyve",
+            "en": "Fruit"
+          }
+        }
+      ]
+    },
+    "pr_romantik_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Sessiz bir köşe",
+            "en": "A quiet corner"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Manzaralı bir yer",
+            "en": "Somewhere with a view"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Hareketli bir sokak",
+            "en": "A lively street"
+          }
+        }
+      ]
+    },
+    "pr_romantik_09": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Sıcak bir şey",
+            "en": "Something warm"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Peynir ve zeytin",
+            "en": "Cheese and olives"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Meyve",
+            "en": "Fruit"
+          }
+        }
+      ]
+    },
+    "pr_anilar_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Evde odama çekilirdim",
+            "en": "In my room at home"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yolda olurdum",
+            "en": "On my way somewhere"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir molada olurdum",
+            "en": "On a break"
+          }
+        }
+      ]
+    },
+    "pr_derin_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yakın bir arkadaşım",
+            "en": "A close friend"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Beni büyüten biri",
+            "en": "Someone who raised me"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Sen",
+            "en": "You"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Cesaret veren bir cümleyi hatırlıyor musun?",
+        "en": "Do you remember an encouraging sentence?"
+      }
+    },
+    "pr_derin_09": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Biraz düşünmek istiyorum",
+            "en": "I want to think a bit"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bunu sonra konuşalım",
+            "en": "Let us discuss it later"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Şimdilik kendime kalsın",
+            "en": "I will keep it to myself for now"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "O cümlenin rahatça kabul edilmesi sana nasıl gelir?",
+        "en": "How would it feel if that sentence were readily accepted?"
+      }
+    },
+    "pr_iletisim_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Önce planlarım",
+            "en": "Plan it first"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Doğaçlarım",
+            "en": "Improvise"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kısa kısa gönderirim",
+            "en": "Send it in short parts"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Yazmakla sesli anlatmak hangi konuda değişiyor?",
+        "en": "What topics make writing differ from speaking for you?"
+      }
+    },
+    "pr_iletisim_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kaldığım yere dönerim",
+            "en": "Return to where I was"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Sonra devam ederim",
+            "en": "Continue later"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kısa bir özet yaparım",
+            "en": "Give a short recap"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Cümlene dönmene hangi işaret yardımcı olur?",
+        "en": "What cue helps you return to your sentence?"
+      }
+    },
+    "pr_iletisim_10": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yürürken",
+            "en": "On a walk"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Sakin bir masada",
+            "en": "At a quiet table"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kısa bir aramada",
+            "en": "On a short call"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "O ortamda konuşmayı kolaylaştıran ne?",
+        "en": "What makes talking easier in that setting?"
+      }
+    },
+    "pr_iletisim_11": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bir saat seçerim",
+            "en": "Choose a time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kısa not bırakırım",
+            "en": "Leave a short note"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Müsait olunca yazarım",
+            "en": "Write when free"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Ne kadar ara vermek sana yeter?",
+        "en": "How long a break would be enough for you?"
+      }
+    },
+    "pr_birlikte_yasam_01": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Müzik",
+            "en": "Music"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Sohbet kaydı",
+            "en": "A spoken recording"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Sessizlik",
+            "en": "Quiet"
+          }
+        }
+      ]
+    },
+    "pr_birlikte_yasam_03": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Mutfağı",
+            "en": "The kitchen"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Girişi",
+            "en": "The entrance"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Oturma yerini",
+            "en": "The sitting area"
+          }
+        }
+      ]
+    },
+    "pr_birlikte_yasam_04": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bir şey dinlerim",
+            "en": "Listen to something"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bir şey izlerim",
+            "en": "Watch something"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Sessizce bitiririm",
+            "en": "Finish in quiet"
+          }
+        }
+      ]
+    },
+    "pr_birlikte_yasam_05": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Işığa",
+            "en": "The light"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Sessizliğe",
+            "en": "The quiet"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Masanın yerine",
+            "en": "Desk position"
+          }
+        }
+      ]
+    },
+    "pr_sosyal_hayat_02": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ev sahibine",
+            "en": "The host"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yanımdaki arkadaşa",
+            "en": "The friend beside me"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Sana",
+            "en": "You"
+          }
+        }
+      ]
+    },
+    "pr_sosyal_hayat_03": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Masaya, ekranı aşağı",
+            "en": "On the table, face down"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Çantama",
+            "en": "In my bag"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Cebime",
+            "en": "In my pocket"
+          }
+        }
+      ]
+    },
+    "pr_sosyal_hayat_04": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ortak tanıdıklardan",
+            "en": "Mutual friends"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "O günkü etkinlikten",
+            "en": "The day’s activity"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Müzik ya da filmden",
+            "en": "Music or film"
+          }
+        }
+      ]
+    },
+    "pr_sosyal_hayat_05": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ayakta",
+            "en": "Standing"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Oturarak",
+            "en": "Sitting"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Mekâna göre",
+            "en": "Depends on the venue"
+          }
+        }
+      ]
+    },
+    "pr_uzak_mesafe_06": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Koltuk",
+            "en": "The couch"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Masa başı",
+            "en": "At the desk"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Pencere yanı",
+            "en": "By the window"
+          }
+        }
+      ]
+    },
+    "pr_uzak_mesafe_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yediğim bir şeyi",
+            "en": "Something I ate"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yol manzarasını",
+            "en": "A view on the way"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Yaptığım bir işi",
+            "en": "Something I did"
+          }
+        }
+      ]
+    },
+    "pr_uzak_mesafe_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şarj aleti",
+            "en": "A charger"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kıyafet",
+            "en": "Clothes"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Küçük bir hediye",
+            "en": "A small gift"
+          }
+        }
+      ]
+    },
+    "pr_uzak_mesafe_09": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Günümün ayrıntısı",
+            "en": "A detail from my day"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Aklımdaki soru",
+            "en": "A question on my mind"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Yeni gördüğüm şey",
+            "en": "Something new I saw"
+          }
+        }
+      ]
+    },
+    "pr_gelecek_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Market",
+            "en": "A grocery store"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yürüyüş yeri",
+            "en": "A walking spot"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kütüphane",
+            "en": "A library"
+          }
+        }
+      ]
+    },
+    "pr_gelecek_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yolda beklemek",
+            "en": "Waiting on the road"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ekrana bakmak",
+            "en": "Looking at screens"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "İşleri yetiştirmek",
+            "en": "Rushing to finish tasks"
+          }
+        }
+      ]
+    },
+    "pr_gelecek_10": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Market",
+            "en": "A grocery store"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Park",
+            "en": "A park"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir dostumun evi",
+            "en": "A friend’s home"
+          }
+        }
+      ]
+    },
+    "pr_para_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Önceki fiyatıyla",
+            "en": "Its previous price"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ne kadar kullanacağımla",
+            "en": "How much I will use it"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Benzer ürünlerle",
+            "en": "Similar products"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Bu ölçüyü en son ne alırken kullandın?",
+        "en": "What did you last buy using that comparison?"
+      }
+    },
+    "pr_para_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ayın diğer harcamalarını",
+            "en": "Other monthly expenses"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kargonun ücretini",
+            "en": "Delivery cost"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kutlama planını",
+            "en": "The celebration plan"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Bir hediyenin masrafını önceden konuşmak sana nasıl gelir?",
+        "en": "How does talking about gift cost ahead of time feel?"
+      }
+    },
+    "pr_para_11": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Paket yemek",
+            "en": "Takeaway"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Küçük alışverişler",
+            "en": "Small purchases"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Ücretli etkinlikler",
+            "en": "Paid activities"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Azaltmak istemediğin küçük keyif ne?",
+        "en": "What small pleasure would you not want to cut?"
+      }
+    },
+    "pr_aile_06": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kimlerin geleceğini",
+            "en": "Who will be there"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ne kadar kalacağımızı",
+            "en": "How long we will stay"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Yemek saatini",
+            "en": "Mealtime"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Bu ayrıntıyı bilmek neyi kolaylaştırır?",
+        "en": "What would knowing that detail make easier?"
+      }
+    },
+    "pr_aile_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bugün kısa kalacağız",
+            "en": "We will keep it short today"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Başka işimiz de var",
+            "en": "We have another commitment"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir sonraki sefere uzun oturalım",
+            "en": "Let us stay longer next time"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Kısa kalmak istediğini kim söylemekte daha rahat olur?",
+        "en": "Who would feel more comfortable saying you want a short visit?"
+      }
+    },
+    "pr_aile_10": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Önce dinlerim",
+            "en": "Listen first"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önce sorarım",
+            "en": "Ask first"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kendi örneğimi anlatırım",
+            "en": "Share my example"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Bir öneri duymadan önce neyi anlatmak istersin?",
+        "en": "What would you want to explain before hearing advice?"
+      }
+    },
+    "pr_kariyer_06": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Tuzlu atıştırmalık",
+            "en": "Savory snack"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Meyve",
+            "en": "Fruit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Tatlı",
+            "en": "Something sweet"
+          }
+        }
+      ]
+    },
+    "pr_kariyer_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bilgisayarı",
+            "en": "The computer"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bildirimleri",
+            "en": "Notifications"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Ders notlarını",
+            "en": "Study notes"
+          }
+        }
+      ]
+    },
+    "pr_kariyer_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Sabah",
+            "en": "Morning"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Öğle molası",
+            "en": "Lunch break"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Akşam",
+            "en": "Evening"
+          }
+        }
+      ]
+    },
+    "pr_evlilik_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ana yemek",
+            "en": "A main dish"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Tatlı",
+            "en": "Dessert"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Küçük atıştırmalıklar",
+            "en": "Little snacks"
+          }
+        }
+      ]
+    },
+    "pr_evlilik_08": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Nerede yaşayacağımızı",
+            "en": "Where we would live"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Masrafları",
+            "en": "Costs"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Günlük düzeni",
+            "en": "Daily routine"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Bu konu başka hangi planını etkiler?",
+        "en": "What other plan would this topic affect?"
+      }
+    },
+    "pr_kiskanclik_06": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kim olduğuna",
+            "en": "Who it is"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ne yazdığına",
+            "en": "What it says"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Ortak tanıdığa",
+            "en": "A mutual connection"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Cevap vermemeyi seçtiğin mesajlar nasıl oluyor?",
+        "en": "What are messages you choose not to reply to like?"
+      }
+    },
+    "pr_kiskanclik_07": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Biraz bakarım",
+            "en": "Look for a while"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Geçerim",
+            "en": "Scroll past"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Arşive koyarım",
+            "en": "Archive it"
+          }
+        }
+      ],
+      "follow_up": {
+        "tr": "Anıyı saklamakla paylaşmak senin için nasıl farklı?",
+        "en": "How does keeping a memory differ from sharing it for you?"
+      }
+    },
+    "pr_flortoz_01": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Saçımı",
+            "en": "My hair"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kıyafetimi",
+            "en": "My outfit"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Gülüşümü",
+            "en": "My smile"
+          }
+        }
+      ]
+    },
+    "pr_flortoz_04": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Gülümserim",
+            "en": "Smile"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Biraz utanırım",
+            "en": "Feel shy"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "İltifatla cevaplarım",
+            "en": "Respond with a compliment"
+          }
+        }
+      ]
+    },
+    "wwyd_para_01": {
+      "follow_up": {
+        "tr": "Daha uygun bir plan bulurken neyi korumak istersin?",
+        "en": "What would you want to keep when finding a cheaper plan?"
+      }
+    },
+    "wwyd_para_02": {
+      "follow_up": {
+        "tr": "Bu önceliği belirleyen deneyimin ne?",
+        "en": "What experience shaped that priority?"
+      }
+    },
+    "wwyd_aile_06": {
+      "follow_up": {
+        "tr": "Dinlenme ihtiyacını nasıl haber vermek istersin?",
+        "en": "How would you like to explain your need for rest?"
+      }
+    },
+    "wwyd_aile_07": {
+      "follow_up": {
+        "tr": "Bu soruya cevap verirken neyi açıklamak zorunda hissetmek istemezsin?",
+        "en": "What would you not want to feel obliged to explain in that answer?"
+      }
+    },
+    "wwyd_kiskanclik_08": {
+      "follow_up": {
+        "tr": "Asıl mesajın hangi kısmı senin için önemliydi?",
+        "en": "What part of the original message mattered to you?"
+      }
+    },
+    "wwyd_iletisim_06": {
+      "follow_up": {
+        "tr": "Yanlış anlaşılmaya hangi kelime yol açmış olabilir?",
+        "en": "What word might have caused the misunderstanding?"
+      }
+    },
+    "wwyd_iletisim_07": {
+      "follow_up": {
+        "tr": "Bir sonraki planda saati nasıl netleştirelim?",
+        "en": "How should we make the time clear in the next plan?"
+      }
+    },
+    "wwyd_evlilik_02": {
+      "follow_up": {
+        "tr": "Mevsim seçiminde en çok hangi ayrıntıya bakarsın?",
+        "en": "What detail matters most in choosing a season?"
+      }
+    },
+    "wwyd_gelecek_02": {
+      "follow_up": {
+        "tr": "O kurstan nasıl bir şey öğrenmek isterdin?",
+        "en": "What would you want to learn from that course?"
+      }
+    },
+    "wwyd_gelecek_04": {
+      "follow_up": {
+        "tr": "Yeni yerdeki günlük yolun kararını nasıl etkiler?",
+        "en": "How would your everyday journey affect the decision?"
+      }
+    },
+    "wyr_para_01": {
+      "follow_up": {
+        "tr": "Hangi konaklama ayrıntısı senin için gerçekten önemli?",
+        "en": "What accommodation detail really matters to you?"
+      }
+    },
+    "wyr_aile_01": {
+      "follow_up": {
+        "tr": "Ziyaret aralarında kendine nasıl zaman ayırırsın?",
+        "en": "How do you make time for yourself between visits?"
+      }
+    },
+    "wyr_kiskanclik_01": {
+      "follow_up": {
+        "tr": "Tanışınca en çok neyi öğrenmek istersin?",
+        "en": "What would you most want to learn when meeting them?"
+      }
+    },
+    "wyr_evlilik_06": {
+      "follow_up": {
+        "tr": "O günün yoğunluğunu azaltacak bir şey ne olabilir?",
+        "en": "What could make that day less hectic?"
+      }
+    },
+    "wyr_gelecek_06": {
+      "follow_up": {
+        "tr": "Bu denemenin sonunda neyi bilmek isterdin?",
+        "en": "What would you like to know by the end of that trial?"
+      }
+    }
+  },
+  "guides": {
+    "g_para_rahatca": {
+      "subtitle": {
+        "tr": "Harcama, birikim ve hesabı paylaşmak üzerine sakin bir sohbet.",
+        "en": "A calm conversation about spending, saving and sharing the bill."
+      }
+    },
+    "g_arama_enerjisi": {
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "Yoğun bir günü ve rahat bir günü düşünün. İkisinde de aynı uzunlukta arama yapmak zorunda değilsiniz.",
+            "en": "Think of a busy day and an easy day. Calls need not be equally long on both."
+          }
+        },
+        {
+          "kind": "answer",
+          "prompt": {
+            "tr": "Yorgunken hangi haberleşme sana kolay geliyor?",
+            "en": "What way of keeping in touch feels easy when tired?"
+          },
+          "format": "text"
+        },
+        {
+          "kind": "answer",
+          "prompt": {
+            "tr": "Uzun bir konuşma için sana en uygun zaman hangisi?",
+            "en": "When is the best time for you to have a longer conversation?"
+          },
+          "format": "text"
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Yoğun gün ve boş gün için birer seçenek belirleyin. Bir gün aramamak da olabilir; kararınızı sonraki hafta yeniden konuşun.",
+            "en": "Choose an option for busy days and free days. Skipping a call can be an option too; revisit it next week."
+          }
+        }
+      ]
+    },
+    "g_uyku_duzeni": {
+      "intro": {
+        "tr": "Birlikte bir gece geçirseniz farklı uyku saatlerinize nasıl uyum sağlarsınız?",
+        "en": "If you spent a night together, how would you accommodate different bedtimes?"
+      }
+    }
+  },
+  "date_ideas": {
+    "di_kutu_oyunu_turnuvasi": {
+      "body": {
+        "tr": "Evdeki oyunları çıkarıp üç turluk bir turnuva yapın. Sonraki oyunu kaybeden seçsin.",
+        "en": "Bring out games you own for a three-round tournament. Let the person who lost choose the next game."
+      }
+    },
+    "di_soru_kavanozu": {
+      "body": {
+        "tr": "İkiniz de kendi kavanozunuza onar soru koyun. Yemekte ya da aramada sırayla bir soru çekip birbirinize sorun.",
+        "en": "Each put ten questions in your own jar. At dinner or on a call, take turns drawing one and asking each other."
+      }
+    },
+    "di_uzaktan_sabah_kahvesi": {
+      "minutes": 5
+    },
+    "di_portre": {
+      "body": {
+        "tr": "Kâğıt, kalem ve on dakika ayırın. Birbirinizin portresini çizip gösterin. Ne kadar benzediğinden çok hangi ayrıntıyı yakaladığınız konuşulsun.",
+        "en": "Set aside paper, pencils and ten minutes. Draw each other and show your portraits. Focus on the detail you captured rather than how closely the drawing resembles them."
+      }
+    },
+    "di_ses_haritasi": {
+      "body": {
+        "tr": "Yakında kısa bir yürüyüş yapıp üç farklı sesi not edin. Eve dönünce duyduğunuz sesleri sırayla taklit edin; öbürü hangi ses olduğunu tahmin etsin.",
+        "en": "Take a short nearby walk and note three sounds. Back home, take turns imitating the sounds and let the other guess each one."
+      }
+    }
+  }
+}
