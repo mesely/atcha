@@ -23,6 +23,7 @@ import '../../question/presentation/answer_text.dart';
 import '../../question/presentation/saved_reveals.dart';
 import '../../question/presentation/widgets/talk_prompt.dart';
 import '../../session/domain/session_snapshot.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -546,6 +547,10 @@ class _Header extends ConsumerWidget {
         PairedAvatars(
           yourName: name,
           partnerName: partner == null || partner.isEmpty ? null : partner,
+          yourImage: ref.watch(myAvatarImageProvider),
+          partnerImage: partner == null || partner.isEmpty
+              ? null
+              : ref.watch(partnerAvatarImageProvider),
           onPressed: onMark,
         ),
       ],

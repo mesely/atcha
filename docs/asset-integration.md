@@ -126,38 +126,74 @@ infinity sign, so small functional slots (the offline strip, the
 milestone pill, toasts) keep their Phosphor icon. The loader is the one
 small motif; it reads because it moves.
 
-## Status (MVP, 2026-10-04)
+## Status (complete, 2026-10-04)
 
-The sources are on the designer's Mac (`assets_raw/`, never committed).
-The eight MVP pairs are selected (by eye, from the inventory sheets, against
-the criteria in `asset_spec.json`), built and placed; the record per ID is
-`docs/final-asset-selection.md`, the choices `tool/assets/selection.json`.
+All 56 images are selected (by eye, from the inventory sheets, against the
+criteria in `asset_spec.json`; never the highest version by default),
+built, and placed. Per-ID reasons and rejections:
+`docs/final-asset-selection.md`; the choices: `tool/assets/selection.json`.
 
-| pair | concept | chosen | mode | where it shows |
-|---|---|---|---|---|
-| 37/38 | `welcome` | 37v2 / 38 | B ellipse | welcome story page 1 |
-| 43/44 | `invite` | 43v2 / 44 | B / A (`rows` backdrop model) | connect screen, onboarding invite, Biz and Play solo invites, join preview |
-| 11/12 | `dailyQuestion` | 11 / 12 | B ellipse | Today, question face, before both answered (band above the paper) |
-| 3/4 | `waitingSealed` | 3v2 / 4 | A / B rect | Today, your answer sealed |
-| 5/6 | `reveal` | 5 / 6v4 | B ellipse | Today, both answered (ready to open); welcome story page 3 |
-| 35/36 | `gamePredict` | 35v2 / 36 | A / B ellipse | Play featured game "Beni Ne Kadar Tanıyorsun?" |
-| 55/56 | `premiumHero` | 55v3 / 56 | B / A (`quad` backdrop model) | paywall and Premium active hero |
-| 9/10 | `memoriesEmpty` | 9 / 10v2 | B ellipse | Memories, empty |
+| pair | concept | BORDO file | GÜNEŞ file | modes | where it shows |
+|---|---|---|---|---|---|
+| 1/2 | `connected_moment` | 1v3.jpeg | 2.jpeg | A / B | connected moment (onboarding joiner, `/connected` for both): the forms scale in where the circles met; initials stay under them |
+| 3/4 | `waiting_sealed` | 3v2.jpeg | 4.jpeg | A / B | Today, your answer sealed |
+| 5/6 | `reveal` | 5.jpeg | 6v4.jpeg | B / B | Today, ready to open; welcome story page 3 |
+| 7/8 | `premium_support` | 7v4.jpeg | 8.jpeg | A / B | Premium active: the membership card (secondary to #55) |
+| 9/10 | `memories_empty` | 9.jpeg | 10v2.jpeg | B / B | Memories gallery, empty |
+| 11/12 | `daily_question` | 11.jpeg | 12.jpeg | B / B | Today hero, classic question face (and every face whose own art is missing) |
+| 13/14 | `prediction` | 13.jpeg | 14.jpeg | A / B | Today hero, prediction face |
+| 15/16 | `mini_quiz` | 15.jpeg | 16.jpeg | A / B | Today hero, daily would-you-rather (quick pick) face |
+| 17/18 | `check_in` | 17v2.jpeg | 18.jpeg | A / B | Today hero, check-in face |
+| 19/20 | `tiny_challenge` | 19v3.jpeg | 20.jpeg | A / B | Today hero, tiny challenge face |
+| 21/22 | `conversation` | 21v2.jpeg | 22.jpeg | A / B | Today hero, conversation face |
+| 23/24 | `would_you_rather` | 23.jpeg | 24.jpeg | A / A | Play: family tile, featured card when featured, game page (Hangisini Seçerdin?) |
+| 25/26 | `this_or_that` | 25.jpeg | 26.jpeg | A / A | Play: family tile, game page (Bu mu, O mu?) |
+| 27/28 | `guess` | 27v3.jpeg | 28.jpeg | A / B | Play: family tile, game page (Tahmin Et) |
+| 29/30 | `who_more` | 29v2.jpeg | 30.jpeg | A / A | Play: family tile, game page (Hangimiz Daha...?) |
+| 31/32 | `red_green` | 31v2.jpeg | 32.jpeg | A / A | Play: family tile, game page (Kırmızı Bayrak / Yeşil Bayrak) |
+| 33/34 | `what_would_you_do` | 33.jpeg | 34.jpeg | A / A | Play: family tile, game page (Sen Olsan Ne Yapardın?) |
+| 35/36 | `predict` | 35v2.jpeg | 36.jpeg | A / A | Play: featured card, family tile, game page (Beni Ne Kadar Tanıyorsun?) |
+| 37/38 | `welcome` | 37v2.jpeg | 38.jpeg | B / B | welcome story page 1 |
+| 39/40 | `daily_ritual` | 39v2.jpeg | 40.jpeg | A / B | notification settings: the daily ritual leads the page |
+| 41/42 | `answer_separately` | 41.jpeg | 42.jpeg | A / B | welcome story page 2 |
+| 43/44 | `invite` | 43v2.jpeg | 44.jpeg | B / A | connect screen, onboarding invite, join preview; Play and Biz solo invites (in a window on paper cards) |
+| 45/46 | `shared_history` | 45.jpeg | 46.jpeg | A / B | welcome story page 4 |
+| 47/48 | `dates_empty` | 47v2.jpeg | 48.jpeg | A / B | important dates empty; Biz "Yaklaşan" when there are no dates |
+| 49/50 | `saved_empty` | 49v2.jpeg | 50.jpeg | A / B | saved answers empty; date ideas saved empty |
+| 51/52 | `memories_hero` | 51.jpeg | 52.png | A / A | Memories header while there are 1–3 memories; Biz memories invitation when empty |
+| 53/54 | `ideas_hero` | 53v2.jpeg | 54.png | A / A | date ideas header |
+| 55/56 | `premium_hero` | 55v3.png | 56.png | B / A | paywall and Premium active hero |
 
-Two GÜNEŞ sources (#44, #56) were painted on dark amber backdrops that read
-as a dark block on the light page. Mode A gained an optional `key_model`
-(`rows`: per-row border medians for a vertical gradient; `quad`: a quadratic
-surface fitted to the border for a vignette): the key ramp and de-spill run
-against that per-pixel backdrop, so glass, the light path, glow and contact
-shadows survive. Uniform dark backdrops (#3 envelope, #35 game) use the
-plain mode A key so no darker rectangle shows on lighter surfaces.
+Processing notes:
 
-Where a bespoke Today image stands above the paper, the 3D object that
-leaned over the paper's corner steps aside (one focal point); other daily
-faces keep their object until their art (#13–#22) lands.
+- Mode B (feathered, theme-blended) where the art sits on its own page
+  colour. Mode A keys the backdrop out wherever the art sits on other
+  surfaces: plainly for the uniform dark BORDO backdrops (most BORDO
+  images: game tiles, cards and lighter gradients showed them as dark ovals),
+  and against a border-fitted backdrop model for GÜNEŞ images on dark amber
+  (#44 `rows`, #52/#54/#56 `quad`) or on cream that must sit on coloured
+  game tiles (#24–#36 `quad`). Glass, light paths, glow and contact shadows
+  survive (soft ramp + de-spill). Kept as B where keying failed: #43 (a wide
+  glow), #28 (a floor band and motion ghosts).
+- Twins share framing; where the two sources differ in aspect (#52, #54) the
+  crop is adjusted so the built pair stays within 3% (registry test).
+- On light paper cards the art sits in `AtchaArtWindow`, a rounded window
+  backed by its own painted backdrop, never as a dark blob on cream.
+- One focal point: where bespoke art leads a surface, the 3D object it
+  replaces steps aside (Today's corner object, notification settings,
+  family tiles, the game page).
 
-Post-MVP: the other 40 images (connected moment 1/2, premium support 7/8,
-the other daily faces 13–22, the other game families 23–34, daily ritual
-39/40, answer separately 41/42 and shared history 45/46 on welcome pages 2
-and 4, dates/saved empty 47–50, memories hero 51/52, ideas hero 53/54), and
-the answer screen's sealed/reveal placements of #3/#5.
+Deliberately not placed (the concept is live elsewhere; these were optional
+targets in the spec):
+
+- #13 on the answer screen's guess step, #3/#5 on the answer screen's
+  sealed/reveal states: the answer screen is the writing surface and stays
+  text-first; the Today card already carries these moments.
+- #21 in guides: guides use their own per-guide objects.
+- #21 for the memory-prompt face: that face keeps its polaroid, which is
+  its own picture.
+- Small functional slots (timeline rows, "Sıra sende" rows, theme game
+  lists, together modules) keep their small 3D objects: bespoke scenes do
+  not read at 30–48 px.
+
+Every concept is accounted for; none is unmappable or redundant.

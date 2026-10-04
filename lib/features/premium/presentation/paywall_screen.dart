@@ -557,6 +557,13 @@ class _Membership extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // The membership's own small art (#7/8), secondary to the hero.
+          if (AtchaArtwork.premiumSupport.isBuilt(colors.variant)) ...[
+            const Center(
+              child: AtchaArt(AtchaArtwork.premiumSupport, maxHeight: 96),
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+          ],
           Row(
             children: [
               Icon(

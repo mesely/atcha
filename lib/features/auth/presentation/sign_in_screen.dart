@@ -11,6 +11,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
 import '../data/auth_repository.dart';
+import '../data/dev_sign_in.dart';
 import '../domain/email.dart';
 import 'auth_messages.dart';
 
@@ -71,6 +72,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       return;
     }
     final email = normalizeEmail(_email.text);
+    // DEV ONLY: a seeded local test account goes straight in (no code).
+    if (ref.read(devSignInEnabledProvider) &&
+        DevSignIn.accountFor(email) != null) {
+      return _devSignIn(email);
+    }
     setState(() {
       _sending = true;
       _error = null;
@@ -86,6 +92,23 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         _sending = false;
         _error = authFailureMessage(mapError(e), context.l10n);
       });
+    }
+  }
+
+  /// DEV ONLY ([DevSignIn]). The router moves on once the session lands.
+  Future<void> _devSignIn(String email) async {
+    if (_busy) return;
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).devSignIn(email);
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _error = authFailureMessage(mapError(e), context.l10n));
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
@@ -180,6 +203,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           ),
           const SizedBox(height: AtchaSpace.lg),
           _PrivacyNote(text: l10n.authPrivacyNote),
+          if (ref.watch(devSignInEnabledProvider)) ...[
+            const SizedBox(height: AtchaSpace.xl),
+            _DevQuickSignIn(
+              busy: _busy,
+              onPressed: (account) => _devSignIn(account.email),
+            ),
+          ],
           if (providers.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.x2l),
             _OrDivider(label: l10n.authOrDivider),
@@ -203,6 +233,46 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           // Last, so the form and the sign-in options keep the fold.
           const SizedBox(height: AtchaSpace.md),
           const LegalLinks(),
+        ],
+      ),
+    );
+  }
+}
+
+/// DEV ONLY ([DevSignIn]): one tap per seeded local account. Plain text on
+/// purpose (never translated, never shipped): it only exists in debug
+/// builds against a local stack.
+class _DevQuickSignIn extends StatelessWidget {
+  const _DevQuickSignIn({required this.busy, required this.onPressed});
+
+  final bool busy;
+  final ValueChanged<DevAccount> onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(AtchaSpace.md),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.mdAll,
+        border: Border.all(color: colors.champagne.withValues(alpha: 0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'DEV · local test couple (no email code)',
+            style: context.type.caption.copyWith(color: colors.champagne),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          for (final account in DevSignIn.accounts) ...[
+            AtchaButton.secondary(
+              label: '${account.name} olarak gir',
+              compact: true,
+              onPressed: busy ? null : () => onPressed(account),
+            ),
+            const SizedBox(height: AtchaSpace.xs),
+          ],
         ],
       ),
     );

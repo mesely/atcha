@@ -213,6 +213,7 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
     final line = reduced ? _c : _interval(0.68, 1);
 
     final start = widget.relationshipStart;
+    final bespoke = AtchaArtwork.connectedMoment.isBuilt(colors.variant);
     final headline = widget.restored
         ? l10n.connectedRestoredTitle
         : l10n.connectedTitle;
@@ -237,77 +238,113 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
         ),
       ],
       children: [
-        Center(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (context, _) {
-              final bloom = reduced ? _c.value : lens.value;
-              return SizedBox(
-                height: _markSize * 1.9,
-                child: Stack(
-                  alignment: Alignment.center,
-                  clipBehavior: Clip.none,
-                  children: [
-                    // The warm light the meeting circles give off.
-                    IgnorePointer(
-                      child: Opacity(
-                        opacity: bloom,
-                        child: Container(
-                          width: _markSize * 3.4,
-                          height: _markSize * 1.9,
-                          decoration: BoxDecoration(
-                            gradient: RadialGradient(
-                              colors: [
-                                colors.rose.withValues(alpha: 0.4),
-                                colors.rose.withValues(alpha: 0),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
+        if (bespoke)
+          // The arrival (#1/2): the two forms meeting, scaling in as the
+          // circles used to; your initials stay underneath.
+          Center(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, child) {
+                final v = (reduced ? _c.value : lens.value).clamp(0.0, 1.0);
+                return Opacity(
+                  opacity: v,
+                  child: Transform.scale(scale: 0.9 + 0.1 * v, child: child),
+                );
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const AtchaArt(
+                    AtchaArtwork.connectedMoment,
+                    maxHeight: _markSize * 1.7,
+                  ),
+                  const SizedBox(height: AtchaSpace.sm),
+                  PairMark(
+                    size: _markSize * 0.42,
+                    yourName: widget.yourName,
+                    partnerName: widget.partnerName,
+                    lens: 1,
+                    semanticLabel: l10n.connectedPairLabel(
+                      widget.yourName,
+                      widget.partnerName,
                     ),
-                    Opacity(
-                      opacity: reduced ? _c.value : 1,
-                      child: PairMark(
-                        size: _markSize,
-                        yourName: widget.yourName,
-                        partnerName: widget.partnerName,
-                        together: reduced ? 1 : meet.value,
-                        lens: reduced ? 1 : lens.value,
-                        semanticLabel: l10n.connectedPairLabel(
-                          widget.yourName,
-                          widget.partnerName,
-                        ),
-                      ),
-                    ),
-                    // Two small objects pop out of the meeting point.
-                    for (final (object, dx, dy, tilt) in [
-                      (AtchaObject.partyPopper, -1.08, -0.5, -14.0),
-                      (AtchaObject.sparkles, 1.08, -0.58, 12.0),
-                    ])
-                      Transform.translate(
-                        offset: Offset(
-                          dx * _markSize * bloom,
-                          dy * _markSize * bloom,
-                        ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          Center(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) {
+                final bloom = reduced ? _c.value : lens.value;
+                return SizedBox(
+                  height: _markSize * 1.9,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    clipBehavior: Clip.none,
+                    children: [
+                      // The warm light the meeting circles give off.
+                      IgnorePointer(
                         child: Opacity(
                           opacity: bloom,
-                          child: Transform.scale(
-                            scale: 0.4 + 0.6 * bloom,
-                            child: ArtObject(
-                              object,
-                              size: AtchaSpace.x3l,
-                              tilt: tilt,
+                          child: Container(
+                            width: _markSize * 3.4,
+                            height: _markSize * 1.9,
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                colors: [
+                                  colors.rose.withValues(alpha: 0.4),
+                                  colors.rose.withValues(alpha: 0),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                  ],
-                ),
-              );
-            },
+                      Opacity(
+                        opacity: reduced ? _c.value : 1,
+                        child: PairMark(
+                          size: _markSize,
+                          yourName: widget.yourName,
+                          partnerName: widget.partnerName,
+                          together: reduced ? 1 : meet.value,
+                          lens: reduced ? 1 : lens.value,
+                          semanticLabel: l10n.connectedPairLabel(
+                            widget.yourName,
+                            widget.partnerName,
+                          ),
+                        ),
+                      ),
+                      // Two small objects pop out of the meeting point.
+                      for (final (object, dx, dy, tilt) in [
+                        (AtchaObject.partyPopper, -1.08, -0.5, -14.0),
+                        (AtchaObject.sparkles, 1.08, -0.58, 12.0),
+                      ])
+                        Transform.translate(
+                          offset: Offset(
+                            dx * _markSize * bloom,
+                            dy * _markSize * bloom,
+                          ),
+                          child: Opacity(
+                            opacity: bloom,
+                            child: Transform.scale(
+                              scale: 0.4 + 0.6 * bloom,
+                              child: ArtObject(
+                                object,
+                                size: AtchaSpace.x3l,
+                                tilt: tilt,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-        ),
         const SizedBox(height: AtchaSpace.xl),
         FadeUp(
           animation: title,

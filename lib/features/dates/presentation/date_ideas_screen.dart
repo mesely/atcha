@@ -88,6 +88,11 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       maxWidth: AtchaSpace.hub,
       onRefresh: _refresh,
       children: [
+        const AtchaHeroArt(
+          AtchaArtwork.ideasHero,
+          heightFraction: 0.2,
+          maxHeight: 160,
+        ),
         AtchaPageTitle(title: l10n.ideasTitle, lead: l10n.ideasLead),
         const SizedBox(height: AtchaSpace.xl),
         Align(

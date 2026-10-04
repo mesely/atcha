@@ -53,6 +53,15 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> signInWith(SocialProvider provider) async {
     socialAttempts.add(provider);
   }
+
+  /// Emails signed in through the dev shortcut.
+  final devSignIns = <String>[];
+
+  @override
+  Future<void> devSignIn(String email) async {
+    devSignIns.add(email);
+    onVerified?.call();
+  }
 }
 
 /// In-memory [CoupleRepository] with scriptable outcomes.

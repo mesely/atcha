@@ -87,6 +87,11 @@ curl -fsS --max-time 5 http://127.0.0.1:55324/health >/dev/null
 for attempt in 1 2 3; do
   if node "$HERE/verify.mjs" "$STATE/env"; then
     echo "Fresh stack ready. Use ATCHA_STACK_ENV=$STATE/env for backend and Flutter E2E tests."
+    # DEV ONLY: the local test couple (docs/dev-test-couple.md).
+    if [[ "${ATCHA_SKIP_DEV_COUPLE:-}" != 1 ]]; then
+      node "$HERE/seed_dev_couple.mjs" "$STATE/env" ||
+        echo "Dev couple seed failed (the stack itself is fine); rerun: node tool/local_stack/seed_dev_couple.mjs" >&2
+    fi
     exit 0
   fi
   echo "Live readiness attempt $attempt failed; services may still be warming."

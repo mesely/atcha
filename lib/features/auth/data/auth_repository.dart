@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
+import 'dev_sign_in.dart';
 
 /// Third-party sign-in providers. Offered only when the build enables them.
 enum SocialProvider { apple, google }
@@ -20,6 +21,10 @@ abstract interface class AuthRepository {
   /// Starts the provider's OAuth flow; the session arrives through the
   /// `atcha://auth/callback` deep link.
   Future<void> signInWith(SocialProvider provider);
+
+  /// DEV ONLY ([DevSignIn]): signs a seeded local test account in without
+  /// an email code. Throws unless this is a debug build on a local stack.
+  Future<void> devSignIn(String email);
 }
 
 /// Where OAuth and magic-link flows return to. Must be listed in the
@@ -51,6 +56,23 @@ class SupabaseAuthRepository implements AuthRepository {
   }) async {
     try {
       await _auth.verifyOTP(type: OtpType.email, email: email, token: code);
+    } catch (e) {
+      throw mapAuthError(e, verifying: true);
+    }
+  }
+
+  @override
+  Future<void> devSignIn(String email) async {
+    // Re-checked here, so no caller can reach it in a shipped build.
+    final account = DevSignIn.accountFor(email);
+    if (!DevSignIn.enabled || account == null) {
+      throw const AuthFailure(AuthFailureKind.other);
+    }
+    try {
+      await _auth.signInWithPassword(
+        email: account.email,
+        password: DevSignIn.localPassword,
+      );
     } catch (e) {
       throw mapAuthError(e, verifying: true);
     }

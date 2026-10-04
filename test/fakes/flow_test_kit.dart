@@ -4,6 +4,7 @@ import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/auth/data/auth_repository.dart';
+import 'package:atcha/features/auth/data/dev_sign_in.dart';
 import 'package:atcha/features/auth/presentation/sign_in_screen.dart';
 import 'package:atcha/features/auth/presentation/verify_code_screen.dart';
 import 'package:atcha/features/auth/presentation/welcome_screen.dart';
@@ -50,6 +51,9 @@ class FlowFakes {
   DateTime now;
   late SharedPreferences prefs;
 
+  /// Offer the DEV-only seeded-couple sign-in (off, like any test build).
+  bool devSignIn = false;
+
   Future<List<Override>> overrides({
     Map<String, Object> prefs = const {},
   }) async {
@@ -64,6 +68,7 @@ class FlowFakes {
       inviteSharerProvider.overrideWithValue(sharer),
       analyticsProvider.overrideWithValue(analytics),
       clockProvider.overrideWithValue(() => now),
+      devSignInEnabledProvider.overrideWithValue(devSignIn),
     ];
   }
 }

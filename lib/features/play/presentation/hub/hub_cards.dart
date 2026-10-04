@@ -249,6 +249,15 @@ class FamilyTile extends StatelessWidget {
     final meta = game.playable
         ? l10n.playHubGameItems(familyQuestionCount(game))
         : l10n.playLockedPremium;
+    final object = Transform.translate(
+      offset: const Offset(-AtchaSpace.sm, 0),
+      child: ArtObject(
+        AtchaObject.forGameType(game.id),
+        size: 72,
+        glowColor: world.ink,
+        objectScale: 0.7,
+      ),
+    );
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: '$title. $promise. $meta',
@@ -294,14 +303,21 @@ class FamilyTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Transform.translate(
-                    offset: const Offset(-AtchaSpace.sm, 0),
-                    child: ArtObject(
-                      AtchaObject.forGameType(game.id),
-                      size: 72,
-                      glowColor: world.ink,
-                      objectScale: 0.7,
-                    ),
+                  // The family's bespoke hero once built; its 3D object
+                  // until then.
+                  // A fixed height: the tile grid measures rows by their
+                  // intrinsic height, which the art's layout cannot report.
+                  SizedBox(
+                    height: 76,
+                    child: switch (AtchaArtwork.forGameType(game.id)) {
+                      final art? => AtchaArt(
+                        art,
+                        maxHeight: 76,
+                        alignment: Alignment.centerLeft,
+                        fallback: object,
+                      ),
+                      null => object,
+                    },
                   ),
                   const SizedBox(height: AtchaSpace.xs),
                   Text(

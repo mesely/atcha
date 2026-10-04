@@ -75,6 +75,7 @@ class UpcomingDatesShelf extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: side),
         child: _Invitation(
+          artwork: AtchaArtwork.datesEmpty,
           object: AtchaObject.birthdayCake,
           title: context.l10n.usDatesEmptyTitle,
           body: context.l10n.usDatesEmptyBody,
@@ -291,6 +292,7 @@ class MemoriesStrip extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: side),
         child: _Invitation(
+          artwork: AtchaArtwork.memoriesHero,
           scene: AtchaIllustration.emptyMemories,
           title: l10n.usMemoriesEmptyTitle,
           body: emptyBody ?? l10n.usMemoriesEmptyBody,
@@ -868,12 +870,15 @@ class _Invitation extends StatelessWidget {
     required this.body,
     required this.actionLabel,
     required this.onAction,
+    this.artwork,
     this.object,
     this.scene,
     this.actionIcon,
     this.paper = false,
   });
 
+  /// Bespoke art; [scene] / [object] stand in until it is built.
+  final AtchaArtwork? artwork;
   final AtchaObject? object;
   final AtchaIllustration? scene;
   final String title;
@@ -890,7 +895,11 @@ class _Invitation extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (scene case final s?)
+          if (artwork case final a? when a.isBuilt(context.colors.variant))
+            paper
+                ? AtchaArtWindow(a, height: 132)
+                : Center(child: AtchaArt(a, maxHeight: 132))
+          else if (scene case final s?)
             Center(child: AtchaScene(s, height: 132))
           else if (object case final o?)
             ArtObject(o, size: 72),

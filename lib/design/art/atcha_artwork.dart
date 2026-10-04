@@ -144,6 +144,8 @@ Future<void> precacheAtchaArtwork(
   final dpr = MediaQuery.devicePixelRatioOf(context);
   for (final a in artworks) {
     if (!a.isBuilt(variant)) continue;
+    // The screen may be gone by the time the previous image decoded.
+    if (!context.mounted) return;
     await precacheImage(
       atchaArtworkImage(a, variant, physicalWidth: logicalWidth * dpr),
       context,

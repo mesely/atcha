@@ -75,9 +75,19 @@ class _NotificationSettingsScreenState
         permission == PushPermission.denied ||
         permission == PushPermission.unavailable;
 
+    final ritual = AtchaArtwork.dailyRitual.isBuilt(colors.variant);
     return AtchaPage(
       notice: _notice,
       children: [
+        // The daily ritual (#39/40) leads; the small object steps aside.
+        if (ritual) ...[
+          const AtchaHeroArt(
+            AtchaArtwork.dailyRitual,
+            heightFraction: 0.22,
+            maxHeight: 170,
+          ),
+          const SizedBox(height: AtchaSpace.md),
+        ],
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -87,12 +97,14 @@ class _NotificationSettingsScreenState
                 lead: l10n.notifLead,
               ),
             ),
-            const SizedBox(width: AtchaSpace.md),
-            ArtObject(
-              off ? AtchaObject.crescentMoon : AtchaObject.loveLetter,
-              size: 84,
-              tilt: 8,
-            ).atchaPop(),
+            if (!ritual) ...[
+              const SizedBox(width: AtchaSpace.md),
+              ArtObject(
+                off ? AtchaObject.crescentMoon : AtchaObject.loveLetter,
+                size: 84,
+                tilt: 8,
+              ).atchaPop(),
+            ],
           ],
         ),
         const SizedBox(height: AtchaSpace.xl),

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
- "selected": 16,
+ "selected": 56,
  "total": 56,
  "entries": [
   {
@@ -59,7 +59,39 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "1v3.jpeg",
+    "reason": "Two standing glass forms meeting with a warm light where they touch; the same geometry as #2. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "1.jpeg": "lying flat, hard seam, does not match #2",
+     "1v2.jpeg": "lying flat with a pinched seam; does not match #2"
+    },
+    "mode": "A",
+    "crop": [
+     0.05,
+     0.1,
+     0.95,
+     0.9
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "1v3.jpeg",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "b9821d47a267d4c9a7b40265de8ef7e61e45ccb92114e82ab3575fa60327fb99"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1279,
+    "mode": "RGBA",
+    "bytes": 196638,
+    "sha256": "6f5759b4bfb29b4e1588e65541299ead847b3ee82239cc0a139c9b0af944ebae",
+    "edge_color": "#370813"
+   }
   },
   {
    "id": 2,
@@ -90,7 +122,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "2.jpeg",
+    "reason": "Only candidate. Amber and champagne forms meeting with a coral glow.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.05,
+     0.1,
+     0.95,
+     0.9
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "2.jpeg",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "8ccc15d357309165480fbf3fdce642e1c2a039b6af129cd0ea9a23aa0ba0579f"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1279,
+    "mode": "RGBA",
+    "bytes": 107258,
+    "sha256": "62ddc3d1ce14cee3c697cfbaa10098e95e7fbb0345145e4708cdb0c7d5025acf",
+    "edge_color": "#FEF5E7"
+   }
   },
   {
    "id": 3,
@@ -451,7 +510,40 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "7v4.jpeg",
+    "reason": "Interlaced knot with a filled warm center: the same object as #8. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "7.jpeg": "split sphere: reads as the reveal (#5)",
+     "7v2.jpeg": "tangled tubes, busy, competes with #55",
+     "7v3.jpeg": "open center, a lit floor; does not match #8"
+    },
+    "mode": "A",
+    "crop": [
+     0.18,
+     0.02,
+     0.82,
+     0.98
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "7v4.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "0cefb83eb55d7b04871d392d3d647fd183c92afce55d01b14f3a528a29059574"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1178,
+    "mode": "RGBA",
+    "bytes": 461954,
+    "sha256": "95acd28fc2da3b55743864f98e0fb5713c623f02fe1290a05a616d8816ada333",
+    "edge_color": "#340A13"
+   }
   },
   {
    "id": 8,
@@ -481,7 +573,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "8.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.18,
+     0.02,
+     0.82,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "8.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "3b7691a25b23e40ec8e601a3f23a42acf645cc935c4ba4537d6e0caeeeeab21b"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1178,
+    "mode": "RGBA",
+    "bytes": 117316,
+    "sha256": "d51e9ec25c1da22788212b7c5e358fe89e904370582d97a3b2278ea151327492",
+    "edge_color": "#F7EFE2"
+   }
   },
   {
    "id": 9,
@@ -757,7 +876,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "13.jpeg",
+    "reason": "Only candidate. Two overlapping discs and one anticipating arc. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.95
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "13.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "23407ec23cd0837afe33d2c4f6f79f304fab7126bdc54cc2c62c896bdd3afa79"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1178,
+    "mode": "RGBA",
+    "bytes": 275638,
+    "sha256": "de0d5196f074359d1cb3edf58cac095413a5adf739c9954a1b632be1f8269494",
+    "edge_color": "#3F0A1B"
+   }
   },
   {
    "id": 14,
@@ -788,7 +936,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "14.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.95
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "14.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "b1e8378b6d8c3cb8e2e51c03009b103c690f156866697f86af9b09df0a0be7a7"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1178,
+    "mode": "RGBA",
+    "bytes": 95514,
+    "sha256": "115e5a8619cd8963275cfd5c8ce5f9200f064ea03139a11309137166cc5df269",
+    "edge_color": "#FAF1E3"
+   }
   },
   {
    "id": 15,
@@ -818,7 +993,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "15.jpeg",
+    "reason": "Only candidate. Three small tokens, a quick pick; distinct from the full game (#35). Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.1,
+     0.9,
+     0.9
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "15.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "0e68de3914c4bf2d1b0a27cc3fb9ac5233c1eefda38be48230668b22879a2c4f"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 785,
+    "mode": "RGBA",
+    "bytes": 68220,
+    "sha256": "5ba068afbc62a62a87ac172c38e53a60d3cfba732f2d9b00af61533554ca7a6e",
+    "edge_color": "#340819"
+   }
   },
   {
    "id": 16,
@@ -848,7 +1052,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "16.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.1,
+     0.1,
+     0.9,
+     0.9
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "16.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "83e714ab5c447c411cdaf2d2253fb890cae84a2e29c6edb080252bc4a5996d49"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 785,
+    "mode": "RGBA",
+    "bytes": 62350,
+    "sha256": "f4be9584751eda297e178f91ab9d512696abe27475d632dfb67648e2d1eb165c",
+    "edge_color": "#FEF7E8"
+   }
   },
   {
    "id": 17,
@@ -891,7 +1122,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "17v2.jpeg",
+    "reason": "Two calm pebbles joined by one soft bridge; no text. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "17.jpeg": "title text and a palette board baked in"
+    },
+    "mode": "A",
+    "crop": [
+     0.0,
+     0.3,
+     1.0,
+     0.92
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "17v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "227839cc45290d10cfd71fbbfc6b380725d6c349c886704dd5f5f515954da382"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 487,
+    "mode": "RGBA",
+    "bytes": 59102,
+    "sha256": "2d97d7e98a3f9a780fb498dd89ea507a6c52f1eb1669e13aa4359fa3d5cef923",
+    "edge_color": "#390917"
+   }
   },
   {
    "id": 18,
@@ -921,7 +1183,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "18.jpeg",
+    "reason": "Only candidate. Cropped below the two faint ghost forms at the top.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.0,
+     0.3,
+     1.0,
+     0.92
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "18.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "49378929627190093e2b3bf5a22ea08dd6896d19b6df53b23f7dd877fa272263"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 487,
+    "mode": "RGBA",
+    "bytes": 41494,
+    "sha256": "36adaea1e4eb01654e81c009f3bc4274cef0152a67a42e89595d43edbf221345",
+    "edge_color": "#FEF6E9"
+   }
   },
   {
    "id": 19,
@@ -977,7 +1266,39 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "19v3.jpeg",
+    "reason": "Two pebbles on small steps toward a soft cushion: the same set as #20. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "19.jpeg": "humanoid-like drops",
+     "19v2.jpeg": "glowing cube instead of the cushion; does not match #20"
+    },
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.2,
+     0.9,
+     0.85
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "19v3.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "3214d7bcb735639813a04573d9c8eb9a561f0df44ed0f7c724512f0d5326254c"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 639,
+    "mode": "RGBA",
+    "bytes": 71258,
+    "sha256": "8ddd01fe7603740950aaa667f5505df80ec05cf221ce654b9b63e7699dd01c50",
+    "edge_color": "#3D0C18"
+   }
   },
   {
    "id": 20,
@@ -1007,7 +1328,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "20.jpeg",
+    "reason": "Only candidate. Cropped above the table edge.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.1,
+     0.2,
+     0.9,
+     0.85
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "20.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "5a245378479e6d3a7bf6e658b4bb923e1ae23d63ebe49ff5b7bb3b897b77b80c"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 639,
+    "mode": "RGBA",
+    "bytes": 50670,
+    "sha256": "7f19648246d2d0aa527953f3d4fc4387fe6572e23b9ff310475c2e9ad2241d17",
+    "edge_color": "#F7EFDC"
+   }
   },
   {
    "id": 21,
@@ -1051,7 +1399,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "21v2.jpeg",
+    "reason": "Two curved panels around one rounded square: the same as #22. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "21.jpeg": "tilted capsule core; does not match #22"
+    },
+    "mode": "A",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.98
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "21v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "3908766dd127a0566fc0c8847ff28715199ed84e2bd157e90396acb40ecd83d3"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1217,
+    "mode": "RGBA",
+    "bytes": 94480,
+    "sha256": "78725e8ab09870746e3ae0550e10839c4bbba46417dbfa28a722e826010be768",
+    "edge_color": "#3A091A"
+   }
   },
   {
    "id": 22,
@@ -1082,7 +1461,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "22.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "22.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "6576773ce7153a11e0c9bef9abedcfec5e808bae672ef2b7ae092ef39317ef02"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1217,
+    "mode": "RGBA",
+    "bytes": 97838,
+    "sha256": "7b81d23f9fa03156a7783d5ca0e469bda9a05f9729beca7d56a80d4575792527",
+    "edge_color": "#F9EBD2"
+   }
   },
   {
    "id": 23,
@@ -1112,7 +1518,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "23.jpeg",
+    "reason": "Only candidate. Two curved slabs leaning apart: the two options. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.15,
+     0.04,
+     0.85,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "23.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "a6a8c9c466581b5d265d5b601098a56f22b9e5c7e3b90f9f13aef3679799995e"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1043,
+    "mode": "RGBA",
+    "bytes": 81986,
+    "sha256": "9e1df7c4d9aede6c3fc7672e64b5d971ac91f656376a984a5897ec3d16016042",
+    "edge_color": "#380D1C"
+   }
   },
   {
    "id": 24,
@@ -1142,7 +1577,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "24.jpeg",
+    "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.15,
+     0.04,
+     0.85,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
+   },
+   "source": {
+    "file": "24.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "e987656407990a9e424a99ef8414cdbfc908301b70248feab387c7afa207c644"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1043,
+    "mode": "RGBA",
+    "bytes": 113668,
+    "sha256": "b735288499f92f420042a26918ee11590b07cea71e882944e5215f479c7295ce",
+    "edge_color": "#FFF7EA"
+   }
   },
   {
    "id": 25,
@@ -1172,7 +1637,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "25.jpeg",
+    "reason": "Only candidate. Two halves of one form split by light: this or that. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.18,
+     0.04,
+     0.82,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "25.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "cbd17f2c3e58bf0ed8c9438be39bf24d9cbbad4f0e53629cf7f2f3908190e082"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1142,
+    "mode": "RGBA",
+    "bytes": 132794,
+    "sha256": "35964bcdfc7ef8918ed7b967024c39e68b2005ab7fbc46395d8104aa5f5d42d5",
+    "edge_color": "#360719"
+   }
   },
   {
    "id": 26,
@@ -1202,7 +1696,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "26.jpeg",
+    "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.18,
+     0.04,
+     0.82,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
+   },
+   "source": {
+    "file": "26.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "2a8ec1cf9e7c0e167a98a3c9f63154c44d02ee1a48a37c2b12cb7e80b2fc2ac7"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1142,
+    "mode": "RGBA",
+    "bytes": 91674,
+    "sha256": "908343316a04a9157e31d0650203448e3608e2ceffff85f6b2a1923be92e0809",
+    "edge_color": "#FDF5E4"
+   }
   },
   {
    "id": 27,
@@ -1258,7 +1782,39 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "27v3.jpeg",
+    "reason": "Two forms with a guessing arc; no text. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "27.jpeg": "explanatory text baked in",
+     "27v2.jpeg": "near-identical to 27v3 with a heavier floor shadow"
+    },
+    "mode": "A",
+    "crop": [
+     0.0,
+     0.08,
+     1.0,
+     0.8
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "27v3.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "b4abeee09d1f93ff53881e0a34e31443e3efb82a85db672a03fcdb6a140ea06b"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 566,
+    "mode": "RGBA",
+    "bytes": 83246,
+    "sha256": "efb5b0ce03deb5236a88995c85277aefa2a459cd3ba5dea95dea61800967ba31",
+    "edge_color": "#400A20"
+   }
   },
   {
    "id": 28,
@@ -1288,7 +1844,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "28.jpeg",
+    "reason": "Only candidate. Its faint repeated forms read as the guess's motion trail; cropped above the floor band.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.0,
+     0.08,
+     1.0,
+     0.8
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "28.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "6e6a93e37b2dd0478ae566062f5690243cba05a3b5cea44fdd073c7363834925"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 566,
+    "mode": "RGBA",
+    "bytes": 50206,
+    "sha256": "d3c0d02c7d77746ce7d046a5e91717c152c700b9b24aabd3aa9596c50ec7cd1f",
+    "edge_color": "#FEF8EB"
+   }
   },
   {
    "id": 29,
@@ -1331,7 +1914,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "29v2.jpeg",
+    "reason": "Two pebbles on one shelf, one larger: which of us more; no figures. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "29.jpeg": "humanoid head-and-body forms"
+    },
+    "mode": "A",
+    "crop": [
+     0.04,
+     0.12,
+     0.96,
+     0.92
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "29v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "28f926a5c995ea2d750ba3e94eda580c22279857bb4d03b7528e55b94329381b"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 683,
+    "mode": "RGBA",
+    "bytes": 68178,
+    "sha256": "877a627f0f6d33848a9d8eff05048a882e21f1b12de374e0004fb7e280fe0451",
+    "edge_color": "#3D0A18"
+   }
   },
   {
    "id": 30,
@@ -1361,7 +1975,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "30.jpeg",
+    "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.04,
+     0.12,
+     0.96,
+     0.92
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
+   },
+   "source": {
+    "file": "30.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "f08f85c31a802a469084bd8a26c552d53b39e12cba444029ff805231aca2fdc2"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 683,
+    "mode": "RGBA",
+    "bytes": 106838,
+    "sha256": "956db77bd66765fff8ec184432453f6b778d2030db0742624c97090b43689824",
+    "edge_color": "#FEF7E9"
+   }
   },
   {
    "id": 31,
@@ -1404,7 +2048,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "31v2.jpeg",
+    "reason": "The clean two-signal glass forms (rose and sage), no board. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "31.jpeg": "presentation board: captions and palette text"
+    },
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.0,
+     0.9,
+     1.0
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "31v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "624835fda356e880caeddff968fd88b4de753c084791b4240c2d4898a440f877"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 982,
+    "mode": "RGBA",
+    "bytes": 125180,
+    "sha256": "308da67f1a9d040d54a0e17737f280d1db9a34f1b330f4aa7aefb3b2c296ce05",
+    "edge_color": "#3C0B1C"
+   }
   },
   {
    "id": 32,
@@ -1434,7 +2109,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "32.jpeg",
+    "reason": "Only candidate. Amber and sage signals. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.0,
+     0.9,
+     1.0
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
+   },
+   "source": {
+    "file": "32.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "c448a80e7ddf97052618a424023ef28acfe677a793278ee5eb1b7496df66cbb7"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 982,
+    "mode": "RGBA",
+    "bytes": 235124,
+    "sha256": "341a77b4ee19750a3ea8811cf873a1cc2c310ceabf4fb1d9cec9bd3323824619",
+    "edge_color": "#FCEFDF"
+   }
   },
   {
    "id": 33,
@@ -1464,7 +2169,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "33.jpeg",
+    "reason": "Only candidate. A glowing vessel with a ribbon: a scenario to step into. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.05,
+     0.9,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "33.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "0a9dc0dc9d355082e556e7246b1dbea9a78bb84fb780611d425b85d23d8325ac"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 904,
+    "mode": "RGBA",
+    "bytes": 66812,
+    "sha256": "9aa81de97fbcde4814e933c28c53049a82209cb5d23d88d5a63e76e1dd8f4b8f",
+    "edge_color": "#390919"
+   }
   },
   {
    "id": 34,
@@ -1494,7 +2228,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "34.jpeg",
+    "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.1,
+     0.05,
+     0.9,
+     0.97
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
+   },
+   "source": {
+    "file": "34.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "7fd6251363c73b20f7d68462564715f0daf22ea85773ca74d20d54abb78244eb"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 904,
+    "mode": "RGBA",
+    "bytes": 98508,
+    "sha256": "0ba11e08d40f0ed91f9033a656e43f5f03c53485eedc64b0afc35ae8e8f65e1b",
+    "edge_color": "#F5EDDF"
+   }
   },
   {
    "id": 35,
@@ -1600,17 +2364,20 @@
    ],
    "selection": {
     "file": "36.jpeg",
-    "reason": "Only candidate; matches 35v2's composition in amber and blush glass.",
+    "reason": "Only candidate; matches 35v2's composition in amber and blush glass. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
     "rejected": {},
-    "mode": "B",
+    "mode": "A",
     "crop": [
      0.04,
      0.12,
      0.96,
      0.92
     ],
-    "feather": 0.16,
-    "feather_shape": "ellipse"
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_model": "quad",
+    "key_low": 10,
+    "key_high": 40
    },
    "source": {
     "file": "36.jpeg",
@@ -1622,8 +2389,8 @@
     "width": 1440,
     "height": 683,
     "mode": "RGBA",
-    "bytes": 55794,
-    "sha256": "c9883268cfba7d8f21655858e76c834519e9311525062913c4dcf044fc92e9f2",
+    "bytes": 139966,
+    "sha256": "5514b696e2b417bb72896b81e854bcaa16839c44e0b7ddab77e8678f98504d53",
     "edge_color": "#F7EDDE"
    }
   },
@@ -1797,7 +2564,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "39v2.jpeg",
+    "reason": "Two partner forms, a pearl and ONE open partial orbit, as the spec asks. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "39.jpeg": "closed loop orbit (the spec asks for an open one)"
+    },
+    "mode": "A",
+    "crop": [
+     0.0,
+     0.25,
+     1.0,
+     0.75
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "39v2.jpeg",
+    "width": 1536,
+    "height": 2752,
+    "sha256": "cfb679654bae257d06a733f51b63829dd069e3029e74a4bd0de23c4d491f6126"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1290,
+    "mode": "RGBA",
+    "bytes": 157910,
+    "sha256": "91c42fe04400ea9113378cdc5f5ab8c712cac8b3e2764b7ba5ef0a9a793c5fa3",
+    "edge_color": "#370C17"
+   }
   },
   {
    "id": 40,
@@ -1827,7 +2625,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "40.jpeg",
+    "reason": "Only candidate. Open orbit.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.0,
+     0.25,
+     1.0,
+     0.75
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "40.jpeg",
+    "width": 1536,
+    "height": 2752,
+    "sha256": "6ee1ad36b25b8be65846121db72455c6dfd9fc95c1ebc98339b583442480cb86"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1290,
+    "mode": "RGBA",
+    "bytes": 107410,
+    "sha256": "1c334eea122ebd72d235c64d42f03e6156d735cec55c0aa1bb66732a6a64c7c5",
+    "edge_color": "#F5EBDE"
+   }
   },
   {
    "id": 41,
@@ -1857,7 +2682,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "41.jpeg",
+    "reason": "Only candidate. Two shells, each holding its own answer. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.12,
+     0.1,
+     0.88,
+     0.9
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "41.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "ce0552b68219e8376691fbfdedfc1202e6a5839819ae19bd08a88191434275f9"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 826,
+    "mode": "RGBA",
+    "bytes": 85238,
+    "sha256": "f6ec9ea2db6cc83bfbdb934b05b44b54f727056d9be9fd89f799ae3705585eec",
+    "edge_color": "#370919"
+   }
   },
   {
    "id": 42,
@@ -1887,7 +2741,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "42.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.12,
+     0.1,
+     0.88,
+     0.9
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "42.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "c98cbdf123f628d3cb758b26e0973eb2198d65fb0d81515fd4e4ffe06f2f43e4"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 826,
+    "mode": "RGBA",
+    "bytes": 66386,
+    "sha256": "6ac6eb78f231439d8c35ccf5ecf22f9ca50d98561ad699eab93fe3d5d9f61b7c",
+    "edge_color": "#FAF3E9"
+   }
   },
   {
    "id": 43,
@@ -2053,7 +2934,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "45.jpeg",
+    "reason": "Only candidate. Two partner forms and three gathered layers. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.12,
+     0.02,
+     0.92,
+     0.98
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "45.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "d63dd22a79c8f40553936b5c7d3e9b056b0f0ac28474836d547a7d710ad8a8a0"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 942,
+    "mode": "RGBA",
+    "bytes": 76716,
+    "sha256": "807de1068565c45ed634efb35051edf707e68b5acafc2a18fc29ad1f00600679",
+    "edge_color": "#360A17"
+   }
   },
   {
    "id": 46,
@@ -2083,7 +2993,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "46.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.12,
+     0.02,
+     0.92,
+     0.98
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "46.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "cddd85281d8b23b8913b6e22a872d7266b2882f23325718528c99bc4a8f15b68"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 942,
+    "mode": "RGBA",
+    "bytes": 83830,
+    "sha256": "ac30ffc1ac6b0567082447730f7a8a74b3a78f5ec3e492d340e7ac755927bf99",
+    "edge_color": "#FEF7E9"
+   }
   },
   {
    "id": 47,
@@ -2126,7 +3063,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "47v2.jpeg",
+    "reason": "Two thin overlapping tokens, as the spec asks. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "47.jpeg": "the electronic plaque with a big button and paired dots (explicitly rejected)"
+    },
+    "mode": "A",
+    "crop": [
+     0.15,
+     0.05,
+     0.85,
+     0.95
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "47v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "990d31b6391bfa48c07f037caaba2fbd44002862a2e3e71bcb223b3b9975f945"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1009,
+    "mode": "RGBA",
+    "bytes": 49942,
+    "sha256": "b2690145f18e632d70a2bc010b485bb8227ad8cd70f424713328141fefc24c7b",
+    "edge_color": "#370B15"
+   }
   },
   {
    "id": 48,
@@ -2156,7 +3124,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "48.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.15,
+     0.05,
+     0.85,
+     0.95
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "48.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "e9464d816d122dfc2aeec6236beffec835a34ef9b9ca9566a74abcea220a166b"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1009,
+    "mode": "RGBA",
+    "bytes": 73060,
+    "sha256": "986e8fa1afcbfa1faf4ec5f86aa09bdf4e2be4b05b24ff09c7246880b7509d3b",
+    "edge_color": "#FEF7E5"
+   }
   },
   {
    "id": 49,
@@ -2200,7 +3195,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "49v2.jpeg",
+    "reason": "Clean standalone open cradle, empty inside. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "49.jpeg": "explanatory board: text and palette"
+    },
+    "mode": "A",
+    "crop": [
+     0.2,
+     0.08,
+     0.8,
+     0.95
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "49v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "1ea8727b08a1030676ba742005c899e5c3de4862af9c470ffa119d03f7178558"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1138,
+    "mode": "RGBA",
+    "bytes": 91012,
+    "sha256": "60b4252892fd6f9716c25c774555720a16e7766301faf6f507a853889b4b47e8",
+    "edge_color": "#350217"
+   }
   },
   {
    "id": 50,
@@ -2231,7 +3257,34 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "50.jpeg",
+    "reason": "Only candidate.",
+    "rejected": {},
+    "mode": "B",
+    "crop": [
+     0.2,
+     0.08,
+     0.8,
+     0.95
+    ],
+    "feather": 0.16,
+    "feather_shape": "ellipse"
+   },
+   "source": {
+    "file": "50.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "26bc76d3ac6735365577a2eb4d8ece1df49dfbf589ea6e0708b031d93a2d5c25"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1138,
+    "mode": "RGBA",
+    "bytes": 89630,
+    "sha256": "4d5b62a9bc4f905af8678c23ac01cae6e92fd3f037d241bbc906765183271c6f",
+    "edge_color": "#FEF7E5"
+   }
   },
   {
    "id": 51,
@@ -2262,7 +3315,36 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "51.jpeg",
+    "reason": "Only candidate. Two pebbles under three soft memory layers; no frames or cameras. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.15,
+     0.02,
+     0.85,
+     0.98
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "51.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "40cf47c2241cb584381cc093f8fa584d7dc1f78432a9e94a5b550c0e39b33f20"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1076,
+    "mode": "RGBA",
+    "bytes": 108412,
+    "sha256": "fe66947a3e8ee52dbb78a2a08168d557d423f65a0620d3765da291cc40c7c671",
+    "edge_color": "#2F0A16"
+   }
   },
   {
    "id": 52,
@@ -2293,7 +3375,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "52.png",
+    "reason": "Only candidate. Its dark amber backdrop is keyed out against a fitted model (as #56).",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.139,
+     0.02,
+     0.861,
+     0.98
+    ],
+    "key_model": "quad",
+    "key_low": 35,
+    "key_high": 120,
+    "feather": 0.05,
+    "feather_shape": "rect"
+   },
+   "source": {
+    "file": "52.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "9f6896680af30fa234630141a0685378aa0067ddd12cf98e42899bc4279bb1f4"
+   },
+   "output_info": {
+    "width": 1208,
+    "height": 903,
+    "mode": "RGBA",
+    "bytes": 81664,
+    "sha256": "4186d8405040e885634df29633f655cf08ade1ef2aee51f6c1c3c8a0d1d0fb5b",
+    "edge_color": "#62280E"
+   }
   },
   {
    "id": 53,
@@ -2336,7 +3448,38 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "53v2.jpeg",
+    "reason": "Two partners and three discovery possibilities, without the flowchart connectors. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+    "rejected": {
+     "53.jpeg": "branching connector lines (explicitly rejected)"
+    },
+    "mode": "A",
+    "crop": [
+     0.2,
+     0.15,
+     0.8,
+     0.92
+    ],
+    "feather": 0.04,
+    "feather_shape": "rect",
+    "key_low": 12,
+    "key_high": 46
+   },
+   "source": {
+    "file": "53v2.jpeg",
+    "width": 2816,
+    "height": 1536,
+    "sha256": "817e2c01afabb4c915e967159e4747c1d541b7b23be9a730c151b1fe36a3e6a4"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1008,
+    "mode": "RGBA",
+    "bytes": 116192,
+    "sha256": "33806149d60f6981fc60e6ce3d7f8473137d5026422c9559c21656f556db4b39",
+    "edge_color": "#370B1A"
+   }
   },
   {
    "id": 54,
@@ -2366,7 +3509,37 @@
      "has_alpha": false
     }
    ],
-   "selection": null
+   "selection": {
+    "file": "54.png",
+    "reason": "Only candidate. Its dark brown backdrop is keyed out against a fitted model (as #56).",
+    "rejected": {},
+    "mode": "A",
+    "crop": [
+     0.1905,
+     0.15,
+     0.8095,
+     0.92
+    ],
+    "key_model": "quad",
+    "key_low": 45,
+    "key_high": 150,
+    "feather": 0.05,
+    "feather_shape": "rect"
+   },
+   "source": {
+    "file": "54.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "8036b2c42d51fc7fe5c2358a44e0ac087e2f208e773536247021e272026a5501"
+   },
+   "output_info": {
+    "width": 1034,
+    "height": 725,
+    "mode": "RGBA",
+    "bytes": 82664,
+    "sha256": "799d602f5fdc4007edb55c71a8448d698b7aa4ca07310be8fa5309d52e067393",
+    "edge_color": "#4D1909"
+   }
   },
   {
    "id": 55,

@@ -3,6 +3,37 @@
 _Last updated: 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
+## Full art library + local test couple (2026-10-04)
+
+- **All 56 images live.** The remaining 40 selected by eye against
+  `asset_spec.json` (rejections recorded), built through `tool/assets`, and
+  placed: connected moment, Premium membership card, every daily face on
+  Today, all game families (Play tiles, featured card, game page),
+  notification settings (daily ritual), welcome pages 2/4, dates/saved
+  empty, Memories header and Biz invitations, date ideas header. Mapping and
+  modes: `docs/asset-integration.md` → Status (complete).
+- **Integration quality.** BORDO art with uniform dark backdrops is keyed
+  out (no dark ovals on lighter surfaces); GÜNEŞ game art is keyed against a
+  fitted backdrop model for coloured tiles; art on paper cards sits in
+  `AtchaArtWindow`; family tiles give the art a fixed height (the grid's
+  intrinsic rows cannot measure it).
+- **Today header shows profile photos** (it never passed them before).
+- **DEV-only instant sign-in + seeded couple** (`docs/dev-test-couple.md`):
+  `slmnylmz2002@gmail.com` (Selman) and `hilalsayarr5@gmail.com` (Hilal),
+  linked, shared start 2026-05-31, photos from the repo-root `selman.jpg` /
+  `hilal.jpg` (gitignored). `docker.sh start` seeds them; debug builds on a
+  local stack sign them in without a code (three locks: kDebugMode, local
+  URL, local-only password).
+- **Fixed on the way:** `precacheAtchaArtwork` checks the screen is still
+  mounted between images (with all four welcome pages built, the loop
+  outlived the welcome screen after an account deletion).
+- **Verified:** analyze clean; reference Linux x86_64 878 passed + 25
+  goldens re-recorded and reviewed (107/107 in their files); E2E 18/18 and
+  backend 232/232 on a fresh stack seeded with the dev couple; live debug
+  web build: both dev accounts sign in without a code, paired, "126 gündür
+  birliktesiniz", Biz "31 Mayıs 2026 tarihinden beri" with both photos;
+  screen harness Bordo 340/340 and Güneş 366/366 shots.
+
 ## Final MVP production pass (2026-10-04, on the designer's Mac)
 
 Local checkout had 2 local-only commits (art-direction doc, an earlier

@@ -71,6 +71,16 @@ class MemoriesScreen extends ConsumerWidget {
       children = [_Empty(people: people, onAdd: add)];
     } else {
       children = [
+        // While there are only a few, the memories art (#51/52) sets the
+        // page; it yields to the photographs as they gather.
+        if (memories.length <= 3) ...[
+          const AtchaHeroArt(
+            AtchaArtwork.memoriesHero,
+            heightFraction: 0.2,
+            maxHeight: 150,
+          ),
+          const SizedBox(height: AtchaSpace.md),
+        ],
         _Header(people: people, memories: memories, onAdd: add),
         const SizedBox(height: AtchaSpace.x2l),
         MemoryMosaic(

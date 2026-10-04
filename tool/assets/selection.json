@@ -1,66 +1,36 @@
 {
- "37": {
-  "file": "37v2.jpeg",
-  "reason": "Two separate frosted pebble forms, not touching, warm shared glow between them: exactly the brief.",
+ "1": {
+  "file": "1v3.jpeg",
+  "reason": "Two standing glass forms meeting with a warm light where they touch; the same geometry as #2. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
   "rejected": {
-   "37.jpeg": "wine glasses (explicitly forbidden) and baked-in caption text/swatches"
+   "1.jpeg": "lying flat, hard seam, does not match #2",
+   "1v2.jpeg": "lying flat with a pinched seam; does not match #2"
   },
-  "mode": "B",
-  "crop": [
-   0.18,
-   0.05,
-   0.82,
-   0.95
-  ],
-  "feather": 0.16,
-  "feather_shape": "ellipse"
- },
- "38": {
-  "file": "38.jpeg",
-  "reason": "Only candidate; same two-pebble geometry as 37v2 in amber/champagne glass on cream.",
-  "rejected": {},
-  "mode": "B",
-  "crop": [
-   0.18,
-   0.05,
-   0.82,
-   0.95
-  ],
-  "feather": 0.16,
-  "feather_shape": "ellipse"
- },
- "43": {
-  "file": "43v2.jpeg",
-  "reason": "Two low pebble forms joined by one soft light path; no figures, no text.",
-  "rejected": {
-   "43.jpeg": "humanoid figure forms (forbidden) and baked-in caption text"
-  },
-  "mode": "B",
-  "crop": [
-   0.0,
-   0.28,
-   1.0,
-   0.72
-  ],
-  "feather": 0.16,
-  "feather_shape": "ellipse"
- },
- "44": {
-  "file": "44.jpeg",
-  "reason": "Only candidate; amber/clear pebbles with the same single light path as 43v2. Its amber-to-cream backdrop is keyed out against a per-row model so the pebbles, the light path and their shadows sit on the light page.",
-  "rejected": {},
   "mode": "A",
   "crop": [
-   0.0,
-   0.28,
-   1.0,
-   0.72
+   0.05,
+   0.1,
+   0.95,
+   0.9
   ],
-  "feather": 0.05,
+  "feather": 0.04,
   "feather_shape": "rect",
-  "key_model": "rows",
-  "key_low": 14,
-  "key_high": 48
+  "key_low": 12,
+  "key_high": 46
+ },
+ "2": {
+  "file": "2.jpeg",
+  "reason": "Only candidate. Amber and champagne forms meeting with a coral glow.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.05,
+   0.1,
+   0.95,
+   0.9
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
  },
  "3": {
   "file": "3v2.jpeg",
@@ -126,6 +96,40 @@
   "feather": 0.16,
   "feather_shape": "ellipse"
  },
+ "7": {
+  "file": "7v4.jpeg",
+  "reason": "Interlaced knot with a filled warm center: the same object as #8. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "7.jpeg": "split sphere: reads as the reveal (#5)",
+   "7v2.jpeg": "tangled tubes, busy, competes with #55",
+   "7v3.jpeg": "open center, a lit floor; does not match #8"
+  },
+  "mode": "A",
+  "crop": [
+   0.18,
+   0.02,
+   0.82,
+   0.98
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "8": {
+  "file": "8.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.18,
+   0.02,
+   0.82,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
  "9": {
   "file": "9.jpeg",
   "reason": "Only candidate; a quiet frosted frame with the two-circle mark, empty for photographs to come.",
@@ -184,6 +188,365 @@
   "feather": 0.16,
   "feather_shape": "ellipse"
  },
+ "13": {
+  "file": "13.jpeg",
+  "reason": "Only candidate. Two overlapping discs and one anticipating arc. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.95
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "14": {
+  "file": "14.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "15": {
+  "file": "15.jpeg",
+  "reason": "Only candidate. Three small tokens, a quick pick; distinct from the full game (#35). Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "16": {
+  "file": "16.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.1,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "17": {
+  "file": "17v2.jpeg",
+  "reason": "Two calm pebbles joined by one soft bridge; no text. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "17.jpeg": "title text and a palette board baked in"
+  },
+  "mode": "A",
+  "crop": [
+   0.0,
+   0.3,
+   1.0,
+   0.92
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "18": {
+  "file": "18.jpeg",
+  "reason": "Only candidate. Cropped below the two faint ghost forms at the top.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.0,
+   0.3,
+   1.0,
+   0.92
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "19": {
+  "file": "19v3.jpeg",
+  "reason": "Two pebbles on small steps toward a soft cushion: the same set as #20. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "19.jpeg": "humanoid-like drops",
+   "19v2.jpeg": "glowing cube instead of the cushion; does not match #20"
+  },
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.2,
+   0.9,
+   0.85
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "20": {
+  "file": "20.jpeg",
+  "reason": "Only candidate. Cropped above the table edge.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.1,
+   0.2,
+   0.9,
+   0.85
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "21": {
+  "file": "21v2.jpeg",
+  "reason": "Two curved panels around one rounded square: the same as #22. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "21.jpeg": "tilted capsule core; does not match #22"
+  },
+  "mode": "A",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.98
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "22": {
+  "file": "22.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.05,
+   0.8,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "23": {
+  "file": "23.jpeg",
+  "reason": "Only candidate. Two curved slabs leaning apart: the two options. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.15,
+   0.04,
+   0.85,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "24": {
+  "file": "24.jpeg",
+  "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.15,
+   0.04,
+   0.85,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
+ "25": {
+  "file": "25.jpeg",
+  "reason": "Only candidate. Two halves of one form split by light: this or that. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.18,
+   0.04,
+   0.82,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "26": {
+  "file": "26.jpeg",
+  "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.18,
+   0.04,
+   0.82,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
+ "27": {
+  "file": "27v3.jpeg",
+  "reason": "Two forms with a guessing arc; no text. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "27.jpeg": "explanatory text baked in",
+   "27v2.jpeg": "near-identical to 27v3 with a heavier floor shadow"
+  },
+  "mode": "A",
+  "crop": [
+   0.0,
+   0.08,
+   1.0,
+   0.8
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "28": {
+  "file": "28.jpeg",
+  "reason": "Only candidate. Its faint repeated forms read as the guess's motion trail; cropped above the floor band.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.0,
+   0.08,
+   1.0,
+   0.8
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "29": {
+  "file": "29v2.jpeg",
+  "reason": "Two pebbles on one shelf, one larger: which of us more; no figures. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "29.jpeg": "humanoid head-and-body forms"
+  },
+  "mode": "A",
+  "crop": [
+   0.04,
+   0.12,
+   0.96,
+   0.92
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "30": {
+  "file": "30.jpeg",
+  "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.04,
+   0.12,
+   0.96,
+   0.92
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
+ "31": {
+  "file": "31v2.jpeg",
+  "reason": "The clean two-signal glass forms (rose and sage), no board. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "31.jpeg": "presentation board: captions and palette text"
+  },
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.0,
+   0.9,
+   1.0
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "32": {
+  "file": "32.jpeg",
+  "reason": "Only candidate. Amber and sage signals. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.0,
+   0.9,
+   1.0
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
+ "33": {
+  "file": "33.jpeg",
+  "reason": "Only candidate. A glowing vessel with a ribbon: a scenario to step into. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.05,
+   0.9,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "34": {
+  "file": "34.jpeg",
+  "reason": "Only candidate. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.1,
+   0.05,
+   0.9,
+   0.97
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
  "35": {
   "file": "35v2.jpeg",
   "reason": "Two larger partner forms with three small knowledge tiles between them; no text.",
@@ -204,17 +567,307 @@
  },
  "36": {
   "file": "36.jpeg",
-  "reason": "Only candidate; matches 35v2's composition in amber and blush glass.",
+  "reason": "Only candidate; matches 35v2's composition in amber and blush glass. Backdrop keyed out against a fitted model so it sits cleanly on the coloured game tiles and pages.",
   "rejected": {},
-  "mode": "B",
+  "mode": "A",
   "crop": [
    0.04,
    0.12,
    0.96,
    0.92
   ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_model": "quad",
+  "key_low": 10,
+  "key_high": 40
+ },
+ "37": {
+  "file": "37v2.jpeg",
+  "reason": "Two separate frosted pebble forms, not touching, warm shared glow between them: exactly the brief.",
+  "rejected": {
+   "37.jpeg": "wine glasses (explicitly forbidden) and baked-in caption text/swatches"
+  },
+  "mode": "B",
+  "crop": [
+   0.18,
+   0.05,
+   0.82,
+   0.95
+  ],
   "feather": 0.16,
   "feather_shape": "ellipse"
+ },
+ "38": {
+  "file": "38.jpeg",
+  "reason": "Only candidate; same two-pebble geometry as 37v2 in amber/champagne glass on cream.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.18,
+   0.05,
+   0.82,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "39": {
+  "file": "39v2.jpeg",
+  "reason": "Two partner forms, a pearl and ONE open partial orbit, as the spec asks. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "39.jpeg": "closed loop orbit (the spec asks for an open one)"
+  },
+  "mode": "A",
+  "crop": [
+   0.0,
+   0.25,
+   1.0,
+   0.75
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "40": {
+  "file": "40.jpeg",
+  "reason": "Only candidate. Open orbit.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.0,
+   0.25,
+   1.0,
+   0.75
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "41": {
+  "file": "41.jpeg",
+  "reason": "Only candidate. Two shells, each holding its own answer. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.12,
+   0.1,
+   0.88,
+   0.9
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "42": {
+  "file": "42.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.12,
+   0.1,
+   0.88,
+   0.9
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "43": {
+  "file": "43v2.jpeg",
+  "reason": "Two low pebble forms joined by one soft light path; no figures, no text.",
+  "rejected": {
+   "43.jpeg": "humanoid figure forms (forbidden) and baked-in caption text"
+  },
+  "mode": "B",
+  "crop": [
+   0.0,
+   0.28,
+   1.0,
+   0.72
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "44": {
+  "file": "44.jpeg",
+  "reason": "Only candidate; amber/clear pebbles with the same single light path as 43v2. Its amber-to-cream backdrop is keyed out against a per-row model so the pebbles, the light path and their shadows sit on the light page.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.0,
+   0.28,
+   1.0,
+   0.72
+  ],
+  "feather": 0.05,
+  "feather_shape": "rect",
+  "key_model": "rows",
+  "key_low": 14,
+  "key_high": 48
+ },
+ "45": {
+  "file": "45.jpeg",
+  "reason": "Only candidate. Two partner forms and three gathered layers. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.12,
+   0.02,
+   0.92,
+   0.98
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "46": {
+  "file": "46.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.12,
+   0.02,
+   0.92,
+   0.98
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "47": {
+  "file": "47v2.jpeg",
+  "reason": "Two thin overlapping tokens, as the spec asks. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "47.jpeg": "the electronic plaque with a big button and paired dots (explicitly rejected)"
+  },
+  "mode": "A",
+  "crop": [
+   0.15,
+   0.05,
+   0.85,
+   0.95
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "48": {
+  "file": "48.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.15,
+   0.05,
+   0.85,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "49": {
+  "file": "49v2.jpeg",
+  "reason": "Clean standalone open cradle, empty inside. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "49.jpeg": "explanatory board: text and palette"
+  },
+  "mode": "A",
+  "crop": [
+   0.2,
+   0.08,
+   0.8,
+   0.95
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "50": {
+  "file": "50.jpeg",
+  "reason": "Only candidate.",
+  "rejected": {},
+  "mode": "B",
+  "crop": [
+   0.2,
+   0.08,
+   0.8,
+   0.95
+  ],
+  "feather": 0.16,
+  "feather_shape": "ellipse"
+ },
+ "51": {
+  "file": "51.jpeg",
+  "reason": "Only candidate. Two pebbles under three soft memory layers; no frames or cameras. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.15,
+   0.02,
+   0.85,
+   0.98
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "52": {
+  "file": "52.png",
+  "reason": "Only candidate. Its dark amber backdrop is keyed out against a fitted model (as #56).",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.139,
+   0.02,
+   0.861,
+   0.98
+  ],
+  "key_model": "quad",
+  "key_low": 35,
+  "key_high": 120,
+  "feather": 0.05,
+  "feather_shape": "rect"
+ },
+ "53": {
+  "file": "53v2.jpeg",
+  "reason": "Two partners and three discovery possibilities, without the flowchart connectors. Uniform dark backdrop keyed out, so no darker oval shows on lighter red surfaces.",
+  "rejected": {
+   "53.jpeg": "branching connector lines (explicitly rejected)"
+  },
+  "mode": "A",
+  "crop": [
+   0.2,
+   0.15,
+   0.8,
+   0.92
+  ],
+  "feather": 0.04,
+  "feather_shape": "rect",
+  "key_low": 12,
+  "key_high": 46
+ },
+ "54": {
+  "file": "54.png",
+  "reason": "Only candidate. Its dark brown backdrop is keyed out against a fitted model (as #56).",
+  "rejected": {},
+  "mode": "A",
+  "crop": [
+   0.1905,
+   0.15,
+   0.8095,
+   0.92
+  ],
+  "key_model": "quad",
+  "key_low": 45,
+  "key_high": 150,
+  "feather": 0.05,
+  "feather_shape": "rect"
  },
  "55": {
   "file": "55v3.png",
