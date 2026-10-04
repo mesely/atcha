@@ -25,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/golden.dart' show settleImages;
 import '../helpers/pump.dart';
 import 'activity_fixtures.dart';
 import 'fake_answer_repository.dart';
@@ -182,7 +183,14 @@ Future<GoRouter> pumpRitualApp(
 
 /// Compares the whole screen with `goldens/<name>_<device>.png` next to the
 /// calling test file.
-Future<void> expectRitualGolden(String name, AtchaDevice device) async {
+/// With [tester], the bespoke art (asset images) is decoded first, so the
+/// reference shows it instead of the space it reserves.
+Future<void> expectRitualGolden(
+  String name,
+  AtchaDevice device, {
+  WidgetTester? tester,
+}) async {
+  if (tester != null) await settleImages(tester);
   try {
     await expectLater(
       find.byType(WidgetsApp).first,

@@ -142,7 +142,7 @@ void main() {
       forGolden: true,
     );
     expect(tester.takeException(), isNull);
-    await expectRitualGolden(goldenName ?? name, device);
+    await expectRitualGolden(goldenName ?? name, device, tester: tester);
     // Let entrance and pop timers started by late state changes run out.
     await tester.pump(const Duration(seconds: 1));
   }

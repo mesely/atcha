@@ -1,7 +1,67 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-04 (MVP scope; see "MVP" below and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
+_Last updated: 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## Final MVP production pass (2026-10-04, on the designer's Mac)
+
+Local checkout had 2 local-only commits (art-direction doc, an earlier
+13-image "anchor batch" under `assets/illustrations/`, unused by the app)
+and was 17 behind origin; merged without conflicts (`8a8d6bf`), nothing
+discarded. `assets_raw/` (83 Gemini candidates, 133 MB) stays uncommitted.
+
+**P0 bugs (real users), fixed in `7b128c0`**
+1. "Davet kodum var" could land on the share-my-code half: an already
+   onboarded solo user signing in through it went to Today. The redirect
+   now sends them to `/connect?mode=enter`; `/connect` takes `?mode`;
+   halves switched in onboarding are remembered for a resume.
+2. Joiners were asked when the couple began. Joiners (intent or invite
+   link) go name → code; a resume on the date step goes on to the code.
+3. Wrong "1 gündür birlikte": the inviter's date only reached the couple
+   at `complete_onboarding`, so a partner joining while the inviter waited
+   on the invite saw no date; `connected_at` (UTC) was counted as a
+   calendar day without converting; Settings counted from `connected_at`
+   when there was no date. Now: `save_onboarding_couple` writes the date
+   when the inviter leaves the date step; `complete_onboarding` never
+   replaces an active couple's date or long distance; the joiner's moment
+   waits for a linked snapshot and shows only the couple's date, or a
+   neutral "Artık aynı alandasınız." without one; `connected_at` is read on
+   the device clock; Settings asks for the date instead of inventing one.
+
+**Art (`ff72bf9`)**: the eight MVP pairs selected by eye and built through
+`tool/assets` (37v2/38, 43v2/44, 11/12, 3v2/4, 5/6v4, 35v2/36, 55v3/56,
+9/10v2); mode A gained a border-fitted backdrop model for the two GÜNEŞ
+images on dark amber. Live on welcome, connect/invite, Today (question,
+sealed, ready), Play featured game, paywall/Premium, empty Memories. See
+`docs/asset-integration.md` → Status.
+
+**Deploy (`15bcb9e`)**: `tool/deploy/` (hosted Supabase script, hosted
+smoke test, guarded APK/web builds), `docs/production-deploy.md`.
+
+**Verified on this Mac (arm64, Flutter 3.47.5)**
+
+| check | result |
+|---|---|
+| `flutter analyze` | no issues |
+| `flutter test`, reference Linux x86_64 (`tool/flutter_linux`) | **897 passed, 0 failed** after accepting 50 goldens (45 screens that now carry the art, the joined-without-date moment showing "Artık aynı alandasınız." instead of a made-up "bugün başlıyor", and 5 joiner progress bars at 2 steps); each reviewed, re-encodes within tolerance left untouched |
+| `flutter test` (macOS) | 699 non-golden passed, 0 failed; golden diffs there are macOS rasterization only (identical on the untouched merge base) |
+| Backend, fresh Docker stack | **232 passed** (227 + 5 `shared_start_test`) |
+| E2E, fresh Docker stack | **18 passed** (17 + `joiner_shared_date_test`: B through "Davet kodum var" → code → A's day count; both sessions read A's date) |
+| Hosted smoke script | PASS against the local stack (as a test of the script) |
+| Web release build + smoke (Chrome) | build ok, 5.2 MB, no service-role key; PASS welcome → code → onboarding → Today |
+| Screens with real art | red 258 shots, yellow 232 shots, 0 failures (auth, onboarding, couple, today, play, premium, memories) |
+| Android release toolchain | `flutter build apk --release` ok (75 MB); no hosted values yet, so that APK opens on the configuration screen |
+| Deno | not installed here; no function changed in this pass (86 passed on `1501ebd`) |
+
+Known golden limitation (pre-existing): the Today golden harness captures
+before entrance animations, so its references show the art band (and the
+corner object / sealed envelope before it) as reserved space; the art
+itself is verified by the screenshot harness renders above.
+
+**Not possible here**: hosted Supabase (no project / CLI login on this
+machine: `docs/production-deploy.md` is the one-command path), Android
+device run (no phone attached; the local AVD has no system image),
+iOS/macOS (Xcode incomplete; no `macos/` target).
 
 ## MVP (2026-10-04): scope cut to a launchable MVP
 

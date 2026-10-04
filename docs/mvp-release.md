@@ -80,25 +80,31 @@ were reviewed).
 
 ## Artwork
 
-The 56 bespoke images are **not available in this environment** (no
-`assets_raw/`, no asset-source branch on the remote). Nothing was faked.
-The registry, build pipeline, theme twin resolution, decode sizing,
-precache and fallbacks are in place, so the art lands without layout
-changes once the files are pushed (`tool/assets/push_asset_sources.sh`,
-then `docs/asset-integration.md`).
+The eight MVP pairs are live in both themes (selection, processing and
+placement: `docs/asset-integration.md` → Status; per-ID record:
+`docs/final-asset-selection.md`):
 
-| MVP art | wired now (shows fallback until built) |
+| pair | where |
 |---|---|
-| #37/38 Welcome | yes (welcome story page 1) |
-| #43/44 Invite / connect | yes (connect + solo invites) |
-| #9/10 Empty memories | yes |
-| #5/6 Reveal | welcome story only; Today/answer reveal placement deferred |
-| #11/12 Daily question, #3/4 Waiting, #35/36 Know Your Partner, #55/56 Premium hero | not wired (layout-sensitive heroes; placed when the files exist so their aspect can be checked) |
+| #37/38 Welcome | welcome story page 1 |
+| #43/44 Invite / connect | connect screen, onboarding invite, solo invites, join preview |
+| #11/12 Daily question | Today, question face, before both answered |
+| #3/4 Waiting / sealed | Today, your answer sealed |
+| #5/6 Reveal | Today, ready to open; welcome story page 3 |
+| #35/36 Know Your Partner | Play featured game |
+| #55/56 Atcha Plus hero | paywall, Premium active |
+| #9/10 Empty memories | Memories empty |
 
-Also wired: #41/42 answer separately, #45/46 shared history, #47/48 dates
-empty, #49/50 saved empty. Selection criteria for the ambiguous IDs
-(#31, #35, #37, #39, #43, #47, #49, #53, #55) are in
-`tool/assets/asset_spec.json`.
+The other 40 images are post-MVP (fallbacks render meanwhile).
+
+## Hosted backend and clients
+
+`docs/production-deploy.md`: required-now vs can-wait, the hosted deploy
+(`tool/deploy/supabase_production.sh`), Auth (custom SMTP and the OTP code
+templates are required), the hosted smoke test, and the guarded APK/web
+builds (`tool/deploy/build_clients.sh`). Purchases stay disabled without
+store credentials (the paywall shows the store as unavailable and grants
+nothing).
 
 ## Independent visual critic (one pass)
 
@@ -131,8 +137,9 @@ SDK / no macOS).
 
 ## Post-MVP backlog
 
-- Integrate the remaining bespoke art (all 56 once sources arrive; MVP
-  heroes first: #11, #3, #5 on Today/answer, #35, #55).
+- Integrate the remaining 40 bespoke images (other daily faces, game
+  families, connected moment, welcome pages 2 and 4, dates/saved/ideas,
+  memories hero) and #3/#5 on the answer screen.
 - Pinned-footer layouts: let content scroll under the actions with a fade
   (critic P1, paywall first view especially).
 - Web: one content width across tabs; progress bar width; tab bar overlap.
