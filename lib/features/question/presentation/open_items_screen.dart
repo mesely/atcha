@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/answer_outbox.dart';
@@ -40,6 +41,7 @@ class OpenItemsScreen extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: AtchaSpace.x2l),
           child: EmptyState(
+            motif: AtchaStateKind.completion,
             title: l10n.openEmptyTitle,
             message: l10n.openEmptyBody,
           ),

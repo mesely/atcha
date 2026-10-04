@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
@@ -59,6 +60,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
                 child: failure == const BackendFailure(BackendCode.notFound)
                     ? EmptyState(
                         title: l10n.memoryNotFoundTitle,
+                        motif: AtchaStateKind.missing,
                         message: l10n.memoryNotFoundBody,
                         centered: true,
                       )

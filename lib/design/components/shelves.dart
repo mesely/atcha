@@ -138,7 +138,10 @@ class AtchaShelf extends StatelessWidget {
 
   /// Width of each item.
   final double itemWidth;
-  final double height;
+
+  /// The shelf's height; null sizes it to its tallest item (for cards
+  /// whose words decide their height, e.g. at large text).
+  final double? height;
   final double spacing;
   final EdgeInsets padding;
 
@@ -151,23 +154,50 @@ class AtchaShelf extends StatelessWidget {
     return Semantics(
       label: semanticLabel,
       container: semanticLabel != null,
-      child: SizedBox(
-        height: height,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
-          padding: padding,
-          physics: snap
-              ? AtchaSnapPhysics(extent: itemWidth + spacing)
-              : const BouncingScrollPhysics(),
-          itemCount: itemCount,
-          separatorBuilder: (_, _) => SizedBox(width: spacing),
-          itemBuilder: (context, i) =>
-              SizedBox(width: itemWidth, child: itemBuilder(context, i)),
-        ),
-      ),
+      child: height == null
+          ? _intrinsic()
+          : SizedBox(
+              height: height,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                padding: padding,
+                physics: snap
+                    ? AtchaSnapPhysics(extent: itemWidth + spacing)
+                    : const BouncingScrollPhysics(),
+                itemCount: itemCount,
+                separatorBuilder: (_, _) => SizedBox(width: spacing),
+                itemBuilder: (context, i) =>
+                    SizedBox(width: itemWidth, child: itemBuilder(context, i)),
+              ),
+            ),
     );
   }
+
+  /// Every item laid out once and stretched to the tallest, so a card's
+  /// height follows its words. Shelves are short (a handful of items).
+  Widget _intrinsic() => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    clipBehavior: Clip.none,
+    padding: padding,
+    physics: snap
+        ? AtchaSnapPhysics(extent: itemWidth + spacing)
+        : const BouncingScrollPhysics(),
+    child: IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < itemCount; i++) ...[
+            if (i > 0) SizedBox(width: spacing),
+            SizedBox(
+              width: itemWidth,
+              child: Builder(builder: (context) => itemBuilder(context, i)),
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
 }
 
 /// Scroll physics that settle on multiples of [extent] (one shelf item),

@@ -129,21 +129,38 @@ class _ImportantDateSheetState extends ConsumerState<ImportantDateSheet> {
             style: context.type.caption.copyWith(color: colors.textTertiary),
           ),
           const SizedBox(height: AtchaSpace.sm),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, k) in DateKind.values.indexed) ...[
-                if (i > 0) const SizedBox(width: AtchaSpace.sm),
-                Expanded(
-                  child: KindTile(
+          // Large text: one kind per row, object beside the word.
+          if (MediaQuery.textScalerOf(context).scale(13) > 19.5)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, k) in DateKind.values.indexed) ...[
+                  if (i > 0) const SizedBox(height: AtchaSpace.sm),
+                  KindTile(
                     kind: k,
+                    horizontal: true,
                     selected: _draft.kind == k,
                     onPressed: _busy ? null : () => _kind(k),
                   ),
-                ),
+                ],
               ],
-            ],
-          ),
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, k) in DateKind.values.indexed) ...[
+                  if (i > 0) const SizedBox(width: AtchaSpace.sm),
+                  Expanded(
+                    child: KindTile(
+                      kind: k,
+                      selected: _draft.kind == k,
+                      onPressed: _busy ? null : () => _kind(k),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           const SizedBox(height: AtchaSpace.xl),
           AtchaDateField(
             label: l10n.datesFieldDate,

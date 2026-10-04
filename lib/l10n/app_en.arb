@@ -1066,5 +1066,8 @@
   "settingsThemeRedDetail": "Night wine, rose and ivory",
   "settingsThemeYellow": "Sunlight",
   "settingsThemeYellowDetail": "Honey, peach and cream",
-  "settingsThemeNote": "Changes on this device only."
+  "settingsThemeNote": "Changes on this device only.",
+  "legalPrivacy": "Privacy Policy",
+  "legalTerms": "Terms of Use",
+  "settingsLegalDetail": "Opens on atcha.app"
 }

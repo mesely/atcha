@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../art/atcha_state_motif.dart';
 import '../icons.dart';
 import '../motion.dart';
 import '../theme.dart';
@@ -378,29 +379,20 @@ class _ButtonSkin {
   }
 }
 
-/// A fine, round-capped arc: the busy state of buttons and inline loads.
-/// A static three-quarter ring under reduced motion.
+/// The busy state of buttons and inline loads: the two circles orbiting
+/// each other ([AtchaPairLoader]). A still, overlapped pair under reduced
+/// motion.
 class AtchaSpinner extends StatelessWidget {
   const AtchaSpinner({super.key, this.color, this.size = 18});
 
+  /// One ink for both circles (a button's foreground); the theme's ink and
+  /// rose when null.
   final Color? color;
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final reduced = context.motion.reduced;
-    final c = color ?? context.ink;
-    return SizedBox.square(
-      dimension: size,
-      child: CircularProgressIndicator(
-        value: reduced ? 0.75 : null,
-        strokeWidth: 2,
-        backgroundColor: c.withValues(alpha: 0.18),
-        strokeCap: StrokeCap.round,
-        color: c,
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      AtchaPairLoader(size: size, color: color);
 }
 
 /// How an [AtchaIconButton] is drawn.

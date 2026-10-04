@@ -314,12 +314,16 @@ class GlassBar extends StatelessWidget {
     this.edge = GlassEdge.top,
     this.padding = EdgeInsets.zero,
     this.blur = 28,
+    this.color,
   });
 
   final Widget child;
   final GlassEdge edge;
   final EdgeInsetsGeometry padding;
   final double blur;
+
+  /// The fill; the theme's glass by default.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -330,7 +334,7 @@ class GlassBar extends StatelessWidget {
         filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.glass,
+            color: color ?? colors.glass,
             border: Border(
               top: edge == GlassEdge.top ? side : BorderSide.none,
               bottom: edge == GlassEdge.bottom ? side : BorderSide.none,

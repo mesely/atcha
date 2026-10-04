@@ -141,9 +141,13 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       body = [
         const SizedBox(height: AtchaSpace.x2l),
         EmptyState(
-          art: const AtchaScene(
-            AtchaIllustration.emptySavedAnswers,
-            height: 150,
+          art: const AtchaEmptyStateArt(
+            AtchaArtwork.savedEmpty,
+            maxHeight: 150,
+            fallback: AtchaScene(
+              AtchaIllustration.emptySavedAnswers,
+              height: 150,
+            ),
           ),
           title: l10n.savedEmptyTitle,
           message: l10n.savedEmptyBody,

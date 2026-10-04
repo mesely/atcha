@@ -2627,5 +2627,8 @@
   "settingsThemeRedDetail": "Gece şarabı, gül ve fildişi",
   "settingsThemeYellow": "Güneş",
   "settingsThemeYellowDetail": "Bal, şeftali ve krem",
-  "settingsThemeNote": "Yalnızca bu cihazda değişir."
+  "settingsThemeNote": "Yalnızca bu cihazda değişir.",
+  "legalPrivacy": "Gizlilik Politikası",
+  "legalTerms": "Kullanım Koşulları",
+  "settingsLegalDetail": "atcha.app'te açılır"
 }

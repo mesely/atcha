@@ -80,6 +80,7 @@ V = [
         ('dateDone', 'calendarCheck', None),
         ('countdown', 'hourglassMedium', None),
         ('timer', 'timer', None),
+        ('pause', 'pause', 'Pause a running timer.'),
         ('birthday', 'cake', None),
         ('gift', 'gift', None),
         ('quote', 'quotes', 'Pull-quotes and saved answers.'),
@@ -205,6 +206,11 @@ for section, items in V:
             w(f"  /// {doc}")
         w(f"  static const IconData {name} = FPhosphorIcons.{ph};")
         names.append((name, ph))
+        if name == 'moon':
+            w("")
+            w("  // Sign-in providers (their marks, filled).")
+            w("  static const IconData apple = FPhosphorFillIcons.appleLogo;")
+            w("  static const IconData google = FPhosphorFillIcons.googleLogo;")
 
 w("")
 w("  // Fill: selected and active states.")

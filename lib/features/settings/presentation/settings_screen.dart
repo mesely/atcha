@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
@@ -438,6 +439,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               subtitle: l10n.settingsExportDetail,
               trailing: _exporting ? const AtchaSpinner(size: 16) : null,
               onPressed: _busy ? null : _export,
+            ),
+            AtchaListTile(
+              leading: AtchaIcons.privacy,
+              title: l10n.legalPrivacy,
+              subtitle: l10n.settingsLegalDetail,
+              trailing: Icon(
+                AtchaIcons.external,
+                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                color: context.colors.textTertiary,
+              ),
+              onPressed: LegalPage.privacy.open,
+            ),
+            AtchaListTile(
+              leading: AtchaIcons.info,
+              title: l10n.legalTerms,
+              subtitle: l10n.settingsLegalDetail,
+              trailing: Icon(
+                AtchaIcons.external,
+                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                color: context.colors.textTertiary,
+              ),
+              onPressed: LegalPage.terms.open,
             ),
             AtchaListTile(
               leading: AtchaIcons.info,

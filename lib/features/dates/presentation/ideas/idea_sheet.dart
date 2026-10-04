@@ -36,61 +36,64 @@ class _IdeaSheet extends ConsumerWidget {
       for (final t in ideaFacets)
         if (idea.tags.contains(t)) t,
     ];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(
-          height: 188,
-          child: ArtPanel(
-            object: AtchaObject.forArtKey(idea.art),
-            world: panelWorld(context, idea.art ?? idea.id),
-            objectSize: 200,
-            tilt: -8,
+    // Scrolls when the words outgrow the sheet (large text, short phones).
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 188,
+            child: ArtPanel(
+              object: AtchaObject.forArtKey(idea.art),
+              world: panelWorld(context, idea.art ?? idea.id),
+              objectSize: 200,
+              tilt: -8,
+            ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        Semantics(
-          header: true,
-          child: Text(
-            localized(context, idea.title),
-            style: type.title2.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
+          const SizedBox(height: AtchaSpace.xl),
+          Semantics(
+            header: true,
+            child: Text(
+              localized(context, idea.title),
+              style: type.title2.copyWith(color: colors.textPrimary),
+              textScaler: AtchaType.displayScaler(context),
+            ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        MetaRow(
-          items: ideaMeta(l10n, idea),
-          color: colors.textSecondary,
-          style: type.subhead,
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        Text(
-          localized(context, idea.body),
-          style: type.body.copyWith(color: colors.textSecondary),
-        ),
-        if (tags.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          MetaRow(
+            items: ideaMeta(l10n, idea),
+            color: colors.textSecondary,
+            style: type.subhead,
+          ),
           const SizedBox(height: AtchaSpace.lg),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final t in tags)
-                _Facet(icon: ideaTagIcon(t), label: ideaTagLabel(l10n, t)),
-            ],
+          Text(
+            localized(context, idea.body),
+            style: type.body.copyWith(color: colors.textSecondary),
+          ),
+          if (tags.isNotEmpty) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            Wrap(
+              spacing: AtchaSpace.sm,
+              runSpacing: AtchaSpace.sm,
+              children: [
+                for (final t in tags)
+                  _Facet(icon: ideaTagIcon(t), label: ideaTagLabel(l10n, t)),
+              ],
+            ),
+          ],
+          const SizedBox(height: AtchaSpace.xl),
+          AtchaButton(
+            variant: saved
+                ? AtchaButtonVariant.secondary
+                : AtchaButtonVariant.primary,
+            label: saved ? l10n.ideasSavedState : l10n.ideasSave,
+            icon: saved ? AtchaIcons.saved : AtchaIcons.save,
+            haptic: AtchaHaptic.selection,
+            onPressed: onToggle,
           ),
         ],
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton(
-          variant: saved
-              ? AtchaButtonVariant.secondary
-              : AtchaButtonVariant.primary,
-          label: saved ? l10n.ideasSavedState : l10n.ideasSave,
-          icon: saved ? AtchaIcons.saved : AtchaIcons.save,
-          haptic: AtchaHaptic.selection,
-          onPressed: onToggle,
-        ),
-      ],
+      ),
     );
   }
 }

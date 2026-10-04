@@ -4020,4 +4020,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsThemeNote => 'Yalnızca bu cihazda değişir.';
+
+  @override
+  String get legalPrivacy => 'Gizlilik Politikası';
+
+  @override
+  String get legalTerms => 'Kullanım Koşulları';
+
+  @override
+  String get settingsLegalDetail => 'atcha.app\'te açılır';
 }

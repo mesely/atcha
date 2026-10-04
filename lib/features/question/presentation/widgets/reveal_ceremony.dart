@@ -144,7 +144,10 @@ class _RevealCeremonyState extends State<RevealCeremony>
           children: [
             motif,
             const SizedBox(height: AtchaSpace.lg),
-            if (widget.sideBySide)
+            // Short picks face each other; at large text they stack like
+            // written answers, so no word breaks inside itself.
+            if (widget.sideBySide &&
+                MediaQuery.textScalerOf(context).scale(13) <= 19.5)
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

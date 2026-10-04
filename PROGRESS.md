@@ -1,7 +1,90 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-03. Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
+_Last updated: 2026-10-04 (MVP scope; see "MVP" below and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## MVP (2026-10-04): scope cut to a launchable MVP
+
+Direction changed from "perfect release candidate" to **launchable MVP**;
+nothing finished was reverted. The record is `docs/mvp-release.md`
+(verified flows, actual numbers, art status, critic outcome, external
+blockers, post-MVP backlog).
+
+- Accessibility: the three known 2× overflows (Play guide shelf, invite
+  code row, Memories month divider) and every real 2× failure found after
+  (guide timer, date-idea sheet, date kinds, binary picks, reveal pairs,
+  Memories header, family grid, core titles breaking mid-word) are fixed;
+  regression tests in `test/design/large_text_layout_test.dart`.
+- MVP device matrix (360 Android, iPhone 15, web desktop × BORDO/GÜNEŞ,
+  10 core surfaces): 740 shots per theme, 0 fail, 0 timeout.
+- One independent critic pass: no P0; the free-limit game state and the
+  BORDO tab bar fixed; pinned-footer cut and web widths deferred.
+- Verified on `1501ebd`: analyze clean; Flutter 886; backend 227; Deno 86
+  (check/lint/fmt clean); E2E 17; web release build ok; web smoke PASS.
+- Art: sources still not in the environment; MVP placements and the rest
+  of the library are post-MVP (fallbacks render meanwhile).
+
+## Final productization pass (2026-10-03, live)
+
+Branch `claude/funny-davinci-32y33k`. Records verified numbers only; the
+art library and the critic round are still open (see "Open").
+
+**Done**
+- **Art pipeline (no art yet):** `tool/assets/` transport script
+  (`push_asset_sources.sh`, read-only on the source folder), inventory with
+  candidate sheets, the semantic 1–56 map (`asset_spec.json`), a
+  deterministic build (modes A/B/C, SHA-checked sources, semantic names,
+  manifest, Dart size table). `docs/asset-integration.md`.
+- **Registry:** `AtchaArtwork` (28 concepts → current theme's file),
+  `AtchaArt` / `AtchaHeroArt` / `AtchaEmptyStateArt` (aspect before decode,
+  decode buckets, twin pre-decode, cross-fade, decorative semantics,
+  fallback). Wired with fallbacks: welcome story (#37, #41, #5, #45),
+  invite (#43) on connect and solo invites, empty states for saved (#49),
+  dates (#47), memories (#9). Until files are built, each shows its old art.
+- **State motifs:** `AtchaStateMotif` (11 kinds from the two circles), the
+  pair loader in every busy button; placed on error, not-found, all caught
+  up, insights-too-early, saved-ideas empty. Four small placements tried and
+  reverted (they read as rings, spectacles, an infinity sign, or competed
+  with the premium orbs).
+- **Render hang fixed (`e4a8aca`):** `drawShadow` on the envelope's wax seal
+  never finished rasterizing at 1x under rotation (bisected); every
+  incomplete five-device sweep stalled on it, and a 1x browser runs the same
+  path. Replaced with a blurred copy.
+- **Sweep runner:** `tool/screenshots/sweep.sh` (one process per surface,
+  timeout, per-device retry, `_sweep.md` with PASS/FAIL/TIMEOUT per batch).
+- **Release (in-repo items of the audit):** brand icons and wine splash on
+  every platform (`tool/brand/make_icons.py`), Android permissions/backup
+  rules/auth callback/signing loader, iOS purpose strings/localizations/
+  entitlements/portrait, web metadata, legal links (paywall, sign-in,
+  Settings), Firebase options from defines, phones upright.
+  `docs/release-candidate.md` lists the EXTERNAL RELEASE BLOCKERS.
+- **Docs:** `asset-integration.md`, `theme-art-direction.md`,
+  `release-candidate.md`; design system (art registry, motifs, golden
+  policy A/B/C/D).
+
+**Verified (this container, HEAD `d48bd77`)**
+
+| check | result |
+|---|---|
+| `flutter analyze` | no issues |
+| `flutter test` | 878 passed, 0 failed |
+| Five-device sweep, BORDO | 15/15 surfaces ok, 1475 shots, 0 fail, 0 timeout (`screenshots/_sweep.md`); auth re-rendered after the legal links, 65/65 |
+| Five-device sweep, GÜNEŞ | 15/15 surfaces ok, 0 fail, 0 timeout (`screenshots/yellow/_sweep.md`) |
+| Backend (seeded / unseeded stack) | 227 / 227 passed |
+| Deno | check, lint, fmt clean; 86 passed |
+| E2E, fresh seeded stack | 17 passed, 0 failed |
+| Web release build + smoke | build ok (`main.dart.js` 5.2 MB); PASS welcome → code → onboarding → Today |
+| Goldens accepted, by name after review | open_empty, today_error (A, motifs), settings (B, legal rows), state_motifs (new) |
+
+**Open**
+- The 56 source images: not in this container or any remote branch.
+  Bring them with `bash tool/assets/push_asset_sources.sh assets_raw` (pushes
+  to `atcha-asset-sources`), then selection, build, and the deferred
+  placements (Today heroes, Play family heroes, premium hero, connected
+  moment, waiting/reveal, date ideas, memories hero).
+- Independent critic on both themes (running), fixes, re-review.
+- 2x text pass on key surfaces (running).
+- Android/iOS device builds: not possible here (no SDK / no macOS).
 
 ## Theme phase (2026-10-03): Bordo + Güneş
 

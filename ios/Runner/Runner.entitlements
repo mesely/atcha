@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Push (FCM delivers through APNs). Xcode signs distribution builds
+	     with "production" from the provisioning profile. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Partner invites open the app: https://atcha.app/i/<code>. Needs
+	     apple-app-site-association on atcha.app (external). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:atcha.app</string>
+	</array>
+</dict>
+</plist>

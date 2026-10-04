@@ -185,8 +185,25 @@ Latin Extended, all OpenType features kept) and bundled with
 
 `tabular(style)` switches any style to tabular figures. Scalers:
 `AtchaType.displayScaler` (display styles stop at 1.6×) and
-`heroNumeralScaler` (1.0–1.2×). Every style scales with the user's text
-size; layouts must survive 2.0×. Turkish uppercase: always `trUpper()`.
+`heroNumeralScaler` (1.0–1.2×). `wordSafeDisplayScaler` eases a display
+title back (never below 1.0×) just enough that its longest word fits the
+line: Turkish words are long, and a title never breaks inside one. Every
+style scales with the user's text size; layouts must survive 2.0×.
+Turkish uppercase: always `trUpper()`.
+
+**Large text (2.0×) layout rules.** Never clip, shrink or cap body text
+to make a layout fit. Instead:
+- *Content-sized, not estimated:* a shelf of cards whose words set their
+  height uses `AtchaShelf(height: null)` (laid out once, stretched to the
+  tallest card), never `base + k × growth`.
+- *Stack at large text:* a row that pairs words with an action (header
+  plus button, expiry plus "Kopyala", month plus count) switches to a
+  stacked layout above 1.5× (`textScaler.scale(13) > 19.5`, the shared
+  threshold) or when measured words don't fit.
+- *Fewer columns:* grids of titled tiles double their minimum tile width
+  at large text, so titles wrap between words.
+- Check with `SCREENS_TEXT_SCALE=2 SWEEP_OUT=screenshots/text2
+  tool/screenshots/sweep.sh`; an overflow fails the shot.
 
 **The serif decision.** Instrument Serif, Fraunces (soft and regular) and
 Newsreader were rendered side by side on wine and on paper (numerals,
@@ -395,10 +412,22 @@ unless noted.
 
 ### Feedback and overlays
 
-- **`EmptyState({title, message, actionLabel, onAction, art, icon,
-  centered, primaryAction})`**: `art` is a widget slot for the art set;
-  without it `icon` draws an `IconBadge`, and without either the motif
-  stands in.
+- **`EmptyState({title, message, actionLabel, onAction, art, motif, icon,
+  centered, primaryAction})`**: `art` is a widget slot (bespoke art via
+  `AtchaEmptyStateArt`, a scene, an object); without it `motif` draws a
+  state motif, `icon` an `IconBadge`, and without any the two circles
+  stand in.
+- **`AtchaStateMotif(kind, {size, progress})`** (`lib/design/art/`): the
+  utility states drawn from the two circles: loading, offline, error,
+  success, completion, no partner, no insights, saved, milestone,
+  countdown, missing. Decorative; theme- and paper-aware; static under
+  reduced motion. For state scale (≈ 40 px and up): below that small
+  slots keep their Phosphor icon. `AtchaSpinner` / `AtchaPairLoader` is
+  the busy state of every button and inline load.
+- **Bespoke art** (`AtchaArt`, `AtchaHeroArt`, `AtchaEmptyStateArt`,
+  registry `AtchaArtwork`): the 56-image library, the current theme's
+  twin, sized before decode, decoded at drawn size; see
+  `docs/asset-integration.md`.
 - `ErrorState({message, onRetry, title, compact})`, `StatusLine({kind,
   label, detail, onRetry})`, `OfflineBanner` (glass strip), `CountBadge`
   (ivory, never red; `.dot()` rose).
@@ -498,8 +527,24 @@ Removed: `lucide_icons_flutter`.
   One render per page: both system modes share the theme (a test checks
   that light and dark produce the same theme).
 - `test/design/contrast_test.dart` enforces the contrast table.
-- Regenerate: `flutter test --update-goldens test/design`; feature
-  goldens live in `test/features/*/goldens`.
+- `test/design/art/artwork_registry_test.dart` holds the art library's
+  spec, manifest, size table, files, pubspec and registry together;
+  `state_motif_test.dart` renders every motif in both themes, on the world
+  and on paper.
+- Feature goldens live in `test/features/*/goldens`.
+
+**Golden policy.** A failing golden is never accepted wholesale with
+`--update-goldens`. Each diff is looked at (old and new side by side) and
+classified:
+
+| class | meaning | action |
+|---|---|---|
+| A | intentional art or theme change | accept that golden by name (`--plain-name`), say why in the commit |
+| B | intentional layout change | accept by name, say why |
+| C | decode or timing race (an image not decoded yet, a mid-animation frame) | fix the test (`settleImages`, a settled pump), never accept |
+| D | regression | fix the code |
+
+Accepted diffs are listed in the commit message by golden name.
 
 ## Tools
 

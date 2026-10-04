@@ -57,6 +57,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     for (final scene in AtchaIllustration.onboarding) {
       AtchaScene.precache(scene);
     }
+    // The bespoke story art, once built: decoded before the first swipe.
+    unawaited(
+      precacheAtchaArtwork(context, [
+        for (final s in _stories(context.l10n)) s.artwork,
+      ], logicalWidth: _StoryPage.maxArtWidth),
+    );
   }
 
   @override
@@ -192,25 +198,36 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   }
 }
 
-typedef _Story = ({AtchaIllustration scene, String title, String body});
+/// A story page: its bespoke art ([artwork]) and the original scene that
+/// stands in until that art is built.
+typedef _Story = ({
+  AtchaArtwork artwork,
+  AtchaIllustration scene,
+  String title,
+  String body,
+});
 
 List<_Story> _stories(AppLocalizations l10n) => [
   (
+    artwork: AtchaArtwork.welcome,
     scene: AtchaIllustration.onboardingDaily,
     title: l10n.welcomeTitle,
     body: l10n.welcomeStoryBody1,
   ),
   (
+    artwork: AtchaArtwork.answerSeparately,
     scene: AtchaIllustration.onboardingSealed,
     title: l10n.welcomeStoryTitle2,
     body: l10n.welcomeStoryBody2,
   ),
   (
+    artwork: AtchaArtwork.reveal,
     scene: AtchaIllustration.onboardingReveal,
     title: l10n.welcomeStoryTitle3,
     body: l10n.welcomeStoryBody3,
   ),
   (
+    artwork: AtchaArtwork.sharedHistory,
     scene: AtchaIllustration.onboardingStory,
     title: l10n.welcomeStoryTitle4,
     body: l10n.welcomeStoryBody4,
@@ -286,7 +303,11 @@ class _StoryPage extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final ratio = story.scene.aspectRatio;
+        final variant = colors.variant;
+        final bespoke = story.artwork.isBuilt(variant);
+        final ratio = bespoke
+            ? story.artwork.aspectFor(variant)
+            : story.scene.aspectRatio;
         final artWidth = math.max(
           0.0,
           math.min(
@@ -302,7 +323,10 @@ class _StoryPage extends StatelessWidget {
           ),
         );
 
-        final art = AtchaScene(story.scene, width: artWidth);
+        final scene = AtchaScene(story.scene, width: artWidth);
+        final art = bespoke
+            ? AtchaArt(story.artwork, width: artWidth, fallback: scene)
+            : scene;
         final words = Padding(
           padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.gutter),
           child: Column(

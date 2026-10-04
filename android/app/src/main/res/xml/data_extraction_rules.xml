@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The session lives in FlutterSecureStorage, encrypted with a key that
+     stays on this device: restored elsewhere it can't be decrypted. Keep it
+     out of cloud backups and device-to-device transfers (Android 12+);
+     allowBackup="false" covers older versions. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
+    </device-transfer>
+</data-extraction-rules>

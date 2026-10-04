@@ -57,7 +57,14 @@ class InviteCodeCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(child: AtchaScene(AtchaIllustration.connect, width: sceneWidth)),
+        Center(
+          child: AtchaArt(
+            AtchaArtwork.invite,
+            width: sceneWidth,
+            maxHeight: sceneWidth * 0.9,
+            fallback: AtchaScene(AtchaIllustration.connect, width: sceneWidth),
+          ),
+        ),
         Transform.translate(
           offset: const Offset(0, -sceneOverlap),
           child: PaperCard(
@@ -111,27 +118,34 @@ class InviteCodeCard extends StatelessWidget {
                       color: context.hairline,
                     ),
                     const SizedBox(height: AtchaSpace.xs),
-                    Row(
-                      children: [
-                        Icon(
-                          AtchaIcons.waiting,
-                          size: AtchaIcons.scaled(
-                            context,
-                            AtchaIcons.sizeSmall,
-                          ),
-                          color: context.inkTertiary,
-                        ),
-                        const SizedBox(width: AtchaSpace.xs),
-                        Expanded(
-                          child: Text(
-                            l10n.connectValidUntil(invite.expiresAt),
-                            style: type.caption.copyWith(
-                              color: context.inkTertiary,
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final validity = Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1),
+                              child: Icon(
+                                AtchaIcons.waiting,
+                                size: AtchaIcons.scaled(
+                                  context,
+                                  AtchaIcons.sizeSmall,
+                                ),
+                                color: context.inkTertiary,
+                              ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: AtchaSpace.sm),
-                        Semantics(
+                            const SizedBox(width: AtchaSpace.xs),
+                            Expanded(
+                              child: Text(
+                                l10n.connectValidUntil(invite.expiresAt),
+                                style: type.caption.copyWith(
+                                  color: context.inkTertiary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                        final copy = Semantics(
                           liveRegion: copied,
                           child: AtchaButton.tertiary(
                             label: copied
@@ -142,8 +156,36 @@ class InviteCodeCard extends StatelessWidget {
                             haptic: AtchaHaptic.selection,
                             onPressed: onCopy,
                           ),
-                        ),
-                      ],
+                        );
+                        // Large text or a narrow ticket: the expiry gets
+                        // the full line and the action sits under it,
+                        // instead of both squeezing into one row.
+                        final stacked =
+                            MediaQuery.textScalerOf(context).scale(13) > 19.5 ||
+                            constraints.maxWidth < 220;
+                        if (stacked) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const SizedBox(height: AtchaSpace.xs),
+                              validity,
+                              const SizedBox(height: AtchaSpace.xs),
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: copy,
+                              ),
+                            ],
+                          );
+                        }
+                        return Row(
+                          children: [
+                            Expanded(child: validity),
+                            const SizedBox(width: AtchaSpace.sm),
+                            copy,
+                          ],
+                        );
+                      },
                     ),
                   ],
                 );

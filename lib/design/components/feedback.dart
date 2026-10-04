@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../art/atcha_state_motif.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
@@ -340,7 +341,8 @@ class AtchaIcon extends StatelessWidget {
 /// An empty state: an art slot, a title, one sentence, one action.
 ///
 /// [art] takes any widget (an illustration from the art set, a 3D object);
-/// without it, [icon] draws an [IconBadge], and without either the
+/// without it, [motif] draws a state motif ([AtchaStateMotif]: missing,
+/// all done, saved, …) or [icon] an [IconBadge]; without any, the
 /// two-circle motif stands in.
 class EmptyState extends StatelessWidget {
   const EmptyState({
@@ -350,6 +352,7 @@ class EmptyState extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.art,
+    this.motif,
     this.icon,
     this.centered = false,
     this.primaryAction = false,
@@ -363,7 +366,10 @@ class EmptyState extends StatelessWidget {
   /// The illustration slot (≤ 160 dp tall).
   final Widget? art;
 
-  /// A duotone badge when there is no [art].
+  /// A drawn state motif when there is no [art].
+  final AtchaStateKind? motif;
+
+  /// A duotone badge when there is no [art] or [motif].
   final IconData? icon;
 
   /// Centre-aligned (a full-screen empty state) instead of start-aligned (a
@@ -381,7 +387,15 @@ class EmptyState extends StatelessWidget {
         : CrossAxisAlignment.start;
     final textAlign = centered ? TextAlign.center : TextAlign.start;
     final visual =
-        art ?? (icon != null ? IconBadge(icon: icon!) : const AtchaMotif());
+        art ??
+        switch ((motif, icon)) {
+          (final AtchaStateKind m, _) => AtchaStateMotif(
+            m,
+            size: AtchaStateMotifSize.state,
+          ),
+          (_, final IconData i) => IconBadge(icon: i),
+          _ => const AtchaMotif(),
+        };
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
       child: Column(
@@ -502,7 +516,10 @@ class ErrorState extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconBadge(icon: AtchaIcons.failed, color: danger, size: 64),
+            const AtchaStateMotif(
+              AtchaStateKind.error,
+              size: AtchaStateMotifSize.state,
+            ),
             const SizedBox(height: AtchaSpace.xl),
             Text(
               title ?? l10n.errorTitle,

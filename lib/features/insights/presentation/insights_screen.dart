@@ -756,7 +756,10 @@ class _Sparse extends StatelessWidget {
             builder: (context) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const ArtObject(AtchaObject.seedling, size: 88),
+                const AtchaStateMotif(
+                  AtchaStateKind.noInsights,
+                  size: AtchaStateMotifSize.hero,
+                ),
                 const SizedBox(height: AtchaSpace.md),
                 Text(
                   l10n.insightsSparseTitle,

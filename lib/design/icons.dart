@@ -117,6 +117,9 @@ abstract final class AtchaIcons {
   static const IconData dateDone = FPhosphorIcons.calendarCheck;
   static const IconData countdown = FPhosphorIcons.hourglassMedium;
   static const IconData timer = FPhosphorIcons.timer;
+
+  /// Pause a running timer.
+  static const IconData pause = FPhosphorIcons.pause;
   static const IconData birthday = FPhosphorIcons.cake;
   static const IconData gift = FPhosphorIcons.gift;
 
@@ -495,6 +498,11 @@ abstract final class AtchaIcons {
       FPhosphorIcons.timer,
       FPhosphorFillIcons.timer,
       FPhosphorDuotoneIcons.timer,
+    ),
+    (
+      FPhosphorIcons.pause,
+      FPhosphorFillIcons.pause,
+      FPhosphorDuotoneIcons.pause,
     ),
     (FPhosphorIcons.cake, FPhosphorFillIcons.cake, FPhosphorDuotoneIcons.cake),
     (FPhosphorIcons.gift, FPhosphorFillIcons.gift, FPhosphorDuotoneIcons.gift),

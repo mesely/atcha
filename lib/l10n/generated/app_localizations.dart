@@ -6415,6 +6415,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yalnızca bu cihazda değişir.'**
   String get settingsThemeNote;
+
+  /// No description provided for @legalPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik Politikası'**
+  String get legalPrivacy;
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Koşulları'**
+  String get legalTerms;
+
+  /// No description provided for @settingsLegalDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'atcha.app\'te açılır'**
+  String get settingsLegalDetail;
 }
 
 class _AppLocalizationsDelegate
