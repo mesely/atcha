@@ -1,0 +1,3518 @@
+[
+  {
+    "table": "questions",
+    "id": "d_001",
+    "classification": "B",
+    "reason": "Remove repeated wording; keep the welcoming opener."
+  },
+  {
+    "table": "questions",
+    "id": "d_008",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_019",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_030",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_033",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_045",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_047",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_059",
+    "classification": "B",
+    "reason": "Use ordinary language instead of treating the person as a repair project."
+  },
+  {
+    "table": "questions",
+    "id": "d_063",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_067",
+    "classification": "B",
+    "reason": "Keep the idea, make the wording concrete."
+  },
+  {
+    "table": "questions",
+    "id": "d_068",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_070",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_083",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_086",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_088",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_095",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_097",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_103",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_105",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_107",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_108",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_109",
+    "classification": "B",
+    "reason": "Shorten and allow asynchronous distance."
+  },
+  {
+    "table": "questions",
+    "id": "d_110",
+    "classification": "B",
+    "reason": "Make distance workable and reduce emotional burden."
+  },
+  {
+    "table": "questions",
+    "id": "d_111",
+    "classification": "B",
+    "reason": "Remove synchronized scheduling requirement."
+  },
+  {
+    "table": "questions",
+    "id": "d_113",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_117",
+    "classification": "B",
+    "reason": "Keep reflection about the answerer and make distance explicit."
+  },
+  {
+    "table": "questions",
+    "id": "d_120",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_121",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_124",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_125",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_128",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "d_130",
+    "classification": "B",
+    "reason": "More spoken Turkish; keep the playful closing."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_06",
+    "classification": "B",
+    "reason": "Remove exaggerated death expression from a playful scale."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_01",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_06",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_06",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_02",
+    "classification": "B",
+    "reason": "Do not assume a year or several seasons together."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_03",
+    "classification": "B",
+    "reason": "Remove moral superiority implied by en temizi."
+  },
+  {
+    "table": "questions",
+    "id": "pr_aile_02",
+    "classification": "B",
+    "reason": "Align question with scale, avoid confusion between your decisions and theirs."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kiskanclik_01",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kiskanclik_04",
+    "classification": "C",
+    "reason": "Remove nothing-to-hide framing that pressures phone access."
+  },
+  {
+    "table": "questions",
+    "id": "pr_uzak_mesafe_05",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_iletisim_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_anilar_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_evlilik_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_evlilik_04",
+    "classification": "B",
+    "reason": "Frame shared home hypothetically."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_01",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_07",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_09",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_04",
+    "classification": "B",
+    "reason": "Ağır is ambiguous in music."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_09",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_05",
+    "classification": "B",
+    "reason": "Boiler temperature differs from room temperature; remove misleading numbers."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_01",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_01",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_06",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_03",
+    "classification": "B",
+    "reason": "Avoid assuming a shared bed."
+  },
+  {
+    "table": "questions",
+    "id": "rg_romantik_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_03",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_06",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_05",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_06",
+    "classification": "B",
+    "reason": "Make cohabitation hypothetical."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_03",
+    "classification": "D",
+    "reason": "Continuous location demand makes control a playful debate."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "rg_sosyal_hayat_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_eglenceli_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_eglenceli_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_derin_04",
+    "classification": "B",
+    "reason": "Keep all scenario endings aligned with documented game format."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_iletisim_04",
+    "classification": "C",
+    "reason": "Remove options that trivialize accountability."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kiskanclik_03",
+    "classification": "B",
+    "reason": "Keep privacy option calm rather than dismissive."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kariyer_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "gs_romantik_03",
+    "classification": "B",
+    "reason": "Do not make secrecy the novelty answer."
+  },
+  {
+    "table": "questions",
+    "id": "gs_romantik_05",
+    "classification": "C",
+    "reason": "Remove canned every day is Valentines sentiment."
+  },
+  {
+    "table": "questions",
+    "id": "gs_derin_04",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "questions",
+    "id": "gs_gelecek_02",
+    "classification": "C",
+    "reason": "Concrete situation replaces a broad or overlapping prompt."
+  },
+  {
+    "table": "guides",
+    "id": "g_gunun_sonunda",
+    "classification": "C",
+    "reason": "Remove imported rose/thorn/bud framework and fix English endpoint."
+  },
+  {
+    "table": "guides",
+    "id": "g_uc_guzel_sey",
+    "classification": "B",
+    "reason": "Remove prescribed response and make distance explicit."
+  },
+  {
+    "table": "guides",
+    "id": "g_ilk_zamanlar",
+    "classification": "C",
+    "reason": "Include couples not yet met in person and avoid a required first month."
+  },
+  {
+    "table": "guides",
+    "id": "g_kesintisiz_dinleme",
+    "classification": "C",
+    "reason": "Remove unsupported claim explaining most arguments."
+  },
+  {
+    "table": "guides",
+    "id": "g_kucuk_sozler",
+    "classification": "B",
+    "reason": "Replace a sentimental size rule with realistic schedules."
+  },
+  {
+    "table": "guides",
+    "id": "g_tartismadan_sonra",
+    "classification": "C",
+    "reason": "Keep calm-entry rule, remove counseling script."
+  },
+  {
+    "table": "guides",
+    "id": "g_sevildigini_hissetmek",
+    "classification": "C",
+    "reason": "Replace love-language categories with actual recent moments."
+  },
+  {
+    "table": "guides",
+    "id": "g_aileler_ve_biz",
+    "classification": "C",
+    "reason": "Remove inevitable two-family assumption and forced compromise."
+  },
+  {
+    "table": "guides",
+    "id": "g_kiskanclik_acik",
+    "classification": "C",
+    "reason": "Remove claim that talking prevents jealousy growing."
+  },
+  {
+    "table": "guides",
+    "id": "g_ortak_ev",
+    "classification": "C",
+    "reason": "Closing must work for hypothetical cohabitation too."
+  },
+  {
+    "table": "guides",
+    "id": "g_yavas_bir_aksam",
+    "classification": "C",
+    "reason": "Support distance and step-level comfort in flirty guide."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_evde_sinema",
+    "classification": "C",
+    "reason": "Keep free activity free; popcorn is not mandatory."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_sorulu_yuruyus",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_mutfakta_dans",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_portre",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_ilk_otobus",
+    "classification": "C",
+    "reason": "Make the outing feasible without random unknown travel."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_uzaktan_surpriz_kutu",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_bir_gece_kamp",
+    "classification": "C",
+    "reason": "Do not assume fire access or affordable equipment."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_uzaktan_oyun_gecesi",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_uzaktan_sabah_kahvesi",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_su_kenari",
+    "classification": "C",
+    "reason": "Differentiate from sunset and breakfast walks; leave nature in place."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yeni_kart_oyunu",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_ayni_kitap",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tanistiginiz_yer",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_bir_yil_sonra_mektup",
+    "classification": "B",
+    "reason": "Keep the activity, remove stiffness or unnecessary obligation."
+  },
+  {
+    "table": "content_packs",
+    "id": "birlikte_yasam",
+    "classification": "C",
+    "reason": "Broaden beyond chore/boiler caricature."
+  },
+  {
+    "table": "content_packs",
+    "id": "para",
+    "classification": "B",
+    "reason": "Add pressure and different budgets without blame."
+  },
+  {
+    "table": "content_packs",
+    "id": "kariyer",
+    "classification": "B",
+    "reason": "Include students alongside work."
+  },
+  {
+    "table": "content_packs",
+    "id": "gunluk",
+    "classification": "C",
+    "reason": "Current Today is multiple formats, not one question only."
+  },
+  {
+    "table": "game_types",
+    "id": "predict",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "who_more",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "would_you_rather",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "this_or_that",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "what_would_you_do",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "red_green",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "game_types",
+    "id": "guess",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "eglenceli",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "romantik",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "anilar",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "derin",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "iletisim",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "sosyal_hayat",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "uzak_mesafe",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "gelecek",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "aile",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "evlilik",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "kiskanclik",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "content_packs",
+    "id": "flortoz",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_002",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_003",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_004",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_005",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_006",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_007",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_009",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_010",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_011",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_012",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_013",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_014",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_015",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_016",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_017",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_018",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_020",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_021",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_022",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_023",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_024",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_025",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_026",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_027",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_028",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_029",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_031",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_032",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_034",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_035",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_036",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_037",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_038",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_039",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_040",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_041",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_042",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_043",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_044",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_046",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_048",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_049",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_050",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_051",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_052",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_053",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_054",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_055",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_056",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_057",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_058",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_060",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_061",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_062",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_064",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_065",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_066",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_069",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_071",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_072",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_073",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_074",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_075",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_076",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_077",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_078",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_079",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_080",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_081",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_082",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_084",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_085",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_087",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_089",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_090",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_091",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_092",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_093",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_094",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_096",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_098",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_099",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_100",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_101",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_102",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_104",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_106",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_112",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_114",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_115",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_116",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_118",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_119",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_122",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_123",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_126",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_127",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "d_129",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_eglenceli_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_derin_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_romantik_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_anilar_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_gelecek_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_para_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_aile_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_aile_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_aile_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_aile_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kiskanclik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kiskanclik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kiskanclik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_evlilik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_evlilik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_evlilik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_evlilik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_evlilik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kariyer_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kariyer_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kariyer_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kariyer_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_kariyer_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_uzak_mesafe_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_uzak_mesafe_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_uzak_mesafe_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "pr_uzak_mesafe_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_eglenceli_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_derin_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_romantik_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_iletisim_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_iletisim_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_anilar_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_anilar_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_anilar_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_anilar_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_flortoz_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_flortoz_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_flortoz_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_flortoz_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_flortoz_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_gelecek_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_gelecek_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_gelecek_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_gelecek_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_gelecek_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_sosyal_hayat_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_sosyal_hayat_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_sosyal_hayat_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_sosyal_hayat_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_sosyal_hayat_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_evlilik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_evlilik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_evlilik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_kariyer_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_kariyer_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_kariyer_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_kariyer_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wyr_kariyer_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_09",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_eglenceli_10",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_derin_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_romantik_09",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_iletisim_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_anilar_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_birlikte_yasam_09",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_uzak_mesafe_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "tot_flortoz_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_07",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_eglenceli_08",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_derin_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_romantik_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_iletisim_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_anilar_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_flortoz_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_flortoz_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_flortoz_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_flortoz_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_flortoz_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_para_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_sosyal_hayat_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_sosyal_hayat_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_sosyal_hayat_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_sosyal_hayat_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_sosyal_hayat_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "who_birlikte_yasam_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_eglenceli_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_romantik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_romantik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_romantik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_para_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_para_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_para_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_para_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_para_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_aile_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_sosyal_hayat_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_sosyal_hayat_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_sosyal_hayat_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_sosyal_hayat_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_kiskanclik_06",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_birlikte_yasam_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_birlikte_yasam_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_birlikte_yasam_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_birlikte_yasam_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "rg_birlikte_yasam_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_derin_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_derin_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_derin_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_iletisim_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_iletisim_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_iletisim_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_iletisim_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_aile_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_aile_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_aile_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_aile_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_aile_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kiskanclik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kiskanclik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kiskanclik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kiskanclik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kariyer_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kariyer_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kariyer_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_kariyer_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_uzak_mesafe_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_uzak_mesafe_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_uzak_mesafe_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_uzak_mesafe_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "wwyd_uzak_mesafe_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_eglenceli_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_eglenceli_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_eglenceli_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_eglenceli_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_eglenceli_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_romantik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_romantik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_romantik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_anilar_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_anilar_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_anilar_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_anilar_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_anilar_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_derin_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_derin_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_derin_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_derin_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_gelecek_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_gelecek_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_gelecek_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_gelecek_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_evlilik_01",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_evlilik_02",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_evlilik_03",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_evlilik_04",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "questions",
+    "id": "gs_evlilik_05",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "guides",
+    "id": "g_bir_gun_mutlaka",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "guides",
+    "id": "g_guvenebilirsin",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "guides",
+    "id": "g_para_rahatca",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "guides",
+    "id": "g_aradaki_kilometreler",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "guides",
+    "id": "g_bes_yil_sonra",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_balkon_kahvaltisi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_gun_batimi_yuruyusu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yeni_tarif",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_cocukluk_fotograflari",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yeni_semt",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_park_piknigi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yildiz_izleme",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_muze_ya_da_sergi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_ortak_calma_listesi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_kutu_oyunu_turnuvasi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_bisiklet_turu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_semt_pazari",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_uzaktan_ayni_yemek",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_uzaktan_film",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_gun_dogumu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_eski_mesajlar",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_kitap_secimi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_salonda_kamp",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_sokak_hayvanlari",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_sokak_lezzetleri",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tadim_sofrasi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_seramik_atolyesi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_dans_dersi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_kucuk_konser",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yemek_atolyesi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_gunubirlik_kacamak",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tiyatro",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_sahilde_kahvalti",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_zaman_kapsulu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_sanal_sehir_turu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_fotograf_avi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_evde_bakim_gunu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_bitki_buyutun",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_ev_yapimi_pizza",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_yapboz_aksami",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_soru_kavanozu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tatli_yarismasi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_gece_yuruyusu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_birlikte_antrenman",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_kagit_mektup",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_doga_yuruyusu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_evde_karaoke",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tren_yolculugu",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_tek_cicek",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_ortak_album",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_evde_festival",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  },
+  {
+    "table": "date_ideas",
+    "id": "di_mum_isigi",
+    "classification": "A",
+    "reason": "Reviewed Turkish prompt and nested copy: natural, useful and compatible with current format; preserve."
+  }
+]
