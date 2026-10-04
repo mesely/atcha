@@ -130,8 +130,8 @@ void main() {
   testWidgets('an invite link before onboarding: prefilled, previewed, '
       'joined, then the moment', (tester) async {
     final fakes = FlowFakes(session: FlowSessions.fresh());
-    fakes.couple.onAccepted = () => fakes.sessions.snapshot =
-        FlowSessions.joinedHilal(
+    fakes.couple.onAccepted = () =>
+        fakes.sessions.snapshot = FlowSessions.joinedHilal(
           fakes.sessions.snapshot!,
           relationshipStart: DateTime(2023, 5, 14),
         );

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the private-test clients against a hosted Supabase project.
 #
-#   tool/deploy/build_clients.sh [apk|web|all]     (default: all)
+#   tool/deploy/build_clients.sh [apk|web|ipa|all]   (default: all = apk + web)
 #
 # Reads tool/deploy/client.env (gitignored):
 #   SUPABASE_URL=https://<ref>.supabase.co
@@ -43,15 +43,39 @@ fi
 
 defines=(--dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY")
 
+# The DEV-only seeded-couple sign-in (lib/features/auth/data/dev_sign_in.dart)
+# is compiled out of release builds; prove it on every shipped artifact.
+dev_markers=(atcha-local-dev-couple-only slmnylmz2002 hilalsayarr5 'local test couple')
+refuse_dev_markers() { # <description> <command producing the artifact's bytes>
+  local what="$1"; shift
+  for m in "${dev_markers[@]}"; do
+    if "$@" | LC_ALL=C grep -aF -- "$m" >/dev/null; then
+      echo "Refusing: $what contains the dev-only marker '$m'." >&2
+      exit 1
+    fi
+  done
+  echo "ok: $what has no dev-only sign-in code"
+}
+
 if [[ "$what" == apk || "$what" == all ]]; then
   if [[ ! -f android/key.properties ]]; then
     echo "note: android/key.properties not found; the APK is signed with the debug key"
     echo "      (fine for private sideloading; see docs/production-deploy.md for a release key)."
   fi
   flutter build apk --release "${defines[@]}"
-  echo "APK: build/app/outputs/flutter-apk/app-release.apk"
+  apk=build/app/outputs/flutter-apk/app-release.apk
+  refuse_dev_markers "the APK" unzip -p "$apk"
+  echo "APK: $apk"
+fi
+if [[ "$what" == ipa ]]; then
+  # Needs full Xcode and a Team set on the Runner target (docs/production-deploy.md).
+  flutter build ipa --release "${defines[@]}"
+  app=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+  refuse_dev_markers "the iOS app" cat "$app/Frameworks/App.framework/App"
+  echo "Archive: build/ios/archive/Runner.xcarchive (Xcode → Window → Organizer → Distribute App)"
 fi
 if [[ "$what" == web || "$what" == all ]]; then
   flutter build web --release "${defines[@]}"
+  refuse_dev_markers "the web build" cat build/web/main.dart.js
   echo "Web: build/web (serve it over https; add its origin to Auth → URL Configuration)"
 fi

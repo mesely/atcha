@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -63,11 +64,14 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> devSignIn(String email) async {
-    // Re-checked here, so no caller can reach it in a shipped build.
-    final account = DevSignIn.accountFor(email);
-    if (!DevSignIn.enabled || account == null) {
+    // Re-checked here, so no caller can reach it in a shipped build. The
+    // compile-time check comes first so release builds drop the rest of
+    // this method, the accounts and the password included.
+    if (!kDebugMode || !DevSignIn.enabled) {
       throw const AuthFailure(AuthFailureKind.other);
     }
+    final account = DevSignIn.accountFor(email);
+    if (account == null) throw const AuthFailure(AuthFailureKind.other);
     try {
       await _auth.signInWithPassword(
         email: account.email,

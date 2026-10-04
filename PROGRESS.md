@@ -3,6 +3,19 @@
 _Last updated: 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
+## Final integrated branch (2026-10-04)
+
+Art (56/56), the dev couple and the content refresh (7 `content:` commits,
+984 active questions / 40 guides / 100 date ideas, `tool/content/validate.py`
+PASS, `verify_seed.py` PASS) are one branch. Dev sign-in hardened: every
+call site checks `kDebugMode` (compile-time), so release builds contain no
+dev password, UI or emails (checked in the release web bundle);
+`tool/deploy/build_clients.sh` refuses any APK / web / iOS build that does.
+Verified on the final tree: analyze clean; Linux x86_64 reference 903/903
+(goldens included); E2E 18/18 and backend 232/232 on a fresh stack (27
+migrations, expanded seed, dev couple seeded); release web smoke PASS.
+iOS: project ready (`app.atcha.atcha`, iOS 15.0); this Mac lacks full Xcode.
+
 ## Full art library + local test couple (2026-10-04)
 
 - **All 56 images live.** The remaining 40 selected by eye against

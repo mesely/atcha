@@ -71,7 +71,14 @@ All three must hold:
    codes and have no such password, so even a modified build opens nothing
    there.
 
-`SupabaseAuthRepository.devSignIn` re-checks locks 1 and 2 itself, so no
-caller can reach it otherwise. Tests: `test/features/auth/dev_sign_in_test.dart`
-(locks, both entry paths, and the default-off behaviour where the same
-emails get a code like anyone).
+Every call site tests `kDebugMode` itself (the sign-in screen's branch, the
+DEV box, and `SupabaseAuthRepository.devSignIn`, which also re-checks the
+local backend before it touches the account list). Being a compile-time
+constant, it lets the release compiler delete those branches outright:
+a release build contains neither the password, the DEV text, nor the two
+email addresses. `tool/deploy/build_clients.sh` proves this on every APK and
+web build it produces and refuses to finish if any of them is found.
+
+Tests: `test/features/auth/dev_sign_in_test.dart` (locks, both entry paths,
+and the default-off behaviour where the same emails get a code like
+anyone).

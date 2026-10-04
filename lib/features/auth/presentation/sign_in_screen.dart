@@ -73,7 +73,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     }
     final email = normalizeEmail(_email.text);
     // DEV ONLY: a seeded local test account goes straight in (no code).
-    if (ref.read(devSignInEnabledProvider) &&
+    // kDebugMode first: a compile-time constant, so release builds drop
+    // this branch and everything only it reaches.
+    if (kDebugMode &&
+        ref.read(devSignInEnabledProvider) &&
         DevSignIn.accountFor(email) != null) {
       return _devSignIn(email);
     }
@@ -203,7 +206,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           ),
           const SizedBox(height: AtchaSpace.lg),
           _PrivacyNote(text: l10n.authPrivacyNote),
-          if (ref.watch(devSignInEnabledProvider)) ...[
+          if (kDebugMode && ref.watch(devSignInEnabledProvider)) ...[
             const SizedBox(height: AtchaSpace.xl),
             _DevQuickSignIn(
               busy: _busy,
