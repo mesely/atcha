@@ -1,7 +1,28 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-03 (final productization pass). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
+_Last updated: 2026-10-04 (MVP scope; see "MVP" below and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## MVP (2026-10-04): scope cut to a launchable MVP
+
+Direction changed from "perfect release candidate" to **launchable MVP**;
+nothing finished was reverted. The record is `docs/mvp-release.md`
+(verified flows, actual numbers, art status, critic outcome, external
+blockers, post-MVP backlog).
+
+- Accessibility: the three known 2× overflows (Play guide shelf, invite
+  code row, Memories month divider) and every real 2× failure found after
+  (guide timer, date-idea sheet, date kinds, binary picks, reveal pairs,
+  Memories header, family grid, core titles breaking mid-word) are fixed;
+  regression tests in `test/design/large_text_layout_test.dart`.
+- MVP device matrix (360 Android, iPhone 15, web desktop × BORDO/GÜNEŞ,
+  10 core surfaces): 740 shots per theme, 0 fail, 0 timeout.
+- One independent critic pass: no P0; the free-limit game state and the
+  BORDO tab bar fixed; pinned-footer cut and web widths deferred.
+- Verified on `1501ebd`: analyze clean; Flutter 886; backend 227; Deno 86
+  (check/lint/fmt clean); E2E 17; web release build ok; web smoke PASS.
+- Art: sources still not in the environment; MVP placements and the rest
+  of the library are post-MVP (fallbacks render meanwhile).
 
 ## Final productization pass (2026-10-03, live)
 
