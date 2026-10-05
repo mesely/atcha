@@ -63,4 +63,15 @@ void main() {
     );
     expect(days.single.nextOccurrence(today), DateTime(2026, 10, 20));
   });
+
+  test('started today: the first anniversary is a year away, not today', () {
+    final d = ImportantDate.relationship(today);
+    expect(d.nextOccurrence(today), DateTime(2027, 10, 5));
+    final days = upcomingWithAnniversary(
+      const [],
+      today,
+      relationshipStart: today,
+    );
+    expect(days.single.nextOccurrence(today), DateTime(2027, 10, 5));
+  });
 }

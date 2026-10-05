@@ -61,8 +61,14 @@ class ImportantDate {
 
   /// The next day this falls on, from [today] on (today included); null for
   /// a one-off date that has passed.
-  DateTime? nextOccurrence(DateTime today) =>
-      nextOccurrenceOf(date, today, recurring: recurring);
+  DateTime? nextOccurrence(DateTime today) {
+    // The day you started is not its own anniversary: the first one is a
+    // year later.
+    final from = isRelationship && !today.isAfter(date)
+        ? date.add(const Duration(days: 1))
+        : today;
+    return nextOccurrenceOf(date, from, recurring: recurring);
+  }
 
   ImportantDateDraft toDraft() => ImportantDateDraft(
     title: title,
