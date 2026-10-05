@@ -62,19 +62,25 @@ if [[ "$what" == apk || "$what" == all ]]; then
     echo "note: android/key.properties not found; the APK is signed with the debug key"
     echo "      (fine for private sideloading; see docs/production-deploy.md for a release key)."
   fi
-  flutter build apk --release "${defines[@]}"
   apk=build/app/outputs/flutter-apk/app-release.apk
+  # Never report (or check) a previous build's APK as this one.
+  rm -f "$apk" "$apk.sha1"
+  flutter build apk --release "${defines[@]}"
+  [[ -f "$apk" ]] || { echo "The APK was not built (see the Gradle output above)." >&2; exit 1; }
   refuse_dev_markers "the APK" unzip -p "$apk"
   echo "APK: $apk"
 fi
 if [[ "$what" == ipa ]]; then
   # Needs full Xcode and a Team set on the Runner target (docs/production-deploy.md).
-  flutter build ipa --release "${defines[@]}"
   app=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+  rm -rf build/ios/archive
+  flutter build ipa --release "${defines[@]}"
+  [[ -d "$app" ]] || { echo "The iOS archive was not built." >&2; exit 1; }
   refuse_dev_markers "the iOS app" cat "$app/Frameworks/App.framework/App"
   echo "Archive: build/ios/archive/Runner.xcarchive (Xcode → Window → Organizer → Distribute App)"
 fi
 if [[ "$what" == web || "$what" == all ]]; then
+  rm -f build/web/main.dart.js
   flutter build web --release "${defines[@]}"
   refuse_dev_markers "the web build" cat build/web/main.dart.js
   echo "Web: build/web (serve it over https; add its origin to Auth → URL Configuration)"
