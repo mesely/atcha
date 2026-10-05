@@ -218,6 +218,11 @@ void main() {
       textScale: textScale,
       forGolden: true,
     );
+    // The menu arrives after the device's timezone is read; let its cards
+    // finish their entrance (frames, so the tickers actually advance).
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
     expect(tester.takeException(), isNull);
     await expectRitualGolden(name, device, tester: tester);
     await tester.pump(const Duration(seconds: 1));

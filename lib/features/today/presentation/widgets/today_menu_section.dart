@@ -22,7 +22,11 @@ const double _pickArtHeight = 92;
 /// tomorrow); this only lays it out. Nothing shows until it has loaded, and
 /// a failed read leaves Today as it was.
 class TodayMenuSection extends ConsumerWidget {
-  const TodayMenuSection({super.key});
+  const TodayMenuSection({super.key, this.top = 0});
+
+  /// Space above the section, only when there is one: without a menu Today
+  /// reads exactly as it did.
+  final double top;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,9 +51,11 @@ class TodayMenuSection extends ConsumerWidget {
       ..sort((a, b) => a.state.index.compareTo(b.state.index));
     final guide = menu.guide;
 
+    if (picks.isEmpty && guide == null) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SizedBox(height: top),
         if (picks.isNotEmpty) ...[
           _SectionHeader(
             title: l10n.todayMenuTitle,
@@ -75,7 +81,7 @@ class TodayMenuSection extends ConsumerWidget {
           ),
         ],
         if (guide != null) ...[
-          const SizedBox(height: AtchaSpace.x2l),
+          if (picks.isNotEmpty) const SizedBox(height: AtchaSpace.x2l),
           _SectionHeader(title: l10n.todayGuideTitle),
           const SizedBox(height: AtchaSpace.md),
           DailyGuideCard(
@@ -357,6 +363,50 @@ class DailyGuideCard extends StatelessWidget {
         : l10n.todayGuideOptional(guide.minutes);
     final category = guideCategoryLabel(l10n, guide.category);
     const artSide = AtchaSpace.x5l + AtchaSpace.lg;
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final art = SizedBox.square(
+      dimension: artSide,
+      child: ClipRRect(
+        borderRadius: AtchaRadius.mdAll,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [colors.paperHighlight, colors.paperShade],
+            ),
+          ),
+          child: Center(
+            child: ArtObject(
+              guideObject(guide.art, guide.category),
+              glowColor: colors.champagne,
+              shadowColor: colors.onPaperSecondary,
+              tilt: -8,
+              objectScale: 0.7,
+            ),
+          ),
+        ),
+      ),
+    );
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(category, style: type.caption.copyWith(color: world.ink)),
+        const SizedBox(height: AtchaSpace.xs),
+        Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
+        if (subtitle.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            subtitle,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: type.footnote.copyWith(color: colors.textSecondary),
+          ),
+        ],
+        const SizedBox(height: AtchaSpace.sm),
+        Text(meta, style: type.caption.copyWith(color: colors.textSecondary)),
+      ],
+    );
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [category, title, subtitle, meta].join('. '),
@@ -370,68 +420,25 @@ class DailyGuideCard extends StatelessWidget {
           border: Border.all(color: world.ink.withValues(alpha: 0.16)),
         ),
         padding: const EdgeInsets.all(AtchaSpace.md),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox.square(
-              dimension: artSide,
-              child: ClipRRect(
-                borderRadius: AtchaRadius.mdAll,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [colors.paperHighlight, colors.paperShade],
-                    ),
-                  ),
-                  child: Center(
-                    child: ArtObject(
-                      guideObject(guide.art, guide.category),
-                      glowColor: colors.champagne,
-                      shadowColor: colors.onPaperSecondary,
-                      tilt: -8,
-                      objectScale: 0.7,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.lg),
-            Expanded(
-              child: Column(
+        // Large text: the image above the words, so a title never breaks
+        // inside a word beside it.
+        child: stacked
+            ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    category,
-                    style: type.caption.copyWith(color: world.ink),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: AtchaSpace.xs),
-                    Text(
-                      subtitle,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: type.footnote.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    meta,
-                    style: type.caption.copyWith(color: colors.textSecondary),
-                  ),
+                  art,
+                  const SizedBox(height: AtchaSpace.md),
+                  words,
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  art,
+                  const SizedBox(width: AtchaSpace.lg),
+                  Expanded(child: words),
                 ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }

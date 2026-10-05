@@ -336,8 +336,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             size: AtchaSpace.x5l * 1.5,
           ),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
-        const TodayMenuSection(),
+        const TodayMenuSection(top: AtchaSpace.x2l),
       ];
     }
 
@@ -463,8 +462,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         const SizedBox(height: AtchaSpace.lg),
         secondary,
       ],
-      const SizedBox(height: AtchaSpace.x2l),
-      const TodayMenuSection(),
+      const TodayMenuSection(top: AtchaSpace.x2l),
       const SizedBox(height: AtchaSpace.x2l),
       TogetherModules(connected: session.isConnected),
       PushPromptOnFirstReveal(revealed: revealed),
