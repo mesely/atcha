@@ -180,3 +180,56 @@ installation is incomplete, so there is no native Mac app. On a Mac, use
 the web build. A native target (`flutter create --platforms=macos .`, keychain
 entitlements for `flutter_secure_storage`, network client entitlement,
 signing) is post-MVP.
+
+## Later migrations (production is live)
+
+Production holds real couples: never reset it, never edit a migration that
+is already deployed. A change ships as a new migration, pushed alone:
+
+```sh
+supabase db push --linked --dry-run   # must list only the new files
+supabase db push --linked             # no --include-seed
+```
+
+Auth (SMTP, templates, OTP, providers, redirect URLs) is configured in the
+dashboard and is not part of this; do not `supabase config push`.
+
+## Private-beta Premium (manual entitlements)
+
+Premium belongs to the couple: one active row in `purchases` for either
+current member opens it for both (`couple_is_premium`, `my_entitlement`).
+Leaving the couple ends the former partner's access; the row stays with
+its owner. For testers there is a `manual` platform the store functions
+never touch, granted and revoked with SQL (SQL editor, or the Management
+API `database/query` endpoint). Find the user id in Authentication → Users.
+
+Grant (idempotent):
+
+```sql
+insert into public.purchases
+  (user_id, platform, product_id, store_ref, status, auto_renewing, environment)
+values
+  ('<user uuid>', 'manual', 'atcha_private_beta', 'private_beta:<user uuid>',
+   'active', false, 'production')
+on conflict (platform, store_ref) do update
+  set status = 'active', expires_at = null;
+```
+
+Check:
+
+```sql
+select p.status, public.couple_is_premium(m.couple_id) as couple_premium
+from public.purchases p
+join public.couple_members m on m.user_id = p.user_id and m.left_at is null
+where p.store_ref = 'private_beta:<user uuid>';
+```
+
+Revoke:
+
+```sql
+update public.purchases set status = 'revoked'
+where platform = 'manual' and store_ref = 'private_beta:<user uuid>';
+```
+
+In the app a manual grant reads "Özel beta erişimi" and offers no
+"Aboneliği yönet" (there is no store subscription behind it).

@@ -1,0 +1,15 @@
+-- Manual entitlements (private beta, support): a purchases row the store
+-- functions never touch, granted and revoked by an admin with SQL.
+--
+-- Grant (service role / SQL editor):
+--   insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, environment)
+--   values ('<user uuid>', 'manual', 'atcha_private_beta', 'private_beta:<user uuid>', 'active', false, 'production')
+--   on conflict (platform, store_ref) do update set status = 'active', expires_at = null;
+-- Revoke:
+--   update public.purchases set status = 'revoked'
+--   where platform = 'manual' and store_ref = 'private_beta:<user uuid>';
+--
+-- Access is the existing couple rule (couple_is_premium / my_entitlement):
+-- a current member's active row makes the whole couple premium; leaving the
+-- couple ends the partner's access.
+alter type public.purchase_platform add value if not exists 'manual';
