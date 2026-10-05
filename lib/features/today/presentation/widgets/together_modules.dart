@@ -15,6 +15,7 @@ import '../../../play/presentation/play_format.dart';
 import '../../../play/presentation/play_providers.dart';
 import '../../../premium/data/entitlement_repository.dart';
 import '../../../session/presentation/session_controller.dart';
+import '../../data/today_menu_repository.dart';
 
 /// The next important date within a month, for Today's countdown.
 final _upcomingDateProvider = FutureProvider.autoDispose<(ImportantDate, int)?>(
@@ -70,10 +71,13 @@ class TogetherModules extends ConsumerWidget {
         : null;
     final catalog = ref.watch(playCatalogProvider).value;
     final upcoming = ref.watch(_upcomingDateProvider).value;
+    // Today's guide has its own section above; here only a guide you have
+    // already started (and that isn't today's) comes back to continue.
     final guides = ref.watch(guideCatalogProvider).value;
-    final guide =
-        guides?.guides.where((g) => g.activeSessionId != null).firstOrNull ??
-        guides?.guides.where((g) => !g.locked).firstOrNull;
+    final todaysGuide = ref.watch(todayMenuProvider).value?.guide?.id;
+    final guide = guides?.guides
+        .where((g) => g.activeSessionId != null && g.id != todaysGuide)
+        .firstOrNull;
     final premium = ref.watch(isPremiumProvider);
 
     Future<void> open(String path) async {

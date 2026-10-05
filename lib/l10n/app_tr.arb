@@ -1789,7 +1789,7 @@
   "playHubGamesTitle": "Oyunlar",
   "playHubGamesSubtitle": "Yedi ayrı oyun, aynı merak",
   "playHubThemesTitle": "Temalar",
-  "playHubThemesSubtitle": "Bir konu seçin, istediğiniz oyunla oynayın",
+  "playHubThemesSubtitle": "İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın",
   "playHubGuidesTitle": "Rehberler",
   "playHubGuidesSubtitle": "Acele etmeden, adım adım birlikte",
   "playHubIdeasSubtitle": "Birlikte yapacak küçük şeyler",
@@ -2633,5 +2633,59 @@
   "settingsLegalDetail": "atcha.app'te açılır",
   "connectedSharedSpace": "Artık aynı alandasınız.",
   "settingsHeaderNoDate": "Başlangıç tarihinizi ekleyin",
-  "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene."
+  "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.",
+  "todayMenuTitle": "Bugün sizin için",
+  "todayMenuSubtitle": "Her oyundan bugüne tek soru. Yarın yenileri gelir.",
+  "todayMenuSoloSubtitle": "Partnerin katılınca her gün her oyundan bir soru burada olacak.",
+  "todayPickYourTurn": "Sıra sende",
+  "todayPickPartnerAnswered": "{name} cevapladı",
+  "@todayPickPartnerAnswered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPickWaiting": "{name} bekleniyor",
+  "@todayPickWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPickRevealed": "Açıldı",
+  "todayPickNeedsPartner": "Partnerin katılınca",
+  "todayGuideTitle": "Bugünün rehberi",
+  "todayGuideOptional": "Canınız isterse · {minutes} dk",
+  "@todayGuideOptional": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gameStartMixed": "Karışık başla",
+  "gameStartWithTheme": "Başla · {theme}",
+  "@gameStartWithTheme": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "gameThemeOptional": "Tema (isteğe bağlı)",
+  "gameThemeMixedNow": "Karışık: açık temaların hepsinden sorular.",
+  "gameThemeChosen": "Seçilen tema: {theme}",
+  "@gameThemeChosen": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "gameThemeChoose": "Tema seç",
+  "gameThemeHide": "Gizle",
+  "playQuickStart": "Hızlı başla",
+  "premiumPrivateBeta": "Özel beta erişimi"
 }

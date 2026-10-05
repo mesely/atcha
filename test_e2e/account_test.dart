@@ -133,15 +133,17 @@ void main() {
 
         await d.tapText('Oyna');
         await d.tapText('Beni Ne Kadar Tanıyorsun?');
-        await d.untilText('Başla');
-        expect(d.showsText('Premium ile açılır'), isTrue);
+        await d.untilText('Karışık başla');
+        await d.tapText('Tema seç');
+        await d.untilText('Premium ile açılır');
 
         // B subscribes (the row verify-purchase writes after Apple/Google).
         await grantPurchase(d, admin, b.id);
         await d.tapLabel('Geri');
         await d.settle();
         await d.tapText('Beni Ne Kadar Tanıyorsun?');
-        await d.untilText('Başla');
+        await d.untilText('Karışık başla');
+        await d.tapText('Tema seç');
         await d.until(
           () => !d.showsText('Premium ile açılır'),
           reason: 'premium packs unlock once the server says so',

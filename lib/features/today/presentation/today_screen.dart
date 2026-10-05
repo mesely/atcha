@@ -25,11 +25,13 @@ import '../../question/presentation/widgets/talk_prompt.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../data/today_menu_repository.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
+import 'widgets/today_menu_section.dart';
 import 'widgets/today_revealed.dart';
 import 'widgets/together_modules.dart';
 
@@ -59,6 +61,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _resumed = true;
+        ref.invalidate(todayMenuProvider);
         unawaited(_today.refresh());
       },
       onHide: () => _resumed = false,
@@ -70,6 +73,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _poll?.cancel();
     _lifecycle.dispose();
     super.dispose();
+  }
+
+  /// Pull to refresh: the daily question and the day's menu together.
+  Future<void> _refreshAll() async {
+    ref.invalidate(todayMenuProvider);
+    await Future.wait([
+      _today.refresh(),
+      ref.read(todayMenuProvider.future).then<void>((_) {}, onError: (_) {}),
+    ]);
   }
 
   /// Polls only while waiting on someone, in the foreground, and while Today
@@ -231,7 +243,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             OfflineBanner(visible: offline && today.hasValue),
             Expanded(
               child: AtchaRefresh(
-                onRefresh: _today.refresh,
+                onRefresh: _refreshAll,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(
@@ -324,6 +336,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             size: AtchaSpace.x5l * 1.5,
           ),
         ),
+        const SizedBox(height: AtchaSpace.x2l),
+        const TodayMenuSection(),
       ];
     }
 
@@ -449,6 +463,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         const SizedBox(height: AtchaSpace.lg),
         secondary,
       ],
+      const SizedBox(height: AtchaSpace.x2l),
+      const TodayMenuSection(),
       const SizedBox(height: AtchaSpace.x2l),
       TogetherModules(connected: session.isConnected),
       PushPromptOnFirstReveal(revealed: revealed),

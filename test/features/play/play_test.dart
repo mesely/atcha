@@ -15,6 +15,16 @@ import '../../fakes/fake_session_repository.dart';
 import 'play_test_harness.dart';
 
 void main() {
+  Future<void> openThemes(WidgetTester tester) async {
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Tema seç')),
+      alignment: 0.5,
+    );
+    await tester.pump();
+    await tester.tap(find.text('Tema seç'));
+    await tester.pump();
+  }
+
   group('RoundResult', () {
     test('prediction rounds count per direction, close as half, misses as discoveries', () {
       final (session, _) = PlayFixtures.revealedRound();
@@ -428,6 +438,7 @@ void main() {
           BackendCode.freeLimitReached,
         );
         await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
+        await openThemes(tester);
         // Centered, so the pinned "Başla" bar can't cover the card.
         await Scrollable.ensureVisible(
           tester.element(find.text('Derin')),
@@ -436,7 +447,7 @@ void main() {
         await tester.pump();
         await tester.tap(find.text('Derin'));
         await tester.pump();
-        await tester.tap(find.text('Başla'));
+        await tester.tap(find.text('Başla · Derin'));
         await tester.pump();
         await tester.pump();
         expect(kit.play.started.single.pack, 'derin');
@@ -450,6 +461,19 @@ void main() {
       },
     );
 
+    testWidgets('mixed is the default and the main action; the topic is '
+        'an optional choice, folded', (tester) async {
+      final kit = PlayKit();
+      await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
+      expect(find.text('Tema (isteğe bağlı)'), findsOneWidget);
+      expect(find.text('Derin'), findsNothing, reason: 'topics stay folded');
+      await tester.tap(find.text('Karışık başla'));
+      await tester.pump();
+      await tester.pump();
+      expect(kit.play.started.single.pack, isNull);
+      await tester.pump(const Duration(seconds: 1));
+    });
+
     testWidgets('locked topics stay visible but cannot be chosen', (
       tester,
     ) async {
@@ -458,6 +482,7 @@ void main() {
         PlayKit(),
         const GameScreen(gameTypeId: 'predict'),
       );
+      await openThemes(tester);
       expect(find.text('Para'), findsOneWidget);
       expect(find.text('Premium ile açılır'), findsNWidgets(2));
     });
@@ -469,11 +494,31 @@ void main() {
         const GameScreen(gameTypeId: 'predict'),
       );
       expect(find.text('Başla'), findsNothing);
+      expect(find.text('Karışık başla'), findsNothing);
       expect(find.text('Partnerini davet et'), findsOneWidget);
     });
   });
 
   group('PlayScreen', () {
+    testWidgets('the featured game starts a mixed round in one tap', (
+      tester,
+    ) async {
+      final kit = PlayKit();
+      await pumpPlay(tester, kit, const PlayScreen());
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Hızlı başla')),
+        alignment: 0.5,
+      );
+      await tester.pump();
+      await tester.tap(find.text('Hızlı başla'));
+      await tester.pump();
+      await tester.pump();
+      final started = kit.play.started.single;
+      expect(started.pack, isNull, reason: 'mixed: every open topic');
+      expect(started.clientId, isNotEmpty);
+      await tester.pump(const Duration(seconds: 4));
+    });
+
     testWidgets('solo: games wait for the partner; ideas stay open', (
       tester,
     ) async {

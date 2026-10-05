@@ -35,6 +35,10 @@ class Entitlement {
   final bool purchasedByPartner;
   final String? productId;
   final String? platform;
+
+  /// Granted by hand (private beta, support), not bought in a store: there
+  /// is no store subscription to manage.
+  bool get isManual => platform == 'manual';
   final String? status;
   final DateTime? expiresAt;
   final bool willRenew;

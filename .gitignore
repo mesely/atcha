@@ -73,3 +73,6 @@ tool/deploy/client.env
 # Personal photos for the local dev couple (tool/local_stack/seed_dev_couple.mjs); never pushed
 /selman.jpg
 /hilal.jpg
+
+# Raw art sources (Gemini exports): kept locally, never pushed.
+assets_raw/

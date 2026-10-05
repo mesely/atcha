@@ -4499,7 +4499,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubThemesSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bir konu seçin, istediğiniz oyunla oynayın'**
+  /// **'İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın'**
   String get playHubThemesSubtitle;
 
   /// No description provided for @playHubGuidesTitle.
@@ -6451,6 +6451,120 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.'**
   String get authServerFailed;
+
+  /// No description provided for @todayMenuTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sizin için'**
+  String get todayMenuTitle;
+
+  /// No description provided for @todayMenuSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her oyundan bugüne tek soru. Yarın yenileri gelir.'**
+  String get todayMenuSubtitle;
+
+  /// No description provided for @todayMenuSoloSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca her gün her oyundan bir soru burada olacak.'**
+  String get todayMenuSoloSubtitle;
+
+  /// No description provided for @todayPickYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get todayPickYourTurn;
+
+  /// No description provided for @todayPickPartnerAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı'**
+  String todayPickPartnerAnswered(String name);
+
+  /// No description provided for @todayPickWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bekleniyor'**
+  String todayPickWaiting(String name);
+
+  /// No description provided for @todayPickRevealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıldı'**
+  String get todayPickRevealed;
+
+  /// No description provided for @todayPickNeedsPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca'**
+  String get todayPickNeedsPartner;
+
+  /// No description provided for @todayGuideTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün rehberi'**
+  String get todayGuideTitle;
+
+  /// No description provided for @todayGuideOptional.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canınız isterse · {minutes} dk'**
+  String todayGuideOptional(int minutes);
+
+  /// No description provided for @gameStartMixed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık başla'**
+  String get gameStartMixed;
+
+  /// No description provided for @gameStartWithTheme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla · {theme}'**
+  String gameStartWithTheme(String theme);
+
+  /// No description provided for @gameThemeOptional.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema (isteğe bağlı)'**
+  String get gameThemeOptional;
+
+  /// No description provided for @gameThemeMixedNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık: açık temaların hepsinden sorular.'**
+  String get gameThemeMixedNow;
+
+  /// No description provided for @gameThemeChosen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilen tema: {theme}'**
+  String gameThemeChosen(String theme);
+
+  /// No description provided for @gameThemeChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema seç'**
+  String get gameThemeChoose;
+
+  /// No description provided for @gameThemeHide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizle'**
+  String get gameThemeHide;
+
+  /// No description provided for @playQuickStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı başla'**
+  String get playQuickStart;
+
+  /// No description provided for @premiumPrivateBeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel beta erişimi'**
+  String get premiumPrivateBeta;
 }
 
 class _AppLocalizationsDelegate

@@ -130,10 +130,16 @@ class FeaturedGameHero extends StatelessWidget {
     super.key,
     required this.game,
     required this.onPressed,
+    this.onQuickStart,
   });
 
   final GameFamily game;
+
+  /// Opens the family (how it works, an optional topic).
   final VoidCallback onPressed;
+
+  /// Starts a mixed round at once: the hero's main action when given.
+  final Future<void> Function()? onQuickStart;
 
   @override
   Widget build(BuildContext context) {
@@ -260,12 +266,18 @@ class FeaturedGameHero extends StatelessWidget {
                   const SizedBox(height: AtchaSpace.xl),
                   Row(
                     children: [
-                      AtchaButton.primary(
-                        label: l10n.playStart,
-                        trailingIcon: AtchaIcons.forward,
-                        expand: false,
-                        onPressed: onPressed,
-                      ),
+                      if (onQuickStart case final quick?)
+                        _QuickStartButton(
+                          label: l10n.playQuickStart,
+                          onPressed: quick,
+                        )
+                      else
+                        AtchaButton.primary(
+                          label: l10n.playStart,
+                          trailingIcon: AtchaIcons.forward,
+                          expand: false,
+                          onPressed: onPressed,
+                        ),
                       const SizedBox(width: AtchaSpace.lg),
                       Flexible(
                         child: Text(
@@ -288,6 +300,41 @@ class FeaturedGameHero extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The hero's one-tap start: busy while the round is created, so a double
+/// tap never starts two.
+class _QuickStartButton extends StatefulWidget {
+  const _QuickStartButton({required this.label, required this.onPressed});
+
+  final String label;
+  final Future<void> Function() onPressed;
+
+  @override
+  State<_QuickStartButton> createState() => _QuickStartButtonState();
+}
+
+class _QuickStartButtonState extends State<_QuickStartButton> {
+  bool _busy = false;
+
+  Future<void> _run() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await widget.onPressed();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AtchaButton.primary(
+    label: widget.label,
+    trailingIcon: AtchaIcons.forward,
+    expand: false,
+    loading: _busy,
+    onPressed: _run,
+  );
 }
 
 /// "Kendi sorunu sor": glass, a speech balloon, and a quiet premium badge

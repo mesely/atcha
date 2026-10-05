@@ -422,11 +422,13 @@ class ActivePremium extends ConsumerWidget {
         : (entitlement.willRenew ? l10n.premiumRenews : l10n.premiumEnds)(
             DateFormat.yMMMMd(locale).format(expires.toLocal()),
           );
-    final plan = switch (entitlement.productId) {
-      PremiumProducts.yearly => l10n.premiumYearly,
-      PremiumProducts.monthly => l10n.premiumMonthly,
-      _ => null,
-    };
+    final plan = entitlement.isManual
+        ? l10n.premiumPrivateBeta
+        : switch (entitlement.productId) {
+            PremiumProducts.yearly => l10n.premiumYearly,
+            PremiumProducts.monthly => l10n.premiumMonthly,
+            _ => null,
+          };
 
     void open(PremiumFeature f) {
       final route = f.route;
@@ -441,7 +443,7 @@ class ActivePremium extends ConsumerWidget {
     return AtchaPage(
       exit: AtchaPageExit.close,
       backdrop: AtchaBackdropVariant.premium,
-      bottom: entitlement.purchasedByMe
+      bottom: entitlement.purchasedByMe && !entitlement.isManual
           ? AtchaButton.secondary(
               label: l10n.premiumManage,
               icon: AtchaIcons.external,

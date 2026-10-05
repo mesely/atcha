@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
@@ -14,6 +15,7 @@ import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/game_session.dart';
 import '../domain/play_catalog.dart';
+import 'hub/game_start.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
@@ -27,6 +29,37 @@ import 'play_providers.dart';
 /// things read as locked and lead to the paywall only from themselves.
 class PlayScreen extends ConsumerWidget {
   const PlayScreen({super.key});
+
+  /// One tap to a mixed round of [game]; a refusal (the free rounds are
+  /// used up, a partner is needed) is said and offers its way forward.
+  static Future<void> _quickStart(
+    BuildContext context,
+    WidgetRef ref,
+    GameFamily game,
+  ) async {
+    try {
+      final id = await startRound(
+        ref,
+        gameId: game.id,
+        packId: null,
+        clientId: const Uuid().v4(),
+      );
+      if (context.mounted) await context.push(Routes.session(id));
+    } on Object catch (e) {
+      if (!context.mounted) return;
+      final failure = mapError(e);
+      final action = refusalAction(context, failure);
+      if (action != null) {
+        action.$2();
+      } else {
+        Toast.show(
+          context,
+          failure.message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,6 +118,9 @@ class PlayScreen extends ConsumerWidget {
               FeaturedGameHero(
                 game: featured,
                 onPressed: () => context.push(Routes.game(featured.id)),
+                onQuickStart: featured.playable
+                    ? () => _quickStart(context, ref, featured)
+                    : null,
               ),
             ),
           ],

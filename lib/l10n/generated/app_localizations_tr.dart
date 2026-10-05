@@ -2748,7 +2748,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playHubThemesSubtitle =>
-      'Bir konu seçin, istediğiniz oyunla oynayın';
+      'İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın';
 
   @override
   String get playHubGuidesTitle => 'Rehberler';
@@ -4039,4 +4039,73 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get authServerFailed =>
       'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.';
+
+  @override
+  String get todayMenuTitle => 'Bugün sizin için';
+
+  @override
+  String get todayMenuSubtitle =>
+      'Her oyundan bugüne tek soru. Yarın yenileri gelir.';
+
+  @override
+  String get todayMenuSoloSubtitle =>
+      'Partnerin katılınca her gün her oyundan bir soru burada olacak.';
+
+  @override
+  String get todayPickYourTurn => 'Sıra sende';
+
+  @override
+  String todayPickPartnerAnswered(String name) {
+    return '$name cevapladı';
+  }
+
+  @override
+  String todayPickWaiting(String name) {
+    return '$name bekleniyor';
+  }
+
+  @override
+  String get todayPickRevealed => 'Açıldı';
+
+  @override
+  String get todayPickNeedsPartner => 'Partnerin katılınca';
+
+  @override
+  String get todayGuideTitle => 'Bugünün rehberi';
+
+  @override
+  String todayGuideOptional(int minutes) {
+    return 'Canınız isterse · $minutes dk';
+  }
+
+  @override
+  String get gameStartMixed => 'Karışık başla';
+
+  @override
+  String gameStartWithTheme(String theme) {
+    return 'Başla · $theme';
+  }
+
+  @override
+  String get gameThemeOptional => 'Tema (isteğe bağlı)';
+
+  @override
+  String get gameThemeMixedNow => 'Karışık: açık temaların hepsinden sorular.';
+
+  @override
+  String gameThemeChosen(String theme) {
+    return 'Seçilen tema: $theme';
+  }
+
+  @override
+  String get gameThemeChoose => 'Tema seç';
+
+  @override
+  String get gameThemeHide => 'Gizle';
+
+  @override
+  String get playQuickStart => 'Hızlı başla';
+
+  @override
+  String get premiumPrivateBeta => 'Özel beta erişimi';
 }

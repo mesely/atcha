@@ -19,9 +19,10 @@ import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
 
-/// One game family: how it works, which topic, and "Başla". Locked topics
-/// stay visible and open the paywall; everything else is enforced again by
-/// `start_game`.
+/// One game family: how it works and "Karışık başla", with a topic as an
+/// optional choice folded under it. Locked topics stay visible (once the
+/// choice is open) and open the paywall; everything else is enforced again
+/// by `start_game`.
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key, required this.gameTypeId});
 
@@ -35,8 +36,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   /// One id per visit: a retried or doubled tap returns the same round.
   String _clientId = const Uuid().v4();
 
-  /// Null = mixed (every open topic).
+  /// Null = mixed (every open topic), the default.
   String? _pack;
+
+  /// The topic choice, folded until asked for.
+  bool _themesOpen = false;
   bool _starting = false;
   AppFailure? _failure;
 
@@ -146,6 +150,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final selected = _pack == null || open.any((p) => p.id == _pack)
         ? _pack
         : null;
+    final chosen = selected == null
+        ? (open.length == 1 ? open.single : null)
+        : open.firstWhere((p) => p.id == selected);
     final failure = _failure;
     final blocked = failure == null ? null : _actionFor(failure);
     final colors = context.colors;
@@ -171,7 +178,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             )
           else ...[
             AtchaButton.primary(
-              label: l10n.gameStart,
+              label: chosen == null
+                  ? l10n.gameStartMixed
+                  : l10n.gameStartWithTheme(localized(context, chosen.title)),
               loading: _starting,
               onPressed: game.playable ? () => _start(game) : null,
             ),
@@ -245,52 +254,61 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           partnerName: partnerName,
         ),
         const SizedBox(height: AtchaSpace.xl),
-        SectionHeader(title: l10n.gamePackTitle),
-        const SizedBox(height: AtchaSpace.md),
-        LayoutBuilder(
-          builder: (context, c) {
-            final columns = c.maxWidth >= 520 ? 3 : 2;
-            final width =
-                (c.maxWidth - AtchaSpace.md * (columns - 1)) / columns;
-            return Wrap(
-              spacing: AtchaSpace.md,
-              runSpacing: AtchaSpace.md,
-              children: [
-                if (open.length > 1)
-                  SizedBox(
-                    width: width,
-                    child: _PackTile(
-                      title: l10n.gamePackMixed,
-                      detail: l10n.gamePackMixedShort,
-                      selected: selected == null,
-                      ink: world.ink,
-                      onPressed: () => setState(() => _pack = null),
-                    ),
-                  ),
-                for (final pack in game.packs)
-                  SizedBox(
-                    width: width,
-                    child: _PackTile(
-                      title: localized(context, pack.title),
-                      detail: pack.locked
-                          ? l10n.gamePackLockedHint
-                          : l10n.gamePackQuestions(pack.questionCount),
-                      object: AtchaObject.forPack(pack.id),
-                      locked: pack.locked,
-                      ink: world.ink,
-                      selected:
-                          !pack.locked &&
-                          (selected == pack.id ||
-                              (open.length == 1 && selected == null)),
-                      onPressed: pack.locked
-                          ? () => context.push(Routes.premium(source: 'pack'))
-                          : () => setState(() => _pack = pack.id),
-                    ),
-                  ),
-              ],
-            );
-          },
+        SectionHeader(
+          title: l10n.gameThemeOptional,
+          subtitle: chosen == null
+              ? l10n.gameThemeMixedNow
+              : l10n.gameThemeChosen(localized(context, chosen.title)),
+          actionLabel: _themesOpen ? l10n.gameThemeHide : l10n.gameThemeChoose,
+          onAction: () => setState(() => _themesOpen = !_themesOpen),
         ),
+        if (_themesOpen) ...[
+          const SizedBox(height: AtchaSpace.md),
+          LayoutBuilder(
+            builder: (context, c) {
+              final columns = c.maxWidth >= 520 ? 3 : 2;
+              final width =
+                  (c.maxWidth - AtchaSpace.md * (columns - 1)) / columns;
+              return Wrap(
+                spacing: AtchaSpace.md,
+                runSpacing: AtchaSpace.md,
+                children: [
+                  if (open.length > 1)
+                    SizedBox(
+                      width: width,
+                      child: _PackTile(
+                        title: l10n.gamePackMixed,
+                        detail: l10n.gamePackMixedShort,
+                        selected: selected == null,
+                        ink: world.ink,
+                        onPressed: () => setState(() => _pack = null),
+                      ),
+                    ),
+                  for (final pack in game.packs)
+                    SizedBox(
+                      width: width,
+                      child: _PackTile(
+                        title: localized(context, pack.title),
+                        detail: pack.locked
+                            ? l10n.gamePackLockedHint
+                            : l10n.gamePackQuestions(pack.questionCount),
+                        object: AtchaObject.forPack(pack.id),
+                        locked: pack.locked,
+                        ink: world.ink,
+                        selected:
+                            !pack.locked &&
+                            (selected == pack.id ||
+                                (open.length == 1 && selected == null)),
+                        onPressed: pack.locked
+                            ? () => context.push(Routes.premium(source: 'pack'))
+                            : () => setState(() => _pack = pack.id),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
         if (!data.isPremium && connected) ...[
           const SizedBox(height: AtchaSpace.lg),
           Text(

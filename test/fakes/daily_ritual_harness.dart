@@ -14,6 +14,7 @@ import 'package:atcha/features/question/presentation/open_items_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
+import 'package:atcha/features/today/data/today_menu_repository.dart';
 import 'package:atcha/features/today/data/today_repository.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
@@ -31,6 +32,7 @@ import 'activity_fixtures.dart';
 import 'fake_answer_repository.dart';
 import 'fake_outbox.dart';
 import 'fake_session_repository.dart';
+import 'fake_today_menu_repository.dart';
 import 'fake_today_repository.dart';
 import 'recording_analytics.dart';
 
@@ -52,16 +54,21 @@ class RitualEnv {
   RitualEnv({
     SessionSnapshot? session,
     FakeTodayRepository? today,
+    FakeTodayMenuRepository? menu,
     FakeAnswerRepository? answers,
     MemoryOutboxStore? store,
     this.online = true,
   }) : session = session ?? TestSessions.connected(),
        today = today ?? FakeTodayRepository(),
+       menu = menu ?? FakeTodayMenuRepository(),
        answers = answers ?? FakeAnswerRepository(),
        store = store ?? MemoryOutboxStore();
 
   final SessionSnapshot session;
   final FakeTodayRepository today;
+
+  /// Today's menu; none by default, so Today reads as it did before it.
+  final FakeTodayMenuRepository menu;
   final FakeAnswerRepository answers;
   final MemoryOutboxStore store;
   final FakeRpcServer server = FakeRpcServer();
@@ -88,6 +95,7 @@ class RitualEnv {
     sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
     sessionProvider.overrideWith(() => FixedSession(session)),
     todayRepositoryProvider.overrideWithValue(today),
+    todayMenuRepositoryProvider.overrideWithValue(menu),
     deviceTimezoneProvider.overrideWith((ref) async => 'Europe/Istanbul'),
     answerRepositoryProvider.overrideWithValue(answers),
     outboxProvider.overrideWithValue(outbox),
@@ -155,6 +163,14 @@ Future<GoRouter> pumpRitualApp(
       GoRoute(path: Routes.connect, builder: (_, _) => stub('connect')),
       GoRoute(path: Routes.settings, builder: (_, _) => stub('settings')),
       GoRoute(path: Routes.play, builder: (_, _) => stub('play')),
+      GoRoute(
+        path: '/play/session/:id',
+        builder: (_, state) => stub('session ${state.pathParameters['id']}'),
+      ),
+      GoRoute(
+        path: '/guides/:id',
+        builder: (_, state) => stub('guide ${state.pathParameters['id']}'),
+      ),
       GoRoute(path: Routes.newMemory, builder: (_, _) => stub('new memory')),
     ],
   );

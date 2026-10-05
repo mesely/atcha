@@ -334,6 +334,23 @@ void main() {
         );
       },
     );
+
+    testWidgets('a private-beta grant reads as such, with no store '
+        'subscription to manage', (tester) async {
+      final kit = AccountKit(
+        entitlement: const Entitlement(
+          isPremium: true,
+          purchasedByMe: true,
+          platform: 'manual',
+          productId: 'atcha_private_beta',
+          status: 'active',
+        ),
+      );
+      await pumpAccount(tester, kit, const PaywallScreen());
+      expect(find.text('Premium açık.'), findsOneWidget);
+      expect(find.text('Özel beta erişimi'), findsOneWidget);
+      expect(find.text('Aboneliği yönet'), findsNothing);
+    });
   });
 
   group('SettingsScreen', () {

@@ -1,4 +1,5 @@
 import 'package:atcha/design/theme.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -66,6 +67,7 @@ Future<void> pumpScreen(
   bool reduceMotion = false,
   Duration pumpFor = const Duration(seconds: 1),
   bool forGolden = false,
+  AtchaThemeVariant variant = AtchaThemeVariant.red,
 }) async {
   // flutter_test paints shadows as hard slabs; goldens show the real ones.
   // expectScreenGolden restores the flag before the test ends.
@@ -88,8 +90,8 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildAtchaTheme(),
-      darkTheme: buildAtchaTheme(),
+      theme: buildAtchaTheme(variant),
+      darkTheme: buildAtchaTheme(variant),
       themeMode: brightness == Brightness.dark
           ? ThemeMode.dark
           : ThemeMode.light,

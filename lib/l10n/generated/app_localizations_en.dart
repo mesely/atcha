@@ -2773,7 +2773,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playHubThemesTitle => 'Themes';
 
   @override
-  String get playHubThemesSubtitle => 'Pick a topic, play it with any game';
+  String get playHubThemesSubtitle =>
+      'Optional: pick a topic, play it in any game';
 
   @override
   String get playHubGuidesTitle => 'Guides';
@@ -4087,4 +4088,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authServerFailed =>
       'We couldn\'t send the code just now. Try again in a few minutes.';
+
+  @override
+  String get todayMenuTitle => 'For you today';
+
+  @override
+  String get todayMenuSubtitle =>
+      'One question from each game, just for today. New ones tomorrow.';
+
+  @override
+  String get todayMenuSoloSubtitle =>
+      'Once your partner joins, a question from each game will be here every day.';
+
+  @override
+  String get todayPickYourTurn => 'Your turn';
+
+  @override
+  String todayPickPartnerAnswered(String name) {
+    return '$name answered';
+  }
+
+  @override
+  String todayPickWaiting(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get todayPickRevealed => 'Revealed';
+
+  @override
+  String get todayPickNeedsPartner => 'When your partner joins';
+
+  @override
+  String get todayGuideTitle => 'Today\'s guide';
+
+  @override
+  String todayGuideOptional(int minutes) {
+    return 'If you feel like it · $minutes min';
+  }
+
+  @override
+  String get gameStartMixed => 'Start mixed';
+
+  @override
+  String gameStartWithTheme(String theme) {
+    return 'Start · $theme';
+  }
+
+  @override
+  String get gameThemeOptional => 'Theme (optional)';
+
+  @override
+  String get gameThemeMixedNow => 'Mixed: questions from every open theme.';
+
+  @override
+  String gameThemeChosen(String theme) {
+    return 'Chosen theme: $theme';
+  }
+
+  @override
+  String get gameThemeChoose => 'Choose a theme';
+
+  @override
+  String get gameThemeHide => 'Hide';
+
+  @override
+  String get playQuickStart => 'Quick start';
+
+  @override
+  String get premiumPrivateBeta => 'Private beta access';
 }

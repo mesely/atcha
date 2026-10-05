@@ -34,9 +34,9 @@ void main() {
       await d.untilText('Beni Ne Kadar Tanıyorsun?');
       await d.screenshot('p4_play_01_tab');
       await d.tapText('Beni Ne Kadar Tanıyorsun?');
-      await d.untilText('Başla');
+      await d.untilText('Karışık başla');
       await d.screenshot('p4_play_02_game');
-      await d.tapText('Başla');
+      await d.tapText('Karışık başla');
       await d.until(
         () => d.location()?.startsWith('/play/session/') ?? false,
         reason: 'the round opens',
@@ -140,8 +140,8 @@ void main() {
         }),
       );
       await d.tapText('Bir tur daha');
-      await d.untilText('Başla');
-      await d.tapText('Başla');
+      await d.untilText('Karışık başla');
+      await d.tapText('Karışık başla');
       await d.untilText(
         'Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.',
       );
