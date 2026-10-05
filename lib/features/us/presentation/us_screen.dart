@@ -67,10 +67,13 @@ class _BizSpace extends ConsumerWidget {
     final today = ref.watch(usTodayProvider);
     final partnerName = session.partner?.firstName;
 
-    final timeline = connected ? ref.watch(usTimelineProvider) : null;
-    final stale = timeline?.value?.stale ?? false;
-    // Reading the controller would start the timeline; solo has none.
-    final controller = connected ? ref.read(usTimelineProvider.notifier) : null;
+    // Read for everyone: a solo space keeps its own memories (they move into
+    // the shared space when the partner joins), so the strip must show them.
+    // The story below is the couple's and stays connected-only.
+    final timeline = ref.watch(usTimelineProvider);
+    final stale = timeline.value?.stale ?? false;
+    final timelineController = ref.read(usTimelineProvider.notifier);
+    final controller = connected ? timelineController : null;
 
     Future<void> openDates() async {
       await context.push(Routes.importantDates);
@@ -111,17 +114,15 @@ class _BizSpace extends ConsumerWidget {
       padded(
         SectionHeader(
           title: l10n.usMemoriesTitle,
-          actionLabel: connected ? l10n.commonSeeAll : null,
+          actionLabel: l10n.commonSeeAll,
           onAction: () => context.push(Routes.memories),
         ),
       ),
       const SizedBox(height: AtchaSpace.md),
       MemoriesStrip(
-        memories: connected
-            ? (timeline!.hasValue
-                  ? timeline.value!.recentMemories
-                  : (timeline.hasError ? const [] : null))
-            : const [],
+        memories: timeline.hasValue
+            ? timeline.value!.recentMemories
+            : (timeline.hasError ? const [] : null),
         side: side,
         onOpenMemory: openMemory,
         onAddMemory: addMemory,
@@ -224,8 +225,7 @@ class _BizSpace extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: slivers,
     );
-    if (controller == null) return scroll;
-    return AtchaRefresh(onRefresh: controller.refresh, child: scroll);
+    return AtchaRefresh(onRefresh: timelineController.refresh, child: scroll);
   }
 
   /// "Hikâyemiz": the timeline, with its loading, error, empty and paging

@@ -129,10 +129,73 @@ void main() {
       child: _routed(visited),
     );
     expect(find.text('Burası ikinizin.'), findsOneWidget);
-    expect(repo.timelineCalls, isEmpty, reason: 'nothing to load yet');
     await tester.tap(find.text('Partnerini davet et'));
     await tester.pumpAndSettle();
     expect(visited, [Routes.connect]);
+  });
+
+  // Regression (production): a memory saved before the partner joined was
+  // stored, but Biz hardcoded an empty strip for a solo space, so it never
+  // appeared. Solo memories are the person's own and move into the shared
+  // space when the partner joins; they must show from the start.
+  // Regression (production): "Yaklaşan" listed only stored dates, so the
+  // couple's anniversary (from the shared relationship_start) never showed.
+  testWidgets('the shared start date shows as the anniversary in Yaklaşan', (
+    tester,
+  ) async {
+    await pumpUs(
+      tester,
+      overrides: usOverrides(
+        session: UsFixtures.richSession(),
+        repository: FakeUsRepository(),
+        prefs: await testPrefs(),
+      ),
+      child: _routed(<String>[]),
+    );
+    expect(find.text('Yıldönümünüz'), findsOneWidget);
+  });
+
+  testWidgets('no start date: no anniversary card', (tester) async {
+    await pumpUs(
+      tester,
+      overrides: usOverrides(
+        session: UsFixtures.newSession(),
+        repository: FakeUsRepository(),
+        prefs: await testPrefs(),
+      ),
+      child: _routed(<String>[]),
+    );
+    expect(find.text('Yıldönümünüz'), findsNothing);
+  });
+
+  testWidgets('solo: a saved memory appears in Biz', (tester) async {
+    final repo = FakeUsRepository(
+      rows: [
+        UsFixtures.memory(
+          'm-solo',
+          DateTime(2026, 9, 28),
+          title: 'İlk buluşma',
+          photos: 2,
+        ),
+      ],
+    );
+    await pumpUs(
+      tester,
+      overrides: usOverrides(
+        session: UsFixtures.soloSession(),
+        repository: repo,
+        prefs: await testPrefs(),
+      ),
+      child: _routed(<String>[]),
+    );
+    expect(repo.timelineTypeCalls, anyElement(equals(['memory'])));
+    await tester.scrollUntilVisible(
+      find.text('İlk buluşma'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('İlk buluşma'), findsOneWidget);
+    expect(find.text('Tümü'), findsWidgets);
   });
 
   testWidgets('first-load error offers a retry that recovers', (tester) async {

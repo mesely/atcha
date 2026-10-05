@@ -36,11 +36,28 @@ class ImportantDate {
     recurring: json['recurring'] != false,
   );
 
+  /// The couple's own anniversary, derived from the shared
+  /// `couples.relationship_start` (never a stored row). Its title is the
+  /// screen's ("Yıldönümünüz"); it is edited in Settings, not deleted here.
+  factory ImportantDate.relationship(DateTime start) => ImportantDate(
+    id: relationshipId,
+    title: '',
+    date: DateTime(start.year, start.month, start.day),
+    kind: DateKind.anniversary,
+  );
+
+  /// Id of the derived anniversary; stored rows are uuids, so it never
+  /// collides with one.
+  static const relationshipId = 'relationship-start';
+
   final String id;
   final String title;
   final DateTime date;
   final DateKind kind;
   final bool recurring;
+
+  /// The built-in anniversary (see [ImportantDate.relationship]).
+  bool get isRelationship => id == relationshipId;
 
   /// The next day this falls on, from [today] on (today included); null for
   /// a one-off date that has passed.
@@ -163,6 +180,26 @@ class ImportantDateDraft {
     kind: kind ?? this.kind,
     recurring: recurring ?? this.recurring,
   );
+}
+
+/// The upcoming days a shelf shows: [stored] plus the couple's derived
+/// anniversary when [relationshipStart] is set, soonest first; passed
+/// one-off dates are left out. On a tie the anniversary comes first.
+List<ImportantDate> upcomingWithAnniversary(
+  List<ImportantDate> stored,
+  DateTime today, {
+  DateTime? relationshipStart,
+}) {
+  final all = [
+    if (relationshipStart != null)
+      ImportantDate.relationship(relationshipStart),
+    for (final d in stored)
+      if (!d.isRelationship) d,
+  ];
+  return [
+    for (final d in sortByNext(all, today))
+      if (d.nextOccurrence(today) != null) d,
+  ];
 }
 
 /// Upcoming first (soonest on top), passed one-off dates last.

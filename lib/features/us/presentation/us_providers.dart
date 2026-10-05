@@ -305,12 +305,13 @@ final usUpcomingDatesProvider = FutureProvider<List<ImportantDate>>((
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
   if (couple == null) return const [];
   final today = ref.watch(usTodayProvider);
+  // The shared start date gives the couple's anniversary on the shelf too.
+  final start = ref.watch(
+    sessionProvider.select((s) => s.value?.couple?.relationshipStart),
+  );
   try {
     final dates = await ref.read(importantDatesRepositoryProvider).fetch();
-    return [
-      for (final d in sortByNext(dates, today))
-        if (d.nextOccurrence(today) != null) d,
-    ];
+    return upcomingWithAnniversary(dates, today, relationshipStart: start);
   } on Object {
     return const [];
   }

@@ -117,6 +117,8 @@ class _DateCard extends StatelessWidget {
     final l10n = context.l10n;
     final next = date.nextOccurrence(today) ?? date.date;
     final days = daysBetween(today, next);
+    // The derived anniversary carries no stored title.
+    final title = date.isRelationship ? l10n.datesStoryAnniversary : date.title;
     final soon = days <= 1;
     final dayLabel = DateFormat.MMMMd(_locale(context)).format(next);
 
@@ -133,7 +135,7 @@ class _DateCard extends StatelessWidget {
 
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: l10n.usCountdownSemantics(date.title, dayLabel, distance),
+      semanticLabel: l10n.usCountdownSemantics(title, dayLabel, distance),
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
@@ -176,7 +178,7 @@ class _DateCard extends StatelessWidget {
               ),
             const SizedBox(height: AtchaSpace.sm),
             Text(
-              date.title,
+              title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: type.subhead.copyWith(
