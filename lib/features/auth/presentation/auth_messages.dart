@@ -9,5 +9,8 @@ String authFailureMessage(AppFailure failure, AppLocalizations l10n) =>
       AuthFailure(kind: AuthFailureKind.invalidCredentials) =>
         l10n.authCodeWrong,
       BackendFailure(code: BackendCode.rateLimited) => l10n.authRateLimited,
+      // The auth server answered but failed (on hosted projects usually the
+      // email it could not send), so it is not the user's connection.
+      UnknownFailure(transient: true) => l10n.authServerFailed,
       _ => failure.message(l10n),
     };

@@ -1071,5 +1071,6 @@
   "legalTerms": "Terms of Use",
   "settingsLegalDetail": "Opens on atcha.app",
   "connectedSharedSpace": "You now share one space.",
-  "settingsHeaderNoDate": "Add the day you two began"
+  "settingsHeaderNoDate": "Add the day you two began",
+  "authServerFailed": "We couldn't send the code just now. Try again in a few minutes."
 }

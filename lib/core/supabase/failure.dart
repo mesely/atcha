@@ -188,8 +188,14 @@ AppFailure mapError(Object error) {
       return UnknownFailure(
         transient: status != null && status >= 500 && status <= 599,
       );
-    case AuthRetryableFetchException():
-      return const OfflineFailure();
+    // GoTrue throws this both for a dropped connection (no status) and for
+    // its own 5xx, e.g. when the auth server cannot send the code email.
+    // Only the first is "offline".
+    case AuthRetryableFetchException(:final statusCode):
+      final status = int.tryParse(statusCode ?? '');
+      return status != null && status >= 500 && status <= 599
+          ? const UnknownFailure(transient: true)
+          : const OfflineFailure();
     case AuthSessionMissingException():
       return const AuthFailure(AuthFailureKind.sessionExpired);
     case AuthException(:final code, :final statusCode):

@@ -4035,4 +4035,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsHeaderNoDate => 'Başlangıç tarihinizi ekleyin';
+
+  @override
+  String get authServerFailed =>
+      'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.';
 }

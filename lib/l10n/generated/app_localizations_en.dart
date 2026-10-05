@@ -4083,4 +4083,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHeaderNoDate => 'Add the day you two began';
+
+  @override
+  String get authServerFailed =>
+      'We couldn\'t send the code just now. Try again in a few minutes.';
 }

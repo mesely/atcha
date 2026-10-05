@@ -6445,6 +6445,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başlangıç tarihinizi ekleyin'**
   String get settingsHeaderNoDate;
+
+  /// No description provided for @authServerFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.'**
+  String get authServerFailed;
 }
 
 class _AppLocalizationsDelegate

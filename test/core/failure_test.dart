@@ -78,6 +78,12 @@ void main() {
 
     test('retryable fetch → offline', () {
       expect(mapError(AuthRetryableFetchException()), isA<OfflineFailure>());
+      // The auth server's own 5xx (e.g. it could not send the code email)
+      // is a server problem, never "no connection".
+      expect(
+        mapError(AuthRetryableFetchException(statusCode: '500')),
+        const UnknownFailure(transient: true),
+      );
     });
 
     test('anything else → generic auth failure', () {

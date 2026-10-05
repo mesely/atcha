@@ -2632,5 +2632,6 @@
   "legalTerms": "Kullanım Koşulları",
   "settingsLegalDetail": "atcha.app'te açılır",
   "connectedSharedSpace": "Artık aynı alandasınız.",
-  "settingsHeaderNoDate": "Başlangıç tarihinizi ekleyin"
+  "settingsHeaderNoDate": "Başlangıç tarihinizi ekleyin",
+  "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene."
 }
