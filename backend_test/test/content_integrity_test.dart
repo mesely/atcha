@@ -1,0 +1,64 @@
+// Content integrity after the Turkish copy pass (20261008000600_turkish_copy.sql):
+// every active question still reads in Turkish, options keep ids and labels,
+// this-or-that prompts no longer use the "A / B?" calque, and answered items
+// keep the wording that was snapshotted when they were picked.
+import 'package:test/test.dart';
+
+import 'support/harness.dart';
+
+void main() {
+  setUpHarness();
+
+  test('every active question has Turkish text and well-formed options', () async {
+    final bad = await Db.sql('''
+select q.id from public.questions q
+where q.is_active and (
+  coalesce(btrim(q.prompt->>'tr'), '') = ''
+  or (q.options is not null and (
+    jsonb_typeof(q.options) <> 'array'
+    or exists (select 1 from jsonb_array_elements(q.options) o
+               where coalesce(o->>'id', '') = '' or coalesce(btrim(o->'label'->>'tr'), '') = '')
+    or (select count(distinct o->>'id') from jsonb_array_elements(q.options) o)
+       <> jsonb_array_length(q.options))))''');
+    expect([for (final r in bad) r[0]], isEmpty);
+  });
+
+  test('this-or-that prompts ask "A mı, B mi?", not "A / B?"', () async {
+    final slashed = await Db.sql('''
+select q.id from public.questions q
+where q.is_active and q.game_type_id = 'this_or_that' and q.prompt->>'tr' like '% / %?' ''');
+    expect([for (final r in slashed) r[0]], isEmpty);
+  });
+
+  test('a rewritten option keeps its meaning in both languages', () async {
+    final row = await Db.sql(
+        "select options->0->'label'->>'tr', options->0->'label'->>'en' from public.questions where id = 'pr_eglenceli_12'");
+    if (row.isEmpty) return; // ATCHA_SKIP_SEED: no content seed.
+    expect(row.single.toList(), ['Kedilerle', 'A rule about cats']);
+  });
+
+  test('an answered item keeps the wording it was picked with', () async {
+    final c = await linkedCouple('CopySnapshot');
+    final today = await c.a.today();
+    final item = (today['item'] as Map?) ?? today;
+    final itemId = item['id'] as String;
+    await c.a.submit(itemId, answerFor(item));
+    final before = await Db.scalar(
+        "select prompt->>'tr' from activity_items where id = @i::uuid", {'i': itemId});
+    final question = await Db.scalar(
+        'select question_id from activity_items where id = @i::uuid', {'i': itemId});
+    final live = await Db.scalar("select prompt from questions where id = @q", {'q': question});
+    try {
+      await Db.sql(
+          "update questions set prompt = jsonb_set(prompt, '{tr}', to_jsonb('Yeni ifade'::text)) where id = @q",
+          {'q': question});
+      expect(
+        await Db.scalar("select prompt->>'tr' from activity_items where id = @i::uuid", {'i': itemId}),
+        before,
+        reason: 'history shows the snapshot, not the live wording',
+      );
+    } finally {
+      await Db.sql('update questions set prompt = @p::jsonb where id = @q', {'p': live, 'q': question});
+    }
+  });
+}

@@ -36,6 +36,11 @@ try {
  const again=await rpc(b,'get_today_all',{p_timezone:'Europe/Istanbul'});const other=again.today??again;
  check(daily.rounds.quiz.activity_id===other.rounds.quiz.activity_id&&daily.rounds.game.activity_id===other.rounds.game.activity_id,'same stable couple/day assignments');
  const quiz=await rpc(a,'get_session',{p_activity:daily.rounds.quiz.activity_id});check(quiz.items.length===5,'daily quiz contains five items');
+ const packIds=[daily.rounds.quiz.pack?.id,daily.rounds.game.pack?.id].filter(Boolean).join(',');
+ const tones=await ok(`/rest/v1/content_packs?id=in.(${packIds})&select=id,tone`);
+ check([daily.rounds.quiz,daily.rounds.game].filter(r=>tones.find(p=>p.id===r.pack?.id)?.tone==='flirty').length===1,'a default couple gets exactly one flirty round');
+ const copy=(await ok('/rest/v1/questions?id=eq.pr_eglenceli_12&select=options'))[0];
+ check(copy.options[0].label.tr==='Kedilerle'&&copy.options[0].label.en==='A rule about cats','Turkish copy pass keeps option meaning and English');
  const item=daily.item;
  const value=item.format==='text'?{text:'Isolated smoke answer'}:item.format==='scale'?{scale:3}:item.format==='who'?{who:'me'}:{choice:item.options[0].id};
  await rpc(a,'submit_answer',{p_item:item.id,p_value:value,p_client_id:crypto.randomUUID()});

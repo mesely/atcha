@@ -149,7 +149,7 @@ void main() {
     expect(find.text('2/3 aynı seçim'), findsNothing);
     expect(find.text('Çoğunlukla aynı'), findsOneWidget);
     expect(find.text('Yarı yarıya'), findsOneWidget);
-    expect(find.text('Sık sık şaşırtıcı'), findsOneWidget);
+    expect(find.text('Çoğu zaman farklı'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

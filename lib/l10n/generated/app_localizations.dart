@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In tr, this message translates to:
-  /// **'ATCHA'**
+  /// **'Atcha HS'**
   String get appName;
 
   /// No description provided for @usCoupleNames.
@@ -185,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @usNewCoupleMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada, kendi gününe yazılacak.'**
+  /// **'Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada gün gün birikecek.'**
   String get usNewCoupleMessage;
 
   /// No description provided for @usNewCoupleAction.
@@ -365,13 +365,13 @@ abstract class AppLocalizations {
   /// No description provided for @milestoneConnectedLabel.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{gün · ATCHA\'da buluştunuz}}'**
+  /// **'{count, plural, other{gün · Atcha\'da buluştunuz}}'**
   String milestoneConnectedLabel(int count);
 
   /// No description provided for @milestoneConnectedYearLabel.
   ///
   /// In tr, this message translates to:
-  /// **'ATCHA\'da buluştunuz'**
+  /// **'Atcha\'da buluştunuz'**
   String get milestoneConnectedYearLabel;
 
   /// No description provided for @milestoneDayLabel.
@@ -719,7 +719,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureAlreadyConnected.
   ///
   /// In tr, this message translates to:
-  /// **'Zaten bir çiftin parçasısın.'**
+  /// **'Zaten bir partnerle bağlısın.'**
   String get failureAlreadyConnected;
 
   /// No description provided for @failureAlreadyRevealed.
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureToneNotEnabled.
   ///
   /// In tr, this message translates to:
-  /// **'Bu tür sorular için ikinizin de onayı gerekiyor.'**
+  /// **'Flörtöz içerikler şu an kapalı. Ayarlar\'dan açabilirsin.'**
   String get failureToneNotEnabled;
 
   /// No description provided for @failureTooManyPhotos.
@@ -1151,13 +1151,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectShareSubject.
   ///
   /// In tr, this message translates to:
-  /// **'ATCHA daveti'**
+  /// **'Atcha HS daveti'**
   String get connectShareSubject;
 
   /// No description provided for @connectShareMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün birbirimize bir soru soralım mı? ATCHA\'da bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}'**
+  /// **'Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}'**
   String connectShareMessage(String link, String code);
 
   /// No description provided for @connectRegenerate.
@@ -1313,7 +1313,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinProblemConnectedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Zaten bir çiftin parçasısın.'**
+  /// **'Zaten bir partnerle bağlısın.'**
   String get joinProblemConnectedTitle;
 
   /// No description provided for @joinProblemConnectedBody.
@@ -1523,7 +1523,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayReactedCopy.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün sayfası tamam. Yarın yeni bir soru.'**
+  /// **'Bugünlük bu kadar. Yarın yeni bir soru gelecek.'**
   String get todayReactedCopy;
 
   /// No description provided for @todayOpenCount.
@@ -1853,7 +1853,7 @@ abstract class AppLocalizations {
   /// No description provided for @revealClosingPast.
   ///
   /// In tr, this message translates to:
-  /// **'Bu sayfa da tamam.'**
+  /// **'Bu soru da tamam.'**
   String get revealClosingPast;
 
   /// No description provided for @openTitle.
@@ -1955,7 +1955,7 @@ abstract class AppLocalizations {
   /// No description provided for @playFeaturedEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'İmza oyun'**
+  /// **'Öne çıkan oyun'**
   String get playFeaturedEyebrow;
 
   /// No description provided for @playStart.
@@ -2099,7 +2099,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameHowMatch.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.'**
+  /// **'İkiniz de seçin; ikiniz de bitirince aynı şeyi seçip seçmediğinizi görün.'**
   String get gameHowMatch;
 
   /// No description provided for @gameHowWho.
@@ -2243,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @sessionSameHeadline.
   ///
   /// In tr, this message translates to:
-  /// **'{total} sorunun {same} tanesinde aynı yerdesiniz.'**
+  /// **'{total} sorunun {same} tanesinde aynı şeyi seçtiniz.'**
   String sessionSameHeadline(int same, int total);
 
   /// No description provided for @sessionSameWhoHeadline.
@@ -2255,7 +2255,7 @@ abstract class AppLocalizations {
   /// No description provided for @sessionDifferentNote.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, =0{Hepsinde aynı düşündünüz.} other{Ayrıldığınız {count} soru, konuşmaya değer.}}'**
+  /// **'{count, plural, =0{Hepsinde aynı düşündünüz.} other{Farklı düşündüğünüz {count} soru konuşmaya değer.}}'**
   String sessionDifferentNote(int count);
 
   /// No description provided for @sessionItemSame.
@@ -2645,7 +2645,7 @@ abstract class AppLocalizations {
   /// No description provided for @memoryPhotoPermission.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflarına erişim izni yok. Ayarlar\'dan ATCHA için fotoğraf iznini açabilirsin.'**
+  /// **'Fotoğraflarına erişim izni yok. Ayarlar\'dan Atcha HS için fotoğraf iznini açabilirsin.'**
   String get memoryPhotoPermission;
 
   /// No description provided for @memoryPhotosPartialFail.
@@ -2933,7 +2933,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'ATCHA Premium'**
+  /// **'Atcha Premium'**
   String get premiumEyebrow;
 
   /// No description provided for @premiumTitle.
@@ -3029,7 +3029,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumReceiptInUse.
   ///
   /// In tr, this message translates to:
-  /// **'Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.'**
+  /// **'Bu mağaza hesabındaki abonelik başka bir Atcha HS hesabına bağlı.'**
   String get premiumReceiptInUse;
 
   /// No description provided for @premiumInvalid.
@@ -3227,19 +3227,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsFlirtyOff.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de açarsanız gelir. Partnerin seçimini göremez.'**
+  /// **'Kapattın. Açarsan flörtöz sorular yeniden gelir.'**
   String get settingsFlirtyOff;
 
   /// No description provided for @settingsFlirtyMine.
   ///
   /// In tr, this message translates to:
-  /// **'Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.'**
+  /// **'Senin tarafın açık. Flörtöz sorular ikinizde de açıkken gelir.'**
   String get settingsFlirtyMine;
 
   /// No description provided for @settingsFlirtyMutual.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de açtınız. Flörtöz sorular gelebilir.'**
+  /// **'Açık. Arada bir flörtöz sorular gelir.'**
   String get settingsFlirtyMutual;
 
   /// No description provided for @settingsSectionNotifications.
@@ -3269,7 +3269,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPushDeniedDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Telefonunun ayarlarından ATCHA için açabilirsin.'**
+  /// **'Telefonunun ayarlarından Atcha HS için açabilirsin.'**
   String get settingsPushDeniedDetail;
 
   /// No description provided for @settingsPushUnavailable.
@@ -3329,7 +3329,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPremium.
   ///
   /// In tr, this message translates to:
-  /// **'ATCHA Premium'**
+  /// **'Atcha Premium'**
   String get settingsPremium;
 
   /// No description provided for @settingsPremiumOn.
@@ -3647,7 +3647,7 @@ abstract class AppLocalizations {
   /// No description provided for @voicesSame.
   ///
   /// In tr, this message translates to:
-  /// **'Aynı yerdesiniz'**
+  /// **'Aynı şeyi seçtiniz'**
   String get voicesSame;
 
   /// No description provided for @voicesDiffer.
@@ -3851,13 +3851,13 @@ abstract class AppLocalizations {
   /// No description provided for @deckSame.
   ///
   /// In tr, this message translates to:
-  /// **'Aynı yerdesiniz'**
+  /// **'Aynı şeyi seçtiniz'**
   String get deckSame;
 
   /// No description provided for @deckDifferent.
   ///
   /// In tr, this message translates to:
-  /// **'Ayrı düştünüz'**
+  /// **'Farklı seçtiniz'**
   String get deckDifferent;
 
   /// No description provided for @deckWhoSame.
@@ -3947,7 +3947,7 @@ abstract class AppLocalizations {
   /// No description provided for @deckTalkAbout.
   ///
   /// In tr, this message translates to:
-  /// **'Ayrıldığınız yer'**
+  /// **'Farklı düşündüğünüz yer'**
   String get deckTalkAbout;
 
   /// No description provided for @deckNothingNew.
@@ -4715,13 +4715,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideToneTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu rehber ikinizin onayını bekliyor.'**
+  /// **'Flörtöz içerikler şu an kapalı.'**
   String get guideToneTitle;
 
   /// No description provided for @guideToneMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Flörtöz içerikler, ikiniz de Ayarlar\'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.'**
+  /// **'Biriniz Ayarlar\'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.'**
   String get guideToneMessage;
 
   /// No description provided for @guideToneAction.
@@ -5027,7 +5027,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameHowMatch3.
   ///
   /// In tr, this message translates to:
-  /// **'Bitince aynı yerde buluşup buluşmadığınızı görün.'**
+  /// **'Bitince aynı şeyi seçip seçmediğinizi görün.'**
   String get gameHowMatch3;
 
   /// No description provided for @gameHowWho1.
@@ -5081,7 +5081,7 @@ abstract class AppLocalizations {
   /// No description provided for @ideasShortShelf.
   ///
   /// In tr, this message translates to:
-  /// **'Kısa ve tatlı'**
+  /// **'Kısa ve keyifli'**
   String get ideasShortShelf;
 
   /// No description provided for @ideasShortShelfSubtitle.
@@ -5465,7 +5465,7 @@ abstract class AppLocalizations {
   /// No description provided for @usStorySubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte yaptığınız her şey, kendi gününde.'**
+  /// **'Birlikte yaptığınız her şey, gün gün.'**
   String get usStorySubtitle;
 
   /// No description provided for @timelineGuide.
@@ -5639,7 +5639,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsAlikeSurprise.
   ///
   /// In tr, this message translates to:
-  /// **'Sık sık şaşırtıcı'**
+  /// **'Çoğu zaman farklı'**
   String get insightsAlikeSurprise;
 
   /// No description provided for @insightsAlikeWaiting.
@@ -6131,7 +6131,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsFlirtyExplain.
   ///
   /// In tr, this message translates to:
-  /// **'Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.'**
+  /// **'Seçimin gizli kalır. Biriniz kapatırsa flörtöz sorular ikiniz için de durur.'**
   String get settingsFlirtyExplain;
 
   /// No description provided for @settingsFlirtyYou.
@@ -6269,7 +6269,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePhotoDenied.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA\'ya izin verebilirsin.'**
+  /// **'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından Atcha HS için izin verebilirsin.'**
   String get profilePhotoDenied;
 
   /// No description provided for @profilePhotoUnreadable.
@@ -6662,12 +6662,6 @@ abstract class AppLocalizations {
   /// **'Kaldırılmış ya da artık ikinizin alanında olmayabilir.'**
   String get discussNotFoundBody;
 
-  /// No description provided for @discussComposerHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} ile konuş…'**
-  String discussComposerHint(String name);
-
   /// No description provided for @discussAnswerFirst.
   ///
   /// In tr, this message translates to:
@@ -6731,7 +6725,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussSame.
   ///
   /// In tr, this message translates to:
-  /// **'Aynı yerdesiniz'**
+  /// **'Aynı şeyi seçtiniz'**
   String get discussSame;
 
   /// No description provided for @discussDifferent.
@@ -6947,7 +6941,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün ötesinde, canınız ne isterse.'**
+  /// **'Canınız ne isterse, birlikte keşfedin.'**
   String get exploreSubtitle;
 
   /// No description provided for @exploreQuizzesTitle.
@@ -6959,7 +6953,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreQuizzesSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Kendiniz hakkında beşer soru; sonunda yan yana.'**
+  /// **'Her biri beş soru. Sonunda cevaplarınızı yan yana görün.'**
   String get exploreQuizzesSubtitle;
 
   /// No description provided for @exploreGamesTitle.
@@ -6971,7 +6965,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreGamesSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Beşer hızlı seçim. Aynı tarafta mısınız?'**
+  /// **'Beş hızlı seçim. Bakalım aynı tarafta mısınız?'**
   String get exploreGamesSubtitle;
 
   /// No description provided for @bizMemoriesTitle.
@@ -7093,6 +7087,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Önceki anılar'**
   String get memoriesOlder;
+
+  /// No description provided for @messageComposerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj yaz…'**
+  String get messageComposerHint;
+
+  /// No description provided for @todayIntimateGreeting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün birbirinize biraz zaman ayırın.'**
+  String get todayIntimateGreeting;
+
+  /// No description provided for @todayQuizInvitation.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} · Küçük keşifler'**
+  String todayQuizInvitation(String topic);
+
+  /// No description provided for @todayGameInvitation.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} · İçinden geleni seç'**
+  String todayGameInvitation(String topic);
+
+  /// No description provided for @todayQuizSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'02 · {count} SORU'**
+  String todayQuizSteps(int count);
+
+  /// No description provided for @todayGameSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'03 · {count} SEÇİM'**
+  String todayGameSteps(int count);
 }
 
 class _AppLocalizationsDelegate

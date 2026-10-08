@@ -307,7 +307,7 @@ void main() {
       }
       expect(
         find.text(
-          'Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.',
+          'Bu mağaza hesabındaki abonelik başka bir Atcha HS hesabına bağlı.',
         ),
         findsOneWidget,
       );
@@ -360,7 +360,7 @@ void main() {
         final kit = AccountKit();
         await pumpAccount(tester, kit, const SettingsScreen());
         expect(
-          find.text('İkiniz de açarsanız gelir. Partnerin seçimini göremez.'),
+          find.text('Kapattın. Açarsan flörtöz sorular yeniden gelir.'),
           findsOneWidget,
         );
         await tester.tap(find.text('Flörtöz sorular'));

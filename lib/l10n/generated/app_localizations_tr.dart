@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appName => 'ATCHA';
+  String get appName => 'Atcha HS';
 
   @override
   String usCoupleNames(String me, String partner) {
@@ -101,7 +101,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get usNewCoupleMessage =>
-      'Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada, kendi gününe yazılacak.';
+      'Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada gün gün birikecek.';
 
   @override
   String get usNewCoupleAction => 'Bugünün sorusu';
@@ -241,13 +241,13 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'gün · ATCHA\'da buluştunuz',
+      other: 'gün · Atcha\'da buluştunuz',
     );
     return '$_temp0';
   }
 
   @override
-  String get milestoneConnectedYearLabel => 'ATCHA\'da buluştunuz';
+  String get milestoneConnectedYearLabel => 'Atcha\'da buluştunuz';
 
   @override
   String get milestoneDayLabel => 'gününüz';
@@ -478,7 +478,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get failureInviteUnavailable => 'Bu kod başka bir çifte ait.';
 
   @override
-  String get failureAlreadyConnected => 'Zaten bir çiftin parçasısın.';
+  String get failureAlreadyConnected => 'Zaten bir partnerle bağlısın.';
 
   @override
   String get failureAlreadyRevealed => 'Cevaplar açıldı, artık değiştirilemez.';
@@ -500,7 +500,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get failureToneNotEnabled =>
-      'Bu tür sorular için ikinizin de onayı gerekiyor.';
+      'Flörtöz içerikler şu an kapalı. Ayarlar\'dan açabilirsin.';
 
   @override
   String get failureTooManyPhotos => 'Fotoğraf sınırına ulaştınız.';
@@ -740,11 +740,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get connectShareAgain => 'Yeniden paylaş';
 
   @override
-  String get connectShareSubject => 'ATCHA daveti';
+  String get connectShareSubject => 'Atcha HS daveti';
 
   @override
   String connectShareMessage(String link, String code) {
-    return 'Her gün birbirimize bir soru soralım mı? ATCHA\'da bana bu bağlantıyla katılabilirsin: $link\nKodumuz: $code';
+    return 'Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: $link\nKodumuz: $code';
   }
 
   @override
@@ -830,7 +830,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get joinProblemOwnAction => 'Davetimi göster';
 
   @override
-  String get joinProblemConnectedTitle => 'Zaten bir çiftin parçasısın.';
+  String get joinProblemConnectedTitle => 'Zaten bir partnerle bağlısın.';
 
   @override
   String get joinProblemConnectedBody =>
@@ -968,7 +968,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayReact => 'Tepki bırak';
 
   @override
-  String get todayReactedCopy => 'Bugünün sayfası tamam. Yarın yeni bir soru.';
+  String get todayReactedCopy =>
+      'Bugünlük bu kadar. Yarın yeni bir soru gelecek.';
 
   @override
   String todayOpenCount(int count) {
@@ -1167,7 +1168,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get revealNoteLabel => 'Not';
 
   @override
-  String get revealClosingPast => 'Bu sayfa da tamam.';
+  String get revealClosingPast => 'Bu soru da tamam.';
 
   @override
   String get openTitle => 'Açık sorular';
@@ -1226,7 +1227,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playSoloAction => 'Partnerini davet et';
 
   @override
-  String get playFeaturedEyebrow => 'İmza oyun';
+  String get playFeaturedEyebrow => 'Öne çıkan oyun';
 
   @override
   String get playStart => 'Oyna';
@@ -1328,7 +1329,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gameHowMatch =>
-      'İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.';
+      'İkiniz de seçin; ikiniz de bitirince aynı şeyi seçip seçmediğinizi görün.';
 
   @override
   String get gameHowWho =>
@@ -1436,7 +1437,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String sessionSameHeadline(int same, int total) {
-    return '$total sorunun $same tanesinde aynı yerdesiniz.';
+    return '$total sorunun $same tanesinde aynı şeyi seçtiniz.';
   }
 
   @override
@@ -1449,7 +1450,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ayrıldığınız $count soru, konuşmaya değer.',
+      other: 'Farklı düşündüğünüz $count soru konuşmaya değer.',
       zero: 'Hepsinde aynı düşündünüz.',
     );
     return '$_temp0';
@@ -1663,7 +1664,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get memoryPhotoPermission =>
-      'Fotoğraflarına erişim izni yok. Ayarlar\'dan ATCHA için fotoğraf iznini açabilirsin.';
+      'Fotoğraflarına erişim izni yok. Ayarlar\'dan Atcha HS için fotoğraf iznini açabilirsin.';
 
   @override
   String memoryPhotosPartialFail(int count) {
@@ -1845,7 +1846,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get premiumEyebrow => 'ATCHA Premium';
+  String get premiumEyebrow => 'Atcha Premium';
 
   @override
   String get premiumTitle => 'Birlikte daha derine.';
@@ -1899,7 +1900,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumReceiptInUse =>
-      'Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.';
+      'Bu mağaza hesabındaki abonelik başka bir Atcha HS hesabına bağlı.';
 
   @override
   String get premiumInvalid =>
@@ -2015,15 +2016,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFlirtyOff =>
-      'İkiniz de açarsanız gelir. Partnerin seçimini göremez.';
+      'Kapattın. Açarsan flörtöz sorular yeniden gelir.';
 
   @override
   String get settingsFlirtyMine =>
-      'Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.';
+      'Senin tarafın açık. Flörtöz sorular ikinizde de açıkken gelir.';
 
   @override
-  String get settingsFlirtyMutual =>
-      'İkiniz de açtınız. Flörtöz sorular gelebilir.';
+  String get settingsFlirtyMutual => 'Açık. Arada bir flörtöz sorular gelir.';
 
   @override
   String get settingsSectionNotifications => 'Bildirimler';
@@ -2040,7 +2040,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPushDeniedDetail =>
-      'Telefonunun ayarlarından ATCHA için açabilirsin.';
+      'Telefonunun ayarlarından Atcha HS için açabilirsin.';
 
   @override
   String get settingsPushUnavailable => 'Bildirim bağlantısı kurulamadı';
@@ -2073,7 +2073,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionPremium => 'Premium';
 
   @override
-  String get settingsPremium => 'ATCHA Premium';
+  String get settingsPremium => 'Atcha Premium';
 
   @override
   String get settingsPremiumOn => 'Açık';
@@ -2249,7 +2249,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get voicesSame => 'Aynı yerdesiniz';
+  String get voicesSame => 'Aynı şeyi seçtiniz';
 
   @override
   String get voicesDiffer => 'Farklı seçtiniz';
@@ -2381,10 +2381,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deckPrevious => 'Önceki kart';
 
   @override
-  String get deckSame => 'Aynı yerdesiniz';
+  String get deckSame => 'Aynı şeyi seçtiniz';
 
   @override
-  String get deckDifferent => 'Ayrı düştünüz';
+  String get deckDifferent => 'Farklı seçtiniz';
 
   @override
   String get deckWhoSame => 'Aynı kişi';
@@ -2435,7 +2435,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get deckTalkAbout => 'Ayrıldığınız yer';
+  String get deckTalkAbout => 'Farklı düşündüğünüz yer';
 
   @override
   String get deckNothingNew => 'Bu tur birbirinizi ezbere bildiniz.';
@@ -2885,11 +2885,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu rehber Premium\'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.';
 
   @override
-  String get guideToneTitle => 'Bu rehber ikinizin onayını bekliyor.';
+  String get guideToneTitle => 'Flörtöz içerikler şu an kapalı.';
 
   @override
   String get guideToneMessage =>
-      'Flörtöz içerikler, ikiniz de Ayarlar\'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.';
+      'Biriniz Ayarlar\'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.';
 
   @override
   String get guideToneAction => 'Ayarlara git';
@@ -3075,8 +3075,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Partnerin de kendi seçimini yapar, birbirinizi görmeden.';
 
   @override
-  String get gameHowMatch3 =>
-      'Bitince aynı yerde buluşup buluşmadığınızı görün.';
+  String get gameHowMatch3 => 'Bitince aynı şeyi seçip seçmediğinizi görün.';
 
   @override
   String get gameHowWho1 => 'Her soruda ikinizden birini seç.';
@@ -3108,7 +3107,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ideasFeaturedEyebrow => 'Bu hafta için';
 
   @override
-  String get ideasShortShelf => 'Kısa ve tatlı';
+  String get ideasShortShelf => 'Kısa ve keyifli';
 
   @override
   String get ideasShortShelfSubtitle => 'Bir saatten kısa';
@@ -3387,7 +3386,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get usStoryTitle => 'Hikâyemiz';
 
   @override
-  String get usStorySubtitle => 'Birlikte yaptığınız her şey, kendi gününde.';
+  String get usStorySubtitle => 'Birlikte yaptığınız her şey, gün gün.';
 
   @override
   String get timelineGuide => 'Rehber';
@@ -3552,7 +3551,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightsAlikeMixed => 'Yarı yarıya';
 
   @override
-  String get insightsAlikeSurprise => 'Sık sık şaşırtıcı';
+  String get insightsAlikeSurprise => 'Çoğu zaman farklı';
 
   @override
   String get insightsAlikeWaiting =>
@@ -3866,7 +3865,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFlirtyExplain =>
-      'Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.';
+      'Seçimin gizli kalır. Biriniz kapatırsa flörtöz sorular ikiniz için de durur.';
 
   @override
   String get settingsFlirtyYou => 'Sen';
@@ -3942,7 +3941,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profilePhotoDenied =>
-      'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA\'ya izin verebilirsin.';
+      'Fotoğraflarına erişim izni yok. Telefonunun ayarlarından Atcha HS için izin verebilirsin.';
 
   @override
   String get profilePhotoUnreadable =>
@@ -4161,11 +4160,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kaldırılmış ya da artık ikinizin alanında olmayabilir.';
 
   @override
-  String discussComposerHint(String name) {
-    return '$name ile konuş…';
-  }
-
-  @override
   String get discussAnswerFirst =>
       'Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.';
 
@@ -4201,7 +4195,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get discussPartnerPendingShort => 'bekleniyor';
 
   @override
-  String get discussSame => 'Aynı yerdesiniz';
+  String get discussSame => 'Aynı şeyi seçtiniz';
 
   @override
   String get discussDifferent => 'Farklı seçtiniz';
@@ -4329,20 +4323,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreTitle => 'Keşfet';
 
   @override
-  String get exploreSubtitle => 'Bugünün ötesinde, canınız ne isterse.';
+  String get exploreSubtitle => 'Canınız ne isterse, birlikte keşfedin.';
 
   @override
   String get exploreQuizzesTitle => 'Quiz\'ler';
 
   @override
   String get exploreQuizzesSubtitle =>
-      'Kendiniz hakkında beşer soru; sonunda yan yana.';
+      'Her biri beş soru. Sonunda cevaplarınızı yan yana görün.';
 
   @override
   String get exploreGamesTitle => 'Oyunlar';
 
   @override
-  String get exploreGamesSubtitle => 'Beşer hızlı seçim. Aynı tarafta mısınız?';
+  String get exploreGamesSubtitle =>
+      'Beş hızlı seçim. Bakalım aynı tarafta mısınız?';
 
   @override
   String get bizMemoriesTitle => 'Anılarınız';
@@ -4407,4 +4402,30 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get memoriesOlder => 'Önceki anılar';
+
+  @override
+  String get messageComposerHint => 'Mesaj yaz…';
+
+  @override
+  String get todayIntimateGreeting => 'Bugün birbirinize biraz zaman ayırın.';
+
+  @override
+  String todayQuizInvitation(String topic) {
+    return '$topic · Küçük keşifler';
+  }
+
+  @override
+  String todayGameInvitation(String topic) {
+    return '$topic · İçinden geleni seç';
+  }
+
+  @override
+  String todayQuizSteps(int count) {
+    return '02 · $count SORU';
+  }
+
+  @override
+  String todayGameSteps(int count) {
+    return '03 · $count SEÇİM';
+  }
 }

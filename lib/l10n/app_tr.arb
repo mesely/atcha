@@ -1,6 +1,6 @@
 {
   "@@locale": "tr",
-  "appName": "ATCHA",
+  "appName": "Atcha HS",
   "usCoupleNames": "{me} & {partner}",
   "@usCoupleNames": {
     "placeholders": {
@@ -93,7 +93,7 @@
   "usSoloTitle": "Burası ikinizin.",
   "usSoloMessage": "Partnerin katıldığında hikâyeniz burada birikecek.",
   "usSoloAction": "Partnerini davet et",
-  "usNewCoupleMessage": "Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada, kendi gününe yazılacak.",
+  "usNewCoupleMessage": "Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada gün gün birikecek.",
   "usNewCoupleAction": "Bugünün sorusu",
   "usOfflineNote": "Çevrimdışısın. En son kaydedilen hâli gösteriliyor.",
   "usLoadErrorTitle": "Zaman çizginiz açılamadı",
@@ -196,7 +196,7 @@
     }
   },
   "milestoneStoryStartLabel": "gün · Hikâyeniz başladı",
-  "milestoneConnectedLabel": "{count, plural, other{gün · ATCHA'da buluştunuz}}",
+  "milestoneConnectedLabel": "{count, plural, other{gün · Atcha'da buluştunuz}}",
   "@milestoneConnectedLabel": {
     "placeholders": {
       "count": {
@@ -204,7 +204,7 @@
       }
     }
   },
-  "milestoneConnectedYearLabel": "ATCHA'da buluştunuz",
+  "milestoneConnectedYearLabel": "Atcha'da buluştunuz",
   "milestoneDayLabel": "gününüz",
   "milestoneYearLabel": "{count, plural, other{yılınız}}",
   "@milestoneYearLabel": {
@@ -364,13 +364,13 @@
   "failureInviteExpired": "Bu davetin süresi dolmuş. Yeni bir kod isteyebilirsin.",
   "failureInviteOwn": "Bu senin kendi davet kodun. Partnerinle paylaşabilirsin.",
   "failureInviteUnavailable": "Bu kod başka bir çifte ait.",
-  "failureAlreadyConnected": "Zaten bir çiftin parçasısın.",
+  "failureAlreadyConnected": "Zaten bir partnerle bağlısın.",
   "failureAlreadyRevealed": "Cevaplar açıldı, artık değiştirilemez.",
   "failurePremiumRequired": "Bu içerik Premium ile açılıyor.",
   "failureFreeLimitReached": "Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.",
   "failurePartnerRequired": "Bunun için partnerinin de katılması gerekiyor.",
   "failurePredictionRequired": "Devam etmeden önce bir tahmin bırak.",
-  "failureToneNotEnabled": "Bu tür sorular için ikinizin de onayı gerekiyor.",
+  "failureToneNotEnabled": "Flörtöz içerikler şu an kapalı. Ayarlar'dan açabilirsin.",
   "failureTooManyPhotos": "Fotoğraf sınırına ulaştınız.",
   "failureRateLimited": "Biraz yavaşlayalım. Birkaç dakika sonra tekrar dene.",
   "failureNotFound": "Aradığın şey bulunamadı.",
@@ -474,8 +474,8 @@
   "connectCopied": "Kopyalandı",
   "connectShare": "Bağlantıyı paylaş",
   "connectShareAgain": "Yeniden paylaş",
-  "connectShareSubject": "ATCHA daveti",
-  "connectShareMessage": "Her gün birbirimize bir soru soralım mı? ATCHA'da bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}",
+  "connectShareSubject": "Atcha HS daveti",
+  "connectShareMessage": "Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}",
   "@connectShareMessage": {
     "placeholders": {
       "link": {
@@ -518,7 +518,7 @@
   "joinProblemOwnTitle": "Bu senin davetin.",
   "joinProblemOwnBody": "Bu kodu partnerine gönder, o katıldığında bağlanacaksınız.",
   "joinProblemOwnAction": "Davetimi göster",
-  "joinProblemConnectedTitle": "Zaten bir çiftin parçasısın.",
+  "joinProblemConnectedTitle": "Zaten bir partnerle bağlısın.",
   "joinProblemConnectedBody": "Yeni bir davete katılmak için önce Ayarlar'dan mevcut bağlantını sonlandırman gerekir.",
   "joinProblemUnavailableTitle": "Bu kod başka bir çifte ait.",
   "joinProblemRateLimitedTitle": "Biraz ara verelim.",
@@ -608,7 +608,7 @@
   "todayReveal": "Cevapları aç",
   "todayRevealedCopy": "Bir tepki bırak.",
   "todayReact": "Tepki bırak",
-  "todayReactedCopy": "Bugünün sayfası tamam. Yarın yeni bir soru.",
+  "todayReactedCopy": "Bugünlük bu kadar. Yarın yeni bir soru gelecek.",
   "todayOpenCount": "{count, plural, =1{1 açık soru} other{{count} açık soru}}",
   "@todayOpenCount": {
     "placeholders": {
@@ -763,7 +763,7 @@
   "revealNoteSave": "Notu kaydet",
   "revealNoteRemove": "Notu kaldır",
   "revealNoteLabel": "Not",
-  "revealClosingPast": "Bu sayfa da tamam.",
+  "revealClosingPast": "Bu soru da tamam.",
   "openTitle": "Açık sorular",
   "openSubtitle": "Son 30 günden, henüz birlikte açmadığınız sorular.",
   "openStatusPartner": "{name} cevapladı",
@@ -795,7 +795,7 @@
   "playSoloTitle": "Oyunlar ikiniz için.",
   "playSoloMessage": "Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.",
   "playSoloAction": "Partnerini davet et",
-  "playFeaturedEyebrow": "İmza oyun",
+  "playFeaturedEyebrow": "Öne çıkan oyun",
   "playStart": "Oyna",
   "playRoundSize": "{count, plural, other{{count} soru}}",
   "@playRoundSize": {
@@ -877,7 +877,7 @@
       }
     }
   },
-  "gameHowMatch": "İkiniz de seçin; ikiniz de bitirince aynı yerde buluşup buluşmadığınızı görün.",
+  "gameHowMatch": "İkiniz de seçin; ikiniz de bitirince aynı şeyi seçip seçmediğinizi görün.",
   "gameHowWho": "Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?",
   "gameFreeLimitAction": "Premium'a bak",
   "gameInviteAction": "Partnerini davet et",
@@ -995,7 +995,7 @@
       }
     }
   },
-  "sessionSameHeadline": "{total} sorunun {same} tanesinde aynı yerdesiniz.",
+  "sessionSameHeadline": "{total} sorunun {same} tanesinde aynı şeyi seçtiniz.",
   "@sessionSameHeadline": {
     "placeholders": {
       "same": {
@@ -1017,7 +1017,7 @@
       }
     }
   },
-  "sessionDifferentNote": "{count, plural, =0{Hepsinde aynı düşündünüz.} other{Ayrıldığınız {count} soru, konuşmaya değer.}}",
+  "sessionDifferentNote": "{count, plural, =0{Hepsinde aynı düşündünüz.} other{Farklı düşündüğünüz {count} soru konuşmaya değer.}}",
   "@sessionDifferentNote": {
     "placeholders": {
       "count": {
@@ -1120,7 +1120,7 @@
   "memoryPhotoRetry": "Tekrar dene",
   "memoryPhotoUnreadable": "Bu fotoğraf açılamadı. Başka bir tane dene.",
   "memoryPhotoTooLarge": "Bu fotoğraf çok büyük.",
-  "memoryPhotoPermission": "Fotoğraflarına erişim izni yok. Ayarlar'dan ATCHA için fotoğraf iznini açabilirsin.",
+  "memoryPhotoPermission": "Fotoğraflarına erişim izni yok. Ayarlar'dan Atcha HS için fotoğraf iznini açabilirsin.",
   "memoryPhotosPartialFail": "{count, plural, =1{Anı kaydedildi; 1 fotoğraf yüklenemedi.} other{Anı kaydedildi; {count} fotoğraf yüklenemedi.}}",
   "@memoryPhotosPartialFail": {
     "placeholders": {
@@ -1220,7 +1220,7 @@
       }
     }
   },
-  "premiumEyebrow": "ATCHA Premium",
+  "premiumEyebrow": "Atcha Premium",
   "premiumTitle": "Birlikte daha derine.",
   "premiumLead": "Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.",
   "premiumBenefitPacks": "Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
@@ -1236,7 +1236,7 @@
   "premiumStoreUnavailable": "Mağaza şu anda yanıt vermiyor. Fiyatları görebilmek için birazdan tekrar dene.",
   "premiumStoreUnavailableShort": "Mağazaya ulaşılamıyor",
   "premiumPending": "Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.",
-  "premiumReceiptInUse": "Bu mağaza hesabındaki abonelik başka bir ATCHA hesabına bağlı.",
+  "premiumReceiptInUse": "Bu mağaza hesabındaki abonelik başka bir Atcha HS hesabına bağlı.",
   "premiumInvalid": "Satın alım doğrulanamadı. Ücret alındıysa destekle iletişime geç.",
   "premiumTryLater": "Satın alım şu anda doğrulanamıyor. Ücret alındıysa endişelenme; birazdan otomatik olarak yeniden denenecek.",
   "premiumUnknownError": "Satın alım tamamlanamadı. Ücret alınmadı.",
@@ -1304,14 +1304,14 @@
   "settingsUnlinked": "Bağlantı kaldırıldı.",
   "settingsSectionQuestions": "Sorular",
   "settingsFlirty": "Flörtöz sorular",
-  "settingsFlirtyOff": "İkiniz de açarsanız gelir. Partnerin seçimini göremez.",
-  "settingsFlirtyMine": "Senin tarafın açık. Partnerin de açarsa başlar; seçimini görmez.",
-  "settingsFlirtyMutual": "İkiniz de açtınız. Flörtöz sorular gelebilir.",
+  "settingsFlirtyOff": "Kapattın. Açarsan flörtöz sorular yeniden gelir.",
+  "settingsFlirtyMine": "Senin tarafın açık. Flörtöz sorular ikinizde de açıkken gelir.",
+  "settingsFlirtyMutual": "Açık. Arada bir flörtöz sorular gelir.",
   "settingsSectionNotifications": "Bildirimler",
   "settingsPushAllow": "Bildirimlere izin ver",
   "settingsPushAllowDetail": "Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.",
   "settingsPushDenied": "Bildirimler kapalı",
-  "settingsPushDeniedDetail": "Telefonunun ayarlarından ATCHA için açabilirsin.",
+  "settingsPushDeniedDetail": "Telefonunun ayarlarından Atcha HS için açabilirsin.",
   "settingsPushUnavailable": "Bildirim bağlantısı kurulamadı",
   "settingsPushUnavailableDetail": "Bağlantını kontrol edip tekrar dene. Bildirim tercihlerin hesabında saklanır.",
   "settingsNotifDaily": "Günün sorusu",
@@ -1321,7 +1321,7 @@
   "settingsNotifReminder": "Günlük hatırlatmalar",
   "settingsNotifReminderDetail": "Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.",
   "settingsSectionPremium": "Premium",
-  "settingsPremium": "ATCHA Premium",
+  "settingsPremium": "Atcha Premium",
   "settingsPremiumOn": "Açık",
   "settingsSectionData": "Gizlilik ve veriler",
   "settingsExport": "Verilerimi indir",
@@ -1419,7 +1419,7 @@
       }
     }
   },
-  "voicesSame": "Aynı yerdesiniz",
+  "voicesSame": "Aynı şeyi seçtiniz",
   "voicesDiffer": "Farklı seçtiniz",
   "revealSave": "Kaydet",
   "revealSaved": "Kaydedildi",
@@ -1549,8 +1549,8 @@
   "deckNext": "Sonraki kart",
   "deckToSummary": "Neler keşfettik?",
   "deckPrevious": "Önceki kart",
-  "deckSame": "Aynı yerdesiniz",
-  "deckDifferent": "Ayrı düştünüz",
+  "deckSame": "Aynı şeyi seçtiniz",
+  "deckDifferent": "Farklı seçtiniz",
   "deckWhoSame": "Aynı kişi",
   "deckWhoDifferent": "Farklı kişiler",
   "deckYourVerdict": "Senin kararın",
@@ -1586,7 +1586,7 @@
       }
     }
   },
-  "deckTalkAbout": "Ayrıldığınız yer",
+  "deckTalkAbout": "Farklı düşündüğünüz yer",
   "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz.",
   "scalePickHint": "Kendine en yakın yeri seç",
   "scaleMiddle": "Tam ortada",
@@ -1863,8 +1863,8 @@
   "guideContinue": "Devam et",
   "guideUnlock": "Premium ile aç",
   "guideLockedNote": "Bu rehber Premium'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.",
-  "guideToneTitle": "Bu rehber ikinizin onayını bekliyor.",
-  "guideToneMessage": "Flörtöz içerikler, ikiniz de Ayarlar'dan açtığınızda görünür. Biriniz açmadıkça kimseye gösterilmez.",
+  "guideToneTitle": "Flörtöz içerikler şu an kapalı.",
+  "guideToneMessage": "Biriniz Ayarlar'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.",
   "guideToneAction": "Ayarlara git",
   "guideNotFoundTitle": "Bu rehber artık yok.",
   "guideLoadErrorTitle": "Rehber yüklenemedi.",
@@ -1990,7 +1990,7 @@
   "gameHowPredict3": "İkiniz de bitirince tahminler birlikte açılır.",
   "gameHowMatch1": "Her soruda seçimini yap.",
   "gameHowMatch2": "Partnerin de kendi seçimini yapar, birbirinizi görmeden.",
-  "gameHowMatch3": "Bitince aynı yerde buluşup buluşmadığınızı görün.",
+  "gameHowMatch3": "Bitince aynı şeyi seçip seçmediğinizi görün.",
   "gameHowWho1": "Her soruda ikinizden birini seç.",
   "gameHowWho2": "Partnerin de seçer, birbirinizi görmeden.",
   "gameHowWho3": "Bitince aynı kişiyi gösterip göstermediğinizi görün.",
@@ -2016,7 +2016,7 @@
   },
   "gameLimitTitle": "Bugünlük bu kadar.",
   "ideasFeaturedEyebrow": "Bu hafta için",
-  "ideasShortShelf": "Kısa ve tatlı",
+  "ideasShortShelf": "Kısa ve keyifli",
   "ideasShortShelfSubtitle": "Bir saatten kısa",
   "ideasSavedShelf": "Kaydettikleriniz",
   "ideasAllTitle": "Tüm fikirler",
@@ -2255,7 +2255,7 @@
   "usSavedEmptyTitle": "Saklamak istediğiniz cevaplar",
   "usSavedEmptyBody": "Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.",
   "usStoryTitle": "Hikâyemiz",
-  "usStorySubtitle": "Birlikte yaptığınız her şey, kendi gününde.",
+  "usStorySubtitle": "Birlikte yaptığınız her şey, gün gün.",
   "timelineGuide": "Rehber",
   "timelineGuideAnswers": "{count, plural, other{{count} cevap}}",
   "@timelineGuideAnswers": {
@@ -2398,7 +2398,7 @@
   },
   "insightsAlikeSimilar": "Çoğunlukla aynı",
   "insightsAlikeMixed": "Yarı yarıya",
-  "insightsAlikeSurprise": "Sık sık şaşırtıcı",
+  "insightsAlikeSurprise": "Çoğu zaman farklı",
   "insightsAlikeWaiting": "Benzer seçimler için birkaç seçmeli soru daha gerekiyor.",
   "insightsLearnedTitle": "Birbirinizden öğrendikleriniz",
   "insightsLearnedCount": "{count, plural, other{{count} yeni şey}}",
@@ -2573,7 +2573,7 @@
   "settingsNotifSummaryAsk": "İzin bekliyor",
   "settingsNotifSummaryDenied": "Telefonda kapalı",
   "settingsNotifSummaryUnavailable": "Yok",
-  "settingsFlirtyExplain": "Seçimin gizli kalır. Partnerin bunu yalnızca ikiniz de açtığınızda öğrenir; tek başına açtığını hiç görmez.",
+  "settingsFlirtyExplain": "Seçimin gizli kalır. Biriniz kapatırsa flörtöz sorular ikiniz için de durur.",
   "settingsFlirtyYou": "Sen",
   "settingsFlirtyStateOn": "Açık",
   "settingsFlirtyStateOff": "Kapalı",
@@ -2603,7 +2603,7 @@
   "profileUploading": "Fotoğraf yükleniyor…",
   "profilePhotoUpdated": "Fotoğrafın güncellendi.",
   "profilePhotoRemoved": "Fotoğrafın kaldırıldı.",
-  "profilePhotoDenied": "Fotoğraflarına erişim izni yok. Telefonunun ayarlarından ATCHA'ya izin verebilirsin.",
+  "profilePhotoDenied": "Fotoğraflarına erişim izni yok. Telefonunun ayarlarından Atcha HS için izin verebilirsin.",
   "profilePhotoUnreadable": "Bu fotoğraf açılamadı. Başka bir tane dene.",
   "profilePhotoTooLarge": "Bu fotoğraf çok büyük. Daha küçük bir tane dene.",
   "profileRemoveTitle": "Fotoğrafın kaldırılsın mı?",
@@ -2717,14 +2717,6 @@
   "reactionGroupThings": "Küçük şeyler",
   "discussNotFoundTitle": "Bu konuşma artık burada değil",
   "discussNotFoundBody": "Kaldırılmış ya da artık ikinizin alanında olmayabilir.",
-  "discussComposerHint": "{name} ile konuş…",
-  "@discussComposerHint": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "discussAnswerFirst": "Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.",
   "discussAnswerAction": "Cevapla",
   "discussKindDaily": "Günün sorusu",
@@ -2752,7 +2744,7 @@
     }
   },
   "discussPartnerPendingShort": "bekleniyor",
-  "discussSame": "Aynı yerdesiniz",
+  "discussSame": "Aynı şeyi seçtiniz",
   "discussDifferent": "Farklı seçtiniz",
   "discussThreadEmpty": "Henüz kimse yazmadı. İlk sözü sen söyle.",
   "discussToday": "Bugün",
@@ -2840,11 +2832,11 @@
   "todayRoundsSoloLabel": "Bugünün quiz'i ve oyunu",
   "introSideBySide": "İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.",
   "exploreTitle": "Keşfet",
-  "exploreSubtitle": "Bugünün ötesinde, canınız ne isterse.",
+  "exploreSubtitle": "Canınız ne isterse, birlikte keşfedin.",
   "exploreQuizzesTitle": "Quiz'ler",
-  "exploreQuizzesSubtitle": "Kendiniz hakkında beşer soru; sonunda yan yana.",
+  "exploreQuizzesSubtitle": "Her biri beş soru. Sonunda cevaplarınızı yan yana görün.",
   "exploreGamesTitle": "Oyunlar",
-  "exploreGamesSubtitle": "Beşer hızlı seçim. Aynı tarafta mısınız?",
+  "exploreGamesSubtitle": "Beş hızlı seçim. Bakalım aynı tarafta mısınız?",
   "bizMemoriesTitle": "Anılarınız",
   "bizMemoriesDetail": "Fotoğraflarınız ve anılarınız, zaman tünelinde.",
   "bizInsightsDetail": "Birlikte neler biriktirdiniz, sakin bir bakış.",
@@ -2871,5 +2863,39 @@
     }
   },
   "discussOlderMessages": "Önceki mesajlar",
-  "memoriesOlder": "Önceki anılar"
+  "memoriesOlder": "Önceki anılar",
+  "messageComposerHint": "Mesaj yaz…",
+  "todayIntimateGreeting": "Bugün birbirinize biraz zaman ayırın.",
+  "todayQuizInvitation": "{topic} · Küçük keşifler",
+  "@todayQuizInvitation": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayGameInvitation": "{topic} · İçinden geleni seç",
+  "@todayGameInvitation": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayQuizSteps": "02 · {count} SORU",
+  "@todayQuizSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayGameSteps": "03 · {count} SEÇİM",
+  "@todayGameSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

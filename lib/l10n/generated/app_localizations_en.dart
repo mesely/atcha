@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'ATCHA';
+  String get appName => 'Atcha HS';
 
   @override
   String usCoupleNames(String me, String partner) {
@@ -248,14 +248,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Days in · you joined ATCHA together',
-      one: 'Day one · you joined ATCHA together',
+      other: 'Days in · you joined Atcha HS together',
+      one: 'Day one · you joined Atcha HS together',
     );
     return '$_temp0';
   }
 
   @override
-  String get milestoneConnectedYearLabel => 'You joined ATCHA together';
+  String get milestoneConnectedYearLabel => 'You joined Atcha HS together';
 
   @override
   String get milestoneDayLabel => 'days together';
@@ -752,11 +752,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectShareAgain => 'Share again';
 
   @override
-  String get connectShareSubject => 'An invite to ATCHA';
+  String get connectShareSubject => 'An invite to Atcha HS';
 
   @override
   String connectShareMessage(String link, String code) {
-    return 'Shall we answer one question a day together? Join me on ATCHA with this link: $link\nOur code: $code';
+    return 'Shall we answer one question a day together? Join me on Atcha HS with this link: $link\nOur code: $code';
   }
 
   @override
@@ -1682,7 +1682,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryPhotoPermission =>
-      'ATCHA can\'t access your photos. You can allow it in Settings.';
+      'Atcha HS can\'t access your photos. You can allow it in Settings.';
 
   @override
   String memoryPhotosPartialFail(int count) {
@@ -1868,7 +1868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get premiumEyebrow => 'ATCHA Premium';
+  String get premiumEyebrow => 'Atcha Premium';
 
   @override
   String get premiumTitle => 'Go deeper, together.';
@@ -1922,7 +1922,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumReceiptInUse =>
-      'The subscription on this store account belongs to another ATCHA account.';
+      'The subscription on this store account belongs to another Atcha HS account.';
 
   @override
   String get premiumInvalid =>
@@ -2063,7 +2063,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPushDeniedDetail =>
-      'You can turn them on for ATCHA in your phone\'s settings.';
+      'You can turn them on for Atcha HS in your phone\'s settings.';
 
   @override
   String get settingsPushUnavailable => 'Notifications could not connect';
@@ -2096,7 +2096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionPremium => 'Premium';
 
   @override
-  String get settingsPremium => 'ATCHA Premium';
+  String get settingsPremium => 'Atcha Premium';
 
   @override
   String get settingsPremiumOn => 'On';
@@ -3992,7 +3992,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePhotoDenied =>
-      'ATCHA can\'t reach your photos. You can allow it in your phone\'s settings.';
+      'Atcha HS can\'t reach your photos. You can allow it in your phone\'s settings.';
 
   @override
   String get profilePhotoUnreadable =>
@@ -4208,11 +4208,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get discussNotFoundBody =>
       'It may have been removed, or it is no longer in your shared space.';
-
-  @override
-  String discussComposerHint(String name) {
-    return 'Talk with $name…';
-  }
 
   @override
   String get discussAnswerFirst =>
@@ -4470,4 +4465,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoriesOlder => 'Older memories';
+
+  @override
+  String get messageComposerHint => 'Write a message…';
+
+  @override
+  String get todayIntimateGreeting =>
+      'Make a little time for each other today.';
+
+  @override
+  String todayQuizInvitation(String topic) {
+    return '$topic · Little discoveries';
+  }
+
+  @override
+  String todayGameInvitation(String topic) {
+    return '$topic · Go with your heart';
+  }
+
+  @override
+  String todayQuizSteps(int count) {
+    return '02 · $count QUESTIONS';
+  }
+
+  @override
+  String todayGameSteps(int count) {
+    return '03 · $count PICKS';
+  }
 }

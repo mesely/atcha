@@ -6,9 +6,9 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('daily_ready'), 'Bugünün sorusu hazır.');
   assertEquals(tr('partner_answered'), 'Hilal bugünün sorusunu cevapladı.');
   assertEquals(tr('reveal_ready'), 'Cevaplar açılmaya hazır.');
-  assertEquals(tr('partner_reacted'), 'Hilal cevabına bir tepki bıraktı.');
+  assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
   assertEquals(tr('game_started'), 'Hilal yeni bir oyun başlattı.');
-  assertEquals(tr('game_turn'), 'Hilal oyundaki turunu tamamladı.');
+  assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
   assertEquals(tr('game_results'), 'Oyunun sonuçları açılmaya hazır.');
   assertEquals(tr('guide_started'), 'Hilal bir rehber başlattı.');
   assertEquals(tr('guide_turn'), 'Hilal rehberdeki cevaplarını tamamladı.');

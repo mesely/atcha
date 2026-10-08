@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "ATCHA",
+  "appName": "Atcha HS",
   "usCoupleNames": "{me} & {partner}",
   "usDaysTogetherLabel": "{count, plural, =1{The first day of your story} other{days together}}",
   "usDaysTogetherSemantics": "{count, plural, =1{The first day of your story} other{{count} days together}}",
@@ -44,8 +44,8 @@
   "insightDiscoveries": "{count, plural, one{Your guesses turned up {count} new discovery.} other{Your guesses turned up {count} new discoveries.}}",
   "milestoneOrdinal": "{number}",
   "milestoneStoryStartLabel": "Day one · your story began",
-  "milestoneConnectedLabel": "{count, plural, =1{Day one · you joined ATCHA together} other{Days in · you joined ATCHA together}}",
-  "milestoneConnectedYearLabel": "You joined ATCHA together",
+  "milestoneConnectedLabel": "{count, plural, =1{Day one · you joined Atcha HS together} other{Days in · you joined Atcha HS together}}",
+  "milestoneConnectedYearLabel": "You joined Atcha HS together",
   "milestoneDayLabel": "days together",
   "milestoneYearLabel": "{count, plural, one{year together} other{years together}}",
   "milestoneAnswersLabel": "{count, plural, one{question answered together} other{questions answered together}}",
@@ -175,8 +175,8 @@
   "connectCopied": "Copied",
   "connectShare": "Share the link",
   "connectShareAgain": "Share again",
-  "connectShareSubject": "An invite to ATCHA",
-  "connectShareMessage": "Shall we answer one question a day together? Join me on ATCHA with this link: {link}\nOur code: {code}",
+  "connectShareSubject": "An invite to Atcha HS",
+  "connectShareMessage": "Shall we answer one question a day together? Join me on Atcha HS with this link: {link}\nOur code: {code}",
   "connectRegenerate": "Create a new code",
   "connectRegenerated": "Your new code is ready. The old one no longer works.",
   "connectCancelInvite": "Cancel invite",
@@ -424,7 +424,7 @@
   "memoryPhotoRetry": "Try again",
   "memoryPhotoUnreadable": "This photo couldn't be opened. Try another one.",
   "memoryPhotoTooLarge": "This photo is too large.",
-  "memoryPhotoPermission": "ATCHA can't access your photos. You can allow it in Settings.",
+  "memoryPhotoPermission": "Atcha HS can't access your photos. You can allow it in Settings.",
   "memoryPhotosPartialFail": "{count, plural, =1{Memory saved; 1 photo couldn't upload.} other{Memory saved; {count} photos couldn't upload.}}",
   "memorySave": "Save",
   "memoryDone": "Done",
@@ -472,7 +472,7 @@
   "usDatesLink": "Important dates",
   "datesStoryAnniversary": "Your anniversary",
   "datesStorySince": "Since {date}",
-  "premiumEyebrow": "ATCHA Premium",
+  "premiumEyebrow": "Atcha Premium",
   "premiumTitle": "Go deeper, together.",
   "premiumLead": "The daily question, your answers and memories stay free. Premium opens much more to explore together.",
   "premiumBenefitPacks": "Every topic pack: Money, Family, Future, Jealousy, Marriage and more",
@@ -488,7 +488,7 @@
   "premiumStoreUnavailable": "The store isn't responding right now. Try again shortly to see prices.",
   "premiumStoreUnavailableShort": "Store unavailable",
   "premiumPending": "Your payment is being processed by the store. Premium opens on its own once it's confirmed.",
-  "premiumReceiptInUse": "The subscription on this store account belongs to another ATCHA account.",
+  "premiumReceiptInUse": "The subscription on this store account belongs to another Atcha HS account.",
   "premiumInvalid": "The purchase couldn't be verified. If you were charged, contact support.",
   "premiumTryLater": "The purchase can't be verified right now. If you were charged, don't worry; it will be retried automatically.",
   "premiumUnknownError": "The purchase couldn't be completed. You weren't charged.",
@@ -528,7 +528,7 @@
   "settingsPushAllow": "Allow notifications",
   "settingsPushAllowDetail": "Only the useful ones: the question is ready, your partner answered, answers can open.",
   "settingsPushDenied": "Notifications are off",
-  "settingsPushDeniedDetail": "You can turn them on for ATCHA in your phone's settings.",
+  "settingsPushDeniedDetail": "You can turn them on for Atcha HS in your phone's settings.",
   "settingsPushUnavailable": "Notifications could not connect",
   "settingsPushUnavailableDetail": "Check your connection and try again. Your notification preferences stay saved.",
   "settingsNotifDaily": "Today's question",
@@ -538,7 +538,7 @@
   "settingsNotifReminder": "Daily reminders",
   "settingsNotifReminderDetail": "About every two hours, 10:00–22:00, until you answer. On for new accounts.",
   "settingsSectionPremium": "Premium",
-  "settingsPremium": "ATCHA Premium",
+  "settingsPremium": "Atcha Premium",
   "settingsPremiumOn": "On",
   "settingsSectionData": "Privacy and data",
   "settingsExport": "Download my data",
@@ -1042,7 +1042,7 @@
   "profileUploading": "Uploading photo…",
   "profilePhotoUpdated": "Your photo is updated.",
   "profilePhotoRemoved": "Your photo is removed.",
-  "profilePhotoDenied": "ATCHA can't reach your photos. You can allow it in your phone's settings.",
+  "profilePhotoDenied": "Atcha HS can't reach your photos. You can allow it in your phone's settings.",
   "profilePhotoUnreadable": "This photo couldn't be opened. Try another one.",
   "profilePhotoTooLarge": "This photo is too large. Try a smaller one.",
   "profileRemoveTitle": "Remove your photo?",
@@ -1108,7 +1108,6 @@
   "reactionGroupThings": "Little things",
   "discussNotFoundTitle": "This conversation isn't here anymore",
   "discussNotFoundBody": "It may have been removed, or it is no longer in your shared space.",
-  "discussComposerHint": "Talk with {name}…",
   "discussAnswerFirst": "Answer first. Then you'll see both answers and your conversation here.",
   "discussAnswerAction": "Answer",
   "discussKindDaily": "Question of the day",
@@ -1186,5 +1185,39 @@
     }
   },
   "discussOlderMessages": "Older messages",
-  "memoriesOlder": "Older memories"
+  "memoriesOlder": "Older memories",
+  "messageComposerHint": "Write a message…",
+  "todayIntimateGreeting": "Make a little time for each other today.",
+  "todayQuizInvitation": "{topic} · Little discoveries",
+  "@todayQuizInvitation": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayGameInvitation": "{topic} · Go with your heart",
+  "@todayGameInvitation": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayQuizSteps": "02 · {count} QUESTIONS",
+  "@todayQuizSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayGameSteps": "03 · {count} PICKS",
+  "@todayGameSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

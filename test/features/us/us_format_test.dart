@@ -77,9 +77,9 @@ void main() {
       );
       expect(
         both(m(MilestoneKind.connected, 525)),
-        "525. gün · ATCHA'da buluştunuz",
+        "525. gün · Atcha'da buluştunuz",
       );
-      expect(both(m(MilestoneKind.connected)), "2025 ATCHA'da buluştunuz");
+      expect(both(m(MilestoneKind.connected)), "2025 Atcha'da buluştunuz");
     });
 
     test('English', () {
@@ -89,7 +89,7 @@ void main() {
       );
       expect(
         milestoneLabel(en, m(MilestoneKind.connected, 1)),
-        'Day one · you joined ATCHA together',
+        'Day one · you joined Atcha HS together',
       );
       expect(milestoneNumeral(en, m(MilestoneKind.onThisDay, 2)), '2 years');
     });
