@@ -50,11 +50,11 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R
 async function deliver(
   row: ClaimedNotification,
   fcm: FcmSender,
-): Promise<{ outcome: 'sent' | 'deferred' | 'skipped'; deadTokens: string[] }> {
-  if (!isPushKind(row.kind)) return { outcome: 'skipped', deadTokens: [] };
+): Promise<{ outcome: 'sent' | 'deferred' | 'skipped'; deadTokens: string[]; status?: string }> {
+  if (!isPushKind(row.kind)) return { outcome: 'skipped', deadTokens: [], status: 'skipped_stale' };
   const kind = row.kind;
   const tokens = Array.isArray(row.tokens) ? row.tokens : [];
-  if (tokens.length === 0) return { outcome: 'skipped', deadTokens: [] };
+  if (tokens.length === 0) return { outcome: 'skipped', deadTokens: [], status: 'skipped_no_tokens' };
 
   const results: FcmResult[] = [];
   const dead: string[] = [];
@@ -65,7 +65,8 @@ async function deliver(
     if (r === 'invalid') dead.push(t.token);
   }
   // Delivered to at least one device, or nothing left worth retrying.
-  if (results.includes('ok') || !results.includes('retry')) return { outcome: 'sent', deadTokens: dead };
+  if (results.includes('ok')) return { outcome: 'sent', deadTokens: dead, status: 'sent' };
+  if (!results.includes('retry')) return { outcome: 'skipped', deadTokens: dead, status: results.every((r) => r === 'invalid') ? 'invalid_token' : 'failed' };
   return { outcome: 'deferred', deadTokens: dead };
 }
 
@@ -107,7 +108,7 @@ export function createPushDispatchHandler(deps: PushDispatchDeps): (req: Request
         stats.claimed += rows.length;
         const outcomes = await mapLimit(rows, 8, async (row) => {
           const r = await deliver(row, sender);
-          if (r.outcome !== 'deferred') await repo.markSent(row.id);
+          if (r.outcome !== 'deferred') await repo.markSent(row.id, r.status);
           return r;
         });
         const dead = [...new Set(outcomes.flatMap((o) => o.deadTokens))];

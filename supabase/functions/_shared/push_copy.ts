@@ -26,6 +26,10 @@ export const PUSH_KINDS = [
   'milestone',
   'gentle_reminder',
   'premium_shared',
+  'daily_urgent',
+  'discussion_message',
+  'memory_added',
+  'memory_message',
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
@@ -33,6 +37,10 @@ export type PushLocale = 'tr' | 'en';
 
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
+    daily_urgent: 'Bugünün sorusu için son dört saat.',
+    discussion_message: '{name} konuşmanıza bir mesaj ekledi.',
+    memory_added: '{name} yeni bir anı ekledi.',
+    memory_message: '{name} anınız üzerine bir mesaj yazdı.',
     daily_ready: 'Bugünün sorusu hazır.',
     partner_answered: '{name} bugünün sorusunu cevapladı.',
     reveal_ready: 'Cevaplar açılmaya hazır.',
@@ -53,6 +61,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: "{name} Premium'u ikiniz için açtı.",
   },
   en: {
+    daily_urgent: "Four hours remain for today's question.",
+    discussion_message: '{name} sent a message in your conversation.',
+    memory_added: '{name} added a memory.',
+    memory_message: '{name} sent a message about your memory.',
     daily_ready: "Today's question is ready.",
     partner_answered: "{name} answered today's question.",
     reveal_ready: 'Your answers are ready to open.',

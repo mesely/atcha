@@ -129,6 +129,9 @@ Deno.test('push-dispatch: dead tokens are removed; transient failures leave the 
   );
   assertEquals(stats.deferred, 1);
   assertEquals(stats.tokens_removed, 1);
+  assertEquals(repo.statuses[10], 'sent');
+  assertEquals(repo.statuses[12], 'invalid_token');
+  assertEquals(repo.statuses[13], 'skipped_no_tokens');
 });
 
 Deno.test('push-dispatch: unknown kinds are never sent', async () => {

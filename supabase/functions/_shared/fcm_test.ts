@@ -21,6 +21,7 @@ Deno.test('fcm: payload carries body + data {kind, ref_id} only', () => {
   });
   const m = p.message as Record<string, Record<string, unknown>>;
   assertEquals(m.data, { kind: 'daily_ready', ref_id: '' });
+  assertEquals(m.android.ttl, '0s');
   assertEquals(m.notification, { body: 'Bugünün sorusu hazır.' });
   assertEquals(Object.keys(m).sort(), ['android', 'apns', 'data', 'notification', 'token']);
 });

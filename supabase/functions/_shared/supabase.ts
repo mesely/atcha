@@ -84,8 +84,8 @@ export function supabaseNotificationRepo(admin: SupabaseClient): NotificationRep
       if (error) throw new Error('claim_notifications_failed');
       return (data ?? []) as ClaimedNotification[];
     },
-    async markSent(id) {
-      const { error } = await admin.rpc('mark_notification_sent', { p_id: id });
+    async markSent(id, status = 'sent') {
+      const { error } = await admin.rpc('mark_notification_outcome', { p_id: id, p_status: status });
       if (error) throw new Error('mark_notification_sent_failed');
     },
     async deleteTokens(tokens) {

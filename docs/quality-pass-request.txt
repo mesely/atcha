@@ -1,0 +1,1630 @@
+You are taking over the CURRENT Atcha mobile application.
+
+You have NO prior conversational context.
+
+Do not assume you know the current architecture, UI, backend, navigation,
+assets, database schema, or deployment state from this prompt alone.
+
+Your job is to recover the current product from the repository and then perform
+a focused PRODUCT QUALITY + UX + FUNCTIONALITY + NOTIFICATIONS pass.
+
+Do not restart the application.
+Do not redesign working parts unnecessarily.
+Do not delete existing production data.
+Do not stop after giving me a plan.
+Implement, test, validate, and finish the work autonomously.
+
+======================================================================
+0. FIRST: RECOVER THE REAL CURRENT STATE
+======================================================================
+
+Before changing anything inspect:
+
+git status -sb
+git diff --stat
+git diff
+git log --oneline --decorate -30
+git branch --show-current
+git remote -v
+
+Then inspect the actual current implementation of:
+
+- bottom navigation
+- Bugün / Today
+- Keşfet / Explore
+- Konuş / Discuss
+- Anılar / Timeline / Memories
+- Biz
+- current games
+- current quizzes
+- daily question
+- daily assignment/backend
+- answer flow
+- reveal flow
+- chat/messages
+- comments
+- reactions
+- memories
+- guides
+- Important Days
+- notification UI/settings
+- notification backend
+- Edge Functions
+- cron/scheduled jobs
+- device tokens / push infrastructure
+- existing assets and design assets
+- themes
+- current migrations
+- production backend expectations
+- tests
+- analytics
+
+Find and inspect ALL existing custom visual assets before using generic emoji.
+
+Do not assume custom assets are absent simply because the current UI is not
+using them.
+
+Build an inventory of existing assets and where they are or are not used.
+
+Treat the repository as source of truth.
+
+======================================================================
+1. PRODUCT NORTH STAR
+======================================================================
+
+The application should feel:
+
+- premium
+- romantic
+- warm
+- fast
+- smooth
+- intimate
+- playful
+- mature
+- visually coherent
+
+NOT:
+
+- like a dashboard
+- like a task manager
+- like an analytics product
+- like a school quiz
+- like a collection of generic emoji cards
+- like several unrelated mini apps stitched together
+
+Use HCI principles throughout:
+
+- Hick–Hyman Law
+- Fitts's Law
+- progressive disclosure
+- strong visual hierarchy
+- recognition over recall
+- minimum necessary taps
+- immediate feedback
+- sensible defaults
+
+The goal is:
+
+maximum emotional engagement
+with minimum friction.
+
+======================================================================
+2. PRESERVE THE FIVE MAIN PRODUCT AREAS
+======================================================================
+
+The current product should conceptually remain organized around:
+
+1. Bugün
+2. Keşfet
+3. Konuş
+4. Anılar
+5. Biz
+
+Do not invent extra primary navigation destinations.
+
+Preserve tab state when switching.
+
+Tab switching should feel immediate.
+
+Avoid unnecessary network reloads simply because the user changed tab.
+
+======================================================================
+3. TODAY IS CURRENTLY WRONG
+======================================================================
+
+The desired Today experience is:
+
+ALL THREE daily activities are visible at the same time.
+
+The user should NOT open Today and see only one daily question while the other
+daily activities are hidden behind sequential completion.
+
+Today must visibly contain exactly THREE clear primary sections/cards:
+
+1. GÜNÜN SORUSU
+2. BUGÜNÜN QUIZ'İ
+3. BUGÜNÜN OYUNU
+
+These must all be visible immediately.
+
+They may be vertically ordered, but they must NOT be locked behind each other.
+
+The user can answer whichever one they want first.
+
+Example:
+
+Bugünün Sorusu
+[question preview]
+
+Bugünün Quiz'i
+[theme/title]
+5 soru
+
+Bugünün Oyunu
+[theme/title]
+5 tur
+
+But do NOT over-emphasize counts if the count is always five.
+
+The purpose is:
+
+user opens Today
+→ immediately understands there are three things available
+→ chooses freely
+
+Do not force:
+
+question
+→ quiz unlocks
+→ game unlocks
+
+unless the existing server architecture needs internal ordering for assignment.
+
+Even if assigned sequentially internally, all three resulting assignments must
+be visible/selectable in the UI.
+
+======================================================================
+4. TODAY CONTENT MODEL
+======================================================================
+
+Today should contain:
+
+A. ONE main daily open/shared question
+
+B. ONE quiz-style activity
+containing five related questions/items
+
+C. ONE game-style activity
+containing five related items
+
+Quiz/game content should be coherent.
+
+Do not combine five random unrelated prompts.
+
+Prefer:
+
+same topic
+same concept
+same pack
+same relationship theme
+
+Examples:
+
+Quiz:
+"Beni ne kadar tanıyorsun?"
+→ 5 related questions
+
+Game:
+"Kırmızı mı Yeşil mi?"
+→ 5 statements about the same topic
+
+or:
+
+"Bu mu, O mu?"
+→ 5 related choices from one theme
+
+The Today assignment must remain stable for the same couple/day.
+
+Both partners should receive the same intended activity set.
+
+======================================================================
+5. TODAY MUST BE INDEPENDENT FROM EXPLORE
+======================================================================
+
+This is extremely important.
+
+Explore must NOT show today's assigned activities as:
+
+"Sıra sende"
+"Bugünkü etkinlikler"
+"Bugünün kalanları"
+
+or equivalent.
+
+Today owns the daily ritual.
+
+Explore is separate.
+
+Explore must feel like:
+
+“I want to do something extra now.”
+
+not:
+
+“I still have homework left from Today.”
+
+Audit current queries/state carefully so Today assignments do not leak into
+Explore sections.
+
+======================================================================
+6. REMOVE THE UGLY WHITE SURFACES
+======================================================================
+
+Several screens currently use stark white backgrounds/cards that look visually
+wrong inside the Atcha themes.
+
+Audit especially:
+
+- Günün Sorusu
+- Guides
+- Memories
+- Discuss
+- Biz
+- dialogs / result cards
+- quiz/game flows
+
+Do not use visually isolated pure white surfaces unless there is a deliberate
+design reason.
+
+Use theme-coherent light surfaces.
+
+For BORDO consider:
+
+- soft blush
+- warm rose
+- dusty wine tint
+- champagne/cream
+- light burgundy-derived surface
+
+For GÜNEŞ consider:
+
+- ivory
+- champagne
+- warm cream
+- pale honey
+- soft apricot
+- warm peach tint
+
+Maintain accessibility and text contrast.
+
+Do not just replace #FFFFFF with one arbitrary beige globally.
+
+Create a coherent surface token system.
+
+======================================================================
+7. EXPLORE IS ALREADY GOOD — SIMPLIFY IT
+======================================================================
+
+The overall current Explore structure is good.
+
+Do NOT destroy it.
+
+But remove unnecessary technical/statistical clutter.
+
+Do NOT show things like:
+
+“92 soru”
+“14 konu”
+“4 soru”
+“37 içerik”
+
+unless the count directly helps the user make a choice.
+
+Users do not care how many database records exist.
+
+Remove dashboard-like catalog statistics.
+
+The screen should sell the EXPERIENCE, not report the database.
+
+======================================================================
+8. REMOVE THEME SELECTION FROM EXPLORE
+======================================================================
+
+Theme/content-personality selection should NOT be repeated inside Explore if it
+already exists in settings/preferences.
+
+Do not make the user choose the same preference repeatedly.
+
+Explore should immediately show relevant content.
+
+The configured preferences should silently influence content where appropriate.
+
+Remove redundant theme picker UI from Explore.
+
+======================================================================
+9. QUIZ/GAME FLOW: MINIMIZE TAPS
+======================================================================
+
+Current interaction should be optimized aggressively.
+
+For multiple-choice / binary / structured questions:
+
+WHEN THE USER SELECTS AN ANSWER:
+
+automatically advance to the next question.
+
+Do NOT require:
+
+select answer
+→ press "Devam"
+→ next question
+
+That is unnecessary friction.
+
+Use a short, tasteful transition.
+
+Ideal:
+
+tap answer
+→ selection registers immediately
+→ ~150–300ms visual acknowledgement
+→ next item
+
+======================================================================
+10. NAVIGATION INSIDE A FIVE-ITEM ROUND
+======================================================================
+
+The user must still have control.
+
+Allow:
+
+PREVIOUS
+→ user can return to earlier question
+
+SKIP / NEXT
+→ user can intentionally leave a question unanswered and proceed
+
+But do not clutter every screen with large buttons.
+
+Use compact, understandable navigation.
+
+Examples:
+
+top progress + back
+small skip action
+or swipe if clearly discoverable
+
+Follow Fitts/Hick principles.
+
+Do not make primary actions tiny.
+
+======================================================================
+11. FINISHING A ROUND
+======================================================================
+
+For the last item:
+
+If the user answers it:
+the round can complete automatically.
+
+Avoid unnecessary:
+
+answer
+→ Devam
+→ Bitir
+→ Emin misiniz?
+→ result
+
+That is too many clicks.
+
+Preferred:
+
+answer final item
+→ tasteful completion transition
+→ result/reveal
+
+If there are intentionally skipped unanswered questions:
+
+then a single lightweight confirmation can appear:
+
+“2 soruyu boş bıraktın. Yine de bitirelim mi?”
+
+Options:
+
+Geri dön
+Bitir
+
+Do NOT show an "Are you sure?" confirmation when all items are answered.
+
+======================================================================
+12. MAKE THE PRODUCT ADDICTIVE THROUGH FLOW, NOT DARK PATTERNS
+======================================================================
+
+Optimize engagement by:
+
+- reducing friction
+- giving immediate feedback
+- preserving curiosity
+- using smooth reveals
+- creating emotional anticipation
+- making partner responses rewarding
+- making it easy to continue
+
+Do NOT use manipulative countdowns, fake urgency, guilt or punishment.
+
+The product should feel compelling because the interaction is good.
+
+======================================================================
+13. GUIDES VISUAL QUALITY
+======================================================================
+
+Guides currently contain visually awkward white surfaces.
+
+Redesign guide cards/details to fit the current BORDO/GÜNEŞ theme system.
+
+Use:
+
+- softer theme surfaces
+- existing illustration assets if appropriate
+- strong typography
+- good spacing
+- limited iconography
+
+Avoid generic emoji as the primary visual identity.
+
+======================================================================
+14. REDUCE GENERIC EMOJI USE ACROSS THE APP
+======================================================================
+
+The current UI relies too heavily on generic emoji.
+
+This makes the product feel less premium.
+
+FIRST inspect all existing Atcha assets.
+
+Use existing custom assets wherever semantically appropriate.
+
+Priority:
+
+custom Atcha asset
+→ native thematic icon/shape/widget
+→ tasteful Phosphor icon / existing icon system
+→ emoji only as last resort
+
+Do not force a custom illustration into every 16px icon slot.
+
+Use judgment.
+
+Emoji can still exist for:
+
+- actual user reactions
+- emotionally appropriate small accents
+
+But NOT as the main visual language of entire sections.
+
+======================================================================
+15. USE OUR OWN ASSETS
+======================================================================
+
+Audit all current image/illustration asset directories.
+
+Map existing assets to:
+
+- Today
+- Explore
+- Quiz
+- Game
+- Discuss
+- Memories
+- Biz
+- Important Days
+- Guides
+- Empty states
+- Results/reveals
+
+Prefer assets already designed for the app.
+
+Do not create duplicate visuals if the correct asset already exists.
+
+======================================================================
+16. AFTER IMPLEMENTATION: CREATE AN ASSET GAP REPORT
+======================================================================
+
+When the UX work is complete, produce:
+
+docs/ASSET_GAPS.md
+
+List ONLY assets that would meaningfully improve the next design level.
+
+For each missing asset state:
+
+- location/screen
+- purpose
+- visual concept
+- recommended dimensions/aspect ratio
+- BORDO version needed?
+- GÜNEŞ version needed?
+- static / animated
+- priority P0/P1/P2
+
+Example:
+
+P1 — Discuss empty-state illustration
+Concept:
+two abstract partner forms connected by a speech ribbon
+Aspect:
+4:3
+Need:
+BORDO + GÜNEŞ
+
+Do not ask for decorative assets without product value.
+
+======================================================================
+17. DISCUSS IS CURRENTLY BROKEN — FIX IT FOR REAL
+======================================================================
+
+Current reported behavior:
+
+Konuş
+→ “Bir aksilik oldu / Beklenmedik bir şey oldu / Tekrar dene”
+
+This is NOT acceptable.
+
+Trace the failure end-to-end.
+
+Inspect:
+
+- Flutter query/state
+- RPC
+- Supabase migration
+- RLS
+- history mapping
+- production backend
+- legacy answers
+- new answers
+- chat messages
+
+Determine the actual failure.
+
+Do not hide the exception with another generic error state.
+
+Fix the backend/frontend contract.
+
+======================================================================
+18. DISCUSS MUST BE TESTED WITH REALISTIC DATA
+======================================================================
+
+Do not declare Discuss fixed because a unit test passes.
+
+Test realistic flows:
+
+Couple has:
+
+- historical old-format answers
+- new Today answers
+- game answers
+- quiz answers
+- messages
+- reactions
+- one-sided answers
+- both-sided answers
+
+Discuss must load all applicable history.
+
+Test:
+
+fresh couple
+existing couple
+legacy history
+large history
+
+======================================================================
+19. DISCUSS PRODUCT EXPERIENCE
+======================================================================
+
+Discuss should feel like a shared relationship conversation history.
+
+Show completed/shared content chronologically.
+
+Each history card should expose enough context:
+
+- type
+- question/activity title
+- date
+- partner answers where reveal rules allow
+- reaction summary
+- chat/message count
+
+Tapping opens:
+
+original activity/result
++
+contextual chat thread
+
+The chat should feel like an actual lightweight chat.
+
+Not:
+
+“add note”
+
+Not:
+
+one comment box
+
+But:
+
+messages
+chronological bubbles
+partner identity
+timestamps where appropriate
+composer at bottom
+
+Use the existing design system.
+
+======================================================================
+20. DISCUSS CHAT UX
+======================================================================
+
+Implement:
+
+- bubbles
+- sender distinction
+- optimistic send
+- failure retry
+- keyboard-safe composer
+- scroll-to-latest
+- pagination for history
+- no giant loaders
+- unread indicator if infrastructure supports it
+- appropriate empty state
+
+Do not attempt to reproduce WhatsApp.
+
+Keep it intimate and contextual.
+
+======================================================================
+21. MEMORIES / ANILAR MUST ALSO WORK END-TO-END
+======================================================================
+
+Audit the current Memories screen.
+
+Test:
+
+- existing memories
+- existing images
+- creating memory
+- image upload
+- caption
+- chronological display
+- signed URLs
+- partner visibility
+- lazy loading
+- scrolling
+- production RLS
+
+No generic error state should remain unexplained.
+
+======================================================================
+22. MEMORY COMMENTS / CONVERSATION
+======================================================================
+
+The partner who DID NOT create the memory must be able to comment/talk about
+that memory.
+
+Actually, both partners may participate in the memory discussion.
+
+Each memory should support a contextual message/comment thread.
+
+Example:
+
+[Photo]
+“Stockholm'da ilk günümüz”
+
+Hilal:
+“Burada ne kadar yorgunduk 😂”
+
+Selman:
+“Ama en güzel gündü.”
+
+composer...
+
+Reuse shared chat infrastructure where sensible.
+
+Do not create an unrelated second chat architecture if Discuss messages can be
+generalized safely.
+
+Ensure RLS isolates couples.
+
+======================================================================
+23. MEMORY VISUAL DESIGN
+======================================================================
+
+Remove stark white memory cards/backgrounds that clash with the theme.
+
+Make Timeline/Memories visually smooth.
+
+Prefer:
+
+- edge-to-edge or softly framed image treatment
+- theme-derived cards
+- subtle gradients
+- warm surfaces
+- minimal separators
+- strong photo hierarchy
+
+Avoid heavy borders.
+
+Keep scrolling performant.
+
+Use proper thumbnails/resized image decoding.
+
+======================================================================
+24. BIZ: REDUCE EMOJI HEAVILY
+======================================================================
+
+Audit Biz.
+
+The current implementation reportedly uses too many emoji and too few Atcha
+assets.
+
+Replace decorative emoji with:
+
+- existing Atcha assets
+- theme-coherent icons
+- premium visual widgets
+- minimal typographic illustrations
+- shapes/halos where appropriate
+
+Do not replace every emoji with another random icon.
+
+Build a coherent visual system.
+
+======================================================================
+25. REMOVE “1. YILINIZA 8 AY” COUNTER COMPLETELY
+======================================================================
+
+Remove the long anniversary countdown such as:
+
+“1. yılınıza 8 ay”
+
+completely.
+
+Do not show a distant giant countdown.
+
+Keep upcoming Important Days / Yaklaşan.
+
+That is useful.
+
+======================================================================
+26. UPCOMING / YAKLAŞAN
+======================================================================
+
+Keep the upcoming important dates section.
+
+Improve visual quality.
+
+Again:
+
+avoid emoji-heavy cards.
+
+Use:
+
+- timeline markers
+- date chips
+- small custom illustrations
+- theme icons
+- halo/orbit-like Atcha design motifs only if they fit current design language
+
+Make it elegant.
+
+======================================================================
+27. NOTIFICATIONS ARE CURRENTLY MISSING
+======================================================================
+
+The app reportedly shows language equivalent to:
+
+“Bu sürümde bildirim yok”
+
+That must be removed.
+
+Implement the intended production notification system.
+
+Do not fake local notification UI without backend delivery.
+
+Audit existing notification infrastructure first.
+
+Reuse it if present.
+
+======================================================================
+28. REQUIRED NOTIFICATION EVENTS
+======================================================================
+
+Implement notifications for:
+
+A. PARTNER ANSWERED
+
+If Selman answers:
+Hilal gets notification.
+
+Selman does NOT get notification about his own answer.
+
+If Hilal answers:
+Selman gets notification.
+
+Applicable to:
+
+- daily question
+- daily quiz
+- daily game
+- shared Explore activity
+
+Example:
+
+“Hilal cevapladı 💌
+Bugünün sorusuna cevabını verdi.”
+
+Deep-link correctly.
+
+--------------------------------------------------
+
+B. CHAT MESSAGE
+
+Partner receives notification for new contextual chat message.
+
+Sender receives no self-notification.
+
+Deep-link to exact thread.
+
+--------------------------------------------------
+
+C. MEMORY ADDED
+
+Partner gets:
+
+“Selman yeni bir anı ekledi”
+
+Creator does not.
+
+Deep-link to memory.
+
+--------------------------------------------------
+
+D. MEMORY COMMENT / DISCUSSION
+
+Partner gets appropriate message notification.
+
+--------------------------------------------------
+
+E. REACTION
+
+If partner reacts:
+
+send one coalesced notification.
+
+Do not send five pushes for five quick emoji reactions.
+
+--------------------------------------------------
+
+F. IMPORTANT DAYS
+
+Preserve/implement Important Day reminders.
+
+Avoid duplicates.
+
+======================================================================
+29. DAILY QUESTION REMINDER — BUILT IN AND ENABLED BY DEFAULT
+======================================================================
+
+The daily-question reminder must be a built-in product feature.
+
+It should be ON by default for new users, subject to OS notification permission.
+
+Do not require the user to discover a hidden toggle before getting reminders.
+
+Users must still be able to disable it in notification settings.
+
+For existing users, migrate preference safely.
+
+Do not override an explicit previous opt-out.
+
+======================================================================
+30. TWO-HOUR DAILY QUESTION REMINDERS
+======================================================================
+
+If the current user has NOT answered today's main daily question:
+
+send a reminder approximately every 2 hours during the allowed notification
+window.
+
+Once that user answers:
+
+stop all remaining reminders for that user/day.
+
+Important:
+
+Partner answering does NOT count as the current user answering.
+
+Scheduling must be:
+
+- server-side
+- idempotent
+- timezone-safe
+- day-safe
+- restart-safe
+- deduplicated
+
+Do not use only a client timer.
+
+======================================================================
+31. LAST FOUR HOURS URGENCY MODE
+======================================================================
+
+When approximately four hours remain before the daily question expires:
+
+enter an urgency state.
+
+Desired concept:
+
+“Bugünün sorusu için 3 sa 42 dk kaldı”
+
+ANDROID:
+
+If safely supported, use an ongoing/persistent countdown/chronometer-style
+notification.
+
+It should:
+
+- start near T-4h
+- remain until answered/expired
+- update using platform countdown semantics rather than sending pushes every minute
+- disappear immediately when answered
+- deep-link to daily question
+
+IOS:
+
+Do not fake Android behavior.
+
+Use a production-safe equivalent.
+
+If Live Activities are not already robustly supported, prefer scheduled urgent
+notifications.
+
+Document platform differences.
+
+======================================================================
+32. NOTIFICATION SETTINGS
+======================================================================
+
+Notification settings should include clear categories:
+
+- Günlük hatırlatmalar
+- Partner cevapları
+- Mesajlar
+- Anılar
+- Tepkiler
+- Önemli günler
+
+Daily reminders default ON for new users.
+
+Respect:
+
+- OS permissions
+- app preferences
+- quiet hours if supported
+
+Remove any obsolete:
+
+“notifications unavailable in this version”
+
+copy.
+
+======================================================================
+33. NOTIFICATION SECURITY
+======================================================================
+
+Recipients must be resolved server-side.
+
+Do not allow the client to send:
+
+recipient_user_id = arbitrary ID
+
+and trigger a push.
+
+Ensure:
+
+- only current partner receives couple notifications
+- disconnected/former partner receives nothing
+- self-notifications are skipped
+- unrelated couples cannot receive each other's pushes
+- device tokens are scoped correctly
+- invalid tokens can be retired
+
+======================================================================
+34. NOTIFICATION FATIGUE
+======================================================================
+
+Do not spam.
+
+Coalesce rapid events where appropriate.
+
+Do not send missed reminder backlog after reconnect.
+
+Do not send duplicate notifications after retry.
+
+Use dedupe keys.
+
+Track states such as:
+
+queued
+sent
+skipped_sender
+skipped_completed
+skipped_disabled
+failed
+invalid_token
+
+without logging sensitive private text unnecessarily.
+
+======================================================================
+35. REACTIONS
+======================================================================
+
+Preserve the multi-emoji reaction direction.
+
+Users should not be limited to one emoji.
+
+Use:
+
+existing reaction
++
+button
+
+to add more.
+
+Do not make generic emoji the primary visual identity elsewhere,
+but actual user emoji reactions are appropriate.
+
+======================================================================
+36. PERFORMANCE PASS WHILE MODIFYING THESE SCREENS
+======================================================================
+
+Do not regress performance.
+
+Audit:
+
+- Today load
+- Explore load
+- Discuss history
+- Discuss chat
+- Memory feed
+- Biz
+- bottom-nav switching
+- five-item rounds
+
+Avoid:
+
+- one RPC per list card
+- eager-loading all history
+- decoding full-size images in lists
+- rebuilding entire tab on small state changes
+- repeated signed URL calls
+- duplicate partner/profile fetches
+- repeated entitlement requests
+
+Use pagination, batching and caching appropriately.
+
+======================================================================
+37. SMOOTHNESS
+======================================================================
+
+Interaction should feel immediate.
+
+Use restrained transitions:
+
+~150–250ms for small navigation/state changes.
+
+Avoid excessive:
+
+- blur
+- long springs
+- slow fades
+- giant animations
+- artificial wait before auto-advance
+
+The reveal ceremony may remain richer where appropriate.
+
+======================================================================
+38. DATA PRESERVATION
+======================================================================
+
+Production contains real user data.
+
+Do NOT lose:
+
+- old answers
+- old quiz/game history
+- prediction-era data
+- chats
+- memories
+- media
+- captions
+- important dates
+- relationship start
+- premium entitlement
+- partner connection
+
+Use additive migrations.
+
+Never reset production.
+
+Never rewrite previously applied migrations.
+
+Legacy answer/history must continue appearing in Discuss.
+
+======================================================================
+39. DISCUSS BACKWARD COMPATIBILITY
+======================================================================
+
+If old-format activities use older tables/types:
+
+normalize them into current Discuss history.
+
+Do NOT make Discuss only support the new Today format.
+
+Existing users must not open Discuss after an update and think their history was
+deleted.
+
+Test old + new data together.
+
+======================================================================
+40. BACKEND / PRODUCTION MIGRATIONS
+======================================================================
+
+Inspect production migration state.
+
+If local client depends on RPCs/functions/migrations that production does not
+yet have:
+
+identify them explicitly.
+
+Test full migration chain locally first.
+
+Then deploy production-safe additive changes when access is available and task
+scope allows it.
+
+Do not claim a feature works on production if only local Supabase supports it.
+
+======================================================================
+41. REAL FUNCTIONAL TESTING
+======================================================================
+
+Test full flows, not just isolated widgets.
+
+TODAY:
+
+- all three daily cards visible simultaneously
+- user can start quiz before question
+- user can start game before quiz
+- completion updates correct card
+- assignments remain stable
+
+EXPLORE:
+
+- no Today queue
+- no catalog-stat clutter
+- no repeated theme picker
+
+ROUND:
+
+- answer → auto-next
+- previous works
+- skip works
+- final answer completes
+- skipped items trigger only necessary final confirmation
+
+DISCUSS:
+
+- loads
+- old answers visible
+- new answers visible
+- chat works
+- send works
+- partner receives message
+- scroll/pagination works
+
+MEMORIES:
+
+- old memories load
+- image load
+- add works
+- comment works
+- partner sees it
+
+BIZ:
+
+- anniversary long countdown gone
+- Upcoming remains
+- reduced emoji
+- existing assets used
+
+NOTIFICATIONS:
+
+- answer → only partner
+- chat → only partner
+- memory → only partner
+- reaction → coalesced
+- reminder → unanswered user
+- answered → stops reminder
+- last-4h urgency lifecycle works
+
+======================================================================
+42. TESTS
+======================================================================
+
+Update/add tests for current intended UI.
+
+Do not leave knowingly obsolete tests targeting deleted screens.
+
+Classify failures correctly:
+
+- real regression
+- stale test
+- platform-specific golden difference
+
+Do not simply say:
+
+“137 failures are probably old.”
+
+Fix/remove obsolete expectations.
+
+Run the intended relevant test suite until current product tests are genuinely
+green, except clearly documented platform-only golden differences.
+
+======================================================================
+43. ACCESSIBILITY
+======================================================================
+
+Check:
+
+- contrast
+- tap targets
+- text scaling
+- 2× text size
+- screen reader labels
+- selected-state semantics
+- back/skip discoverability
+- emoji/reaction semantics
+
+Do not disable text scaling.
+
+======================================================================
+44. ANALYTICS
+======================================================================
+
+Analytics must follow product behavior, not internal database details.
+
+Useful events may include:
+
+today_question_opened
+today_quiz_opened
+today_game_opened
+round_item_answered
+round_completed
+round_item_skipped
+explore_activity_opened
+discussion_message_sent
+memory_comment_sent
+notification_opened
+
+Do NOT log:
+
+- answer text
+- chat text
+- private captions
+
+======================================================================
+45. DESIGN REVIEW
+======================================================================
+
+After implementation run independent review passes:
+
+A. Product simplicity
+B. Mobile UX
+C. Visual design
+D. Performance
+E. Turkish copy
+F. Accessibility
+G. Notification fatigue
+H. Security/RLS
+
+Ask:
+
+“Can a user understand Today in five seconds?”
+
+“Are all three daily choices immediately visible?”
+
+“Does any screen still look like a generic white Flutter card collection?”
+
+“Are we using our own visual identity enough?”
+
+“Can a couple actually have a conversation in Discuss?”
+
+“Can an existing user's old memories/history disappear?”
+
+“Can any push go to the wrong person?”
+
+Fix all P0/P1 issues.
+
+======================================================================
+46. FINAL VISUAL QUALITY BAR
+======================================================================
+
+Do not stop at:
+
+“functionally works.”
+
+Inspect actual rendered screens.
+
+Today
+Explore
+Discuss
+Memory feed
+Memory detail/comments
+Biz
+Guide detail
+Quiz
+Game
+Result/reveal
+
+Check both:
+
+BORDO
+GÜNEŞ
+
+The app should look intentionally designed in both.
+
+======================================================================
+47. APK / RELEASE CHECK
+======================================================================
+
+After backend and UI are validated:
+
+build a fresh production release APK.
+
+Use existing signing setup.
+
+Do not create a new signing key.
+
+Confirm:
+
+- same applicationId
+- increment versionCode/versionName appropriately
+- production Supabase URL
+- no local backend URL
+- no dev sign-in
+- no service-role secret
+- notification registration enabled
+- deep links configured
+
+If an existing signed production APK can be updated in place,
+preserve signature compatibility.
+
+======================================================================
+48. GIT
+======================================================================
+
+Use logical commits.
+
+Before each commit inspect:
+
+git status
+git diff
+git diff --cached
+
+Do not use destructive cleanup commands.
+
+Never run:
+
+git reset --hard
+git clean
+git restore .
+git checkout .
+
+because other work may coexist.
+
+Push the final validated work to the current canonical remote branch.
+
+Do not finish with:
+
+“ready to push.”
+
+Actually push.
+
+======================================================================
+49. PROGRESS CHECKPOINT
+======================================================================
+
+Before usage/context limit becomes an issue:
+
+commit coherent work
+push it
+update the canonical progress document
+
+Record:
+
+- exact HEAD
+- production migration state
+- implemented UI changes
+- notification state
+- test counts
+- unresolved bugs
+- APK path/version
+- asset gaps
+- exact next action
+
+Nothing critical should survive only in chat.
+
+======================================================================
+50. FINAL REPORT
+======================================================================
+
+Report:
+
+A. TODAY
+
+- all 3 daily sections visible?
+- question
+- quiz
+- game
+- free ordering
+- visual surface changes
+
+B. EXPLORE
+
+- removed counts
+- removed duplicate theme selection
+- Today independence
+- interaction improvements
+
+C. ROUND UX
+
+- auto-advance
+- previous
+- skip
+- finish behavior
+- tap reduction
+
+D. DISCUSS
+
+- root cause of previous error
+- exact fix
+- history behavior
+- chat behavior
+- old/new data support
+
+E. MEMORIES
+
+- memory feed
+- comments/chat
+- visual redesign
+- existing data preserved
+
+F. BIZ
+
+- emoji reduction
+- Atcha asset usage
+- long anniversary countdown removed
+- Upcoming state
+
+G. NOTIFICATIONS
+
+- partner answered
+- chat
+- memory
+- comments
+- reactions
+- 2-hour reminder
+- final-4-hour urgency
+- default-on reminder behavior
+- Android/iOS differences
+- preferences
+- deep links
+
+H. VISUAL ASSETS
+
+- existing assets newly used
+- remaining missing assets
+- link/path to docs/ASSET_GAPS.md
+
+I. PERFORMANCE
+
+- specific improvements
+- any measured/reproduced jank fixed
+
+J. DATA SAFETY
+
+- old answers
+- memories
+- media
+- chats
+- partner relationship
+- important dates
+- premium
+
+K. TESTS
+
+exact:
+passed
+failed
+skipped
+
+Explain every remaining failure.
+
+L. PRODUCTION
+
+- migrations deployed/not deployed
+- Edge Functions deployed/not deployed
+- hosted smoke result
+
+M. APK
+
+- path
+- version
+- size
+- signing status
+
+N. GIT
+
+- branch
+- commit SHA
+- push confirmation
+
+======================================================================
+51. DO NOT STOP FOR ROUTINE QUESTIONS
+======================================================================
+
+Use product and engineering judgment.
+
+Do not ask me:
+
+- whether a white card should become cream
+- whether auto-advance should replace Continue
+- whether Today should show all three
+- whether Explore statistics should disappear
+- whether Discuss errors should be fixed
+- whether custom assets should replace unnecessary emoji
+- whether the anniversary countdown should be removed
+- whether reminders should default on
+
+Those decisions are already specified here.
+
+Stop only for:
+
+- destructive production action requiring explicit approval
+- unavailable credentials
+- genuine scientific/product ambiguity not covered here
+- unrecoverable external dependency
+- completion
+
+======================================================================
+52. EXECUTION ORDER
+======================================================================
+
+After state recovery, execute in this priority order:
+
+1. Fix Today so all three daily activities are simultaneously visible.
+2. Fix Discuss end-to-end until it genuinely works.
+3. Fix Memories + memory comments.
+4. Implement notification infrastructure and default daily reminders.
+5. Simplify Explore and round interaction.
+6. Improve visual surfaces/assets across Today/Guides/Memories/Biz.
+7. Remove Biz anniversary countdown.
+8. Performance/accessibility review.
+9. Full test pass.
+10. Production-safe backend deployment.
+11. Release APK.
+12. Asset-gap report.
+13. Commit + push + progress checkpoint.
+
+Start now.

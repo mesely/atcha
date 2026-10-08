@@ -21,7 +21,7 @@ export interface ClaimedNotification {
 
 export interface NotificationRepo {
   claim(limit: number): Promise<ClaimedNotification[]>;
-  markSent(id: number): Promise<void>;
+  markSent(id: number, status?: string): Promise<void>;
   deleteTokens(tokens: string[]): Promise<void>;
 }
 

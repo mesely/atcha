@@ -39,13 +39,14 @@ export function fcmProjectFromEnv(env: EnvGetter): { projectId: string; json: st
 }
 
 export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
+  const reminder = ['daily_ready', 'gentle_reminder', 'daily_urgent'].includes(msg.kind);
   return {
     message: {
       token: msg.token,
       notification: { body: msg.body },
       data: { kind: msg.kind, ref_id: msg.refId ?? '' },
-      android: { priority: 'high' },
-      apns: { headers: { 'apns-priority': '10' }, payload: { aps: { sound: 'default' } } },
+      android: { priority: 'high', ttl: reminder ? '0s' : '86400s', ...(reminder ? { collapse_key: 'daily-reminder', notification: { tag: 'daily-reminder' } } : {}) },
+      apns: { headers: { 'apns-priority': '10', ...(reminder ? { 'apns-expiration': '0', 'apns-collapse-id': 'daily-reminder' } : {}) }, payload: { aps: { sound: 'default' } } },
     },
   };
 }

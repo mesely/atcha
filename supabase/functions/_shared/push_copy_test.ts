@@ -49,7 +49,7 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'anniversary',
     'milestone',
     'gentle_reminder',
-    'premium_shared',
+    'premium_shared', 'daily_urgent', 'discussion_message', 'memory_added', 'memory_message',
   ];
   assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
   for (const k of PUSH_KINDS) {

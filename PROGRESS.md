@@ -1,3 +1,28 @@
+# 2026-10-08 quality pass checkpoint
+
+Baseline HEAD: `01d2bcf`, branch `claude/funny-davinci-32y33k`.
+Canonical remote: `origin` (`mesely/atcha`).
+
+- Root cause confirmed: production missing `20261008000100_simplify.sql`.
+- Deployed 001/002/003. Pending final delivery-observability 004 deployment.
+- Today compact three independent choices; Explore daily queue/theme shelf/counts removed;
+  round selection auto-advances at 230 ms, previous + skip + one skipped finish check.
+- Shared memory discussion, secure retries, newest-40 chat paging, 30-memory pages,
+  batched signing and bounded image decoding implemented.
+- Blush/honey paper tokens; existing shared-history art used; distant Biz countdown removed.
+- Backend 262 passed / 0 failed / 6 storage-dependent skips; hosted smoke 11/11;
+  Edge 86/86. Full Flutter rerun ongoing after two stale expectations fixed.
+- Candidate APK 1.0.2+3 built with existing release key; final UI/copy rebuild pending.
+- Firebase public config + FCM service account absent; requested local paths from user.
+  CRON_SECRET / Vault wiring repaired. Real device delivery remains unverified.
+- Details: docs/quality-pass/VALIDATION.md; inventory: docs/ASSET_INVENTORY.md;
+  remaining assets: docs/ASSET_GAPS.md.
+- Exact next actions: finish Flutter/review passes, deploy 004 + final push-dispatch,
+  verify production row counts and blocked-FCM response, rebuild/sign-check APK,
+  commit/push all work and record final HEAD.
+
+---
+
 # ATCHA — progress checkpoint
 
 _Last updated: 2026-10-08 (simplification pass in progress, see first section); previously 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._

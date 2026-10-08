@@ -95,14 +95,16 @@ export class FakeUsers implements UserGateway {
 export class MemoryNotificationRepo implements NotificationRepo {
   claimCalls = 0;
   sent: number[] = [];
+  statuses: Record<number, string> = {};
   deleted: string[] = [];
   constructor(public pending: ClaimedNotification[] = []) {}
   claim(limit: number): Promise<ClaimedNotification[]> {
     this.claimCalls++;
     return Promise.resolve(this.pending.splice(0, limit));
   }
-  markSent(id: number): Promise<void> {
+  markSent(id: number, status = 'sent'): Promise<void> {
     this.sent.push(id);
+    this.statuses[id] = status;
     return Promise.resolve();
   }
   deleteTokens(tokens: string[]): Promise<void> {

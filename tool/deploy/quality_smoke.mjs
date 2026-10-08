@@ -1,0 +1,72 @@
+// Isolated hosted smoke. Uses ONLY accounts created in this invocation.
+// ATCHA_SMOKE_KEYS points to a 0600 Supabase CLI API-key JSON file outside Git.
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const url = process.env.ATCHA_SMOKE_URL;
+if (url !== 'https://fbjmfrfafdmpanbmjhlj.supabase.co') throw Error('Unexpected project');
+const keys = JSON.parse(fs.readFileSync(process.env.ATCHA_SMOKE_KEYS, 'utf8'));
+const adminKey = keys.find(k => k.name === 'service_role')?.api_key;
+const anon = keys.find(k => k.name === 'anon')?.api_key;
+if (!adminKey || !anon) throw Error('Missing keys');
+const run = 'quality-smoke-' + Date.now();
+const users = [];
+let passes = 0;
+function check(ok, label) { if (!ok) throw Error(label); passes++; console.log('PASS', label); }
+async function call(path, {token=adminKey, method='GET', body, headers={}, raw=false}={}) {
+ const r = await fetch(url + path, {method, headers:{apikey:token === adminKey ? adminKey : anon, Authorization:'Bearer '+token, ...(body && !raw ? {'Content-Type':'application/json'}:{}), ...headers},body:body ? (raw ? body : JSON.stringify(body)):undefined});
+ const data=raw ? await r.arrayBuffer() : await r.json().catch(()=>null);
+ return {r,data};
+}
+async function ok(path, options) { const {r,data}=await call(path,options);if(!r.ok)throw Error(`${path.split('?')[0]} HTTP ${r.status} ${data?.code??data?.error??''}`);return data; }
+async function rpc(u,name,body={}) { return ok('/rest/v1/rpc/'+name,{token:u.token,method:'POST',body}); }
+async function makeUser(n) {
+ const email=`${run}-${n}@atcha.test`;const password=crypto.randomBytes(24).toString('base64url');
+ const data=await ok('/auth/v1/admin/users',{method:'POST',body:{email,password,email_confirm:true,user_metadata:{display_name:'Smoke '+n}}});
+ const user={id:data.id,email};users.push(user);
+ const session=await ok('/auth/v1/token?grant_type=password',{token:anon,method:'POST',body:{email,password}});user.token=session.access_token;return user;
+}
+try {
+ const a=await makeUser('a'),b=await makeUser('b'),outside=await makeUser('outside');
+ await rpc(a,'get_today',{p_timezone:'Europe/Istanbul'});
+ const invite=await rpc(a,'create_invite');const joined=await rpc(b,'accept_invite',{p_code:invite[0].code});const couple=joined[0].couple_id;
+ const today=await rpc(a,'get_today_all',{p_timezone:'Europe/Istanbul'});
+ // get_today_all is the Today transport document: {today, answers, reactions}.
+ const daily=today.today??today;
+ check(Boolean(daily.item&&daily.rounds?.quiz&&daily.rounds?.game),'question + quiz + game available in one request');
+ const again=await rpc(b,'get_today_all',{p_timezone:'Europe/Istanbul'});const other=again.today??again;
+ check(daily.rounds.quiz.activity_id===other.rounds.quiz.activity_id&&daily.rounds.game.activity_id===other.rounds.game.activity_id,'same stable couple/day assignments');
+ const quiz=await rpc(a,'get_session',{p_activity:daily.rounds.quiz.activity_id});check(quiz.items.length===5,'daily quiz contains five items');
+ const item=daily.item;
+ const value=item.format==='text'?{text:'Isolated smoke answer'}:item.format==='scale'?{scale:3}:item.format==='who'?{who:'me'}:{choice:item.options[0].id};
+ await rpc(a,'submit_answer',{p_item:item.id,p_value:value,p_client_id:crypto.randomUUID()});
+ let history=await rpc(a,'discussion_history');check(history.length>=1,'Discuss loads new daily answer');
+ await rpc(b,'submit_answer',{p_item:item.id,p_value:value,p_client_id:crypto.randomUUID()});
+ const aid=history.find(x=>x.kind==='daily').id;
+ await rpc(a,'send_message',{p_activity:aid,p_body:'Isolated conversation',p_client_id:crypto.randomUUID()});
+ const thread=await rpc(b,'get_discussion',{p_activity:aid});check(thread.messages.some(m=>m.body==='Isolated conversation'),'partner receives contextual chat');
+ await rpc(a,'toggle_reaction',{p_activity:aid,p_emoji:'❤️',p_on:true});await rpc(a,'toggle_reaction',{p_activity:aid,p_emoji:'✨',p_on:true});
+ const reactions=await rpc(b,'get_discussion',{p_activity:aid});check(reactions.reactions.length===2,'multiple emoji reactions preserved');
+ const memory=(await ok('/rest/v1/memories',{token:a.token,method:'POST',headers:{Prefer:'return=representation'},body:{couple_id:couple,title:'Isolated smoke memory',body:'Temporary validation',happened_on:'2026-10-08'}}))[0];
+ const photoPath=`${couple}/${memory.id}/${crypto.randomUUID().replaceAll('-','')}.jpg`;
+ const photo=fs.readFileSync(new URL('../../screens_test/fixtures/photos/coffee.jpg',import.meta.url));
+ await ok('/storage/v1/object/couple-media/'+photoPath,{token:a.token,method:'POST',headers:{'Content-Type':'image/jpeg'},body:photo,raw:true});
+ await ok('/rest/v1/memory_media',{token:a.token,method:'POST',body:{couple_id:couple,memory_id:memory.id,storage_path:photoPath,width:600,height:600,position:0}});
+ const list=await ok('/rest/v1/memories?id=eq.'+memory.id+'&select=*,memory_media(*)',{token:b.token});check(list.length===1&&list[0].memory_media.length===1,'partner sees memory, caption and photo row');
+ const signed=await ok('/storage/v1/object/sign/couple-media/'+photoPath,{token:b.token,method:'POST',body:{expiresIn:60}});
+ const downloaded=await fetch(url+'/storage/v1'+signed.signedURL);check(downloaded.ok&&(await downloaded.arrayBuffer()).byteLength===photo.length,'partner signed photo URL downloads original bytes');
+ const denied=await call('/storage/v1/object/sign/couple-media/'+photoPath,{token:outside.token,method:'POST',body:{expiresIn:60}});check(!denied.r.ok,'unrelated couple cannot sign photo');
+ await rpc(b,'send_memory_message',{p_memory:memory.id,p_body:'Partner comment',p_client_id:crypto.randomUUID()});
+ await rpc(a,'send_memory_message',{p_memory:memory.id,p_body:'Creator reply',p_client_id:crypto.randomUUID()});
+ const comments=await rpc(b,'get_memory_discussion',{p_memory:memory.id});check(comments.messages.length===2,'both partners converse on memory');
+ const deniedChat=await call('/rest/v1/rpc/get_memory_discussion',{token:outside.token,method:'POST',body:{p_memory:memory.id}});check(!deniedChat.r.ok,'outsider cannot read memory discussion');
+ console.log(`HOSTED SMOKE ${passes} passed / 0 failed`);
+} finally {
+ for (const u of users) {
+  if (!u.email.startsWith(run+'-')) throw Error('Cleanup scope mismatch');
+  // Application lifecycle removes only this newly-created account's space.
+  if (u.token) await rpc(u,'delete_my_account').catch(()=>null);
+  const exists=await call('/auth/v1/admin/users/'+u.id);
+  if(exists.r.ok) await ok('/auth/v1/admin/users/'+u.id,{method:'DELETE'});
+ }
+ console.log('Temporary smoke accounts cleaned');
+}
