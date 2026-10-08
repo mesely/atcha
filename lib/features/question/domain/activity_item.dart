@@ -234,8 +234,14 @@ class ActivityItem {
       id: json['id']! as String,
       activityId: (json['activity_id'] as String?) ?? '',
       format: AnswerFormat.parse(json['format']),
-      mode: CompareMode.parse(json['mode']),
-      allowPrediction: json['allow_prediction'] == true,
+      // Partner prediction is no longer part of the product: an item from
+      // before it was removed plays (and compares) as an ordinary match
+      // item, and never offers a guess.
+      mode: switch (CompareMode.parse(json['mode'])) {
+        CompareMode.predict => CompareMode.match,
+        final mode => mode,
+      },
+      allowPrediction: false,
       prompt: LocalizedText.fromJson(json['prompt']),
       options: [
         for (final o in (json['options'] as List?) ?? const [])

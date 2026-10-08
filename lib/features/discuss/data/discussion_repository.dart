@@ -1,0 +1,127 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/supabase/failure.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../domain/discussion.dart';
+
+/// The couple's conversation history and the thread on each activity.
+///
+/// Security is the server's: an activity opens to a member only once they
+/// have answered every item of it (`can_discuss`); everything else is
+/// `not_found`. Messages and reactions are written through RPCs only.
+abstract interface class DiscussionRepository {
+  /// Activities you have answered completely, newest first. Continue with
+  /// the last row's [DiscussionCursor].
+  Future<List<DiscussionSummary>> history({
+    DiscussionFilter filter = DiscussionFilter.all,
+    DiscussionCursor? cursor,
+    int limit = 30,
+  });
+
+  /// One activity's result, reactions and messages.
+  Future<DiscussionDetail> get(String activityId);
+
+  /// Sends a message; idempotent by [clientId] (a retry returns the stored
+  /// message).
+  Future<DiscussionMessage> send(
+    String activityId,
+    String body, {
+    required String clientId,
+  });
+
+  /// Turns one of your emoji on an activity on or off. Returns the
+  /// activity's reactions after the change.
+  Future<List<ReactionSummary>> toggleReaction(
+    String activityId,
+    String emoji, {
+    required bool on,
+  });
+}
+
+class SupabaseDiscussionRepository implements DiscussionRepository {
+  SupabaseDiscussionRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<DiscussionSummary>> history({
+    DiscussionFilter filter = DiscussionFilter.all,
+    DiscussionCursor? cursor,
+    int limit = 30,
+  }) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'discussion_history',
+        params: {
+          'p_filter': filter.wire,
+          'p_before': cursor?.at.toUtc().toIso8601String(),
+          'p_before_id': cursor?.id,
+          'p_limit': limit,
+        },
+      );
+      return [
+        for (final row in (json as List?) ?? const [])
+          if (row is Map)
+            DiscussionSummary.fromJson(row.cast<String, Object?>()),
+      ];
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<DiscussionDetail> get(String activityId) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'get_discussion',
+        params: {'p_activity': activityId},
+      );
+      return DiscussionDetail.fromJson((json! as Map).cast<String, Object?>());
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<DiscussionMessage> send(
+    String activityId,
+    String body, {
+    required String clientId,
+  }) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'send_message',
+        params: {
+          'p_activity': activityId,
+          'p_body': body,
+          'p_client_id': clientId,
+        },
+      );
+      return DiscussionMessage.fromJson((json! as Map).cast<String, Object?>());
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<List<ReactionSummary>> toggleReaction(
+    String activityId,
+    String emoji, {
+    required bool on,
+  }) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'toggle_reaction',
+        params: {'p_activity': activityId, 'p_emoji': emoji, 'p_on': on},
+      );
+      return ReactionSummary.listFromJson(json);
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+}
+
+final discussionRepositoryProvider = Provider<DiscussionRepository>(
+  (ref) => SupabaseDiscussionRepository(ref.watch(supabaseClientProvider)),
+);

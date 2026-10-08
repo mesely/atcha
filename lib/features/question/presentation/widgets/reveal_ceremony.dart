@@ -220,7 +220,6 @@ class VoiceCard extends StatelessWidget {
     required this.label,
     required this.role,
     required this.text,
-    this.reaction,
     this.short = false,
   });
 
@@ -228,7 +227,6 @@ class VoiceCard extends StatelessWidget {
   final String label;
   final AvatarRole role;
   final String text;
-  final AtchaReaction? reaction;
 
   /// A pick (option, scale, person): set large; text reads as a quote.
   final bool short;
@@ -280,18 +278,6 @@ class VoiceCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (reaction != null)
-                    Semantics(
-                      label: reaction!.label(context),
-                      child: ArtObject(
-                        AtchaObject.forReaction(reaction!.apiValue),
-                        size: AtchaSpace.x2l + AtchaSpace.xs,
-                        glow: false,
-                        shadow: false,
-                        objectScale: 0.82,
-                        tilt: 0,
-                      ).atchaPop(),
-                    ),
                 ],
               ),
               SizedBox(height: short ? AtchaSpace.lg : AtchaSpace.md),

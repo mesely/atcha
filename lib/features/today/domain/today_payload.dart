@@ -2,11 +2,12 @@ import 'package:flutter/foundation.dart';
 
 import '../../question/domain/activity_item.dart';
 import '../../session/domain/session_snapshot.dart';
+import 'daily_round.dart';
 
-/// Everything Today renders, fetched in one pass: `get_today`, plus the
-/// rows of `answers` and `reactions` the server lets this user read (your
-/// own answer always; your partner's and the reactions only after both
-/// answered — RLS decides, not this class).
+/// Everything Today renders, fetched in one pass (`get_today_all`): the
+/// daily question, the answer rows this user may read (your own always,
+/// your partner's only after both answered — the server decides, not this
+/// class), today's two rounds and the reactions and talk on the question.
 @immutable
 class TodayPayload {
   const TodayPayload({
@@ -18,6 +19,8 @@ class TodayPayload {
     this.day,
     this.partner,
     this.followUp,
+    this.rounds,
+    this.discussion,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -45,6 +48,12 @@ class TodayPayload {
       ],
       followUp: itemJson?['follow_up'] is Map
           ? LocalizedText.fromJson(itemJson!['follow_up'])
+          : null,
+      rounds: today['rounds'] is Map
+          ? TodayRounds.fromJson((today['rounds']! as Map).cast())
+          : null,
+      discussion: today['discussion'] is Map
+          ? TodayDiscussion.fromJson((today['discussion']! as Map).cast())
           : null,
     );
   }
@@ -74,6 +83,12 @@ class TodayPayload {
   /// The "talk about it" prompt for today's question. The server sends it
   /// only once the item is revealed; null before that and for most items.
   final LocalizedText? followUp;
+
+  /// Today's quiz and game; null from an older server or cache.
+  final TodayRounds? rounds;
+
+  /// Reactions and message count on today's question, once you answered.
+  final TodayDiscussion? discussion;
 
   Map<String, Object?> toJson() => raw;
 

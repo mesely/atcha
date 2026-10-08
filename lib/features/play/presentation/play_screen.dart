@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
@@ -10,12 +9,9 @@ import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
-import '../../session/domain/session_snapshot.dart';
-import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/game_session.dart';
 import '../domain/play_catalog.dart';
-import 'hub/game_start.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
@@ -23,42 +19,46 @@ import 'hub/theme_providers.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 
-/// Oyna, a content destination: what waits for you, one featured game on
-/// its own stage, all seven families, themes, guides, date ideas and
-/// asking your own question. Secondary shelves stay secondary; locked
-/// things read as locked and lead to the paywall only from themselves.
+/// Keşfet: optional depth, for when you want more than Today's three. What
+/// waits for you, then plain consumer categories: quizzes, games, topics,
+/// guides, date ideas and asking your own question. Nothing here is
+/// featured over the rest; locked things read as locked and lead to the
+/// paywall only from themselves.
 class PlayScreen extends ConsumerWidget {
   const PlayScreen({super.key});
 
-  /// One tap to a mixed round of [game]; a refusal (the free rounds are
-  /// used up, a partner is needed) is said and offers its way forward.
-  static Future<void> _quickStart(
-    BuildContext context,
-    WidgetRef ref,
-    GameFamily game,
-  ) async {
-    try {
-      final id = await startRound(
-        ref,
-        gameId: game.id,
-        packId: null,
-        clientId: const Uuid().v4(),
-      );
-      if (context.mounted) await context.push(Routes.session(id));
-    } on Object catch (e) {
-      if (!context.mounted) return;
-      final failure = mapError(e);
-      final action = refusalAction(context, failure);
-      if (action != null) {
-        action.$2();
-      } else {
-        Toast.show(
-          context,
-          failure.message(context.l10n),
-          kind: ToastKind.error,
-        );
-      }
-    }
+  /// One category as a section: its families as tiles, each opening the
+  /// family (a mixed round in one tap, or a topic).
+  static List<Widget> _families(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required List<GameFamily> games,
+    required Widget Function(Widget) padded,
+  }) {
+    if (games.isEmpty) return const [];
+    return [
+      const SizedBox(height: atchaSectionGap),
+      padded(SectionHeader(title: title, subtitle: subtitle)),
+      const SizedBox(height: AtchaSpace.lg),
+      padded(
+        AtchaGrid(
+          // Large text: one family per row, so titles break between words,
+          // never inside one.
+          minTileWidth: MediaQuery.textScalerOf(context).scale(13) > 19.5
+              ? 300
+              : 150,
+          maxColumns: 4,
+          children: [
+            for (final g in games)
+              FamilyTile(
+                game: g,
+                onPressed: () => context.push(Routes.game(g.id)),
+              ),
+          ],
+        ),
+      ),
+    ];
   }
 
   @override
@@ -112,42 +112,19 @@ class PlayScreen extends ConsumerWidget {
           padded(const _SoloInvite()),
         ] else ...[
           _YourTurn(catalog: data, side: side),
-          if (data.featured case final featured?) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            padded(
-              FeaturedGameHero(
-                game: featured,
-                onPressed: () => context.push(Routes.game(featured.id)),
-                onQuickStart: featured.playable
-                    ? () => _quickStart(context, ref, featured)
-                    : null,
-              ),
-            ),
-          ],
-          const SizedBox(height: atchaSectionGap),
-          padded(
-            SectionHeader(
-              title: l10n.playHubGamesTitle,
-              subtitle: l10n.playHubGamesSubtitle,
-            ),
+          ..._families(
+            context,
+            title: l10n.exploreQuizzesTitle,
+            subtitle: l10n.exploreQuizzesSubtitle,
+            games: data.quizzes,
+            padded: padded,
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          padded(
-            AtchaGrid(
-              // Large text: one family per row, so titles break between
-              // words, never inside one.
-              minTileWidth: MediaQuery.textScalerOf(context).scale(13) > 19.5
-                  ? 300
-                  : 150,
-              maxColumns: 4,
-              children: [
-                for (final g in data.others)
-                  FamilyTile(
-                    game: g,
-                    onPressed: () => context.push(Routes.game(g.id)),
-                  ),
-              ],
-            ),
+          ..._families(
+            context,
+            title: l10n.exploreGamesTitle,
+            subtitle: l10n.exploreGamesSubtitle,
+            games: data.rounds,
+            padded: padded,
           ),
         ],
         _ThemesShelf(side: side),
@@ -193,7 +170,7 @@ class PlayScreen extends ConsumerWidget {
                   MediaQuery.paddingOf(context).bottom,
             ),
             children: [
-              padded(_Header(session: session)),
+              padded(const _Header()),
               ...body,
             ],
           ),
@@ -203,43 +180,30 @@ class PlayScreen extends ConsumerWidget {
   }
 }
 
-class _Header extends ConsumerWidget {
-  const _Header({required this.session});
-
-  final SessionSnapshot? session;
+class _Header extends StatelessWidget {
+  const _Header();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final partner = session?.partner?.firstName;
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.playTitle,
-                  style: context.type.title1.copyWith(
-                    color: context.colors.textPrimary,
-                  ),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-            ],
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.exploreTitle,
+            style: context.type.title1.copyWith(
+              color: context.colors.textPrimary,
+            ),
+            textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(width: AtchaSpace.md),
-        Transform.translate(
-          offset: const Offset(AtchaSpace.xs, 0),
-          child: PairedAvatars(
-            yourName: session?.me.firstName ?? '',
-            partnerName: partner == null || partner.isEmpty ? null : partner,
-            yourImage: ref.watch(myAvatarImageProvider),
-            partnerImage: ref.watch(partnerAvatarImageProvider),
-            onPressed: () => context.push(Routes.settings),
+        const SizedBox(height: AtchaSpace.xs),
+        Text(
+          l10n.exploreSubtitle,
+          style: context.type.subhead.copyWith(
+            color: context.colors.textSecondary,
           ),
         ),
       ],

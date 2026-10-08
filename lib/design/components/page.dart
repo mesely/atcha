@@ -257,3 +257,32 @@ class AtchaPageTitle extends StatelessWidget {
     );
   }
 }
+
+/// A sliver kept to [maxWidth] and centred on wide windows (a tab root's
+/// reading column, built lazily).
+class SliverReadable extends StatelessWidget {
+  const SliverReadable({
+    super.key,
+    required this.sliver,
+    this.maxWidth = AtchaSpace.readable,
+  });
+
+  final Widget sliver;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverLayoutBuilder(
+      builder: (context, constraints) {
+        final side = ((constraints.crossAxisExtent - maxWidth) / 2).clamp(
+          0.0,
+          double.infinity,
+        );
+        return SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          sliver: sliver,
+        );
+      },
+    );
+  }
+}

@@ -3,15 +3,12 @@ import 'package:flutter/material.dart';
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
-import '../../play_format.dart';
-import 'round_look.dart';
 import 'round_stage.dart';
 import 'round_turn.dart';
 
-/// Beni Ne Kadar Tanıyorsun?: two clearly different halves. Your answer is
-/// written on ivory paper under your own mark; your guess of your
-/// partner's sits on a rose, dashed card under theirs, with your answer
-/// folded away above it. The two can't be mistaken for each other.
+/// Ne Kadar Benziyoruz?: the question on ivory paper under your own mark,
+/// answered for yourself; your partner answers theirs, and the round's end
+/// sets the two side by side.
 class PredictComposer extends StatelessWidget {
   const PredictComposer({super.key, required this.turn});
 
@@ -23,146 +20,44 @@ class PredictComposer extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final world = turn.look.world(context);
-    final steps = roundSteps(turn.look, turn.item);
-    final sealed = turn.sealed;
-
-    final track = StepTrack(
-      steps: steps,
-      current: turn.step,
-      myName: turn.myName,
-      partnerName: turn.partnerName,
-    );
-
-    if (!turn.guessing) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          track,
-          const SizedBox(height: AtchaSpace.xl),
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              PaperCard(
-                tilt: -0.012,
-                stack: 1,
-                child: Builder(
-                  builder: (context) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      RoundStepLabel(
-                        label: l10n.roundStepYou,
-                        color: colors.onPaperSecondary,
-                        leading: Avatar(initial: turn.myName, size: 22),
-                      ),
-                      const SizedBox(height: AtchaSpace.lg),
-                      Padding(
-                        padding: const EdgeInsets.only(right: AtchaSpace.x2l),
-                        child: Text(
-                          turn.prompt(context),
-                          style: type.title2.copyWith(color: colors.onPaper),
-                          textScaler: AtchaType.displayScaler(context),
-                        ),
-                      ),
-                      const SizedBox(height: AtchaSpace.xl),
-                      _PredictInput(turn: turn),
-                    ],
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PaperCard(
+          tilt: -0.012,
+          stack: 1,
+          child: Builder(
+            builder: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                RoundStepLabel(
+                  label: l10n.roundStepYou,
+                  color: colors.onPaperSecondary,
+                  leading: Avatar(initial: turn.myName, size: 22),
+                ),
+                const SizedBox(height: AtchaSpace.lg),
+                Padding(
+                  padding: const EdgeInsets.only(right: AtchaSpace.x2l),
+                  child: Text(
+                    turn.prompt(context),
+                    style: type.title2.copyWith(color: colors.onPaper),
+                    textScaler: AtchaType.displayScaler(context),
                   ),
                 ),
-              ),
-              Positioned(
-                top: -AtchaSpace.x2l,
-                right: -AtchaSpace.md,
-                child: ArtObject(
-                  turn.look.object,
-                  size: 88,
-                  tilt: 10,
-                  glowColor: world.ink,
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        track,
-        const SizedBox(height: AtchaSpace.xl),
-        if (sealed != null) ...[
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
-            child: SealedStrip(
-              label: l10n.roundStepYou,
-              text: roundAnswerText(
-                context,
-                turn.item,
-                sealed,
-                answererName: turn.myName,
-                otherName: turn.partnerName,
-              ),
-              role: AvatarRole.you,
-              name: turn.myName,
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-        ],
-        // Your partner's world: a rose card under their mark, leaning the
-        // other way from your ivory one.
-        Transform.rotate(
-          angle: 0.01,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.lgAll,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [colors.roseLight, colors.roseFill],
-              ),
-              boxShadow: [
-                ...colors.paperShadow,
-                ...colors.glowShadow(colors.roseFill, strength: 0.6),
+                const SizedBox(height: AtchaSpace.xl),
+                _PredictInput(turn: turn),
               ],
             ),
-            child: DashedOutline(
-              color: colors.roseDeep.withValues(alpha: 0.45),
-              child: Padding(
-                padding: const EdgeInsets.all(AtchaSpace.xl),
-                child: HeroScope(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Avatar(
-                            initial: turn.partnerName,
-                            role: AvatarRole.partner,
-                            size: 44,
-                          ),
-                          const SizedBox(width: AtchaSpace.md),
-                          Expanded(
-                            child: Text(
-                              l10n.roundStepGuess(turn.partnerName),
-                              style: type.headline.copyWith(
-                                color: colors.wine900,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AtchaSpace.lg),
-                      Text(
-                        turn.prompt(context),
-                        style: type.title3.copyWith(color: colors.onPaper),
-                      ),
-                      const SizedBox(height: AtchaSpace.xl),
-                      _PredictInput(turn: turn),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          ),
+        ),
+        Positioned(
+          top: -AtchaSpace.x2l,
+          right: -AtchaSpace.md,
+          child: ArtObject(
+            turn.look.object,
+            size: 72,
+            tilt: 10,
+            glowColor: world.ink,
           ),
         ),
       ],
@@ -170,7 +65,7 @@ class PredictComposer extends StatelessWidget {
   }
 }
 
-/// The input of a prediction step, by format: rows, the scale or text.
+/// The input of a self-answer item, by format: rows, the scale or text.
 class _PredictInput extends StatelessWidget {
   const _PredictInput({required this.turn});
 
@@ -200,7 +95,6 @@ class _PredictInput extends StatelessWidget {
               RoundOptionRow(
                 label: turn.optionLabel(context, option),
                 selected: turn.choice == option.id,
-                partner: turn.guessing,
                 onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
               ),
             ],

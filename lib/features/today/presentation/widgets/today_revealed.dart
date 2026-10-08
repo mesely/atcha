@@ -6,13 +6,11 @@ import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/format_identity.dart';
 import '../../../question/presentation/widgets/reveal_ceremony.dart';
 import '../../../question/presentation/widgets/save_toggle.dart';
-import 'secondary_line.dart';
 
-/// Today after the reveal: the payoff gets the room. The prompt on the
-/// wine, the two circles met, both answers as two voices on their own
-/// sheets, what they share, and the reaction bar right there (tap to
-/// react). Saving is a quiet bookmark in the corner; everything else (the
-/// guesses, notes) is one line away on the answer page.
+/// Today after the reveal: the payoff gets the room. The prompt, the two
+/// circles met, both answers as two voices on their own sheets, whether
+/// they matched, then your reactions (any emoji, as many as you like) and
+/// the way into the conversation about it.
 class TodayRevealed extends StatelessWidget {
   const TodayRevealed({
     super.key,
@@ -23,12 +21,11 @@ class TodayRevealed extends StatelessWidget {
     required this.partnerName,
     required this.yourText,
     required this.partnerText,
-    required this.onReact,
-    required this.onOpen,
+    required this.reactions,
+    required this.onToggleReaction,
+    required this.onTalk,
+    this.messageCount = 0,
     this.same,
-    this.myReaction,
-    this.partnerReaction,
-    this.partnerNote,
     this.saved = false,
     this.onToggleSave,
   });
@@ -43,12 +40,13 @@ class TodayRevealed extends StatelessWidget {
   final String yourText;
   final String partnerText;
   final bool? same;
-  final AtchaReaction? myReaction;
-  final AtchaReaction? partnerReaction;
-  final String? partnerNote;
+  final List<AtchaEmojiReaction> reactions;
+  final void Function(String emoji, bool on) onToggleReaction;
+
+  /// Opens the conversation on today's question.
+  final VoidCallback onTalk;
+  final int messageCount;
   final bool saved;
-  final ValueChanged<AtchaReaction?> onReact;
-  final VoidCallback onOpen;
   final VoidCallback? onToggleSave;
 
   @override
@@ -59,7 +57,6 @@ class TodayRevealed extends StatelessWidget {
     final face = DailyFace.of(item);
     final accent = face.accent(colors);
     final short = item.format != AnswerFormat.text;
-    final reacted = myReaction != null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,7 +91,7 @@ class TodayRevealed extends StatelessWidget {
             const SizedBox(width: AtchaSpace.sm),
             ArtObject(
               face.object,
-              size: AtchaSpace.x4l + AtchaSpace.sm,
+              size: AtchaSpace.x4l,
               tilt: 8,
               glowColor: accent,
             ),
@@ -110,7 +107,6 @@ class TodayRevealed extends StatelessWidget {
             label: l10n.you,
             role: AvatarRole.you,
             text: yourText,
-            reaction: myReaction,
             short: short,
           ),
           theirs: VoiceCard(
@@ -118,81 +114,31 @@ class TodayRevealed extends StatelessWidget {
             label: partnerName,
             role: AvatarRole.partner,
             text: partnerText,
-            reaction: partnerReaction,
             short: short,
           ),
           after: same == null
               ? null
               : Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.xl),
+                  padding: const EdgeInsets.only(top: AtchaSpace.lg),
                   child: AgreeLine(same: same!),
                 ),
         ),
-        if (partnerNote != null && partnerNote!.isNotEmpty) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          _PartnerNote(name: partnerName, note: partnerNote!),
-        ],
-        const SizedBox(height: AtchaSpace.x2l),
-        if (!reacted) ...[
-          Text(
-            l10n.todayRevealedCopy,
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-        ],
-        // Reacting lands right here (the chosen bubble springs and lights);
-        // your partner's pick wears their circle.
-        ReactionBar(
-          selected: myReaction,
-          onChanged: onReact,
+        const SizedBox(height: AtchaSpace.xl),
+        EmojiReactionBar(
+          reactions: reactions,
           partnerName: partnerName,
-          partnerReaction: partnerReaction,
+          onToggle: onToggleReaction,
         ),
-        const SizedBox(height: AtchaSpace.md),
-        const SizedBox(height: AtchaSpace.sm),
-        TodaySecondaryLine(label: l10n.todaySeeAll, onPressed: onOpen),
-      ],
-    );
-  }
-}
-
-class _PartnerNote extends StatelessWidget {
-  const _PartnerNote({required this.name, required this.note});
-
-  final String name;
-  final String note;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(
-          AtchaIcons.letter,
-          size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-          color: colors.rose,
-        ),
-        const SizedBox(width: AtchaSpace.sm),
-        Expanded(
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '$name  ',
-                  style: type.subhead.copyWith(
-                    color: colors.rose,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                TextSpan(text: note),
-              ],
-            ),
-            style: type.subhead.copyWith(color: colors.textPrimary),
-          ),
+        const SizedBox(height: AtchaSpace.lg),
+        AtchaButton.secondary(
+          label: messageCount > 0
+              ? l10n.todayTalkWithCount(messageCount)
+              : l10n.todayTalk,
+          icon: AtchaIcons.talk,
+          onPressed: onTalk,
         ),
       ],
     );
   }
 }
+

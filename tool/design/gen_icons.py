@@ -17,6 +17,9 @@ V = [
     ('Navigation', [
         ('today', 'sun', 'Bugün.'),
         ('play', 'puzzlePiece', 'Oyna: a puzzle piece. Games here are about two people fitting together, not chance (dice) or competition (gamepad).'),
+        ('explore', 'compassRose', 'Keşfet: optional depth (quizzes, games, topics, guides, date ideas).'),
+        ('discuss', 'chatsCircle', 'Konuş: what you answered together and the conversations on it.'),
+        ('timeline', 'images', 'Anılar: photos and memories on a timeline.'),
         ('us', 'intersect', 'Biz: two overlapping circles, the brand motif.'),
     ]),
     ('Reactions', [
@@ -214,7 +217,7 @@ for section, items in V:
 
 w("")
 w("  // Fill: selected and active states.")
-for name in ['today', 'play', 'us', 'heart', 'meToo', 'didntKnow', 'letsTalk', 'save', 'bookmark', 'star', 'lock', 'notifications', 'sparkle', 'crown', 'check', 'success']:
+for name in ['today', 'play', 'explore', 'discuss', 'timeline', 'us', 'heart', 'meToo', 'didntKnow', 'letsTalk', 'save', 'bookmark', 'star', 'lock', 'notifications', 'sparkle', 'crown', 'check', 'success']:
     ph = dict(names)[name]
     w(f"  static const IconData {name}Fill = FPhosphorFillIcons.{ph};")
 w("")

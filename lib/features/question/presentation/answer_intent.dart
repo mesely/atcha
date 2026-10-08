@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// What the person meant to do when they opened an item from elsewhere
 /// (Today's hero, its secondary line). The answer screen consumes it once,
 /// so "Cevapları aç" on Today plays the reveal with one tap instead of two.
-enum AnswerIntentKind { reveal, edit, predict }
+enum AnswerIntentKind { reveal, edit }
 
 @immutable
 class AnswerIntent {

@@ -22,10 +22,10 @@ enum TodayStage {
   /// 4. Both answered; the answers are ready to open together.
   bothAnswered,
 
-  /// 5. Opened. Next: leave a reaction.
+  /// 5. Opened: both answers, reactions and the conversation.
   revealed,
 
-  /// 6. You reacted. The day's page is complete.
+  /// 6. You reacted. Same page as [revealed].
   reacted,
 }
 
@@ -53,7 +53,6 @@ class TodayCardState {
     required this.partnerAnswered,
     this.delivery = TodayDelivery.none,
     this.pending,
-    this.canPredict = false,
   });
 
   final TodayStage stage;
@@ -66,9 +65,6 @@ class TodayCardState {
   /// The outbox entry behind [delivery], for retry.
   final PendingAnswer? pending;
 
-  /// Offer "guess what they wrote" while waiting.
-  final bool canPredict;
-
   /// Your answer has not reached the server yet.
   bool get optimistic => pending != null && pending!.inFlight;
 
@@ -79,8 +75,7 @@ class TodayCardState {
       other.myAnswered == myAnswered &&
       other.partnerAnswered == partnerAnswered &&
       other.delivery == delivery &&
-      other.pending == pending &&
-      other.canPredict == canPredict;
+      other.pending == pending;
 
   @override
   int get hashCode => Object.hash(
@@ -89,7 +84,6 @@ class TodayCardState {
     partnerAnswered,
     delivery,
     pending,
-    canPredict,
   );
 
   @override
@@ -104,9 +98,7 @@ class TodayCardState {
 /// * [pending] is the newest outbox entry for it: an answer that left the
 ///   composer counts as answered right away (optimistic), and its delivery
 ///   is reported honestly.
-/// * [myAnswer] is your own row, which the server always returns; it tells
-///   whether you already left a prediction.
-/// * [myReacted] is true once you left a reaction or note after the reveal.
+/// * [myReacted] is true once you left a reaction after the reveal.
 ///
 /// Visibility of your partner's answer is never decided here: the server
 /// returns their row only after both answered (RLS). The card just follows
@@ -115,7 +107,6 @@ TodayCardState? todayCardState(
   ActivityItem? item,
   SessionSnapshot session,
   PendingAnswer? pending, {
-  AnswerRecord? myAnswer,
   bool myReacted = false,
 }) {
   if (item == null) return null;
@@ -132,31 +123,20 @@ TodayCardState? todayCardState(
     OutboxStatus.waiting => TodayDelivery.waiting,
     OutboxStatus.failed => TodayDelivery.failed,
   };
-  final hasPrediction = (pending?.prediction ?? myAnswer?.prediction) != null;
-  // Only while the partner hasn't answered: once both have, the reveal is
-  // immediate and a guess could no longer be made blind.
-  final canPredict =
-      item.allowPrediction &&
-      myAnswered &&
-      !status.partnerAnswered &&
-      !hasPrediction;
-
-  TodayCardState card(TodayStage stage, {bool predict = false}) =>
-      TodayCardState(
-        stage: stage,
-        myAnswered: myAnswered,
-        partnerAnswered: status.partnerAnswered,
-        delivery: delivery,
-        pending: live,
-        canPredict: predict && canPredict,
-      );
+  TodayCardState card(TodayStage stage) => TodayCardState(
+    stage: stage,
+    myAnswered: myAnswered,
+    partnerAnswered: status.partnerAnswered,
+    delivery: delivery,
+    pending: live,
+  );
 
   if (!session.isConnected) return card(TodayStage.partnerNotLinked);
   if (status.revealed || status.bothAnswered) {
     if (!status.myOpened) return card(TodayStage.bothAnswered);
     return card(myReacted ? TodayStage.reacted : TodayStage.revealed);
   }
-  if (myAnswered) return card(TodayStage.youAnswered, predict: true);
+  if (myAnswered) return card(TodayStage.youAnswered);
   if (status.partnerAnswered) return card(TodayStage.partnerAnswered);
   return card(TodayStage.neitherAnswered);
 }

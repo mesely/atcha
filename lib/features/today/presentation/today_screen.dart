@@ -12,34 +12,35 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../discuss/data/discussion_repository.dart';
+import '../../discuss/domain/discussion.dart';
 import '../../notifications/presentation/push_prompt.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/data/answer_outbox.dart';
-import '../../question/data/answer_repository.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../question/presentation/answer_text.dart';
 import '../../question/presentation/saved_reveals.dart';
-import '../../question/presentation/widgets/talk_prompt.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
-import '../data/today_menu_repository.dart';
+import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
+import 'widgets/daily_round_card.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
-import 'widgets/today_menu_section.dart';
 import 'widgets/today_revealed.dart';
-import 'widgets/together_modules.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
 const todayPollInterval = Duration(seconds: 30);
 
-/// "What can we do together today?" — one dominant card, at most one quiet
-/// line under it.
+/// "Bugün birlikte ne yapacağız?" — exactly three invitations: the day's
+/// question (the emotional anchor, dominant), today's quiz and today's
+/// game (five items each, one tap opens the whole round). Nothing else
+/// competes here: more lives in Keşfet, history in Konuş.
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
@@ -61,7 +62,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _resumed = true;
-        ref.invalidate(todayMenuProvider);
         unawaited(_today.refresh());
       },
       onHide: () => _resumed = false,
@@ -75,14 +75,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     super.dispose();
   }
 
-  /// Pull to refresh: the daily question and the day's menu together.
-  Future<void> _refreshAll() async {
-    ref.invalidate(todayMenuProvider);
-    await Future.wait([
-      _today.refresh(),
-      ref.read(todayMenuProvider.future).then<void>((_) {}, onError: (_) {}),
-    ]);
-  }
+  /// Pull to refresh: the question and both rounds come in one call.
+  Future<void> _refreshAll() => _today.refresh();
 
   /// Polls only while waiting on someone, in the foreground, and while Today
   /// is the visible route.
@@ -114,7 +108,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ref
           .read(analyticsProvider)
           .track(
-            AnalyticsEvent.dailyActivityOpened,
+            AnalyticsEvent.todayQuestionOpened,
             props: {
               AnalyticsProp.source: 'today',
               AnalyticsProp.format: item.format.name,
@@ -122,6 +116,38 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
     );
     await context.push(Routes.answer(item.id));
+    if (mounted) unawaited(_today.refresh());
+  }
+
+  /// One of Today's rounds: the round itself until both finished, then its
+  /// result and conversation.
+  Future<void> _openRound(DailyRound round) async {
+    final quiz = round.slot == 'quiz';
+    unawaited(
+      ref
+          .read(analyticsProvider)
+          .track(
+            quiz
+                ? AnalyticsEvent.todayQuizOpened
+                : AnalyticsEvent.todayGameOpened,
+            props: {
+              AnalyticsProp.gameType: round.gameTypeId,
+              AnalyticsProp.packId: round.packId,
+              AnalyticsProp.slot: round.slot,
+            },
+          ),
+    );
+    await context.push(
+      round.state == DailyRoundState.done
+          ? Routes.discussion(round.activityId)
+          : Routes.session(round.activityId),
+    );
+    if (mounted) unawaited(_today.refresh());
+  }
+
+  /// Today's question's conversation.
+  Future<void> _openTalk(ActivityItem item) async {
+    await context.push(Routes.discussion(item.activityId, focus: true));
     if (mounted) unawaited(_today.refresh());
   }
 
@@ -137,39 +163,43 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     if (mounted) await _openItem(item);
   }
 
-  /// Your reaction as you just tapped it, until Today's next read has it.
-  (String, AtchaReaction?)? _reactionOverride;
+  /// Your reactions as you just changed them, until Today's next read has
+  /// them (keyed by activity).
+  (String, List<ReactionSummary>)? _reactionsOverride;
 
   /// Reacting right on Today: optimistic, reverted (and said) on failure.
-  Future<void> _react(
+  Future<void> _toggleReaction(
     ActivityItem item,
-    AtchaReaction? reaction, {
-    String? note,
+    List<ReactionSummary> current,
+    String emoji, {
+    required bool on,
   }) async {
-    final before = _reactionOverride;
-    setState(() => _reactionOverride = (item.id, reaction));
+    final userId = ref.read(sessionProvider).value?.userId;
+    if (userId == null) return;
+    final before = _reactionsOverride;
+    setState(
+      () => _reactionsOverride = (
+        item.activityId,
+        toggledReactions(current, emoji, on: on, userId: userId),
+      ),
+    );
     try {
-      await ref
-          .read(answerRepositoryProvider)
-          .react(
-            item.id,
-            kind: ReactionKind.parse(reaction?.apiValue),
-            note: note,
-          );
-      if (reaction != null) {
-        unawaited(
-          ref
-              .read(analyticsProvider)
-              .track(
-                AnalyticsEvent.reactionAdded,
-                props: {AnalyticsProp.format: item.format.name},
-              ),
-        );
-      }
-      await _today.refresh();
+      final after = await ref
+          .read(discussionRepositoryProvider)
+          .toggleReaction(item.activityId, emoji, on: on);
+      if (!mounted) return;
+      setState(() => _reactionsOverride = (item.activityId, after));
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              on ? AnalyticsEvent.reactionAdded : AnalyticsEvent.reactionRemoved,
+              props: {AnalyticsProp.category: 'question'},
+            ),
+      );
     } on Object catch (e) {
       if (!mounted) return;
-      setState(() => _reactionOverride = before);
+      setState(() => _reactionsOverride = before);
       Toast.show(
         context,
         mapError(e).message(context.l10n),
@@ -222,8 +252,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         item,
         session,
         pending,
-        myAnswer: view.payload.answerOf(session.userId),
-        myReacted: view.payload.reactionOf(session.userId) != null,
+        myReacted:
+            view.payload.discussion?.reactions.any((r) => r.mine) ?? false,
       );
       _maybeRefreshSession(view.payload, session);
     }
@@ -336,7 +366,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             size: AtchaSpace.x5l * 1.5,
           ),
         ),
-        const TodayMenuSection(top: AtchaSpace.x2l),
+        if (session != null) ..._rounds(context, view, session),
       ];
     }
 
@@ -365,13 +395,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             answererName: isMine ? myName : partnerName,
             otherName: isMine ? partnerName : myName,
           );
-    final myReaction = view.payload.reactionOf(session.userId);
-    final myReactionShown = _reactionOverride?.$1 == item.id
-        ? _reactionOverride!.$2
-        : AtchaReaction.fromApi(myReaction?.kind?.wire);
-    final partnerReaction = view.payload.reactionOf(
-      session.partner?.id ?? theirs?.userId ?? '',
-    );
     final revealed =
         card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
     final saved =
@@ -388,6 +411,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final same = revealed ? _same(item, myValue, theirs?.value) : null;
     final Widget hero;
     if (revealed) {
+      final serverReactions = view.payload.discussion?.reactions ?? const [];
+      final reactions = _reactionsOverride?.$1 == item.activityId
+          ? _reactionsOverride!.$2
+          : serverReactions;
+      final partnerId = session.partner?.id ?? theirs?.userId;
       hero = TodayRevealed(
         item: item,
         eyebrow: [eyebrow.last],
@@ -397,13 +425,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         yourText: quote(myValue, isMine: true) ?? '',
         partnerText: quote(theirs?.value, isMine: false) ?? '',
         same: same,
-        myReaction: myReactionShown,
-        partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
-        partnerNote: partnerReaction?.note,
+        reactions: [
+          for (final r in reactions)
+            AtchaEmojiReaction(
+              emoji: r.emoji,
+              count: r.count,
+              mine: r.mine,
+              partner: partnerId != null && r.userIds.contains(partnerId),
+            ),
+        ],
+        onToggleReaction: (emoji, on) =>
+            unawaited(_toggleReaction(item, reactions, emoji, on: on)),
+        messageCount: view.payload.discussion?.messageCount ?? 0,
+        onTalk: () => unawaited(_openTalk(item)),
         saved: saved,
         onToggleSave: () => unawaited(_toggleSave(item)),
-        onReact: (r) => unawaited(_react(item, r, note: myReaction?.note)),
-        onOpen: () => _openItem(item),
       );
     } else {
       hero = TodayHero(
@@ -411,25 +447,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         item: item,
         // The day is in the header; the paper keeps the register only.
         eyebrow: [eyebrow.last],
-        prompt: item.prompt.resolve(
-          Localizations.localeOf(context).languageCode,
-        ),
+        prompt: prompt,
         yourName: myName,
         partnerName: partnerName,
         yourText: quote(myValue, isMine: true),
         partnerText: quote(theirs?.value, isMine: false),
-        same: revealed ? _same(item, myValue, theirs?.value) : null,
-        myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
-        partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
-        partnerNote: partnerReaction?.note,
         saved: saved,
-        onToggleSave: revealed ? () => unawaited(_toggleSave(item)) : null,
         onAnswer: () => _openItem(item),
         onPick: (value) => unawaited(_pick(item, value)),
         onReveal: () => _openItem(item, intent: AnswerIntentKind.reveal),
         onOpen: () => _openItem(item),
         onEdit: () => _openItem(item, intent: AnswerIntentKind.edit),
-        onPredict: () => _openItem(item, intent: AnswerIntentKind.predict),
         onRetry: card.pending == null
             ? null
             : () => unawaited(
@@ -438,34 +466,70 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
-    final followUp = view.payload.followUp?.resolve(lang);
-    final secondary = _secondary(context, card, view);
     return [
       hero,
-      if (revealed && followUp != null && followUp.isNotEmpty) ...[
-        const SizedBox(height: AtchaSpace.x2l),
-        TalkPromptCard(question: followUp).atchaEntrance(index: 1),
-      ],
-      if (card.stage == TodayStage.reacted || myReactionShown != null) ...[
-        const SizedBox(height: AtchaSpace.x2l),
-        Text(
-          l10n.todayReactedCopy,
-          textAlign: TextAlign.center,
-          style: context.type.momentSmall.copyWith(
-            color: context.colors.textSecondary,
-            fontSize: context.type.title3.fontSize,
-            height: context.type.title3.height,
-          ),
+      if (card.stage == TodayStage.partnerNotLinked) ...[
+        const SizedBox(height: AtchaSpace.lg),
+        TodaySecondaryLine(
+          label: l10n.todayInvite,
+          onPressed: () => context.push(Routes.connect),
         ),
       ],
-      if (secondary != null) ...[
-        const SizedBox(height: AtchaSpace.lg),
-        secondary,
-      ],
-      const TodayMenuSection(top: AtchaSpace.x2l),
-      const SizedBox(height: AtchaSpace.x2l),
-      TogetherModules(connected: session.isConnected),
+      ..._rounds(context, view, session),
       PushPromptOnFirstReveal(revealed: revealed),
+    ];
+  }
+
+  /// Bugünün Quiz'i and Bugünün Oyunu: one card each, or a quiet note
+  /// while there is no partner (or no round).
+  List<Widget> _rounds(
+    BuildContext context,
+    TodayView view,
+    SessionSnapshot session,
+  ) {
+    final l10n = context.l10n;
+    final rounds = view.payload.rounds;
+    if (rounds == null) return const [];
+    final partner = session.partner?.firstName;
+    final partnerName = partner == null || partner.isEmpty
+        ? l10n.partnerFallbackName
+        : partner;
+    Widget block(String label, DailyRound? round) {
+      if (round != null) {
+        return DailyRoundCard(
+          label: label,
+          round: round,
+          partnerName: partnerName,
+          onPressed: () => unawaited(_openRound(round)),
+        );
+      }
+      return DailyRoundPlaceholder(
+        label: label,
+        message: rounds.partnerRequired
+            ? l10n.todayRoundNeedsPartner
+            : l10n.todayRoundNone,
+        actionLabel: rounds.partnerRequired ? l10n.todayInvite : null,
+        onAction: rounds.partnerRequired
+            ? () => context.push(Routes.connect)
+            : null,
+      );
+    }
+
+    // A solo space shows one note, not two identical ones.
+    if (rounds.partnerRequired && rounds.quiz == null && rounds.game == null) {
+      return [
+        const SizedBox(height: AtchaSpace.x2l),
+        DailyRoundPlaceholder(
+          label: l10n.todayRoundsSoloLabel,
+          message: l10n.todayRoundNeedsPartner,
+        ),
+      ];
+    }
+    return [
+      const SizedBox(height: AtchaSpace.x2l),
+      block(l10n.todayQuizLabel, rounds.quiz).atchaEntrance(index: 1),
+      const SizedBox(height: AtchaSpace.md),
+      block(l10n.todayGameLabel, rounds.game).atchaEntrance(index: 2),
     ];
   }
 
@@ -478,28 +542,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return a == b;
   }
 
-  /// At most one quiet line under the hero.
-  Widget? _secondary(
-    BuildContext context,
-    TodayCardState card,
-    TodayView view,
-  ) {
-    final l10n = context.l10n;
-    final open = view.payload.openCount;
-    if (card.stage == TodayStage.partnerNotLinked) {
-      return TodaySecondaryLine(
-        label: l10n.todayInvite,
-        onPressed: () => context.push(Routes.connect),
-      );
-    }
-    if (open > 0) {
-      return TodaySecondaryLine(
-        label: l10n.todayOpenCount(open),
-        onPressed: () => context.push(Routes.open),
-      );
-    }
-    return null;
-  }
 }
 
 /// The date as a quiet eyebrow, a warm greeting by name, and the two of

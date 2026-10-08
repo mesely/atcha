@@ -2687,5 +2687,169 @@
   "gameThemeChoose": "Tema seç",
   "gameThemeHide": "Gizle",
   "playQuickStart": "Hızlı başla",
-  "premiumPrivateBeta": "Özel beta erişimi"
+  "premiumPrivateBeta": "Özel beta erişimi",
+  "navExplore": "Keşfet",
+  "navDiscuss": "Konuş",
+  "navTimeline": "Anılar",
+  "reactionChipSemantics": "{emoji}, {count} tepki: {who}",
+  "@reactionChipSemantics": {
+    "placeholders": {
+      "emoji": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "reactionAdd": "Tepki ekle",
+  "reactionPickerTitle": "Bir tepki seç",
+  "reactionTypeHint": "Başka bir emoji yaz",
+  "reactionGroupLove": "Sevgi",
+  "reactionGroupLaugh": "Kahkaha",
+  "reactionGroupFeel": "Duygular",
+  "reactionGroupThink": "Düşünceli",
+  "reactionGroupHands": "Eller",
+  "reactionGroupParty": "Kutlama",
+  "reactionGroupThings": "Küçük şeyler",
+  "discussNotFoundTitle": "Bu konuşma artık burada değil",
+  "discussNotFoundBody": "Kaldırılmış ya da artık ikinizin alanında olmayabilir.",
+  "discussComposerHint": "{name} ile konuş…",
+  "@discussComposerHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discussAnswerFirst": "Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.",
+  "discussAnswerAction": "Cevapla",
+  "discussKindDaily": "Günün sorusu",
+  "discussKindCustom": "Sizin sorunuz",
+  "discussKindGuide": "Rehber",
+  "discussKindQuiz": "Quiz",
+  "discussKindGame": "Oyun",
+  "discussSameCount": "Aynı cevap: {same}/{total}",
+  "@discussSameCount": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "discussPartnerPending": "{name} henüz cevaplamadı",
+  "@discussPartnerPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discussPartnerPendingShort": "bekleniyor",
+  "discussSame": "Aynı yerdesiniz",
+  "discussDifferent": "Farklı seçtiniz",
+  "discussThreadEmpty": "Henüz kimse yazmadı. İlk sözü sen söyle.",
+  "discussToday": "Bugün",
+  "discussYesterday": "Dün",
+  "discussThreadLabel": "Konuşma",
+  "discussRetry": "Tekrar gönder",
+  "discussFailedRetry": "Gönderilemedi · Tekrar dene",
+  "discussSending": "Gönderiliyor…",
+  "discussSend": "Gönder",
+  "discussTitle": "Konuş",
+  "discussSaved": "Kaydedilenler",
+  "discussSubtitle": "Birlikte cevapladıklarınız ve üzerine konuştuklarınız.",
+  "discussFilterAll": "Tümü",
+  "discussFilterQuestions": "Sorular",
+  "discussFilterQuizzes": "Quiz",
+  "discussFilterGames": "Oyunlar",
+  "discussEmptyTitle": "Burada henüz bir şey yok",
+  "discussEmptyBody": "Bugünün sorusunu cevaplayınca burada belirir; üzerine birlikte konuşabilirsiniz.",
+  "discussEmptyFilteredBody": "Bu türden cevapladığınız bir şey henüz yok.",
+  "discussMessageCount": "{count} mesaj",
+  "@discussMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTalk": "Konuşmaya başla",
+  "todayTalkWithCount": "Konuşma · {count}",
+  "@todayTalkWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayQuizLabel": "Bugünün Quiz'i",
+  "todayGameLabel": "Bugünün Oyunu",
+  "todayRoundStart": "Başla · {total} soru",
+  "@todayRoundStart": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayRoundContinue": "Devam et · {done}/{total}",
+  "@todayRoundContinue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayRoundWaiting": "{name} bekleniyor",
+  "@todayRoundWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRoundDone": "Sonuçlar açık · Konuşun",
+  "todayRoundDoneTalk": "Sonuçlar açık · {count} mesaj",
+  "@todayRoundDoneTalk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayRoundTopic": "Konu: {topic}",
+  "@todayRoundTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRoundNeedsPartner": "Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.",
+  "todayRoundNone": "Bugün için hazırlanamadı. Keşfet'te başka şeyler var.",
+  "todayRoundsSoloLabel": "Bugünün quiz'i ve oyunu",
+  "introSideBySide": "İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.",
+  "exploreTitle": "Keşfet",
+  "exploreSubtitle": "Bugünün ötesinde, canınız ne isterse.",
+  "exploreQuizzesTitle": "Quiz'ler",
+  "exploreQuizzesSubtitle": "Kendiniz hakkında beşer soru; sonunda yan yana.",
+  "exploreGamesTitle": "Oyunlar",
+  "exploreGamesSubtitle": "Beşer hızlı seçim. Aynı tarafta mısınız?",
+  "bizMemoriesTitle": "Anılarınız",
+  "bizMemoriesDetail": "Fotoğraflarınız ve anılarınız, zaman tünelinde.",
+  "bizInsightsDetail": "Birlikte neler biriktirdiniz, sakin bir bakış.",
+  "bizPremiumTitle": "Atcha Premium",
+  "bizPremiumActive": "İkiniz için açık.",
+  "bizPremiumUpsell": "Tüm konular, rehberler ve kendi sorularınız.",
+  "bizSettingsDetail": "Profil, bildirimler, görünüm ve hesap."
 }

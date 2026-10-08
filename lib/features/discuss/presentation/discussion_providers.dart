@@ -1,0 +1,333 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../../core/analytics/analytics.dart';
+import '../../../core/supabase/failure.dart';
+import '../../session/presentation/session_controller.dart';
+import '../data/discussion_repository.dart';
+import '../domain/discussion.dart';
+
+/// One activity's result and conversation. Sending and reacting are
+/// optimistic: the screen moves at once and the server catches up; a
+/// failed message stays on screen with a retry.
+final discussionProvider = AsyncNotifierProvider.autoDispose
+    .family<DiscussionController, DiscussionDetail, String>(
+      DiscussionController.new,
+      retry: (_, _) => null,
+    );
+
+class DiscussionController extends AsyncNotifier<DiscussionDetail> {
+  DiscussionController(this.activityId);
+
+  final String activityId;
+
+  DiscussionRepository get _repo => ref.read(discussionRepositoryProvider);
+
+  @override
+  Future<DiscussionDetail> build() async {
+    ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+    return _repo.get(activityId);
+  }
+
+  /// Bumped by every refresh; only the newest may write.
+  int _generation = 0;
+
+  /// Re-reads the thread (polling, pull to refresh). Messages still on
+  /// their way (or failed) stay where they are.
+  Future<void> refresh() async {
+    final generation = ++_generation;
+    try {
+      final fresh = await _repo.get(activityId);
+      if (!ref.mounted || generation != _generation) return;
+      final current = state.value;
+      if (current == null) {
+        state = AsyncData(fresh);
+        return;
+      }
+      final known = {for (final m in fresh.messages) m.clientId};
+      final local = [
+        for (final m in current.messages)
+          if (m.status != MessageStatus.sent && !known.contains(m.clientId)) m,
+      ];
+      state = AsyncData(
+        fresh.copyWith(
+          messages: [...fresh.messages, ...local],
+          summary: _reactionsInFlight > 0
+              ? fresh.summary.copyWith(reactions: current.summary.reactions)
+              : null,
+        ),
+      );
+    } on Object catch (e) {
+      if (!ref.mounted || generation != _generation) return;
+      if (state.value == null) state = AsyncError(mapError(e), StackTrace.current);
+    }
+  }
+
+  /// Sends [text]; the message shows at once as "sending".
+  Future<void> send(String text) async {
+    final body = text.trim();
+    final current = state.value;
+    final userId = ref.read(sessionProvider).value?.userId;
+    if (body.isEmpty || current == null || userId == null) return;
+    final message = DiscussionMessage(
+      id: 'local-${const Uuid().v4()}',
+      activityId: activityId,
+      userId: userId,
+      body: body,
+      clientId: const Uuid().v4(),
+      createdAt: DateTime.now(),
+      mine: true,
+      status: MessageStatus.sending,
+    );
+    _put(message);
+    await _deliver(message);
+  }
+
+  /// Sends a failed message again (same client id: never a duplicate).
+  Future<void> retry(String clientId) async {
+    final message = state.value?.messages
+        .where((m) => m.clientId == clientId)
+        .firstOrNull;
+    if (message == null) return;
+    _put(message.withStatus(MessageStatus.sending));
+    await _deliver(message);
+  }
+
+  Future<void> _deliver(DiscussionMessage message) async {
+    try {
+      final stored = await _repo.send(
+        activityId,
+        message.body,
+        clientId: message.clientId,
+      );
+      if (!ref.mounted) return;
+      _put(stored);
+      final detail = state.value;
+      if (detail != null) {
+        _touchHistory(
+          detail.summary.copyWith(
+            messageCount: detail.messages
+                .where((m) => m.status == MessageStatus.sent)
+                .length,
+          ),
+        );
+      }
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              AnalyticsEvent.discussionMessageSent,
+              props: {
+                AnalyticsProp.category: detail?.summary.category.wire ?? '',
+              },
+            ),
+      );
+    } on Object {
+      if (!ref.mounted) return;
+      _put(message.withStatus(MessageStatus.failed));
+    }
+  }
+
+  /// Puts [message] in place of the one with its client id, or at the end.
+  void _put(DiscussionMessage message) {
+    final current = state.value;
+    if (current == null) return;
+    final messages = [...current.messages];
+    final at = messages.indexWhere((m) => m.clientId == message.clientId);
+    if (at >= 0) {
+      messages[at] = message;
+    } else {
+      messages.add(message);
+    }
+    state = AsyncData(current.copyWith(messages: messages));
+  }
+
+  int _reactionsInFlight = 0;
+
+  /// Turns your [emoji] on or off; reverted (and rethrown) on failure.
+  Future<void> toggleReaction(String emoji, {required bool on}) async {
+    final current = state.value;
+    final userId = ref.read(sessionProvider).value?.userId;
+    if (current == null || userId == null) return;
+    final before = current.summary.reactions;
+    _setReactions(
+      toggledReactions(before, emoji, on: on, userId: userId),
+    );
+    _reactionsInFlight++;
+    try {
+      final after = await _repo.toggleReaction(activityId, emoji, on: on);
+      if (!ref.mounted) return;
+      _setReactions(after);
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              on ? AnalyticsEvent.reactionAdded : AnalyticsEvent.reactionRemoved,
+              props: {AnalyticsProp.category: current.summary.category.wire},
+            ),
+      );
+    } on Object {
+      if (ref.mounted) _setReactions(before);
+      rethrow;
+    } finally {
+      _reactionsInFlight--;
+    }
+  }
+
+  void _setReactions(List<ReactionSummary> reactions) {
+    final current = state.value;
+    if (current == null) return;
+    final summary = current.summary.copyWith(reactions: reactions);
+    state = AsyncData(current.copyWith(summary: summary));
+    _touchHistory(summary);
+  }
+
+  /// Keeps the Konuş list in step without refetching it.
+  void _touchHistory(DiscussionSummary summary) {
+    for (final filter in DiscussionFilter.values) {
+      if (ref.exists(discussionHistoryProvider(filter))) {
+        ref.read(discussionHistoryProvider(filter).notifier).patch(summary);
+      }
+    }
+  }
+}
+
+/// The Konuş list for one filter.
+@immutable
+class DiscussionHistory {
+  const DiscussionHistory({
+    required this.rows,
+    required this.hasMore,
+    required this.fetchedAt,
+    this.loadingMore = false,
+    this.moreError,
+  });
+
+  final List<DiscussionSummary> rows;
+  final bool hasMore;
+  final DateTime fetchedAt;
+  final bool loadingMore;
+  final AppFailure? moreError;
+
+  DiscussionHistory copyWith({
+    List<DiscussionSummary>? rows,
+    bool? hasMore,
+    bool? loadingMore,
+    AppFailure? moreError,
+    bool clearMoreError = false,
+  }) => DiscussionHistory(
+    rows: rows ?? this.rows,
+    hasMore: hasMore ?? this.hasMore,
+    fetchedAt: fetchedAt,
+    loadingMore: loadingMore ?? this.loadingMore,
+    moreError: clearMoreError ? null : (moreError ?? this.moreError),
+  );
+}
+
+/// Konuş keeps each filter's list while the app runs (tab switches and
+/// filter switches never refetch); it re-reads when shown again after
+/// [discussionHistoryMaxAge] or when pulled.
+const discussionHistoryMaxAge = Duration(seconds: 45);
+const discussionPageSize = 25;
+
+final discussionHistoryProvider =
+    AsyncNotifierProvider.family<
+      DiscussionHistoryController,
+      DiscussionHistory,
+      DiscussionFilter
+    >(DiscussionHistoryController.new, retry: (_, _) => null);
+
+class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
+  DiscussionHistoryController(this.filter);
+
+  final DiscussionFilter filter;
+
+  DiscussionRepository get _repo => ref.read(discussionRepositoryProvider);
+
+  @override
+  Future<DiscussionHistory> build() async {
+    ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+    return _first();
+  }
+
+  Future<DiscussionHistory> _first() async {
+    final rows = await _repo.history(filter: filter, limit: discussionPageSize);
+    return DiscussionHistory(
+      rows: rows,
+      hasMore: rows.length >= discussionPageSize,
+      fetchedAt: DateTime.now(),
+    );
+  }
+
+  /// Pull to refresh, or a stale list shown again.
+  Future<void> refresh() async {
+    try {
+      final fresh = await _first();
+      if (ref.mounted) state = AsyncData(fresh);
+    } on Object catch (e) {
+      if (!ref.mounted) return;
+      if (state.value == null) state = AsyncError(mapError(e), StackTrace.current);
+    }
+  }
+
+  Future<void> refreshIfStale() async {
+    final current = state.value;
+    if (current == null ||
+        DateTime.now().difference(current.fetchedAt) <
+            discussionHistoryMaxAge) {
+      return;
+    }
+    await refresh();
+  }
+
+  Future<void> loadMore() async {
+    final current = state.value;
+    if (current == null || !current.hasMore || current.loadingMore) return;
+    final last = current.rows.lastOrNull;
+    if (last == null || last.at == null) return;
+    state = AsyncData(current.copyWith(loadingMore: true, clearMoreError: true));
+    try {
+      final page = await _repo.history(
+        filter: filter,
+        cursor: DiscussionCursor(last.at!, last.id),
+        limit: discussionPageSize,
+      );
+      if (!ref.mounted) return;
+      final seen = {for (final r in current.rows) r.id};
+      state = AsyncData(
+        current.copyWith(
+          rows: [
+            ...current.rows,
+            for (final r in page)
+              if (!seen.contains(r.id)) r,
+          ],
+          hasMore: page.length >= discussionPageSize,
+          loadingMore: false,
+        ),
+      );
+    } on Object catch (e) {
+      if (!ref.mounted) return;
+      state = AsyncData(
+        current.copyWith(loadingMore: false, moreError: mapError(e)),
+      );
+    }
+  }
+
+  /// Replaces a row's reactions and message count after a change made on
+  /// its conversation screen.
+  void patch(DiscussionSummary summary) {
+    final current = state.value;
+    if (current == null) return;
+    final at = current.rows.indexWhere((r) => r.id == summary.id);
+    if (at < 0) return;
+    final rows = [...current.rows];
+    rows[at] = rows[at].copyWith(
+      reactions: summary.reactions,
+      messageCount: summary.messageCount,
+    );
+    state = AsyncData(current.copyWith(rows: rows));
+  }
+}

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../supabase/supabase_providers.dart';
 
 /// Product events. Mirrors the `analytics_events.name` check constraint
-/// (`supabase/migrations/20261002001300_analytics.sql`); anything else is
+/// (`supabase/migrations/20261008000100_simplify.sql`); anything else is
 /// dropped server-side, so it can't be expressed here.
 enum AnalyticsEvent {
   onboardingStarted('onboarding_started'),
@@ -30,7 +30,18 @@ enum AnalyticsEvent {
   itemSaved('item_saved'),
   questionAsked('question_asked'),
   themeOpened('theme_opened'),
-  insightsViewed('insights_viewed');
+  insightsViewed('insights_viewed'),
+  todayQuestionOpened('today_question_opened'),
+  todayQuestionAnswered('today_question_answered'),
+  todayQuizOpened('today_quiz_opened'),
+  todayQuizCompleted('today_quiz_completed'),
+  todayGameOpened('today_game_opened'),
+  todayGameCompleted('today_game_completed'),
+  exploreActivityOpened('explore_activity_opened'),
+  discussionMessageSent('discussion_message_sent'),
+  reactionRemoved('reaction_removed'),
+  timelineOpened('timeline_opened'),
+  discussOpened('discuss_opened');
 
   const AnalyticsEvent(this.wire);
 
@@ -53,7 +64,13 @@ enum AnalyticsProp {
   guideId('guide_id'),
 
   /// A daily item's format (`check_in`, `would_you_rather`, …).
-  presentation('presentation');
+  presentation('presentation'),
+
+  /// The product category: `question`, `quiz` or `game`.
+  category('category'),
+
+  /// Today's block: `question`, `quiz` or `game`.
+  slot('slot');
 
   const AnalyticsProp(this.wire);
 

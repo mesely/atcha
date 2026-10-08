@@ -8,7 +8,6 @@ import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
 import '../../play_format.dart';
 import 'person_rounds.dart';
-import 'round_look.dart';
 import 'round_stage.dart';
 import 'round_turn.dart';
 
@@ -247,8 +246,7 @@ class _FlagTile extends StatelessWidget {
 
 /// Sen Olsan Ne Yapardın?: the situation read like a few lines of a short
 /// story on a page, then the question, then the paths you could take,
-/// lettered and joined like a branching route. In the guess step the same
-/// paths are walked for your partner, your own path marked.
+/// lettered and joined like a branching route.
 class ScenarioComposer extends StatelessWidget {
   const ScenarioComposer({super.key, required this.turn});
 
@@ -261,72 +259,25 @@ class ScenarioComposer extends StatelessWidget {
     final type = context.type;
     final world = turn.look.world(context);
     final (situation, question) = splitScenario(turn.prompt(context));
-    final steps = roundSteps(turn.look, turn.item);
-    final sealedChoice = switch (turn.sealed) {
-      ChoiceAnswer(:final optionId) => optionId,
-      _ => null,
-    };
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (steps.length == 2) ...[
-          StepTrack(
-            steps: steps,
-            current: turn.step,
-            myName: turn.myName,
-            partnerName: turn.partnerName,
+        Padding(
+          padding: const EdgeInsets.only(bottom: AtchaSpace.xl),
+          child: _StoryPage(
+            situation: situation,
+            eyebrow: l10n.roundScenarioEyebrow(turn.index),
+            ink: world.ink,
+            object: turn.look.object,
           ),
-          const SizedBox(height: AtchaSpace.xl),
-        ],
-        AnimatedSize(
-          duration: context.motion.slow,
-          curve: context.motion.curve,
-          alignment: Alignment.topCenter,
-          child: turn.guessing
-              ? Padding(
-                  padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
-                  child: Text(
-                    situation,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.subhead.copyWith(color: colors.textTertiary),
-                  ),
-                )
-              : Padding(
-                  padding: const EdgeInsets.only(bottom: AtchaSpace.xl),
-                  child: _StoryPage(
-                    situation: situation,
-                    eyebrow: l10n.roundScenarioEyebrow(turn.index),
-                    ink: world.ink,
-                    object: turn.look.object,
-                  ),
-                ),
         ),
-        Row(
-          children: [
-            if (turn.guessing) ...[
-              Avatar(
-                initial: turn.partnerName,
-                role: AvatarRole.partner,
-                size: 28,
-              ),
-              const SizedBox(width: AtchaSpace.md),
-            ],
-            Expanded(
-              child: Text(
-                turn.guessing
-                    ? l10n.roundScenarioGuess(turn.partnerName)
-                    : (question ?? l10n.roundScenarioYou),
-                style: type.title3.copyWith(
-                  color: turn.guessing ? colors.rose : colors.textPrimary,
-                ),
-              ),
-            ),
-          ],
+        Text(
+          question ?? l10n.roundScenarioYou,
+          style: type.title3.copyWith(color: colors.textPrimary),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        _Paths(turn: turn, sealedChoice: sealedChoice, ink: world.ink),
+        _Paths(turn: turn, ink: world.ink),
       ],
     );
   }
@@ -408,14 +359,9 @@ class _StoryPage extends StatelessWidget {
 
 /// The choices of a scenario as a route: lettered stops joined by a line.
 class _Paths extends StatelessWidget {
-  const _Paths({
-    required this.turn,
-    required this.sealedChoice,
-    required this.ink,
-  });
+  const _Paths({required this.turn, required this.ink});
 
   final RoundTurn turn;
-  final String? sealedChoice;
   final Color ink;
 
   @override
@@ -424,7 +370,7 @@ class _Paths extends StatelessWidget {
     final type = context.type;
     final motion = context.motion;
     final options = turn.item.options;
-    final accent = turn.guessing ? colors.rose : ink;
+    final accent = ink;
     return Stack(
       children: [
         // The route joining the stops.
@@ -444,15 +390,12 @@ class _Paths extends StatelessWidget {
                   final selected = turn.choice == option.id;
                   final dimmed = turn.choice != null && !selected;
                   final label = turn.optionLabel(context, option);
-                  final mine = turn.guessing && sealedChoice == option.id;
                   return AtchaPressable(
                     onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
                     selected: selected,
                     inMutuallyExclusiveGroup: true,
                     selectionHaptic: true,
-                    semanticLabel: mine
-                        ? '$label. ${context.l10n.roundYourPath}'
-                        : label,
+                    semanticLabel: label,
                     excludeChildSemantics: true,
                     minSize: const Size(double.infinity, AtchaSpace.minTarget),
                     builder: (context, state) => AnimatedOpacity(
@@ -478,11 +421,7 @@ class _Paths extends StatelessWidget {
                             child: Text(
                               optionLetter(i),
                               style: type.headline.copyWith(
-                                color: selected
-                                    ? (turn.guessing
-                                          ? colors.onRose
-                                          : colors.onFamilyInk)
-                                    : accent,
+                                color: selected ? colors.onFamilyInk : accent,
                               ),
                             ),
                           ),
@@ -504,9 +443,7 @@ class _Paths extends StatelessWidget {
                                   right: Radius.circular(AtchaRadius.md),
                                 ),
                                 color: selected
-                                    ? (turn.guessing
-                                          ? colors.rose
-                                          : colors.paperHighlight)
+                                    ? colors.paperHighlight
                                     : colors.textPrimary.withValues(
                                         alpha: state.highlighted ? 0.1 : 0.05,
                                       ),
@@ -527,17 +464,11 @@ class _Paths extends StatelessWidget {
                                                   : type.body)
                                               .copyWith(
                                                 color: selected
-                                                    ? (turn.guessing
-                                                          ? colors.onRose
-                                                          : colors.onPaper)
+                                                    ? colors.onPaper
                                                     : colors.textPrimary,
                                               ),
                                     ),
                                   ),
-                                  if (mine) ...[
-                                    const SizedBox(width: AtchaSpace.sm),
-                                    Avatar(initial: turn.myName, size: 22),
-                                  ],
                                   const SizedBox(width: AtchaSpace.sm),
                                   Icon(
                                     selected
@@ -545,9 +476,7 @@ class _Paths extends StatelessWidget {
                                         : AtchaIcons.chevron,
                                     size: AtchaIcons.sizeSmall,
                                     color: selected
-                                        ? (turn.guessing
-                                              ? colors.onRose
-                                              : colors.onPaper)
+                                        ? colors.onPaper
                                         : colors.textTertiary,
                                   ),
                                 ],
@@ -568,10 +497,9 @@ class _Paths extends StatelessWidget {
   }
 }
 
-/// Tahmin Et: guessing leads. First what your partner would say (rose),
-/// then your own (ivory) with the guess folded away. Each format gets its
-/// own instrument: a meter for a scale, a grid of cards for choices, an
-/// index card for words.
+/// Tahmin Et (merged into the self-answer quiz; its rounds remain in
+/// history): your own answer, each format with its own instrument: a meter
+/// for a scale, a grid of cards for choices, an index card for words.
 class GuessComposer extends StatelessWidget {
   const GuessComposer({super.key, required this.turn});
 
@@ -583,35 +511,23 @@ class GuessComposer extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final world = turn.look.world(context);
-    final guessing = turn.guessing;
-    final sealed = turn.sealed;
-    final steps = roundSteps(turn.look, turn.item);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StepTrack(
-          steps: steps,
-          current: turn.step,
-          myName: turn.myName,
-          partnerName: turn.partnerName,
-        ),
-        const SizedBox(height: AtchaSpace.lg),
         Row(
           children: [
             ArtObject(
               turn.look.object,
-              size: 64,
-              tilt: guessing ? -10 : 10,
+              size: 56,
+              tilt: 10,
               glowColor: world.ink,
             ),
             const SizedBox(width: AtchaSpace.sm),
             Expanded(
               child: RoundStepLabel(
-                label: guessing
-                    ? l10n.roundGuessFirst(turn.partnerName)
-                    : l10n.roundGuessNowYou,
-                color: guessing ? colors.rose : colors.textSecondary,
+                label: l10n.roundStepYou,
+                color: colors.textSecondary,
               ),
             ),
           ],
@@ -623,21 +539,6 @@ class GuessComposer extends StatelessWidget {
           textScaler: AtchaType.displayScaler(context),
         ),
         const SizedBox(height: AtchaSpace.xl),
-        if (!guessing && sealed != null) ...[
-          SealedStrip(
-            label: l10n.predictionYourGuessAbout(turn.partnerName),
-            text: roundAnswerText(
-              context,
-              turn.item,
-              sealed,
-              answererName: turn.partnerName,
-              otherName: turn.myName,
-            ),
-            role: AvatarRole.partner,
-            name: turn.partnerName,
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-        ],
         switch (turn.item.format) {
           AnswerFormat.scale => GuessMeter(turn: turn),
           AnswerFormat.text => _IndexCard(turn: turn),
@@ -663,7 +564,7 @@ class GuessMeter extends StatelessWidget {
     final type = context.type;
     final motion = context.motion;
     final world = turn.look.world(context);
-    final needle = turn.guessing ? colors.rose : colors.paperHighlight;
+    final needle = colors.paperHighlight;
     final value = turn.scale;
     const steps = 5;
 
@@ -753,7 +654,7 @@ class GuessMeter extends StatelessWidget {
                       '$i',
                       style: type.bodyStrong.copyWith(
                         color: value == i
-                            ? (turn.guessing ? colors.onRose : colors.onPaper)
+                            ? colors.onPaper
                             : colors.textSecondary,
                       ),
                     ),
@@ -861,7 +762,7 @@ class _GuessGrid extends StatelessWidget {
     final type = context.type;
     final motion = context.motion;
     final options = turn.item.options;
-    final lit = turn.guessing ? colors.rose : colors.paperHighlight;
+    final lit = colors.paperHighlight;
     final world = turn.look.world(context);
     return LayoutBuilder(
       builder: (context, c) {
@@ -914,11 +815,7 @@ class _GuessGrid extends StatelessWidget {
                             Text(
                               optionLetter(i),
                               style: type.title1.copyWith(
-                                color: selected
-                                    ? (turn.guessing
-                                          ? colors.onRose
-                                          : colors.onPaper)
-                                    : world.ink,
+                                color: selected ? colors.onPaper : world.ink,
                               ),
                             ),
                             const SizedBox(height: AtchaSpace.sm),
@@ -926,9 +823,7 @@ class _GuessGrid extends StatelessWidget {
                               label,
                               style: type.subhead.copyWith(
                                 color: selected
-                                    ? (turn.guessing
-                                          ? colors.onRose
-                                          : colors.onPaper)
+                                    ? colors.onPaper
                                     : colors.textPrimary,
                                 fontWeight: selected
                                     ? FontWeight.w600
@@ -960,9 +855,9 @@ class _IndexCard extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
-    final margin = turn.guessing ? colors.roseDeep : colors.onPaperTertiary;
+    final margin = colors.onPaperTertiary;
     return PaperCard(
-      tilt: turn.guessing ? -0.01 : 0.01,
+      tilt: 0.01,
       padding: EdgeInsets.zero,
       child: CustomPaint(
         painter: _RulePainter(
@@ -989,9 +884,7 @@ class _IndexCard extends StatelessWidget {
               focusedBorder: InputBorder.none,
               isCollapsed: true,
               filled: false,
-              hintText: turn.guessing
-                  ? l10n.predictionHint
-                  : l10n.answerTextHint,
+              hintText: l10n.answerTextHint,
               hintStyle: type.quote.copyWith(
                 color: colors.onPaperTertiary,
                 height: 32 / 20,

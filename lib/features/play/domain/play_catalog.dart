@@ -47,6 +47,7 @@ class GameFamily {
     required this.mode,
     required this.roundSize,
     required this.packs,
+    this.isQuiz = false,
   });
 
   factory GameFamily.fromJson(Map<String, Object?> json) => GameFamily(
@@ -55,6 +56,13 @@ class GameFamily {
     subtitle: LocalizedText.fromJson(json['subtitle']),
     mode: CompareMode.parse(json['mode']),
     roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
+    // Families from an older server carry no category; the self-answer and
+    // who-of-us families are the quizzes.
+    isQuiz: switch (json['category']) {
+      'quiz' => true,
+      'game' => false,
+      _ => const {'predict', 'who_more', 'guess'}.contains(json['id']),
+    },
     packs: [
       for (final p in (json['packs'] as List?) ?? const [])
         PackOption.fromJson((p as Map).cast<String, Object?>()),
@@ -68,6 +76,10 @@ class GameFamily {
   final int roundSize;
   final List<PackOption> packs;
 
+  /// The product category: a quiz (questions about yourselves) or a game
+  /// (quick picks).
+  final bool isQuiz;
+
   /// Packs this couple can start now.
   List<PackOption> get openPacks => [
     for (final p in packs)
@@ -76,9 +88,6 @@ class GameFamily {
 
   /// A family is playable when at least one of its packs is open.
   bool get playable => openPacks.isNotEmpty;
-
-  /// The prediction family: each partner answers and guesses the other.
-  bool get isPrediction => mode == CompareMode.predict;
 }
 
 /// What the Play tab can offer this couple.
@@ -125,20 +134,13 @@ class PlayCatalog {
     return null;
   }
 
-  /// The signature mechanic leads the tab: the first prediction family.
-  GameFamily? get featured {
-    for (final g in games) {
-      if (g.isPrediction && g.playable) return g;
-    }
-    return games.isEmpty ? null : games.first;
-  }
+  List<GameFamily> get quizzes => [
+    for (final g in games)
+      if (g.isQuiz) g,
+  ];
 
-  /// Everything but [featured], in catalog order.
-  List<GameFamily> get others {
-    final f = featured;
-    return [
-      for (final g in games)
-        if (g.id != f?.id) g,
-    ];
-  }
+  List<GameFamily> get rounds => [
+    for (final g in games)
+      if (!g.isQuiz) g,
+  ];
 }

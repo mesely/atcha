@@ -4,13 +4,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../domain/activity_item.dart';
-import '../domain/item_outcome.dart';
 
-/// Reads and reacts to one item. Answer submission does not live here: it
-/// goes through the persistent outbox (see `answer_outbox.dart`).
+/// Reads one item. Answer submission does not live here: it goes through
+/// the persistent outbox (see `answer_outbox.dart`); reactions and talk
+/// are the activity's discussion (`DiscussionRepository`).
 ///
-/// Nothing in this class decides what the user may see. Partner answers and
-/// reactions are plain selects; RLS returns them only after both answered.
+/// Nothing in this class decides what the user may see. Partner answers are
+/// plain selects; RLS returns them only after both answered.
 abstract interface class AnswerRepository {
   /// The item with its current status (`activity_items` + `item_status`).
   Future<ActivityItem> fetchItem(String itemId);
@@ -20,19 +20,7 @@ abstract interface class AnswerRepository {
   /// Your own row always; your partner's only once the item is revealed.
   Future<List<AnswerRecord>> fetchAnswers(String itemId);
 
-  /// Readable only after the reveal.
-  Future<List<ReactionRecord>> fetchReactions(String itemId);
-
-  /// Null until the item is revealed.
-  Future<ItemOutcome?> fetchOutcome(String itemId);
-
   Future<void> markOpened(String itemId);
-
-  /// Sets (or with both null, clears) your reaction and note.
-  Future<void> react(String itemId, {ReactionKind? kind, String? note});
-
-  /// Judges your partner's free-text guess about you.
-  Future<void> judgePrediction(String itemId, PredictionVerdict verdict);
 
   /// Unrevealed daily questions from the last 30 days, newest first.
   Future<List<ActivityItem>> openItems();
@@ -46,9 +34,7 @@ class SupabaseAnswerRepository implements AnswerRepository {
   static const _itemColumns =
       'id, activity_id, position, format, mode, allow_prediction, prompt, '
       'options, scale_labels, tone, pack_id, activities(day)';
-  static const _answerColumns =
-      'item_id, user_id, value, prediction, updated_at';
-  static const _reactionColumns = 'item_id, user_id, kind, note';
+  static const _answerColumns = 'item_id, user_id, value, updated_at';
 
   Future<T> _guard<T>(Future<T> Function() run) async {
     try {
@@ -105,46 +91,9 @@ class SupabaseAnswerRepository implements AnswerRepository {
   });
 
   @override
-  Future<List<ReactionRecord>> fetchReactions(String itemId) =>
-      _guard(() async {
-        final rows = await _client
-            .from('reactions')
-            .select(_reactionColumns)
-            .eq('item_id', itemId);
-        return [for (final r in rows) ReactionRecord.fromJson(r.cast())];
-      });
-
-  @override
-  Future<ItemOutcome?> fetchOutcome(String itemId) => _guard(() async {
-    final json = await _client.rpc<Object?>(
-      'item_outcome',
-      params: {'p_item': itemId},
-    );
-    return json is Map ? ItemOutcome.fromJson(json.cast()) : null;
-  });
-
-  @override
   Future<void> markOpened(String itemId) => _guard(
     () => _client.rpc<Object?>('mark_opened', params: {'p_item': itemId}),
   );
-
-  @override
-  Future<void> react(String itemId, {ReactionKind? kind, String? note}) =>
-      _guard(
-        () => _client.rpc<Object?>(
-          'react',
-          params: {'p_item': itemId, 'p_kind': kind?.wire, 'p_note': note},
-        ),
-      );
-
-  @override
-  Future<void> judgePrediction(String itemId, PredictionVerdict verdict) =>
-      _guard(
-        () => _client.rpc<Object?>(
-          'judge_prediction',
-          params: {'p_item': itemId, 'p_verdict': verdict.wire},
-        ),
-      );
 
   @override
   Future<List<ActivityItem>> openItems() => _guard(() async {

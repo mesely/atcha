@@ -5,8 +5,7 @@ import '../../../../design/design.dart';
 import '../../domain/activity_item.dart';
 import '../../domain/answer_rules.dart';
 
-/// The input for one answer, chosen by the item's format. Used for your own
-/// answer and, with [predicting], for a guess of your partner's.
+/// The input for one answer, chosen by the item's format.
 ///
 /// * text: a sheet of ruled letter paper, focused on open
 /// * choice: lettered options that turn to paper when chosen
@@ -25,7 +24,6 @@ class AnswerComposer extends StatelessWidget {
     required this.textController,
     required this.yourName,
     required this.partnerName,
-    this.predicting = false,
     this.autofocus = false,
     this.accent,
   });
@@ -39,25 +37,22 @@ class AnswerComposer extends StatelessWidget {
   final TextEditingController textController;
   final String yourName;
   final String partnerName;
-  final bool predicting;
   final bool autofocus;
 
-  /// The format's (or, for a guess, the partner's) hue for outlines and
-  /// glows. Defaults to rose when [predicting].
+  /// The format's hue for outlines and glows.
   final Color? accent;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
-    final tint = accent ?? (predicting ? context.colors.rose : null);
+    final tint = accent;
     switch (item.format) {
       case AnswerFormat.text:
         return LetterComposer(
           controller: textController,
           autofocus: autofocus,
-          hint: predicting ? l10n.predictionHint : l10n.answerTextHint,
-          guess: predicting,
+          hint: l10n.answerTextHint,
           onChanged: (text) =>
               onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
         );

@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
+import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
@@ -14,15 +17,29 @@ import '../domain/memory.dart';
 import 'memory_providers.dart';
 import 'widgets/memory_mosaic.dart';
 
-/// The memories gallery: every memory the two of you kept, month by month,
-/// photos first. A memory without photos is a note on paper. "Anı ekle"
-/// floats in thumb reach.
-class MemoriesScreen extends ConsumerWidget {
+/// Anılar: the couple's timeline of memories and photos, newest month
+/// first, laid out as a quilt under month dividers. A tab root: no back
+/// button, kept alive across tab switches, and lazy (only the rows on
+/// screen are built, so photos further down are neither signed nor
+/// decoded until they scroll in). "Anı ekle" sits in the header.
+class MemoriesScreen extends ConsumerStatefulWidget {
   const MemoriesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MemoriesScreen> createState() => _MemoriesScreenState();
+}
+
+class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
+    ref.listen(appTabProvider, (previous, next) {
+      if (next == AppTab.timeline && previous != AppTab.timeline) {
+        unawaited(
+          ref.read(analyticsProvider).track(AnalyticsEvent.timelineOpened),
+        );
+      }
+    });
     final async = ref.watch(memoriesProvider);
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
@@ -48,61 +65,79 @@ class MemoriesScreen extends ConsumerWidget {
           .catchError((Object _) => const <Memory>[]);
     }
 
-    final List<Widget> children;
+    final List<Widget> slivers;
     if (memories == null) {
-      if (async.hasError && !async.isLoading) {
-        children = [
-          _Header(people: people),
-          const SizedBox(height: AtchaSpace.x2l),
-          ErrorState(
-            title: l10n.memoriesLoadErrorTitle,
-            message: mapError(async.error!).message(l10n),
-            onRetry: () => ref.invalidate(memoriesProvider),
-          ),
-        ];
-      } else {
-        children = [
-          _Header(people: people),
-          const SizedBox(height: AtchaSpace.x2l),
-          const _MosaicSkeleton(),
-        ];
-      }
+      slivers = [
+        SliverToBoxAdapter(child: _Header(people: people)),
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.x2l)),
+        SliverToBoxAdapter(
+          child: async.hasError && !async.isLoading
+              ? ErrorState(
+                  title: l10n.memoriesLoadErrorTitle,
+                  message: mapError(async.error!).message(l10n),
+                  onRetry: () => ref.invalidate(memoriesProvider),
+                )
+              : const _MosaicSkeleton(),
+        ),
+      ];
     } else if (memories.isEmpty) {
-      children = [_Empty(people: people, onAdd: add)];
+      slivers = [
+        SliverToBoxAdapter(child: _Empty(people: people, onAdd: add)),
+      ];
     } else {
-      children = [
+      slivers = [
         // While there are only a few, the memories art (#51/52) sets the
         // page; it yields to the photographs as they gather.
         if (memories.length <= 3) ...[
-          const AtchaHeroArt(
-            AtchaArtwork.memoriesHero,
-            heightFraction: 0.2,
-            maxHeight: 150,
+          const SliverToBoxAdapter(
+            child: AtchaHeroArt(
+              AtchaArtwork.memoriesHero,
+              heightFraction: 0.2,
+              maxHeight: 150,
+            ),
           ),
-          const SizedBox(height: AtchaSpace.md),
+          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
         ],
-        _Header(people: people, memories: memories, onAdd: add),
-        const SizedBox(height: AtchaSpace.x2l),
-        MemoryMosaic(
-          memories: memories,
-          people: people,
-          onOpen: (m) => context.push(Routes.memory(m.id)),
+        SliverToBoxAdapter(
+          child: _Header(people: people, memories: memories, onAdd: add),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.x2l)),
+        SliverMemoryMosaic(
+          mosaic: MemoryMosaic(
+            memories: memories,
+            people: people,
+            onOpen: (m) => context.push(Routes.memory(m.id)),
+          ),
         ),
       ];
     }
 
-    final page = AtchaPage(
-      maxWidth: AtchaSpace.hub,
-      onRefresh: memories == null ? null : refresh,
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.gutter - AtchaSpace.xs,
-        AtchaSpace.sm,
-        AtchaSpace.gutter - AtchaSpace.xs,
-        AtchaSpace.x3l,
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: AtchaRefresh(
+          onRefresh: refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  AtchaSpace.gutter - AtchaSpace.xs,
+                  AtchaSpace.lg,
+                  AtchaSpace.gutter - AtchaSpace.xs,
+                  AtchaSpace.x3l + bottomInset,
+                ),
+                sliver: SliverReadable(
+                  maxWidth: AtchaSpace.hub,
+                  sliver: SliverMainAxisGroup(slivers: slivers),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
-      children: children,
     );
-    return Material(type: MaterialType.transparency, child: page);
   }
 }
 

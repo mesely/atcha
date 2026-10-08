@@ -18,6 +18,10 @@ final avatarUrlProvider = FutureProvider.autoDispose.family<String, String>((
   return ref.watch(avatarRepositoryProvider).signedUrl(path);
 });
 
+/// Avatars are drawn at most ~80 logical px (×3 on dense screens): decode
+/// them at that width, never at the photo's own size.
+const avatarDecodeWidth = 240;
+
 /// The photo for an avatar path, or null when there is none (yet): while
 /// the URL loads, when it fails, or when no photo is set. Callers show the
 /// initial instead, so a missing photo never shows as an error.
@@ -25,7 +29,13 @@ final avatarImageProvider = Provider.autoDispose
     .family<ImageProvider?, String?>((ref, path) {
       if (path == null || path.isEmpty) return null;
       final url = ref.watch(avatarUrlProvider(path)).value;
-      return url == null ? null : NetworkImage(url);
+      return url == null
+          ? null
+          : ResizeImage(
+              NetworkImage(url),
+              width: avatarDecodeWidth,
+              policy: ResizeImagePolicy.fit,
+            );
     });
 
 /// Your own photo, from the session snapshot.

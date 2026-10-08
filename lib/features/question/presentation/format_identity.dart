@@ -5,9 +5,9 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../domain/activity_item.dart';
 
-/// The seven faces of a daily item, as Today and the answer screen frame
-/// them. One component family, seven personalities: each has its own
-/// eyebrow, art object, accent hue and composition on the paper.
+/// The faces of a daily item, as Today and the answer screen frame them.
+/// One component family, six personalities: each has its own eyebrow, art
+/// object, accent hue and composition on the paper.
 enum DailyFace {
   /// The classic open (or multiple-choice) question.
   question,
@@ -17,9 +17,6 @@ enum DailyFace {
 
   /// How are you, on a 1–5 scale: the track.
   checkIn,
-
-  /// Answer for yourself, then guess your partner: two steps.
-  prediction,
 
   /// Do one small thing together, then write a line: the ticket.
   tinyChallenge,
@@ -33,8 +30,9 @@ enum DailyFace {
   /// The face of [item]: its daily presentation, or (game, guide and custom
   /// items) the closest match for its answer format.
   static DailyFace of(ActivityItem item) => switch (item.presentation) {
-    DailyPresentation.question => question,
-    DailyPresentation.prediction => prediction,
+    // "Prediction" days (from before partner prediction was removed) are
+    // ordinary questions about yourself.
+    DailyPresentation.question || DailyPresentation.prediction => question,
     DailyPresentation.wouldYouRather => wouldYouRather,
     DailyPresentation.checkIn => checkIn,
     DailyPresentation.memoryPrompt => memoryPrompt,
@@ -48,7 +46,6 @@ enum DailyFace {
     question => AtchaObject.thoughtBalloon,
     wouldYouRather => AtchaObject.balanceScale,
     checkIn => AtchaObject.sunBehindCloud,
-    prediction => AtchaObject.crystalBall,
     tinyChallenge => AtchaObject.bullseye,
     memoryPrompt => AtchaObject.camera,
     conversation => AtchaObject.couchAndLamp,
@@ -60,7 +57,6 @@ enum DailyFace {
     question => colors.rose,
     wouldYouRather => colors.family(AtchaFamily.wouldYouRather).ink,
     checkIn => colors.family(AtchaFamily.guess).ink,
-    prediction => colors.family(AtchaFamily.predict).ink,
     tinyChallenge => colors.family(AtchaFamily.thisOrThat).ink,
     memoryPrompt => colors.family(AtchaFamily.whatWouldYouDo).ink,
     conversation => colors.rose,
@@ -73,7 +69,6 @@ enum DailyFace {
       question => l10n.faceQuestion,
       wouldYouRather => l10n.faceWouldYouRather,
       checkIn => l10n.faceCheckIn,
-      prediction => l10n.facePrediction,
       tinyChallenge => l10n.faceTinyChallenge,
       memoryPrompt => l10n.faceMemory,
       conversation => l10n.faceConversation,
@@ -87,7 +82,6 @@ enum DailyFace {
       question || conversation => l10n.todayAnswer,
       wouldYouRather => l10n.faceActionPick,
       checkIn => l10n.faceActionCheckIn,
-      prediction => l10n.faceActionPredict,
       tinyChallenge => l10n.faceActionChallenge,
       memoryPrompt => l10n.faceActionMemory,
     };

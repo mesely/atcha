@@ -13,6 +13,8 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../discuss/domain/discussion.dart';
+import '../../discuss/presentation/discussion_providers.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/answer_draft_store.dart';
@@ -20,7 +22,6 @@ import '../data/answer_outbox.dart';
 import '../domain/activity_item.dart';
 import '../domain/answer_phase.dart';
 import '../domain/answer_rules.dart';
-import '../domain/item_outcome.dart';
 import '../domain/pending_answer.dart';
 import 'answer_controller.dart';
 import 'answer_intent.dart';
@@ -29,17 +30,15 @@ import 'format_identity.dart';
 import 'saved_reveals.dart';
 import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
-import 'widgets/note_sheet.dart';
-import 'widgets/prediction_results.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
-import 'widgets/talk_prompt.dart';
 
 /// How often a locked item re-checks whether the partner answered.
 const answerStatusPollInterval = Duration(seconds: 30);
 
 /// The focused flow for one item: compose → locked → reveal-ready →
-/// revealed → reacted. Close is always available; leaving keeps the draft.
+/// revealed (reactions, then the conversation). Close is always available;
+/// leaving keeps the draft.
 class AnswerScreen extends ConsumerStatefulWidget {
   const AnswerScreen({super.key, required this.itemId});
 
@@ -51,18 +50,12 @@ class AnswerScreen extends ConsumerStatefulWidget {
 
 class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   final _text = TextEditingController();
-  final _predictionText = TextEditingController();
 
   AnswerValue? _value;
-  AnswerValue? _prediction;
 
   /// Composer seeded from the draft / current answer.
   bool _seeded = false;
   bool _editing = false;
-  bool _predicting = false;
-
-  /// Step 2 of a prediction day's composer (your guess).
-  bool _guessStep = false;
 
   /// What the composer held when editing started, to detect changes.
   AnswerValue? _editBaseline;
@@ -97,7 +90,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     _poll?.cancel();
     _lifecycle.dispose();
     _text.dispose();
-    _predictionText.dispose();
     super.dispose();
   }
 
@@ -130,19 +122,11 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     final draft = ref.read(answerDraftStoreProvider).read(userId, _itemId);
     final current = pending?.value ?? data.mine?.value;
     _setComposer(draft?.value ?? current);
-    _setPrediction(
-      draft?.prediction ?? pending?.prediction ?? data.mine?.prediction,
-    );
   }
 
   void _setComposer(AnswerValue? value) {
     _value = value;
     if (value is TextAnswer) _text.text = value.text;
-  }
-
-  void _setPrediction(AnswerValue? value) {
-    _prediction = value;
-    if (value is TextAnswer) _predictionText.text = value.text;
   }
 
   void _saveDraft() {
@@ -154,7 +138,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           .write(
             userId,
             _itemId,
-            AnswerDraft(value: _value, prediction: _prediction),
+            AnswerDraft(value: _value),
           ),
     );
   }
@@ -164,12 +148,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   Future<void> _submit({
     required AnswerData data,
     required AnswerValue value,
-    AnswerValue? prediction,
     required bool firstAnswer,
   }) async {
     if (!_acceptsSubmit(firstAnswer: firstAnswer)) return;
     final normalized = AnswerRules.normalize(value);
-    final guess = prediction == null ? null : AnswerRules.normalize(prediction);
     unawaited(HapticFeedback.lightImpact());
     setState(() {
       _optimistic = PendingAnswer(
@@ -177,12 +159,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         itemId: _itemId,
         status: OutboxStatus.queued,
         value: normalized,
-        prediction: guess,
       );
       _submittedId = null;
       _editing = false;
-      _predicting = false;
-      _guessStep = false;
     });
     final userId = ref.read(sessionProvider).value?.userId;
     if (userId != null) {
@@ -190,7 +169,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     }
     final id = await ref
         .read(answerOutboxProvider)
-        .submit(itemId: _itemId, value: normalized, prediction: guess);
+        .submit(itemId: _itemId, value: normalized);
     if (!mounted) return;
     setState(() => _submittedId = id);
     if (firstAnswer) {
@@ -202,6 +181,18 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
               props: {AnalyticsProp.format: data.item.format.name},
             ),
       );
+      if (data.item.presentation != null) {
+        unawaited(
+          ref
+              .read(analyticsProvider)
+              .track(
+                AnalyticsEvent.todayQuestionAnswered,
+                props: {
+                  AnalyticsProp.presentation: data.item.presentation!.wire,
+                },
+              ),
+        );
+      }
     }
   }
 
@@ -211,9 +202,8 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   /// queue the same answer again under a new client id: a second request,
   /// a second `activity_answered` event, and a needless overwrite.
   bool _acceptsSubmit({required bool firstAnswer}) {
-    // Edits and predictions are submitted from their own mode, which the
-    // first submission ends.
-    if (!firstAnswer) return _editing || _predicting;
+    // Edits are submitted from their own mode, which the submission ends.
+    if (!firstAnswer) return _editing;
     if (_optimistic == null && _submittedId == null) return true;
     // Already sent from here: only a refused submission may be redone.
     final pending = ref.read(pendingAnswerProvider(_itemId)).value;
@@ -229,28 +219,16 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     setState(() => _notice = ok ? null : context.l10n.failureOffline);
   }
 
-  Future<void> _react(AtchaReaction? reaction) async {
+  Future<void> _toggleReaction(
+    String activityId,
+    String emoji, {
+    required bool on,
+  }) async {
     setState(() => _notice = null);
     try {
-      await _controller.react(ReactionKind.parse(reaction?.apiValue));
-    } on Object catch (e) {
-      if (mounted) _showFailure(e);
-    }
-  }
-
-  Future<void> _editNote(String? current) async {
-    final result = await showNoteSheet(context, initial: current);
-    if (result == null || !mounted) return;
-    try {
-      await _controller.saveNote(result.note);
-    } on Object catch (e) {
-      if (mounted) _showFailure(e);
-    }
-  }
-
-  Future<void> _judge(PredictionVerdict verdict) async {
-    try {
-      await _controller.judge(verdict);
+      await ref
+          .read(discussionProvider(activityId).notifier)
+          .toggleReaction(emoji, on: on);
     } on Object catch (e) {
       if (mounted) _showFailure(e);
     }
@@ -264,10 +242,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   bool get _editDirty => _editing && _value != _editBaseline;
 
   Future<void> _close() async {
-    if (_guessStep) {
-      setState(() => _guessStep = false);
-      return;
-    }
     if (_editDirty) {
       final l10n = context.l10n;
       final discard = await showAtchaConfirm(
@@ -281,7 +255,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       _cancelEdit();
       return;
     }
-    if (_editing || _predicting) {
+    if (_editing) {
       _cancelEdit();
       return;
     }
@@ -292,7 +266,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     setState(() {
       if (_editing) _setComposer(_editBaseline);
       _editing = false;
-      _predicting = false;
     });
     final userId = ref.read(sessionProvider).value?.userId;
     if (userId != null) {
@@ -303,16 +276,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   void _startEdit(AnswerValue? current) {
     setState(() {
       _editing = true;
-      _predicting = false;
       _setComposer(current);
       _editBaseline = current;
     });
   }
-
-  void _startPredicting() => setState(() {
-    _predicting = true;
-    _editing = false;
-  });
 
   // ───────────────────────────── lifecycle ─────────────────────────────
 
@@ -336,8 +303,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         unawaited(_reveal());
       case (AnswerIntentKind.edit, AnswerPhase.locked):
         _startEdit(_optimistic?.value ?? data.mine?.value);
-      case (AnswerIntentKind.predict, AnswerPhase.locked):
-        _startPredicting();
       case (_, AnswerPhase.revealReady):
         // Fetch both answers ahead so the tap on "Cevapları aç" is instant.
         unawaited(_controller.prepareReveal());
@@ -397,24 +362,21 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     }
 
     final face = data == null ? null : DailyFace.of(data.item);
-    final guessing = _predicting || _guessStep;
     final colors = context.colors;
     final glow = phase == AnswerPhase.revealReady
         ? colors.champagne
-        : guessing
-        ? colors.rose
         : (face?.accent(colors) ?? colors.rose);
 
     return PopScope(
-      canPop: !_editing && !_predicting && !_guessStep,
+      canPop: !_editing,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_close());
       },
       child: Scaffold(
         body: Stack(
           children: [
-            // The stage light, in the format's hue (rose while guessing,
-            // champagne when the envelopes are ready).
+            // The stage light, in the format's hue (champagne when the
+            // envelopes are ready).
             Positioned(
               top: -AtchaSpace.x5l,
               left: 0,
@@ -443,10 +405,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                   _TopBar(
                     notice: _notice,
                     onClose: _close,
-                    back: _guessStep,
-                    closeLabel: _guessStep
-                        ? context.l10n.commonBack
-                        : _editing || _predicting
+                    closeLabel: _editing
                         ? context.l10n.commonCancel
                         : context.l10n.commonClose,
                     trailing: data != null && phase == AnswerPhase.revealed
@@ -459,13 +418,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                       switchInCurve: context.motion.curve,
                       switchOutCurve: context.motion.curve,
                       child: KeyedSubtree(
-                        key: ValueKey((
-                          phase,
-                          _editing,
-                          _predicting,
-                          _guessStep,
-                          data == null,
-                        )),
+                        key: ValueKey((phase, _editing, data == null)),
                         child: body,
                       ),
                     ),
@@ -498,16 +451,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     );
   }
 
-  /// Prediction days ask in two steps before anything is sent: your own
-  /// answer, then your guess about your partner. Only while the guess can
-  /// still be blind (your partner hasn't answered).
-  bool _twoStep(AnswerData data, bool connected) =>
-      connected &&
-      !_editing &&
-      data.item.presentation == DailyPresentation.prediction &&
-      data.item.allowPrediction &&
-      !data.status.partnerAnswered;
-
   Widget _buildPhase(
     BuildContext context,
     AnswerData data,
@@ -523,9 +466,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     final partnerName = _partnerName(session);
     final connected = session?.isConnected ?? true;
     final myValue = pending?.value ?? data.mine?.value;
-    final myPrediction = pending != null
-        ? pending.prediction
-        : data.mine?.prediction;
     final prompt = data.item.prompt.resolve(_lang(context));
     final header = _FaceHeader(
       face: face,
@@ -542,69 +482,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       otherName: mine ? partnerName : myName,
     );
 
-    Widget guessComposer() => AnswerComposer(
-      item: data.item,
-      value: _prediction,
-      textController: _predictionText,
-      yourName: myName,
-      partnerName: partnerName,
-      predicting: true,
-      autofocus: data.item.format == AnswerFormat.text,
-      onChanged: (v) {
-        setState(() => _prediction = v);
-        _saveDraft();
-      },
-    );
-
-    // Guessing after you answered (question days, from the locked page).
-    if (_predicting && phase == AnswerPhase.locked && myValue != null) {
-      return _GuessBody(
-        item: data.item,
-        prompt: prompt,
-        myName: myName,
-        partnerName: partnerName,
-        yourAnswer: quote(myValue, mine: true),
-        composer: guessComposer(),
-        actionLabel: l10n.guessSeal,
-        onSubmit: AnswerRules.isValid(data.item, _trimmed(_prediction))
-            ? () => _submit(
-                data: data,
-                value: myValue,
-                prediction: _prediction,
-                firstAnswer: false,
-              )
-            : null,
-      );
-    }
-
     if (phase == AnswerPhase.compose || _editing) {
-      final twoStep = _twoStep(data, connected);
       final valueValid = AnswerRules.isValid(data.item, _trimmed(_value));
-      // Step 2 of a prediction day: the guess, then one seal for both.
-      if (twoStep && _guessStep && valueValid) {
-        return _GuessBody(
-          item: data.item,
-          prompt: prompt,
-          myName: myName,
-          partnerName: partnerName,
-          yourAnswer: quote(_value!, mine: true),
-          step: 2,
-          composer: guessComposer(),
-          actionLabel: l10n.answerSeal,
-          onSubmit: AnswerRules.isValid(data.item, _trimmed(_prediction))
-              ? () => _submit(
-                  data: data,
-                  value: _value!,
-                  prediction: _prediction,
-                  firstAnswer: true,
-                )
-              : null,
-          onSkip: () => _submit(data: data, value: _value!, firstAnswer: true),
-        );
-      }
       return _ComposeBody(
         header: header,
-        step: twoStep ? 1 : null,
         short: data.item.format != AnswerFormat.text,
         composer: AnswerComposer(
           item: data.item,
@@ -622,24 +503,14 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         reassurance: connected
             ? l10n.answerPrivacy(partnerName)
             : l10n.answerPrivacySolo,
-        actionLabel: _editing
-            ? l10n.answerSaveEdit
-            : twoStep
-            ? l10n.answerNextGuess
-            : l10n.answerSeal,
-        actionIcon: _editing || twoStep ? null : AtchaIcons.letter,
+        actionLabel: _editing ? l10n.answerSaveEdit : l10n.answerSeal,
+        actionIcon: _editing ? null : AtchaIcons.letter,
         onSubmit: valueValid && (!_editing || _editDirty)
-            ? twoStep
-                  ? () {
-                      unawaited(AtchaHaptics.selection());
-                      setState(() => _guessStep = true);
-                    }
-                  : () => _submit(
-                      data: data,
-                      value: _value!,
-                      prediction: _editing ? myPrediction : null,
-                      firstAnswer: !_editing,
-                    )
+            ? () => _submit(
+                data: data,
+                value: _value!,
+                firstAnswer: !_editing,
+              )
             : null,
       );
     }
@@ -647,18 +518,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     switch (phase) {
       case AnswerPhase.compose:
       case AnswerPhase.locked:
-        final canPredict =
-            connected &&
-            data.item.allowPrediction &&
-            myPrediction == null &&
-            !data.status.partnerAnswered;
         return _LockedBody(
           header: header,
           partnerName: partnerName,
           yourText: myValue == null ? '' : quote(myValue, mine: true),
-          predictionText: myPrediction == null
-              ? null
-              : quote(myPrediction, mine: false),
           partnerAnswered: data.status.partnerAnswered,
           connected: connected,
           copy: !connected
@@ -673,11 +536,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                   ref.read(answerOutboxProvider).retry(pending.outboxId),
                 ),
           onEdit: () => _startEdit(myValue),
-          onEditPrediction: myPrediction == null ? null : _startPredicting,
-          predictLabel: canPredict
-              ? _predictLabel(data.item, partnerName)
-              : null,
-          onPredict: _startPredicting,
           onDone: () => unawaited(Navigator.of(context).maybePop()),
           onPlay: connected && !data.status.partnerAnswered
               ? () => context.go(Routes.play)
@@ -695,56 +553,27 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       case AnswerPhase.revealed:
         final mine = data.mine;
         final theirs = data.partner;
-        final myReaction = data.myReaction;
-        final partnerReaction = data.partnerReaction;
-        final outcome = data.outcome;
         return _RevealedBody(
           key: ValueKey('revealed-$_itemId'),
           header: header,
+          activityId: data.item.activityId,
           myName: myName,
           partnerName: partnerName,
+          partnerId: session?.partner?.id ?? theirs?.userId,
           yourText: mine == null ? '' : quote(mine.value, mine: true),
           partnerText: theirs == null ? '' : quote(theirs.value, mine: false),
           short: data.item.format != AnswerFormat.text,
-          same: outcome?.same ?? _same(data.item, mine?.value, theirs?.value),
+          same: _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
           onRevealed: () => unawaited(_controller.revealFinished()),
-          predictions: outcome == null || !outcome.hasPredictions
-              ? null
-              : PredictionResults(
-                  partnerName: partnerName,
-                  similarity: outcome.myPredictionSimilarity,
-                  partnerSimilarity: outcome.partnerPredictionSimilarity,
-                  mine: outcome.myPrediction == null || mine?.prediction == null
-                      ? null
-                      : PredictionLine(
-                          caption: l10n.predictionYourGuessAbout(partnerName),
-                          guess: quote(mine!.prediction!, mine: false),
-                          result: outcome.myPrediction!,
-                        ),
-                  theirs:
-                      outcome.partnerPrediction == null ||
-                          theirs?.prediction == null
-                      ? null
-                      : PredictionLine(
-                          caption: l10n.predictionTheirGuess(partnerName),
-                          guess: quote(theirs!.prediction!, mine: true),
-                          result: outcome.partnerPrediction!,
-                        ),
-                  onJudge: data.item.format == AnswerFormat.text
-                      ? _judge
-                      : null,
-                ),
-          myReaction: AtchaReaction.fromApi(myReaction?.kind?.wire),
-          partnerReaction: AtchaReaction.fromApi(partnerReaction?.kind?.wire),
-          myNote: myReaction?.note,
-          partnerNote: partnerReaction?.note,
-          followUp: outcome?.followUp?.resolve(_lang(context)),
-          closing: _isToday(data.item, today)
-              ? l10n.todayReactedCopy
-              : l10n.revealClosingPast,
-          onReact: _react,
-          onNote: () => _editNote(myReaction?.note),
+          onToggleReaction: (emoji, on) => unawaited(
+            _toggleReaction(data.item.activityId, emoji, on: on),
+          ),
+          onTalk: () => unawaited(
+            context.push(
+              Routes.discussion(data.item.activityId, focus: true),
+            ),
+          ),
         );
     }
   }
@@ -764,18 +593,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   static AnswerValue? _trimmed(AnswerValue? v) =>
       v == null ? null : AnswerRules.normalize(v);
 
-  static bool _isToday(ActivityItem item, DateTime today) {
-    final day = item.day;
-    return day == null ||
-        (day.year == today.year &&
-            day.month == today.month &&
-            day.day == today.day);
-  }
 
-  String _predictLabel(ActivityItem item, String partnerName) =>
-      item.format == AnswerFormat.text
-      ? context.l10n.predictionCta(partnerName)
-      : context.l10n.predictionCtaChoice(partnerName);
 }
 
 // ───────────────────────────── frame ─────────────────────────────
@@ -785,14 +603,12 @@ class _TopBar extends StatelessWidget {
     required this.onClose,
     required this.closeLabel,
     this.notice,
-    this.back = false,
     this.trailing,
   });
 
   final VoidCallback onClose;
   final String closeLabel;
   final String? notice;
-  final bool back;
   final Widget? trailing;
 
   @override
@@ -807,7 +623,7 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           AtchaIconButton(
-            icon: back ? AtchaIcons.back : AtchaIcons.close,
+            icon: AtchaIcons.close,
             semanticLabel: closeLabel,
             style: AtchaIconButtonStyle.glass,
             onPressed: onClose,
@@ -1124,49 +940,6 @@ class _Reassurance extends StatelessWidget {
   }
 }
 
-/// Step badge for the two-step prediction: `1 / 2 · CEVABIN`.
-class _StepEyebrow extends StatelessWidget {
-  const _StepEyebrow({
-    required this.step,
-    required this.label,
-    this.rose = false,
-  });
-
-  final int step;
-  final String label;
-  final bool rose;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      children: [
-        for (var i = 1; i <= 2; i++) ...[
-          if (i > 1) const SizedBox(width: AtchaSpace.xs),
-          AnimatedContainer(
-            duration: context.motion.base,
-            width: i == step ? AtchaSpace.lg + AtchaSpace.xs : AtchaSpace.sm,
-            height: AtchaSpace.xs + AtchaSpace.xxs,
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.pillAll,
-              color: i == step
-                  ? (rose ? colors.rose : colors.textPrimary)
-                  : colors.textPrimary.withValues(alpha: 0.2),
-            ),
-          ),
-        ],
-        const SizedBox(width: AtchaSpace.md),
-        Flexible(
-          child: Eyebrow.parts([
-            context.l10n.answerStepOf(step, 2),
-            label,
-          ], color: rose ? colors.rose : null),
-        ),
-      ],
-    );
-  }
-}
-
 class _ComposeBody extends StatelessWidget {
   const _ComposeBody({
     required this.header,
@@ -1175,7 +948,6 @@ class _ComposeBody extends StatelessWidget {
     required this.actionLabel,
     required this.onSubmit,
     this.actionIcon,
-    this.step,
     this.short = false,
   });
 
@@ -1185,9 +957,6 @@ class _ComposeBody extends StatelessWidget {
   final String actionLabel;
   final IconData? actionIcon;
   final VoidCallback? onSubmit;
-
-  /// Set on a prediction day: this is step 1 of 2.
-  final int? step;
 
   /// A pick (options, scale, people) rather than writing: the composer is
   /// placed in the free space, nearer the thumb.
@@ -1206,202 +975,17 @@ class _ComposeBody extends StatelessWidget {
           AtchaButton.primary(
             label: actionLabel,
             icon: actionIcon,
-            trailingIcon: step != null ? AtchaIcons.forward : null,
             onPressed: onSubmit,
           ),
         ],
       ),
       children: [
-        if (step != null) ...[
-          _StepEyebrow(step: step!, label: context.l10n.lockedYourCopy),
-          const SizedBox(height: AtchaSpace.xl),
-        ],
         header,
         const SizedBox(height: AtchaSpace.x2l),
         if (short) const Spacer(),
         composer,
         if (short) const Spacer(),
       ],
-    );
-  }
-}
-
-/// Your guess about your partner: the rose page. Their circle and the
-/// crystal ball lead and the question is asked about them; your own answer
-/// sits sealed above the options, so "mine" and "what I think they chose"
-/// can't be confused.
-class _GuessBody extends StatelessWidget {
-  const _GuessBody({
-    required this.item,
-    required this.prompt,
-    required this.myName,
-    required this.partnerName,
-    required this.yourAnswer,
-    required this.composer,
-    required this.actionLabel,
-    required this.onSubmit,
-    this.step,
-    this.onSkip,
-  });
-
-  final ActivityItem item;
-  final String prompt;
-  final String myName;
-  final String partnerName;
-  final String yourAnswer;
-  final Widget composer;
-  final String actionLabel;
-  final VoidCallback? onSubmit;
-  final int? step;
-  final VoidCallback? onSkip;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final l10n = context.l10n;
-    final inlineReassurance = MediaQuery.textScalerOf(context).scale(13) > 19.5;
-    return _Page(
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (!inlineReassurance) ...[
-            _Reassurance(text: l10n.guessPrivacy),
-            const SizedBox(height: AtchaSpace.md),
-          ],
-          AtchaButton.primary(
-            label: actionLabel,
-            icon: AtchaIcons.letter,
-            onPressed: onSubmit,
-          ),
-          if (onSkip != null)
-            AtchaButton.tertiary(
-              label: l10n.answerSkipGuess,
-              onPressed: onSkip,
-            ),
-        ],
-      ),
-      children: [
-        if (step != null)
-          _StepEyebrow(step: step!, label: l10n.lockedYourGuess, rose: true)
-        else
-          Eyebrow(l10n.predictionEyebrow, color: colors.rose),
-        const SizedBox(height: AtchaSpace.md),
-        Row(
-          children: [
-            SizedBox(
-              width: AtchaSpace.x4l + AtchaSpace.sm,
-              height: AtchaSpace.x3l + AtchaSpace.md,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned(
-                    left: 0,
-                    bottom: 0,
-                    child: Avatar(
-                      initial: partnerName,
-                      role: AvatarRole.partner,
-                      size: AtchaSpace.x3l - AtchaSpace.xs,
-                    ),
-                  ),
-                  const Positioned(
-                    right: -AtchaSpace.sm,
-                    top: -AtchaSpace.sm,
-                    child: ArtObject(
-                      AtchaObject.crystalBall,
-                      size: AtchaSpace.x3l + AtchaSpace.sm,
-                      tilt: 10,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  item.format == AnswerFormat.text
-                      ? l10n.guessTitleText(partnerName)
-                      : l10n.guessTitleChoice(partnerName),
-                  style: type.title2.copyWith(color: colors.textPrimary),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(prompt, style: type.callout.copyWith(color: colors.textSecondary)),
-        const SizedBox(height: AtchaSpace.md),
-        _YourSealedAnswer(name: myName, text: yourAnswer),
-        const SizedBox(height: AtchaSpace.lg),
-        composer,
-        if (inlineReassurance) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          _Reassurance(text: l10n.guessPrivacy),
-        ],
-      ],
-    );
-  }
-}
-
-/// Your own answer, already decided, shown small and sealed while you
-/// guess theirs: your ivory circle, "Senin cevabın", the words, a lock.
-class _YourSealedAnswer extends StatelessWidget {
-  const _YourSealedAnswer({required this.name, required this.text});
-
-  final String name;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return MergeSemantics(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.sm,
-          AtchaSpace.md,
-          AtchaSpace.sm,
-        ),
-        decoration: BoxDecoration(
-          color: colors.glass,
-          borderRadius: AtchaRadius.mdAll,
-          border: Border.all(color: colors.glassBorder),
-        ),
-        child: Row(
-          children: [
-            Avatar(initial: name, size: AtchaSpace.xl + AtchaSpace.xs),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.lockedYourCopy,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
-                  Text(
-                    text,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.bodyStrong.copyWith(color: colors.textPrimary),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Icon(
-              AtchaIcons.lock,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-              color: colors.textTertiary,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -1415,16 +999,12 @@ class _LockedBody extends StatelessWidget {
     required this.header,
     required this.partnerName,
     required this.yourText,
-    required this.predictionText,
     required this.partnerAnswered,
     required this.connected,
     required this.copy,
     required this.pending,
     required this.onRetry,
     required this.onEdit,
-    required this.onEditPrediction,
-    required this.predictLabel,
-    required this.onPredict,
     required this.onDone,
     this.onPlay,
     this.onMemory,
@@ -1433,16 +1013,12 @@ class _LockedBody extends StatelessWidget {
   final _FaceHeader header;
   final String partnerName;
   final String yourText;
-  final String? predictionText;
   final bool partnerAnswered;
   final bool connected;
   final String copy;
   final PendingAnswer? pending;
   final VoidCallback? onRetry;
   final VoidCallback onEdit;
-  final VoidCallback? onEditPrediction;
-  final String? predictLabel;
-  final VoidCallback onPredict;
   final VoidCallback onDone;
 
   /// "Beklerken": something to do together while your partner hasn't
@@ -1458,13 +1034,7 @@ class _LockedBody extends StatelessWidget {
     final status = _statusLine(context);
 
     return _Page(
-      bottom: predictLabel != null
-          ? AtchaButton.secondary(
-              label: predictLabel!,
-              icon: AtchaIcons.predict,
-              onPressed: onPredict,
-            )
-          : AtchaButton.secondary(label: l10n.commonDone, onPressed: onDone),
+      bottom: AtchaButton.secondary(label: l10n.commonDone, onPressed: onDone),
       children: [
         header.small,
         const SizedBox(height: AtchaSpace.x2l),
@@ -1549,13 +1119,6 @@ class _LockedBody extends StatelessWidget {
                   style: type.body.copyWith(color: colors.textPrimary),
                 ),
               ),
-              if (predictionText != null) ...[
-                const SizedBox(height: AtchaSpace.lg),
-                _PredictionPeek(
-                  text: predictionText!,
-                  onEdit: onEditPrediction,
-                ),
-              ],
             ],
           ),
         ),
@@ -1609,59 +1172,6 @@ class _LockedBody extends StatelessWidget {
         onRetry: onRetry,
       ),
     };
-  }
-}
-
-class _PredictionPeek extends StatelessWidget {
-  const _PredictionPeek({required this.text, this.onEdit});
-
-  final String text;
-  final VoidCallback? onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final l10n = context.l10n;
-    return Container(
-      padding: const EdgeInsetsDirectional.only(start: AtchaSpace.md),
-      decoration: BoxDecoration(
-        border: BorderDirectional(
-          start: BorderSide(color: colors.rose, width: AtchaSpace.xxs),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: MergeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.predictionYours,
-                    style: type.caption.copyWith(color: colors.rose),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    l10n.quoted(text),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.body.copyWith(color: colors.textPrimary),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (onEdit != null)
-            AtchaButton.tertiary(
-              label: l10n.answerEdit,
-              compact: true,
-              onPressed: onEdit,
-            ),
-        ],
-      ),
-    );
   }
 }
 
@@ -1729,34 +1239,31 @@ class _RevealReadyBody extends StatelessWidget {
 // ───────────────────────────── revealed ─────────────────────────────
 
 /// After the reveal: the two voices (unveiled by the ceremony the first
-/// time), what they share, the guesses, your reaction landing, the notes,
-/// the talk prompt and the day's closing line.
-class _RevealedBody extends StatelessWidget {
+/// time), whether they matched, your reactions (any emoji, as many as you
+/// like) and the way into the conversation about it.
+class _RevealedBody extends ConsumerWidget {
   const _RevealedBody({
     super.key,
     required this.header,
+    required this.activityId,
     required this.myName,
     required this.partnerName,
+    required this.partnerId,
     required this.yourText,
     required this.partnerText,
     required this.short,
     required this.same,
     required this.animate,
     required this.onRevealed,
-    required this.predictions,
-    required this.myReaction,
-    required this.partnerReaction,
-    required this.myNote,
-    required this.partnerNote,
-    required this.followUp,
-    required this.closing,
-    required this.onReact,
-    required this.onNote,
+    required this.onToggleReaction,
+    required this.onTalk,
   });
 
   final _FaceHeader header;
+  final String activityId;
   final String myName;
   final String partnerName;
+  final String? partnerId;
   final String yourText;
   final String partnerText;
 
@@ -1765,42 +1272,15 @@ class _RevealedBody extends StatelessWidget {
   final bool? same;
   final bool animate;
   final VoidCallback onRevealed;
-  final Widget? predictions;
-  final AtchaReaction? myReaction;
-  final AtchaReaction? partnerReaction;
-  final String? myNote;
-  final String? partnerNote;
-  final String? followUp;
-  final String closing;
-  final ValueChanged<AtchaReaction?> onReact;
-  final VoidCallback onNote;
+  final void Function(String emoji, bool on) onToggleReaction;
+  final VoidCallback onTalk;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final reacted = myReaction != null || myNote != null;
-
-    final reactions = ReactionBar(
-      selected: myReaction,
-      onChanged: onReact,
-      partnerName: partnerName,
-      partnerReaction: partnerReaction,
-    );
-    // Tertiary buttons carry their own inset; pull the label to the gutter.
-    final note = Transform.translate(
-      offset: const Offset(-AtchaSpace.md, 0),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: AtchaButton.tertiary(
-          label: myNote == null ? l10n.revealAddNote : l10n.revealEditNote,
-          icon: myNote == null ? AtchaIcons.add : null,
-          compact: true,
-          onPressed: onNote,
-        ),
-      ),
-    );
+    final discussion = ref.watch(discussionProvider(activityId)).value;
+    final reactions = discussion?.summary.reactions ?? const <ReactionSummary>[];
+    final messages = discussion?.messages.length ?? 0;
 
     final after = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1809,51 +1289,26 @@ class _RevealedBody extends StatelessWidget {
           const SizedBox(height: AtchaSpace.xl),
           AgreeLine(same: same!),
         ],
-        if (partnerNote != null) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          _Note(label: [l10n.revealNoteLabel, partnerName], text: partnerNote!),
-        ],
-        if (myNote != null) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          _Note(label: [l10n.revealNoteLabel, l10n.you], text: myNote!),
-        ],
-        if (predictions != null) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          GlassSurface(
-            padding: const EdgeInsets.all(AtchaSpace.xl),
-            child: predictions!,
-          ),
-        ],
         const SizedBox(height: AtchaSpace.xl),
-        if (!reacted) ...[
-          Text(
-            l10n.todayRevealedCopy,
-            style: type.bodySmall.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-        ],
-        reactions,
-        const SizedBox(height: AtchaSpace.xs),
-        note,
-        if (followUp != null && followUp!.isNotEmpty) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          TalkPromptCard(question: followUp!),
-        ],
-        if (reacted) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              closing,
-              textAlign: TextAlign.center,
-              style: type.momentSmall.copyWith(
-                color: colors.textPrimary,
-                fontSize: type.title2.fontSize,
-                height: type.title2.height,
+        EmojiReactionBar(
+          reactions: [
+            for (final r in reactions)
+              AtchaEmojiReaction(
+                emoji: r.emoji,
+                count: r.count,
+                mine: r.mine,
+                partner: partnerId != null && r.userIds.contains(partnerId),
               ),
-            ),
-          ),
-        ],
+          ],
+          partnerName: partnerName,
+          onToggle: onToggleReaction,
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        AtchaButton.primary(
+          label: messages > 0 ? l10n.todayTalkWithCount(messages) : l10n.todayTalk,
+          icon: AtchaIcons.talk,
+          onPressed: onTalk,
+        ),
       ],
     );
 
@@ -1871,7 +1326,6 @@ class _RevealedBody extends StatelessWidget {
             label: l10n.you,
             role: AvatarRole.you,
             text: yourText,
-            reaction: myReaction,
             short: short,
           ),
           theirs: VoiceCard(
@@ -1879,39 +1333,11 @@ class _RevealedBody extends StatelessWidget {
             label: partnerName,
             role: AvatarRole.partner,
             text: partnerText,
-            reaction: partnerReaction,
             short: short,
           ),
           after: after,
         ),
       ],
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.label, required this.text});
-
-  final List<String> label;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Eyebrow.parts(label),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            text,
-            style: context.type.body.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

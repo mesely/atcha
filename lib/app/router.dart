@@ -12,6 +12,8 @@ import '../features/couple/presentation/join_screen.dart';
 import '../features/custom_question/presentation/ask_screen.dart';
 import '../features/dates/presentation/date_ideas_screen.dart';
 import '../features/dates/presentation/important_dates_screen.dart';
+import '../features/discuss/presentation/discuss_screen.dart';
+import '../features/discuss/presentation/discussion_screen.dart';
 import '../features/guides/presentation/guide_screen.dart';
 import '../features/guides/presentation/guide_session_screen.dart';
 import '../features/guides/presentation/guides_screen.dart';
@@ -38,6 +40,7 @@ import '../features/settings/presentation/profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/us/presentation/us_screen.dart';
+import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
 
@@ -57,7 +60,14 @@ abstract final class Routes {
   ).toString();
   static const connected = '/connected';
   static const today = '/today';
+
+  /// Keşfet (the path stays `/play` for links already out there).
   static const play = '/play';
+  static const explore = play;
+  static const discuss = '/discuss';
+
+  /// Anılar: the memories timeline, a tab.
+  static const timeline = '/memories';
   static const us = '/us';
   static const open = '/open';
   static const settings = '/settings';
@@ -74,6 +84,12 @@ abstract final class Routes {
   static const profile = '/settings/profile';
 
   static String game(String gameTypeId) => '/play/game/$gameTypeId';
+
+  /// One activity's result and conversation; [focus] opens the keyboard.
+  static String discussion(String activityId, {bool focus = false}) => Uri(
+    path: '/discussion/$activityId',
+    queryParameters: focus ? {'focus': '1'} : null,
+  ).toString();
   static String session(String activityId) => '/play/session/$activityId';
   static String memory(String memoryId) => '/memories/$memoryId';
   static String editMemory(String memoryId) => '/memories/$memoryId/edit';
@@ -329,8 +345,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             _page(state, const ImportantDatesScreen()),
       ),
       GoRoute(
-        path: Routes.memories,
-        pageBuilder: (context, state) => _page(state, const MemoriesScreen()),
+        path: '/discussion/:activityId',
+        pageBuilder: (context, state) => _page(
+          state,
+          DiscussionScreen(
+            activityId: state.pathParameters['activityId']!,
+            focusComposer: state.uri.queryParameters['focus'] == '1',
+          ),
+        ),
       ),
       GoRoute(
         path: Routes.newMemory,
@@ -386,6 +408,24 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: Routes.discuss,
+                pageBuilder: (context, state) =>
+                    _page(state, const DiscussScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.timeline,
+                pageBuilder: (context, state) =>
+                    _page(state, const MemoriesScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: Routes.us,
                 pageBuilder: (context, state) => _page(state, const UsScreen()),
               ),
@@ -402,15 +442,26 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// The three-tab frame around Bugün / Oyna / Biz.
-class AppShell extends StatelessWidget {
+/// The five-tab frame: Bugün, Keşfet, Konuş, Anılar, Biz. Each tab keeps
+/// its own navigation stack and state (an indexed stack): switching never
+/// rebuilds or refetches a tab; tabs refresh themselves when shown again
+/// after a while ([appTabProvider]).
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final tab = AppTab.values[shell.currentIndex];
+    // Deep links and redirects change the branch too: keep the provider in
+    // step after the frame.
+    if (ref.read(appTabProvider) != tab) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(appTabProvider.notifier).show(tab);
+      });
+    }
     return Scaffold(
       // Tab content scrolls under the glass navigation bar.
       extendBody: true,
@@ -422,14 +473,22 @@ class AppShell extends StatelessWidget {
       ),
       bottomNavigationBar: AtchaNavBar(
         currentIndex: shell.currentIndex,
-        onSelected: (index) => shell.goBranch(
-          index,
-          // Tapping the active tab returns it to its root.
-          initialLocation: index == shell.currentIndex,
-        ),
+        onSelected: (index) {
+          ref.read(appTabProvider.notifier).show(AppTab.values[index]);
+          shell.goBranch(
+            index,
+            // Tapping the active tab returns it to its root.
+            initialLocation: index == shell.currentIndex,
+          );
+        },
         destinations: [
           AtchaNavDestination(icon: AtchaIcons.today, label: l10n.navToday),
-          AtchaNavDestination(icon: AtchaIcons.play, label: l10n.navPlay),
+          AtchaNavDestination(icon: AtchaIcons.explore, label: l10n.navExplore),
+          AtchaNavDestination(icon: AtchaIcons.discuss, label: l10n.navDiscuss),
+          AtchaNavDestination(
+            icon: AtchaIcons.timeline,
+            label: l10n.navTimeline,
+          ),
           AtchaNavDestination(icon: AtchaIcons.us, label: l10n.navUs),
         ],
       ),

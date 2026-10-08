@@ -128,22 +128,7 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
       pending: pending,
     );
     _completionTracked = data.phase == SessionPhase.results;
-    return _withAnswers(data);
-  }
-
-  /// Your answers always; both once revealed (needed for the results).
-  Future<GameRoundData> _withAnswers(GameRoundData data) async {
-    final ids = [
-      for (final i in data.session.items)
-        if (i.status.myAnswered || i.status.revealed || i.status.bothAnswered)
-          i.id,
-    ];
-    final rows = await _repo.fetchAnswers(ids);
-    final byItem = <String, Map<String, AnswerRecord>>{};
-    for (final r in rows) {
-      (byItem[r.itemId] ??= {})[r.userId] = r;
-    }
-    return data.copyWith(answers: byItem);
+    return data;
   }
 
   /// Re-reads the round. Keeps what is on screen when the network fails.
@@ -155,7 +140,7 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
     }
     try {
       final session = await _repo.fetchSession(activityId);
-      final next = await _withAnswers(current.copyWith(session: session));
+      final next = (state.value ?? current).copyWith(session: session);
       if (!ref.mounted) return;
       state = AsyncData(next);
       _trackCompletion(current, next);
@@ -164,24 +149,36 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
     }
   }
 
-  /// Queues your answer (and guess) for [item]. Returns at once: the round
-  /// moves on while the outbox delivers, offline included.
-  Future<void> submit(
-    ActivityItem item,
-    AnswerValue value, {
-    AnswerValue? prediction,
-  }) async {
+  /// Queues your answer for [item]. Returns at once: the round moves on
+  /// while the outbox delivers, offline included.
+  Future<void> submit(ActivityItem item, AnswerValue value) async {
     final current = state.value;
     if (current == null || current.sent.contains(item.id)) return;
+    final sent = {...current.sent, item.id};
     state = AsyncData(
-      current.copyWith(
-        sent: {...current.sent, item.id},
-        pending: {...current.pending, item.id},
-      ),
+      current.copyWith(sent: sent, pending: {...current.pending, item.id}),
     );
     await ref
         .read(answerOutboxProvider)
-        .submit(itemId: item.id, value: value, prediction: prediction);
+        .submit(itemId: item.id, value: value);
+    final slot = current.session.dailySlot;
+    if (slot != null &&
+        current.session.items.every((i) => sent.contains(i.id))) {
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              slot == 'quiz'
+                  ? AnalyticsEvent.todayQuizCompleted
+                  : AnalyticsEvent.todayGameCompleted,
+              props: {
+                AnalyticsProp.gameType: current.session.gameTypeId,
+                AnalyticsProp.packId: current.session.packId,
+                AnalyticsProp.slot: slot,
+              },
+            ),
+      );
+    }
     unawaited(
       ref
           .read(analyticsProvider)
@@ -196,17 +193,20 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
     _follow(item.id);
   }
 
-  /// Watches one item's outbox entry: delivered → refresh; refused → the
-  /// item is answerable again.
+  /// Watches one item's outbox entry: refused → the item is answerable
+  /// again. Delivery needs no round trip until the last answer is in: then
+  /// one refresh moves the round on to its result.
   void _follow(String itemId) {
     final sub = ref.read(answerOutboxProvider).watch(itemId).listen((p) {
       final current = state.value;
       if (p == null || current == null || !ref.mounted) return;
       if (p.delivered && current.pending.contains(itemId)) {
-        state = AsyncData(
-          current.copyWith(pending: {...current.pending}..remove(itemId)),
+        final pending = {...current.pending}..remove(itemId);
+        state = AsyncData(current.copyWith(pending: pending));
+        final allSent = current.session.items.every(
+          (i) => current.sent.contains(i.id),
         );
-        unawaited(refresh());
+        if (pending.isEmpty && allSent) unawaited(refresh());
       } else if (p.failed && !p.failure!.isTransient) {
         state = AsyncData(
           current.copyWith(

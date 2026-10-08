@@ -43,6 +43,15 @@ abstract final class AtchaIcons {
   /// Oyna: a puzzle piece. Games here are about two people fitting together, not chance (dice) or competition (gamepad).
   static const IconData play = FPhosphorIcons.puzzlePiece;
 
+  /// Keşfet: optional depth (quizzes, games, topics, guides, date ideas).
+  static const IconData explore = FPhosphorIcons.compassRose;
+
+  /// Konuş: what you answered together and the conversations on it.
+  static const IconData discuss = FPhosphorIcons.chatsCircle;
+
+  /// Anılar: photos and memories on a timeline.
+  static const IconData timeline = FPhosphorIcons.images;
+
   /// Biz: two overlapping circles, the brand motif.
   static const IconData us = FPhosphorIcons.intersect;
 
@@ -241,6 +250,9 @@ abstract final class AtchaIcons {
   // Fill: selected and active states.
   static const IconData todayFill = FPhosphorFillIcons.sun;
   static const IconData playFill = FPhosphorFillIcons.puzzlePiece;
+  static const IconData exploreFill = FPhosphorFillIcons.compassRose;
+  static const IconData discussFill = FPhosphorFillIcons.chatsCircle;
+  static const IconData timelineFill = FPhosphorFillIcons.images;
   static const IconData usFill = FPhosphorFillIcons.intersect;
   static const IconData heartFill = FPhosphorFillIcons.heart;
   static const IconData meTooFill = FPhosphorFillIcons.hand;
@@ -267,6 +279,21 @@ abstract final class AtchaIcons {
       FPhosphorDuotoneIcons.puzzlePiece,
     ),
     (
+      FPhosphorIcons.compassRose,
+      FPhosphorFillIcons.compassRose,
+      FPhosphorDuotoneIcons.compassRose,
+    ),
+    (
+      FPhosphorIcons.chatsCircle,
+      FPhosphorFillIcons.chatsCircle,
+      FPhosphorDuotoneIcons.chatsCircle,
+    ),
+    (
+      FPhosphorIcons.images,
+      FPhosphorFillIcons.images,
+      FPhosphorDuotoneIcons.images,
+    ),
+    (
       FPhosphorIcons.intersect,
       FPhosphorFillIcons.intersect,
       FPhosphorDuotoneIcons.intersect,
@@ -281,11 +308,6 @@ abstract final class AtchaIcons {
       FPhosphorIcons.lightbulb,
       FPhosphorFillIcons.lightbulb,
       FPhosphorDuotoneIcons.lightbulb,
-    ),
-    (
-      FPhosphorIcons.chatsCircle,
-      FPhosphorFillIcons.chatsCircle,
-      FPhosphorDuotoneIcons.chatsCircle,
     ),
     (
       FPhosphorIcons.smiley,
@@ -463,11 +485,6 @@ abstract final class AtchaIcons {
       FPhosphorIcons.imageSquare,
       FPhosphorFillIcons.imageSquare,
       FPhosphorDuotoneIcons.imageSquare,
-    ),
-    (
-      FPhosphorIcons.images,
-      FPhosphorFillIcons.images,
-      FPhosphorDuotoneIcons.images,
     ),
     (
       FPhosphorIcons.camera,

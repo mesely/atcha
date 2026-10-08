@@ -53,8 +53,10 @@ class MemoryMosaic extends StatelessWidget {
       ? 3
       : 2;
 
-  @override
-  Widget build(BuildContext context) {
+  /// The gallery's rows (month dividers and tile rows) for [width], in
+  /// order. Cheap: these are descriptions; a lazy list builds only the ones
+  /// on screen, so photos below the fold are never fetched or decoded.
+  List<Widget> rows(double width) {
     final months = <(DateTime, List<Memory>)>[];
     for (final m in memories) {
       final key = DateTime(m.happenedOn.year, m.happenedOn.month);
@@ -64,63 +66,68 @@ class MemoryMosaic extends StatelessWidget {
         months.last.$2.add(m);
       }
     }
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final n = columnsFor(width);
-        var featureUsed = false;
-        var index = 0;
-        var pattern = 0;
-        final children = <Widget>[];
-        for (final (i, (month, items)) in months.indexed) {
-          children.add(
-            Padding(
-              padding: EdgeInsets.only(
-                top: i == 0 ? 0 : AtchaSpace.x2l,
-                bottom: AtchaSpace.lg,
-              ),
-              child: _MonthDivider(month: month, count: items.length),
-            ),
-          );
-          final queue = [...items];
-          final rows = <Widget>[];
-          while (queue.isNotEmpty) {
-            if (!featureUsed && queue.first.photos.isNotEmpty) {
-              featureUsed = true;
-              rows.add(_featureRow(queue.removeAt(0), width, n, index++));
-              continue;
-            }
-            featureUsed = true;
-            final kind = pattern % 4;
-            pattern++;
-            final wantsTrio = kind == 0 || kind == 2;
-            if (wantsTrio && queue.length >= 3) {
-              final take = queue.take(3).toList();
-              queue.removeRange(0, 3);
-              rows.add(_trioRow(take, width, n, mirrored: kind == 2, index));
-              index += 3;
-            } else if (queue.length >= n) {
-              final take = queue.take(n).toList();
-              queue.removeRange(0, n);
-              rows.add(_evenRow(take, width, n, index));
-              index += n;
-            } else {
-              final take = [...queue];
-              queue.clear();
-              rows.add(_evenRow(take, width, n, index));
-              index += take.length;
-            }
-          }
-          for (final (r, row) in rows.indexed) {
-            if (r > 0) children.add(const SizedBox(height: _gap));
-            children.add(row);
+    final n = columnsFor(width);
+    var featureUsed = false;
+    var index = 0;
+    var pattern = 0;
+    final children = <Widget>[];
+    for (final (i, (month, items)) in months.indexed) {
+      children.add(
+        Padding(
+          padding: EdgeInsets.only(
+            top: i == 0 ? 0 : AtchaSpace.x2l,
+            bottom: AtchaSpace.lg,
+          ),
+          child: _MonthDivider(month: month, count: items.length),
+        ),
+      );
+      final queue = [...items];
+      var first = true;
+      while (queue.isNotEmpty) {
+        final Widget row;
+        if (!featureUsed && queue.first.photos.isNotEmpty) {
+          featureUsed = true;
+          row = _featureRow(queue.removeAt(0), width, n, index++);
+        } else {
+          featureUsed = true;
+          final kind = pattern % 4;
+          pattern++;
+          final wantsTrio = kind == 0 || kind == 2;
+          if (wantsTrio && queue.length >= 3) {
+            final take = queue.take(3).toList();
+            queue.removeRange(0, 3);
+            row = _trioRow(take, width, n, mirrored: kind == 2, index);
+            index += 3;
+          } else if (queue.length >= n) {
+            final take = queue.take(n).toList();
+            queue.removeRange(0, n);
+            row = _evenRow(take, width, n, index);
+            index += n;
+          } else {
+            final take = [...queue];
+            queue.clear();
+            row = _evenRow(take, width, n, index);
+            index += take.length;
           }
         }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
+        children.add(
+          first
+              ? row
+              : Padding(padding: const EdgeInsets.only(top: _gap), child: row),
         );
-      },
+        first = false;
+      }
+    }
+    return children;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: rows(constraints.maxWidth),
+      ),
     );
   }
 
@@ -663,6 +670,27 @@ class _MonthDivider extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// [MemoryMosaic] as a lazy sliver: rows are built (and their photos
+/// signed and decoded) only as they scroll into view.
+class SliverMemoryMosaic extends StatelessWidget {
+  const SliverMemoryMosaic({super.key, required this.mosaic});
+
+  final MemoryMosaic mosaic;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverLayoutBuilder(
+      builder: (context, constraints) {
+        final rows = mosaic.rows(constraints.crossAxisExtent);
+        return SliverList.builder(
+          itemCount: rows.length,
+          itemBuilder: (context, i) => rows[i],
+        );
+      },
     );
   }
 }

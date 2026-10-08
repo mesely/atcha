@@ -9,28 +9,28 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../discuss/presentation/discussion_screen.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/game_session.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
-import 'widgets/round_results.dart';
 import 'widgets/rounds/round_composer.dart';
 import 'widgets/rounds/round_look.dart';
 import 'widgets/rounds/round_stage.dart';
 import 'widgets/rounds/round_turn.dart';
 import 'widgets/rounds/round_waiting.dart';
 
-/// How often a waiting round asks whether the partner has played.
+/// How often a round with answers still on their way re-checks.
 const roundStatusPollInterval = Duration(seconds: 20);
 
-/// A round: each family plays in its own grammar (split halves, the two of
-/// you, flags, a story, a meter…); prediction items take your answer and
-/// your guess of your partner's in two clearly different steps. Then you
-/// wait for your partner and open the results together, card by card.
-/// Answers go through the outbox, so the round moves on offline and nothing
-/// typed is lost.
+/// A round of five: one screen, one item after another (each family in its
+/// own grammar), a light `2/5` in the corner. Once your answers are in, the
+/// same screen becomes the round's result: both answers side by side (your
+/// partner's as they arrive), reactions and your conversation about it.
+/// Answers go through the outbox, so the round moves on offline and
+/// nothing picked is lost.
 class SessionScreen extends ConsumerStatefulWidget {
   const SessionScreen({super.key, required this.activityId});
 
@@ -41,11 +41,10 @@ class SessionScreen extends ConsumerStatefulWidget {
 }
 
 class _SessionScreenState extends ConsumerState<SessionScreen> {
-  // Everything typed or picked is kept per item and step, so the next card
-  // never starts with the last one's choice, even for a frame.
-  final _values = <(String, RoundStep), AnswerValue?>{};
-  final _texts = <(String, RoundStep), TextEditingController>{};
-  final _steps = <String, int>{};
+  // Everything typed or picked is kept per item, so the next card never
+  // starts with the last one's choice, even for a frame.
+  final _values = <String, AnswerValue?>{};
+  final _texts = <String, TextEditingController>{};
   final _sending = <String>{};
 
   Timer? _poll;
@@ -72,56 +71,31 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     super.dispose();
   }
 
-  void _syncPolling(SessionPhase? phase) {
-    final polling = phase == SessionPhase.waiting;
-    if (polling && _poll == null) {
+  /// Polls only while your own answers are still on their way; after that
+  /// the result screen follows the partner itself.
+  void _syncPolling(bool waitingForDelivery) {
+    if (waitingForDelivery && _poll == null) {
       _poll = Timer.periodic(
         roundStatusPollInterval,
         (_) => unawaited(_controller.refresh()),
       );
-    } else if (!polling && _poll != null) {
+    } else if (!waitingForDelivery && _poll != null) {
       _poll!.cancel();
       _poll = null;
     }
   }
 
-  TextEditingController _text(String itemId, RoundStep step) =>
-      _texts.putIfAbsent((itemId, step), TextEditingController.new);
+  TextEditingController _text(String itemId) =>
+      _texts.putIfAbsent(itemId, TextEditingController.new);
 
-  Future<void> _advance(RoundLook look, ActivityItem item) async {
-    final steps = roundSteps(look, item);
-    final at = (_steps[item.id] ?? 0).clamp(0, steps.length - 1);
-    if (_values[(item.id, steps[at])] == null || _sending.contains(item.id)) {
-      return;
-    }
-    if (at < steps.length - 1) {
-      unawaited(AtchaHaptics.selection());
-      setState(() => _steps[item.id] = at + 1);
-      return;
-    }
-    final value = _values[(item.id, RoundStep.answer)];
-    if (value == null) return;
-    final guess = item.mode == CompareMode.predict
-        ? _values[(item.id, RoundStep.guess)]
-        : null;
+  Future<void> _send(ActivityItem item) async {
+    final value = _values[item.id];
+    if (value == null || _sending.contains(item.id)) return;
     unawaited(AtchaHaptics.light());
     setState(() => _sending.add(item.id));
-    await _controller.submit(
-      item,
-      AnswerRules.normalize(value),
-      prediction: guess == null ? null : AnswerRules.normalize(guess),
-    );
+    await _controller.submit(item, AnswerRules.normalize(value));
     // A refused answer makes the item answerable again.
     if (mounted) setState(() => _sending.remove(item.id));
-  }
-
-  void _back(ActivityItem? item) {
-    final at = item == null ? 0 : (_steps[item.id] ?? 0);
-    if (item != null && at > 0) {
-      setState(() => _steps[item.id] = at - 1);
-      return;
-    }
-    unawaited(Navigator.of(context).maybePop());
   }
 
   @override
@@ -133,8 +107,10 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final online = ref.watch(isOnlineProvider);
     final data = round.value;
     final phase = data?.phase;
+    final delivering =
+        phase != null && phase != SessionPhase.play && data!.pending.isNotEmpty;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _syncPolling(phase);
+      if (mounted) _syncPolling(delivering);
     });
 
     if (data == null) {
@@ -149,8 +125,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                 title: l10n.sessionNotFoundTitle,
                 motif: AtchaStateKind.missing,
                 message: l10n.sessionNotFoundBody,
-                actionLabel: l10n.sessionBackToPlay,
-                onAction: () => context.go(Routes.play),
+                actionLabel: l10n.commonDone,
+                onAction: () => context.go(Routes.today),
               )
             else
               ErrorState(
@@ -184,57 +160,48 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     );
 
     final Widget body;
-    switch (phase!) {
-      case SessionPhase.play:
-        final item = nextItem(data.session, data.sent)!;
-        body = _buildPlay(
-          context,
-          data,
-          item,
-          look: look,
-          gameTitle: gameTitle,
-          myName: myName,
-          partnerName: partnerName,
-        );
-      case SessionPhase.waiting:
-        body = RoundWaiting(
-          look: look,
-          gameTitle: gameTitle,
-          partnerName: partnerName,
-          total: data.session.items.length,
-          partnerDone: data.session.partnerAnsweredCount,
-          pending: data.pending.isNotEmpty,
-          offline: !online,
-          onExit: () => unawaited(Navigator.of(context).maybePop()),
-          bottom: AtchaButton.secondary(
-            label: l10n.sessionBackToPlay,
-            onPressed: () => context.go(Routes.play),
-          ),
-        );
-      case SessionPhase.results:
-        body = RoundResults(
-          data: data,
-          look: look,
-          gameTitle: gameTitle,
-          myName: myName,
-          partnerName: partnerName,
-          onRefresh: _controller.refresh,
-          onPlayAgain: () =>
-              context.pushReplacement(Routes.game(data.session.gameTypeId)),
-          onBackToPlay: () => context.go(Routes.play),
-          onOpenItem: (id) async {
-            await context.push(Routes.answer(id));
-            if (mounted) unawaited(_controller.refresh());
-          },
-        );
+    if (phase == SessionPhase.play) {
+      final item = nextItem(data.session, data.sent)!;
+      body = _buildPlay(
+        context,
+        data,
+        item,
+        look: look,
+        gameTitle: gameTitle,
+        myName: myName,
+        partnerName: partnerName,
+      );
+    } else if (delivering) {
+      // Your last answers are still on their way: the result opens once
+      // the server has them all.
+      body = RoundWaiting(
+        look: look,
+        gameTitle: gameTitle,
+        partnerName: partnerName,
+        total: data.session.items.length,
+        partnerDone: data.session.partnerAnsweredCount,
+        pending: true,
+        offline: !online,
+        onExit: () => unawaited(Navigator.of(context).maybePop()),
+        bottom: AtchaButton.secondary(
+          label: l10n.commonDone,
+          onPressed: () => unawaited(Navigator.of(context).maybePop()),
+        ),
+      );
+    } else {
+      body = DiscussionScreen(activityId: widget.activityId);
     }
-    // The turn hand-off: the last card gives way to the sealed deck, the
-    // deck to the results.
+    // The hand-off from the last card to the result: a short cross-fade.
     return AnimatedSwitcher(
-      duration: context.motion.slower,
+      duration: context.motion.base,
       switchInCurve: AtchaMotion.emphasizedDecelerate,
       switchOutCurve: AtchaMotion.emphasizedAccelerate,
-      child: KeyedSubtree(key: ValueKey(phase), child: body),
+      child: KeyedSubtree(
+        key: ValueKey(
+          phase == SessionPhase.play ? 'play' : (delivering ? 'wait' : 'done'),
+        ),
+        child: body,
+      ),
     );
   }
 
@@ -253,34 +220,27 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final total = data.session.items.length;
     final answered = answeredByMe(data.session, data.sent);
     final index = answered + 1;
-    final steps = roundSteps(look, item);
-    final stepIndex = (_steps[item.id] ?? 0).clamp(0, steps.length - 1);
-    final step = steps[stepIndex];
-    final current = _values[(item.id, step)];
+    final current = _values[item.id];
     final valid = AnswerRules.isValid(
       item,
       current == null ? null : AnswerRules.normalize(current),
     );
-    final last = stepIndex == steps.length - 1;
+    final last = index == total;
     // Quick-fire sends by itself; with a screen reader a button sends.
     final quick =
-        look.quickFire &&
-        steps.length == 1 &&
-        !MediaQuery.accessibleNavigationOf(context);
+        look.quickFire && !MediaQuery.accessibleNavigationOf(context);
 
     final turn = RoundTurn(
       look: look,
       item: item,
-      step: step,
       value: current,
-      onChanged: (v) => setState(() => _values[(item.id, step)] = v),
-      textController: _text(item.id, step),
+      onChanged: (v) => setState(() => _values[item.id] = v),
+      textController: _text(item.id),
       myName: myName,
       partnerName: partnerName,
       index: index,
       total: total,
-      sealed: stepIndex > 0 ? _values[(item.id, steps[0])] : null,
-      onCommit: quick ? () => _advance(look, item) : null,
+      onCommit: quick ? () => _send(item) : null,
     );
 
     final privacy = Row(
@@ -305,8 +265,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     return RoundStage(
       look: look,
       title: gameTitle,
-      back: stepIndex > 0,
-      onExit: () => _back(item),
+      onExit: () => unawaited(Navigator.of(context).maybePop()),
       presence: PartnerPresence(
         partnerName: partnerName,
         done: data.session.partnerAnsweredCount,
@@ -326,7 +285,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             AtchaButton.primary(
               label: last ? l10n.sessionSend : l10n.sessionNext,
               onPressed: valid && !_sending.contains(item.id)
-                  ? () => _advance(look, item)
+                  ? () => _send(item)
                   : null,
             ),
             const SizedBox(height: AtchaSpace.md),
@@ -336,7 +295,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       ),
       child: RoundSwitcher(
         child: KeyedSubtree(
-          key: ValueKey('${item.id}-${step.name}'),
+          key: ValueKey(item.id),
           child: RoundComposer(turn: turn),
         ),
       ),
@@ -355,9 +314,9 @@ class _RoundSkeleton extends StatelessWidget {
         children: [
           const SkeletonBox(width: 160, height: 12),
           const SizedBox(height: AtchaSpace.xl),
-          const SkeletonBox(height: 30),
+          const SkeletonBox(height: 26),
           const SizedBox(height: AtchaSpace.sm),
-          const SkeletonBox(width: 220, height: 30),
+          const SkeletonBox(width: 220, height: 26),
           const SizedBox(height: AtchaSpace.x2l),
           for (var i = 0; i < 3; i++) ...[
             const SkeletonBox(height: 56, radius: AtchaRadius.mdAll),

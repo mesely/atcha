@@ -27,55 +27,60 @@ class SupabaseTodayRepository implements TodayRepository {
   final SupabaseClient _client;
   final SharedPreferences _prefs;
 
-  static String cacheKey(String userId) => 'today.payload.v1.$userId';
+  static String cacheKey(String userId) => 'today.payload.v2.$userId';
 
-  static const _answerColumns =
-      'item_id, user_id, value, prediction, updated_at';
-  static const _reactionColumns = 'item_id, user_id, kind, note';
+  static const _answerColumns = 'item_id, user_id, value, updated_at';
 
   @override
   Future<TodayPayload> fetch({required String userId, String? timezone}) async {
     try {
-      final today =
-          ((await _client.rpc<Object?>(
-                    'get_today',
-                    params: {'p_timezone': timezone},
-                  ))!
-                  as Map)
-              .cast<String, Object?>();
-      final item = (today['item'] as Map?)?.cast<String, Object?>();
-      final itemId = item?['id'] as String?;
-      final answered = item?['my_answered'] == true;
-      final revealed = item?['revealed'] == true;
-
-      // Rows come back only as far as RLS allows: your own answer always,
-      // your partner's and the reactions only after both answered.
-      final empty = Future.value(const <Map<String, dynamic>>[]);
-      final rows = await Future.wait([
-        if (itemId != null && (answered || revealed))
-          _client.from('answers').select(_answerColumns).eq('item_id', itemId)
-        else
-          empty,
-        if (itemId != null && revealed)
-          _client
-              .from('reactions')
-              .select(_reactionColumns)
-              .eq('item_id', itemId)
-        else
-          empty,
-      ]);
-      final [answers, reactions] = rows;
-
-      final document = TodayPayload.document(
-        today: today,
-        answers: [for (final r in answers) r.cast<String, Object?>()],
-        reactions: [for (final r in reactions) r.cast<String, Object?>()],
-      );
+      Map<String, Object?> today;
+      try {
+        today =
+            ((await _client.rpc<Object?>(
+                      'get_today_all',
+                      params: {'p_timezone': timezone},
+                    ))!
+                    as Map)
+                .cast<String, Object?>();
+      } on PostgrestException catch (e) {
+        // A server without 20261008000100_simplify (PGRST202: no such
+        // function): the question alone, read the older way.
+        if (e.code != 'PGRST202') rethrow;
+        today = await _legacyToday(timezone);
+      }
+      final answers = [
+        for (final r in (today.remove('answers') as List?) ?? const [])
+          (r as Map).cast<String, Object?>(),
+      ];
+      final document = TodayPayload.document(today: today, answers: answers);
       await _prefs.setString(cacheKey(userId), jsonEncode(document));
       return TodayPayload.fromJson(document);
     } catch (e) {
       throw mapError(e);
     }
+  }
+
+  /// `get_today` plus the answer rows, for a backend that predates
+  /// `get_today_all`.
+  Future<Map<String, Object?>> _legacyToday(String? timezone) async {
+    final today =
+        ((await _client.rpc<Object?>(
+                  'get_today',
+                  params: {'p_timezone': timezone},
+                ))!
+                as Map)
+            .cast<String, Object?>();
+    final item = (today['item'] as Map?)?.cast<String, Object?>();
+    final itemId = item?['id'] as String?;
+    if (itemId != null &&
+        (item?['my_answered'] == true || item?['revealed'] == true)) {
+      today['answers'] = await _client
+          .from('answers')
+          .select(_answerColumns)
+          .eq('item_id', itemId);
+    }
+    return today;
   }
 
   @override

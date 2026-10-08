@@ -1,8 +1,13 @@
 import 'package:flutter/widgets.dart';
 
 /// The type scale. **Inter for everything**, Inter Display (the large
-/// optical size) for titles of 24 and up, and one deliberately limited
+/// optical size) for titles of 20 and up, and one deliberately limited
 /// serif style family ([moment]) for a handful of emotional hero moments.
+///
+/// Sizes follow mature consumer apps (iOS/Material body 15–17): caption 11,
+/// meta 12, secondary 13–14, body 15, buttons 15, card titles 16, section
+/// headings 18, page titles 22, a rare emotional hero 26–28. Hierarchy comes
+/// from weight, spacing, grouping and contrast as much as from size.
 ///
 /// Weights: 400 body, 500 emphasis and labels, 600 titles and buttons. 700
 /// is almost never used. Tracking is slightly negative on large sizes,
@@ -19,7 +24,7 @@ class AtchaType {
   /// Inter at the text optical size (400/500/600/700, italic 400).
   static const String sansFamily = 'Inter';
 
-  /// Inter Display: the large optical size (500/600), for 24 pt and up.
+  /// Inter Display: the large optical size (500/600), for 20 pt and up.
   static const String displayFamily = 'InterDisplay';
 
   /// Fraunces Light (soft, optical size 72): the moment serif.
@@ -107,42 +112,42 @@ class AtchaType {
   // -----------------------------------------------------------------------
   // The scale.
 
-  /// 36/42 Inter Display 600. The one big title on a screen: a hero
-  /// question, an onboarding step, a paywall headline.
+  /// 26/32 Inter Display 600. The one big title on a screen, used rarely:
+  /// an onboarding step, a paywall headline.
   TextStyle get display =>
-      _inter(36, 42, FontWeight.w600, tracking: -0.8, display: true);
+      _inter(26, 32, FontWeight.w600, tracking: -0.5, display: true);
 
-  /// 30/36 Inter Display 600. Tab and page titles.
+  /// 22/28 Inter Display 600. Tab and page titles.
   TextStyle get title1 =>
-      _inter(30, 36, FontWeight.w600, tracking: -0.6, display: true);
+      _inter(22, 28, FontWeight.w600, tracking: -0.35, display: true);
 
-  /// 24/30 Inter Display 600. Sheet titles, the question on a paper card.
+  /// 20/26 Inter Display 600. Sheet titles, the question on a paper card.
   TextStyle get title2 =>
-      _inter(24, 30, FontWeight.w600, tracking: -0.4, display: true);
+      _inter(20, 26, FontWeight.w600, tracking: -0.3, display: true);
 
-  /// 20/26 Inter 600. Section titles, card titles on large cards.
-  TextStyle get title3 => _inter(20, 26, FontWeight.w600, tracking: -0.3);
+  /// 18/24 Inter 600. Section headings.
+  TextStyle get title3 => _inter(18, 24, FontWeight.w600, tracking: -0.2);
 
-  /// 17/24 Inter 600. Card titles, list headings, emphasized rows.
-  TextStyle get headline => _inter(17, 24, FontWeight.w600, tracking: -0.15);
+  /// 16/22 Inter 600. Card titles, list headings, emphasized rows.
+  TextStyle get headline => _inter(16, 22, FontWeight.w600, tracking: -0.1);
 
-  /// 16/24 Inter 400. Body text, inputs. ≤ 34 em per line.
-  TextStyle get body => _inter(16, 24, FontWeight.w400);
+  /// 15/22 Inter 400. Body text, inputs. ≤ 34 em per line.
+  TextStyle get body => _inter(15, 22, FontWeight.w400);
 
-  /// 16/24 Inter 500. Emphasis inside body, selected option labels.
-  TextStyle get bodyStrong => _inter(16, 24, FontWeight.w500);
+  /// 15/22 Inter 500. Emphasis inside body, selected option labels.
+  TextStyle get bodyStrong => _inter(15, 22, FontWeight.w500);
 
-  /// 15/22 Inter 400. Supporting copy one step below body.
-  TextStyle get callout => _inter(15, 22, FontWeight.w400, tracking: -0.05);
+  /// 14/20 Inter 400. Supporting copy one step below body.
+  TextStyle get callout => _inter(14, 20, FontWeight.w400, tracking: -0.05);
 
-  /// 14/20 Inter 400. Secondary copy, row subtitles.
-  TextStyle get subhead => _inter(14, 20, FontWeight.w400, tracking: -0.05);
+  /// 13/18 Inter 400. Secondary copy, row subtitles.
+  TextStyle get subhead => _inter(13, 18, FontWeight.w400);
 
-  /// 13/18 Inter 400. Footnotes, legal, helper text.
-  TextStyle get footnote => _inter(13, 18, FontWeight.w400);
+  /// 12/16 Inter 400. Footnotes, legal, helper text, metadata.
+  TextStyle get footnote => _inter(12, 16, FontWeight.w400);
 
-  /// 12/16 Inter 500. Meta, timestamps, tab labels.
-  TextStyle get caption => _inter(12, 16, FontWeight.w500, tracking: 0.1);
+  /// 11/14 Inter 500. Captions, timestamps, tab labels.
+  TextStyle get caption => _inter(11, 14, FontWeight.w500, tracking: 0.1);
 
   /// 11/14 Inter 500, tracked. Rare uppercase labels; always through
   /// `trUpper` (the `Eyebrow` widget does it).
@@ -150,48 +155,48 @@ class AtchaType {
     11,
     14,
     FontWeight.w500,
-    tracking: 1.1,
+    tracking: 0.9,
     features: _overlineFeatures,
   );
 
-  /// 16/20 Inter 600. Button labels.
-  TextStyle get button => _inter(16, 20, FontWeight.w600, tracking: -0.1);
+  /// 15/20 Inter 600. Button labels.
+  TextStyle get button => _inter(15, 20, FontWeight.w600, tracking: -0.05);
 
-  /// 14/18 Inter 600. Compact buttons, pills, segmented controls.
-  TextStyle get buttonSmall => _inter(14, 18, FontWeight.w600);
+  /// 13/18 Inter 600. Compact buttons, pills, segmented controls.
+  TextStyle get buttonSmall => _inter(13, 18, FontWeight.w600);
 
-  /// 20/28 Inter 400. A revealed answer or a saved line, set as text the
+  /// 16/23 Inter 400. A revealed answer or a saved line, set as text the
   /// partner wrote (not a title).
-  TextStyle get quote => _inter(20, 28, FontWeight.w400, tracking: -0.2);
+  TextStyle get quote => _inter(16, 23, FontWeight.w400, tracking: -0.1);
 
   // -----------------------------------------------------------------------
   // Numbers.
 
-  /// 48/52 Inter Display 600, tabular. Stats, scores, milestones.
+  /// 34/38 Inter Display 600, tabular. Stats, scores, milestones.
   TextStyle get numeral => _inter(
-    48,
-    52,
+    34,
+    38,
     FontWeight.w600,
-    tracking: -1.2,
+    tracking: -0.8,
     display: true,
     features: _tabular,
   );
 
-  /// 32/36 Inter Display 600, tabular. `StatNumber` in a row of stats.
+  /// 24/28 Inter Display 600, tabular. `StatNumber` in a row of stats.
   TextStyle get number => _inter(
-    32,
-    36,
+    24,
+    28,
     FontWeight.w600,
-    tracking: -0.6,
+    tracking: -0.4,
     display: true,
     features: _tabular,
   );
 
-  /// 28/34 Inter Display 600, tabular, slashed zero. Invite and sign-in
+  /// 24/30 Inter Display 600, tabular, slashed zero. Invite and sign-in
   /// codes.
   TextStyle get code => _inter(
-    28,
-    34,
+    24,
+    30,
     FontWeight.w600,
     tracking: 1.5,
     display: true,
@@ -201,18 +206,18 @@ class AtchaType {
   // -----------------------------------------------------------------------
   // Moments: the expressive serif, for a handful of hero moments only.
 
-  /// 38/44 Fraunces Light. **Only** for the reveal headline, onboarding
+  /// 28/34 Fraunces Light. **Only** for the reveal headline, onboarding
   /// hero lines and a results headline. Never for buttons, lists, forms or
   /// navigation.
-  TextStyle get moment => _moment(38, 44, -0.6);
+  TextStyle get moment => _moment(28, 34, -0.4);
 
-  /// 30/36 Fraunces Light. A smaller moment line (a connect moment's
+  /// 22/28 Fraunces Light. A smaller moment line (a connect moment's
   /// subtitle, a pull-quote in the editorial history).
-  TextStyle get momentSmall => _moment(30, 36, -0.3);
+  TextStyle get momentSmall => _moment(22, 28, -0.2);
 
-  /// 112/112 Fraunces Display Light. The days-together number: the one hero
+  /// 64/66 Fraunces Display Light. The days-together number: the one hero
   /// count on a screen. Pair with [heroNumeralScaler].
-  TextStyle get heroNumeral => _moment(112, 112, -3, numeral: true);
+  TextStyle get heroNumeral => _moment(64, 66, -1.6, numeral: true);
 
   // -----------------------------------------------------------------------
   // Legacy names (kept so feature code compiles; prefer the scale above).
@@ -223,8 +228,8 @@ class AtchaType {
   /// Legacy: secondary copy. Now [subhead].
   TextStyle get bodySmall => subhead;
 
-  /// Legacy: button label. Now [button] at 15.
-  TextStyle get label => _inter(15, 20, FontWeight.w600, tracking: -0.05);
+  /// Legacy: button label. Now [button] at 14.
+  TextStyle get label => _inter(14, 20, FontWeight.w600, tracking: -0.05);
 
   /// Legacy: the uppercase register label. Now [overline].
   TextStyle get eyebrow => overline;

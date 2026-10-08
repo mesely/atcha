@@ -770,14 +770,6 @@ class _RevealState extends ConsumerState<_Reveal> {
     }
   }
 
-  Future<void> _react(AtchaReaction? reaction) async {
-    try {
-      await _controller.react(ReactionKind.parse(reaction?.apiValue));
-    } on Object catch (e) {
-      if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
-    }
-  }
-
   Future<void> _toggleSave() async {
     final next = !(_saved ?? false);
     setState(() {
@@ -908,15 +900,6 @@ class _RevealState extends ConsumerState<_Reveal> {
           text: quote(partner.value, me: false),
         ).atchaEntrance(index: 1),
         const SizedBox(height: AtchaSpace.xl),
-        ReactionBar(
-          selected: AtchaReaction.fromApi(data.myReaction?.kind?.wire),
-          partnerReaction: AtchaReaction.fromApi(
-            data.partnerReaction?.kind?.wire,
-          ),
-          partnerName: widget.partnerName,
-          onChanged: _react,
-        ),
-        const SizedBox(height: AtchaSpace.md),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: AtchaButton.tertiary(

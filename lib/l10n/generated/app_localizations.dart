@@ -6565,6 +6565,456 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Özel beta erişimi'**
   String get premiumPrivateBeta;
+
+  /// No description provided for @navExplore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet'**
+  String get navExplore;
+
+  /// No description provided for @navDiscuss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuş'**
+  String get navDiscuss;
+
+  /// No description provided for @navTimeline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar'**
+  String get navTimeline;
+
+  /// No description provided for @reactionChipSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{emoji}, {count} tepki: {who}'**
+  String reactionChipSemantics(String emoji, int count, String who);
+
+  /// No description provided for @reactionAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tepki ekle'**
+  String get reactionAdd;
+
+  /// No description provided for @reactionPickerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tepki seç'**
+  String get reactionPickerTitle;
+
+  /// No description provided for @reactionTypeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir emoji yaz'**
+  String get reactionTypeHint;
+
+  /// No description provided for @reactionGroupLove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sevgi'**
+  String get reactionGroupLove;
+
+  /// No description provided for @reactionGroupLaugh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kahkaha'**
+  String get reactionGroupLaugh;
+
+  /// No description provided for @reactionGroupFeel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duygular'**
+  String get reactionGroupFeel;
+
+  /// No description provided for @reactionGroupThink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşünceli'**
+  String get reactionGroupThink;
+
+  /// No description provided for @reactionGroupHands.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eller'**
+  String get reactionGroupHands;
+
+  /// No description provided for @reactionGroupParty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kutlama'**
+  String get reactionGroupParty;
+
+  /// No description provided for @reactionGroupThings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük şeyler'**
+  String get reactionGroupThings;
+
+  /// No description provided for @discussNotFoundTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuşma artık burada değil'**
+  String get discussNotFoundTitle;
+
+  /// No description provided for @discussNotFoundBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldırılmış ya da artık ikinizin alanında olmayabilir.'**
+  String get discussNotFoundBody;
+
+  /// No description provided for @discussComposerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ile konuş…'**
+  String discussComposerHint(String name);
+
+  /// No description provided for @discussAnswerFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.'**
+  String get discussAnswerFirst;
+
+  /// No description provided for @discussAnswerAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevapla'**
+  String get discussAnswerAction;
+
+  /// No description provided for @discussKindDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu'**
+  String get discussKindDaily;
+
+  /// No description provided for @discussKindCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizin sorunuz'**
+  String get discussKindCustom;
+
+  /// No description provided for @discussKindGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber'**
+  String get discussKindGuide;
+
+  /// No description provided for @discussKindQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz'**
+  String get discussKindQuiz;
+
+  /// No description provided for @discussKindGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun'**
+  String get discussKindGame;
+
+  /// No description provided for @discussSameCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı cevap: {same}/{total}'**
+  String discussSameCount(int same, int total);
+
+  /// No description provided for @discussPartnerPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz cevaplamadı'**
+  String discussPartnerPending(String name);
+
+  /// No description provided for @discussPartnerPendingShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'bekleniyor'**
+  String get discussPartnerPendingShort;
+
+  /// No description provided for @discussSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı yerdesiniz'**
+  String get discussSame;
+
+  /// No description provided for @discussDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı seçtiniz'**
+  String get discussDifferent;
+
+  /// No description provided for @discussThreadEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kimse yazmadı. İlk sözü sen söyle.'**
+  String get discussThreadEmpty;
+
+  /// No description provided for @discussToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get discussToday;
+
+  /// No description provided for @discussYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get discussYesterday;
+
+  /// No description provided for @discussThreadLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma'**
+  String get discussThreadLabel;
+
+  /// No description provided for @discussRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar gönder'**
+  String get discussRetry;
+
+  /// No description provided for @discussFailedRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderilemedi · Tekrar dene'**
+  String get discussFailedRetry;
+
+  /// No description provided for @discussSending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderiliyor…'**
+  String get discussSending;
+
+  /// No description provided for @discussSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get discussSend;
+
+  /// No description provided for @discussTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuş'**
+  String get discussTitle;
+
+  /// No description provided for @discussSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilenler'**
+  String get discussSaved;
+
+  /// No description provided for @discussSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte cevapladıklarınız ve üzerine konuştuklarınız.'**
+  String get discussSubtitle;
+
+  /// No description provided for @discussFilterAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get discussFilterAll;
+
+  /// No description provided for @discussFilterQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular'**
+  String get discussFilterQuestions;
+
+  /// No description provided for @discussFilterQuizzes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz'**
+  String get discussFilterQuizzes;
+
+  /// No description provided for @discussFilterGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get discussFilterGames;
+
+  /// No description provided for @discussEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada henüz bir şey yok'**
+  String get discussEmptyTitle;
+
+  /// No description provided for @discussEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sorusunu cevaplayınca burada belirir; üzerine birlikte konuşabilirsiniz.'**
+  String get discussEmptyBody;
+
+  /// No description provided for @discussEmptyFilteredBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu türden cevapladığınız bir şey henüz yok.'**
+  String get discussEmptyFilteredBody;
+
+  /// No description provided for @discussMessageCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} mesaj'**
+  String discussMessageCount(int count);
+
+  /// No description provided for @todayTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmaya başla'**
+  String get todayTalk;
+
+  /// No description provided for @todayTalkWithCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma · {count}'**
+  String todayTalkWithCount(int count);
+
+  /// No description provided for @todayQuizLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün Quiz\'i'**
+  String get todayQuizLabel;
+
+  /// No description provided for @todayGameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün Oyunu'**
+  String get todayGameLabel;
+
+  /// No description provided for @todayRoundStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla · {total} soru'**
+  String todayRoundStart(int total);
+
+  /// No description provided for @todayRoundContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et · {done}/{total}'**
+  String todayRoundContinue(int done, int total);
+
+  /// No description provided for @todayRoundWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bekleniyor'**
+  String todayRoundWaiting(String name);
+
+  /// No description provided for @todayRoundDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçlar açık · Konuşun'**
+  String get todayRoundDone;
+
+  /// No description provided for @todayRoundDoneTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçlar açık · {count} mesaj'**
+  String todayRoundDoneTalk(int count);
+
+  /// No description provided for @todayRoundTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu: {topic}'**
+  String todayRoundTopic(String topic);
+
+  /// No description provided for @todayRoundNeedsPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.'**
+  String get todayRoundNeedsPartner;
+
+  /// No description provided for @todayRoundNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için hazırlanamadı. Keşfet\'te başka şeyler var.'**
+  String get todayRoundNone;
+
+  /// No description provided for @todayRoundsSoloLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün quiz\'i ve oyunu'**
+  String get todayRoundsSoloLabel;
+
+  /// No description provided for @introSideBySide.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.'**
+  String get introSideBySide;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün ötesinde, canınız ne isterse.'**
+  String get exploreSubtitle;
+
+  /// No description provided for @exploreQuizzesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz\'ler'**
+  String get exploreQuizzesTitle;
+
+  /// No description provided for @exploreQuizzesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendiniz hakkında beşer soru; sonunda yan yana.'**
+  String get exploreQuizzesSubtitle;
+
+  /// No description provided for @exploreGamesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get exploreGamesTitle;
+
+  /// No description provided for @exploreGamesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beşer hızlı seçim. Aynı tarafta mısınız?'**
+  String get exploreGamesSubtitle;
+
+  /// No description provided for @bizMemoriesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılarınız'**
+  String get bizMemoriesTitle;
+
+  /// No description provided for @bizMemoriesDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarınız ve anılarınız, zaman tünelinde.'**
+  String get bizMemoriesDetail;
+
+  /// No description provided for @bizInsightsDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte neler biriktirdiniz, sakin bir bakış.'**
+  String get bizInsightsDetail;
+
+  /// No description provided for @bizPremiumTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha Premium'**
+  String get bizPremiumTitle;
+
+  /// No description provided for @bizPremiumActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için açık.'**
+  String get bizPremiumActive;
+
+  /// No description provided for @bizPremiumUpsell.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm konular, rehberler ve kendi sorularınız.'**
+  String get bizPremiumUpsell;
+
+  /// No description provided for @bizSettingsDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil, bildirimler, görünüm ve hesap.'**
+  String get bizSettingsDetail;
 }
 
 class _AppLocalizationsDelegate

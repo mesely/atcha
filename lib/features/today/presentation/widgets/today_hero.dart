@@ -36,16 +36,12 @@ class TodayHero extends StatelessWidget {
     required this.onOpen,
     required this.onEdit,
     this.onPick,
-    this.onPredict,
     this.onRetry,
     this.onToggleSave,
     this.saved = false,
     this.yourText,
     this.partnerText,
     this.same,
-    this.myReaction,
-    this.partnerReaction,
-    this.partnerNote,
   });
 
   final TodayCardState card;
@@ -67,9 +63,6 @@ class TodayHero extends StatelessWidget {
 
   /// Both picked the same (structured formats, after the reveal).
   final bool? same;
-  final AtchaReaction? myReaction;
-  final AtchaReaction? partnerReaction;
-  final String? partnerNote;
   final bool saved;
 
   final VoidCallback onAnswer;
@@ -80,7 +73,6 @@ class TodayHero extends StatelessWidget {
   final VoidCallback onReveal;
   final VoidCallback onOpen;
   final VoidCallback onEdit;
-  final VoidCallback? onPredict;
   final VoidCallback? onRetry;
   final VoidCallback? onToggleSave;
 
@@ -113,7 +105,6 @@ class TodayHero extends StatelessWidget {
   /// the daily question's (#11/#12).
   AtchaArtwork get _faceArt => switch (face) {
     DailyFace.question || DailyFace.memoryPrompt => AtchaArtwork.dailyQuestion,
-    DailyFace.prediction => AtchaArtwork.prediction,
     DailyFace.wouldYouRather => AtchaArtwork.miniQuiz,
     DailyFace.checkIn => AtchaArtwork.checkIn,
     DailyFace.tinyChallenge => AtchaArtwork.tinyChallenge,
@@ -304,9 +295,6 @@ class TodayHero extends StatelessWidget {
               yourText: yourText ?? '',
               partnerText: partnerText ?? '',
               same: same,
-              myReaction: myReaction,
-              partnerReaction: partnerReaction,
-              partnerNote: partnerNote,
             ),
           ],
         );
@@ -374,17 +362,6 @@ class TodayHero extends StatelessWidget {
           onPressed: onAnswer,
           haptic: AtchaHaptic.light,
         );
-      case TodayStage.youAnswered:
-        if (card.canPredict && onPredict != null) {
-          return AtchaButton.secondary(
-            label: item.format == AnswerFormat.text
-                ? l10n.faceGuessText(partnerName)
-                : l10n.faceGuessChoice(partnerName),
-            icon: AtchaIcons.predict,
-            onPressed: onPredict,
-          );
-        }
-        return null;
       case TodayStage.bothAnswered:
         return AtchaButton.primary(
           label: l10n.todayReveal,

@@ -1,0 +1,384 @@
+import 'package:flutter/foundation.dart';
+
+import '../../question/domain/activity_item.dart';
+
+/// What a couple did together, as the product names it (not the storage):
+/// a question (daily, your own, a guide), a quiz or a game.
+enum DiscussionCategory {
+  question('question'),
+  quiz('quiz'),
+  game('game');
+
+  const DiscussionCategory(this.wire);
+
+  final String wire;
+
+  static DiscussionCategory parse(Object? v) => switch (v) {
+    'quiz' => quiz,
+    'game' => game,
+    _ => question,
+  };
+}
+
+/// The Konuş filter: everything, or one category.
+enum DiscussionFilter {
+  all('all'),
+  questions('question'),
+  quizzes('quiz'),
+  games('game');
+
+  const DiscussionFilter(this.wire);
+
+  final String wire;
+}
+
+/// One emoji on an activity: how many of you chose it, whether you did.
+@immutable
+class ReactionSummary {
+  const ReactionSummary({
+    required this.emoji,
+    required this.count,
+    required this.mine,
+    this.userIds = const [],
+  });
+
+  factory ReactionSummary.fromJson(Map<String, Object?> json) =>
+      ReactionSummary(
+        emoji: json['emoji']! as String,
+        count: (json['count'] as num?)?.toInt() ?? 1,
+        mine: json['mine'] == true,
+        userIds: [
+          for (final u in (json['users'] as List?) ?? const []) u as String,
+        ],
+      );
+
+  final String emoji;
+  final int count;
+  final bool mine;
+  final List<String> userIds;
+
+  static List<ReactionSummary> listFromJson(Object? json) => [
+    for (final r in (json as List?) ?? const [])
+      ReactionSummary.fromJson((r as Map).cast<String, Object?>()),
+  ];
+
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionSummary &&
+      other.emoji == emoji &&
+      other.count == count &&
+      other.mine == mine &&
+      listEquals(other.userIds, userIds);
+
+  @override
+  int get hashCode => Object.hash(emoji, count, mine, Object.hashAll(userIds));
+}
+
+/// [reactions] with [emoji] turned on or off for [userId] (an optimistic
+/// copy of what `toggle_reaction` will return).
+List<ReactionSummary> toggledReactions(
+  List<ReactionSummary> reactions,
+  String emoji, {
+  required bool on,
+  required String userId,
+}) {
+  final out = <ReactionSummary>[];
+  var found = false;
+  for (final r in reactions) {
+    if (r.emoji != emoji) {
+      out.add(r);
+      continue;
+    }
+    found = true;
+    if (on == r.mine) {
+      out.add(r);
+      continue;
+    }
+    final users = on
+        ? [...r.userIds, userId]
+        : [
+            for (final u in r.userIds)
+              if (u != userId) u,
+          ];
+    final count = on ? r.count + 1 : r.count - 1;
+    if (count > 0) {
+      out.add(
+        ReactionSummary(emoji: emoji, count: count, mine: on, userIds: users),
+      );
+    }
+  }
+  if (!found && on) {
+    out.add(
+      ReactionSummary(emoji: emoji, count: 1, mine: true, userIds: [userId]),
+    );
+  }
+  return out;
+}
+
+/// Where a message is on its way to the server.
+enum MessageStatus { sending, failed, sent }
+
+/// One line of a couple's conversation about an activity.
+@immutable
+class DiscussionMessage {
+  const DiscussionMessage({
+    required this.id,
+    required this.activityId,
+    required this.userId,
+    required this.body,
+    required this.clientId,
+    required this.createdAt,
+    required this.mine,
+    this.status = MessageStatus.sent,
+  });
+
+  factory DiscussionMessage.fromJson(Map<String, Object?> json) =>
+      DiscussionMessage(
+        id: json['id']! as String,
+        activityId: json['activity_id']! as String,
+        userId: json['user_id']! as String,
+        body: json['body']! as String,
+        clientId: json['client_id']! as String,
+        createdAt:
+            DateTime.tryParse(json['created_at'] as String? ?? '') ??
+            DateTime.now(),
+        mine: json['mine'] == true,
+      );
+
+  final String id;
+  final String activityId;
+  final String userId;
+  final String body;
+  final String clientId;
+  final DateTime createdAt;
+  final bool mine;
+  final MessageStatus status;
+
+  DiscussionMessage withStatus(MessageStatus status) => DiscussionMessage(
+    id: id,
+    activityId: activityId,
+    userId: userId,
+    body: body,
+    clientId: clientId,
+    createdAt: createdAt,
+    mine: mine,
+    status: status,
+  );
+}
+
+/// How alike the two of you answered (structured items only).
+@immutable
+class SameCount {
+  const SameCount({required this.same, required this.total});
+
+  final int same;
+  final int total;
+}
+
+/// One item of an activity with both answers as far as the reveal rule
+/// allows: always yours, your partner's once both answered.
+@immutable
+class DiscussionItem {
+  const DiscussionItem({required this.item, this.mine, this.partner});
+
+  factory DiscussionItem.fromJson(Map<String, Object?> json) => DiscussionItem(
+    item: ActivityItem.fromJson({
+      ...json,
+      'my_answered': json['mine'] != null,
+      'revealed': json['revealed'] == true,
+    }),
+    mine: AnswerValue.fromJson(json['mine']),
+    partner: AnswerValue.fromJson(json['partner']),
+  );
+
+  final ActivityItem item;
+  final AnswerValue? mine;
+  final AnswerValue? partner;
+
+  bool get revealed => item.status.revealed;
+
+  /// Both chose the same (structured items once revealed), else null.
+  bool? get same {
+    final a = mine;
+    final b = partner;
+    if (a == null || b == null || item.format == AnswerFormat.text) return null;
+    if (a is WhoAnswer && b is WhoAnswer) return a.pick != b.pick;
+    return a == b;
+  }
+}
+
+/// One activity in the couple's history (`discussion_history`), and the
+/// head of its conversation (`get_discussion`).
+@immutable
+class DiscussionSummary {
+  const DiscussionSummary({
+    required this.id,
+    required this.kind,
+    required this.category,
+    required this.total,
+    required this.myAnswered,
+    required this.partnerAnswered,
+    required this.revealedCount,
+    required this.reactions,
+    required this.messageCount,
+    this.day,
+    this.at,
+    this.title,
+    this.packTitle,
+    this.packId,
+    this.packArt,
+    this.prompt,
+    this.gameTypeId,
+    this.dailySlot,
+    this.item,
+    this.same,
+  });
+
+  factory DiscussionSummary.fromJson(Map<String, Object?> json) {
+    final pack = (json['pack'] as Map?)?.cast<String, Object?>();
+    final item = (json['item'] as Map?)?.cast<String, Object?>();
+    final same = (json['same'] as Map?)?.cast<String, Object?>();
+    return DiscussionSummary(
+      id: json['id']! as String,
+      kind: ActivityKind.parse(json['kind']),
+      category: DiscussionCategory.parse(json['category']),
+      day: DateTime.tryParse(json['day'] as String? ?? ''),
+      at: DateTime.tryParse(json['at'] as String? ?? ''),
+      title: json['title'] == null ? null : LocalizedText.fromJson(json['title']),
+      packId: pack?['id'] as String?,
+      packTitle: pack == null ? null : LocalizedText.fromJson(pack['title']),
+      packArt: pack?['art'] as String?,
+      prompt: json['prompt'] == null
+          ? null
+          : LocalizedText.fromJson(json['prompt']),
+      gameTypeId: json['game_type_id'] as String?,
+      dailySlot: json['daily_slot'] as String?,
+      total: (json['total'] as num?)?.toInt() ?? 0,
+      myAnswered: (json['my_answered'] as num?)?.toInt() ?? 0,
+      partnerAnswered: (json['partner_answered'] as num?)?.toInt() ?? 0,
+      revealedCount: (json['revealed'] as num?)?.toInt() ?? 0,
+      item: item == null ? null : DiscussionItem.fromJson(item),
+      same: same == null || (same['total'] as num? ?? 0) == 0
+          ? null
+          : SameCount(
+              same: (same['same'] as num).toInt(),
+              total: (same['total'] as num).toInt(),
+            ),
+      reactions: ReactionSummary.listFromJson(json['reactions']),
+      messageCount: (json['message_count'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  final String id;
+  final ActivityKind kind;
+  final DiscussionCategory category;
+  final DateTime? day;
+
+  /// When it last moved (your answer, the reveal, the last message): the
+  /// history's order and cursor.
+  final DateTime? at;
+
+  /// The family (quiz/game) or guide title; null for a single question.
+  final LocalizedText? title;
+  final String? packId;
+  final LocalizedText? packTitle;
+  final String? packArt;
+
+  /// The first (or only) item's prompt.
+  final LocalizedText? prompt;
+  final String? gameTypeId;
+
+  /// `quiz` / `game` for Today's rounds.
+  final String? dailySlot;
+  final int total;
+  final int myAnswered;
+  final int partnerAnswered;
+  final int revealedCount;
+
+  /// The only item, with both answers, for single-item activities.
+  final DiscussionItem? item;
+  final SameCount? same;
+  final List<ReactionSummary> reactions;
+  final int messageCount;
+
+  bool get revealed => total > 0 && revealedCount == total;
+  bool get partnerDone => total > 0 && partnerAnswered == total;
+  bool get single => total == 1;
+
+  DiscussionSummary copyWith({
+    List<ReactionSummary>? reactions,
+    int? messageCount,
+  }) => DiscussionSummary(
+    id: id,
+    kind: kind,
+    category: category,
+    day: day,
+    at: at,
+    title: title,
+    packId: packId,
+    packTitle: packTitle,
+    packArt: packArt,
+    prompt: prompt,
+    gameTypeId: gameTypeId,
+    dailySlot: dailySlot,
+    total: total,
+    myAnswered: myAnswered,
+    partnerAnswered: partnerAnswered,
+    revealedCount: revealedCount,
+    item: item,
+    same: same,
+    reactions: reactions ?? this.reactions,
+    messageCount: messageCount ?? this.messageCount,
+  );
+}
+
+/// The `discussion_history` cursor: the last row's `(at, id)`.
+@immutable
+class DiscussionCursor {
+  const DiscussionCursor(this.at, this.id);
+
+  final DateTime at;
+  final String id;
+}
+
+/// One activity's result and its conversation (`get_discussion`).
+@immutable
+class DiscussionDetail {
+  const DiscussionDetail({
+    required this.summary,
+    required this.canDiscuss,
+    required this.items,
+    required this.messages,
+  });
+
+  factory DiscussionDetail.fromJson(Map<String, Object?> json) =>
+      DiscussionDetail(
+        summary: DiscussionSummary.fromJson(json),
+        canDiscuss: json['can_discuss'] == true,
+        items: [
+          for (final i in (json['items'] as List?) ?? const [])
+            DiscussionItem.fromJson((i as Map).cast<String, Object?>()),
+        ],
+        messages: [
+          for (final m in (json['messages'] as List?) ?? const [])
+            DiscussionMessage.fromJson((m as Map).cast<String, Object?>()),
+        ],
+      );
+
+  final DiscussionSummary summary;
+
+  /// You answered every item: the thread and reactions are open to you.
+  final bool canDiscuss;
+  final List<DiscussionItem> items;
+  final List<DiscussionMessage> messages;
+
+  DiscussionDetail copyWith({
+    DiscussionSummary? summary,
+    List<DiscussionMessage>? messages,
+  }) => DiscussionDetail(
+    summary: summary ?? this.summary,
+    canDiscuss: canDiscuss,
+    items: items,
+    messages: messages ?? this.messages,
+  );
+}

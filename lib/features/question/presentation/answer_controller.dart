@@ -7,7 +7,6 @@ import '../../../core/analytics/analytics.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/answer_repository.dart';
 import '../domain/activity_item.dart';
-import '../domain/item_outcome.dart';
 
 /// Everything the answer screen shows for one item. Partner content is
 /// present only when the server returned it (after both answered).
@@ -18,8 +17,6 @@ class AnswerData {
     required this.userId,
     this.mine,
     this.partner,
-    this.reactions = const [],
-    this.outcome,
     this.openedHere = false,
     this.revealing = false,
   });
@@ -32,8 +29,6 @@ class AnswerData {
 
   /// Your partner's row; only ever filled by the server after the reveal.
   final AnswerRecord? partner;
-  final List<ReactionRecord> reactions;
-  final ItemOutcome? outcome;
 
   /// The reveal played in this session (so it never replays).
   final bool openedHere;
@@ -43,22 +38,10 @@ class AnswerData {
 
   ItemStatus get status => item.status;
 
-  ReactionRecord? get myReaction => _reaction(mine: true);
-  ReactionRecord? get partnerReaction => _reaction(mine: false);
-
-  ReactionRecord? _reaction({required bool mine}) {
-    for (final r in reactions) {
-      if ((r.userId == userId) == mine) return r;
-    }
-    return null;
-  }
-
   AnswerData copyWith({
     ActivityItem? item,
     AnswerRecord? Function()? mine,
     AnswerRecord? Function()? partner,
-    List<ReactionRecord>? reactions,
-    ItemOutcome? Function()? outcome,
     bool? openedHere,
     bool? revealing,
   }) => AnswerData(
@@ -66,8 +49,6 @@ class AnswerData {
     userId: userId,
     mine: mine == null ? this.mine : mine(),
     partner: partner == null ? this.partner : partner(),
-    reactions: reactions ?? this.reactions,
-    outcome: outcome == null ? this.outcome : outcome(),
     openedHere: openedHere ?? this.openedHere,
     revealing: revealing ?? this.revealing,
   );
@@ -79,8 +60,9 @@ final answerControllerProvider = AsyncNotifierProvider.autoDispose
       retry: (_, _) => null,
     );
 
-/// Loads one item and runs its reveal, reactions and prediction verdicts.
-/// Answer submission itself goes through the outbox (`AnswerOutbox`).
+/// Loads one item and runs its reveal. Answer submission goes through the
+/// outbox (`AnswerOutbox`); reactions and the conversation after the reveal
+/// belong to the activity's discussion (`discussionProvider`).
 class AnswerController extends AsyncNotifier<AnswerData> {
   AnswerController(this.itemId);
 
@@ -105,9 +87,6 @@ class AnswerController extends AsyncNotifier<AnswerData> {
     if (status.myAnswered || revealed) {
       data = _withAnswers(data, await _repo.fetchAnswers(itemId));
     }
-    if (revealed && (status.myOpened || data.openedHere)) {
-      data = await _withAfterReveal(data);
-    }
     return data;
   }
 
@@ -122,17 +101,6 @@ class AnswerController extends AsyncNotifier<AnswerData> {
       }
     }
     return data.copyWith(mine: () => mine, partner: () => partner);
-  }
-
-  Future<AnswerData> _withAfterReveal(AnswerData data) async {
-    final [reactions, outcome] = await Future.wait<Object?>([
-      _repo.fetchReactions(itemId),
-      _repo.fetchOutcome(itemId),
-    ]);
-    return data.copyWith(
-      reactions: reactions! as List<ReactionRecord>,
-      outcome: () => outcome as ItemOutcome?,
-    );
   }
 
   /// Re-reads status (and rows when it changed). Keeps what is on screen
@@ -181,7 +149,7 @@ class AnswerController extends AsyncNotifier<AnswerData> {
     return true;
   }
 
-  /// The reveal animation landed: record the opening and load what follows.
+  /// The reveal animation landed: record the opening.
   Future<void> revealFinished() async {
     final current = state.value;
     if (current == null) return;
@@ -203,99 +171,6 @@ class AnswerController extends AsyncNotifier<AnswerData> {
       await _repo.markOpened(itemId);
     } on Object {
       // Opening is bookkeeping; the reveal already happened on screen.
-    }
-    try {
-      final next = await _withAfterReveal(state.value ?? current);
-      if (ref.mounted) state = AsyncData(next);
-    } on Object {
-      // Reactions and outcomes load again on the next refresh.
-    }
-  }
-
-  /// Sets your reaction optimistically; reverts and rethrows on failure.
-  Future<void> react(ReactionKind? kind) {
-    final note = state.value?.myReaction?.note;
-    return _writeReaction(kind: kind, note: note, track: kind != null);
-  }
-
-  /// Saves (or with null/blank, removes) your note, keeping your reaction.
-  Future<void> saveNote(String? note) {
-    final trimmed = note?.trim();
-    return _writeReaction(
-      kind: state.value?.myReaction?.kind,
-      note: trimmed == null || trimmed.isEmpty ? null : trimmed,
-      track: false,
-    );
-  }
-
-  Future<void> _writeReaction({
-    required ReactionKind? kind,
-    required String? note,
-    required bool track,
-  }) async {
-    final current = state.value;
-    if (current == null) return;
-    final others = [
-      for (final r in current.reactions)
-        if (r.userId != current.userId) r,
-    ];
-    final optimistic = [
-      ...others,
-      if (kind != null || note != null)
-        ReactionRecord(
-          itemId: itemId,
-          userId: current.userId,
-          kind: kind,
-          note: note,
-        ),
-    ];
-    state = AsyncData(current.copyWith(reactions: optimistic));
-    try {
-      await _repo.react(itemId, kind: kind, note: note);
-      if (track) {
-        unawaited(
-          ref
-              .read(analyticsProvider)
-              .track(
-                AnalyticsEvent.reactionAdded,
-                props: {AnalyticsProp.format: current.item.format.name},
-              ),
-        );
-      }
-    } on Object {
-      if (ref.mounted) {
-        final now = state.value ?? current;
-        state = AsyncData(now.copyWith(reactions: current.reactions));
-      }
-      rethrow;
-    }
-  }
-
-  /// Judges your partner's free-text guess about you.
-  Future<void> judge(PredictionVerdict verdict) async {
-    final current = state.value;
-    if (current == null) return;
-    final result = switch (verdict) {
-      PredictionVerdict.exact => PredictionResult.hit,
-      PredictionVerdict.close => PredictionResult.close,
-      PredictionVerdict.miss => PredictionResult.miss,
-    };
-    final before = current.outcome;
-    state = AsyncData(
-      current.copyWith(
-        outcome: () =>
-            (before ?? const ItemOutcome()).withPartnerPrediction(result),
-      ),
-    );
-    try {
-      await _repo.judgePrediction(itemId, verdict);
-    } on Object {
-      if (ref.mounted) {
-        state = AsyncData(
-          (state.value ?? current).copyWith(outcome: () => before),
-        );
-      }
-      rethrow;
     }
   }
 }

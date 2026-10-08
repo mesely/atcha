@@ -68,7 +68,6 @@ class FaceInvite extends StatelessWidget {
   /// The composition is itself the control (a split, a scale, options):
   /// the paper then carries no separate button.
   static bool picksInline(DailyFace face, ActivityItem item) =>
-      face != DailyFace.prediction &&
       switch (item.format) {
         AnswerFormat.binary => item.options.length == 2,
         AnswerFormat.scale => true,
@@ -84,37 +83,34 @@ class FaceInvite extends StatelessWidget {
     final l10n = context.l10n;
 
     Widget? control;
-    if (face != DailyFace.prediction) {
-      switch (item.format) {
-        case AnswerFormat.binary when item.options.length == 2:
-          control = SplitPair(
-            a: item.options[0].label.resolve(lang),
-            b: item.options[1].label.resolve(lang),
-            onA: onPick == null
-                ? null
-                : () => onPick!(ChoiceAnswer(item.options[0].id)),
-            onB: onPick == null
-                ? null
-                : () => onPick!(ChoiceAnswer(item.options[1].id)),
-          );
-        case AnswerFormat.scale:
-          control = ScaleTrack(
-            minLabel: item.scaleMin?.resolve(lang) ?? '',
-            maxLabel: item.scaleMax?.resolve(lang) ?? '',
-            onPick: onPick == null ? null : (v) => onPick!(ScaleAnswer(v)),
-          );
-        case AnswerFormat.choice:
-          control = OptionList(
-            labels: [for (final o in item.options) o.label.resolve(lang)],
-            onPick: onPick == null
-                ? null
-                : (i) => onPick!(ChoiceAnswer(item.options[i].id)),
-          );
-        default:
-          break;
-      }
+    switch (item.format) {
+      case AnswerFormat.binary when item.options.length == 2:
+        control = SplitPair(
+          a: item.options[0].label.resolve(lang),
+          b: item.options[1].label.resolve(lang),
+          onA: onPick == null
+              ? null
+              : () => onPick!(ChoiceAnswer(item.options[0].id)),
+          onB: onPick == null
+              ? null
+              : () => onPick!(ChoiceAnswer(item.options[1].id)),
+        );
+      case AnswerFormat.scale:
+        control = ScaleTrack(
+          minLabel: item.scaleMin?.resolve(lang) ?? '',
+          maxLabel: item.scaleMax?.resolve(lang) ?? '',
+          onPick: onPick == null ? null : (v) => onPick!(ScaleAnswer(v)),
+        );
+      case AnswerFormat.choice:
+        control = OptionList(
+          labels: [for (final o in item.options) o.label.resolve(lang)],
+          onPick: onPick == null
+              ? null
+              : (i) => onPick!(ChoiceAnswer(item.options[i].id)),
+        );
+      default:
+        break;
     }
-
     switch (face) {
       case DailyFace.tinyChallenge:
         final parts = splitChallenge(prompt);
@@ -181,19 +177,6 @@ class FaceInvite extends StatelessWidget {
             _prompt(context, prompt),
             const SizedBox(height: AtchaSpace.lg),
             _Hint(icon: AtchaIcons.talk, text: l10n.faceConversationHint),
-          ],
-        );
-      case DailyFace.prediction:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _prompt(context, prompt),
-            const SizedBox(height: AtchaSpace.xl),
-            StepStrip(
-              yourName: yourName,
-              partnerName: partnerName,
-              text: item.format == AnswerFormat.text,
-            ),
           ],
         );
       case DailyFace.wouldYouRather:
@@ -631,94 +614,6 @@ class OptionList extends StatelessWidget {
   }
 }
 
-/// Prediction day: the two steps, side by side. First you, then your guess
-/// about your partner.
-class StepStrip extends StatelessWidget {
-  const StepStrip({
-    super.key,
-    required this.yourName,
-    required this.partnerName,
-    required this.text,
-  });
-
-  final String yourName;
-  final String partnerName;
-
-  /// A written answer ("ne yazar") rather than a pick ("ne seçer").
-  final bool text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    Widget step(int n, Widget avatar, String label, {bool rose = false}) =>
-        Expanded(
-          child: Row(
-            children: [
-              avatar,
-              const SizedBox(width: AtchaSpace.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '$n',
-                      style: context.type.overline.copyWith(
-                        color: rose ? colors.roseDeep : colors.onPaperTertiary,
-                      ),
-                    ),
-                    Text(
-                      label,
-                      style: context.type.footnote.copyWith(
-                        color: colors.onPaper,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-    return Container(
-      padding: const EdgeInsets.all(AtchaSpace.md),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.mdAll,
-        color: colors.onPaper.withValues(alpha: 0.04),
-        border: Border.all(color: colors.paperBorder),
-      ),
-      child: Row(
-        children: [
-          step(
-            1,
-            Avatar(initial: yourName, size: AtchaSpace.x2l),
-            l10n.faceStepYou,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-            child: Icon(
-              AtchaIcons.forward,
-              size: AtchaIcons.sizeSmall,
-              color: colors.onPaperTertiary,
-            ),
-          ),
-          step(
-            2,
-            Avatar(
-              initial: partnerName,
-              role: AvatarRole.partner,
-              size: AtchaSpace.x2l,
-            ),
-            text
-                ? l10n.faceStepPartnerText(partnerName)
-                : l10n.faceStepPartner(partnerName),
-            rose: true,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Memory prompt: the paper becomes a polaroid; its window holds the
 /// camera on a soft light.
 class PolaroidWindow extends StatelessWidget {
@@ -901,9 +796,6 @@ class TwoVoices extends StatelessWidget {
     required this.yourText,
     required this.partnerText,
     this.same,
-    this.myReaction,
-    this.partnerReaction,
-    this.partnerNote,
     this.maxLines,
   });
 
@@ -913,15 +805,11 @@ class TwoVoices extends StatelessWidget {
   final String yourText;
   final String partnerText;
   final bool? same;
-  final AtchaReaction? myReaction;
-  final AtchaReaction? partnerReaction;
-  final String? partnerNote;
   final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
     final l10n = context.l10n;
     final structured = item.format != AnswerFormat.text;
 
@@ -939,7 +827,6 @@ class TwoVoices extends StatelessWidget {
                     name: yourName,
                     role: AvatarRole.you,
                     text: yourText,
-                    reaction: myReaction,
                   ),
                 ),
                 const SizedBox(width: AtchaSpace.sm),
@@ -948,7 +835,6 @@ class TwoVoices extends StatelessWidget {
                     name: partnerName,
                     role: AvatarRole.partner,
                     text: partnerText,
-                    reaction: partnerReaction,
                   ),
                 ),
               ],
@@ -970,7 +856,6 @@ class TwoVoices extends StatelessWidget {
             role: AvatarRole.you,
             text: yourText,
             maxLines: maxLines,
-            reaction: myReaction,
           ),
           const SizedBox(height: AtchaSpace.lg),
           Container(
@@ -990,57 +875,15 @@ class TwoVoices extends StatelessWidget {
               role: AvatarRole.partner,
               text: partnerText,
               maxLines: maxLines,
-              reaction: partnerReaction,
             ),
           ),
         ],
       );
     }
 
-    final note = partnerNote;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        pair,
-        if (note != null && note.isNotEmpty) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          Container(
-            padding: const EdgeInsets.all(AtchaSpace.md),
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.smAll,
-              color: colors.roseDeep.withValues(alpha: 0.07),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  AtchaIcons.letter,
-                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                  color: colors.roseDeep,
-                ),
-                const SizedBox(width: AtchaSpace.sm),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '$partnerName  ',
-                          style: type.footnote.copyWith(
-                            color: colors.roseDeep,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        TextSpan(text: note),
-                      ],
-                    ),
-                    style: type.footnote.copyWith(color: colors.onPaper),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
+      children: [pair],
     );
   }
 }
@@ -1050,13 +893,11 @@ class _PickVoice extends StatelessWidget {
     required this.name,
     required this.role,
     required this.text,
-    this.reaction,
   });
 
   final String name;
   final AvatarRole role;
   final String text;
-  final AtchaReaction? reaction;
 
   @override
   Widget build(BuildContext context) {
@@ -1079,11 +920,7 @@ class _PickVoice extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children: [
-              Avatar(initial: name, role: role, size: AtchaSpace.xl),
-              const Spacer(),
-              if (reaction != null) _ReactionMark(reaction: reaction!),
-            ],
+            children: [Avatar(initial: name, role: role, size: AtchaSpace.xl)],
           ),
           const SizedBox(height: AtchaSpace.sm),
           Text(
@@ -1103,7 +940,6 @@ class _TextVoice extends StatelessWidget {
     required this.role,
     required this.text,
     required this.maxLines,
-    this.reaction,
   });
 
   final String name;
@@ -1111,7 +947,6 @@ class _TextVoice extends StatelessWidget {
   final AvatarRole role;
   final String text;
   final int? maxLines;
-  final AtchaReaction? reaction;
 
   @override
   Widget build(BuildContext context) {
@@ -1135,7 +970,6 @@ class _TextVoice extends StatelessWidget {
                   ),
                 ),
               ),
-              if (reaction != null) _ReactionMark(reaction: reaction!),
             ],
           ),
           const SizedBox(height: AtchaSpace.sm),
@@ -1149,28 +983,6 @@ class _TextVoice extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The reaction someone left, as a small still object beside their voice.
-class _ReactionMark extends StatelessWidget {
-  const _ReactionMark({required this.reaction});
-
-  final AtchaReaction reaction;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: reaction.label(context),
-      child: ArtObject(
-        AtchaObject.forReaction(reaction.apiValue),
-        size: AtchaSpace.x2l,
-        glow: false,
-        shadow: false,
-        objectScale: 0.8,
-        tilt: 0,
-      ).atchaPop(),
     );
   }
 }

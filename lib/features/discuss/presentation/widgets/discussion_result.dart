@@ -1,0 +1,417 @@
+import 'package:flutter/material.dart';
+
+import '../../../../design/design.dart';
+import '../../../question/domain/activity_item.dart';
+import '../../domain/discussion.dart';
+import '../discussion_labels.dart';
+import '../discussion_screen.dart';
+
+/// What you both answered: one question as two voices, or a round as a
+/// compact list (each prompt with both picks and whether they matched).
+class DiscussionResult extends StatelessWidget {
+  const DiscussionResult({
+    super.key,
+    required this.detail,
+    required this.myName,
+    required this.partnerName,
+  });
+
+  final DiscussionDetail detail;
+  final String myName;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final s = detail.summary;
+    final (:title, :subtitle) = discussionTitle(context, s);
+    final same = s.same;
+    final single = detail.items.length == 1;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: (single ? type.title3 : type.title2).copyWith(
+              color: colors.textPrimary,
+            ),
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ),
+        if (subtitle != null && subtitle.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            subtitle,
+            style: type.subhead.copyWith(color: colors.textSecondary),
+          ),
+        ],
+        if (!single && same != null) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            l10n.discussSameCount(same.same, same.total),
+            style: type.footnote.copyWith(color: colors.textTertiary),
+          ),
+        ],
+        const SizedBox(height: AtchaSpace.lg),
+        if (single)
+          _SingleResult(
+            entry: detail.items.first,
+            myName: myName,
+            partnerName: partnerName,
+          )
+        else
+          for (final (i, entry) in detail.items.indexed) ...[
+            if (i > 0)
+              Divider(height: AtchaSpace.xl, color: context.veil(0.08)),
+            _RoundRow(
+              index: i,
+              entry: entry,
+              myName: myName,
+              partnerName: partnerName,
+            ),
+          ],
+      ],
+    );
+  }
+}
+
+class _SingleResult extends StatelessWidget {
+  const _SingleResult({
+    required this.entry,
+    required this.myName,
+    required this.partnerName,
+  });
+
+  final DiscussionItem entry;
+  final String myName;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = entry.item;
+    final short = item.format != AnswerFormat.text;
+    final mine = _AnswerCard(
+      name: context.l10n.you,
+      partner: false,
+      text: entry.mine == null
+          ? null
+          : discussionAnswerText(
+              context,
+              item,
+              entry.mine!,
+              mine: true,
+              myName: myName,
+              partnerName: partnerName,
+            ),
+      short: short,
+    );
+    final theirs = _AnswerCard(
+      name: partnerName,
+      partner: true,
+      text: entry.partner == null
+          ? null
+          : discussionAnswerText(
+              context,
+              item,
+              entry.partner!,
+              mine: false,
+              myName: myName,
+              partnerName: partnerName,
+            ),
+      short: short,
+      waitingLabel: context.l10n.discussPartnerPending(partnerName),
+    );
+    final same = entry.same;
+    final cards = short && MediaQuery.textScalerOf(context).scale(1) < 1.4
+        ? IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: mine),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(child: theirs),
+              ],
+            ),
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [mine, const SizedBox(height: AtchaSpace.sm), theirs],
+          );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        cards,
+        if (same != null) ...[
+          const SizedBox(height: AtchaSpace.md),
+          _SameLine(same: same),
+        ],
+      ],
+    );
+  }
+}
+
+class _AnswerCard extends StatelessWidget {
+  const _AnswerCard({
+    required this.name,
+    required this.partner,
+    required this.text,
+    required this.short,
+    this.waitingLabel,
+  });
+
+  final String name;
+  final bool partner;
+  final String? text;
+  final bool short;
+  final String? waitingLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final waiting = text == null;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.lg,
+        AtchaSpace.md,
+        AtchaSpace.lg,
+        AtchaSpace.lg,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        color: waiting
+            ? context.veil(0.05)
+            : partner
+            ? colors.blush
+            : colors.paperHighlight,
+        border: waiting ? Border.all(color: context.veil(0.1)) : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            name,
+            style: type.caption.copyWith(
+              color: waiting
+                  ? colors.textTertiary
+                  : partner
+                  ? colors.partnerOnPaper
+                  : colors.onPaperSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          if (waiting)
+            Row(
+              children: [
+                Icon(
+                  AtchaIcons.waiting,
+                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  color: colors.textTertiary,
+                ),
+                const SizedBox(width: AtchaSpace.xs),
+                Expanded(
+                  child: Text(
+                    waitingLabel ?? '',
+                    style: type.subhead.copyWith(color: colors.textSecondary),
+                  ),
+                ),
+              ],
+            )
+          else
+            Text(
+              text!,
+              style: (short ? type.bodyStrong : type.body).copyWith(
+                color: colors.onPaper,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SameLine extends StatelessWidget {
+  const _SameLine({required this.same});
+
+  final bool same;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Icon(
+          same ? AtchaIcons.check : AtchaIcons.sparkle,
+          size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+          color: same ? colors.sage : colors.rose,
+        ),
+        const SizedBox(width: AtchaSpace.xs),
+        Flexible(
+          child: Text(
+            same ? l10n.discussSame : l10n.discussDifferent,
+            style: context.type.footnote.copyWith(color: colors.textSecondary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One item of a round: the prompt, then both picks side by side (or
+/// stacked when long), with a quiet mark for a match.
+class _RoundRow extends StatelessWidget {
+  const _RoundRow({
+    required this.index,
+    required this.entry,
+    required this.myName,
+    required this.partnerName,
+  });
+
+  final int index;
+  final DiscussionItem entry;
+  final String myName;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final item = entry.item;
+    final lang = Localizations.localeOf(context).languageCode;
+    String? say(AnswerValue? v, {required bool mine}) => v == null
+        ? null
+        : discussionAnswerText(
+            context,
+            item,
+            v,
+            mine: mine,
+            myName: myName,
+            partnerName: partnerName,
+          );
+    final same = entry.same;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: AtchaSpace.xl,
+              child: Text(
+                '${index + 1}',
+                style: type
+                    .tabular(type.footnote)
+                    .copyWith(color: colors.textTertiary),
+              ),
+            ),
+            Expanded(
+              child: Text(
+                item.prompt.resolve(lang),
+                style: type.bodyStrong.copyWith(color: colors.textPrimary),
+              ),
+            ),
+            if (same != null) ...[
+              const SizedBox(width: AtchaSpace.sm),
+              Semantics(
+                label: same ? l10n.discussSame : l10n.discussDifferent,
+                child: Icon(
+                  same ? AtchaIcons.check : AtchaIcons.sparkle,
+                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  color: same ? colors.sage : colors.rose,
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        Padding(
+          padding: const EdgeInsets.only(left: AtchaSpace.xl),
+          child: Wrap(
+            spacing: AtchaSpace.sm,
+            runSpacing: AtchaSpace.xs,
+            children: [
+              _Pick(
+                name: l10n.you,
+                text: say(entry.mine, mine: true),
+                partner: false,
+              ),
+              _Pick(
+                name: partnerName,
+                text: say(entry.partner, mine: false),
+                partner: true,
+                pending: l10n.discussPartnerPendingShort,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Pick extends StatelessWidget {
+  const _Pick({
+    required this.name,
+    required this.text,
+    required this.partner,
+    this.pending,
+  });
+
+  final String name;
+  final String? text;
+  final bool partner;
+  final String? pending;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final waiting = text == null;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AtchaSpace.md,
+        vertical: AtchaSpace.xs + 2,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.mdAll,
+        color: waiting
+            ? context.veil(0.05)
+            : partner
+            ? colors.blush
+            : colors.paperHighlight,
+      ),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: '$name  ',
+              style: type.caption.copyWith(
+                fontWeight: FontWeight.w600,
+                color: waiting
+                    ? colors.textTertiary
+                    : partner
+                    ? colors.partnerOnPaper
+                    : colors.onPaperSecondary,
+              ),
+            ),
+            TextSpan(
+              text: text ?? pending ?? '',
+              style: type.subhead.copyWith(
+                color: waiting ? colors.textSecondary : colors.onPaper,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

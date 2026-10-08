@@ -4108,4 +4108,262 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumPrivateBeta => 'Özel beta erişimi';
+
+  @override
+  String get navExplore => 'Keşfet';
+
+  @override
+  String get navDiscuss => 'Konuş';
+
+  @override
+  String get navTimeline => 'Anılar';
+
+  @override
+  String reactionChipSemantics(String emoji, int count, String who) {
+    return '$emoji, $count tepki: $who';
+  }
+
+  @override
+  String get reactionAdd => 'Tepki ekle';
+
+  @override
+  String get reactionPickerTitle => 'Bir tepki seç';
+
+  @override
+  String get reactionTypeHint => 'Başka bir emoji yaz';
+
+  @override
+  String get reactionGroupLove => 'Sevgi';
+
+  @override
+  String get reactionGroupLaugh => 'Kahkaha';
+
+  @override
+  String get reactionGroupFeel => 'Duygular';
+
+  @override
+  String get reactionGroupThink => 'Düşünceli';
+
+  @override
+  String get reactionGroupHands => 'Eller';
+
+  @override
+  String get reactionGroupParty => 'Kutlama';
+
+  @override
+  String get reactionGroupThings => 'Küçük şeyler';
+
+  @override
+  String get discussNotFoundTitle => 'Bu konuşma artık burada değil';
+
+  @override
+  String get discussNotFoundBody =>
+      'Kaldırılmış ya da artık ikinizin alanında olmayabilir.';
+
+  @override
+  String discussComposerHint(String name) {
+    return '$name ile konuş…';
+  }
+
+  @override
+  String get discussAnswerFirst =>
+      'Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.';
+
+  @override
+  String get discussAnswerAction => 'Cevapla';
+
+  @override
+  String get discussKindDaily => 'Günün sorusu';
+
+  @override
+  String get discussKindCustom => 'Sizin sorunuz';
+
+  @override
+  String get discussKindGuide => 'Rehber';
+
+  @override
+  String get discussKindQuiz => 'Quiz';
+
+  @override
+  String get discussKindGame => 'Oyun';
+
+  @override
+  String discussSameCount(int same, int total) {
+    return 'Aynı cevap: $same/$total';
+  }
+
+  @override
+  String discussPartnerPending(String name) {
+    return '$name henüz cevaplamadı';
+  }
+
+  @override
+  String get discussPartnerPendingShort => 'bekleniyor';
+
+  @override
+  String get discussSame => 'Aynı yerdesiniz';
+
+  @override
+  String get discussDifferent => 'Farklı seçtiniz';
+
+  @override
+  String get discussThreadEmpty => 'Henüz kimse yazmadı. İlk sözü sen söyle.';
+
+  @override
+  String get discussToday => 'Bugün';
+
+  @override
+  String get discussYesterday => 'Dün';
+
+  @override
+  String get discussThreadLabel => 'Konuşma';
+
+  @override
+  String get discussRetry => 'Tekrar gönder';
+
+  @override
+  String get discussFailedRetry => 'Gönderilemedi · Tekrar dene';
+
+  @override
+  String get discussSending => 'Gönderiliyor…';
+
+  @override
+  String get discussSend => 'Gönder';
+
+  @override
+  String get discussTitle => 'Konuş';
+
+  @override
+  String get discussSaved => 'Kaydedilenler';
+
+  @override
+  String get discussSubtitle =>
+      'Birlikte cevapladıklarınız ve üzerine konuştuklarınız.';
+
+  @override
+  String get discussFilterAll => 'Tümü';
+
+  @override
+  String get discussFilterQuestions => 'Sorular';
+
+  @override
+  String get discussFilterQuizzes => 'Quiz';
+
+  @override
+  String get discussFilterGames => 'Oyunlar';
+
+  @override
+  String get discussEmptyTitle => 'Burada henüz bir şey yok';
+
+  @override
+  String get discussEmptyBody =>
+      'Bugünün sorusunu cevaplayınca burada belirir; üzerine birlikte konuşabilirsiniz.';
+
+  @override
+  String get discussEmptyFilteredBody =>
+      'Bu türden cevapladığınız bir şey henüz yok.';
+
+  @override
+  String discussMessageCount(int count) {
+    return '$count mesaj';
+  }
+
+  @override
+  String get todayTalk => 'Konuşmaya başla';
+
+  @override
+  String todayTalkWithCount(int count) {
+    return 'Konuşma · $count';
+  }
+
+  @override
+  String get todayQuizLabel => 'Bugünün Quiz\'i';
+
+  @override
+  String get todayGameLabel => 'Bugünün Oyunu';
+
+  @override
+  String todayRoundStart(int total) {
+    return 'Başla · $total soru';
+  }
+
+  @override
+  String todayRoundContinue(int done, int total) {
+    return 'Devam et · $done/$total';
+  }
+
+  @override
+  String todayRoundWaiting(String name) {
+    return '$name bekleniyor';
+  }
+
+  @override
+  String get todayRoundDone => 'Sonuçlar açık · Konuşun';
+
+  @override
+  String todayRoundDoneTalk(int count) {
+    return 'Sonuçlar açık · $count mesaj';
+  }
+
+  @override
+  String todayRoundTopic(String topic) {
+    return 'Konu: $topic';
+  }
+
+  @override
+  String get todayRoundNeedsPartner =>
+      'Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.';
+
+  @override
+  String get todayRoundNone =>
+      'Bugün için hazırlanamadı. Keşfet\'te başka şeyler var.';
+
+  @override
+  String get todayRoundsSoloLabel => 'Bugünün quiz\'i ve oyunu';
+
+  @override
+  String get introSideBySide =>
+      'İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.';
+
+  @override
+  String get exploreTitle => 'Keşfet';
+
+  @override
+  String get exploreSubtitle => 'Bugünün ötesinde, canınız ne isterse.';
+
+  @override
+  String get exploreQuizzesTitle => 'Quiz\'ler';
+
+  @override
+  String get exploreQuizzesSubtitle =>
+      'Kendiniz hakkında beşer soru; sonunda yan yana.';
+
+  @override
+  String get exploreGamesTitle => 'Oyunlar';
+
+  @override
+  String get exploreGamesSubtitle => 'Beşer hızlı seçim. Aynı tarafta mısınız?';
+
+  @override
+  String get bizMemoriesTitle => 'Anılarınız';
+
+  @override
+  String get bizMemoriesDetail =>
+      'Fotoğraflarınız ve anılarınız, zaman tünelinde.';
+
+  @override
+  String get bizInsightsDetail =>
+      'Birlikte neler biriktirdiniz, sakin bir bakış.';
+
+  @override
+  String get bizPremiumTitle => 'Atcha Premium';
+
+  @override
+  String get bizPremiumActive => 'İkiniz için açık.';
+
+  @override
+  String get bizPremiumUpsell => 'Tüm konular, rehberler ve kendi sorularınız.';
+
+  @override
+  String get bizSettingsDetail => 'Profil, bildirimler, görünüm ve hesap.';
 }

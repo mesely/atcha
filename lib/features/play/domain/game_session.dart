@@ -17,6 +17,7 @@ class GameSession {
     this.packId,
     this.completedAt,
     this.createdByMe = false,
+    this.dailySlot,
   });
 
   factory GameSession.fromJson(Map<String, Object?> json) {
@@ -42,6 +43,7 @@ class GameSession {
       createdAt: _date(json['created_at']) ?? DateTime.now(),
       completedAt: _date(json['completed_at']),
       createdByMe: json['created_by_me'] == true,
+      dailySlot: json['daily_slot'] as String?,
     );
   }
 
@@ -55,6 +57,10 @@ class GameSession {
   final DateTime createdAt;
   final DateTime? completedAt;
   final bool createdByMe;
+
+  /// `quiz` / `game` for one of Today's rounds; null for a round started
+  /// in Keşfet.
+  final String? dailySlot;
 
   CompareMode get mode => items.isEmpty ? CompareMode.match : items.first.mode;
 
@@ -76,6 +82,7 @@ class GameSession {
     createdAt: createdAt,
     completedAt: completedAt,
     createdByMe: createdByMe,
+    dailySlot: dailySlot,
   );
 }
 

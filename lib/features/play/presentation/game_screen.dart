@@ -338,8 +338,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
 /// How a round of this family goes, drawn rather than listed: your card
 /// (ivory), your partner's (rose), then the two circles meeting for the
-/// reveal. Guess plays the rose card first. One line under it says what
-/// makes this family different.
+/// reveal. One line under it says what makes this family different.
 class _HowItWorks extends StatelessWidget {
   const _HowItWorks({
     required this.look,
@@ -357,9 +356,10 @@ class _HowItWorks extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final ink = look.world(context).ink;
-    final predicts =
+    final answers =
         look.grammar == RoundGrammar.predict ||
-        look.grammar == RoundGrammar.scenario;
+        look.grammar == RoundGrammar.scenario ||
+        look.grammar == RoundGrammar.guess;
     final you = _MiniStep(
       card: _MiniCard(
         role: AvatarRole.you,
@@ -367,11 +367,7 @@ class _HowItWorks extends StatelessWidget {
         glyph: _glyph(look.family),
         ink: ink,
       ),
-      caption: look.guessFirst
-          ? l10n.introStepThenYou
-          : predicts
-          ? l10n.introStepYouAnswer
-          : l10n.introStepYouPick,
+      caption: answers ? l10n.introStepYouAnswer : l10n.introStepYouPick,
     );
     final partner = _MiniStep(
       card: _MiniCard(
@@ -380,11 +376,7 @@ class _HowItWorks extends StatelessWidget {
         glyph: _glyph(look.family),
         ink: ink,
       ),
-      caption: look.guessFirst
-          ? l10n.introStepGuessFirst
-          : predicts
-          ? l10n.introStepGuessThem
-          : l10n.introStepThenPartner(partnerName),
+      caption: l10n.introStepThenPartner(partnerName),
     );
     final reveal = _MiniStep(
       card: const SizedBox(
@@ -393,13 +385,11 @@ class _HowItWorks extends StatelessWidget {
       ),
       caption: l10n.introStepReveal,
     );
-    final steps = look.guessFirst
-        ? [partner, you, reveal]
-        : [you, partner, reveal];
+    final steps = [you, partner, reveal];
     final tip = switch (look.grammar) {
       RoundGrammar.predict ||
-      RoundGrammar.scenario => l10n.introPredict2(partnerName),
-      RoundGrammar.guess => l10n.introGuess1(partnerName),
+      RoundGrammar.scenario ||
+      RoundGrammar.guess => l10n.introSideBySide,
       RoundGrammar.wouldYouRather => l10n.introSecret,
       RoundGrammar.thisOrThat => l10n.introTot1,
       RoundGrammar.whoMore => l10n.introWho2,

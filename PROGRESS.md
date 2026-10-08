@@ -1,7 +1,68 @@
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
+_Last updated: 2026-10-08 (simplification pass in progress, see first section); previously 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+
+## Simplification + performance pass (2026-10-08) — IN PROGRESS
+
+North star: Bugün (1 question + 1 five-item quiz + 1 five-item game), Keşfet,
+Konuş (history + conversations), Anılar (memories timeline), Biz.
+
+**Done and verified**
+- Backend `20261008000100_simplify.sql` (commit 52d97fb, pushed): taxonomy
+  (game_types.category quiz|game; guess→predict and would_you_rather→this_or_that
+  merged, old rows inactive; all rounds 5 items), prediction off (add_item never
+  creates guesses; submit_answer no longer requires one; stored predictions kept),
+  daily rounds (ensure_daily_rounds / get_today_rounds / get_today_all: one quiz +
+  one game per couple-day, 5 items of one family + one pack, deterministic, free/
+  flirty rules, quick items before free text), discussion_messages (+ RLS via
+  can_discuss, send_message idempotent, old reaction notes migrated), activity_reactions
+  (multi-emoji, toggle_reaction, old reactions migrated), discussion_history /
+  get_discussion, analytics names, play_catalog.category, get_session.daily_slot.
+  Seed follows the taxonomy (self-check extended). Backend tests: new
+  simplify_test (20) + updated couple_flow/games/adversarial/phase5/daily_menu:
+  158/158 in those files. NOTE: play_catalog/get_session/get_today_all changes were
+  added to the migration after that commit (see the next commit); re-run the full
+  backend suite.
+- Perf baseline: `tool/e2e_web/perf_probe.mjs`, `docs/perf/before.json` (release
+  web, dev account). Findings: tab revisits already 0 requests; cold Today 15
+  requests; first Biz switch 9 requests + 1.3–6 s Dart build frame; first Play
+  switch multi-second frame.
+
+**Done in code, `flutter analyze lib` clean, NOT yet tested (commit "WIP client")**
+- Type scale normalized in `lib/design/typography.dart` (display 26, title1 22,
+  title2 20, title3 18, headline 16, body 15, subhead 13, footnote 12, caption 11,
+  button 15, moment 28, heroNumeral 64).
+- 5 tabs (Bugün / Keşfet / Konuş / Anılar / Biz) in `lib/app/router.dart`,
+  `appTabProvider` (`lib/app/app_tab.dart`), nav icons regenerated.
+- Today = header + Günün Sorusu + Bugünün Quiz'i + Bugünün Oyunu
+  (`daily_round_card.dart`); one RPC (`get_today_all`); menu/together modules removed.
+- Konuş tab (`lib/features/discuss/`): history with filters, cursor paging, cached
+  per filter; DiscussionScreen (result + emoji reactions + chat, optimistic send,
+  retry, 10 s polling). EmojiReactionBar + picker in design system.
+- Prediction removed from client (answer screen, Today, rounds, composers, guides'
+  per-step reactions, note sheet, old ReactionBar); legacy items parse as match.
+- Rounds: one item at a time, no guess step; after your answers the round shows
+  DiscussionScreen; round request count cut (no refresh per answer, no answers fetch).
+- Anılar tab = MemoriesScreen as lazy sliver timeline (SliverMemoryMosaic).
+- Keşfet: Quiz'ler / Oyunlar / Konular / Rehberler / Buluşma fikirleri / Ask; no
+  featured hero. Biz: hero, Yaklaşan, links (Anılar, Sizden notlar, Premium,
+  Ayarlar); story timeline and saved removed (saved via bookmark in Konuş).
+- Avatars decoded at 240 px.
+
+**Remaining (next session, in order)**
+1. `flutter test`: fix/replace tests broken by the above (today, play rounds,
+   answer screen prediction/notes, reaction bar, us screen, nav 3→5 tabs, fakes for
+   get_today_all/DiscussionRepository), add tests from the brief §24 (5 tabs + state
+   kept, 3 Today blocks, rounds 5 items/progress, no prediction reachable, discuss
+   history/chat, multi-emoji, timeline lazy, 1×/2× overflow), re-record goldens
+   (Linux reference).
+2. Perf: drop `_warmTwin` theme-twin pre-decode in `atcha_artwork.dart`; photo
+   thumbnails via ResizeImage + batch signed URLs in memories; motion durations to
+   150–250 ms (`lib/design/motion.dart`); re-run perf_probe → `docs/perf/after.json`.
+3. Docs: taxonomy decision (docs/architecture.md), design-system type scale.
+4. Full backend suite + E2E on fresh stack; web smoke; critics (§25); deploy (§26:
+   ask before pushing migrations to production); signed APK + web build (§27).
 
 ## Final integrated branch (2026-10-04)
 

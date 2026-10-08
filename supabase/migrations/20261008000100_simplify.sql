@@ -699,6 +699,91 @@ begin
       end);
 end $$;
 
+-- play_catalog: unchanged except that each family carries its product
+-- category (quiz | game), so Keşfet groups them without a client table.
+create or replace function public.play_catalog() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_couple uuid := public.my_couple_id();
+  v_premium boolean;
+  v_flirty boolean;
+begin
+  if auth.uid() is null then
+    raise exception 'not_authenticated' using errcode = '28000';
+  end if;
+  v_premium := coalesce(public.couple_is_premium(v_couple), false);
+  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);
+  return jsonb_build_object(
+    'is_premium', v_premium,
+    'free_games_per_day', public.free_games_per_day(),
+    'games', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'id', g.id, 'title', g.title, 'subtitle', g.subtitle, 'mode', g.mode,
+        'round_size', g.round_size, 'category', g.category,
+        'packs', (
+          select coalesce(jsonb_agg(jsonb_build_object(
+            'id', p.id, 'title', p.title, 'description', p.description, 'tone', p.tone,
+            'is_premium', p.is_premium, 'locked', p.is_premium and not v_premium,
+            'question_count', x.n
+          ) order by p.sort_order, p.id), '[]'::jsonb)
+          from content_packs p
+          join lateral (
+            select count(*) as n from questions q
+            where q.pack_id = p.id and q.game_type_id = g.id and q.is_active
+          ) x on x.n > 0
+          where p.is_active and (p.tone <> 'flirty' or v_flirty)
+        )
+      ) order by g.sort_order, g.id), '[]'::jsonb)
+      from game_types g where g.is_active
+    ),
+    'date_ideas', jsonb_build_object(
+      'available', (select count(*) from date_ideas d where d.is_active and (not d.is_premium or v_premium)),
+      'locked', (select count(*) from date_ideas d where d.is_active and d.is_premium and not v_premium)
+    )
+  );
+end $$;
+
+-- get_session: unchanged except daily_pick_day and daily_slot (a round of
+-- Today), so the client can tell Today's quiz and game from Keşfet rounds.
+create or replace function public.get_session(p_activity uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_activity activities;
+begin
+  select * into v_activity from activities where id = p_activity;
+  if v_activity.id is null or not public.is_couple_member(v_activity.couple_id) then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  return jsonb_build_object(
+    'id', v_activity.id, 'kind', v_activity.kind, 'game_type_id', v_activity.game_type_id,
+    'pack_id', v_activity.pack_id, 'day', v_activity.day, 'created_at', v_activity.created_at,
+    'completed_at', v_activity.completed_at, 'created_by_me', v_activity.created_by = auth.uid(),
+    'guide_id', v_activity.guide_id,
+    'daily_pick_day', v_activity.daily_pick_day, 'daily_slot', v_activity.daily_slot,
+    'guide', (
+      select jsonb_build_object('id', g.id, 'title', g.title, 'subtitle', g.subtitle, 'category', g.category,
+        'minutes', g.minutes, 'tone', g.tone, 'art', g.art)
+      from guides g where g.id = v_activity.guide_id),
+    'steps', case when v_activity.kind = 'guide' then (
+      select coalesce(jsonb_agg(
+        s || jsonb_build_object('item_id',
+          (select i.id from activity_items i where i.activity_id = v_activity.id and i.position = (s ->> 'position')::int))
+        order by (s ->> 'position')::int), '[]'::jsonb)
+      from jsonb_array_elements(coalesce(v_activity.guide_steps, '[]'::jsonb)) s) end,
+    'items', (
+      select coalesce(jsonb_agg(
+        jsonb_build_object('id', i.id, 'position', i.position, 'format', i.format, 'mode', i.mode,
+          'allow_prediction', i.allow_prediction, 'prompt', i.prompt, 'options', i.options,
+          'scale_labels', i.scale_labels, 'tone', i.tone, 'pack_id', i.pack_id,
+          'presentation', i.presentation, 'activity_id', i.activity_id,
+          'outcome', public.item_outcome(i.id))
+        || public.item_status(i.id)
+        order by i.position), '[]'::jsonb)
+      from activity_items i where i.activity_id = v_activity.id
+    )
+  );
+end $$;
+
 -- ─────────────────────────────────────────────────────────────────────────────
 -- 7. Analytics
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -759,4 +844,6 @@ grant execute on function public.discussion_history(text, timestamptz, uuid, int
 grant execute on function public.get_discussion(uuid) to authenticated;
 grant execute on function public.get_today_rounds(text) to authenticated;
 grant execute on function public.get_today_all(text) to authenticated;
+grant execute on function public.play_catalog() to authenticated;
+grant execute on function public.get_session(uuid) to authenticated;
 grant execute on function public.track(text, jsonb) to authenticated;

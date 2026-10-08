@@ -4157,4 +4157,276 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumPrivateBeta => 'Private beta access';
+
+  @override
+  String get navExplore => 'Explore';
+
+  @override
+  String get navDiscuss => 'Talk';
+
+  @override
+  String get navTimeline => 'Memories';
+
+  @override
+  String reactionChipSemantics(String emoji, int count, String who) {
+    return '$emoji, $count: $who';
+  }
+
+  @override
+  String get reactionAdd => 'Add a reaction';
+
+  @override
+  String get reactionPickerTitle => 'Pick a reaction';
+
+  @override
+  String get reactionTypeHint => 'Type any other emoji';
+
+  @override
+  String get reactionGroupLove => 'Love';
+
+  @override
+  String get reactionGroupLaugh => 'Laughs';
+
+  @override
+  String get reactionGroupFeel => 'Feelings';
+
+  @override
+  String get reactionGroupThink => 'Thinking';
+
+  @override
+  String get reactionGroupHands => 'Hands';
+
+  @override
+  String get reactionGroupParty => 'Celebrate';
+
+  @override
+  String get reactionGroupThings => 'Little things';
+
+  @override
+  String get discussNotFoundTitle => 'This conversation isn\'t here anymore';
+
+  @override
+  String get discussNotFoundBody =>
+      'It may have been removed, or it is no longer in your shared space.';
+
+  @override
+  String discussComposerHint(String name) {
+    return 'Talk with $name…';
+  }
+
+  @override
+  String get discussAnswerFirst =>
+      'Answer first. Then you\'ll see both answers and your conversation here.';
+
+  @override
+  String get discussAnswerAction => 'Answer';
+
+  @override
+  String get discussKindDaily => 'Question of the day';
+
+  @override
+  String get discussKindCustom => 'Your question';
+
+  @override
+  String get discussKindGuide => 'Guide';
+
+  @override
+  String get discussKindQuiz => 'Quiz';
+
+  @override
+  String get discussKindGame => 'Game';
+
+  @override
+  String discussSameCount(int same, int total) {
+    return 'Same answer: $same/$total';
+  }
+
+  @override
+  String discussPartnerPending(String name) {
+    return '$name hasn\'t answered yet';
+  }
+
+  @override
+  String get discussPartnerPendingShort => 'waiting';
+
+  @override
+  String get discussSame => 'You\'re on the same page';
+
+  @override
+  String get discussDifferent => 'You chose differently';
+
+  @override
+  String get discussThreadEmpty =>
+      'Nobody has written yet. Say the first word.';
+
+  @override
+  String get discussToday => 'Today';
+
+  @override
+  String get discussYesterday => 'Yesterday';
+
+  @override
+  String get discussThreadLabel => 'Conversation';
+
+  @override
+  String get discussRetry => 'Send again';
+
+  @override
+  String get discussFailedRetry => 'Not sent · Try again';
+
+  @override
+  String get discussSending => 'Sending…';
+
+  @override
+  String get discussSend => 'Send';
+
+  @override
+  String get discussTitle => 'Talk';
+
+  @override
+  String get discussSaved => 'Saved';
+
+  @override
+  String get discussSubtitle =>
+      'What you answered together, and what you said about it.';
+
+  @override
+  String get discussFilterAll => 'All';
+
+  @override
+  String get discussFilterQuestions => 'Questions';
+
+  @override
+  String get discussFilterQuizzes => 'Quizzes';
+
+  @override
+  String get discussFilterGames => 'Games';
+
+  @override
+  String get discussEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get discussEmptyBody =>
+      'Answer today\'s question and it shows up here, ready to talk about.';
+
+  @override
+  String get discussEmptyFilteredBody => 'Nothing of this kind yet.';
+
+  @override
+  String discussMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayTalk => 'Start talking';
+
+  @override
+  String todayTalkWithCount(int count) {
+    return 'Conversation · $count';
+  }
+
+  @override
+  String get todayQuizLabel => 'Today\'s quiz';
+
+  @override
+  String get todayGameLabel => 'Today\'s game';
+
+  @override
+  String todayRoundStart(int total) {
+    return 'Start · $total questions';
+  }
+
+  @override
+  String todayRoundContinue(int done, int total) {
+    return 'Continue · $done/$total';
+  }
+
+  @override
+  String todayRoundWaiting(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get todayRoundDone => 'Results are open · Talk';
+
+  @override
+  String todayRoundDoneTalk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Results are open · $_temp0';
+  }
+
+  @override
+  String todayRoundTopic(String topic) {
+    return 'Topic: $topic';
+  }
+
+  @override
+  String get todayRoundNeedsPartner =>
+      'Once your partner joins, a quiz and a game wait here every day.';
+
+  @override
+  String get todayRoundNone =>
+      'Couldn\'t be prepared today. There\'s more in Explore.';
+
+  @override
+  String get todayRoundsSoloLabel => 'Today\'s quiz and game';
+
+  @override
+  String get introSideBySide =>
+      'You each answer for yourselves, then see them side by side.';
+
+  @override
+  String get exploreTitle => 'Explore';
+
+  @override
+  String get exploreSubtitle => 'Beyond today, whatever you feel like.';
+
+  @override
+  String get exploreQuizzesTitle => 'Quizzes';
+
+  @override
+  String get exploreQuizzesSubtitle =>
+      'Five questions about yourselves, side by side at the end.';
+
+  @override
+  String get exploreGamesTitle => 'Games';
+
+  @override
+  String get exploreGamesSubtitle =>
+      'Five quick picks each. Are you on the same side?';
+
+  @override
+  String get bizMemoriesTitle => 'Your memories';
+
+  @override
+  String get bizMemoriesDetail => 'Your photos and memories, on your timeline.';
+
+  @override
+  String get bizInsightsDetail =>
+      'A quiet look at what you\'ve gathered together.';
+
+  @override
+  String get bizPremiumTitle => 'Atcha Premium';
+
+  @override
+  String get bizPremiumActive => 'On for both of you.';
+
+  @override
+  String get bizPremiumUpsell =>
+      'Every topic, every guide and your own questions.';
+
+  @override
+  String get bizSettingsDetail =>
+      'Profile, notifications, appearance and account.';
 }

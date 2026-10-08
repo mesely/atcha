@@ -433,7 +433,8 @@ class ActivePremium extends ConsumerWidget {
     void open(PremiumFeature f) {
       final route = f.route;
       if (route == null) return;
-      if (route == Routes.play) {
+      // Tabs are switched to, never pushed.
+      if (route == Routes.play || route == Routes.timeline) {
         context.go(route);
       } else {
         unawaited(context.push<Object?>(route));
@@ -493,7 +494,7 @@ class ActivePremium extends ConsumerWidget {
               AtchaObject.speechBalloon: Routes.guides,
               AtchaObject.loveLetter: Routes.ask,
               AtchaObject.hotBeverage: Routes.dateIdeas,
-              AtchaObject.camera: Routes.memories,
+              AtchaObject.camera: Routes.timeline,
             },
           ),
         ),
