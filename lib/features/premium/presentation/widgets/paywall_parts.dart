@@ -313,13 +313,7 @@ class _FeatureTile extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ArtObject(
-                feature.object,
-                size: 60,
-                tilt: tilt,
-                glowColor: colors.champagne,
-                objectScale: 0.7,
-              ),
+              ObjectGlyph(feature.object, color: colors.champagne),
               const Spacer(),
               if (unlocked)
                 Icon(
@@ -540,12 +534,7 @@ class PurchaseStatusPanel extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ArtObject(
-                  object,
-                  size: 48,
-                  tilt: -4,
-                  glowColor: colors.champagne,
-                ),
+                ObjectGlyph(object, size: 40, color: colors.champagne),
                 const SizedBox(width: AtchaSpace.md),
                 Expanded(
                   child: Padding(

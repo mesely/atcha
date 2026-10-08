@@ -460,11 +460,7 @@ class ActivePremium extends ConsumerWidget {
               ? const Positioned(
                   right: AtchaSpace.lg,
                   top: 0,
-                  child: AtchaLottie(
-                    AtchaAnimation.partyPopper,
-                    size: 72,
-                    repeat: false,
-                  ),
+                  child: ObjectGlyph(AtchaObject.sparkles, size: 52),
                 )
               : null,
         ),

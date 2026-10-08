@@ -28,6 +28,7 @@ import 'widgets/daily_question_invitation.dart';
 import 'widgets/daily_round_card.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
+import 'widgets/today_progress.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
 const todayPollInterval = Duration(seconds: 30);
@@ -222,18 +223,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                 session: session,
                                 onMark: () => context.push(Routes.settings),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 12),
                               Text(
                                 context.l10n.todayIntimateGreeting,
                                 style: context.type.moment.copyWith(
-                                  fontSize: 28,
-                                  height: 34 / 28,
+                                  fontSize: 22,
+                                  height: 28 / 22,
                                   letterSpacing: 0,
                                   color: context.colors.textPrimary,
                                 ),
                                 textScaler: AtchaType.displayScaler(context),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 20),
                               ..._content(
                                 context,
                                 today,
@@ -334,8 +335,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ),
     );
 
+    final questionStep = !card.myAnswered
+        ? TodayStep.open
+        : card.partnerAnswered
+        ? TodayStep.both
+        : TodayStep.mine;
+    final rounds = view.payload.rounds;
+    final steps = [
+      questionStep,
+      _roundStep(rounds?.quiz),
+      _roundStep(rounds?.game),
+    ];
     return [
-      hero,
+      TodayProgressLabel(steps: steps),
+      const SizedBox(height: AtchaSpace.md),
+      TodayRailRow(step: questionStep, child: hero),
       if (card.stage == TodayStage.partnerNotLinked) ...[
         const SizedBox(height: AtchaSpace.lg),
         TodaySecondaryLine(
@@ -343,9 +357,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           onPressed: () => context.push(Routes.connect),
         ),
       ],
-      ..._rounds(context, view, session),
+      ..._rounds(context, view, session, steps: steps),
       PushPromptOnFirstReveal(revealed: revealed),
     ];
+  }
+
+  static TodayStep _roundStep(DailyRound? r) {
+    if (r == null || r.total == 0 || r.myAnswered < r.total) {
+      return TodayStep.open;
+    }
+    return r.partnerAnswered >= r.total ? TodayStep.both : TodayStep.mine;
   }
 
   /// Bugünün Quiz'i and Bugünün Oyunu: one card each, or a quiet note
@@ -353,8 +374,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   List<Widget> _rounds(
     BuildContext context,
     TodayView view,
-    SessionSnapshot session,
-  ) {
+    SessionSnapshot session, {
+    List<TodayStep>? steps,
+  }) {
     final l10n = context.l10n;
     final rounds =
         view.payload.rounds ??
@@ -380,11 +402,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
+    Widget railed(int i, Widget child) =>
+        steps == null ? child : TodayRailRow(step: steps[i], child: child);
     return [
-      const SizedBox(height: AtchaSpace.md),
-      block(l10n.todayQuizLabel, rounds.quiz),
-      const SizedBox(height: AtchaSpace.md),
-      block(l10n.todayGameLabel, rounds.game),
+      const SizedBox(height: 14),
+      railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
+      const SizedBox(height: 14),
+      railed(2, block(l10n.todayGameLabel, rounds.game)),
     ];
   }
 }
@@ -435,7 +459,7 @@ class _Header extends ConsumerWidget {
                 header: true,
                 child: Text(
                   name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
-                  style: context.type.title2.copyWith(
+                  style: context.type.title3.copyWith(
                     fontFamily: AtchaType.sansFamily,
                     letterSpacing: 0,
                     color: context.colors.textPrimary,

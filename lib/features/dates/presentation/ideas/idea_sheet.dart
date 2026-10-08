@@ -46,6 +46,7 @@ class _IdeaSheet extends ConsumerWidget {
             height: 188,
             child: ArtPanel(
               object: AtchaObject.forArtKey(idea.art),
+              glyph: true,
               world: panelWorld(context, idea.art ?? idea.id),
               objectSize: 200,
               tilt: -8,

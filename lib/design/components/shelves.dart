@@ -277,10 +277,14 @@ class AtchaGrid extends StatelessWidget {
     this.runSpacing,
     this.maxColumns = 6,
     this.aspectRatio,
+    this.fillLastRow = false,
   });
 
   final List<Widget> children;
   final double minTileWidth;
+
+  /// An incomplete last row shares the full width between its tiles (an odd
+  /// third family spans both columns) instead of leaving a hole.
   final double spacing;
   final double? runSpacing;
   final int maxColumns;
@@ -288,6 +292,7 @@ class AtchaGrid extends StatelessWidget {
   /// Width / height of each tile; null lets tiles size their own height
   /// (rows align to the tallest tile).
   final double? aspectRatio;
+  final bool fillLastRow;
 
   @override
   Widget build(BuildContext context) {
@@ -300,6 +305,13 @@ class AtchaGrid extends StatelessWidget {
           maxColumns: maxColumns,
         );
         final rows = (children.length / columns).ceil();
+        final lastCount = children.length - (rows - 1) * columns;
+        Widget tile(int r, int i) {
+          final child = children[i];
+          final spans = fillLastRow && r == rows - 1 && lastCount < columns;
+          return spans ? AtchaGridSpan(child: child) : child;
+        }
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -310,15 +322,22 @@ class AtchaGrid extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var c = 0; c < columns; c++) ...[
+                    for (
+                      var c = 0;
+                      c <
+                          (fillLastRow && r == rows - 1
+                              ? children.length - r * columns
+                              : columns);
+                      c++
+                    ) ...[
                       if (c > 0) SizedBox(width: spacing),
                       Expanded(
                         child: r * columns + c < children.length
                             ? (aspectRatio == null
-                                  ? children[r * columns + c]
+                                  ? tile(r, r * columns + c)
                                   : AspectRatio(
                                       aspectRatio: aspectRatio!,
-                                      child: children[r * columns + c],
+                                      child: tile(r, r * columns + c),
                                     ))
                             : const SizedBox.shrink(),
                       ),
@@ -517,3 +536,16 @@ double atchaShelfItemWidth(
   double fraction = 0.72,
   double max = 300,
 }) => math.min(max, MediaQuery.sizeOf(context).width * fraction);
+
+/// Marks a tile that [AtchaGrid] stretched over more than one column, so it
+/// can lay itself out wide (text beside its art) instead of tall.
+class AtchaGridSpan extends InheritedWidget {
+  const AtchaGridSpan({super.key, required super.child});
+
+  /// Whether the tile at [context] spans more than one column.
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AtchaGridSpan>() != null;
+
+  @override
+  bool updateShouldNotify(AtchaGridSpan oldWidget) => false;
+}

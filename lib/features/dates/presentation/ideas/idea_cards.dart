@@ -114,6 +114,7 @@ class IdeaTile extends StatelessWidget {
                 height: panelHeight,
                 child: ArtPanel(
                   object: AtchaObject.forArtKey(idea.art),
+                  glyph: true,
                   world: panelWorld(context, idea.art ?? idea.id),
                   objectSize: panelHeight * 0.92,
                   alignment: const Alignment(0, 0.15),
@@ -183,9 +184,10 @@ class IdeaFeatureCard extends StatelessWidget {
                 Positioned.fill(
                   child: ArtPanel(
                     object: AtchaObject.forArtKey(idea.art),
+                    glyph: true,
                     world: world,
-                    objectSize: 200,
-                    alignment: const Alignment(1.15, -1.2),
+                    objectSize: 180,
+                    alignment: const Alignment(0.82, -0.35),
                     borderRadius: AtchaRadius.xlAll,
                     tilt: -10,
                   ),
@@ -302,10 +304,10 @@ class LockedIdeasCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ArtObject(
+            ObjectGlyph(
               AtchaObject.forArtKey('gift'),
-              size: 64,
-              glowColor: colors.champagne,
+              size: 48,
+              color: colors.champagne,
             ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(

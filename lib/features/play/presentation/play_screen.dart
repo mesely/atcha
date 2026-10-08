@@ -46,6 +46,7 @@ class PlayScreen extends ConsumerWidget {
               ? 300
               : 150,
           maxColumns: 4,
+          fillLastRow: true,
           children: [
             for (final g in games)
               FamilyTile(

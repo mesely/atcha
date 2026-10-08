@@ -9,7 +9,6 @@ import 'us_test_harness.dart';
 
 void main() {
   for (final entry in [
-    ('Anılarınız', Routes.timeline),
     ('Sizden notlar', Routes.insights),
     ('Ayarlar', Routes.settings),
   ]) {
@@ -44,4 +43,21 @@ void main() {
       expect(router.state.uri.path, entry.$2);
     });
   }
+
+  testWidgets('Biz has no separate Anılarınız link; Anılar is its own tab', (
+    tester,
+  ) async {
+    await pumpUs(
+      tester,
+      overrides: usOverrides(
+        session: UsFixtures.richSession(),
+        repository: FakeUsRepository(),
+        prefs: await testPrefs(),
+      ),
+    );
+    expect(
+      find.text('Fotoğraflarınız ve anılarınız, zaman tünelinde.'),
+      findsNothing,
+    );
+  });
 }

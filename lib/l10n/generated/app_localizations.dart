@@ -7123,6 +7123,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'03 · {count} SEÇİM'**
   String todayGameSteps(int count);
+
+  /// No description provided for @todayProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} tamamlandı'**
+  String todayProgress(int done, int total);
+
+  /// No description provided for @todayProgressTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tanesini birlikte bitirdiniz'**
+  String todayProgressTogether(int count);
+
+  /// No description provided for @todayProgressSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {total} etkinlikten {done} tanesini tamamladın; {together} tanesini birlikte bitirdiniz.'**
+  String todayProgressSemantics(int done, int total, int together);
+
+  /// No description provided for @memoriesSuggestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'{key, select, s0{Belki sabaha kadar konuştuğunuz o gece?} s1{Belki ona âşık olduğunu ilk hissettiğin gün?} s2{Belki birlikte en çok güldüğünüz akşam?} s3{Belki birlikte çıktığınız ilk yolculuk?} s4{Belki yağmura yakalandığınız o gün?} s5{Belki birlikte pişirdiğiniz ilk yemek?} s6{Belki bir şarkının artık sizin olduğu an?} other{Belki yalnızca ikinizin bildiği bir yer?}}'**
+  String memoriesSuggestion(String key);
 }
 
 class _AppLocalizationsDelegate

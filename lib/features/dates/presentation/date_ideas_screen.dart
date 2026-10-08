@@ -543,6 +543,7 @@ class _WideIdea extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 128),
                     child: ArtPanel(
                       object: AtchaObject.forArtKey(idea.art),
+                      glyph: true,
                       world: panelWorld(context, idea.art ?? idea.id),
                       objectSize: 120,
                     ),

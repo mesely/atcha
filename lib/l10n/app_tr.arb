@@ -2897,5 +2897,46 @@
         "type": "int"
       }
     }
+  },
+  "todayProgress": "{done}/{total} tamamlandı",
+  "@todayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayProgressTogether": "{count} tanesini birlikte bitirdiniz",
+  "@todayProgressTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayProgressSemantics": "Bugün {total} etkinlikten {done} tanesini tamamladın; {together} tanesini birlikte bitirdiniz.",
+  "@todayProgressSemantics": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "together": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesSuggestion": "{key, select, s0{Belki sabaha kadar konuştuğunuz o gece?} s1{Belki ona âşık olduğunu ilk hissettiğin gün?} s2{Belki birlikte en çok güldüğünüz akşam?} s3{Belki birlikte çıktığınız ilk yolculuk?} s4{Belki yağmura yakalandığınız o gün?} s5{Belki birlikte pişirdiğiniz ilk yemek?} s6{Belki bir şarkının artık sizin olduğu an?} other{Belki yalnızca ikinizin bildiği bir yer?}}",
+  "@memoriesSuggestion": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -4428,4 +4428,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String todayGameSteps(int count) {
     return '03 · $count SEÇİM';
   }
+
+  @override
+  String todayProgress(int done, int total) {
+    return '$done/$total tamamlandı';
+  }
+
+  @override
+  String todayProgressTogether(int count) {
+    return '$count tanesini birlikte bitirdiniz';
+  }
+
+  @override
+  String todayProgressSemantics(int done, int total, int together) {
+    return 'Bugün $total etkinlikten $done tanesini tamamladın; $together tanesini birlikte bitirdiniz.';
+  }
+
+  @override
+  String memoriesSuggestion(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      's0': 'Belki sabaha kadar konuştuğunuz o gece?',
+      's1': 'Belki ona âşık olduğunu ilk hissettiğin gün?',
+      's2': 'Belki birlikte en çok güldüğünüz akşam?',
+      's3': 'Belki birlikte çıktığınız ilk yolculuk?',
+      's4': 'Belki yağmura yakalandığınız o gün?',
+      's5': 'Belki birlikte pişirdiğiniz ilk yemek?',
+      's6': 'Belki bir şarkının artık sizin olduğu an?',
+      'other': 'Belki yalnızca ikinizin bildiği bir yer?',
+    });
+    return '$_temp0';
+  }
 }

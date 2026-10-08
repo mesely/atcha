@@ -90,6 +90,7 @@ class ArtPanel extends StatelessWidget {
     this.borderRadius = AtchaRadius.lgAll,
     this.tilt = -6,
     this.dimmed = false,
+    this.glyph = false,
     this.child,
   });
 
@@ -102,6 +103,9 @@ class ArtPanel extends StatelessWidget {
 
   /// A locked item: the object sits back a little.
   final bool dimmed;
+
+  /// A quiet line glyph in the world's ink instead of the 3D object.
+  final bool glyph;
 
   /// Drawn over the panel (badges).
   final Widget? child;
@@ -143,13 +147,20 @@ class ArtPanel extends StatelessWidget {
               alignment: alignment,
               child: Opacity(
                 opacity: dimmed ? 0.55 : 1,
-                child: ArtObject(
-                  object,
-                  size: objectSize,
-                  tilt: tilt,
-                  glow: false,
-                  objectScale: 0.62,
-                ),
+                child: glyph
+                    ? ObjectGlyph(
+                        object,
+                        size: objectSize * 0.4,
+                        tile: false,
+                        color: world.ink,
+                      )
+                    : ArtObject(
+                        object,
+                        size: objectSize,
+                        tilt: tilt,
+                        glow: false,
+                        objectScale: 0.62,
+                      ),
               ),
             ),
             ?child,

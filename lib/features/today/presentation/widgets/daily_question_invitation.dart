@@ -28,8 +28,8 @@ class DailyQuestionInvitation extends StatelessWidget {
     final title = Text(
       prompt,
       style: context.type.moment.copyWith(
-        fontSize: 28,
-        height: 34 / 28,
+        fontSize: 24,
+        height: 30 / 24,
         letterSpacing: 0,
         color: colors.onPaper,
       ),
@@ -73,11 +73,11 @@ class DailyQuestionInvitation extends StatelessWidget {
               Row(
                 children: [
                   Expanded(child: title),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 16),
                   const SizedBox(
-                    width: 72,
-                    height: 78,
-                    child: AtchaArt(AtchaArtwork.dailyQuestion, maxHeight: 78),
+                    width: 92,
+                    height: 96,
+                    child: AtchaArt(AtchaArtwork.dailyQuestion, maxHeight: 96),
                   ),
                 ],
               ),
@@ -88,19 +88,15 @@ class DailyQuestionInvitation extends StatelessWidget {
                   child: Text(
                     status,
                     style: context.type.button.copyWith(
-                      fontSize: 14,
+                      fontSize: 13,
                       color: colors.todayQuestionAccent,
                     ),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Icon(
-                  complete
-                      ? AtchaIcons.success
-                      : waiting
-                      ? AtchaIcons.waiting
-                      : AtchaIcons.forward,
-                  size: 18,
+                  AtchaIcons.forward,
+                  size: 16,
                   color: colors.todayQuestionAccent,
                 ),
               ],

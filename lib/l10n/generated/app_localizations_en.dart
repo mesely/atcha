@@ -4492,4 +4492,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String todayGameSteps(int count) {
     return '03 · $count PICKS';
   }
+
+  @override
+  String todayProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String todayProgressTogether(int count) {
+    return '$count finished together';
+  }
+
+  @override
+  String todayProgressSemantics(int done, int total, int together) {
+    return 'Today you finished $done of $total; $together finished together.';
+  }
+
+  @override
+  String memoriesSuggestion(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      's0': 'Maybe the night you talked until morning?',
+      's1': 'Maybe the day you first felt you were in love?',
+      's2': 'Maybe the evening you laughed the most?',
+      's3': 'Maybe your first trip together?',
+      's4': 'Maybe the day the rain caught you?',
+      's5': 'Maybe the first meal you cooked together?',
+      's6': 'Maybe the moment a song became yours?',
+      'other': 'Maybe a place only you two know?',
+    });
+    return '$_temp0';
+  }
 }

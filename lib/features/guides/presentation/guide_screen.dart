@@ -144,14 +144,8 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       notice: failure?.message(l10n),
       bottom: bottom,
       children: [
-        Center(
-          child: ArtObject(
-            guideObject(art, category),
-            size: 168,
-            glowColor: colors.rose,
-            objectScale: 0.66,
-          ),
-        ).atchaEntrance(),
+        Center(child: ObjectGlyph(guideObject(art, category), size: 96))
+            .atchaEntrance(),
         const SizedBox(height: AtchaSpace.md),
         Center(
           child: Eyebrow.parts([

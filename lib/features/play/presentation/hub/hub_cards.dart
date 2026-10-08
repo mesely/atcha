@@ -140,12 +140,11 @@ class GuideCard extends StatelessWidget {
                   ),
                   ExcludeSemantics(
                     child: Transform.translate(
-                      offset: const Offset(AtchaSpace.sm, -AtchaSpace.md),
-                      child: ArtObject(
+                      offset: const Offset(0, -AtchaSpace.xs),
+                      child: ObjectGlyph(
                         guideObject(guide.art, guide.category),
-                        size: 64,
-                        glowColor: colors.rose,
-                        shadowColor: colors.onPaperSecondary,
+                        size: 40,
+                        onPaper: true,
                       ),
                     ),
                   ),
@@ -256,6 +255,43 @@ class FamilyTile extends StatelessWidget {
         objectScale: 0.7,
       ),
     );
+    // An odd last family spans the row: text beside its art.
+    final wide = AtchaGridSpan.of(context);
+    // The family's bespoke hero once built; its 3D object until then.
+    Widget art(double height) => switch (AtchaArtwork.forGameType(game.id)) {
+      final a? => AtchaArt(
+        a,
+        maxHeight: height,
+        alignment: wide ? Alignment.center : Alignment.centerLeft,
+        fallback: object,
+      ),
+      null => object,
+    };
+    final texts = [
+      Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
+      const SizedBox(height: AtchaSpace.xs),
+      Text(
+        promise,
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: type.footnote.copyWith(color: colors.textSecondary),
+      ),
+    ];
+    final metaRow = Row(
+      children: [
+        if (!game.playable) ...[
+          Icon(
+            AtchaIcons.lockFill,
+            size: AtchaIcons.scaled(context, 13),
+            color: colors.champagne,
+          ),
+          const SizedBox(width: AtchaSpace.xs),
+        ],
+        Flexible(
+          child: Text(meta, style: type.caption.copyWith(color: world.ink)),
+        ),
+      ],
+    );
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: '$title. $promise. $meta',
@@ -298,59 +334,38 @@ class FamilyTile extends StatelessWidget {
                 AtchaSpace.lg,
                 AtchaSpace.lg,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // The family's bespoke hero once built; its 3D object
-                  // until then.
-                  // A fixed height: the tile grid measures rows by their
-                  // intrinsic height, which the art's layout cannot report.
-                  SizedBox(
-                    height: 76,
-                    child: switch (AtchaArtwork.forGameType(game.id)) {
-                      final art? => AtchaArt(
-                        art,
-                        maxHeight: 76,
-                        alignment: Alignment.centerLeft,
-                        fallback: object,
-                      ),
-                      null => object,
-                    },
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    promise,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.footnote.copyWith(color: colors.textSecondary),
-                  ),
-                  const Spacer(),
-                  const SizedBox(height: AtchaSpace.md),
-                  Row(
-                    children: [
-                      if (!game.playable) ...[
-                        Icon(
-                          AtchaIcons.lockFill,
-                          size: AtchaIcons.scaled(context, 13),
-                          color: colors.champagne,
+              child: wide
+                  ? Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              ...texts,
+                              const SizedBox(height: AtchaSpace.md),
+                              metaRow,
+                            ],
+                          ),
                         ),
-                        const SizedBox(width: AtchaSpace.xs),
+                        const SizedBox(width: AtchaSpace.md),
+                        SizedBox(width: 112, height: 96, child: art(96)),
                       ],
-                      Flexible(
-                        child: Text(
-                          meta,
-                          style: type.caption.copyWith(color: world.ink),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // A fixed height: the tile grid measures rows by
+                        // their intrinsic height, which the art's layout
+                        // cannot report.
+                        SizedBox(height: 76, child: art(76)),
+                        const SizedBox(height: AtchaSpace.xs),
+                        ...texts,
+                        const Spacer(),
+                        const SizedBox(height: AtchaSpace.md),
+                        metaRow,
+                      ],
+                    ),
             ),
           ],
         ),

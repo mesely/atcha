@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
@@ -93,22 +94,10 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         SliverToBoxAdapter(
           child: _Header(people: people, memories: memories, onAdd: add),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.x2l)),
-        SliverList.separated(
-          itemCount: memories.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 32),
-          itemBuilder: (context, index) {
-            final memory = memories[index];
-            final previous = index == 0 ? null : memories[index - 1];
-            return MemoryJournalEntry(
-              memory: memory,
-              showMonth:
-                  previous == null ||
-                  previous.happenedOn.month != memory.happenedOn.month ||
-                  previous.happenedOn.year != memory.happenedOn.year,
-              onOpen: () => context.push(Routes.memory(memory.id)),
-            );
-          },
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
+        _Gallery(
+          memories: memories,
+          onOpen: (m) => context.push(Routes.memory(m.id)),
         ),
         if (ref.read(memoriesProvider.notifier).hasMore)
           SliverToBoxAdapter(
@@ -161,6 +150,84 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
   }
 }
 
+/// The memories by month, two side by side, built lazily row by row.
+class _Gallery extends StatelessWidget {
+  const _Gallery({required this.memories, required this.onOpen});
+
+  final List<Memory> memories;
+  final void Function(Memory) onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    // A month header, then that month's memories in pairs.
+    final rows = <Object>[];
+    for (var i = 0; i < memories.length; i++) {
+      final m = memories[i];
+      final previous = i == 0 ? null : memories[i - 1];
+      final newMonth =
+          previous == null ||
+          previous.happenedOn.month != m.happenedOn.month ||
+          previous.happenedOn.year != m.happenedOn.year;
+      if (newMonth) {
+        rows.add(m.happenedOn);
+        rows.add(<Memory>[m]);
+      } else if (rows.last case final List<Memory> pair when pair.length < 2) {
+        pair.add(m);
+      } else {
+        rows.add(<Memory>[m]);
+      }
+    }
+    final colors = context.colors;
+    final type = context.type;
+    return SliverList.builder(
+      itemCount: rows.length,
+      itemBuilder: (context, index) => switch (rows[index]) {
+        final DateTime month => Padding(
+          padding: EdgeInsets.fromLTRB(
+            AtchaSpace.xs,
+            index == 0 ? 0 : AtchaSpace.lg,
+            AtchaSpace.xs,
+            AtchaSpace.md,
+          ),
+          child: Semantics(
+            header: true,
+            child: Text(
+              DateFormat.yMMMM(locale).format(month),
+              style: type.subhead.copyWith(color: colors.textTertiary),
+            ),
+          ),
+        ),
+        final List<Memory> pair => Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.xs,
+            0,
+            AtchaSpace.xs,
+            AtchaSpace.xl,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var c = 0; c < 2; c++) ...[
+                if (c > 0) const SizedBox(width: 12),
+                Expanded(
+                  child: c < pair.length
+                      ? MemoryGridTile(
+                          memory: pair[c],
+                          onOpen: () => onOpen(pair[c]),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        ),
+        _ => const SizedBox.shrink(),
+      },
+    );
+  }
+}
+
 /// "Anılarınız", the count of memories and photos, and the two of you.
 class _Header extends StatelessWidget {
   const _Header({required this.people, this.memories, this.onAdd});
@@ -193,13 +260,23 @@ class _Header extends StatelessWidget {
         ),
       ),
     );
-    final avatars = ExcludeSemantics(
-      child: PairedAvatars(
-        yourName: people.myName,
-        partnerName: people.partnerName,
-        yourImage: people.myImage,
-        partnerImage: people.partnerImage,
-        size: 40,
+    // The Biz tab's memories art lives here now, beside the title.
+    const art = ExcludeSemantics(
+      child: SizedBox(
+        width: 88,
+        height: 80,
+        child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 80),
+      ),
+    );
+    // A different, gentle idea each day for what to add next.
+    final dayOfYear = DateTime.now()
+        .difference(DateTime(DateTime.now().year))
+        .inDays;
+    final suggestion = Text(
+      l10n.memoriesSuggestion('s${dayOfYear % 8}'),
+      style: type.subhead.copyWith(
+        color: colors.textSecondary,
+        fontStyle: FontStyle.italic,
       ),
     );
     final add = onAdd == null
@@ -239,49 +316,41 @@ class _Header extends StatelessWidget {
     // At large text the words take the full width (a title never breaks
     // inside a word) and the action moves under them.
     final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
-    if (stacked) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(child: title),
-                const SizedBox(width: AtchaSpace.md),
-                avatars,
-              ],
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            ...facts,
-            if (add != null) ...[const SizedBox(height: AtchaSpace.lg), add],
-          ],
-        ),
-      );
-    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                title,
-                const SizedBox(height: AtchaSpace.sm),
-                ...facts,
-              ],
-            ),
-          ),
-          const SizedBox(width: AtchaSpace.md),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          Row(
             children: [
-              avatars,
-              if (add != null) ...[const SizedBox(height: AtchaSpace.md), add],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    title,
+                    const SizedBox(height: AtchaSpace.sm),
+                    ...facts,
+                  ],
+                ),
+              ),
+              if (!stacked) ...[const SizedBox(width: AtchaSpace.md), art],
             ],
           ),
+          if (add != null) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            if (stacked) ...[
+              suggestion,
+              const SizedBox(height: AtchaSpace.md),
+              Align(alignment: Alignment.centerLeft, child: add),
+            ] else
+              Row(
+                children: [
+                  Expanded(child: suggestion),
+                  const SizedBox(width: AtchaSpace.md),
+                  add,
+                ],
+              ),
+          ],
         ],
       ),
     );

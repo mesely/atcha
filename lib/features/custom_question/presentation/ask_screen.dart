@@ -389,9 +389,9 @@ class _QuestionSheet extends StatelessWidget {
           ),
         ),
         const Positioned(
-          right: -AtchaSpace.md,
-          top: -AtchaSpace.x2l,
-          child: ArtObject(AtchaObject.speechBalloon, tilt: 10),
+          right: AtchaSpace.lg,
+          top: AtchaSpace.lg,
+          child: ObjectGlyph(AtchaObject.speechBalloon, size: 48),
         ),
       ],
     );

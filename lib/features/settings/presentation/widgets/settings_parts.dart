@@ -323,11 +323,11 @@ class PremiumEntry extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ArtObject(
-              AtchaObject.crown,
-              size: 48,
-              tilt: -8,
-              glowColor: colors.champagne,
+            // Premium's own membership art, the same one Biz links with.
+            const SizedBox(
+              width: 56,
+              height: 56,
+              child: AtchaArt(AtchaArtwork.premiumSupport, maxHeight: 56),
             ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(
@@ -400,7 +400,7 @@ class PartnerLeftCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ArtObject(AtchaObject.link, size: 56, glowColor: colors.rose),
+              const ObjectGlyph(AtchaObject.link),
               const SizedBox(width: AtchaSpace.md),
               Expanded(
                 child: Column(

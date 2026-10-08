@@ -48,11 +48,11 @@ class DailyRoundCard extends StatelessWidget {
             : l10n.todayRoundDone,
     };
     final art = SizedBox(
-      width: quiz ? 84 : 90,
-      height: 66,
+      width: 64,
+      height: 56,
       child: switch (AtchaArtwork.forGameType(r.gameTypeId)) {
-        final a? => AtchaArt(a, maxHeight: 66),
-        null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 66),
+        final a? => AtchaArt(a, maxHeight: 56),
+        null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 56),
       },
     );
     final words = Column(
@@ -61,7 +61,7 @@ class DailyRoundCard extends StatelessWidget {
       children: [
         Text(
           family,
-          style: type.title3.copyWith(
+          style: type.headline.copyWith(
             color: colors.textPrimary,
             letterSpacing: 0,
           ),
@@ -72,7 +72,7 @@ class DailyRoundCard extends StatelessWidget {
             quiz
                 ? l10n.todayQuizInvitation(topic)
                 : l10n.todayGameInvitation(topic),
-            style: type.callout.copyWith(color: colors.textSecondary),
+            style: type.subhead.copyWith(color: colors.textSecondary),
           ),
         ],
       ],
@@ -85,7 +85,7 @@ class DailyRoundCard extends StatelessWidget {
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, pressed) => Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(24)),
           color: Color.lerp(
@@ -109,93 +109,37 @@ class DailyRoundCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             if (stacked)
               words
             else
               Row(
                 children: [
-                  if (!quiz) ...[art, const SizedBox(width: 12)],
+                  // Both rounds keep their art on the left; the daily
+                  // question above carries its own on the right.
+                  art,
+                  const SizedBox(width: 14),
                   Expanded(child: words),
-                  if (quiz) ...[const SizedBox(width: 12), art],
                 ],
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
                   child: Text(
                     status,
                     style: type.button.copyWith(
-                      fontSize: 14,
+                      fontSize: 13,
                       color: colors.textPrimary,
                     ),
                   ),
                 ),
-                if (quiz && !stacked && state != DailyRoundState.done) ...[
-                  const SizedBox(width: 12),
-                  SizedBox(
-                    width: 96,
-                    child: _Dots(
-                      total: r.total,
-                      mine: r.myAnswered,
-                      partner: r.partnerAnswered,
-                      ink: colors.textPrimary,
-                    ),
-                  ),
-                ],
                 const SizedBox(width: 12),
-                Icon(
-                  state == DailyRoundState.done
-                      ? AtchaIcons.success
-                      : state == DailyRoundState.waitingForPartner
-                      ? AtchaIcons.waiting
-                      : AtchaIcons.forward,
-                  size: 18,
-                  color: colors.textPrimary,
-                ),
+                Icon(AtchaIcons.forward, size: 16, color: colors.textPrimary),
               ],
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Five quiet dots: yours filled as you go; your partner's progress as a
-/// small rose mark under each. No percentages, no pressure.
-class _Dots extends StatelessWidget {
-  const _Dots({
-    required this.total,
-    required this.mine,
-    required this.partner,
-    required this.ink,
-  });
-
-  final int total;
-  final int mine;
-  final int partner;
-  final Color ink;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Row(
-        children: [
-          for (var i = 0; i < total; i++) ...[
-            if (i > 0) const SizedBox(width: 4),
-            Expanded(
-              child: Container(
-                height: 3,
-                decoration: BoxDecoration(
-                  color: ink.withValues(alpha: i < mine ? 0.9 : 0.22),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }

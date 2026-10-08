@@ -76,16 +76,6 @@ class _BizSpace extends ConsumerWidget {
 
     final dates = ref.watch(usUpcomingDatesProvider);
     final links = <Widget>[
-      LinkEntry(
-        title: l10n.bizMemoriesTitle,
-        detail: l10n.bizMemoriesDetail,
-        leading: const SizedBox(
-          width: 64,
-          height: 64,
-          child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 64),
-        ),
-        onPressed: () => context.go(Routes.timeline),
-      ),
       if (connected)
         LinkEntry(
           title: l10n.usInsightsTitle,

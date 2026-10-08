@@ -219,7 +219,11 @@ class _Totals extends StatelessWidget {
                   ],
                 ),
               ),
-              const ArtObject(AtchaObject.speechBalloon, size: 88, tilt: 8),
+              const SizedBox(
+                width: 104,
+                height: 96,
+                child: AtchaArt(AtchaArtwork.sharedHistory, maxHeight: 96),
+              ),
             ],
           ),
         ),
@@ -241,11 +245,8 @@ class _Totals extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Transform.translate(
-                        offset: const Offset(-AtchaSpace.xs, 0),
-                        child: ArtObject(object, size: 48, glow: false),
-                      ),
-                      const SizedBox(height: AtchaSpace.xs),
+                      ObjectGlyph(object, size: 36),
+                      const SizedBox(height: AtchaSpace.sm),
                       Text(
                         _number(context, n),
                         style: type.number.copyWith(color: colors.textPrimary),
@@ -416,11 +417,7 @@ class _Themes extends StatelessWidget {
           MergeSemantics(
             child: Row(
               children: [
-                ArtObject(
-                  AtchaObject.forPack(t.packId),
-                  size: 56,
-                  glow: i == 0,
-                ),
+                ObjectGlyph(AtchaObject.forPack(t.packId)),
                 const SizedBox(width: AtchaSpace.md),
                 Expanded(
                   child: Column(
@@ -627,7 +624,11 @@ class _Learned extends StatelessWidget {
                       style: type.title2.copyWith(color: context.ink),
                     ),
                   ),
-                  const ArtObject(AtchaObject.lightBulb, size: 56, glow: false),
+                  const ObjectGlyph(
+                    AtchaObject.lightBulb,
+                    size: 40,
+                    onPaper: true,
+                  ),
                 ],
               ),
               for (final r in learned.recent) ...[
@@ -716,7 +717,11 @@ class _FirstAnswer extends StatelessWidget {
                     color: colors.champagne,
                   ),
                 ),
-                const ArtObject(AtchaObject.seedling, size: 56),
+                ObjectGlyph(
+                  AtchaObject.seedling,
+                  size: 40,
+                  color: colors.champagne,
+                ),
               ],
             ),
             const SizedBox(height: AtchaSpace.sm),

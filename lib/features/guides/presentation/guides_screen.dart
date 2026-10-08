@@ -171,12 +171,11 @@ class _FeaturedGuide extends StatelessWidget {
                     ),
                   ),
                   Transform.translate(
-                    offset: const Offset(AtchaSpace.md, -AtchaSpace.xs),
-                    child: ArtObject(
+                    offset: Offset.zero,
+                    child: ObjectGlyph(
                       guideObject(guide.art, guide.category),
-                      size: 104,
-                      glowColor: colors.rose,
-                      shadowColor: colors.onPaperSecondary,
+                      size: 52,
+                      onPaper: true,
                     ),
                   ),
                 ],
@@ -268,10 +267,12 @@ class GuideRow extends StatelessWidget {
           children: [
             Opacity(
               opacity: guide.locked ? 0.6 : 1,
-              child: ArtObject(
-                guideObject(guide.art, guide.category),
-                size: 76,
-                glowColor: colors.rose,
+              child: Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.xs),
+                child: ObjectGlyph(
+                  guideObject(guide.art, guide.category),
+                  size: 48,
+                ),
               ),
             ),
             const SizedBox(width: AtchaSpace.md),

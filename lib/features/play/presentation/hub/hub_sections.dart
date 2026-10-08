@@ -192,10 +192,13 @@ class AskEntry extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ArtObject(
-              AtchaObject.speechBalloon,
-              size: 76,
-              glowColor: locked ? colors.champagne : colors.rose,
+            Padding(
+              padding: const EdgeInsets.all(AtchaSpace.sm),
+              child: ObjectGlyph(
+                AtchaObject.speechBalloon,
+                size: 52,
+                color: locked ? colors.champagne : colors.rose,
+              ),
             ),
             const SizedBox(width: AtchaSpace.sm),
             Expanded(
@@ -262,7 +265,7 @@ class IdeaTeaserCard extends StatelessWidget {
               object: AtchaObject.forArtKey(idea.art),
               world: context.colors.family(AtchaFamily.guides),
               objectSize: panelHeight * 0.95,
-              alignment: const Alignment(0, 0.15),
+              glyph: true,
             ),
           ),
           const SizedBox(height: AtchaSpace.sm),
