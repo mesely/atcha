@@ -1,34 +1,66 @@
-# 2026-10-08 quality pass checkpoint
+# 2026-10-08 quality pass — shipped code; Firebase delivery blocked
 
-Baseline HEAD: `01d2bcf`, branch `claude/funny-davinci-32y33k`.
-Canonical remote: `origin` (`mesely/atcha`).
+Canonical branch: `claude/funny-davinci-32y33k`; remote `origin` (`mesely/atcha`).
+Takeover baseline: `01d2bcf`. Backend `8ca6d56`, verification `687cea2`, client
+release `ef2cb08`. All three are pushed; the documentation checkpoint follows.
 
-- Root cause confirmed: production missing `20261008000100_simplify.sql`.
-- Deployed 001/002/003. Pending final delivery-observability 004 deployment.
-- Today compact three independent choices; Explore daily queue/theme shelf/counts removed;
-  round selection auto-advances at 230 ms, previous + skip + one skipped finish check.
-- Shared memory discussion, secure retries, newest-40 chat paging, 30-memory pages,
-  batched signing and bounded image decoding implemented.
-- Blush/honey paper tokens; existing shared-history art used; distant Biz countdown removed.
-- Backend 262 passed / 0 failed / 6 storage-dependent skips; hosted smoke 11/11;
-  Edge 86/86. Full Flutter rerun ongoing after two stale expectations fixed.
-- Candidate APK 1.0.2+3 built with existing release key; final UI/copy rebuild pending.
-- Firebase public config + FCM service account absent; requested local paths from user.
-  CRON_SECRET / Vault wiring repaired. Real device delivery remains unverified.
-- Details: docs/quality-pass/VALIDATION.md; inventory: docs/ASSET_INVENTORY.md;
-  remaining assets: docs/ASSET_GAPS.md.
-- Exact next actions: finish Flutter/review passes, deploy 004 + final push-dispatch,
-  verify production row counts and blocked-FCM response, rebuild/sign-check APK,
-  commit/push all work and record final HEAD.
+- Today: compact question + five-item quiz + five-item game, visible together at
+  normal text size, freely ordered. Explore duplicate queues/themes/counts removed.
+- Rounds: 230 ms auto-advance, previous/edit, skip, one skipped-items finish check.
+- Discuss: root cause was missing production 001. Secure activity/memory chats,
+  failed-send retry, multiple reactions, newest-40 paging and stable scroll anchor.
+- Memories: 30-row cursor pages, batched/cached signing, account/couple cache
+  invalidation, bounded decoding, shared comments. All 6 legacy notes migrated.
+- BORDO blush / GÜNEŞ cream paper, existing custom assets, month chips in Upcoming;
+  distant hero anniversary countdown removed. Large-text section headings fixed.
+- Production migrations 001–004 + final push-dispatch deployed. Four cron jobs
+  active; CRON_SECRET/Vault URL wiring repaired. Authenticated dispatcher correctly
+  returns 503 before claiming because FCM is unconfigured.
+- Post-smoke original counts unchanged: 63 answers / 2 memories / 15 media rows /
+  2 couples / 1 important date. Temporary smoke accounts remaining: 0.
+- Final verification: Flutter 688/0/0; backend 262/0/6 (Storage HTTP unavailable);
+  Edge 86/0/0; hosted smoke 11/0/0; final renders 88/0/0; final header/accessibility
+  checks 21/0/0. Analyzer 0 issues. Linux goldens explicitly excluded on this Mac.
+- APK: `build/app/outputs/flutter-apk/app-release.apk`, 1.0.2+3, app.atcha.atcha,
+  79,076,622 bytes. Signature verified against existing release keystore; no key
+  generated. Production URL present; dev sign-in/server-key checks passed.
+- Remaining external blocker: Firebase public app config and
+  FCM_SERVICE_ACCOUNT_JSON are absent. Actual OS permission/device registration,
+  delivery, urgent-push lifecycle and physical-device install remain unverified.
+  A request for existing local credential/config paths was sent to the user.
+- Android/iOS currently use scheduled urgent pushes at T−4h (20:00 local); no
+  unvalidated persistent Android countdown or iOS Live Activity was added.
+- Full A–N report: `docs/quality-pass/REPORT.md`; evidence and release hashes:
+  `docs/quality-pass/evidence/`; asset inventory/gaps: `docs/ASSET_INVENTORY.md`,
+  `docs/ASSET_GAPS.md`. Full request: `docs/quality-pass-request.txt`.
+
+## Exact recovery / next steps
+
+1. Obtain existing Firebase public platform config or FIREBASE_* client values,
+   plus the server service account configured as Supabase FCM_SERVICE_ACCOUNT_JSON.
+   Never place service credentials in client.env, Dart defines, Git or the APK.
+2. Rebuild with the same release keystore and updated public client config. Install
+   on authorized test devices; verify permission → token registration → real partner
+   event delivery, category opt-outs, sign-out handover and each deep link.
+3. Verify two-hour schedule, own-answer cancellation and final-four-hour expiry on
+   both platforms. Continue using the current deployed migrations; never rewrite
+   001–004. Add a forward migration if a real issue is found.
+4. Temporary native validation services are described in VALIDATION.md. Docker
+   could not start and full Xcode is unlicensed; do not restart the app, accept a
+   license or re-bootstrap the existing isolated database. Hosted credential temp
+   files were removed after verification. Retrieve new credentials through the
+   authenticated CLI if further hosted testing is needed.
+5. Check `git status`, `git log -1` and remote HEAD for the documentation checkpoint
+   SHA. No uncommitted app changes should remain.
 
 ---
 
 # ATCHA — progress checkpoint
 
-_Last updated: 2026-10-08 (simplification pass in progress, see first section); previously 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
+_Last updated: 2026-10-08 (quality pass delivered; Firebase blocker above); previously 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
 The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
-## Simplification + performance pass (2026-10-08) — IN PROGRESS
+## Historical takeover checkpoint — superseded by quality pass above
 
 North star: Bugün (1 question + 1 five-item quiz + 1 five-item game), Keşfet,
 Konuş (history + conversations), Anılar (memories timeline), Biz.
@@ -75,7 +107,7 @@ Konuş (history + conversations), Anılar (memories timeline), Biz.
   Ayarlar); story timeline and saved removed (saved via bookmark in Konuş).
 - Avatars decoded at 240 px.
 
-**Remaining (next session, in order)**
+**Historical remaining list (resolved/superseded above)**
 1. `flutter test`: fix/replace tests broken by the above (today, play rounds,
    answer screen prediction/notes, reaction bar, us screen, nav 3→5 tabs, fakes for
    get_today_all/DiscussionRepository), add tests from the brief §24 (5 tabs + state

@@ -1,0 +1,49 @@
+{
+  "flutter": {
+    "passed": 688,
+    "failed": 0,
+    "skipped": 0,
+    "golden_group": "excluded on macOS; Linux reference not regenerated"
+  },
+  "backend": {
+    "passed": 262,
+    "failed": 0,
+    "skipped": 6,
+    "skip_reason": "Storage HTTP unavailable in native isolated stack"
+  },
+  "edge": {
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0
+  },
+  "hosted": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "screens": {
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0,
+    "surfaces": 11,
+    "themes": [
+      "red",
+      "yellow"
+    ],
+    "devices": [
+      "iphone15",
+      "android_small"
+    ],
+    "text_scales": [
+      1,
+      2
+    ]
+  },
+  "final_header_accessibility": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "analyzer_issues": 0,
+  "firebase_device_delivery": "blocked: missing public client configuration and FCM_SERVICE_ACCOUNT_JSON"
+}

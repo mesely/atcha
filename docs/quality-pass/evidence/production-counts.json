@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "answers",
+    "n": 63
+  },
+  {
+    "kind": "memories",
+    "n": 2
+  },
+  {
+    "kind": "memory_media",
+    "n": 15
+  },
+  {
+    "kind": "couples",
+    "n": 2
+  },
+  {
+    "kind": "important_dates",
+    "n": 1
+  },
+  {
+    "kind": "discussion_messages",
+    "n": 6
+  },
+  {
+    "kind": "temporary_smoke_accounts_remaining",
+    "n": 0
+  }
+]

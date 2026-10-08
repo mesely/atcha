@@ -1,0 +1,34 @@
+[
+  {
+    "validation": {
+      "jobs": [
+        {
+          "active": true,
+          "name": "atcha-scheduled-notifications"
+        },
+        {
+          "active": true,
+          "name": "atcha-purge-ended-couples"
+        },
+        {
+          "active": true,
+          "name": "atcha-push-dispatch"
+        },
+        {
+          "active": true,
+          "name": "atcha-media-janitor"
+        }
+      ],
+      "migrations": [
+        "20261008000100",
+        "20261008000200",
+        "20261008000300",
+        "20261008000400"
+      ],
+      "vault_names": [
+        "atcha_cron_secret",
+        "atcha_functions_url"
+      ]
+    }
+  }
+]

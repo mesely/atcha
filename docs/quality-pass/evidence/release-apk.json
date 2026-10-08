@@ -1,0 +1,18 @@
+{
+  "package": "app.atcha.atcha",
+  "version_name": "1.0.2",
+  "version_code": 3,
+  "bytes": 79076622,
+  "size_MB": 79.08,
+  "sha256": "33ab79dd103e19cff29f5926fbbb7014a6def938dadab085928b3dfe023f6fd6",
+  "signer_certificate_sha256": "aa81e6a05c7b159f91803defba798c6574c3172753f4286051bef71bb0ed6921",
+  "signature_verified": true,
+  "matches_existing_release_keystore": true,
+  "production_project": "fbjmfrfafdmpanbmjhlj",
+  "production_url_present": true,
+  "development_signin_markers_absent": true,
+  "service_role_key_absent": true,
+  "notification_permission_declared": true,
+  "firebase_client_configuration_present": false,
+  "physical_device_install_verified": false
+}
