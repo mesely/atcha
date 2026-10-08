@@ -176,9 +176,17 @@ void main() {
         .update({'memories': true})
         .eq('user_id', c.b.id);
     final m2 = await memory(c);
-    final rows =
-        await service.rpc('claim_notifications', params: {'p_limit': 500})
-            as List;
+    // The isolated database can retain earlier test runs. Production claims
+    // at most 500 rows; work through older batches rather than assuming our
+    // newly inserted event belongs to the first one.
+    final rows = <dynamic>[];
+    for (var batch = 0; batch < 20; batch++) {
+      final claimed =
+          await service.rpc('claim_notifications', params: {'p_limit': 500})
+              as List;
+      rows.addAll(claimed);
+      if (claimed.isEmpty || rows.any((x) => x['ref_id'] == m2)) break;
+    }
     expect(rows.where((x) => x['ref_id'] == m2), hasLength(1));
     final again =
         await service.rpc('claim_notifications', params: {'p_limit': 500})

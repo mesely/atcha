@@ -51,9 +51,9 @@ try {
  const photo=fs.readFileSync(new URL('../../screens_test/fixtures/photos/coffee.jpg',import.meta.url));
  await ok('/storage/v1/object/couple-media/'+photoPath,{token:a.token,method:'POST',headers:{'Content-Type':'image/jpeg'},body:photo,raw:true});
  await ok('/rest/v1/memory_media',{token:a.token,method:'POST',body:{couple_id:couple,memory_id:memory.id,storage_path:photoPath,width:600,height:600,position:0}});
- const list=await ok('/rest/v1/memories?id=eq.'+memory.id+'&select=*,memory_media(*)',{token:b.token});check(list.length===1&&list[0].memory_media.length===1,'partner sees memory, caption and photo row');
+ const list=await ok('/rest/v1/memories?id=eq.'+memory.id+'&select=*,memory_media(*)',{token:b.token});check(list.length===1&&list[0].title==='Isolated smoke memory'&&list[0].body==='Temporary validation'&&list[0].memory_media.length===1,'partner sees memory, caption and photo row');
  const signed=await ok('/storage/v1/object/sign/couple-media/'+photoPath,{token:b.token,method:'POST',body:{expiresIn:60}});
- const downloaded=await fetch(url+'/storage/v1'+signed.signedURL);check(downloaded.ok&&(await downloaded.arrayBuffer()).byteLength===photo.length,'partner signed photo URL downloads original bytes');
+ const downloaded=await fetch(url+'/storage/v1'+signed.signedURL);const downloadedBytes=Buffer.from(await downloaded.arrayBuffer());check(downloaded.ok&&crypto.createHash('sha256').update(downloadedBytes).digest('hex')===crypto.createHash('sha256').update(photo).digest('hex'),'partner signed photo URL downloads original bytes');
  const denied=await call('/storage/v1/object/sign/couple-media/'+photoPath,{token:outside.token,method:'POST',body:{expiresIn:60}});check(!denied.r.ok,'unrelated couple cannot sign photo');
  await rpc(b,'send_memory_message',{p_memory:memory.id,p_body:'Partner comment',p_client_id:crypto.randomUUID()});
  await rpc(a,'send_memory_message',{p_memory:memory.id,p_body:'Creator reply',p_client_id:crypto.randomUUID()});
