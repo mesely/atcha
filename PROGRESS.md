@@ -1,3 +1,24 @@
+# 2026-10-09 Atcha HS 1.0.2 (build 5) — design touch-ups, source `d78ac79`
+
+- Guides, date ideas, Kendi sorunu sor, Sizden notlar, Premium: theme-coloured
+  line glyphs (`lib/design/art/object_glyph.dart`) instead of colourful 3D emoji.
+- Explore: an odd last quiz/game family spans the row (wide layout).
+- Today: vertical progress rail per item (faint = you finished, full = both) and
+  "x/3 tamamlandı"; clock/dash marks removed; round art left, daily question art
+  right and larger; smaller greeting and card type.
+- Anılar: two per row, Anılarınız art in the header, daily suggestion beside
+  "Anı ekle". Biz: extra Anılarınız link removed. Settings Premium row uses the
+  Premium membership art. No backend change.
+- Tests: Flutter 704/0/0, analyzer 0, quality renders 120/0/0 (BORDO/GÜNEŞ × 1×/2×).
+  Pre-existing, unrelated: 3 `us` + 1 `play` screen-capture scripts still scroll
+  to the removed Biz story timeline (they failed before this change too).
+- APK: `build/app/outputs/flutter-apk/app-release.apk` = `~/Desktop/Atcha-HS-1.0.2.apk`,
+  1.0.2 (versionCode 5), 80,491,241 bytes, sha256 `fe521f25…752c`, same release
+  certificate `aa81e6a0…6921` → updates build 4 in place. Real-device push still
+  unverified.
+
+---
+
 # 2026-10-08 Atcha HS 1.0.2 (build 4) — released source `0331e78`
 
 Branch `claude/funny-davinci-32y33k` (origin `mesely/atcha`). Interrupted session
