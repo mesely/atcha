@@ -1,0 +1,20 @@
+{
+  "package": "app.atcha.atcha",
+  "label": "Atcha HS",
+  "version_name": "1.0.2",
+  "version_code": 4,
+  "previous_highest_version_code": 3,
+  "bytes": 80401865,
+  "sha256": "86051ba01a60520d079b2ae266c4b956c5c59f3f825f86609feb2868e2a9c3fa",
+  "signer_certificate_sha256": "aa81e6a05c7b159f91803defba798c6574c3172753f4286051bef71bb0ed6921",
+  "same_certificate_as_1_0_2_build_3": true,
+  "signature_verified": true,
+  "production_project": "fbjmfrfafdmpanbmjhlj",
+  "embedded_client_key_kind": "publishable",
+  "firebase_public_client_config_present": true,
+  "server_credentials_in_client": false,
+  "configured_local_endpoints": false,
+  "development_signin_markers_absent": true,
+  "icon_source": "tool/brand/atcha_hs_icon.jpeg (identical to ~/Downloads/atcha_hs_icon.jpeg, sha1 6bc2074c)",
+  "physical_device_install_verified": false
+}

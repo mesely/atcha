@@ -1,0 +1,9 @@
+{
+  "flutter_unit_widget": {"passed": 704, "failed": 0, "skipped": 0, "note": "--exclude-tags golden (Linux reference goldens are not run on this Mac)"},
+  "backend": {"passed": 268, "failed": 0, "skipped": 6, "skip_reason": "Storage HTTP API not running in the native isolated stack (STORAGE_MODE=stub); hosted smoke covers real storage"},
+  "edge_functions_deno": {"passed": 86, "failed": 0, "skipped": 0},
+  "content_invariants_on_production_snapshot": {"passed": 1, "failed": 0, "skipped": 0},
+  "quality_screens_render": {"passed": 120, "failed": 0, "skipped": 0, "note": "30 per run x BORDO/GUNES x 1x/2x text"},
+  "hosted_smoke": {"passed": 13, "failed": 0, "skipped": 0},
+  "analyzer_issues": 0
+}

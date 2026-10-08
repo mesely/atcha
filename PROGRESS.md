@@ -1,3 +1,40 @@
+# 2026-10-08 Atcha HS 1.0.2 (build 4) — released source `0331e78`
+
+Branch `claude/funny-davinci-32y33k` (origin `mesely/atcha`). Interrupted session
+recovered from `745a0e4` + uncommitted work; nothing reset or redone. Full report:
+`docs/release-1.0.2/REPORT.md`; evidence: `docs/release-1.0.2/evidence/`.
+
+- Flirty built in: 005 (production, verified identical to source) + new 007 fixing
+  a real bug (both daily rounds could be flirty). Now exactly one flirty round a
+  day by default; either partner's opt-out turns it off; answered days never
+  rewritten. Production: 001–007 applied.
+- Turkish content 006 in production: 137 rows / 107 prompts / 170 option labels;
+  0 id, order, English or row-count changes (checked on a production snapshot before
+  and on production after). Reviewed by hand plus an independent copy critic
+  (0 P0; 3 P1 fixed). History keeps snapshotted wording.
+- UI/push copy natural Turkish; composer "Mesaj yaz…"; image-led Memories; Atcha HS
+  name and couple icon; app id `app.atcha.atcha` unchanged; push-dispatch redeployed.
+- Notifications: all categories default on for new users, stored opt-outs kept.
+  Firebase public client config now in the ignored client.env and in the APK;
+  FCM_SERVICE_ACCOUNT_JSON now set; dispatcher returns 200 (was 503). Production has
+  0 device tokens. **Real-device push delivery NOT verified.**
+- Tests: Flutter 704/0/0; backend 268/0/6 (Storage HTTP stub); Edge 86/0/0; screens
+  120/0/0 (BORDO/GÜNEŞ × 1×/2×); hosted smoke 13/0/0; analyzer 0. Production counts
+  identical before and after deploy + smoke; smoke accounts left: 0.
+- APK: `build/app/outputs/flutter-apk/app-release.apk` and
+  `~/Desktop/Atcha-HS-1.0.2.apk`, 1.0.2 (versionCode 4), 80,401,865 bytes, sha256
+  `86051ba0…c3fa`, existing release key (cert `aa81e6a0…6921`) → updates build 3 in place.
+
+## Next steps
+
+1. Install on two real devices; verify permission → token registration → partner
+   event delivery, reminders/urgent window, category opt-outs and deep links.
+2. iOS archive needs full Xcode with an accepted license (not accepted here).
+3. Local validation stack (`/tmp/atcha-db`, ports 55421/55432) is temporary; do not
+   re-bootstrap it. Never edit applied migrations; add forward ones.
+
+---
+
 # 2026-10-08 quality pass — shipped code; Firebase delivery blocked
 
 Canonical branch: `claude/funny-davinci-32y33k`; remote `origin` (`mesely/atcha`).

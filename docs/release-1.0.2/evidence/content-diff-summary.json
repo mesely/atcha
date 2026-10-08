@@ -1,0 +1,18 @@
+{
+ "inserted": 0,
+ "deleted": 0,
+ "rows_changed": 137,
+ "tr_prompts_changed": 107,
+ "tr_option_labels_changed": 170,
+ "english_changed": 0,
+ "other_field_changed": 0,
+ "option_id_or_order_changed": 0,
+ "option_count_changed": 0,
+ "empty_or_null_tr": 0,
+ "untargeted_change": 0,
+ "target_not_applied": 0,
+ "inactive_rows_changed": 0,
+ "ok": true,
+ "reviewed_active_questions": 984,
+ "source": "production questions before/after 20261008000600, compared field by field"
+}

@@ -1,0 +1,2004 @@
+[
+ {
+  "id": "d_019",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Sana yer ayırdığımı hangi küçük hareketimden anlarsın?",
+   "after": "Seni önemsediğimi hangi küçük hareketimden anlarsın?"
+  }
+ },
+ {
+  "id": "d_030",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Yoğun bir günümde sana kısa cevap verirsem nasıl haber vermemi istersin?",
+   "after": "Yoğun bir günde kısa cevaplar verirsem, meşgul olduğumu sana nasıl haber vereyim?"
+  }
+ },
+ {
+  "id": "d_151",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bir günlüğüne hangisini devralırdın?",
+   "after": "Bir günlüğüne hangi karar senin olsun?"
+  }
+ },
+ {
+  "id": "d_152",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "İkimiz için bir akşam hakkın var. Hangisi?",
+   "after": "Bir akşamı sen planlıyorsun. Hangisi?"
+  }
+ },
+ {
+  "id": "d_157",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Evdeki akşamımızın kaydı kalsın. Hangisi?",
+   "after": "Evdeki bir akşamımızdan geriye hangisi kalsın?"
+  }
+ },
+ {
+  "id": "d_166",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bir anı saklama hakkın var. Hangisi?",
+   "after": "Tek bir anıyı saklayabilsen hangisi olurdu?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Birlikte duyduğumuz ses",
+    "after": "Birlikte duyduğumuz bir ses"
+   },
+   {
+    "option_id": "b",
+    "before": "Birlikte gördüğümüz manzara",
+    "after": "Birlikte gördüğümüz bir manzara"
+   }
+  ]
+ },
+ {
+  "id": "d_169",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bir akşam tek bir ekran açılacak. Hangisi?",
+   "after": "Bu akşam tek bir ekran açık olacak. Ne yapalım?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Birlikte oyun",
+    "after": "Birlikte oyun oynamak"
+   },
+   {
+    "option_id": "b",
+    "before": "Beraber fotoğraflara bakmak",
+    "after": "Birlikte fotoğraflara bakmak"
+   }
+  ]
+ },
+ {
+  "id": "d_170",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bir küçük sürpriz seçeceksin. Hangisi?",
+   "after": "Küçük bir sürpriz seçeceksin. Hangisi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Evde saklanan not",
+    "after": "Evde saklanmış bir not"
+   },
+   {
+    "option_id": "b",
+    "before": "Gün ortasında sesli mesaj",
+    "after": "Gün ortasında bir sesli mesaj"
+   }
+  ]
+ },
+ {
+  "id": "d_172",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bugün telefonundan biraz uzaklaşmak nasıl gelir?",
+   "after": "Bugün telefonundan biraz uzaklaşmak sana nasıl gelir?"
+  }
+ },
+ {
+  "id": "d_173",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bu hafta kendine ait zamanın ne kadar bölündü?",
+   "after": "Bu hafta kendine ayırdığın zaman ne kadar bölündü?"
+  }
+ },
+ {
+  "id": "d_174",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bugün bedenin hangi tempoyu istiyor?",
+   "after": "Bugün nasıl bir tempoda olmak istiyorsun?"
+  }
+ },
+ {
+  "id": "d_187",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bu aralar boş zamanın ne kadar öngörülebilir?",
+   "after": "Bu aralar boş zamanını ne kadar önceden bilebiliyorsun?"
+  }
+ },
+ {
+  "id": "d_235",
+  "game_type_id": null,
+  "prompt_tr": {
+   "before": "Bugün aynı kelimeyi duyunca aklınıza gelen ilk şeyi birbirinize yazın: yaz. Sonra yaz: Aklına ne geldi?",
+   "after": "Bugünün kelimesi: \"yaz\" (mevsim). Aklına ilk ne geliyor?"
+  }
+ },
+ {
+  "id": "gs_anilar_06",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "İlk zamanlarda mesajlarımı okuduğun yer neresi olurdu?",
+   "after": "İlk zamanlarda mesajlarımı genelde nerede okurdun?"
+  }
+ },
+ {
+  "id": "gs_derin_07",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "En son hangi kararını bir gece uyuyup verdin?",
+   "after": "En son hangi karar için 'bir gece düşüneyim' dedin?"
+  }
+ },
+ {
+  "id": "gs_evlilik_06",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bir kutlama hayalinde masa üstünde ne olsun isterdin?",
+   "after": "Hayalindeki kutlamada masada mutlaka ne olsun isterdin?"
+  }
+ },
+ {
+  "id": "gs_evlilik_07",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bir nikâh sonrası ilk kime fotoğraf göndermek isterdin?",
+   "after": "Nikâhtan sonra ilk kime fotoğraf göndermek isterdin?"
+  }
+ },
+ {
+  "id": "gs_iletisim_01",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bir şey anlatmak için bana son hangi kelimeyle seslendin?",
+   "after": "Bana en son nasıl hitap ettin?"
+  }
+ },
+ {
+  "id": "gs_iletisim_05",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bir aramaya hazırlanırken nerede olmayı seçersin?",
+   "after": "Uzun telefon görüşmelerini genelde nasıl yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yürürken",
+    "after": "Yürüyerek"
+   },
+   {
+    "option_id": "b",
+    "before": "Evde otururken",
+    "after": "Evde oturarak"
+   },
+   {
+    "option_id": "c",
+    "before": "Mola köşesinde",
+    "after": "Sakin bir köşeye çekilerek"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_05",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Yeni konu öğrenirken ilk hangi kaynağı açarsın?",
+   "after": "Yeni bir konu öğrenirken ilk neye bakarsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yazı",
+    "after": "Bir yazıya"
+   },
+   {
+    "option_id": "b",
+    "before": "Video",
+    "after": "Bir videoya"
+   },
+   {
+    "option_id": "c",
+    "before": "Örnek uygulama",
+    "after": "Örnek bir uygulamaya"
+   }
+  ]
+ },
+ {
+  "id": "gs_kiskanclik_05",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bir yeni arkadaşını tanıtırken önce ne söylersin?",
+   "after": "Yeni bir arkadaşını bana tanıtırken ilk ne söylersin?"
+  }
+ },
+ {
+  "id": "gs_uzak_mesafe_05",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Uzun aramadan sonra ilk ne yaparsın?",
+   "after": "Uzun bir aramadan sonra ilk ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "c",
+    "before": "Kısa not yazarım",
+    "after": "Kısa bir not yazarım"
+   }
+  ]
+ },
+ {
+  "id": "pr_derin_10",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Kendinle kalınca zamanın nasıl geçtiğini unutturan uğraş ne?",
+   "after": "Kendi başınayken zamanın nasıl geçtiğini anlamadığın uğraş ne?"
+  }
+ },
+ {
+  "id": "pr_derin_12",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Bu yıl değiştirmek istediğin, sana ait olmayan bir beklenti ne?",
+   "after": "Bu yıl bırakmak istediğin, aslında başkalarına ait bir beklenti ne?"
+  }
+ },
+ {
+  "id": "pr_eglenceli_03",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Ev buluşmasında sana bir görev düşse hangisini alırsın?",
+   "after": "Evde bir buluşma ayarlasak hangi işi sen üstlenirsin?"
+  }
+ },
+ {
+  "id": "pr_eglenceli_05",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Etkinliğe bilet alırken ilk neye bakarsın?",
+   "after": "Bir etkinliğe bilet alırken ilk neye bakarsın?"
+  }
+ },
+ {
+  "id": "pr_eglenceli_12",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Küçükken ciddiye aldığın komik kural neyle ilgiliydi?",
+   "after": "Küçükken ciddiye aldığın komik bir kural neyle ilgiliydi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kedilerle ilgili kural",
+    "after": "Kedilerle"
+   },
+   {
+    "option_id": "b",
+    "before": "Yemekle ilgili kural",
+    "after": "Yemekle"
+   },
+   {
+    "option_id": "c",
+    "before": "Oyunla ilgili kural",
+    "after": "Oyunla"
+   }
+  ]
+ },
+ {
+  "id": "pr_romantik_10",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Benden gelen hangi sesli mesajı yeniden dinlemişsindir?",
+   "after": "Benden gelen hangi sesli mesajı tekrar tekrar dinledin?"
+  }
+ },
+ {
+  "id": "pr_uzak_mesafe_09",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Aramada sessizlik olunca ilk ne anlatırsın?",
+   "after": "Aramada sessizliği genelde ne bozar?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Günümün ayrıntısı",
+    "after": "Günümden bir ayrıntı"
+   },
+   {
+    "option_id": "b",
+    "before": "Aklımdaki soru",
+    "after": "Aklımdaki bir soru"
+   },
+   {
+    "option_id": "c",
+    "before": "Yeni gördüğüm şey",
+    "after": "Yeni gördüğüm bir şey"
+   }
+  ]
+ },
+ {
+  "id": "pr_uzak_mesafe_10",
+  "game_type_id": "predict",
+  "prompt_tr": {
+   "before": "Buluşma tarihine bakarken iş ya da okulda ilk hangi günü kontrol edersin?",
+   "after": "Buluşma tarihi seçerken takviminde ilk neyi kontrol edersin?"
+  }
+ },
+ {
+  "id": "rg_romantik_08",
+  "game_type_id": "red_green",
+  "prompt_tr": {
+   "before": "Romantik bir akşamı özel güne denk getirmemek.",
+   "after": "Romantik bir akşam için özel bir gün beklememek."
+  }
+ },
+ {
+  "id": "rg_sosyal_hayat_04",
+  "game_type_id": "red_green",
+  "prompt_tr": {
+   "before": "Eski sevgilinle fotoğrafları hâlâ silmemiş olmak.",
+   "after": "Eski sevgilinle fotoğraflarını hâlâ silmemiş olmak."
+  }
+ },
+ {
+  "id": "tot_aile_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Haberleşirken: kısa arama / uzun mesaj?",
+   "after": "Ailenle haberleşirken: kısa bir arama mı, uzun bir mesaj mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa arama",
+    "after": "Kısa bir arama"
+   },
+   {
+    "option_id": "b",
+    "before": "Uzun mesaj",
+    "after": "Uzun bir mesaj"
+   }
+  ]
+ },
+ {
+  "id": "tot_aile_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Aileyle görüşürken: ev ziyareti / dışarıda buluşma?",
+   "after": "Aileyle görüşmek için: evde mi, dışarıda mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Ev ziyareti",
+    "after": "Evde"
+   },
+   {
+    "option_id": "b",
+    "before": "Dışarıda buluşma",
+    "after": "Dışarıda"
+   }
+  ]
+ },
+ {
+  "id": "tot_aile_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Aile ziyareti: bayramdan önce / bayramdan sonra?",
+   "after": "Aile ziyareti: bayramdan önce mi, sonra mı?"
+  }
+ },
+ {
+  "id": "tot_aile_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir ziyarette: tarif öğrenmek / fotoğraflara bakmak?",
+   "after": "Bir ziyarette: tarif öğrenmek mi, eski fotoğraflara bakmak mı?"
+  }
+ },
+ {
+  "id": "tot_aile_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Aile buluşmasında: hep aynı sofra / yeni bir yer?",
+   "after": "Aile buluşması: hep aynı sofrada mı, yeni bir yerde mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Hep aynı sofra",
+    "after": "Hep aynı sofrada"
+   },
+   {
+    "option_id": "b",
+    "before": "Yeni bir yer",
+    "after": "Yeni bir yerde"
+   }
+  ]
+ },
+ {
+  "id": "tot_aile_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Birlikte vakit geçirirken: birlikte yemek / birlikte yürüyüş?",
+   "after": "Ailece vakit geçirirken: birlikte yemek mi, birlikte yürüyüş mü?"
+  }
+ },
+ {
+  "id": "tot_aile_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir ziyaret planında: önceden saat / o gün haberleşme?",
+   "after": "Bir ziyaret için: saati önceden belirlemek mi, o gün haberleşmek mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Önceden saat",
+    "after": "Saati önceden belirlemek"
+   },
+   {
+    "option_id": "b",
+    "before": "O gün haberleşme",
+    "after": "O gün haberleşmek"
+   }
+  ]
+ },
+ {
+  "id": "tot_aile_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Aileyle bir akşam: hikâye dinlemek / oyun oynamak?",
+   "after": "Aileyle bir akşam: hikâye dinlemek mi, oyun oynamak mı?"
+  }
+ },
+ {
+  "id": "tot_evlilik_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir nikâh düşünsen: gündüz nikâhı / akşam nikâhı?",
+   "after": "Nikâh: gündüz mü, akşam mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Gündüz nikâhı",
+    "after": "Gündüz"
+   },
+   {
+    "option_id": "b",
+    "before": "Akşam nikâhı",
+    "after": "Akşam"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir davet hazırlasan: dijital davet / kâğıt davet?",
+   "after": "Davetiye: dijital mi, kâğıt mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Dijital davet",
+    "after": "Dijital"
+   },
+   {
+    "option_id": "b",
+    "before": "Kâğıt davet",
+    "after": "Kâğıt"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir kutlamanın tatlısı: küçük pasta / paylaşılan tatlı?",
+   "after": "Kutlama tatlısı: küçük bir pasta mı, ortaya bir tatlı mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Küçük pasta",
+    "after": "Küçük bir pasta"
+   },
+   {
+    "option_id": "b",
+    "before": "Paylaşılan tatlı",
+    "after": "Ortaya bir tatlı"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir kutlamanın müziği: canlı müzik / kendi listemiz?",
+   "after": "Kutlamanın müziği: canlı müzik mi, kendi listemiz mi?"
+  }
+ },
+ {
+  "id": "tot_evlilik_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir kutlamanın fotoğrafları: masa fotoğrafı / doğal kareler?",
+   "after": "Kutlama fotoğrafları: pozlu kareler mi, doğal kareler mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Masa fotoğrafı",
+    "after": "Pozlu kareler"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir kutlamada söz alsan: kısa konuşma / uzun teşekkür?",
+   "after": "Kutlamada söz alsan: kısa bir konuşma mı, uzun bir teşekkür mü?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa konuşma",
+    "after": "Kısa bir konuşma"
+   },
+   {
+    "option_id": "b",
+    "before": "Uzun teşekkür",
+    "after": "Uzun bir teşekkür"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir nikâhtan sonra: aynı gün gezi / sonra tatil?",
+   "after": "Nikâhtan sonra: aynı gün yola çıkmak mı, tatili sonraya bırakmak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Aynı gün gezi",
+    "after": "Aynı gün yola çıkmak"
+   },
+   {
+    "option_id": "b",
+    "before": "Sonra tatil",
+    "after": "Tatili sonraya bırakmak"
+   }
+  ]
+ },
+ {
+  "id": "tot_evlilik_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir kutlamanın yeri: bahçede kutlama / içeride kutlama?",
+   "after": "Kutlama nerede: bahçede mi, içeride mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Bahçede kutlama",
+    "after": "Bahçede"
+   },
+   {
+    "option_id": "b",
+    "before": "İçeride kutlama",
+    "after": "İçeride"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yaşamak istediğin yerde: şehre yakın / doğaya yakın?",
+   "after": "Yaşayacağın yer: şehre yakın mı, doğaya yakın mı?"
+  }
+ },
+ {
+  "id": "tot_gelecek_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yeni bir beceri için: yeni dil / yeni zanaat?",
+   "after": "Yeni bir beceri: yeni bir dil mi, bir el sanatı mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yeni dil",
+    "after": "Yeni bir dil"
+   },
+   {
+    "option_id": "b",
+    "before": "Yeni zanaat",
+    "after": "Bir el sanatı"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir taşınma düşünsen: bir yıllık deneme / kalıcı taşınma?",
+   "after": "Taşınmak gerekse: bir yıllık deneme mi, kalıcı taşınma mı?"
+  }
+ },
+ {
+  "id": "tot_gelecek_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Hayalindeki evde: küçük bahçe / geniş balkon?",
+   "after": "Hayalindeki ev: küçük bir bahçe mi, geniş bir balkon mu?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Küçük bahçe",
+    "after": "Küçük bir bahçe"
+   },
+   {
+    "option_id": "b",
+    "before": "Geniş balkon",
+    "after": "Geniş bir balkon"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Gezi planında: uzun tek gezi / kısa birkaç gezi?",
+   "after": "Geziler: tek bir uzun gezi mi, birkaç kısa gezi mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Uzun tek gezi",
+    "after": "Tek uzun gezi"
+   },
+   {
+    "option_id": "b",
+    "before": "Kısa birkaç gezi",
+    "after": "Birkaç kısa gezi"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yeni bir uğraşta: birlikte proje / ayrı uğraşlar?",
+   "after": "Yeni bir uğraş: ortak bir proje mi, ayrı uğraşlar mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Birlikte proje",
+    "after": "Ortak bir proje"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yaşayacağın yerde: her yere yürümek / iyi toplu taşıma?",
+   "after": "Yaşayacağın yerde: her yere yürüyebilmek mi, iyi toplu taşıma mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Her yere yürümek",
+    "after": "Her yere yürüyebilmek"
+   }
+  ]
+ },
+ {
+  "id": "tot_gelecek_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Gelecekte günlük hayatın: esnek takvim / sabit düzen?",
+   "after": "Günlük hayatın: esnek bir takvim mi, sabit bir düzen mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Esnek takvim",
+    "after": "Esnek bir takvim"
+   },
+   {
+    "option_id": "b",
+    "before": "Sabit düzen",
+    "after": "Sabit bir düzen"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Çalışırken: sessiz çalışma / müzikle çalışma?",
+   "after": "Çalışırken: sessizlik mi, müzik mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sessiz çalışma",
+    "after": "Sessizlik"
+   },
+   {
+    "option_id": "b",
+    "before": "Müzikle çalışma",
+    "after": "Müzik"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yeni konu öğrenirken: sabah öğrenmek / akşam öğrenmek?",
+   "after": "Yeni bir şey öğrenmek için: sabah mı, akşam mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sabah öğrenmek",
+    "after": "Sabah"
+   },
+   {
+    "option_id": "b",
+    "before": "Akşam öğrenmek",
+    "after": "Akşam"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Not alırken: kâğıt not / telefon notu?",
+   "after": "Not alırken: kâğıt mı, telefon mu?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kâğıt not",
+    "after": "Kâğıt"
+   },
+   {
+    "option_id": "b",
+    "before": "Telefon notu",
+    "after": "Telefon"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Mola düzeninde: tek uzun mola / birkaç kısa mola?",
+   "after": "Molalar: tek uzun mola mı, birkaç kısa mola mı?"
+  }
+ },
+ {
+  "id": "tot_kariyer_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Ders çalışırken: evde ders / kütüphanede ders?",
+   "after": "Ders çalışırken: evde mi, kütüphanede mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Evde ders",
+    "after": "Evde"
+   },
+   {
+    "option_id": "b",
+    "before": "Kütüphanede ders",
+    "after": "Kütüphanede"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "İşe başlarken: önce kolay iş / önce zor iş?",
+   "after": "İşe başlarken: önce kolay iş mi, önce zor iş mi?"
+  }
+ },
+ {
+  "id": "tot_kariyer_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Fikir geliştirirken: yazarak düşünmek / konuşarak düşünmek?",
+   "after": "Bir fikri geliştirirken: yazarak mı, konuşarak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yazarak düşünmek",
+    "after": "Yazarak"
+   },
+   {
+    "option_id": "b",
+    "before": "Konuşarak düşünmek",
+    "after": "Konuşarak"
+   }
+  ]
+ },
+ {
+  "id": "tot_kariyer_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Öğrenme düzeninde: küçük çalışma grubu / kendi başına?",
+   "after": "Öğrenirken: küçük bir grupla mı, kendi başına mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Küçük çalışma grubu",
+    "after": "Küçük bir grupla"
+   },
+   {
+    "option_id": "b",
+    "before": "Kendi başına",
+    "after": "Kendi başıma"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Market alışverişinde: listeyle alışveriş / raflara bakarak?",
+   "after": "Market alışverişinde: listeyle mi, raflara bakarak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Listeyle alışveriş",
+    "after": "Listeyle"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Hediye için: tek büyük hediye / birkaç küçük hediye?",
+   "after": "Hediye: tek büyük hediye mi, birkaç küçük hediye mi?"
+  }
+ },
+ {
+  "id": "tot_para_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Harcama takibinde: günlük not / ay sonu özeti?",
+   "after": "Harcamaları takip ederken: her gün not almak mı, ay sonunda özet çıkarmak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Günlük not",
+    "after": "Her gün not almak"
+   },
+   {
+    "option_id": "b",
+    "before": "Ay sonu özeti",
+    "after": "Ay sonunda özet çıkarmak"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir alışverişte: kargo beklemek / gidip almak?",
+   "after": "Bir alışverişte: kargoyu beklemek mi, gidip almak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kargo beklemek",
+    "after": "Kargoyu beklemek"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir eşya gerektiğinde: tamir ettirmek / ikinci el almak?",
+   "after": "Bir eşya bozulunca: tamir ettirmek mi, ikinci el almak mı?"
+  }
+ },
+ {
+  "id": "tot_para_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Birikim hedefinde: gezi için birikim / hobi için birikim?",
+   "after": "Birikim: bir gezi için mi, bir hobi için mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Gezi için birikim",
+    "after": "Bir gezi için"
+   },
+   {
+    "option_id": "b",
+    "before": "Hobi için birikim",
+    "after": "Bir hobi için"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bütçe planında: haftalık bütçe / aylık bütçe?",
+   "after": "Bütçe: haftalık mı, aylık mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Haftalık bütçe",
+    "after": "Haftalık"
+   },
+   {
+    "option_id": "b",
+    "before": "Aylık bütçe",
+    "after": "Aylık"
+   }
+  ]
+ },
+ {
+  "id": "tot_para_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir hesabı paylaşırken: sırayla ödeme / o anda paylaşma?",
+   "after": "Hesap gelince: sırayla ödemek mi, o anda bölüşmek mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sırayla ödeme",
+    "after": "Sırayla ödemek"
+   },
+   {
+    "option_id": "b",
+    "before": "O anda paylaşma",
+    "after": "O anda bölüşmek"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_01",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Konsere giderken: konsere erken / başlama saatinde?",
+   "after": "Konsere: erkenden mi, tam saatinde mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Konsere erken",
+    "after": "Erkenden"
+   },
+   {
+    "option_id": "b",
+    "before": "Başlama saatinde",
+    "after": "Tam saatinde"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Arkadaşlarla: oyun buluşması / yemek buluşması?",
+   "after": "Arkadaşlarla: oyun gecesi mi, yemek mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Oyun buluşması",
+    "after": "Oyun gecesi"
+   },
+   {
+    "option_id": "b",
+    "before": "Yemek buluşması",
+    "after": "Yemek"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_03",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Fotoğraf paylaşırken: story atmak / gruba göndermek?",
+   "after": "Fotoğraf paylaşırken: hikâye atmak mı, gruba göndermek mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Story atmak",
+    "after": "Hikâye atmak"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir buluşmada: evde ağırlamak / dışarıda buluşmak?",
+   "after": "Arkadaş buluşması: evde ağırlamak mı, dışarıda buluşmak mı?"
+  }
+ },
+ {
+  "id": "tot_sosyal_hayat_05",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Arkadaş planında: az kişi / büyük grup?",
+   "after": "Arkadaş planı: az kişi mi, kalabalık mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Büyük grup",
+    "after": "Kalabalık"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir araya gelince: uzun sofra / kısa kahve?",
+   "after": "Bir araya gelince: uzun bir sofra mı, kısa bir kahve mi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Uzun sofra",
+    "after": "Uzun bir sofra"
+   },
+   {
+    "option_id": "b",
+    "before": "Kısa kahve",
+    "after": "Kısa bir kahve"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Buluşmada: yeni arkadaşlarla / eski dostlarla?",
+   "after": "Buluşmada: yeni arkadaşlar mı, eski dostlar mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yeni arkadaşlarla",
+    "after": "Yeni arkadaşlar"
+   },
+   {
+    "option_id": "b",
+    "before": "Eski dostlarla",
+    "after": "Eski dostlar"
+   }
+  ]
+ },
+ {
+  "id": "tot_sosyal_hayat_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Birlikte vakit geçirirken: bir etkinlik / sadece sohbet?",
+   "after": "Birlikte vakit geçirirken: bir etkinlik mi, sadece sohbet mi?"
+  }
+ },
+ {
+  "id": "tot_uzak_mesafe_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Ziyaret için: önceden tarih mi, iki boş güne bakmak mı?",
+   "after": "Ziyaret için: tarihi önceden belirlemek mi, boş günleri kollamak mı?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Önceden tarih",
+    "after": "Tarihi önceden belirlemek"
+   },
+   {
+    "option_id": "b",
+    "before": "İki boş güne bakmak",
+    "after": "Boş günleri kollamak"
+   }
+  ]
+ },
+ {
+  "id": "wyr_aile_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Uzun aile sohbetinde hangisi?",
+   "after": "Uzun bir aile sohbetinde hangisi?"
+  }
+ },
+ {
+  "id": "wyr_derin_07",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Bilmediğim yerde keşif",
+    "after": "Bilmediğim bir yeri keşfetmek"
+   },
+   {
+    "option_id": "b",
+    "before": "Bildiğim yerde dinlenme",
+    "after": "Bildiğim bir yerde dinlenmek"
+   }
+  ]
+ },
+ {
+  "id": "wyr_iletisim_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Zor bir soruya cevabı ne zaman duymak istersin?",
+   "after": "Zor bir soru sorduğunda benden hangisini duymak istersin?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "O anki ilk düşünceyi",
+    "after": "Aklıma ilk geleni"
+   },
+   {
+    "option_id": "b",
+    "before": "Biraz düşünülmüş cevabı",
+    "after": "Biraz düşünüp verdiğim cevabı"
+   }
+  ]
+ },
+ {
+  "id": "wyr_iletisim_06",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Önemli sohbeti nerede yapalım?",
+   "after": "Önemli bir sohbeti nerede yapalım?"
+  }
+ },
+ {
+  "id": "wyr_iletisim_07",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Konuyu unutmayalım diye hangisi?",
+   "after": "Konuyu unutmamak için hangisi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa not düşmek",
+    "after": "Kısa bir not düşmek"
+   },
+   {
+    "option_id": "b",
+    "before": "Konuşma saati seçmek",
+    "after": "Konuşmak için bir saat belirlemek"
+   }
+  ]
+ },
+ {
+  "id": "wyr_kiskanclik_02",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "O gün kısa bir konuşma",
+    "after": "O gün kısaca"
+   },
+   {
+    "option_id": "b",
+    "before": "Sakin zamanda uzun konuşma",
+    "after": "Sakin bir zamanda uzun uzun"
+   }
+  ]
+ },
+ {
+  "id": "wyr_kiskanclik_03",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Ayrı özel albümde",
+    "after": "Ayrı, özel bir albümde"
+   }
+  ]
+ },
+ {
+  "id": "wyr_para_02",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Bir ortak harcamada hangisi sana uyar?",
+   "after": "Ortak harcamalarda hangisi sana uyar?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Her ay küçük katkı",
+    "after": "Her ay küçük bir katkı koymak"
+   },
+   {
+    "option_id": "b",
+    "before": "Gerektikçe ayrı konuşmak",
+    "after": "Gerektiğinde konuşup karar vermek"
+   }
+  ]
+ },
+ {
+  "id": "wyr_para_03",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "İyi ikinci el",
+    "after": "İkinci el ama sağlam"
+   },
+   {
+    "option_id": "b",
+    "before": "Sade ve yeni",
+    "after": "Sade ama yeni"
+   }
+  ]
+ },
+ {
+  "id": "wyr_para_04",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Küçük keyif bütçesi için hangisi?",
+   "after": "Küçük keyifler için hangisi?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Her hafta ufak mola",
+    "after": "Her hafta ufak bir kaçamak"
+   },
+   {
+    "option_id": "b",
+    "before": "Ayda tek özel gün",
+    "after": "Ayda bir özel gün"
+   }
+  ]
+ },
+ {
+  "id": "wyr_para_05",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "O ay ayrı bütçe açmak",
+    "after": "O ay için bütçe ayırmak"
+   }
+  ]
+ },
+ {
+  "id": "wyr_romantik_07",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Birbirimize küçük sürpriz",
+    "after": "Birbirimize küçük bir sürpriz yaparak"
+   },
+   {
+    "option_id": "b",
+    "before": "Birlikte yeni yer seçmek",
+    "after": "Birlikte yeni bir yer seçerek"
+   }
+  ]
+ },
+ {
+  "id": "wyr_romantik_08",
+  "game_type_id": "this_or_that",
+  "prompt_tr": {
+   "before": "Yoğun günde hangisi gelsin?",
+   "after": "Yoğun bir günde benden hangisi gelsin?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa ve komik mesaj",
+    "after": "Kısa ve komik bir mesaj"
+   }
+  ]
+ },
+ {
+  "id": "wyr_uzak_mesafe_04",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Adım adım arama",
+    "after": "Aramada adım adım birlikte pişirmek"
+   },
+   {
+    "option_id": "b",
+    "before": "Pişirince aramada birlikte yemek",
+    "after": "Ayrı pişirip aramada birlikte yemek"
+   }
+  ]
+ },
+ {
+  "id": "wyr_uzak_mesafe_05",
+  "game_type_id": "this_or_that",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Hafta sonu uzun özet",
+    "after": "Hafta sonu uzun bir özet"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_aile_06",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa ziyareti öneririm",
+    "after": "Kısa bir ziyaret öneririm"
+   },
+   {
+    "option_id": "b",
+    "before": "Başka güne davet ederim",
+    "after": "Başka bir gün gitmeyi öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_birlikte_yasam_01",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sessiz saat belirlerim",
+    "after": "Sessiz saatler belirlerim"
+   },
+   {
+    "option_id": "b",
+    "before": "Ayrı köşe düzenlerim",
+    "after": "Kendime ayrı bir köşe düzenlerim"
+   },
+   {
+    "option_id": "c",
+    "before": "Hafta içi düzenini denerim",
+    "after": "Hafta içi için ortak bir düzen denerim"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_birlikte_yasam_02",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Ziyareti kaydırmayı sorarım",
+    "after": "Ziyareti ertelemeyi sorarım"
+   },
+   {
+    "option_id": "b",
+    "before": "Kendime sessiz alan ayırırım",
+    "after": "Kendime sessiz bir alan ayırırım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_birlikte_yasam_03",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Bugün birini seçerim",
+    "after": "Bugünlük birini seçerim"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_birlikte_yasam_04",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Ayrı odaları planlarım",
+    "after": "Ayrı odalara geçmeyi öneririm"
+   },
+   {
+    "option_id": "c",
+    "before": "Kulaklıkla farklı köşe seçerim",
+    "after": "Kulaklık takıp başka bir köşeye geçerim"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_birlikte_yasam_05",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sırayla iki yere bakarım",
+    "after": "Sırayla iki yere de bakarım"
+   },
+   {
+    "option_id": "b",
+    "before": "Son kullanımı hatırlarım",
+    "after": "En son kimin kullandığını düşünürüm"
+   },
+   {
+    "option_id": "c",
+    "before": "Aramayı kısa süre bırakırım",
+    "after": "Bir süre aramayı bırakırım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_evlilik_01",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Küçük iki buluşma öneririm",
+    "after": "İki küçük buluşma öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_evlilik_02",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Bir nikâh planını düşünün. İkiniz farklı mevsimler istiyorsunuz. Ne yaparsın?",
+   "after": "Nikâh planlıyorsunuz ama ikiniz farklı mevsimler istiyorsunuz. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Tören ve kutlamayı ayırırım",
+    "after": "Töreni ve kutlamayı ayırırım"
+   },
+   {
+    "option_id": "c",
+    "before": "Ulaşımı önce düşünürüm",
+    "after": "Önce misafirlerin ulaşımını düşünürüm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_evlilik_04",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Bir düğün hayalinde yakınların çok uzak şehirlerde. Ne yaparsın?",
+   "after": "Bir düğün hayal ediyorsunuz ama yakınların çok uzak şehirlerde. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Tarihi erken haber veririm",
+    "after": "Tarihi erkenden haber veririm"
+   },
+   {
+    "option_id": "b",
+    "before": "Küçük ayrı kutlama düşünürüm",
+    "after": "Ayrıca küçük bir kutlama düşünürüm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_gelecek_03",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Gelecek ay için bir plan yaptınız, programın değişti. Ne yaparsın?",
+   "after": "Gelecek ay için bir plan yaptınız ama programın değişti. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yeni tarih bulurum",
+    "after": "Yeni bir tarih bulurum"
+   },
+   {
+    "option_id": "c",
+    "before": "Daha kısa hâlini öneririm",
+    "after": "Daha kısa bir hâlini öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_gelecek_04",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Yeni bir şehir fikrinde ikiniz farklı semtleri seviyorsunuz. Ne yaparsın?",
+   "after": "Yeni bir şehre taşınmayı düşünüyorsunuz ama farklı semtleri seviyorsunuz. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "İkisini gezmeyi planlarım",
+    "after": "İkisini de gezmeyi planlarım"
+   },
+   {
+    "option_id": "b",
+    "before": "İşe gidişleri karşılaştırırım",
+    "after": "İşe gidiş yollarını karşılaştırırım"
+   },
+   {
+    "option_id": "c",
+    "before": "Bir üçüncü seçenek ararım",
+    "after": "Üçüncü bir seçenek ararım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_gelecek_05",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Birlikte hobiye başlamak istiyorsunuz, malzemeler bütçeyi aşıyor. Ne yaparsın?",
+   "after": "Birlikte bir hobiye başlamak istiyorsunuz ama malzemeler bütçeyi aşıyor. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Ödünç seçenek ararım",
+    "after": "Ödünç alabileceğimiz bir şey ararım"
+   },
+   {
+    "option_id": "b",
+    "before": "Daha küçük denemeyle başlarım",
+    "after": "Küçük bir denemeyle başlarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_iletisim_06",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa sesli mesaj atarım",
+    "after": "Kısa bir sesli mesaj atarım"
+   },
+   {
+    "option_id": "b",
+    "before": "Tek cümleyi yeniden yazarım",
+    "after": "O cümleyi yeniden yazarım"
+   },
+   {
+    "option_id": "c",
+    "before": "Arama için saat sorarım",
+    "after": "Konuşmak için arayabilir miyim diye sorarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_iletisim_07",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "İkiniz aynı plana farklı saat yazmışsınız. Ne yaparsın?",
+   "after": "Aynı plan için farklı saatler not etmişsiniz. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yeni ortak saat seçerim",
+    "after": "Yeni bir ortak saat seçerim"
+   },
+   {
+    "option_id": "b",
+    "before": "Eski mesajı kontrol ederim",
+    "after": "Eski mesajlara bakarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_iletisim_08",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Not edip sohbete dönerim",
+    "after": "Not alıp sohbete dönerim"
+   },
+   {
+    "option_id": "b",
+    "before": "Kısa ara isteyip bitiririm",
+    "after": "Kısa bir ara isteyip hallederim"
+   },
+   {
+    "option_id": "c",
+    "before": "Sonraya hatırlatma kurarım",
+    "after": "Sonrası için hatırlatma kurarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_kariyer_06",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa mola için haberleşirim",
+    "after": "Kısa bir mola önermek için yazarım"
+   },
+   {
+    "option_id": "c",
+    "before": "Yemek işini üstlenmeyi öneririm",
+    "after": "Yemeği ben üstlenirim"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_kariyer_07",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Sınav haftanla ortak gezi fikri aynı zamana geldi. Ne yaparsın?",
+   "after": "Sınav haftan planladığınız geziyle çakıştı. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Daha kısa rota öneririm",
+    "after": "Daha kısa bir rota öneririm"
+   },
+   {
+    "option_id": "b",
+    "before": "Sınav sonrasını planlarım",
+    "after": "Sınav sonrasına planlarım"
+   },
+   {
+    "option_id": "c",
+    "before": "Çalışma saatini netleştiririm",
+    "after": "Çalışma saatlerimi netleştiririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_kariyer_08",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Sonrası için kısa plan öneririm",
+    "after": "Akşam için kısa bir plan öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_para_02",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "İkiniz de farklı bir tatil masrafına öncelik veriyorsunuz. Ne yaparsın?",
+   "after": "Tatilde ikiniz farklı masraflara öncelik veriyorsunuz. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "İki kısa rota karşılaştırırım",
+    "after": "İki farklı planı karşılaştırırım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_para_03",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Ortak kullandığınız abonelik pahalanmış. Ne yaparsın?",
+   "after": "Ortak kullandığınız aboneliğe zam geldi. Ne yaparsın?"
+  }
+ },
+ {
+  "id": "wwyd_para_04",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Küçük tatlı öneririm",
+    "after": "Küçük bir tatlı öneririm"
+   },
+   {
+    "option_id": "c",
+    "before": "Ulaşım masrafına ayırırım",
+    "after": "Yol masrafına ayırırım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_para_05",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yakında benzerini ararım",
+    "after": "Yakınlarda benzerini ararım"
+   },
+   {
+    "option_id": "c",
+    "before": "Başka küçük fikir seçerim",
+    "after": "Başka küçük bir fikir bulurum"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_romantik_02",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Küçük sürprizin partnerinin zaten aldığı bir şey çıktı. Ne yaparsın?",
+   "after": "Aldığın küçük sürpriz meğer partnerinde zaten varmış. Ne yaparsın?"
+  }
+ },
+ {
+  "id": "wwyd_romantik_03",
+  "game_type_id": "what_would_you_do",
+  "prompt_tr": {
+   "before": "Buluşmaya küçük bir not yazdın ama evde unuttun. Ne yaparsın?",
+   "after": "Buluşma için küçük bir not yazdın ama evde unuttun. Ne yaparsın?"
+  },
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "İçeriğini söylerim",
+    "after": "Ne yazdığımı anlatırım"
+   },
+   {
+    "option_id": "b",
+    "before": "Sonradan fotoğraf yollarım",
+    "after": "Sonra fotoğrafını gönderirim"
+   },
+   {
+    "option_id": "c",
+    "before": "Yeni kısa not yazarım",
+    "after": "Hemen yeni bir not yazarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_romantik_04",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Sonra aramak için sorarım",
+    "after": "Ne zaman arayabileceğimi sorarım"
+   },
+   {
+    "option_id": "b",
+    "before": "Kısa müjde mesajı atarım",
+    "after": "Kısa bir müjde mesajı atarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_romantik_05",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "O gün kısa bir mola seçerim",
+    "after": "O gün kısa bir mola veririm"
+   },
+   {
+    "option_id": "b",
+    "before": "Hafta sonuna planlarım",
+    "after": "Hafta sonuna plan yaparım"
+   },
+   {
+    "option_id": "c",
+    "before": "Ufak notla günü işaretlerim",
+    "after": "Küçük bir notla günü kutlarım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_sosyal_hayat_01",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Bu planı tutarım",
+    "after": "Kendi planımıza sadık kalırım"
+   },
+   {
+    "option_id": "c",
+    "before": "Başka gün öneririm",
+    "after": "Başka bir gün öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_sosyal_hayat_02",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "c",
+    "before": "Kısa mola veririm",
+    "after": "Kısa bir mola veririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_sosyal_hayat_03",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Yeni fotoğraf öneririm",
+    "after": "Yeni bir fotoğraf çekmeyi öneririm"
+   },
+   {
+    "option_id": "b",
+    "before": "İki kareyi birlikte koyarım",
+    "after": "İki kareyi birlikte paylaşırım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_sosyal_hayat_04",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "c",
+    "before": "Daha küçük buluşmayı öneririm",
+    "after": "Daha küçük bir buluşma öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_sosyal_hayat_05",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "b",
+    "before": "Kısa süre kalırım",
+    "after": "Kısa bir süre kalırım"
+   },
+   {
+    "option_id": "c",
+    "before": "Başka güne plan öneririm",
+    "after": "Başka bir gün için plan öneririm"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_uzak_mesafe_06",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "a",
+    "before": "Kısa sesli mesaj öneririm",
+    "after": "Kısa bir sesli mesaj öneririm"
+   },
+   {
+    "option_id": "b",
+    "before": "Yarın için saat seçerim",
+    "after": "Yarın için bir saat seçerim"
+   },
+   {
+    "option_id": "c",
+    "before": "Sessizce kısa arama açarım",
+    "after": "Kısa ve sakin bir arama yaparım"
+   }
+  ]
+ },
+ {
+  "id": "wwyd_uzak_mesafe_07",
+  "game_type_id": "what_would_you_do",
+  "options_tr": [
+   {
+    "option_id": "c",
+    "before": "Bir süre birlikte biriktiririm",
+    "after": "Birlikte biraz para biriktirmeyi öneririm"
+   }
+  ]
+ },
+ {
+  "id": "who_aile_05",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz ziyaret çıkışında vedalaşmayı uzatır?",
+   "after": "Hangimiz ziyaretten çıkarken vedalaşmayı uzatır?"
+  }
+ },
+ {
+  "id": "who_birlikte_yasam_07",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz sandalye üstünü kıyafet rafına çevirir?",
+   "after": "Hangimiz sandalyeyi gardıroba çevirir?"
+  }
+ },
+ {
+  "id": "who_evlilik_05",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Bir düğün planlasak hangimiz son şarkıya kadar dans eder?",
+   "after": "Bir düğünde hangimiz son şarkıya kadar dans eder?"
+  }
+ },
+ {
+  "id": "who_eglenceli_10",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz yemek gelmeden öbürünün tabağını seçmiştir?",
+   "after": "Hangimiz yemek gelmeden öbürünün tabağına göz koyar?"
+  }
+ },
+ {
+  "id": "who_gelecek_02",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz bir gezi planına daha gitmeden yenisini ekler?",
+   "after": "Hangimiz daha bir geziden dönmeden yenisini planlar?"
+  }
+ },
+ {
+  "id": "who_kariyer_01",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz mola verince de işle ilgili fikir anlatır?",
+   "after": "Hangimiz molada bile işten bahseder?"
+  }
+ },
+ {
+  "id": "who_uzak_mesafe_01",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz aramada gösterecek bir şey bulup odadan çıkar?",
+   "after": "Hangimiz aramanın ortasında bir şey göstermek için odadan çıkar?"
+  }
+ },
+ {
+  "id": "who_uzak_mesafe_03",
+  "game_type_id": "who_more",
+  "prompt_tr": {
+   "before": "Hangimiz arama bitince aklına gelen şeyi hemen mesaj atar?",
+   "after": "Hangimiz arama biter bitmez aklına geleni hemen yazar?"
+  }
+ }
+]

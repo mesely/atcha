@@ -1,0 +1,15 @@
+PASS question + quiz + game available in one request
+PASS same stable couple/day assignments
+PASS daily quiz contains five items
+PASS a default couple gets exactly one flirty round
+PASS Turkish copy pass keeps option meaning and English
+PASS Discuss loads new daily answer
+PASS partner receives contextual chat
+PASS multiple emoji reactions preserved
+PASS partner sees memory, caption and photo row
+PASS partner signed photo URL downloads original bytes
+PASS unrelated couple cannot sign photo
+PASS both partners converse on memory
+PASS outsider cannot read memory discussion
+HOSTED SMOKE 13 passed / 0 failed
+Temporary smoke accounts cleaned
