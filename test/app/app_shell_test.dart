@@ -30,29 +30,29 @@ Future<void> _pumpApp(WidgetTester tester, Locale deviceLocale) async {
 }
 
 void main() {
-  testWidgets('three tabs in Turkish, tab switching', (tester) async {
+  testWidgets('five tabs in Turkish, tab switching', (tester) async {
     await _pumpApp(tester, const Locale('tr', 'TR'));
 
     expect(find.text('Bugün'), findsWidgets);
-    expect(find.text('Oyna'), findsOneWidget);
+    expect(find.text('Keşfet'), findsOneWidget);
     expect(find.text('Biz'), findsOneWidget);
 
-    await tester.tap(find.text('Oyna'));
+    await tester.tap(find.text('Keşfet'));
     await tester.pumpAndSettle();
-    final router = GoRouter.of(tester.element(find.text('Oyna').first));
+    final router = GoRouter.of(tester.element(find.text('Keşfet').first));
     expect(router.state.uri.path, Routes.play);
   });
 
   testWidgets('English device gets English labels', (tester) async {
     await _pumpApp(tester, const Locale('en', 'US'));
     expect(find.text('Today'), findsWidgets);
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Us'), findsOneWidget);
   });
 
   testWidgets('invite links land on /join/<code>', (tester) async {
     await _pumpApp(tester, const Locale('tr', 'TR'));
-    final router = GoRouter.of(tester.element(find.text('Oyna')));
+    final router = GoRouter.of(tester.element(find.text('Keşfet')));
 
     router.go('/i/K7QM2X');
     await tester.pumpAndSettle();

@@ -2066,31 +2066,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can turn them on for ATCHA in your phone\'s settings.';
 
   @override
-  String get settingsPushUnavailable => 'No notifications in this build';
+  String get settingsPushUnavailable => 'Notifications could not connect';
 
   @override
   String get settingsPushUnavailableDetail =>
-      'Push isn\'t configured in this installation.';
+      'Check your connection and try again. Your notification preferences stay saved.';
 
   @override
   String get settingsNotifDaily => 'Today\'s question';
 
   @override
-  String get settingsNotifPartner => 'Your partner\'s activity';
+  String get settingsNotifPartner => 'Partner answers';
 
   @override
   String get settingsNotifPartnerDetail =>
       'When they answer, when answers can open, when it\'s your turn in a game.';
 
   @override
-  String get settingsNotifMilestones => 'Special days';
+  String get settingsNotifMilestones => 'Important days';
 
   @override
-  String get settingsNotifReminder => 'Gentle reminder';
+  String get settingsNotifReminder => 'Daily reminders';
 
   @override
   String get settingsNotifReminderDetail =>
-      'In the evening, if you haven\'t answered that day. Off by default.';
+      'About every two hours, 10:00–22:00, until you answer. On for new accounts.';
 
   @override
   String get settingsSectionPremium => 'Premium';
@@ -4429,4 +4429,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bizSettingsDetail =>
       'Profile, notifications, appearance and account.';
+
+  @override
+  String get todayQuestionLabel => 'Today\'s Question';
+
+  @override
+  String get roundPrevious => 'Previous';
+
+  @override
+  String get roundSkip => 'Skip';
+
+  @override
+  String get roundFinish => 'Finish';
+
+  @override
+  String get roundSkippedTitle => 'Some questions are unanswered';
+
+  @override
+  String roundSkippedBody(int count) {
+    return 'You skipped $count questions. Finish anyway?';
+  }
+
+  @override
+  String get roundReturn => 'Go back';
+
+  @override
+  String get memoryConversation => 'Talk about this memory';
+
+  @override
+  String get settingsNotifMessages => 'Messages';
+
+  @override
+  String get settingsNotifMemories => 'Memories';
+
+  @override
+  String get settingsNotifReactions => 'Reactions';
+
+  @override
+  String get discussOlderMessages => 'Older messages';
+
+  @override
+  String get memoriesOlder => 'Older memories';
 }

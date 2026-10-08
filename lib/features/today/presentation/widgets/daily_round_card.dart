@@ -24,7 +24,7 @@ class DailyRoundCard extends StatelessWidget {
   final String partnerName;
   final VoidCallback onPressed;
 
-  static const double artHeight = 88;
+  static const double artHeight = 64;
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +37,7 @@ class DailyRoundCard extends StatelessWidget {
     final topic = r.packTitle == null ? null : localized(context, r.packTitle!);
     final state = r.state;
     final status = switch (state) {
-      DailyRoundState.yourTurn when r.myAnswered == 0 =>
-        l10n.todayRoundStart(r.total),
+      DailyRoundState.yourTurn when r.myAnswered == 0 => l10n.playStart,
       DailyRoundState.yourTurn => l10n.todayRoundContinue(
         r.myAnswered,
         r.total,
@@ -78,10 +77,7 @@ class DailyRoundCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AtchaSpace.xs),
-        Text(
-          family,
-          style: type.headline.copyWith(color: colors.textPrimary),
-        ),
+        Text(family, style: type.headline.copyWith(color: colors.textPrimary)),
         if (topic != null) ...[
           const SizedBox(height: 2),
           Text(
@@ -89,7 +85,7 @@ class DailyRoundCard extends StatelessWidget {
             style: type.subhead.copyWith(color: colors.textSecondary),
           ),
         ],
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: AtchaSpace.sm),
         Row(
           children: [
             Flexible(
@@ -163,7 +159,7 @@ class DailyRoundCard extends StatelessWidget {
                 children: [
                   Expanded(child: words),
                   const SizedBox(width: AtchaSpace.sm),
-                  SizedBox(width: 104, height: artHeight, child: art),
+                  SizedBox(width: 72, height: artHeight, child: art),
                 ],
               ),
       ),
@@ -265,7 +261,10 @@ class DailyRoundPlaceholder extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AtchaSpace.xs),
-          Text(message, style: type.subhead.copyWith(color: colors.textSecondary)),
+          Text(
+            message,
+            style: type.subhead.copyWith(color: colors.textSecondary),
+          ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: AtchaSpace.md),
             AtchaButton.secondary(label: actionLabel!, onPressed: onAction),

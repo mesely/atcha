@@ -82,7 +82,9 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       ];
     } else if (memories.isEmpty) {
       slivers = [
-        SliverToBoxAdapter(child: _Empty(people: people, onAdd: add)),
+        SliverToBoxAdapter(
+          child: _Empty(people: people, onAdd: add),
+        ),
       ];
     } else {
       slivers = [
@@ -109,6 +111,25 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             onOpen: (m) => context.push(Routes.memory(m.id)),
           ),
         ),
+        if (ref.read(memoriesProvider.notifier).hasMore)
+          SliverToBoxAdapter(
+            child: AtchaButton.tertiary(
+              label: l10n.memoriesOlder,
+              onPressed: () async {
+                try {
+                  await ref.read(memoriesProvider.notifier).loadMore();
+                } catch (e) {
+                  if (context.mounted) {
+                    Toast.show(
+                      context,
+                      mapError(e).message(l10n),
+                      kind: ToastKind.error,
+                    );
+                  }
+                }
+              },
+            ),
+          ),
       ];
     }
 

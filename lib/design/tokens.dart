@@ -290,8 +290,8 @@ class AtchaTones {
     rose200: Color(0xFFFBD3B5),
     blush100: Color(0xFFFEEBDC),
     roseDeep: Color(0xFFA63C28),
-    ivory50: Color(0xFFFFFDF7),
-    ivory100: Color(0xFFFFFCF4),
+    ivory50: Color(0xFFFFF3DC),
+    ivory100: Color(0xFFFFECCD),
     ivory200: Color(0xFFF8EEDB),
     champagne: Color(0xFFF2B33D),
     sage: Color(0xFFC2D7A0),
@@ -606,10 +606,11 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   // Paper.
 
   /// The ivory card surface.
-  Color get paper => tones.ivory100;
+  Color get paper => tones.isLight ? tones.ivory100 : const Color(0xFFF5DDE3);
 
   /// The lit top edge of paper; also the primary button fill.
-  Color get paperHighlight => tones.ivory50;
+  Color get paperHighlight =>
+      tones.isLight ? tones.ivory50 : const Color(0xFFFFE9ED);
 
   /// Paper in shade: stacked sheets, borders on paper, pressed paper.
   Color get paperShade => tones.ivory200;
@@ -627,11 +628,7 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   LinearGradient get paperGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      tones.ivory50,
-      tones.ivory100,
-      Color.lerp(tones.ivory100, tones.blush100, 0.55)!,
-    ],
+    colors: [paperHighlight, paper, Color.lerp(paper, tones.blush100, 0.55)!],
     stops: const [0, 0.55, 1],
   );
 

@@ -244,7 +244,9 @@ class DiscussionSummary {
       category: DiscussionCategory.parse(json['category']),
       day: DateTime.tryParse(json['day'] as String? ?? ''),
       at: DateTime.tryParse(json['at'] as String? ?? ''),
-      title: json['title'] == null ? null : LocalizedText.fromJson(json['title']),
+      title: json['title'] == null
+          ? null
+          : LocalizedText.fromJson(json['title']),
       packId: pack?['id'] as String?,
       packTitle: pack == null ? null : LocalizedText.fromJson(pack['title']),
       packArt: pack?['art'] as String?,

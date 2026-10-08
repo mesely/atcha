@@ -56,7 +56,6 @@ void main() {
       final card = todayCardState(item(my: true), solo, null)!;
       expect(card.stage, TodayStage.partnerNotLinked);
       expect(card.myAnswered, isTrue);
-      expect(card.canPredict, isFalse, reason: 'nobody to predict yet');
     });
 
     test('1 · neither answered', () {
@@ -69,18 +68,11 @@ void main() {
       final card = todayCardState(item(my: true), connected, null)!;
       expect(card.stage, TodayStage.youAnswered);
       expect(card.partnerAnswered, isFalse);
-      expect(card.canPredict, isTrue);
     });
 
     test('2 · no prediction offer once a guess exists', () {
-      final mine = Fixtures.myText1(guess: true);
-      final card = todayCardState(
-        item(my: true),
-        connected,
-        null,
-        myAnswer: mine,
-      )!;
-      expect(card.canPredict, isFalse);
+      final card = todayCardState(item(my: true), connected, null)!;
+      expect(card.myAnswered, isTrue);
     });
 
     test('2 · no prediction offer when the item does not allow it', () {
@@ -89,7 +81,7 @@ void main() {
         connected,
         null,
       )!;
-      expect(card.canPredict, isFalse);
+      expect(card.myAnswered, isTrue);
     });
 
     test('3 · partner answered, you not', () {
@@ -190,11 +182,6 @@ void main() {
       )!;
       expect(card.stage, TodayStage.youAnswered);
       expect(card.partnerAnswered, isTrue);
-      expect(
-        card.canPredict,
-        isFalse,
-        reason: 'the reveal is immediate once the answer lands',
-      );
     });
 
     // Found by the real-backend E2E run (test_e2e/adversary_test.dart,
@@ -232,7 +219,7 @@ void main() {
           prediction: const TextAnswer(Fixtures.myGuess),
         ),
       )!;
-      expect(card.canPredict, isFalse);
+      expect(card.myAnswered, isTrue);
     });
 
     test('solo + pending: state 0 with delivery status', () {

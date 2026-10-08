@@ -12,16 +12,11 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../discuss/data/discussion_repository.dart';
-import '../../discuss/domain/discussion.dart';
 import '../../notifications/presentation/push_prompt.dart';
-import '../../question/data/answer_draft_store.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
-import '../../question/presentation/answer_text.dart';
-import '../../question/presentation/saved_reveals.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
@@ -32,7 +27,6 @@ import 'today_controller.dart';
 import 'widgets/daily_round_card.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
-import 'widgets/today_revealed.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
 const todayPollInterval = Duration(seconds: 30);
@@ -149,79 +143,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   Future<void> _openTalk(ActivityItem item) async {
     await context.push(Routes.discussion(item.activityId, focus: true));
     if (mounted) unawaited(_today.refresh());
-  }
-
-  /// Tapping an option on the paper: the composer opens with it chosen
-  /// (a draft, so nothing is sent until you seal it).
-  Future<void> _pick(ActivityItem item, AnswerValue value) async {
-    final userId = ref.read(sessionProvider).value?.userId;
-    if (userId != null) {
-      await ref
-          .read(answerDraftStoreProvider)
-          .write(userId, item.id, AnswerDraft(value: value));
-    }
-    if (mounted) await _openItem(item);
-  }
-
-  /// Your reactions as you just changed them, until Today's next read has
-  /// them (keyed by activity).
-  (String, List<ReactionSummary>)? _reactionsOverride;
-
-  /// Reacting right on Today: optimistic, reverted (and said) on failure.
-  Future<void> _toggleReaction(
-    ActivityItem item,
-    List<ReactionSummary> current,
-    String emoji, {
-    required bool on,
-  }) async {
-    final userId = ref.read(sessionProvider).value?.userId;
-    if (userId == null) return;
-    final before = _reactionsOverride;
-    setState(
-      () => _reactionsOverride = (
-        item.activityId,
-        toggledReactions(current, emoji, on: on, userId: userId),
-      ),
-    );
-    try {
-      final after = await ref
-          .read(discussionRepositoryProvider)
-          .toggleReaction(item.activityId, emoji, on: on);
-      if (!mounted) return;
-      setState(() => _reactionsOverride = (item.activityId, after));
-      unawaited(
-        ref
-            .read(analyticsProvider)
-            .track(
-              on ? AnalyticsEvent.reactionAdded : AnalyticsEvent.reactionRemoved,
-              props: {AnalyticsProp.category: 'question'},
-            ),
-      );
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() => _reactionsOverride = before);
-      Toast.show(
-        context,
-        mapError(e).message(context.l10n),
-        kind: ToastKind.error,
-      );
-    }
-  }
-
-  Future<void> _toggleSave(ActivityItem item) async {
-    try {
-      await ref
-          .read(savedRevealsProvider.notifier)
-          .toggle(item.id, presentation: item.presentation?.wire);
-    } on Object catch (e) {
-      if (mounted) {
-        Toast.show(
-          context,
-          mapError(e).message(context.l10n),
-          kind: ToastKind.error,
-        );
-      }
-    }
   }
 
   @override
@@ -375,96 +296,65 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         : (view.payload.partner?.firstName.isNotEmpty == true
               ? view.payload.partner!.firstName
               : l10n.partnerFallbackName);
-    final myName = session.me.firstName.isEmpty
-        ? l10n.you
-        : session.me.firstName;
-    final mine = view.payload.answerOf(session.userId);
-    AnswerRecord? theirs;
-    for (final a in view.payload.answers) {
-      if (a.userId != session.userId) theirs = a;
-    }
-    // A delivered entry still quotes the answer until the refreshed
-    // payload (with your row) arrives.
-    final myValue = card.pending?.value ?? mine?.value ?? pending?.value;
-    String? quote(AnswerValue? v, {required bool isMine}) => v == null
-        ? null
-        : answerText(
-            context,
-            item,
-            v,
-            answererName: isMine ? myName : partnerName,
-            otherName: isMine ? partnerName : myName,
-          );
     final revealed =
         card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
-    final saved =
-        revealed &&
-        (ref.watch(savedRevealsProvider).value?.contains(item.id) ?? false);
-    final eyebrow = itemEyebrow(
-      context,
-      item,
-      today: view.payload.day ?? ref.read(clockProvider)(),
-    );
-
-    final lang = Localizations.localeOf(context).languageCode;
-    final prompt = item.prompt.resolve(lang);
-    final same = revealed ? _same(item, myValue, theirs?.value) : null;
-    final Widget hero;
-    if (revealed) {
-      final serverReactions = view.payload.discussion?.reactions ?? const [];
-      final reactions = _reactionsOverride?.$1 == item.activityId
-          ? _reactionsOverride!.$2
-          : serverReactions;
-      final partnerId = session.partner?.id ?? theirs?.userId;
-      hero = TodayRevealed(
-        item: item,
-        eyebrow: [eyebrow.last],
-        prompt: prompt,
-        yourName: myName,
-        partnerName: partnerName,
-        yourText: quote(myValue, isMine: true) ?? '',
-        partnerText: quote(theirs?.value, isMine: false) ?? '',
-        same: same,
-        reactions: [
-          for (final r in reactions)
-            AtchaEmojiReaction(
-              emoji: r.emoji,
-              count: r.count,
-              mine: r.mine,
-              partner: partnerId != null && r.userIds.contains(partnerId),
-            ),
-        ],
-        onToggleReaction: (emoji, on) =>
-            unawaited(_toggleReaction(item, reactions, emoji, on: on)),
-        messageCount: view.payload.discussion?.messageCount ?? 0,
-        onTalk: () => unawaited(_openTalk(item)),
-        saved: saved,
-        onToggleSave: () => unawaited(_toggleSave(item)),
-      );
-    } else {
-      hero = TodayHero(
-        card: card,
-        item: item,
-        // The day is in the header; the paper keeps the register only.
-        eyebrow: [eyebrow.last],
-        prompt: prompt,
-        yourName: myName,
-        partnerName: partnerName,
-        yourText: quote(myValue, isMine: true),
-        partnerText: quote(theirs?.value, isMine: false),
-        saved: saved,
-        onAnswer: () => _openItem(item),
-        onPick: (value) => unawaited(_pick(item, value)),
-        onReveal: () => _openItem(item, intent: AnswerIntentKind.reveal),
-        onOpen: () => _openItem(item),
-        onEdit: () => _openItem(item, intent: AnswerIntentKind.edit),
-        onRetry: card.pending == null
-            ? null
-            : () => unawaited(
-                ref.read(answerOutboxProvider).retry(card.pending!.outboxId),
+    final label = switch (card.stage) {
+      TodayStage.bothAnswered => l10n.todayReveal,
+      TodayStage.revealed || TodayStage.reacted => l10n.navDiscuss,
+      _ when card.myAnswered => l10n.todayRoundWaiting(partnerName),
+      _ when card.partnerAnswered => l10n.todayPartnerAnsweredCopy(partnerName),
+      _ => l10n.todayAnswer,
+    };
+    final hero = PaperCard(
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      onPressed: () => revealed
+          ? unawaited(_openTalk(item))
+          : unawaited(
+              _openItem(
+                item,
+                intent: card.stage == TodayStage.bothAnswered
+                    ? AnswerIntentKind.reveal
+                    : null,
               ),
-      );
-    }
+            ),
+      semanticLabel:
+          '${l10n.todayQuestionLabel}. ${item.prompt.resolve(Localizations.localeOf(context).languageCode)}. $label',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow(l10n.todayQuestionLabel, color: context.colors.roseDeep),
+          const SizedBox(height: AtchaSpace.sm),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item.prompt.resolve(
+                    Localizations.localeOf(context).languageCode,
+                  ),
+                  style: context.type.headline.copyWith(
+                    color: context.colors.onPaper,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.sm),
+              const SizedBox(
+                width: 64,
+                height: 64,
+                child: AtchaArt(AtchaArtwork.dailyQuestion, maxHeight: 64),
+              ),
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            label,
+            style: context.type.footnote.copyWith(
+              color: context.colors.roseDeep,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
 
     return [
       hero,
@@ -488,8 +378,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     SessionSnapshot session,
   ) {
     final l10n = context.l10n;
-    final rounds = view.payload.rounds;
-    if (rounds == null) return const [];
+    final rounds =
+        view.payload.rounds ??
+        TodayRounds(partnerRequired: !session.isConnected);
     final partner = session.partner?.firstName;
     final partnerName = partner == null || partner.isEmpty
         ? l10n.partnerFallbackName
@@ -508,40 +399,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         message: rounds.partnerRequired
             ? l10n.todayRoundNeedsPartner
             : l10n.todayRoundNone,
-        actionLabel: rounds.partnerRequired ? l10n.todayInvite : null,
-        onAction: rounds.partnerRequired
-            ? () => context.push(Routes.connect)
-            : null,
       );
     }
 
-    // A solo space shows one note, not two identical ones.
-    if (rounds.partnerRequired && rounds.quiz == null && rounds.game == null) {
-      return [
-        const SizedBox(height: AtchaSpace.x2l),
-        DailyRoundPlaceholder(
-          label: l10n.todayRoundsSoloLabel,
-          message: l10n.todayRoundNeedsPartner,
-        ),
-      ];
-    }
     return [
-      const SizedBox(height: AtchaSpace.x2l),
-      block(l10n.todayQuizLabel, rounds.quiz).atchaEntrance(index: 1),
       const SizedBox(height: AtchaSpace.md),
-      block(l10n.todayGameLabel, rounds.game).atchaEntrance(index: 2),
+      block(l10n.todayQuizLabel, rounds.quiz),
+      const SizedBox(height: AtchaSpace.md),
+      block(l10n.todayGameLabel, rounds.game),
     ];
   }
-
-  /// Both landed on the same thing (structured formats only).
-  static bool? _same(ActivityItem item, AnswerValue? a, AnswerValue? b) {
-    if (a == null || b == null || item.format == AnswerFormat.text) {
-      return null;
-    }
-    if (a is WhoAnswer && b is WhoAnswer) return a.pick != b.pick;
-    return a == b;
-  }
-
 }
 
 /// The date as a quiet eyebrow, a warm greeting by name, and the two of

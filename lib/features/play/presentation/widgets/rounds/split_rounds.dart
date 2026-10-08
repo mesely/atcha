@@ -362,9 +362,7 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
         ),
         const SizedBox(height: AtchaSpace.lg),
         Text(
-          turn.onCommit == null
-              ? context.l10n.roundTotHintButton
-              : context.l10n.roundTotHint,
+          context.l10n.roundTotHint,
           textAlign: TextAlign.center,
           style: type.caption.copyWith(color: colors.textTertiary),
         ),

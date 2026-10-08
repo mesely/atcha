@@ -164,7 +164,7 @@ def main() -> int:
     game_types = [
         dict(
             id=r[0], title=r[1], subtitle=r[2], mode=r[3], round_size=r[4],
-            sort_order=r[5],
+            sort_order=r[5], category=r[7] if len(r)>7 else 'game',
         )
         for r in tokenize_values(sql, 'game_types')
         if r[6]
@@ -220,6 +220,7 @@ def main() -> int:
                 'subtitle': g['subtitle'],
                 'mode': g['mode'],
                 'round_size': g['round_size'],
+                'category': g['category'],
                 'packs': game_packs,
             }
         )

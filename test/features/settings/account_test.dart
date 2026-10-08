@@ -484,9 +484,9 @@ void main() {
         const NotificationSettingsScreen(),
         device: AtchaDevice.standard.withHeight(1400),
       );
-      await tester.tap(find.text('Nazik hatırlatma'));
+      await tester.tap(find.text('Günlük hatırlatmalar'));
       await tester.pump();
-      expect(kit.settings.prefs.gentleReminder, isTrue);
+      expect(kit.settings.prefs.gentleReminder, isFalse);
       await tester.tap(find.text('Bildirimlere izin ver'));
       await tester.pump();
       await tester.pump();
@@ -514,7 +514,7 @@ void main() {
       );
       expect(find.text('Bildirimler kapalı'), findsOneWidget);
       expect(find.text('Bildirimlere izin ver'), findsNothing);
-      await tester.tap(find.text('Özel günler'));
+      await tester.tap(find.text('Önemli günler'));
       await tester.pump();
       expect(kit.settings.prefs.milestones, isFalse);
     });
@@ -530,12 +530,12 @@ void main() {
         const NotificationSettingsScreen(),
         device: AtchaDevice.standard.withHeight(1400),
       );
-      await tester.tap(find.text('Günün sorusu'));
+      await tester.tap(find.text('Günlük hatırlatmalar'));
       await tester.pump();
       await tester.pump();
       expect(kit.settings.prefs, const NotificationPrefs());
       final tile = tester.widget<AtchaSwitchTile>(
-        find.widgetWithText(AtchaSwitchTile, 'Günün sorusu'),
+        find.widgetWithText(AtchaSwitchTile, 'Günlük hatırlatmalar'),
       );
       expect(tile.value, isTrue);
     });
@@ -687,7 +687,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       await golden('settings');
-    });
+    }, tags: 'golden');
 
     testWidgets('settings dark', (tester) async {
       await pumpAccount(
@@ -698,7 +698,7 @@ void main() {
         forGolden: true,
       );
       await golden('settings_dark');
-    });
+    }, tags: 'golden');
 
     testWidgets('paywall', (tester) async {
       await pumpAccount(
@@ -710,7 +710,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       await golden('paywall');
-    });
+    }, tags: 'golden');
 
     testWidgets('paywall, store unavailable', (tester) async {
       await pumpAccount(
@@ -720,7 +720,7 @@ void main() {
         forGolden: true,
       );
       await golden('paywall_no_store');
-    });
+    }, tags: 'golden');
 
     testWidgets('paywall, premium by partner', (tester) async {
       final kit = AccountKit(
@@ -733,6 +733,6 @@ void main() {
       );
       await pumpAccount(tester, kit, const PaywallScreen(), forGolden: true);
       await golden('paywall_active');
-    });
+    }, tags: 'golden');
   });
 }

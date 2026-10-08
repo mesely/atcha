@@ -175,6 +175,18 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
                       onOpenPhoto: _openPhoto,
                     ),
                   ),
+                  _Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AtchaSpace.lg),
+                      child: AtchaButton.secondary(
+                        label: l10n.memoryConversation,
+                        icon: AtchaIcons.talk,
+                        onPressed: () => context.push(
+                          '/memories/${widget.memoryId}/discussion',
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
               // The bar floats over the photo, in glass.

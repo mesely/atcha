@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -20,7 +22,11 @@ abstract interface class MemoryRepository {
 
   /// Every memory in [coupleId]'s space (RLS also scopes the rows), the
   /// most recent day first, with their photo rows.
-  Future<List<Memory>> list({required String coupleId});
+  Future<List<Memory>> list({
+    required String coupleId,
+    DateTime? beforeDate,
+    String? beforeId,
+  });
 
   /// Creates the memory in [coupleId]'s space and returns its id.
   Future<String> create(MemoryDraft draft, {required String coupleId});
@@ -78,11 +84,22 @@ class SupabaseMemoryRepository implements MemoryRepository {
   });
 
   @override
-  Future<List<Memory>> list({required String coupleId}) => _guard(() async {
-    final rows = await _client
+  Future<List<Memory>> list({
+    required String coupleId,
+    DateTime? beforeDate,
+    String? beforeId,
+  }) => _guard(() async {
+    var query = _client
         .from('memories')
         .select(_columns)
-        .eq('couple_id', coupleId)
+        .eq('couple_id', coupleId);
+    if (beforeDate != null && beforeId != null) {
+      final day = beforeDate.toIso8601String().split('T').first;
+      query = query.or(
+        'happened_on.lt.$day,and(happened_on.eq.$day,id.gt.$beforeId)',
+      );
+    }
+    final rows = await query
         .order('happened_on', ascending: false)
         .order('id')
         .limit(listLimit);
@@ -90,7 +107,7 @@ class SupabaseMemoryRepository implements MemoryRepository {
   });
 
   /// The gallery reads at most this many memories in one request.
-  static const listLimit = 500;
+  static const listLimit = 30;
 
   @override
   Future<String> create(MemoryDraft draft, {required String coupleId}) =>
@@ -164,12 +181,48 @@ class SupabaseMemoryRepository implements MemoryRepository {
   Future<void> removePhoto(MemoryPhoto photo) =>
       _guard(() => _client.from('memory_media').delete().eq('id', photo.id));
 
+  final _signing = <String, Completer<String>>{};
+  Timer? _signBatch;
+
   @override
-  Future<String> signedUrl(String storagePath) => _guard(
-    () => _client.storage
-        .from(coupleMediaBucket)
-        .createSignedUrl(storagePath, signedUrlLifetime.inSeconds),
-  );
+  Future<String> signedUrl(String storagePath) {
+    final existing = _signing[storagePath];
+    if (existing != null) return existing.future;
+    final pending = Completer<String>();
+    _signing[storagePath] = pending;
+    _signBatch ??= Timer(const Duration(milliseconds: 10), () async {
+      final batch = Map<String, Completer<String>>.of(_signing);
+      _signing.clear();
+      _signBatch = null;
+      try {
+        final results = await _client.storage
+            .from(coupleMediaBucket)
+            .createSignedUrlsResult(
+              batch.keys.toList(),
+              signedUrlLifetime.inSeconds,
+            );
+        final urls = {
+          for (final r in results.whereType<SignedUrlSuccess>())
+            r.path: r.signedUrl,
+        };
+        for (final entry in batch.entries) {
+          final url = urls[entry.key];
+          if (url == null) {
+            entry.value.completeError(
+              const BackendFailure(BackendCode.notFound),
+            );
+          } else {
+            entry.value.complete(url);
+          }
+        }
+      } catch (e) {
+        for (final pending in batch.values) {
+          pending.completeError(mapError(e));
+        }
+      }
+    });
+    return pending.future;
+  }
 }
 
 final memoryRepositoryProvider = Provider<MemoryRepository>(

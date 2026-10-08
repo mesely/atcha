@@ -40,11 +40,27 @@ class FakeMemoryRepository implements MemoryRepository {
   }
 
   @override
-  Future<List<Memory>> list({required String coupleId}) async {
+  Future<List<Memory>> list({
+    required String coupleId,
+    DateTime? beforeDate,
+    String? beforeId,
+  }) async {
     await gate?.future;
     if (listFailure case final f?) throw f;
-    return memories.values.toList()
-      ..sort((a, b) => b.happenedOn.compareTo(a.happenedOn));
+    final rows =
+        memories.values
+            .where(
+              (m) =>
+                  beforeDate == null ||
+                  m.happenedOn.isBefore(beforeDate) ||
+                  (m.happenedOn == beforeDate && m.id.compareTo(beforeId!) > 0),
+            )
+            .toList()
+          ..sort((a, b) {
+            final day = b.happenedOn.compareTo(a.happenedOn);
+            return day == 0 ? a.id.compareTo(b.id) : day;
+          });
+    return rows.take(SupabaseMemoryRepository.listLimit).toList();
   }
 
   @override

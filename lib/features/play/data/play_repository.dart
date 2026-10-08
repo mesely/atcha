@@ -17,6 +17,7 @@ import '../domain/play_catalog.dart';
 /// mirrors them so a locked row reads as locked.
 abstract interface class PlayRepository {
   Future<PlayCatalog> fetchCatalog();
+  Future<void> skipItems(String activityId, List<String> itemIds);
 
   /// Rounds of the current couple: in progress first, then recent ones.
   Future<List<SessionSummary>> listSessions({int limit});
@@ -48,6 +49,14 @@ class SupabasePlayRepository implements PlayRepository {
       throw mapError(e);
     }
   }
+
+  @override
+  Future<void> skipItems(String activityId, List<String> itemIds) => _guard(
+    () => _client.rpc(
+      'skip_round_items',
+      params: {'p_activity': activityId, 'p_items': itemIds},
+    ),
+  );
 
   @override
   Future<PlayCatalog> fetchCatalog() => _guard(() async {

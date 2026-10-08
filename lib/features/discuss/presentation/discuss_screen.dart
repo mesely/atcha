@@ -54,9 +54,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
   }
 
   void _shown() {
-    unawaited(
-      ref.read(analyticsProvider).track(AnalyticsEvent.discussOpened),
-    );
+    unawaited(ref.read(analyticsProvider).track(AnalyticsEvent.discussOpened));
     unawaited(
       ref.read(discussionHistoryProvider(_filter).notifier).refreshIfStale(),
     );
@@ -154,7 +152,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            motif: AtchaStateKind.noInsights,
+            art: const AtchaArt(AtchaArtwork.sharedHistory, maxHeight: 170),
           ),
         ),
       ];
@@ -204,7 +202,10 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                 ),
                 sliver: SliverReadable(
                   sliver: SliverMainAxisGroup(
-                    slivers: [SliverToBoxAdapter(child: header), ...slivers],
+                    slivers: [
+                      SliverToBoxAdapter(child: header),
+                      ...slivers,
+                    ],
                   ),
                 ),
               ),

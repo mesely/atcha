@@ -3275,13 +3275,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPushUnavailable.
   ///
   /// In tr, this message translates to:
-  /// **'Bu sürümde bildirim yok'**
+  /// **'Bildirim bağlantısı kurulamadı'**
   String get settingsPushUnavailable;
 
   /// No description provided for @settingsPushUnavailableDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Bildirim altyapısı bu kurulumda yapılandırılmamış.'**
+  /// **'Bağlantını kontrol edip tekrar dene. Bildirim tercihlerin hesabında saklanır.'**
   String get settingsPushUnavailableDetail;
 
   /// No description provided for @settingsNotifDaily.
@@ -3293,7 +3293,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotifPartner.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerinin hareketleri'**
+  /// **'Partner cevapları'**
   String get settingsNotifPartner;
 
   /// No description provided for @settingsNotifPartnerDetail.
@@ -3305,19 +3305,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotifMilestones.
   ///
   /// In tr, this message translates to:
-  /// **'Özel günler'**
+  /// **'Önemli günler'**
   String get settingsNotifMilestones;
 
   /// No description provided for @settingsNotifReminder.
   ///
   /// In tr, this message translates to:
-  /// **'Nazik hatırlatma'**
+  /// **'Günlük hatırlatmalar'**
   String get settingsNotifReminder;
 
   /// No description provided for @settingsNotifReminderDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.'**
+  /// **'Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.'**
   String get settingsNotifReminderDetail;
 
   /// No description provided for @settingsSectionPremium.
@@ -7015,6 +7015,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Profil, bildirimler, görünüm ve hesap.'**
   String get bizSettingsDetail;
+
+  /// No description provided for @todayQuestionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün Sorusu'**
+  String get todayQuestionLabel;
+
+  /// No description provided for @roundPrevious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get roundPrevious;
+
+  /// No description provided for @roundSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get roundSkip;
+
+  /// No description provided for @roundFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get roundFinish;
+
+  /// No description provided for @roundSkippedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş bıraktığın sorular var'**
+  String get roundSkippedTitle;
+
+  /// No description provided for @roundSkippedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soruyu boş bıraktın. Yine de bitirelim mi?'**
+  String roundSkippedBody(int count);
+
+  /// No description provided for @roundReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri dön'**
+  String get roundReturn;
+
+  /// No description provided for @memoryConversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu anı üzerine konuşun'**
+  String get memoryConversation;
+
+  /// No description provided for @settingsNotifMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar'**
+  String get settingsNotifMessages;
+
+  /// No description provided for @settingsNotifMemories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar'**
+  String get settingsNotifMemories;
+
+  /// No description provided for @settingsNotifReactions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tepkiler'**
+  String get settingsNotifReactions;
+
+  /// No description provided for @discussOlderMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki mesajlar'**
+  String get discussOlderMessages;
+
+  /// No description provided for @memoriesOlder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki anılar'**
+  String get memoriesOlder;
 }
 
 class _AppLocalizationsDelegate

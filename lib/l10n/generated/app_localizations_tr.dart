@@ -2043,31 +2043,31 @@ class AppLocalizationsTr extends AppLocalizations {
       'Telefonunun ayarlarından ATCHA için açabilirsin.';
 
   @override
-  String get settingsPushUnavailable => 'Bu sürümde bildirim yok';
+  String get settingsPushUnavailable => 'Bildirim bağlantısı kurulamadı';
 
   @override
   String get settingsPushUnavailableDetail =>
-      'Bildirim altyapısı bu kurulumda yapılandırılmamış.';
+      'Bağlantını kontrol edip tekrar dene. Bildirim tercihlerin hesabında saklanır.';
 
   @override
   String get settingsNotifDaily => 'Günün sorusu';
 
   @override
-  String get settingsNotifPartner => 'Partnerinin hareketleri';
+  String get settingsNotifPartner => 'Partner cevapları';
 
   @override
   String get settingsNotifPartnerDetail =>
       'Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.';
 
   @override
-  String get settingsNotifMilestones => 'Özel günler';
+  String get settingsNotifMilestones => 'Önemli günler';
 
   @override
-  String get settingsNotifReminder => 'Nazik hatırlatma';
+  String get settingsNotifReminder => 'Günlük hatırlatmalar';
 
   @override
   String get settingsNotifReminderDetail =>
-      'Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.';
+      'Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.';
 
   @override
   String get settingsSectionPremium => 'Premium';
@@ -4366,4 +4366,45 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bizSettingsDetail => 'Profil, bildirimler, görünüm ve hesap.';
+
+  @override
+  String get todayQuestionLabel => 'Günün Sorusu';
+
+  @override
+  String get roundPrevious => 'Önceki';
+
+  @override
+  String get roundSkip => 'Atla';
+
+  @override
+  String get roundFinish => 'Bitir';
+
+  @override
+  String get roundSkippedTitle => 'Boş bıraktığın sorular var';
+
+  @override
+  String roundSkippedBody(int count) {
+    return '$count soruyu boş bıraktın. Yine de bitirelim mi?';
+  }
+
+  @override
+  String get roundReturn => 'Geri dön';
+
+  @override
+  String get memoryConversation => 'Bu anı üzerine konuşun';
+
+  @override
+  String get settingsNotifMessages => 'Mesajlar';
+
+  @override
+  String get settingsNotifMemories => 'Anılar';
+
+  @override
+  String get settingsNotifReactions => 'Tepkiler';
+
+  @override
+  String get discussOlderMessages => 'Önceki mesajlar';
+
+  @override
+  String get memoriesOlder => 'Önceki anılar';
 }

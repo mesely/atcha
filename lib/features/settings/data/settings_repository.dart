@@ -69,7 +69,9 @@ class SupabaseSettingsRepository implements SettingsRepository {
   Future<NotificationPrefs> fetchNotificationPrefs() => _guard(() async {
     final row = await _client
         .from('notification_prefs')
-        .select('daily_question, partner_activity, milestones, gentle_reminder')
+        .select(
+          'daily_question, partner_activity, milestones, gentle_reminder, messages, memories, reactions',
+        )
         .maybeSingle();
     return row == null
         ? const NotificationPrefs()

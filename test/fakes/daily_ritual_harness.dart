@@ -8,13 +8,13 @@ import 'package:atcha/core/offline/outbox_provider.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/question/data/answer_repository.dart';
 import 'package:atcha/features/question/presentation/answer_screen.dart';
 import 'package:atcha/features/question/presentation/open_items_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
-import 'package:atcha/features/today/data/today_menu_repository.dart';
 import 'package:atcha/features/today/data/today_repository.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
@@ -30,9 +30,9 @@ import '../helpers/golden.dart' show settleImages;
 import '../helpers/pump.dart';
 import 'activity_fixtures.dart';
 import 'fake_answer_repository.dart';
+import 'fake_discussion_repository.dart';
 import 'fake_outbox.dart';
 import 'fake_session_repository.dart';
-import 'fake_today_menu_repository.dart';
 import 'fake_today_repository.dart';
 import 'recording_analytics.dart';
 
@@ -54,13 +54,11 @@ class RitualEnv {
   RitualEnv({
     SessionSnapshot? session,
     FakeTodayRepository? today,
-    FakeTodayMenuRepository? menu,
     FakeAnswerRepository? answers,
     MemoryOutboxStore? store,
     this.online = true,
   }) : session = session ?? TestSessions.connected(),
        today = today ?? FakeTodayRepository(),
-       menu = menu ?? FakeTodayMenuRepository(),
        answers = answers ?? FakeAnswerRepository(),
        store = store ?? MemoryOutboxStore();
 
@@ -68,9 +66,9 @@ class RitualEnv {
   final FakeTodayRepository today;
 
   /// Today's menu; none by default, so Today reads as it did before it.
-  final FakeTodayMenuRepository menu;
   final FakeAnswerRepository answers;
   final MemoryOutboxStore store;
+  final discussion = FakeDiscussionRepository();
   final FakeRpcServer server = FakeRpcServer();
   final RecordingAnalytics analytics = RecordingAnalytics();
   bool online;
@@ -95,9 +93,9 @@ class RitualEnv {
     sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
     sessionProvider.overrideWith(() => FixedSession(session)),
     todayRepositoryProvider.overrideWithValue(today),
-    todayMenuRepositoryProvider.overrideWithValue(menu),
     deviceTimezoneProvider.overrideWith((ref) async => 'Europe/Istanbul'),
     answerRepositoryProvider.overrideWithValue(answers),
+    discussionRepositoryProvider.overrideWithValue(discussion),
     outboxProvider.overrideWithValue(outbox),
     analyticsProvider.overrideWithValue(analytics),
     isOnlineProvider.overrideWith((ref) => online),
@@ -127,6 +125,11 @@ class ShellFrame extends StatelessWidget {
         destinations: [
           AtchaNavDestination(icon: AtchaIcons.today, label: l10n.navToday),
           AtchaNavDestination(icon: AtchaIcons.play, label: l10n.navPlay),
+          AtchaNavDestination(icon: AtchaIcons.talk, label: l10n.navDiscuss),
+          AtchaNavDestination(
+            icon: AtchaIcons.timeline,
+            label: l10n.navTimeline,
+          ),
           AtchaNavDestination(icon: AtchaIcons.us, label: l10n.navUs),
         ],
       ),

@@ -135,11 +135,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     unawaited(
       ref
           .read(answerDraftStoreProvider)
-          .write(
-            userId,
-            _itemId,
-            AnswerDraft(value: _value),
-          ),
+          .write(userId, _itemId, AnswerDraft(value: _value)),
     );
   }
 
@@ -169,7 +165,11 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     }
     final id = await ref
         .read(answerOutboxProvider)
-        .submit(itemId: _itemId, value: normalized);
+        .submit(
+          itemId: _itemId,
+          value: normalized,
+          prediction: data.mine?.prediction,
+        );
     if (!mounted) return;
     setState(() => _submittedId = id);
     if (firstAnswer) {
@@ -506,11 +506,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         actionLabel: _editing ? l10n.answerSaveEdit : l10n.answerSeal,
         actionIcon: _editing ? null : AtchaIcons.letter,
         onSubmit: valueValid && (!_editing || _editDirty)
-            ? () => _submit(
-                data: data,
-                value: _value!,
-                firstAnswer: !_editing,
-              )
+            ? () => _submit(data: data, value: _value!, firstAnswer: !_editing)
             : null,
       );
     }
@@ -566,13 +562,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           same: _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
           onRevealed: () => unawaited(_controller.revealFinished()),
-          onToggleReaction: (emoji, on) => unawaited(
-            _toggleReaction(data.item.activityId, emoji, on: on),
-          ),
+          onToggleReaction: (emoji, on) =>
+              unawaited(_toggleReaction(data.item.activityId, emoji, on: on)),
           onTalk: () => unawaited(
-            context.push(
-              Routes.discussion(data.item.activityId, focus: true),
-            ),
+            context.push(Routes.discussion(data.item.activityId, focus: true)),
           ),
         );
     }
@@ -592,8 +585,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
 
   static AnswerValue? _trimmed(AnswerValue? v) =>
       v == null ? null : AnswerRules.normalize(v);
-
-
 }
 
 // ───────────────────────────── frame ─────────────────────────────
@@ -1279,7 +1270,8 @@ class _RevealedBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final discussion = ref.watch(discussionProvider(activityId)).value;
-    final reactions = discussion?.summary.reactions ?? const <ReactionSummary>[];
+    final reactions =
+        discussion?.summary.reactions ?? const <ReactionSummary>[];
     final messages = discussion?.messages.length ?? 0;
 
     final after = Column(
@@ -1305,7 +1297,9 @@ class _RevealedBody extends ConsumerWidget {
         ),
         const SizedBox(height: AtchaSpace.lg),
         AtchaButton.primary(
-          label: messages > 0 ? l10n.todayTalkWithCount(messages) : l10n.todayTalk,
+          label: messages > 0
+              ? l10n.todayTalkWithCount(messages)
+              : l10n.todayTalk,
           icon: AtchaIcons.talk,
           onPressed: onTalk,
         ),

@@ -91,6 +91,15 @@ class FirebasePushService implements PushService {
     }
   }();
 
+  Future<void> resetToken() async {
+    if (!await _init()) return;
+    try {
+      await FirebaseMessaging.instance.deleteToken();
+    } on Object {
+      /* Retried by registration on next sign-in. */
+    }
+  }
+
   static PushPermission _map(AuthorizationStatus s) => switch (s) {
     AuthorizationStatus.authorized ||
     AuthorizationStatus.provisional => PushPermission.granted,

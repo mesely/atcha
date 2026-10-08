@@ -49,6 +49,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   Timer? _poll;
   bool _resumed = true;
   int _seenMessages = -1;
+  bool _loadingOlder = false;
 
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
@@ -87,6 +88,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   /// Follows the conversation down when a message arrives (yours, or
   /// theirs while you are near the end).
   void _followNewMessages(int count) {
+    if (_loadingOlder) {
+      _seenMessages = count;
+      return;
+    }
     if (_seenMessages == count) return;
     final first = _seenMessages < 0;
     _seenMessages = count;
@@ -113,6 +118,36 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
     unawaited(AtchaHaptics.light());
     _seenMessages = -2; // always follow your own message down
     await _controller.send(text);
+  }
+
+  Future<void> _loadOlder() async {
+    if (_loadingOlder || !_scroll.hasClients) return;
+    final offset = _scroll.offset;
+    final extent = _scroll.position.maxScrollExtent;
+    setState(() => _loadingOlder = true);
+    try {
+      await _controller.loadOlder();
+      if (!mounted) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_scroll.hasClients) return;
+        final position = _scroll.position;
+        _scroll.jumpTo(
+          (offset + position.maxScrollExtent - extent).clamp(
+            position.minScrollExtent,
+            position.maxScrollExtent,
+          ),
+        );
+        setState(() => _loadingOlder = false);
+      });
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _loadingOlder = false);
+      Toast.show(
+        context,
+        mapError(e).message(context.l10n),
+        kind: ToastKind.error,
+      );
+    }
   }
 
   Future<void> _toggle(String emoji, bool on) async {
@@ -184,7 +219,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _TopBar(summary: summary),
+            _TopBar(
+              summary: summary,
+              memory: widget.activityId.startsWith('memory:'),
+            ),
             Expanded(
               child: AtchaRefresh(
                 onRefresh: _controller.refresh,
@@ -206,13 +244,15 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            DiscussionResult(
-                              detail: detail,
-                              myName: myName,
-                              partnerName: partnerName,
-                            ),
+                            if (!widget.activityId.startsWith('memory:'))
+                              DiscussionResult(
+                                detail: detail,
+                                myName: myName,
+                                partnerName: partnerName,
+                              ),
                             const SizedBox(height: AtchaSpace.lg),
-                            if (detail.canDiscuss)
+                            if (detail.canDiscuss &&
+                                !widget.activityId.startsWith('memory:'))
                               EmojiReactionBar(
                                 reactions: [
                                   for (final r in summary.reactions)
@@ -230,7 +270,25 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                                     unawaited(_toggle(emoji, on)),
                               ),
                             const SizedBox(height: AtchaSpace.x2l),
-                            if (detail.canDiscuss)
+                            if (detail.canDiscuss) ...[
+                              if (summary.messageCount >
+                                      detail.messages.length &&
+                                  _controller.hasOlder)
+                                AtchaButton.tertiary(
+                                  label: l10n.discussOlderMessages,
+                                  onPressed: _loadingOlder ? null : _loadOlder,
+                                ),
+                              if (widget.activityId.startsWith('memory:'))
+                                Text(
+                                  summary.title?.resolve(
+                                        Localizations.localeOf(context)
+                                            .languageCode,
+                                      ) ??
+                                      '',
+                                  style: context.type.title3.copyWith(
+                                    color: context.colors.textPrimary,
+                                  ),
+                                ),
                               MessageThread(
                                 messages: detail.messages,
                                 myName: myName,
@@ -241,8 +299,8 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                                 ),
                                 onRetry: (clientId) =>
                                     unawaited(_controller.retry(clientId)),
-                              )
-                            else
+                              ),
+                            ] else
                               _AnswerFirst(onAnswer: () => _answer(detail)),
                           ],
                         ),
@@ -267,9 +325,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.summary});
+  const _TopBar({required this.summary, this.memory = false});
 
   final DiscussionSummary summary;
+  final bool memory;
 
   @override
   Widget build(BuildContext context) {
@@ -288,7 +347,9 @@ class _TopBar extends StatelessWidget {
           const SizedBox(width: AtchaSpace.sm),
           Expanded(
             child: Eyebrow.parts([
-              discussionCategoryLabel(context, summary),
+              memory
+                  ? context.l10n.memoryConversation
+                  : discussionCategoryLabel(context, summary),
               if (day != null) DateFormat.MMMMd(locale).format(day),
             ]),
           ),
@@ -317,7 +378,10 @@ class _AnswerFirst extends StatelessWidget {
           style: context.type.subhead.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        AtchaButton.primary(label: l10n.discussAnswerAction, onPressed: onAnswer),
+        AtchaButton.primary(
+          label: l10n.discussAnswerAction,
+          onPressed: onAnswer,
+        ),
       ],
     );
   }

@@ -4,7 +4,6 @@ import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:atcha/features/question/domain/item_outcome.dart';
 import 'package:atcha/features/question/presentation/widgets/envelope.dart';
 import 'package:atcha/features/question/presentation/widgets/reveal_ceremony.dart';
 import 'package:flutter/widgets.dart';
@@ -15,7 +14,6 @@ import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
-import '../../helpers/pump.dart';
 
 /// The page breathes while waiting and the reveal is a 2.6 s ceremony:
 /// pump fixed frames instead of settling.
@@ -271,28 +269,6 @@ void main() {
     expect(find.text('Bir anı ekle'), findsNothing);
   });
 
-  testWidgets('prediction is saved by resubmitting value + guess', (
-    tester,
-  ) async {
-    final env = envFor(
-      Fixtures.text(status: s(my: true)),
-      answers: [Fixtures.myText1()],
-    );
-    await env.init();
-    await pumpRitualApp(tester, env, initialLocation: answerPath);
-    await tester.tap(find.text('Hilal ne yazdı, tahmin et'));
-    await settle(tester);
-    await tester.enterText(find.byType(EditableText), Fixtures.myGuess);
-    await tester.pump();
-    await tester.tap(find.text('Tahmini mühürle'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    final params = env.server.calls.single.$2;
-    expect(params['p_value'], {'text': Fixtures.myText});
-    expect(params['p_prediction'], {'text': Fixtures.myGuess});
-    expect(find.text('Tahminin'), findsOneWidget);
-  });
-
   testWidgets('reveal: both answers, opened once, with the closing beats', (
     tester,
   ) async {
@@ -313,15 +289,15 @@ void main() {
     expect(find.byType(VoiceCard), findsNWidgets(2));
 
     // React: optimistic, and the reaction takes over the accent.
-    await tester.tap(find.text('Sevdim'));
+    await tester.ensureVisible(find.bySemanticsLabel('Tepki ekle'));
+    await tester.tap(find.bySemanticsLabel('Tepki ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('❤️').first);
     await tester.pump();
     await settle(tester);
-    expect(env.answers.calls, contains(('react', 'item-1')));
+    expect(env.discussion.reactions.single.emoji, '❤️');
     expect(env.analytics.names, contains(AnalyticsEvent.reactionAdded));
-    expect(
-      find.text('Bugünün sayfası tamam. Yarın yeni bir soru.'),
-      findsOneWidget,
-    );
+    expect(find.byType(EmojiReactionBar), findsOneWidget);
   });
 
   testWidgets('reduced motion: the reveal still lands', (tester) async {
@@ -363,7 +339,7 @@ void main() {
       tester.widget<RevealCeremony>(find.byType(RevealCeremony)).animate,
       isFalse,
     );
-    expect(find.text('Hilal “Ben de” dedi.'), findsOneWidget);
+    expect(find.text(Fixtures.partnerText), findsOneWidget);
     expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), isEmpty);
   });
 
@@ -374,20 +350,16 @@ void main() {
       ),
       answers: [Fixtures.myText1(), Fixtures.partnerText1()],
     );
-    env.answers.reactError = const OfflineFailure();
+    env.discussion.failReaction = true;
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
-    await tester.tap(find.text('Sevdim'));
+    await tester.ensureVisible(find.bySemanticsLabel('Tepki ekle'));
+    await tester.tap(find.bySemanticsLabel('Tepki ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('❤️').first);
     await settle(tester);
-    expect(
-      find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
-      findsOne,
-    );
-    expect(
-      find.text('Bir tepki bırak.'),
-      findsOneWidget,
-      reason: 'rolled back',
-    );
+    expect(find.text('Beklenmedik bir şey oldu. Tekrar dene.'), findsOne);
+    expect(find.text('❤️'), findsNothing, reason: 'rolled back');
   });
 
   testWidgets('a rejected edit (already revealed) gives way to the reveal', (
@@ -465,52 +437,6 @@ void main() {
     expect(find.text('Selman'), findsNWidgets(2));
   });
 
-  testWidgets(
-    'prediction at 360px and 2×: scroll to the fourth guess and seal both distinct answers',
-    (tester) async {
-      final item = ActivityItem.fromJson({
-        ...Fixtures.itemJson(
-          format: 'choice',
-          prompt: 'Bugün en çok neye ihtiyacın var?',
-          options: [
-            Fixtures.option('a', 'Birlikte yürümek'),
-            Fixtures.option('b', 'Sarılmak'),
-            Fixtures.option('c', 'Her şeyi anlatmak'),
-            Fixtures.option('d', 'Sessizce yan yana olmak'),
-          ],
-        ),
-        'presentation': 'prediction',
-      });
-      final env = envFor(item);
-      await env.init();
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
-      await pumpRitualApp(
-        tester,
-        env,
-        initialLocation: answerPath,
-        device: AtchaDevice.small,
-      );
-      await tester.ensureVisible(find.text('Sarılmak'));
-      await tester.tap(find.text('Sarılmak'));
-      await tester.pump();
-      await tester.tap(find.text('Devam: tahminin'));
-      await settle(tester);
-      expect(find.text('Senin cevabın'), findsOneWidget);
-      expect(find.text('Sarılmak'), findsNWidgets(2));
-      await tester.ensureVisible(find.text('Sessizce yan yana olmak'));
-      await tester.pump();
-      await tester.tap(find.text('Sessizce yan yana olmak'));
-      await tester.pump();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Mühürle ve gönder'));
-      await settle(tester);
-      final params = env.server.calls.single.$2;
-      expect(params['p_value'], {'choice': 'b'});
-      expect(params['p_prediction'], {'choice': 'd'});
-    },
-  );
-
   testWidgets('accessibility: 2.0× text and a status live region', (
     tester,
   ) async {
@@ -536,89 +462,5 @@ void main() {
       findsWidgets,
     );
     await tester.pump(const Duration(milliseconds: 300));
-  });
-
-  group('judging a partner\'s free-text guess about you', () {
-    const hint = 'Otomatik karşılaştırma · yaklaşık';
-    RitualEnv judgeEnv(ItemOutcome outcome) => RitualEnv(
-      answers: FakeAnswerRepository(
-        items: {
-          'item-1': Fixtures.text(
-            status: s(my: true, partner: true, revealed: true, myOpened: true),
-          ),
-        },
-        answers: [
-          Fixtures.myText1(),
-          Fixtures.answer(
-            'item-1',
-            TestSessions.partnerId,
-            const TextAnswer(Fixtures.partnerText),
-            prediction: const TextAnswer(Fixtures.partnerGuess),
-          ),
-        ],
-        outcomes: {'item-1': outcome},
-      ),
-    );
-
-    Future<void> settle(WidgetTester tester) async {
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
-
-    testWidgets('shows the approximate hint next to the verdict, never a '
-        'number', (tester) async {
-      final env = judgeEnv(
-        const ItemOutcome(
-          partnerPrediction: PredictionResult.pending,
-          partnerPredictionSimilarity: 0.62,
-        ),
-      );
-      await env.init();
-      await pumpRitualApp(tester, env, initialLocation: answerPath);
-      await settle(tester);
-
-      expect(find.text('Ne kadar yakın?'), findsOneWidget);
-      expect(find.text('$hint: Benzer görünüyor'), findsOneWidget);
-      expect(find.textContaining('62'), findsNothing, reason: 'not a score');
-      expect(find.textContaining('%'), findsNothing);
-
-      await tester.ensureVisible(find.text('Tam isabet'));
-      await tester.tap(find.text('Tam isabet'));
-      await settle(tester);
-      final repo = env.answers;
-      expect(repo.calls, contains(('judge:exact', 'item-1')));
-      expect(
-        find.textContaining(hint),
-        findsNothing,
-        reason:
-            'judged: the '
-            'hint has done its job',
-      );
-    });
-
-    testWidgets('a low similarity reads as "different", and no hint without '
-        'one', (tester) async {
-      var env = judgeEnv(
-        const ItemOutcome(
-          partnerPrediction: PredictionResult.pending,
-          partnerPredictionSimilarity: 0.1,
-        ),
-      );
-      await env.init();
-      await pumpRitualApp(tester, env, initialLocation: answerPath);
-      await settle(tester);
-      expect(find.text('$hint: Farklı görünüyor'), findsOneWidget);
-
-      await tester.pumpWidget(const SizedBox());
-      env = judgeEnv(
-        const ItemOutcome(partnerPrediction: PredictionResult.pending),
-      );
-      await env.init();
-      await pumpRitualApp(tester, env, initialLocation: answerPath);
-      await settle(tester);
-      expect(find.text('Ne kadar yakın?'), findsOneWidget);
-      expect(find.textContaining(hint), findsNothing);
-    });
   });
 }

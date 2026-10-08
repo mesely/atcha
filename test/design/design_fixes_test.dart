@@ -74,7 +74,7 @@ void main() {
     await expectScreenGolden('toast_overlay', AtchaDevice.standard);
     await tester.pump(Toast.defaultDuration);
     await tester.pump(const Duration(seconds: 1));
-  });
+  }, tags: 'golden');
 
   testWidgets('focused text field draws no inner theme outline', (
     tester,

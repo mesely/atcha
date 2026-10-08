@@ -79,26 +79,34 @@ class _BizSpace extends ConsumerWidget {
       LinkEntry(
         title: l10n.bizMemoriesTitle,
         detail: l10n.bizMemoriesDetail,
-        leading: const ArtObject(AtchaObject.camera),
+        leading: const SizedBox(
+          width: 64,
+          height: 64,
+          child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 64),
+        ),
         onPressed: () => context.go(Routes.timeline),
       ),
       if (connected)
         LinkEntry(
           title: l10n.usInsightsTitle,
           detail: l10n.bizInsightsDetail,
-          leading: const ArtObject(AtchaObject.openBook, tilt: 6),
+          leading: const Icon(AtchaIcons.insights),
           onPressed: () => context.push(Routes.insights),
         ),
       LinkEntry(
         title: l10n.bizPremiumTitle,
         detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
-        leading: const ArtObject(AtchaObject.wrappedGift, tilt: -4),
+        leading: const SizedBox(
+          width: 64,
+          height: 64,
+          child: AtchaArt(AtchaArtwork.premiumSupport, maxHeight: 64),
+        ),
         onPressed: () => context.push(Routes.premium(source: 'biz')),
       ),
       LinkEntry(
         title: l10n.settingsTitle,
         detail: l10n.bizSettingsDetail,
-        leading: const ArtObject(AtchaObject.oldKey, tilt: 8),
+        leading: const Icon(AtchaIcons.settings),
         onPressed: openSettings,
         last: true,
       ),
@@ -171,9 +179,9 @@ class _BizSpace extends ConsumerWidget {
     return AtchaRefresh(
       onRefresh: () async {
         ref.invalidate(usUpcomingDatesProvider);
-        await ref.read(usUpcomingDatesProvider.future).catchError(
-          (Object _) => const <ImportantDate>[],
-        );
+        await ref
+            .read(usUpcomingDatesProvider.future)
+            .catchError((Object _) => const <ImportantDate>[]);
       },
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

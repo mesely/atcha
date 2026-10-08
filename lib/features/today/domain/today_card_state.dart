@@ -78,13 +78,8 @@ class TodayCardState {
       other.pending == pending;
 
   @override
-  int get hashCode => Object.hash(
-    stage,
-    myAnswered,
-    partnerAnswered,
-    delivery,
-    pending,
-  );
+  int get hashCode =>
+      Object.hash(stage, myAnswered, partnerAnswered, delivery, pending);
 
   @override
   String toString() =>

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
@@ -13,6 +14,7 @@ import '../../discuss/presentation/discussion_screen.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
 import '../../session/presentation/session_controller.dart';
+import '../data/play_repository.dart';
 import '../domain/game_session.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
@@ -48,6 +50,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   final _sending = <String>{};
 
   Timer? _poll;
+  Timer? _advance;
+  int? _position;
+  bool _finished = false;
+  bool _finishing = false;
+  final _skipped = <String>{};
   late final AppLifecycleListener _lifecycle;
 
   GameRoundController get _controller =>
@@ -63,6 +70,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
 
   @override
   void dispose() {
+    _advance?.cancel();
     _poll?.cancel();
     _lifecycle.dispose();
     for (final t in _texts.values) {
@@ -91,11 +99,105 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   Future<void> _send(ActivityItem item) async {
     final value = _values[item.id];
     if (value == null || _sending.contains(item.id)) return;
-    unawaited(AtchaHaptics.light());
     setState(() => _sending.add(item.id));
-    await _controller.submit(item, AnswerRules.normalize(value));
-    // A refused answer makes the item answerable again.
-    if (mounted) setState(() => _sending.remove(item.id));
+    try {
+      await _controller.submit(item, AnswerRules.normalize(value));
+      _skipped.remove(item.id);
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              AnalyticsEvent.roundItemAnswered,
+              props: {AnalyticsProp.format: item.format.name},
+            ),
+      );
+      if (mounted) await _next();
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sending.remove(item.id));
+    }
+  }
+
+  void _pick(ActivityItem item, AnswerValue? value) {
+    if (_sending.contains(item.id) || item.status.revealed) return;
+    _advance?.cancel();
+    setState(() => _values[item.id] = value);
+    if (item.format != AnswerFormat.text && value != null) {
+      _advance = Timer(const Duration(milliseconds: 230), () {
+        if (mounted) unawaited(_send(item));
+      });
+    }
+  }
+
+  Future<void> _next({bool skipped = false}) async {
+    _advance?.cancel();
+    final data = ref.read(gameRoundProvider(widget.activityId)).value;
+    if (data == null || _finishing) return;
+    final pos = _position ?? 0;
+    if (skipped &&
+        !data.session.items[pos].status.myAnswered &&
+        !data.sent.contains(data.session.items[pos].id)) {
+      _skipped.add(data.session.items[pos].id);
+      unawaited(
+        ref.read(analyticsProvider).track(AnalyticsEvent.roundItemSkipped),
+      );
+    }
+    if (pos < data.session.items.length - 1) {
+      setState(() => _position = pos + 1);
+      return;
+    }
+    final unanswered = data.session.items
+        .where((i) => !i.status.myAnswered && !data.sent.contains(i.id))
+        .map((i) => i.id)
+        .toList();
+    if (unanswered.isNotEmpty) {
+      final yes = await showAtchaConfirm(
+        context,
+        title: context.l10n.roundSkippedTitle,
+        message: context.l10n.roundSkippedBody(unanswered.length),
+        confirmLabel: context.l10n.roundFinish,
+        cancelLabel: context.l10n.roundReturn,
+      );
+      if (!mounted) return;
+      if (!yes) {
+        setState(
+          () => _position = data.session.items.indexWhere(
+            (i) => unanswered.contains(i.id),
+          ),
+        );
+        return;
+      }
+      setState(() => _finishing = true);
+      try {
+        await ref
+            .read(playRepositoryProvider)
+            .skipItems(widget.activityId, unanswered);
+      } catch (e) {
+        if (mounted) {
+          Toast.show(
+            context,
+            mapError(e).message(context.l10n),
+            kind: ToastKind.error,
+          );
+        }
+        return;
+      } finally {
+        if (mounted) setState(() => _finishing = false);
+      }
+    }
+    if (mounted) {
+      unawaited(
+        ref.read(analyticsProvider).track(AnalyticsEvent.roundCompleted),
+      );
+      setState(() => _finished = true);
+    }
   }
 
   @override
@@ -159,9 +261,21 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       format: first?.format,
     );
 
+    if (_position == null && phase == SessionPhase.play) {
+      _position = data.session.items.indexOf(
+        nextItem(data.session, data.sent)!,
+      );
+    }
     final Widget body;
-    if (phase == SessionPhase.play) {
-      final item = nextItem(data.session, data.sent)!;
+    if (!_finished && _position != null) {
+      final item = data.session.items[_position!];
+      _values.putIfAbsent(item.id, () => data.mine(item.id)?.value);
+      final stored = _values[item.id];
+      if (item.format == AnswerFormat.text &&
+          _text(item.id).text.isEmpty &&
+          stored is TextAnswer) {
+        _text(item.id).text = stored.text;
+      }
       body = _buildPlay(
         context,
         data,
@@ -198,7 +312,9 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       switchOutCurve: AtchaMotion.emphasizedAccelerate,
       child: KeyedSubtree(
         key: ValueKey(
-          phase == SessionPhase.play ? 'play' : (delivering ? 'wait' : 'done'),
+          !_finished && _position != null
+              ? 'play'
+              : (delivering ? 'wait' : 'done'),
         ),
         child: body,
       ),
@@ -219,7 +335,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final type = context.type;
     final total = data.session.items.length;
     final answered = answeredByMe(data.session, data.sent);
-    final index = answered + 1;
+    final index = (_position ?? answered) + 1;
     final current = _values[item.id];
     final valid = AnswerRules.isValid(
       item,
@@ -227,20 +343,18 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     );
     final last = index == total;
     // Quick-fire sends by itself; with a screen reader a button sends.
-    final quick =
-        look.quickFire && !MediaQuery.accessibleNavigationOf(context);
+    final quick = item.format != AnswerFormat.text;
 
     final turn = RoundTurn(
       look: look,
       item: item,
       value: current,
-      onChanged: (v) => setState(() => _values[item.id] = v),
+      onChanged: (v) => _pick(item, v),
       textController: _text(item.id),
       myName: myName,
       partnerName: partnerName,
       index: index,
       total: total,
-      onCommit: quick ? () => _send(item) : null,
     );
 
     final privacy = Row(
@@ -290,6 +404,27 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             ),
             const SizedBox(height: AtchaSpace.md),
           ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              AtchaButton.tertiary(
+                label: l10n.roundPrevious,
+                onPressed: index > 1 && _sending.isEmpty
+                    ? () {
+                        _advance?.cancel();
+                        setState(() => _position = index - 2);
+                      }
+                    : null,
+              ),
+              AtchaButton.tertiary(
+                label: last ? l10n.roundFinish : l10n.roundSkip,
+                loading: _finishing,
+                onPressed: _finishing || _sending.isNotEmpty
+                    ? null
+                    : () => _next(skipped: true),
+              ),
+            ],
+          ),
           privacy,
         ],
       ),

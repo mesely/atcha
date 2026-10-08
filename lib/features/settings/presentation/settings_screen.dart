@@ -13,6 +13,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../notifications/data/push_service.dart';
+import '../../notifications/presentation/push_coordinator.dart';
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
 import '../../premium/data/entitlement_repository.dart';
@@ -202,6 +203,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       confirmLabel: l10n.settingsSignOut,
     );
     if (!ok) return;
+    await ref.read(pushCoordinatorProvider).unregister();
     await _run(ref.read(sessionRepositoryProvider).signOut);
   }
 

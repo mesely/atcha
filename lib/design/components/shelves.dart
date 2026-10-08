@@ -68,7 +68,9 @@ class SectionHeader extends StatelessWidget {
             },
           )
         : null;
-    final heading = Row(
+    final stackAction =
+        action != null && MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+    final titleRow = Row(
       children: [
         if (icon != null) ...[
           Icon(
@@ -84,9 +86,19 @@ class SectionHeader extends StatelessWidget {
             child: Text(title, style: type.title3.copyWith(color: context.ink)),
           ),
         ),
-        ?action,
+        if (!stackAction) ?action,
       ],
     );
+    final heading = stackAction
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              titleRow,
+              Align(alignment: AlignmentDirectional.centerEnd, child: action),
+            ],
+          )
+        : titleRow;
     if (subtitle == null) return heading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

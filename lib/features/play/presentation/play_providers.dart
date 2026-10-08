@@ -109,6 +109,13 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
     final userId =
         await ref.watch(sessionProvider.selectAsync((s) => s?.userId)) ?? '';
     final session = await _repo.fetchSession(activityId);
+    final answerRows = await _repo.fetchAnswers(
+      session.items.where((i) => i.status.myAnswered).map((i) => i.id).toList(),
+    );
+    final answers = <String, Map<String, AnswerRecord>>{};
+    for (final a in answerRows) {
+      (answers[a.itemId] ??= {})[a.userId] = a;
+    }
     final outbox = ref.read(answerOutboxProvider);
     // Answers queued before a restart still count as given.
     final sent = <String>{};
@@ -123,6 +130,7 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
     }
     final data = GameRoundData(
       session: session,
+      answers: answers,
       userId: userId,
       sent: sent,
       pending: pending,
@@ -153,14 +161,12 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
   /// while the outbox delivers, offline included.
   Future<void> submit(ActivityItem item, AnswerValue value) async {
     final current = state.value;
-    if (current == null || current.sent.contains(item.id)) return;
+    if (current == null || item.status.revealed) return;
     final sent = {...current.sent, item.id};
     state = AsyncData(
       current.copyWith(sent: sent, pending: {...current.pending, item.id}),
     );
-    await ref
-        .read(answerOutboxProvider)
-        .submit(itemId: item.id, value: value);
+    await ref.read(answerOutboxProvider).submit(itemId: item.id, value: value);
     final slot = current.session.dailySlot;
     if (slot != null &&
         current.session.items.every((i) => sent.contains(i.id))) {

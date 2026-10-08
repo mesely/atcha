@@ -529,14 +529,14 @@
   "settingsPushAllowDetail": "Only the useful ones: the question is ready, your partner answered, answers can open.",
   "settingsPushDenied": "Notifications are off",
   "settingsPushDeniedDetail": "You can turn them on for ATCHA in your phone's settings.",
-  "settingsPushUnavailable": "No notifications in this build",
-  "settingsPushUnavailableDetail": "Push isn't configured in this installation.",
+  "settingsPushUnavailable": "Notifications could not connect",
+  "settingsPushUnavailableDetail": "Check your connection and try again. Your notification preferences stay saved.",
   "settingsNotifDaily": "Today's question",
-  "settingsNotifPartner": "Your partner's activity",
+  "settingsNotifPartner": "Partner answers",
   "settingsNotifPartnerDetail": "When they answer, when answers can open, when it's your turn in a game.",
-  "settingsNotifMilestones": "Special days",
-  "settingsNotifReminder": "Gentle reminder",
-  "settingsNotifReminderDetail": "In the evening, if you haven't answered that day. Off by default.",
+  "settingsNotifMilestones": "Important days",
+  "settingsNotifReminder": "Daily reminders",
+  "settingsNotifReminderDetail": "About every two hours, 10:00–22:00, until you answer. On for new accounts.",
   "settingsSectionPremium": "Premium",
   "settingsPremium": "ATCHA Premium",
   "settingsPremiumOn": "On",
@@ -1166,5 +1166,25 @@
   "bizPremiumTitle": "Atcha Premium",
   "bizPremiumActive": "On for both of you.",
   "bizPremiumUpsell": "Every topic, every guide and your own questions.",
-  "bizSettingsDetail": "Profile, notifications, appearance and account."
+  "bizSettingsDetail": "Profile, notifications, appearance and account.",
+  "todayQuestionLabel": "Today's Question",
+  "roundPrevious": "Previous",
+  "roundSkip": "Skip",
+  "roundFinish": "Finish",
+  "roundSkippedTitle": "Some questions are unanswered",
+  "roundSkippedBody": "You skipped {count} questions. Finish anyway?",
+  "roundReturn": "Go back",
+  "memoryConversation": "Talk about this memory",
+  "settingsNotifMessages": "Messages",
+  "settingsNotifMemories": "Memories",
+  "settingsNotifReactions": "Reactions",
+  "@roundSkippedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discussOlderMessages": "Older messages",
+  "memoriesOlder": "Older memories"
 }

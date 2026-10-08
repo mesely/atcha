@@ -85,7 +85,7 @@ void main() {
       find.byType(Column).first,
       matchesGoldenFile('goldens/state_motifs.png'),
     );
-  });
+  }, tags: 'golden');
 
   testWidgets('draw-in motifs settle; loading loops until removed', (
     tester,

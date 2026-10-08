@@ -41,6 +41,10 @@ enum AnalyticsEvent {
   discussionMessageSent('discussion_message_sent'),
   reactionRemoved('reaction_removed'),
   timelineOpened('timeline_opened'),
+  roundItemAnswered('round_item_answered'),
+  roundItemSkipped('round_item_skipped'),
+  roundCompleted('round_completed'),
+  memoryCommentSent('memory_comment_sent'),
   discussOpened('discuss_opened');
 
   const AnalyticsEvent(this.wire);

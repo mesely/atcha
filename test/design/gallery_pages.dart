@@ -1175,11 +1175,10 @@ class RevealPage extends StatelessWidget {
           accentRule: false,
         ),
         const SizedBox(height: AtchaSpace.x3l),
-        ReactionBar(
-          selected: AtchaReaction.didntKnow,
-          onChanged: (_) {},
+        EmojiReactionBar(
+          reactions: const [],
           partnerName: 'Hilal',
-          partnerReaction: AtchaReaction.meToo,
+          onToggle: (_, _) {},
         ),
       ],
     );

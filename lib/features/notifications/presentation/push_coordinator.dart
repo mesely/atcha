@@ -58,6 +58,21 @@ class PushCoordinator {
     }
   }
 
+  Future<void> unregister() async {
+    final push = _ref.read(pushServiceProvider);
+    final token = await push.token();
+    if (token != null) {
+      try {
+        await _ref.read(rpcInvokerProvider)('unregister_device', {
+          'p_token': token,
+        });
+      } on Object {
+        /* FCM rotation below also invalidates offline stale tokens. */
+      }
+    }
+    if (push is FirebasePushService) await push.resetToken();
+  }
+
   Future<void> _openInitial() async {
     final tap = await _ref.read(pushServiceProvider).initialTap();
     if (tap != null) open(tap);

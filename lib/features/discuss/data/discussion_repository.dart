@@ -30,6 +30,12 @@ abstract interface class DiscussionRepository {
     required String clientId,
   });
 
+  Future<List<DiscussionMessage>> messagePage(
+    String activityId, {
+    DateTime? before,
+    String? beforeId,
+  });
+
   /// Turns one of your emoji on an activity on or off. Returns the
   /// activity's reactions after the change.
   Future<List<ReactionSummary>> toggleReaction(
@@ -74,8 +80,13 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
   Future<DiscussionDetail> get(String activityId) async {
     try {
       final json = await _client.rpc<Object?>(
-        'get_discussion',
-        params: {'p_activity': activityId},
+        activityId.startsWith('memory:')
+            ? 'get_memory_discussion'
+            : 'get_discussion',
+        params: {
+          activityId.startsWith('memory:') ? 'p_memory' : 'p_activity':
+              activityId.replaceFirst('memory:', ''),
+        },
       );
       return DiscussionDetail.fromJson((json! as Map).cast<String, Object?>());
     } catch (e) {
@@ -91,9 +102,12 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
   }) async {
     try {
       final json = await _client.rpc<Object?>(
-        'send_message',
+        activityId.startsWith('memory:')
+            ? 'send_memory_message'
+            : 'send_message',
         params: {
-          'p_activity': activityId,
+          activityId.startsWith('memory:') ? 'p_memory' : 'p_activity':
+              activityId.replaceFirst('memory:', ''),
           'p_body': body,
           'p_client_id': clientId,
         },
@@ -102,6 +116,31 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
     } catch (e) {
       throw mapError(e);
     }
+  }
+
+  @override
+  Future<List<DiscussionMessage>> messagePage(
+    String activityId, {
+    DateTime? before,
+    String? beforeId,
+  }) async {
+    final memory = activityId.startsWith('memory:');
+    final rows = await _client.rpc<Object?>(
+      'discussion_message_page',
+      params: {
+        memory ? 'p_memory' : 'p_activity': activityId.replaceFirst(
+          'memory:',
+          '',
+        ),
+        'p_before': before?.toUtc().toIso8601String(),
+        'p_before_id': beforeId,
+        'p_limit': 40,
+      },
+    );
+    return [
+      for (final row in rows as List)
+        DiscussionMessage.fromJson((row as Map).cast()),
+    ];
   }
 
   @override

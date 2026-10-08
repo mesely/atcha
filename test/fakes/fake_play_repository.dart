@@ -14,6 +14,8 @@ import 'fake_session_repository.dart';
 /// are whatever the test puts in [answers] (RLS is the real gate; the fake
 /// only mirrors what the server would return).
 class FakePlayRepository implements PlayRepository {
+  @override
+  Future<void> skipItems(String activityId, List<String> itemIds) async {}
   FakePlayRepository({
     PlayCatalog? catalog,
     List<SessionSummary>? summaries,

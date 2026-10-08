@@ -26,7 +26,11 @@ class GameSession {
     final outcomes = <String, ItemOutcome>{};
     for (final raw in (json['items'] as List?) ?? const []) {
       final map = (raw as Map).cast<String, Object?>();
-      final item = ActivityItem.fromJson({...map, 'activity_id': id});
+      final item = ActivityItem.fromJson({
+        ...map,
+        'activity_id': id,
+        'my_answered': map['my_answered'] == true || map['my_skipped'] == true,
+      });
       items.add(item);
       final outcome = map['outcome'];
       if (outcome is Map) {

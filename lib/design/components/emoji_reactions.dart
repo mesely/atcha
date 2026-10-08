@@ -36,22 +36,40 @@ const atchaQuickEmoji = ['❤️', '😂', '🥹', '😭', '😮', '🔥', '👀
 
 /// The picker's grid, by mood. Any other emoji can be typed.
 const atchaEmojiGroups = <(String, List<String>)>[
-  ('love', [
-    '❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🖤', '💕', '💞', '💖', '💘', //
-    '😍', '🥰', '😘', '😚', '🫶', '💋', '🌹', '💐',
-  ]),
-  ('laugh', [
-    '😂', '🤣', '😆', '😅', '😄', '😁', '😊', '🙂', '😉', '😜', '🤪', '😝', //
-    '🙃', '😏', '🤭', '😇',
-  ]),
-  ('feel', [
-    '🥹', '😭', '😢', '🥺', '😮', '😯', '😲', '🤯', '😳', '🫣', '😬', '😤', //
-    '😡', '🙄', '😴', '🤤',
-  ]),
+  (
+    'love',
+    [
+      '❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🖤', '💕', '💞', '💖', '💘', //
+      '😍', '🥰', '😘', '😚', '🫶', '💋', '🌹', '💐',
+    ],
+  ),
+  (
+    'laugh',
+    [
+      '😂', '🤣', '😆', '😅', '😄', '😁', '😊', '🙂', '😉', '😜', '🤪', '😝', //
+      '🙃', '😏', '🤭', '😇',
+    ],
+  ),
+  (
+    'feel',
+    [
+      '🥹', '😭', '😢', '🥺', '😮', '😯', '😲', '🤯', '😳', '🫣', '😬', '😤', //
+      '😡', '🙄', '😴', '🤤',
+    ],
+  ),
   ('think', ['🤔', '🧐', '🤨', '😶', '🫠', '🤷', '🙈', '👀', '💭', '💬']),
-  ('hands', ['👏', '🙌', '👍', '👎', '🤝', '🙏', '💪', '✌️', '🤞', '👌', '🫡', '🤗']),
-  ('party', ['🔥', '✨', '🎉', '🥳', '🎊', '💯', '⭐', '🌟', '☀️', '🌈', '🍀', '🎯']),
-  ('things', ['☕', '🍷', '🍕', '🍿', '🎬', '🎵', '✈️', '🏖️', '🏔️', '🏠', '🐶', '🐱']),
+  (
+    'hands',
+    ['👏', '🙌', '👍', '👎', '🤝', '🙏', '💪', '✌️', '🤞', '👌', '🫡', '🤗'],
+  ),
+  (
+    'party',
+    ['🔥', '✨', '🎉', '🥳', '🎊', '💯', '⭐', '🌟', '☀️', '🌈', '🍀', '🎯'],
+  ),
+  (
+    'things',
+    ['☕', '🍷', '🍕', '🍿', '🎬', '🎵', '✈️', '🏖️', '🏔️', '🏠', '🐶', '🐱'],
+  ),
 ];
 
 /// Whether [text] can be a reaction: what the server accepts (some
@@ -167,9 +185,13 @@ class _ReactionChip extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             borderRadius: AtchaRadius.pillAll,
-            color: r.mine ? colors.rose.withValues(alpha: 0.22) : context.veil(0.07),
+            color: r.mine
+                ? colors.rose.withValues(alpha: 0.22)
+                : context.veil(0.07),
             border: Border.all(
-              color: r.mine ? colors.rose.withValues(alpha: 0.75) : context.veil(0.1),
+              color: r.mine
+                  ? colors.rose.withValues(alpha: 0.75)
+                  : context.veil(0.1),
               width: r.mine ? 1.2 : 1,
             ),
           ),
@@ -188,7 +210,9 @@ class _ReactionChip extends StatelessWidget {
                   style: context.type
                       .tabular(compact ? type.caption : type.footnote)
                       .copyWith(
-                        color: r.mine ? colors.textPrimary : colors.textSecondary,
+                        color: r.mine
+                            ? colors.textPrimary
+                            : colors.textSecondary,
                         fontWeight: FontWeight.w600,
                       ),
                 ),
@@ -236,7 +260,11 @@ class _AddChip extends StatelessWidget {
               color: colors.textSecondary,
             ),
             const SizedBox(width: 2),
-            Icon(AtchaIcons.add, size: compact ? 11 : 13, color: colors.textSecondary),
+            Icon(
+              AtchaIcons.add,
+              size: compact ? 11 : 13,
+              color: colors.textSecondary,
+            ),
           ],
         ),
       ),

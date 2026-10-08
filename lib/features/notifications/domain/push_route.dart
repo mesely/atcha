@@ -24,11 +24,17 @@ String pushRoute(PushTap tap) {
   final ref = tap.refId;
   final id = ref != null && isItemId(ref) ? ref : null;
   return switch (tap.kind) {
+    'discussion_message' when id != null => '/discussion/$id',
+    'memory_message' when id != null => '/memories/$id/discussion',
+    'memory_added' when id != null => '/memories/$id',
     'partner_answered' ||
     'reveal_ready' ||
     'partner_reacted' ||
     'question_asked' ||
     'question_answered' when id != null => '/answer/$id',
+    'guide_started' ||
+    'guide_turn' ||
+    'guide_results' when id != null => '/guides/session/$id',
     'game_started' ||
     'game_turn' ||
     'game_results' when id != null => '/play/session/$id',

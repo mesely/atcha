@@ -152,17 +152,29 @@ class _NotificationSettingsScreenState
             title: l10n.notifTypesTitle,
             children: [
               AtchaSwitchTile(
-                leading: AtchaIcons.chat,
-                title: l10n.settingsNotifDaily,
-                value: p.dailyQuestion,
-                onChanged: (v) => _save(p.copyWith(dailyQuestion: v)),
-              ),
-              AtchaSwitchTile(
                 leading: AtchaIcons.heart,
                 title: l10n.settingsNotifPartner,
                 subtitle: l10n.settingsNotifPartnerDetail,
                 value: p.partnerActivity,
                 onChanged: (v) => _save(p.copyWith(partnerActivity: v)),
+              ),
+              AtchaSwitchTile(
+                leading: AtchaIcons.chat,
+                title: l10n.settingsNotifMessages,
+                value: p.messages,
+                onChanged: (v) => _save(p.copyWith(messages: v)),
+              ),
+              AtchaSwitchTile(
+                leading: AtchaIcons.timeline,
+                title: l10n.settingsNotifMemories,
+                value: p.memories,
+                onChanged: (v) => _save(p.copyWith(memories: v)),
+              ),
+              AtchaSwitchTile(
+                leading: AtchaIcons.heart,
+                title: l10n.settingsNotifReactions,
+                value: p.reactions,
+                onChanged: (v) => _save(p.copyWith(reactions: v)),
               ),
               AtchaSwitchTile(
                 leading: AtchaIcons.anniversary,
@@ -174,8 +186,9 @@ class _NotificationSettingsScreenState
                 leading: AtchaIcons.moon,
                 title: l10n.settingsNotifReminder,
                 subtitle: l10n.settingsNotifReminderDetail,
-                value: p.gentleReminder,
-                onChanged: (v) => _save(p.copyWith(gentleReminder: v)),
+                value: p.dailyQuestion && p.gentleReminder,
+                onChanged: (v) =>
+                    _save(p.copyWith(dailyQuestion: v, gentleReminder: v)),
               ),
             ],
           )

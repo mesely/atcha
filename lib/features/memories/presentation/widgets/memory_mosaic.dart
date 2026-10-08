@@ -113,7 +113,10 @@ class MemoryMosaic extends StatelessWidget {
         children.add(
           first
               ? row
-              : Padding(padding: const EdgeInsets.only(top: _gap), child: row),
+              : Padding(
+                  padding: const EdgeInsets.only(top: _gap),
+                  child: row,
+                ),
         );
         first = false;
       }

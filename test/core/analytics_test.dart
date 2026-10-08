@@ -48,13 +48,13 @@ void main() {
         'count',
         // Round 4 (20261002001300_analytics.sql): catalog ids only.
         'guide_id',
-        'presentation',
+        'presentation', 'category', 'slot',
       });
     });
   });
 
   test('event names match the SQL check constraint', () {
-    expect(AnalyticsEvent.values.length, 25);
+    expect(AnalyticsEvent.values.length, 40);
     expect(
       AnalyticsEvent.values.map((e) => e.wire),
       containsAll([

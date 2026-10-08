@@ -7,7 +7,7 @@
 #   SUPABASE_URL=https://<ref>.supabase.co
 #   SUPABASE_ANON_KEY=<anon / publishable key>
 #
-# Only these two public client values reach the app. The script refuses a
+# Only public client values reach the app. The script refuses a
 # service-role / secret key, and an http:// URL (release builds need TLS).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -41,7 +41,13 @@ if [[ "$role" == service_role ]]; then
   exit 1
 fi
 
-defines=(--dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY")
+defines=(--dart-define=PUSH_ENABLED=true --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY")
+
+# Firebase public application configuration only; no server credentials.
+for key in FIREBASE_API_KEY FIREBASE_APP_ID FIREBASE_MESSAGING_SENDER_ID FIREBASE_PROJECT_ID; do
+  value="$(sed -n "s/^${key}=//p" "$ENV_FILE" | head -n 1)"
+  [[ -z "$value" ]] || defines+=("--dart-define=${key}=${value}")
+done
 
 # The DEV-only seeded-couple sign-in (lib/features/auth/data/dev_sign_in.dart)
 # is compiled out of release builds; prove it on every shipped artifact.

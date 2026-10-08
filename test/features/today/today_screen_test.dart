@@ -26,14 +26,17 @@ void main() {
 
     expect(find.text(Fixtures.textPrompt), findsOneWidget);
     expect(find.text('Cevapla'), findsOneWidget);
-    expect(find.text('İkinizi de bekliyor'), findsOne);
+    expect(find.text("Bugünün Quiz'i"), findsOne);
+    expect(find.text('Bugünün Oyunu'), findsOne);
     expect(env.today.lastTimezone, 'Europe/Istanbul');
 
     await tester.tap(find.text('Cevapla'));
     await tester.pumpAndSettle();
     expect(find.text('Mühürle ve gönder'), findsOneWidget);
-    final (event, props) = env.analytics.events.single;
-    expect(event, AnalyticsEvent.dailyActivityOpened);
+    final (event, props) = env.analytics.events.firstWhere(
+      (e) => e.$1 == AnalyticsEvent.todayQuestionOpened,
+    );
+    expect(event, AnalyticsEvent.todayQuestionOpened);
     expect(props, {
       AnalyticsProp.source: 'today',
       AnalyticsProp.format: 'text',
@@ -55,7 +58,10 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
 
-    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
+    expect(
+      find.text('Hilal cevapladı. Seninki de gelince ikisi birlikte açılır.'),
+      findsOneWidget,
+    );
     expect(find.byType(OfflineBanner), findsOneWidget);
     expect(find.textContaining('Çevrimdışısın'), findsOneWidget);
     expect(env.today.fetchCount, greaterThanOrEqualTo(1));
@@ -93,7 +99,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
     final before = repo.fetchCount;
-    expect(find.text('Tahmin et: Hilal ne yazdı?'), findsOneWidget);
+    expect(find.text('Hilal bekleniyor'), findsOneWidget);
 
     await tester.pump(todayPollInterval);
     await tester.pump();
@@ -141,7 +147,7 @@ void main() {
     expect(find.text(Fixtures.partnerText), findsOneWidget);
     expect(env.answers.calls, contains(('markOpened', 'item-1')));
     expect(env.analytics.names, contains(AnalyticsEvent.revealCompleted));
-    expect(find.byType(ReactionBar), findsOneWidget);
+    expect(find.byType(EmojiReactionBar), findsOneWidget);
   });
 
   testWidgets(
@@ -169,8 +175,7 @@ void main() {
       }
 
       expect(find.text('Cevapla'), findsNothing);
-      expect(find.text('Cevabın mühürlendi'), findsOneWidget);
-      expect(find.text('Bağlantı bekleniyor'), findsOneWidget);
+      expect(find.text('Hilal bekleniyor'), findsOneWidget);
       expect(env.server.calls, isEmpty, reason: 'nothing leaves while offline');
     },
   );
@@ -184,10 +189,7 @@ void main() {
     );
     await env.init();
     await pumpRitualApp(tester, env);
-    expect(
-      find.text('Partnerin katılınca birlikte açacaksınız'),
-      findsOneWidget,
-    );
+    expect(find.text('Cevapla'), findsOneWidget);
     await tester.tap(find.text('Partnerini davet et'));
     await tester.pumpAndSettle();
     expect(find.text('connect'), findsOneWidget);

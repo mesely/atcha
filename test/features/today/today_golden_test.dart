@@ -5,9 +5,7 @@ import 'dart:async';
 
 import 'package:atcha/core/offline/outbox.dart';
 import 'package:atcha/core/supabase/failure.dart';
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
-import 'package:atcha/features/today/presentation/widgets/today_menu_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,7 +13,6 @@ import '../../fakes/activity_fixtures.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
-import '../../fakes/fake_today_menu_repository.dart';
 import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
 
@@ -180,88 +177,4 @@ void main() {
       );
     });
   }
-
-  // The day's menu ("Bugün sizin için", "Bugünün rehberi") on its own,
-  // in both themes and at 2× text: on Today it sits below the fold.
-  Future<void> renderMenu(
-    WidgetTester tester,
-    String name,
-    Map<String, Object?> menu, {
-    bool solo = false,
-    AtchaThemeVariant variant = AtchaThemeVariant.red,
-    double textScale = 1,
-    AtchaDevice device = AtchaDevice.standard,
-  }) async {
-    final env = RitualEnv(
-      session: solo ? TestSessions.solo() : TestSessions.connected(),
-      today: FakeTodayRepository(payload: Fixtures.todayPayload()),
-      menu: FakeTodayMenuRepository(menu: menu),
-    );
-    await env.init();
-    await pumpScreen(
-      tester,
-      env.scope(
-        Scaffold(
-          body: SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtchaSpace.gutter,
-                vertical: AtchaSpace.x2l,
-              ),
-              children: const [TodayMenuSection()],
-            ),
-          ),
-        ),
-      ),
-      device: device,
-      variant: variant,
-      textScale: textScale,
-      forGolden: true,
-    );
-    // The menu arrives after the device's timezone is read; let its cards
-    // finish their entrance (frames, so the tickers actually advance).
-    for (var i = 0; i < 8; i++) {
-      await tester.pump(const Duration(milliseconds: 150));
-    }
-    expect(tester.takeException(), isNull);
-    await expectRitualGolden(name, device, tester: tester);
-    await tester.pump(const Duration(seconds: 1));
-  }
-
-  testWidgets('Today menu, BORDO', (tester) async {
-    await renderMenu(tester, 'today_menu', MenuFixtures.connected());
-  });
-
-  testWidgets('Today menu, GÜNEŞ', (tester) async {
-    await renderMenu(
-      tester,
-      'today_menu_sun',
-      MenuFixtures.connected(),
-      variant: AtchaThemeVariant.yellow,
-    );
-  });
-
-  testWidgets('Today menu, solo', (tester) async {
-    await renderMenu(
-      tester,
-      'today_menu_solo',
-      MenuFixtures.solo(),
-      solo: true,
-    );
-  });
-
-  testWidgets('Today menu at 2.0× text', (tester) async {
-    await renderMenu(
-      tester,
-      'today_menu',
-      MenuFixtures.connected(),
-      textScale: 2,
-      device: AtchaDevice.standard.withHeight(1300, name: 'text2x'),
-    );
-  });
-
-  testWidgets('Today state 1 at 2.0× text', (tester) async {
-    final device = AtchaDevice.standard.withHeight(1300, name: 'text2x');
-    await render(tester, 'today_s1_neither', device: device, textScale: 2);
-  });
 }

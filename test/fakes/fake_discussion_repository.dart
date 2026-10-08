@@ -1,0 +1,103 @@
+import 'package:atcha/features/discuss/data/discussion_repository.dart';
+import 'package:atcha/features/discuss/domain/discussion.dart';
+
+class FakeDiscussionRepository implements DiscussionRepository {
+  final details = <String, DiscussionDetail>{};
+  final rows = <DiscussionSummary>[];
+  final messages = <DiscussionMessage>[];
+  List<ReactionSummary> reactions = [];
+  bool failSend = false, failReaction = false;
+  int gets = 0;
+  @override
+  Future<DiscussionDetail> get(String id) async {
+    gets++;
+    if (details.containsKey(id)) return details[id]!;
+    return DiscussionDetail.fromJson({
+      'id': id,
+      'kind': 'custom',
+      'category': 'question',
+      'title': const {'tr': 'Birlikte bir gün', 'en': 'A day together'},
+      'total': 1,
+      'my_answered': 1,
+      'partner_answered': 1,
+      'revealed': 1,
+      'can_discuss': true,
+      'message_count': messages.length,
+      'items': const [],
+      'messages': const [],
+    }).copyWith(
+      messages: messages
+          .skip(messages.length > 40 ? messages.length - 40 : 0)
+          .toList(),
+      summary: DiscussionSummary.fromJson({
+        'id': id,
+        'kind': 'custom',
+        'category': 'question',
+        'total': 1,
+        'my_answered': 1,
+        'partner_answered': 1,
+        'revealed': 1,
+        'title': const {'tr': 'Birlikte bir gün'},
+        'message_count': messages.length,
+      }).copyWith(reactions: reactions),
+    );
+  }
+
+  @override
+  Future<List<DiscussionSummary>> history({
+    DiscussionFilter filter = DiscussionFilter.all,
+    DiscussionCursor? cursor,
+    int limit = 30,
+  }) async => rows;
+  @override
+  Future<List<DiscussionMessage>> messagePage(
+    String id, {
+    DateTime? before,
+    String? beforeId,
+  }) async {
+    final older = messages
+        .where(
+          (m) =>
+              before == null ||
+              m.createdAt.isBefore(before) ||
+              (m.createdAt == before &&
+                  beforeId != null &&
+                  m.id.compareTo(beforeId) < 0),
+        )
+        .toList();
+    return older.skip(older.length > 40 ? older.length - 40 : 0).toList();
+  }
+
+  @override
+  Future<DiscussionMessage> send(
+    String id,
+    String body, {
+    required String clientId,
+  }) async {
+    if (failSend) throw StateError('offline');
+    final existing = messages.where((m) => m.clientId == clientId).firstOrNull;
+    if (existing != null) return existing;
+    final m = DiscussionMessage(
+      id: 'msg-${messages.length}',
+      activityId: id,
+      userId: 'user-me',
+      body: body,
+      clientId: clientId,
+      createdAt: DateTime.now(),
+      mine: true,
+    );
+    messages.add(m);
+    return m;
+  }
+
+  @override
+  Future<List<ReactionSummary>> toggleReaction(
+    String id,
+    String emoji, {
+    required bool on,
+  }) async {
+    if (failReaction) throw StateError('offline');
+    reactions = toggledReactions(reactions, emoji, on: on, userId: 'user-me');
+    return reactions;
+  }
+}

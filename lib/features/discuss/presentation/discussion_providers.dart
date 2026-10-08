@@ -50,11 +50,15 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
       final known = {for (final m in fresh.messages) m.clientId};
       final local = [
         for (final m in current.messages)
-          if (m.status != MessageStatus.sent && !known.contains(m.clientId)) m,
+          if (!known.contains(m.clientId) &&
+              (m.status != MessageStatus.sent ||
+                  (fresh.messages.isNotEmpty &&
+                      _compareMessages(m, fresh.messages.first) < 0)))
+            m,
       ];
       state = AsyncData(
         fresh.copyWith(
-          messages: [...fresh.messages, ...local],
+          messages: [...fresh.messages, ...local]..sort(_compareMessages),
           summary: _reactionsInFlight > 0
               ? fresh.summary.copyWith(reactions: current.summary.reactions)
               : null,
@@ -62,7 +66,45 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
       );
     } on Object catch (e) {
       if (!ref.mounted || generation != _generation) return;
-      if (state.value == null) state = AsyncError(mapError(e), StackTrace.current);
+      if (state.value == null) {
+        state = AsyncError(mapError(e), StackTrace.current);
+      }
+    }
+  }
+
+  bool loadingOlder = false;
+  bool hasOlder = true;
+  Future<void> loadOlder() async {
+    final current = state.value;
+    final repo = _repo;
+    if (current == null ||
+        current.messages.isEmpty ||
+        loadingOlder ||
+        !hasOlder) {
+      return;
+    }
+    loadingOlder = true;
+    try {
+      final first = current.messages.first;
+      final older = await repo.messagePage(
+        activityId,
+        before: first.createdAt,
+        beforeId: first.id,
+      );
+      if (!ref.mounted) return;
+      hasOlder = older.length == 40;
+      final latest = state.value ?? current;
+      final ids = {for (final m in latest.messages) m.id};
+      state = AsyncData(
+        latest.copyWith(
+          messages: [
+            ...older.where((m) => !ids.contains(m.id)),
+            ...latest.messages,
+          ],
+        ),
+      );
+    } finally {
+      loadingOlder = false;
     }
   }
 
@@ -91,7 +133,7 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     final message = state.value?.messages
         .where((m) => m.clientId == clientId)
         .firstOrNull;
-    if (message == null) return;
+    if (message == null || message.status != MessageStatus.failed) return;
     _put(message.withStatus(MessageStatus.sending));
     await _deliver(message);
   }
@@ -107,19 +149,19 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
       _put(stored);
       final detail = state.value;
       if (detail != null) {
-        _touchHistory(
-          detail.summary.copyWith(
-            messageCount: detail.messages
-                .where((m) => m.status == MessageStatus.sent)
-                .length,
-          ),
+        final summary = detail.summary.copyWith(
+          messageCount: detail.summary.messageCount + 1,
         );
+        state = AsyncData(detail.copyWith(summary: summary));
+        _touchHistory(summary);
       }
       unawaited(
         ref
             .read(analyticsProvider)
             .track(
-              AnalyticsEvent.discussionMessageSent,
+              activityId.startsWith('memory:')
+                  ? AnalyticsEvent.memoryCommentSent
+                  : AnalyticsEvent.discussionMessageSent,
               props: {
                 AnalyticsProp.category: detail?.summary.category.wire ?? '',
               },
@@ -142,10 +184,16 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     } else {
       messages.add(message);
     }
+    messages.sort(_compareMessages);
     state = AsyncData(current.copyWith(messages: messages));
   }
 
   int _reactionsInFlight = 0;
+
+  static int _compareMessages(DiscussionMessage a, DiscussionMessage b) {
+    final order = a.createdAt.compareTo(b.createdAt);
+    return order == 0 ? a.id.compareTo(b.id) : order;
+  }
 
   /// Turns your [emoji] on or off; reverted (and rethrown) on failure.
   Future<void> toggleReaction(String emoji, {required bool on}) async {
@@ -153,9 +201,7 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     final userId = ref.read(sessionProvider).value?.userId;
     if (current == null || userId == null) return;
     final before = current.summary.reactions;
-    _setReactions(
-      toggledReactions(before, emoji, on: on, userId: userId),
-    );
+    _setReactions(toggledReactions(before, emoji, on: on, userId: userId));
     _reactionsInFlight++;
     try {
       final after = await _repo.toggleReaction(activityId, emoji, on: on);
@@ -165,7 +211,9 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
         ref
             .read(analyticsProvider)
             .track(
-              on ? AnalyticsEvent.reactionAdded : AnalyticsEvent.reactionRemoved,
+              on
+                  ? AnalyticsEvent.reactionAdded
+                  : AnalyticsEvent.reactionRemoved,
               props: {AnalyticsProp.category: current.summary.category.wire},
             ),
       );
@@ -269,7 +317,9 @@ class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
       if (ref.mounted) state = AsyncData(fresh);
     } on Object catch (e) {
       if (!ref.mounted) return;
-      if (state.value == null) state = AsyncError(mapError(e), StackTrace.current);
+      if (state.value == null) {
+        state = AsyncError(mapError(e), StackTrace.current);
+      }
     }
   }
 
@@ -288,7 +338,9 @@ class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
     if (current == null || !current.hasMore || current.loadingMore) return;
     final last = current.rows.lastOrNull;
     if (last == null || last.at == null) return;
-    state = AsyncData(current.copyWith(loadingMore: true, clearMoreError: true));
+    state = AsyncData(
+      current.copyWith(loadingMore: true, clearMoreError: true),
+    );
     try {
       final page = await _repo.history(
         filter: filter,

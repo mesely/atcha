@@ -140,7 +140,11 @@ class _SingleResult extends StatelessWidget {
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [mine, const SizedBox(height: AtchaSpace.sm), theirs],
+            children: [
+              mine,
+              const SizedBox(height: AtchaSpace.sm),
+              theirs,
+            ],
           );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

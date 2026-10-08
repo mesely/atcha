@@ -141,4 +141,3 @@ class TodayRevealed extends StatelessWidget {
     );
   }
 }
-

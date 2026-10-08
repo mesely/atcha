@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../guides/domain/guide.dart';
+import '../../../question/domain/activity_item.dart';
 import '../../domain/pack_catalog.dart';
 import '../../domain/play_catalog.dart';
 import '../play_format.dart';
@@ -28,10 +29,7 @@ class ThemeCard extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, pack.title);
-    final meta = l10n.playHubThemeMeta(
-      playToneLabel(l10n, pack.tone),
-      pack.questionCount,
-    );
+    final meta = playToneLabel(l10n, pack.tone);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
@@ -247,7 +245,7 @@ class FamilyTile extends StatelessWidget {
     final title = localized(context, game.title);
     final promise = localized(context, game.subtitle);
     final meta = game.playable
-        ? l10n.playHubGameItems(familyQuestionCount(game))
+        ? playToneLabel(l10n, Tone.light)
         : l10n.playLockedPremium;
     final object = Transform.translate(
       offset: const Offset(-AtchaSpace.sm, 0),

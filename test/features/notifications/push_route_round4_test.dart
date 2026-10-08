@@ -11,9 +11,12 @@ void main() {
     }
   });
 
-  test('guide pushes land on Today until a guide route exists', () {
+  test('guide pushes open the exact guide session', () {
     for (final kind in ['guide_started', 'guide_turn', 'guide_results']) {
-      expect(pushRoute(PushTap(kind: kind, refId: _item)), '/today');
+      expect(
+        pushRoute(PushTap(kind: kind, refId: _item)),
+        '/guides/session/$_item',
+      );
     }
   });
 }

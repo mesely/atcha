@@ -34,19 +34,26 @@ class MemoryCoverImage extends ConsumerWidget {
     final placeholder = _Placeholder(icon: failed && placeholderIcon);
     final value = url.value;
     if (value == null) return placeholder;
-    return Image.network(
-      value,
-      fit: fit,
-      alignment: alignment,
-      width: double.infinity,
-      height: double.infinity,
-      excludeFromSemantics: true,
-      gaplessPlayback: true,
-      // No fade-in: the decoded photo appears in the next frame (a fade
-      // would leave half-transparent frames in screenshots and Hero flights).
-      frameBuilder: (context, child, frame, sync) =>
-          sync || frame != null ? child : placeholder,
-      errorBuilder: (context, _, _) => const _Placeholder(icon: true),
+    return LayoutBuilder(
+      builder: (context, bounds) => Image.network(
+        value,
+        cacheWidth:
+            ((bounds.maxWidth.isFinite ? bounds.maxWidth : 400) *
+                    MediaQuery.devicePixelRatioOf(context))
+                .round()
+                .clamp(256, 1440),
+        fit: fit,
+        alignment: alignment,
+        width: double.infinity,
+        height: double.infinity,
+        excludeFromSemantics: true,
+        gaplessPlayback: true,
+        // No fade-in: the decoded photo appears in the next frame (a fade
+        // would leave half-transparent frames in screenshots and Hero flights).
+        frameBuilder: (context, child, frame, sync) =>
+            sync || frame != null ? child : placeholder,
+        errorBuilder: (context, _, _) => const _Placeholder(icon: true),
+      ),
     );
   }
 }

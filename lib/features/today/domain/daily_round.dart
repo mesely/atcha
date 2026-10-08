@@ -54,8 +54,14 @@ class DailyRound {
           ? null
           : LocalizedText.fromJson(json['first_prompt']),
       total: n('total'),
-      myAnswered: n('my_answered'),
-      partnerAnswered: n('partner_answered'),
+      myAnswered: n(
+        json.containsKey('my_completed') ? 'my_completed' : 'my_answered',
+      ),
+      partnerAnswered: n(
+        json.containsKey('partner_completed')
+            ? 'partner_completed'
+            : 'partner_answered',
+      ),
       revealed: n('revealed'),
       messageCount: n('message_count'),
     );
@@ -79,7 +85,11 @@ class DailyRound {
   final int messageCount;
 
   DailyRoundState get state {
-    if (total > 0 && revealed == total) return DailyRoundState.done;
+    if (total > 0 &&
+        (revealed == total ||
+            (myAnswered >= total && partnerAnswered >= total))) {
+      return DailyRoundState.done;
+    }
     if (total > 0 && myAnswered >= total) {
       return DailyRoundState.waitingForPartner;
     }
@@ -90,11 +100,7 @@ class DailyRound {
 /// Today's rounds, or why there are none.
 @immutable
 class TodayRounds {
-  const TodayRounds({
-    required this.partnerRequired,
-    this.quiz,
-    this.game,
-  });
+  const TodayRounds({required this.partnerRequired, this.quiz, this.game});
 
   factory TodayRounds.fromJson(Map<String, Object?> json) {
     DailyRound? round(String key) {

@@ -7,16 +7,13 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
-import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../session/presentation/session_controller.dart';
-import '../domain/game_session.dart';
 import '../domain/play_catalog.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
-import 'play_format.dart';
 import 'play_providers.dart';
 
 /// Keşfet: optional depth, for when you want more than Today's three. What
@@ -111,7 +108,6 @@ class PlayScreen extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
         ] else ...[
-          _YourTurn(catalog: data, side: side),
           ..._families(
             context,
             title: l10n.exploreQuizzesTitle,
@@ -127,7 +123,6 @@ class PlayScreen extends ConsumerWidget {
             padded: padded,
           ),
         ],
-        _ThemesShelf(side: side),
         _GuidesShelf(side: side),
         _IdeasShelf(side: side, catalog: data),
         if (connected) ...[
@@ -169,10 +164,7 @@ class PlayScreen extends ConsumerWidget {
                   AtchaSpace.x3l +
                   MediaQuery.paddingOf(context).bottom,
             ),
-            children: [
-              padded(const _Header()),
-              ...body,
-            ],
+            children: [padded(const _Header()), ...body],
           ),
         ),
       ),
@@ -262,141 +254,6 @@ class _SoloInvite extends StatelessWidget {
 
 /// "Sıra sende": rounds and guides waiting for you (or with results to
 /// open). Nothing at all when nothing waits.
-class _YourTurn extends ConsumerWidget {
-  const _YourTurn({required this.catalog, required this.side});
-
-  final PlayCatalog catalog;
-  final double side;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final rounds = ref.watch(playSessionsProvider).value ?? const [];
-    final guides = ref.watch(guideSessionsProvider).value ?? const [];
-    final entries = [
-      for (final r in rounds) ?_roundEntry(context, r),
-      for (final g in guides) ?_guideEntry(context, g),
-    ]..sort((a, b) => a.yourTurn == b.yourTurn ? 0 : (a.yourTurn ? -1 : 1));
-    if (entries.isEmpty) return const SizedBox.shrink();
-
-    final cards = [
-      for (final e in entries.take(6))
-        TurnCard(entry: e, onPressed: () => context.push(e.route)),
-    ];
-    final growth = textGrowth(context, max: 1.6);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: AtchaSpace.xl),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            title: l10n.playHubYourTurnTitle,
-            icon: AtchaIcons.sparkle,
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        if (cards.length == 1 || context.breakpoint.isWide)
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: side),
-            child: AtchaGrid(minTileWidth: 300, maxColumns: 3, children: cards),
-          )
-        else
-          AtchaShelf.children(
-            itemWidth: atchaShelfItemWidth(context, fraction: 0.8, max: 340),
-            height: 96 * growth,
-            padding: EdgeInsets.symmetric(horizontal: side),
-            children: cards,
-          ),
-      ],
-    );
-  }
-
-  TurnEntry? _roundEntry(BuildContext context, SessionSummary s) {
-    if (s.completed || s.total == 0) return null;
-    final l10n = context.l10n;
-    final ready = s.myAnswered >= s.total && s.partnerAnswered >= s.total;
-    if (!s.yourTurn && !ready) return null;
-    final game = catalog.game(s.gameTypeId);
-    return TurnEntry(
-      id: s.id,
-      kind: l10n.playHubKindRound,
-      title: game == null ? l10n.timelineGame : localized(context, game.title),
-      object: AtchaObject.forGameType(s.gameTypeId),
-      ink: familyWorld(context, s.gameTypeId).ink,
-      status: ready
-          ? l10n.playResultsReady
-          : l10n.playYourTurn(s.myAnswered, s.total),
-      progress: s.total == 0 ? 0 : s.myAnswered / s.total,
-      route: Routes.session(s.id),
-      yourTurn: !ready,
-    );
-  }
-
-  TurnEntry? _guideEntry(BuildContext context, GuideSessionSummary g) {
-    if (g.completed || g.total == 0) return null;
-    final l10n = context.l10n;
-    final ready = g.myAnswered >= g.total && g.partnerAnswered >= g.total;
-    if (!g.yourTurn && !ready) return null;
-    return TurnEntry(
-      id: g.id,
-      kind: l10n.playHubKindGuide,
-      title: localized(context, g.title),
-      object: guideObject(g.art, g.category),
-      ink: context.colors.rose,
-      status: ready
-          ? l10n.playResultsReady
-          : l10n.playYourTurn(g.myAnswered, g.total),
-      progress: g.myAnswered / g.total,
-      route: Routes.guideSession(g.id),
-      yourTurn: !ready,
-    );
-  }
-}
-
-class _ThemesShelf extends ConsumerWidget {
-  const _ThemesShelf({required this.side});
-
-  final double side;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
-    if (packs.isEmpty) return const SizedBox.shrink();
-    final growth = textGrowth(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: atchaSectionGap),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            title: l10n.playHubThemesTitle,
-            subtitle: l10n.playHubThemesSubtitle,
-            actionLabel: l10n.commonSeeAll,
-            onAction: () => context.push(Routes.themes),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        ShelfOrGrid(
-          side: side,
-          itemWidth: 148,
-          minTileWidth: 150,
-          height: 132 + 54 * growth,
-          children: [
-            for (final p in packs)
-              ThemeCard(
-                pack: p,
-                onPressed: () => context.push(Routes.theme(p.id)),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
 class _GuidesShelf extends ConsumerWidget {
   const _GuidesShelf({required this.side});
 

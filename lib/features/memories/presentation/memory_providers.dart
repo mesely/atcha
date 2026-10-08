@@ -14,11 +14,63 @@ import '../domain/memory.dart';
 
 /// The couple's memories for the gallery, the most recent day first.
 /// Empty without a couple space (nothing to show yet).
-final memoriesProvider = FutureProvider.autoDispose<List<Memory>>((ref) async {
-  final coupleId = (await ref.watch(sessionProvider.future))?.couple?.id;
-  if (coupleId == null) return const [];
-  return ref.watch(memoryRepositoryProvider).list(coupleId: coupleId);
-}, retry: (_, _) => null);
+final memoriesProvider =
+    AsyncNotifierProvider<MemoriesController, List<Memory>>(
+      MemoriesController.new,
+      retry: (_, _) => null,
+    );
+
+class MemoriesController extends AsyncNotifier<List<Memory>> {
+  int _generation = 0;
+  bool hasMore = true;
+  bool loadingMore = false;
+  @override
+  Future<List<Memory>> build() async {
+    _generation++;
+    final coupleId = await ref.watch(
+      sessionProvider.selectAsync((s) => s?.couple?.id),
+    );
+    if (coupleId == null) return const [];
+    final rows = await ref
+        .watch(memoryRepositoryProvider)
+        .list(coupleId: coupleId);
+    hasMore = rows.length == SupabaseMemoryRepository.listLimit;
+    return rows;
+  }
+
+  Future<void> loadMore() async {
+    final current = state.value;
+    final coupleId = ref.read(sessionProvider).value?.couple?.id;
+    if (current == null ||
+        current.isEmpty ||
+        coupleId == null ||
+        loadingMore ||
+        !hasMore) {
+      return;
+    }
+    loadingMore = true;
+    final generation = _generation;
+    try {
+      final last = current.last;
+      final page = await ref
+          .read(memoryRepositoryProvider)
+          .list(
+            coupleId: coupleId,
+            beforeDate: last.happenedOn,
+            beforeId: last.id,
+          );
+      if (!ref.mounted || generation != _generation) return;
+      hasMore = page.length == SupabaseMemoryRepository.listLimit;
+      final ids = current.map((m) => m.id).toSet();
+      state = AsyncData([
+        ...current,
+        ...page.where((m) => !ids.contains(m.id)),
+      ]);
+    } finally {
+      loadingMore = false;
+    }
+  }
+}
 
 /// One memory for the detail screen.
 final memoryProvider = FutureProvider.autoDispose.family<Memory, String>(
@@ -33,8 +85,14 @@ final photoUrlProvider = FutureProvider.autoDispose.family<String, String>((
   ref,
   path,
 ) async {
+  ref.watch(
+    sessionProvider.select((s) => (s.value?.userId, s.value?.couple?.id)),
+  );
   final link = ref.keepAlive();
-  final timer = Timer(const Duration(minutes: 45), link.close);
+  final timer = Timer(const Duration(minutes: 45), () {
+    link.close();
+    ref.invalidateSelf();
+  });
   ref.onDispose(timer.cancel);
   return ref.watch(memoryRepositoryProvider).signedUrl(path);
 });

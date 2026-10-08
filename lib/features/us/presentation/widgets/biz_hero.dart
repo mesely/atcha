@@ -103,7 +103,6 @@ class BizHero extends StatelessWidget {
         : l10n.usCoupleNames(yourName, partner);
     final dayNumber = clock.dayNumber;
     final origin = clock.origin;
-    final horizon = horizonText(l10n, clock);
     final locale = Localizations.localeOf(context).toLanguageTag();
 
     return Stack(
@@ -181,56 +180,11 @@ class BizHero extends StatelessWidget {
                     style: type.footnote.copyWith(color: colors.textTertiary),
                   ),
                 ],
-                if (horizon != null) ...[
-                  const SizedBox(height: AtchaSpace.lg),
-                  _HorizonPill(text: horizon),
-                ],
               ],
             ],
           ),
         ),
       ],
-    );
-  }
-}
-
-/// "3. yılınıza 3 hafta": the next milestone, as a quiet glass pill with
-/// one champagne glyph. An invitation, never a countdown alarm.
-class _HorizonPill extends StatelessWidget {
-  const _HorizonPill({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return GlassSurface(
-      borderRadius: AtchaRadius.pillAll,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.lg,
-        vertical: AtchaSpace.sm,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            AtchaIcons.sparkleFill,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: colors.champagne,
-          ),
-          const SizedBox(width: AtchaSpace.sm),
-          Flexible(
-            child: Text(
-              text,
-              textAlign: TextAlign.center,
-              style: context.type.subhead.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

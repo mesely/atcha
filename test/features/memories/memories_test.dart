@@ -321,6 +321,7 @@ void main() {
       expect(find.text('2 anı  ·  3 fotoğraf'), findsOneWidget);
       expect(find.text('Haziran  2024'), findsOneWidget);
       expect(find.text('İlk konserimiz'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Balkonda çay'), 200);
       expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
       expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
     });
@@ -550,7 +551,7 @@ void main() {
       expect(tester.takeException(), isNull);
       await settleImages(tester);
       await golden('memory_editor_new');
-    });
+    }, tags: 'golden');
 
     testWidgets('editor, existing with photos', (tester) async {
       await pumpSpace(
@@ -562,7 +563,7 @@ void main() {
       );
       await settleImages(tester);
       await golden('memory_editor_edit');
-    });
+    }, tags: 'golden');
 
     testWidgets('detail', (tester) async {
       await pumpSpace(
@@ -575,7 +576,7 @@ void main() {
       expect(tester.takeException(), isNull);
       await settleImages(tester);
       await golden('memory_detail');
-    });
+    }, tags: 'golden');
 
     testWidgets('detail dark', (tester) async {
       await pumpSpace(
@@ -587,7 +588,7 @@ void main() {
       );
       await settleImages(tester);
       await golden('memory_detail_dark');
-    });
+    }, tags: 'golden');
 
     testWidgets('important dates', (tester) async {
       await pumpSpace(
@@ -599,7 +600,7 @@ void main() {
       expect(tester.takeException(), isNull);
       await settleImages(tester);
       await golden('important_dates');
-    });
+    }, tags: 'golden');
 
     testWidgets('important date sheet', (tester) async {
       await pumpSpace(
@@ -612,6 +613,6 @@ void main() {
       await tester.pumpAndSettle();
       await settleImages(tester);
       await golden('important_date_sheet');
-    });
+    }, tags: 'golden');
   });
 }

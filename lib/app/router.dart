@@ -360,6 +360,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             _page(state, const MemoryEditorScreen()),
       ),
       GoRoute(
+        path: '/memories/:memoryId/discussion',
+        pageBuilder: (context, state) => _page(
+          state,
+          DiscussionScreen(
+            activityId: 'memory:${state.pathParameters['memoryId']}',
+          ),
+        ),
+      ),
+      GoRoute(
         path: '/memories/:memoryId/photos/:index',
         pageBuilder: (context, state) => _page(
           state,

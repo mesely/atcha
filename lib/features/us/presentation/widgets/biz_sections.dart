@@ -33,7 +33,6 @@ String _locale(BuildContext context) =>
 
 const double _dateCardWidth = 156;
 const double _dateCardHeight = 196;
-const double _dateObjectSize = 60;
 
 /// Months, not days, from this many days out.
 const int _countdownDaysLimit = 100;
@@ -152,12 +151,18 @@ class _DateCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Transform.translate(
-              offset: const Offset(-AtchaSpace.sm, 0),
-              child: ArtObject(
-                AtchaObject.forDateKind(date.kind),
-                size: _dateObjectSize,
-                glowColor: soon ? colors.champagne : colors.rose,
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AtchaSpace.sm,
+                vertical: AtchaSpace.xs,
+              ),
+              decoration: BoxDecoration(
+                color: colors.glassHighlight,
+                borderRadius: AtchaRadius.smAll,
+              ),
+              child: Text(
+                DateFormat.MMM(_locale(context)).format(next).toUpperCase(),
+                style: type.caption.copyWith(color: colors.textSecondary),
               ),
             ),
             const Spacer(),

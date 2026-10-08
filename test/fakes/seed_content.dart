@@ -10,16 +10,14 @@ abstract final class SeedContent {
   static const List<Map<String, Object?>> catalogGames = [
     {
       'id': 'predict',
-      'title': {
-        'tr': 'Beni Ne Kadar Tanıyorsun?',
-        'en': 'How Well Do You Know Me?',
-      },
+      'title': {'tr': 'Ne Kadar Benziyoruz?', 'en': 'How Alike Are We?'},
       'subtitle': {
-        'tr': 'Kendin için cevapla, partnerini tahmin et.',
-        'en': 'Answer for yourself, guess for your partner.',
+        'tr': 'Beş soru. İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
+        'en': 'Five questions. You each answer for yourself, then see them side by side.',
       },
-      'mode': 'predict',
+      'mode': 'match',
       'round_size': 5,
+      'category': 'quiz',
       'packs': [
         {
           'id': 'eglenceli',
@@ -30,7 +28,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 12,
+          'question_count': 19,
         },
         {
           'id': 'romantik',
@@ -41,7 +39,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 11,
+          'question_count': 18,
         },
         {
           'id': 'anilar',
@@ -52,7 +50,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 11,
+          'question_count': 18,
         },
         {
           'id': 'derin',
@@ -63,7 +61,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 12,
+          'question_count': 19,
         },
         {
           'id': 'iletisim',
@@ -74,7 +72,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 11,
+          'question_count': 16,
         },
         {
           'id': 'birlikte_yasam',
@@ -85,7 +83,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 10,
         },
         {
           'id': 'sosyal_hayat',
@@ -96,7 +94,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 10,
         },
         {
           'id': 'uzak_mesafe',
@@ -108,7 +106,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 10,
+          'question_count': 15,
         },
         {
           'id': 'gelecek',
@@ -119,7 +117,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 11,
+          'question_count': 18,
         },
         {
           'id': 'para',
@@ -130,7 +128,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 11,
+          'question_count': 16,
         },
         {
           'id': 'aile',
@@ -141,7 +139,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 10,
+          'question_count': 15,
         },
         {
           'id': 'kariyer',
@@ -152,7 +150,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 10,
+          'question_count': 15,
         },
         {
           'id': 'evlilik',
@@ -163,7 +161,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 10,
+          'question_count': 17,
         },
         {
           'id': 'kiskanclik',
@@ -174,7 +172,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 10,
+          'question_count': 15,
         },
         {
           'id': 'flortoz',
@@ -185,7 +183,7 @@ abstract final class SeedContent {
           },
           'tone': 'flirty',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 10,
         },
       ],
     },
@@ -193,11 +191,12 @@ abstract final class SeedContent {
       'id': 'who_more',
       'title': {'tr': 'Hangimiz Daha...?', 'en': 'Which of Us...?'},
       'subtitle': {
-        'tr': 'Sen mi, o mu? İkiniz de seçin, sonra karşılaştırın.',
-        'en': 'You or them? You both pick, then compare.',
+        'tr': 'Beş soru: sen mi, o mu? İkiniz de seçin, sonra karşılaştırın.',
+        'en': 'Five questions: you or them? You both pick, then compare.',
       },
       'mode': 'who',
       'round_size': 5,
+      'category': 'quiz',
       'packs': [
         {
           'id': 'eglenceli',
@@ -342,184 +341,6 @@ abstract final class SeedContent {
           'tone': 'deep',
           'is_premium': true,
           'question_count': 5,
-        },
-        {
-          'id': 'kiskanclik',
-          'title': {'tr': 'Kıskançlık', 'en': 'Jealousy'},
-          'description': {
-            'tr': 'Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.',
-            'en': 'Who minds what, and how much. No judgment, just curiosity.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'flortoz',
-          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
-          'description': {
-            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
-            'en': 'A little bold, a little shy. Only if you both want it.',
-          },
-          'tone': 'flirty',
-          'is_premium': true,
-          'question_count': 7,
-        },
-      ],
-    },
-    {
-      'id': 'would_you_rather',
-      'title': {'tr': 'Hangisini Seçerdin?', 'en': 'Would You Rather?'},
-      'subtitle': {
-        'tr': 'İki seçenek, tek tercih. Aynı yerde buluşacak mısınız?',
-        'en': 'Two options, one choice. Will you land on the same one?',
-      },
-      'mode': 'match',
-      'round_size': 5,
-      'packs': [
-        {
-          'id': 'eglenceli',
-          'title': {'tr': 'Eğlenceli', 'en': 'Fun'},
-          'description': {
-            'tr': 'Gülmek, şaşırmak ve birbirinizin tuhaflıklarını keşfetmek için.',
-            'en': 'For laughing, being surprised and discovering each other\'s quirks.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 9,
-        },
-        {
-          'id': 'romantik',
-          'title': {'tr': 'Romantik', 'en': 'Romantic'},
-          'description': {
-            'tr': 'Küçük jestler, büyük hisler ve sizi siz yapan anlar.',
-            'en': 'Small gestures, big feelings and the moments that make you who you are.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 8,
-        },
-        {
-          'id': 'anilar',
-          'title': {'tr': 'Anılar', 'en': 'Memories'},
-          'description': {
-            'tr': 'Birlikte biriktirdikleriniz; ilk mesajdan bugüne.',
-            'en': 'What you\'ve collected together, from the first message to today.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 7,
-        },
-        {
-          'id': 'derin',
-          'title': {'tr': 'Derin', 'en': 'Deep'},
-          'description': {
-            'tr': 'Acele etmeden, kahve soğurken konuşulacak sorular.',
-            'en': 'Questions to take slowly, while the coffee goes cold.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 8,
-        },
-        {
-          'id': 'iletisim',
-          'title': {'tr': 'İletişim', 'en': 'Communication'},
-          'description': {
-            'tr': 'Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.',
-            'en': 'How you speak, how you listen and what happens when you disagree.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 7,
-        },
-        {
-          'id': 'birlikte_yasam',
-          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
-          'description': {
-            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
-            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'sosyal_hayat',
-          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
-          'description': {
-            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
-            'en': 'Friends, parties, social media and the joy of staying in.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 7,
-        },
-        {
-          'id': 'uzak_mesafe',
-          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
-          'description': {
-            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
-            'en':
-                'The miles between you and the little things that shrink them.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'gelecek',
-          'title': {'tr': 'Gelecek', 'en': 'Future'},
-          'description': {
-            'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
-            'en': 'Dreams, plans and the things you\'ll do someday.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 7,
-        },
-        {
-          'id': 'para',
-          'title': {'tr': 'Para', 'en': 'Money'},
-          'description': {
-            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
-            'en': 'Small treats, different budgets and shared spending.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'aile',
-          'title': {'tr': 'Aile', 'en': 'Family'},
-          'description': {
-            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
-            'en': 'Family ties, boundaries and holiday plans.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'kariyer',
-          'title': {'tr': 'Kariyer', 'en': 'Career'},
-          'description': {
-            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
-            'en': 'Work, school, busy weeks and fitting your plans together.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 7,
-        },
-        {
-          'id': 'evlilik',
-          'title': {'tr': 'Evlilik', 'en': 'Marriage'},
-          'description': {
-            'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
-            'en': 'Expectations, wedding dreams and "someday" questions.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 7,
         },
         {
           'id': 'kiskanclik',
@@ -549,11 +370,12 @@ abstract final class SeedContent {
       'id': 'this_or_that',
       'title': {'tr': 'Bu mu, O mu?', 'en': 'This or That?'},
       'subtitle': {
-        'tr': 'Düşünmeden seç: sekiz hızlı soru.',
-        'en': 'Pick without thinking: eight quick ones.',
+        'tr': 'Beş hızlı seçim. Aynı tarafta mısınız?',
+        'en': 'Five quick picks. Are you on the same side?',
       },
       'mode': 'match',
-      'round_size': 8,
+      'round_size': 5,
+      'category': 'game',
       'packs': [
         {
           'id': 'eglenceli',
@@ -564,7 +386,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 10,
+          'question_count': 19,
         },
         {
           'id': 'romantik',
@@ -575,7 +397,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 9,
+          'question_count': 17,
         },
         {
           'id': 'anilar',
@@ -586,7 +408,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 8,
+          'question_count': 15,
         },
         {
           'id': 'derin',
@@ -597,7 +419,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 9,
+          'question_count': 17,
         },
         {
           'id': 'iletisim',
@@ -608,7 +430,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 9,
+          'question_count': 16,
         },
         {
           'id': 'birlikte_yasam',
@@ -619,7 +441,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 9,
+          'question_count': 14,
         },
         {
           'id': 'sosyal_hayat',
@@ -630,7 +452,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 15,
         },
         {
           'id': 'uzak_mesafe',
@@ -642,7 +464,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 13,
         },
         {
           'id': 'gelecek',
@@ -653,7 +475,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 15,
         },
         {
           'id': 'para',
@@ -664,7 +486,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 13,
         },
         {
           'id': 'aile',
@@ -675,7 +497,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 13,
         },
         {
           'id': 'kariyer',
@@ -686,7 +508,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 15,
         },
         {
           'id': 'evlilik',
@@ -697,163 +519,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
-        },
-        {
-          'id': 'flortoz',
-          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
-          'description': {
-            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
-            'en': 'A little bold, a little shy. Only if you both want it.',
-          },
-          'tone': 'flirty',
-          'is_premium': true,
-          'question_count': 8,
-        },
-      ],
-    },
-    {
-      'id': 'what_would_you_do',
-      'title': {'tr': 'Sen Olsan Ne Yapardın?', 'en': 'What Would You Do?'},
-      'subtitle': {
-        'tr': 'Küçük senaryolar. Sen ne yapardın, o ne yapardı?',
-        'en': 'Little scenarios. What would you do, and what would they?',
-      },
-      'mode': 'predict',
-      'round_size': 5,
-      'packs': [
-        {
-          'id': 'eglenceli',
-          'title': {'tr': 'Eğlenceli', 'en': 'Fun'},
-          'description': {
-            'tr': 'Gülmek, şaşırmak ve birbirinizin tuhaflıklarını keşfetmek için.',
-            'en': 'For laughing, being surprised and discovering each other\'s quirks.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 7,
-        },
-        {
-          'id': 'romantik',
-          'title': {'tr': 'Romantik', 'en': 'Romantic'},
-          'description': {
-            'tr': 'Küçük jestler, büyük hisler ve sizi siz yapan anlar.',
-            'en': 'Small gestures, big feelings and the moments that make you who you are.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 5,
-        },
-        {
-          'id': 'derin',
-          'title': {'tr': 'Derin', 'en': 'Deep'},
-          'description': {
-            'tr': 'Acele etmeden, kahve soğurken konuşulacak sorular.',
-            'en': 'Questions to take slowly, while the coffee goes cold.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 5,
-        },
-        {
-          'id': 'iletisim',
-          'title': {'tr': 'İletişim', 'en': 'Communication'},
-          'description': {
-            'tr': 'Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.',
-            'en': 'How you speak, how you listen and what happens when you disagree.',
-          },
-          'tone': 'deep',
-          'is_premium': false,
-          'question_count': 8,
-        },
-        {
-          'id': 'birlikte_yasam',
-          'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
-          'description': {
-            'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
-            'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'sosyal_hayat',
-          'title': {'tr': 'Sosyal Hayat', 'en': 'Social Life'},
-          'description': {
-            'tr': 'Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.',
-            'en': 'Friends, parties, social media and the joy of staying in.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'uzak_mesafe',
-          'title': {'tr': 'Uzak Mesafe', 'en': 'Long Distance'},
-          'description': {
-            'tr': 'Aradaki kilometreler ve onları kısaltan küçük şeyler.',
-            'en':
-                'The miles between you and the little things that shrink them.',
-          },
-          'tone': 'light',
-          'is_premium': true,
-          'question_count': 8,
-        },
-        {
-          'id': 'gelecek',
-          'title': {'tr': 'Gelecek', 'en': 'Future'},
-          'description': {
-            'tr': 'Hayaller, planlar ve bir gün yapacaklarınız.',
-            'en': 'Dreams, plans and the things you\'ll do someday.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'para',
-          'title': {'tr': 'Para', 'en': 'Money'},
-          'description': {
-            'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
-            'en': 'Small treats, different budgets and shared spending.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'aile',
-          'title': {'tr': 'Aile', 'en': 'Family'},
-          'description': {
-            'tr': 'Ailelerinizle bağlar, sınırlar ve bayram planları.',
-            'en': 'Family ties, boundaries and holiday plans.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 8,
-        },
-        {
-          'id': 'kariyer',
-          'title': {'tr': 'Kariyer', 'en': 'Career'},
-          'description': {
-            'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
-            'en': 'Work, school, busy weeks and fitting your plans together.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 8,
-        },
-        {
-          'id': 'evlilik',
-          'title': {'tr': 'Evlilik', 'en': 'Marriage'},
-          'description': {
-            'tr': 'Beklentiler, düğün hayalleri ve "bir gün" soruları.',
-            'en': 'Expectations, wedding dreams and "someday" questions.',
-          },
-          'tone': 'deep',
-          'is_premium': true,
-          'question_count': 5,
+          'question_count': 15,
         },
         {
           'id': 'kiskanclik',
@@ -864,7 +530,18 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 8,
+          'question_count': 5,
+        },
+        {
+          'id': 'flortoz',
+          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
+          'description': {
+            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
+            'en': 'A little bold, a little shy. Only if you both want it.',
+          },
+          'tone': 'flirty',
+          'is_premium': true,
+          'question_count': 15,
         },
       ],
     },
@@ -875,11 +552,12 @@ abstract final class SeedContent {
         'en': 'Red Flag / Green Flag',
       },
       'subtitle': {
-        'tr': 'Bir davranış, iki bayrak. Siz hangisini kaldırırdınız?',
-        'en': 'One behavior, two flags. Which would you raise?',
+        'tr': 'Aynı konudan beş davranış. Hangi bayrağı kaldırırdınız?',
+        'en': 'Five behaviors on one topic. Which flag would you raise?',
       },
       'mode': 'match',
       'round_size': 5,
+      'category': 'game',
       'packs': [
         {
           'id': 'eglenceli',
@@ -984,14 +662,15 @@ abstract final class SeedContent {
       ],
     },
     {
-      'id': 'guess',
-      'title': {'tr': 'Tahmin Et', 'en': 'Guess'},
+      'id': 'what_would_you_do',
+      'title': {'tr': 'Sen Olsan Ne Yapardın?', 'en': 'What Would You Do?'},
       'subtitle': {
-        'tr': 'Küçük alışkanlıklar, hızlı tahminler.',
-        'en': 'Little habits, quick guesses.',
+        'tr': 'Beş küçük senaryo. İkiniz de seçin, sonra karşılaştırın.',
+        'en': 'Five little scenarios. You both pick, then compare.',
       },
-      'mode': 'predict',
+      'mode': 'match',
       'round_size': 5,
+      'category': 'game',
       'packs': [
         {
           'id': 'eglenceli',
@@ -1013,18 +692,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': false,
-          'question_count': 7,
-        },
-        {
-          'id': 'anilar',
-          'title': {'tr': 'Anılar', 'en': 'Memories'},
-          'description': {
-            'tr': 'Birlikte biriktirdikleriniz; ilk mesajdan bugüne.',
-            'en': 'What you\'ve collected together, from the first message to today.',
-          },
-          'tone': 'light',
-          'is_premium': false,
-          'question_count': 7,
+          'question_count': 5,
         },
         {
           'id': 'derin',
@@ -1035,7 +703,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 7,
+          'question_count': 5,
         },
         {
           'id': 'iletisim',
@@ -1046,7 +714,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': false,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'birlikte_yasam',
@@ -1080,7 +748,7 @@ abstract final class SeedContent {
           },
           'tone': 'light',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'gelecek',
@@ -1091,7 +759,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 7,
+          'question_count': 5,
         },
         {
           'id': 'para',
@@ -1113,7 +781,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'kariyer',
@@ -1124,7 +792,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
         {
           'id': 'evlilik',
@@ -1135,7 +803,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 7,
+          'question_count': 5,
         },
         {
           'id': 'kiskanclik',
@@ -1146,18 +814,7 @@ abstract final class SeedContent {
           },
           'tone': 'deep',
           'is_premium': true,
-          'question_count': 5,
-        },
-        {
-          'id': 'flortoz',
-          'title': {'tr': 'Flörtöz', 'en': 'Flirty'},
-          'description': {
-            'tr': 'Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.',
-            'en': 'A little bold, a little shy. Only if you both want it.',
-          },
-          'tone': 'flirty',
-          'is_premium': true,
-          'question_count': 5,
+          'question_count': 8,
         },
       ],
     },
@@ -1185,25 +842,17 @@ abstract final class SeedContent {
 
   /// Game family titles by id (`game_types.title`).
   static const Map<String, Map<String, Object?>> gameTitles = {
-    'predict': {
-      'tr': 'Beni Ne Kadar Tanıyorsun?',
-      'en': 'How Well Do You Know Me?',
-    },
+    'predict': {'tr': 'Ne Kadar Benziyoruz?', 'en': 'How Alike Are We?'},
     'who_more': {'tr': 'Hangimiz Daha...?', 'en': 'Which of Us...?'},
-    'would_you_rather': {
-      'tr': 'Hangisini Seçerdin?',
-      'en': 'Would You Rather?',
-    },
     'this_or_that': {'tr': 'Bu mu, O mu?', 'en': 'This or That?'},
-    'what_would_you_do': {
-      'tr': 'Sen Olsan Ne Yapardın?',
-      'en': 'What Would You Do?',
-    },
     'red_green': {
       'tr': 'Kırmızı Bayrak / Yeşil Bayrak',
       'en': 'Red Flag / Green Flag',
     },
-    'guess': {'tr': 'Tahmin Et', 'en': 'Guess'},
+    'what_would_you_do': {
+      'tr': 'Sen Olsan Ne Yapardın?',
+      'en': 'What Would You Do?',
+    },
   };
 
   /// A selection of questions by id: the first 30 of the daily pool and
@@ -2029,7 +1678,7 @@ abstract final class SeedContent {
     'wyr_romantik_01': {
       'id': 'wyr_romantik_01',
       'pack_id': 'romantik',
-      'game_type_id': 'would_you_rather',
+      'game_type_id': 'this_or_that',
       'format': 'binary',
       'prompt': {
         'tr': 'Yıldönümünde hangisi?',
@@ -2057,7 +1706,7 @@ abstract final class SeedContent {
     'wyr_romantik_02': {
       'id': 'wyr_romantik_02',
       'pack_id': 'romantik',
-      'game_type_id': 'would_you_rather',
+      'game_type_id': 'this_or_that',
       'format': 'binary',
       'prompt': {
         'tr': 'Hangisi daha romantik?',
@@ -2085,7 +1734,7 @@ abstract final class SeedContent {
     'wyr_romantik_03': {
       'id': 'wyr_romantik_03',
       'pack_id': 'romantik',
-      'game_type_id': 'would_you_rather',
+      'game_type_id': 'this_or_that',
       'format': 'binary',
       'prompt': {
         'tr': 'Bir buluşma için hangisi?',
@@ -2113,7 +1762,7 @@ abstract final class SeedContent {
     'wyr_romantik_04': {
       'id': 'wyr_romantik_04',
       'pack_id': 'romantik',
-      'game_type_id': 'would_you_rather',
+      'game_type_id': 'this_or_that',
       'format': 'binary',
       'prompt': {
         'tr': 'Hangisini daha çok istersin?',
@@ -2141,7 +1790,7 @@ abstract final class SeedContent {
     'wyr_romantik_05': {
       'id': 'wyr_romantik_05',
       'pack_id': 'romantik',
-      'game_type_id': 'would_you_rather',
+      'game_type_id': 'this_or_that',
       'format': 'binary',
       'prompt': {
         'tr': 'Sevgini nasıl göstermeyi tercih edersin?',
@@ -2624,7 +2273,7 @@ abstract final class SeedContent {
     'gs_romantik_01': {
       'id': 'gs_romantik_01',
       'pack_id': 'romantik',
-      'game_type_id': 'guess',
+      'game_type_id': 'predict',
       'format': 'scale',
       'prompt': {
         'tr': 'İlk buluşmamızdan önce ne kadar heyecanlıydın?',
@@ -2640,7 +2289,7 @@ abstract final class SeedContent {
     'gs_romantik_02': {
       'id': 'gs_romantik_02',
       'pack_id': 'romantik',
-      'game_type_id': 'guess',
+      'game_type_id': 'predict',
       'format': 'text',
       'prompt': {
         'tr': 'Sana beni en çok hatırlatan emoji hangisi?',
@@ -2653,7 +2302,7 @@ abstract final class SeedContent {
     'gs_romantik_03': {
       'id': 'gs_romantik_03',
       'pack_id': 'romantik',
-      'game_type_id': 'guess',
+      'game_type_id': 'predict',
       'format': 'choice',
       'prompt': {
         'tr': 'Telefonunda beni hangi isimle kaydettin?',
@@ -2683,7 +2332,7 @@ abstract final class SeedContent {
     'gs_romantik_04': {
       'id': 'gs_romantik_04',
       'pack_id': 'romantik',
-      'game_type_id': 'guess',
+      'game_type_id': 'predict',
       'format': 'text',
       'prompt': {
         'tr': 'Benden hoşlandığını ilk ne zaman fark ettin?',
@@ -2696,7 +2345,7 @@ abstract final class SeedContent {
     'gs_romantik_05': {
       'id': 'gs_romantik_05',
       'pack_id': 'romantik',
-      'game_type_id': 'guess',
+      'game_type_id': 'predict',
       'format': 'choice',
       'prompt': {
         'tr': 'Sevgililer Günü\'ne bakışın nasıl?',

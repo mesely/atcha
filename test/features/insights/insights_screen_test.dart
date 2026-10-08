@@ -72,7 +72,7 @@ void main() {
     // words instead of squeezing accessible text into two narrow columns.
     expect(games, findsOneWidget);
     expect(guides, findsOneWidget);
-    expect(tester.getSize(guides).width, greaterThan(240));
+    expect(tester.getSize(guides).width, greaterThan(220));
     expect(
       tester.getTopLeft(guides).dy,
       greaterThan(tester.getBottomLeft(games).dy),

@@ -79,7 +79,6 @@ class FakeAnswerRepository implements AnswerRepository {
     ];
   }
 
-  @override
   Future<List<ReactionRecord>> fetchReactions(String itemId) async {
     calls.add(('fetchReactions', itemId));
     _check();
@@ -90,7 +89,6 @@ class FakeAnswerRepository implements AnswerRepository {
     ];
   }
 
-  @override
   Future<ItemOutcome?> fetchOutcome(String itemId) async {
     calls.add(('fetchOutcome', itemId));
     _check();
@@ -106,7 +104,6 @@ class FakeAnswerRepository implements AnswerRepository {
     }
   }
 
-  @override
   Future<void> react(String itemId, {ReactionKind? kind, String? note}) async {
     calls.add(('react', itemId));
     final e = reactError;
@@ -119,7 +116,6 @@ class FakeAnswerRepository implements AnswerRepository {
     }
   }
 
-  @override
   Future<void> judgePrediction(String itemId, PredictionVerdict verdict) async {
     calls.add(('judge:${verdict.name}', itemId));
   }

@@ -16,6 +16,7 @@ import 'package:atcha/features/couple/data/invite_sharer.dart';
 import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
+import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/guides/data/guides_repository.dart';
 import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
@@ -48,6 +49,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/fakes/fake_account.dart';
 import '../../test/fakes/fake_answer_repository.dart';
+import '../../test/fakes/fake_discussion_repository.dart';
 import '../../test/fakes/fake_entitlement_repository.dart';
 import '../../test/fakes/fake_flow_repositories.dart';
 import '../../test/fakes/fake_guides_repository.dart';
@@ -140,6 +142,7 @@ class ScreenWorld {
     insights: Showcase.insights(),
     catalog: seedUsCatalog(),
   );
+  final discussion = FakeDiscussionRepository();
   final memories = FixturePhotoMemoryRepository(Showcase.memories());
   final picker = FakePhotoPicker();
   final processor = FakePhotoProcessor();
@@ -148,9 +151,7 @@ class ScreenWorld {
   // Round 4 surfaces (guides, saved reveals, insights, themes, asking,
   // avatars), pre-filled with the RPC-shaped fixtures.
   final guides = FakeGuidesRepository();
-  final saved = FakeSavedItemsRepository(
-    items: [Round4Fixtures.savedItem()],
-  );
+  final saved = FakeSavedItemsRepository(items: [Round4Fixtures.savedItem()]);
   final insights = FakeInsightsRepository(overview: Round4Fixtures.insights());
   final packs = FakePackCatalogRepository(
     catalog: Round4Fixtures.packCatalog(),
@@ -333,6 +334,7 @@ class ScreenWorld {
       todayRepositoryProvider.overrideWithValue(today),
       deviceTimezoneProvider.overrideWith((ref) async => 'Europe/Istanbul'),
       answerRepositoryProvider.overrideWithValue(answers),
+      discussionRepositoryProvider.overrideWithValue(discussion),
       playRepositoryProvider.overrideWithValue(play),
       dateIdeasRepositoryProvider.overrideWithValue(ideas),
       usRepositoryProvider.overrideWithValue(us),

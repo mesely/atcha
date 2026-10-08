@@ -1312,14 +1312,14 @@
   "settingsPushAllowDetail": "Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.",
   "settingsPushDenied": "Bildirimler kapalı",
   "settingsPushDeniedDetail": "Telefonunun ayarlarından ATCHA için açabilirsin.",
-  "settingsPushUnavailable": "Bu sürümde bildirim yok",
-  "settingsPushUnavailableDetail": "Bildirim altyapısı bu kurulumda yapılandırılmamış.",
+  "settingsPushUnavailable": "Bildirim bağlantısı kurulamadı",
+  "settingsPushUnavailableDetail": "Bağlantını kontrol edip tekrar dene. Bildirim tercihlerin hesabında saklanır.",
   "settingsNotifDaily": "Günün sorusu",
-  "settingsNotifPartner": "Partnerinin hareketleri",
+  "settingsNotifPartner": "Partner cevapları",
   "settingsNotifPartnerDetail": "Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.",
-  "settingsNotifMilestones": "Özel günler",
-  "settingsNotifReminder": "Nazik hatırlatma",
-  "settingsNotifReminderDetail": "Akşam, o gün cevaplamadıysan. Varsayılan olarak kapalı.",
+  "settingsNotifMilestones": "Önemli günler",
+  "settingsNotifReminder": "Günlük hatırlatmalar",
+  "settingsNotifReminderDetail": "Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.",
   "settingsSectionPremium": "Premium",
   "settingsPremium": "ATCHA Premium",
   "settingsPremiumOn": "Açık",
@@ -2851,5 +2851,25 @@
   "bizPremiumTitle": "Atcha Premium",
   "bizPremiumActive": "İkiniz için açık.",
   "bizPremiumUpsell": "Tüm konular, rehberler ve kendi sorularınız.",
-  "bizSettingsDetail": "Profil, bildirimler, görünüm ve hesap."
+  "bizSettingsDetail": "Profil, bildirimler, görünüm ve hesap.",
+  "todayQuestionLabel": "Günün Sorusu",
+  "roundPrevious": "Önceki",
+  "roundSkip": "Atla",
+  "roundFinish": "Bitir",
+  "roundSkippedTitle": "Boş bıraktığın sorular var",
+  "roundSkippedBody": "{count} soruyu boş bıraktın. Yine de bitirelim mi?",
+  "roundReturn": "Geri dön",
+  "memoryConversation": "Bu anı üzerine konuşun",
+  "settingsNotifMessages": "Mesajlar",
+  "settingsNotifMemories": "Anılar",
+  "settingsNotifReactions": "Tepkiler",
+  "@roundSkippedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discussOlderMessages": "Önceki mesajlar",
+  "memoriesOlder": "Önceki anılar"
 }
