@@ -122,7 +122,7 @@ void main() {
   testWidgets('already in a couple: blocked, with a way back', (tester) async {
     final fakes = FlowFakes(session: TestSessions.connected());
     final router = await pumpFlowApp(tester, fakes, initialLocation: link);
-    expect(find.text('Zaten bir çiftin parçasısın.'), findsOneWidget);
+    expect(find.text('Zaten bir partnerle bağlısın.'), findsOneWidget);
     expect(fakes.couple.previewed, isEmpty);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);

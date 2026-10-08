@@ -51,15 +51,11 @@ class BizTabHeader extends StatelessWidget {
           ),
           const SizedBox(width: AtchaSpace.sm),
         ],
-        Transform.translate(
-          offset: const Offset(AtchaSpace.xs, 0),
-          child: PairedAvatars(
-            yourName: yourName,
-            partnerName: partnerName,
-            yourImage: yourImage,
-            partnerImage: partnerImage,
-            onPressed: onAvatarsPressed,
-          ),
+        AtchaIconButton(
+          icon: AtchaIcons.settings,
+          style: AtchaIconButtonStyle.glass,
+          semanticLabel: l10n.settingsTitle,
+          onPressed: onAvatarsPressed,
         ),
       ],
     );

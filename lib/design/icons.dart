@@ -38,19 +38,19 @@ abstract final class AtchaIcons {
   // Navigation.
 
   /// Bugün.
-  static const IconData today = FPhosphorIcons.sun;
+  static const IconData today = FPhosphorIcons.sunDim;
 
   /// Oyna: a puzzle piece. Games here are about two people fitting together, not chance (dice) or competition (gamepad).
   static const IconData play = FPhosphorIcons.puzzlePiece;
 
   /// Keşfet: optional depth (quizzes, games, topics, guides, date ideas).
-  static const IconData explore = FPhosphorIcons.compassRose;
+  static const IconData explore = FPhosphorIcons.compass;
 
   /// Konuş: what you answered together and the conversations on it.
   static const IconData discuss = FPhosphorIcons.chatsCircle;
 
   /// Anılar: photos and memories on a timeline.
-  static const IconData timeline = FPhosphorIcons.images;
+  static const IconData timeline = FPhosphorIcons.image;
 
   /// Biz: two overlapping circles, the brand motif.
   static const IconData us = FPhosphorIcons.intersect;
@@ -248,11 +248,11 @@ abstract final class AtchaIcons {
   static const IconData steps = FPhosphorIcons.stack;
 
   // Fill: selected and active states.
-  static const IconData todayFill = FPhosphorFillIcons.sun;
+  static const IconData todayFill = FPhosphorFillIcons.sunDim;
   static const IconData playFill = FPhosphorFillIcons.puzzlePiece;
-  static const IconData exploreFill = FPhosphorFillIcons.compassRose;
+  static const IconData exploreFill = FPhosphorFillIcons.compass;
   static const IconData discussFill = FPhosphorFillIcons.chatsCircle;
-  static const IconData timelineFill = FPhosphorFillIcons.images;
+  static const IconData timelineFill = FPhosphorFillIcons.image;
   static const IconData usFill = FPhosphorFillIcons.intersect;
   static const IconData heartFill = FPhosphorFillIcons.heart;
   static const IconData meTooFill = FPhosphorFillIcons.hand;
@@ -272,16 +272,20 @@ abstract final class AtchaIcons {
   static const IconData saved = FPhosphorFillIcons.bookmarkSimple;
 
   static const List<(IconData, IconData, AtchaDuotoneData?)> _glyphs = [
-    (FPhosphorIcons.sun, FPhosphorFillIcons.sun, FPhosphorDuotoneIcons.sun),
+    (
+      FPhosphorIcons.sunDim,
+      FPhosphorFillIcons.sunDim,
+      FPhosphorDuotoneIcons.sunDim,
+    ),
     (
       FPhosphorIcons.puzzlePiece,
       FPhosphorFillIcons.puzzlePiece,
       FPhosphorDuotoneIcons.puzzlePiece,
     ),
     (
-      FPhosphorIcons.compassRose,
-      FPhosphorFillIcons.compassRose,
-      FPhosphorDuotoneIcons.compassRose,
+      FPhosphorIcons.compass,
+      FPhosphorFillIcons.compass,
+      FPhosphorDuotoneIcons.compass,
     ),
     (
       FPhosphorIcons.chatsCircle,
@@ -289,9 +293,9 @@ abstract final class AtchaIcons {
       FPhosphorDuotoneIcons.chatsCircle,
     ),
     (
-      FPhosphorIcons.images,
-      FPhosphorFillIcons.images,
-      FPhosphorDuotoneIcons.images,
+      FPhosphorIcons.image,
+      FPhosphorFillIcons.image,
+      FPhosphorDuotoneIcons.image,
     ),
     (
       FPhosphorIcons.intersect,
@@ -425,11 +429,6 @@ abstract final class AtchaIcons {
     ),
     (FPhosphorIcons.eye, FPhosphorFillIcons.eye, FPhosphorDuotoneIcons.eye),
     (
-      FPhosphorIcons.image,
-      FPhosphorFillIcons.image,
-      FPhosphorDuotoneIcons.image,
-    ),
-    (
       FPhosphorIcons.imageBroken,
       FPhosphorFillIcons.imageBroken,
       FPhosphorDuotoneIcons.imageBroken,
@@ -487,6 +486,11 @@ abstract final class AtchaIcons {
       FPhosphorDuotoneIcons.imageSquare,
     ),
     (
+      FPhosphorIcons.images,
+      FPhosphorFillIcons.images,
+      FPhosphorDuotoneIcons.images,
+    ),
+    (
       FPhosphorIcons.camera,
       FPhosphorFillIcons.camera,
       FPhosphorDuotoneIcons.camera,
@@ -532,11 +536,6 @@ abstract final class AtchaIcons {
       FPhosphorIcons.cardsThree,
       FPhosphorFillIcons.cardsThree,
       FPhosphorDuotoneIcons.cardsThree,
-    ),
-    (
-      FPhosphorIcons.compass,
-      FPhosphorFillIcons.compass,
-      FPhosphorDuotoneIcons.compass,
     ),
     (
       FPhosphorIcons.lightbulbFilament,

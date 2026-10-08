@@ -172,7 +172,11 @@ class _Bubble extends StatelessWidget {
         vertical: AtchaSpace.sm + 1,
       ),
       decoration: BoxDecoration(
-        color: mine ? colors.paperHighlight : colors.blush,
+        color: mine
+            ? colors.paperHighlight
+            : colors.isLight
+            ? colors.todayGame
+            : colors.blush,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(18),
           topRight: const Radius.circular(18),
@@ -206,9 +210,11 @@ class _Bubble extends StatelessWidget {
                     color: colors.error,
                   ),
                   const SizedBox(width: AtchaSpace.xs),
-                  Text(
-                    l10n.discussFailedRetry,
-                    style: type.caption.copyWith(color: colors.error),
+                  Flexible(
+                    child: Text(
+                      l10n.discussFailedRetry,
+                      style: type.caption.copyWith(color: colors.error),
+                    ),
                   ),
                 ],
               ),
@@ -285,12 +291,14 @@ class MessageComposer extends StatefulWidget {
     required this.onSend,
     required this.hint,
     this.focusNode,
+    this.embedded = false,
   });
 
   final TextEditingController controller;
   final VoidCallback onSend;
   final String hint;
   final FocusNode? focusNode;
+  final bool embedded;
 
   /// What the server accepts.
   static const maxLength = 1000;
@@ -320,66 +328,79 @@ class _MessageComposerState extends State<MessageComposer> {
     final type = context.type;
     final l10n = context.l10n;
     final ready = widget.controller.text.trim().isNotEmpty;
-    return GlassBar(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.gutter,
-          AtchaSpace.sm,
-          AtchaSpace.md,
-          AtchaSpace.sm,
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AtchaSpace.md,
-                      vertical: AtchaSpace.sm + 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.veil(0.07),
-                      borderRadius: const BorderRadius.all(Radius.circular(22)),
-                      border: Border.all(color: context.veil(0.12)),
-                    ),
-                    child: TextField(
-                      controller: widget.controller,
-                      focusNode: widget.focusNode,
-                      minLines: 1,
-                      maxLines: 5,
-                      maxLength: MessageComposer.maxLength,
-                      textCapitalization: TextCapitalization.sentences,
-                      keyboardType: TextInputType.multiline,
-                      style: type.body.copyWith(color: colors.textPrimary),
-                      cursorColor: colors.rose,
-                      decoration: InputDecoration.collapsed(
-                        hintText: widget.hint,
-                        hintStyle: type.body.copyWith(
-                          color: colors.textTertiary,
-                        ),
-                      ).copyWith(counterText: ''),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.sm),
-                AnimatedOpacity(
-                  duration: context.motion.fast,
-                  opacity: ready ? 1 : 0.45,
-                  child: AtchaIconButton(
-                    icon: AtchaIcons.send,
-                    style: AtchaIconButtonStyle.filled,
-                    semanticLabel: l10n.discussSend,
-                    onPressed: ready ? widget.onSend : null,
-                  ),
-                ),
-              ],
+    final content = Padding(
+      padding: widget.embedded
+          ? EdgeInsets.zero
+          : const EdgeInsets.fromLTRB(
+              AtchaSpace.gutter,
+              AtchaSpace.sm,
+              AtchaSpace.md,
+              AtchaSpace.sm,
             ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AtchaSpace.md,
+                    vertical: AtchaSpace.sm + 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.isLight
+                        ? colors.surfacePrimary
+                        : colors.todayQuiz,
+                    borderRadius: const BorderRadius.all(Radius.circular(24)),
+                  ),
+                  child: TextField(
+                    controller: widget.controller,
+                    focusNode: widget.focusNode,
+                    minLines: 1,
+                    maxLines: 5,
+                    maxLength: MessageComposer.maxLength,
+                    textCapitalization: TextCapitalization.sentences,
+                    keyboardType: TextInputType.multiline,
+                    style: type.body.copyWith(color: colors.textPrimary),
+                    cursorColor: colors.rose,
+                    // Collapsed and borderless in every state: the pill
+                    // around it is the field, not the theme's outline.
+                    decoration: InputDecoration.collapsed(
+                      hintText: widget.hint,
+                      hintStyle: type.body.copyWith(color: colors.textTertiary),
+                    ).copyWith(
+                      counterText: '',
+                      filled: false,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.sm),
+              AnimatedOpacity(
+                duration: context.motion.fast,
+                opacity: ready ? 1 : 0.45,
+                child: AtchaIconButton(
+                  icon: AtchaIcons.send,
+                  size: 56,
+                  style: AtchaIconButtonStyle.filled,
+                  semanticLabel: l10n.discussSend,
+                  onPressed: ready ? widget.onSend : null,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
+    return widget.embedded ? content : GlassBar(child: content);
   }
 }

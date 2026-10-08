@@ -10,11 +10,13 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/text/tr_case.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../discuss/presentation/widgets/contextual_conversation.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../us/presentation/us_providers.dart';
 import '../data/memory_repository.dart';
 import '../domain/memory.dart';
+
 import 'memory_providers.dart';
 import 'widgets/memory_category.dart';
 import 'widgets/memory_cover.dart';
@@ -175,16 +177,10 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
                       onOpenPhoto: _openPhoto,
                     ),
                   ),
+                  const SizedBox(height: AtchaSpace.x2l),
                   _Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AtchaSpace.lg),
-                      child: AtchaButton.secondary(
-                        label: l10n.memoryConversation,
-                        icon: AtchaIcons.talk,
-                        onPressed: () => context.push(
-                          '/memories/${widget.memoryId}/discussion',
-                        ),
-                      ),
+                    child: ContextualConversation(
+                      activityId: 'memory:${widget.memoryId}',
                     ),
                   ),
                 ],

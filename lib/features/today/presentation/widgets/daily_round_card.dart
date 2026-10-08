@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
-import '../../../play/presentation/hub/play_visuals.dart';
 import '../../../play/presentation/play_format.dart';
 import '../../domain/daily_round.dart';
 
@@ -32,7 +31,7 @@ class DailyRoundCard extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final r = round;
-    final world = familyWorld(context, r.gameTypeId);
+    final quiz = r.slot == 'quiz';
     final family = localized(context, r.title);
     final topic = r.packTitle == null ? null : localized(context, r.packTitle!);
     final state = r.state;
@@ -48,120 +47,117 @@ class DailyRoundCard extends StatelessWidget {
             ? l10n.todayRoundDoneTalk(r.messageCount)
             : l10n.todayRoundDone,
     };
-    final emphasised = state != DailyRoundState.waitingForPartner;
-    final fallback = ArtObject(
-      AtchaObject.forGameType(r.gameTypeId),
-      size: artHeight,
-      glowColor: world.ink,
-      objectScale: 0.72,
+    final art = SizedBox(
+      width: quiz ? 84 : 90,
+      height: 66,
+      child: switch (AtchaArtwork.forGameType(r.gameTypeId)) {
+        final a? => AtchaArt(a, maxHeight: 66),
+        null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 66),
+      },
     );
-    final art = switch (AtchaArtwork.forGameType(r.gameTypeId)) {
-      final a? => AtchaArt(
-        a,
-        maxHeight: artHeight,
-        alignment: Alignment.centerRight,
-        fallback: fallback,
-      ),
-      null => fallback,
-    };
-
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          label,
-          style: type.footnote.copyWith(
-            color: world.ink,
-            fontWeight: FontWeight.w600,
+          family,
+          style: type.title3.copyWith(
+            color: colors.textPrimary,
+            letterSpacing: 0,
           ),
         ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(family, style: type.headline.copyWith(color: colors.textPrimary)),
         if (topic != null) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
-            l10n.todayRoundTopic(topic),
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
-        ],
-        const SizedBox(height: AtchaSpace.sm),
-        Row(
-          children: [
-            Flexible(
-              child: Text(
-                status,
-                style: type.footnote.copyWith(
-                  color: emphasised ? colors.textPrimary : colors.textSecondary,
-                  fontWeight: emphasised ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.xs),
-            Icon(
-              state == DailyRoundState.done
-                  ? AtchaIcons.talk
-                  : state == DailyRoundState.waitingForPartner
-                  ? AtchaIcons.waiting
-                  : AtchaIcons.forward,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-              color: emphasised ? colors.textPrimary : colors.textSecondary,
-            ),
-          ],
-        ),
-        if (r.total > 0 && state != DailyRoundState.done) ...[
-          const SizedBox(height: AtchaSpace.sm),
-          _Dots(
-            total: r.total,
-            mine: r.myAnswered,
-            partner: r.partnerAnswered,
-            ink: world.ink,
+            quiz
+                ? l10n.todayQuizInvitation(topic)
+                : l10n.todayGameInvitation(topic),
+            style: type.callout.copyWith(color: colors.textSecondary),
           ),
         ],
       ],
     );
-
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [label, family, ?topic, status].join('. '),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: const BorderRadius.all(Radius.circular(24)),
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, pressed) => AnimatedContainer(
-        duration: context.motion.fast,
-        clipBehavior: Clip.antiAlias,
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.lg,
-          AtchaSpace.lg,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-        ),
+      builder: (context, pressed) => Container(
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: world.tileGradient,
-          border: Border.all(
-            color: world.ink.withValues(
-              alpha: pressed.highlighted ? 0.42 : (emphasised ? 0.24 : 0.14),
-            ),
+          borderRadius: const BorderRadius.all(Radius.circular(24)),
+          color: Color.lerp(
+            quiz ? colors.todayQuiz : colors.todayGame,
+            colors.textPrimary,
+            pressed.highlighted ? 0.04 : 0,
           ),
         ),
-        child: stacked
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Eyebrow(label, color: colors.textPrimary)),
+                const SizedBox(width: 8),
+                Text(
+                  quiz
+                      ? l10n.todayQuizSteps(r.total)
+                      : l10n.todayGameSteps(r.total),
+                  style: type.caption.copyWith(color: colors.textPrimary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (stacked)
+              words
+            else
+              Row(
                 children: [
-                  SizedBox(height: artHeight * 0.8, child: art),
-                  const SizedBox(height: AtchaSpace.sm),
-                  words,
-                ],
-              )
-            : Row(
-                children: [
+                  if (!quiz) ...[art, const SizedBox(width: 12)],
                   Expanded(child: words),
-                  const SizedBox(width: AtchaSpace.sm),
-                  SizedBox(width: 72, height: artHeight, child: art),
+                  if (quiz) ...[const SizedBox(width: 12), art],
                 ],
               ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    status,
+                    style: type.button.copyWith(
+                      fontSize: 14,
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+                if (quiz && !stacked && state != DailyRoundState.done) ...[
+                  const SizedBox(width: 12),
+                  SizedBox(
+                    width: 96,
+                    child: _Dots(
+                      total: r.total,
+                      mine: r.myAnswered,
+                      partner: r.partnerAnswered,
+                      ink: colors.textPrimary,
+                    ),
+                  ),
+                ],
+                const SizedBox(width: 12),
+                Icon(
+                  state == DailyRoundState.done
+                      ? AtchaIcons.success
+                      : state == DailyRoundState.waitingForPartner
+                      ? AtchaIcons.waiting
+                      : AtchaIcons.forward,
+                  size: 18,
+                  color: colors.textPrimary,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -184,38 +180,20 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     return ExcludeSemantics(
       child: Row(
         children: [
           for (var i = 0; i < total; i++) ...[
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedContainer(
-                  duration: context.motion.base,
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: i < mine ? ink : Colors.transparent,
-                    border: Border.all(color: ink.withValues(alpha: 0.6)),
-                  ),
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(
+              child: Container(
+                height: 3,
+                decoration: BoxDecoration(
+                  color: ink.withValues(alpha: i < mine ? 0.9 : 0.22),
+                  borderRadius: BorderRadius.circular(2),
                 ),
-                const SizedBox(height: 3),
-                Container(
-                  width: 4,
-                  height: 2,
-                  decoration: BoxDecoration(
-                    borderRadius: AtchaRadius.pillAll,
-                    color: i < partner
-                        ? colors.rose
-                        : colors.rose.withValues(alpha: 0),
-                  ),
-                ),
-              ],
+              ),
             ),
-            if (i < total - 1) const SizedBox(width: AtchaSpace.xs + 2),
           ],
         ],
       ),
@@ -244,22 +222,15 @@ class DailyRoundPlaceholder extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     return Container(
-      padding: const EdgeInsets.all(AtchaSpace.lg),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
+        borderRadius: const BorderRadius.all(Radius.circular(24)),
         color: context.veil(0.05),
-        border: Border.all(color: context.veil(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: type.footnote.copyWith(
-              color: colors.textSecondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          Eyebrow(label, color: colors.textSecondary),
           const SizedBox(height: AtchaSpace.xs),
           Text(
             message,

@@ -319,7 +319,7 @@ void main() {
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(find.text('Anılarınız'), findsOneWidget);
       expect(find.text('2 anı  ·  3 fotoğraf'), findsOneWidget);
-      expect(find.text('Haziran  2024'), findsOneWidget);
+      expect(find.text('Haziran 2024'), findsOneWidget);
       expect(find.text('İlk konserimiz'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Balkonda çay'), 200);
       expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');

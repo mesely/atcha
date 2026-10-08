@@ -260,7 +260,7 @@ class IdeaTeaserCard extends StatelessWidget {
             height: panelHeight,
             child: ArtPanel(
               object: AtchaObject.forArtKey(idea.art),
-              world: panelWorld(context, idea.art ?? idea.id),
+              world: context.colors.family(AtchaFamily.guides),
               objectSize: panelHeight * 0.95,
               alignment: const Alignment(0, 0.15),
             ),

@@ -1,3 +1,4 @@
+import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
@@ -58,8 +59,8 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byType(TodayScreen), findsOneWidget);
       expect(find.text('GÜNÜN SORUSU'), findsOneWidget);
-      expect(find.text("Bugünün Quiz'i"), findsOneWidget);
-      expect(find.text('Bugünün Oyunu'), findsOneWidget);
+      expect(find.text(trUpper("Bugünün Quiz'i")), findsOneWidget);
+      expect(find.text(trUpper('Bugünün Oyunu')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

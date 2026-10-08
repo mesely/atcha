@@ -15,6 +15,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
+import '../../discuss/presentation/widgets/contextual_conversation.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/answer_draft_store.dart';
@@ -23,6 +24,7 @@ import '../domain/activity_item.dart';
 import '../domain/answer_phase.dart';
 import '../domain/answer_rules.dart';
 import '../domain/pending_answer.dart';
+
 import 'answer_controller.dart';
 import 'answer_intent.dart';
 import 'answer_text.dart';
@@ -564,9 +566,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           onRevealed: () => unawaited(_controller.revealFinished()),
           onToggleReaction: (emoji, on) =>
               unawaited(_toggleReaction(data.item.activityId, emoji, on: on)),
-          onTalk: () => unawaited(
-            context.push(Routes.discussion(data.item.activityId, focus: true)),
-          ),
         );
     }
   }
@@ -1247,7 +1246,6 @@ class _RevealedBody extends ConsumerWidget {
     required this.animate,
     required this.onRevealed,
     required this.onToggleReaction,
-    required this.onTalk,
   });
 
   final _FaceHeader header;
@@ -1264,7 +1262,6 @@ class _RevealedBody extends ConsumerWidget {
   final bool animate;
   final VoidCallback onRevealed;
   final void Function(String emoji, bool on) onToggleReaction;
-  final VoidCallback onTalk;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1272,7 +1269,6 @@ class _RevealedBody extends ConsumerWidget {
     final discussion = ref.watch(discussionProvider(activityId)).value;
     final reactions =
         discussion?.summary.reactions ?? const <ReactionSummary>[];
-    final messages = discussion?.messages.length ?? 0;
 
     final after = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1295,14 +1291,8 @@ class _RevealedBody extends ConsumerWidget {
           partnerName: partnerName,
           onToggle: onToggleReaction,
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        AtchaButton.primary(
-          label: messages > 0
-              ? l10n.todayTalkWithCount(messages)
-              : l10n.todayTalk,
-          icon: AtchaIcons.talk,
-          onPressed: onTalk,
-        ),
+        const SizedBox(height: AtchaSpace.x2l),
+        ContextualConversation(activityId: activityId),
       ],
     );
 

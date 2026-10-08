@@ -267,9 +267,9 @@ Future<void> _settleImages(WidgetTester tester) async {
 String _baseTab(String location) {
   final path = Uri.parse(location).path;
   if (path.startsWith('/play')) return Routes.play;
-  if (path.startsWith('/memories') || path == Routes.importantDates) {
-    return Routes.us;
-  }
+  if (path.startsWith('/memories')) return Routes.timeline;
+  if (path.startsWith('/discussion')) return Routes.discuss;
+  if (path == Routes.importantDates) return Routes.us;
   return Routes.today;
 }
 
@@ -278,6 +278,8 @@ bool _opensDirectly(String location) {
   return const {
         Routes.today,
         Routes.play,
+        Routes.discuss,
+        Routes.timeline,
         Routes.us,
         Routes.splash,
         Routes.welcome,

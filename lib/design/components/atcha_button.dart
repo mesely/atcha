@@ -298,8 +298,8 @@ class _ButtonSkin {
       case AtchaButtonVariant.primary:
         if (onPaper) {
           return _ButtonSkin(
-            foreground: c.paperHighlight,
-            gradient: c.inkGradient,
+            foreground: c.isLight ? c.onPaper : c.paperHighlight,
+            gradient: c.isLight ? c.actionGradient : c.inkGradient,
             shadow: [
               BoxShadow(
                 color: c.ink.withValues(alpha: 0.32),

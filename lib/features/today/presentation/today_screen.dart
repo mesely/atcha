@@ -24,6 +24,7 @@ import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
+import 'widgets/daily_question_invitation.dart';
 import 'widgets/daily_round_card.dart';
 import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
@@ -221,7 +222,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                 session: session,
                                 onMark: () => context.push(Routes.settings),
                               ),
-                              const SizedBox(height: AtchaSpace.x2l),
+                              const SizedBox(height: 16),
+                              Text(
+                                context.l10n.todayIntimateGreeting,
+                                style: context.type.moment.copyWith(
+                                  fontSize: 28,
+                                  height: 34 / 28,
+                                  letterSpacing: 0,
+                                  color: context.colors.textPrimary,
+                                ),
+                                textScaler: AtchaType.displayScaler(context),
+                              ),
+                              const SizedBox(height: 16),
                               ..._content(
                                 context,
                                 today,
@@ -305,8 +317,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _ when card.partnerAnswered => l10n.todayPartnerAnsweredCopy(partnerName),
       _ => l10n.todayAnswer,
     };
-    final hero = PaperCard(
-      padding: const EdgeInsets.all(AtchaSpace.lg),
+    final hero = DailyQuestionInvitation(
+      prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
+      status: label,
+      waiting: card.stage == TodayStage.youAnswered,
+      complete: revealed,
       onPressed: () => revealed
           ? unawaited(_openTalk(item))
           : unawaited(
@@ -317,43 +332,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                     : null,
               ),
             ),
-      semanticLabel:
-          '${l10n.todayQuestionLabel}. ${item.prompt.resolve(Localizations.localeOf(context).languageCode)}. $label',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Eyebrow(l10n.todayQuestionLabel, color: context.colors.roseDeep),
-          const SizedBox(height: AtchaSpace.sm),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  item.prompt.resolve(
-                    Localizations.localeOf(context).languageCode,
-                  ),
-                  style: context.type.headline.copyWith(
-                    color: context.colors.onPaper,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.sm),
-              const SizedBox(
-                width: 64,
-                height: 64,
-                child: AtchaArt(AtchaArtwork.dailyQuestion, maxHeight: 64),
-              ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            label,
-            style: context.type.footnote.copyWith(
-              color: context.colors.roseDeep,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
     );
 
     return [
@@ -458,6 +436,8 @@ class _Header extends ConsumerWidget {
                 child: Text(
                   name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
                   style: context.type.title2.copyWith(
+                    fontFamily: AtchaType.sansFamily,
+                    letterSpacing: 0,
                     color: context.colors.textPrimary,
                   ),
                   textScaler: AtchaType.displayScaler(context),
@@ -468,6 +448,7 @@ class _Header extends ConsumerWidget {
         ),
         const SizedBox(width: AtchaSpace.md),
         PairedAvatars(
+          size: 32,
           yourName: name,
           partnerName: partner == null || partner.isEmpty ? null : partner,
           yourImage: ref.watch(myAvatarImageProvider),

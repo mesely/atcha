@@ -239,7 +239,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     registerArtLicenses();
     showLicensePage(
       context: context,
-      applicationName: 'ATCHA',
+      applicationName: context.l10n.appName,
       applicationLegalese: l10n.settingsLicensesDetail,
       applicationIcon: const Padding(
         padding: EdgeInsets.all(AtchaSpace.lg),

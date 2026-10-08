@@ -76,6 +76,12 @@ void _checks(AtchaColors c) {
     ('onPaperSecondary on paper', c.onPaperSecondary, paper, body),
     ('onPaperTertiary on paper', c.onPaperTertiary, paper, body),
     ('roseDeep (accent on paper) on paper', c.roseDeep, paper, body),
+    ('Today question words', c.onPaper, c.todayQuestion, body),
+    ('Today question action', c.todayQuestionAccent, c.todayQuestion, body),
+    ('Today quiz title', c.textPrimary, c.todayQuiz, body),
+    ('Today quiz meta', c.textSecondary, c.todayQuiz, body),
+    ('Today game title', c.textPrimary, c.todayGame, body),
+    ('Today game meta', c.textSecondary, c.todayGame, body),
     // Buttons: the main action (both ends of its gradient), ink on paper,
     // premium.
     ('action words on action top', c.onAction, t.actionTop, body),
@@ -100,7 +106,12 @@ void _checks(AtchaColors c) {
     ('nav inactive icon: text.tertiary on glass', c.textTertiary, glass, large),
     ('partner ring on world', c.partner, world, large),
     ('partner ring on paper', c.partnerOnPaper, paper, large),
-    ('your circle on world', c.you, world, large),
+    (
+      'your circle outline or fill on world',
+      c.isLight ? c.textTertiary : c.you,
+      world,
+      large,
+    ),
     ('switch on: rose track vs world', c.rose, world, large),
   ];
 

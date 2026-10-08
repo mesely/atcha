@@ -104,26 +104,34 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
-          child: Row(
-            children: [
-              for (final f in DiscussionFilter.values) ...[
-                AtchaChip(
-                  label: switch (f) {
-                    DiscussionFilter.all => l10n.discussFilterAll,
-                    DiscussionFilter.questions => l10n.discussFilterQuestions,
-                    DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
-                    DiscussionFilter.games => l10n.discussFilterGames,
-                  },
-                  selected: f == _filter,
-                  onPressed: () {
-                    if (_filter == f) return;
-                    setState(() => _filter = f);
-                    if (_scroll.hasClients) _scroll.jumpTo(0);
-                  },
-                ),
-                const SizedBox(width: AtchaSpace.sm),
+          child: Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: context.veil(0.06),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Row(
+              children: [
+                for (final f in DiscussionFilter.values) ...[
+                  _HistoryFilter(
+                    label: switch (f) {
+                      DiscussionFilter.all => l10n.discussFilterAll,
+                      DiscussionFilter.questions => l10n.discussFilterQuestions,
+                      DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
+                      DiscussionFilter.games => l10n.discussFilterGames,
+                    },
+                    selected: f == _filter,
+                    onPressed: () {
+                      if (_filter == f) return;
+                      setState(() => _filter = f);
+                      if (_scroll.hasClients) _scroll.jumpTo(0);
+                    },
+                  ),
+                  if (f != DiscussionFilter.values.last)
+                    const SizedBox(width: 2),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
@@ -160,7 +168,10 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
       slivers = [
         SliverList.separated(
           itemCount: data.rows.length,
-          separatorBuilder: (_, _) => const SizedBox(height: AtchaSpace.md),
+          separatorBuilder: (context, _) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Divider(color: context.colors.borderSubtle, height: 1),
+          ),
           itemBuilder: (context, i) => _HistoryRow(
             summary: data.rows[i],
             onOpen: () => context.push(Routes.discussion(data.rows[i].id)),
@@ -280,11 +291,10 @@ class _HistoryRow extends ConsumerWidget {
       ].join(', '),
       excludeChildSemantics: true,
       builder: (context, state) => Container(
-        padding: const EdgeInsets.all(AtchaSpace.lg),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
-          color: context.veil(state.pressed ? 0.1 : 0.06),
-          border: Border.all(color: context.veil(0.08)),
+          color: state.highlighted ? context.veil(0.06) : Colors.transparent,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -310,7 +320,7 @@ class _HistoryRow extends ConsumerWidget {
               title,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: type.headline.copyWith(color: colors.textPrimary),
+              style: type.title3.copyWith(color: colors.textPrimary),
             ),
             if (subtitle != null && subtitle.isNotEmpty && !s.single) ...[
               const SizedBox(height: 2),
@@ -383,4 +393,41 @@ class _HistorySkeleton extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HistoryFilter extends StatelessWidget {
+  const _HistoryFilter({
+    required this.label,
+    required this.selected,
+    required this.onPressed,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onPressed;
+  @override
+  Widget build(BuildContext context) => AtchaPressable(
+    onPressed: onPressed,
+    selected: selected,
+    inMutuallyExclusiveGroup: true,
+    semanticLabel: label,
+    excludeChildSemantics: true,
+    minSize: const Size(0, 48),
+    borderRadius: BorderRadius.circular(24),
+    builder: (context, state) => AnimatedContainer(
+      duration: context.motion.fast,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: selected ? context.colors.todayQuestion : Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Text(
+        label,
+        style: context.type.buttonSmall.copyWith(
+          color: selected
+              ? context.colors.onPaper
+              : context.colors.textSecondary,
+        ),
+      ),
+    ),
+  );
 }

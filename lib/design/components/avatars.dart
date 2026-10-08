@@ -94,6 +94,9 @@ class Avatar extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
+          border: colors.isLight && !onPaper
+              ? Border.all(color: colors.textTertiary, width: ringWidth)
+              : null,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

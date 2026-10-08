@@ -15,11 +15,11 @@ REG = open(f'{_pkg}/lib/src/regular.g.dart').read()
 # (section, [(name, phosphor, doc)])
 V = [
     ('Navigation', [
-        ('today', 'sun', 'Bugün.'),
+        ('today', 'sunDim', 'Bugün.'),
         ('play', 'puzzlePiece', 'Oyna: a puzzle piece. Games here are about two people fitting together, not chance (dice) or competition (gamepad).'),
-        ('explore', 'compassRose', 'Keşfet: optional depth (quizzes, games, topics, guides, date ideas).'),
+        ('explore', 'compass', 'Keşfet: optional depth (quizzes, games, topics, guides, date ideas).'),
         ('discuss', 'chatsCircle', 'Konuş: what you answered together and the conversations on it.'),
-        ('timeline', 'images', 'Anılar: photos and memories on a timeline.'),
+        ('timeline', 'image', 'Anılar: photos and memories on a timeline.'),
         ('us', 'intersect', 'Biz: two overlapping circles, the brand motif.'),
     ]),
     ('Reactions', [

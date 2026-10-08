@@ -547,8 +547,14 @@ class AnswerOptionTile extends StatelessWidget {
               vertical: AtchaSpace.md + 2,
             ),
             decoration: BoxDecoration(
+              // GÜNEŞ: unpicked options are lit ivory on the cream world,
+              // not a brown wash; the dark theme keeps its veil.
               color: selected
                   ? selectedFill
+                  : colors.isLight && !onPaper
+                  ? colors.paperHighlight.withValues(
+                      alpha: state.highlighted ? 0.95 : 0.78,
+                    )
                   : ink.withValues(
                       alpha: onPaper
                           ? (state.highlighted ? 0.07 : 0.035)
@@ -558,7 +564,9 @@ class AnswerOptionTile extends StatelessWidget {
               border: Border.all(
                 color: selected
                     ? selectedFill
-                    : (accent?.withValues(alpha: 0.35) ??
+                    : (accent?.withValues(
+                            alpha: colors.isLight && !onPaper ? 0.2 : 0.35,
+                          ) ??
                           (onPaper ? colors.paperBorder : colors.glassBorder)),
               ),
               // Always the same shadow list, only the color changes: the

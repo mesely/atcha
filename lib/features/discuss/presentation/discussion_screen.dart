@@ -314,7 +314,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
               MessageComposer(
                 controller: _input,
                 focusNode: _focus,
-                hint: l10n.discussComposerHint(partnerName),
+                hint: l10n.messageComposerHint,
                 onSend: () => unawaited(_send()),
               ),
           ],

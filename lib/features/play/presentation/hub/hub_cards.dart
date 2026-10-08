@@ -48,7 +48,7 @@ class ThemeCard extends StatelessWidget {
             height: panelHeight,
             child: ArtPanel(
               object: AtchaObject.forPack(pack.id),
-              world: panelWorld(context, pack.id),
+              world: context.colors.family(AtchaFamily.predict),
               objectSize: panelHeight * 0.86,
               dimmed: pack.locked,
               child: pack.locked
@@ -241,7 +241,7 @@ class FamilyTile extends StatelessWidget {
     final l10n = context.l10n;
     final type = context.type;
     final colors = context.colors;
-    final world = familyWorld(context, game.id);
+    final world = context.colors.family(AtchaFamily.thisOrThat);
     final title = localized(context, game.title);
     final promise = localized(context, game.subtitle);
     final meta = game.playable

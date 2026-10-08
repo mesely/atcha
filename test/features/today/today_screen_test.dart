@@ -1,5 +1,6 @@
 import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -26,8 +27,8 @@ void main() {
 
     expect(find.text(Fixtures.textPrompt), findsOneWidget);
     expect(find.text('Cevapla'), findsOneWidget);
-    expect(find.text("Bugünün Quiz'i"), findsOne);
-    expect(find.text('Bugünün Oyunu'), findsOne);
+    expect(find.text(trUpper("Bugünün Quiz'i")), findsOne);
+    expect(find.text(trUpper('Bugünün Oyunu')), findsOne);
     expect(env.today.lastTimezone, 'Europe/Istanbul');
 
     await tester.tap(find.text('Cevapla'));

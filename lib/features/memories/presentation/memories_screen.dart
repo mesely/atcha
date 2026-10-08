@@ -14,7 +14,9 @@ import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/memory.dart';
+
 import 'memory_providers.dart';
+import 'widgets/memory_journal_entry.dart';
 import 'widgets/memory_mosaic.dart';
 
 /// Anılar: the couple's timeline of memories and photos, newest month
@@ -88,28 +90,25 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       ];
     } else {
       slivers = [
-        // While there are only a few, the memories art (#51/52) sets the
-        // page; it yields to the photographs as they gather.
-        if (memories.length <= 3) ...[
-          const SliverToBoxAdapter(
-            child: AtchaHeroArt(
-              AtchaArtwork.memoriesHero,
-              heightFraction: 0.2,
-              maxHeight: 150,
-            ),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
-        ],
         SliverToBoxAdapter(
           child: _Header(people: people, memories: memories, onAdd: add),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.x2l)),
-        SliverMemoryMosaic(
-          mosaic: MemoryMosaic(
-            memories: memories,
-            people: people,
-            onOpen: (m) => context.push(Routes.memory(m.id)),
-          ),
+        SliverList.separated(
+          itemCount: memories.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 32),
+          itemBuilder: (context, index) {
+            final memory = memories[index];
+            final previous = index == 0 ? null : memories[index - 1];
+            return MemoryJournalEntry(
+              memory: memory,
+              showMonth:
+                  previous == null ||
+                  previous.happenedOn.month != memory.happenedOn.month ||
+                  previous.happenedOn.year != memory.happenedOn.year,
+              onOpen: () => context.push(Routes.memory(memory.id)),
+            );
+          },
         ),
         if (ref.read(memoriesProvider.notifier).hasMore)
           SliverToBoxAdapter(

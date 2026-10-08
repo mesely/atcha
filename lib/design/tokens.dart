@@ -254,13 +254,13 @@ class AtchaTones {
   /// words, coral warmth, white-cream paper, deep amber ink for actions.
   static const yellow = AtchaTones(
     brightness: Brightness.light,
-    world: Color(0xFFFFF0C9),
-    worldRaised: Color(0xFFFFF9E8),
-    worldTop: Color(0xFFFFF8E4),
-    worldMid: Color(0xFFFFF0C9),
-    worldBottom: Color(0xFFFDE5A6),
-    glowMain: Color(0xFFF8CD5E),
-    glowSecond: Color(0xFFF9B98A),
+    world: Color(0xFFFFF8EB),
+    worldRaised: Color(0xFFFFFDF5),
+    worldTop: Color(0xFFFFFBF3),
+    worldMid: Color(0xFFFFF8EB),
+    worldBottom: Color(0xFFFFF1DF),
+    glowMain: Color(0xFFFFE9C1),
+    glowSecond: Color(0xFFFFDCCA),
     textPrimary: Color(0xFF3A2405),
     textSecondary: Color(0xFF5E4119),
     textTertiary: Color(0xFF76552A),
@@ -272,13 +272,13 @@ class AtchaTones {
     champagneOnWorld: Color(0xFF8A5A00),
     sageOnWorld: Color(0xFF4F6B2A),
     terracottaOnWorld: Color(0xFFB03A22),
-    actionTop: Color(0xFFA65A14),
-    actionBottom: Color(0xFF7A400B),
-    onAction: Color(0xFFFFF8EA),
+    actionTop: Color(0xFFFAD9B9),
+    actionBottom: Color(0xFFF4C99E),
+    onAction: Color(0xFF3A2405),
     selectedFill: Color(0xFFF8CD5E),
     onSelected: Color(0xFF3A2405),
-    youFill: Color(0xFF6E3D0C),
-    onYou: Color(0xFFFFF8EA),
+    youFill: Color(0xFFF7DFBA),
+    onYou: Color(0xFF3A2405),
     w950: Color(0xFF2C1505),
     w900: Color(0xFF402008),
     w850: Color(0xFF502A0A),
@@ -290,8 +290,8 @@ class AtchaTones {
     rose200: Color(0xFFFBD3B5),
     blush100: Color(0xFFFEEBDC),
     roseDeep: Color(0xFFA63C28),
-    ivory50: Color(0xFFFFF3DC),
-    ivory100: Color(0xFFFFECCD),
+    ivory50: Color(0xFFFFFDF5),
+    ivory100: Color(0xFFFFF8EE),
     ivory200: Color(0xFFF8EEDB),
     champagne: Color(0xFFF2B33D),
     sage: Color(0xFFC2D7A0),
@@ -716,7 +716,9 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   LinearGradient get heroGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color.lerp(tones.w600, tones.w500, 0.35)!, tones.w700, tones.w850],
+    colors: tones.isLight
+        ? [const Color(0xFFFFE9CE), tones.worldRaised, tones.worldMid]
+        : [Color.lerp(tones.w600, tones.w500, 0.35)!, tones.w700, tones.w850],
     stops: const [0, 0.45, 1],
   );
 
@@ -725,7 +727,9 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   LinearGradient get raisedGradient => LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color.lerp(tones.w800, tones.w700, 0.55)!, tones.w800],
+    colors: tones.isLight
+        ? [tones.worldRaised, const Color(0xFFF7E9D4)]
+        : [Color.lerp(tones.w800, tones.w700, 0.55)!, tones.w800],
   );
 
   /// Ink: the action color on paper (solid).
@@ -746,6 +750,16 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
 
   /// The partner's ring on paper.
   Color get partnerOnPaper => tones.roseDeep;
+
+  /// Today invitation surfaces, shared with the Figma implementation reference.
+  Color get todayQuestion =>
+      isLight ? const Color(0xFFFFFDF5) : const Color(0xFFFBE5EA);
+  Color get todayQuestionAccent =>
+      isLight ? const Color(0xFF963D25) : const Color(0xFFA82956);
+  Color get todayQuiz =>
+      isLight ? const Color(0xFFF7E9D4) : const Color(0xFF64384D);
+  Color get todayGame =>
+      isLight ? const Color(0xFFFADEC9) : const Color(0xFF6B343E);
 
   /// The world of a game family.
   AtchaFamilyWorld family(AtchaFamily family) {

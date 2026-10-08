@@ -1,0 +1,267 @@
+{
+  "collection": "VariableCollectionId:2:3",
+  "modes": {
+    "Default": "2:1"
+  },
+  "variables": {
+    "BORDO/color/world": "VariableID:2:13",
+    "BORDO/color/text": "VariableID:2:14",
+    "BORDO/color/muted": "VariableID:2:15",
+    "BORDO/color/paper": "VariableID:2:16",
+    "BORDO/color/onPaper": "VariableID:2:17",
+    "BORDO/color/accent": "VariableID:2:18",
+    "BORDO/color/quiz": "VariableID:2:19",
+    "BORDO/color/game": "VariableID:2:20",
+    "BORDO/color/line": "VariableID:2:21",
+    "GÜNEŞ/color/world": "VariableID:2:31",
+    "GÜNEŞ/color/text": "VariableID:2:32",
+    "GÜNEŞ/color/muted": "VariableID:2:33",
+    "GÜNEŞ/color/paper": "VariableID:2:34",
+    "GÜNEŞ/color/onPaper": "VariableID:2:35",
+    "GÜNEŞ/color/accent": "VariableID:2:36",
+    "GÜNEŞ/color/quiz": "VariableID:2:37",
+    "GÜNEŞ/color/game": "VariableID:2:38",
+    "GÜNEŞ/color/line": "VariableID:2:39",
+    "space/4": "VariableID:2:40",
+    "space/8": "VariableID:2:41",
+    "space/12": "VariableID:2:42",
+    "space/16": "VariableID:2:43",
+    "space/20": "VariableID:2:44",
+    "space/24": "VariableID:2:45",
+    "radius/card": "VariableID:2:46",
+    "radius/pill": "VariableID:2:47"
+  },
+  "styles": {
+    "Editorial": "S:509b86492f9472643e148485be445f44f0d9c15c,",
+    "Greeting": "S:913a499e194ccaffb26bd9b667e1ad1c7a011347,",
+    "Title": "S:8bbea450ff7c01a194c561af88e06600ee701a79,",
+    "Body": "S:a461fe57e6a45665e448a5d8f7394e12fad858ab,",
+    "Label": "S:907119b247cddcef78070937150edb1c8cf963f4,",
+    "Action": "S:e01269a7c09ebc11dc0ab7a72b8c15a0c860bb1e,"
+  },
+  "cards": {
+    "Question": {
+      "BORDOReady": "2:54",
+      "BORDOPartial": "2:55",
+      "BORDOWaiting": "2:56",
+      "BORDOComplete": "2:57",
+      "GÜNEŞReady": "2:58",
+      "GÜNEŞPartial": "2:59",
+      "GÜNEŞWaiting": "2:60",
+      "GÜNEŞComplete": "2:61"
+    },
+    "Quiz": {
+      "BORDOReady": "2:135",
+      "BORDOPartial": "2:136",
+      "BORDOWaiting": "2:137",
+      "BORDOComplete": "2:138",
+      "GÜNEŞReady": "2:139",
+      "GÜNEŞPartial": "2:140",
+      "GÜNEŞWaiting": "2:141",
+      "GÜNEŞComplete": "2:142"
+    },
+    "Game": {
+      "BORDOReady": "2:272",
+      "BORDOPartial": "2:273",
+      "BORDOWaiting": "2:274",
+      "BORDOComplete": "2:275",
+      "GÜNEŞReady": "2:276",
+      "GÜNEŞPartial": "2:277",
+      "GÜNEŞWaiting": "2:278",
+      "GÜNEŞComplete": "2:279"
+    }
+  },
+  "screens": [
+    {
+      "id": "2:361",
+      "theme": "BORDO",
+      "state": "Ready"
+    },
+    {
+      "id": "2:427",
+      "theme": "BORDO",
+      "state": "Partial"
+    },
+    {
+      "id": "2:493",
+      "theme": "BORDO",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:559",
+      "theme": "BORDO",
+      "state": "Complete"
+    },
+    {
+      "id": "2:625",
+      "theme": "GÜNEŞ",
+      "state": "Ready"
+    },
+    {
+      "id": "2:691",
+      "theme": "GÜNEŞ",
+      "state": "Partial"
+    },
+    {
+      "id": "2:757",
+      "theme": "GÜNEŞ",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:823",
+      "theme": "GÜNEŞ",
+      "state": "Complete"
+    }
+  ],
+  "artwork": [
+    {
+      "id": "2:69",
+      "kind": "Question",
+      "theme": "BORDO",
+      "state": "Ready"
+    },
+    {
+      "id": "2:78",
+      "kind": "Question",
+      "theme": "BORDO",
+      "state": "Partial"
+    },
+    {
+      "id": "2:87",
+      "kind": "Question",
+      "theme": "BORDO",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:96",
+      "kind": "Question",
+      "theme": "BORDO",
+      "state": "Complete"
+    },
+    {
+      "id": "2:105",
+      "kind": "Question",
+      "theme": "GÜNEŞ",
+      "state": "Ready"
+    },
+    {
+      "id": "2:114",
+      "kind": "Question",
+      "theme": "GÜNEŞ",
+      "state": "Partial"
+    },
+    {
+      "id": "2:123",
+      "kind": "Question",
+      "theme": "GÜNEŞ",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:132",
+      "kind": "Question",
+      "theme": "GÜNEŞ",
+      "state": "Complete"
+    },
+    {
+      "id": "2:151",
+      "kind": "Quiz",
+      "theme": "BORDO",
+      "state": "Ready"
+    },
+    {
+      "id": "2:167",
+      "kind": "Quiz",
+      "theme": "BORDO",
+      "state": "Partial"
+    },
+    {
+      "id": "2:183",
+      "kind": "Quiz",
+      "theme": "BORDO",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:199",
+      "kind": "Quiz",
+      "theme": "BORDO",
+      "state": "Complete"
+    },
+    {
+      "id": "2:215",
+      "kind": "Quiz",
+      "theme": "GÜNEŞ",
+      "state": "Ready"
+    },
+    {
+      "id": "2:231",
+      "kind": "Quiz",
+      "theme": "GÜNEŞ",
+      "state": "Partial"
+    },
+    {
+      "id": "2:247",
+      "kind": "Quiz",
+      "theme": "GÜNEŞ",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:263",
+      "kind": "Quiz",
+      "theme": "GÜNEŞ",
+      "state": "Complete"
+    },
+    {
+      "id": "2:288",
+      "kind": "Game",
+      "theme": "BORDO",
+      "state": "Ready"
+    },
+    {
+      "id": "2:298",
+      "kind": "Game",
+      "theme": "BORDO",
+      "state": "Partial"
+    },
+    {
+      "id": "2:308",
+      "kind": "Game",
+      "theme": "BORDO",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:318",
+      "kind": "Game",
+      "theme": "BORDO",
+      "state": "Complete"
+    },
+    {
+      "id": "2:328",
+      "kind": "Game",
+      "theme": "GÜNEŞ",
+      "state": "Ready"
+    },
+    {
+      "id": "2:338",
+      "kind": "Game",
+      "theme": "GÜNEŞ",
+      "state": "Partial"
+    },
+    {
+      "id": "2:348",
+      "kind": "Game",
+      "theme": "GÜNEŞ",
+      "state": "Waiting"
+    },
+    {
+      "id": "2:358",
+      "kind": "Game",
+      "theme": "GÜNEŞ",
+      "state": "Complete"
+    }
+  ],
+  "fileKey": "6gnUOMQvQ3WC49ye6pG2kF",
+  "designUrl": "https://www.figma.com/design/6gnUOMQvQ3WC49ye6pG2kF",
+  "sourceCommit": "745a0e43d31c7a537c37e4533a699ef418a2b820",
+  "discovery": "No Code Connect, existing frames, Atcha components, variables or text styles were available. Built local scoped components from the current Flutter design system. Starter plan permits one variable mode, so theme-prefixed primitive/semantic aliases preserve both palettes.",
+  "assets": "Original Atcha WebP illustrations transcoded losslessly to PNG for Figma. Exact Phosphor glyph outlines from installed forui_phosphor font."
+}
