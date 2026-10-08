@@ -38,6 +38,7 @@ void main() {
   late Couple prem;
   setUpAll(() async {
     free = await linkedCouple('GameFree');
+    await optOutFlirty(free);
     prem = await linkedCouple('GamePrem');
     await grantPremium(prem.a);
   });

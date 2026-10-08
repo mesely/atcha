@@ -142,6 +142,13 @@ Future<Couple> linkedCouple(String tag) async {
   return Couple(a, b, acc['couple_id'] as String);
 }
 
+/// Flirty content is on by default; tests about its absence start from both
+/// partners switching it off.
+Future<void> optOutFlirty(Couple c) async {
+  await c.a.rpc('set_flirty_consent', {'p_allow': false});
+  await c.b.rpc('set_flirty_consent', {'p_allow': false});
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Raw REST
 // ─────────────────────────────────────────────────────────────────────────────

@@ -185,6 +185,7 @@ void main() {
 
     test('O-11: a flirty daily item needs both partners; one side opting in changes nothing', () async {
       final c = await linkedCouple('DayO11');
+      await optOutFlirty(c);
       await c.a.rpc('set_flirty_consent', {'p_allow': true});
       Future<Object?> pickOnlyFlirty() async {
         final conn = await Db.open();
@@ -231,6 +232,7 @@ void main() {
     late Couple prem;
     setUpAll(() async {
       free = await linkedCouple('GdFree');
+      await optOutFlirty(free);
       prem = await linkedCouple('GdPrem');
       await grantPremium(prem.a);
     });
@@ -294,6 +296,7 @@ void main() {
 
     test('O-11: a flirty guide stays hidden until both opt in, through every path', () async {
       final c = await linkedCouple('GdO11');
+      await optOutFlirty(c);
       await c.a.rpc('set_flirty_consent', {'p_allow': true});
       for (final u in [c.a, c.b]) {
         expect(ids(await _map(u, 'guide_catalog')), isNot(contains('t_guide_flirty')));
@@ -898,6 +901,7 @@ void main() {
 
     test('O-11: one-sided consent changes nothing; mutual consent shows flirty packs and counts', () async {
       final c = await linkedCouple('PackO11');
+      await optOutFlirty(c);
       final before = await _map(c.b, 'pack_catalog');
       expect(pack(before, 't_flirty'), isNull);
       expect(pack(before, 't_mixed')!['question_count'], 1, reason: 'the flirty-tone question is not counted');

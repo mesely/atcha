@@ -42,7 +42,7 @@ bool get _realStorage {
 void main() {
   setUpHarness();
 
-  group('O-11: the flirty opt-in is private until both partners opt in', () {
+  group('O-11: flirty is on by default; each partner\'s choice stays private', () {
     test('profiles no longer carry the preference at all', () async {
       final c = await linkedCouple('O11Col');
       final r = await c.b.rest(
@@ -59,18 +59,20 @@ void main() {
     });
 
     test(
-      'one side opting in reveals nothing to the partner, through any path',
+      'one side opting out reveals nothing to the partner, through any path',
       () async {
         final c = await linkedCouple('O11One');
-        expect(await c.a.rpc('set_flirty_consent', {'p_allow': true}), isFalse);
+        expect((await _session(c.b))['couple']['flirty_enabled'], isTrue,
+            reason: 'on by default');
+        expect(await c.a.rpc('set_flirty_consent', {'p_allow': false}), isFalse);
 
-        // The partner's session: no per-person flag, the mutual flag still off.
+        // The partner's session: no per-person flag, the mutual flag now off.
         final b = await _session(c.b);
         expect((b['partner'] as Map).containsKey('allow_flirty'), isFalse);
         expect(b['couple']['flirty_enabled'], isFalse);
-        expect(b['allow_flirty'], isFalse);
+        expect(b['allow_flirty'], isTrue, reason: "B's own default");
         // A sees their own choice.
-        expect((await _session(c.a))['allow_flirty'], isTrue);
+        expect((await _session(c.a))['allow_flirty'], isFalse);
 
         // The consent table: own row only.
         expect(
@@ -88,7 +90,7 @@ void main() {
         );
         expect(head.headers['content-range'], endsWith('/0'));
         expect(await c.a.select('tone_consents?select=allow_flirty'), [
-          {'allow_flirty': true},
+          {'allow_flirty': false},
         ]);
 
         // No flirty pack anywhere, and starting one is refused the same way.
@@ -110,13 +112,14 @@ void main() {
 
         // Export holds only the caller's own setting.
         final exportB = await c.b.rpc('export_my_data') as Map;
-        expect(exportB['settings']['allow_flirty'], isFalse);
+        expect(exportB['settings']['allow_flirty'], isTrue);
         expect(jsonEncode(exportB), isNot(contains(c.a.id)));
       },
     );
 
     test('nobody can write the other person\'s consent', () async {
       final c = await linkedCouple('O11Write');
+      await c.a.rpc('set_flirty_consent', {'p_allow': false});
       final ins = await c.b.rest(
         'POST',
         'tone_consents',
@@ -164,17 +167,16 @@ void main() {
     );
 
     test(
-      'consent belongs to one relationship: a new partner starts from "no"',
+      'a choice belongs to one relationship: a new partner starts from the default',
       () async {
         final c = await linkedCouple('O11Move');
-        await c.a.rpc('set_flirty_consent', {'p_allow': true});
-        await c.b.rpc('set_flirty_consent', {'p_allow': true});
+        await c.a.rpc('set_flirty_consent', {'p_allow': false});
         await c.a.rpc('leave_couple');
         await c.a.today();
         expect(
           (await _session(c.a))['allow_flirty'],
-          isFalse,
-          reason: 'old consent must not follow A into a solo space',
+          isTrue,
+          reason: 'the old opt-out must not follow A into a solo space',
         );
 
         final d = await newUser('O11MoveD');
@@ -184,10 +186,10 @@ void main() {
         await d.rpc('accept_invite', {'p_code': code});
         expect(
           await d.rpc('set_flirty_consent', {'p_allow': true}),
-          isFalse,
-          reason: "A's consent from the previous couple must not count with D",
+          isTrue,
+          reason: "A's opt-out from the previous couple must not count with D",
         );
-        expect((await _session(d))['couple']['flirty_enabled'], isFalse);
+        expect((await _session(d))['couple']['flirty_enabled'], isTrue);
       },
     );
 
@@ -399,7 +401,7 @@ void main() {
           (e['important_dates'] as List).single['title'],
           'Tanıştığımız gün',
         );
-        expect(e['settings'], containsPair('allow_flirty', false));
+        expect(e['settings'], containsPair('allow_flirty', true));
         expect(jsonEncode(e), isNot(contains('GİZLİ TARİH')));
       },
     );

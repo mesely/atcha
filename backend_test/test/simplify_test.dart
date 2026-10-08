@@ -127,8 +127,9 @@ on conflict (id) do update set is_active = true''', {'q': 't_quiz5_$i', 'g': 't_
       }
     });
 
-    test('rounds are free content for a free couple, never flirty without consent, never in Play\'s list', () async {
+    test('rounds are free content for a free couple, never flirty after an opt-out, never in Play\'s list', () async {
       final c = await linkedCouple('RoundFree');
+      await optOutFlirty(c);
       for (var day = 0; day < 3; day++) {
         final r = await rounds(c.a);
         for (final slot in ['quiz', 'game']) {
@@ -143,6 +144,70 @@ on conflict (id) do update set is_active = true''', {'q': 't_quiz5_$i', 'g': 't_
         await turnTheDay(c.id);
       }
       expect(await c.a.rpc('list_sessions', {'p_kind': 'game'}) as List, isEmpty);
+    });
+
+    test('flirty is built in: a new couple gets one flirty round every day', () async {
+      final c = await linkedCouple('RoundFlirty');
+      for (var day = 0; day < 4; day++) {
+        final r = await rounds(c.a);
+        var flirty = 0;
+        for (final slot in ['quiz', 'game']) {
+          final round = r[slot] as Map?;
+          if (round == null) continue;
+          final pack = await Db.scalar(
+              'select p.tone::text from activities a join content_packs p on p.id = a.pack_id where a.id = @a::uuid',
+              {'a': round['activity_id']});
+          if (pack == 'flirty') flirty++;
+        }
+        expect(flirty, 1, reason: 'day $day');
+        final again = await rounds(c.b);
+        for (final slot in ['quiz', 'game']) {
+          expect((again[slot] as Map)['activity_id'], (r[slot] as Map)['activity_id'],
+              reason: 'day $day: the partner and a refresh get the same $slot');
+          final qs = await Db.sql(
+              'select count(distinct question_id), count(*) from activity_items where activity_id = @a::uuid',
+              {'a': (r[slot] as Map)['activity_id']});
+          expect(qs.single.toList(), [5, 5], reason: 'day $day: five distinct $slot items');
+        }
+        await turnTheDay(c.id);
+      }
+    });
+
+    test('one partner opting out is enough; an answered day stays as it was, the next day follows the new choice',
+        () async {
+      final c = await linkedCouple('RoundFlirtyOut');
+      await c.a.rpc('set_flirty_consent', {'p_allow': false});
+      Future<int> flirtyRounds(Map r) async {
+        var n = 0;
+        for (final slot in ['quiz', 'game']) {
+          final tone = await Db.scalar(
+              'select p.tone::text from activities a join content_packs p on p.id = a.pack_id where a.id = @a::uuid',
+              {'a': (r[slot] as Map)['activity_id']});
+          if (tone == 'flirty') n++;
+        }
+        return n;
+      }
+
+      final today = await rounds(c.b);
+      expect(await flirtyRounds(today), 0, reason: "A's opt-out keeps flirty rounds away");
+      final quiz = (today['quiz'] as Map)['activity_id'] as String;
+      await answerAll(c.a, quiz);
+      final itemsBefore = await Db.sql(
+          'select id, question_id from activity_items where activity_id = @a::uuid order by position', {'a': quiz});
+
+      await c.a.rpc('set_flirty_consent', {'p_allow': true});
+      final after = await rounds(c.a);
+      for (final slot in ['quiz', 'game']) {
+        expect((after[slot] as Map)['activity_id'], (today[slot] as Map)['activity_id'],
+            reason: 'turning flirty back on does not rewrite today\'s $slot');
+      }
+      expect((after['quiz'] as Map)['my_answered'], 5);
+      final itemsAfter = await Db.sql(
+          'select id, question_id from activity_items where activity_id = @a::uuid order by position', {'a': quiz});
+      expect([for (final r in itemsAfter) r.toList()], [for (final r in itemsBefore) r.toList()]);
+
+      await turnTheDay(c.id);
+      expect(await flirtyRounds(await rounds(c.a)), 1, reason: 'the next day follows the default again');
     });
 
     test('a solo couple gets no rounds, waiting for the partner', () async {

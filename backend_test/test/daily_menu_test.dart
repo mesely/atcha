@@ -90,8 +90,9 @@ void main() {
     expect(dayGuide, isNot(prevGuide));
   });
 
-  test('a free couple only gets free content; flirty needs mutual consent', () async {
+  test('a free couple only gets free content; no flirty after both opt out', () async {
     final c = await linkedCouple('MenuE');
+    await optOutFlirty(c);
     for (var day = 0; day < 4; day++) {
       final m = await menu(c.a);
       for (final g in m['games'] as List) {
