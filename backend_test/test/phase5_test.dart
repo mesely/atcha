@@ -118,7 +118,7 @@ void main() {
       final item = (await c.b.today())['item'] as Map;
       expect(item['presentation'], 'question');
       expect(item['mode'], 'match');
-      expect(item['allow_prediction'], isTrue);
+      expect(item['allow_prediction'], isFalse, reason: 'no guesses since 20261008000100_simplify');
       expect(item['follow_up'], isNull, reason: 'nothing to talk about before the reveal');
       expect(await c.b.rpc('open_items'), isEmpty);
     });
@@ -157,7 +157,7 @@ void main() {
       expect(await _pickKind(c.id, friday), 'tiny_challenge');
     });
 
-    test('ensure_daily snapshots the kind; guesses only on question and prediction days', () async {
+    test('ensure_daily snapshots the kind; no day asks for a guess any more', () async {
       final c = await linkedCouple('DaySnap');
       final conn = await Db.open();
       try {
@@ -176,7 +176,7 @@ void main() {
         expect(row[0], row[3], reason: 'today\'s weekday kind');
         expect(row[0], row[4], reason: 'snapshot equals the catalog row');
         expect(row[1], 'match');
-        expect(row[2], ['question', 'prediction'].contains(row[0]));
+        expect(row[2], false);
       } finally {
         await conn.execute('rollback');
         await conn.close();
@@ -799,6 +799,9 @@ void main() {
       await grantPremium(c.a);
       // A prediction item: A guesses B right, B guesses A wrong.
       final pa = await c.a.rpc('start_game', {'p_game_type': 't_pchoice', 'p_pack': 't_free', 'p_client_id': uuid()}) as String;
+      // As created before 20261008000100_simplify: guesses are history now.
+      await Db.sql("update activity_items set mode = 'predict', allow_prediction = true where activity_id = @a::uuid",
+          {'a': pa});
       pchoiceItem = (await _items(c.a, pa)).single['id'] as String;
       await c.a.submit(pchoiceItem, {'choice': 'r'}, prediction: {'choice': 'g'});
       await c.b.submit(pchoiceItem, {'choice': 'g'}, prediction: {'choice': 'b'});
@@ -835,10 +838,10 @@ void main() {
       final beforeB = await _map(c.b, 'insights_overview');
       // A answers everything alone.
       final daily = (await c.a.today())['item'] as Map;
-      await c.a.submit(daily['id'] as String, {'text': 'only A'}, prediction: {'text': 'guess'});
+      await c.a.submit(daily['id'] as String, {'text': 'only A'});
       final act = await c.a.rpc('start_game', {'p_game_type': 't_pchoice', 'p_pack': 't_free', 'p_client_id': uuid()}) as String;
       final item = (await _items(c.a, act)).single;
-      await c.a.submit(item['id'] as String, {'choice': 'r'}, prediction: {'choice': 'b'});
+      await c.a.submit(item['id'] as String, {'choice': 'r'});
       final g = await _startGuide(c.a, 't_guide_free');
       await _answerAll(c.a, await _items(c.a, g));
       final ask = await _map(c.a, 'ask_partner', {'p_prompt': 'Sadece A cevaplasın?'});
@@ -846,7 +849,7 @@ void main() {
       expect(await _map(c.a, 'insights_overview'), beforeA);
       expect(await _map(c.b, 'insights_overview'), beforeB);
       // Positive control: B answering the game item reveals it, and it counts.
-      await c.b.submit(item['id'] as String, {'choice': 'g'}, prediction: {'choice': 'r'});
+      await c.b.submit(item['id'] as String, {'choice': 'g'});
       final after = await _map(c.b, 'insights_overview');
       expect(after['totals']['answered_together'], 5);
     });

@@ -1,4 +1,4 @@
-// Games: free limit, premium packs, predict mode, outcomes, sessions.
+// Games: free limit, premium packs, legacy predict items, outcomes, sessions.
 import 'package:test/test.dart';
 
 import 'support/harness.dart';
@@ -8,13 +8,23 @@ Future<List<Map>> _items(TestUser u, String activity) async {
   return (s['items'] as List).cast<Map>();
 }
 
-/// Starts a one-item predict game and has both partners answer.
+/// Turns the items of [activity] into prediction items as they were created
+/// before 20261008000100_simplify (since then no new item allows a guess).
+/// Such items still exist, so their guesses, outcomes and judging stay
+/// covered.
+Future<void> _asLegacyPredict(String activity) => Db.sql(
+    "update activity_items set mode = 'predict', allow_prediction = true where activity_id = @a::uuid",
+    {'a': activity});
+
+/// Starts a one-item game, makes it a legacy predict item and has both
+/// partners answer with guesses.
 Future<Map> _playPredict(Couple c, String game,
     {required Map<String, dynamic> aValue,
     required Map<String, dynamic> aGuess,
     required Map<String, dynamic> bValue,
     required Map<String, dynamic> bGuess}) async {
   final act = await c.a.rpc('start_game', {'p_game_type': game, 'p_pack': 't_free', 'p_client_id': uuid()}) as String;
+  await _asLegacyPredict(act);
   final item = (await _items(c.a, act)).single;
   await c.a.submit(item['id'] as String, aValue, prediction: aGuess);
   await c.b.submit(item['id'] as String, bValue, prediction: bGuess);
@@ -73,14 +83,20 @@ void main() {
     }
   });
 
-  test('predict mode requires a prediction; match mode rejects predictions', () async {
+  test('no new item asks for a guess; a legacy predict item takes one but never requires it', () async {
     final g = await prem.a.rpc('start_game', {'p_game_type': 't_pchoice', 'p_pack': 't_free'}) as String;
-    final item = (await _items(prem.a, g)).single;
+    var item = (await _items(prem.a, g)).single;
+    expect(item['mode'], 'match', reason: 'a predict family now plays as match');
+    expect(item['allow_prediction'], false);
+    await expectCode(prem.a.submit(item['id'] as String, {'choice': 'r'}, prediction: {'choice': 'g'}),
+        'invalid_answer');
+    await _asLegacyPredict(g);
+    item = (await _items(prem.a, g)).single;
     expect(item['mode'], 'predict');
-    expect(item['allow_prediction'], true);
-    await expectCode(prem.a.submit(item['id'] as String, {'choice': 'r'}), 'prediction_required');
     await expectCode(prem.a.submit(item['id'] as String, {'choice': 'zzz'}, prediction: {'choice': 'r'}),
         'invalid_answer');
+    final st = await prem.a.submit(item['id'] as String, {'choice': 'r'});
+    expect(st['my_answered'], true, reason: 'the guess is optional');
     final w = await prem.a.rpc('start_game', {'p_game_type': 't_who', 'p_pack': 't_free'}) as String;
     final who = (await _items(prem.a, w)).single;
     expect(who['allow_prediction'], false);
@@ -146,6 +162,7 @@ void main() {
 
   test('similarity hints exist only for text items, and only after reveal', () async {
     final act = await prem.a.rpc('start_game', {'p_game_type': 't_ptext', 'p_pack': 't_free'}) as String;
+    await _asLegacyPredict(act);
     final id = (await _items(prem.a, act)).single['id'];
     await prem.a.submit(id as String, {'text': 'kuru fasulye'}, prediction: {'text': 'pilav'});
     expect(await prem.b.rpc('item_outcome', {'p_item': id}), isNull, reason: 'sealed: no hint about A\'s guess');

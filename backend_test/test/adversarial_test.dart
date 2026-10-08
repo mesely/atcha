@@ -33,15 +33,22 @@ Future<void> _setUpWorld() async {
 
   final daily = (await ca.a.today())['item'] as Map;
   sealedItem = daily['id'] as String;
+  // Guesses exist only on items from before 20261008000100_simplify; the
+  // victim's world keeps some so they stay covered.
+  await Db.sql('update activity_items set allow_prediction = true where id = @i::uuid', {'i': sealedItem});
   await ca.a.submit(sealedItem, {'text': sealedSecret}, prediction: {'text': sealedGuess});
 
   gameId = await ca.a.rpc('start_game', {'p_game_type': 't_ptext', 'p_pack': 't_free'}) as String;
+  await Db.sql("update activity_items set mode = 'predict', allow_prediction = true where activity_id = @a::uuid",
+      {'a': gameId});
   revealedItem = ((await ca.a.rpc('get_session', {'p_activity': gameId}) as Map)['items'] as List).single['id'] as String;
   await ca.a.submit(revealedItem, {'text': 'victim a'}, prediction: {'text': 'victim guess'});
   await ca.b.submit(revealedItem, {'text': 'victim b'}, prediction: {'text': 'victim b guess'});
   await ca.a.rpc('react', {'p_item': revealedItem, 'p_kind': 'heart', 'p_note': 'victim note'});
   await ca.a.rpc('mark_opened', {'p_item': revealedItem});
   await ca.b.rpc('judge_prediction', {'p_item': revealedItem, 'p_verdict': 'close'});
+  await ca.a.rpc('send_message', {'p_activity': gameId, 'p_body': 'VICTIM MESSAGE $sealedSecret', 'p_client_id': uuid()});
+  await ca.b.rpc('toggle_reaction', {'p_activity': gameId, 'p_emoji': '🔥', 'p_on': true});
 
   memoryId = (await ca.a.client
       .from('memories')
@@ -84,6 +91,8 @@ Map<String, String> _victimFilters() => {
       'reactions': 'item_id=eq.$revealedItem',
       'item_views': 'item_id=eq.$revealedItem',
       'prediction_verdicts': 'item_id=eq.$revealedItem',
+      'discussion_messages': 'activity_id=eq.$gameId',
+      'activity_reactions': 'activity_id=eq.$gameId',
       'memories': 'id=eq.$memoryId',
       'memory_media': 'memory_id=eq.$memoryId',
       'important_dates': 'id=eq.$dateId',
@@ -135,7 +144,16 @@ void main() {
       await expectCode(b.rpc('judge_prediction', {'p_item': revealedItem, 'p_verdict': 'exact'}), 'not_found');
       await expectCode(b.rpc('get_session', {'p_activity': gameId}), 'not_found');
       await expectCode(loner.rpc('get_session', {'p_activity': gameId}), 'not_found');
+      for (final u in [b, loner]) {
+        await expectCode(u.rpc('get_discussion', {'p_activity': gameId}), 'not_found');
+        await expectCode(
+            u.rpc('send_message', {'p_activity': gameId, 'p_body': 'hijack', 'p_client_id': uuid()}), 'not_found');
+        await expectCode(u.rpc('toggle_reaction', {'p_activity': gameId, 'p_emoji': '🔥', 'p_on': false}), 'not_found');
+        await expectCode(u.rpc('toggle_reaction', {'p_activity': gameId, 'p_emoji': '💀', 'p_on': true}), 'not_found');
+      }
       // Victim state unchanged.
+      expect(await Db.scalar('select count(*) from discussion_messages where activity_id = @a::uuid', {'a': gameId}), 1);
+      expect(await Db.scalar('select count(*) from activity_reactions where activity_id = @a::uuid', {'a': gameId}), 1);
       expect(await Db.scalar('select count(*) from reactions where item_id = @i::uuid', {'i': revealedItem}), 1);
       expect(await Db.scalar("select verdict::text from prediction_verdicts where item_id = @i::uuid", {'i': revealedItem}),
           'close');
@@ -156,6 +174,8 @@ void main() {
           await u.rpc('get_session_state'),
           await u.rpc('my_entitlement'),
           await u.today(),
+          await u.rpc('get_today_all', {'p_timezone': tz}),
+          await u.rpc('discussion_history'),
         ].toString();
         for (final needle in [ca.id, memoryId, revealedItem, sealedItem, 'Victim memory', 'victim note', sealedSecret]) {
           expect(dump, isNot(contains(needle)), reason: '${u.label} sees $needle');

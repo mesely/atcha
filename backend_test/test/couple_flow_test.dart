@@ -90,6 +90,10 @@ void main() {
   });
 
   test('A answers: A reads own answer, B gets nothing of A; status booleans correct', () async {
+    // Items created since 20261008000100_simplify never allow a guess. This
+    // flow also covers the guesses stored on items from before it, which the
+    // server keeps honouring (judging, outcomes, insights), so it plays one.
+    await Db.sql('update activity_items set allow_prediction = true where id = @i::uuid', {'i': itemId});
     final st = await a.submit(itemId, {'text': secretA}, prediction: {'text': 'guess-of-B'});
     expect(st['my_answered'], true);
     expect(st['partner_answered'], false);

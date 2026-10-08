@@ -1,0 +1,163 @@
+{
+  "app": "http://127.0.0.1:8090",
+  "tabs": [
+    "Bugün",
+    "Oyna",
+    "Biz"
+  ],
+  "at": "2026-10-08T11:15:55.732Z",
+  "results": [
+    {
+      "step": "sign-in → Today",
+      "requests": 6,
+      "visibleMs": 13453,
+      "networkMs": 0,
+      "byEndpoint": {
+        "auth/verify": 1,
+        "rest/rpc/get_session_state": 1,
+        "rest/rpc/track": 1,
+        "storage/object/…": 2,
+        "rest/rpc/get_today": 1
+      },
+      "frames": {
+        "frames": 738,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 416.6,
+        "janky_over_50ms": 14
+      }
+    },
+    {
+      "step": "cold reload → Today",
+      "requests": 15,
+      "visibleMs": null,
+      "networkMs": 1404,
+      "byEndpoint": {
+        "rest/rpc/get_session_state": 1,
+        "storage/object/…": 4,
+        "rest/rpc/get_today": 1,
+        "rest/rpc/my_entitlement": 2,
+        "rest/rpc/list_sessions": 3,
+        "rest/rpc/play_catalog": 1,
+        "rest/important_dates": 1,
+        "rest/rpc/guide_catalog": 1,
+        "rest/rpc/get_today_menu": 1
+      },
+      "frames": {
+        "frames": 145,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 50,
+        "janky_over_50ms": 0
+      }
+    },
+    {
+      "step": "tab → Oyna (first)",
+      "requests": 1,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {
+        "rest/rpc/list_sessions": 1
+      },
+      "frames": {
+        "frames": 158,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 3733.2,
+        "janky_over_50ms": 2
+      }
+    },
+    {
+      "step": "tab → Biz (first)",
+      "requests": 9,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {
+        "rest/rpc/timeline": 2,
+        "rest/important_dates": 1,
+        "rest/rpc/insights_overview": 1,
+        "rest/rpc/insights": 1,
+        "rest/content_packs": 1,
+        "rest/game_types": 1,
+        "rest/rpc/list_saved_items": 2
+      },
+      "frames": {
+        "frames": 136,
+        "p50_ms": 16.7,
+        "p95_ms": 66.6,
+        "max_ms": 6149.8,
+        "janky_over_50ms": 7
+      }
+    },
+    {
+      "step": "tab → Bugün (revisit)",
+      "requests": 0,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {},
+      "frames": {
+        "frames": 166,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 299.9,
+        "janky_over_50ms": 2
+      }
+    },
+    {
+      "step": "tab → Oyna (revisit)",
+      "requests": 0,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {},
+      "frames": {
+        "frames": 125,
+        "p50_ms": 16.7,
+        "p95_ms": 33.4,
+        "max_ms": 750,
+        "janky_over_50ms": 6
+      }
+    },
+    {
+      "step": "tab → Biz (revisit)",
+      "requests": 0,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {},
+      "frames": {
+        "frames": 185,
+        "p50_ms": 16.7,
+        "p95_ms": 33.4,
+        "max_ms": 1583.3,
+        "janky_over_50ms": 6
+      }
+    },
+    {
+      "step": "tab → Bugün (again)",
+      "requests": 0,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {},
+      "frames": {
+        "frames": 122,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 483.3,
+        "janky_over_50ms": 2
+      }
+    },
+    {
+      "step": "scroll Today",
+      "requests": 0,
+      "visibleMs": null,
+      "networkMs": 0,
+      "byEndpoint": {},
+      "frames": {
+        "frames": 262,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 50,
+        "janky_over_50ms": 0
+      }
+    }
+  ]
+}
