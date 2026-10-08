@@ -2,6 +2,9 @@
 // every active question still reads in Turkish, options keep ids and labels,
 // this-or-that prompts no longer use the "A / B?" calque, and answered items
 // keep the wording that was snapshotted when they were picked.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:test/test.dart';
 
 import 'support/harness.dart';
@@ -35,6 +38,36 @@ where q.is_active and q.game_type_id = 'this_or_that' and q.prompt->>'tr' like '
         "select options->0->'label'->>'tr', options->0->'label'->>'en' from public.questions where id = 'pr_eglenceli_12'");
     if (row.isEmpty) return; // ATCHA_SKIP_SEED: no content seed.
     expect(row.single.toList(), ['Kedilerle', 'A rule about cats']);
+  });
+
+  test('the seed carries every Turkish copy edit, so a seed run cannot revert production', () async {
+    // seed.sql upserts every question; the 20261008000600 edits must live in
+    // it too (tool/content/sync_seed_from_edits.py).
+    final file = File('../docs/release-1.0.2/evidence/turkish-copy-edits.json');
+    final edits = (jsonDecode(await file.readAsString()) as List).cast<Map<String, dynamic>>();
+    expect(edits, hasLength(137));
+    final any = await Db.scalar("select count(*) from public.questions where id = 'pr_eglenceli_12'");
+    if (any == 0) return; // ATCHA_SKIP_SEED: no content seed.
+    final drift = <String>[];
+    for (final e in edits) {
+      final id = e['id'] as String;
+      if (id == 'd_235') continue; // Re-edited by 20261009000100 (tiny-challenge marker).
+      final row = await Db.sql(
+          "select prompt->>'tr', options from public.questions where id = @id", {'id': id});
+      final prompt = row.single[0] as String;
+      final options = row.single[1] as List?;
+      if (e['prompt_tr'] case {'after': final String after} when prompt != after) drift.add('$id prompt');
+      for (final o in (e['options_tr'] as List? ?? const []).cast<Map>()) {
+        final opt = options!.cast<Map>().singleWhere((x) => x['id'] == o['option_id']);
+        if ((opt['label'] as Map)['tr'] != o['after']) drift.add('$id ${o['option_id']}');
+      }
+    }
+    expect(drift, isEmpty);
+    expect(
+      await Db.scalar("select prompt->>'tr' from public.questions where id = 'd_235'"),
+      contains('Sonra yaz:'),
+      reason: 'the tiny-challenge card splits its prompt at this marker',
+    );
   });
 
   test('an answered item keeps the wording it was picked with', () async {
