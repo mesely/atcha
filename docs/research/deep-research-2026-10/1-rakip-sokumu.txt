@@ -1,0 +1,1935 @@
+Atcha HS için derin rekabet araştırması: Paired ×
+Agapé × Between × Widgetable
+Yönetici özeti
+Atcha’nın problemi içerik eksikliği değil; döngünün ürünleştirilmesi, partner aktivasyonu, güvenilir
+dağıtım ve kanıtlanmış gelir mekanizmasının eksikliği. Elinizdeki yaklaşık 984 soru, 40 rehber ve 100
+buluşma fikri, erken aşamadaki bir çift uygulaması için yeterli içerik stoğu. Rakiplerden çıkan en güçlü
+ders, daha fazla soru üretmekten ziyade aynı içeriği ritüel + partner bekleme gerilimi + kalıcı ilişki
+arşivi + ana ekran görünürlüğü + güvenilir bilimsel çerçeve içine sokmak.
+Dört benchmark farklı bir şeyi olağanüstü iyi yapıyor:
+Uygulama
+En güçlü “moat”
+Atcha için alınacak ana ders
+Paired
+Uzman içerik + structured journeys +
+geniş ilişki içeriği + daily habit
+Atcha’nın içeriğini “rastgele soru
+kütüphanesi” olmaktan çıkarıp rehberli
+ilişki ürünü haline getirmek
+Agapé
+Tek bir günlük davranışın olağanüstü
+sadeliği + blind reveal + araştırma temeli
++ organik TikTok dağıtımı
+“Bugün tek ne yapacağız?” sorusuna tek
+ve net cevap vermek
+Between
+Özel çift alanı + chat + fotoğraf + takvim
++ D-day ile yıllar içinde büyüyen veri
+değeri
+Kullanıcıyı yalnızca yeni içerikle değil,
+kendi ilişki geçmişiyle geri getirmek
+Widgetable
+Uygulamayı açmadan ilişkiyi telefonun
+yüzeyine taşıyan widget/ambient
+presence
+App-open retention yerine phonesurface retention yaratmak
+Paired bugün “5 minutes a day”, daily conversations, guided journeys, binlerce ilişki oyunu/quiz/sorusu
+ve uzman rehberliği etrafında konumlanıyor; Google Play sayfası 8 milyon indirme iddiası taşıyor. 1
+Paired’in 2025 tarihli hakemli mixed-methods çalışmasında uygulamayı üç aydan uzun kullananların
+relationship-quality skoru bir hafta veya daha az kullananlardan %35,5 yüksek bulundu; ancak çalışma
+randomize deney değil ve self-selection problemi var, dolayısıyla bunu “Paired %36 iyileştiriyor” şeklinde
+nedensel okumak doğru değil. 2
+Agapé ise daha minimal bir model kullanıyor: günde bir personalized prompt, iki taraf cevaplamadan
+karşı tarafın cevabını göstermeme ve konuşmayı bunun üzerinden başlatma. University of Rochester’ın
+14 Aralık 2023 tarihli açıklamasındaki pilot çalışmada 405 çift bir ay izlendi; katılımcıların %80’i ilişkinin
+daha iyi hale geldiğini bildirdi ve daha fazla günlük prompt tamamlayanlarda daha yüksek kazanımlar
+görüldü. Ancak kurucuların şirkette hisse sahibi olduğu açıkça bildiriliyor ve çalışma kontrollü bir RCT
+değil; sonuçlar umut verici fakat nedensellik konusunda temkinli kullanılmalı. 3
+Agapé’nin büyüme dersi özellikle önemli: University of Rochester’a göre 2021’de mağazalara çıktıktan
+sonra bir kullanıcının hazırladığı TikTok videosu bir gecede 160.000’den fazla install getirdi; 2023
+1
+itibarıyla iki milyondan fazla kullanıcıya ulaşmıştı. Bu, Atcha açısından “paid acquisition’dan önce
+paylaşılabilir ürün anı” yaratmanın çok daha önemli olabileceğini gösteriyor. 4
+Between’in avantajı ise content habit değil relationship infrastructure. Güncel Google Play ürünü chat,
+shared photos, memories, love counter, anniversaries ve privacy üzerine kurulu; Google Play’de 10M+
+download ve yaklaşık 537 bin review görünürken şirket sayfası/mağaza metni 35 milyon çift iddiasında
+bulunuyor. 5 Bu ürünün 2011–2012’den 2026’ya kadar yaşayabilmiş olması başlı başına önemli:
+Temmuz 2012’de, lansmandan yaklaşık dört ay sonra bir milyon download’a ulaştığı ve kullanıcıların
+%76’sının Kore’den olduğu bildirilmişti. 6
+Widgetable diğerlerinden farklı bir retention modeli kuruyor. Güncel Google Play sayfasında 50M+
+download, yaklaşık 569 bin review ve 4,7 puan görülüyor; ürün distance/status widget’ları, Mood
+Bubble/Jar, “Miss You”, Pin It ile fotoğraf/emoji/doodle/text gönderme, co-parented pets ve plants gibi
+mekanikleri telefonun ana/kilit ekranına taşıyor. 7
+Atcha için doğru sentez şu:
+Agapé’nin sadeliği + Paired’in rehberli uzman katmanı + Between’in ilişki hafızası +
+Widgetable’ın ambient/widget davranışı.
+Ama dört rakibin tamamını kopyalamak hata olur. Özellikle Between kadar mesajlaşma, Widgetable
+kadar sanal pet ekonomisi veya Paired kadar erken/agresif paywall Atcha’nın mevcut ürün aşamasında
+yanlış yatırım olur.
+Benim önerdiğim North Star Metric:
+WAC-3 = Bir haftada en az üç karşılıklı anlamlı moment tamamlayan aktif çift sayısı.
+“User DAU” yerine couple-level ölçmek gerekir. Çünkü Atcha’nın birimi kullanıcı değil, iki node’lu bir
+relationship graph’tır. Bir kişinin her gün uygulamayı açıp partnerinin hiçbir şey yapmadığı çift başarılı
+sayılmamalı.
+Bugünkü beş red flag’e doğrudan karşılık:
+Red flag
+En güçlü çözüm
+Dağıtım sıfır
+Agapé tipi shareable reveal/streak cards + çift-davet funnel +
+Türkiye creator seeding
+Push doğrulanmadı, widget/
+streak yok
+Önce notification reliability; sonra forgiving couple streak; hemen
+arkasından widget V1
+Gelir modeli doğrulanmadı
+İlk ortak “aha moment” sonrası couple-wide Premium + Türkiye
+regional pricing deneyi
+Uzman/bilimsel içerik yok
+1–2 relationship psychologist ile editorial review board; mevcut
+stoğu yeniden üretmek değil etiketleyip gözden geçirmek
+Ölçüm yok ve partner
+gelmeden ürün boş
+Event taxonomy + waiting-room onboarding + partner gelmeden
+kişisel setup/teaser/value
+2
+Kanıt standardı ve doğrulama sınırları
+Araştırmada öncelik sırası güncel App Store/Google Play → resmi ürün/support sayfaları →
+akademik yayınlar/üniversite kaynakları → şirket röportajları → güvenilir teknoloji basını oldu.
+Mağaza fiyatları ve sürüm bilgileri 9 Ekim 2026 itibarıyla değerlendirildi.
+Önemli bir metodolojik sınır var: App Store ve Google Play herkese açık arayüzleri bütün review
+corpus’unu indirip frequency-analysis yapmaya izin vermiyor. Bu nedenle aşağıdaki “en çok övülen/
+şikâyet edilen” bölümler erişilebilir, öne çıkarılan ve yakın dönem review örneklerinden çıkan
+yüksek-sinyalli temalardır; gerçek top-five frekans sıralaması doğrulanmadı. Bunu özellikle “en
+çok” ifadesini sahte kesinlikle kullanmamak için belirtiyorum.
+Benzer şekilde Sensor Tower, data.ai ve AppMagic’in uygulama × ülke bazındaki güncel proprietary
+download/revenue tahminlerinin tam değerleri açık kaynaklardan doğrulanamadı. Bu nedenle Türkiye
+install/revenue estimate’leri uydurulmadı; mağaza rating sayıları, Google Play download bucket’ları
+ve şirketlerin kendi açıklamaları kullanıldı. Üçüncü taraf Türkiye tahminleri: doğrulanmadı.
+Rakiplerin notification copy’lerinin tam üretim metni ve frekans konfigürasyonu da public store/support
+belgelerinde yeterince görünür değil. Aşağıda trigger’lar doğrulandığı yerde verildi; tam copy veya
+cadence bulunamadığı yerde doğrulanmadı denildi. Atcha için verdiğim notification metinleri
+rakiplerden alıntı değil, önerilen Türkçe ürün copy’sidir.
+Widget uygulamalarının proprietary kod tabanı da açık değil. Widgetable’ın kullanıcıya sunduğu widget
+davranışları doğrulanabiliyor, ancak “Android’de kesin Glance kullanıyor” veya özel cache/push mimarisi
+gibi implementation ayrıntıları doğrulanmadı. iOS tarafında platformun resmi widget sistemi
+WidgetKit; Apple ana ekran, Today View ve Lock Screen widget’larını WidgetKit üzerinden tanımlıyor. 8
+Android’de App Widgets temel sistem, Jetpack Glance ise Compose tabanlı önerilen modern API
+katmanlarından biri. 9
+Rakiplerin ürün, büyüme ve retention anatomisi
+Paired: “ilişki içeriğini günlük uygulamaya dönüştüren uzman platformu”
+Paired’in bugün en güçlü tarafı tek bir oyun veya soru formatı değil; content system. Güncel mağaza
+metni daily conversations, guided journeys, binlerce quiz/game/question ve expert guidance üzerinden
+“günde beş dakika” ritüelini satıyor. 1 Resmi site 1.000’den fazla expert-led quiz/game ifadesini
+kullanıyor ve Aly Bullock, Laura Caruso, Prof. Jacqui Gabb, Dr. Joseph Cilona ve Anjula Mutanda gibi
+therapist/academic profilleri sergiliyor. 10
+Çekirdek döngü
+Trigger → Daily Conversation bildirimi, Home’daki daily checklist, partnerin bir aktivite tamamlaması ve
+mevcut streak. Paired’in ürün anlatımı connection’ı “daily habit” haline getirmeyi açık biçimde hedefliyor.
+1
+Action → Kullanıcı birkaç dakika içinde bir question, quiz, game, tip, mood, love note veya mission
+tamamlıyor. Güncel streak kurallarına göre bunların herhangi biri o günkü streak’i sürdürmeye yetiyor.
+11
+3
+Variable reward → Kullanıcı kendi cevabını verdikten sonra partnerinin cevabı açılıyor; böylece
+davranışın reward’ı içerikten çok “partnerim ne demiş?” merakı oluyor.
+reward’ın biçimini değiştiriyor.
+12
+Quiz ve content çeşitliliği
+Investment → Journey progress, Timeline memories, special dates, answers, streak ve çift geçmişi
+birikiyor. Premium iptal edilse dahi answers/progress/memories’in kaybolmadığı Paired support
+tarafından belirtiliyor; yani yatırım kullanıcı hesabında kalıyor. 13
+Bu mekanik akademik çalışmayla da uyumlu. 14 Nisan 2025 tarihli Paired değerlendirmesinde
+katılımcılar daily questions’ın anlamlı konuşmayı alışkanlığa dönüştürdüğünü ve hafif/ciddi konu
+karışımını beğendiklerini bildirdi; bazı zor konuların partner tarafından değil “neutral” bir uygulama
+tarafından açılması konuşmayı kolaylaştırıyordu. 2
+Bu Atcha için çok önemli: değer soru metninde değil, “ben açmadım; Atcha açtı” sosyal izninde.
+İlk açılış ve partner daveti
+Paired’in resmi support akışında hesap oluşturulduktan, isim/profil fotoğrafı girildikten ve ilk
+onboarding sorusu cevaplandıktan sonra partner daveti yapılabiliyor. Davet için unique link ve altı
+karakterli code sunuluyor; Invite Partner ayrıca Home ve Us alanlarından da erişilebiliyor. 14
+Tam onboarding ekran sayısı: doğrulanmadı.
+QR: public official kaynakta doğrulanmadı.
+Partner bekleme ekranının güncel UI’si: doğrulanmadı.
+Ancak önemli product design noktası şu: invite ilk pixel değil; kullanıcının önce bir miktar kendinden
+yatırım yapması sağlanıyor. Atcha’nın mevcut “partner gelmeden uygulama boş” problemi için bu iyi
+referans.
+Streak ve geri getirme
+Paired’in 2026 streak sistemi oldukça gelişmiş. Streak individual, couple-wide değil. Her gün bir
+question/quiz/game/tip cevaplamak, mood göndermek, love note göndermek, Secret Mission
+başlatmak/tamamlamak veya Timeline’a memory eklemek streak’i koruyor. Gün local midnight’da
+kapanıyor. 11
+Miss edilen gün için varsa Streak Freeze otomatik kullanılıyor. Premium kullanıcı, kırılan streak’i en az
+yedi günlük geçmişe sahipse ve kırılmanın üzerinden yedi günden az geçtiyse ilk gününde üç activity
+tamamlayarak geri alabiliyor; başka koşullar da var. 11
+Bu iyi mekanik fakat review’lar implementation riskini gösteriyor: Mayıs 2025 tarihli bir App Store
+yorumunda kullanıcı, deadline içinde cevap verdiği halde streak’in kaybolup freeze kullanıldığından
+şikâyet ediyor. 15
+Atcha dersi: streak’i launch etmek retention özelliği değildir; streak correctness retention özelliğidir.
+4
+Uzman içerik ve Journeys
+Free kullanıcı resmi support’a göre her gün bir ücretsiz conversation, Timeline ve Special Dates
+kullanabiliyor. Premium; Couple Questions, Partner Quizzes, therapist/academic exercises, Question
+Packs, Games, Journeys ve Relationship Insights açıyor. 16
+Journeys’in stratejik değeri, bir content library’yi outcome-based sequence’a dönüştürmesi:
+“iletişim” kategorisinde 40 bağımsız kart yerine → “7 günde daha iyi tartışma”, “14 günde
+yakınlığı yeniden kurma” gibi tamamlanabilir path.
+Paired’in expert-content editorial pipeline’ının commissioning → review → clinical QA gibi exact iç
+süreçleri public kaynaklarda yeterli ayrıntıda açıklanmıyor: doğrulanmadı. Doğrulanabilen şey,
+içeriklerin therapist ve academics ile ilişkilendirildiği ve şirkette görünür bir expert roster bulunduğu.
+17
+Bilimsel kanıtın gerçekten söylediği
+2025 JMIR mixed-methods evaluation’da in-app longitudinal sample 440, web survey 745 ve interview
+sample 20 kişiydi. Üç aydan uzun kullanıcılarla ≤1 hafta kullanıcılar karşılaştırıldığında Mean Quality of
+Relationship Scale skoru %35,5 daha yüksekti; bir aydan uzun kullananların %64,3’ü ilişkilerinin daha
+güçlü hale geldiğini bildirdi. Haftada 6–7 gün kullananlarda ilişki kalitesi ≤1 gün kullananlardan %11,8
+daha yüksekti. 2
+Fakat bu, randomized controlled trial değildir; uzun süre kullananların zaten daha bağlı, daha
+memnun veya ürüne daha uygun çiftler olması mümkündür. Çalışma da self-selection/generalizability
+sınırlamalarını kabul ediyor. 2
+Dolayısıyla Atcha Paired’i “scientifically proven = causal” diye kopyalamamalı. Kopyalanması gereken şey
+ürün araştırmasını yayınlanabilir hale getiren süreç.
+Monetization
+Google Play’de Ocak 2025 tarihli review’a verilen resmi developer response, free kullanıcıya her gün bir
+question ve Pazar günleri quiz verildiğini, bir partner Premium olduğunda diğer partnerin de erişim
+kazandığını açıkça belirtiyor. 1
+Türkiye App Store’da 9 Ekim 2026 itibarıyla birden fazla fiyat SKU’su bulunuyor; görünür yıllık seçenekler
+yaklaşık ₺1.299,99–₺3.999,99, aylık SKU’lar yaklaşık ₺159,99–₺599,99 aralığında. Bunların hangisinin
+yeni kullanıcıya default paywall olarak sunulduğu doğrulanmadı; farklı teklif/cohort/legacy SKU’ları
+bulunuyor. 18
+Google Play review’larında yedi günlük trial’a referans var; ancak 9 Ekim 2026’daki her cohort’un aktif
+trial konfigürasyonu public kaynaklardan kesin doğrulanamadı. 1
+Paywall konusunda ciddi negatif sinyal var. 2026 Google Play review’larından biri ücretli versiyonun çok
+sık promosyonunun rahatsız edici olduğunu ve yaklaşık $80 fiyatı yüksek bulduğunu yazıyor; developer
+da subscription prompts’un “overwhelming” hissedebileceğini kabul ediyor. 1 App Store’da da yıllardır
+“paywall paywall paywall” ve download sonrası monetization’ın yeterince açık olmadığı şikâyetleri
+görülüyor. 15
+5
+Kullanıcı review sinyalleri
+Tam corpus frequency ranking doğrulanmadı; mağazadaki erişilebilir yüksek-sinyalli yorumlardan çıkan
+temalar:
+Övülen tema
+Kanıt
+Günlük ritüel / check-in
+Daily conversations ve morning/reconnection kullanımı
+store/review’larda öne çıkıyor. 19
+Konuşulmayan konuları açması
+Academic interviews ve mağaza positioning’i bunu
+destekliyor. 20
+Games/quizzes ile “therapy
+homework” hissini azaltması
+Store library ve positive reviews.
+Partneri daha iyi anlama
+Reveal-loop ve relationship check-in review’ları.
+Uzman rehberliğinin güven vermesi
+Resmi expert roster ve premium exercises.
+21
+1
+22
+Şikâyet teması
+Atcha fırsatı
+Paywall çok erken/agresif
+İlk mutual reveal’den önce satış yapma
+Fiyat yüksek
+Türkiye-specific regional price
+Bugs/sync sorunları
+Push/reveal/streak reliability’yi feature sayısından öne al
+Notification latency
+Push observability kur
+Streak yanlış kırılıyor
+Server-authoritative streak + grace period
+Bug, freeze, notification latency ve paywall şikâyetleri App Store yorumlarında doğrudan görülüyor.
+Google Play’de cancellation flow’un zor olduğu yönünde Şubat 2026 tarihli bir review da var. 1
+15
+Ölçek ve Türkiye
+9 Ekim 2026 itibarıyla Google Play’de 4,6 ve yaklaşık 62,9 bin review bulunuyor; mağaza metni 8 milyon
+download iddiası kullanıyor. 1 ABD App Store tarafında yaklaşık 208 bin rating ve 4,7 puan
+görünüyordu. 23 Türkiye App Store’da yaklaşık 131 rating ve 4,5 puan görünürken uygulamanın
+listelenen dilleri English/French/German; Türkçe app localization’ı görünmüyor. 24
+Bu Atcha için çok net bir wedge: Paired’in ürün kategorisi Türkiye’de mevcut, fakat Paired Türkçenative değil.
+En güçlü beş Paired özelliği
+Expert authority, guided Journeys, blind mutual reveal, flexible streak economy ve broad content
+depth.
+Atcha’nın Paired’den alması gereken şey “1000 soru daha” değil; mevcut içeriğinin üzerine authority +
+progression + habit grammar koymak.
+6
+Agapé: “tek davranışla maksimum ilişki ritüeli”
+Agapé’nin ürün dehası feature breadth değil compression. Günlük davranış şöyle anlatılıyor:
+personalized daily question → cevap ver → diğer kişi de cevaplayınca birbirinizin cevabını gör.
+25
+Çekirdek döngü
+Trigger → Günlük prompt ve partner participation.
+Action → Tek soruya cevap. App Store, kullanımı açıkça “just one question a day” olarak sunuyor.
+Reward → İkiniz de cevapladıktan sonra partner cevabının açılması.
+25
+26
+Investment → Streak, answers/conversations, memories/scrapbook ve relationship-specific category
+personalization. Google Play’in güncel sürüm notlarında memories’e comment ekleme özelliği de
+bulunuyor. 27
+Bu Atcha’nın mevcut “ikisi de cevaplayınca reveal” davranışıyla neredeyse birebir aynı primitive. Yani
+Atcha’nın temel interaction design’ı yanlış değil; problem bunun kullanıcı zihninde tek dominant daily
+ritual olarak paketlenmemiş olması.
+Bilimsel içerik üretimi
+Agapé’nin credibility modeli Paired’den farklı. Paired terapist/uzman isimlerini content card’a taşırken
+Agapé’nin ana yüzü araştırma altyapısı.
+University of Rochester’a göre psikoloji profesörü Ronald Rogge ve Khadesha Okwudili binlerce soru
+geliştirdi; Rogge 4.000’den fazla prompt’un dört yıl içinde pilot-tested olduğunu ve bunların yaklaşık 40
+yıllık marriage/couples research’üne dayandığını belirtiyor. 28
+2023 pilot çalışmasında:
+• 405 couple izlendi;
+• örneklemin %84’ü yirmili ve otuzlu yaşlardaydı;
+• engagement boyunca çiftlerin %99’u app’i kullandı;
+• %88 follow-up data verdi;
+• %80 relationship improvement bildirdi;
+• %93 app’i enjoyable, %74 easy-to-use buldu.
+3
+Bununla birlikte Rogge ve Okwudili’nin Agapé’de hisse sahibi olması conflict-of-interest planıyla açıkça
+bildirilmişti. 3
+Atcha açısından en uygulanabilir model Paired kadar dev expert marketplace kurmak değil; ilk aşamada
+Agapé modeli: bir relationship-science advisor + documented review protocol.
+Neden genç kitlede tuttu?
+Burada en güçlü kanıt distribution hikâyesi. Agapé 2021’de piyasaya çıktıktan sonra kullanıcının yaptığı
+bir TikTok videosuyla bir gecede 160.000+ install gördü. 4
+7
+Araştırma örnekleminin %84’ünün twenties/thirties olması da kullanımın genç yetişkinlere uygun
+olduğunu destekliyor; bunun tüm kullanıcı tabanının demografisi olmadığı özellikle belirtilmeli. 3
+Bundan çıkan çıkarım: genç kullanıcı için “relationship improvement app” mesajından çok, telefonda
+30–90 saniyede tamamlanabilen ve partner cevabını merak ettiren interaction’ın shareable olması
+dağıtım açısından güçlü. Bu çıkarım, ürünün bir dakikalık daily mechanic’i ve TikTok virality vakasıyla
+destekleniyor. 29
+Partner daveti ve partner gelmeden durum
+Agapé’nin resmi FAQ’sı geçmişte questions’ın paired olmadan kullanılmadığını, memories’in partner
+olmadan eklenebildiğini söylüyordu. Güncel App Store ise ürünü artık partner yanında friends ve family
+relationships için de tanımlıyor. 30 Bu nedenle product scope zaman içinde genişlemiş durumda.
+Güncel onboarding ekran sayısı: doğrulanmadı.
+Invite link/code/QR formatı: doğrulanmadı.
+Waiting-room UI: doğrulanmadı.
+Ancak Nisan 2025 tarihli Türkiye App Store review’unda bir iPhone 16 kullanıcısı, partnerin bağlandığını
+görmesine rağmen kendisinin “connecting with your partner” ekranını aşamadığını bildiriyor. 31 Bu,
+Atcha için pairing flow’un yalnız UX değil mission-critical distributed-state problem olduğunu
+gösteriyor.
+Streak ve widget
+Agapé’de streak’in mevcut olduğu kullanıcı review’larıyla doğrulanıyor. Aralık 2024 tarihli bir App Store
+kullanıcısı bir yıldan uzun streak tuttuğunu ve telefon değişimi sonrası support’un streak’i restore
+ettiğini yazıyor. 32
+Fakat exact streak rules, freeze economy ve server-side grace model public official kaynaklarda
+doğrulanmadı.
+Widget konusunda önemli düzeltme: erişilebilir güncel official store listing’lerinde Agapé widget özelliği
+listelenmiyor. Kasım 2023 App Store review’unda kullanıcı “love notes/app için widget ekleyin” talebinde
+bulunmuş; Ocak 2025 Google Play yorumunda yine visual-reminder widget talep ediliyor. 33
+Dolayısıyla Agapé’nin 9 Ekim 2026 itibarıyla first-party home-screen widget’ı olduğu doğrulanmadı.
+Benchmark olarak güçlü olan tarafı widget değil, daily prompt + reveal + streak sadeliği.
+Bu, kullanıcı brief’inde varsayılan “Agapé widget” fikrini düzeltmek açısından önemli.
+Notifications
+Daily prompt davranışı ürünün resmi core mechanic’i. 3 Kullanıcı review’ları answer/reveal sonrası
+notification deneyimine de referans veriyor; ancak exact copy ve gün içi cadence public source’lardan
+doğrulanmadı.
+Mart 2022 App Store review’unda notification’ların bazen clear olmadığı, bir gün sonra stale kaldığı
+şikâyeti bulunuyor. 34
+8
+Bu Atcha’nın iki saatte bir reminder modeline doğrudan uyarı: more pushes ≠ more retention.
+Monetization
+Agapé’nin resmi sitesi ücretsiz daily question ve Gratitude/Learning gibi core category’lerde unlimited
+questions verdiğini, premium categories’in subscription gerektirdiğini söylüyor.
+“thousands of questions for free” ifadesini kullanıyor. 25
+35
+App Store da
+Türkiye App Store’da 9 Ekim 2026’da multiple subscription SKU bulunuyor; annual seçenekler yaklaşık
+₺399,99–₺2.299,99, monthly görünür seçenekler yaklaşık ₺109,99 ve ₺449,99 gibi farklı seviyelerde.
+Hangisinin güncel onboarding paywall’ında default olduğu doğrulanmadı. 36
+Bir subscription’ın iki partner hesabına entitlement olarak otomatik geçtiği doğrulanmadı.
+Current trial davranışı da public listing’den kesin çıkarılamıyor. Mart ve Kasım 2023 Türkiye reviews,
+premium fiyatını yüksek buluyor ve accessible trial/monthly seçenekleri konusunda şikâyet ediyor. 31
+Türkiye için en önemli bulgu budur: Türk kullanıcı review’ları ilişki uygulamasına ödeme yapmaya
+kategorik olarak karşı değil; dolar bazlı/yerel alım gücünden kopuk fiyatlandırmaya karşı.
+Review temaları
+Övülen
+Kanıt
+Tek daily question’ın basitliği
+Official positioning.
+Partneri daha iyi anlamak
+Türkiye ve global reviews.
+LDR’de yakınlık hissi
+Australian review örnekleri.
+Free tier’in kullanılabilir olması
+Google Play review ve resmi site.
+Streak’in duygusal değer yaratması
+Bir yıldan uzun streak review’ı.
+25
+37
+38
+39
+32
+Şikâyet
+Atcha fırsatı
+Türkiye fiyatı yüksek
+Güçlü regional pricing
+Pairing’de stuck state
+Pairing observability + repair UX
+Notification badge/stale notification
+Idempotent notification state
+Device transfer’da conversation kaybı
+Cloud-first archive + restore test
+Daily streak bazı çiftler için baskı yaratıyor
+Rest-day/freeze/frequency-aware streak
+Avustralya App Store review’unda kullanıcı daily ritüeli sevmesine rağmen her gün kullanımın kendi
+koşullarında sürdürülemez olduğunu ve streak’i bozmanın rahatsız ettiğini açıkça söylüyor. 38
+Ölçek ve Türkiye
+Google Play’de 9 Ekim 2026 itibarıyla yaklaşık 9,49 bin review ve 4,1 puan görünüyordu. 27 ABD App
+Store’da yaklaşık 26 bin rating ve 4,8 puan görünüyordu. 40 YC’nin güncel profilinde ürünün iki
+milyondan fazla kişiye daily questions sağladığı ifade ediliyor. 41
+9
+Türkiye App Store’da 104 rating ve 4,6 puan var; uygulamanın dili yalnızca English olarak listeleniyor.
+25
+Yine Atcha için wedge açık: Agapé’nin bilimsel sadeliğini Türkçe-native yapabilen yerleşik büyük
+oyuncu görünmüyor.
+En güçlü beş Agapé özelliği
+One-question compression, blind reveal, light personalization, meaningful streak ve researchbacked content process.
+Between: “ilişkinin işletim sistemi”
+Between’in core loop’u soru cevaplamak değil. Partnerle zaten yapılacak davranışları kendi private
+environment’ına almak: chat, photo, call, calendar, anniversaries ve memories. Resmi site ürünü “chat,
+share photos and schedules in a private space just for two” diye tanımlıyor. 42
+Çekirdek döngü
+Trigger → Partner mesajı, paylaşılan fotoğraf, calendar event, anniversary/D-day.
+Action → Mesaj gönder, fotoğraf ekle, calendar’a event koy, anniversary kontrol et veya voice call başlat.
+Resmi site free voice calls, photos/videos/notes ve shared calendar’ı listeliyor. 43
+Reward → Gerçek insan cevabı. Sticker, message, memory veya yaklaşan özel gün.
+Investment → Yıllar boyunca accumulated photo archive, chat history, calendar ve anniversary history.
+Burada reward yeni content değil, partnerdir. Investment ise content completion değil shared life
+database.
+Bu yüzden Between’in switching cost’u diğer üç uygulamadan yapısal olarak daha yüksek.
+İlk açılış ve partner eşleştirme
+Resmi pairing yardımına göre iki taraf da hesap açıyor; invitation code paylaşılabiliyor ve karşı taraf bu
+code’u giriyor. Alternatif olarak mutual phone-number matching kullanılabiliyor. 44
+İlginç ayrıntı: support belgesindeki invitation code “unique per couple” şeklinde tanımlanmıyor; akışın
+exact güvenlik/expiry modeli public kaynaktan doğrulanmadı.
+Onboarding ekran sayısı: doğrulanmadı.
+QR: doğrulanmadı.
+Güncel wait-screen tasarımı: doğrulanmadı.
+Neden Asya’da uzun yaşadı?
+Bunun birkaç güçlü kanıtı var.
+10
+Between 2011 sonunda/2012 başında Kore’de ortaya çıktı. Temmuz 2012 VentureBeat röportajında dört
+ay içinde bir milyon download’a ulaştığı; kullanıcıların %76’sının Kore’de olduğu ve şirketin ürünü bir
+“commitment symbol” gibi konumlandırmaya çalıştığı anlatılıyordu. 6
+2016’da VCNC Japan tarafından yapılan 8.132 kişilik şirket içi ankette long-term users’ın kadınlarda
+%88,3’ü, erkeklerde %88,2’si Between’in ilişkinin sürmesine yardımcı olduğunu söylüyordu. Aynı ankette
+ilişkiyi sürdürmeye yardımcı özelliklerde chat yaklaşık %72–74, photo album yaklaşık %59 ve
+anniversaries yaklaşık %57–61 ile öne çıkıyordu. Bu bağımsız araştırma değil, company survey’idir;
+dolayısıyla nedensel kanıt olarak kullanılmamalı. 45
+Buna rağmen ürün tercihleri çok öğretici: retention tek bir gamification primitive’den değil, chat +
+archive + milestone kombinasyonundan geliyor.
+Benim kaynaklardan çıkardığım nedenler, çıkarım olarak:
+1. Daily utility: kullanıcı zaten partnerine mesaj atacaktı.
+2. Private identity: yalnızca iki kişi için alan, genel social network’ten farklı duygusal meaning
+taşıyor.
+3. Accumulated memory: uygulama zaman geçtikçe daha değerli hale geliyor.
+4. Milestone visibility: relationship age ve anniversaries konuşma trigger’ına dönüşüyor.
+5. Early localization/Asia focus: Kore’den Japonya ve diğer Asya pazarlarına bilinçli expansion
+yapıldı. 46
+Wired’ın Aralık 2011 tarihli erken incelemesi de password protection/private sharing’i ürünün önemli
+yönlerinden biri olarak anlatıyordu. 47
+Messaging, takvim ve memory
+Between’in bugünkü store sayfası daily feed of chats, shared photos, romantic moments, special
+memories, love counter, anniversaries ve unlimited high-resolution photo backup iddiası içeriyor.
+48
+Current Google Play listing ayrıca end-to-end encryption iddiası kullanıyor; bu geliştiricinin mağaza
+beyanıdır, bağımsız cryptographic audit olarak değerlendirilmemeli. 49
+Atcha açısından kritik sonuç:
+Between’in full messenger’ını kopyalamayın.
+Atcha zaten daha akıllı bir wedge’a sahip: her soru/oyun/anının altında contextual conversation.
+WhatsApp’ı yenmeye çalışmak yerine conversation object → discussion thread modeli korunmalı.
+Ama Between’den mutlaka alınması gereken şey:
+“İlişkiniz burada birikiyor.”
+Ses/görüntü
+Resmi Between sitesi free voice calls’ı listeliyor.
+özelliği yeterince doğrulanmadı.
+43
+Güncel public kaynaklarda first-party video-call
+11
+Atcha için voice/video call yapmak şu aşamada önceliksiz. WhatsApp/FaceTime network effect’i ile
+yarışır, fakat retention red flag’lerinden hiçbirini doğrudan çözmez.
+Monetization
+ABD App Store’un güncel görünür ürünlerinde Between Plus için yaklaşık $2.99/month, $12.99/6
+months, $13.99/year ve $26.99 lifetime seçenekleri listeleniyor. Plus avantajları arasında themes, love
+letters, daha uzun video/voice messages ve ad-free experience yer alıyor; store açıklaması purchase’ın
+iki partneri kapsadığını belirtiyor. 50
+Türkiye’de 9 Ekim 2026’daki aktif paywall fiyatı: doğrulanmadı.
+Between’in burada verdiği önemli ders “cheap subscription” değil, couple economics: bir kişinin ödeme
+kararından iki kişinin faydalanması friction’ı düşürüyor.
+Atcha’nın “bir alır, ikisi kullanır” kararı bu açıdan doğru yönde.
+Review temaları
+Current Google Play reviews:
+Övülen
+Kaynak sinyali
+Yıllarca kullanılabilir olması
+10+ yıllık Plus user review.
+Stickers ve cute interaction
+Uzun dönem review.
+Özel çift alanı
+Resmi positioning + uzun kullanım.
+Memories/photos
+Store positioning + historical user survey.
+Anniversaries/D-day
+Store ve company survey.
+49
+49
+42
+51
+51
+Şikâyet
+Atcha fırsatı
+Sticker store redesign/navigation
+Feature store’u büyütürken UX borcu yaratma
+Delayed/missing notifications
+Push reliability
+Photos disappeared / failed loading
+Memory integrity
+Crashes
+Release quality gate
+Notification behavior inconsistencies
+Device matrix testing
+Eylül 2026 review’unda uzun süreli kullanıcı yeni sticker-store navigation’ını eskiye göre kötü buluyor.
+Temmuz 2026 review’unda fotoğrafların kaybolması/yüklenmemesi, delayed/missing notifications ve
+crashes bildirilmiş. 49
+Bu Atcha için çok kritik: Anılar özelliği engagement feature değil, trust feature’dır. Bir fotoğrafı
+kaybetmek bir quiz bug’ından kat kat daha zararlıdır.
+12
+Ölçek
+Google Play güncel listing yaklaşık 10M+ installs, 537K reviews ve 4,4–4,5 rating gösteriyor; store
+copy’sinde “over 35 million couples” şirket iddiası yer alıyor. 52
+Şirketin historical açıklaması 2016’da 18 milyon global download ve Japonya’da 2,7 milyonun üzerinde
+download bildiriyordu. 45
+2026’da hâlâ güncelleme alıyor olması ve mağazada büyük review tabanını koruması, Between’i listedeki
+en güçlü longevity benchmark yapıyor.
+49
+Türkiye sıralaması ve güncel Türkiye install sayısı: doğrulanmadı.
+En güçlü beş Between özelliği
+Private couple space, relationship archive, shared calendar, D-day/milestones ve messaging
+utility.
+Widgetable: “uygulamayı açtırmadan retention”
+Widgetable’ın product insight’ı diğerlerinden daha radikal:
+Kullanıcı relationship app’i açmayı unutuyorsa, relationship app’i Home Screen’e çıkar.
+Güncel ürün Distance Widget, Status Widget, Mood Bubble/Jar, “Miss You”, Pin It, Sleep Widget, coparented pets, plants ve çeşitli shared-home-screen öğeleri sunuyor. 7
+Çekirdek döngü
+Trigger → Kullanıcı telefonunu açar; partner status/mood/photo/pet widget’ı zaten karşısındadır.
+Action → Mood/status güncellemek, “Miss You” göndermek, snap/doodle/text paylaşmak veya shared
+pet’e bakım yapmak.
+Reward → Partnerin durumu, mesajı veya shared object’in yeni state’i telefon yüzeyinde görünür.
+Investment → Widget’ı Home Screen’e koymak, pet/plant geliştirmek, shared state oluşturmak, friend/
+couple relationship’i kurmak, customization yapmak.
+Widgetable’ın asıl gücü retention’ın bir bölümünü app-open metric’inden çıkarabilmesidir.
+Bir kullanıcı her gün widget’a bakıp app’i haftada iki kez açsa bile ürün relationship salience yaratmaya
+devam eder.
+Widget çeşitleri
+Google Play’in 24 Eylül 2026’ya kadar güncellenmiş listing’inde:
+• Distance Widget,
+• Status Widget,
+13
+• “Miss You” counter / love bombs,
+• Pin It ile snaps, emojis, doodles ve text,
+• Mood Bubble/Jar,
+• Sleep Widget,
+• Plant Widget,
+• co-parented pets
+gibi surface’ler listeleniyor.
+53
+Current release ayrıca redesigned Feed ve friend status/mood/sleep/event’i bir bakışta gösteren Friend
+Widget’ı tanımlıyor. 53
+Türkiye App Store listing’i artık Türkçe desteği gösteriyor. İlginç biçimde 22 Ağustos 2023 tarihli bir
+Türkiye review’unda kullanıcı Türkçe istemişti; daha sonraki sürümlerde localization eklenmiş. 54
+Bu bir product-market lesson: localization request görünür talebe dönüştüğünde Widgetable’ın
+yerelleştirmeyi eklediği görülüyor.
+Widget app’i açmadan gerçekten etkileşim sağlar mı?
+Evet, en azından görsel reward ve ambient awareness için. Partnerin state’i ana/kilit ekranda
+görülebiliyor. Pin It gibi feature’lar da gönderilen içeriğin diğer kişinin ekranına ulaşmasını ürünün ana
+değeri olarak sunuyor. 53
+Ancak “kullanıcı hiçbir noktada app process’ini açmadan backend’e hangi native API ile write yapıyor?”
+gibi implementation ayrıntıları public değildir: doğrulanmadı.
+Apple’ın WidgetKit API’si widget ve Live Activity üzerinde button/toggle gibi interactivity’nin uygulamayı
+foreground açmadan belirli AppIntent işlemlerini yapabilmesine izin veriyor. 55 Android Glance da
+widget component’larına actions/click callbacks bağlamayı destekliyor. 56
+Bu nedenle Atcha için “Seni düşündüm ❤️” gibi tek-tap interaction teknik olarak platform primitives’ine
+uygun.
+Streak
+Widgetable’ın Türkiye App Store version history’sinde 26 Haziran 2026 tarihli update ile “Frequency is
+now Tracker” ve daily goal/completion/streak davranışı tanımlanıyor. 57
+Ancak bu streak doğrudan “iki partner de daily relationship question cevapladı” streak’i değil; daha
+genel tracker mekaniğidir.
+Virtual pet neden çalışıyor?
+Pet iki psikolojik primitive’i birleştiriyor:
+• joint ownership
+• unfinished state
+Bir çift yalnızca “bugün app’i kullandık mı?” sorusuyla değil, “bizim ortak şeyimize baktık mı?” hissiyle
+geri dönüyor.
+14
+Ancak monetization burada kolayca tersine dönebiliyor. Google Play review’larında pet item’ları için ad
+izleme/grind ve Premium baskısı rahatsız edici bulunuyor; bir kullanıcı ads’in başka app/Play Store
+açmasından şikâyet ediyor. 53
+Atcha için doğru adaptation pet yapmak değil; shared object hissini relationship history üzerinden
+üretmek.
+Örneğin:
+“Bizim haftamız” çiçeği
+3 ortak cevap → bir yaprak
+1 memory → çiçek
+1 guide → yeni stage
+Bu tamamen aesthetic olabilir; ekonomi kurmaya gerek yok.
+Monetization
+Türkiye App Store’da visible IAP’lar arasında yaklaşık ₺99,99 monthly / ₺399,99 annual ve farklı
+campaign/legacy seviyelerinde daha yüksek subscription SKU’ları ile diamond purchases bulunuyor.
+Annual Premium için free-trial metadatası da görünür. Hangi offer’ın hangi kullanıcıya çıktığı
+doğrulanmadı. 57
+Subscription’ın partner-wide entitlement olup olmadığı: doğrulanmadı.
+Widgetable’ın monetization warning’i ads/gems tarafında net: shared emotional object’ı grind wall
+arkasına koymak kullanıcıya “partnerime sevgi göstermek için reklam izliyorum” hissi verebilir. Google
+Play reviews bu friction’a işaret ediyor. 53
+Review temaları
+Övülen
+Kanıt
+LDR’de presence
+Status/co-parenting review.
+Cute shared pets
+Google Play/App Store reviews.
+Home-screen visibility
+Ürünün core positioning’i.
+Friend/partner activity at a glance
+Current Friend Widget.
+Customization
+Themes/widgets/pets ve Türkiye reviews.
+53
+58
+59
+53
+60
+Şikâyet
+Atcha fırsatı
+Ad overload
+Atcha’da emotional action başına ad koyma
+Pet items için grind
+Core couple interaction’ı currency’ye bağlama
+Premium push
+Paywall’ı daily ritual’ın içine sokma
+Diamond scarcity
+Relationship app’i mobile-game economy’ye dönüştürme
+Feature complexity
+Atcha widget V1’i tek use case ile çıkar
+15
+Ölçek
+9 Ekim 2026 itibarıyla Google Play’de 50M+ download, yaklaşık 569K review ve 4,7 rating
+görünüyordu. 53 Bu dört ana benchmark arasında public Android install bucket bakımından en büyük
+görünen ürün Widgetable.
+Türkiye-specific download/revenue ve category rank: doğrulanmadı.
+En güçlü beş Widgetable özelliği
+Ambient visibility, remote shared state, one-tap affection, co-owned object ve lock/home-screen
+presence.
+Uygulama × özellik matrisi
+Çıktı A. Skala: 3 = sınıfında güçlü, 2 = mevcut/iyi, 1 = sınırlı, 0 = yok veya public kaynakta
+görünmüyor, ? = doğrulanmadı. Bu kalite notları benim ürün değerlendirmemdir; underlying feature
+existence kaynaklarla desteklenmiştir.
+Özellik
+Paired
+Agapé
+Between
+Widgetable
+Atcha bugün
+Daily
+question/
+ritual
+3
+1
+3
+25
+1
+1
+3
+İki taraf
+cevaplayınca
+reveal
+3
+61
+3
+25
+?
+0
+3
+Quiz/game
+çeşitliliği
+3
+1
+1
+1
+1
+3
+Expertvisible içerik
+3
+10
+2–3 research
+advisor
+modeli 3
+0
+0
+0
+Peerreviewed
+product
+research
+3
+2
+2–3 pilot
+study 3
+0
+0
+0
+Guided
+Journeys/
+courses
+3
+16
+0–1
+0
+0
+1: mevcut
+rehberlerden
+dönüşebilir
+34
+1
+1
+2–3
+Contextual
+conversation
+2–3
+Full private
+messaging
+0–1
+0–1
+3
+42
+1–2
+0
+Voice call
+0
+0
+2
+43
+0
+0
+2
+16
+Özellik
+Paired
+Agapé
+Shared
+memories/
+photos
+2
+2
+Shared
+calendar
+48
+2
+2
+1–2 special
+dates
+0
+3
+43
+0–1
+2 important
+days
+2
+0–1
+3
+48
+2
+2
+11
+2 rules
+unverified
+0/?
+2 tracker
+streak 57
+0
+0/?
+?
+0
+3
+3
+Homescreen
+widget
+Shared
+virtual object
+?
+11
+0/?
+0/?; current
+existence
+doğrulanmadı
+?
+3
+53
+0
+62
+Lock-screen
+presence
+Ambient
+mood/status
+Atcha bugün
+3
+32
+Streak
+freeze/
+recovery
+Widgetable
+27
+13
+D-day / days
+together
+Daily streak
+Between
+?
+?
+?
+3
+59
+0
+2 mood/
+love notes
+1
+1
+3
+53
+0
+1 secret
+mission
+0
+0
+3
+?
+11
+3 pets/plants
+53
+One
+purchase →
+both
+Türkçe
+native ürün
+1
+3
+Türkiye
+localization
+0 App Store
+languages
+0
+25
+63
+Partner
+gelmeden
+değer
+1–2 ilk
+onboarding
+investment
+var 14
+1
+Kalıcı
+switching
+cost
+2
+2
+seviyesi
+doğrulanmadı
+17
+?
+50
+2–3 Türkçe
+mevcut
+57
+0
+3, henüz livetested değil
+3
+1
+2 bazı solo-ish
+interactions
+olabilir, tam
+akış
+doğrulanmadı
+0–1
+3
+2–3
+2, Memories
+büyüdükçe
+artabilir
+Özellik
+Analytics/
+funnel
+Paired
+Agapé
+Between
+Widgetable
+Atcha bugün
+Internal
+sistemleri
+public değil
+Public değil
+Public değil
+Public değil
+0, brief’e
+göre
+Tablodan çıkan en önemli stratejik boşluk şudur:
+Atcha içerik ve mutual-reveal açısından zaten rekabetçi primitive’lere sahip. Büyük farklar expert
+authority, streak, widget, partnerless activation, reliability ve measurement.
+Başka bir deyişle, yeni bir oyun ailesi eklemek şu anda düşük leverage.
+Teknik mimari: Atcha widget’ı nasıl yapılmalı?
+Rakiplerin proprietary architecture’ı doğrulanmadığı için burada onların kodunu taklit etmek yerine
+platform-correct Atcha tasarımı öneriyorum.
+iOS: WidgetKit Home Screen ve Lock Screen widget’larının resmi framework’ü. Widget’lar SwiftUI tabanlı
+extension olarak oluşturuluyor. 64 Interactive buttons/toggles App Intents ile uygulamayı foreground
+açmadan aksiyon çalıştırabiliyor. 55
+Android: App Widgets temel platform primitive’i; Jetpack Glance Kotlin/Compose-benzeri API ile widget
+geliştirmeyi kolaylaştırıyor. 9 Glance action callbacks kullanıcı interaction’ını işleyebiliyor. 56
+Android’de periodic updatePeriodMillis 30 dakikanın altını desteklemiyor; Google sık
+güncellemenin battery drain yaratabileceğini belirtiyor. FCM veya broadcast geldiğinde widget daha
+hedefli güncellenebilir. 65
+iOS’ta da WidgetKit refresh budget’ı sistem tarafından yönetilir; kullanıcı widget’ı nadiren görüyorsa
+refresh frequency düşürülebilir. 66 Dolayısıyla “partner cevapladı ve 300 ms sonra widget kesin
+değişecek” gibi SLA vermek doğru değildir.
+Atcha Flutter olduğundan pratik mimari:
+Flutter app
+→ Supabase couple state
+→ minimal widget_snapshot modeli
+→ iOS native WidgetKit extension
+→ Android Glance/AppWidget module
+→ deep links ile Flutter route’larına dönüş.
+Widget’a tüm answer text’i koymak yerine privacy-safe state tutarım:
+partner_answered_today: true
+my_answered_today: false
+streak: 12
+18
+next_special_day: 8
+partner_signal: "❤️"
+Böylece lock screen’de hassas ilişki cevabı istemeden açılmaz.
+Apple ayrıca passcode-locked durumda widget content privacy davranışları sağlıyor; yine de Atcha
+uygulama seviyesinde hassas answer text’i widget’a hiç taşımamalı. 67
+Live Activity ise daily widget’ın yerine kullanılmamalı. Apple ActivityKit’i başlangıç ve bitişi olan ongoing
+event/task için tasarlıyor; Lock Screen ve Dynamic Island’da güncel bilgi gösteriyor. 68
+Atcha için mantıklı Live Activity örneği:
+“Bu akşamki buluşmamıza 2 saat 14 dakika”
+“Beraber başlattığınız 20 dakikalık Rehber konuşması”
+Mantıksız kullanım:
+365 gün boyunca “12 günlük streak” Dynamic Island’da dursun.
+Paired, Agapé, Between veya Widgetable’ın güncel ActivityKit/Dynamic Island implementation’ı public
+kaynaklarda güvenilir biçimde doğrulanmadı.
+Atcha’ya uyarlanmış en iyi fikirler
+Çıktı B. Burada “çalınacak” kelimesini ürün mantığını almak anlamında kullanıyorum; UI veya copy
+kopyalamayı önermiyorum.
+Fikir
+Partner Waiting
+Room
+Link + kod + QR
+üçlüsü
+Kaynak
+Paired
+Paired +
+modern
+couple apps
+Neden işe
+yarıyor / kanıt
+Atcha’ya uyarlanmış
+hali
+Red
+flag
+Efor
+Partner invite ilk
+onboarding
+yatırımından
+sonra geliyor; link
++ 6-char code
+mevcut. 14
+Partner gelene kadar
+boş ekran yerine: “İlk
+cevabını hazırla”, ilişki
+tarihini gir, widget
+preview gör, 3 sample
+date idea kaydet.
+Partner gelince hazır
+state açılır.
+5
+S–
+M
+Paired link+code
+kullanıyor. 14
+WhatsApp share sheet
+default; 6-char fallback;
+fiziksel ortamda QR.
+Deep link partner
+couple_id’ye değil onetime invite token’a
+bağlı olsun.
+1,5
+S
+19
+Fikir
+Forgiving “Biz
+Serisi”
+Streak’i baskı
+değil kutlama
+yap
+Bugünün
+Kıvılcımı Widget’ı
+Tek-tap “Seni
+düşündüm”
+Structured
+Journeys
+Kaynak
+Paired +
+Agapé
+Agapé
+review
+Neden işe
+yarıyor / kanıt
+Atcha’ya uyarlanmış
+hali
+Red
+flag
+Efor
+Streak retention
+yaratıyor; Paired
+freeze/recovery
+kullanıyor. 69
+Couple streak: o gün
+her iki taraf da en az bir
+ortak activity’yi
+tamamladığında artar.
+Ayda 2 otomatik “Mola
+Hakkı”; timezone-safe
+server state.
+2
+M
+“Seriyi kaybettiniz”
+yerine “12 günlük güzel
+seriniz burada duruyor;
+bugün yeniden
+başlatın.” Shame copy
+kullanma.
+2
+S
+1,2
+M–
+L
+Widget’da ❤️/😘/🫂
+gibi üç signal. Günlük
+spam limiti; partnerin
+widget’ında küçük
+pulse/count.
+2
+M–
+L
+Mevcut 40 rehberden
+ilk 5 journey:
+“Tartışmadan
+konuşmak”, “Yakınlığı
+tazelemek”, “Para
+konuşmak”, “Uzak
+mesafe”, “Birlikte
+gelecek”.
+4,3
+M
+1–2 Türk relationship
+psychologist ile içerik
+board’u. “Uzman
+tarafından gözden
+geçirildi” ve 1–2 kaynak
+göster. “Terapi” deme.
+4
+M
+Daily obligation
+bazı kullanıcılarda
+stres yaratabiliyor.
+38
+Widgetable
+Widgetable
+Paired
+Ambient homescreen visibility
+50M+ Androidscale üründe core
+mechanic. 53
+“Miss You” /
+status primitives
+düşük friction
+presence
+yaratıyor. 53
+Premium
+Journeys skills’i
+daily activities’e
+dönüştürüyor.
+70
+Expert Review
+Badge
+Paired +
+Agapé
+Uzman
+görünürlüğü
+Paired’in value
+prop’u; Agapé
+4.000+ prompt
+test süreci
+anlatıyor. 71
+20
+❤️ Partnerin
+cevapladı + Sıra
+sende + D-day +
+streak. Cevap metni
+gizli. Tap → Today
+question deep link.
+Fikir
+Free tier’de
+gerçek aha
+moment
+Atcha’ya uyarlanmış
+hali
+Red
+flag
+Efor
+Daily question +
+haftada 1 quiz/game +
+birkaç rehber ücretsiz.
+Premium library ve
+personalization için. İlk
+reveal’den önce hard
+paywall yok.
+3,5
+S
+Paired +
+Between
+İki üründe tek
+partner
+purchase’ı couple
+benefit’e
+dönüşüyor. 73
+Paywall headline:
+“Biriniz alır, ikiniz
+kullanırsınız.”
+Entitlement
+couple_id’ye serverside bağlansın; unlink/
+re-pair edge cases test
+edilsin.
+3
+M
+Agapé
+Türkiye
+Türk reviews
+regional pricing
+yokluğunu açıkça
+eleştiriyor. 31
+İlk test: Monthly +
+Annual Couple. Price
+elasticity cohort’ları;
+“ABD fiyatını TL’ye çevir”
+yaklaşımı yok.
+3
+S
+Memories’den otomatik
+“Geçen yıl bugün…”
+kartı; altına emoji/
+comment. Yeni feature
+set gerektirmez,
+mevcut data’yı geri
+çağırır.
+2
+M
+“Biz %82 aynı
+düşünüyoruz 😄” /
+“Bugün 30. ortak
+cevabımız” cards.
+Private answer text
+asla yok. Atcha
+watermark + download
+link.
+1
+S–
+M
+2
+M
+Kaynak
+Agapé
+Neden işe
+yarıyor / kanıt
+Free daily/core
+category güçlü;
+review’lar ücretsiz
+sürümü övüyor.
+72
+One buyer, two
+hearts
+Yerel fiyat testi
+“Bir yıl önce
+bugün” memory
+resurfacing
+Between
+Album/memory
+accumulated
+value Between’in
+uzun dönem
+retention’ında
+yüksek sinyal.
+74
+Shareable result
+cards
+Agapé
+growth
+Bir UGC TikTok
+videosu 160K+
+overnight installs
+getirdi. 4
+Fixed 2-hour reminders
+yerine state machine:
+Partner-action
+push, timer-spam
+değil
+Agapé/
+Paired
+reviews
+Stale/latency/
+spam sinyalleri
+kötü UX yaratıyor.
+75
+21
+daily → partner
+answered → one
+evening reminder →
+optional last-call.
+Kullanıcı başına max
+cap.
+Fikir
+Kaynak
+Neden işe
+yarıyor / kanıt
+Atcha’ya uyarlanmış
+hali
+Red
+flag
+Efor
+Reliability gate +
+funnel
+instrumentation
+Tüm
+rakiplerin
+kötü
+review’ları
+Pairing, push,
+streak, transfer,
+memory bugs
+yüksek hasar
+veriyor. 76
+Store launch öncesi
+real-device push/IAP/
+pairing/memory
+restore suite + couplelevel analytics. Yeni
+feature bundan sonra.
+2,3,5
+M
+Atcha için önerdiğim push sistemi
+Mevcut yaklaşık iki saatte bir 10–22 hatırlatma modelini launch öncesi değiştirirdim. Public review
+sinyalleri stale ve excessive notification’ın ilişki ürününde ters tepebildiğini gösteriyor. 75
+Önerilen günlük state machine:
+Sabah / kullanıcının tercih ettiği saat
+Bugünün Atcha’sı hazır 💛
+Bugün birbiriniz hakkında ne keşfedeceksiniz?
+Partner cevapladıysa:
+Ece cevabını bıraktı 👀
+Sen de cevaplayınca ikinizinki birlikte açılacak.
+Akşam tek nudge:
+Bugünün cevabı hâlâ sizi bekliyor
+1 dakika ayırmanız yeterli.
+Son saatleri dramatize etmek yerine streak varsa:
+12 günlük Biz Seriniz bugün devam edebilir 🔥
+Bir soruyla tamamlayın.
+Mutual reveal sonrası:
+Cevaplar açıldı 💬
+Bakalım bu kez aynı mı düşündünüz?
+Bu copy’ler Atcha için öneridir; rakip notification metinlerinden kopyalanmamıştır.
+Kaçınılacak hatalar ve önerilen konumlandırma
+Kanıta dayalı kaçınılacak hatalar
+Çıktı C.
+22
+Hata
+Kanıt
+Atcha’da karşı önlem
+İlk değeri göstermeden
+paywall
+Paired’de yıllarca tekrar eden
+paywall complaints. 15
+İlk mutual reveal ücretsiz;
+paywall sonrasında
+“Ücretsiz” deyip
+pratikte her yere
+Premium koymak
+Paired 2026 review free tier/promo
+sıklığını eleştiriyor. 1
+Free promise’ı mağazada ve
+ürün içinde birebir aynı tut
+Türkiye’yi dolar
+fiyatının TL karşılığı
+olarak görmek
+Agapé Türkiye reviews regional
+pricing şikâyeti. 31
+Yerel willingness-to-pay testi
+Streak’i kusursuz
+değilken launch etmek
+Paired kullanıcıları doğru
+cevapladığı halde streak kaybı
+bildirmiş. 15
+Server-authoritative state +
+grace/freeze + audit log
+Her iki saatte reminder
+atmak
+Agapé stale notifications ve Paired
+excessive promotion/prompt
+şikâyetleri. 75
+State-based push + daily cap
+Pairing’i basit UI
+problemi sanmak
+Agapé iPhone 16 pairing stuck
+review. 31
+Pair transaction idempotency +
+reconnect flow
+Anı/fotoğraf
+kaybetmek
+Between current review’da
+disappearing photos; Agapé device
+transfer’da conversation loss. 77
+Restore/export/integrity test,
+backup monitoring
+Widget’ı hassas cevap
+billboard’una çevirmek
+Lock Screen sürekli görünür bir
+yüzey; WidgetKit privacy
+davranışları ayrıca mevcut. 67
+Sadece status/count/milestone;
+answer text yok
+Relationship mechanic’i
+ad/currency grind’a
+çevirmek
+Widgetable users pet-item/ad
+friction’dan şikâyet ediyor. 53
+Ads yok veya emotional
+action’dan tamamen ayrı
+Bilimsel kanıtı
+olduğundan güçlü
+söylemek
+Paired çalışma observational;
+Agapé pilot + disclosed COI. 78
+“Araştırma temelli / uzman
+gözden geçirmeli”; RCT
+olmadan “ilişkiyi %X geliştirir”
+deme
+Bir on birinci gizli hata da var: Between’i görüp full messenger yapmak.
+Between messaging’de başarılı çünkü 2011’den beri o job’u sahiplenmiş durumda; 2016 company
+survey’inde chat en değerli özellik olarak bildirilmişti. 45 Atcha bugün WhatsApp/Telegram/iMessage
+ile messaging competition’a girmek yerine, güçlü farklılaştırıcısı olan conversation anchored to shared
+content modelini korumalı.
+Tek cümlelik konumlandırma
+Çıktı D.
+Benim önerdiğim consumer-facing cümle:
+23
+Atcha, çiftlerin her gün birkaç dakikada birbirini yeniden keşfettiği; Türkçe soruları,
+mini oyunları, konuşmaları ve anıları tek özel alanda buluşturan ilişki ritüeli.
+“Terapi”, “relationship therapy” veya “bilimsel olarak ilişkinizi iyileştirir” demem. Henüz bu claim’i
+destekleyecek Atcha-specific evidence yok.
+Daha performance-marketing odaklı hero:
+Her gün bir soru. İkiniz de cevaplayınca gerçek cevaplar açılır.
+Bu özellikle güçlü, çünkü ürünü beş saniyede anlatıyor ve Agapé/Paired’de kanıtlanmış curiosity/reveal
+primitive’ini Atcha’nın zaten sahip olduğu interaction üzerinden kullanıyor. 79
+“Neden Atcha?”
+Rakipleri isimlendirmeden dışarıya şu mesajı verirdim:
+Çünkü ilişkiniz çeviri kokan bir uygulamadan fazlasını hak ediyor. Atcha Türkçe
+düşünülmüş sorularla sizi konuşturur; cevapları ikiniz de verene kadar saklar,
+birlikte güldüğünüz ve düşündüğünüz anları zamanla sizin özel ilişki arşivinize
+dönüştürür.
+Uzman review katmanı hayata geçtikten sonra:
+Türkçe yazılmış, uzman gözünden geçmiş; terapi gibi hissettirmeyen günlük ilişki
+ritüeli.
+Buradaki “uzman gözünden geçmiş” claim’i ancak gerçek review governance kurulduktan sonra
+kullanılmalı.
+Rakiplerin dört avantajını tek üründe nasıl birleştiririm?
+Atcha Home’unu onlarca kartla doldurmak yerine üç katman düşünürdüm:
+Şimdi
+Bugünün sorusu → quiz/game → partner status.
+Biz
+streak → memory resurfacing → important day.
+Büyüyoruz
+guided journey → insight → expert-reviewed explanation.
+Widget, “Şimdi” katmanının phone-surface uzantısı olur.
+Bu yapı Paired’in guidance’ını, Agapé’nin simplicity’sini, Between’in history’sini ve Widgetable’ın ambient
+presence’ını tek navigation modelinde birleştirir. Dayanakları sırasıyla Paired Journeys/expert
+modelinde, Agapé’nin one-question daily flow’unda, Between’in memory/calendar stack’inde ve
+Widgetable’ın shared widgets modelinde görülüyor. 80
+24
+Önceliklendirme ve ilk doksan gün
+Atcha’nın bugünkü durumu göz önüne alındığında en büyük hata “Widgetable çok iyi, hemen 8 widget
+yapalım” olur. Distribution’a çıkmadan önce reliability ve measurement kurulmalı.
+Aşağıdaki Impact skoru 1–5 benim ürün değerlendirmemdir. Risk; implementation veya product-risk
+seviyesini gösteriyor.
+İş
+Etki
+Efor
+Risk
+Event analytics +
+couple funnel
+5
+M
+Real-device push
+verification
+5
+iOS build + TestFlight
+device matrix
+IAP couple
+entitlement end-toend
+Pairing/waiting-room
+redesign
+Öncelik
+Gerekçe
+Düşük
+P0
+Ölçmeden partner activation/
+paywall/retention optimize edilemez
+M
+Orta
+P0
+Daily-loop’un trigger’ı çalışmıyorsa
+kalan retention tasarımı anlamsız
+5
+M
+Orta
+P0
+iOS product şu an fiilen
+doğrulanmamış
+5
+M
+Yüksek
+P0
+Revenue red flag
+Orta
+P0
+5
+S–
+M
+Partner gelmeden empty-state’i
+kapatır
+Notification state
+machine
+5
+M
+Orta
+P0
+2-hour spam yerine meaningful
+trigger
+“Biz Serisi” + freeze
+4
+M
+Orta
+P1
+Proven habit primitive; correctness
+kritik
+Share cards +
+attribution links
+4
+S–
+M
+Düşük
+P1
+Distribution loop; Agapé’nin
+organic-growth dersine denk
+Widget V1:
+answered/status/Dday
+5
+M–L
+Orta
+P1
+Atcha’yı app dışına taşır
+Regional pricing
+experiment
+4
+S
+Orta
+P1
+Türkiye review verileri fiyat
+hassasiyetini gösteriyor. 31
+Expert editorial
+board
+4
+M
+Düşük–
+Orta
+P1
+Trust/credibility red flag
+İlk 100 soru + 10
+guide expert review
+4
+M
+Düşük
+P1
+Tüm 984’ü beklemeden badge
+sistemi başlar
+Memory resurfacing
+4
+M
+Düşük
+P2
+Between tipi accumulated-value
+retention
+Journeys V1
+4
+M
+Orta
+P2
+Premium value’yu güçlendirir
+3–4
+L
+Orta
+P2
+Güçlü ambient interaction ama
+native complexity yüksek
+One-tap widget
+affection
+25
+İş
+Etki
+Efor
+Risk
+Öncelik
+Gerekçe
+Full chat
+2
+L
+Yüksek
+Yapma
+WhatsApp competition; mevcut
+contextual chat yeterli
+Virtual pet economy
+2
+L
+Yüksek
+Yapma
+Core red flag çözmüyor; ad/gem
+riskini taşıyor
+Live Activity
+2
+M
+Orta
+Sonra
+Ancak discrete countdown/journey
+use case’i oluşunca
+İlk otuz gün: kanıtlanabilir ürün
+9 Ekim–8 Kasım 2026
+Bu fazın hedefi yeni feature çıkarmak değil, Atcha’nın temel çift döngüsünün gerçek cihazlarda
+çalıştığını ispatlamak.
+Önce event schema kurulur. En az:
+signup_started
+signup_completed
+invite_viewed
+invite_shared
+invite_opened
+pair_completed
+first_question_viewed
+answer_submitted
+partner_answered
+mutual_reveal_viewed
+reaction_sent
+context_message_sent
+quiz_started
+quiz_completed
+memory_created
+notification_sent
+notification_delivered_or_platform_accepted
+notification_opened
+paywall_viewed
+trial_started
+purchase_started
+purchase_success
+entitlement_shared
+subscription_cancelled
+Her event’te:
+user_id
+couple_id
+platform
+26
+app_version
+relationship_age_bucket
+source_campaign
+timestamp
+bulunmalı; sensitive answer text analytics’e gönderilmemeli.
+North-star etrafındaki ilk funnel:
+install → signup → invite sent → partner joined → first mutual reveal → second active day
+→ three mutual moments in seven days.
+Activation’ı signup_completed olarak tanımlamayın. Atcha için activation:
+İki partnerin ilk mutual reveal’i görmesi.
+Bu ayrım critical çünkü partner gelmeden ürünün değer döngüsü tamamlanmıyor.
+Aynı dönemde iOS build/TestFlight, Android physical devices ve farklı OEM’lerde push matrix kurulmalı:
+• app foreground/background/killed,
+• Wi-Fi/mobile,
+• notification permission accepted/denied,
+• timezone,
+• battery optimization,
+• logout/login,
+• pair/unpair,
+• reinstall,
+• new phone.
+IAP için de sandbox/test-flight dışında server entitlement modelinin couple_id’ye doğru şekilde
+propagate ettiği kanıtlanmalı.
+Partner Waiting Room bu ay çıkarılabilir:
+“Ece’yi beklerken…”
+ilişkinizin başlangıç tarihini ekle
+ilk cevabını hazırla
+yarın görmek istediğin soru temasını seç
+bir buluşma fikrini kaydet
+Böylece invite latency churn’e dönüşmez.
+Bu fazda kullanıcı sayısı küçük tutulmalı; mevcut 2 prod çiftten 20–50 çiftlik instrumented closed beta
+daha değerli olur. Bu öneri bir benchmark claim değil, Atcha’nın mevcut aşamasına yönelik ürün
+kararıdır.
+Başarı kriterleri:
+27
+Metric
+İlk hedef mantığı
+Invite sent / signup
+Funnel baseline çıkar
+Pair within 24h
+Partner activation bottleneck’i ölç
+First mutual reveal within 24h
+Gerçek activation
+Push platform acceptance
+> teknik reliability baseline
+Push open rate
+copy/timing baseline
+Crash-free sessions
+release quality
+Purchase success / purchase start
+IAP integrity
+Couple entitlement propagation
+%100’e yakın olmalı
+D1/D7 couple retention
+gelecekteki experiment baseline
+Burada arbitrary industry target uydurmuyorum; önce Atcha’nın kendi baseline’ı çıkarılmalı.
+Altmışıncı güne kadar: habit + distribution
+9 Kasım–8 Aralık 2026
+Bu fazda ilk gerçek growth/retention layer gelir.
+Biz Serisi V1
+• shared streak,
+• timezone-safe,
+• iki aylık free freeze,
+• freeze otomatik,
+• shame-free recovery,
+• “bugün birlikte bir şey tamamladınız” completion animation.
+Paired’in gelişmiş freeze/recovery modelinin retention mantığı alınabilir, ancak Atcha’da individual streak
+yerine couple outcome’a bağlamak daha tutarlı. Paired’de streak’lerin individual olduğu ve çok çeşitli
+aktivitelerle ilerlediği doğrulanıyor. 11
+Widget V1
+Tek widget:
+❤️ Ece cevabını verdi
+Sen de cevaplayınca açılacak
+🔥 8 günlük Biz Serisi
+📅 Yıldönümünüze 24 gün
+Kullanıcıya beş farklı widget sunmayın.
+iOS WidgetKit ve Android Glance/AppWidget implementation ayrı native surface’ler olarak geliştirilir.
+81
+28
+Shareable cards
+Mutual quiz sonuçları:
+“Para konusunda %80 aynı düşünüyoruz.”
+Streak:
+“30 gündür her gün birbirimiz hakkında yeni bir şey öğreniyoruz.”
+Anniversary:
+“1.000 gündür biz.”
+Kart hiçbir private answer’ı göstermemeli.
+Agapé’nin TikTok virality örneği burada growth hypothesis’in en güçlü benchmark’ıdır.
+4
+Expert pilot
+Bir klinik psikolog/çift terapisti ve mümkünse relationship-research geçmişi olan ikinci reviewer ile:
+• en sensitive 100 soru,
+• conflict/sex/money/family temaları,
+• ilk 10 guide
+gözden geçirilir.
+Her item için:
+expert_review_status
+expert_id
+reviewed_at
+evidence_refs[]
+risk_tags[]
+age/sensitivity flags
+tutulur.
+Uzman imzası, marketing asset’ten önce content governance record olmalı.
+Doksanıncı güne kadar: monetization + structured growth
+9 Aralık 2026–7 Ocak 2027
+Artık paywall’ın optimize edilmesi mantıklı, çünkü activation ve retention ölçülebiliyor.
+Önerilen free package:
+29
+günlük soru
+haftalık bir quiz/game
+Memories
+important days
+contextual conversation
+temel streak
+Premium:
+tüm quiz/game library
+advanced insights
+Journeys
+premium topic packs
+bazı personalization seçenekleri
+premium widgets/themes
+geçmiş içerikleri serbest keşif
+Böylece Premium “ilişkinizi kullanmak için para verin” değil:
+“Günlük ritüelinizi daha derin ve kişisel hale getirin.”
+olur.
+Bu, Agapé’nin usable free-core yaklaşımına daha yakın ve Paired’deki paywall complaints’in riskini azaltır.
+82
+Paywall:
+Atcha Premium — Biriniz alır, ikiniz kullanırsınız.
+Altına somut faydalar:
+Tüm oyun ve quiz’ler
+Rehberli ilişki yolculukları
+Kişiselleştirilmiş çift içgörüleri
+Premium konu paketleri
+Monthly ve annual birlikte gösterilmeli. Türkiye review’larındaki price/friction bulguları nedeniyle yalnız
+yüksek yıllık planla başlamak riskli. 31
+Bu fazda ilk Journeys çıkar:
+“Birbirimizi yeniden keşfediyoruz — 7 gün”
+hafif → eğlenceli → değerler → memory → future.
+“Zor şeyleri daha iyi konuşalım — 7 gün”
+soft start → listening → needs → repair → appreciation.
+“Para konuşmak kavga olmak zorunda değil — 5 gün.”
+30
+Rehberler bugünkü static content’ten sequence’a çevrildiği için yeni content üretim maliyeti görece
+sınırlı olur.
+Doksan gün sonunda karar panosu
+7 Ocak 2027’de roadmap’i feature completion ile değil aşağıdaki sorularla değerlendirmek gerekir:
+Soru
+Metric
+İnsanlar partnerlerini gerçekten getiriyor mu?
+Pair completion / invite sent
+Partner yeterince hızlı geliyor mu?
+Median invite → pair time
+Çift ilk değeri görüyor mu?
+First mutual reveal ≤24h
+İkinci kez geliyorlar mı?
+Couple D1/D7/D30
+Ritüel oluşuyor mu?
+WAC-3 ve mutual-active days/week
+Streak ürün davranışını değiştiriyor mu?
+Retention by streak exposure cohort
+Widget gerçek kullanım yaratıyor mu?
+Widget installed → mutual-action uplift
+Push faydalı mı yoksa gürültü mü?
+Open/unsubscribe/disable by notification type
+Organic growth var mı?
+Share card → install → pair attribution
+İnsanlar para vermeye istekli mi?
+Paywall → trial/purchase conversion
+Bir kişinin ödemesi gerçekten ikisine geçiyor
+mu?
+Couple entitlement success
+Premium alanlar kullanılıyor mu?
+Premium feature activation
+İnsanlar fiyat nedeniyle mi churn ediyor?
+Cancel/refund reason
+Uzman katmanı trust yaratıyor mu?
+Paywall/content CTR with expert badge
+experiment
+Son ürün tezi
+Doksan günlük hedefi “Paired + Agapé + Between + Widgetable’ın bütün özelliklerini yapmak” olarak
+tanımlamak yanlış olur.
+Atcha’nın savunulabilir versiyonu şu:
+Türkiye için en çok içeriği olan çift uygulaması değil; iki kişinin her gün geri
+dönmesini en az sürtünmeyle sağlayan, Türkçe-native, mahrem ve zaman geçtikçe
+çiftin kendi ilişkisiyle değerlenen ürün.
+Paired’in 2025 araştırmasında kullanım sıklığının toplam app süresinden daha anlamlı olması
+özellikle öğretici: mesele kullanıcıyı uygulamada 25 dakika tutmak değil, ilişki üzerine küçük bir davranışı
+düzenli hale getirmek. 2 Agapé’nin bir günlük prompt’u ve bir gecelik 160 bin install getiren UGC
+vakası da sadeliğin hem retention hem distribution avantajını gösteriyor. 4 Between yaklaşık on beş
+yıllık geçmişiyle ilişki arşivinin zaman içinde nasıl switching cost oluşturduğunu; Widgetable ise 50M+
+Android download ölçeğinde ilişki ürününün telefonun ana yüzeyine taşınabileceğini gösteriyor. 83
+31
+Bu yüzden Atcha’nın sıralaması:
+Önce güvenilir çalış → sonra partneri aktive et → sonra ölç → sonra habit yarat →
+sonra telefon yüzeyine çık → sonra expert trust ekle → ardından para iste ve
+büyümeyi hızlandır.
+Bu sırayla ilk doksan günde beş red flag’in tamamı en azından ölçülebilir ve yönetilebilir hale gelir; en
+kritik fark da şudur: Atcha artık “984 sorusu olan bir çift uygulaması” değil, Türkçe konuşan çiftler için
+günlük bir ilişki ritüeli haline gelir.
+1
+12
+73
+Paired: Couples & Relationship - Apps on Google Play
+https://play.google.com/store/apps/details?id=com.getpaired.app
+JMIR mHealth and uHealth - Exploring the Potential of a Digital Intervention to Enhance
+Couple Relationships (the Paired App): Mixed Methods Evaluation
+2
+20
+78
+https://mhealth.jmir.org/2025/1/e55433
+3
+4
+28
+Can an app improve your romantic relationship?
+https://www.rochester.edu/newscenter/can-relationship-app-improve-romance-571032/
+5
+48
+51
+83
+Between - Private Couples App - Apps on Google Play
+https://play.google.com/store/apps/details?id=kr.co.vcnc.android.couple&utm_source=chatgpt.com
+6
+46
+Listen up, lovers: Between has 1M users and wants you to commit, too | VentureBeat
+https://venturebeat.com/mobile/between-couples-app?utm_source=chatgpt.com
+7
+53
+58
+Widgetable: Besties & Couples - Apps on Google Play
+https://play.google.com/store/apps/details?hl=en&id=com.widgetable.theme.android
+8
+64
+81
+WidgetKit | Apple Developer Documentation
+https://developer.apple.com/documentation/widgetkit?utm_source=chatgpt.com
+9
+Jetpack Glance | Jetpack Compose - Android Developers
+https://developer.android.com/develop/ui/compose/glance?utm_source=chatgpt.com
+10
+17
+22
+71
+Paired - App For Couples | The #1 Relationship App
+https://www.paired.com/?utm_source=chatgpt.com
+11
+69
+🔥 What is a Streak? | Paired Support
+https://support.paired.com/en/articles/164646-what-is-a-streak
+13
+What happens to my answers and progress if I cancel my ...
+https://support.paired.com/en/articles/164630-what-happens-to-my-answers-and-progress-if-i-cancel-my-subscription?
+utm_source=chatgpt.com
+14
+How do I pair with my partner? - Paired Support
+https://support.paired.com/en/articles/164636-how-do-i-pair-with-my-partner?utm_source=chatgpt.com
+15
+76
+Paired: Couples & Relationship - Ratings & Reviews - App Store
+https://apps.apple.com/no/app/1469609343?platform=ipad&see-all=reviews
+16
+70
+80
+What is Paired? | Paired Support
+https://support.paired.com/en/articles/164632-what-is-paired?utm_source=chatgpt.com
+18
+63
+Paired: Couples & Relationship App - App Store
+https://apps.apple.com/tr/app/paired-couples-relationship/id1469609343?platform=watch
+32
+19
+21
+Paired: Couples & Relationship App - App Store
+https://apps.apple.com/us/app/paired-couples-relationship/id1469609343?platform=watch&utm_source=chatgpt.com
+23
+Paired: Couples & Relationship App - App Store
+https://apps.apple.com/us/app/paired-couples-relationship/id1469609343?utm_source=chatgpt.com
+24
+Paired: Couples & Relationship App - App Store
+https://apps.apple.com/tr/app/paired-couples-relationship/id1469609343?platform=watch&utm_source=chatgpt.com
+25
+26
+29
+79
+Agapé: Feel Close When Apart - App Store - Apple
+https://apps.apple.com/tr/app/agap%C3%A9-feel-close-when-apart/id1507907556?utm_source=chatgpt.com
+27
+39
+Agapé: Feel Close When Apart - Apps on Google Play
+https://play.google.com/store/apps/details?hl=en&id=com.getdailyagape
+30
+35
+72
+82
+Agapé - The #1 Relationship Wellness App for Couples
+https://www.getdailyagape.com/?utm_source=chatgpt.com
+31
+37
+Agapé: Feel Close When Apart - Ratings & Reviews - App Store
+https://apps.apple.com/tr/app/agap%C3%A9-feel-close-when-apart/id1507907556?platform=iphone&see-all=reviews
+32
+33
+Agapé: Feel Close When Apart - Ratings & Reviews - App Store
+https://apps.apple.com/ph/app/1507907556?platform=iphone&see-all=reviews&utm_source=chatgpt.com
+34
+75
+Agapé: Feel Close When Apart - Ratings & Reviews - App Store
+https://apps.apple.com/us/app/agap%C3%A9-feel-close-when-apart/id1507907556?platform=ipad&see-all=reviews
+36
+Agapé: Feel Close When Apart App - App Store
+https://apps.apple.com/tr/app/agap%C3%A9-feel-close-when-apart/id1507907556
+38
+Agapé: Feel Close When Apart - Ratings & Reviews - App Store
+https://apps.apple.com/au/app/agap%C3%A9-feel-close-when-apart/id1507907556?platform=iphone&seeall=reviews&utm_source=chatgpt.com
+40
+Agapé: Feel Close When Apart App - App Store
+https://apps.apple.com/us/app/agap%C3%A9-feel-close-when-apart/id1507907556
+41
+Agapé: Feel close, even when apart. One meaningful ...
+https://www.ycombinator.com/companies/agape?utm_source=chatgpt.com
+42
+Between - Best App for Couples
+https://between.us/?lang=en&utm_source=chatgpt.com
+43
+Between - Best App for Couples
+https://between.us/?utm_source=chatgpt.com
+44
+I signed up, but don't know how to connect with my partner.
+https://help.between.us/hc/en-us/articles/115006216408-I-signed-up-but-don-t-know-how-to-connect-with-my-partner?
+utm_source=chatgpt.com
+45
+74
+長続きしているカップルの88%以上が、カップルアプリが長続きに役立っていると回答！ | 株式会社
+VCNCJapanのプレスリリース
+https://prtimes.jp/main/html/rd/p/000000007.000017117.html?utm_source=chatgpt.com
+47
+Between Is Facebook for Couples
+https://www.wired.com/2011/12/between-is-facebook-for-couples?utm_source=chatgpt.com
+49
+52
+77
+Between - Private Couples App - Apps on Google Play
+https://play.google.com/store/apps/details?id=kr.co.vcnc.android.couple
+50
+Between, Couples Love Tracker - App Store - Apple
+https://apps.apple.com/us/app/between-couples-love-tracker/id458035189?utm_source=chatgpt.com
+33
+54
+57
+60
+Widgetable: Besties & Couples App - App Store
+https://apps.apple.com/tr/app/widgetable-besties-couples/id1641107226
+55
+Adding interactivity to widgets and Live Activities
+https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities?
+utm_source=chatgpt.com
+56
+Handle user interaction | Jetpack Compose - Android Developers
+https://developer.android.com/develop/ui/compose/glance/user-interaction?utm_source=chatgpt.com
+59
+Widgetable
+https://widgetable.net/?utm_source=chatgpt.com
+61
+European Startup Raises Millions To Improve Couple's ...
+https://www.paired.com/articles/european-startup-raises-millions-to-improve-couples-relationships?
+utm_source=chatgpt.com
+62
+Agapé: Feel Close When Apart - Apps en Google Play
+https://play.google.com/store/apps/details?hl=es_DO&id=com.getdailyagape&utm_source=chatgpt.com
+65
+Manage and update GlanceAppWidget | Jetpack Compose
+https://developer.android.com/develop/ui/compose/glance/glance-app-widget?utm_source=chatgpt.com
+66
+Keeping a widget up to date | Apple Developer Documentation
+https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date?utm_source=chatgpt.com
+67
+Creating a widget extension | Apple Developer Documentation
+https://developer.apple.com/documentation/widgetkit/creating-a-widget-extension?utm_source=chatgpt.com
+68
+Displaying live data with Live Activities - Apple Developer
+https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities?utm_source=chatgpt.com
+34
+

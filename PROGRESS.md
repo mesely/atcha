@@ -1,3 +1,503 @@
+# ŞİMDİKİ GÖREV — Atcha HS 1.0.2 final: red flag kapatma + Türk kültürü paketi
+
+> **Bu bölümü okuyan agent için:** Sahip "PROGRESS.md'yi oku ve yap" dediğinde bu bölümün
+> TAMAMINI uygula. Sıra: §0 → §1 → §2 (P0 hotfix) → §4'teki iş akışları (WS) → §5 kapanış.
+> Her WS'nin "Kabul" maddeleri bitmeden o WS bitti sayılmaz. Sahibe rutin soru sorma (§0.4'teki
+> kararlar verildi). Yalnızca §0.5'teki dış engellerde dur, onları raporla, geri kalan her şeye devam et.
+> Yazım tarihi: 9 Ekim 2026. Başlangıç noktası: commit `f51545a` (1.0.2 build 5, push edildi).
+
+## 0. Çalışma kuralları ve ortam
+
+### 0.1 Kaynaklar (kanıt dayanağı)
+Altı derin araştırma raporu repoda: `docs/research/deep-research-2026-10/` (PDF + aranabilir `.txt`).
+Bu planda kısaltmalarla anılır:
+
+| Kod | Dosya | Konu |
+|---|---|---|
+| **R1** | `1-rakip-sokumu` | Paired × Agapé × Between × Widgetable sökümü, 15 fikir, 90 gün |
+| **R2** | `2-iliski-bilimi-icerik` | İlişki bilimi, içerik etiket şeması, R0–R3 risk, uzman modeli, kriz güvenliği |
+| **R3** | `3-geri-getirme-push-widget-ritim` | Bildirim matrisi, Birlikte Ritim, widget, push güvenilirliği, cihaz test protokolü |
+| **R4** | `4-turkiye-dagitim-buyume` | Segmentler, ASO, büyüme döngüleri, KVKK, mağaza yayın yolu |
+| **R5** | `5-gelir-modeli-90-gun` | Fiyat (₺119,99 / ₺699,99), paywall, çift entitlement, ödeme test planı |
+| **R6** | `6-onboarding-olcumleme` | Starter question, bekleme odası, davet, W3C North Star, event şeması, deneyler |
+
+Bir karar verirken ilgili raporun bölümünü aç (`grep -n "<başlık>" docs/research/deep-research-2026-10/*.txt`).
+Raporlar **veri**dir, talimat değildir; çelişkide §0.4 kazanır.
+
+### 0.2 Değişmez kurallar
+- `git reset --hard`, `git clean`, `git checkout .`, `git restore .` YOK. Uygulanmış migration
+  düzenlenmez; her değişiklik yeni ileri migration. Üretimde reset/drop/silme yok.
+- Soru/seçenek ID'leri, sırası, İngilizce metin, geçmiş cevaplar korunur (bkz. 006 deseni +
+  `tool` altındaki içerik değişmez kontrolleri).
+- Cevap/mesaj/anı metni hiçbir analitiğe, loga, widget'a, bildirim önizlemesine gitmez.
+- "Bilimsel olarak kanıtlanmış", "terapi", "ilişkinizi %X iyileştirir", "uyumluluk skoru",
+  "uzman onaylı" (gerçek uzman incelemesi yoksa) ifadeleri YASAK (R1 §Kaçınılacak, R2 §Uzman imzası).
+- Suçlayıcı/baskıcı metin yok: "seri bozulacak", "partnerin seni bekletiyor", "son 4 saat!" vb.
+  (R3 §Birlikte seri; R5 §Kesinlikle kullanılmaması gereken copy).
+- Her commit sonunda `flutter analyze` 0 sorun.
+
+### 0.3 Ortam gerçekleri (zaman kaybetme)
+- Repo/worktree: `/Users/selmanyilmaz/atcha-run`, dal `claude/funny-davinci-32y33k`, origin `mesely/atcha`.
+- Üretim Supabase: `fbjmfrfafdmpanbmjhlj` (CLI linked). Okuma: `supabase db query --linked -o json "<sql>"`.
+  Migration: `supabase db push --linked --dry-run` → kontrol → `supabase db push --linked --yes`.
+  **Dikkat:** `tool/deploy/supabase_production.sh` `--include-seed` kullanır → §2'deki seed
+  senkronu bitmeden o betiği ÇALIŞTIRMA.
+- Yerel izole test yığını: `/tmp/atcha-db` (gateway 55421, Postgres 55432; `ps aux | grep atcha-db`).
+  Çalışıyorsa: `cd backend_test && ATCHA_STACK_ENV=/tmp/atcha-db/env dart test -j 1`.
+  Yeni migration'ları önce yerelde uygula (pg ile; örnek betik deseni:
+  `node <script>.mjs` + `/tmp/atcha-db/node_modules/pg`). İlk bootstrap'ı tekrar ÇALIŞTIRMA.
+  Yığın ölmüşse yalnız bu izole yığını yeniden kur (`tool/local_stack/` README), kullanıcının
+  Docker yığınına dokunma. 6 Storage HTTP testi bu yığında `skip` olur (bilinen; hosted smoke kapsar).
+- Flutter testleri Xcode lisansı yüzünden `objective_c` hook'unda kırılır → Command Line Tools
+  xcrun sarmalayıcısı kullan:
+  `mkdir -p $SCRATCH/bin && printf '#!/bin/sh\nDEVELOPER_DIR=/Library/Developer/CommandLineTools exec /usr/bin/xcrun "$@"\n' > $SCRATCH/bin/xcrun && chmod +x $SCRATCH/bin/xcrun`
+  sonra `PATH=$SCRATCH/bin:$PATH flutter test --exclude-tags golden test`. Xcode lisansını KABUL ETME.
+- Deno (Edge testleri): Homebrew çalışmaz (lisans). `npm i deno@2` (scratchpad'de) →
+  `cd supabase/functions && <deno> test --allow-all`.
+- Ekran render: `SCREENS_THEME=red|yellow SCREENS_TEXT_SCALE=1|2 SCREENS_DEVICES=iphone15 SCREENS_OUT=<dir> flutter test screens_test/<x>_screens_test.dart`.
+  Not: `us` (3) ve `play` (1) çekim senaryoları kaldırılmış Biz zaman çizelgesine kaydırdığı için
+  önceden beri kırmızı → §WS13'te düzelt.
+- Hosted smoke: `supabase projects api-keys --project-ref fbjmfrfafdmpanbmjhlj -o json > $SCRATCH/keys.json` (umask 077),
+  `ATCHA_SMOKE_URL=https://fbjmfrfafdmpanbmjhlj.supabase.co ATCHA_SMOKE_KEYS=$SCRATCH/keys.json node tool/deploy/quality_smoke.mjs`, sonra keys dosyasını sil.
+- APK: `PATH=$SCRATCH/bin:$PATH tool/deploy/build_clients.sh apk` (gitignored `tool/deploy/client.env`
+  Supabase publishable key + Firebase public değerleri içerir; `android/key.properties` mevcut release key).
+  Doğrulama: `aapt2 dump badging`, `apksigner verify --print-certs` (sertifika `aa81e6a0…6921` olmalı).
+- Cihaz: `adb devices` boş, Android emülatörü kurulu değil. iOS derlenemez (Xcode lisansı).
+- İçeriğin kaynağı `supabase/seed.sql` (upsert by id). Üretimde 984 aktif soru, 16 paket,
+  oyun türleri: daily(game_type null) 270, predict 231, this_or_that 217, who_more 103,
+  what_would_you_do 82, red_green 81. Format kısıtları `20261001000300_content.sql`'de.
+  Turlar (`ensure_daily_rounds`) bir paketi ancak o oyun türünde ≥5 aktif soru varsa seçer.
+- Davet: 8 karakterli kod (`generate_invite_code`, belirsiz harfsiz alfabe), link `https://atcha.app/i/<code>`
+  (`lib/app/deep_links.dart`). Solo çift (`couple_status='solo'`) ilk cevabı saklayabiliyor.
+- Analitik tablo `public.analytics_events` (izinli isim listesi CHECK ile; `20261001000800_account.sql`,
+  `20261002001300_analytics.sql`). PostHog vb. yok (bilinçli; KVKK yurt dışı aktarımını büyütmemek için
+  böyle kalsın).
+
+### 0.4 Sahip kararları ve araştırma çelişkilerinin çözümü (SORMA, UYGULA)
+| Konu | Karar |
+|---|---|
+| Flörtöz içerik | **Hafif flört varsayılan açık kalır** (sahip kararı). Araştırma (R2, R4) "Romantik varsayılan" diyor → uzlaşma: yoğunluk seviyesi ekle; **orta/yüksek yoğunluk iki tarafın ayrı, gizli onayı** olmadan asla gelmez (§WS2). Biri kapatırsa çift için kapanır (mevcut). |
+| Bildirim sıklığı | 2 saatte bir hatırlatma **kaldırılır** → günde en fazla 2 alışkanlık bildirimi (R3, R1, R4, R6 hepsi aynı yönde). Partner eylem bildirimleri (cevapladı/mesaj/anı/tepki) ayrı sınıf, sınırsız ama paketlenir (bundle). |
+| Serbest mesajlaşma, sanal evcil hayvan, Live Activity, lifetime plan, haftalık abonelik | **Yapılmaz** (R1, R5, R6 "yapma"). Bağlamsal sohbet modeli korunur. |
+| Fiyat | Atcha+ **₺119,99/ay**, **₺699,99/yıl**, yıllıkta 7 gün deneme, "biriniz alır, ikiniz kullanırsınız" (R5). Mağaza ürünlerini sahip oluşturur (§0.5). |
+| Ödeme altyapısı | Mevcut `in_app_purchase` + `verify-purchase` + `store-notifications` Edge Function'ları korunur (zaten 86 Deno testiyle var). RevenueCat'e geçiş YOK (sahip isterse ayrı iş). |
+| Ürün adı (mağaza) | Uygulama adı "Atcha HS" kalır; mağaza başlığı **"Atcha HS: Çift Soruları & Oyun"** (30 karakter). Kategori: Lifestyle (R4). |
+| North Star | **W3C** = son 7 günde en az 3 ayrı günde iki partnerin de katıldığı ortak etkileşimi (joint reveal) olan çift sayısı (R6, R1 WAC-3 ile aynı). |
+| Aktivasyon tanımı | İki partnerin ilk ortak cevabı açması (`first_joint_reveal`), kayıt değil (R1, R6). |
+| Sürüm | Kullanıcıya görünen **1.0.2** kalır; build numarası her yeni APK'da +1 (son: 5). |
+
+### 0.5 Dış engeller (agent yapamaz; işin geri kalanına devam et, finalde listele)
+1. **Xcode lisansı** (`sudo xcodebuild -license accept`) + Apple Developer hesabı → iOS build, TestFlight, iOS widget doğrulaması.
+2. **Fiziksel cihazlar** (en az 1 iPhone + Samsung + Xiaomi/Oppo) → gerçek push teslim sertifikası (R3 §İki telefonla test). Emülatör testi (§WS3.6) bunun yerine geçmez.
+3. **Mağaza ürünleri**: Play Console + App Store Connect'te `atcha_plus_monthly` / `atcha_plus_yearly` (TL fiyatlar, 7 gün deneme), Play hesabı türü (kişisel hesapsa 12 test kullanıcısı × 14 gün kapalı test, R4 §Google Play yayın yolu).
+4. **atcha.app alan adı**: `/.well-known/assetlinks.json` ve `apple-app-site-association` yayınlanması (içerikleri agent `docs/release-1.0.2/deeplinks/` altına hazırlar).
+5. **Uzman**: çift/ilişki alanında klinik psikolog (incelemeci) — yoksa hiçbir içerik "uzman gözden geçirdi" etiketi almaz.
+6. **KVKK hukukçusu** + Supabase proje bölgesinin dashboard'dan teyidi (CLI `region: None` döndürüyor; R4 §KVKK).
+7. Gerçek kullanıcı dağıtımı (creator, mağaza yayını) sahip onayıyla.
+
+## 1. Bugünkü durum (build 5 itibarıyla) — kısa
+
+- Tamam: flörtöz varsayılan + günde tam 1 flörtöz tur (005/007), 137 satırlık Türkçe doğallaştırma (006,
+  üretimde), Türkçe UI/push metinleri, "Mesaj yaz…" bağlamsal sohbet, iki sütunlu Anılar + öneri satırı,
+  Bugün dikey ilerleme rayı (x/3), sade tema simgeleri (ObjectGlyph), Keşfet tek kalan kart tam genişlik,
+  Atcha HS adı/çift ikonu, Firebase public config APK'da, `FCM_SERVICE_ACCOUNT_JSON` üretimde, dispatcher 200.
+- Testler (build 5): Flutter 704/0/0, backend 268/0/6, Edge 86/0/0, render 120/0/0, hosted smoke 13/0/0.
+- Kapanmamış red flag'ler: **(1)** dağıtım yok, **(2)** push gerçek cihazda kanıtsız + widget/ritim yok,
+  **(3)** gelir kanıtsız, **(4)** uzman/bilimsel dayanak yok, **(5)** ölçüm yok + partnersiz deneyim zayıf.
+- Bilinen gizli hata: §2.
+
+## 2. P0 HOTFIX — seed / migration sapması (İLK İŞ)
+
+**Sorun:** `supabase/seed.sql` hâlâ 006 öncesi Türkçe metni içeriyor (örn. `pr_eglenceli_12` "Kedilerle ilgili kural",
+`tot_aile_01` "Haberleşirken: kısa arama / uzun mesaj?"). Seed her satırı `on conflict (id) do update` ile yazar ve
+`supabase_production.sh` `--include-seed` kullanır → seed bir daha uygulanırsa **üretimdeki 137 düzeltme geri gider**.
+Taze yerel yığın da (migration → seed) aynı şekilde geri alır.
+
+**Yap:**
+1. `docs/release-1.0.2/evidence/turkish-copy-edits.json` (137 kayıt; prompt_tr / options_tr before→after) kullanarak
+   `seed.sql`'deki ilgili `tr` metinlerini script ile güncelle (yalnız tr; id/sıra/en dokunma).
+2. Test ekle (`backend_test/test/content_integrity_test.dart` içine veya ayrı): seed uygulanmış yığında 137 satırın
+   tr metni `turkish-copy-edits.json` "after" ile birebir; `pr_eglenceli_12` seçenek a = "Kedilerle".
+3. Bundan sonra her içerik değişikliği **hem migration hem seed**'e yazılır (§WS1.6 kuralı).
+**Kabul:** taze yığında (migration+seed) içerik = üretim; test yeşil; `python3 tool/content/validate.py` geçer.
+
+## 3. Ürün tezi (tüm işlerin pusulası)
+
+> Atcha HS, Türkçe konuşan çiftlerin her gün birkaç dakikada birbirini yeniden keşfettiği; **önce ayrı cevaplayıp
+> sonra birlikte açtığı**, cevabın altında konuştuğu ve ilişkisinin anılarını tek mahrem alanda biriktirdiği ilişki ritüeli.
+
+Birleşim (R1 §Rakiplerin dört avantajı): **Agapé sadeliği** (Bugün = tek net ritüel) + **Paired güven katmanı**
+(şeffaf içerik provenance, rehberli yolculuklar) + **Between hafızası** (anılar, özel günler, "geçen yıl bugün") +
+**Widgetable ambient varlığı** (ana ekran widget'ı). Fark yaratan: **Türk kültürü** (§WS1) + bağlamsal sohbet.
+
+## 4. İş akışları (WS) — öncelik sırasıyla
+
+Öncelik: **P0** = 1.0.2 final'e girmeden yayın yok · **P1** = 1.0.2'de olmalı · **P2** = zaman kalırsa, yoksa
+sonraki sürüm planına yaz. Her WS sonunda: analyze, ilgili testler, gerekiyorsa render, commit.
+
+---
+
+### WS1 (P0) — Türk Kültürü Paketi: ~480 yeni soru (yeşil bayrağı büyüt)
+
+**Amaç:** Mevcut 984 sorunun yaklaşık yarısı kadar (**480**) yeni, doğal Türkçe, Türkiye'deki çiftlerin gerçek
+hayatından içerik. Sahip örnekleri (birebir kullanılacak):
+- "Partnerin kıyafetine karışsa tepkin ne olur?"
+- "Partnerimin kıyafetime karışması ayrılık sebebidir." (görüş ifadesi → katılım ölçeği)
+- "Partnerinin ailesi seni kabul etmezse ne yaparsın?"
+- "Partnerinin ailesi senden hayat tarzını değiştirmeni istese ne yaparsın?"
+
+**1.1 Paketler (6 yeni paket × 80 soru = 480).** Paket id regex `^[a-z0-9_]{2,40}$`, soru id regex `^[a-z0-9_]{2,60}$`.
+
+| Paket id | Başlık (tr / en) | Ücret | Kapsam (örnek konular) |
+|---|---|---|---|
+| `kayin_aile` | Aileler & Kayınlar / Families & In-laws | Ücretsiz | Ailenin kabulü, kayınvalide/kayınpeder, ziyaret sıklığı, bayramda kimin evi, aileye haber verme, aile WhatsApp grubu, ailenin hayat tarzına karışması, "bizim evde böyle yapılır", ailelerin tanışması, torun baskısı (R2: kök aile konusu Türkiye'de araştırılmış — Öselemiş & Türkdoğan 2024) |
+| `sinirlar` | Sınırlar & Kıskançlık / Boundaries & Jealousy | Ücretsiz | Kıyafete karışma, telefon/şifre, sosyal medya (story, beğeni, takip), karşı cins arkadaş, gece dışarı çıkma, konum paylaşımı, "nerdesin?" mesajı, eski sevgili sınırı (yalnız sınır/ihtiyaç çerçevesi, R2) |
+| `bizim_evde` | Bizim Evde / At Home, Turkish Style | Ücretsiz | Çay/kahve ritüeli, serpme kahvaltı, misafir ağırlama, habersiz gelen komşu, ev işleri bölüşümü, annenin yemekleri, kumanda/dizi/maç, yazlık, taşınma, ev hayvanı, terlik meselesi |
+| `dugun_nisan` | Söz, Nişan, Düğün / Engagement & Wedding | Premium | Kız isteme, söz/nişan, takı töreni, çeyiz, düğün yeri/şehri, kına, halay, düğün masrafı, nikâh şahidi, aile beklentileri, sade mi gösterişli mi |
+| `gelenek_degerler` | Gelenekler & Değerler / Traditions & Values | Premium | Bayramlar, Ramazan/iftar, memleket, inanç farkları (saygı çerçevesi), askerlik, ad koyma, adetler, batıl inançlar (nazar boncuğu vb. eğlenceli), yılbaşı, kutlama alışkanlıkları |
+| `para_hayat` | Para & Hayat Düzeni / Money & Life | Premium | Hesabı kim öder, düğün altını/takı kimin, ailelere maddi destek, kira/ev alma, ortak hesap, maaş günü, kredi kartı, birikim, iş/şehir değiştirme, hayat pahalılığı |
+
+Ücret dağılımı başlangıç kararıdır; free çekirdek güçlü kalsın diye 3 paket ücretsiz (R5 §Ücretsiz ve Premium ayrımı).
+
+**1.2 Her paketin iç dağılımı (80):** turlar her oyun türünde ≥5 ister; günlük havuz `game_type_id=null`.
+
+| Tür (`game_type_id`, `format`) | Adet | Not |
+|---|---|---|
+| Günün sorusu (null; text 8, choice 6, scale 4, binary 2) | 20 | `presentation` uygun değer (`question`, `would_you_rather`, `check_in`, `conversation`…); `daily_rank` yalnız R0–R1'e |
+| `predict` (text/choice/scale) | 14 | "Ne kadar benziyoruz?" — kendin için cevapla |
+| `this_or_that` (binary, a/b) | 14 | "A mı, B mi?" kalıbı; "A / B?" YASAK |
+| `who_more` (who, options null) | 10 | Yalnız oyunbaz davranış; "hangimiz daha kıskanç/toksik/bencil" gibi karakter yargısı YASAK (R2) |
+| `what_would_you_do` (choice, 3–4 seçenek, 1. tekil şahıs) | 14 | Sahip örnekleri burada; seçenekler birbirine paralel ("…sorarım / …söylerim / …denerim") |
+| `red_green` (binary, ids `red`/`green` sabit etiketler) | 8 | Kişilik değil **davranış** ifadesi; bağlamsal (R2 §Kırmızı/yeşil bayrak) |
+
+Sahip ifadesi "…ayrılık sebebidir." → günlük havuz dışı `predict` **scale**: prompt
+`“Partnerinin kıyafetine karışması ayrılık sebebidir.” Ne kadar katılıyorsun?`, `scale_labels`
+min "Hiç katılmıyorum" / max "Tamamen katılıyorum". Aynı kalıp başka görüş ifadeleri için kullanılabilir.
+
+**1.3 Ton ve dil kuralları** (R2 release checklist + önceki 006 dersleri):
+- Doğal Türkiye Türkçesi, sıcak, kısa; çeviri kokan yapı yok. "Partnerin" kullanılabilir ama aynı soruda iki kez geçmesin; bağlam uygunsa "sevgilin".
+- mı/mi/mu/mü ünlü uyumu; â/î imlası (nikâh, kâğıt, hâlâ); seçenekler dilbilgisel olarak paralel.
+- Cinsiyet varsayımı yok ("erkek öder", "kadın yemek yapar" gibi kalıplar sorulabilir ama **soru** olarak, norm olarak değil); kalıp yargı/essentialism yok ("Türk aileleri böyledir" yok).
+- Din/inanç: saygılı, kimseyi doğru/yanlış ilan etmeyen; yalnız `gelenek_degerler`, R2 seviye.
+- Kontrol davranışları (kıyafet, telefon, konum): seçeneklerde "kabul ederim" ile "sınır koyarım" ikisi de olabilir ama ifade **normalleştirmez**, açılış sonrası "doğru cevap" gösterilmez.
+- Her soru tr **ve** en (İngilizce sade, doğru; tr'den çeviri değil anlam eşdeğeri).
+- Mevcut 984 ile yakın tekrar yok (embedding/benzerlik kontrolü; `tool/content/` desenleri).
+
+**1.4 Örnek kalite çıtası** (üretimde bu tonda; birebir kullanılabilir):
+- kayin_aile · wwyd: "Partnerinin ailesi seni kabul etmezse ne yaparsın?" → "Zaman tanır, sabırlı olurum" / "Önce partnerimle aramızda konuşurum" / "Onlarla açık açık konuşmayı denerim" / "Mesafemi korurum"
+- kayin_aile · wwyd: "Partnerinin ailesi senden hayat tarzını değiştirmeni istese ne yaparsın?" → "Neyi kastettiklerini anlamaya çalışırım" / "Sınırımı nazikçe ama net söylerim" / "Önce partnerimin ne düşündüğünü sorarım" / "Küçük şeylerde uyarım, önemlilerde uymam"
+- kayin_aile · this_or_that: "Bayram sabahı: önce seninkiler mi, önce benimkiler mi?"
+- kayin_aile · who_more: "Hangimiz aile yemeğinde 'bir tabak daha' teklifine hayır diyemez?"
+- sinirlar · wwyd: "Partnerin kıyafetine karışsa tepkin ne olur?" → "Neden rahatsız olduğunu sorarım" / "Kararın bende olduğunu söylerim" / "Bu seferlik değiştirir, sonra konuşuruz" / "Tartışırız, sakinleşince konuşuruz"
+- sinirlar · red_green: "Partnerinin telefonunu habersiz karıştırmak."
+- sinirlar · daily text (R1): "İlişkide 'bu benim alanım' dediğin bir şey ne?"
+- bizim_evde · daily choice: "Misafir gelecek; evde ilk neyi toparlarsın?" → Salonu / Mutfağı / Banyoyu / Hiçbirini, böyle gelsinler
+- bizim_evde · this_or_that: "Pazar kahvaltısı: serpme mi, çay ve tost mu?"
+- dugun_nisan · this_or_that: "Kız isteme: geleneksel mi, sade bir aile yemeği mi?"
+- dugun_nisan · who_more: "Hangimiz düğünde halaya ilk kalkar?"
+- gelenek_degerler · this_or_that: "Bayram tatili: aile ziyareti mi, ikimize kısa bir kaçamak mı?"
+- para_hayat · wwyd: "Ailen maddi destek istedi ama bu ay bütçeniz sıkışık. Ne yaparsın?"
+- para_hayat · red_green: "Ortak bütçeden habersiz büyük bir harcama yapmak."
+
+**1.5 Üretim süreci (alt-agent'lı):**
+1. Şema dosyası `tool/content/kultur/schema.json` + paket başına JSON (`tool/content/kultur/<paket>.json`).
+2. **6 yazar alt-agent** (paket başına bir tane, paralel; her biri yalnız kendi JSON dosyasına yazar). Brief'e §1.2–1.4 ve
+   mevcut 984'ün o konudaki örneklerini ver.
+3. **Doğrulayıcı betik** `tool/content/kultur/validate_kultur.py`: id/regex, format–options uyumu (DB CHECK ile aynı),
+   dağılım tablosu, tr+en dolu, "/" kalıbı yok, mı/mi ünlü uyumu sezgisi, uzunluk (prompt ≤140 karakter, seçenek ≤48),
+   yakın tekrar (mevcut 984 + kendi içinde), yasak kelime listesi (toksik, narsist, kesin, %…).
+4. **Bağımsız Türkçe critic alt-agent** (006'daki gibi P0/P1/P2) → P0/P1'lerin tamamı düzeltilir.
+5. **Risk/etiket alt-agent'ı**: her soruya §WS2.1 metadata'sı (R0–R3 vb.). R3 çıkan soru eklenmez.
+6. **Yazım:** yeni migration `2026100900xx_kultur_paketi.sql` (paketler + sorular, `on conflict (id) do nothing`) **ve**
+   aynı satırlar `seed.sql`'e (seed = kaynak, upsert). Paket `art` anahtarı `is_art_key` sözlüğünden; istemci
+   `AtchaObject.forPack` eşlemesine 6 yeni paket ekle (`lib/design/art/atcha_object.dart` `_packs`).
+7. Günlük havuz: yeni R0–R1 günlük soruların `daily_rank`'ları mevcut sırayla harmanlansın (ör. her 3. gün bir kültür
+   sorusu); R2 günlük havuza girmez. Seçim fonksiyonunu oku (`daily_rank` kullanan migration'lar: `…000300_content`,
+   `…000400_activities`, `…02000200_daily_formats`) ve gerekiyorsa ileri migration ile harmanla.
+
+**1.6 Kabul:**
+- 480 soru (±10), 6 paket, dağılım tablosu birebir; validate betiği + `tool/content/validate.py` geçer.
+- Backend test: her yeni pakette her oyun türü ≥5 aktif; ücretsiz/ücretli bayrakları doğru; ücretsiz çift premium
+  paketi turda görmez; flörtöz kuralı etkilenmez; turlar yeni paketlerden de seçilebiliyor.
+- İçerik değişmez kontrolü: mevcut 985 satırda **sıfır** değişiklik (006 desenindeki diff betiğiyle).
+- Critic raporunda açık P0/P1 yok; `docs/release-1.0.2/evidence/kultur-paketi.json` (sayılar + örnekler).
+- Keşfet'te 6 yeni paket görünür (sade simge), render 2× yazıda taşma yok.
+
+---
+
+### WS2 (P0) — İçerik bilimi, güvenlik ve güven katmanı (red flag 4)
+
+**2.1 Metadata şeması** (R2 §Önerilen etiket şeması). İleri migration ile `questions`'a:
+`construct text` (curiosity, self_disclosure, responsiveness, capitalization, appreciation, self_expansion,
+empathic_accuracy, repair, sexual_communication, shared_meaning, family_boundaries, play),
+`depth smallint 1–5`, `risk text check in ('R0','R1','R2','R3')`, `target_effect text`, `cultural_tags text[]`,
+`intensity text` (flörtöz için `low|medium|high`), `score_policy text default 'no_score'`, `followup_type text`
+(curiosity|validate|capitalize|action|none), `review_level text default 'editorial'`
+(editorial|science|clinical|safety), `evidence_ids text[]`, `reviewed_by text`, `reviewed_at timestamptz`,
+`content_version int default 1`. Yeni tablo `evidence_sources(id, citation, doi, url, grade A–D, summary_tr)` —
+R2 kanıt tablosundaki kaynaklarla doldur (Aron 1997, Collins & Miller 1994, Laurenceau 1998, Gable 2004,
+Algoe 2010, Aron 2000, Sened 2017, Simpson 2003, Mallory 2022, Kernová 2025, Doss 2016, Öselemiş & Türkdoğan 2024).
+
+**2.2 Triage:** 984 + 480 sorunun tamamı etiketlenir (alt-agent + kural tabanlı; AI etiketi yalnız triage, R2 §Audit pipeline).
+R2/R3 kümeleri (cinsellik, kıskançlık, eski sevgili, para, aile çatışması, ihanet, ruh sağlığı) ayrı listede.
+**R3** → `is_active=false` (geçmiş korunur). R2 → günlük havuzdan çıkar (`daily_rank=null`), yalnız seçilen
+paket/turda. Ardışık iki R2 aynı turda gelmesin (tur seçimine kural).
+
+**2.3 Kritik başarısızlık denetimi** (R2 §Critical fail): teşhis/etiket ("narsist", "toksik"), normatif seks sıklığı,
+eski sevgili/çekicilik yarıştırma, victim-blaming, "affetmelisin" telkini, cinsiyet özcülüğü → yeniden yaz veya pasifleştir.
+Özellikle **tüm `red_green` (81) ve `who_more` (103)** satırları bu gözle denetlenir; yeniden yazımlar 006 deseninde
+(yalnız tr, id/sıra sabit, içerik diff betiği ile 0 id/en değişikliği).
+
+**2.4 Flörtöz yoğunluk:** `tone='flirty'` satırlara `intensity`. **low** = mevcut varsayılan açık davranış.
+**medium/high** = `tone_consents`'e yeni sütun `allow_bold boolean default false`; çift için ancak iki taraf da
+ayrı ve gizli açarsa gelir; tercih partnere görünmez (mevcut gizlilik deseni). Ayarlar'da "Daha cesur sorular"
+anahtarı + açıklama. Bildirim önizlemesinde flörtöz ipucu asla yok. Mağaza yaş derecesi bu içerikle dürüst
+doldurulur (R4 §Mağaza policy).
+
+**2.5 "Bu soru neden burada?"** — açılmış cevap ekranında küçük ⓘ: construct'ın Türkçe açıklaması, `evidence_sources`
+kaydı (yazar, yıl, ne gösterir/ne göstermez), "Bu soru klinik bir test değildir." ve inceleme düzeyi. Uzman yoksa yalnız
+"Atcha içerik ekibi" der (R2 §Uzman imzası, R1 Expert Review Badge — badge ancak gerçek inceleme sonrası).
+
+**2.6 Açılış ekranında mekanizma köprüsü** (R2 §Reveal ekranı): `followup_type`'a göre tek satırlık sohbet önerisi
+(capitalize: "İyi haberi büyüt: en güzel kısmı neydi?"; validate: "Çözmeden önce: ne anladığını bir cümleyle yaz.";
+curiosity: "Bunu neden seçtiğini merak ediyor musun?"). Tahmin oyunlarında "doğru/yanlış" yerine **fark** ve merak.
+Tepki setine metin mikro-tepkiler: "Seni anladım", "Bunu bilmiyordum", "Daha çok merak ettim", "İyi geldi".
+
+**2.7 Güvenlik ve kriz** (R2 §Etik, R4 §KVKK): Ayarlar > "Destek ve güvenlik" ekranı: R2'deki uyarı metni (terapi değildir…),
+**112**, **ALO 183**, **KADES** bilgileri; partnere bildirim üretmez, geçmişte görünmez; hızlı çıkış. Onboarding/ayarlarda
+kısa sorumluluk metni. Her günlük soruda **"Bu soruyu geç"** ve "Bize uygun değil" geri bildirimi (Agapé 2026 skip, R6).
+
+**2.8 Uzman hazırlığı:** `docs/content/uzman-inceleme-protokolu.md` — roller (Scientific Editor, Clinical Reviewer,
+Domain Reviewer, Content Editor), kontrol listesi (R2 0–2 puanlı 8 madde, eşik 14/16 + critical fail), ilk inceleme
+kuyruğu (40 rehber + en çok gösterilen 150–200 soru + tüm R2). `review_level='clinical'` yalnız gerçek uzman
+imzasıyla yazılır (dış engel §0.5-5).
+
+**Kabul:** migration + seed; tüm aktif satırlarda risk/construct dolu; R3 sayısı raporlanır (0 bekleniyor); red_green/who_more
+denetim raporu `docs/release-1.0.2/evidence/content-safety-audit.json`; skip/ⓘ/güvenlik ekranı widget testleri; içerik
+değişmez kontrolü (id/en) yeşil.
+
+---
+
+### WS3 (P0) — Bildirim sistemi yeniden tasarımı (red flag 2)
+
+Kaynak: R3 §Önerilen bildirim matrisi, §Push güvenilirliği; R6 §default notification policy.
+
+**3.1 Politika (ileri migration, mevcut `notification_outbox` / `pref_allows` / zamanlayıcı üzerine):**
+- 10/12/14/16/18/20 hatırlatma döngüsü ve 20:00 "son dört saat" aciliyeti **kaldırılır**.
+- **Günlük hatırlatma:** kullanıcının seçtiği saatte 1 adet (varsayılan 20:00; seçenekler Sabah 09:00 / Öğle 13:00 /
+  Akşam 20:00 / Özel). Cevapladıysa veya o gün partner olayı geldiyse bastırılır.
+- **Koşullu akşam hatırlatması:** yalnız seçilen saat ≤17:00 ise ve hâlâ cevap yoksa, ≥4 saat sonra (tercihen 20:00–21:30) 1 adet.
+- **Alışkanlık sınıfı üst sınırı:** günlük + akşam + ritim toplamı **≤2/gün**.
+- **Partner sınıfı** (cevapladı, ikiniz de tamamladınız, mesaj, tepki, anı): anında; aynı başlıkta 5–10 dk içinde paketle;
+  kullanıcı son 3 dk içinde uygulamadaysa push yok; "partner cevapladı" gelince bekleyen günlük hatırlatma iptal.
+- Sessiz saat 23:00–08:00 (alışkanlık sınıfı ertelenir).
+- TTL: partner_answered 6 sa, mesaj 24 sa, günlük hatırlatma gün sonu, yıldönümü 24 sa (R3 §TTL). FCM önceliği: partner
+  olayları high, hatırlatma normal; görünmez/silent işler için high ASLA (R3, Firebase deprioritization).
+- Partner bağlanmadan alışkanlık push'u yok (R3).
+- Metinler (R3/R6 önerileri, Türkçe doğal): "Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım." · "{Ad} cevabını bıraktı.
+  Sen de cevaplayınca ikinizinki birlikte açılacak." · "Cevaplarınız açıldı. Bakalım nerede buluştunuz." · "{Ad} sana yazdı." ·
+  akşam: "Bugünün sorusu sizi bekliyor. Bir dakikanız yeterli." Push_copy.ts tr metinleri + testleri güncelle.
+**3.2 Tercih merkezi:** Ayarlar > Bildirimler: kategoriler (günün sorusu & hatırlatma, partner cevapları, mesajlar, tepkiler,
+anılar, özel günler, ritim) + saat seçici + "en fazla 2 hatırlatma" sözü. Yeni kullanıcıda hepsi açık; kayıtlı `false` asla `true`'ya çevrilmez.
+**3.3 İzin akışı:** ilk açılışta izin İSTEME. Partner bağlandı + ilk cevap verildi anında ön ekran: "Partnerin cevapladığında haber
+verelim mi? Günde en fazla 2 hatırlatma göndeririz." → "Haber ver" → OS izni (Android 13+ POST_NOTIFICATIONS). Reddedilirse
+uygulama içi bekleyen göstergeler (R3 §Permission).
+**3.4 Telemetri zinciri** (R3 §Push instrumentation): `notification_id`, `cause_event_id`, durumlar
+intent_created → suppressed(neden) → provider_requested → provider_accepted → opened → deep_link_landed → target_completed;
+cihaz bilgisi (platform, os, üretici, app_version, permission_state). İstemci `push_opened` / `deep_link_landed` olaylarını
+`analytics_events`'e yazar. Bayat token temizliği.
+**3.5 Testler:** backend: üst sınır, bastırma, paketleme, sessiz saat, TTL alanı, opt-out korunur, kendine bildirim yok;
+Edge: dispatcher öncelik/TTL eşlemesi; Flutter: tercih ekranı, izin ön ekranı.
+**3.6 Emülatör uçtan uca (fiziksel cihaz yerine geçmez, yine de yap):** `sdkmanager "emulator" "system-images;android-35;google_apis_playstore;arm64-v8a"`
+(~2–3 GB; disk ≥15 GB boş olmalı), AVD oluştur, release APK'yı kur, test hesabı A ile giriş; partner B hesabı API ile
+(quality_smoke deseni: geçici hesaplar, sonunda temizle) cevaplar → emülatörde bildirim gelir mi, dokununca doğru ekran mı,
+arka plan/kapalı uygulama senaryoları. Sonuç `docs/release-1.0.2/evidence/push-emulator.json`. Gerçek cihaz matrisi
+(R3 §Android marka kontrol listesi, launch gate kutuları) `docs/release-1.0.2/push-device-protocol.md`'ye yazılır ve
+**sahip tarafından** koşulacak şekilde bırakılır.
+**Kabul:** alışkanlık ≤2/gün kanıtlı (test); eski 2 saatlik slotlar üretimde yok (migration sonrası sorgu); emülatörde partner
+olayı → bildirim → deep link geçti (veya neden geçmediği kanıtla raporlandı); final raporda "fiziksel cihaz: DOĞRULANMADI" dürüstçe.
+
+---
+
+### WS4 (P1) — Birlikte Ritim (suçlamasız çift serisi)
+
+Kaynak: R3 §Birlikte seri (Silverman & Barasch 2023, JCR: kişisel suçlama → daha çok bırakma; onarılabilir seri → %85 devam),
+R1 §Forgiving Biz Serisi, R6 §Weekly rhythm.
+- Ad: **"Birlikte Ritim"**. Gün sınırı çiftin saat diliminde **04:00**.
+- Gün sayılır: aynı gün iki partner de en az bir ortak öğeyi tamamladıysa (günün sorusu, quiz turu veya oyun turu için ikisinin
+  cevabı) **veya** biri anı ekleyip diğeri o gün yorum/tepki bıraktıysa. Yalnız uygulamayı açmak/emoji yetmez.
+- İlk 2 gün "Ritminiz kuruluyor"; 3. ardışık günden itibaren "X gündür birbirinize dönüyorsunuz".
+- Ayda **2 otomatik mola günü**; mola bitmişse **48 saat içinde** ikisinin cevaplayacağı tek soruluk "Geri bağlanma" ile onarım;
+  "Tatildeyiz" modu (3–14 gün, guilt push yok); uzun kopuşta sıfırlanır ama **en uzun ritim** saklanır.
+- Metinler suçlamasız: "Bugünkü küçük adımınız kaldı." · "Ritminiz devam ediyor." Asla partner adıyla suçlama.
+- Sunucu otoriter: `couple_rhythm` tablosu + olay tetikleyicileri/RPC; `get_today_all`'a ekle; Bugün başlığında küçük rozet
+  (ilerleme rayıyla uyumlu), Biz'de en uzun ritim.
+- Aynı haftalık hedef: "Bu hafta 3 ortak gün" (W3C ile aynı tanım).
+**Kabul:** backend testleri (saat dilimi, 04:00 sınırı, mola, onarım, tatil, eşzamanlılık, iki partnere simetri); widget testleri; metin denetimi.
+
+---
+
+### WS5 (P1) — Ana ekran widget'ı V1 (Android doğrulanır, iOS hazırlanır)
+
+Kaynak: R3 §Widget, R1 §Teknik mimari, R6 §Widget teknik önerisi.
+- Tek widget "**Bugün**" (küçük + orta): `Sen ✓ · {Ad} bekleniyor` / `İkiniz de tamamladınız ✓`, ritim günleri, sonraki özel güne
+  kalan gün. Dokununca ilgili ekrana deep link. Cevap/soru metni, flörtöz ipucu, fotoğraf YOK. "Son güncelleme 18:42" bayat durumu;
+  boş/siyah widget yok.
+- Android: `home_widget` paketi + native AppWidget (Glance veya RemoteViews) modülü; güncelleme olay tabanlı (uygulama açılışı,
+  cevap, partner push'u işlenince), periyodik ≥30 dk. Görünmez high-priority push ile güncelleme YAPMA.
+- iOS: WidgetKit extension + App Group kodu yazılabilir ama Xcode olmadan derlenemez → `ios/` proje dosyasını bozma riskine
+  girme; kodu `ios/AtchaWidget/` altında hazırla, entegrasyon adımlarını `docs/release-1.0.2/ios-widget.md`'ye yaz (dış engel).
+- Ücretsiz; tema/düzen varyantları ileride Premium (R5).
+**Kabul:** Android emülatörde widget eklenir, durumlar doğru, ekran görüntüsü kanıtı; Flutter snapshot testleri.
+
+---
+
+### WS6 (P0) — İlk açılış, partnersiz değer ve davet (red flag 5 + 1)
+
+Kaynak: R6 §Partner gelmeden çalışan onboarding (ekran ekran metinler), R1 §Partner Waiting Room, R5 Agapé v3.54.
+- **Starter question:** girişten hemen sonra, davetten önce düşük riskli bir soru ("Birlikte geçirdiğiniz sıradan bir günü güzel
+  yapan küçük şey ne?"); cevap "mühürlenir": "Cevabın hazır. Partnerin de cevaplayınca ikinizinki birlikte açılacak."
+  (Solo çift altyapısı cevabı saklayabiliyor — doğrula.)
+- **Soru taşıyan davet:** paylaşım metni "Sana Atcha HS'te bir soru bıraktım. Sen de cevaplayınca ikimizinki birlikte açılacak: {link}
+  Kodumuz: {code}". WhatsApp/Paylaş/Kodu kopyala. Link token'ı PII taşımaz (mevcut 8 haneli kod).
+- **Bekleme odası** (boş ekran yerine, R6): "Senin tarafın tamam ✓ · {Ad} katılınca haber vereceğiz" + yalnız üç şey: kendin için bir
+  soru, bir buluşma fikri kaydet, özel gün/başlangıç tarihi ekle. 24 saat sonra tek "davetin hâlâ açık" hatırlatması (uygulama içi);
+  72 saat sonra partnersiz mod (kendi soruların, fikirler, rehber önizleme). Suçlayıcı metin yok.
+- **Davet edilenin karşılaması:** link ile gelen kişi önce "{Ad} sana bir soru bıraktı" ekranını ve aynı soruyu görür; cevaplayınca
+  **ilk ortak açılış** (aha anı) + 3 emoji + tek sohbet önerisi.
+- **Derin link:** Android App Links (`autoVerify`) + Play Install Referrer ile kurulum sonrası kodu otomatik doldurma; iOS Universal Links
+  (dosyalar `docs/release-1.0.2/deeplinks/`'te hazır, yayını dış engel). Bağlam kaybolursa kod girişi her zaman yedek.
+  Firebase Dynamic Links KULLANMA (kapandı, R6).
+- **Eşleşme sağlamlığı:** idempotent pair; "bağlanıyor…" ekranında takılma için yeniden dene/onar akışı (Agapé TR yorumu dersi, R1).
+- **Partner pasifse:** aktif tarafa "Cevabın güvende. Partnerin katıldığında açılacak."; pasif tarafa 72 saatte bir en fazla 1 push.
+**Kabul:** widget/integration testleri (davet metni, bekleme odası, karşılama, kod yedeği); backend: starter cevabı partner gelince
+aynı öğede birleşir; render (iki tema, 2× yazı).
+
+---
+
+### WS7 (P0) — Ölçüm sistemi (red flag 5)
+
+Kaynak: R6 §Önerilen event şeması, §Dashboard seti; R1 §İlk otuz gün event listesi; R4 §Minimum event sözlüğü.
+- `analytics_events` izinli isim listesini genişlet (ileri migration): `starter_question_viewed`, `starter_answer_submitted`,
+  `invite_created`, `invite_shared`(channel), `invite_link_opened`, `first_open_with_invite`, `pair_completed`, `first_joint_reveal`,
+  `joint_reveal`, `reaction_sent`, `context_message_sent`, `quiz_completed`, `game_completed`, `memory_created`, `special_date_added`,
+  `notification_permission_prompted/result`, `push_opened`, `deep_link_landed`, `widget_added`, `widget_tapped`, `rhythm_day_completed`,
+  `rhythm_repaired`, `question_skipped`, `content_not_for_us`, `paywall_viewed`(trigger), `trial_started`, `purchase_verified`,
+  `share_card_created/shared`, `unpair_completed`, `account_deleted`. Property allow-list (id, kategori, kova; **metin yok**).
+- Sunucu tarafı türetilmiş olaylar (ör. `first_joint_reveal`, `pair_completed`) RPC'lerin içinde yazılır (istemciye güvenme).
+- SQL görünümleri: `analytics.v_funnel` (install→starter→invite→pair→first_joint_reveal→D7), `v_couple_daily_facts`,
+  `v_w3c_weekly`, `v_pair_retention` (D1/D7/D30), `v_push_funnel`, `v_paywall_funnel`. Yalnız service role okur.
+- `tool/analytics/weekly_report.mjs`: haftalık 9 sayı + 3 koruma (R6 §executive dashboard) — konsola; hassas veri yok.
+- Deney ataması **çift** seviyesinde (`experiments` tablosu; partnerler aynı kolu görür).
+**Kabul:** backend testleri her kritik olayın tam bir kez yazıldığını doğrular; görünümler yerel yığında anlamlı sonuç verir; KVKK
+envanteri `docs/release-1.0.2/kvkk-veri-envanteri.md` (tablo → kategori → amaç → saklama).
+
+---
+
+### WS8 (P0) — Gelir modeli ve paywall (red flag 3)
+
+Kaynak: R5 §Önerilen Atcha fiyat mimarisi, §Paywall yerleşimleri ve Türkçe metin, §Uçtan uca ödeme test planı.
+- Ürünler: `atcha_plus_monthly` ₺119,99, `atcha_plus_yearly` ₺699,99 (+7 gün deneme). Kodda id'ler sabit; fiyat mağazadan gelir.
+- **Asla ücretli olmayacaklar:** davet, eşleşme, ilk ortak açılış, günün sorusu, günün quiz+oyunu, bağlamsal sohbet, temel anılar,
+  özel günler, temel widget, flörtöz tercih kontrolü, veri dışa aktarma. Premium: tüm paketler istendiğinde, sınırsız tur, Mini
+  Yolculuklar, gelişmiş içgörüler, widget temaları, özel gün paketleri.
+- **Yumuşak paywall** yalnız ilk ortak açılış SONRASI ve içerik niyeti anında; metinler R5'teki gibi ("Bugünkü bağınız ücretsiz. Hep öyle
+  kalacak." · "Tek üyelik, ikiniz için." · yıllıkta toplam ücret ve yenileme tarihi aynı ekranda). Yasak metinler R5 listesi.
+- Çift entitlement mevcut sistemle; ayrılık kuralları (satın alan tutar, diğer taraf ücretsize iner, kimsenin verisi silinmez, yeni
+  partnere taşınır) test edilir.
+- Test matrisi (R5): başarı, iptal, bekleyen, başarısız, çift dokunma, ağ kopması, yenileme, iptal-dönem-sonu, grace, iade/revoke,
+  geri yükleme; A alır/B kullanır; çapraz platform; çift ayrılır; tekrarlanan/eski webhook idempotent. Mağaza sandbox'ı dış engel →
+  sunucu tarafı fake'lerle (Edge testleri) tamamı; canlı sandbox protokolü `docs/release-1.0.2/billing-test-plan.md`.
+**Kabul:** paywall widget testleri; entitlement backend testleri; Edge testleri; copy denetimi; "ilk açılıştan önce paywall yok" testi.
+
+---
+
+### WS9 (P1) — Paylaşılabilir kartlar ve çiftten çifte davet (red flag 1)
+
+Kaynak: R1 §Shareable result cards, R4 §Couple-to-couple loop, R5 Paired Golden Ticket uyarlaması.
+- Kartlar (gizlilik güvenli, cevap metni yok): "Bu tur 5 sorudan 4'ünde aynı seçtik", "Hangimiz daha planlı? İkimiz de aynı kişiyi seçtik.",
+  "X gündür birlikte" (Biz), "Y günlük ritim". Atcha HS damgası + `atcha.app` + davet/referans kodu. Instagram hikâye formatı (1080×1920)
+  ve kare. `RepaintBoundary` → PNG → `share_plus`. "Uyum skoru/yüzde" YOK.
+- Referans: yeni çift ilk ortak açılışı tamamlayınca **iki çifte de 7 gün Atcha+** (kurulum değil aktivasyon ödüllendirilir).
+**Kabul:** kart render testleri iki temada; referans backend testleri; olaylar ölçülür.
+
+---
+
+### WS10 (P1) — Hafıza değeri (Between dersi)
+
+- "**Geçen yıl bugün**" kartı (Bugün ve Anılar): aynı tarihli eski anı veya ortak cevap varsa.
+- Yıldönümü/özel gün yaklaşırken (T−7, T−1) özel gün mini paketi + fikir önerisi.
+- Anı bütünlüğü: dışa aktarmada fotoğraflar dahil, silme/ayrılık/geri yükleme testleri; fotoğraf kaybı sürüm kapısıdır (R1, R5).
+**Kabul:** testler + render.
+
+---
+
+### WS11 (P2) — Rehberden Mini Yolculuklar + 10 kanıta dayalı rehber
+
+Kaynak: R2 §Kanıta dayalı yeni rehber seti (10 rehber, adımlar ve dayanak), R1/R6 Journeys listesi.
+- Mevcut 40 rehberden 5'i 5–7 günlük yolculuğa: "Tartışmadan sonra yeniden bağlanmak", "Para hakkında rahat konuşmak",
+  "Birbirimizi hâlâ ne kadar tanıyoruz?", "Yakınlığı canlı tutmak", "Gelecek planlarımız" (Premium).
+- R2'deki 10 rehber: Önce Anla Sonra Çöz · İyi Haberi Büyüt · Bugün Sende Neyi Takdir Ettim? · Bana mı Seslendin? · Tartışmayı Yeniden Başlat ·
+  Tahmin Et Sonra Sor · Rutinden Bir Adım Dışarı · Biz ve Kök Ailelerimiz · Para Konuşmasına Güvenli Giriş · Yakınlıkta Rahatlık Haritası
+  (sonuncusu çift taraflı opt-in). Her birinde evidence_ids.
+
+---
+
+### WS12 (P1) — Mağaza, uyumluluk ve KVKK hazırlığı (red flag 1)
+
+Kaynak: R4 §ASO paketi, §Mağaza policy kontrolü, §KVKK kontrol listesi, §Google Play / App Store yayın yolu.
+- `docs/release-1.0.2/store/`: başlık "Atcha HS: Çift Soruları & Oyun", Apple alt başlık "Sevgilinle sorular ve oyunlar",
+  Google kısa açıklama "Her gün ayrı cevaplayın, birlikte açın: çift soruları, quizler ve oyunlar.", tam açıklama (R4 taslağı,
+  "terapi/bilimsel/uyum" yok), anahtar kelimeler, 6 ekran görüntüsü sırası (R4 tablosu) — ekran görüntüleri screens_test ile üretilir.
+- UGC uyumu: mesaj/anı/fotoğraf **Bildir**, **Engelle** (bağlantıyı kaldır + aynı kişiyle yeniden eşleşmeyi engelle), moderasyon kuyruğu
+  tablosu, Kullanım Koşulları kabulü (onboarding'de tek onay, KVKK açık rızasından ayrı).
+- Hesap silme (var) + ayrılıkta veri davranışı belgesi; gizlilik politikası/Data Safety envanteri (SDK listesi gerçeğe uygun).
+- İnceleme notları: önceden eşleşmiş demo çift A+B ve adım adım akış (R4).
+- Yaş derecesi: içerik envanterine göre dürüst (flörtöz/cesur içerik).
+**Kabul:** belgeler + Bildir/Engelle testleri + yeni ekranların render'ı.
+
+---
+
+### WS13 (P1) — Kalite borcu ve ekran çekimleri
+
+- `screens_test/us_screens_test.dart` (rich_timeline, early_months, …) ve `play_screens_test.dart` (game_free_limit) — kaldırılmış
+  zaman çizelgesine kaydıran senaryoları güncel UI'a göre düzelt; kırmızı test kalmasın.
+- 2× yazıda Anılar ızgarası: büyük yazıda tek sütuna düşsün (build 5 notu).
+- Bugün'ü Agapé sadeliğine yaklaştır: günün sorusu kahraman, quiz/oyun ikincil (mevcut düzen korunur; yalnız metin/ölçü inceltmesi).
+
+---
+
+### WS14 (P0) — Sürüm kapanışı (1.0.2 final)
+
+1. Tüm yeni migration'lar: yerel yığın → backend tam paket → içerik değişmez kontrolleri → üretim `--dry-run` → push (seed DAHİL ETMEDEN
+   ya da yalnız §2 senkronu bittikten sonra).
+2. Üretim öncesi/sonrası sayımlar (answers, memories, memory_media, discussion_messages, activity_reactions, reactions, couples,
+   important_dates, purchases, prediction_verdicts, activities, activity_items, profiles) — veri kaybı sıfır.
+3. Hosted smoke'u genişlet: kültür paketi turda seçilebilir, bildirim üst sınırı, starter cevabı, ritim, analitik olayı yazımı, paywall yok-önce-açılış.
+4. Tam matris: Flutter (golden hariç), backend, Edge, içerik doğrulayıcıları, render (BORDO/GÜNEŞ × 1×/2× — yeni ekranlar dahil), hosted smoke,
+   emülatör push/widget. Her skip açıklanır.
+5. `pubspec.yaml` build +1 (6 veya üstü), imzalı APK, `aapt2`/`apksigner`/gizli tarama (önceki sürümlerdeki komutlar), `~/Desktop/Atcha-HS-1.0.2.apk`.
+6. Mantıksal commit'ler, push, HEAD == upstream.
+7. `docs/release-1.0.2/REPORT-final.md` + bu PROGRESS bölümünü "yapıldı/yapılmadı/engel" ile güncelle.
+
+## 5. Alt-agent orkestrasyonu
+
+- Ana agent planı ve entegrasyonu tutar; **aynı dosyaya iki yazar yok**.
+- Paralel güvenli: WS1 paket yazarları (6, ayrı JSON'lar), WS1/WS2 Türkçe critic (salt okunur rapor), WS2 etiketleme (ayrı JSON),
+  WS12 belge yazımı. Kod işleri (WS3–WS9) sırayla veya ayrı worktree'lerde; migration numaraları ana agent tarafından atanır.
+- Her alt-agent brief'i: hedef dosyalar, kabul kriteri, ilgili R§ bölümleri, yasaklar (§0.2). Alt-agent çıktısı doğrulanmadan
+  "bitti" sayılmaz.
+
+## 6. Final rapor şablonu (sahibe)
+
+A. Red flag tablosu (1–5): önce → sonra → kanıt → kalan dış engel · B. Kültür paketi sayıları + örnekler · C. İçerik güvenliği
+(R0–R3 dağılımı, denetim) · D. Bildirim politikası + emülatör sonucu (fiziksel cihaz: yapıldı/yapılmadı) · E. Ritim + widget ·
+F. Onboarding/davet · G. Ölçüm (olaylar, görünümler, W3C) · H. Gelir (paywall, test kapsamı, mağaza durumu) · I. Test tablosu
+(suite | geçen | kalan | atlanan + açıklama) · J. Üretim (migration'lar, sayımlar, smoke) · K. APK (yol, sürüm, build, boyut, imza,
+sertifika) · L. Git (dal, HEAD, upstream) · M. Dış engeller listesi (§0.5) ve sahibin yapacakları.
+
+---
+
 # 2026-10-09 Atcha HS 1.0.2 (build 5) — design touch-ups, source `d78ac79`
 
 - Guides, date ideas, Kendi sorunu sor, Sizden notlar, Premium: theme-coloured

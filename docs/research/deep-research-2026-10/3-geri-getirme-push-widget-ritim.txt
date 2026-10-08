@@ -1,0 +1,1253 @@
+Atcha HS Geri Getirme Sistemi: Push, Widget,
+Birlikte Seri ve Kilit Ekranı Tasarımı
+Yönetici özeti ve rekabetten çıkan tasarım ilkeleri
+Atcha’nın ikinci red flag’i — push teslimatının gerçek cihazda kanıtlanmamış olması ve widget/
+streak katmanının bulunmaması — mağaza yayını öncesinde kapatılması gereken bir ürün-altyapı
+problemi. Buradaki en kritik sonuç şu:
+Atcha bugün “daha çok notification” problemine değil, “daha güvenilir, daha sosyal
+ve daha az sayıda doğru notification” problemine sahip.
+Mevcut 10:00–22:00 arasında yaklaşık iki saatte bir çalışan sistem, kullanıcı başına pratikte yaklaşık 6–7
+hatırlatma fırsatı/gün yaratıyor. Bunun ilişki uygulamalarında optimum olduğunu destekleyen
+güvenilir bir çalışma veya rakip verisi bulamadım; “günde 6–7 hatırlatma işe yarar” iddiası
+doğrulanmadı. Aksine, araştırılan ürünler daha seyrek ritüeller, kullanıcı tarafından başlatılan sosyal
+sinyaller ve kişiselleştirilmiş tetikleyiciler etrafında toplanıyor.
+Agapé’nin resmi ürün modeli günde bir soru üzerine kurulu; iki taraf da yanıtlamadan cevaplar
+açılmıyor. Agapé’nin gün içindeki reminder sayısı kamuya açık kaynaklarda doğrulanamadı. 2025 sürüm
+notları ise streak’i yalnızca soruya cevap vermeye bağlamak yerine anı ekleme veya “love note”
+gönderme gibi alternatif bağ kurma eylemleriyle sürdürmeye, kaçırılan günü de anıyla geri kazanmaya
+başlamış olduğunu gösteriyor. Bu, Atcha için streak’in “ödev yaptınız mı?” değil, “bugün birbirinize
+döndünüz mü?” olarak modellenmesi gerektiğine dair güçlü bir ürün örneği. 1
+Paired kendisini yaklaşık beş dakikalık günlük çift rutini olarak konumluyor ve kullanıcıların notification
+türlerini ayrı ayrı açıp kapatabildiği bir notification preference center sunuyor. Fakat Paired’in gün
+başına kesin reminder sayısı veya optimum gönderim saati kamuya açık kaynaklarda doğrulanmadı. 8
+Nisan 2022 tarihli Guardian deneyim yazısında bir kullanıcı iki hafta sonunda sabah 07:00 Paired
+bildirimlerini kapattığını anlatıyor; bu yalnızca tek kullanıcılık anekdottur, deneysel kanıt değildir, fakat
+sabit ve tekrarlayan zamanlamanın ilişki ürününde nasıl “ritüel” yerine “alarm”a dönüşebileceğini
+gösterir. 2
+BeReal’in resmi yardım belgelerinde ana ritüel günde bir adet “Time to BeReal” bildirimi olarak
+tanımlanıyor; bildirim saat dilimi içindeki kullanıcılara aynı anda gidiyor, iki dakikalık pencere yaratıyor
+ancak kullanıcı daha sonra da paylaşabiliyor. Grup BeReal’lerinde de grup başına günlük notification
+sınırı bulunuyor. Atcha’ya aktarılması gereken şey “iki dakikalık baskı” değil, tek ve anlaşılır günlük
+rendezvous fikri. 3
+Duolingo daha sofistike tarafta: 2020’de yayımladığı mühendislik yazısında reminder metinlerini
+kullanıcının öğrendiği dil, mevcut streak’i ve geçmiş tepkileriyle kişiselleştirdiğini, hangi notification’ın
+gönderileceğini contextual-bandit yaklaşımıyla optimize ettiğini açıklıyor. Daha sonra Friend Streak
+ürününde, en az bir shared streak’e sahip kullanıcıların günlük ders tamamlama olasılığının %22 daha
+yüksek olduğunu raporladı; bu Duolingo’nun kendi ürün verisidir ve tek başına nedensellik kanıtı olarak
+okunmamalıdır. 2023 widget yazısında ise widget kuran kullanıcıların yarısının altı ay veya daha uzun
+1
+streak’e sahip olduğu belirtiliyor; bu da güçlü bir korelasyondur fakat widget’ı zaten yüksek
+motivasyonlu kullanıcıların kurması nedeniyle nedensel “widget streak yarattı” sonucu çıkarılamaz.
+4
+Locket’ın resmi mağaza açıklaması ürünün temel yüzeyinin widget olduğunu doğruluyor: arkadaşların
+gönderdiği fotoğraf widget üzerinde beliriyor ve widget’a dokunarak uygulamadaki yanıt akışına
+geçiliyor. Ekim 2025 tarihli Business Insider haberi Locket için yaklaşık 9 milyon DAU ve 90 milyondan
+fazla küresel indirme bildiriyordu; ancak widget’ın CTR veya retention uplift’i için kamuya açık
+nedensel veri doğrulanmadı. Widgetable ise 2026 itibarıyla fotoğraf, mood, status, distance, “Miss
+You” sayacı, pet/co-parenting gibi ilişki yüzeylerini home/lock-screen widget biçiminde sunuyor;
+Widgetable için de widget kaynaklı D7/D30 uplift verisi doğrulanmadı. 5
+Agapé için güncel resmi bir widget yüzeyi doğrulayamadım. Hatta Ocak 2025 tarihli bir Google Play
+yorumu kullanıcı tarafından widget talep edildiğini gösteriyor; bu nedenle “Agapé şu widget’ı gösteriyor”
+şeklinde bir iddia yapmak doğru olmaz. Agapé widget: doğrulanmadı. 6
+Bu araştırmadan Atcha için çıkan temel loop şu olmalı:
+Partner eylemi → tek sosyal sinyal → kilit ekranında anlamlı durum → widget’ta pasif hatırlatma
+→ uygulamada 1–3 dakikalık birlikte eylem → ortak ritmin görünür hale gelmesi.
+Notification’ın görevi kullanıcıyı gün boyunca dürtmek değil; partnerden gelen gerçek bir değişikliği
+haber vermek veya o günkü tek ritüeli doğru anda hatırlatmak olmalı.
+Bildirim ve hatırlatma sistemi
+Notification fatigue için ilişki uygulamalarına özel “günde tam X bildirimden sonra churn artar” şeklinde
+sağlam bir eşik bulamadım. Evrensel optimum günlük notification sayısı doğrulanmadı. Bununla
+birlikte bildirimlerin bilişsel interruption yarattığına dair kontrollü kanıt var: 247 katılımcılı bir saha
+deneyinde notification’ların bir gün kapatılması notification kaynaklı interruptions’ı azaltmış ve
+performans/strain üzerinde faydalı etkiler göstermiştir. Bu çalışma ilişki uygulaması değildir; dolayısıyla
+yalnızca mekanizmaya kanıt sağlar. 7
+2025 Reuters Institute bulgularını aktaran Guardian haberinde, haber alert’i almayan kullanıcıların
+%43’ünün notification’ları aktif biçimde kapattığı; çok fazla veya yeterince yararlı olmayan
+notification’ların gerekçeler arasında olduğu bildirildi. Bu da haber kategorisidir, Atcha için doğrudan
+oran değildir; ancak “notification hakkı”nın aşırı kullanımda kalıcı olarak kaybedilebildiğini gösterir. 8
+Bu nedenle Atcha’nın 10–22 arası iki saatte bir reminder sistemini production öncesinde
+kaldırmasını öneriyorum. İlk politika:
+Habit/reminder notification’ları: varsayılan maksimum 2/gün.
+Normal durumda yalnızca 1 tane. İkinci notification ancak gün sonunda gerçekten
+gerekiyorsa.
+Partnerin gerçek eyleminden doğan notification’lar ayrı sosyal sınıftır ve scheduled
+reminder’ı iptal eder.
+Bu sayı bir “sektör tarafından kanıtlanmış optimum” değildir; Atcha’nın mevcut 6–7 notification rejimine
+göre güvenli başlangıç hipotezidir ve ölçümle optimize edilmelidir. BeReal’in günde bir ritüeli, Agapé’nin
+bir günlük sorusu, Paired’in günlük kullanım modeli ve interruption bulguları bu hipotezi destekliyor.
+9
+2
+Önerilen bildirim matrisi
+Olay
+Atcha metni
+Zamanlama kuralı
+Üst sınır
+Kullanıcı ayarı
+“Deniz cevapladı 💬
+Sen de cevaplayınca
+birlikte açılacak.”
+Event’ten hemen sonra.
+Kullanıcı son 3 dk içinde
+app’teyse push
+gönderme. Scheduled
+reminder varsa iptal et.
+Bu olay
+için 1/
+içerik
+Partner
+hareketleri
+açık/kapalı
+İkiniz de
+tamamladınız
+“Cevaplarınız açıldı
+✨ Bakalım nerede
+buluştunuz.”
+İkinci partner
+tamamladığı anda; ikinci
+partner zaten
+foreground’da ise
+yalnızca diğer partnere
+1/içerik
+Partner
+hareketleri
+Bağlamsal
+mesaj
+“Deniz, cevabınıza
+bir şey yazdı.”
+Hemen; aynı thread’de
+5–10 dk içindeki
+mesajları bundle et
+Emoji reaction
+“Deniz cevabına ❤️
+bıraktı.”
+Tek reaction ise 1–3 dk
+debounce; aynı
+thread’de bundle
+Günün ana
+reminder’ı
+“Bugünün sorusu
+sizde kaldı. 2
+dakikanız varsa
+birlikte küçük bir
+mola verin.”
+Kullanıcının seçtiği/
+öğrenilen tercih
+saatinde; cevap verdiyse
+veya partner event’i
+geldiyse suppress
+Partner
+cevapladı
+Tek tek
+değil;
+burst
+bundle
+Mesajlar ayrı
+ayar
+En fazla 2/
+gün
+Tepkiler ayrı
+ayar
+1/gün
+Günlük
+hatırlatma,
+saat seçilebilir
+0–1/gün
+Günlük
+hatırlatma
+altında
+“Akşam bir kez
+daha hatırlat”
+Sadece henüz
+cevaplamadıysa; ana
+reminder’dan ≥4 saat
+sonra; tercihen 20:00–
+21:30. Kullanıcı ilk
+reminder’a dokunup
+ertelediyse onun seçtiği
+saate göre
+Akşam
+kurtarma
+reminder’ı
+“Bugünü
+kapatmadan kısa
+bir cevap bırakmak
+ister misin?”
+Birlikte ritim /
+seri
+“Bugünkü küçük
+adımınız kaldı 🌿
+Kaçırırsanız da
+telafisi var.”
+Sadece aktif streak ≥3
+günse, o gün başka
+reminder alınmadıysa
+ve kullanıcı seri
+bildirimlerini açık
+bıraktıysa
+Ana
+reminder
+dahil
+toplam 2/
+gün
+Birlikte ritim
+ayrı
+Seri kurtarma
+“Dün araya hayat
+girdi. Bugün kısa bir
+geri bağlanmayla
+ritminizi
+koruyabilirsiniz.”
+Ertesi gün 12:00’den
+sonra; ilk session’da inapp göstermek push’tan
+daha iyi. Push ancak
+uygulama açılmadıysa
+1/
+kaçırılan
+gün
+Birlikte ritim
+3
+Olay
+Atcha metni
+Zamanlama kuralı
+Üst sınır
+Kullanıcı ayarı
+Anı eklendi
+“Deniz yeni bir anı
+ekledi 📷”
+Hemen; uygulama
+foreground değilse
+1/anı; aynı
+15 dk
+bundle
+Anılar
+Önemli gün
+“Yarın sizin gününüz
+💛 Küçük bir plan
+bırakmak ister
+misin?”
+T−1 gün, kullanıcının
+seçtiği saat. Aynı gün
+ikinci zorunlu alert yok
+1/gün
+Önemli
+günler
+Partner henüz
+bağlanmadı
+Push yerine in-app:
+“Atcha ikiniz gelince
+açılıyor. Davetini
+yeniden
+paylaşabilirsin.”
+Partner yokken günlük
+“günün sorusu” spam’i
+gönderme
+0 günlük
+habit push
+Onboarding
+akışı
+Global cap önerisi: habit/streak/calendar sınıfı toplam 2 visible push/gün. Partner tarafından
+gerçekten oluşturulan message/answer/anı olayları bu cap’in dışında kalabilir, fakat burst’ler bundle
+edilmelidir. Bu ayrım, “Atcha bana hatırlatıyor” ile “partnerim bana bir şey gönderdi” arasındaki psikolojik
+farkı korur. Paired’in notification preference center yaklaşımı da notification türlerini ayrı yönetmenin
+uygulanabilir olduğunu gösteriyor. 10
+Ayrıca notification metni flörtöz veya mahrem içeriği kilit ekranına taşımamalı. Atcha’da flörtöz tercihin
+partnerler arasında bile gizli olması nedeniyle özellikle notification preview üzerinden bu preference
+hakkında çıkarım yapılmamalı. Örneğin “🔥 Ateşli soruya cevap verdi” yerine yalnızca “Partnerin
+cevapladı” kullanılmalı. Bu, Atcha’nın mevcut gizlilik modelinden çıkan tasarım gereğidir.
+Permission ne zaman istenmeli?
+Android 13 ve üstünde POST_NOTIFICATIONS runtime permission gereklidir ve Google, API 33+
+hedefleyen uygulamalarda permission dialog’unun uygulamanın işlevi bağlamında doğru zamanda
+gösterilebilmesi için geliştiricinin zamanlamayı kontrol etmesini önerir. Android dokümantasyonu 9
+Ekim 2026 itibarıyla bunu açıkça belirtiyor. 11
+Apple da notification izni istenirken kullanıcının henüz hiçbir notification deneyimlememiş olabileceğini
+vurgular; izin talebinin ürün değerinin anlaşılabileceği bağlamda yapılması gerekir. Pushwoosh’un 1
+Aralık 2025 tarihli benchmark/best-practice çalışması da install’ın hemen ardından istemek yerine “highintent” anda istemeyi ve sistem prompt’undan önce açıklayıcı bir pre-permission ekranını öneriyor. Preprompt’ın Atcha’da tam kaç yüzde puan uplift sağlayacağı doğrulanmadı; bunu A/B test etmek gerekir.
+12
+Atcha’da en iyi permission moment’i ilk launch değil:
+1. Kullanıcı partnerini bağlar.
+2. İlk sorusuna cevap verir.
+3. Ekranda “Deniz cevap verince haber verebiliriz” değeri somutlaşır.
+4. Atcha pre-permission ekranını gösterir:
+“Partnerin cevapladığında ve günün sorusu sizde kaldığında haber verelim mi? Günlük
+hatırlatmayı en fazla 2 kez göndeririz.”
+5. Kullanıcı “Haber ver” derse native OS permission açılır.
+4
+Bu, permission karşılığında ne alınacağını açık hale getirir ve özellikle Atcha’nın “partner gelmeden boş”
+onboarding problemine de yardım eder.
+Birlikte seri: motivasyon var, suçlama yok
+Streak konusunda en önemli araştırma Silverman ve Barasch’ın Journal of Consumer Research’te 2023’te
+yayımlanan yedi çalışmalık çalışmasıdır. Araştırmada davranış log’unda intact streak gösterilmesi
+sonraki davranışın sürdürülmesini artırırken broken streak göstermek engagement’ı azaltabiliyor; streak
+zamanla başlı başına bir hedefe dönüşüyor. 13
+Atcha açısından daha kritik bulgu Study 6’dır. Araştırmacılar kırılmayı kişinin kendisine atfettiği durumda
+hedef davranışa devam oranını %28,87; dış bir nedene atfedilen broken streak koşulunda %42,00; intact
+streak koşulunda %53,17 buldu. Self-attributed break, externally attributed break’e göre anlamlı ölçüde
+daha düşük engagement üretti ( OR=0.56 , p=.019 ). Yani “sen seriyi bozdun” tasarımı yalnızca
+nahoş değil, davranış açısından da ters tepebilir. Çalışmanın verileri 2017–2021 arasında toplanmış
+ve makale 2023’te yayımlanmıştır. 14
+Study 7 daha da doğrudan: broken streak koşulunda sonraki davranış oranı %68,66 iken streak’in
+onarılabildiği koşulda %85,20’ye çıktı; intact koşul %93,14’tü. Repairable break ile broken break
+arasındaki fark anlamlıydı ( OR=2.63 , p<.001 ). Dolayısıyla repair mekanizması yalnızca “nice to
+have” değil, streak backfire riskine karşı tasarım sigortasıdır.
+15
+Snapchat resmi desteğinde iki kişinin de günlük Snap atması streak’in şartıdır ve yeni kaybedilen
+streak’ler belirli bir süre içinde restore edilebilir. Agapé 2025’te streak’i memory/love-note gibi farklı bağ
+kurma eylemleriyle koruyacak ve kaçırılan günü memory ile restore edecek şekilde genişletti. Duolingo
+ise Friend Streak’i sosyal accountability olarak kullanıyor ve arkadaşın streak’ini koruması için “nudge”
+göndermeye izin veriyor. 16
+Atcha için önerilen “Birlikte Ritim”
+Ben ürün içinde “streak” yerine Türkçe ana isim olarak “Birlikte Ritim” kullanırdım; streak teknik/
+istatistiksel terim olarak arkada kalabilir. Amaç “kaç gündür hatasızsınız?” değil, “kaç gündür birbirinize
+küçük bir alan açıyorsunuz?” olmalı.
+Ritim ilk günden büyük sayaçla başlamamalı. İlk iki gün “Ritminiz kuruluyor”; üçüncü ardışık günde
+“3 gündür birbirinize dönüyorsunuz” görünür. JCR çalışması da streak’i en az üç ardışık davranış
+bağlamında ele alıyor. 17
+Bir günün sayılması için her iki partnerin de o gün en az bir karşılıklı bağ kurma döngüsüne katılması
+gerekir. Atcha mimarisinde bunu şu şekilde tanımlamak mantıklıdır: günün sorusunu, quiz’i veya oyunu
+birlikte tamamlamak; ya da o güne ait bir “geri bağlanma” mini-etkileşimini ikisinin de tamamlaması.
+Yalnızca uygulamayı açmak, emoji bırakmak veya notification’a tıklamak streak saymamalı.
+Kuralın önemli kısmı simetrik olmasıdır: seri çiftindir, kişilerin değil. UI hiçbir yerde:
+“Deniz yüzünden seri bozulmak üzere”
+dememeli.
+Onun yerine:
+5
+“Bugünkü küçük adımınız kaldı.”
+veya
+“Bugün henüz tamamlanmadı.”
+demeli.
+Kurtarma sistemi
+Atcha için önerim:
+Mekanik
+Grace
+Kural
+Gün sınırı 00:00 değil, varsayılan olarak 04:00 olsun; gece geç saat kullanan çift
+cezalandırılmasın.
+Aylık mola
+Çifte ayda 2 otomatik “mola günü” verilsin. Kullanıcı önceden planlamak zorunda
+kalmasın.
+Geri
+bağlanma
+Mola hakkı kalmadıysa, kaçırılan günün ardından 48 saat içinde iki kişinin
+cevaplayacağı tek soruluk 1–2 dakikalık “geri bağlanma” ile seri restore edilsin.
+Restore
+metni
+“Ritminiz devam ediyor” denilsin; “seriyi kurtardın” ve özellikle “partnerinin hatasını
+düzelttin” denmesin.
+Uzun kopuş
+48 saatten uzun kopuşta sayaç resetlenebilir fakat geçmiş başarı silinmez: “En uzun
+ritim: 18 gün”.
+Tatildeyiz
+modu
+Çift 3–14 günlük mola seçebilsin; streak dondurulsun ve hiçbir guilt push
+gönderilmesin.
+Ayda iki mola ve 48 saat penceresi araştırmadan çıkan sabit optimum değerler değildir; Atcha için
+başlangıç parametreleridir ve cohort verisiyle ayarlanmalıdır. Bilimsel olarak daha güçlü olan
+prensipler; kırılmanın kişisel suçluluk biçiminde çerçevelenmemesi ve streak’in onarılabilir olmasıdır.
+18
+Agapé’nin 2025’te restore mekanizmasına geçmesi de aynı yönde gerçek ürün sinyali veriyor; ancak
+Atcha’nın “geri bağlanma” mekaniği bire bir kopya değil, mevcut günlük soru/quiz/game altyapısına
+uygun çift taraflı bir telafi akışıdır. 19
+Widget, kilit ekranı ve Live Activity tasarımı
+Widget Atcha’da yeni içerik üretmemeli; mevcut Bugün + Biz + Anılar durumunu telefona taşımalı.
+Locket’ın gücü widget üzerinde yeni bir sosyal obje görünmesinden, Widgetable’ın gücü ise uygulamayı
+açmadan ilişkinin “durumunun” görülebilmesinden geliyor. Bunların kamuya açık widget-retention
+nedensellik verileri doğrulanmamış olsa da ürün yapıları widget’ın pasif bir yeniden-giriş yüzeyi olarak
+kullanıldığını açıkça gösteriyor. 20
+Küçük widget
+Ana amacı tek bakışta bugün ne durumda?
+6
+Örnek:
+Bugün 💬
+Sen ✓ · Partnerin bekliyor
+veya:
+12 günlük ritim 🌿
+Bugün tamamlandı ✓
+Dokunma davranışı doğrudan ilgili günlük karta deep-link eder.
+Burada soru metninin tamamı, flörtöz içerik veya partnerin verdiği cevap gösterilmemeli. Home screen
+fiziksel olarak başkaları tarafından görülebilen bir yüzeydir.
+Orta widget
+En yüksek utility muhtemelen burada olacaktır:
+Bugün
+Günün sorusu · Sen ✓ · Deniz …
+🌿 12 günlük ritim
+📅 Yıldönümüne 8 gün
+Widget’ın üç temel sinyali böylece aynı yerde olur: bugünkü ortak iş, ortak ritim, yaklaşan ortak gün.
+Kullanıcı partnerin henüz cevap vermediğini görebilir; ancak “Deniz seni bekletiyor” dili kullanılmaz.
+Büyük widget
+Büyük yüzey “mini Atcha dashboard” olabilir:
+Bugünün sorusu
+Sen ✓ · Partnerin ✓ → Cevapları aç
+🌿 12 günlük birlikte ritim
+📷 Son anınız · 3 gün önce
+📅 Bir sonraki önemli gün · 8 gün
+Bu widget yeni bir “Keşfet feed’i” olmamalı. Kullanıcı uygulamayı açmadan ne olduğunu anlamalı ve tek
+bir yüksek niyetli dokunuşla doğru mevcut ekrana gitmeli.
+Flutter uygulama planı
+home_widget 2026 sonbaharında hâlâ Flutter içinde native widget’ı tamamen Flutter widget tree ile
+çizmek yerine Flutter ile platform widget’ı arasında veri/refresh köprüsü sağlıyor; iOS tarafında
+7
+WidgetKit/SwiftUI, Android tarafında AppWidget veya Glance kodu yine native yazılıyor. Pub.dev’de
+görünen güncel home_widget sürümü Eylül 2026 civarında 0.10.0 seviyesindeydi. 21
+Önerilen mimari:
+Supabase
+│
+├── couple state
+├── today's content state
+├── streak/ritim state
+└── upcoming date state
+│
+▼
+Flutter app
+│
+├── WidgetSnapshot oluştur
+│
+{
+│
+todayState,
+│
+myAnswered,
+│
+partnerAnswered,
+│
+rhythmDays,
+│
+nextImportantDate,
+│
+privacyMode,
+│
+updatedAt
+│
+}
+│
+└── home_widget/shared storage
+│
+├── iOS App Group
+│
+└── WidgetKit + SwiftUI
+│
+└── Android local storage
+└── Jetpack Glance
+iOS WidgetKit’in refresh’i “her istediğimde server’dan canlı veri çekeyim” modeli değildir. Apple’ın güncel
+dokümantasyonuna göre sık görüntülenen bir widget için günlük refresh budget tipik olarak yaklaşık
+40–70 refresh aralığındadır ve pratikte yaklaşık 15–60 dakikalık zaman ölçeklerine denk gelebilir; sistem
+gerçek zamanı kendisi optimize eder. Bu nedenle “partner 3 saniye önce cevapladıysa widget kesin 3
+saniyede değişir” garantisi verilmemeli. 22
+Android App Widget tarafında klasik updatePeriodMillis 30 dakikadan daha sık periodik update
+desteklemez; WorkManager’ın periodik minimum aralığı 15 dakikadır. Glance ayrıca broadcast, kullanıcı
+etkileşimi ve uygulama event’leri üzerinden state-driven update yapılmasına izin verir. Dolayısıyla
+Atcha’nın gerçek zaman beklentisi periodik polling’e değil event → local snapshot update → widget
+refresh modeline dayanmalı. 23
+Önerilen refresh kuralları:
+8
+Olay
+Widget refresh
+App açıldı / foreground sync
+Hemen
+Kullanıcı cevap verdi
+Hemen
+App partner-event push’ını işleyebildi
+Snapshot güncelle + refresh iste
+Gün değişti
+Timeline/scheduled refresh
+Yıldönümü countdown
+Saatlik bile gereksiz; günlük yeterli
+“Partner cevapladı”
+Widget best-effort; notification gerçek zaman yüzeyi
+iOS background/silent push’ların teslimi garanti değildir ve sistem aşırı background push’ları throttle
+edebilir. Bu nedenle silent push’ı “widget real-time delivery bus” olarak tasarlamak hata olur. 24
+Kilit ekranı ve Live Activities
+Apple’ın Live Activities modeli bir başlangıcı ve sonu olan ongoing activity için tasarlanmıştır; ActivityKit
+ile remote push üzerinden update/end yapılabilir. Bir Live Activity aktif durumda en fazla yaklaşık 8 saat
+yaşayabilir ve Apple yüksek update sıklığını ayrıca bütçeler/throttle edebilir. 25
+Bu nedenle:
+❌ Sabah 10’dan gece 22’ye kadar “Partnerin seni bekliyor” Live Activity
+❌ Her gün “Günün sorusuna 7 saat kaldı” Dynamic Island
+❌ Streak kaybı için saatlerce persistent countdown
+önerilmez.
+Hem teknik semantiğe kötü uyar hem de Atcha’nın en riskli noktasını — ilişki içinde baskı/suçluluk —
+kilit ekranının en görünür alanına taşır. Apple HIG de Live Activity’yi gerçek bir ongoing task/event’in
+glanceable durumu için konumluyor. 26
+Buna karşılık şu use-case iyi:
+Deniz uygulamada “Bu akşam beraber yapalım” der.
+İki saatlik ortak session başlar.
+Dynamic Island / Lock Screen:
+“Deniz hazır 💬 · 1s 18dk kaldı”
+Partner de cevaplayınca:
+“İkiniz de tamamladınız ✨ Cevapları aç”
+Bu, kullanıcının başlattığı, 1–3 saatlik, net başlangıç/sonu olan gerçek bir live event’tir.
+Android tarafında sırf “partner bekliyor” notification’ını kalıcı tutmak için foreground service açmak
+doğru teknik araç değildir. Android’in foreground service modeli kullanıcı tarafından fark edilmesi
+gereken gerçek ongoing work içindir; Android 12’den itibaren background’dan FGS başlatma
+sınırlandırılmış, Android 14+ ile service-type/permission kuralları daha da sıkılaşmıştır. 27
+9
+Atcha Android v1 için bu yüzden:
+normal high-priority social notification + home widget + in-app countdown
+kullanmalı; foreground-service tabanlı persistent “partnerin bekliyor” notification’ı yapmamalı.
+Push güvenilirliği ve gerçek cihaz protokolü
+FCM ve APNs tarafında doğru semantik
+FCM’de normal-priority Android mesajları cihaz Doze durumundayken ertelenebilir; high-priority
+mesajlar ise time-sensitive, user-visible içerik için mümkün olduğunca hemen teslim edilmeye çalışılır.
+Firebase’in Nisan 2025 teknik açıklaması chat/message benzeri görünür olayları high priority için uygun
+örnekler olarak veriyor. 28
+Atcha’da bu şu eşlemeyi verir:
+Olay
+Android priority
+Partner cevapladı
+high
+Partner mesaj yazdı
+high
+Anı ekledi
+high veya normal, ürün kararına göre
+19:30 günlük reminder
+normal; dakikası dakikasına şart değil
+Analytics sync
+normal
+Widget-only silent refresh
+high kullanma
+High priority’yi widget refresh, typing indicator veya görünmez background sync için kötüye kullanmak
+özellikle risklidir. Firebase, yedi günlük mesaj davranışına bakarak high-priority mesajların kullanıcıya
+görünür notification üretmediğini algılarsa o app instance’ının gelecekteki high-priority mesajlarını
+normal seviyeye deprioritize edebilir veya Google Play services üzerinden proxy edebilir. Bu kural
+Firebase’in güncel dokümanında açıkça belirtiliyor. 29
+FCM’in genel rate limit’leri Atcha’nın bugünkü ölçeğinde darboğaz değildir: Firebase’in 7 Ekim 2026
+güncellenmiş dokümantasyonu Android’de tek cihaza 240 mesaj/dakika ve 5.000 mesaj/saat gibi çok
+yüksek koruma sınırları veriyor. Burada esas risk quota değil, notification fatigue ve high-priority
+semantiğinin yanlış kullanılmasıdır. 30
+FCM message_id aldı metriği de “telefon gösterdi” anlamına gelmemeli. FCM acceptance, ağ
+teslimi, cihazın işlemesi ve kullanıcının görmesi ayrı aşamalardır; ayrıca TTL expired olduğunda mesaj
+artık teslim edilmez. Firebase TTL belgeleri Android/web için maksimum 28 güne kadar saklama
+davranışı olduğunu ve TTL=0 mesajların yalnızca anında teslim edilebiliyorsa gönderildiğini belirtiyor.
+31
+Atcha sosyal notification’larında TTL kısa tutulmalı:
+10
+partner_answered: 2–6 saat
+contextual_message: 24 saat
+daily_reminder: gün sonuna kadar
+streak_last_call: deadline'a kadar
+anniversary_reminder: 12–24 saat
+Bunlar FCM limitleri değil, Atcha için önerilen ürün değerleridir. Dün gecenin “bugünkü sorun kaldı”
+notification’ının ertesi sabah gelmesi, hiç gelmemesinden bile kötü olabilir.
+FCM BigQuery delivery export, gönderim ve delivery event’lerini analiz etmek için resmi olarak
+destekleniyor; stale registration token’ların temizlenmesi de delivery metriğinin anlamlı kalması için
+Firebase’in önerdiği token-management işidir. 32
+Android marka kontrol listesi
+Burada iki bilgi katmanını ayırmak gerekiyor. AOSP/Android kuralları Google’ın resmi belgeleridir.
+Xiaomi/Oppo/Samsung/Huawei özel davranışlarının bir kısmı üretici sürümüne göre değişir;
+DontKillMyApp bağımsız topluluk saha verisidir, üretici spesifikasyonu değildir. Bu yüzden
+aşağıdaki OEM yolları troubleshooting rehberi olarak kullanılmalı, uygulama ilk açılışında herkese
+“battery optimization kapat” denmemelidir. 33
+Marka
+Başlıca risk
+Atcha QA kontrolü
+Samsung
+Sleeping / Deep Sleeping Apps ve
+battery optimization background
+work’ü sınırlayabilir. DKMA özellikle
+kullanılmayan app’lerin uyku
+listelerine girmesini raporluyor.
+Test cihazında Atcha’nın Sleeping/Deep
+Sleeping listesinde olup olmadığını kontrol
+et; ekran kapalı 1–3 saat high-priority
+partner notification testi yap. 34
+Xiaomi /
+MIUI /
+HyperOS
+ailesi
+App Battery Saver, “No restrictions”,
+autostart gibi OEM kontrolleri
+geçmişte background app
+davranışını ciddi etkilemiş.
+Default ayar + “No restrictions” karşılaştır;
+autostart kapalı/açık; recents’tan swipe
+sonrası push. 35
+Oppo /
+ColorOS
+Auto Start-up, background run ve
+power-saving kuralları OEM
+sürümüne göre servisleri
+engelleyebiliyor.
+Screen off, app swiped-away, Auto Start
+kapalı senaryolarını ayrı çalıştır. 36
+Huawei +
+GMS eski/
+uygun cihaz
+FCM çalışabilir fakat EMUI battery/
+app-launch optimizasyonları
+background süreçlerini etkileyebilir.
+Huawei
+HMS-only
+App launch “automatic/manual”, battery
+optimization ve uzun screen-off testleri.
+37
+AppGallery/HMS-only cihazları
+desteklenecekse Huawei Push Kit için ayrı
+provider entegrasyonu gerektir. Huawei
+resmi Push Kit dokümanı Android/HMS
+uygulamalarını destekliyor ve delivery
+receipt sağlıyor. 38
+FCM’e bağımlı mimari yeterli
+değildir.
+Burada önemli ürün kararı:
+11
+V1’de HMS-only Huawei cihazlarını resmi olarak destekleyecek misiniz?
+Desteklenecekse:
+PushProvider
+├── FcmPushProvider
+└── HuaweiPushProvider
+soyutlaması baştan kurulmalı.
+Desteklenmeyecekse bunun QA matrix’inde açıkça “HMS-only: desteklenmiyor” olarak işaretlenmesi
+gerekir. “FCM kullanıyoruz, Huawei’de de herhalde çalışır” kabulü yapılmamalı.
+Push instrumentation
+Supabase’te tek bir sent=true alanı yeterli değil. Her notification’ın bir notification_id ve
+cause_event_id taşımasını öneriyorum:
+notification_intent_created
+↓
+notification_suppressed
+[cap / answered / foreground / quiet-hours]
+↓
+push_provider_requested
+↓
+push_provider_accepted
+↓
+device_received
+[ölçülebilen platform/senaryolarda]
+↓
+notification_opened
+↓
+deep_link_landed
+↓
+target_action_completed
+Temel alanlar:
+notification_id
+user_id
+couple_id
+device_id
+event_type
+provider
+platform
+os_version
+device_manufacturer
+app_version
+priority
+created_at
+12
+provider_accepted_at
+device_received_at
+opened_at
+target_completed_at
+suppression_reason
+permission_state
+Böylece “FCM çalışmıyor” yerine:
+server event hiç oluşmadı mı?
+scheduler suppress mü etti?
+token stale mi?
+FCM kabul etti ama device receive yok mu?
+notification geldi ama tap olmadı mı?
+tap oldu ama deep-link mi bozuk?
+sorularının cevabı ayrılabilir.
+İki telefonla uçtan uca gerçek cihaz testi
+İlk sertifikasyon en az bir fiziksel iPhone + bir fiziksel Android ile yapılmalı. Sonrasında Samsung/
+Xiaomi/Oppo/Huawei varyantları ayrıca tekrarlanmalı; iki telefon tüm OEM risklerini kanıtlamaz.
+Her testte Atcha A ve Atcha B gerçek çift olarak bağlı olmalı ve testin başında şu kayıtlar alınmalı:
+A device token
+B device token
+permission state
+app version
+OS version
+manufacturer/model
+battery mode
+network type
+app state
+Aşağıdaki protokol production çıkışı için minimum kabul testidir:
+Senaryo
+İşlem
+Başarı kriteri
+Foreground
+B cevap verir, A app açık
+Gereksiz OS push gösterilmez; UI realtime güncellenir
+Background
+A background, B
+cevaplar
+A’da tek notification; doğru isim/metin;
+Terminated
+A force-close/
+terminated state, B
+cevaplar
+Desteklenen normal OS durumunda
+push görünür; tap cold start ile doğru
+deep-link
+tap → doğru soru
+13
+Senaryo
+İşlem
+Başarı kriteri
+Screen off
+A ekranı ≥30 dk kapalı;
+B cevaplar
+Social high-priority push kabul edilebilir
+gecikmeyle görünür
+Android Doze
+High-priority visible notification test
+edilir. Firebase de high-priority için Doze
+testi öneriyor. 39
+adb ile Doze; B
+cevaplar
+Permission denied
+A notification iznini
+reddeder
+Backend durumu biliyor/yeniliyor; spam
+retry yok; in-app fallback var
+Permission re-enabled
+Settings’ten tekrar aç
+Sonraki event normal çalışır
+Airplane mode
+A offline; B cevaplar;
+sonra online
+TTL dolmadıysa anlamlı notification gelir;
+expired reminder gelmez
+Network switch
+Wi-Fi → LTE/5G
+Duplicate oluşmaz
+Token rotation
+Reinstall/logout-login
+Eski token artık hedeflenmez; yeni token
+kaydolur
+Partner answered before
+reminder
+Scheduled reminder
+beklerken B cevaplar
+A’ya “günlük soruyu yap” reminder’ı ile “B
+cevapladı” push’ı üst üste gelmez
+A cevapladı
+A kendi reminder’ından
+önce cevap verir
+Bekleyen reminder suppress edilir
+Burst
+B mesaj + reaction +
+memory kısa sürede
+Notification center spam olmaz; bundle/
+debounce
+Quiet hours
+23:30 social olmayan
+event
+Habit reminder ertelenir; direkt partner
+mesajı kullanıcı preference’ına göre
+Battery saver
+Low Power/Battery
+Saver
+Sonuç ayrıca kaydedilir; silent refresh’e
+güvenilmediği doğrulanır
+Reboot
+Telefon reboot edilir,
+app açılmaz
+Token/channel sonrası notification
+davranışı test edilir
+Samsung sleep / Xiaomi
+restriction / Oppo autostart
+OEM kısıtları ayrı ayrı
+Destek matrix’i gerçek cihaz sonucuyla
+doldurulur
+Test sırasında yalnızca “geldi/gelmedi” yazmayın. Her notification için latency dağılımı tutulmalı:
+T0 = partner event committed
+T1 = push request issued
+T2 = provider accepted
+T3 = device observed
+T4 = user opened
+T5 = target screen ready
+İlk internal SLO önerim, normal bağlantı ve notification izni açık desteklenen cihazlarda partner
+event’lerinin ≥%97’sinin 5 dakika içinde device-observed veya user-visible sonuç üretmesi;
+14
+reference stock/GMS cihazlarda hedefin daha da yüksek olmasıdır. Bu sektör benchmark’ı değildir,
+Atcha launch gate’idir.
+Bir notification’ın teknik delivery’si kanıtlanmadan retention optimizasyonuna geçmek doğru sıra
+değildir.
+Ölçüm, hedefler ve deney tasarımı
+Şu anda Atcha’nın funnel ölçümünün olmaması, notification sisteminin başarılı olup olmadığını
+anlayamamanız anlamına gelir. Push için yalnızca notification-open değil bütün zincirin ölçülmesi
+gerekiyor.
+Permission benchmark’ı
+Pushwoosh’un 1 Aralık 2025 tarihli benchmark’ında:
+Kategori
+iOS push opt-in
+Android push opt-in
+Lifestyle & Hobbies
+%54,57
+%77,99
+Social & Messaging
+%63,59
+%76,28
+Bu vendor benchmark’ıdır; Atcha’nın tam kategorisi değildir ama en yakın iki referanstır.
+40
+Atcha permission akışının partner bağlandıktan ve ilk değer deneyimlendikten sonra gelmesi nedeniyle
+başlangıç hedefi:
+iOS ≥%60, Android ≥%80 permission grant
+olarak konabilir. Bunlar sektörün gerçekleri değil, Atcha internal target’larıdır. İlk yüzlerce kullanıcıda
+platform dağılımı ve Android sürümü ayrıca raporlanmalıdır; pre-Android-13 ve Android 13+ permission
+davranışını aynı denominator’a atmak yanıltıcı olabilir. Android 13+ runtime permission şartı Google’ın
+resmi dokümantasyonundadır. 11
+Delivery ve open metriği
+Şu ayrımları ayrı dashboard kartı yapın:
+Provider Acceptance =
+Observed Delivery =
+Direct Open Rate =
+provider accepted
+provider requested
+device observed
+eligible provider accepted
+notification opens
+observed/delivered notifications
+Incremental Action Lift = P (complete ∣ eligible + push) − P (complete ∣ eligible + holdout)
+Son metrik en değerlisi. Yüksek CTR tek başına başarı değildir. “Partnerin sana ne yazdı?” gibi clickbait
+bir notification CTR’ı artırıp güveni bozabilir. Asıl soru:
+15
+Notification gönderilmeseydi bu çift yine o gün birlikte tamamlar mıydı?
+Bu yüzden yeterli trafik oluştuğunda %5–10’luk bir notification holdout cohort tutun. Holdout’a
+güvenlik/gerçek insan mesajları değil, reminder/streak nudges uygulanmalıdır.
+Araştırmada Atcha’ya doğrudan uygulanabilecek, güncel ve aynı metodolojiyle ölçülmüş bir Lifestyle/
+Social push-open-rate benchmark’ı doğrulanmadı. Bu nedenle uydurma bir “sektörde CTR %X”
+kullanmamak daha doğru.
+İlk 1.000+ notification sonrasında Atcha’nın kendi baseline’ını çıkarıp event türüne göre değerlendirin.
+Başlangıç guardrail’leri benchmark değil, ürün hedefi olarak şöyle olabilir:
+Event
+İlk internal hedef
+Partner cevapladı → 30 dk içinde
+open
+≥ %20–25
+Partner contextual message → 30 dk
+open
+≥ %25
+Günlük reminder → aynı gün open
+≥ %8–12
+Streak rescue → aynı gün
+completion
+≥ %10 incremental ölçülmeli
+Notification opt-out / week
+Trend sürekli aşağı olmalı; mutlak target ilk cohort sonrası
+belirlenmeli
+Retention benchmark ve Atcha hedefi
+Retention kaynaklarının metodolojileri ciddi biçimde farklı. Adjust’ın 2024 yayımladığı global vertical
+analizinde social uygulamalar D1’de %29 ile gaming ile birlikte en yüksek gruptaydı. 41
+Sendbird’in Statista/AppsFlyer gibi kaynakları derlediği social/community benchmark’ında yaklaşık D1
+%26,3, D7 %9,3, D30 yaklaşık %3,1–3,9 seviyeleri veriliyor; bunların underlying verileri daha eski
+olduğundan “2026 benchmark” diye etiketlenmemelidir. 42
+Pushwoosh’un 2025 tüm-app benchmark’ı ise platform bazında iOS için D7 %6,89 / D30 %3,10, Android
+için D7 %5,15 / D30 %2,82 raporluyor. Bu değerler kategori-spesifik değildir.
+43
+Dolayısıyla Atcha için tek retention metriği kullanmak yerine install cohort ile activated-couple cohort
+ayrılmalı.
+Önerdiğim launch hedefleri:
+Metrik
+Benchmark bağlamı
+Atcha ilk
+hedefi
+User D1 — all
+installs
+Social yaklaşık %26–29, kaynak yılı/metodolojiye göre
+değişiyor. 44
+≥ %30
+16
+Metrik
+Benchmark bağlamı
+Atcha ilk
+hedefi
+User D7 — all
+installs
+Social derlemelerinde yaklaşık %9 civarı; güncel aynımetodoloji 2026 değeri doğrulanmadı. 42
+≥ %12
+User D30 — all
+installs
+Genel/social kaynaklarda yaklaşık %3–7 aralığına çok
+duyarlı. 45
+≥ %7
+Activated-pair
+D7
+Doğrudan çift-app benchmark’ı doğrulanmadı
+≥ %25 stretch
+target
+Activated-pair
+D30
+Doğrudan çift-app benchmark’ı doğrulanmadı
+≥ %15 stretch
+target
+Son iki satır sektör benchmark’ı değil, Atcha’nın product-market-quality hedefidir.
+“Activated pair” kesin tanımlanmalı:
+Her iki partner bağlandı + ilk ortak içerikte her iki partner cevapladı + cevaplar
+açıldı.
+Atcha’nın onboarding sorunu nedeniyle bu ayrım kritik. Aksi halde “partner hiç gelmedi” kullanıcılarını
+retention loop’un başarısızlığıyla karıştırırsınız.
+Ana funnel:
+install
+→ account_created
+→ invite_created
+→ partner_joined
+→ first_answer_submitted
+→ first_shared_reveal
+→ notification_permission_granted
+→ second_shared_day
+→ rhythm_started_day3
+→ D7 pair-active
+→ D30 pair-active
+Ek olarak özellikle şu metriği koyardım:
+Partner Activation Rate =
+partner joined within 24h
+invites created
+ve
+Pair Completion Rate =
+couples where both completed today’s item
+couples with at least one partner active today
+Çift uygulamasında bunlar tekil DAU’dan daha teşhis edicidir.
+17
+Notification fatigue alarm metrikleri
+Her hafta şu dashboard birlikte okunmalı:
+push_permission_enabled_rate
+push_opt_out_rate_7d
+notifications_per_active_user_day
+social_push_per_user_day
+reminder_push_per_user_day
+duplicate_push_rate
+stale_push_rate
+notification_open_rate by event
+post_push_completion_rate
+D7 pair retention
+Özellikle stale push rate sıfıra yakın olmalı:
+Kullanıcının zaten yaptığı veya artık anlamını yitirmiş bir şeyi hatırlatan notification /
+toplam notification.
+“Partner cevapladı” geldikten beş dakika sonra “Bugünün sorusunu cevaplamayı unutma” gelmesi
+teknik olarak iki push da başarıyla teslim edilmiş olsa bile ürün açısından hatadır.
+Öncelikler ve ilk doksan gün
+Etki × efor × risk
+Skorları 1–5 ölçeğinde verdim; Etki yüksek iyidir, Efor/Risk yüksek pahalı veya tehlikelidir. Bunlar
+araştırma benchmark’ı değil, Atcha’nın mevcut durumuna göre ürün/mühendislik önceliklendirmesidir.
+İş
+Etki
+Efor
+Risk
+5
+3
+2
+P0 — mağazadan önce
+5
+1
+1
+P0 — hemen
+Notification preference center
+5
+2
+1
+P0
+Contextual permission flow
+5
+2
+2
+P0
+Partner-answered
+suppression/dedupe logic
+5
+2
+2
+P0
+Notification funnel analytics
+5
+3
+1
+P0
+Small + Medium home widget
+4
+3
+2
+P1
+Birlikte Ritim + repair
+4
+3
+3
+P1
+Large widget
+3
+2
+1
+P2
+Gerçek cihaz FCM/APNs E2E
+kanıtı + telemetry
+6–7 reminder rejimini
+1+opsiyonel 1’e indirmek
+18
+Karar
+İş
+Etki
+Efor
+Risk
+Karar
+iOS Lock Screen widget
+3
+2–3
+2
+P2
+Intentional-session Live
+Activity
+2–3
+4
+3
+P3, veri sonrası
+1
+3
+5
+Yapma
+Kullanıcı
+tabanına bağlı
+4
+3
+Huawei HMS-only destek
+kararı sonrası
+4 potansiyel
+4
+3
+Yeterli veri oluşmadan
+yapma
+Android persistent ongoing
+notification
+Huawei Push Kit
+Adaptive/bandit reminder
+timing
+Duolingo’nun contextual-bandit notification seçimi, büyük veri hacminde kişiselleştirmenin nereye
+gidebileceğini gösteriyor; fakat üretimde yalnızca iki çift varken Atcha’nın bunu bugün yapması
+premature optimization olur. Önce delivery, event semantics ve temel funnel kanıtlanmalı. 46
+İlk otuz gün
+İlk ayın hedefi “push var” değil, “push ölçülebilir biçimde çalışıyor” olmalı.
+Backend’de notification state machine kurulmalı; her push notification_id , event type ve
+suppression reason taşımalı. FCM/APNs token lifecycle, permission state ve app version cihaz bazında
+saklanmalı. Firebase BigQuery delivery export etkinleştirilmeli ve stale token temizliği kurulmalı. 32
+Mevcut reminder loop hemen:
+6–7/day
+↓
+1 preferred reminder/day
++
+0–1 conditional evening reminder
+haline getirilmelidir.
+Android 13+ permission flow ve iOS contextual pre-permission yapılmalı; kullanıcıya sistem
+prompt’undan önce notification değerinin ne olduğu ve “günde en fazla iki hatırlatma” sözü açıkça
+verilmelidir. Android 13 permission gereksinimi ve contextual timing kontrolü Android resmi
+dokümantasyonunda tanımlıdır. 11
+Aynı ay içinde iki fiziksel cihazla bütün E2E protokol geçirilmeli. Ardından en az bir Samsung ve bir
+Xiaomi/HyperOS gerçek cihaz eklenmeli. High-priority notification’lar yalnızca görünür sosyal olaylara
+kullanılmalı; Firebase’in yedi günlük deprioritization davranışı nedeniyle silent refresh için high-priority
+istismar edilmemelidir. 29
+Otuzuncu gün launch gate:
+19
+□ Android partner_answered physical-device pass
+□ iOS partner_answered physical-device pass
+□ terminated/background/screen-off pass
+□ permission denied/re-enabled pass
+□ deep link pass
+□ dedupe pass
+□ stale reminder suppression pass
+□ push telemetry dashboard canlı
+□ user notification preference center canlı
+□ habitual reminder ≤2/day
+Bu kutulardan biri kritik olaylarda kırmızıysa Red Flag 2 henüz kapanmış değildir.
+Altmış gün
+İkinci ayın hedefi pasif geri-getirme yüzeyini kurmak olmalı.
+Small ve Medium widget üretime alınmalı. Flutter tarafında ortak WidgetSnapshot , iOS’ta App Group
++ WidgetKit, Android’de Glance uygulanmalı. home_widget koordinasyon katmanı olarak kullanılabilir
+fakat native widget code’un yerini almadığı varsayımıyla plan yapılmalı.
+47
+İlk sürümde widget’ta yalnızca:
+today state
+myAnswered
+partnerAnswered
+rhythmDays
+nextImportantDate
+olsun. Anı fotoğrafı gibi privacy ve cache karmaşıklığı yaratan yüzeyler ikinci iterasyona kalsın.
+Aynı dönemde “Birlikte Ritim” alpha olarak açılmalı:
+Day 1–2: Ritminiz kuruluyor
+Day 3+: Birlikte Ritim görünür
+2 automatic pause / month
+48h reconnect repair
+no blame language
+no partner-name blame push
+JCR’de broken streak’in self-attribution altında daha fazla engagement kaybı yaratması ve repair
+fırsatının broken streak etkisini azaltması nedeniyle repair özelliği streak’ten sonra yapılacak ek özellik
+değil, streak ile aynı release’in parçası olmalıdır. 18
+İlk küçük cohort’tan şu dört segment karşılaştırılmalı:
+20
+push enabled + widget
+push enabled + no widget
+push disabled + widget
+push disabled + no widget
+Bu gözlemsel karşılaştırma nedensellik kanıtlamaz; widget kullanıcıları zaten daha motive olabilir. Daha
+sonra eligibility randomization ile gerçek deney yapılmalıdır. Duolingo’nun widget/streak
+korelasyonundaki aynı selection-bias riski burada da vardır. 48
+Doksan gün
+Üçüncü ayın amacı hangi geri-getirme mekanizmasının incremental value yarattığını bulmak
+olmalı.
+Yeterli trafik oluştuğunda ilk randomized reminder deneyi:
+Kol
+Politika
+A
+Tek kişiselleştirilmiş daily reminder
+B
+Daily reminder + conditional evening rescue
+C
+Partner social triggers var, scheduled daily reminder yok veya daha seyrek
+Ana başarı metriği CTR değil:
+7 günlük çift başına completed shared days
+olmalı.
+Guardrail’ler:
+notification opt-out
+uninstall proxy / inactivity
+pushes per user
+stale push
+negative feedback
+partner imbalance
+Sonraki deney reminder saati üzerinde yapılabilir. Kullanıcıya başlangıçta:
+Sabah / Öğleden sonra / Akşam / Kendin seç
+seçeneği vermek, ML için veri yokken black-box “best send time”dan daha rasyoneldir. Yeterli davranış
+geçmişi oluşunca Duolingo’nun kişiselleştirilmiş reminder yaklaşımına benzer şekilde geçmiş açılma ve
+completion zamanlarından öğrenilebilir. 46
+Live Activity ancak bu aşamada denenmeli ve yalnızca kullanıcı tarafından başlatılan “Bu akşam birlikte
+yapalım” session’ına bağlanmalıdır. Apple’ın Live Activity’yi ongoing, başlangıç/sonu belirli aktiviteler
+21
+için tasarlaması ve yaklaşık sekiz saatlik aktif yaşam sınırı, bütün güne yayılan streak/deadline yüzeyini
+kötü bir eşleşme haline getiriyor. 49
+Doksanıncı günde Red Flag 2’nin gerçekten kapandığını söylemek için benim kriterim şu olur:
+Atcha, desteklediği fiziksel cihazlarda partner event’ini güvenilir biçimde
+notification’a dönüştürüyor; notification izin ve delivery funnel’ını ölçüyor; günlük
+habit push yükü sınırlandırılmış; stale/duplicate push’lar kontrol altında; çift
+uygulamayı açmadan bugünkü durumunu widget’tan görebiliyor; streak kırılması
+suçlayıcı değil ve onarılabiliyor; D7/D30 pair retention notification/widget/streak
+exposure’ıyla birlikte ölçülebiliyor.
+Bu mimaride push “kullanıcıyı uygulamaya geri sürükleyen pazarlama kanalı” olmaktan çıkar; partnerde
+gerçekten bir şey olduğunda haber veren güvenilir sosyal kanal, widget ise sessiz geri-dönüş yüzeyi,
+Birlikte Ritim de ikisini bir davranış döngüsüne bağlayan motivasyon katmanı haline gelir.
+1
+Agapé - The #1 Relationship Wellness App for Couples
+https://www.getdailyagape.com/?utm_source=chatgpt.com
+2
+Paired - App For Couples | The #1 Relationship App
+https://www.paired.com/?utm_source=chatgpt.com
+3
+9
+Time to BeReal.⚠️
+https://help.bereal.com/hc/en-us/articles/7350386715165--Time-to-BeReal?utm_source=chatgpt.com
+4
+46
+“Hi, it's Duo”: Meet the AI behind the meme - Duolingo Blog
+https://blog.duolingo.com/hi-its-duo-the-ai-behind-the-meme/?utm_source=chatgpt.com
+5
+20
+Locket Widget - App Store - Apple
+https://apps.apple.com/us/app/locket-widget/id1600525061?utm_source=chatgpt.com
+6
+Agapé: Feel Close When Apart - Apps en Google Play
+https://play.google.com/store/apps/details?hl=es_DO&id=com.getdailyagape&utm_source=chatgpt.com
+7
+Effects of task interruptions caused by notifications from ... - PMC
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10244611/?utm_source=chatgpt.com
+8
+Rise in 'alert fatigue' risks phone users disabling news notifications, study finds
+https://www.theguardian.com/media/2025/jun/20/increase-alert-fatigue-phone-users-disable-news-notifications-studyfinds?utm_source=chatgpt.com
+10
+How do I enable/disable notifications? - Paired Support
+https://support.paired.com/en/articles/164638-how-do-i-enable-disable-notifications?utm_source=chatgpt.com
+11
+Notification runtime permission | Jetpack Compose
+https://developer.android.com/develop/ui/compose/notifications/notification-permission?utm_source=chatgpt.com
+12
+Asking permission to use notifications - Apple Developer
+https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications?
+utm_source=chatgpt.com
+13
+On or Off Track: How (Broken) Streaks Affect Consumer Decisions
+https://academic.oup.com/jcr/article-abstract/49/6/1095/6623414?utm_source=chatgpt.com
+14
+15
+17
+18
+udspace.udel.edu
+https://udspace.udel.edu/bitstreams/7e3e3b64-8bf2-4527-ac93-94a160358165/download
+22
+16
+How do Streaks work and when do they expire?
+https://help.snapchat.com/hc/en-us/articles/7012394193684-How-do-Streaks-work-and-when-do-they-expire?
+utm_source=chatgpt.com
+19
+‫ تطبيق‬Agapé: Feel Close When Apart - App Store - Apple
+https://apps.apple.com/us/app/agap%C3%A9-feel-close-when-apart/id1507907556?l=ar&utm_source=chatgpt.com
+21
+47
+home_widget | Flutter package - Pub.dev
+https://pub.dev/packages/home_widget?utm_source=chatgpt.com
+22
+Keeping a widget up to date | Apple Developer Documentation
+https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date?utm_source=chatgpt.com
+23
+Manage and update GlanceAppWidget | Jetpack Compose
+https://developer.android.com/develop/ui/compose/glance/glance-app-widget?utm_source=chatgpt.com
+24
+Pushing background updates to your App - Apple Developer
+https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app?
+utm_source=chatgpt.com
+25
+49
+Displaying live data with Live Activities - Apple Developer
+https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities?utm_source=chatgpt.com
+26
+Live Activities | Apple Developer Documentation
+https://developer.apple.com/design/human-interface-guidelines/live-activities?utm_source=chatgpt.com
+27
+Foreground services overview | Background work
+https://developer.android.com/develop/background-work/services/fgs?utm_source=chatgpt.com
+28
+39
+Ensure your Firebase Cloud Messaging notifications reach ...
+https://firebase.blog/posts/2025/04/fcm-on-android/?utm_source=chatgpt.com
+29
+Set and manage Android message priority - Firebase - Google
+https://firebase.google.com/docs/cloud-messaging/android-message-priority?utm_source=chatgpt.com
+30
+FCM Throttling and Quotas | Firebase Cloud Messaging - Google
+https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas?utm_source=chatgpt.com
+31
+Set the lifespan of a message | Firebase Cloud Messaging
+https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan?
+utm_source=chatgpt.com
+32
+Understanding message delivery | Firebase Cloud ... - Google
+https://firebase.google.com/docs/cloud-messaging/understand-delivery?utm_source=chatgpt.com
+33
+Don't kill my app! | Hey Android vendors, don't kill my app!
+https://dontkillmyapp.com/?utm_source=chatgpt.com
+34
+Samsung | Don't kill my app!
+https://dontkillmyapp.com/samsung?utm_source=chatgpt.com
+35
+Xiaomi | Don't kill my app!
+https://dontkillmyapp.com/xiaomi?utm_source=chatgpt.com
+36
+Oppo | Don't kill my app!
+https://dontkillmyapp.com/oppo?utm_source=chatgpt.com
+37
+Huawei | Don't kill my app!
+https://dontkillmyapp.com/huawei?utm_source=chatgpt.com
+38
+Push Kit - Cloud Message Push - Huawei Developer
+https://developer.huawei.com/consumer/en/hms/huawei-pushkit/?utm_source=chatgpt.com
+23
+40
+How to increase push notification opt-in rate: Best practicess
+https://www.pushwoosh.com/blog/increase-push-notifications-opt-in/
+41
+44
+Insights into what makes a good mobile app retention rate | Adjust
+https://www.adjust.com/blog/what-makes-a-good-retention-rate/?utm_source=chatgpt.com
+42
+45
+Mobile app user retention benchmarks broken down by industry
+https://sendbird.com/blog/app-retention-benchmarks-broken-down-by-industry?utm_source=chatgpt.com
+43
+Increase app retention 2026: Benchmarks, strategies & examples
+https://www.pushwoosh.com/blog/increase-user-retention-rate/?utm_source=chatgpt.com
+48
+How we developed our addictive and delightful widget
+https://blog.duolingo.com/widget-feature/?utm_source=chatgpt.com
+24
+

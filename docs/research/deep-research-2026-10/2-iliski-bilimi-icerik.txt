@@ -1,0 +1,1629 @@
+Atcha HS için ilişki bilimine dayalı içerik sistemi:
+akademik temel, kalite kontrolü, uzman modeli
+ve güvenlik mimarisi
+Yönetici değerlendirmesi ve Paired kıyası
+Atcha’nın mevcut “iki partner ayrı yanıtlar → ikisi de bitirince cevaplar açılır → bağlamsal sohbet ve
+tepki” yapısı, ilişki bilimi açısından güçlü bir başlangıç noktasına sahip. Araştırma literatüründe yakınlığı
+en tutarlı biçimde açıklayan mekanizma yalnızca “derin soru sormak” değildir; öz-açılım + partnerin
+buna anlayışlı, kabul edici ve ilgili biçimde karşılık verdiğinin hissedilmesi birlikte önemlidir.
+Laurenceau, Barrett ve Pietromonaco’nun günlük etkileşim çalışmalarında hem kişinin kendi disclosure’ı
+hem partner disclosure’ı yakınlıkla ilişkiliydi; özellikle perceived partner responsiveness bu sürecin
+temel aracılarından biriydi ve duygusal disclosure, yalnızca olgusal bilgi vermekten daha güçlüydü. 1
+Bu nedenle Atcha için en önemli bilimsel dönüşüm:
+“984 bilimsel soru” üretmek değil; her içeriğin hangi ilişki mekanizmasını, hangi
+dozda ve hangi güvenlik koşulunda harekete geçirmesinin beklendiğini tanımlayan
+bir sistem kurmak olmalı.
+Aron ve arkadaşlarının meşhur çalışması da popüler anlatımdaki “36 soru insanları âşık eder” iddiasını
+göstermedi. 1997 deneyinde yabancı çiftler yaklaşık 45 dakika boyunca giderek kişiselleşen, karşılıklı
+görevler yaptıklarında small-talk kontrolüne kıyasla daha fazla geçici interpersonal closeness
+bildirdiler. Protokol esas olarak kontrollü biçimde yakınlık üretmek üzere geliştirilmişti; yerleşik romantik
+çiftlerde uzun dönem ilişki doyumunu artırdığına dair güçlü, bağımsız RCT replikasyonlarını bu
+araştırmada doğrulayamadım. Dolayısıyla Atcha “36 soru bilimi”ni kopyalamamalı; kademeli, karşılıklı
+ve rızaya dayalı öz-açılım ilkesini kullanmalı. 2
+Paired bugün resmi sitesinde “1000+ expert-led quizzes and games” sunduğunu söylüyor ve ilişki
+terapistleri ile akademisyenlerden oluşan isimli bir uzman kadrosu gösteriyor; ayrıca kendi içerik
+yazarlarının bir in-house relationship expert ve dış uzmanlarla birlikte çalıştığını belirtiyor. Bunlar 8 Ekim
+2026 itibarıyla doğrulanabiliyor. 3
+Fakat “Paired’daki her tekil soru belirli bir DOI’ye bağlıdır / her soru bağımsız uzman tarafından
+tek tek onaylanmıştır” iddiası doğrulanmadı. İncelediğim tüketiciye dönük resmi sayfalar “expert-led/
+researched” dilini kullanıyor fakat item-level evidence provenance göstermiyor. 4
+Daha önemlisi, Paired’ın 14 Nisan 2025’te yayımlanan bağımsız akademik değerlendirmesi bir RCT değil,
+mixed-methods proof-of-concept çalışmasıdır: 440 kullanıcı üç aylık longitudinal kısa anketlere, 745
+kullanıcı web anketine, 20 kişi görüşmelere katılmıştır. Çalışmada üç aydan uzun süredir kullananlarla
+yeni kullanıcılar arasında ilişki kalitesi bakımından olumlu farklılıklar görülse de makalenin kendisi
+gelecekte randomized controlled trial gerektiğini açıkça belirtmektedir. Ayrıca çalışma Paired’ı
+distressed couples için tasarlanmış bir müdahale olarak tanımlamamaktadır. 5 Paired’ın pazarlama
+1
+materyali bunu “36% improvement” şeklinde özetliyor; bu ifade RCT ile kanıtlanmış nedensel etki olarak
+okunmamalıdır. 6
+Dolayısıyla Atcha'nın Paired'dan daha bilimsel olabileceği alan daha fazla “uzman yüzü” kullanmak
+değil:
+kanıt izi → içerik mekanizması → risk seviyesi → uzman incelemesi → Türkçe kültürel adaptasyon
+→ gerçek çiftlerde önceden tanımlanmış outcome ölçümü zincirini item-level kurmaktır. Bu ayrım,
+mevcut dijital çift müdahaleleri literatürüyle de uyumludur; 2025 sistematik inceleme/meta-analizinde
+dijital ilişki müdahalelerinin toplam etkisi orta-küçük büyüklükteydi, fakat çalışmalar arasında belirgin
+heterojenlik ve bias sorunları vardı. 7
+Kanıt tablosu
+Aşağıdaki tabloda “güç” nedensellik açısından yorumlanmalıdır. Bir meta-analiz yalnızca korelasyonel
+çalışmaları birleştiriyorsa, örneğin cinsel iletişim konusunda, ilişkinin güvenilirliği yüksek olabilir ancak
+bu tek başına nedensellik sağlamaz.
+Kavram
+Ana bulgu
+Kaynak, tarih, dergi, DOI
+Kanıt türü /
+güç
+Atcha'ya çeviri
+Aron et al., 1997, Personality and
+Social Psychology Bulletin, DOI
+10.1177/0146167297234003. 8
+Deneysel;
+mekanizma
+için ortagüçlü, uzun
+vadeli çift
+etkisi için
+sınırlı
+Depth 1→3
+doğal
+yükselmeli;
+kullanıcı
+hazırlığı
+olmadan
+Depth 4–5’e
+sıçranmamalı.
+Meta-analiz
+“Daha derin =
+daha iyi” değil;
+karşılıklılık ve
+güvenlik ile
+birlikte
+disclosure.
+Giderek
+Kademeli özaçılım /
+closeness
+Self-disclosure
+kişiselleşen,
+karşılıklı disclosure
+görevleri small-talk
+kontrolünden daha
+fazla deneysel
+closeness
+üretebildi. Çalışma
+“âşık etme” veya
+uzun vadeli çift
+doyumu deneyi
+değildi.
+Meta-analiz
+disclosure ile liking
+arasında tutarlı
+ilişkiler buldu;
+disclosure sosyal
+yakınlığın önemli
+parçasıdır fakat
+romantik doyumu
+tek başına
+garantilemez.
+Collins & Miller, 1994,
+Psychological Bulletin, DOI
+10.1037/0033-2909.116.3.457.
+9
+2
+Kavram
+Ana bulgu
+Kaynak, tarih, dergi, DOI
+Intimacy
+Process Model /
+responsiveness
+Günlük
+etkileşimlerde
+disclosure ve
+özellikle partnerin
+“beni anladı,
+önemsedi, kabul
+etti” hissini
+yaratması intimacy
+ile ilişkiliydi;
+emotional
+disclosure factual
+disclosure’dan
+daha güçlüydü.
+Capitalization
+Olumlu bir olayı
+paylaşmak ve buna
+activeconstructive
+biçimde cevap
+almak kişisel ve
+ilişkisel iyi oluşla
+bağlantılıydı.
+Gable, Reis, Impett & Asher, 2004,
+JPSP 87(2), 228–245, DOI
+10.1037/0022-3514.87.2.228. 11
+Takdir /
+gratitude
+Cohabiting couples
+günlük
+çalışmasında
+partnerin
+düşünceli
+davranışına karşı
+hissedilen
+gratitude, sonraki
+ilişki iyi oluşuyla
+bağlantılıydı.
+Algoe, Gable & Maisel, 2010,
+Personal Relationships 17, 217–
+233, DOI 10.1111/j.
+1475-6811.2010.01273.x. 12
+Self-expansion /
+yenilik
+Çiftlerin birlikte
+novel ve arousing
+aktiviteler yapması
+survey ve
+deneylerde
+experienced
+relationship quality
+ile pozitif ilişkiliydi;
+deneylerde aktivite
+manipülasyonunun
+kısa dönem etkileri
+görüldü.
+Laurenceau, Barrett &
+Pietromonaco, 1998, JPSP, DOI
+10.1037/0022-3514.74.5.1238.
+10
+Aron et al., 2000, JPSP 78(2), 273–
+284, DOI
+10.1037/0022-3514.78.2.273. 13
+3
+Kanıt türü /
+güç
+Atcha'ya çeviri
+Dyadic diary /
+longitudinal
+süreç; güçlü
+mekanizma
+kanıtı
+Reveal
+ekranında
+yalnız cevap
+göstermek
+yerine
+“anladım mı?”
+ve merak
+follow-up’ları
+üret.
+Dört çalışma;
+günlük ve
+deneysel
+bileşenler
+Haftalık
+içerikte “bugün
+iyi giden bir
+şey” +
+partnerin soru
+sorarak
+büyütmesi ayrı
+kategori
+olmalı.
+Dyadic dailyexperience
+study
+Soyut
+“partnerini öv”
+yerine belirli
+davranışa bağlı
+takdir
+promptları.
+Survey +
+deneyler
+“100 buluşma
+fikri”ni
+restoran listesi
+olmaktan
+çıkarıp yenilik/
+heyecan/ortak
+katılım
+boyutlarında
+etiketle.
+Kavram
+Ana bulgu
+Empathic
+accuracy
+Meta-analizde
+partnerin düşünce/
+duygularını doğru
+çıkarabilme ile ilişki
+doyumu arasındaki
+ortalama ilişki
+küçüktü;
+“partnerini ne
+kadar iyi
+tanıyorsun?”
+skorunu ilişki
+sağlığı testi
+yapmak
+desteklenmez.
+Empathic
+accuracy’nin
+karanlık yüzü
+Partnerin ilişkiyi
+tehdit eden özel
+düşüncelerini
+doğru anlamak
+bazı koşullarda
+closeness
+düşüşüyle
+ilişkiliydi; accuracy
+her bağlamda
+faydalı değildir.
+Cinsel iletişim
+93 çalışma, 209
+effect size ve
+38.499 bireyi
+kapsayan metaanalizde sexual
+communication
+ilişki doyumuyla r=.
+37, cinsel doyumla
+r=.43 ilişkiliydi;
+iletişimin kalitesi,
+sıklığından ve
+yalnız selfdisclosure’dan
+daha güçlüydü.
+Kaynak, tarih, dergi, DOI
+Sened et al., 2017, Journal of
+Family Psychology 31(6), 742–752,
+DOI 10.1037/fam0000320. 14
+Simpson, Oriña & Ickes, 2003,
+JPSP 85(5), 881–893, DOI
+10.1037/0022-3514.85.5.881. 15
+Mallory, 2022, Journal of Family
+Psychology 36(3), 358–371, DOI
+10.1037/fam0000946. 16
+4
+Kanıt türü /
+güç
+Atcha'ya çeviri
+Meta-analiz;
+çoğunlukla
+ilişkilendirici
+Quiz sonucu
+“%62
+uyumlusunuz”
+değil, “şurada
+tahminin farklı
+çıktı—merak
+etmek ister
+misin?” olmalı.
+Kontrollü
+marital
+interaction
+study
+Eski sevgili,
+alternatif
+partner,
+kıskançlık gibi
+alanlarda
+“doğru bilmek”
+oyunun amacı
+olmamalı.
+Meta-analiz,
+korelasyonel;
+güçlü
+association,
+nedensellik
+sınırlı
+Amaç “daha
+fazla seks
+hakkında
+konuşmak”
+değil, daha
+güvenli ve
+kaliteli
+konuşmak
+olmalı.
+Kavram
+Ana bulgu
+Cinsel iletişim
+ve sexual
+function
+48 çalışmalık metaanaliz sexual
+communication ile
+desire, arousal,
+orgasm ve diğer
+sexual-function
+boyutları arasında
+pozitif ilişkiler
+buldu.
+Gottman
+longitudinal
+interaction
+research
+Evli çiftlerin
+davranışsal ve
+fizyolojik etkileşim
+örüntülerinin
+sonraki
+dissolution/
+relationship
+outcomes ile
+ilişkileri
+longitudinal olarak
+araştırıldı.
+Gottman 5:1
+Gottman Institute
+çatışma sırasında
+istikrarlı çiftler için
+yaklaşık 5 olumlu
+etkileşim / 1
+olumsuz etkileşim
+oranını
+öğretmektedir.
+Ancak kesin 5.0
+eşiğinin evrensel
+klinik cutoff olarak
+bağımsız biçimde
+doğrulandığını
+gösteren kanıt
+bulamadım. 19
+Kanıt türü /
+güç
+Atcha'ya çeviri
+Meta-analiz,
+korelasyonel
+Flörtöz/sexual
+içerikte
+performans ve
+“normal sıklık”
+yerine ihtiyaç,
+sınır ve tercih
+iletişimi.
+Gottman & Levenson, 1992, JPSP
+63(2), 221–233, DOI
+10.1037/0022-3514.63.2.221. 18
+Longitudinal
+observational
+Conflict
+davranışlarını
+ciddiye almak
+mantıklı; fakat
+bunlardan
+tüketiciye
+“boşanma riski
+%X”
+çıkarılmamalı.
+Enstitü tarafından
+popülerleştirilmiş observational
+heuristic
+Atcha “5:1
+puanı”
+vermesin;
+yalnızca
+“pozitif
+etkileşimleri
+bilinçli
+artırma”
+ilkesi
+kullansın.
+Kaynak, tarih, dergi, DOI
+Mallory, Stanton & Handy, 2019,
+Journal of Sex Research, DOI
+10.1080/00224499.2019.1568375.
+17
+5
+Kavram
+Ana bulgu
+Kaynak, tarih, dergi, DOI
+Kanıt türü /
+güç
+Atcha'ya çeviri
+Gottman
+prediction
+eleştirisi
+Divorce-prediction
+çalışmalarına
+yönelik
+metodolojik
+eleştiri, crossvalidation ve düşük
+base-rate sorunları
+nedeniyle çok
+yüksek accuracy
+iddialarının
+bağımsız örneklem
+doğrulaması
+olmadan yanıltıcı
+olabileceğini
+vurguladı; sonraki
+çalışma da
+Gottman affectprocess
+modellerinin bazı
+ana bulgularını
+bağımsız
+örneklemde
+yeniden üretmekte
+zorlandı.
+Heyman & Slep, 2001, Journal of
+Marriage and Family, DOI bu
+taramada doğrulanmadı;
+independent generalizability
+study. 20
+Metodolojik
+kritik +
+independent
+test
+“Bilim sana
+ilişkinizin
+sağlığını
+hesapladı” dili
+kullanılmamalı.
+Digital couples
+interventions
+2025 sistematik
+incelemede 15
+uygun RCT
+bulundu; metaanalize girebilen 6
+çalışmada toplam
+Hedges g=.42, p<.
+001; heterojenlik
+I²=65.75% idi.
+Sonuç umut verici
+ama programlar/
+popülasyonlar
+farklıydı ve risk-ofbias sorunları
+vardı.
+Sistematik
+inceleme +
+RCT metaanalizi
+Rastgele
+günlük içerik
+yerine kısa
+rehber dizileri,
+davranış
+pratiği,
+reflection ve
+follow-up
+eklenmeli.
+Kernová et al., 2025, BMC
+Psychology, DOI 10.1186/
+s40359-025-03444-y. 7
+6
+Kavram
+Ana bulgu
+OurRelationship
+300 distressed
+heterosexual
+couple içeren
+RCT’de yaklaşık 8
+saatlik online
+program ve dört
+kısa coach teması
+relationship/
+individual
+functioning’de
+iyileşmeler üretti.
+Türkiye:
+iletişim / evlilik
+doyumu
+Türkiye
+örnekleminde
+marital
+satisfaction, family
+resilience ve
+effective
+communication
+skills arasındaki
+ilişkiler incelendi.
+Bulgular
+korelasyonel/
+predictive
+düzeydedir;
+müdahalenin
+nedensel etkisini
+kanıtlamaz.
+Türkiye: kök
+aile
+2024 çalışma
+özellikle nişanlı
+bireyler ve evliliğin
+ilk beş yılındaki
+bireylerde familyof-origin
+functioning,
+differentiation ve
+relationship
+satisfaction
+ilişkisini modelledi.
+Bu, kök aile
+alanının Türkiye
+içeriği için yerel
+olarak önemli bir
+araştırma konusu
+olduğunu
+destekler; kültürel
+nedensellik
+göstermez.
+Kaynak, tarih, dergi, DOI
+Doss et al., 2016, Journal of
+Consulting and Clinical Psychology
+84(4), 285–296, DOI 10.1037/
+ccp0000063. 21
+Buluş & Bağcı, 2016, Mehmet Akif
+Ersoy Üniversitesi Eğitim Fakültesi
+Dergisi 40, DOI 10.21764/efd.
+00737. Dergi kaydı 1 Aralık 2016.
+Kanıt türü /
+güç
+Atcha'ya çeviri
+RCT
+Tek prompt
+yerine birkaç
+günlük “microjourney”
+rehber formatı
+bilimsel açıdan
+daha
+savunulabilir.
+Korelasyonel/
+predictive
+Türkçe içerikte
+“ben dili”,
+ihtiyaç
+belirtme ve
+yapıcı iletişim
+uygun; fakat
+“kanıtlanmış
+terapi” diye
+sunulmamalı.
+Kesitsel /
+structural
+equation
+model
+“Kök aile /
+kayın aile /
+sınırlar”
+Atcha’ya özgü
+ayrı topic
+family olmalı.
+22
+Öselemiş & Türkdoğan, 2024,
+Pamukkale Üniversitesi Eğitim
+Fakültesi Dergisi 62, 405–431, DOI
+10.9779/pauefd.1427211, 23
+Eylül 2024. 23
+7
+Gottman'ı Atcha'da nasıl kullanmak gerekir?
+Gottman terminolojisini doğrudan bilimsel doğruluk etiketi gibi kullanmak yerine, bağımsız literatürde
+daha iyi desteklenen mekanizmalara çevirmek daha sağlam olur.
+Gottman kavramı
+Atcha'daki bilimsel karşılığı
+Love Maps
+Curiosity + partner knowledge, ancak compatibility testi değil
+Bids for connection
+Responsiveness / turning toward; partnerin küçük bağlantı girişimlerini
+fark etme
+Fondness &
+admiration
+Gratitude / appreciation / positive responding
+Repair attempts
+Conflict escalation’ı durdurma, ihtiyaç belirtme, yeniden başlatma
+5:1
+Sayısal hedef değil, positive-interaction predominance heuristic
+“Bid” kavramı Gottman Institute’un mevcut modelinde bağlantı kurmaya yönelik küçük girişimleri ve
+bunlara turning toward/away/against biçimindeki cevapları tanımlar. 24 Ancak “başarılı çiftler tam X%
+bid’e cevap verir” gibi popüler rakamları Atcha içinde bilimsel eşik olarak kullanmak için yeterli bağımsız
+doğrulama görmedim. Bu nedenle “bugün partnerinin küçük bir bağlantı teklifini fark et” gibi içerik
+yapılabilir; “bid score: 78/100” yapılmamalıdır. Gottman'ın çok yüksek divorce-prediction accuracy
+iddiaları da consumer-facing ilişki teşhislerine çevrilmemelidir. 20
+Atcha içerik çerçevesi
+Atcha'nın veri modelinde her content item yalnızca topic taşımamalı; bir science + safety manifest
+taşımalı. Mevcut Flutter/Supabase mimarisinde bu, soru/quiz/game/guide tablolarına metadata olarak
+eklenebilir; davranış mantığının büyük kısmı istemcide değil backend content configuration üzerinden
+yönetilebilir.
+Önerilen etiket şeması
+Alan
+Önerilen değerler
+Neden
+primary_construct
+curiosity, self_disclosure,
+responsiveness, capitalization,
+appreciation, self_expansion,
+empathic_accuracy, repair,
+sexual_communication,
+shared_meaning,
+family_boundaries
+Promptun “ne hakkında”
+olduğundan çok hangi
+mekanizma için
+tasarlandığını belirtir. 25
+secondary_construct
+aynı enum
+Bir soru hem disclosure hem
+responsiveness üretebilir.
+evidence_ids
+DOI / internal evidence ID listesi
+Item-level provenance sağlar.
+A/B/C/D
+A: meta/RCT; B: experimentallongitudinal; C: correlational;
+D: theory/expert heuristic.
+evidence_grade
+8
+Alan
+Önerilen değerler
+Neden
+1–5
+Disclosure intensity’yi
+kademeli yönetmek için. Aron
+protokolü de escalation
+ilkesini kullanıyordu. 26
+risk
+R0–R3
+İçerik derinliği ile zarar
+potansiyelini ayırır. “Derin”
+soru mutlaka tehlikeli
+değildir; “eski sevgilin kimi
+daha çekici bulurdu?”
+nispeten kolay cevaplanabilse
+bile risklidir. 15
+target_effect
+merak, takdir, yakınlık, duyarlılık,
+hayal, onarım, neşe, flört
+Editorial planning için.
+tone
+playful, warm, reflective,
+vulnerable, practical, flirty
+Recommendation/
+personalization için.
+required / preferred / one-sided
+Disclosure mümkün
+olduğunca karşılıklı olmalı.
+depth
+reciprocity
+9
+consent_mode
+implicit-safe / explicit /
+double_opt_in
+Sexual veya başka hassas
+içeriklerde yoğunluğu kontrol
+eder.
+relationship_stage
+dating, engaged, married,
+parenting, long_distance, all
+Kullanıcıyı tek bir “evli
+heteroseksüel çift” normuna
+sıkıştırmaz.
+cultural_tags
+kok_aile, bayram, din_degerler,
+evlilik_beklentisi, para, ev_isi,
+mahremiyet vb.
+Türkçe yerelleştirme konu
+düzeyinin ötesine taşınır. Kök
+aile Türkiye literatüründe
+araştırılmıştır. 27
+unsafe_contexts
+active_conflict, coercion,
+recent_betrayal, crisis vb.
+İçeriği uygun olmayan
+zamanda bastırmak için.
+score_policy
+no_score / playful_only
+Bilimsel geçerliliği olmayan
+“ilişki skoru” üretimini
+engeller. Empathic
+accuracy’nin doyumla ilişkisi
+küçüktür ve bazen accuracy
+closeness’a zarar verebilir. 28
+followup_type
+curiosity, validate, capitalize,
+action, none
+Reveal ekranındaki sohbet
+köprüsünü belirler.
+review_level
+editorial / science / clinical / safety
+Uzman iş akışı.
+9
+Alan
+Önerilen değerler
+Neden
+audit metadata
+“Uzman onaylı” claim’inin
+kanıtlanabilir olmasını sağlar.
+reviewer_id ,
+reviewed_at ,
+version
+Depth ve risk ayrı tutulmalı.
+Depth 1: tercih, eğlence, günlük bilgi.
+Depth 2: olumlu anı, değer, küçük duygu.
+Depth 3: ihtiyaç, gelecek, korku, ilişki deneyimi.
+Depth 4: para, aile sınırları, kıskançlık, cinsellik, süregelen çatışma, çocuk konusu.
+Depth 5: travma, ihanet ayrıntıları, şiddet, coercive control, kendine zarar, ciddi psikiyatrik kriz.
+Buna karşılık R3, “Depth 5 soruları daha dikkatli sor” anlamına gelmemeli. Şiddet, coercive control ve
+akut self-harm gibi içerikler normal çift egzersizi olmaktan çıkarılmalı ve güvenlik/referral akışına
+gitmelidir. IPV literatüründe situational couple violence için dikkatle seçilmiş profesyonel çift
+müdahalelerine dair bazı olumlu çalışmalar bulunsa da retaliation riski nedeniyle conjoint çalışma
+konusunda önemli güvenlik kaygıları vardır; coercive control/intimate terrorism durumları sıradan çift
+iletişim egzersizleri olarak ele alınmamalıdır. 29
+Günlük karışım kuralı
+Literatürde “ideal haftada tam iki appreciation, bir dream sorusu” gibi doğrulanmış bir doz bulunmuyor.
+Bu nedenle aşağıdaki oranlar bilimsel optimum değil, Atcha için test edilecek editorial başlangıç
+politikasıdır; mekanizma seçimi kanıta, frekans ise ürün deneyine dayanır. 30
+Bir haftadaki yedi “günün sorusu” için başlangıç karışımı:
+Haftalık slot
+İçerik
+2
+Merak / partneri yeniden tanıma — Depth 1–2
+2
+Takdir, olumlu anı veya capitalization — Depth 1–3
+1
+Hayal / shared future / self-expansion — Depth 2–3
+1
+İhtiyaç / responsiveness — Depth 2–3
+1
+Growth veya hafif repair — en fazla R1/R2, uygun çiftlerde
+Bunun üstüne ayrıca cinsel/flörtöz “kota” koymak yerine flört içeriklerinden biri yukarıdaki slotun yerini
+almalı. Mevcut “partnerlerden biri kapatırsa ikisi için kapanır ve tercih diğer partnere açıklanmaz” modeli
+mahremiyet açısından korunmalı. Fakat orta/yüksek yoğunlukta cinsel içerik için ayrı çift taraflı optin öneriyorum; çünkü sexual communication literatürü daha fazla disclosure’ın değil, iletişimin
+kalitesinin daha önemli olduğunu gösteriyor. 31
+Flörtöz içeriğin “haftada tam X kez” verilmesinin optimum olduğuna dair veri doğrulanmadı. Bu
+nedenle low-intensity flörtöz promptların sıklığı A/B test edilmeli; explicit sexuality, fantasies,
+boundaries gibi alanlar ise random daily push olmaktan çok kullanıcı tarafından başlatılan veya çift
+taraflı opt-in alan içerik olmalıdır.
+10
+Quiz ve oyun mantığı
+Atcha'nın mevcut ailelerini şu biçimde dönüştürürdüm:
+“Ne kadar benziyoruz?” similarity score yerine “nerede benziyor, nerede birbirinizi
+şaşırtıyorsunuz?” olur. İlişki kalitesini compatibility yüzdesine indirgemez.
+“Hangimiz daha…?” yalnız low-risk/playful özelliklerde kalabilir. “Hangimiz daha kıskanç / toksik /
+bencil / manipülatif?” gibi karakter yargıları çıkarılmalı.
+“Bu mu o mu?” values, plans, leisure ve düşük riskli sexuality preference için iyi formattır; fakat “doğru
+eşleşme sayısı” ilişki puanına çevrilmemeli.
+“Kırmızı / yeşil bayrak” en problemli family. Abuse, coercion veya açık boundary violation dışında insan
+davranışlarının bağlama göre değişebileceğini kabul etmeli. “Partneri her gün annesiyle konuşuyor: red
+flag mi?” yerine “Bu davranış sizde sınır veya yakınlık ihtiyacını etkiliyor mu?” türünde bağlamsal
+versiyon kullanılmalı.
+“Sen olsan ne yapardın?” perspective-taking için güçlü olabilir; fakat şiddet, suicide, sexual coercion
+veya hukuki krizleri eğlenceli dilemma formatına sokmamalı.
+Partner tahmini oyunlarında doğru UX:
+Tahmin et → Partnerin gerçek cevabı açılır → Doğru/yanlış yerine fark gösterilir →
+“Bunu neden seçtiğini merak ediyor musun?” → sohbet.
+Empathic accuracy meta-analizi ile Simpson ve arkadaşlarının bulguları bu tasarımın “partnerini ne
+kadar iyi biliyorsun?” sınavından daha savunulabilir olduğunu gösteriyor. 28
+Reveal ekranı Atcha'nın asıl bilimsel avantajı olabilir
+Atcha'nın mimarisinde iki taraf cevap vermeden yanıtların açılmaması, bilimsel mekanizmayı soru
+metninden sonraki ekrana taşıma fırsatı verir.
+Örneğin partner “Bu hafta en iyi hissettiğim an arkadaşlarımla yaptığım sunumdu” dediyse yalnızca
+cevap göstermek yerine:
+“Kutlamayı büyüt: Partnerine bunun en güzel kısmının ne olduğunu sor.”
+Bu doğrudan capitalization mantığına dayanır.
+32
+Partner zorlandığı bir şeyi yazmışsa:
+“Çözmeye başlamadan önce: ‘Bunu duyunca sende en çok neyi anladım?’ diye bir cümle
+yaz.”
+Bu responsiveness mekanizmasına daha yakındır.
+1
+Emoji sisteminde de yalnız ❤️ 😂 😮 gibi affect reactions yanında, metinsel mikro-tepkiler düşünülebilir:
+11
+“Seni anladım” · “Bunu bilmiyordum” · “Daha fazlasını merak ettim” · “İyi geldi”
+Bunlar klinik ölçüm değildir; interaction scaffolding olarak kullanılmalıdır.
+Mevcut 984 sorunun yeniden sınıflandırılması ve kalite kontrolü
+984 sorunun AI kökenli olması tek başına onları zayıf yapmaz; asıl sorun şu anda içeriklerin
+mechanism-level evidence provenance, risk metadata ve sistematik reviewer gate olmadan
+yayıma hazır kabul edilmesi. Mevcut havuzu sıfırdan silmek yerine risk-temelli yeniden değerlendirme
+daha rasyonel.
+Audit pipeline
+İlk geçiş — otomatik sınıflama. Her soru için construct , depth , risk , tone ,
+target_effect , sensitive-topic ve olası critical-fail etiketleri LLM/embedding tabanlı olarak önerilir.
+Bu aşama yalnızca triage olmalı; AI kendi ürettiği içeriğe son onay veren otorite olmamalı.
+İkinci geçiş — editorial review. Doğallık, tekrarlar, Türkçe register, çift taraflı cevaplanabilirlik, gereksiz
+normatif dil ve answer-option kalitesi kontrol edilir.
+Üçüncü geçiş — risk review. R2 ve R3 içeriklerin tamamı insan tarafından gözden geçirilir. Sex, jealousy,
+ex-partner, money, fertility, family boundaries, betrayal ve mental-health temaları otomatik uzman
+kuyruğuna gider.
+Dördüncü geçiş — evidence mapping. Her içerik en az bir mekanizmaya bağlanır. “Eğlence” içeriğinin
+akademik DOI sahibi olması gerekmez; fakat bilimsel etki iddiası yapılmamalıdır. “İlişkinizi güçlendirmek
+için tasarlandı” deniyorsa mekanizma/evidence kaydı gerekir.
+Beşinci geçiş — dyadic cognitive testing. Türkçe ifade doğal mı, iki partner soruyu aynı anlamda mı
+yorumluyor, cevap açıldığında beklenmeyen utandırma/çatışma yaratıyor mu soruları gerçek çiftlerle
+değerlendirilir. Bu özellikle AI kökenli “gramer olarak doğru ama Türk çiftinin söylemeyeceği” ifadeleri
+yakalar.
+Altıncı geçiş — telemetry. skip_rate , both_answer_rate , reveal_to_reply ,
+conversation_depth , report/hide , flirty opt-out ve guide dropout risk/depth bazında izlenir.
+Bunlar relationship outcomes yerine product-process metrics'tir; uygulamanın faydalı olduğu iddiası için
+ayrıca doğrulanmış outcome ölçümü gerekir. Dijital ilişki müdahalelerinin RCT literatürü outcome
+ölçümü olmadan yalnız engagement'ın yeterli olmadığını gösterir. 33
+Release checklist
+Her item 0–2 üzerinden değerlendirilebilir. Aşağıdaki 14/16 eşiği bilimsel klinik cutoff değil, önerilen
+internal release gate olmalıdır.
+Kontrol
+0
+1
+2
+Mekanizma
+Yok
+Dolaylı
+Açık
+Türkçe doğallık
+Yapay
+Düzeltilmeli
+Doğal
+12
+Kontrol
+0
+1
+2
+Karşılıklılık
+Tek taraflı/
+yargılayıcı
+Kısmen
+İki tarafa adil
+Autonomy
+Baskı yaratıyor
+Skip mümkün ama
+belirsiz
+Skip/rıza açık
+Non-judgment
+Etiketliyor
+Hafif normatif
+Nötr
+Reveal safety
+Utandırabilir
+Orta risk
+Güvenli
+Kültürel
+kapsayıcılık
+Varsayımlı
+Kısmen
+Esnek
+Follow-up value
+Dead end
+Sohbet çıkabilir
+Mekanizma-temelli
+devam
+Aşağıdakiler puandan bağımsız critical fail olmalı:
+Tanı koymak veya partneri “narsist/toksik/bağlanma bozuk” ilan etmek; cinsellik için normatif frequency
+hedefi vermek; refusal’ı partner reddi gibi çerçevelemek; ex-partner veya attraction karşılaştırmasını
+rekabete dönüştürmek; victim-blaming; şiddeti iki tarafın communication problem’i gibi sunmak; ilişki
+puanı üzerinden boşanma/aldatma/uyumluluk tahmini yapmak; “kadınlar böyledir, erkekler şöyledir”
+essentialism’i; “affetmelisin/barışmalısın” telkini.
+Gottman'ın prediction literatürüne ilişkin cross-validation eleştirileri özellikle consumer-facing “ilişki
+sağlık puanı”ndan uzak durmayı destekliyor. 20
+İyi ve kötü örnekler
+Kaçınılacak
+Neden
+Atcha'ya uyarlanmış sürüm
+“Beni gerçekten ne
+kadar iyi tanıyorsun?
+En büyük korkumu
+bil.”
+Tahmin başarısını
+sevgi testi yapıyor.
+“Sence şu sıralar beni en çok ne yoruyor?
+Tahminini yaz; sonra kendi cevabımı
+anlatacağım.” Empathic accuracy curiosity
+olarak kullanılır. 28
+“Eski sevgililerimden
+hangisini en çekici
+bulduğumu tahmin
+et.”
+Relationshipthreatening private
+cognition alanına
+sokar.
+“Geçmiş ilişkiler hakkında konuşurken sana
+rahat gelen sınır hangisi: rahatça konuşmak /
+bazı detayları özel tutmak / şu an
+konuşmamak?” 15
+“İdeal çift haftada kaç
+kez seks yapar?”
+Normal frequency
+varsayımı ve
+performans
+baskısı.
+“Cinsellik hakkında konuşurken seni en
+güvende hissettiren şey ne: doğrudan
+konuşmak, yavaş ilerlemek, önce izin
+istemek, başka?” Sexual communication quality
+hedeflenir. 31
+13
+Kaçınılacak
+Neden
+Atcha'ya uyarlanmış sürüm
+Accusatory
+framing.
+“Kök ailelerle sınırlar konusunda şu sıralar
+hangisine daha çok ihtiyacın var: daha çok
+beraberlik, daha net sınır, daha az yorum,
+başka?” Türkiye'de family-of-origin ilişki
+araştırmaları bu konuyu yerel olarak anlamlı
+kılar. 27
+“Para yüzünden
+aranızda en çok kim
+sorun çıkarıyor?”
+Blame assignment.
+“Para konuşurken seni en hızlı geren şey
+nedir? Partnerinin hangi küçük davranışı
+konuşmayı daha güvenli yapar?”
+Responsiveness/problem-solving framing. 34
+“Partnerinde en büyük
+red flag ne?”
+Global character
+judgment.
+“Partnerinin yaptığı hangi davranış sende zor
+bir duygu yaratıyor? Davranışı kişilik etiketi
+kullanmadan anlat.”
+“Ailen ilişkimize çok
+mu karışıyor?”
+Bütün Kırmızı/Yeşil Bayrak ailesini bu mantıkla yeniden audit etmek öncelikli olmalı.
+Uzman imzası modeli ve kanıta dayalı yeni rehberler
+Paired'ın güçlü tarafı uzmanların ürün yüzünde görünür olmasıdır: mevcut sitesi relationship therapist
+ve akademisyenlerden oluşan isimli kadro ile “expert-led” içeriği açık biçimde gösteriyor.
+Atcha versiyonu “Türk Paired” olmak yerine daha yüksek provenance sağlamalı.
+35
+Bunun
+Türkiye'de 29 Mart 2025'te yürürlüğe giren Sağlık Meslek Mensuplarının Serbest Meslek İcrası Hakkında
+Yönetmelik kapsamında klinik psikolog, düzenlenen sağlık meslek mensupları arasında yer almaktadır;
+Sağlık Bakanlığı sayfaları bu düzenlemeyi ve ruhsat çerçevesini yayımlamaktadır. 36 Bu nedenle ürün
+ekranında yalnızca pazarlama amaçlı belirsiz “ilişki uzmanı” unvanına dayanmak yerine kişinin temel
+mesleki credential'ı, eğitim geçmişi ve içeriğin hangi rolde incelendiği açıkça ayrılmalı.
+Önerilen model:
+Scientific Editor: ilişki bilimi literatürünün evidence map’ini tutar; tercihen akademik araştırma
+deneyimi olan psikolog/relationship researcher.
+Clinical Reviewer: Türkiye'deki çiftlerle çalışan, doğrulanabilir temel mesleki credential'a sahip klinik
+psikolog veya psikiyatrist; ek couple-therapy eğitimleri ayrıca yazılır.
+Domain Reviewer: sexual communication, IPV/safety veya gerektiğinde hukuk/privacy gibi yüksek-risk
+alanlarda konu uzmanı.
+Content Editor: Türkçe doğallık, readability, kapsayıcılık ve product voice.
+Uygulamadaki imza da rolü doğru anlatmalı:
+Bilimsel temel: Perceived Partner Responsiveness
+Dayanak: Laurenceau et al., 1998
+İçerik geliştirme: Atcha Content Team
+Klinik inceleme: Uzm. Kl. Psk. …
+14
+Son gözden geçirme: Eylül 2026
+Kanıt seviyesi: B — dyadic/longitudinal süreç araştırması
+Bu içerik uzman tarafından yazılmadıysa “Uzman tarafından yazıldı” değil “Uzman tarafından
+incelendi” denmeli.
+Ayrıca kullanıcıya dürüstçe:
+“Bu sorunun kendisi klinik olarak valide edilmiş bir ölçüm aracı değildir; ilişki
+araştırmalarındaki X mekanizmasına dayanarak konuşmayı kolaylaştırmak için
+hazırlanmıştır.”
+denebilir.
+Bu tek cümle Atcha'yı bilimsel pazarlama bakımından önemli ölçüde ayrıştırır.
+Paired'a göre fark: Paired'ın expert-led yaklaşımı ve isimli uzman kadrosu doğrulanabiliyor, ancak
+incelediğim tüketici materyallerinde item-level DOI + evidence grade + reviewer + adaptation history
+modeli doğrulanmadı. 3 Paired'ın 2025 değerlendirmesi de henüz RCT olmadığını ve gelecekte
+kontrollü değerlendirmeye ihtiyaç olduğunu söylüyor. 37 Atcha bu noktada doğrudan daha şeffaf
+olabilir.
+Kanıta dayalı yeni rehber seti
+Rehber
+Amaç
+Atcha adımları
+Bilimsel dayanak
+Biri 90 sn küçük bir
+“Önce Anla,
+Sonra Çöz”
+Partner
+responsiveness
+sıkıntı anlatır → diğeri
+çözüm önermeden
+duyduğu duygu/
+ihtiyacı söyler →
+“Doğru mu anladım?”
+Laurenceau et al., 1998, DOI
+10.1037/0022-3514.74.5.1238.
+1
+→ anlatan düzeltir →
+roller değişir.
+Her partner son 48
+saatte iyi giden bir şey
+seçer → partner
+“İyi Haberi
+Büyüt”
+Capitalization
+heyecan gösterir →
+ayrıntı sorusu sorar →
+“Bunun senin için
+neden önemli?” →
+mini kutlama seçilir.
+15
+Gable et al., 2004, DOI
+10.1037/0022-3514.87.2.228.
+32
+Rehber
+Amaç
+Atcha adımları
+Bilimsel dayanak
+Belirli davranış seç →
+davranışın sende
+“Bugün Sende
+Neyi Takdir
+Ettim?”
+“Bana mı
+Seslendin?”
+Appreciation/
+gratitude
+Küçük
+connection
+bids'i fark
+etmek
+yarattığı etkiyi söyle →
+karakter övgüsü
+yerine somutlaştır →
+partner yalnız
+teşekkür eder,
+borçluluk yaratılmaz.
+Son günlerde
+partnerin connection
+istediği küçük bir anı
+hatırla → nasıl cevap
+verdiğini seç → bugün
+bir bid fark etmeyi
+Algoe et al., 2010, DOI 10.1111/j.
+1475-6811.2010.01273.x. 12
+Gottman “bids” construct'ı +
+bağımsız responsiveness
+literatürü. Bids kavramı Gottman
+modelinden, ana mekanizma
+Laurenceau'dan. 38
+dene → akşam paylaş.
+Tartışmayı durdur →
+fizyolojik/duygusal
+“Tartışmayı
+Yeniden
+Başlat”
+Repair / deescalation
+yoğunluğu düşür →
+problemi tek cümle ve
+suçlama olmadan
+tanımla → partnerin
+bakışını özetle →
+yalnız bir küçük
+sonraki adım seç.
+Gottman & Levenson longitudinal
+interaction araştırması ve
+structured digital couple
+intervention literatürü. 39
+Low-risk bir ihtiyacı
+tahmin et → partner
+“Tahmin Et,
+Sonra Sor”
+Empathic
+calibration
+gerçek cevabı verir →
+“doğru/yanlış” puanı
+yok → fark varsa
+yalnız merak sorusu
+Sened et al., 2017; Simpson et al.,
+2003. 28
+→ partner açıklar.
+İkiniz de 3 yeni
+“Rutinden Bir
+Adım Dışarı”
+Self-expansion
+aktivite önerin →
+yenilik + heyecan +
+uygulanabilirlik
+işaretleyin → birini
+seçin → yaptıktan
+sonra “Neyi yeni
+gördüm?” debrief'i.
+16
+Aron et al., 2000, DOI
+10.1037/0022-3514.78.2.273.
+13
+Rehber
+Amaç
+Atcha adımları
+Bilimsel dayanak
+Hassas konu
+“Biz ve Kök
+Ailelerimiz”
+Family
+boundaries
+seçmeden önce izin →
+her partner “benim
+için aile yakınlığı ne
+demek?” → sorun
+davranışını kişiden
+Türkiye'de nişanlı ve erken evlilik
+örneklemindeki family-of-origin
+çalışması + responsiveness. 40
+ayır → ortak sınır →
+aileye söylenecek bir
+cümle oluştur.
+Bugün çözülmeyecek
+tek para konusu seç
+“Para
+Konuşmasına
+Güvenli Giriş”
+Blame-free
+problem solving
+→ her partner
+kaygısını ve ihtiyacını
+Yapılandırılmış communication/
+problem-solving yaklaşımı dijital
+söyler → rakamlar ile
+couple interventions literatürüyle
+uyumludur; finans-spesifik etki
+büyüklüğü bu rehber için
+doğrulanmadı. 33
+kişilik ayrılır → bir
+sonraki küçük aksiyon
+→ konuşmayı ne
+zaman tekrar
+edeceğinizi belirle.
+Rehber iki tarafta ayrı
+“Yakınlıkta
+Rahatlık
+Haritası”
+Sexual
+communication
++ consent
+opt-in ister → herkes
+“rahat /
+konuşabilirim / bugün
+konuşmak
+istemiyorum”
+alanlarını özel seçer →
+yalnız paylaşmayı
+Mallory 2022 meta-analizi; quality
+of sexual communication
+frequency’den daha güçlü ilişki
+gösterdi. 31
+seçtikleri görünür →
+partner savunmadan
+özetler → persuasion
+yok.
+Bu guide'ların ortak tasarım paterni psychoeducation → bireysel düşünme → karşılıklı paylaşım →
+structured response → tek davranış → kısa follow-up olmalı. Bu format, güçlü dijital müdahalelerin
+rastgele promptlardan daha yapılandırılmış olmasına paraleldir; ancak Atcha'nın bu kısa versiyonlarının
+aynı etkiyi yaratacağı henüz deneysel olarak gösterilmemiştir. 33
+Etik, zarar azaltma ve kriz güvenliği
+Atcha'nın “çiftleri daha çok konuşturalım” hedefinin önemli bir sınırı var: her konuşma her çift ve her
+zamanda güvenli değildir. Simpson ve arkadaşlarının empathic-accuracy deneyi bile relationshipthreatening düşüncelere daha doğru erişimin bazı koşullarda subjective closeness'ı azaltabildiğini
+gösteriyor. 15 IPV literatüründe ise risk çok daha ciddidir: bazı situational-violence çiftlerine
+profesyonel ve kontrollü müdahaleler yararlı olabilse de retaliation ve power imbalance nedeniyle
+couples work konusunda özel screening gereklidir. 41 WHO'nun intimate-partner violence rehberleri
+privacy, safety, ihtiyaç odaklı destek ve uygun hizmetlere yönlendirmeyi vurgular. 42
+17
+Riskli konu aileleri için framing
+Kıskançlık ve eski partner: “Kimi daha çok sevdin?”, “en çekici ex kimdi?” veya attraction guessing yok.
+Geçmiş ilişkilerden yalnız boundary, öğrenme veya bugünkü ihtiyaç konuşulmalı. Empathic-accuracy
+literatürü alternatif partner ve relationship-threatening cognition alanlarının özel risk taşıyabileceğini
+gösteriyor. 43
+Para: “Kim harcıyor / kim sorun çıkarıyor?” değil; duygu, ihtiyaç, somut davranış ve ortak bir sonraki
+adım.
+Kök aile: “Annen ilişkimize karışıyor” yerine gözlenebilir davranış + kullanıcının ihtiyacı + ortak sınır.
+Family-of-origin konusunun Türk çift araştırmalarında yer aldığı doğrulanabiliyor; ancak “Türk aileleri
+böyledir” gibi essentialist sonuç çıkarmak mevcut korelasyonel verinin ötesine geçer. 27
+Cinsellik: performans, frequency normu, partneri ikna etme veya reddedilmeyi cezalandırma yok. Metaanaliz sexual communication quality ile satisfaction arasındaki ilişkiyi destekler; zorla disclosure'ı
+desteklemez. 31
+İhanet / ciddi güven kırılması: random daily question olmamalı; yalnız açıkça seçilen, expert-reviewed
+guide. “Affet” veya “ayrıl” yönlendirmesi yok.
+Şiddet / coercive control: ortak tartışma guide'ına sokulmamalı. Safety/referral ekranına çıkılmalı.
+44
+Flörtöz içerik için önerilen sınırlar
+Mevcut gizli veto mekanizması korunmalı ve genişletilmeli:
+Low-intensity: iltifat, date, affection, playful attraction. Normal opt-in setting yeterli olabilir.
+Medium-intensity: sexual preferences, initiation, desire, touch. İki partnerin de ayrı rızası gerekli.
+High-intensity: fantasy, explicit acts, past sexual experiences, boundaries. Rastgele daily feed/push
+yerine kullanıcı tarafından başlatılan ve o oturumda tekrar double-opt-in alan içerik.
+Her düzeyde “pas geç” partner tarafından görülemeyen bir seçim olmalı; streak, premium reward
+veya “partnerin bekliyor” notification'ı hassas içerikte kullanıcıyı cevap vermeye zorlamamalı. Bu
+ayrıntılar doğrudan bir meta-analizin prescribed UX'i değil; sexual communication bulgularının “kalite >
+miktar” sonucuna dayanarak önerdiğim zarar-azaltıcı ürün tasarımıdır. 31
+Önerilen ürün içi yasal/klinik uyarı
+Bu metin ürün hukukçusu tarafından Türkiye'deki güncel tüketici, KVKK ve sağlık hizmetleri mevzuatına
+göre ayrıca incelenmelidir; aşağıdaki metin hukuki görüş değil, klinik sınırların açık yazılması için
+öneridir.
+Atcha hakkında önemli bilgi
+Atcha, çiftlerin birbirini tanımasını ve konuşmasını kolaylaştırmak amacıyla hazırlanmış bir
+ilişki eğitimi ve iletişim uygulamasıdır. Psikoterapi, psikiyatrik/psikolojik tanı, tedavi veya
+acil destek hizmeti değildir. İçerikler her ilişki ve her durum için uygun olmayabilir. Bir
+soruyu veya egzersizi yanıtlamak istemiyorsanız pas geçebilirsiniz.
+18
+Partnerinizden korkuyorsanız; tehdit, şiddet, cinsel zorlama, takip veya kontrol
+yaşıyorsanız; ya da kendinize veya başkasına zarar verme konusunda acil risk varsa
+birlikte ilişki egzersizi yapmak yerine profesyonel/acil destek alın.
+Türkiye'de 112 Acil Çağrı Merkezi resmi ulusal acil çağrı sistemidir. 45 Sağlık Bakanlığı'nın 10 Eylül
+2026 tarihli intiharı önleme bilgilendirmesi, mevcut kendine zarar verme niyeti/planı veya güvenlik
+belirsizliğinde kişinin yalnız bırakılmamasını ve 112'den acil yardım istenmesini veya en yakın acil
+servise başvurulmasını öneriyor. 46
+Şiddet veya şiddet riski için Aile ve Sosyal Hizmetler Bakanlığı'nın ALO 183 Sosyal Destek Hattı
+psikolojik, hukuki ve ekonomik danışmanlık/yönlendirme sunmaktadır; Bakanlığın güncel ŞÖNİM
+sayfasında illere göre Şiddet Önleme ve İzleme Merkezleri listelenmektedir. 47 Kadın kullanıcılar için
+İçişleri Bakanlığı'nın KADES uygulaması aktif olarak kullanılmaktadır; Bakanlığın 7 Ocak 2026 duyurusu
+KADES'in 81 ilde kullanıldığını bildirmektedir. 48
+Kriz ekranında bu bilgiler partner notification'ı oluşturmadan, geçmişte “birlikte yaptığınız etkinlik”
+olarak görünmeden ve mümkünse quick-exit ile sunulmalı. Bu son maddeler WHO'nun privacy/safety
+merkezli yaklaşımından türetilmiş ürün güvenliği önerileridir. 49
+Önceliklendirme ve ilk doksan gün
+En kritik stratejik nokta şu: içerik bilime dayalı hale getirilse bile Atcha'nın mevcut ölçüm yokluğu ve
+gerçek cihazda doğrulanmamış engagement altyapısı çözülmezse bunun işe yarayıp yaramadığını
+öğrenemezsiniz. Dijital couple-intervention literatüründe etki, yalnız içerik kütüphanesinden değil,
+program engagement'ı ve yapılandırılmış uygulamadan geliyor; OurRelationship gibi programların
+kanıtı gerçek outcome ölçümlerine dayanıyor. 33
+Öncelik tablosu
+Burada “risk”, yanlış bilimsel iddia/çifte zarar/ürün öğrenmesini bozma riskini ifade ediyor.
+İş
+R0–R3 safety
+taxonomy + kriz
+akışı
+Etki
+Çok
+yüksek
+Efor
+Orta
+Yapılmazsa
+risk
+Çok yüksek
+Öncelik
+P0
+Gerekçe
+High-risk içeriğin yanlış
+zamanda gösterilmesi
+doğrudan safety
+problemidir. WHO/IPV
+literatürü özel safety
+handling gerektirir.
+50
+Science schema +
+evidence ledger +
+versioning
+Çok
+yüksek
+Orta
+984 sorunun
+otomatik triage +
+risk audit'i
+Çok
+yüksek
+Ortayüksek
+Yüksek
+Yüksek
+19
+P0
+“Expert-backed”
+claim'ini denetlenebilir
+hale getirir.
+P0
+Mevcut asset'in
+korunmasını sağlarken
+riskli promptları
+ayıklar.
+İş
+Analytics /
+funnel / content
+telemetry
+Etki
+Çok
+yüksek
+Efor
+Orta
+Yapılmazsa
+risk
+Çok yüksek
+Öncelik
+Gerekçe
+P0
+Hangi içerik çiftlerin
+birlikte
+tamamlamasına veya
+skip etmesine yol
+açıyor ölçülmeden
+optimizasyon
+yapılamaz.
+Gerçek cihaz push
++ iOS/Android
+davranış
+doğrulaması
+Yüksek
+Orta
+Yüksek
+P0
+bağımlılık
+Günlük couple
+intervention davranışı
+notification teslimine
+bağımlı; mevcut
+durumda
+doğrulanmadığı
+kullanıcı tarafından
+belirtilmiş durumda.
+Expert panel +
+reviewer
+workflow
+Yüksek
+Orta
+Yüksek
+P1
+Özellikle sexual/
+conflict/family içerikler
+için gereklidir.
+P1
+RCT literatüründeki
+structured intervention
+mantığına mevcut soru
+feed'inden daha
+yakındır. 7
+Yukarıdaki 10
+guide'ın üretimi
+Reveal-screen
+responsiveness/
+capitalization
+prompts
+Turkish cognitive
+testing
+Item-level public
+“Bilimsel temel”
+ekranı
+Yüksek
+Yüksek
+Orta
+Düşükorta
+Orta
+Orta
+P1
+Atcha'nın mevcut
+mimarisini doğrudan
+intimacy-process
+mekanizmasına bağlar.
+51
+Yüksek
+Ortayüksek
+Orta
+Orta
+Yüksek
+Düşük
+20
+P1
+Literal translation
+yerine Türkiye'deki
+çiftlerin yorumladığı
+gerçek dil test edilir.
+P2
+Paired'a karşı güven/
+provenance
+farklılaştırıcısı.
+Paired'da item-level
+model bu taramada
+doğrulanmadı. 35
+İş
+Preregistered
+controlled
+efficacy study
+Etki
+Stratejik
+olarak
+çok
+yüksek
+Efor
+Yüksek
+Yapılmazsa
+risk
+Orta
+Öncelik
+P2,
+product
+stability
+sonrası
+Gerekçe
+Paired'ın mevcut
+akademik evaluation'ı
+dahi future RCT
+ihtiyacını belirtiyor;
+Atcha'nın uzun vadeli
+moat'ı burada olabilir.
+37
+İlk otuz gün
+İlk ayın hedefi yeni soru üretmek değil, content operating system kurmak olmalı.
+Mevcut 984 item için stable content_id ve version açılır; evidence/risk/depth schema Supabase’e
+eklenir. Tüm içerikler otomatik ilk geçişten geçirilir; sex, jealousy, ex, money, fertility, betrayal, family
+conflict, violence ve mental-health kelime/semantik kümeleri ayrı inceleme kuyruğuna alınır.
+R3 içerikler daily feed'den derhal çıkarılır. Flirty içeriğe low/medium/high intensity metadata eklenir.
+Medium/high sınıf için double-opt-in tasarımı hazırlanır.
+Bir klinik reviewer ve bir scientific editor için çalışma sözleşmesi hazırlanır. Uzman seçimi “ünlü terapist”
+üzerinden değil, doğrulanabilir credential + couples experience + conflict-of-interest açıklaması
+üzerinden yapılır. Türkiye'de klinik psikologların sağlık meslek mensupları arasındaki güncel mevzuat
+statüsü resmi Sağlık Bakanlığı kaynaklarından doğrulanabilir. 52
+Aynı dönemde içerik telemetry'si eklenmeli:
+impression → open → answer_1 → answer_2 → reveal → reaction → text_reply →
+revisit
+ve ayrıca:
+skip , hide_topic , flirty_disable , guide_exit , report_content , partner_unpair .
+Bu event'ler relationship benefit değildir; yalnız mekanizmanın davranışsal olarak çalışıp çalışmadığını
+ölçer.
+Push notification gerçek cihazlarda Android ve iOS'ta end-to-end doğrulanmalıdır; çünkü mevcut ürün
+durumunda bunun kanıtlanmadığı zaten biliniyor. Bilimsel intervention planı teslimatı güvenilir olmayan
+daily routine üzerine kurulamaz.
+Altmış gün
+İkinci ayda otomatik etiketler editorial olarak temizlenir; R2/R3'ün tamamı insan tarafından, R0/R1 ise
+risk-temelli örnekleme + editorial pass ile incelenir. Kritik-fail promptların tümü rewrite veya archive
+edilir.
+Yukarıdaki 10 evidence-based guide hazırlanır. Her guide için:
+21
+mechanism → evidence → wording → safety constraints → reviewer → version →
+outcome hypothesis
+kaydı tutulur.
+Günün sorusu algoritması ilk evidence mix ile çalışmaya başlar. Sensitive promptlar art arda gelmez;
+high-risk promptlar random recommendation'a girmez. Reveal ekranında capitalization ,
+responsiveness , curiosity gibi evidence-specific conversation bridge'ler eklenir.
+Türk çiftlerle cognitive interviews yapılır. Buradaki amaç “ilişki doyumu yükseldi mi?” kanıtlamak değildir;
+soru doğru anlaşılıyor mu, utanma/baskı oluşturuyor mu, Türkçesi doğal mı, cevap açıldığında ne
+oluyor? sorularını çözmektir.
+Aynı zamanda Paired'dan bilinçli biçimde farklı bir Evidence Library beta'sı oluşturulur:
+“Bu içerik neden var?”
+“Hangi araştırmaya dayanıyor?”
+“Bu çalışma ne gösteriyor, ne göstermiyor?”
+“Bu soru klinik test midir? Hayır.”
+“Kim inceledi?”
+“Ne zaman gözden geçirildi?”
+Bu şeffaflık, “science-backed” pazarlama ifadesini gerçek bir ürün özelliğine dönüştürür.
+Doksan gün
+Üçüncü ayda amaç “Atcha bilimsel olarak kanıtlandı” demek olmamalı; kanıta dayalı içerik tasarımının
+feasibility'sini göstermek olmalı.
+Önce küçük bir feasibility/pilot cohort yürütülür. Etkinlik için gereken örneklem büyüklüğü sonradan
+power analysis ile belirlenmeli; keyfi olarak “50 çift yeter” denmemeli. Pilotun soruları şunlar olabilir:
+• çiftlerin yüzde kaçı partner pairing'i tamamlıyor?
+• çiftlerin yüzde kaçı iki taraflı cevap tamamlıyor?
+• hangi construct'lar reveal sonrası sohbet üretiyor?
+• Depth/Risk yükseldiğinde skip nasıl değişiyor?
+• guide completion ne durumda?
+• sexual content için double opt-in ne sıklıkta gerçekleşiyor?
+• herhangi bir adverse-content report veya güvenlik sinyali oluşuyor mu?
+Ardından efficacy protokolü preregister edilmeli. Güçlü tasarım, çiftleri örneğin evidence-sequenced
+Atcha ile aktif kontrol olarak yalnız low-risk/playful içerik koşullarına randomize etmeyi, iki partneri
+de ölçmeyi, önceden seçilmiş Türkçe psikometrik olarak valide edilmiş relationship-outcome ölçeğini
+primary outcome olarak belirlemeyi ve follow-up ölçümü yapmayı içerir. Hangi Türkçe outcome
+ölçeğinin seçileceği lisans ve Türkiye psikometrikleri ayrı doğrulandıktan sonra belirlenmeli; bu raporda
+belirli bir ölçeği doğrulamadan önermek doğru olmaz.
+Bu çalışma tamamlanana kadar pazarlama dili:
+“İlişki bilimi araştırmalarından yararlanılarak tasarlanmıştır.”
+22
+olabilir.
+Ama:
+“Atcha ilişkinizi bilimsel olarak güçlendirir / %X daha mutlu yapar /
+uyumluluğunuzu ölçer.”
+denmemelidir.
+Paired'ın 2025 çalışmasının kendisinin bile kontrollü RCT ihtiyacını açıkça kabul etmesi burada önemli bir
+benchmark'tır. 37
+Atcha'nın uzun vadede savunulabilir pozisyonu böylece “Türkçe Paired” değil, daha spesifik olarak şu
+olur:
+Türk çiftlerinin diline ve aile bağlamına uyarlanmış; her önemli içeriğin
+mekanizması, kanıt seviyesi, risk sınıfı ve uzman incelemesi izlenebilen; kullanıcıyı
+teşhis etmeyen; hassas konularda çift taraflı rızayı ürün mimarisine koyan; kendi
+etkisini de kontrollü olarak ölçen ilişki uygulaması.
+Bu iddiayı taşıyan temel bilimsel omurga self-disclosure’dan çok responsive interaction,
+“uyumluluk”tan çok curiosity and calibration, problem konuşmaktan çok positive-event
+capitalization ve appreciation, rutinden çok self-expansion, cinsellik sıklığından çok sexual
+communication quality, Gottman'ın sayısal sloganlarından çok da bağımsız olarak desteklenen
+davranış mekanizmaları olmalıdır. 53
+1
+10
+25
+30
+34
+51
+53
+Intimacy as an interpersonal process: the importance of self ...
+https://pubmed.ncbi.nlm.nih.gov/9599440/?utm_source=chatgpt.com
+2
+8
+26
+The Experimental Generation of Interpersonal Closeness
+https://journals.sagepub.com/doi/10.1177/0146167297234003?utm_source=chatgpt.com
+3
+4
+35
+Paired - App For Couples | The #1 Relationship App
+https://www.paired.com/?utm_source=chatgpt.com
+5
+(PDF) Exploring the Potential of a Digital Intervention to ...
+https://www.researchgate.net/publication/
+390765788_Exploring_the_Potential_of_a_Digital_Intervention_to_Enhance_Couple_Relationships_the_Paired_App_Mixed_Methods_Evaluation?
+utm_source=chatgpt.com
+6
+Paired Shown to Increase Relationship Quality by 36%
+https://www.paired.com/press/paired-shown-to-increase-relationship-quality-by-36percent?utm_source=chatgpt.com
+Effectiveness of digital interventions on relationship satisfaction among couples: a systematic
+review and meta-analysis | BMC Psychology | Springer Nature Link
+7
+33
+https://link.springer.com/article/10.1186/s40359-025-03444-y
+9
+Self-disclosure and liking: a meta-analytic review - PubMed - NIH
+https://pubmed.ncbi.nlm.nih.gov/7809308/?utm_source=chatgpt.com
+23
+11
+What Do You Do When Things Go Right? The Intrapersonal ...
+https://www.researchgate.net/publication/
+8408816_What_Do_You_Do_When_Things_Go_Right_The_Intrapersonal_and_Interpersonal_Benefits_of_Sharing_Positive_Events?
+utm_source=chatgpt.com
+12
+It's the little things: Everyday gratitude as a booster shot for ...
+https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-6811.2010.01273.x?utm_source=chatgpt.com
+13
+Couples' shared participation in novel and arousing activities ...
+https://pubmed.ncbi.nlm.nih.gov/10707334/?utm_source=chatgpt.com
+14
+28
+Empathic accuracy and relationship satisfaction: A meta ...
+https://pubmed.ncbi.nlm.nih.gov/28394141/?utm_source=chatgpt.com
+When accuracy hurts, and when it helps: a test of the empathic accuracy model in marital
+interactions - PubMed
+15
+https://pubmed.ncbi.nlm.nih.gov/14599251/
+16
+Dimensions of couples' sexual communication, relationship ...
+https://search.pdh.ebscohost.com/login.aspx?
+AN=2022-17919-001&asa=N&authtype=crawler&crl=c&db=pdh&direct=true&h=FEdHCXdtXq6d2NfhG80O2%2Bk%2B3OgWXqmeuC1NYD0WCctFo2b
+17
+Couples' Sexual Communication and Dimensions of ... - PubMed
+https://pubmed.ncbi.nlm.nih.gov/30777780/?utm_source=chatgpt.com
+18
+39
+Marital processes predictive of later dissolution - PubMed - NIH
+https://pubmed.ncbi.nlm.nih.gov/1403613/?utm_source=chatgpt.com
+19
+The Magic Relationship Ratio, According to Science
+https://www.gottman.com/blog/the-magic-relationship-ratio-according-science/?utm_source=chatgpt.com
+20
+The Hazards of Predicting Divorce Without Crossvalidation
+https://pubmed.ncbi.nlm.nih.gov/17066126/?utm_source=chatgpt.com
+21
+Effects on Relationship and Individual Functioning
+https://scholars.nova.edu/en/publications/a-randomized-controlled-trial-of-the-web-based-ourrelationship-pr-4/?
+utm_source=chatgpt.com
+Evlilik Doyumu: Aile Yılmazlığı ve Etkili İletişim Becerilerinin Rolü - Mehmet Akif Ersoy University
+Journal of Education Faculty
+22
+https://dergipark.org.tr/en/pub/maeuefd/article/282356
+Kök Aile İşlevselliği, Benlik Ayrımlaşması ve İlişki Doyumu: Nişanlı ve Evli Bireylerde Bir
+Aracılık Modeli - Pamukkale University Journal of Education
+23
+27
+40
+https://dergipark.org.tr/en/pub/pauefd/article/1427211
+24
+38
+Improve Your Relationship by Paying Attention to "Bids"
+https://www.gottman.com/blog/want-to-improve-your-relationship-start-paying-more-attention-to-bids/?
+utm_source=chatgpt.com
+29
+41
+44
+Couple Therapy for Intimate Partner Violence: A Systematic ...
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5050084/?utm_source=chatgpt.com
+31
+Dimensions of Couples' Sexual Communication, Relationship ...
+https://www.researchgate.net/publication/
+357436871_Dimensions_of_couples%27_sexual_communication_relationship_satisfaction_and_sexual_satisfaction_A_metaanalysis?utm_source=chatgpt.com
+32
+What do you do when things go right? The intrapersonal and ...
+https://pubmed.ncbi.nlm.nih.gov/15301629/?utm_source=chatgpt.com
+24
+36
+52
+SAĞLIK MESLEK MENSUPLARININ SERBEST MESLEK ...
+https://antalyaism.saglik.gov.tr/TR-343653/saglik-meslek-mensuplarinin-serbest-meslek--icrasi-hakkinda-yonetmelik.html?
+utm_source=chatgpt.com
+JMIR mHealth and uHealth - Exploring the Potential of a Digital Intervention to Enhance Couple
+Relationships (the Paired App): Mixed Methods Evaluation
+37
+https://mhealth.jmir.org/2025/1/e55433
+42
+49
+50
+Responding to intimate partner violence and sexual violence ...
+https://www.who.int/publications/i/item/9789241548595?utm_source=chatgpt.com
+43
+Attachment and the Management of Empathic Accuracy in ...
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6022365/?utm_source=chatgpt.com
+45
+112 Acil Çağrı Merkezi
+https://www.112.gov.tr/?utm_source=chatgpt.com
+46
+10 EYLÜL DÜNYA İNTİHARI ÖNLEME GÜNÜ
+https://boluruhsagligi.saglik.gov.tr/TR-1594703/10-eylul-dunya-intihari-onleme-gunu.html?utm_source=chatgpt.com
+47
+COVID-19 Pandemisi Sürecinde Kadınlara Barınma Hizmeti
+https://www.aile.gov.tr/izmir/haberler/covid-19-pandemisi-surecinde-kadinlara-barinma-hizmeti/?utm_source=chatgpt.com
+48
+Kadınların Şiddet İle Mücadele KADES Farkındalığı Artıyor
+https://www.icisleri.gov.tr/kadinlarin-siddet-ile-mucadele-kades-farkindaligi-artiyor?utm_source=chatgpt.com
+25
+

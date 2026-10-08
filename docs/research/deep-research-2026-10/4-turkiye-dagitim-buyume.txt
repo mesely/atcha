@@ -1,0 +1,1332 @@
+Atcha HS: Türkiye’de İlk 1.000 → 10.000 Çifte
+Dağıtım ve Büyüme Stratejisi
+Araştırma kesiti: 8–9 Ekim 2026. Mağaza sıralamaları, fiyatlar ve uygulama metadata’ları dinamik
+olduğu için “güncel” ifadeleri bu araştırma kesitini anlatır. Sensor Tower rakamları sağlayıcının
+tahminidir; şirketlerin denetlenmiş finansal/indirme verisi değildir. Türkiye özelinde Paired, Agapé ve
+Widgetable’ın kesin indirme ve gelir rakamlarını açık, güvenilir kaynaklardan doğrulayamadım; bunları
+aşağıda doğrulanmadı olarak işaretliyorum.
+Yönetici kararı
+Atcha’nın dağıtım problemi bir “daha fazla içerik üretme” problemi değil. Bugünkü ürün bağlamına göre
+zaten yaklaşık 984 aktif Türkçe soru, 40 rehber ve 100 buluşma fikri var. İlk 1.000 çifte kadar ana
+darboğazlar sırasıyla mağazada olmamak → partner aktivasyon sürtünmesi → ölçüm eksikliği →
+paylaşılabilir acquisition loop eksikliği → içerik üretiminin dışarıdan görülememesi.
+Bu nedenle Atcha’yı Türkiye’de “ilişki uygulaması” gibi soyut bir kategoriyle değil, çok daha kolay anlaşılır
+bir davranışla konumlandırmak gerekir:
+“Önce ayrı cevaplayın. Sonra birlikte açın.”
+Bu mesaj hem günün sorusunu hem quizleri hem oyunları açıklıyor; ayrıca Paired ve Agapé’de
+doğrulanmış olan “iki taraf ayrı cevaplar, sonra reveal olur” ürün modeline oturuyor. Agapé’nin mevcut
+mağaza açıklaması da günlük soru ve iki taraf cevapladıktan sonra reveal mekanizmasını merkeze
+koyuyor; Paired ise günlük sorular, quizler ve ilişki içerikleriyle benzer bir rutin kuruyor. 1
+Kategori önerim: Apple’da primary Lifestyle , Google Play’de Lifestyle . Paired Türkiye App
+Store’da Lifestyle; Lovewick, Cozy Couples ve Flamme de Lifestyle kullanıyor. Between ve Widgetable
+Social Networking’i seçmiş; Agapé ise Health & Fitness altında. Atcha’nın açık sosyal ağı, yabancılarla
+eşleşmesi veya genel amaçlı messenger’ı olmadığı için Social Networking ürünü yanlış zihinsel modele
+sokuyor; Entertainment ise quiz tarafını anlatırken Anılar, önemli günler, rehberler ve günlük ilişki
+rutinini daraltıyor. Bu son tercih Atcha’ya özgü stratejik çıkarımdır. Apple, primary ve secondary
+kategorilerin ürünü doğru tanımlamasını istiyor. 2
+Red flag 1’i kapatmak için ana growth unit “install” değil, activated couple olmalı. Çünkü
+Atcha’da starter kullanıcının partnerini getirmesi ikinci bir install üretir ama yeni bir çift üretmez. Klasik
+viral katsayıyı yanlış yorumlamamak önemli:
+Kpair-completion = P (invite sent) × P (partner joins ∣ invite) × P (first joint reveal ∣ joined)
+Bu, ilk kullanıcının partnerini aktive etme katsayısıdır.
+Gerçek çift-bazlı viral katsayı ise:
+Kcouple = referral/share actions per active couple × P (another couple starts) × P (that couple activates)
+1
+Örneğin yalnızca matematiği göstermek için, aktif çift başına iki referral × %20 starter conversion ×
+%60 pair activation = 0,24 yeni aktive çift / mevcut çift eder. Bu bir sektör benchmark’ı veya forecast
+değildir.
+İlk 1.000 çifte kadar Atcha’nın acquisition funnel’ı şu olmalı:
+store/social exposure → ilk kullanıcı install → partner daveti → partner install → eşleşme → ilk
+ortak reveal → D7’de tekrar ortak reveal → privacy-safe paylaşım → yeni çift.
+Bunun sonucunda ilk yapılması gereken growth feature streak veya widget değil, şu dört parçadır:
+ölçüm + partner bekleme ekranı + çalışan deep-link davet + share/referral kartı.
+Widget daha sonra güçlü bir büyüme yüzeyi olabilir. Widgetable Türkiye App Store’da şu anda Social
+Networking listesinde #20 ve Türkçe destekliyor; ayrıca Appfigures, Widgetable’ın Haziran 2023’te
+yaklaşık 35 bin olan ortalama günlük indirmesinin Temmuz 2023’te 152 binlik tepe gördüğünü ve
+yaklaşık 5 Temmuz’dan sonraki büyüme döneminde 356 bin indirme topladığını tahmin etmişti. Ancak
+bu Widgetable sıçramasının TikTok tarafından tetiklendiğini doğrulayan sağlam bir kaynak bulamadım;
+Widgetable-TikTok nedenselliği doğrulanmadı. 3
+Pazar ve segmentler
+Türkiye’de doğrudan “couples apps” için kamuya açık güvenilir bir kategori-TAM verisi yok. Bu yüzden
+Tinder/Bumble/Azar gibi dating uygulamalarının verisini Atcha’nın pazar büyüklüğüymüş gibi kullanmak
+yanlış olur. Yine de adjacent demand açısından Türkiye’de mobil ilişki/dating ürünlerine hem yüksek
+kullanım hem de ödeme davranışı olduğunu gösteriyor.
+Sensor Tower’ın Q3 2025 Türkiye tahminlerinde Tinder’ın haftalık geliri dönem içinde yaklaşık 190 bin
+ABD doları tepe, aktif kullanıcı sayısı yaklaşık 800 bin; Bumble’ın haftalık geliri yaklaşık 115–120 bin
+dolar, aktif kullanıcı kitlesi yaklaşık 300 bin seviyesinde raporlandı. Aynı veri setinde SUGO haftalık
+yaklaşık 160–174 bin dolar gelir ve 94 bin indirmeye kadar çıkan haftalar görmüş. Bunlar Atcha geliri için
+forecast değildir; yalnızca Türkiye mobil kullanıcısının relationship/social discovery kategorilerinde
+ödeme yapabildiğine dair adjacent evidence’dır. Sensor Tower, Ekim 2025. 4
+Daha güncel bir kullanım sinyali olarak Similarweb’in 6 Ekim 2026 Türkiye Android Dating
+sıralamasında Bumble #1, Tinder #2, OkCupid #3, Badoo #4 ve Hinge #5; 3 Ekim 2026 top-grossing
+Dating sıralamasında Tinder #1, happn #2 ve Bumble #3 görünüyordu. Bu da yine couples-app TAM’i
+değil, dating kategorisinin güncel mağaza rekabetidir. 5
+Türkiye’de 18+ sosyal dağıtım için Instagram ve TikTok özellikle mantıklı. DataReportal’ın Digital 2026:
+Turkey raporu, 2025 sonu reklam araçlarında Instagram erişiminin Türkiye’deki 18+ yetişkinlerin
+%92,1’ine eşdeğer olduğunu; TikTok’un ise Türkiye’de 18+ yaklaşık 44,9 milyon kullanıcı kimliği
+raporladığını belirtiyor. Bunlar kesin MAU sayıları değil, platformların reklam erişim tahminleridir; fakat
+Atcha’nın ilk organik creator kanallarını neden Instagram Reels + TikTok etrafında kurması gerektiğini
+destekler. 6
+Türkiye Aile Yapısı Araştırması 2021’de kadın ve erkekler için “uygun ilk evlilik yaşı” sorusunun en büyük
+cevap grubu 25–29 yaş aralığıydı; erkekler için %51,0, kadınlar için %47,8. Bu, Atcha’nın 18–35 hedefinde
+“sevgili → nişanlı → yeni evli” geçişinin aynı lifecycle içerisinde düşünülmesini mantıklı kılıyor; ancak bu
+2
+veri tüm 18–35 yaş grubunun ilişki davranışlarını tek başına açıklamaz. TÜİK/Aile araştırması, 2021 saha
+verisi, 2022 yayımlanması. 7
+A) Segment önceliklendirme
+Aşağıdaki skorlar Atcha için stratejik skorlamadır; pazar istatistiği değildir. “İhtiyaç” günlük birlikte
+kullanım gerekçesini, “organik dağıtım” paylaşılabilirliği, “partner friction” davetin psikolojik zorluğunu
+ifade ediyor.
+Segment
+Ciddi
+sevgililer,
+yaklaşık 18–
+30
+İhtiyaç
+Organik
+dağıtım
+Retention
+potansiyeli
+Partner
+friction
+5/5
+5/5
+4/5
+3/5
+Öncelik
+Atcha mesajı
+P1
+“Birbirinizi
+gerçekten ne kadar
+tanıyorsunuz?”
+Uzak
+mesafe
+ilişkiler, 18–
+35
+5/5
+4/5
+5/5
+2/5
+P1
+“Aynı yerde
+olmasanız da aynı
+soruya cevap
+verin.”
+Nişanlı /
+yeni evli,
+yaklaşık 23–
+35
+4/5
+3/5
+5/5
+2/5
+P1/P2
+“Her gün birbirinizi
+biraz daha
+keşfedin.”
+Çok yeni /
+casual ilişki
+3/5
+5/5
+3/5
+5/5
+P3
+“İlk buluşmalardan
+sonra konuşacak
+yeni şeyler.”
+Birinci acquisition persona “Türkiye’deki bütün çiftler” olmamalı. İlk creative’lerde iki wedge
+öneriyorum: ciddi sevgililer ve uzak mesafe çiftleri. Between’in ürün tanımı özellikle özel mesajlaşma,
+fotoğraf/video ve special-day özelliklerini çift bağlamında sunuyor; Agapé’nin bugünkü
+konumlandırması da “feel close when apart” temasını kullanıyor. Bu iki benchmark, uzak mesafenin
+couples-app için doğal bir use case olduğunu gösteriyor. 8
+Nişanlı/yeni evli segmentini ikinci creative hattı yapmak doğru olur: burada “flörtöz oyun” yerine
+birbirini tanıma, ortak gelecek, aile, para, ev hayatı, rutinler, özel günler öne çıkarılabilir. Bu,
+Atcha’nın mevcut rehber ve soru paketlerine mimari olarak zaten uyuyor.
+Muhafazakârlığı ayrı bir “persona” gibi modellemeyi önermiyorum; sevgili, nişanlı, yeni evli ve uzak
+mesafe segmentlerinin her birinde farklı hassasiyet seviyeleri olabilir. Ürün bunu içerik seviyesiyle
+çözmeli.
+Bugünkü “flörtöz varsayılan açık, taraflardan biri kapatırsa kapanır ve tercih gizlidir” modelinde
+gizlilik tarafı değerli; fakat growth + store-safety açısından varsayılanı değiştirmek daha güvenli:
+Romantik → Flörtöz → Yetişkin şeklinde üç seviye kullanın. Yeni kullanıcıyı Romantik seviyede
+başlatın. Her partner kendi tercihini özel olarak seçsin; çiftin içerik seviyesi iki tercihin minimumu olsun.
+Diğer taraf “partnerin yetişkin içeriği kapattı” mesajını görmesin.
+3
+Bu yalnızca kültürel positioning meselesi değil. Apple’ın 2026 age-rating tanımlarında sık “mature or
+suggestive themes” 16+ seviyesine, sık sexual content/nudity ise 18+ seviyesine çıkabiliyor. Paired’ın
+Türkiye App Store kaydı şu anda 18+, Agapé 16+, Widgetable 13+. Google Play ise cinsel tatmin amacı
+taşıyan içerikleri yasaklıyor ve UGC içindeki incidental sexual content için default filtering ve minors
+restriction istiyor. Apple, erişim 8–9 Ekim 2026; Google Play, erişim 8–9 Ekim 2026. 9
+Atcha zaten 18–35’i hedeflediği için launch döneminde ürün onboarding’ini 18+ hedeflemek, adult/
+spicy katmanı açıkça opt-in yapmak ve store metadata’sında “18+ ateşli oyun” gibi bir acquisition vaadi
+kullanmamak en düşük riskli yol.
+Rakiplerde Türkçe boşluğu
+Türkiye storefront’larında önemli bir localization açığı var:
+Uygulama
+TR storefront
+kategorisi
+Türkçe desteği
+Güncel sinyal
+TR iOS: 18+, 4,5 / 133 rating; Google Play
+listing’i global 8M download iddiası
+taşıyor. 10
+Paired
+Lifestyle
+Türkçe
+listelenmiyor
+Agapé
+Health & Fitness
+İngilizce
+TR iOS: 16+, 4,6 / 104 rating.
+Between
+Social
+Networking
+iOS’ta Türkçe
+listelenmiyor
+TR iOS: 4+, 4,6 / 271 rating.
+Widgetable
+Social
+Networking
+Türkçe var
+TR iOS: #20 Social Networking, yaklaşık
+20 bin rating, 4,9. 13
+11
+12
+Türkiye’ye özgü veya Türkçe metadata kullanan daha küçük uygulamalar ise doğrudan “Çift
+Uygulaması”, “Çift Soruları”, “İlişki Testi”, “Sevgili Oyunu” ifadelerini title/subtitle düzeyinde
+kullanıyor: Together – Çift Uygulaması, Date Night: Çift Soruları, Closer: Günlük çift soruları, 99+ Çift
+Uygulaması, Friends & Lovers: İlişki Testi, Just Ask: Çift Soruları ve Duet/Çift Soruları ve Oyunları bunlara
+örnek. Erişim 8–9 Ekim 2026. 14
+Bu nedenle Atcha’nın farklılaşması yalnız “Türkçe olması” olmamalı; daha güçlü ifade:
+Türkçe-first + iki taraf cevaplamadan açılmayan daily ritual + quiz/oyun + cevabın
+içinden başlayan sohbet + anılar.
+Türkiye’de Paired/Agapé/Widgetable’ın tam ülke bazlı downloads/revenue değerleri güvenilir açık
+kaynaktan doğrulanmadı. Ayrıca App Store Türkiye’de Lifestyle/Social/Entertainment kategorilerinin
+eksiksiz güncel Top chart tablosunu açık ve tutarlı bir kaynaktan çıkaramadım; Widgetable’ın #20 Social
+Networking konumu doğrulanabildi. Bu nedenle kategori kararını sahte ranking rakamlarıyla değil,
+product-category fit ve benchmark metadata ile veriyorum. 13
+ASO paketi ve mağaza konumlandırması
+ASO’da en önemli araştırma sonucu bir eksiklik: “çift uygulaması”, “sevgili oyunu”, “çift soruları”,
+“ilişki testi” kelimelerinin Türkiye App Store/Google Play kesin search-volume değerleri kamuya
+4
+açık güvenilir kaynaklardan doğrulanamadı. Bu nedenle burada 20K/50K gibi uydurma hacimler
+vermiyorum.
+Appfigures gibi ASO/data sağlayıcıları keyword tracking ve competitive intelligence sunduğunu
+belirtiyor, fakat Türkiye query-volume datasının tam değerleri hesap erişimi olmadan açık web’de
+görünmüyor. Exact volume kolonunun bir ASO vendor hesabı veya store-ad keyword discovery verisiyle
+launch sonrasında doldurulması gerekir. Appfigures, erişim Ekim 2026. 15
+Buna karşılık competitor metadata bize keyword intent hakkında doğrulanabilir sinyal veriyor: Türkiye
+storefront’unda birden fazla uygulama “çift soruları”, “çift uygulaması”, “ilişki testi” ve “sevgili oyunu”
+ifadelerini doğrudan isimlerinde kullanıyor. 16
+B) Türkçe ASO paketi
+Önerilen isim
+Atcha: Çift Oyunu & Sorular
+27 karakterdir. Apple’ın güncel App Store Connect dokümantasyonu app name alanını en fazla 30
+karakterle sınırlandırıyor; Google Play de app name için 30 karakter sınırı belirtiyor. Apple/Google
+dokümantasyonları, erişim Ekim 2026. 17
+Alternatif A/B adayı:
+Atcha: Çift Soruları
+Bu daha temiz ama “oyun” intent’ini kaybediyor.
+Önerilen Apple subtitle
+Sevgilinle sorular ve oyunlar
+Önerilen Google short description
+Her gün ayrı cevaplayın, birlikte açın: çift soruları, quizler ve oyunlar.
+Google Play short description için güncel limit 80, full description için 4.000 karakter; Google ayrıca
+metadata’da tekrarlanan/ilgisiz keyword stuffing’den kaçınılmasını istiyor. Ekim 2026. 18
+Apple keyword seti için başlangıç havuzu
+sevgili, çift, ilişki, sorular, oyun, quiz, test, buluşma, randevu, partner, uzak mesafe, aşk
+Bu liste search-volume sıralaması değildir.
+5
+Keyword /
+query
+Kamuya açık TR
+volume
+Intent
+çift soruları
+Doğrulanmadı
+Çok yüksek
+ürün
+eşleşmesi
+sevgili
+oyunu
+çift oyunu
+Atcha
+önceliği
+Kanıt
+P1
+Rakip title’larında doğrudan
+kullanılıyor. 19
+Doğrulanmadı
+Eğlence +
+couple
+P1
+TR storefront’unda “Aşk Oyunu /
+Sevgili Oyunu”
+konumlandırması var. 20
+Doğrulanmadı
+Ürünün quiz/
+game tarafı
+P1
+Türkçe couple-game metadata
+örnekleri mevcut. 21
+Doğrulanmadı
+Yüksek
+merak / test
+intent
+P1
+Birden fazla Türkçe storefront
+örneği var. 22
+çift
+uygulaması
+Doğrulanmadı
+Category
+intent
+P1
+Together, 99+, Lovipy gibi
+uygulamalar doğrudan
+kullanıyor. 23
+sevgili
+soruları
+Doğrulanmadı
+Long-tail, çok
+yüksek fit
+P2
+Semantik ürün eşleşmesi;
+hacim doğrulanamadı.
+ilişki
+soruları
+Doğrulanmadı
+Daha ciddi
+intent
+P2
+“Relationship questions”
+familyası benchmark ürünlerin
+core use case’i. 1
+uzak mesafe
+ilişki
+Doğrulanmadı
+Küçük ama
+problemintent güçlü
+P2
+buluşma
+fikirleri
+Doğrulanmadı
+Discovery
+intent
+P3
+ilişki testi
+Agapé ve Between ürün
+konumlandırmasıyla uyumlu.
+24
+Lovewick 750+ date ideas;
+Atcha’da 100 fikir mevcut. Rakip
+listing’i Ekim 2026. 25
+Buradaki kritik ASO kararı: “ilişki” kelimesinden çok “yapılacak iş” kelimelerini öne çıkarın. İnsan
+mağazada soyut “ilişkimi geliştireyim” yerine “çift soruları / sevgili oyunu / ilişki testi” arayabilir; bu
+davranışın kesin arama hacmi doğrulanmadığı için bunu hypothesis olarak test etmek gerekir.
+Açıklama taslağı:
+Birbirinizi gerçekten ne kadar tanıyorsunuz?
+Atcha, sevgilinle birlikte kullanabileceğin Türkçe çift uygulaması. Her gün aynı soruya ayrı
+ayrı cevap verin; ikiniz de bitirince cevaplarınızı birlikte açın.
+Günün sorusunu cevaplayın, 5 soruluk quizlerle birbirinizi tahmin edin, “Bu mu O mu?”,
+“Hangimiz daha…”, kırmızı/yeşil bayrak ve farklı çift oyunlarını oynayın.
+Cevabın hemen altında konuşmaya devam edin ve emojiyle tepki verin. Birlikte yapmak
+istediğiniz buluşma fikirlerini keşfedin, kısa rehberlerle yeni sohbetler açın, fotoğraflı
+anılarınızı ve önemli günlerinizi saklayın.
+6
+Önce ayrı cevaplayın. Sonra birlikte görün.
+Atcha’yı partnerine davet göndererek birlikte kullanmaya başla.
+Bu metinde “ilişkinizi güçlendirir”, “bilimsel olarak kanıtlanmıştır”, “terapi”, “uyumluluğunuzu
+ölçer” dememek önemli. Atcha içeriklerinin bugün uzman/terapist imzası olmadığı kullanıcı bağlamında
+belirtilmiş durumda. Agapé’nin aksine araştırma temelli claim’i destekleyen yayımlanmış akademik
+çalışma ve akademisyen ortaklığı bulunuyor; University of Rochester’ın araştırması Agapé’nin günlük
+prompt modelini bir aylık kullanım bağlamında değerlendirdi. Atcha benzer bir claim kullanmak
+istiyorsa önce kendi içerik governance ve araştırma temelini kurmalı. 26
+Altı screenshot sırası:
+Sıra
+Üst mesaj
+Gösterilecek UI
+Growth görevi
+1
+“Her gün birbirinizi biraz daha
+keşfedin”
+Bugün / günün
+sorusu
+İlk 2 saniyede product
+understanding
+2
+“Önce ayrı cevaplayın. Sonra
+birlikte açın.”
+Partner bekliyor →
+reveal
+Atcha’nın unique mechanic’i
+3
+“Birbirinizi ne kadar
+tanıyorsunuz?”
+Quiz / Hangimiz
+daha
+High-intent “couple game”
+4
+“Cevabın içinden sohbete devam
+edin”
+Contextual chat +
+emoji
+“Bir quiz app’i değil” mesajı
+5
+“Buluşmalar, rehberler ve anılar”
+Discover +
+Memories
+Breadth / retention
+6
+“Uzakta olsanız da aynı
+sorudasınız”
+İki partner/reveal UI
+LDR creative wedge
+Screenshot’larda “%87 uyumlusunuz” gibi psikometrik görünen fakat bilimsel temeli olmayan bir
+compatibility skoru kullanmayın. Bunun yerine gerçekten hesaplanan oyun sonucunu söyleyin: “Bu tur
+4/5 aynı seçtiniz.”
+Video varsa ilk creative, insanların telefon tuttuğu lifestyle reklamı değil ürünün kendi reveal anı
+olmalı. Apple, App Preview’ların uygulamanın gerçek içeriğini göstermesini ve preview’ların her yaşa
+uygun olmasını istiyor; bu nedenle flörtöz/yetişkin içerik App Preview’da bulunmamalı. Apple, erişim
+Ekim 2026. 27
+Google Play de store listing’in genel kitleye uygun olmasını, short/full description ve preview asset’lerin
+ürünü doğru temsil etmesini istiyor. 18
+Dağıtım motoru ve rakiplerden dersler
+Paired: “viral hack”ten çok positioning + content authority + dağıtım
+Paired Ekim 2020’de piyasaya çıktı. TechCrunch’ın 27 Mayıs 2021 haberinde 5.000’den fazla “coupledup” kullanıcıya ulaştığı ve 3,6 milyon dolar seed yatırım aldığı bildirildi. Bugünkü Google Play listing’i ise
+global olarak 8 milyon download’dan söz ediyor. 28
+7
+Paired’ın bugün de therapist/academic içerik konumlandırması belirgin; 2022’de The Guardian
+uygulamayı “therapists and academics” tarafından tasarlanan quizler üzerinden pazarlanan bir ürün
+olarak tarif etmişti. 29
+Paired’ın TikTok viral moment’inin growth’ün ana nedeni olduğuna dair güvenilir kaynak
+bulamadım: doğrulanmadı. Dolayısıyla Atcha’nın Paired’dan alması gereken ders “TikTok’a video at”
+değil:
+ürün vaadini tek cümleye indir + içerik otoritesi oluştur + her gün dönülecek bir ritual yarat +
+mağaza/PR yüzeylerini hazırla.
+Atcha uyarlaması: terapist claim’i kopyalamak yerine başlangıçta “Türkçe çift soruları ve oyunları”
+söylemi; ardından ilk 200 yüksek-hassasiyet prompt’u bir psikolog/çift terapisti editoryal kuruluyla
+inceletip “uzman gözden geçirmeli” ayrı paketler oluşturmak.
+Agapé: daily ritual ve credibility
+Agapé’nin Y Combinator profilinde bugün 2 milyondan fazla kişinin ürünü kullandığı belirtiliyor.
+Uygulama, her gün bir soru sunuyor; cevaplar iki kişi de yanıtladıktan sonra açılıyor. University of
+Rochester ekibi Ronald Rogge ile yapılan araştırmada bu dijital müdahaleyi değerlendirdi. Bu evidence
+Atcha için “daily question + reveal” mekanizmasının mantıklı olduğunu destekler, ancak Agapé
+çalışmasının sonucunu Atcha’ya otomatik olarak transfer etmez. 30
+Agapé’nin büyümesinin TikTok’tan kaynaklandığı doğrulanmadı. Kanıtlanan avantajı, research/
+relationship-wellness kimliği ve kolay anlatılan “one question a day” ritual’ı.
+Atcha uyarlaması: “984 soru var”ı pazarlamak yerine:
+“Bugün sevgiline soracağın soru hazır.”
+İçerik sayısı database avantajı; growth mesajı değildir.
+Widgetable ve widget tipi viral ürünler
+Appfigures’ın 21 Temmuz 2023 analizinde Widgetable’ın günlük download tahmini Haziran’daki yaklaşık
+35 binden 152 binlik peak’e çıkmış; 5 Temmuz civarından başlayan sıçramada 356 bin download
+görülmüştü. 31
+Burada viral neden doğrulanmadı. Fakat benzer bir widget ürünü olan NoteIt için Appfigures 4 Şubat
+2022 analizinde TikTok görünürlüğünü açıkça büyümenin bağlamı olarak gösteriyor: uygulama 12
+günde yaklaşık 1,2 milyon global App Store indirmesi toplamış ve TikTok’ta ürünü gösteren videolar
+yayılmıştı. 32
+Atcha açısından ders “Widgetable’ı kopyala” değil. Widget şu an distribution engine’in temel parçası
+olmamalı çünkü iOS build, push doğrulaması ve funnel ölçümü henüz yok. İlk 1.000 aktive çiftte share
+cards işe yararsa, widget P2 olarak şu formda geliştirilebilir:
+“Bugünkü soruyu ikimiz de cevapladık ✓”
+“Partnerin seni bekliyor”
+“Bugünkü seçimimiz: Deniz mi Dağ mı?”
+8
+Private cevap metni lock-screen/widget üzerinde default gösterilmemeli.
+Atcha’ya özgü iki growth loop
+Pair-completion loop
+install → partneri WhatsApp/DM ile davet et → deep link → eşleş → first reveal
+Şu anda partner gelmeden ürünün boş kalması kullanıcı bağlamında bilinen red flag. Bunu yeni bir solo
+ürün inşa etmeden çözün:
+İlk kullanıcı partner gelene kadar üç soruya gizli cevap versin, ilk oynanacak quiz’i seçsin, yıldönümünü
+eklesin ve bir date idea’yı “birlikte yapmak istiyorum” olarak işaretlesin. Partner geldiğinde bunlar ilk
+session’ı hazırlar.
+Davet mesajı generic:
+“Atcha’ya katıl.”
+olmamalı. Daha spesifik:
+“Sana Atcha’da bir soru cevapladım. Cevabımı ikimiz de bitirince görebiliyorsun.”
+Bu, invitation’a merak/unfinished loop ekler ve mevcut reveal mimarisine oturur.
+Couple-to-couple loop
+reveal → privacy-safe share card → Instagram/TikTok/WhatsApp → başka çift →
+install → partner invite → activated couple
+Paylaşım kartlarının örnekleri:
+“Bu tur 5 sorudan 4’ünde aynı düşündük 👀”
+“Hangimiz daha planlı? İkimiz de aynı kişiyi seçtik.”
+“Bu mu O mu: Deniz 3 – Dağ 2”
+Default olarak serbest cevap metnini paylaşmayın. Kullanıcı ayrıca seçerse eklesin. Kartın altında
+küçük “Atcha’da sevgilinle çöz” CTA + pair referral code/deep link olsun.
+“Uyum skoru” yerine “bu tur eşleşme oranı” kullanmak özellikle önemli; ürünün bilimsel relationship
+assessment yaptığı izlenimini yaratmayın.
+Doksan günlük büyüme sistemi
+Türkiye’de Instagram/TikTok’un yetişkin erişimi yüksek olduğu için creator-first acquisition rasyonel;
+DataReportal 2026 sinyalleri yukarıdaki kanal seçimini destekliyor. 6
+Fakat amaç “viral video” değil. Her organik videonun şu deneylerden birine bağlı olması gerekir:
+9
+Birbirimizi ne kadar tanıyoruz?, Hangimiz daha…, aynı anda cevap ver, red/green flag, Bu mu O
+mu, partnerimin cevabını tahmin ediyorum.
+Bunların Türkiye’de Ekim 2026 itibarıyla belirli view hacimlerine sahip “trend” olduğu iddiasını
+doğrulayacak güvenilir hashtag verisi elde edemedim; trend hacimleri doğrulanmadı. Bunları ürüncontent fit’i yüksek creative hypotheses olarak görüyorum.
+Ölçüm: launch’tan önce kurulması gereken event seti
+North-star:
+Weekly Active Couples — son 7 günde iki partnerin de en az bir ortak reveal’e
+katıldığı çift sayısı.
+Minimum event sözlüğü:
+onboarding_started
+onboarding_completed
+invite_created
+invite_shared
+partner_joined
+pair_created
+first_answer_submitted
+first_joint_reveal
+daily_reveal
+quiz_completed
+message_sent
+reaction_sent
+share_card_created
+share_card_shared
+referral_landing
+referral_install
+referral_pair_activated
+push_sent / push_delivered / push_opened
+premium_viewed / purchase_started / purchase_succeeded
+Analytic event property’lerine kullanıcının serbest cevap metnini, chat metnini veya fotoğraf
+metadata’sını taşımayın. Relationship prompt’ları cinsel hayat, sağlık, din veya başka hassas konuları
+açabileceği için content analytics’i mümkün olduğunca question_id , category_id ,
+answered=true seviyesinde tutmak daha güvenli; KVKK’da cinsel hayata ilişkin veri özel nitelikli kişisel
+veri sınıfına girer.
+33
+Launch dashboard:
+Pair completion =
+D7couple =
+first_joint_reveal couples
+starter users
+D0 activated couples active on D7
+D0 activated couples
+10
+Kcouple =
+new activated couples attributed to referrals
+referring activated couples
+Creator metric’i follower veya view değil:
+CP AC =
+creator spend
+attributed activated couples
+olmalı.
+C) Sıfır bütçeli ve düşük bütçeli 90 günlük plan
+Aşağıdaki sayısal eşikler Atcha operating targets’tır; sektör benchmark’ı veya garanti değildir. Amaç
+“iyi mi gidiyoruz?” sorusuna launch öncesinden cevap verecek eşikler koymak.
+Dönem
+Gün 0–
+15
+Gün 0–
+30
+Gün 0–
+30
+Gün
+15–45
+Gün
+20–60
+Kanal
+Taktik
+Sıfır
+bütçe
+Product
+distribution
+Android
+real-device
+closed test
++ iOS build/
+TestFlight
+Founder
+network
+Partner
+invite
+WhatsApp/
+DM deep
+link +
+“cevabımı
+görmek için
+gel” invite
+Evet
+Founder
+seeding
+30–50
+gerçek
+çiftle
+birebir
+onboarding
+Evet
+TikTok/Reels
+Haftada 4–
+6 native
+“çift birlikte
+cevaplıyor”
+video
+Founder/
+team
+üretimi
+Microcreators
+Çift
+creator’lara
+ürün
+içinden
+reaction/
+reveal
+formatı
+Düşük bütçe
+Beklenen
+etki / başarı
+eşiği
+Ölçüm
+—
+Store
+blocker’larını
+kaldır
+Crash, login, pair, push,
+billing test sonucu
+Pair
+completion
+invite→partner
+Evet
+≥%60 hedefi
+Earlyaccess/
+co-create
+11
+join→joint reveal
+—
+İlk qualitative
+friction map
+activation + 7 günlük
+interview
+Editor/UGC
+desteği
+2–3 creative
+formatın
+diğerlerinden
+belirgin
+ayrışması
+profile→store→activated
+couple
+Küçük sabit
+test veya
+performance
+deal
+En az 3
+creator’ın
+tekrar
+edilebilir
+activatedcouple
+üretmesi
+CPAC + D7 by creator
+Dönem
+Gün
+20–60
+Gün
+30–60
+Gün
+30–90
+Gün
+45–90
+Gün
+45–90
+Gün
+60–90
+Gün
+60–90
+Kanal
+Taktik
+ASO
+Türkçe title/
+subtitle/
+screenshot
+sequence
+Sıfır
+bütçe
+Düşük bütçe
+Beklenen
+etki / başarı
+eşiği
+Evet
+ASO tool/
+keyword test
+opsiyonel
+Store-page
+conversion
+baseline +
+iteration
+Ölçüm
+impression→product
+page→install
+Activated
+çiftlerin
+Referral
+“Bu tur 4/5
+aynı
+düşündük”
+share card
+Evet
+—
+Community
+Üniversite
+toplulukları,
+LDR
+toplulukları,
+çift/lifestyle
+sayfaları
+Founder
+outreach
+Küçük
+sponsored
+placement
+Birkaç
+bağımsız
+acquisition
+pocket
+activated couples/source
+Creator
+flywheel
+En iyi
+creator
+formatını
+10–30
+hesaba
+çoğalt
+Outreach
+Harcamanın
+çoğunu
+kazanan
+formatlara
+kaydır
+Tek bir
+creator’a
+bağımlılığı
+azalt
+CPAC dağılımı
+PR
+“Türkçefirst
+couples
+ritual”
+hikâyesi;
+sciencebacked
+claim yok
+Founder
+pitch
+PR hizmeti
+şart değil
+Brand
+search /
+direct traffic
+branded search + direct
+installs
+Seasonal
+Yıldönümü
++ yıl sonu
+share
+template
+Evet
+Creative
+boost
+Organik
+yeniden
+aktivasyon +
+paylaşım
+card share, resurrection
+Referral v2
+Çiftten çifte
+referral
+landing
+page
+Evet
+Evet
+Ölçülebilir
+Kcouple üret
+referral activated
+couples
+12
+≥%10–
+15’inin en az
+bir kart
+üretmesi
+hedefi
+card create/share/
+referral activation
+Dönem
+1K
+sonrası
+Kanal
+Taktik
+Paid
+amplification
+Yalnız
+organikte
+çalışan
+creator/
+creative’i
+scale et
+Sıfır
+bütçe
+—
+Düşük bütçe
+Beklenen
+etki / başarı
+eşiği
+Ölçüm
+Evet
+Paid
+bütçenin
+ürün
+sorununu
+saklamaması
+CPAC vs retained-couple
+value
+Düşük bütçe yaklaşımı: 90 günlük sabit büyük bir medya bütçesi önermiyorum. “Düşük bütçe”yi bir
+test havuzu olarak kullanın: yaklaşık %60 creator deneyi, %25 kazanan organik içeriğin
+amplification’ı, %15 ASO/creative üretim ve keyword-veri araçları. Bu oranlar Atcha için önerilen
+bütçe politikasıdır, Türkiye influencer fiyat benchmark’ı değildir.
+Mikro-influencer seçimini follower sayısından ziyade şu filtreden yapın:
+gerçekten partneriyle içerik üretiyor mu → ekran kaydı/reaction formatına uygun mu →
+yorumlarda çiftler birbirini tag’liyor mu → Atcha’yı bir kez değil üç farklı formatta kullanabilir mi?
+İlk DM:
+“Uygulamamızı tanıtır mısınız?”
+değil:
+“Size 5 soruluk bir çift oyunu hazırlayalım. İkiniz ayrı cevaplayın; videoda sadece sonuçları
+ilk kez gördüğünüz anı çekin.”
+olmalı.
+Bu, advertorial yerine ürünün kendisini content engine yapar.
+Bildirim düzeltmesi
+Mevcut plandaki yaklaşık iki saatte bir 10–22 hatırlatma sistemini launch default’u yapmam. Önce
+gerçek cihaz teslimatı kanıtlanmalı. İlk production baseline:
+bir kullanıcı seçili günlük saat → partner cevapladı event push → gün sonunda cevap
+verilmemişse maksimum bir reminder.
+“Son dört saat, acele et” gibi urgency ancak retention experiment olarak denenmeli. İlişki uygulamasının
+brand tone’u görev yöneticisi gibi hissedilmemeli.
+Push acquisition channel değildir ama acquisition yatırımının retention’a dönüşmesi için gereklidir.
+Android ve iOS için sent/delivered/opened ayrı izlenmeli.
+13
+Sezonlar
+İlk 90 gün Ekim 2026’dan başlarsa 14 Şubat 2027 dönemin dışında kalıyor. Bu yüzden Sevgililer Günü
+campaign’i ilk 90 günün acquisition sonucu değil, ilk 1.000 çiftin scale moment’i olmalı.
+Gün 60–90’da hazırlanacak asset:
+“Sevgililer Günü’ne kadar birbirimizi ne kadar tanıyoruz?”
+14 günlük özel pack
+shareable sonuç kartı
+çift referral landing page
+creator briefing
+Evergreen seasonal engine ise doğrudan mevcut Anılar/önemli günler mimarisinden çıkmalı:
+tanışma yıldönümü → “geçen yıldan bu yana birbiriniz hakkında ne öğrendiniz?” pack → private
+answer → shareable anniversary card.
+Bu, her çiftin farklı tarihte kendi mini-campaign’ini yaratmasını sağlar.
+1.000’den 10.000 çifte geçiş
+1.000’e kadar growth çoğunlukla manual + creator + product invite olmalı. 1.000’den sonra founder
+DMs ölçeklenemez; üç motor kalmalıdır:
+ASO, creator repeatability, couple-to-couple referral.
+10.000’e scale etmeden önce en az iki ardışık acquisition cohort’unda şu dahili gate’leri geçmeyi
+öneriyorum:
+Gate
+Starter → first joint
+reveal
+D7 couple
+retention
+Share-card creation
+Kcouple
+Creator CPAC
+Push
+Atcha launch hedefi
+≥%60
+≥%30–35
+≥%10–15 activated couples
+pozitif ve cohort bazında
+yükseliyor
+retained-couple economics
+ile uyumlu
+real-device end-to-end
+doğrulandı
+Neden
+Ürün ancak partner geldiğinde değer
+üretiyor
+Acquisition’ın boş install’a dönüşmesini
+engeller
+Referral yüzeyinin gerçek kullanımını ölçer
+Organic compounding kanıtı
+LTV henüz bilinmediği için sabit TL
+threshold koymak yanlış
+Retention mekanizmasını production’da
+kanıtlar
+Bu yüzdeler dış benchmark değildir; Atcha’nın go/no-go operating thresholds’udur.
+14
+Mevzuat ve yayın uyumluluğu
+Bu bölüm ürün/mağaza uyumluluğu için teknik araştırmadır; nihai hukuk görüşü yerine Türkiye’de KVKK
+konusunda çalışan bir hukukçu tarafından launch öncesi doküman ve veri akışının kontrol edilmesi
+gerekir.
+D) KVKK kontrol listesi
+Atcha yalnız account metadata işlemiyor; kullanıcı bağlamına göre partner bağlantısı, ilişki sorularına
+yanıtlar, contextual chat, emoji reactions, fotoğraflı anılar ve özel günler de tutuluyor. Bir cevabın kişinin
+cinsel hayatını açığa çıkarması halinde KVKK bakımından özel nitelikli kişisel veri söz konusu olabilir;
+Kanun’un özel nitelikli veri kategorileri arasında cinsel hayat açıkça bulunuyor. KVKK kaynakları. 33
+Bu nedenle “flörtöz içerik” yalnız age-rating UX’i değil, data classification konusu.
+Kontrol
+Launch öncesi durum
+Veri envanteri: hangi tablo/storage bucket hangi veri
+kategorisini tutuyor?
+Zorunlu
+Her kategori için amaç + KVKK işleme şartı
+Zorunlu
+Aydınlatma metni ile açık rızayı tek checkbox’a bağlamama
+Zorunlu tasarım kontrolü
+Açık rıza kullanılan yerde belirli, bilgilendirilmiş ve özgür
+irade
+KVKK rehberi bu unsurları şart
+koşuyor. 34
+Cinsel hayat/diğer özel nitelikli veriler için ayrı risk
+değerlendirmesi
+Zorunlu
+Analytics’e raw answer/chat göndermeme
+Öneri: P0
+Photo/chat erişiminde çift bazlı authorization/RLS testleri
+P0 security
+Account deletion + çift ayrılınca veri davranışı
+P0
+Retention schedule: hesap silme, anı silme, eşleşme bozma
+P0
+Subprocessor listesi
+P0
+Supabase region
+Şu an doğrulanmadı
+Supabase + diğer yabancı processor transfer mekanizması
+P0 hukuk işi
+KVKK’nın yurtdışı aktarım rejimi 1 Haziran 2024’te değişti. Mevcut rejimde önce 5/6. madde işleme şartı
+ve adequacy değerlendirmesi; adequacy yoksa uygun güvencelerden biri aranıyor. Kurumun yayımladığı
+standart sözleşmeler bunlardan biri ve standart sözleşme kullanıldığında Kuruma bildirim mekanizması
+bulunuyor. KVKK, 12 Mart / 1 Haziran 2024 değişiklikleri ve güncel yurtdışı aktarım sayfası. 35
+KVKK’nın yurtdışı aktarım rehberine göre standart sözleşmenin imzalanmasının ardından bildirim için
+beş iş günlük süre öngörülüyor. 34
+Supabase’in güncel dokümantasyonu her projenin primary region’ını seçtiğini ve Central EU
+(Frankfurt) dahil spesifik bölgeler sunduğunu belirtiyor; aynı doküman region selection’ın tek
+başına regulatory compliance kanıtı olmadığını özellikle söylüyor. Supabase Docs, erişim Ekim 2026.
+15
+36
+Supabase’in 1 Ağustos 2026 tarihli DPA’sı, Supabase’i processor olarak tanımlıyor, subprocessors
+kullanabileceğini ve seçili coğrafi bölgede verinin depolanıp ağırlıklı olarak işlenmesini öngörmekle
+birlikte subprocessors/transfer hükümlerini ayrıca düzenliyor. DPA’nın kendi SCC hükümleri ağırlıklı
+olarak EU/Swiss transfer mekanizmasına referans veriyor. 37
+Bu nedenle:
+“Supabase Frankfurt seçtim → KVKK yurtdışı aktarım sorunu bitti” sonucu çıkarılamaz.
+Atcha’nın mevcut Supabase project region’ı doğrulanmadı. Launch öncesi Dashboard’dan region
+kesinleştirilmeli ve şu zincir çıkarılmalı:
+Atcha → Supabase entity → AWS/hosting → auth/email → push → crash reporting →
+analytics → support tools
+Supabase DPA’daki EU SCC hükümlerinin Türkiye KVKK standart sözleşmesine otomatik olarak eşdeğer
+olduğu da doğrulanmadı; bunu varsaymayın. 38
+ETK / ticari ileti
+İYS kendisini hizmet sağlayıcıların güncel ticari elektronik ileti onaylarını kaydettikleri ulusal veri
+tabanı olarak tanımlıyor ve kullanıcıların onay/ret durumlarını yönetmesine izin veriyor. İYS, erişim Ekim
+2026. 39
+Atcha’da iki notification sınıfını teknik olarak ayırın:
+Service/product notification: “Partnerin cevapladı”, “mesaj geldi”, “anı yorumu geldi”.
+Marketing notification: Premium indirimi, Sevgililer Günü kampanyası, re-engagement promotional
+copy vb.
+E-posta/SMS ticari ileti kampanyalarında İYS/onay-ret yükümlülükleri hukukçu ile uygulanmalı. Native
+app push notification’ın ETK/İYS kapsamına hangi koşullarda girdiğini incelediğim resmi
+kaynaklardan kesin olarak doğrulayamadım; push özelindeki hukuki kapsam doğrulanmadı. Bu
+nedenle promotional push için ayrı pazarlama tercihi tutmak en güvenli uygulama olur.
+Mağaza policy kontrolü
+Atcha’nın contextual mesaj ve fotoğraf/yorum özellikleri private olsa da UGC’dir: Google, UGC’yi “en
+azından kullanıcıların bir alt kümesine görünür kullanıcı içeriği” olarak tanımlıyor. Google Play’in güncel
+UGC policy’si Terms of Use kabulü, objectionable content tanımı, moderation ve 1:1 interaction
+ürünlerinde in-app blocking ister. Ekim 2026. 40
+Bu yüzden “zaten sadece sevgililer konuşuyor” yaklaşımı store compliance açısından yeterli değil.
+Atcha’ya uyarlanmış minimum:
+Eşleşmeyi sonlandır
+Bu kullanıcıyı engelle
+Mesaj/fotoğrafı bildir
+16
+Destek/moderation queue
+Terms kabulü
+özellikle abuse/ayrılık senaryosu için eklenmeli.
+Apple’da account creation destekleyen app’in uygulama içinden account deletion sunması gerekiyor.
+Apple ayrıca privacy policy’nin data collection/use, third parties, retention/deletion ve consent
+withdrawal süreçlerini açıklamasını istiyor. Apple App Review, erişim Ekim 2026. 41
+Flörtöz içerik için yaş derecesini pazarlama ekibi manuel olarak “daha düşük” seçmeye çalışmamalı;
+questionnaire dürüst doldurulmalı. Apple’ın güncel rating sistemi mature/suggestive ve sexual content
+sıklığını ayrı değerlendiriyor. 42
+Google Play yayın yolu
+Google’ın güncel kuralına göre 13 Kasım 2023’ten sonra açılan personal developer accounts için
+production erişiminden önce en az 12 tester’ın 14 gün kesintisiz opted-in olduğu closed test
+gerekiyor. Sonrasında production access başvurusu yapılıyor ve test engagement’i, feedback ve
+production readiness soruları yanıtlanıyor. Atcha’nın Play Console hesabının personal/organization türü
+ve creation date’i verilmediği için bu kuralın Atcha hesabına kesin uygulanıp uygulanmadığı
+doğrulanmadı. Google, erişim Ekim 2026. 43
+Atcha sırası:
+Google Play adımı
+Exit criterion
+Internal test
+Login/pair/reveal/chat/photo/push smoke test
+Closed test
+Gerekliyse 12 kişi × 14 gün; gerçek kullanım feedback’i
+Billing sandbox/test
+Purchase → entitlement → partner entitlement → restore/cancel paths
+Data Safety
+Gerçek SDK/veri envanteri ile birebir uyum
+Content rating
+Flirty/adult content doğru beyan
+UGC
+report/block/terms hazır
+Production access
+Test feedback’i ve release readiness cevapları hazır
+Staged rollout
+Crash ve auth/realtime gözlemle
+Closed test kullanıcıları mağaza aramasıyla uygulamayı otomatik bulamayabilir; Google ilgili opt-in/
+store linkinin tester’larla paylaşılmasını açıklıyor. 44
+Push’ın gerçek cihazda doğrulanmamış olması production blocker kabul edilmeli. Bunu useracquisition sonrası keşfetmek, 1.000 çift acquisition’ını retention’sız bırakır.
+App Store yayın yolu
+Apple TestFlight güncel olarak 100 internal tester, uygulama başına 10.000 external tester destekliyor.
+External testing’de ilk build App Review’a gider; sonraki build’lerin her zaman full review gerektirmemesi
+mümkün. Build’ler TestFlight’ta 90 güne kadar test edilebilir. Apple, erişim Ekim 2026. 45
+17
+Atcha sırası:
+Flutter iOS build → signing/capabilities → App Store Connect → internal TestFlight → two-device
+pair flow → external TestFlight → IAP sandbox → App Review submission.
+TestFlight IAP/subscription build’leri sandbox ortamında test edilebiliyor. Apple’ın mevcut
+dokümantasyonu TestFlight uygulamalarında IAP testing için Sandbox Apple Account mekanizmasını
+açıklıyor. 46
+App Review’a tek kullanıcı hesabı bırakmak Atcha için gereksiz risk yaratır. Reviewer’a:
+Account A + Account B
+önceden eşleştirilmiş demo pair
+veya güvenli review/demo mode
+verin. Review Notes’ta şu akışı adım adım yazın:
+A bugün soruyu cevapladı → B cevaplıyor → cevaplar açılıyor → contextual message →
+premium ekranı.
+“Çiftten biri satın alır, ikisi kullanır” entitlement modelinin mağaza tarafından bu spesifik
+implementasyonuyla onaylanacağı doğrulanmadı. Review Notes’ta model net anlatılmalı ve Sandbox’ta
+iki hesapla test edilmelidir. Premium’u launch screenshot’ında öne çıkarmadan önce ödeme akışının
+gerçekten çalıştığı kanıtlanmalı.
+En olası teknik/policy red flags:
+Risk
+Önlem
+Kaynak
+Reviewer partner olmadan core
+feature’a ulaşamıyor
+İki demo hesap / demo pair
+Apple complete-review
+gereksinimleri. 47
+Account deletion yok
+Settings içinde delete flow
+Apple 5.1.1(v).
+Private UGC için block/report yok
+Unpair/block/report/
+moderation
+Google UGC policy.
+Store screenshot adult/spicy
+Genel-kitle creative kullan
+Flirty content age rating yanlış
+Questionnaire doğru cevapla +
+18+ product gate
+Purchase production’da
+çalışmıyor
+TestFlight/Play billing end-toend
+Apple TestFlight IAP testing.
+Privacy policy SDK’larla
+uyuşmuyor
+Data inventory → labels/Data
+Safety
+Apple privacy review
+guidance. 50
+Android closed-test requirement
+unutuluyor
+Hesap türü/tarihi kontrol et
+Google 12 tester/14 gün
+kuralı. 43
+18
+48
+49
+Apple App Preview kuralı.
+27
+Apple age ratings.
+42
+46
+Öncelikler ve 30/60/90
+Aşağıdaki skorlar Atcha için dahili karar modeli. Etki ve “atlama riski” 1–5 arasında yükseldikçe önemli;
+efor yükseldikçe maliyetli. Öncelik skoru = Etki × Atlama riski / Efor yalnız sıralamayı
+disipline etmek için kullanılmıştır, bilimsel ölçüm değildir.
+İş
+Etki
+Efor
+Atlama riski
+Skor
+Öncelik
+Funnel/event measurement
+5
+2
+4
+10,0
+P0
+Flirty preference + KVKK data-flow cleanup
+4
+2
+5
+10,0
+P0
+Push gerçek cihaz doğrulaması
+5
+2
+4
+10,0
+P0
+Partner waiting room + deep-link invite
+5
+3
+4
+6,7
+P0
+UGC unpair/block/report/Terms
+4
+3
+5
+6,7
+P0
+Android production + iOS TestFlight/App Review
+5
+4
+5
+6,25
+P0
+Türkçe ASO + altı screenshot
+4
+2
+3
+6,0
+P0/P1
+Share card + referral attribution
+5
+3
+3
+5,0
+P1
+Creator seeding system
+5
+2
+2
+5,0
+P1
+Expert-reviewed first content set
+3
+3
+3
+3,0
+P1/P2
+Widget
+3
+4
+1
+0,75
+P2
+Streak
+2
+2
+1
+1,0
+P2
+Widget ve streak’in aşağıda olması “kötü fikir” oldukları anlamına gelmiyor. Widgetable/NoteIt örnekleri
+widget yüzeyinin viral olabileceğini gösteriyor; fakat Atcha bugün mağazada değil ve funnel ölçmüyor.
+Ölçemediğiniz ürüne virality layer eklemek sıralamayı ters kurmak olur. 51
+İlk otuz gün
+Amaç: “ürün var”dan “dağıtılabilir ürün var”a geçmek.
+Android account türü ve closed-test zorunluluğunu kesinleştir. Gerekliyse 12 tester/14 gün sürecini ilk
+gün başlat. Google’ın mevcut kuralı yeni personal accounts için bunu production prerequisite yapıyor.
+43
+iOS build’i çıkar ve iki gerçek cihazla end-to-end test et. TestFlight internal → external yolunu hazırla; ilk
+external build’in review’a gideceğini hesaba kat. 45
+Push delivery, invite/deep link, pair creation, reveal, comments/reactions, photo upload ve Premium
+purchase/restore senaryoları real-device QA’dan geçsin.
+Event instrumentation production’dan önce hazır olsun.
+Partner bekleme ekranını ekle.
+19
+Flirty seviyesini Romantik default + private opt-in sistemine geçir.
+Minimum unpair/block/report ve account deletion hazırla.
+Operasyon hedefi: ilk 30 günde 50–100 gerçek aktive çift. Bu forecast değil, yeterli funnel
+observability üretecek launch hedefi.
+İlk altmış gün
+Amaç: repeatable organic acquisition formatını bulmak.
+App Store + Google Play Türkçe listing tam yayında olsun.
+Haftalık 4–6 founder/brand short-form creative üret.
+Aynı soruyu en az üç hook’la test et; içerik sayısını değil reveal reaction’ı öne çıkar.
+İlk 20–30 couple creator’a kişiselleştirilmiş outreach yap.
+Her creator’a unique attribution link/code ver.
+Share-card v1 yayına al.
+ASO title/subtitle/screenshot sırasını conversion verisiyle değiştir.
+Notifications baseline’a indir ve push-open / joint-reveal etkisini ölç.
+Kümülatif operating target: yaklaşık 250–400 activated couple; yine forecast değildir.
+Bu noktada cevaplanması gereken soru:
+“Bizi daha çok hangi mesaj getiriyor: ‘çift oyunu’, ‘birbirinizi ne kadar tanıyorsunuz?’ yoksa
+‘uzak mesafe’?”
+Bunu founder intuition değil attributed activated couples belirlemeli.
+İlk doksan gün
+Amaç: 1.000 çift eşiğini tek seferlik launch spike yerine birden fazla kanalla geçmeye yaklaşmak.
+Kazanan 2–3 creator formatını 10–30 bağımsız hesapta çoğalt.
+Referral v2’de “kartı gördüm → kendi çiftimle çöz” landing experience ekle.
+Yıldönümü ve yıl sonu share template’lerini çalıştır.
+D7 ve D30 couple cohorts’larını source bazında karşılaştır.
+20
+Premium monetization testini acquisition funnel’dan ayrı analiz et; ödeme sistemi canlıda
+doğrulanmadan büyük pricing deneyi yapma.
+14 Şubat 2027 için 14 günlük çift challenge + creator package + share card’ı hazırla.
+90 günlük stretch operating target: 750–1.000 kümülatif activated couple. Bu bir başarı hedefidir,
+tahmin değildir.
+1.000’e ulaşıldığında growth sorusu artık “daha çok video atalım mı?” olmamalı:
+Hangi active couple cohort’u başka bir active couple üretiyor?
+O noktada 10.000’e giden sistem şu olmalı:
+Türkçe ASO → branded/non-branded organic installs
+• creator engine → attributed activated couples
+• share/referral → Kcouple
+• anniversary/seasonal loops → reactivation + sharing
+Ve yalnız bu üç büyüme motorundan en az ikisi ardışık cohort’larda çalışıyorsa paid amplification
+açılmalı.
+Atcha’nın en büyük erken avantajı 984 soruya sahip olması değil; Türkiye’de büyük global
+benchmark’ların önemli kısmında Türkçe eksikken, mevcut üründe “iki taraf ayrı cevaplıyor →
+birlikte açılıyor → cevabın altında konuşuyor” döngüsünün zaten kurulmuş olmasıdır. Paired
+Türkiye’de Türkçe listelemiyor, Agapé İngilizce; Widgetable Türkçe sunuyor fakat ürün odağı shared
+widgets/pets tarafında. 52
+Dolayısıyla ilk 1.000 → 10.000 çift için savunulabilir positioning:
+Atcha = Türkiye’de çiftlerin her gün birlikte yaptığı küçük bir ilişki ritüeli.
+Acquisition hook: “Birbirinizi ne kadar tanıyorsunuz?”
+Product hook: “Önce ayrı cevaplayın. Sonra birlikte açın.”
+Retention hook: “Bugünün cevabı partnerini bekliyor.”
+Viral hook: “Bu tur 4/5 aynı düşündük.”
+Bu dört cümle aynı funnel’ın dört farklı aşamasını anlatmalı; yeni bir ürün icat etmek yerine Atcha’nın
+mevcut mimarisini dağıtılabilir hale getirmelidir.
+1
+24
+Agapé: Feel Close When Apart - App Store - Apple
+https://apps.apple.com/us/app/agap%C3%A9-feel-close-when-apart/id1507907556?utm_source=chatgpt.com
+2
+10
+52
+Paired: Couples & Relationship App - App Store
+https://apps.apple.com/tr/app/paired-couples-relationship/id1469609343
+3
+13
+Widgetable: Besties & Couples App - App Store
+https://apps.apple.com/tr/app/widgetable-besties-couples/id1641107226?utm_source=chatgpt.com
+4
+Top Dating Apps Performance in Turkey Q3 2025
+https://sensortower.com/blog/2025-q3-unified-top-5-dating-revenue-tr-64c9b6bbe1714cfff1c9d0e8
+21
+5
+Top Dating Android Apps Ranking in Turkey - Similarweb
+https://www.similarweb.com/top-apps/google/turkey/dating/top-free/?utm_source=chatgpt.com
+6
+Digital 2026: Turkey — DataReportal – Global Digital Insights
+https://datareportal.com/reports/digital-2026-turkey?utm_source=chatgpt.com
+7
+tuik.gov.tr
+https://www.tuik.gov.tr/media/announcements/turkiye_aile_yapisi_ara%C5%9Ftirmasi_2021.pdf
+8
+12
+Between, Couples Love Tracker App - App Store
+https://apps.apple.com/tr/app/between-couples-love-tracker/id458035189?utm_source=chatgpt.com
+9
+42
+Age ratings values and definitions - App Store Connect - Help
+https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/?
+utm_source=chatgpt.com
+11
+Agapé: Feel Close When Apart Uygulaması - App Store
+https://apps.apple.com/tr/app/agap%C3%A9-feel-close-when-apart/id1507907556?l=tr&utm_source=chatgpt.com
+14
+23
+Together - Çift Uygulaması - App Store
+https://apps.apple.com/tr/app/together-%C3%A7ift-uygulamas%C4%B1/id1387179977?l=tr&utm_source=chatgpt.com
+15
+Appfigures: App Intelligence, ASO Tools & Analytics
+https://appfigures.com/?utm_source=chatgpt.com
+16
+19
+Date Night: Çift Soruları Uygulaması - App Store
+https://apps.apple.com/tr/app/date-night-%C3%A7ift-sorular%C4%B1/id6744301009?l=tr&utm_source=chatgpt.com
+17
+App information - Reference - App Store Connect - Help
+https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/?utm_source=chatgpt.com
+18
+Best practices for your store listing - Play Console Help
+https://support.google.com/googleplay/android-developer/answer/13393723?hl=en-GB&utm_source=chatgpt.com
+20
+Exposed: Aşk Oyunu Couple Game Uygulaması - App Store
+https://apps.apple.com/tr/app/exposed-a%C5%9Fk-oyunu-couple-game/id6751416602?l=tr&utm_source=chatgpt.com
+21
+Duet: Çift Soruları Uygulaması - App Store - Apple
+https://apps.apple.com/tr/app/duet-%C3%A7ift-sorular%C4%B1/id6796992569?l=tr&utm_source=chatgpt.com
+22
+Friends & Lovers: İlişki Testi Uygulaması - App Store - Apple
+https://apps.apple.com/tr/app/friends-lovers-i-li%C5%9Fki-testi/id6760731672?l=tr&utm_source=chatgpt.com
+25
+Lovewick: Relationship Tracker Uygulaması - App Store
+https://apps.apple.com/tr/app/lovewick-relationship-tracker/id1516199115?l=tr
+26
+Connection at your fingertips: A first look at the Agapé app's ...
+https://pubmed.ncbi.nlm.nih.gov/37982788/?utm_source=chatgpt.com
+27
+App Previews - App Store - Apple Developer
+https://developer.apple.com/app-store/app-previews/?utm_source=chatgpt.com
+28
+Paired pulls in $3.6M to encourage more couples to get cosy ...
+https://techcrunch.com/2021/05/27/paired-pulls-in-3-6m-to-encourage-more-couples-to-get-cosy-with-app-basedrelationship-care/?utm_source=chatgpt.com
+29
+Nudge, nudge: could a couples' app revive your relationship?
+https://www.theguardian.com/lifeandstyle/2022/apr/08/could-a-couples-app-revive-your-relationship?
+utm_source=chatgpt.com
+30
+Agapé: Feel close, even when apart. One meaningful ...
+https://www.ycombinator.com/companies/agape?utm_source=chatgpt.com
+22
+31
+51
+Are Widgets Making a Comeback? Widgetable is! - Appfigures
+https://appfigures.com/resources/insights/20230721?f=2&utm_source=chatgpt.com
+32
+Another Widget Took over the App Store - Appfigures
+https://appfigures.com/resources/insights/20220204?f=1&utm_source=chatgpt.com
+33
+“İlgili Kişinin Hasta Dosyasında Yer Alan Özel Nitelikli Kişisel ...
+https://www.kvkk.gov.tr/Icerik/7771/2023-1578?utm_source=chatgpt.com
+34
+[PDF] KİŞİSEL VERİLERİN YURT DIŞINA AKTARILMASI REHBERİ
+https://www.kvkk.gov.tr/Icerik/8142/Kisisel-Verilerin-Yurt-Disina-Aktarilmasi-Rehberi?utm_source=chatgpt.com
+35
+38
+Yurt Dışına Aktarım | Kişisel Verileri Koruma Kurumu
+https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim?utm_source=chatgpt.com
+36
+Available regions | Supabase Docs
+https://supabase.com/docs/guides/platform/regions
+37
+Data Processing Addendum
+https://supabase.com/legal/dpa
+39
+İleti Yönetim Sistemi - Nedir
+https://iys.org.tr/iys/nedir?utm_source=chatgpt.com
+40
+49
+User Generated Content - Play Console Help - Google Help
+https://support.google.com/googleplay/android-developer/answer/9876937?hl=en&utm_source=chatgpt.com
+41
+47
+48
+App Review Guidelines - Apple Developer
+https://developer.apple.com/app-store/review/guidelines/?utm_source=chatgpt.com
+43
+App testing requirements for new personal developer accounts
+https://support.google.com/googleplay/android-developer/answer/14151465?hl=en&utm_source=chatgpt.com
+44
+Set up an open, closed, or internal test - Play Console Help
+https://support.google.com/googleplay/android-developer/answer/9845334?hl=en&utm_source=chatgpt.com
+45
+TestFlight overview - Test a beta version - App Store Connect - Help - Apple Developer
+https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/?utm_source=chatgpt.com
+46
+Testing subscriptions and In-App Purchases in TestFlight
+https://developer.apple.com/help/app-store-connect/test-a-beta-version/testing-subscriptions-and-in-app-purchases-intestflight/?utm_source=chatgpt.com
+50
+App Review - Distribute - Apple Developer
+https://developer.apple.com/distribute/app-review/?utm_source=chatgpt.com
+23
+
