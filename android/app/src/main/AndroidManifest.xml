@@ -2,7 +2,7 @@
     <!-- Declared here, not only inherited from plugins' manifests. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Atcha"
+        android:label="Atcha HS"
         android:name="${applicationName}"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

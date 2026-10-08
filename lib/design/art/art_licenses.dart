@@ -22,7 +22,7 @@ void registerArtLicenses() {
 
 /// The 3D objects in `assets/art/objects/`.
 const fluentEmojiLicense = '''
-3D objects in ATCHA come from Fluent Emoji by Microsoft
+3D objects in Atcha HS come from Fluent Emoji by Microsoft
 (https://github.com/microsoft/fluentui-emoji). Two of them (green_flag,
 check_mark) are recolored versions of the triangular flag and check mark.
 

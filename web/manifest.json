@@ -1,11 +1,11 @@
 {
-    "name": "Atcha",
-    "short_name": "Atcha",
+    "name": "Atcha HS",
+    "short_name": "Atcha HS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#360B1A",
     "theme_color": "#360B1A",
-    "description": "Atcha — birbirinize her gün biraz daha yakın.",
+    "description": "Atcha HS — birbirinize her gün biraz daha yakın.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
