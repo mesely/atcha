@@ -77,11 +77,11 @@ class AtchaMotion {
   Duration get base =>
       reduced ? _reducedDuration : const Duration(milliseconds: 240);
   Duration get slow =>
-      reduced ? _reducedDuration : const Duration(milliseconds: 420);
+      reduced ? _reducedDuration : const Duration(milliseconds: 300);
 
   /// Large compositions: a seal, a stage change.
   Duration get slower =>
-      reduced ? _reducedDuration : const Duration(milliseconds: 640);
+      reduced ? _reducedDuration : const Duration(milliseconds: 420);
 
   /// Total duration of the signature reveal.
   Duration get reveal =>
@@ -247,13 +247,13 @@ extension AtchaAnimate on Widget {
           const motion = AtchaMotion.standard;
           return animate(delay: delay + motion.stagger * index)
               .fadeIn(
-                duration: const Duration(milliseconds: 420),
+                duration: const Duration(milliseconds: 260),
                 curve: AtchaMotion.emphasizedDecelerate,
               )
               .moveY(
                 begin: motion.entranceDistance,
                 end: 0,
-                duration: const Duration(milliseconds: 520),
+                duration: const Duration(milliseconds: 320),
                 curve: AtchaMotion.emphasizedDecelerate,
               );
         },
@@ -279,7 +279,7 @@ extension AtchaAnimate on Widget {
   /// static end state under reduced motion.
   Widget atchaSeal({required bool sealed}) => ReducedMotionBuilder(
     builder: (context, reduced) {
-      final d = reduced ? Duration.zero : const Duration(milliseconds: 560);
+      final d = reduced ? Duration.zero : const Duration(milliseconds: 360);
       return animate(target: sealed ? 1 : 0)
           .blurXY(end: 5, duration: d, curve: AtchaMotion.emphasized)
           .scaleXY(end: 0.96, duration: d, curve: AtchaMotion.emphasized)

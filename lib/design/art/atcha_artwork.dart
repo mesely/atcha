@@ -160,8 +160,9 @@ Future<void> precacheAtchaArtwork(
 ///   art's aspect ratio; [maxHeight] caps it on short screens.
 /// * Decoded at the size it is drawn ([atchaArtworkImage]), never at the
 ///   source size.
-/// * Cross-fades when the theme switches, and pre-decodes the other theme's
-///   twin once shown, so a switch does not flash empty.
+/// * Cross-fades when the theme switches. The other theme's twin is not
+///   pre-decoded: a switch is rare, and decoding both doubled the art's
+///   memory and decode work.
 /// * Decorative unless [semanticLabel] is given.
 /// * [fadeBottom] dissolves the lower part into the page (for heroes that
 ///   sit above text); the art's own edges are already feathered at build.
@@ -197,25 +198,6 @@ class AtchaArt extends StatefulWidget {
 }
 
 class _AtchaArtState extends State<AtchaArt> {
-  AtchaThemeVariant? _warmedTwinFor;
-
-  void _warmTwin(AtchaThemeVariant variant, double physicalWidth) {
-    if (_warmedTwinFor == variant) return;
-    _warmedTwinFor = variant;
-    final twin = variant == AtchaThemeVariant.red
-        ? AtchaThemeVariant.yellow
-        : AtchaThemeVariant.red;
-    if (!widget.artwork.isBuilt(twin)) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      precacheImage(
-        atchaArtworkImage(widget.artwork, twin, physicalWidth: physicalWidth),
-        context,
-        onError: (_, _) {},
-      );
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final variant = context.colors.variant;
@@ -241,7 +223,6 @@ class _AtchaArtState extends State<AtchaArt> {
           h = cap;
           if (widget.fit == BoxFit.contain) w = h * aspect;
         }
-        if (built) _warmTwin(variant, w * dpr);
 
         Widget image = built
             ? Image(
