@@ -228,4 +228,32 @@ void main() {
     await settle(tester);
     expect(router.state.uri.path, Routes.today);
   });
+
+  testWidgets(
+    'finishing asks for adult and terms acceptance once, then completes',
+    (tester) async {
+      final fakes = FlowFakes(session: FlowSessions.fresh());
+      fakes.legal.accepted = false;
+      final router = await pumpFlowApp(tester, fakes);
+      await nameStep(tester);
+      await tester.tap(find.text('Sonra'));
+      await settle(tester);
+      await tester.tap(find.text('Şimdilik geç'));
+      await settle(tester);
+      expect(find.text('Başlamadan önce'), findsOneWidget);
+      expect(fakes.sessions.completedWith, isNull);
+      final confirm = find.widgetWithText(AtchaButton, 'Onayla ve devam et');
+      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
+      await tester.tap(find.text('18 yaşındayım veya daha büyüğüm.'));
+      await tester.pump();
+      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
+      await tester.tap(find.text('Kullanım Koşullarını kabul ediyorum.'));
+      await tester.pump();
+      await tester.tap(confirm);
+      await settle(tester);
+      expect(fakes.legal.acceptedVersions, hasLength(1));
+      expect(fakes.sessions.completedWith?.displayName, 'Selman');
+      expect(router.state.uri.path, Routes.today);
+    },
+  );
 }

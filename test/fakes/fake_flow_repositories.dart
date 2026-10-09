@@ -8,6 +8,7 @@ import 'package:atcha/features/couple/data/couple_repository.dart';
 import 'package:atcha/features/couple/data/invite_sharer.dart';
 import 'package:atcha/features/couple/domain/invite.dart';
 import 'package:atcha/features/onboarding/data/onboarding_repository.dart';
+import 'package:atcha/features/safety/legal_acceptance.dart';
 
 /// In-memory [AuthRepository]. [validCode] verifies; anything else fails
 /// like GoTrue does for a wrong code.
@@ -184,4 +185,19 @@ class FakeAnalytics implements Analytics {
     AnalyticsEvent event, {
     Map<AnalyticsProp, Object?> props = const {},
   }) async => events.add((event, props));
+}
+
+/// Legal acceptance; already accepted unless a test asks for the sheet.
+class FakeLegalAcceptanceRepository implements LegalAcceptanceRepository {
+  bool accepted = true;
+  final acceptedVersions = <String>[];
+
+  @override
+  Future<bool> hasAccepted(String version) async => accepted;
+
+  @override
+  Future<void> accept(String version) async {
+    acceptedVersions.add(version);
+    accepted = true;
+  }
 }

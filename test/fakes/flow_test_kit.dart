@@ -16,6 +16,7 @@ import 'package:atcha/features/couple/presentation/join_screen.dart';
 import 'package:atcha/features/onboarding/data/onboarding_draft.dart';
 import 'package:atcha/features/onboarding/data/onboarding_repository.dart';
 import 'package:atcha/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:atcha/features/safety/legal_acceptance.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
@@ -46,6 +47,7 @@ class FlowFakes {
   final auth = FakeAuthRepository();
   late final FakeCoupleRepository couple;
   final onboarding = FakeOnboardingRepository();
+  final legal = FakeLegalAcceptanceRepository();
   final sharer = FakeInviteSharer();
   final analytics = FakeAnalytics();
   DateTime now;
@@ -65,6 +67,7 @@ class FlowFakes {
       authRepositoryProvider.overrideWithValue(auth),
       coupleRepositoryProvider.overrideWithValue(couple),
       onboardingRepositoryProvider.overrideWithValue(onboarding),
+      legalAcceptanceRepositoryProvider.overrideWithValue(legal),
       inviteSharerProvider.overrideWithValue(sharer),
       analyticsProvider.overrideWithValue(analytics),
       clockProvider.overrideWithValue(() => now),
