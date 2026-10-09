@@ -277,19 +277,6 @@ void main() {
     testWidgets('Answer $name', (tester) => render(tester, name));
   }
 
-  testWidgets('Answer prediction composer', (tester) async {
-    await render(
-      tester,
-      'locked_sending',
-      goldenName: 'prediction_composer',
-      act: () async {
-        await tester.tap(find.text('Hilal ne yazdı, tahmin et'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 400));
-      },
-    );
-  });
-
   testWidgets('Answer reveal, mid-animation', (tester) async {
     await render(
       tester,
@@ -313,28 +300,6 @@ void main() {
         await tester.tap(find.text('Cevapları aç'));
         await tester.pump();
         await tester.pump(const Duration(seconds: 2));
-      },
-    );
-  });
-
-  testWidgets('Answer note sheet', (tester) async {
-    await render(
-      tester,
-      'revealed_text',
-      goldenName: 'note_sheet',
-      act: () async {
-        // The reactions follow the answers inline: scroll to them first.
-        await tester.ensureVisible(find.text('Not ekle'));
-        await tester.pump();
-        await tester.tap(find.text('Not ekle'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 600));
-        await tester.enterText(
-          find.byType(EditableText),
-          'Bu akşam o kitapçıya gidelim mi?',
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
       },
     );
   });

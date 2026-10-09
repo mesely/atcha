@@ -7,6 +7,7 @@ import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/dates/presentation/important_dates_screen.dart';
+import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../fakes/fake_discussion_repository.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/recording_analytics.dart';
@@ -73,6 +75,9 @@ class SpaceKit {
   ]);
   final analytics = RecordingAnalytics();
 
+  /// The memory's conversation (comments and reactions) under the detail.
+  final discussion = FakeDiscussionRepository();
+
   Future<Widget> wrap(Widget child) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -86,6 +91,7 @@ class SpaceKit {
         photoPickerProvider.overrideWithValue(picker),
         photoProcessorProvider.overrideWithValue(processor),
         importantDatesRepositoryProvider.overrideWithValue(dates),
+        discussionRepositoryProvider.overrideWithValue(discussion),
         analyticsProvider.overrideWithValue(analytics),
         clockProvider.overrideWithValue(() => DateTime(2026, 10, 2, 10)),
       ],

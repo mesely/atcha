@@ -174,6 +174,11 @@ void main() {
         },
       ),
     );
+    final (revealed, answers) = PlayFixtures.revealedRound();
+    kit.discussion.details['act-1'] = roundResultDetail(revealed, [
+      for (final a in answers)
+        if (a.userId == TestSessions.me) a,
+    ], partnerAnswered: 2);
     await pumpPlay(
       tester,
       kit,
@@ -188,6 +193,7 @@ void main() {
     final kit = PlayKit(
       play: FakePlayRepository(sessions: {'act-1': session}, answers: answers),
     );
+    kit.discussion.details['act-1'] = roundResultDetail(session, answers);
     await pumpPlay(
       tester,
       kit,
@@ -206,6 +212,7 @@ void main() {
     final kit = PlayKit(
       play: FakePlayRepository(sessions: {'act-1': session}, answers: answers),
     );
+    kit.discussion.details['act-1'] = roundResultDetail(session, answers);
     await pumpPlay(
       tester,
       kit,
