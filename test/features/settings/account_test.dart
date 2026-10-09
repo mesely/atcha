@@ -220,6 +220,12 @@ void main() {
     ) async {
       final kit = AccountKit();
       await pumpAccount(tester, kit, const PaywallScreen(source: 'pack'));
+      // 1.0.3 explains free vs Atcha+ first; the plans sit below the fold.
+      await tester.scrollUntilVisible(
+        find.text('399,99 TL'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('399,99 TL'), findsOneWidget);
       expect(find.text('49,99 TL'), findsOneWidget);
       // Monthly (the shorter commitment) is preselected.
@@ -430,6 +436,11 @@ void main() {
         kit,
         const SettingsScreen(),
         device: AtchaDevice.standard.withHeight(2000),
+      );
+      await tester.scrollUntilVisible(
+        find.text('Hesabımı sil').hitTestable(),
+        300,
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.text('Hesabımı sil'));
       await tester.pumpAndSettle();

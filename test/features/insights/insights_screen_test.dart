@@ -139,9 +139,14 @@ void main() {
     await _pumpInsights(
       tester,
       FakeInsightsRepository(overview: BizFixtures.richOverview()),
+      device: AtchaDevice.standard.withHeight(3000),
     );
     expect(find.text('642'), findsOneWidget);
-    await tester.ensureVisible(find.text('31/40 aynı seçim'));
+    await tester.scrollUntilVisible(
+      find.text('31/40 aynı seçim'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pump();
     expect(find.text('31/40 aynı seçim'), findsOneWidget);
     expect(find.text('14/28 aynı seçim'), findsOneWidget);
@@ -161,10 +166,15 @@ void main() {
     });
     await _pumpInsights(tester, FakeInsightsRepository(overview: overview));
     expect(find.text('Notlarınız birikmeye başlıyor'), findsNothing);
-    expect(
-      find.text('Benzer seçimler için birkaç seçmeli soru daha gerekiyor.'),
-      findsOneWidget,
+    final matches = find.text(
+      'Benzer seçimler için birkaç seçmeli soru daha gerekiyor.',
     );
+    await tester.scrollUntilVisible(
+      matches,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(matches, findsOneWidget);
     expect(find.text('En çok konuştuklarınız'), findsNothing);
   });
 
@@ -181,7 +191,11 @@ void main() {
     final learned = find.text(
       'Stresli bir günün sonunda en çok neye ihtiyaç duyarsın?',
     );
-    await tester.ensureVisible(learned);
+    await tester.scrollUntilVisible(
+      learned,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pump();
     await tester.tap(learned);
     await tester.pumpAndSettle();
@@ -193,7 +207,11 @@ void main() {
     final first = find.textContaining(
       'Beni üç kelimeyle anlatsan hangi üç kelimeyi seçerdin?',
     );
-    await tester.ensureVisible(first);
+    await tester.scrollUntilVisible(
+      first,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pump();
     await tester.tap(first);
     await tester.pumpAndSettle();

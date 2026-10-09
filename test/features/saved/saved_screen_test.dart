@@ -224,7 +224,7 @@ void main() {
       of: more,
       matching: find.byType(AtchaButton),
     );
-    await tester.ensureVisible(more);
+    await tester.scrollUntilVisible(more, 500, maxScrolls: 100);
     await tester.pump();
     final gate = Completer<void>();
     repo.listGate = gate;
@@ -243,9 +243,10 @@ void main() {
 
     gate.complete();
     await tester.pumpAndSettle();
-    expect(find.text('31 cevap'), findsOneWidget);
     expect(find.byKey(const ValueKey('saved-30')), findsOneWidget);
     expect(more, findsNothing);
+    await tester.scrollUntilVisible(find.text('31 cevap'), -500, maxScrolls: 100);
+    expect(find.text('31 cevap'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

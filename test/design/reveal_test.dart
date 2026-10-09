@@ -65,14 +65,14 @@ void main() {
       pumpFor: Duration.zero,
     );
 
-    // 300 ms: your quote is rising, your partner's hasn't started.
-    await tester.pump(const Duration(milliseconds: 300));
+    // Selection feedback is short: your quote starts before the partner's.
+    await tester.pump(const Duration(milliseconds: 60));
     expect(_opacityOf(tester, 'Pazar sabahı.'), greaterThan(0));
     expect(_offsetOf(tester, 'Pazar sabahı.').dy, greaterThan(0));
     expect(_opacityOf(tester, 'Bir yürüyüş.'), 0);
     expect(haptics, isEmpty);
 
-    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 201));
     expect(_opacityOf(tester, 'Pazar sabahı.'), 1);
     expect(_opacityOf(tester, 'Bir yürüyüş.'), 1);
     expect(_offsetOf(tester, 'Bir yürüyüş.'), Offset.zero);

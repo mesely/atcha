@@ -170,12 +170,21 @@ void main() {
       );
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Seçenekler'));
+      await tester.scrollUntilVisible(
+        find.text('Seçenekler').hitTestable(),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Seçenekler'));
       await tester.pump();
       for (var i = 0; i < 2; i++) {
-        await tester.ensureVisible(find.text('Seçenek ekle'));
+        // At 2× text the sheet is far above the format picker.
+        await tester.scrollUntilVisible(
+          find.text('Seçenek ekle').hitTestable(),
+          -200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Seçenek ekle'));
         await tester.pump();
@@ -198,16 +207,16 @@ void main() {
     });
   }
 
-  testWidgets('not premium: a sample sheet and the way to Premium', (
+  testWidgets('not premium: a sample sheet and the way to Atcha+', (
     tester,
   ) async {
     await pumpAsk(tester, premium: false);
     expect(find.byType(EditableText), findsNothing);
     expect(
-      find.text('Kendi sorularınızı sormak Atcha Premium’a dahil.'),
+      find.text("Kendi sorularınızı sormak Atcha+'a dahil."),
       findsOneWidget,
     );
-    await tester.tap(find.text('Premium’u keşfet'));
+    await tester.tap(find.text("Atcha+'a bakın"));
     await tester.pumpAndSettle();
     expect(find.text('premium'), findsOneWidget);
   });
