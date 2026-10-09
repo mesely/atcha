@@ -462,24 +462,22 @@ void main() {
                     as List)
                 .cast<Map>();
         expect(items, hasLength(3));
-        expect(await outbox(c.b.id), [
-          {'kind': 'game_started', 'ref': act},
-        ]);
+        expect(await outbox(c.b.id), isEmpty, reason: 'opening is not participation');
 
         for (final (i, item) in items.indexed) {
           await c.b.submit(item['id'] as String, answerFor(item, variant: i));
         }
         expect(await outbox(c.a.id), [
+          {'kind': 'game_started', 'ref': act},
           {'kind': 'game_turn', 'ref': act},
-        ], reason: 'one push when B finished the round, none per item');
+        ], reason: 'one activation and one finished turn, never per item');
 
         for (final (i, item) in items.indexed) {
           await c.a.submit(item['id'] as String, answerFor(item, variant: i));
         }
         expect(await outbox(c.b.id), [
-          {'kind': 'game_started', 'ref': act},
           {'kind': 'game_results', 'ref': act},
-        ], reason: 'one push when every item is open');
+        ], reason: 'B already participated: no second activation, one push when every item is open');
       },
     );
 

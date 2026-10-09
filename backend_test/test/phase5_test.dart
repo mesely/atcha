@@ -244,7 +244,9 @@ void main() {
     test('catalog: metadata and counts only; premium locked for free couples; flirty absent', () async {
       final f = await _map(free.a, 'guide_catalog');
       expect(f['is_premium'], isFalse);
-      expect(_guide(f, 't_guide_free')['locked'], isFalse);
+      // 1.0.3: after the preview, new Keşfet guides need Atcha+; the catalog
+      // still shows what exists (metadata and counts, never bodies).
+      expect(_guide(f, 't_guide_free')['locked'], isTrue);
       expect(_guide(f, 't_guide_free')['step_count'], 4);
       expect(_guide(f, 't_guide_free')['answer_count'], 2);
       expect(_guide(f, 't_guide_prem')['locked'], isTrue);
@@ -255,6 +257,7 @@ void main() {
       final p = await _map(prem.b, 'guide_catalog');
       expect(p['is_premium'], isTrue);
       expect(_guide(p, 't_guide_prem')['locked'], isFalse);
+      expect(_guide(p, 't_guide_free')['locked'], isFalse);
     });
 
     test('premium guide bodies are unreadable for a free couple through every path', () async {
@@ -285,13 +288,14 @@ void main() {
     });
 
     test('get_guide returns the steps with their positions; unknown ids are not_found', () async {
-      final g = await _map(free.b, 'get_guide', {'p_guide': 't_guide_free'});
+      await expectCode(free.b.rpc('get_guide', {'p_guide': 't_guide_free'}), 'premium_required');
+      final g = await _map(prem.b, 'get_guide', {'p_guide': 't_guide_free'});
       final steps = (g['steps'] as List).cast<Map>();
       expect(steps.map((s) => s['position']), [0, 1, 2, 3]);
       expect(steps.map((s) => s['kind']), ['read', 'answer', 'together', 'answer']);
       expect(steps[2]['timer_seconds'], 60);
-      await expectCode(free.b.rpc('get_guide', {'p_guide': 'no_such_guide'}), 'not_found');
-      await expectCode(free.b.rpc('start_guide', {'p_guide': 'no_such_guide', 'p_client_id': uuid()}), 'not_found');
+      await expectCode(prem.b.rpc('get_guide', {'p_guide': 'no_such_guide'}), 'not_found');
+      await expectCode(prem.b.rpc('start_guide', {'p_guide': 'no_such_guide', 'p_client_id': uuid()}), 'not_found');
     });
 
     test('O-11: a flirty guide stays hidden until both opt in, through every path', () async {
@@ -325,9 +329,7 @@ void main() {
       final c = await linkedCouple('GdFlow');
       await _clearOutbox(c);
       final act = await _startGuide(c.a, 't_guide_free');
-      expect(await _outbox(c.b.id), [
-        {'kind': 'guide_started', 'ref': act},
-      ]);
+      expect(await _outbox(c.b.id), isEmpty, reason: 'opening is not participation');
       final s = await _map(c.b, 'get_session', {'p_activity': act});
       expect(s['kind'], 'guide');
       expect(s['guide_id'], 't_guide_free');
@@ -345,7 +347,7 @@ void main() {
       expect(await _outbox(c.b.id), [
         {'kind': 'guide_started', 'ref': act},
         {'kind': 'guide_turn', 'ref': act},
-      ], reason: 'one push when A finished, none per item');
+      ], reason: 'one activation on the first answer and one when A finished, none per item');
       final dump = [
         await c.b.rpc('get_session', {'p_activity': act}),
         await c.b.select('answers?item_id=eq.${items[0]['id']}'),
@@ -888,7 +890,10 @@ void main() {
       expect(prem['question_count'], 2);
       expect(prem['guide_count'], 1);
       final free = pack(cat, 't_free')!;
-      expect(free['locked'], isFalse);
+      // 1.0.3: optional Keşfet rounds need Atcha+ once the preview ends.
+      expect(free['locked'], isTrue);
+      final previewing = await linkedCouple('PackPreview');
+      expect(pack(await _map(previewing.a, 'pack_catalog'), 't_free')!['locked'], isFalse);
       expect(free['guide_count'], 1);
       final match = (free['games'] as List).cast<Map>().firstWhere((g) => g['id'] == 't_match');
       expect(match['question_count'], 3);

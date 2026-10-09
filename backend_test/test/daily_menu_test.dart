@@ -71,10 +71,14 @@ void main() {
     final c = await linkedCouple('MenuC');
     await menu(c.a);
     final family = (await activeFamilies()).first;
-    await c.a.rpc('start_game', {'p_game_type': family});
-    await c.a.rpc('start_game', {'p_game_type': family});
+    for (var i = 0; i < 2; i++) {
+      final id = await c.a.rpc('start_game', {'p_game_type': family});
+      final session = await c.a.rpc('get_session', {'p_activity': id}) as Map;
+      final item = (session['items'] as List).first as Map;
+      await c.a.submit(item['id'] as String, answerFor(item));
+    }
     final sessions = await c.a.rpc('list_sessions', {'p_kind': 'game'}) as List;
-    expect(sessions, hasLength(2), reason: 'only the two rounds they started');
+    expect(sessions, hasLength(2), reason: 'only the two rounds with persisted participation');
   });
 
   test('the next day brings a new lineup, and the guide is not yesterday\'s', () async {

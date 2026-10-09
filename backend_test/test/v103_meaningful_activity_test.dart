@@ -44,6 +44,15 @@ void main() {
           await c.b.submit(items[1]['id'] as String, answerFor(items[1]));
           expect(await pushes(c, id), 1);
         }
+        // The partner joining is not a second activation for B, who started.
+        await c.a.submit(items.first['id'] as String, answerFor(items.first));
+        expect(
+          await Db.scalar(
+            "select count(*) from notification_outbox where couple_id=@c and ref_id=@a::uuid and kind like '%_started'",
+            {'c': c.id, 'a': id},
+          ),
+          1,
+        );
       }
     },
   );
