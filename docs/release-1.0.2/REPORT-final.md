@@ -92,7 +92,8 @@ R3 0, untagged 0, R2 in daily pool 0. Hosted smoke 19/0, smoke accounts left 0.
 
 Before → after deploy → after smoke: users, couples, answers, activities/items, messages, reactions,
 memories (2), memory_media (15), important dates, purchases (1), notification state all identical.
-Storage objects 16 → 18 are the two smoke photos queued for `media-janitor`.
+Storage objects went 16 → 18 with the two smoke photos and back to 16 when `media-janitor` removed
+them (09:50 UTC run); deletion queue empty.
 
 ## K. APK
 

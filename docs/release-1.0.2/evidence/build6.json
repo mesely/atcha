@@ -166,6 +166,6 @@
     "users": 2
    }
   },
-  "storage_note": "storage_objects 16 -> 18 after hosted smoke: the two smoke photos, queued in media_deletion_queue for media-janitor (every 10 min)"
+  "storage_note": "storage_objects 16 -> 18 after hosted smoke (two smoke photos), back to 16 after the 09:50 UTC media-janitor run; media_deletion_queue empty"
  }
 }
