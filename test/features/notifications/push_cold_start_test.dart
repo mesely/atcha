@@ -82,25 +82,26 @@ void main() {
 
   String where(GoRouter r) => r.routerDelegate.currentConfiguration.uri.path;
 
-  testWidgets('waits for the session, then opens the tapped answer over Today', (
-    tester,
-  ) async {
-    final (router, sessions) = await launch(tester, onboarded: true);
-    // Still loading: the tap is held, not opened and not lost.
-    expect(find.text('/answer/$_item'), findsNothing);
+  testWidgets(
+    'waits for the session, then opens the tapped answer over Today',
+    (tester) async {
+      final (router, sessions) = await launch(tester, onboarded: true);
+      // Still loading: the tap is held, not opened and not lost.
+      expect(find.text('/answer/$_item'), findsNothing);
 
-    sessions.fetchGate!.complete();
-    await tester.pumpAndSettle();
-    // The answer is on screen, pushed over Today.
-    expect(find.text('/answer/$_item'), findsOneWidget);
-    expect(router.canPop(), isTrue);
+      sessions.fetchGate!.complete();
+      await tester.pumpAndSettle();
+      // The answer is on screen, pushed over Today.
+      expect(find.text('/answer/$_item'), findsOneWidget);
+      expect(router.canPop(), isTrue);
 
-    // Back lands on Today, not on the splash screen.
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.text(Routes.today), findsOneWidget);
-    expect(where(router), Routes.today);
-  });
+      // Back lands on Today, not on the splash screen.
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text(Routes.today), findsOneWidget);
+      expect(where(router), Routes.today);
+    },
+  );
 
   testWidgets('opens nothing for a user who has not finished onboarding', (
     tester,

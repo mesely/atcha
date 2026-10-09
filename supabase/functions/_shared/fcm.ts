@@ -21,6 +21,29 @@ export interface FcmMessage {
   refId: string | null;
   /** The outbox row id, echoed back by the app when the push is opened. */
   nid?: number;
+  /** The destination the app opens (see notification_target). */
+  targetType?: string | null;
+  targetId?: string | null;
+  /** The visible stack this card belongs to; null = its own card. */
+  groupKey?: string | null;
+  /** How many messages the message card stands for. */
+  count?: number;
+}
+
+/**
+ * The visible grouping of a push (the OS channel/category is separate).
+ * One card per group: a newer push with the same tag replaces the older
+ * one on Android; iOS collapses by id and threads the cards.
+ *   messages        one card for every message, with a count
+ *   act:<activity>  one card per question, round or guide; newest state wins
+ *   reminders       the daily reminder (unchanged)
+ */
+export function pushGrouping(msg: FcmMessage): { tag: string | null; thread: string } {
+  if (REMINDERS.includes(msg.kind)) return { tag: 'daily-reminder', thread: 'atcha-today' };
+  const group = msg.groupKey ?? null;
+  if (group === 'messages') return { tag: 'atcha-messages', thread: 'atcha-messages' };
+  if (group && group.startsWith('act:')) return { tag: group, thread: 'atcha-activity' };
+  return { tag: null, thread: 'atcha-other' };
 }
 
 const REMINDERS = ['daily_ready', 'gentle_reminder', 'daily_urgent'];
@@ -57,26 +80,36 @@ export function fcmProjectFromEnv(env: EnvGetter): { projectId: string; json: st
 export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
   const reminder = REMINDERS.includes(msg.kind);
   const ttl = pushTtlSeconds(msg.kind);
+  const { tag, thread } = pushGrouping(msg);
+  const count = msg.count != null && msg.count > 1 ? msg.count : null;
   return {
     message: {
       token: msg.token,
       notification: { body: msg.body },
-      data: { kind: msg.kind, ref_id: msg.refId ?? '', nid: msg.nid == null ? '' : String(msg.nid) },
+      data: {
+        kind: msg.kind,
+        ref_id: msg.refId ?? '',
+        nid: msg.nid == null ? '' : String(msg.nid),
+        target_type: msg.targetType ?? '',
+        target_id: msg.targetId ?? '',
+      },
       android: {
         // High priority only for something the partner just did; FCM demotes
         // apps whose high-priority pushes are not user-visible social events.
         priority: reminder ? 'normal' : 'high',
         ttl: `${ttl}s`,
-        ...(reminder ? { collapse_key: 'daily-reminder', notification: { tag: 'daily-reminder' } } : {}),
+        ...(reminder ? { collapse_key: 'daily-reminder' } : {}),
+        ...(tag ? { notification: { tag, ...(count ? { notification_count: count } : {}) } } : {}),
       },
       apns: {
         headers: {
           'apns-priority': reminder ? '5' : '10',
           ...(reminder
-            ? { 'apns-expiration': '0', 'apns-collapse-id': 'daily-reminder' }
+            ? { 'apns-expiration': '0' }
             : { 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl) }),
+          ...(tag ? { 'apns-collapse-id': tag.slice(0, 64) } : {}),
         },
-        payload: { aps: { sound: 'default' } },
+        payload: { aps: { sound: 'default', 'thread-id': thread } },
       },
     },
   };

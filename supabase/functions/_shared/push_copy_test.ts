@@ -23,7 +23,16 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('anniversary'), 'Bugün sizin için özel bir gün.');
   assertEquals(tr('milestone'), 'Yeni bir dönüm noktası.');
   assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.');
-  assertEquals(tr('premium_shared'), "Hilal Premium'u ikiniz için açtı.");
+  assertEquals(tr('premium_shared'), "Hilal Atcha+'ı ikiniz için açtı.");
+  assertEquals(tr('date_plan_reminder'), 'Yarın birlikte bir planınız var.');
+  assertEquals(tr('important_date'), 'Bugün takviminizde özel bir gün var.');
+  // The message card counts what it stands for; still no message text.
+  assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 7), 'Hilal sana 7 yeni mesaj yazdı.');
+  assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 1), 'Hilal sana bir mesaj yazdı.');
+  assertEquals(
+    renderPushCopy('reveal_ready', 'Hilal', 'tr', 5),
+    'İkiniz de cevapladınız. Bakalım nerede buluştunuz.',
+  );
 });
 
 Deno.test('push copy: English strings exist for every kind and are natural', () => {
@@ -31,12 +40,12 @@ Deno.test('push copy: English strings exist for every kind and are natural', () 
     renderPushCopy('partner_answered', 'Can', 'en'),
     'Can left their answer. Answer too and both open together.',
   );
-  assertEquals(renderPushCopy('premium_shared', 'Can', 'en'), 'Can unlocked Premium for both of you.');
+  assertEquals(renderPushCopy('premium_shared', 'Can', 'en'), 'Can unlocked Atcha+ for both of you.');
   for (const k of PUSH_KINDS) assert(renderPushCopy(k, 'Can', 'en').length > 5, k);
 });
 
 Deno.test('push copy: every kind the outbox accepts has copy in both locales', () => {
-  // Mirrors notification_outbox_kind_check (20261002000400_notifications.sql).
+  // Mirrors notification_outbox_kind_check (20261010000200_date_plans.sql).
   const outboxKinds = [
     'daily_ready',
     'partner_answered',
@@ -60,6 +69,8 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'discussion_message',
     'memory_added',
     'memory_message',
+    'date_plan_reminder',
+    'important_date',
   ];
   assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
   for (const k of PUSH_KINDS) {

@@ -1,21 +1,27 @@
 import '../../question/data/answer_repository.dart' show isItemId;
 
-/// A tapped notification's data payload (`{kind, ref_id, nid}`), nothing
-/// else: copy is rendered on the server and content never travels in a push.
+/// A tapped notification's data payload: `{kind, ref_id, nid, target_type,
+/// target_id}`, nothing else. Copy is rendered on the server and content
+/// never travels in a push.
 class PushTap {
-  const PushTap({required this.kind, this.refId, this.nid});
+  const PushTap({
+    required this.kind,
+    this.refId,
+    this.nid,
+    this.targetType,
+    this.targetId,
+  });
 
   factory PushTap.fromData(Map<String, Object?> data) => PushTap(
     kind: (data['kind'] as String?) ?? '',
-    refId: switch (data['ref_id']) {
-      final String s when s.isNotEmpty => s,
-      _ => null,
-    },
+    refId: _nonEmpty(data['ref_id']),
     nid: switch (data['nid']) {
       final String s => int.tryParse(s),
       final int n => n,
       _ => null,
     },
+    targetType: _nonEmpty(data['target_type']),
+    targetId: _nonEmpty(data['target_id']),
   );
 
   final String kind;
@@ -23,12 +29,50 @@ class PushTap {
 
   /// The server's outbox row, so the open can be reported back.
   final int? nid;
+
+  /// The destination the server named (1.0.3 routing contract): thread,
+  /// memory_thread, memory, item, session, guide_session, plan,
+  /// important_date, us, today or premium. Absent on older pushes.
+  final String? targetType;
+  final String? targetId;
+
+  static String? _nonEmpty(Object? v) => v is String && v.isNotEmpty ? v : null;
 }
 
-/// Where a tapped notification opens. Unknown kinds and malformed ids land
-/// on Today; the opened screen re-checks access with the server, so a
-/// stale or forged payload can show nothing it shouldn't.
+/// Where a tapped notification opens. The server's target wins; older
+/// pushes fall back to the kind. A target is only ever mapped through this
+/// table (never a route from the payload), ids must look like ids, and the
+/// opened screen re-checks access with the server: a stale or forged
+/// payload shows nothing it shouldn't, and a missing resource falls back to
+/// its parent section (Konuş, Anılar, Keşfet, Buluşma fikirleri).
 String pushRoute(PushTap tap) {
+  final target = tap.targetType;
+  final targetId = tap.targetId != null && isItemId(tap.targetId!)
+      ? tap.targetId
+      : null;
+  if (target != null) {
+    final route = switch (target) {
+      'thread' when targetId != null => '/discussion/$targetId',
+      'memory_thread' when targetId != null => '/memories/$targetId/discussion',
+      'memory' when targetId != null => '/memories/$targetId',
+      'item' when targetId != null => '/answer/$targetId',
+      'session' when targetId != null => '/play/session/$targetId',
+      'guide_session' when targetId != null => '/guides/session/$targetId',
+      'plan' when targetId != null => '/play/plans/$targetId',
+      'important_date' when targetId != null => '/dates?focus=$targetId',
+      'thread' => '/discuss',
+      'memory_thread' || 'memory' => '/memories',
+      'session' || 'guide_session' => '/play',
+      'plan' => '/play/ideas',
+      'important_date' => '/dates',
+      'us' => '/us',
+      'premium' => '/premium?source=push',
+      'today' || 'item' => '/today',
+      _ => null,
+    };
+    if (route != null) return route;
+  }
+
   final ref = tap.refId;
   final id = ref != null && isItemId(ref) ? ref : null;
   return switch (tap.kind) {
@@ -46,7 +90,14 @@ String pushRoute(PushTap tap) {
     'game_started' ||
     'game_turn' ||
     'game_results' when id != null => '/play/session/$id',
+    'date_plan_reminder' when id != null => '/play/plans/$id',
+    'important_date' when id != null => '/dates?focus=$id',
+    'discussion_message' => '/discuss',
+    'memory_message' || 'memory_added' => '/memories',
     'game_started' || 'game_turn' || 'game_results' => '/play',
+    'guide_started' || 'guide_turn' || 'guide_results' => '/play',
+    'date_plan_reminder' => '/play/ideas',
+    'important_date' => '/dates',
     'anniversary' || 'milestone' => '/us',
     'premium_shared' => '/premium?source=push',
     _ => '/today',

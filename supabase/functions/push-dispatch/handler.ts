@@ -59,8 +59,19 @@ async function deliver(
   const results: FcmResult[] = [];
   const dead: string[] = [];
   for (const t of tokens) {
-    const body = renderPushCopy(kind, row.partner_name, normalizeLocale(t.locale));
-    const r = await fcm.send({ token: t.token, body, kind, refId: row.ref_id, nid: row.id });
+    const count = row.bundle_count ?? 1;
+    const body = renderPushCopy(kind, row.partner_name, normalizeLocale(t.locale), count);
+    const r = await fcm.send({
+      token: t.token,
+      body,
+      kind,
+      refId: row.ref_id,
+      nid: row.id,
+      targetType: row.target_type ?? null,
+      targetId: row.target_id ?? null,
+      groupKey: row.group_key ?? null,
+      count,
+    });
     results.push(r);
     if (r === 'invalid') dead.push(t.token);
   }

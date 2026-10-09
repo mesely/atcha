@@ -17,6 +17,13 @@ export interface ClaimedNotification {
   ref_id: string | null;
   partner_name: string | null;
   tokens: { token: string; platform: string; locale: string }[];
+  /** Where the tap opens (notification_target); absent on old rows. */
+  target_type?: string | null;
+  target_id?: string | null;
+  /** 'messages', 'act:<activity>' or null (its own card). */
+  group_key?: string | null;
+  /** Unopened messages this card stands for (message group only). */
+  bundle_count?: number | null;
 }
 
 export interface NotificationRepo {

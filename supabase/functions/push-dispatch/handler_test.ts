@@ -70,7 +70,7 @@ Deno.test('push-dispatch: FCM not configured -> 503 and the outbox is untouched'
   assertEquals(repo.pending.length, 1);
 });
 
-Deno.test('push-dispatch: renders localized copy from kind + first name; data is {kind, ref_id, nid} only', async () => {
+Deno.test('push-dispatch: renders localized copy from kind + first name; data is kind, ids and target only', async () => {
   const sender = new ScriptedSender();
   const { handler, repo } = setup([
     row({
@@ -103,8 +103,19 @@ Deno.test('push-dispatch: renders localized copy from kind + first name; data is
   ]);
   assertEquals(byToken['tok-tr'].kind, 'partner_answered');
   assertEquals(byToken['tok-tr'].refId, '6f1c7d1e-0000-4000-8000-000000000001');
-  // Only kind, ref id, outbox id, token and the rendered body ever reach the sender.
-  assertEquals(Object.keys(byToken['tok-tr']).sort(), ['body', 'kind', 'nid', 'refId', 'token']);
+  // Only kind, ids, the routing target, grouping and the rendered body
+  // ever reach the sender: no names beyond the body, no content.
+  assertEquals(Object.keys(byToken['tok-tr']).sort(), [
+    'body',
+    'count',
+    'groupKey',
+    'kind',
+    'nid',
+    'refId',
+    'targetId',
+    'targetType',
+    'token',
+  ]);
   assertEquals(repo.sent.sort(), [1, 2]);
 });
 
@@ -186,6 +197,8 @@ Deno.test('push-dispatch: end-to-end with the FCM v1 client (OAuth + UNREGISTERE
     kind: 'partner_answered',
     ref_id: '6f1c7d1e-0000-4000-8000-000000000001',
     nid: '1',
+    target_type: '',
+    target_id: '',
   });
   assertEquals(sends[1].notification, {
     body: 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',

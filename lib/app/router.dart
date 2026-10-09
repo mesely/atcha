@@ -354,8 +354,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.importantDates,
-        pageBuilder: (context, state) =>
-            _page(state, const ImportantDatesScreen()),
+        pageBuilder: (context, state) => _page(
+          state,
+          ImportantDatesScreen(focus: state.uri.queryParameters['focus']),
+        ),
       ),
       GoRoute(
         path: '/discussion/:activityId',

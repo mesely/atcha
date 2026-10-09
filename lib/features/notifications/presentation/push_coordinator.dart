@@ -148,7 +148,14 @@ class PushCoordinator {
     if (tap.nid case final nid?) unawaited(_markOpened(nid));
     final route = pushRoute(tap);
     final router = _ref.read(routerProvider);
-    const tabs = {Routes.today, Routes.play, Routes.us};
+    // Tab roots replace the stack; anything deeper is pushed on top.
+    const tabs = {
+      Routes.today,
+      Routes.play,
+      Routes.discuss,
+      Routes.memories,
+      Routes.us,
+    };
     if (tabs.contains(route)) {
       router.go(route);
     } else {

@@ -12,7 +12,7 @@ const fcmError = (status: number, grpc: string, errorCode?: string, message = 'x
   },
 });
 
-Deno.test('fcm: payload carries body + data {kind, ref_id, nid} only', () => {
+Deno.test('fcm: payload carries body + data {kind, ref_id, nid, target} only', () => {
   const p = buildFcmPayload({
     token: 'tok',
     body: 'Bugünün sorusu hazır.',
@@ -21,7 +21,7 @@ Deno.test('fcm: payload carries body + data {kind, ref_id, nid} only', () => {
     nid: 42,
   });
   const m = p.message as Record<string, Record<string, unknown>>;
-  assertEquals(m.data, { kind: 'daily_ready', ref_id: '', nid: '42' });
+  assertEquals(m.data, { kind: 'daily_ready', ref_id: '', nid: '42', target_type: '', target_id: '' });
   assertEquals(m.android.ttl, '0s');
   assertEquals(m.android.priority, 'normal', 'reminders are not urgent');
   assertEquals(m.notification, { body: 'Bugünün sorusu hazır.' });
@@ -41,6 +41,58 @@ Deno.test('fcm: partner events are high priority with a short life; messages las
     .message as Record<string, Record<string, unknown>>;
   assertEquals(evening.android.priority, 'normal');
   assertEquals(evening.android.ttl, '0s');
+});
+
+Deno.test('fcm: messages share one card with a count; activity events replace per activity', () => {
+  type M = Record<string, Record<string, unknown>>;
+  const msg = (i: number) =>
+    buildFcmPayload({
+      token: 't',
+      body: 'b',
+      kind: 'discussion_message',
+      refId: `thread-${i}`,
+      groupKey: 'messages',
+      count: i,
+      targetType: 'thread',
+      targetId: `thread-${i}`,
+    }).message as M;
+  // Seven messages: the same tag every time, so the phone keeps ONE card.
+  const tags = new Set(
+    [1, 2, 3, 4, 5, 6, 7].map((i) => (msg(i).android.notification as Record<string, unknown>).tag),
+  );
+  assertEquals([...tags], ['atcha-messages']);
+  assertEquals((msg(7).android.notification as Record<string, unknown>).notification_count, 7);
+  assertEquals((msg(7).apns.payload as { aps: Record<string, unknown> }).aps['thread-id'], 'atcha-messages');
+  assertEquals((msg(7).apns.headers as Record<string, string>)['apns-collapse-id'], 'atcha-messages');
+  // The tapped card still opens the latest thread exactly.
+  assertEquals(msg(7).data.target_type, 'thread');
+  assertEquals(msg(7).data.target_id, 'thread-7');
+
+  const act = (kind: string, group: string) =>
+    buildFcmPayload({ token: 't', body: 'b', kind, refId: 'r', groupKey: group }).message as M;
+  const answered = act('partner_answered', 'act:A');
+  const revealed = act('reveal_ready', 'act:A');
+  const otherGame = act('game_turn', 'act:B');
+  assertEquals((answered.android.notification as Record<string, unknown>).tag, 'act:A');
+  assertEquals(
+    (revealed.android.notification as Record<string, unknown>).tag,
+    'act:A',
+    'newest state replaces',
+  );
+  assertEquals(
+    (otherGame.android.notification as Record<string, unknown>).tag,
+    'act:B',
+    'another activity stays reachable',
+  );
+  assertEquals(
+    (revealed.apns.payload as { aps: Record<string, unknown> }).aps['thread-id'],
+    'atcha-activity',
+  );
+
+  // Low-frequency kinds keep their own card.
+  const plan = buildFcmPayload({ token: 't', body: 'b', kind: 'date_plan_reminder', refId: 'p' })
+    .message as M;
+  assertEquals(plan.android.notification, undefined);
 });
 
 Deno.test('fcm: error classification', () => {

@@ -30,6 +30,8 @@ export const PUSH_KINDS = [
   'discussion_message',
   'memory_added',
   'memory_message',
+  'date_plan_reminder',
+  'important_date',
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
@@ -58,7 +60,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     anniversary: 'Bugün sizin için özel bir gün.',
     milestone: 'Yeni bir dönüm noktası.',
     gentle_reminder: 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.',
-    premium_shared: "{name} Premium'u ikiniz için açtı.",
+    premium_shared: "{name} Atcha+'ı ikiniz için açtı.",
+    date_plan_reminder: 'Yarın birlikte bir planınız var.',
+    important_date: 'Bugün takviminizde özel bir gün var.',
   },
   en: {
     daily_urgent: "Today's question is still open. A minute is enough.",
@@ -82,7 +86,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     anniversary: 'Today is a special day for you two.',
     milestone: 'A new milestone.',
     gentle_reminder: "Today's question is ready. Got a few minutes?",
-    premium_shared: '{name} unlocked Premium for both of you.',
+    premium_shared: '{name} unlocked Atcha+ for both of you.',
+    date_plan_reminder: 'You have a plan together tomorrow.',
+    important_date: "There's a special day on your calendar today.",
   },
 };
 
@@ -106,11 +112,29 @@ export function firstName(displayName: string | null | undefined): string | null
 }
 
 /**
- * Renders the notification body. Accepts ONLY kind, the partner's display
- * name (reduced to a first name here) and the recipient locale.
+ * Several unopened messages share one card: its body counts them. A number,
+ * never the messages themselves.
  */
-export function renderPushCopy(kind: PushKind, partnerName: string | null, locale: PushLocale): string {
-  const template = COPY[locale][kind];
+const BUNDLE: Record<PushLocale, string> = {
+  tr: '{name} sana {count} yeni mesaj yazdı.',
+  en: '{name} sent you {count} new messages.',
+};
+
+/**
+ * Renders the notification body. Accepts ONLY kind, the partner's display
+ * name (reduced to a first name here), the recipient locale and, for the
+ * message group, how many unopened messages the card stands for.
+ */
+export function renderPushCopy(
+  kind: PushKind,
+  partnerName: string | null,
+  locale: PushLocale,
+  count = 1,
+): string {
+  const bundled = count > 1 && (kind === 'discussion_message' || kind === 'memory_message');
+  const template = bundled
+    ? BUNDLE[locale].replace('{count}', String(Math.min(count, 99)))
+    : COPY[locale][kind];
   return template.replace('{name}', firstName(partnerName) ?? FALLBACK_NAME[locale]);
 }
 

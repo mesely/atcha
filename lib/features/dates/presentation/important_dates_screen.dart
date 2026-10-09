@@ -32,7 +32,11 @@ final importantDatesProvider = FutureProvider.autoDispose<List<ImportantDate>>((
 /// one-off days that have passed (quieter). Distances are a horizon
 /// ("3 hafta sonra"), never a countdown to the hour.
 class ImportantDatesScreen extends ConsumerStatefulWidget {
-  const ImportantDatesScreen({super.key});
+  const ImportantDatesScreen({super.key, this.focus});
+
+  /// A date to point at (a notification about that day): it greets you
+  /// with the same pop as a newly added one. Unknown ids show the list.
+  final String? focus;
 
   @override
   ConsumerState<ImportantDatesScreen> createState() =>
@@ -42,6 +46,7 @@ class ImportantDatesScreen extends ConsumerStatefulWidget {
 class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
   /// Dates added by the last sheet, to welcome them with a pop.
   Set<String> _fresh = const {};
+  bool _focused = false;
 
   Future<void> _openEditor([ImportantDate? existing]) async {
     final container = ProviderScope.containerOf(context);
@@ -88,6 +93,15 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
     final today = ref.watch(clockProvider)();
     final start = session?.couple?.relationshipStart;
     final dates = async.value;
+    final focus = widget.focus;
+    if (!_focused && focus != null && dates != null) {
+      _focused = true;
+      if (dates.any((d) => d.id == focus)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _fresh = {focus});
+        });
+      }
+    }
 
     final List<Widget> content;
     if (dates == null && async.hasError && !async.isLoading) {
