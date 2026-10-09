@@ -41,9 +41,10 @@ void main() {
     }
   });
 
-  test('a free couple plays a free culture pack; a premium one stays locked', () async {
+  test('a free culture pack plays in the preview; a premium one stays locked once it ends', () async {
     final c = await linkedCouple('Kultur');
     final game = await c.a.rpc('start_game', {'p_game_type': 'what_would_you_do', 'p_pack': 'kayin_aile', 'p_client_id': uuid()});
+    await endPreview(c.id);
     final s = await c.a.rpc('get_session', {'p_activity': game}) as Map;
     final items = (s['items'] as List).cast<Map>();
     expect(items, isNotEmpty);

@@ -124,8 +124,8 @@ void main() {
     await expectCode(c.b.client.from('memory_media').insert(_media(c.id, m)), 'too_many_photos');
   });
 
-  test('free photo limit: 50 photos per couple, the 51st fails; premium lifts it', () async {
-    final f = await linkedCouple('Photo');
+  test('Anılar is free: no Atcha+ photo cap (the old 50 is gone); 10 per memory stays', () async {
+    final f = await freeCouple('Photo');
     final rows = <Map<String, dynamic>>[];
     for (var k = 0; k < 5; k++) {
       final m = await _memory(f.a, f.id, title: 'Albüm $k');
@@ -136,8 +136,6 @@ void main() {
     await service.from('memory_media').insert(rows);
     expect(await Db.scalar('select count(*) from memory_media where couple_id = @c::uuid', {'c': f.id}), 50);
     final m = await _memory(f.b, f.id, title: 'Albüm 6');
-    await expectCode(f.b.client.from('memory_media').insert(_media(f.id, m)), 'free_limit_reached');
-    await grantPremium(f.b);
     await f.b.client.from('memory_media').insert(_media(f.id, m));
     final ins = await f.a.rpc('insights') as Map;
     expect(ins['totals']['photos'], 51);

@@ -65,13 +65,14 @@ void main() {
     expect((mine['item'] as Map)['revealed'], true);
   });
 
-  test('picks do not use up free rounds and stay out of Play\'s session list', () async {
+  test('picks stay out of Play\'s session list', () async {
+    // 1.0.3: a linked couple starts with the Atcha+ preview (optional rounds
+    // open); the free plan's Keşfet lock is covered in v103_access_test.
     final c = await linkedCouple('MenuC');
     await menu(c.a);
     final family = (await activeFamilies()).first;
     await c.a.rpc('start_game', {'p_game_type': family});
     await c.a.rpc('start_game', {'p_game_type': family});
-    await expectCode(c.a.rpc('start_game', {'p_game_type': family}), 'free_limit_reached');
     final sessions = await c.a.rpc('list_sessions', {'p_kind': 'game'}) as List;
     expect(sessions, hasLength(2), reason: 'only the two rounds they started');
   });
@@ -91,7 +92,7 @@ void main() {
   });
 
   test('a free couple only gets free content; no flirty after both opt out', () async {
-    final c = await linkedCouple('MenuE');
+    final c = await freeCouple('MenuE');
     await optOutFlirty(c);
     for (var day = 0; day < 4; day++) {
       final m = await menu(c.a);
@@ -120,14 +121,14 @@ void main() {
     Future<bool> premium(TestUser u) async => (await u.rpc('my_entitlement') as Map)['is_premium'] as bool;
 
     test('A premium → both; B premium → both; neither → neither', () async {
-      final one = await linkedCouple('PremA');
+      final one = await freeCouple('PremA');
       expect(await premium(one.a), false);
       expect(await premium(one.b), false);
       await grantPremium(one.a);
       expect(await premium(one.a), true);
       expect(await premium(one.b), true);
 
-      final two = await linkedCouple('PremB');
+      final two = await freeCouple('PremB');
       await grantPremium(two.b);
       expect(await premium(two.a), true, reason: 'the inverse direction');
       expect(await premium(two.b), true);
@@ -159,7 +160,7 @@ void main() {
     });
 
     test('expired grants give nothing', () async {
-      final c = await linkedCouple('PremExp');
+      final c = await freeCouple('PremExp');
       await grantPremium(c.a, validFor: const Duration(seconds: -1));
       expect(await premium(c.a), false);
       expect(await premium(c.b), false);

@@ -207,7 +207,7 @@ void main() {
     late Couple free;
     late Couple prem;
     setUpAll(() async {
-      free = await linkedCouple('CatFree');
+      free = await freeCouple('CatFree');
       prem = await linkedCouple('CatPrem');
       await grantPremium(prem.b);
     });
@@ -292,18 +292,20 @@ void main() {
     );
 
     test(
-      'a free couple cannot save a premium idea by its id; a premium couple can',
+      'a free couple cannot save new ideas (Atcha+ discovery); a premium couple can',
       () async {
-        final f = await linkedCouple('IdeaFree');
+        final f = await freeCouple('IdeaFree');
         await expectCode(
           f.a.rpc('set_date_idea_saved', {
             'p_idea': 't_idea_prem',
             'p_saved': true,
           }),
-          'not_found',
+          'premium_required',
         );
+        // An unknown id is still unknown for a couple that may save.
+        final g = await linkedCouple('IdeaNone');
         await expectCode(
-          f.a.rpc('set_date_idea_saved', {
+          g.a.rpc('set_date_idea_saved', {
             'p_idea': 'no_such_idea',
             'p_saved': true,
           }),

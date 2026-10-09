@@ -7,7 +7,7 @@ void main() {
   setUpHarness();
 
   test('no purchase → not premium; premium questions unreadable', () async {
-    final c = await linkedCouple('EntNone');
+    final c = await freeCouple('EntNone');
     final e = await c.b.rpc('my_entitlement') as Map;
     expect(e['is_premium'], false);
     expect(e['purchased_by_me'], false);
@@ -35,7 +35,7 @@ void main() {
   });
 
   test('expired purchase → not premium', () async {
-    final c = await linkedCouple('EntExp');
+    final c = await freeCouple('EntExp');
     await grantPremium(c.a, validFor: const Duration(days: -1));
     expect((await c.b.rpc('my_entitlement') as Map)['is_premium'], false);
     expect(await c.b.select('questions?pack_id=eq.t_premium'), isEmpty);
@@ -43,7 +43,7 @@ void main() {
   });
 
   test('refunded / revoked purchases are not premium; cancelled stays premium until expiry', () async {
-    final c = await linkedCouple('EntStat');
+    final c = await freeCouple('EntStat');
     await grantPremium(c.a, status: 'refunded');
     expect((await c.b.rpc('my_entitlement') as Map)['is_premium'], false);
     await grantPremium(c.a, status: 'cancelled');
@@ -83,8 +83,12 @@ void main() {
     await grantPremium(lapsed.a, validFor: const Duration(days: -1));
     await lapsed.b.rpc('leave_couple');
     final other = await repair(lapsed.a, 'EntLapsedC');
-    expect((await other.rpc('my_entitlement') as Map)['is_premium'], false);
-    expect((await lapsed.a.rpc('my_entitlement') as Map)['is_premium'], false);
+    // 1.0.3: the new couple gets its own three-day preview, but no purchase
+    // carries over.
+    final carried = await other.rpc('my_entitlement') as Map;
+    expect(carried['is_paid'], false);
+    expect(carried['access'], 'preview');
+    expect((await lapsed.a.rpc('my_entitlement') as Map)['is_paid'], false);
   });
 
   test('clients cannot write purchases (entitlement spoofing)', () async {

@@ -231,7 +231,7 @@ void main() {
     late Couple free;
     late Couple prem;
     setUpAll(() async {
-      free = await linkedCouple('GdFree');
+      free = await freeCouple('GdFree');
       await optOutFlirty(free);
       prem = await linkedCouple('GdPrem');
       await grantPremium(prem.a);
@@ -414,6 +414,7 @@ void main() {
       await grantPremium(c.a);
       final act = await _startGuide(c.b, 't_guide_prem');
       await Db.sql("update purchases set expires_at = now() - interval '1 minute' where user_id = @u::uuid", {'u': c.a.id});
+      await endPreview(c.id);
       final s = await _map(c.b, 'get_session', {'p_activity': act});
       expect(jsonEncode(s['steps']), contains('T PREMIUM REHBER GİZLİ OKUMA'));
       expect(await c.b.select('guides?id=eq.t_guide_prem'), isEmpty);
@@ -479,7 +480,7 @@ void main() {
     });
 
     test('premium only, and only with a partner', () async {
-      final f = await linkedCouple('AskFree');
+      final f = await freeCouple('AskFree');
       await expectCode(f.a.rpc('ask_partner', {'p_prompt': 'Bugün seni ne güldürdü?'}), 'premium_required');
       final solo = await newUser('AskSolo');
       await solo.today();
@@ -879,7 +880,7 @@ void main() {
     }
 
     test('themes with counts per game and guides; premium locked; no bodies; daily-only packs left out', () async {
-      final c = await linkedCouple('PackFree');
+      final c = await freeCouple('PackFree');
       final cat = await _map(c.a, 'pack_catalog');
       expect(cat['is_premium'], isFalse);
       final prem = pack(cat, 't_premium')!;
@@ -919,7 +920,7 @@ void main() {
   // ───────────────────────────────────────────────────────────────────────────
   group('date ideas', () {
     test('ideas carry art and minutes; premium ideas stay gated', () async {
-      final c = await linkedCouple('IdeaArt');
+      final c = await freeCouple('IdeaArt');
       final rows = await c.a.select('date_ideas?id=eq.t_idea_free&select=id,art,minutes,tags');
       expect(rows.single, {'id': 't_idea_free', 'art': 'coffee', 'minutes': 30, 'tags': ['evde']});
       expect(await c.a.select('date_ideas?id=eq.t_idea_prem'), isEmpty);

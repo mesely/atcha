@@ -180,7 +180,7 @@ void main() {
         for (final needle in [ca.id, memoryId, revealedItem, sealedItem, 'Victim memory', 'victim note', sealedSecret]) {
           expect(dump, isNot(contains(needle)), reason: '${u.label} sees $needle');
         }
-        expect((await u.rpc('my_entitlement') as Map)['is_premium'], false, reason: 'A\'s premium does not leak');
+        expect((await u.rpc('my_entitlement') as Map)['is_paid'], false, reason: 'A\'s purchase does not leak');
       }
     });
 

@@ -434,6 +434,21 @@ Future<void> grantPremium(TestUser user, {Duration validFor = const Duration(day
   });
 }
 
+/// Ends a couple's three-day Atcha+ preview (as if it had run out), so the
+/// couple is on the free plan unless someone paid.
+Future<void> endPreview(String coupleId) => Db.sql(
+      "update couples set preview_started_at = now() - interval '4 days', "
+      "preview_expires_at = now() - interval '1 day' where id = @c",
+      {'c': coupleId},
+    );
+
+/// A linked couple on the free plan (preview over, nobody paid).
+Future<Couple> freeCouple(String tag) async {
+  final c = await linkedCouple(tag);
+  await endPreview(c.id);
+  return c;
+}
+
 void setUpHarness() {
   setUpAll(ensureFixtures);
   tearDownAll(disposeClients);

@@ -128,7 +128,7 @@ on conflict (id) do update set is_active = true''', {'q': 't_quiz5_$i', 'g': 't_
     });
 
     test('rounds are free content for a free couple, never flirty after an opt-out, never in Play\'s list', () async {
-      final c = await linkedCouple('RoundFree');
+      final c = await freeCouple('RoundFree');
       await optOutFlirty(c);
       for (var day = 0; day < 3; day++) {
         final r = await rounds(c.a);

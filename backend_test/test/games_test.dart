@@ -37,7 +37,7 @@ void main() {
   late Couple free;
   late Couple prem;
   setUpAll(() async {
-    free = await linkedCouple('GameFree');
+    free = await freeCouple('GameFree');
     await optOutFlirty(free);
     prem = await linkedCouple('GamePrem');
     await grantPremium(prem.a);
@@ -59,19 +59,19 @@ void main() {
     expect(await free.a.select('questions?pack_id=eq.t_premium'), isEmpty);
   });
 
-  test('free couple: 2 games per day, then free_limit_reached; client_id retry is idempotent', () async {
+  test('free couple: optional rounds need Atcha+; a round from the preview still answers its retry', () async {
+    // 1.0.3: the free plan's Keşfet is locked (the old two-a-day allowance
+    // is gone); rounds started during the three-day preview stay theirs.
+    final c = await linkedCouple('GameFreeRetry');
     final cid = uuid();
-    final g1 = await free.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid});
-    final g1again = await free.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid});
-    expect(g1again, g1, reason: 'same client_id must not create a second game');
-    final items = await _items(free.a, g1 as String);
-    expect(items, hasLength(3));
-    expect(items.every((i) => i['pack_id'] == 't_free'), isTrue, reason: 'no premium content for free couples');
-    await free.b.rpc('start_game', {'p_game_type': 't_match'});
-    await expectCode(free.a.rpc('start_game', {'p_game_type': 't_match'}), 'free_limit_reached');
-    await expectCode(free.b.rpc('start_game', {'p_game_type': 't_who'}), 'free_limit_reached');
-    // The retry of an existing game still answers after the limit.
-    expect(await free.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid}), g1);
+    final g1 = await c.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid});
+    expect(await c.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid}), g1,
+        reason: 'same client_id must not create a second game');
+    await endPreview(c.id);
+    expect(await c.a.rpc('start_game', {'p_game_type': 't_match', 'p_client_id': cid}), g1);
+    expect(await _items(c.a, g1 as String), hasLength(3));
+    await expectCode(c.a.rpc('start_game', {'p_game_type': 't_match'}), 'premium_required');
+    await expectCode(free.b.rpc('start_game', {'p_game_type': 't_who'}), 'premium_required');
   });
 
   test('premium couple: premium pack allowed and no daily limit', () async {
