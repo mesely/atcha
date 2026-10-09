@@ -49,12 +49,15 @@ void main() {
         // Round 4 (20261002001300_analytics.sql): catalog ids only.
         'guide_id',
         'presentation', 'category', 'slot',
+        // 20261009000600_measurement.sql: ids, enums and buckets only.
+        'question_id', 'channel', 'status', 'trigger', 'variant', 'widget',
+        'kind', 'route', 'length_bucket', 'days_bucket', 'experiment',
       });
     });
   });
 
   test('event names match the SQL check constraint', () {
-    expect(AnalyticsEvent.values.length, 40);
+    expect(AnalyticsEvent.values.length, 64);
     expect(
       AnalyticsEvent.values.map((e) => e.wire),
       containsAll([

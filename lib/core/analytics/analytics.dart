@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../supabase/supabase_providers.dart';
 
 /// Product events. Mirrors the `analytics_events.name` check constraint
-/// (`supabase/migrations/20261008000100_simplify.sql`); anything else is
+/// (`supabase/migrations/20261009000600_measurement.sql`); anything else is
 /// dropped server-side, so it can't be expressed here.
 enum AnalyticsEvent {
   onboardingStarted('onboarding_started'),
@@ -45,7 +45,33 @@ enum AnalyticsEvent {
   roundItemSkipped('round_item_skipped'),
   roundCompleted('round_completed'),
   memoryCommentSent('memory_comment_sent'),
-  discussOpened('discuss_opened');
+  discussOpened('discuss_opened'),
+
+  // 1.0.2 final (20261009000600_measurement.sql).
+  starterQuestionViewed('starter_question_viewed'),
+  starterAnswerSubmitted('starter_answer_submitted'),
+  inviteLinkOpened('invite_link_opened'),
+  firstOpenWithInvite('first_open_with_invite'),
+  waitingRoomViewed('waiting_room_viewed'),
+  notificationPermissionPrompted('notification_permission_prompted'),
+  notificationPermissionResult('notification_permission_result'),
+  deepLinkLanded('deep_link_landed'),
+  widgetAdded('widget_added'),
+  widgetTapped('widget_tapped'),
+  rhythmDayCompleted('rhythm_day_completed'),
+  rhythmRepaired('rhythm_repaired'),
+  rhythmPaused('rhythm_paused'),
+  questionSkipped('question_skipped'),
+  contentNotForUs('content_not_for_us'),
+  whyThisQuestionOpened('why_this_question_opened'),
+  safetyScreenOpened('safety_screen_opened'),
+  paywallViewed('paywall_viewed'),
+  trialStarted('trial_started'),
+  shareCardCreated('share_card_created'),
+  shareCardShared('share_card_shared'),
+  unpairCompleted('unpair_completed'),
+  contentReported('content_reported'),
+  partnerBlocked('partner_blocked');
 
   const AnalyticsEvent(this.wire);
 
@@ -74,7 +100,40 @@ enum AnalyticsProp {
   category('category'),
 
   /// Today's block: `question`, `quiz` or `game`.
-  slot('slot');
+  slot('slot'),
+
+  /// A catalog question id (`d_…`, `k_…`), never an answer.
+  questionId('question_id'),
+
+  /// Where an invite or card went: `whatsapp`, `share_sheet`, `copy`.
+  channel('channel'),
+
+  /// A state bucket (`granted`, `denied`, `answered`, `open`).
+  status('status'),
+
+  /// What opened a paywall or prompt.
+  trigger('trigger'),
+
+  /// An experiment arm.
+  variant('variant'),
+
+  /// A widget size or kind.
+  widget('widget'),
+
+  /// A notification or card kind.
+  kind('kind'),
+
+  /// A route pattern, never ids with content.
+  route('route'),
+
+  /// An answer length bucket, never the text.
+  lengthBucket('length_bucket'),
+
+  /// A day-count bucket.
+  daysBucket('days_bucket'),
+
+  /// An experiment name.
+  experiment('experiment');
 
   const AnalyticsProp(this.wire);
 
