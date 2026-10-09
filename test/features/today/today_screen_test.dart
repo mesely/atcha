@@ -2,6 +2,7 @@ import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/question/data/question_trust_repository.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,54 @@ void main() {
       AnalyticsProp.source: 'today',
       AnalyticsProp.format: 'text',
     });
+  });
+
+  testWidgets('nobody answered yet: the question can be skipped, once', (
+    tester,
+  ) async {
+    final env = RitualEnv(
+      today: FakeTodayRepository(payload: Fixtures.todayPayload()),
+      answers: FakeAnswerRepository(items: {'item-1': Fixtures.text()}),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+    final fetches = env.today.fetchCount;
+
+    await tester.ensureVisible(find.text('Bu soruyu geç'));
+    await tester.tap(find.text('Bu soruyu geç'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bu soruyu geçelim mi?'), findsOneWidget);
+    await tester.tap(find.text('Bize uygun değil'));
+    await tester.pumpAndSettle();
+    expect(env.trust.skips, [('item-1', SkipReason.notForUs)]);
+    expect(env.today.fetchCount, greaterThan(fetches));
+
+    // A second skip the same day is refused in words.
+    env.trust.skipError = BackendCode.skipLimit;
+    await tester.ensureVisible(find.text('Bu soruyu geç'));
+    await tester.tap(find.text('Bu soruyu geç'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Başka bir soru göster'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Bugün bir soruyu zaten geçtiniz. Yarın yeni bir soru gelecek.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('once someone answered, there is no skip', (tester) async {
+    final env = RitualEnv(
+      today: FakeTodayRepository(
+        payload: Fixtures.todayPayload(
+          item: Fixtures.itemJson(status: s(partner: true)),
+        ),
+      ),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+    expect(find.text('Bu soruyu geç'), findsNothing);
   });
 
   testWidgets('offline: the cached page stays, with the offline banner', (
@@ -181,27 +230,33 @@ void main() {
     },
   );
 
-  testWidgets('state 0 is a waiting room: own answer first, then three small things', (
-    tester,
-  ) async {
-    final env = RitualEnv(
-      session: TestSessions.solo(),
-      today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
-    );
-    await env.init();
-    await pumpRitualApp(tester, env);
-    expect(find.text('Cevapla'), findsOneWidget);
-    expect(
-      find.text('Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.'),
-      findsOneWidget,
-    );
-    expect(find.text('Bir buluşma fikri kaydet'), findsOneWidget);
-    expect(find.text('Başlangıç tarihinizi ya da özel bir günü ekle'), findsOneWidget);
-    // No guilt copy while the partner has not joined.
-    expect(find.textContaining('bekliyor'), findsNothing);
-    await tester.ensureVisible(find.text('Davetini paylaş'));
-    await tester.tap(find.text('Davetini paylaş'));
-    await tester.pumpAndSettle();
-    expect(find.text('connect'), findsOneWidget);
-  });
+  testWidgets(
+    'state 0 is a waiting room: own answer first, then three small things',
+    (tester) async {
+      final env = RitualEnv(
+        session: TestSessions.solo(),
+        today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
+      );
+      await env.init();
+      await pumpRitualApp(tester, env);
+      expect(find.text('Cevapla'), findsOneWidget);
+      expect(
+        find.text(
+          'Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Bir buluşma fikri kaydet'), findsOneWidget);
+      expect(
+        find.text('Başlangıç tarihinizi ya da özel bir günü ekle'),
+        findsOneWidget,
+      );
+      // No guilt copy while the partner has not joined.
+      expect(find.textContaining('bekliyor'), findsNothing);
+      await tester.ensureVisible(find.text('Davetini paylaş'));
+      await tester.tap(find.text('Davetini paylaş'));
+      await tester.pumpAndSettle();
+      expect(find.text('connect'), findsOneWidget);
+    },
+  );
 }

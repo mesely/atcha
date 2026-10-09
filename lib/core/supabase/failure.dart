@@ -8,6 +8,7 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// Stable error codes raised by RPCs (`raise exception '<code>'`).
 enum BackendCode {
+  alreadyAnswered('already_answered'),
   alreadyConnected('already_connected'),
   alreadyRevealed('already_revealed'),
   freeLimitReached('free_limit_reached'),
@@ -22,10 +23,12 @@ enum BackendCode {
   noContent('no_content'),
   notAuthenticated('not_authenticated'),
   notFound('not_found'),
+  notToday('not_today'),
   partnerRequired('partner_required'),
   predictionRequired('prediction_required'),
   premiumRequired('premium_required'),
   rateLimited('rate_limited'),
+  skipLimit('skip_limit'),
   toneNotEnabled('tone_not_enabled'),
   tooManyPhotos('too_many_photos');
 
@@ -110,6 +113,7 @@ final class BackendFailure extends AppFailure {
 
   @override
   String message(AppLocalizations l10n) => switch (code) {
+    BackendCode.alreadyAnswered => l10n.failureAlreadyAnswered,
     BackendCode.alreadyConnected => l10n.failureAlreadyConnected,
     BackendCode.alreadyRevealed => l10n.failureAlreadyRevealed,
     BackendCode.freeLimitReached => l10n.failureFreeLimitReached,
@@ -124,10 +128,12 @@ final class BackendFailure extends AppFailure {
     BackendCode.noContent => l10n.failureNoContent,
     BackendCode.notAuthenticated => l10n.failureNotAuthenticated,
     BackendCode.notFound => l10n.failureNotFound,
+    BackendCode.notToday => l10n.failureNotToday,
     BackendCode.partnerRequired => l10n.failurePartnerRequired,
     BackendCode.predictionRequired => l10n.failurePredictionRequired,
     BackendCode.premiumRequired => l10n.failurePremiumRequired,
     BackendCode.rateLimited => l10n.failureRateLimited,
+    BackendCode.skipLimit => l10n.failureSkipLimit,
     BackendCode.toneNotEnabled => l10n.failureToneNotEnabled,
     BackendCode.tooManyPhotos => l10n.failureTooManyPhotos,
   };

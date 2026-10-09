@@ -10,11 +10,13 @@ import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/question/data/answer_repository.dart';
+import 'package:atcha/features/question/data/question_trust_repository.dart';
 import 'package:atcha/features/question/presentation/answer_screen.dart';
 import 'package:atcha/features/question/presentation/open_items_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
+import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:atcha/features/today/data/today_repository.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
@@ -32,6 +34,7 @@ import 'activity_fixtures.dart';
 import 'fake_answer_repository.dart';
 import 'fake_discussion_repository.dart';
 import 'fake_outbox.dart';
+import 'fake_question_trust_repository.dart';
 import 'fake_session_repository.dart';
 import 'fake_today_repository.dart';
 import 'recording_analytics.dart';
@@ -69,6 +72,7 @@ class RitualEnv {
   final FakeAnswerRepository answers;
   final MemoryOutboxStore store;
   final discussion = FakeDiscussionRepository();
+  final trust = FakeQuestionTrustRepository();
   final FakeRpcServer server = FakeRpcServer();
   final RecordingAnalytics analytics = RecordingAnalytics();
   bool online;
@@ -96,6 +100,7 @@ class RitualEnv {
     deviceTimezoneProvider.overrideWith((ref) async => 'Europe/Istanbul'),
     answerRepositoryProvider.overrideWithValue(answers),
     discussionRepositoryProvider.overrideWithValue(discussion),
+    questionTrustRepositoryProvider.overrideWithValue(trust),
     outboxProvider.overrideWithValue(outbox),
     analyticsProvider.overrideWithValue(analytics),
     isOnlineProvider.overrideWith((ref) => online),
@@ -165,6 +170,7 @@ Future<GoRouter> pumpRitualApp(
       GoRoute(path: Routes.open, builder: (_, _) => const OpenItemsScreen()),
       GoRoute(path: Routes.connect, builder: (_, _) => stub('connect')),
       GoRoute(path: Routes.settings, builder: (_, _) => stub('settings')),
+      GoRoute(path: Routes.safety, builder: (_, _) => const SafetyScreen()),
       GoRoute(path: Routes.play, builder: (_, _) => stub('play')),
       GoRoute(
         path: '/play/session/:id',

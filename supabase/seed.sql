@@ -3731,6 +3731,7 @@ where q.id = v.id;
 -- R2 items leave the daily pool; they stay in their packs and rounds.
 update public.questions set daily_rank = null where game_type_id is null and risk = 'R2' and daily_rank is not null;
 update public.questions set prompt = '{"tr": "Hangimiz öbürüne daha çok kur yapar?", "en": "Which of us flirts with the other more?"}'::jsonb, content_version = 2 where id = 'who_flortoz_01';
+update public.questions set is_active = false where id = 'rg_aile_04';
 update public.questions set is_active = false where id = 'rg_kiskanclik_03';
 -- <<< generated
 

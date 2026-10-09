@@ -443,6 +443,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onPressed: _busy ? null : _export,
             ),
             AtchaListTile(
+              leading: AtchaIcons.handHeart,
+              title: l10n.settingsSafety,
+              subtitle: l10n.settingsSafetyDetail,
+              onPressed: () => context.push(Routes.safety),
+            ),
+            AtchaListTile(
               leading: AtchaIcons.privacy,
               title: l10n.legalPrivacy,
               subtitle: l10n.settingsLegalDetail,

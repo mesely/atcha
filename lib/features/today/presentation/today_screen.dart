@@ -26,6 +26,7 @@ import '../domain/today_payload.dart';
 import 'today_controller.dart';
 import 'widgets/daily_question_invitation.dart';
 import 'widgets/daily_round_card.dart';
+import 'widgets/daily_skip.dart';
 import 'widgets/today_hero.dart';
 import 'widgets/today_progress.dart';
 import 'widgets/waiting_room.dart';
@@ -335,6 +336,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ),
     );
 
+    // Nobody has answered yet: the question can still be swapped.
+    final skip = !card.myAnswered && !card.partnerAnswered && !revealed
+        ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
+        : null;
+
     final questionStep = !card.myAnswered
         ? TodayStep.open
         : card.partnerAnswered
@@ -352,6 +358,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       final invited = view.payload.partner?.firstName;
       return [
         hero,
+        ?skip,
         const SizedBox(height: 14),
         WaitingRoomCard(answered: card.myAnswered, partnerName: invited),
       ];
@@ -360,6 +367,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       TodayProgressLabel(steps: steps),
       const SizedBox(height: AtchaSpace.md),
       TodayRailRow(step: questionStep, child: hero),
+      if (skip != null) TodayRailRow(step: questionStep, child: skip),
       ..._rounds(context, view, session, steps: steps),
       PushPromptOnFirstReveal(revealed: revealed),
     ];

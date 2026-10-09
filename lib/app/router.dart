@@ -37,6 +37,7 @@ import '../features/session/domain/session_snapshot.dart';
 import '../features/session/presentation/session_controller.dart';
 import '../features/settings/presentation/notification_settings_screen.dart';
 import '../features/settings/presentation/profile_screen.dart';
+import '../features/settings/presentation/safety_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/us/presentation/us_screen.dart';
@@ -81,6 +82,7 @@ abstract final class Routes {
   static const saved = '/saved';
   static const insights = '/insights';
   static const notificationSettings = '/settings/notifications';
+  static const safety = '/settings/safety';
   static const profile = '/settings/profile';
 
   static String game(String gameTypeId) => '/play/game/$gameTypeId';
@@ -270,6 +272,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.notificationSettings,
         pageBuilder: (context, state) =>
             _page(state, const NotificationSettingsScreen()),
+      ),
+      GoRoute(
+        path: Routes.safety,
+        pageBuilder: (context, state) => _page(state, const SafetyScreen()),
       ),
       GoRoute(
         path: Routes.profile,

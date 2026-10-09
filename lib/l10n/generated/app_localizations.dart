@@ -7201,6 +7201,240 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başlangıç tarihinizi ya da özel bir günü ekle'**
   String get waitingRoomDate;
+
+  /// No description provided for @dailySkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruyu geç'**
+  String get dailySkip;
+
+  /// No description provided for @dailySkipTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruyu geçelim mi?'**
+  String get dailySkipTitle;
+
+  /// No description provided for @dailySkipBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerine yeni bir soru gelir; ikiniz de onu görürsünüz. Günde bir soru geçebilirsiniz.'**
+  String get dailySkipBody;
+
+  /// No description provided for @dailySkipAnother.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir soru göster'**
+  String get dailySkipAnother;
+
+  /// No description provided for @dailySkipNotForUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bize uygun değil'**
+  String get dailySkipNotForUs;
+
+  /// No description provided for @dailySkipNotForUsDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru size bir daha gelmez; içerik ekibimiz de bunu görür.'**
+  String get dailySkipNotForUsDetail;
+
+  /// No description provided for @failureAlreadyAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruya cevap verildi, artık geçilemez.'**
+  String get failureAlreadyAnswered;
+
+  /// No description provided for @failureSkipLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün bir soruyu zaten geçtiniz. Yarın yeni bir soru gelecek.'**
+  String get failureSkipLimit;
+
+  /// No description provided for @failureNotToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.'**
+  String get failureNotToday;
+
+  /// No description provided for @whyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru neden burada?'**
+  String get whyTitle;
+
+  /// No description provided for @whyConstructTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{construct, select, curiosity{Merak} self_disclosure{Kendini açmak} responsiveness{Anlaşıldığını hissetmek} capitalization{İyi haberi büyütmek} appreciation{Takdir} self_expansion{Birlikte yeni şeyler} empathic_accuracy{Birbirini okumak} repair{Onarım} shared_meaning{Ortak anlam} family_boundaries{Aile ve sınırlar} play{Oyun} sexual_communication{Yakınlık üzerine konuşmak} other{Merak}}'**
+  String whyConstructTitle(String construct);
+
+  /// No description provided for @whyConstructBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{construct, select, curiosity{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.} self_disclosure{Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.} responsiveness{Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.} capitalization{Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.} appreciation{Fark ettiğin küçük iyilikleri söze dökmek.} self_expansion{Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.} empathic_accuracy{Partnerinin ne diyeceğini tahmin edip sonra sormak. Amaç doğru bilmek değil, merak etmek.} repair{Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.} shared_meaning{Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.} family_boundaries{İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.} play{Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.} sexual_communication{Yakınlık hakkında rahat ve saygılı konuşabilmek.} other{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.}}'**
+  String whyConstructBody(String construct);
+
+  /// No description provided for @whyNotClinical.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru klinik bir test değildir; puan ya da sonuç üretmez.'**
+  String get whyNotClinical;
+
+  /// No description provided for @whyTeam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.'**
+  String get whyTeam;
+
+  /// No description provided for @whyReviewed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnceleyen: {name}'**
+  String whyReviewed(String name);
+
+  /// No description provided for @whyEvidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dayandığı araştırmalar'**
+  String get whyEvidence;
+
+  /// No description provided for @whyShows.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne gösteriyor'**
+  String get whyShows;
+
+  /// No description provided for @whyLimits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neyi göstermiyor'**
+  String get whyLimits;
+
+  /// No description provided for @whyNoEvidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruyu bir araştırmaya bağlamadık; amacı sohbet ve keyif.'**
+  String get whyNoEvidence;
+
+  /// No description provided for @revealBridge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{followup, select, capitalize{İyi haberi büyüt: en güzel kısmı neydi?} validate{Çözmeden önce: ne anladığını bir cümleyle söyle.} curiosity{Bunu neden seçtiğini merak ediyor musun?} action{Bunu bu hafta küçük bir adıma çevirmek ister misiniz?} other{}}'**
+  String revealBridge(String followup);
+
+  /// No description provided for @microUnderstood.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni anladım'**
+  String get microUnderstood;
+
+  /// No description provided for @microDidntKnow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu bilmiyordum'**
+  String get microDidntKnow;
+
+  /// No description provided for @microCurious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha çok merak ettim'**
+  String get microCurious;
+
+  /// No description provided for @microFeelsGood.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi geldi'**
+  String get microFeelsGood;
+
+  /// No description provided for @microSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbete gönderildi'**
+  String get microSent;
+
+  /// No description provided for @settingsSafety.
+  ///
+  /// In tr, this message translates to:
+  /// **'Destek ve güvenlik'**
+  String get settingsSafety;
+
+  /// No description provided for @settingsSafetyDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acil durum hatları ve Atcha\'nın ne olmadığı'**
+  String get settingsSafetyDetail;
+
+  /// No description provided for @safetyLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.'**
+  String get safetyLead;
+
+  /// No description provided for @safetyHelpTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini güvende hissetmiyorsan'**
+  String get safetyHelpTitle;
+
+  /// No description provided for @safetyHelpBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlişkinde baskı, tehdit ya da şiddet yaşıyorsan yalnız değilsin. Bu ekranı açtığını partnerin görmez; hiçbir bildirim gitmez.'**
+  String get safetyHelpBody;
+
+  /// No description provided for @safety112.
+  ///
+  /// In tr, this message translates to:
+  /// **'112 Acil Çağrı'**
+  String get safety112;
+
+  /// No description provided for @safety112Detail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayati tehlike ya da şiddet anında'**
+  String get safety112Detail;
+
+  /// No description provided for @safetyAlo183.
+  ///
+  /// In tr, this message translates to:
+  /// **'ALO 183'**
+  String get safetyAlo183;
+
+  /// No description provided for @safetyAlo183Detail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile, kadın, çocuk ve engelli sosyal destek hattı'**
+  String get safetyAlo183Detail;
+
+  /// No description provided for @safetyKades.
+  ///
+  /// In tr, this message translates to:
+  /// **'KADES'**
+  String get safetyKades;
+
+  /// No description provided for @safetyKadesDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadın Acil Destek uygulaması; uygulama mağazasında “KADES” olarak bulunur.'**
+  String get safetyKadesDetail;
+
+  /// No description provided for @safetyCall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get safetyCall;
+
+  /// No description provided for @safetyProfessional.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.'**
+  String get safetyProfessional;
+
+  /// No description provided for @safetyQuickExit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı çık'**
+  String get safetyQuickExit;
 }
 
 class _AppLocalizationsDelegate

@@ -2961,5 +2961,72 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dailySkip": "Bu soruyu geç",
+  "dailySkipTitle": "Bu soruyu geçelim mi?",
+  "dailySkipBody": "Yerine yeni bir soru gelir; ikiniz de onu görürsünüz. Günde bir soru geçebilirsiniz.",
+  "dailySkipAnother": "Başka bir soru göster",
+  "dailySkipNotForUs": "Bize uygun değil",
+  "dailySkipNotForUsDetail": "Bu soru size bir daha gelmez; içerik ekibimiz de bunu görür.",
+  "failureAlreadyAnswered": "Bu soruya cevap verildi, artık geçilemez.",
+  "failureSkipLimit": "Bugün bir soruyu zaten geçtiniz. Yarın yeni bir soru gelecek.",
+  "failureNotToday": "Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.",
+  "whyTitle": "Bu soru neden burada?",
+  "whyConstructTitle": "{construct, select, curiosity{Merak} self_disclosure{Kendini açmak} responsiveness{Anlaşıldığını hissetmek} capitalization{İyi haberi büyütmek} appreciation{Takdir} self_expansion{Birlikte yeni şeyler} empathic_accuracy{Birbirini okumak} repair{Onarım} shared_meaning{Ortak anlam} family_boundaries{Aile ve sınırlar} play{Oyun} sexual_communication{Yakınlık üzerine konuşmak} other{Merak}}",
+  "@whyConstructTitle": {
+    "placeholders": {
+      "construct": {
+        "type": "String"
+      }
+    }
+  },
+  "whyConstructBody": "{construct, select, curiosity{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.} self_disclosure{Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.} responsiveness{Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.} capitalization{Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.} appreciation{Fark ettiğin küçük iyilikleri söze dökmek.} self_expansion{Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.} empathic_accuracy{Partnerinin ne diyeceğini tahmin edip sonra sormak. Amaç doğru bilmek değil, merak etmek.} repair{Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.} shared_meaning{Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.} family_boundaries{İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.} play{Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.} sexual_communication{Yakınlık hakkında rahat ve saygılı konuşabilmek.} other{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.}}",
+  "@whyConstructBody": {
+    "placeholders": {
+      "construct": {
+        "type": "String"
+      }
+    }
+  },
+  "whyNotClinical": "Bu soru klinik bir test değildir; puan ya da sonuç üretmez.",
+  "whyTeam": "Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.",
+  "whyReviewed": "İnceleyen: {name}",
+  "@whyReviewed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whyEvidence": "Dayandığı araştırmalar",
+  "whyShows": "Ne gösteriyor",
+  "whyLimits": "Neyi göstermiyor",
+  "whyNoEvidence": "Bu soruyu bir araştırmaya bağlamadık; amacı sohbet ve keyif.",
+  "revealBridge": "{followup, select, capitalize{İyi haberi büyüt: en güzel kısmı neydi?} validate{Çözmeden önce: ne anladığını bir cümleyle söyle.} curiosity{Bunu neden seçtiğini merak ediyor musun?} action{Bunu bu hafta küçük bir adıma çevirmek ister misiniz?} other{}}",
+  "@revealBridge": {
+    "placeholders": {
+      "followup": {
+        "type": "String"
+      }
+    }
+  },
+  "microUnderstood": "Seni anladım",
+  "microDidntKnow": "Bunu bilmiyordum",
+  "microCurious": "Daha çok merak ettim",
+  "microFeelsGood": "İyi geldi",
+  "microSent": "Sohbete gönderildi",
+  "settingsSafety": "Destek ve güvenlik",
+  "settingsSafetyDetail": "Acil durum hatları ve Atcha'nın ne olmadığı",
+  "safetyLead": "Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.",
+  "safetyHelpTitle": "Kendini güvende hissetmiyorsan",
+  "safetyHelpBody": "İlişkinde baskı, tehdit ya da şiddet yaşıyorsan yalnız değilsin. Bu ekranı açtığını partnerin görmez; hiçbir bildirim gitmez.",
+  "safety112": "112 Acil Çağrı",
+  "safety112Detail": "Hayati tehlike ya da şiddet anında",
+  "safetyAlo183": "ALO 183",
+  "safetyAlo183Detail": "Aile, kadın, çocuk ve engelli sosyal destek hattı",
+  "safetyKades": "KADES",
+  "safetyKadesDetail": "Kadın Acil Destek uygulaması; uygulama mağazasında “KADES” olarak bulunur.",
+  "safetyCall": "Ara",
+  "safetyProfessional": "Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.",
+  "safetyQuickExit": "Hızlı çık"
 }

@@ -34,6 +34,7 @@ import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
+import 'widgets/why_this_question.dart';
 
 /// How often a locked item re-checks whether the partner answered.
 const answerStatusPollInterval = Duration(seconds: 30);
@@ -411,7 +412,13 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                         ? context.l10n.commonCancel
                         : context.l10n.commonClose,
                     trailing: data != null && phase == AnswerPhase.revealed
-                        ? _saveButton(data)
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              WhyThisQuestionButton(itemId: data.item.id),
+                              _saveButton(data),
+                            ],
+                          )
                         : null,
                   ),
                   Expanded(
@@ -554,6 +561,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         return _RevealedBody(
           key: ValueKey('revealed-$_itemId'),
           header: header,
+          itemId: data.item.id,
           activityId: data.item.activityId,
           myName: myName,
           partnerName: partnerName,
@@ -1229,12 +1237,14 @@ class _RevealReadyBody extends StatelessWidget {
 // ───────────────────────────── revealed ─────────────────────────────
 
 /// After the reveal: the two voices (unveiled by the ceremony the first
-/// time), whether they matched, your reactions (any emoji, as many as you
-/// like) and the way into the conversation about it.
+/// time), whether they matched, one line and four one-tap replies that
+/// start the conversation, your reactions (any emoji, as many as you
+/// like) and the conversation itself.
 class _RevealedBody extends ConsumerWidget {
   const _RevealedBody({
     super.key,
     required this.header,
+    required this.itemId,
     required this.activityId,
     required this.myName,
     required this.partnerName,
@@ -1249,6 +1259,7 @@ class _RevealedBody extends ConsumerWidget {
   });
 
   final _FaceHeader header;
+  final String itemId;
   final String activityId;
   final String myName;
   final String partnerName;
@@ -1277,6 +1288,8 @@ class _RevealedBody extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.xl),
           AgreeLine(same: same!),
         ],
+        const SizedBox(height: AtchaSpace.xl),
+        RevealBridge(itemId: itemId, activityId: activityId),
         const SizedBox(height: AtchaSpace.xl),
         EmojiReactionBar(
           reactions: [

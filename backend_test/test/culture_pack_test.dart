@@ -60,8 +60,9 @@ void main() {
     expect(
         await Db.scalar("select count(*) from questions where is_active and tone = 'flirty' and coalesce(intensity, 'low') <> 'low'"),
         0);
-    // The location-tracking red/green item is retired; the flirt item asks about each other.
+    // The location-tracking and call-your-family red/green items are retired; the flirt item asks about each other.
     expect(await Db.scalar("select is_active from questions where id = 'rg_kiskanclik_03'"), isFalse);
+    expect(await Db.scalar("select is_active from questions where id = 'rg_aile_04'"), isFalse);
     expect(await Db.scalar("select prompt->>'tr' from questions where id = 'who_flortoz_01'"),
         'Hangimiz öbürüne daha çok kur yapar?');
   });

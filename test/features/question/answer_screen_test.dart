@@ -343,6 +343,49 @@ void main() {
     expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), isEmpty);
   });
 
+  testWidgets('revealed: why this question, a bridge line, one-tap replies', (
+    tester,
+  ) async {
+    final env = envFor(
+      Fixtures.text(
+        status: s(my: true, partner: true, revealed: true, myOpened: true),
+      ),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await settle(tester);
+
+    // The follow-up kind picks the line (capitalize in the fake context).
+    expect(
+      find.text('İyi haberi büyüt: en güzel kısmı neydi?'),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(find.text('Seni anladım'));
+    await tester.tap(find.text('Seni anladım'));
+    await settle(tester);
+    expect(env.discussion.messages.map((m) => m.body), ['Seni anladım']);
+    expect(find.text('Sohbete gönderildi'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Bu soru neden burada?'));
+    await settle(tester);
+    expect(find.text('İyi haberi büyütmek'), findsOneWidget);
+    expect(find.textContaining('Gable'), findsOneWidget);
+    expect(
+      find.text('Bu soru klinik bir test değildir; puan ya da sonuç üretmez.'),
+      findsOneWidget,
+    );
+    // No reviewer was recorded, so none is claimed.
+    expect(
+      find.text(
+        'Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('İnceleyen'), findsNothing);
+    expect(env.analytics.names, contains(AnalyticsEvent.whyThisQuestionOpened));
+  });
+
   testWidgets('a failed reaction rolls back and says so', (tester) async {
     final env = envFor(
       Fixtures.text(

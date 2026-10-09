@@ -180,6 +180,7 @@
         "who_flortoz_01"
       ],
       "retired": [
+        "rg_aile_04",
         "rg_kiskanclik_03"
       ]
     },
@@ -200,7 +201,7 @@
       ],
       "daily_rank_to_null": 3
     },
-    "note": "rg_kiskanclik_03 is_active=false"
+    "note": "rg_kiskanclik_03 and rg_aile_04 is_active=false"
   },
   "expert_review": "NOT DONE — review_level stays unreviewed; no \"uzman onaylı\" claim anywhere (docs/content/uzman-inceleme-protokolu.md)",
   "tests": [

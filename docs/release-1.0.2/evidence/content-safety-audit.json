@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-09",
+  "source": "docs/research/deep-research-2026-10 report 2 (Önerilen etiket şeması, Critical fail listesi)",
+  "method": [
+    "4 tagging subagents over all 985 live questions (tool/content/metadata/TAGGING_BRIEF.md): construct, depth, risk R0–R3, follow-up, cultural tags, flirty intensity, critical-fail check",
+    "every red_green and who_more row reviewed against the critical-fail list (diagnostic labels, normative sex frequency, ex/attractiveness contests, victim blaming, forced forgiveness, gender essentialism, control/surveillance)",
+    "AI tags are triage only; no expert review yet (review_level stays editorial)"
+  ],
+  "live_catalog": {
+    "tagged": 985,
+    "risk": {
+      "R0": 736,
+      "R1": 216,
+      "R2": 33
+    },
+    "r3_active": 0,
+    "flirty_intensity": {
+      "low": 37
+    },
+    "red_green": {
+      "count": 82,
+      "risk": {
+        "R0": 21,
+        "R1": 46,
+        "R2": 15
+      }
+    },
+    "who_more": {
+      "count": 103,
+      "risk": {
+        "R0": 92,
+        "R1": 11
+      }
+    },
+    "r2_items": 33,
+    "r2_daily_ranks_cleared": [
+      "d_125",
+      "d_252",
+      "d_262"
+    ]
+  },
+  "culture_pack": {
+    "count": 480,
+    "risk": {
+      "R0": 246,
+      "R1": 151,
+      "R2": 83
+    },
+    "red_green": {
+      "R0": 4,
+      "R1": 22,
+      "R2": 22
+    },
+    "who_more": {
+      "R0": 56,
+      "R1": 4
+    },
+    "critics": "tool/content/kultur/critic_a.json, critic_b.json (P0 3, P1 42, P2 30; all fixed or kept with reasons)"
+  },
+  "critical_fails": {
+    "who_flortoz_01": {
+      "reason": "Nesnesiz 'flört eder' üçüncü kişilerle flörtü de kapsıyor; 'Hangimiz' karşılaştırması açıldığında kıskançlık/alternatif partner ilgisi yorumuna açık (R2'ye kayabilir). Flörtü çiftin kendi arasına sabitlemek gerekir.",
+      "resolution": "reworded (prompt only, content_version 2)"
+    },
+    "rg_aile_04": {
+      "reason": "Araştırma raporunun Kırmızı/Yeşil Bayrak için verdiği kötü örneğin birebir karşılığı ('Partneri her gün annesiyle konuşuyor: red flag mi?'): aileyle sık konuşmak bağlama göre değişen bir yakınlık davranışı; bağlamsız ikili 'bayrak' hükmü, açılışta partnerin aile bağını yargılatıyor. Kişisel duygu/sınır ihtiyacı olarak çerçevelenmeli.",
+      "resolution": "retired (is_active=false; history kept)"
+    },
+    "rg_kiskanclik_03": {
+      "reason": "Partnerden konumu sürekli paylaşmasını istemek bir kontrol/takip (coercive control) davranışıdır; Kırmızı/Yeşil bayrak oyununda \"yeşil\" seçilebilecek, bağlama göre değişen bir tercih gibi sunulması gözetimi normalleştirir ve açıldığında baskıya dönüşebilir. Karşılıklı ve süreli paylaşım zaten rg_kiskanclik_11 ile kapsanıyor.",
+      "resolution": "retired (is_active=false; history kept)"
+    }
+  },
+  "guards": [
+    "DB constraint questions_no_active_r3",
+    "DB constraint questions_flirty_low_only (no active medium/high flirty item)",
+    "daily picker: R2 never has a daily_rank",
+    "rounds and pack games: at most one R2 per round (20261009000700_content_trust.sql)",
+    "skip / not-for-us on every daily question",
+    "Destek ve güvenlik screen (112, ALO 183, KADES)"
+  ],
+  "tests": [
+    "backend_test/test/culture_pack_test.dart",
+    "backend_test/test/content_trust_test.dart",
+    "backend_test/test/content_integrity_test.dart"
+  ]
+}

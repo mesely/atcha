@@ -4491,4 +4491,187 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get waitingRoomDate => 'Başlangıç tarihinizi ya da özel bir günü ekle';
+
+  @override
+  String get dailySkip => 'Bu soruyu geç';
+
+  @override
+  String get dailySkipTitle => 'Bu soruyu geçelim mi?';
+
+  @override
+  String get dailySkipBody =>
+      'Yerine yeni bir soru gelir; ikiniz de onu görürsünüz. Günde bir soru geçebilirsiniz.';
+
+  @override
+  String get dailySkipAnother => 'Başka bir soru göster';
+
+  @override
+  String get dailySkipNotForUs => 'Bize uygun değil';
+
+  @override
+  String get dailySkipNotForUsDetail =>
+      'Bu soru size bir daha gelmez; içerik ekibimiz de bunu görür.';
+
+  @override
+  String get failureAlreadyAnswered =>
+      'Bu soruya cevap verildi, artık geçilemez.';
+
+  @override
+  String get failureSkipLimit =>
+      'Bugün bir soruyu zaten geçtiniz. Yarın yeni bir soru gelecek.';
+
+  @override
+  String get failureNotToday =>
+      'Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.';
+
+  @override
+  String get whyTitle => 'Bu soru neden burada?';
+
+  @override
+  String whyConstructTitle(String construct) {
+    String _temp0 = intl.Intl.selectLogic(construct, {
+      'curiosity': 'Merak',
+      'self_disclosure': 'Kendini açmak',
+      'responsiveness': 'Anlaşıldığını hissetmek',
+      'capitalization': 'İyi haberi büyütmek',
+      'appreciation': 'Takdir',
+      'self_expansion': 'Birlikte yeni şeyler',
+      'empathic_accuracy': 'Birbirini okumak',
+      'repair': 'Onarım',
+      'shared_meaning': 'Ortak anlam',
+      'family_boundaries': 'Aile ve sınırlar',
+      'play': 'Oyun',
+      'sexual_communication': 'Yakınlık üzerine konuşmak',
+      'other': 'Merak',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String whyConstructBody(String construct) {
+    String _temp0 = intl.Intl.selectLogic(construct, {
+      'curiosity':
+          'Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.',
+      'self_disclosure': 'Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.',
+      'responsiveness': 'Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.',
+      'capitalization': 'Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.',
+      'appreciation': 'Fark ettiğin küçük iyilikleri söze dökmek.',
+      'self_expansion':
+          'Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.',
+      'empathic_accuracy': 'Partnerinin ne diyeceğini tahmin edip sonra sormak. Amaç doğru bilmek değil, merak etmek.',
+      'repair':
+          'Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.',
+      'shared_meaning':
+          'Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.',
+      'family_boundaries':
+          'İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.',
+      'play': 'Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.',
+      'sexual_communication':
+          'Yakınlık hakkında rahat ve saygılı konuşabilmek.',
+      'other':
+          'Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get whyNotClinical =>
+      'Bu soru klinik bir test değildir; puan ya da sonuç üretmez.';
+
+  @override
+  String get whyTeam =>
+      'Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.';
+
+  @override
+  String whyReviewed(String name) {
+    return 'İnceleyen: $name';
+  }
+
+  @override
+  String get whyEvidence => 'Dayandığı araştırmalar';
+
+  @override
+  String get whyShows => 'Ne gösteriyor';
+
+  @override
+  String get whyLimits => 'Neyi göstermiyor';
+
+  @override
+  String get whyNoEvidence =>
+      'Bu soruyu bir araştırmaya bağlamadık; amacı sohbet ve keyif.';
+
+  @override
+  String revealBridge(String followup) {
+    String _temp0 = intl.Intl.selectLogic(followup, {
+      'capitalize': 'İyi haberi büyüt: en güzel kısmı neydi?',
+      'validate': 'Çözmeden önce: ne anladığını bir cümleyle söyle.',
+      'curiosity': 'Bunu neden seçtiğini merak ediyor musun?',
+      'action': 'Bunu bu hafta küçük bir adıma çevirmek ister misiniz?',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get microUnderstood => 'Seni anladım';
+
+  @override
+  String get microDidntKnow => 'Bunu bilmiyordum';
+
+  @override
+  String get microCurious => 'Daha çok merak ettim';
+
+  @override
+  String get microFeelsGood => 'İyi geldi';
+
+  @override
+  String get microSent => 'Sohbete gönderildi';
+
+  @override
+  String get settingsSafety => 'Destek ve güvenlik';
+
+  @override
+  String get settingsSafetyDetail =>
+      'Acil durum hatları ve Atcha\'nın ne olmadığı';
+
+  @override
+  String get safetyLead =>
+      'Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.';
+
+  @override
+  String get safetyHelpTitle => 'Kendini güvende hissetmiyorsan';
+
+  @override
+  String get safetyHelpBody =>
+      'İlişkinde baskı, tehdit ya da şiddet yaşıyorsan yalnız değilsin. Bu ekranı açtığını partnerin görmez; hiçbir bildirim gitmez.';
+
+  @override
+  String get safety112 => '112 Acil Çağrı';
+
+  @override
+  String get safety112Detail => 'Hayati tehlike ya da şiddet anında';
+
+  @override
+  String get safetyAlo183 => 'ALO 183';
+
+  @override
+  String get safetyAlo183Detail =>
+      'Aile, kadın, çocuk ve engelli sosyal destek hattı';
+
+  @override
+  String get safetyKades => 'KADES';
+
+  @override
+  String get safetyKadesDetail =>
+      'Kadın Acil Destek uygulaması; uygulama mağazasında “KADES” olarak bulunur.';
+
+  @override
+  String get safetyCall => 'Ara';
+
+  @override
+  String get safetyProfessional =>
+      'Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.';
+
+  @override
+  String get safetyQuickExit => 'Hızlı çık';
 }

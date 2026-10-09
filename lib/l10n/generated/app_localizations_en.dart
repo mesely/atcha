@@ -4555,4 +4555,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitingRoomDate => 'Add your start date or a special day';
+
+  @override
+  String get dailySkip => 'Skip this question';
+
+  @override
+  String get dailySkipTitle => 'Skip this one?';
+
+  @override
+  String get dailySkipBody =>
+      'A new question takes its place for both of you. You can skip one question a day.';
+
+  @override
+  String get dailySkipAnother => 'Show another question';
+
+  @override
+  String get dailySkipNotForUs => 'Not for us';
+
+  @override
+  String get dailySkipNotForUsDetail =>
+      'It won\'t come back to you, and our content team will see it.';
+
+  @override
+  String get failureAlreadyAnswered =>
+      'Someone already answered this one, so it can\'t be skipped.';
+
+  @override
+  String get failureSkipLimit =>
+      'You already skipped a question today. A new one comes tomorrow.';
+
+  @override
+  String get failureNotToday =>
+      'This is no longer today\'s question. Refresh the page.';
+
+  @override
+  String get whyTitle => 'Why this question?';
+
+  @override
+  String whyConstructTitle(String construct) {
+    String _temp0 = intl.Intl.selectLogic(construct, {
+      'curiosity': 'Curiosity',
+      'self_disclosure': 'Opening up',
+      'responsiveness': 'Feeling understood',
+      'capitalization': 'Growing good news',
+      'appreciation': 'Appreciation',
+      'self_expansion': 'New things together',
+      'empathic_accuracy': 'Reading each other',
+      'repair': 'Repair',
+      'shared_meaning': 'Shared meaning',
+      'family_boundaries': 'Family and boundaries',
+      'play': 'Play',
+      'sexual_communication': 'Talking about intimacy',
+      'other': 'Curiosity',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String whyConstructBody(String construct) {
+    String _temp0 = intl.Intl.selectLogic(construct, {
+      'curiosity': 'A small, curious question to get to know each other again.',
+      'self_disclosure': 'Sharing a small piece of yourself; when it goes both ways it can build closeness.',
+      'responsiveness': 'What matters is less the answer than how it is received: being heard and understood.',
+      'capitalization': 'Growing something good together makes the good moments more visible.',
+      'appreciation': 'Putting the small kindnesses you notice into words.',
+      'self_expansion': 'Imagining or trying new, exciting things together.',
+      'empathic_accuracy': 'Guess what your partner will say, then ask. The point is curiosity, not being right.',
+      'repair': 'Talking about how you find your way back to each other after tension.',
+      'shared_meaning':
+          'Talking about your dreams, rituals and what makes you “us”.',
+      'family_boundaries':
+          'Talking about the “us” you build between two families.',
+      'play': 'Laughing and having fun together is part of a relationship too.',
+      'sexual_communication':
+          'Being able to talk about intimacy with ease and respect.',
+      'other': 'A small, curious question to get to know each other again.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get whyNotClinical =>
+      'This question isn\'t a clinical test; it gives no score or result.';
+
+  @override
+  String get whyTeam =>
+      'Written by the Atcha content team. Not yet reviewed by an expert.';
+
+  @override
+  String whyReviewed(String name) {
+    return 'Reviewed by $name';
+  }
+
+  @override
+  String get whyEvidence => 'Research behind it';
+
+  @override
+  String get whyShows => 'What it shows';
+
+  @override
+  String get whyLimits => 'What it doesn\'t show';
+
+  @override
+  String get whyNoEvidence =>
+      'We didn\'t tie this one to research; it\'s here for talk and fun.';
+
+  @override
+  String revealBridge(String followup) {
+    String _temp0 = intl.Intl.selectLogic(followup, {
+      'capitalize': 'Grow the good news: what was the best part?',
+      'validate':
+          'Before solving anything: say what you understood in one sentence.',
+      'curiosity': 'Curious why they picked that?',
+      'action': 'Want to turn this into one small step this week?',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get microUnderstood => 'I hear you';
+
+  @override
+  String get microDidntKnow => 'I didn\'t know that';
+
+  @override
+  String get microCurious => 'Tell me more';
+
+  @override
+  String get microFeelsGood => 'That felt good';
+
+  @override
+  String get microSent => 'Sent to your conversation';
+
+  @override
+  String get settingsSafety => 'Support and safety';
+
+  @override
+  String get settingsSafetyDetail => 'Emergency lines and what Atcha is not';
+
+  @override
+  String get safetyLead =>
+      'Atcha HS is not therapy or counselling. The questions are there to start conversations; they don\'t score or diagnose your relationship.';
+
+  @override
+  String get safetyHelpTitle => 'If you don\'t feel safe';
+
+  @override
+  String get safetyHelpBody =>
+      'If you face pressure, threats or violence in your relationship, you are not alone. Your partner can\'t see that you opened this screen; no notification is sent.';
+
+  @override
+  String get safety112 => '112 Emergency';
+
+  @override
+  String get safety112Detail => 'When life is at risk or there is violence';
+
+  @override
+  String get safetyAlo183 => 'ALO 183';
+
+  @override
+  String get safetyAlo183Detail =>
+      'Social support line for families, women, children and people with disabilities';
+
+  @override
+  String get safetyKades => 'KADES';
+
+  @override
+  String get safetyKadesDetail =>
+      'Women\'s emergency support app; find “KADES” in your app store.';
+
+  @override
+  String get safetyCall => 'Call';
+
+  @override
+  String get safetyProfessional =>
+      'For the things that are hard for you, talking to a psychologist or a couples counsellor can be a good step.';
+
+  @override
+  String get safetyQuickExit => 'Leave quickly';
 }
