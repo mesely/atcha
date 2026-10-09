@@ -144,9 +144,17 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       notice: failure?.message(l10n),
       bottom: bottom,
       children: [
-        Center(child: ObjectGlyph(guideObject(art, category), size: 96))
-            .atchaEntrance(),
-        const SizedBox(height: AtchaSpace.md),
+        SizedBox(
+          height: 150,
+          child: ArtPanel(
+            object: guideObject(art, category),
+            glyph: true,
+            world: panelWorld(context, art.isEmpty ? category.name : art),
+            objectSize: 190,
+            borderRadius: AtchaRadius.xlAll,
+          ),
+        ).atchaEntrance(),
+        const SizedBox(height: AtchaSpace.xl),
         Center(
           child: Eyebrow.parts([
             guideCategoryLabel(l10n, category),
@@ -187,6 +195,14 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
             ),
           ),
         ),
+        const SizedBox(height: AtchaSpace.xl),
+        GuideHowItWorks(
+          answers: full == null
+              ? (summary?.answerCount ?? 0)
+              : full.steps.whereType<AnswerStep>().length,
+          together: full?.steps.whereType<TogetherStep>().length ?? 0,
+          minutes: minutes,
+        ),
         if (isLocked) ...[
           const SizedBox(height: AtchaSpace.xl),
           Row(
@@ -210,6 +226,84 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           _StepsPreview(steps: full.steps),
         ],
       ],
+    );
+  }
+}
+
+/// "Nasıl yapılıyor?": who does what, how long, and what completes the
+/// guide — read off the steps themselves, so every guide (old and new)
+/// says it the same clear way.
+class GuideHowItWorks extends StatelessWidget {
+  const GuideHowItWorks({
+    super.key,
+    required this.answers,
+    required this.together,
+    required this.minutes,
+  });
+
+  final int answers;
+  final int together;
+  final int minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    Widget line(IconData icon, String text) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs + 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(
+              icon,
+              size: AtchaIcons.scaled(context, 18),
+              color: colors.rose,
+            ),
+          ),
+          const SizedBox(width: AtchaSpace.md),
+          Expanded(
+            child: Text(
+              text,
+              style: type.subhead.copyWith(color: colors.textPrimary),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.lg,
+        AtchaSpace.md,
+        AtchaSpace.lg,
+        AtchaSpace.md,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        color: colors.surfaceElevated.withValues(alpha: 0.5),
+        border: Border.all(color: colors.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.guideHowTitle,
+              style: type.headline.copyWith(color: colors.textPrimary),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          if (answers > 0)
+            line(AtchaIcons.stepAnswer, l10n.guideHowAnswers(answers)),
+          if (together > 0)
+            line(AtchaIcons.stepTogether, l10n.guideHowTogether(together)),
+          if (minutes > 0) line(AtchaIcons.timer, l10n.guideHowTime(minutes)),
+          line(AtchaIcons.success, l10n.guideHowDone),
+        ],
+      ),
     );
   }
 }

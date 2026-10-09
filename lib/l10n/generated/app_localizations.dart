@@ -7747,6 +7747,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{kind}: {title}. {status}'**
   String togetherSemantics(String kind, String title, String status);
+
+  /// No description provided for @guideHowTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl yapılıyor?'**
+  String get guideHowTitle;
+
+  /// No description provided for @guideHowAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{Bir soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.} other{{count} soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.}} Cevaplar, ikiniz de yazınca birlikte açılır.'**
+  String guideHowAnswers(int count);
+
+  /// No description provided for @guideHowTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{Bir adımı birlikte yapıyorsunuz:} other{{count} adımı birlikte yapıyorsunuz:}} yan yana ya da aramada, konuşarak.'**
+  String guideHowTogether(int count);
+
+  /// No description provided for @guideHowTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {minutes} dakika kadar. İstediğiniz an ara verip sonra devam edebilirsiniz.'**
+  String guideHowTime(int minutes);
+
+  /// Konuş is the conversations tab name
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizin de cevapları açılınca rehber tamamlanır ve Konuş\'ta kalır.'**
+  String get guideHowDone;
+
+  /// No description provided for @guideAnswerInstruction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi cevabını yaz. {name} şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.'**
+  String guideAnswerInstruction(String name);
+
+  /// No description provided for @guidePartnerNotStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz başlamadı'**
+  String guidePartnerNotStarted(String name);
+
+  /// No description provided for @guidePartnerAnswering.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevaplıyor · {done}/{total}'**
+  String guidePartnerAnswering(String name, int done, int total);
+
+  /// No description provided for @guidePartnerDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevaplarını bitirdi'**
+  String guidePartnerDone(String name);
 }
 
 class _AppLocalizationsDelegate

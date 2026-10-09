@@ -4848,4 +4848,58 @@ class AppLocalizationsTr extends AppLocalizations {
   String togetherSemantics(String kind, String title, String status) {
     return '$kind: $title. $status';
   }
+
+  @override
+  String get guideHowTitle => 'Nasıl yapılıyor?';
+
+  @override
+  String guideHowAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.',
+      one: 'Bir soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.',
+    );
+    return '$_temp0 Cevaplar, ikiniz de yazınca birlikte açılır.';
+  }
+
+  @override
+  String guideHowTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adımı birlikte yapıyorsunuz:',
+      one: 'Bir adımı birlikte yapıyorsunuz:',
+    );
+    return '$_temp0 yan yana ya da aramada, konuşarak.';
+  }
+
+  @override
+  String guideHowTime(int minutes) {
+    return 'Toplam $minutes dakika kadar. İstediğiniz an ara verip sonra devam edebilirsiniz.';
+  }
+
+  @override
+  String get guideHowDone =>
+      'İkinizin de cevapları açılınca rehber tamamlanır ve Konuş\'ta kalır.';
+
+  @override
+  String guideAnswerInstruction(String name) {
+    return 'Kendi cevabını yaz. $name şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.';
+  }
+
+  @override
+  String guidePartnerNotStarted(String name) {
+    return '$name henüz başlamadı';
+  }
+
+  @override
+  String guidePartnerAnswering(String name, int done, int total) {
+    return '$name cevaplıyor · $done/$total';
+  }
+
+  @override
+  String guidePartnerDone(String name) {
+    return '$name cevaplarını bitirdi';
+  }
 }

@@ -1,0 +1,53 @@
+{
+  "_doc": "Atcha HS 1.0.3 guide clarity pass: every subtitle says what the two of you actually do. Applied to supabase/seed.sql and migration 20261010000300 by tool/content/v103/apply_guide_clarity.py. Stable ids; in-progress sessions keep their snapshot.",
+  "subtitles": {
+    "g_uc_guzel_sey": ["Sırayla, bu hafta birbirinizde fark ettiğiniz üç küçük iyiliği söyleyin.", "Take turns naming three small kindnesses you noticed in each other this week."],
+    "g_gunun_sonunda": ["Akşam beş dakika oturun; günün güzel anını, zor anını ve yarını sırayla anlatın.", "Sit down for five minutes tonight and take turns telling the day's good moment, hard moment and tomorrow."],
+    "g_ilk_zamanlar": ["İlk zamanlarınızla ilgili soruları ayrı ayrı cevaplayın, sonra iki hikâyeyi yan yana anlatın.", "Answer questions about your early days on your own, then tell the two versions side by side."],
+    "g_kesintisiz_dinleme": ["Sırayla iki dakika anlatın; dinleyen sözü kesmeden dinlesin ve duyduğunu özetlesin.", "Take turns talking for two minutes; the listener doesn't interrupt, then sums up what they heard."],
+    "g_kucuk_sozler": ["Önümüzdeki hafta için birbirinize tutabileceğiniz küçük birer söz verin.", "Give each other one small promise you can keep next week."],
+    "g_bir_gun_mutlaka": ["Bir gün birlikte yapmak istediklerinizi yazın ve ortak bir hayal listesi başlatın.", "Write down what you want to do together one day and start a shared wish list."],
+    "g_tartismadan_sonra": ["Sakinleşince o anı ikiniz de anlatın, duyduğunuzu birbirinize söyleyin ve bir sonraki sefer için küçük bir şey seçin.", "Once calm, each tell the moment, say back what you heard, and pick one small thing for next time."],
+    "g_guvenebilirsin": ["Aranızda güveni büyüten küçük anları ve alışkanlıkları konuşun.", "Talk about the small moments and habits that grow trust between you."],
+    "g_sevildigini_hissetmek": ["Son günlerde birbiriniz için yaptığınız küçük şeyleri hatırlayıp anlatın.", "Recall and tell each other the small things you've done for one another lately."],
+    "g_para_rahatca": ["Rakam vermeden paraya dair alışkanlıklarınızı anlatın ve küçük bir ortak hedef seçin.", "Without numbers, share your money habits and pick one small shared goal."],
+    "g_aileler_ve_biz": ["Ailelerinizle ilgili sevdiğiniz ve zorlandığınız şeyleri anlatın, ziyaretler için ikinize uyan bir plan arayın.", "Share what you love and what's hard about your families, and look for a visiting plan that suits you both."],
+    "g_kiskanclik_acik": ["Aklınıza takılanları yargılamadan anlatın ve ikinizin de güvende hissetmesi için birer alışkanlık önerin.", "Say what's on your mind without judging, and each suggest one habit that helps you both feel safe."],
+    "g_aradaki_kilometreler": ["Görüntülü aramada etrafınızdan birer şey gösterip anlatın, sonra bir sonraki buluşmayı konuşun.", "On a video call, each show and talk about something around you, then talk about your next meeting."],
+    "g_ortak_ev": ["Evdeki küçük işler ve kişisel alan hakkında konuşun, bir haftalık iş paylaşımı deneyin.", "Talk about chores and personal space at home, and try sharing one chore for a week."],
+    "g_bes_yil_sonra": ["Beş yıl sonrası için hayallerinizi ayrı ayrı yazın, sonra bu ay atabileceğiniz küçük bir adım seçin.", "Write your five-year hopes separately, then pick one small step you can take this month."],
+    "g_yavas_bir_aksam": ["Acele etmeden birbirinize bakın, birkaç romantik soruyu cevaplayın ve akşamı tek bir cümleyle kapatın.", "Slow down, look at each other, answer a few romantic questions and close the evening with one sentence."],
+    "g_telefon_molasi": ["Telefonları beş dakika kenara koyup tek bir konuyu konuşun ve bunu ne zaman tekrarlayacağınızı seçin.", "Put your phones aside for five minutes, talk about one thing, and choose when to do it again."],
+    "g_hafta_plani": ["Bu haftaki boş saatlerinizi karşılaştırın ve takvime küçük bir ortak plan yazın.", "Compare your free time this week and put one small shared plan in the calendar."],
+    "g_yogun_hafta": ["Haftanın en yoğun gününü birbirinize anlatın ve o gün için tek bir kolaylık seçin.", "Tell each other your busiest day this week and pick one way to make it easier."],
+    "g_uygun_butce": ["Bir planın pahalı geldiğini nasıl söylemek istediğinizi konuşun ve ikinize uyan bir plan seçin.", "Talk about how you'd say a plan feels expensive, and pick one that suits you both."],
+    "g_yeniden_mesaj": ["Yanlış anlaşılan tek bir mesajı seçin; ne demek istediğinizi ve ne anladığınızı sırayla söyleyin.", "Pick one misread message and take turns saying what you meant and what you understood."],
+    "g_arama_enerjisi": ["Yoğun ve rahat günler için ikinizi de yormayan birer haberleşme biçimi seçin.", "Choose a way to keep in touch on busy days and on easy days that tires neither of you."],
+    "g_aile_daveti": ["Bir aile davetine cevap vermeden önce ne kadar kalmak istediğinizi konuşun ve ortak cevabınızı yazın.", "Before answering a family invitation, talk about how long you want to stay and write your shared reply."],
+    "g_paylasmadan_once": ["Ortak fotoğraflarınızı kimlerle ve nasıl paylaşmak istediğinizi konuşun.", "Talk about who you want to share your photos together with, and how."],
+    "g_isin_takibi": ["Tek bir ev işini seçin ve onu hatırlamaktan bitirmeye kadar nasıl bölüşeceğinizi konuşun.", "Pick one chore and talk about how you'd share it, from remembering it to finishing it."],
+    "g_tatil_ilk_adim": ["Bilet bakmadan önce nasıl bir tatil istediğinizi anlatın ve iki rota not edin.", "Before looking at tickets, describe the break you want and note two possible routes."],
+    "g_sinav_destegi": ["Yoğun bir günde size gerçekten iyi gelen desteği anlatın ve bir sonraki için bir kolaylık seçin.", "Tell each other what support really helps on a busy day and pick one for next time."],
+    "g_ortak_rutin": ["İkinize de iyi gelen küçük bir alışkanlık seçin ve bir hafta deneyin.", "Pick one small habit that's good for you both and try it for a week."],
+    "g_ayin_detaylari": ["Son haftalardan aklınızda kalan küçük bir güzel anı sırayla anlatın.", "Take turns telling one small good moment from the last few weeks."],
+    "g_arkadas_zamani": ["Kendi arkadaşlarınıza ayıracağınız zamanı ve takvimlerinizin nasıl uyacağını konuşun.", "Talk about time for your own friends and how your calendars fit."],
+    "g_uyku_duzeni": ["Birlikte geçen bir gece için ışık, ses ve alarm konusunda birer tercih belirleyin.", "For a night together, each set one preference for light, sound and alarms."],
+    "g_hediye_sohbeti": ["Yaklaşan bir kutlama için hediye bütçesini ve para gerektirmeyen fikirleri konuşun.", "For an upcoming celebration, talk about a gift budget and ideas that cost nothing."],
+    "g_plan_degisti": ["İptal olan bir planda en çok neyi beklediğinizi anlatın ve onun küçük bir parçasını yeniden planlayın.", "Tell each other the part of a cancelled plan you looked forward to most, and replan a small piece of it."],
+    "g_kendime_zaman": ["Kendinize ayırmak istediğiniz zamanı anlatın ve bunu nasıl söylemek istediğinizi konuşun.", "Talk about the time you want for yourselves and how you'd like to ask for it."],
+    "g_ziyaret_yolu": ["Bir sonraki buluşmanın yolunu, masrafını ve ilk saatini birlikte planlayın.", "Plan the journey, the cost and the first hour of your next visit together."],
+    "g_kutlama_bizim": ["Hayalî bir kutlamada sizin için neyin önemli olduğunu anlatın ve üç satırlık bir plan yazın.", "Say what matters to you in an imagined celebration and write a three-line plan."],
+    "g_begeniler": ["Aklınıza takılan bir beğeniyi ya da yorumu suçlamadan, merakla konuşun.", "Talk about a like or a comment on your mind with curiosity, not blame."],
+    "g_ilk_adim_yeni": ["İkinizin de ilk kez deneyeceği küçük bir uğraş seçin ve on dakika birlikte deneyin.", "Pick a small activity new to you both and try it together for ten minutes."],
+    "g_bulusma_ipucu": ["Bir sonraki buluşmanız için birbirinize tatlı birer ipucu gönderin.", "Send each other a sweet hint for your next date."],
+    "g_gelecek_degisebilir": ["Değişen bir hayalinizi anlatın, çözüme koşmadan dinleyin ve araştırılacak tek bir soru seçin.", "Share a dream that has changed, listen without rushing to fix it, and pick one question to look into."]
+  },
+  "steps": {
+    "g_uc_guzel_sey": [
+      {"kind": "read", "title": {"tr": "Nasıl yapılıyor?", "en": "How it works"}, "body": {"tr": "Bu hafta partnerinde fark ettiğin üç küçük güzel şeyi düşün: çayını tazelemesi, bir mesajı, bir bakışı. Büyük jestler değil. Sonra sırayla birbirinize söyleyeceksiniz.", "en": "Think of three small good things you noticed in your partner this week: topping up your tea, a message, a look. Not grand gestures. Then you'll take turns telling each other."}},
+      {"kind": "together", "title": {"tr": "İlk teşekkür", "en": "The first thank-you"}, "body": {"tr": "Biriniz fark ettiği ilk küçük şeyi söylesin ve neden teşekkür ettiğini eklesin. Diğeri sadece dinlesin; sonra sıra ona geçsin. Aramada ya da sesli mesajla da olur.", "en": "One of you names the first small thing and says why it's worth a thank-you. The other just listens, then it's their turn. A call or voice messages work too."}},
+      {"kind": "together", "title": {"tr": "İki teşekkür daha", "en": "Two more thank-yous"}, "body": {"tr": "Aynı şekilde sırayla ikişer tane daha söyleyin. Sonuncusunda biraz daha derine inin: bu hafta işini gerçekten kolaylaştıran bir şey.", "en": "Take turns the same way for two more each. With the last one, go a little deeper: something that genuinely made your week easier."}},
+      {"kind": "answer", "prompt": {"tr": "Bugün duyduğun teşekkürlerden hangisi seni en çok şaşırttı?", "en": "Which of the thank-yous you heard today surprised you the most?"}, "format": "text"}
+    ]
+  }
+}

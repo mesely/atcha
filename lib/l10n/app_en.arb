@@ -1374,5 +1374,14 @@
   "togetherYouStarted": "Pick up where you left off",
   "togetherPartnerNext": "You're done · {name} is next",
   "togetherResultsReady": "Answers are ready to open",
-  "togetherSemantics": "{kind}: {title}. {status}"
+  "togetherSemantics": "{kind}: {title}. {status}",
+  "guideHowTitle": "How it works",
+  "guideHowAnswers": "{count, plural, =1{You each answer one question on your own.} other{You each answer {count} questions on your own.}} The answers open together once you both have.",
+  "guideHowTogether": "{count, plural, =1{One step you do together:} other{{count} steps you do together:}} side by side or on a call, talking.",
+  "guideHowTime": "About {minutes} minutes in all. Pause any time and pick it up later.",
+  "guideHowDone": "It's complete once both your answers are open, and it stays in Konuş.",
+  "guideAnswerInstruction": "Write your own answer. {name} can't see it yet; it opens once you've both answered.",
+  "guidePartnerNotStarted": "{name} hasn't started yet",
+  "guidePartnerAnswering": "{name} is answering · {done}/{total}",
+  "guidePartnerDone": "{name} finished their answers"
 }

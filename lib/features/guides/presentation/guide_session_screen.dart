@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -216,6 +217,13 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
                 label: l10n.guideAnswerEyebrow,
                 accent: true,
               ),
+              const SizedBox(height: AtchaSpace.sm),
+              Text(
+                l10n.guideAnswerInstruction(partnerName),
+                style: context.type.subhead.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
               const SizedBox(height: AtchaSpace.lg),
               Text(
                 localized(context, step.prompt),
@@ -233,8 +241,6 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
                 partnerName: partnerName,
                 onChanged: (v) => setState(() => _value = v),
               ),
-              const SizedBox(height: AtchaSpace.xl),
-              _PrivacyLine(text: l10n.sessionPrivacy),
             ],
           );
           bottom = AtchaButton.primary(
@@ -301,28 +307,75 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
         const SizedBox(height: AtchaSpace.lg),
         Text(
           localized(context, run.session.title),
-          style: context.type.footnote.copyWith(
-            color: context.colors.textTertiary,
+          style: context.type.title3.copyWith(
+            color: context.colors.textPrimary,
           ),
         ),
+        if (run.answerTotal > 0) ...[
+          const SizedBox(height: AtchaSpace.xxs),
+          _PartnerProgress(run: run, partnerName: partnerName),
+        ],
         const SizedBox(height: AtchaSpace.xl),
-        AnimatedSwitcher(
-          duration: context.motion.base,
-          switchInCurve: context.motion.curve,
-          switchOutCurve: context.motion.curve,
-          transitionBuilder: (child, animation) => FadeTransition(
-            opacity: animation,
-            child: SlideTransition(
-              position: Tween(
-                begin: const Offset(0.04, 0),
-                end: Offset.zero,
-              ).animate(animation),
-              child: child,
+        // The step sits in the middle of the screen's attention: on a tall
+        // screen a short step is centred a little above the middle instead
+        // of floating at the top over an empty band.
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: math.max(0, MediaQuery.sizeOf(context).height - 420),
+          ),
+          child: Align(
+            alignment: const Alignment(0, -0.3),
+            child: AnimatedSwitcher(
+              duration: context.motion.base,
+              switchInCurve: context.motion.curve,
+              switchOutCurve: context.motion.curve,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween(
+                    begin: const Offset(0.04, 0),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: KeyedSubtree(key: ValueKey('step-$index'), child: body),
             ),
           ),
-          child: KeyedSubtree(key: ValueKey('step-$index'), child: body),
         ),
       ],
+    );
+  }
+}
+
+/// Where your partner is, live (the couple pulse refreshes the run):
+/// not started, answering (x/y), or done.
+class _PartnerProgress extends StatelessWidget {
+  const _PartnerProgress({required this.run, required this.partnerName});
+
+  final GuideRun run;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final done = run.partnerAnswered;
+    final total = run.answerTotal;
+    final text = done == 0
+        ? l10n.guidePartnerNotStarted(partnerName)
+        : done >= total
+        ? l10n.guidePartnerDone(partnerName)
+        : l10n.guidePartnerAnswering(partnerName, done, total);
+    return Semantics(
+      liveRegion: true,
+      child: Text(
+        text,
+        style: context.type.footnote.copyWith(
+          color: done >= total
+              ? context.colors.rose
+              : context.colors.textTertiary,
+        ),
+      ),
     );
   }
 }
@@ -476,11 +529,14 @@ class _TogetherView extends StatelessWidget {
         if (step.timer case final timer?)
           Center(child: _GentleTimer(total: timer))
         else
-          Center(
-            child: ArtObject(
-              AtchaObject.peopleHugging,
-              size: 140,
-              glowColor: colors.rose,
+          const Center(
+            child: AtchaEmptyStateArt(
+              AtchaArtwork.conversation,
+              maxHeight: 140,
+              fallback: AtchaStateMotif(
+                AtchaStateKind.success,
+                size: AtchaStateMotifSize.state,
+              ),
             ),
           ),
       ],
@@ -594,34 +650,6 @@ class _GentleTimerState extends State<_GentleTimer> {
             compact: true,
             onPressed: _toggle,
           ),
-      ],
-    );
-  }
-}
-
-class _PrivacyLine extends StatelessWidget {
-  const _PrivacyLine({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(
-          AtchaIcons.lock,
-          size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-          color: colors.textTertiary,
-        ),
-        const SizedBox(width: AtchaSpace.sm),
-        Expanded(
-          child: Text(
-            text,
-            style: context.type.caption.copyWith(color: colors.textTertiary),
-          ),
-        ),
       ],
     );
   }

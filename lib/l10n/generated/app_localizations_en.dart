@@ -4908,4 +4908,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String togetherSemantics(String kind, String title, String status) {
     return '$kind: $title. $status';
   }
+
+  @override
+  String get guideHowTitle => 'How it works';
+
+  @override
+  String guideHowAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You each answer $count questions on your own.',
+      one: 'You each answer one question on your own.',
+    );
+    return '$_temp0 The answers open together once you both have.';
+  }
+
+  @override
+  String guideHowTogether(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps you do together:',
+      one: 'One step you do together:',
+    );
+    return '$_temp0 side by side or on a call, talking.';
+  }
+
+  @override
+  String guideHowTime(int minutes) {
+    return 'About $minutes minutes in all. Pause any time and pick it up later.';
+  }
+
+  @override
+  String get guideHowDone =>
+      'It\'s complete once both your answers are open, and it stays in Konuş.';
+
+  @override
+  String guideAnswerInstruction(String name) {
+    return 'Write your own answer. $name can\'t see it yet; it opens once you\'ve both answered.';
+  }
+
+  @override
+  String guidePartnerNotStarted(String name) {
+    return '$name hasn\'t started yet';
+  }
+
+  @override
+  String guidePartnerAnswering(String name, int done, int total) {
+    return '$name is answering · $done/$total';
+  }
+
+  @override
+  String guidePartnerDone(String name) {
+    return '$name finished their answers';
+  }
 }

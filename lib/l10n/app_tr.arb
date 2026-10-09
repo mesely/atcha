@@ -3127,5 +3127,72 @@
         "type": "String"
       }
     }
+  },
+  "guideHowTitle": "Nasıl yapılıyor?",
+  "guideHowAnswers": "{count, plural, =1{Bir soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.} other{{count} soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.}} Cevaplar, ikiniz de yazınca birlikte açılır.",
+  "@guideHowAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideHowTogether": "{count, plural, =1{Bir adımı birlikte yapıyorsunuz:} other{{count} adımı birlikte yapıyorsunuz:}} yan yana ya da aramada, konuşarak.",
+  "@guideHowTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideHowTime": "Toplam {minutes} dakika kadar. İstediğiniz an ara verip sonra devam edebilirsiniz.",
+  "@guideHowTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "guideHowDone": "İkinizin de cevapları açılınca rehber tamamlanır ve Konuş'ta kalır.",
+  "@guideHowDone": {
+    "description": "Konuş is the conversations tab name"
+  },
+  "guideAnswerInstruction": "Kendi cevabını yaz. {name} şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.",
+  "@guideAnswerInstruction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guidePartnerNotStarted": "{name} henüz başlamadı",
+  "@guidePartnerNotStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guidePartnerAnswering": "{name} cevaplıyor · {done}/{total}",
+  "@guidePartnerAnswering": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guidePartnerDone": "{name} cevaplarını bitirdi",
+  "@guidePartnerDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }
