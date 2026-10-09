@@ -97,6 +97,20 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
     if (mounted) _revealInput();
   }
 
+  Future<void> _toggle(String emoji, bool on) async {
+    try {
+      await _controller.toggleReaction(emoji, on: on);
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
+
   Future<void> _loadOlder() async {
     if (_older) return;
     final position = Scrollable.maybeOf(context)?.position;
@@ -154,6 +168,22 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (widget.activityId.startsWith('memory:')) ...[
+          EmojiReactionBar(
+            reactions: [
+              for (final r in detail.summary.reactions)
+                AtchaEmojiReaction(
+                  emoji: r.emoji,
+                  count: r.count,
+                  mine: r.mine,
+                  partner: r.userIds.contains(session?.partner?.id),
+                ),
+            ],
+            partnerName: partnerName,
+            onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+        ],
         Semantics(
           header: true,
           child: Text(

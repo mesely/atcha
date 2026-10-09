@@ -166,8 +166,15 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
   }) async {
     try {
       final json = await _client.rpc<Object?>(
-        'toggle_reaction',
-        params: {'p_activity': activityId, 'p_emoji': emoji, 'p_on': on},
+        activityId.startsWith('memory:')
+            ? 'toggle_memory_reaction'
+            : 'toggle_reaction',
+        params: {
+          activityId.startsWith('memory:') ? 'p_memory' : 'p_activity':
+              activityId.replaceFirst('memory:', ''),
+          'p_emoji': emoji,
+          'p_on': on,
+        },
       );
       return ReactionSummary.listFromJson(json);
     } catch (e) {

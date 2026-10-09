@@ -252,8 +252,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                                 partnerName: partnerName,
                               ),
                             const SizedBox(height: AtchaSpace.lg),
-                            if (detail.canDiscuss &&
-                                !widget.activityId.startsWith('memory:'))
+                            if (detail.canDiscuss)
                               EmojiReactionBar(
                                 reactions: [
                                   for (final r in summary.reactions)
