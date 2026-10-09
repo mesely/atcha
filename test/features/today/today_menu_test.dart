@@ -2,6 +2,7 @@ import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
@@ -61,6 +62,36 @@ void main() {
       expect(find.text('GÜNÜN SORUSU'), findsOneWidget);
       expect(find.text(trUpper("Bugünün Quiz'i")), findsOneWidget);
       expect(find.text(trUpper('Bugünün Oyunu')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  for (final device in [AtchaDevice.standard, AtchaDevice.small]) {
+    testWidgets('the three cards fit on one ${device.name} phone screen, '
+        'above the tab bar, without scrolling', (tester) async {
+      final payload = Fixtures.todayPayload().toJson();
+      final today = (payload['today'] as Map).cast<String, Object?>();
+      today['rounds'] = rounds();
+      final env = RitualEnv(
+        today: FakeTodayRepository(
+          payload: TodayPayload.fromJson({...payload, 'today': today}),
+        ),
+      );
+      await env.init();
+      await pumpScreen(
+        tester,
+        env.scope(const ShellFrame(child: TodayScreen())),
+        device: device,
+      );
+      await tester.pump(const Duration(seconds: 1));
+      final scroll = tester.state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(TodayScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(scroll.position.maxScrollExtent, 0);
       expect(tester.takeException(), isNull);
     });
   }

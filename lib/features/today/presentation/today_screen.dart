@@ -200,11 +200,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 onRefresh: _refreshAll,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
+                  // The bottom inset already clears the floating tab bar; a
+                  // small gap keeps the three cards on one phone screen.
                   padding: EdgeInsets.fromLTRB(
                     0,
-                    AtchaSpace.lg,
+                    AtchaSpace.md,
                     0,
-                    AtchaSpace.x3l + bottomInset,
+                    AtchaSpace.lg + bottomInset,
                   ),
                   children: [
                     Padding(
@@ -224,18 +226,22 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                 session: session,
                                 onMark: () => context.push(Routes.settings),
                               ),
-                              const SizedBox(height: 12),
-                              Text(
-                                context.l10n.todayIntimateGreeting,
-                                style: context.type.moment.copyWith(
-                                  fontSize: 22,
-                                  height: 28 / 22,
-                                  letterSpacing: 0,
-                                  color: context.colors.textPrimary,
+                              // On short phones (SE class) the line gives
+                              // its room to the three cards.
+                              if (MediaQuery.sizeOf(context).height >= 720) ...[
+                                const SizedBox(height: 8),
+                                Text(
+                                  context.l10n.todayIntimateGreeting,
+                                  style: context.type.moment.copyWith(
+                                    fontSize: 22,
+                                    height: 28 / 22,
+                                    letterSpacing: 0,
+                                    color: context.colors.textPrimary,
+                                  ),
+                                  textScaler: AtchaType.displayScaler(context),
                                 ),
-                                textScaler: AtchaType.displayScaler(context),
-                              ),
-                              const SizedBox(height: 20),
+                              ],
+                              const SizedBox(height: 16),
                               ..._content(
                                 context,
                                 today,
@@ -364,10 +370,24 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ];
     }
     return [
-      TodayProgressLabel(steps: steps),
-      const SizedBox(height: AtchaSpace.md),
+      // "Bu soruyu geç" shares the progress line instead of taking a row of
+      // its own, so the three cards fit on one screen.
+      if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) ...[
+        TodayProgressLabel(steps: steps),
+        if (skip != null) Align(alignment: Alignment.centerRight, child: skip),
+      ] else
+        Row(
+          children: [
+            Expanded(child: TodayProgressLabel(steps: steps)),
+            // Bounded, so a refusal notice under the link wraps.
+            if (skip != null)
+              Flexible(
+                child: Align(alignment: Alignment.centerRight, child: skip),
+              ),
+          ],
+        ),
+      SizedBox(height: skip == null ? AtchaSpace.md : AtchaSpace.xs),
       TodayRailRow(step: questionStep, child: hero),
-      if (skip != null) TodayRailRow(step: questionStep, child: skip),
       ..._rounds(context, view, session, steps: steps),
       PushPromptOnFirstReveal(revealed: revealed),
     ];
@@ -416,9 +436,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     Widget railed(int i, Widget child) =>
         steps == null ? child : TodayRailRow(step: steps[i], child: child);
     return [
-      const SizedBox(height: 14),
+      const SizedBox(height: 10),
       railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
-      const SizedBox(height: 14),
+      const SizedBox(height: 10),
       railed(2, block(l10n.todayGameLabel, rounds.game)),
     ];
   }

@@ -48,11 +48,11 @@ class DailyRoundCard extends StatelessWidget {
             : l10n.todayRoundDone,
     };
     final art = SizedBox(
-      width: 64,
-      height: 56,
+      width: 56,
+      height: 48,
       child: switch (AtchaArtwork.forGameType(r.gameTypeId)) {
-        final a? => AtchaArt(a, maxHeight: 56),
-        null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 56),
+        final a? => AtchaArt(a, maxHeight: 48),
+        null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 48),
       },
     );
     final words = Column(
@@ -85,7 +85,7 @@ class DailyRoundCard extends StatelessWidget {
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, pressed) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(24)),
           color: Color.lerp(
@@ -109,7 +109,7 @@ class DailyRoundCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             if (stacked)
               words
             else
@@ -122,7 +122,7 @@ class DailyRoundCard extends StatelessWidget {
                   Expanded(child: words),
                 ],
               ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(

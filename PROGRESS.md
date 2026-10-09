@@ -498,6 +498,16 @@ sertifika) · L. Git (dal, HEAD, upstream) · M. Dış engeller listesi (§0.5) 
 
 ---
 
+# 2026-10-09 Atcha HS 1.0.2 (build 7) — final 1.0.2
+
+Today: daily question title Inter semibold 18 (matches the round cards, was thin Fraunces 24),
+smaller art and padding, "Bu soruyu geç" on the progress line, greeting hidden below 720 pt height;
+the three cards fit without scrolling on 393×852 and 360×690 (`today_menu_test`). Flutter 721/0/0,
+analyzer 0. APK `~/Desktop/Atcha-HS-1.0.2.apk` 1.0.2 (7), sha256 `8bce6320…c0f7`, certificate
+`aa81e6a0…6921`. No backend change.
+
+---
+
 # 2026-10-09 Atcha HS 1.0.2 (build 6) — takeover finish, production deploy
 
 Full report: `docs/release-1.0.2/REPORT-final.md`; evidence `docs/release-1.0.2/evidence/build6.json`.

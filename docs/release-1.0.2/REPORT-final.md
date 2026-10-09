@@ -1,4 +1,11 @@
-# Atcha HS 1.0.2 (build 6) — final report
+# Atcha HS 1.0.2 (build 7) — final report
+
+Build 7 (final 1.0.2) = build 6 + Today touch-ups: the daily question title in Inter semibold 18
+(was Fraunces Light 24), tighter cards, "Bu soruyu geç" on the progress line, and the three cards fit
+on one phone screen without scrolling (test on 393×852 and 360×690). APK 1.0.2 (7), 80,671,465 bytes,
+sha256 `8bce6320…c0f7`, same certificate, updates builds 5 and 6 in place. Flutter 721/0/0.
+Backend, migrations and Edge Functions unchanged since build 6.
+
 
 Branch `claude/funny-davinci-32y33k`. Evidence: `docs/release-1.0.2/evidence/build6.json`.
 
