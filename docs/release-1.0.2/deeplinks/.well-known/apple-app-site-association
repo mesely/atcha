@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "<TEAM_ID>.app.atcha.atcha"
+        ],
+        "components": [
+          {
+            "/": "/i/*",
+            "comment": "Partner invite: https://atcha.app/i/<code>"
+          }
+        ]
+      }
+    ]
+  }
+}

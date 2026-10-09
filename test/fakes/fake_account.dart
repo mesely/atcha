@@ -168,6 +168,9 @@ class FakePushService implements PushService {
   int requests = 0;
   final tapsController = StreamController<PushTap>.broadcast();
 
+  /// The notification that launched the app, if any.
+  PushTap? initial;
+
   @override
   Future<PushPermission> permission() async => state;
 
@@ -188,7 +191,7 @@ class FakePushService implements PushService {
   Stream<PushTap> get taps => tapsController.stream;
 
   @override
-  Future<PushTap?> initialTap() async => null;
+  Future<PushTap?> initialTap() async => initial;
 
   @override
   String get platform => 'ios';

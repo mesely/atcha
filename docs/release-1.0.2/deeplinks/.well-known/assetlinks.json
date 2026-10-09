@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.atcha.atcha",
+      "sha256_cert_fingerprints": [
+        "AA:81:E6:A0:5C:7B:15:9F:91:80:3D:EF:BA:79:8C:65:74:C3:17:27:53:F4:28:60:51:BE:F7:1B:B0:ED:69:21"
+      ]
+    }
+  }
+]
