@@ -2,6 +2,8 @@ import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
+import 'package:atcha/features/today/presentation/widgets/daily_round_card.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -93,6 +95,39 @@ void main() {
       );
       expect(scroll.position.maxScrollExtent, 0);
       expect(tester.takeException(), isNull);
+    });
+  }
+  for (final device in [AtchaDevice.standard, AtchaDevice.large]) {
+    testWidgets('${device.name}: spare height goes between the sections, '
+        'not into one blank block', (tester) async {
+      final payload = Fixtures.todayPayload().toJson();
+      final today = (payload['today'] as Map).cast<String, Object?>();
+      today['rounds'] = rounds();
+      final env = RitualEnv(
+        today: FakeTodayRepository(
+          payload: TodayPayload.fromJson({...payload, 'today': today}),
+        ),
+      );
+      await env.init();
+      await pumpScreen(
+        tester,
+        env.scope(const ShellFrame(child: TodayScreen())),
+        device: device,
+      );
+      await tester.pump(const Duration(seconds: 1));
+      final cards = find.byType(DailyRoundCard);
+      final quiz = tester.getRect(cards.at(0));
+      final game = tester.getRect(cards.at(1));
+      final question = tester.getRect(find.byType(DailyQuestionInvitation));
+      final gapAbove = quiz.top - question.bottom;
+      final gapBetween = game.top - quiz.bottom;
+      expect(gapBetween, gapAbove, reason: 'one rhythm between the cards');
+      expect(gapBetween, greaterThanOrEqualTo(10));
+      expect(gapBetween, lessThanOrEqualTo(26));
+      // What the caps leave under the game card stays modest.
+      final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+      final below = screen.height - game.bottom;
+      expect(below, lessThan(screen.height * 0.28), reason: 'no dead zone');
     });
   }
   testWidgets('quiz and game open freely before answering the daily question', (

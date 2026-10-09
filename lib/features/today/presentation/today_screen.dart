@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -198,58 +199,70 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             Expanded(
               child: AtchaRefresh(
                 onRefresh: _refreshAll,
-                child: ListView(
+                // The day fills the screen: on a tall phone the spare height
+                // goes between the sections (each gap grows up to a cap), not
+                // into one blank block under the game card. When the words
+                // outgrow the screen (2× text, short phones) it scrolls.
+                child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  // The bottom inset already clears the floating tab bar; a
-                  // small gap keeps the three cards on one phone screen.
-                  padding: EdgeInsets.fromLTRB(
-                    0,
-                    AtchaSpace.md,
-                    0,
-                    AtchaSpace.lg + bottomInset,
-                  ),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AtchaSpace.gutter,
-                      ),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: AtchaSpace.readable,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _Header(
-                                day: view?.payload.day,
-                                session: session,
-                                onMark: () => context.push(Routes.settings),
-                              ),
-                              // On short phones (SE class) the line gives
-                              // its room to the three cards.
-                              if (MediaQuery.sizeOf(context).height >= 720) ...[
-                                const SizedBox(height: 8),
-                                Text(
-                                  context.l10n.todayIntimateGreeting,
-                                  style: context.type.moment.copyWith(
-                                    fontSize: 22,
-                                    height: 28 / 22,
-                                    letterSpacing: 0,
-                                    color: context.colors.textPrimary,
-                                  ),
-                                  textScaler: AtchaType.displayScaler(context),
+                  slivers: [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      // Padding inside the fill, so the bottom inset
+                      // (which already clears the floating tab bar) is
+                      // part of the screen, not added after it.
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          AtchaSpace.gutter,
+                          AtchaSpace.md,
+                          AtchaSpace.gutter,
+                          AtchaSpace.lg + bottomInset,
+                        ),
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: AtchaSpace.readable,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _Header(
+                                  day: view?.payload.day,
+                                  session: session,
+                                  onMark: () => context.push(Routes.settings),
                                 ),
+                                // On short phones (SE class) the line gives
+                                // its room to the three cards.
+                                if (MediaQuery.sizeOf(context).height >=
+                                    720) ...[
+                                  const TodayGap(min: 8, max: 14),
+                                  Text(
+                                    context.l10n.todayIntimateGreeting,
+                                    style: context.type.moment.copyWith(
+                                      fontSize: 22,
+                                      height: 28 / 22,
+                                      letterSpacing: 0,
+                                      color: context.colors.textPrimary,
+                                    ),
+                                    textScaler: AtchaType.displayScaler(
+                                      context,
+                                    ),
+                                  ),
+                                ],
+                                const TodayGap(min: 16, max: 36),
+                                ..._content(
+                                  context,
+                                  today,
+                                  card,
+                                  pending,
+                                  session,
+                                ),
+                                // Whatever the caps leave stays at the end,
+                                // under the last card.
+                                const Spacer(),
                               ],
-                              const SizedBox(height: 16),
-                              ..._content(
-                                context,
-                                today,
-                                card,
-                                pending,
-                                session,
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
@@ -386,7 +399,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
           ],
         ),
-      SizedBox(height: skip == null ? AtchaSpace.md : AtchaSpace.xs),
+      TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
       TodayRailRow(step: questionStep, child: hero),
       ..._rounds(context, view, session, steps: steps),
       PushPromptOnFirstReveal(revealed: revealed),
@@ -436,12 +449,33 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     Widget railed(int i, Widget child) =>
         steps == null ? child : TodayRailRow(step: steps[i], child: child);
     return [
-      const SizedBox(height: 10),
+      const TodayGap(min: 10, max: 26),
       railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
-      const SizedBox(height: 10),
+      const TodayGap(min: 10, max: 26),
       railed(2, block(l10n.todayGameLabel, rounds.game)),
     ];
   }
+}
+
+/// A gap in Today's vertical rhythm: at least [min] (short phones, large
+/// text), growing with the screen's spare height up to [max]. Gaps share
+/// the spare height in proportion to their minimums. (A flex factor equal
+/// to the minimum also keeps the column's intrinsic height exact, which
+/// the fill-the-screen sliver measures.)
+class TodayGap extends StatelessWidget {
+  const TodayGap({super.key, required this.min, required this.max});
+
+  final double min;
+  final double max;
+
+  @override
+  Widget build(BuildContext context) => Flexible(
+    flex: math.max(1, min.round()),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: min, maxHeight: max),
+      child: const SizedBox.expand(),
+    ),
+  );
 }
 
 /// The date as a quiet eyebrow, a warm greeting by name, and the two of
