@@ -14,6 +14,7 @@ import '../../../design/design.dart';
 import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../notifications/data/push_service.dart';
 import '../../notifications/presentation/push_coordinator.dart';
+
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
 import '../../premium/data/entitlement_repository.dart';
@@ -385,6 +386,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         AtchaListGroup(
           title: l10n.settingsSectionQuestions,
           children: [
+            AtchaListTile(
+              leading: AtchaIcons.sparkle,
+              title: l10n.personalizationTitle,
+              subtitle: l10n.personalizationOptional,
+              onPressed: () => context.push(Routes.personalization),
+            ),
             AtchaSwitchTile(
               leading: AtchaIcons.flirty,
               title: l10n.settingsFlirty,

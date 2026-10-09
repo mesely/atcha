@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../dates/domain/date_idea.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../play_format.dart';
 import 'play_visuals.dart';
 
@@ -240,18 +241,22 @@ class IdeaTeaserCard extends StatelessWidget {
     required this.idea,
     required this.onPressed,
     this.panelHeight = 116,
+    this.locked = false,
   });
 
   final DateIdea idea;
   final VoidCallback onPressed;
   final double panelHeight;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
     final title = localized(context, idea.title);
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: title,
+      semanticLabel: locked
+          ? '$title, ${context.l10n.playLockedPremium}'
+          : title,
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
@@ -261,11 +266,22 @@ class IdeaTeaserCard extends StatelessWidget {
         children: [
           SizedBox(
             height: panelHeight,
-            child: ArtPanel(
-              object: AtchaObject.forArtKey(idea.art),
-              world: context.colors.family(AtchaFamily.guides),
-              objectSize: panelHeight * 0.95,
-              glyph: true,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ArtPanel(
+                  object: AtchaObject.forArtKey(idea.art),
+                  world: context.colors.family(AtchaFamily.guides),
+                  objectSize: panelHeight * 0.95,
+                  glyph: true,
+                ),
+                if (locked)
+                  const Positioned(
+                    top: AtchaSpace.sm,
+                    right: AtchaSpace.sm,
+                    child: AtchaPlusPill(dense: true, onPaper: true),
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: AtchaSpace.sm),

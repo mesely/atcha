@@ -114,7 +114,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     if (isLocked) {
       bottom = AtchaButton.premium(
         label: l10n.guideUnlock,
-        icon: AtchaIcons.crown,
+        icon: AtchaIcons.sparkle,
         onPressed: () => context.push(Routes.premium(source: 'guide')),
       );
     } else if (active != null) {

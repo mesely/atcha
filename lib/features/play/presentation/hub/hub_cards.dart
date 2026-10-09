@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../guides/domain/guide.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../domain/pack_catalog.dart';
 import '../../domain/play_catalog.dart';
@@ -178,11 +179,7 @@ class GuideCard extends StatelessWidget {
                     ),
                   ),
                   if (guide.locked)
-                    Icon(
-                      AtchaIcons.lockFill,
-                      size: AtchaIcons.scaled(context, 16),
-                      color: colors.roseDeep,
-                    )
+                    const AtchaPlusPill(onPaper: true, dense: true)
                   else if (guide.activeSessionId != null)
                     _PaperPill(label: l10n.guideInProgressBadge)
                   else if (guide.completedCount > 0)
@@ -230,9 +227,15 @@ class _PaperPill extends StatelessWidget {
 /// A game family tile: the family's world, its object, the title, the
 /// one-line promise and how many questions wait in it.
 class FamilyTile extends StatelessWidget {
-  const FamilyTile({super.key, required this.game, required this.onPressed});
+  const FamilyTile({
+    super.key,
+    required this.game,
+    required this.onPressed,
+    this.locked = false,
+  });
 
   final GameFamily game;
+  final bool locked;
   final VoidCallback onPressed;
 
   @override
@@ -243,7 +246,7 @@ class FamilyTile extends StatelessWidget {
     final world = context.colors.family(AtchaFamily.thisOrThat);
     final title = localized(context, game.title);
     final promise = localized(context, game.subtitle);
-    final meta = game.playable
+    final meta = game.playable && !locked
         ? playToneLabel(l10n, Tone.light)
         : l10n.playLockedPremium;
     final object = Transform.translate(
@@ -279,7 +282,7 @@ class FamilyTile extends StatelessWidget {
     ];
     final metaRow = Row(
       children: [
-        if (!game.playable) ...[
+        if (!game.playable && !locked) ...[
           Icon(
             AtchaIcons.lockFill,
             size: AtchaIcons.scaled(context, 13),
@@ -287,9 +290,12 @@ class FamilyTile extends StatelessWidget {
           ),
           const SizedBox(width: AtchaSpace.xs),
         ],
-        Flexible(
-          child: Text(meta, style: type.caption.copyWith(color: world.ink)),
-        ),
+        if (locked)
+          const AtchaPlusPill(dense: true)
+        else
+          Flexible(
+            child: Text(meta, style: type.caption.copyWith(color: world.ink)),
+          ),
       ],
     );
     return AtchaPressable(

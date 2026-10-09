@@ -57,10 +57,15 @@ class _Notice {
 /// reveal or inside one. Prices are the store's; premium starts only when
 /// the server has verified the purchase.
 class PaywallScreen extends ConsumerStatefulWidget {
-  const PaywallScreen({super.key, this.source});
+  const PaywallScreen({super.key, this.source, this.returnOnSuccess = false});
 
   /// Where the paywall was opened from (analytics only).
   final String? source;
+
+  /// Opened from something locked: after a verified purchase it closes with
+  /// `true` so that thing opens. Closing it otherwise returns to where it
+  /// was opened, unchanged.
+  final bool returnOnSuccess;
 
   @override
   ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
@@ -101,8 +106,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     super.dispose();
   }
 
+  bool _purchaseReturned = false;
+
   void _onOutcome(PurchaseOutcome o) {
-    if (!mounted) return;
+    if (!mounted || _purchaseReturned) return;
     final l10n = context.l10n;
     _restoreTimeout?.cancel();
     setState(() {
@@ -119,9 +126,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           purchaseProblemText(l10n, problem),
         ),
       };
-      if (o is PurchaseVerified && o.entitlement.isPremium) _celebrate = true;
+      if (o is PurchaseVerified && o.entitlement.paid) _celebrate = true;
     });
-    if (o is PurchaseVerified && o.entitlement.isPremium) {
+    if (o is PurchaseVerified && o.entitlement.paid) {
       unawaited(AtchaHaptics.success());
       Toast.show(
         context,
@@ -129,6 +136,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         kind: ToastKind.success,
         bottomOffset: AtchaSpace.x5l + AtchaSpace.x3l,
       );
+      if (widget.returnOnSuccess) {
+        _purchaseReturned = true;
+        unawaited(
+          Future<void>.delayed(const Duration(milliseconds: 900), () {
+            if (mounted && (ModalRoute.of(context)?.isCurrent ?? false) && Navigator.of(context).canPop()) {
+              Navigator.of(context).pop(true);
+            }
+          }),
+        );
+      }
     }
   }
 
@@ -236,7 +253,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final colors = context.colors;
     final type = context.type;
     final entitlement = ref.watch(entitlementProvider).value;
-    if (entitlement != null && entitlement.isPremium) {
+    // A paid couple sees its membership; a couple in the three-day preview
+    // still sees the plans (buying keeps everything open after it ends).
+    if (entitlement != null && entitlement.isPremium && entitlement.paid) {
       return ActivePremium(
         entitlement: entitlement,
         onManage: _manage,
@@ -339,6 +358,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           title: l10n.premiumTitle,
           lead: l10n.premiumLead,
         ),
+        if (entitlement?.inPreview ?? false) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          PreviewNote(endsAt: entitlement!.previewExpiresAt),
+        ],
         const SizedBox(height: AtchaSpace.xl),
         ForBothNote(
           yourName: session?.me.firstName ?? '',
@@ -454,7 +477,9 @@ class ActivePremium extends ConsumerWidget {
       final route = f.route;
       if (route == null) return;
       // Tabs are switched to, never pushed.
-      if (route == Routes.play || route == Routes.timeline) {
+      if (route == Routes.play ||
+          route == Routes.timeline ||
+          route == Routes.today) {
         context.go(route);
       } else {
         unawaited(context.push<Object?>(route));
@@ -505,12 +530,10 @@ class ActivePremium extends ConsumerWidget {
           features: premiumFeatures(
             context,
             routes: const {
-              AtchaObject.artistPalette: Routes.themes,
+              AtchaObject.speechBalloon: Routes.today,
               AtchaObject.gameDie: Routes.play,
-              AtchaObject.speechBalloon: Routes.guides,
-              AtchaObject.loveLetter: Routes.ask,
               AtchaObject.hotBeverage: Routes.dateIdeas,
-              AtchaObject.camera: Routes.timeline,
+              AtchaObject.sparkles: Routes.guides,
             },
           ),
         ),
@@ -586,7 +609,7 @@ class _Membership extends StatelessWidget {
           Row(
             children: [
               Icon(
-                AtchaIcons.crownFill,
+                AtchaIcons.sparkleFill,
                 size: AtchaIcons.scaled(context, 20),
                 color: colors.champagne,
               ),

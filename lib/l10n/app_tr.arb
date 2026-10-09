@@ -366,7 +366,7 @@
   "failureInviteUnavailable": "Bu kod başka bir çifte ait.",
   "failureAlreadyConnected": "Zaten bir partnerle bağlısın.",
   "failureAlreadyRevealed": "Cevaplar açıldı, artık değiştirilemez.",
-  "failurePremiumRequired": "Bu içerik Premium ile açılıyor.",
+  "failurePremiumRequired": "Bu, Atcha+ ile açılıyor.",
   "failureFreeLimitReached": "Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.",
   "failurePartnerRequired": "Bunun için partnerinin de katılması gerekiyor.",
   "failurePredictionRequired": "Devam etmeden önce bir tahmin bırak.",
@@ -833,7 +833,7 @@
     }
   },
   "playResultsReady": "Sonuçlar hazır",
-  "playLockedPremium": "Premium",
+  "playLockedPremium": "Atcha+",
   "playTogetherTitle": "Birlikte yapın",
   "playDateIdeasRow": "Buluşma fikirleri",
   "playDateIdeasCount": "{count, plural, other{{count} fikir}}",
@@ -867,7 +867,7 @@
       }
     }
   },
-  "gamePackLockedHint": "Premium ile açılır",
+  "gamePackLockedHint": "Atcha+ ile açılır",
   "gameStart": "Başla",
   "gameHowPredict": "Her soruda önce kendin için cevapla, sonra {name} ne der, tahmin et. İkiniz de bitirince sonuçlar açılır.",
   "@gameHowPredict": {
@@ -879,7 +879,7 @@
   },
   "gameHowMatch": "İkiniz de seçin; ikiniz de bitirince aynı şeyi seçip seçmediğinizi görün.",
   "gameHowWho": "Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?",
-  "gameFreeLimitAction": "Premium'a bak",
+  "gameFreeLimitAction": "Atcha+'a bakın",
   "gameInviteAction": "Partnerini davet et",
   "gameNotFoundTitle": "Bu oyun artık yok.",
   "sessionProgress": "{index}/{total}",
@@ -1055,7 +1055,7 @@
   "ideasClearFilters": "Filtreleri temizle",
   "ideasSavedEmptyTitle": "Henüz kaydettiğiniz bir fikir yok.",
   "ideasSavedEmptyMessage": "Beğendiğiniz fikri kaydedin; ikiniz de burada ve Biz'de görürsünüz.",
-  "ideasLocked": "Premium ile {count} fikir daha",
+  "ideasLocked": "Atcha+ ile {count} fikir daha",
   "@ideasLocked": {
     "placeholders": {
       "count": {
@@ -1220,10 +1220,10 @@
       }
     }
   },
-  "premiumEyebrow": "Atcha Premium",
-  "premiumTitle": "Birlikte daha derine.",
-  "premiumLead": "Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.",
-  "premiumBenefitPacks": "Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
+  "premiumEyebrow": "Atcha+",
+  "premiumTitle": "Birlikte daha fazlası.",
+  "premiumLead": "Anılar ve Konuş hep ücretsiz. Atcha+ Bugün'ün üç deneyimini ve Keşfet'in tamamını ikinize birden açar.",
+  "premiumBenefitPacks": "Tüm konular: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
   "premiumBenefitRounds": "Günde ikiden fazla oyun turu",
   "premiumBenefitPhotos": "50 fotoğraf sınırı olmadan anılar",
   "premiumBenefitIdeas": "Tüm buluşma fikirleri",
@@ -1235,15 +1235,15 @@
   "premiumTerms": "Abonelik, iptal edilene kadar her dönemin sonunda yenilenir. İstediğin zaman App Store ya da Google Play ayarlarından iptal edebilirsin; dönem sonuna kadar açık kalır.",
   "premiumStoreUnavailable": "Mağaza şu anda yanıt vermiyor. Fiyatları görebilmek için birazdan tekrar dene.",
   "premiumStoreUnavailableShort": "Mağazaya ulaşılamıyor",
-  "premiumPending": "Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.",
+  "premiumPending": "Ödemen mağazada işleniyor. Onaylanınca Atcha+ kendiliğinden açılacak.",
   "premiumReceiptInUse": "Bu mağaza hesabındaki abonelik başka bir Atcha HS hesabına bağlı.",
   "premiumInvalid": "Satın alım doğrulanamadı. Ücret alındıysa destekle iletişime geç.",
   "premiumTryLater": "Satın alım şu anda doğrulanamıyor. Ücret alındıysa endişelenme; birazdan otomatik olarak yeniden denenecek.",
   "premiumUnknownError": "Satın alım tamamlanamadı. Ücret alınmadı.",
   "premiumNothingToRestore": "Geri yüklenecek bir abonelik bulunamadı.",
-  "premiumActiveTitle": "Premium açık.",
-  "premiumActiveByMe": "Premium'u ikiniz için sen açtın.",
-  "premiumActiveByPartner": "{name} Premium'u ikiniz için açtı.",
+  "premiumActiveTitle": "Atcha+ açık.",
+  "premiumActiveByMe": "Atcha+'ı ikiniz için sen açtın.",
+  "premiumActiveByPartner": "{name} Atcha+'ı ikiniz için açtı.",
   "@premiumActiveByPartner": {
     "placeholders": {
       "name": {
@@ -1268,7 +1268,7 @@
     }
   },
   "premiumManage": "Aboneliği yönet",
-  "premiumWelcome": "Premium ikiniz için açıldı.",
+  "premiumWelcome": "Atcha+ ikiniz için açıldı.",
   "settingsSectionYou": "Siz",
   "settingsName": "Adın",
   "settingsNameSheet": "Sana nasıl seslenelim?",
@@ -1320,8 +1320,8 @@
   "settingsNotifMilestones": "Önemli günler",
   "settingsNotifReminder": "Günlük hatırlatmalar",
   "settingsNotifReminderDetail": "Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.",
-  "settingsSectionPremium": "Premium",
-  "settingsPremium": "Atcha Premium",
+  "settingsSectionPremium": "Atcha+",
+  "settingsPremium": "Atcha+",
   "settingsPremiumOn": "Açık",
   "settingsSectionData": "Gizlilik ve veriler",
   "settingsExport": "Verilerimi indir",
@@ -1679,7 +1679,7 @@
     }
   },
   "todayModuleAsk": "Sizin sorunuz",
-  "todayModuleAskPremium": "Premium",
+  "todayModuleAskPremium": "Atcha+",
   "askTitle": "Kendi sorunu sor",
   "todayModuleAskBody": "{name} için bir soru yaz; ikiniz de cevaplayınca açılır.",
   "@todayModuleAskBody": {
@@ -1754,8 +1754,8 @@
   "askEmpty": "İlk soru senden gelsin.",
   "askInvalid": "Sorunu ve seçeneklerini kontrol et. Seçenekler farklı olmalı.",
   "askPartnerRequired": "Bu soruyu paylaşmak için önce partnerinle bağlan.",
-  "askPremium": "Kendi sorularınızı sormak Atcha Premium’a dahil.",
-  "askExplorePremium": "Premium’u keşfet",
+  "askPremium": "Kendi sorularınızı sormak Atcha+'a dahil.",
+  "askExplorePremium": "Atcha+'a bakın",
   "askYourTurn": "Sıra sende",
   "askWaiting": "Partnerinin cevabı bekleniyor",
   "askRevealed": "Birlikte açıldı",
@@ -1788,7 +1788,7 @@
   "playHubKindGuide": "Rehber",
   "playHubGamesTitle": "Oyunlar",
   "playHubGamesSubtitle": "Yedi ayrı oyun, aynı merak",
-  "playHubThemesTitle": "Temalar",
+  "playHubThemesTitle": "Konular",
   "playHubThemesSubtitle": "İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın",
   "playHubGuidesTitle": "Rehberler",
   "playHubGuidesSubtitle": "Acele etmeden, adım adım birlikte",
@@ -1861,8 +1861,8 @@
   "guideStepAnswerHint": "Cevaplar ikiniz de yazınca açılır.",
   "guideStart": "Rehbere başla",
   "guideContinue": "Devam et",
-  "guideUnlock": "Premium ile aç",
-  "guideLockedNote": "Bu rehber Premium'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.",
+  "guideUnlock": "Atcha+ ile aç",
+  "guideLockedNote": "Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.",
   "guideToneTitle": "Flörtöz içerikler şu an kapalı.",
   "guideToneMessage": "Biriniz Ayarlar'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.",
   "guideToneAction": "Ayarlara git",
@@ -1956,9 +1956,9 @@
   },
   "guideBackToPlay": "Oyna'ya dön",
   "guideAnswersTitle": "Cevaplarınız",
-  "themesTitle": "Temalar",
-  "themesLead": "Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.",
-  "themesLoadErrorTitle": "Temalar yüklenemedi.",
+  "themesTitle": "Konular",
+  "themesLead": "Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.",
+  "themesLoadErrorTitle": "Konular yüklenemedi.",
   "themeToneLightTitle": "Hafif ve eğlenceli",
   "themeToneDeepTitle": "Derin sohbetler",
   "themeToneFlirtyTitle": "Sadece ikiniz",
@@ -1970,13 +1970,13 @@
       }
     }
   },
-  "themePlayAsTitle": "Bu temayı şöyle oynayın",
+  "themePlayAsTitle": "Bu konuyu şöyle oynayın",
   "themeFullRound": "Tam tur",
   "themeShortRound": "Kısa tur",
-  "themeGuidesTitle": "Bu temanın rehberleri",
-  "themeLockedTitle": "Bu tema Premium'da.",
-  "themeLockedBody": "Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.",
-  "themeNotFoundTitle": "Bu tema artık yok.",
+  "themeGuidesTitle": "Bu konunun rehberleri",
+  "themeLockedTitle": "Bu konu Atcha+'ta.",
+  "themeLockedBody": "Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.",
+  "themeNotFoundTitle": "Bu konu artık yok.",
   "gameHowTitle": "Nasıl oynanır",
   "gameHowPredict1": "Her soruda önce kendin için cevapla.",
   "gameHowPredict2": "Sonra {name} ne der, tahmin et.",
@@ -2006,7 +2006,7 @@
       }
     }
   },
-  "gameFreeToday": "Ücretsiz planda günde {count} tur. Premium ile sınırsız.",
+  "gameFreeToday": "Oyunlar ve quizler Atcha+ ile açılır.",
   "@gameFreeToday": {
     "placeholders": {
       "count": {
@@ -2047,7 +2047,7 @@
   "ideasBudgetFree": "Ücretsiz",
   "ideasBudgetLow": "Düşük bütçe",
   "ideasBudgetMid": "Orta bütçe",
-  "ideasLockedTitle": "{count, plural, other{Premium ile {count} fikir daha}}",
+  "ideasLockedTitle": "{count, plural, other{Atcha+ ile {count} fikir daha}}",
   "@ideasLockedTitle": {
     "placeholders": {
       "count": {
@@ -2084,7 +2084,7 @@
   },
   "gameHowGuess2": "Sonra kendi cevabını ver.",
   "todayModuleGuideContinue": "Rehber · kaldığınız yerden",
-  "todayModulePremium": "Premium",
+  "todayModulePremium": "Atcha+",
   "todayModuleYourTurn": "Sıra sende · {done}/{total}",
   "@todayModuleYourTurn": {
     "placeholders": {
@@ -2518,8 +2518,8 @@
     }
   },
   "premiumForBothSolo": "Partnerin bağlandığında onun için de açılır.",
-  "premiumFeaturesTitle": "Premium'la açılanlar",
-  "premiumFeatThemes": "Tüm temalar",
+  "premiumFeaturesTitle": "Atcha+ ile",
+  "premiumFeatThemes": "Tüm konular",
   "premiumFeatThemesDetail": "Para, aile, gelecek ve fazlası",
   "premiumFeatRounds": "Sınırsız tur",
   "premiumFeatRoundsDetail": "Günde iki turla sınırlı değil",
@@ -2581,7 +2581,7 @@
   "settingsFlirtyTogether": "Birlikte",
   "settingsLicenses": "Lisanslar ve teşekkürler",
   "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
-  "settingsPremiumTeaser": "Tüm temalar, sınırsız tur, rehberli sohbetler",
+  "settingsPremiumTeaser": "Bugün'ün üçü de, tüm oyunlar ve rehberler",
   "settingsPremiumActiveDetail": "İkiniz için açık",
   "settingsPartnerLeftTitle": "Ortak alanınız kapandı",
   "settingsPartnerLeftBody": "Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.",
@@ -2674,9 +2674,9 @@
       }
     }
   },
-  "gameThemeOptional": "Tema (isteğe bağlı)",
-  "gameThemeMixedNow": "Karışık: açık temaların hepsinden sorular.",
-  "gameThemeChosen": "Seçilen tema: {theme}",
+  "gameThemeOptional": "Konu (isteğe bağlı)",
+  "gameThemeMixedNow": "Karışık: açık konuların hepsinden sorular.",
+  "gameThemeChosen": "Seçilen konu: {theme}",
   "@gameThemeChosen": {
     "placeholders": {
       "theme": {
@@ -2684,7 +2684,7 @@
       }
     }
   },
-  "gameThemeChoose": "Tema seç",
+  "gameThemeChoose": "Konu seç",
   "gameThemeHide": "Gizle",
   "playQuickStart": "Hızlı başla",
   "premiumPrivateBeta": "Özel beta erişimi",
@@ -2840,9 +2840,9 @@
   "bizMemoriesTitle": "Anılarınız",
   "bizMemoriesDetail": "Fotoğraflarınız ve anılarınız, zaman tünelinde.",
   "bizInsightsDetail": "Birlikte neler biriktirdiniz, sakin bir bakış.",
-  "bizPremiumTitle": "Atcha Premium",
+  "bizPremiumTitle": "Atcha+",
   "bizPremiumActive": "İkiniz için açık.",
-  "bizPremiumUpsell": "Tüm konular, rehberler ve kendi sorularınız.",
+  "bizPremiumUpsell": "Bugün'ün üçü de, Keşfet'in tamamı.",
   "bizSettingsDetail": "Profil, bildirimler, görünüm ve hesap.",
   "todayQuestionLabel": "Günün Sorusu",
   "roundPrevious": "Önceki",
@@ -2882,17 +2882,19 @@
       }
     }
   },
-  "todayQuizSteps": "02 · {count} SORU",
+  "todayQuizSteps": "{order} · {count} SORU",
   "@todayQuizSteps": {
     "placeholders": {
+      "order": {"type": "String"},
       "count": {
         "type": "int"
       }
     }
   },
-  "todayGameSteps": "03 · {count} SEÇİM",
+  "todayGameSteps": "{order} · {count} SEÇİM",
   "@todayGameSteps": {
     "placeholders": {
+      "order": {"type": "String"},
       "count": {
         "type": "int"
       }
@@ -3031,7 +3033,7 @@
   "safetyProfessional": "Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.",
   "safetyQuickExit": "Hızlı çık",
   "premiumFreeTitle": "Hep ücretsiz kalanlar",
-  "premiumFreeList": "Davet ve eşleşme · Günün sorusu · Günün quiz'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma",
+  "premiumFreeList": "Her gün Bugün'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma",
   "premiumYearlyRenewal": "Toplam {price}, yılda bir kez. Bugün başlarsan {date} tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.",
   "@premiumYearlyRenewal": {
     "placeholders": {
@@ -3214,5 +3216,79 @@
       }
     }
   },
-  "discussUnreadSemantics": "Yeni mesaj var"
+  "discussUnreadSemantics": "Yeni mesaj var",
+  "premiumFeatToday": "Bugün'ün üç deneyimi",
+  "premiumFeatTodayDetail": "Soru, quiz ve oyun; her gün üçü de",
+  "premiumFeatExplore": "Keşfet'in tamamı",
+  "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve rehberler",
+  "premiumFeatNew": "Yeni Atcha+ içerikleri",
+  "premiumFeatNewDetail": "Yeni konular ve rehberler geldikçe",
+  "atchaPlus": "Atcha+",
+  "todayLockedStatus": "Atcha+ ile açılır",
+  "todayLockedSemantics": "{title}. Atcha+ gerektirir. Atcha+'ı görmek için dokun.",
+  "@todayLockedSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayFreeNote": "Bugün biri sizin için açık; üçü de Atcha+ ile.",
+  "exploreLockedTitle": "Keşfet, Atcha+ ile açılıyor",
+  "exploreLockedBody": "Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
+  "exploreLockedAction": "Atcha+'a bakın",
+  "lockedItemSemantics": "{title}, Atcha+ gerektirir",
+  "@lockedItemSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "previewIndicator": "{days, plural, =0{Atcha+ tanışma erişimi · bugün bitiyor} other{Atcha+ tanışma erişimi · {days} gün kaldı}}",
+  "@previewIndicator": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPaywallNote": "Üç günlük tanışma erişiminiz {date} bitiyor. Ardından Bugün'den biri açık kalır; Atcha+ ile her şey açık kalır.",
+  "@previewPaywallNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "previewTitle": "Tanışma erişimi açık",
+  "personalizationTitle": "Size göre",
+  "personalizationLead": "Birkaç küçük tercih. İkinizin seçimleri önerilere birlikte yön verir; başka konulara da yer kalır.",
+  "personalizationStage": "İlişkinizin şu anı",
+  "personalizationOptional": "İsteğe bağlı; istediğinde değiştirebilirsin.",
+  "stageDiscovering": "Birbirimizi tanıyoruz",
+  "stageBuilding": "Birlikte bir hayat kuruyoruz",
+  "stageEstablished": "Yerleşen bir birlikteliğimiz var",
+  "stageTransition": "Bir değişim dönemindeyiz",
+  "personalizationTopics": "Merak ettiğin konular",
+  "personalizationTopicsNote": "En fazla altı konu. Tercihlerin partnerine tek tek gösterilmez.",
+  "personalizationSaved": "Tercihlerin kaydedildi.",
+  "memoryResurfacingTitle": "Geçen yıl bugün",
+  "memoryResurfacingLead": "Önceki yıllardan, bugününüze denk gelen anılar.",
+  "reportTitle": "Bildir",
+  "reportLead": "Bu bildirim partnerine gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.",
+  "reportReason": "Neden bildiriyorsun?",
+  "reportHarassment": "Hakaret veya taciz",
+  "reportCoercion": "Baskı veya tehdit",
+  "reportSexual": "İstenmeyen cinsel içerik",
+  "reportSpam": "Spam",
+  "reportOther": "Başka bir neden",
+  "reportDetail": "Eklemek istediğin bir şey var mı? (İsteğe bağlı)",
+  "reportSubmit": "Bildirimi gönder",
+  "reportSent": "Bildirimin alındı. Partnerine gösterilmeyecek.",
+  "legalAcceptanceTitle": "Başlamadan önce",
+  "legalAcceptanceAdult": "18 yaşındayım veya daha büyüğüm.",
+  "legalAcceptanceTerms": "Kullanım Koşullarını kabul ediyorum.",
+  "legalAcceptancePrivacy": "Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.",
+  "legalAcceptanceContinue": "Onayla ve devam et"
 }

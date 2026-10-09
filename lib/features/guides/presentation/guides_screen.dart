@@ -63,7 +63,13 @@ class GuidesScreen extends ConsumerWidget {
         const SizedBox(height: AtchaSpace.xl),
         _FeaturedGuide(
           guide: featured,
-          onPressed: () => context.push(Routes.guide(featured.id)),
+          onPressed: () => context.push(
+            featured.locked && featured.activeSessionId == null
+                ? Routes.premium(source: 'guides')
+                : featured.activeSessionId != null
+                ? Routes.guideSession(featured.activeSessionId!)
+                : Routes.guide(featured.id),
+          ),
         ),
         for (final category in GuideCategory.values)
           if (_inCategory(data, category, featured) case final guides
@@ -80,7 +86,13 @@ class GuidesScreen extends ConsumerWidget {
                 for (final g in guides)
                   GuideRow(
                     guide: g,
-                    onPressed: () => context.push(Routes.guide(g.id)),
+                    onPressed: () => context.push(
+                      g.activeSessionId != null
+                          ? Routes.guideSession(g.activeSessionId!)
+                          : g.locked
+                          ? Routes.premium(source: 'guides')
+                          : Routes.guide(g.id),
+                    ),
                   ),
               ],
             ),

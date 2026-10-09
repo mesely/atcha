@@ -11,6 +11,7 @@ import '../../../design/design.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../../play/presentation/play_providers.dart';
+import '../../premium/data/entitlement_repository.dart';
 import '../domain/date_idea.dart';
 import 'ideas/date_ideas_controller.dart';
 import 'ideas/idea_cards.dart';
@@ -47,8 +48,15 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     }
   }
 
-  void _open(DateIdea idea) =>
+  void _open(DateIdea idea) {
+    final saved =
+        ref.read(dateIdeasProvider).value?.saved.contains(idea.id) ?? false;
+    if (ref.read(exploreLockedProvider) && !saved) {
+      context.push(Routes.premium(source: 'date_idea'));
+    } else {
       showIdeaSheet(context, idea: idea, onToggle: () => _toggle(idea.id));
+    }
+  }
 
   void _clear() => setState(() {
     _filters.clear();

@@ -101,6 +101,9 @@ class PurchaseCoordinator {
           final entitlement = await _ref
               .read(purchaseVerifierProvider)
               .verify(p);
+          if (!entitlement.paid) {
+            throw const PurchaseException(PurchaseProblem.unknown);
+          }
           await store.complete(p);
           _ref.invalidate(entitlementProvider);
           final restored = p.status == StorePurchaseStatus.restored;

@@ -221,6 +221,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
           children: [
             _TopBar(
               summary: summary,
+              activityId: widget.activityId,
               memory: widget.activityId.startsWith('memory:'),
             ),
             Expanded(
@@ -325,10 +326,15 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.summary, this.memory = false});
+  const _TopBar({
+    required this.summary,
+    required this.activityId,
+    this.memory = false,
+  });
 
   final DiscussionSummary summary;
   final bool memory;
+  final String activityId;
 
   @override
   Widget build(BuildContext context) {
@@ -344,6 +350,16 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           const AtchaBackButton(),
+          IconButton(
+            tooltip: context.l10n.reportTitle,
+            icon: const Icon(AtchaIcons.privacy),
+            onPressed: () => context.push(
+              Routes.report(
+                kind: memory ? 'memory' : 'activity',
+                target: memory ? activityId.substring(7) : activityId,
+              ),
+            ),
+          ),
           const SizedBox(width: AtchaSpace.sm),
           Expanded(
             child: Eyebrow.parts([

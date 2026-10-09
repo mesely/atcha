@@ -20,7 +20,7 @@ DiscussionSummary _row(
   'category': 'question',
   'day': '2026-10-01',
   'at': '2026-10-01T18:00:00Z',
-  'prompt': {'tr': 'Birlikte en çok güldüğümüz an?'},
+  'prompt': const {'tr': 'Birlikte en çok güldüğümüz an?'},
   'total': 1,
   'my_answered': 1,
   'partner_answered': 1,

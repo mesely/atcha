@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @failurePremiumRequired.
   ///
   /// In tr, this message translates to:
-  /// **'Bu içerik Premium ile açılıyor.'**
+  /// **'Bu, Atcha+ ile açılıyor.'**
   String get failurePremiumRequired;
 
   /// No description provided for @failureFreeLimitReached.
@@ -2003,7 +2003,7 @@ abstract class AppLocalizations {
   /// No description provided for @playLockedPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Premium'**
+  /// **'Atcha+'**
   String get playLockedPremium;
 
   /// No description provided for @playTogetherTitle.
@@ -2081,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @gamePackLockedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Premium ile açılır'**
+  /// **'Atcha+ ile açılır'**
   String get gamePackLockedHint;
 
   /// No description provided for @gameStart.
@@ -2111,7 +2111,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameFreeLimitAction.
   ///
   /// In tr, this message translates to:
-  /// **'Premium\'a bak'**
+  /// **'Atcha+\'a bakın'**
   String get gameFreeLimitAction;
 
   /// No description provided for @gameInviteAction.
@@ -2399,7 +2399,7 @@ abstract class AppLocalizations {
   /// No description provided for @ideasLocked.
   ///
   /// In tr, this message translates to:
-  /// **'Premium ile {count} fikir daha'**
+  /// **'Atcha+ ile {count} fikir daha'**
   String ideasLocked(int count);
 
   /// No description provided for @ideasLoadErrorTitle.
@@ -2933,25 +2933,25 @@ abstract class AppLocalizations {
   /// No description provided for @premiumEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Atcha Premium'**
+  /// **'Atcha+'**
   String get premiumEyebrow;
 
   /// No description provided for @premiumTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte daha derine.'**
+  /// **'Birlikte daha fazlası.'**
   String get premiumTitle;
 
   /// No description provided for @premiumLead.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.'**
+  /// **'Anılar ve Konuş hep ücretsiz. Atcha+ Bugün\'ün üç deneyimini ve Keşfet\'in tamamını ikinize birden açar.'**
   String get premiumLead;
 
   /// No description provided for @premiumBenefitPacks.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası'**
+  /// **'Tüm konular: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası'**
   String get premiumBenefitPacks;
 
   /// No description provided for @premiumBenefitRounds.
@@ -3023,7 +3023,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumPending.
   ///
   /// In tr, this message translates to:
-  /// **'Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.'**
+  /// **'Ödemen mağazada işleniyor. Onaylanınca Atcha+ kendiliğinden açılacak.'**
   String get premiumPending;
 
   /// No description provided for @premiumReceiptInUse.
@@ -3059,19 +3059,19 @@ abstract class AppLocalizations {
   /// No description provided for @premiumActiveTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Premium açık.'**
+  /// **'Atcha+ açık.'**
   String get premiumActiveTitle;
 
   /// No description provided for @premiumActiveByMe.
   ///
   /// In tr, this message translates to:
-  /// **'Premium\'u ikiniz için sen açtın.'**
+  /// **'Atcha+\'ı ikiniz için sen açtın.'**
   String get premiumActiveByMe;
 
   /// No description provided for @premiumActiveByPartner.
   ///
   /// In tr, this message translates to:
-  /// **'{name} Premium\'u ikiniz için açtı.'**
+  /// **'{name} Atcha+\'ı ikiniz için açtı.'**
   String premiumActiveByPartner(String name);
 
   /// No description provided for @premiumRenews.
@@ -3095,7 +3095,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumWelcome.
   ///
   /// In tr, this message translates to:
-  /// **'Premium ikiniz için açıldı.'**
+  /// **'Atcha+ ikiniz için açıldı.'**
   String get premiumWelcome;
 
   /// No description provided for @settingsSectionYou.
@@ -3323,13 +3323,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSectionPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Premium'**
+  /// **'Atcha+'**
   String get settingsSectionPremium;
 
   /// No description provided for @settingsPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Atcha Premium'**
+  /// **'Atcha+'**
   String get settingsPremium;
 
   /// No description provided for @settingsPremiumOn.
@@ -4133,7 +4133,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayModuleAskPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Premium'**
+  /// **'Atcha+'**
   String get todayModuleAskPremium;
 
   /// No description provided for @askTitle.
@@ -4373,13 +4373,13 @@ abstract class AppLocalizations {
   /// No description provided for @askPremium.
   ///
   /// In tr, this message translates to:
-  /// **'Kendi sorularınızı sormak Atcha Premium’a dahil.'**
+  /// **'Kendi sorularınızı sormak Atcha+\'a dahil.'**
   String get askPremium;
 
   /// No description provided for @askExplorePremium.
   ///
   /// In tr, this message translates to:
-  /// **'Premium’u keşfet'**
+  /// **'Atcha+\'a bakın'**
   String get askExplorePremium;
 
   /// No description provided for @askYourTurn.
@@ -4493,7 +4493,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubThemesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Temalar'**
+  /// **'Konular'**
   String get playHubThemesTitle;
 
   /// No description provided for @playHubThemesSubtitle.
@@ -4703,13 +4703,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideUnlock.
   ///
   /// In tr, this message translates to:
-  /// **'Premium ile aç'**
+  /// **'Atcha+ ile aç'**
   String get guideUnlock;
 
   /// No description provided for @guideLockedNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bu rehber Premium\'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.'**
+  /// **'Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.'**
   String get guideLockedNote;
 
   /// No description provided for @guideToneTitle.
@@ -4907,19 +4907,19 @@ abstract class AppLocalizations {
   /// No description provided for @themesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Temalar'**
+  /// **'Konular'**
   String get themesTitle;
 
   /// No description provided for @themesLead.
   ///
   /// In tr, this message translates to:
-  /// **'Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.'**
+  /// **'Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.'**
   String get themesLead;
 
   /// No description provided for @themesLoadErrorTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Temalar yüklenemedi.'**
+  /// **'Konular yüklenemedi.'**
   String get themesLoadErrorTitle;
 
   /// No description provided for @themeToneLightTitle.
@@ -4949,7 +4949,7 @@ abstract class AppLocalizations {
   /// No description provided for @themePlayAsTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu temayı şöyle oynayın'**
+  /// **'Bu konuyu şöyle oynayın'**
   String get themePlayAsTitle;
 
   /// No description provided for @themeFullRound.
@@ -4967,25 +4967,25 @@ abstract class AppLocalizations {
   /// No description provided for @themeGuidesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu temanın rehberleri'**
+  /// **'Bu konunun rehberleri'**
   String get themeGuidesTitle;
 
   /// No description provided for @themeLockedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu tema Premium\'da.'**
+  /// **'Bu konu Atcha+\'ta.'**
   String get themeLockedTitle;
 
   /// No description provided for @themeLockedBody.
   ///
   /// In tr, this message translates to:
-  /// **'Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.'**
+  /// **'Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.'**
   String get themeLockedBody;
 
   /// No description provided for @themeNotFoundTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu tema artık yok.'**
+  /// **'Bu konu artık yok.'**
   String get themeNotFoundTitle;
 
   /// No description provided for @gameHowTitle.
@@ -5063,7 +5063,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameFreeToday.
   ///
   /// In tr, this message translates to:
-  /// **'Ücretsiz planda günde {count} tur. Premium ile sınırsız.'**
+  /// **'Oyunlar ve quizler Atcha+ ile açılır.'**
   String gameFreeToday(int count);
 
   /// No description provided for @gameLimitTitle.
@@ -5141,7 +5141,7 @@ abstract class AppLocalizations {
   /// No description provided for @ideasLockedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{Premium ile {count} fikir daha}}'**
+  /// **'{count, plural, other{Atcha+ ile {count} fikir daha}}'**
   String ideasLockedTitle(int count);
 
   /// No description provided for @ideasLockedBody.
@@ -5195,7 +5195,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayModulePremium.
   ///
   /// In tr, this message translates to:
-  /// **'Premium'**
+  /// **'Atcha+'**
   String get todayModulePremium;
 
   /// No description provided for @todayModuleYourTurn.
@@ -5945,13 +5945,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeaturesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Premium\'la açılanlar'**
+  /// **'Atcha+ ile'**
   String get premiumFeaturesTitle;
 
   /// No description provided for @premiumFeatThemes.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm temalar'**
+  /// **'Tüm konular'**
   String get premiumFeatThemes;
 
   /// No description provided for @premiumFeatThemesDetail.
@@ -6179,7 +6179,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPremiumTeaser.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm temalar, sınırsız tur, rehberli sohbetler'**
+  /// **'Bugün\'ün üçü de, tüm oyunlar ve rehberler'**
   String get settingsPremiumTeaser;
 
   /// No description provided for @settingsPremiumActiveDetail.
@@ -6527,25 +6527,25 @@ abstract class AppLocalizations {
   /// No description provided for @gameThemeOptional.
   ///
   /// In tr, this message translates to:
-  /// **'Tema (isteğe bağlı)'**
+  /// **'Konu (isteğe bağlı)'**
   String get gameThemeOptional;
 
   /// No description provided for @gameThemeMixedNow.
   ///
   /// In tr, this message translates to:
-  /// **'Karışık: açık temaların hepsinden sorular.'**
+  /// **'Karışık: açık konuların hepsinden sorular.'**
   String get gameThemeMixedNow;
 
   /// No description provided for @gameThemeChosen.
   ///
   /// In tr, this message translates to:
-  /// **'Seçilen tema: {theme}'**
+  /// **'Seçilen konu: {theme}'**
   String gameThemeChosen(String theme);
 
   /// No description provided for @gameThemeChoose.
   ///
   /// In tr, this message translates to:
-  /// **'Tema seç'**
+  /// **'Konu seç'**
   String get gameThemeChoose;
 
   /// No description provided for @gameThemeHide.
@@ -6989,7 +6989,7 @@ abstract class AppLocalizations {
   /// No description provided for @bizPremiumTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Atcha Premium'**
+  /// **'Atcha+'**
   String get bizPremiumTitle;
 
   /// No description provided for @bizPremiumActive.
@@ -7001,7 +7001,7 @@ abstract class AppLocalizations {
   /// No description provided for @bizPremiumUpsell.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm konular, rehberler ve kendi sorularınız.'**
+  /// **'Bugün\'ün üçü de, Keşfet\'in tamamı.'**
   String get bizPremiumUpsell;
 
   /// No description provided for @bizSettingsDetail.
@@ -7115,14 +7115,14 @@ abstract class AppLocalizations {
   /// No description provided for @todayQuizSteps.
   ///
   /// In tr, this message translates to:
-  /// **'02 · {count} SORU'**
-  String todayQuizSteps(int count);
+  /// **'{order} · {count} SORU'**
+  String todayQuizSteps(String order, int count);
 
   /// No description provided for @todayGameSteps.
   ///
   /// In tr, this message translates to:
-  /// **'03 · {count} SEÇİM'**
-  String todayGameSteps(int count);
+  /// **'{order} · {count} SEÇİM'**
+  String todayGameSteps(String order, int count);
 
   /// No description provided for @todayProgress.
   ///
@@ -7451,7 +7451,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFreeList.
   ///
   /// In tr, this message translates to:
-  /// **'Davet ve eşleşme · Günün sorusu · Günün quiz\'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma'**
+  /// **'Her gün Bugün\'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma'**
   String get premiumFreeList;
 
   /// No description provided for @premiumYearlyRenewal.
@@ -7819,6 +7819,282 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yeni mesaj var'**
   String get discussUnreadSemantics;
+
+  /// No description provided for @premiumFeatToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün\'ün üç deneyimi'**
+  String get premiumFeatToday;
+
+  /// No description provided for @premiumFeatTodayDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru, quiz ve oyun; her gün üçü de'**
+  String get premiumFeatTodayDetail;
+
+  /// No description provided for @premiumFeatExplore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet\'in tamamı'**
+  String get premiumFeatExplore;
+
+  /// No description provided for @premiumFeatExploreDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm oyunlar, quizler ve rehberler'**
+  String get premiumFeatExploreDetail;
+
+  /// No description provided for @premiumFeatNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni Atcha+ içerikleri'**
+  String get premiumFeatNew;
+
+  /// No description provided for @premiumFeatNewDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni konular ve rehberler geldikçe'**
+  String get premiumFeatNewDetail;
+
+  /// No description provided for @atchaPlus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha+'**
+  String get atchaPlus;
+
+  /// No description provided for @todayLockedStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha+ ile açılır'**
+  String get todayLockedStatus;
+
+  /// No description provided for @todayLockedSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}. Atcha+ gerektirir. Atcha+\'ı görmek için dokun.'**
+  String todayLockedSemantics(String title);
+
+  /// No description provided for @todayFreeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün biri sizin için açık; üçü de Atcha+ ile.'**
+  String get todayFreeNote;
+
+  /// No description provided for @exploreLockedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfet, Atcha+ ile açılıyor'**
+  String get exploreLockedTitle;
+
+  /// No description provided for @exploreLockedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.'**
+  String get exploreLockedBody;
+
+  /// No description provided for @exploreLockedAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha+\'a bakın'**
+  String get exploreLockedAction;
+
+  /// No description provided for @lockedItemSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title}, Atcha+ gerektirir'**
+  String lockedItemSemantics(String title);
+
+  /// No description provided for @previewIndicator.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days, plural, =0{Atcha+ tanışma erişimi · bugün bitiyor} other{Atcha+ tanışma erişimi · {days} gün kaldı}}'**
+  String previewIndicator(int days);
+
+  /// No description provided for @previewPaywallNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç günlük tanışma erişiminiz {date} bitiyor. Ardından Bugün\'den biri açık kalır; Atcha+ ile her şey açık kalır.'**
+  String previewPaywallNote(String date);
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanışma erişimi açık'**
+  String get previewTitle;
+
+  /// No description provided for @personalizationTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Size göre'**
+  String get personalizationTitle;
+
+  /// No description provided for @personalizationLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç küçük tercih. İkinizin seçimleri önerilere birlikte yön verir; başka konulara da yer kalır.'**
+  String get personalizationLead;
+
+  /// No description provided for @personalizationStage.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlişkinizin şu anı'**
+  String get personalizationStage;
+
+  /// No description provided for @personalizationOptional.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteğe bağlı; istediğinde değiştirebilirsin.'**
+  String get personalizationOptional;
+
+  /// No description provided for @stageDiscovering.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirimizi tanıyoruz'**
+  String get stageDiscovering;
+
+  /// No description provided for @stageBuilding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte bir hayat kuruyoruz'**
+  String get stageBuilding;
+
+  /// No description provided for @stageEstablished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerleşen bir birlikteliğimiz var'**
+  String get stageEstablished;
+
+  /// No description provided for @stageTransition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir değişim dönemindeyiz'**
+  String get stageTransition;
+
+  /// No description provided for @personalizationTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merak ettiğin konular'**
+  String get personalizationTopics;
+
+  /// No description provided for @personalizationTopicsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla altı konu. Tercihlerin partnerine tek tek gösterilmez.'**
+  String get personalizationTopicsNote;
+
+  /// No description provided for @personalizationSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercihlerin kaydedildi.'**
+  String get personalizationSaved;
+
+  /// No description provided for @memoryResurfacingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen yıl bugün'**
+  String get memoryResurfacingTitle;
+
+  /// No description provided for @memoryResurfacingLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki yıllardan, bugününüze denk gelen anılar.'**
+  String get memoryResurfacingLead;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildir'**
+  String get reportTitle;
+
+  /// No description provided for @reportLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bildirim partnerine gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.'**
+  String get reportLead;
+
+  /// No description provided for @reportReason.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bildiriyorsun?'**
+  String get reportReason;
+
+  /// No description provided for @reportHarassment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakaret veya taciz'**
+  String get reportHarassment;
+
+  /// No description provided for @reportCoercion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baskı veya tehdit'**
+  String get reportCoercion;
+
+  /// No description provided for @reportSexual.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstenmeyen cinsel içerik'**
+  String get reportSexual;
+
+  /// No description provided for @reportSpam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spam'**
+  String get reportSpam;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir neden'**
+  String get reportOther;
+
+  /// No description provided for @reportDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklemek istediğin bir şey var mı? (İsteğe bağlı)'**
+  String get reportDetail;
+
+  /// No description provided for @reportSubmit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimi gönder'**
+  String get reportSubmit;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin alındı. Partnerine gösterilmeyecek.'**
+  String get reportSent;
+
+  /// No description provided for @legalAcceptanceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlamadan önce'**
+  String get legalAcceptanceTitle;
+
+  /// No description provided for @legalAcceptanceAdult.
+  ///
+  /// In tr, this message translates to:
+  /// **'18 yaşındayım veya daha büyüğüm.'**
+  String get legalAcceptanceAdult;
+
+  /// No description provided for @legalAcceptanceTerms.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Koşullarını kabul ediyorum.'**
+  String get legalAcceptanceTerms;
+
+  /// No description provided for @legalAcceptancePrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.'**
+  String get legalAcceptancePrivacy;
+
+  /// No description provided for @legalAcceptanceContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla ve devam et'**
+  String get legalAcceptanceContinue;
 }
 
 class _AppLocalizationsDelegate

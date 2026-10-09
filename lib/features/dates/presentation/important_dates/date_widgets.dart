@@ -142,14 +142,7 @@ class CountdownHero extends StatelessWidget {
               PositionedDirectional(
                 top: -objectSize * 0.22,
                 end: -objectSize * 0.1,
-                child: ArtObject(
-                  object,
-                  size: objectSize,
-                  glowColor: day.days == 0
-                      ? context.colors.champagne
-                      : context.colors.roseLight,
-                  tilt: 10,
-                ),
+                child: ObjectGlyph(object, size: objectSize),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
@@ -306,12 +299,7 @@ class DateRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AtchaSpace.sm),
-            ArtObject(
-              AtchaObject.forDateKind(kind),
-              size: 48,
-              glow: false,
-              objectScale: 0.86,
-            ),
+            ObjectGlyph(AtchaObject.forDateKind(kind), size: 48),
           ],
         ),
       ),
@@ -364,11 +352,7 @@ class AnniversaryRow extends StatelessWidget {
         padding: const EdgeInsets.all(AtchaSpace.lg),
         child: Row(
           children: [
-            ArtObject(
-              AtchaObject.heartWithRibbon,
-              size: 64,
-              glowColor: colors.champagne,
-            ),
+            const ObjectGlyph(AtchaObject.heartWithRibbon, size: 64),
             const SizedBox(width: AtchaSpace.md),
             Expanded(
               child: Column(
@@ -441,12 +425,7 @@ class KindTile extends StatelessWidget {
       scale: selected ? 1.08 : 1,
       duration: context.motion.base,
       curve: context.motion.snapCurve,
-      child: ArtObject(
-        AtchaObject.forDateKind(kind),
-        size: size,
-        glow: !selected,
-        objectScale: 0.72,
-      ),
+      child: ObjectGlyph(AtchaObject.forDateKind(kind), size: size),
     );
     Widget text(TextAlign align) => Text(
       label,

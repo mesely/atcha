@@ -55,7 +55,11 @@ class ThemesScreen extends ConsumerWidget {
                 for (final p in packs)
                   ThemeCard(
                     pack: p,
-                    onPressed: () => context.push(Routes.theme(p.id)),
+                    onPressed: () => context.push(
+                      p.locked
+                          ? Routes.premium(source: 'topic')
+                          : Routes.theme(p.id),
+                    ),
                   ),
               ],
             ),

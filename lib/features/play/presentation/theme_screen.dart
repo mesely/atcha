@@ -141,7 +141,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     if (pack.locked) {
       bottom = AtchaButton.premium(
         label: l10n.guideUnlock,
-        icon: AtchaIcons.crown,
+        icon: AtchaIcons.sparkle,
         onPressed: () => context.push(Routes.premium(source: 'theme')),
       );
     } else if (failure != null && planRefusal) {

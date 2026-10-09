@@ -6,6 +6,7 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../guides/domain/guide.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../domain/play_catalog.dart';
 
@@ -182,39 +183,7 @@ class LockBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final icon = Icon(
-      AtchaIcons.lockFill,
-      size: size * 0.5,
-      color: colors.champagne,
-    );
-    return Container(
-      height: size,
-      constraints: BoxConstraints(minWidth: size),
-      padding: label == null
-          ? EdgeInsets.zero
-          : const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-      decoration: BoxDecoration(
-        color: colors.isLight
-            ? colors.paperHighlight.withValues(alpha: 0.9)
-            : colors.wine950.withValues(alpha: 0.72),
-        borderRadius: AtchaRadius.pillAll,
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
-      ),
-      child: label == null
-          ? Center(child: icon)
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                icon,
-                const SizedBox(width: AtchaSpace.xs),
-                Text(
-                  label!,
-                  style: context.type.caption.copyWith(color: colors.champagne),
-                ),
-              ],
-            ),
-    );
+    return const AtchaPlusPill(dense: true);
   }
 }
 

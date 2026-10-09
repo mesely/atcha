@@ -496,7 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The answers are open and can\'t be changed now.';
 
   @override
-  String get failurePremiumRequired => 'This is part of Premium.';
+  String get failurePremiumRequired => 'This opens with Atcha+.';
 
   @override
   String get failureFreeLimitReached =>
@@ -1278,7 +1278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playResultsReady => 'Results are ready';
 
   @override
-  String get playLockedPremium => 'Premium';
+  String get playLockedPremium => 'Atcha+';
 
   @override
   String get playTogetherTitle => 'Do something together';
@@ -1335,7 +1335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gamePackLockedHint => 'Opens with Premium';
+  String get gamePackLockedHint => 'Opens with Atcha+';
 
   @override
   String get gameStart => 'Start';
@@ -1354,7 +1354,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'For each question, pick one of you. Will you point at the same person?';
 
   @override
-  String get gameFreeLimitAction => 'See Premium';
+  String get gameFreeLimitAction => 'See Atcha+';
 
   @override
   String get gameInviteAction => 'Invite your partner';
@@ -1550,7 +1550,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ideasLocked(int count) {
-    return '$count more ideas with Premium';
+    return '$count more ideas with Atcha+';
   }
 
   @override
@@ -1868,14 +1868,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get premiumEyebrow => 'Atcha Premium';
+  String get premiumEyebrow => 'Atcha+';
 
   @override
-  String get premiumTitle => 'Go deeper, together.';
+  String get premiumTitle => 'More of it, together.';
 
   @override
   String get premiumLead =>
-      'Your daily connection is free, and it always will be. Atcha+ opens much more to explore together.';
+      'Memories and Konuş are always free. Atcha+ opens all three of Today\'s experiences and the whole of Keşfet for both of you.';
 
   @override
   String get premiumBenefitPacks =>
@@ -1918,7 +1918,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumPending =>
-      'Your payment is being processed by the store. Premium opens on its own once it\'s confirmed.';
+      'Your payment is being processed by the store. Atcha+ will open by itself once it\'s confirmed.';
 
   @override
   String get premiumReceiptInUse =>
@@ -1940,14 +1940,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumNothingToRestore => 'No subscription found to restore.';
 
   @override
-  String get premiumActiveTitle => 'Premium is on.';
+  String get premiumActiveTitle => 'Atcha+ is on.';
 
   @override
-  String get premiumActiveByMe => 'You opened Premium for both of you.';
+  String get premiumActiveByMe => 'You opened Atcha+ for both of you.';
 
   @override
   String premiumActiveByPartner(String name) {
-    return '$name opened Premium for both of you.';
+    return '$name opened Atcha+ for both of you.';
   }
 
   @override
@@ -1964,7 +1964,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumManage => 'Manage subscription';
 
   @override
-  String get premiumWelcome => 'Premium is on for both of you.';
+  String get premiumWelcome => 'Atcha+ is open for both of you.';
 
   @override
   String get settingsSectionYou => 'You two';
@@ -2093,10 +2093,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once at your chosen hour; if you pick morning or noon, once more in the evening. Never more than two a day, and none once either of you has answered.';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Atcha+';
 
   @override
-  String get settingsPremium => 'Atcha Premium';
+  String get settingsPremium => 'Atcha+';
 
   @override
   String get settingsPremiumOn => 'On';
@@ -2569,7 +2569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayModuleAsk => 'Your own question';
 
   @override
-  String get todayModuleAskPremium => 'Premium';
+  String get todayModuleAskPremium => 'Atcha+';
 
   @override
   String get askTitle => 'Ask your own question';
@@ -2706,11 +2706,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Connect with your partner first to share this question.';
 
   @override
-  String get askPremium =>
-      'Asking your own questions is included with Atcha Premium.';
+  String get askPremium => 'Asking your own questions comes with Atcha+.';
 
   @override
-  String get askExplorePremium => 'Explore Premium';
+  String get askExplorePremium => 'See Atcha+';
 
   @override
   String get askYourTurn => 'Your turn';
@@ -2907,11 +2906,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideContinue => 'Continue';
 
   @override
-  String get guideUnlock => 'Unlock with Premium';
+  String get guideUnlock => 'Open with Atcha+';
 
   @override
   String get guideLockedNote =>
-      'This guide is part of Premium. From thank-yous to after an argument, every guide opens with Premium.';
+      'Guides open with Atcha+: from saying thank you to after an argument, all of them.';
 
   @override
   String get guideToneTitle => 'This guide waits for both of you to opt in.';
@@ -3074,11 +3073,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeGuidesTitle => 'Guides in this theme';
 
   @override
-  String get themeLockedTitle => 'This theme is part of Premium.';
+  String get themeLockedTitle => 'This topic is in Atcha+.';
 
   @override
   String get themeLockedBody =>
-      'Premium opens every theme, every game and every guide, without limits.';
+      'With Atcha+, every topic, game and guide opens for both of you.';
 
   @override
   String get themeNotFoundTitle => 'This theme is no longer here.';
@@ -3126,7 +3125,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gameFreeToday(int count) {
-    return '$count rounds a day on the free plan. Unlimited with Premium.';
+    return 'Games and quizzes open with Atcha+.';
   }
 
   @override
@@ -3182,8 +3181,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more ideas with Premium',
-      one: '1 more idea with Premium',
+      other: '$count more ideas with Atcha+',
+      one: 'One more idea with Atcha+',
     );
     return '$_temp0';
   }
@@ -3219,7 +3218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayModuleGuideContinue => 'Guide · pick up where you left off';
 
   @override
-  String get todayModulePremium => 'Premium';
+  String get todayModulePremium => 'Atcha+';
 
   @override
   String todayModuleYourTurn(int done, int total) {
@@ -3809,7 +3808,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'When your partner joins, it opens for them too.';
 
   @override
-  String get premiumFeaturesTitle => 'What Premium opens';
+  String get premiumFeaturesTitle => 'With Atcha+';
 
   @override
   String get premiumFeatThemes => 'Every theme';
@@ -3941,7 +3940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPremiumTeaser =>
-      'Every theme, unlimited rounds, guided talks';
+      'All three of Today, every game and guide';
 
   @override
   String get settingsPremiumActiveDetail => 'Open for you both';
@@ -4412,14 +4411,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'A quiet look at what you\'ve gathered together.';
 
   @override
-  String get bizPremiumTitle => 'Atcha Premium';
+  String get bizPremiumTitle => 'Atcha+';
 
   @override
   String get bizPremiumActive => 'On for both of you.';
 
   @override
-  String get bizPremiumUpsell =>
-      'Every topic, every guide and your own questions.';
+  String get bizPremiumUpsell => 'All three of Today, all of Keşfet.';
 
   @override
   String get bizSettingsDetail =>
@@ -4484,13 +4482,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String todayQuizSteps(int count) {
-    return '02 · $count QUESTIONS';
+  String todayQuizSteps(String order, int count) {
+    return '$order · $count QUESTIONS';
   }
 
   @override
-  String todayGameSteps(int count) {
-    return '03 · $count PICKS';
+  String todayGameSteps(String order, int count) {
+    return '$order · $count PICKS';
   }
 
   @override
@@ -4744,7 +4742,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Invites and pairing · The daily question · The daily quiz and game · Talking about your answers · Memories and special days · Your flirty setting · Exporting your data';
+      'One of Today\'s experiences every day · Konuş and all your conversations · Memories and photos · On this day · Important days and your plans · Personalization · Safety and account settings · Exporting your data';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -4975,4 +4973,165 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discussUnreadSemantics => 'New message';
+
+  @override
+  String get premiumFeatToday => 'All of Today';
+
+  @override
+  String get premiumFeatTodayDetail => 'Question, quiz and game, every day';
+
+  @override
+  String get premiumFeatExplore => 'All of Keşfet';
+
+  @override
+  String get premiumFeatExploreDetail =>
+      'Every game, quiz and guide, and your own questions';
+
+  @override
+  String get premiumFeatNew => 'New Atcha+ content';
+
+  @override
+  String get premiumFeatNewDetail => 'New topics and guides as they arrive';
+
+  @override
+  String get atchaPlus => 'Atcha+';
+
+  @override
+  String get todayLockedStatus => 'Opens with Atcha+';
+
+  @override
+  String todayLockedSemantics(String title) {
+    return '$title. Needs Atcha+. Tap to see Atcha+.';
+  }
+
+  @override
+  String get todayFreeNote =>
+      'One is open for you today; all three with Atcha+.';
+
+  @override
+  String get exploreLockedTitle => 'Keşfet opens with Atcha+';
+
+  @override
+  String get exploreLockedBody =>
+      'Games, quizzes, guides and date ideas open for both of you with Atcha+. You can look around here.';
+
+  @override
+  String get exploreLockedAction => 'See Atcha+';
+
+  @override
+  String lockedItemSemantics(String title) {
+    return '$title, needs Atcha+';
+  }
+
+  @override
+  String previewIndicator(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Atcha+ welcome access · $days days left',
+      one: 'Atcha+ welcome access · 1 day left',
+      zero: 'Atcha+ welcome access · ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewPaywallNote(String date) {
+    return 'Your three-day welcome access ends $date. After that one of Today stays open; with Atcha+, everything does.';
+  }
+
+  @override
+  String get previewTitle => 'Welcome access is on';
+
+  @override
+  String get personalizationTitle => 'For you';
+
+  @override
+  String get personalizationLead =>
+      'A few optional preferences. Both partners shape suggestions, with room for other topics.';
+
+  @override
+  String get personalizationStage => 'Your relationship right now';
+
+  @override
+  String get personalizationOptional => 'Optional; change these anytime.';
+
+  @override
+  String get stageDiscovering => 'Getting to know each other';
+
+  @override
+  String get stageBuilding => 'Building a life together';
+
+  @override
+  String get stageEstablished => 'An established partnership';
+
+  @override
+  String get stageTransition => 'A time of change';
+
+  @override
+  String get personalizationTopics => 'Topics you are curious about';
+
+  @override
+  String get personalizationTopicsNote =>
+      'Up to six topics. Your individual choices stay private.';
+
+  @override
+  String get personalizationSaved => 'Preferences saved.';
+
+  @override
+  String get memoryResurfacingTitle => 'On this day';
+
+  @override
+  String get memoryResurfacingLead =>
+      'Memories from this calendar day in earlier years.';
+
+  @override
+  String get reportTitle => 'Report';
+
+  @override
+  String get reportLead =>
+      'This report stays private and sends no notification to your partner. This is not an emergency service.';
+
+  @override
+  String get reportReason => 'Why are you reporting?';
+
+  @override
+  String get reportHarassment => 'Harassment';
+
+  @override
+  String get reportCoercion => 'Coercion or threats';
+
+  @override
+  String get reportSexual => 'Unwanted sexual content';
+
+  @override
+  String get reportSpam => 'Spam';
+
+  @override
+  String get reportOther => 'Other';
+
+  @override
+  String get reportDetail => 'Anything to add? (Optional)';
+
+  @override
+  String get reportSubmit => 'Send report';
+
+  @override
+  String get reportSent => 'Report received. It will stay private.';
+
+  @override
+  String get legalAcceptanceTitle => 'Before you begin';
+
+  @override
+  String get legalAcceptanceAdult => 'I am 18 or older.';
+
+  @override
+  String get legalAcceptanceTerms => 'I accept the Terms of Use.';
+
+  @override
+  String get legalAcceptancePrivacy =>
+      'You can read our Privacy Policy. This is not marketing consent.';
+
+  @override
+  String get legalAcceptanceContinue => 'Confirm and continue';
 }

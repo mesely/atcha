@@ -484,7 +484,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get failureAlreadyRevealed => 'Cevaplar açıldı, artık değiştirilemez.';
 
   @override
-  String get failurePremiumRequired => 'Bu içerik Premium ile açılıyor.';
+  String get failurePremiumRequired => 'Bu, Atcha+ ile açılıyor.';
 
   @override
   String get failureFreeLimitReached =>
@@ -1262,7 +1262,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playResultsReady => 'Sonuçlar hazır';
 
   @override
-  String get playLockedPremium => 'Premium';
+  String get playLockedPremium => 'Atcha+';
 
   @override
   String get playTogetherTitle => 'Birlikte yapın';
@@ -1317,7 +1317,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get gamePackLockedHint => 'Premium ile açılır';
+  String get gamePackLockedHint => 'Atcha+ ile açılır';
 
   @override
   String get gameStart => 'Başla';
@@ -1336,7 +1336,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?';
 
   @override
-  String get gameFreeLimitAction => 'Premium\'a bak';
+  String get gameFreeLimitAction => 'Atcha+\'a bakın';
 
   @override
   String get gameInviteAction => 'Partnerini davet et';
@@ -1532,7 +1532,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String ideasLocked(int count) {
-    return 'Premium ile $count fikir daha';
+    return 'Atcha+ ile $count fikir daha';
   }
 
   @override
@@ -1846,18 +1846,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get premiumEyebrow => 'Atcha Premium';
+  String get premiumEyebrow => 'Atcha+';
 
   @override
-  String get premiumTitle => 'Birlikte daha derine.';
+  String get premiumTitle => 'Birlikte daha fazlası.';
 
   @override
   String get premiumLead =>
-      'Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.';
+      'Anılar ve Konuş hep ücretsiz. Atcha+ Bugün\'ün üç deneyimini ve Keşfet\'in tamamını ikinize birden açar.';
 
   @override
   String get premiumBenefitPacks =>
-      'Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası';
+      'Tüm konular: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası';
 
   @override
   String get premiumBenefitRounds => 'Günde ikiden fazla oyun turu';
@@ -1896,7 +1896,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumPending =>
-      'Ödemen mağazada işleniyor. Onaylanınca Premium kendiliğinden açılacak.';
+      'Ödemen mağazada işleniyor. Onaylanınca Atcha+ kendiliğinden açılacak.';
 
   @override
   String get premiumReceiptInUse =>
@@ -1918,14 +1918,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Geri yüklenecek bir abonelik bulunamadı.';
 
   @override
-  String get premiumActiveTitle => 'Premium açık.';
+  String get premiumActiveTitle => 'Atcha+ açık.';
 
   @override
-  String get premiumActiveByMe => 'Premium\'u ikiniz için sen açtın.';
+  String get premiumActiveByMe => 'Atcha+\'ı ikiniz için sen açtın.';
 
   @override
   String premiumActiveByPartner(String name) {
-    return '$name Premium\'u ikiniz için açtı.';
+    return '$name Atcha+\'ı ikiniz için açtı.';
   }
 
   @override
@@ -1942,7 +1942,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumManage => 'Aboneliği yönet';
 
   @override
-  String get premiumWelcome => 'Premium ikiniz için açıldı.';
+  String get premiumWelcome => 'Atcha+ ikiniz için açıldı.';
 
   @override
   String get settingsSectionYou => 'Siz';
@@ -2070,10 +2070,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Atcha+';
 
   @override
-  String get settingsPremium => 'Atcha Premium';
+  String get settingsPremium => 'Atcha+';
 
   @override
   String get settingsPremiumOn => 'Açık';
@@ -2546,7 +2546,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayModuleAsk => 'Sizin sorunuz';
 
   @override
-  String get todayModuleAskPremium => 'Premium';
+  String get todayModuleAskPremium => 'Atcha+';
 
   @override
   String get askTitle => 'Kendi sorunu sor';
@@ -2681,10 +2681,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu soruyu paylaşmak için önce partnerinle bağlan.';
 
   @override
-  String get askPremium => 'Kendi sorularınızı sormak Atcha Premium’a dahil.';
+  String get askPremium => 'Kendi sorularınızı sormak Atcha+\'a dahil.';
 
   @override
-  String get askExplorePremium => 'Premium’u keşfet';
+  String get askExplorePremium => 'Atcha+\'a bakın';
 
   @override
   String get askYourTurn => 'Sıra sende';
@@ -2744,7 +2744,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playHubGamesSubtitle => 'Yedi ayrı oyun, aynı merak';
 
   @override
-  String get playHubThemesTitle => 'Temalar';
+  String get playHubThemesTitle => 'Konular';
 
   @override
   String get playHubThemesSubtitle =>
@@ -2878,11 +2878,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideContinue => 'Devam et';
 
   @override
-  String get guideUnlock => 'Premium ile aç';
+  String get guideUnlock => 'Atcha+ ile aç';
 
   @override
   String get guideLockedNote =>
-      'Bu rehber Premium\'da. Teşekkür etmekten tartışma sonrasına, tüm rehberler Premium ile açılır.';
+      'Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.';
 
   @override
   String get guideToneTitle => 'Flörtöz içerikler şu an kapalı.';
@@ -3002,14 +3002,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideAnswersTitle => 'Cevaplarınız';
 
   @override
-  String get themesTitle => 'Temalar';
+  String get themesTitle => 'Konular';
 
   @override
   String get themesLead =>
-      'Her tema bir konu. İstediğiniz oyunla, istediğiniz kadar.';
+      'Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.';
 
   @override
-  String get themesLoadErrorTitle => 'Temalar yüklenemedi.';
+  String get themesLoadErrorTitle => 'Konular yüklenemedi.';
 
   @override
   String get themeToneLightTitle => 'Hafif ve eğlenceli';
@@ -3031,7 +3031,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get themePlayAsTitle => 'Bu temayı şöyle oynayın';
+  String get themePlayAsTitle => 'Bu konuyu şöyle oynayın';
 
   @override
   String get themeFullRound => 'Tam tur';
@@ -3040,17 +3040,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeShortRound => 'Kısa tur';
 
   @override
-  String get themeGuidesTitle => 'Bu temanın rehberleri';
+  String get themeGuidesTitle => 'Bu konunun rehberleri';
 
   @override
-  String get themeLockedTitle => 'Bu tema Premium\'da.';
+  String get themeLockedTitle => 'Bu konu Atcha+\'ta.';
 
   @override
   String get themeLockedBody =>
-      'Premium ile tüm temalar, tüm oyunlar ve rehberler sınırsız açılır.';
+      'Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.';
 
   @override
-  String get themeNotFoundTitle => 'Bu tema artık yok.';
+  String get themeNotFoundTitle => 'Bu konu artık yok.';
 
   @override
   String get gameHowTitle => 'Nasıl oynanır';
@@ -3097,7 +3097,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gameFreeToday(int count) {
-    return 'Ücretsiz planda günde $count tur. Premium ile sınırsız.';
+    return 'Oyunlar ve quizler Atcha+ ile açılır.';
   }
 
   @override
@@ -3152,7 +3152,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Premium ile $count fikir daha',
+      other: 'Atcha+ ile $count fikir daha',
     );
     return '$_temp0';
   }
@@ -3188,7 +3188,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayModuleGuideContinue => 'Rehber · kaldığınız yerden';
 
   @override
-  String get todayModulePremium => 'Premium';
+  String get todayModulePremium => 'Atcha+';
 
   @override
   String todayModuleYourTurn(int done, int total) {
@@ -3759,10 +3759,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Partnerin bağlandığında onun için de açılır.';
 
   @override
-  String get premiumFeaturesTitle => 'Premium\'la açılanlar';
+  String get premiumFeaturesTitle => 'Atcha+ ile';
 
   @override
-  String get premiumFeatThemes => 'Tüm temalar';
+  String get premiumFeatThemes => 'Tüm konular';
 
   @override
   String get premiumFeatThemesDetail => 'Para, aile, gelecek ve fazlası';
@@ -3890,7 +3890,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPremiumTeaser =>
-      'Tüm temalar, sınırsız tur, rehberli sohbetler';
+      'Bugün\'ün üçü de, tüm oyunlar ve rehberler';
 
   @override
   String get settingsPremiumActiveDetail => 'İkiniz için açık';
@@ -4086,18 +4086,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get gameThemeOptional => 'Tema (isteğe bağlı)';
+  String get gameThemeOptional => 'Konu (isteğe bağlı)';
 
   @override
-  String get gameThemeMixedNow => 'Karışık: açık temaların hepsinden sorular.';
+  String get gameThemeMixedNow => 'Karışık: açık konuların hepsinden sorular.';
 
   @override
   String gameThemeChosen(String theme) {
-    return 'Seçilen tema: $theme';
+    return 'Seçilen konu: $theme';
   }
 
   @override
-  String get gameThemeChoose => 'Tema seç';
+  String get gameThemeChoose => 'Konu seç';
 
   @override
   String get gameThemeHide => 'Gizle';
@@ -4351,13 +4351,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Birlikte neler biriktirdiniz, sakin bir bakış.';
 
   @override
-  String get bizPremiumTitle => 'Atcha Premium';
+  String get bizPremiumTitle => 'Atcha+';
 
   @override
   String get bizPremiumActive => 'İkiniz için açık.';
 
   @override
-  String get bizPremiumUpsell => 'Tüm konular, rehberler ve kendi sorularınız.';
+  String get bizPremiumUpsell => 'Bugün\'ün üçü de, Keşfet\'in tamamı.';
 
   @override
   String get bizSettingsDetail => 'Profil, bildirimler, görünüm ve hesap.';
@@ -4420,13 +4420,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String todayQuizSteps(int count) {
-    return '02 · $count SORU';
+  String todayQuizSteps(String order, int count) {
+    return '$order · $count SORU';
   }
 
   @override
-  String todayGameSteps(int count) {
-    return '03 · $count SEÇİM';
+  String todayGameSteps(String order, int count) {
+    return '$order · $count SEÇİM';
   }
 
   @override
@@ -4684,7 +4684,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Davet ve eşleşme · Günün sorusu · Günün quiz\'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma';
+      'Her gün Bugün\'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -4915,4 +4915,163 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussUnreadSemantics => 'Yeni mesaj var';
+
+  @override
+  String get premiumFeatToday => 'Bugün\'ün üç deneyimi';
+
+  @override
+  String get premiumFeatTodayDetail => 'Soru, quiz ve oyun; her gün üçü de';
+
+  @override
+  String get premiumFeatExplore => 'Keşfet\'in tamamı';
+
+  @override
+  String get premiumFeatExploreDetail => 'Tüm oyunlar, quizler ve rehberler';
+
+  @override
+  String get premiumFeatNew => 'Yeni Atcha+ içerikleri';
+
+  @override
+  String get premiumFeatNewDetail => 'Yeni konular ve rehberler geldikçe';
+
+  @override
+  String get atchaPlus => 'Atcha+';
+
+  @override
+  String get todayLockedStatus => 'Atcha+ ile açılır';
+
+  @override
+  String todayLockedSemantics(String title) {
+    return '$title. Atcha+ gerektirir. Atcha+\'ı görmek için dokun.';
+  }
+
+  @override
+  String get todayFreeNote => 'Bugün biri sizin için açık; üçü de Atcha+ ile.';
+
+  @override
+  String get exploreLockedTitle => 'Keşfet, Atcha+ ile açılıyor';
+
+  @override
+  String get exploreLockedBody =>
+      'Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.';
+
+  @override
+  String get exploreLockedAction => 'Atcha+\'a bakın';
+
+  @override
+  String lockedItemSemantics(String title) {
+    return '$title, Atcha+ gerektirir';
+  }
+
+  @override
+  String previewIndicator(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Atcha+ tanışma erişimi · $days gün kaldı',
+      zero: 'Atcha+ tanışma erişimi · bugün bitiyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewPaywallNote(String date) {
+    return 'Üç günlük tanışma erişiminiz $date bitiyor. Ardından Bugün\'den biri açık kalır; Atcha+ ile her şey açık kalır.';
+  }
+
+  @override
+  String get previewTitle => 'Tanışma erişimi açık';
+
+  @override
+  String get personalizationTitle => 'Size göre';
+
+  @override
+  String get personalizationLead =>
+      'Birkaç küçük tercih. İkinizin seçimleri önerilere birlikte yön verir; başka konulara da yer kalır.';
+
+  @override
+  String get personalizationStage => 'İlişkinizin şu anı';
+
+  @override
+  String get personalizationOptional =>
+      'İsteğe bağlı; istediğinde değiştirebilirsin.';
+
+  @override
+  String get stageDiscovering => 'Birbirimizi tanıyoruz';
+
+  @override
+  String get stageBuilding => 'Birlikte bir hayat kuruyoruz';
+
+  @override
+  String get stageEstablished => 'Yerleşen bir birlikteliğimiz var';
+
+  @override
+  String get stageTransition => 'Bir değişim dönemindeyiz';
+
+  @override
+  String get personalizationTopics => 'Merak ettiğin konular';
+
+  @override
+  String get personalizationTopicsNote =>
+      'En fazla altı konu. Tercihlerin partnerine tek tek gösterilmez.';
+
+  @override
+  String get personalizationSaved => 'Tercihlerin kaydedildi.';
+
+  @override
+  String get memoryResurfacingTitle => 'Geçen yıl bugün';
+
+  @override
+  String get memoryResurfacingLead =>
+      'Önceki yıllardan, bugününüze denk gelen anılar.';
+
+  @override
+  String get reportTitle => 'Bildir';
+
+  @override
+  String get reportLead =>
+      'Bu bildirim partnerine gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.';
+
+  @override
+  String get reportReason => 'Neden bildiriyorsun?';
+
+  @override
+  String get reportHarassment => 'Hakaret veya taciz';
+
+  @override
+  String get reportCoercion => 'Baskı veya tehdit';
+
+  @override
+  String get reportSexual => 'İstenmeyen cinsel içerik';
+
+  @override
+  String get reportSpam => 'Spam';
+
+  @override
+  String get reportOther => 'Başka bir neden';
+
+  @override
+  String get reportDetail => 'Eklemek istediğin bir şey var mı? (İsteğe bağlı)';
+
+  @override
+  String get reportSubmit => 'Bildirimi gönder';
+
+  @override
+  String get reportSent => 'Bildirimin alındı. Partnerine gösterilmeyecek.';
+
+  @override
+  String get legalAcceptanceTitle => 'Başlamadan önce';
+
+  @override
+  String get legalAcceptanceAdult => '18 yaşındayım veya daha büyüğüm.';
+
+  @override
+  String get legalAcceptanceTerms => 'Kullanım Koşullarını kabul ediyorum.';
+
+  @override
+  String get legalAcceptancePrivacy =>
+      'Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.';
+
+  @override
+  String get legalAcceptanceContinue => 'Onayla ve devam et';
 }

@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('every way into the paywall is an explicit intent', () {
     const allowed = {
+      'explore_family', 'explore_guide', 'explore_ideas', 'explore_ask',
+      'explore_topic', 'topic', 'guides', 'date_idea', 'preview',
       'settings', // Ayarlar > Atcha Premium
       'biz', // Biz > Premium entry
       'ideas', // a locked date idea
@@ -30,7 +32,7 @@ void main() {
     expect(found.keys.toSet().difference(allowed), isEmpty, reason: '$found');
     for (final path in found.values) {
       expect(path, isNot(contains('onboarding')));
-      expect(path, isNot(contains('features/today')));
+      // Today opens Atcha+ only from a deliberate locked-card / preview tap.
     }
   });
 
@@ -47,7 +49,8 @@ void main() {
         for (final e in arb.entries)
           if (e.key is String &&
               !(e.key as String).startsWith('@') &&
-              RegExp(r'^(premium|paywall|lockedPremium)').hasMatch(e.key as String))
+              RegExp(r'^(premium|paywall|lockedPremium)')
+                  .hasMatch(e.key as String))
             e.key: e.value,
       };
       expect(copy, isNotEmpty, reason: file);

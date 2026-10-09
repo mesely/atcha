@@ -143,6 +143,35 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     if (mounted) unawaited(_today.refresh());
   }
 
+  /// A locked experience opens Atcha+ directly; closing it returns here.
+  /// After a verified purchase Today refreshes and the requested experience
+  /// opens.
+  bool _openingPaywall = false;
+
+  Future<void> _openAtchaPlus(
+    String slot,
+    Future<void> Function() thenOpen,
+  ) async {
+    if (_openingPaywall) return;
+    _openingPaywall = true;
+    final expected = ref.read(todayControllerProvider).value?.payload;
+    final bought = await context.push<bool>(
+      Routes.premium(source: 'today_$slot', returnOnSuccess: true),
+    );
+    _openingPaywall = false;
+    if (!mounted || bought != true) return;
+    await _today.refresh();
+    final current = ref.read(todayControllerProvider).value;
+    if (!mounted || current == null || current.lastError != null) return;
+    if (current.payload.day != expected?.day || current.payload.locked(slot)) {
+      return;
+    }
+    if (slot == 'question' && current.payload.item?.id != expected?.item?.id) {
+      return;
+    }
+    await thenOpen();
+  }
+
   /// Today's question's conversation.
   Future<void> _openTalk(ActivityItem item) async {
     await context.push(Routes.discussion(item.activityId, focus: true));
@@ -338,12 +367,20 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _ when card.partnerAnswered => l10n.todayPartnerAnsweredCopy(partnerName),
       _ => l10n.todayAnswer,
     };
+    final questionLocked =
+        view.payload.locked('question') &&
+        !card.myAnswered &&
+        !card.partnerAnswered;
     final hero = DailyQuestionInvitation(
+      ordinal: (view.payload.access?.order.indexOf('question') ?? 0) + 1,
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
       status: label,
       waiting: card.stage == TodayStage.youAnswered,
       complete: revealed,
-      onPressed: () => revealed
+      locked: questionLocked,
+      onPressed: () => questionLocked
+          ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
+          : revealed
           ? unawaited(_openTalk(item))
           : unawaited(
               _openItem(
@@ -356,7 +393,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     );
 
     // Nobody has answered yet: the question can still be swapped.
-    final skip = !card.myAnswered && !card.partnerAnswered && !revealed
+    final skip =
+        !questionLocked &&
+            !card.myAnswered &&
+            !card.partnerAnswered &&
+            !revealed
         ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
         : null;
 
@@ -400,8 +441,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ],
         ),
       TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
-      TodayRailRow(step: questionStep, child: hero),
-      ..._rounds(context, view, session, steps: steps),
+      ..._rounds(context, view, session, steps: steps, question: hero),
+      if (view.payload.access?.state == 'preview') ...[
+        const TodayGap(min: 8, max: 14),
+        Center(
+          child: TextButton(
+            onPressed: () => context.push(Routes.premium(source: 'preview')),
+            child: Text(l10n.previewTitle, style: context.type.footnote),
+          ),
+        ),
+      ],
       PushPromptOnFirstReveal(revealed: revealed),
     ];
   }
@@ -420,6 +469,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     TodayView view,
     SessionSnapshot session, {
     List<TodayStep>? steps,
+    Widget? question,
   }) {
     final l10n = context.l10n;
     final rounds =
@@ -431,11 +481,24 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         : partner;
     Widget block(String label, DailyRound? round) {
       if (round != null) {
+        final locked =
+            view.payload.locked(round.slot) &&
+            round.myAnswered == 0 &&
+            round.partnerAnswered == 0;
         return DailyRoundCard(
           label: label,
           round: round,
           partnerName: partnerName,
-          onPressed: () => unawaited(_openRound(round)),
+          ordinal:
+              (view.payload.access?.order.indexOf(round.slot) ??
+                  (round.slot == 'quiz' ? 1 : 2)) +
+              1,
+          locked: locked,
+          onPressed: () => unawaited(
+            locked
+                ? _openAtchaPlus(round.slot, () => _openRound(round))
+                : _openRound(round),
+          ),
         );
       }
       return DailyRoundPlaceholder(
@@ -448,11 +511,33 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
     Widget railed(int i, Widget child) =>
         steps == null ? child : TodayRailRow(step: steps[i], child: child);
+    final order =
+        view.payload.access?.order ?? const ['question', 'quiz', 'game'];
+    final slots = [
+      ...order.where(
+        (s) =>
+            s == 'quiz' || s == 'game' || (s == 'question' && question != null),
+      ),
+    ];
     return [
-      const TodayGap(min: 10, max: 26),
-      railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
-      const TodayGap(min: 10, max: 26),
-      railed(2, block(l10n.todayGameLabel, rounds.game)),
+      for (final (i, slot) in slots.indexed) ...[
+        if (i > 0 || question == null) const TodayGap(min: 10, max: 26),
+        switch (slot) {
+          'question' => railed(0, question!),
+          'quiz' => railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
+          _ => railed(2, block(l10n.todayGameLabel, rounds.game)),
+        },
+      ],
+      if (view.payload.access?.freePlan ?? false) ...[
+        const TodayGap(min: 10, max: 18),
+        Text(
+          l10n.todayFreeNote,
+          textAlign: TextAlign.center,
+          style: context.type.footnote.copyWith(
+            color: context.colors.textTertiary,
+          ),
+        ),
+      ],
     ];
   }
 }

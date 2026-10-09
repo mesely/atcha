@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
@@ -33,28 +34,65 @@ List<PremiumFeature> premiumFeatures(
       PremiumFeature(object: o, title: title, detail: detail, route: routes[o]);
   return [
     f(
-      AtchaObject.artistPalette,
-      l10n.premiumFeatThemes,
-      l10n.premiumFeatThemesDetail,
+      AtchaObject.speechBalloon,
+      l10n.premiumFeatToday,
+      l10n.premiumFeatTodayDetail,
     ),
     f(
       AtchaObject.gameDie,
-      l10n.premiumFeatRounds,
-      l10n.premiumFeatRoundsDetail,
+      l10n.premiumFeatExplore,
+      l10n.premiumFeatExploreDetail,
     ),
-    f(
-      AtchaObject.speechBalloon,
-      l10n.premiumFeatGuides,
-      l10n.premiumFeatGuidesDetail,
-    ),
-    f(AtchaObject.loveLetter, l10n.premiumFeatAsk, l10n.premiumFeatAskDetail),
     f(
       AtchaObject.hotBeverage,
       l10n.premiumFeatIdeas,
       l10n.premiumFeatIdeasDetail,
     ),
-    f(AtchaObject.camera, l10n.premiumFeatPhotos, l10n.premiumFeatPhotosDetail),
+    f(AtchaObject.sparkles, l10n.premiumFeatNew, l10n.premiumFeatNewDetail),
   ];
+}
+
+/// The three-day welcome access, said once and calmly: when it ends and
+/// what stays open after. No countdown clock, no pressure.
+class PreviewNote extends StatelessWidget {
+  const PreviewNote({super.key, this.endsAt});
+
+  final DateTime? endsAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    final ends = endsAt;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return Container(
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        color: colors.champagne.withValues(alpha: 0.10),
+        border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.previewTitle,
+            style: type.headline.copyWith(color: colors.textPrimary),
+          ),
+          if (ends != null) ...[
+            const SizedBox(height: AtchaSpace.xs),
+            Text(
+              l10n.previewPaywallNote(
+                DateFormat.MMMMEEEEd(locale).add_Hm().format(ends.toLocal()),
+              ),
+              style: type.subhead.copyWith(color: colors.textSecondary),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 /// The paywall's opening: the champagne two-circle scene, an eyebrow, the

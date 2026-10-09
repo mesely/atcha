@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 
 /// Editorial anchor from the Today Figma reference (2:54–2:61).
 /// Content determines the height; the entire invitation opens the question.
@@ -13,6 +14,8 @@ class DailyQuestionInvitation extends StatelessWidget {
     required this.onPressed,
     this.waiting = false,
     this.complete = false,
+    this.locked = false,
+    this.ordinal = 1,
   });
 
   final String prompt;
@@ -20,6 +23,11 @@ class DailyQuestionInvitation extends StatelessWidget {
   final VoidCallback onPressed;
   final bool waiting;
   final bool complete;
+
+  /// Closed on the free plan today: the question stays readable (what you
+  /// would answer), marked Atcha+, and a tap opens Atcha+.
+  final bool locked;
+  final int ordinal;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +41,11 @@ class DailyQuestionInvitation extends StatelessWidget {
     );
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: '${context.l10n.todayQuestionLabel}. $prompt. $status',
+      semanticLabel: locked
+          ? context.l10n.todayLockedSemantics(
+              '${context.l10n.todayQuestionLabel}. $prompt',
+            )
+          : '${context.l10n.todayQuestionLabel}. $prompt. $status',
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       builder: (context, pressed) => Container(
@@ -55,12 +67,15 @@ class DailyQuestionInvitation extends StatelessWidget {
                     color: colors.todayQuestionAccent,
                   ),
                 ),
-                Text(
-                  '01',
-                  style: context.type.caption.copyWith(
-                    color: colors.todayQuestionAccent,
+                if (locked)
+                  const AtchaPlusPill(onPaper: true, dense: true)
+                else
+                  Text(
+                    ordinal.toString().padLeft(2, '0'),
+                    style: context.type.caption.copyWith(
+                      color: colors.todayQuestionAccent,
+                    ),
                   ),
-                ),
               ],
             ),
             const SizedBox(height: 10),
@@ -83,7 +98,7 @@ class DailyQuestionInvitation extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    status,
+                    locked ? context.l10n.todayLockedStatus : status,
                     style: context.type.button.copyWith(
                       fontSize: 13,
                       color: colors.todayQuestionAccent,
@@ -92,7 +107,7 @@ class DailyQuestionInvitation extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Icon(
-                  AtchaIcons.forward,
+                  locked ? AtchaIcons.lock : AtchaIcons.forward,
                   size: 16,
                   color: colors.todayQuestionAccent,
                 ),

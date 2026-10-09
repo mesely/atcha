@@ -442,7 +442,7 @@ class LinkEntry extends StatelessWidget {
   /// The small object on the leading edge (an `ArtObject`, about 52pt).
   final Widget leading;
 
-  /// A champagne label beside the title, with a crown (e.g. "Premium").
+  /// A champagne label beside the title, with a sparkle (e.g. "Atcha+").
   final String? badge;
   final VoidCallback onPressed;
 
@@ -491,7 +491,7 @@ class LinkEntry extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              AtchaIcons.crown,
+                              AtchaIcons.sparkle,
                               size: AtchaIcons.scaled(
                                 context,
                                 AtchaIcons.sizeSmall,

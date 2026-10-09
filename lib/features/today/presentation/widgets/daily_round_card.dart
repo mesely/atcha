@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../play/presentation/play_format.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../domain/daily_round.dart';
 
 /// One of Today's two rounds (Bugünün Quiz'i / Bugünün Oyunu): the family's
@@ -15,6 +16,8 @@ class DailyRoundCard extends StatelessWidget {
     required this.round,
     required this.partnerName,
     required this.onPressed,
+    this.locked = false,
+    this.ordinal,
   });
 
   /// "Bugünün Quiz'i" / "Bugünün Oyunu".
@@ -22,6 +25,11 @@ class DailyRoundCard extends StatelessWidget {
   final DailyRound round;
   final String partnerName;
   final VoidCallback onPressed;
+
+  /// Closed on the free plan today: still itself (family, topic, art),
+  /// marked Atcha+; a tap opens Atcha+.
+  final bool locked;
+  final int? ordinal;
 
   static const double artHeight = 64;
 
@@ -80,7 +88,9 @@ class DailyRoundCard extends StatelessWidget {
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: [label, family, ?topic, status].join('. '),
+      semanticLabel: locked
+          ? l10n.todayLockedSemantics([label, family, ?topic].join('. '))
+          : [label, family, ?topic, status].join('. '),
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       pressScale: context.motion.pressScaleSubtle,
@@ -101,12 +111,21 @@ class DailyRoundCard extends StatelessWidget {
               children: [
                 Expanded(child: Eyebrow(label, color: colors.textPrimary)),
                 const SizedBox(width: 8),
-                Text(
-                  quiz
-                      ? l10n.todayQuizSteps(r.total)
-                      : l10n.todayGameSteps(r.total),
-                  style: type.caption.copyWith(color: colors.textPrimary),
-                ),
+                if (locked)
+                  const AtchaPlusPill(dense: true)
+                else
+                  Text(
+                    quiz
+                        ? l10n.todayQuizSteps(
+                            (ordinal ?? 2).toString().padLeft(2, '0'),
+                            r.total,
+                          )
+                        : l10n.todayGameSteps(
+                            (ordinal ?? 3).toString().padLeft(2, '0'),
+                            r.total,
+                          ),
+                    style: type.caption.copyWith(color: colors.textPrimary),
+                  ),
               ],
             ),
             const SizedBox(height: 8),
@@ -127,7 +146,7 @@ class DailyRoundCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    status,
+                    locked ? l10n.todayLockedStatus : status,
                     style: type.button.copyWith(
                       fontSize: 13,
                       color: colors.textPrimary,
@@ -135,7 +154,11 @@ class DailyRoundCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Icon(AtchaIcons.forward, size: 16, color: colors.textPrimary),
+                Icon(
+                  locked ? AtchaIcons.lock : AtchaIcons.forward,
+                  size: 16,
+                  color: colors.textPrimary,
+                ),
               ],
             ),
           ],

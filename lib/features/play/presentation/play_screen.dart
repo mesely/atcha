@@ -8,6 +8,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../guides/presentation/guide_providers.dart';
+import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/play_catalog.dart';
 import '../domain/together.dart';
@@ -34,6 +35,7 @@ class PlayScreen extends ConsumerWidget {
     required String subtitle,
     required List<GameFamily> games,
     required Widget Function(Widget) padded,
+    bool locked = false,
   }) {
     if (games.isEmpty) return const [];
     return [
@@ -53,7 +55,12 @@ class PlayScreen extends ConsumerWidget {
             for (final g in games)
               FamilyTile(
                 game: g,
-                onPressed: () => context.push(Routes.game(g.id)),
+                locked: locked,
+                onPressed: () => context.push(
+                  locked
+                      ? Routes.premium(source: 'explore_family')
+                      : Routes.game(g.id),
+                ),
               ),
           ],
         ),
@@ -82,6 +89,7 @@ class PlayScreen extends ConsumerWidget {
     }
 
     final connected = session?.isConnected ?? false;
+    final locked = ref.watch(exploreLockedProvider);
     final data = catalog.value;
     Widget padded(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
@@ -112,11 +120,30 @@ class PlayScreen extends ConsumerWidget {
           padded(const _SoloInvite()),
         ] else ...[
           padded(const _TogetherSection()),
+          if (locked)
+            padded(
+              PaperCard(
+                child: Builder(
+                  builder: (context) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.exploreLockedTitle,
+                        style: context.type.headline,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(l10n.exploreLockedBody, style: context.type.subhead),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ..._families(
             context,
             title: l10n.exploreQuizzesTitle,
             subtitle: l10n.exploreQuizzesSubtitle,
             games: data.quizzes,
+            locked: locked,
             padded: padded,
           ),
           ..._families(
@@ -124,21 +151,25 @@ class PlayScreen extends ConsumerWidget {
             title: l10n.exploreGamesTitle,
             subtitle: l10n.exploreGamesSubtitle,
             games: data.rounds,
+            locked: locked,
             padded: padded,
           ),
         ],
+        _TopicsShelf(side: side),
         _GuidesShelf(side: side),
         _IdeasShelf(side: side, catalog: data),
         if (connected) ...[
           const SizedBox(height: atchaSectionGap),
           padded(
             AskEntry(
-              locked: !data.isPremium,
-              onPressed: () => context.push(Routes.ask),
+              locked: locked || !data.isPremium,
+              onPressed: () => context.push(
+                locked ? Routes.premium(source: 'explore_ask') : Routes.ask,
+              ),
             ),
           ),
         ],
-        if (connected && !data.isPremium) ...[
+        if (connected && !data.isPremium && !locked) ...[
           const SizedBox(height: AtchaSpace.xl),
           padded(
             Text(
@@ -404,6 +435,7 @@ class _GuidesShelf extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final locked = ref.watch(exploreLockedProvider);
     final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
     if (guides.isEmpty) return const SizedBox.shrink();
     // Open ones first, so the shelf leads with something you can start.
@@ -438,7 +470,13 @@ class _GuidesShelf extends ConsumerWidget {
               GuideCard(
                 guide: g,
                 expand: !wide,
-                onPressed: () => context.push(Routes.guide(g.id)),
+                onPressed: () => context.push(
+                  g.activeSessionId != null
+                      ? Routes.guideSession(g.activeSessionId!)
+                      : locked
+                      ? Routes.premium(source: 'explore_guide')
+                      : Routes.guide(g.id),
+                ),
               ),
           ],
         ),
@@ -462,7 +500,11 @@ class _IdeasShelf extends ConsumerWidget {
     final async = ref.watch(dateIdeasProvider);
     final ideas = async.value?.ideas;
     const shown = 6;
-    void open() => context.push(Routes.dateIdeas);
+    void open() => context.push(
+      ref.read(exploreLockedProvider)
+          ? Routes.premium(source: 'explore_ideas')
+          : Routes.dateIdeas,
+    );
     final growth = textGrowth(context);
     final height = 116 + 52 * growth;
     Widget inset(Widget child) => Padding(
@@ -498,7 +540,11 @@ class _IdeasShelf extends ConsumerWidget {
         height: height,
         children: [
           for (final i in ideas.take(shown))
-            IdeaTeaserCard(idea: i, onPressed: open),
+            IdeaTeaserCard(
+              idea: i,
+              onPressed: open,
+              locked: ref.watch(exploreLockedProvider),
+            ),
           if (more > 0)
             MoreIdeasCard(label: l10n.playHubIdeasMore(more), onPressed: open),
         ],
@@ -587,6 +633,46 @@ class _HubSkeleton extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TopicsShelf extends ConsumerWidget {
+  const _TopicsShelf({required this.side});
+  final double side;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
+    if (packs.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: side),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: atchaSectionGap),
+          SectionHeader(
+            title: context.l10n.themesTitle,
+            actionLabel: context.l10n.commonSeeAll,
+            onAction: () => context.push(Routes.themes),
+          ),
+          const SizedBox(height: AtchaSpace.md),
+          AtchaGrid(
+            minTileWidth: 150,
+            maxColumns: 4,
+            children: [
+              for (final p in packs.take(4))
+                ThemeCard(
+                  pack: p,
+                  onPressed: () => context.push(
+                    p.locked
+                        ? Routes.premium(source: 'explore_topic')
+                        : Routes.theme(p.id),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

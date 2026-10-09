@@ -328,7 +328,7 @@ class LockedIdeasCard extends StatelessWidget {
             ),
             const SizedBox(width: AtchaSpace.sm),
             Icon(
-              AtchaIcons.crownFill,
+              AtchaIcons.sparkleFill,
               size: AtchaIcons.scaled(context, 18),
               color: colors.champagne,
             ),

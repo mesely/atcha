@@ -25,6 +25,7 @@ import '../features/memories/presentation/memory_editor_screen.dart';
 import '../features/memories/presentation/photo_viewer_screen.dart';
 import '../features/onboarding/data/onboarding_draft.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/personalization/personalization_screen.dart';
 import '../features/play/presentation/game_screen.dart';
 import '../features/play/presentation/play_screen.dart';
 import '../features/play/presentation/session_screen.dart';
@@ -33,6 +34,7 @@ import '../features/play/presentation/themes_screen.dart';
 import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
+import '../features/safety/report_screen.dart';
 import '../features/saved/presentation/saved_screen.dart';
 import '../features/session/domain/session_snapshot.dart';
 import '../features/session/presentation/session_controller.dart';
@@ -83,6 +85,11 @@ abstract final class Routes {
   static const saved = '/saved';
   static const insights = '/insights';
   static const notificationSettings = '/settings/notifications';
+  static const personalization = '/settings/personalization';
+  static String report({String kind = 'partner', String? target}) => Uri(
+    path: '/settings/report',
+    queryParameters: {'kind': kind, 'target': ?target},
+  ).toString();
   static const safety = '/settings/safety';
   static const profile = '/settings/profile';
 
@@ -103,9 +110,16 @@ abstract final class Routes {
   static String guide(String guideId) => '/guides/$guideId';
   static String guideSession(String activityId) =>
       '/guides/session/$activityId';
-  static String premium({String? source}) => Uri(
+
+  /// The Atcha+ paywall. With [returnOnSuccess] it closes itself with
+  /// `true` once a purchase is verified, so the caller can continue into
+  /// what was locked; closing it returns to where it was opened.
+  static String premium({String? source, bool returnOnSuccess = false}) => Uri(
     path: '/premium',
-    queryParameters: source == null ? null : {'source': source},
+    queryParameters: {
+      'source': ?source,
+      if (returnOnSuccess) 'then': '1',
+    }.nullIfEmpty,
   ).toString();
 
   static String join(String code) => '/join/${Uri.encodeComponent(code)}';
@@ -209,6 +223,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       connectIntent: ref.read(onboardingStoreProvider).connectIntent,
     ),
     routes: [
+      GoRoute(
+        path: Routes.personalization,
+        pageBuilder: (context, state) =>
+            _page(state, const PersonalizationScreen()),
+      ),
+      GoRoute(
+        path: '/settings/report',
+        pageBuilder: (context, state) => _page(
+          state,
+          ReportScreen(
+            kind: state.uri.queryParameters['kind'] ?? 'partner',
+            target: state.uri.queryParameters['target'],
+          ),
+        ),
+      ),
       GoRoute(
         path: Routes.splash,
         pageBuilder: (context, state) => _page(state, const SplashScreen()),
@@ -326,7 +355,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/premium',
         pageBuilder: (context, state) => _page(
           state,
-          PaywallScreen(source: state.uri.queryParameters['source']),
+          PaywallScreen(
+            source: state.uri.queryParameters['source'],
+            returnOnSuccess: state.uri.queryParameters['then'] == '1',
+          ),
         ),
       ),
       GoRoute(
@@ -518,4 +550,8 @@ class AppShell extends ConsumerWidget {
       ),
     );
   }
+}
+
+extension on Map<String, String> {
+  Map<String, String>? get nullIfEmpty => isEmpty ? null : this;
 }

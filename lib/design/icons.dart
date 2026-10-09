@@ -193,7 +193,7 @@ abstract final class AtchaIcons {
   // Account and settings.
   static const IconData notifications = FPhosphorIcons.bell;
   static const IconData notificationsOff = FPhosphorIcons.bellSlash;
-  static const IconData premium = FPhosphorIcons.crownSimple;
+  static const IconData premium = FPhosphorIcons.sparkle;
 
   /// Data export (download).
   static const IconData export = FPhosphorIcons.downloadSimple;

@@ -277,7 +277,7 @@ class _ConsentCirclesPainter extends CustomPainter {
       old.mine != mine || old.mutual != mutual;
 }
 
-/// The Premium entry: a champagne-tinted row with the crown.
+/// The Atcha+ entry: a champagne-tinted row with a sparkle.
 class PremiumEntry extends StatelessWidget {
   const PremiumEntry({
     super.key,

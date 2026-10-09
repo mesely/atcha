@@ -21,6 +21,7 @@ class TodayPayload {
     this.followUp,
     this.rounds,
     this.discussion,
+    this.access,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -54,6 +55,9 @@ class TodayPayload {
           : null,
       discussion: today['discussion'] is Map
           ? TodayDiscussion.fromJson((today['discussion']! as Map).cast())
+          : null,
+      access: today['access'] is Map
+          ? TodayAccess.fromJson((today['access']! as Map).cast())
           : null,
     );
   }
@@ -90,6 +94,13 @@ class TodayPayload {
   /// Reactions and message count on today's question, once you answered.
   final TodayDiscussion? discussion;
 
+  /// Which of today's three experiences are open (Atcha+ access); null
+  /// from an older server or cache: nothing is locked then.
+  final TodayAccess? access;
+
+  /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
+  bool locked(String slot) => access?.locked.contains(slot) ?? false;
+
   Map<String, Object?> toJson() => raw;
 
   AnswerRecord? answerOf(String userId) {
@@ -105,4 +116,42 @@ class TodayPayload {
     }
     return null;
   }
+}
+
+/// Today's access, decided by the server for the couple and the couple-day
+/// (`today_access`): the same for both partners.
+@immutable
+class TodayAccess {
+  const TodayAccess({
+    required this.state,
+    required this.order,
+    required this.locked,
+    this.freeSlot,
+    this.previewExpiresAt,
+  });
+
+  factory TodayAccess.fromJson(Map<String, Object?> json) => TodayAccess(
+    state: (json['state'] as String?) ?? 'paid',
+    order: [for (final s in (json['order'] as List?) ?? const []) '$s'],
+    locked: {for (final s in (json['locked'] as List?) ?? const []) '$s'},
+    freeSlot: json['free_slot'] as String?,
+    previewExpiresAt: json['preview_expires_at'] is String
+        ? DateTime.tryParse(json['preview_expires_at']! as String)
+        : null,
+  );
+
+  /// `paid`, `preview`, `free` or `solo`.
+  final String state;
+
+  /// Today's order of `question`, `quiz`, `game`.
+  final List<String> order;
+
+  /// The experiences the free plan keeps closed today.
+  final Set<String> locked;
+
+  /// The one that is open on the free plan.
+  final String? freeSlot;
+  final DateTime? previewExpiresAt;
+
+  bool get freePlan => state == 'free';
 }

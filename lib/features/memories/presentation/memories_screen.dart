@@ -15,8 +15,8 @@ import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/memory.dart';
-
 import 'memory_providers.dart';
+import 'memory_resurfacing.dart';
 import 'widgets/memory_journal_entry.dart';
 import 'widgets/memory_mosaic.dart';
 
@@ -62,7 +62,9 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     }
 
     Future<void> refresh() async {
-      ref.invalidate(memoriesProvider);
+      ref
+        ..invalidate(memoriesProvider)
+        ..invalidate(memoryResurfacingProvider);
       await ref
           .read(memoriesProvider.future)
           .catchError((Object _) => const <Memory>[]);
@@ -94,6 +96,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         SliverToBoxAdapter(
           child: _Header(people: people, memories: memories, onAdd: add),
         ),
+        const SliverToBoxAdapter(child: MemoryResurfacing()),
         const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
         _Gallery(
           memories: memories,

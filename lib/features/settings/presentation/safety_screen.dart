@@ -39,6 +39,13 @@ class SafetyScreen extends StatelessWidget {
       children: [
         AtchaPageTitle(title: l10n.settingsSafety, lead: l10n.safetyLead),
         const SizedBox(height: AtchaSpace.xl),
+        AtchaListTile(
+          leading: AtchaIcons.privacy,
+          title: l10n.reportTitle,
+          subtitle: l10n.reportLead,
+          onPressed: () => context.push(Routes.report()),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
         Text(
           l10n.safetyHelpTitle,
           style: type.headline.copyWith(color: colors.textPrimary),

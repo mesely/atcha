@@ -498,7 +498,7 @@ class _SheetMessage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Icon(
-                premium ? AtchaIcons.crownFill : AtchaIcons.link,
+                premium ? AtchaIcons.sparkleFill : AtchaIcons.link,
                 size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
                 color: premium
                     ? Color.lerp(colors.champagne, colors.onPaper, 0.45)

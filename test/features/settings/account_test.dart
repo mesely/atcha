@@ -253,7 +253,11 @@ void main() {
         tester
             .widget<Text>(find.byKey(const ValueKey('premium_always_free')))
             .data,
-        allOf(contains('Günün sorusu'), contains('Davet ve eşleşme')),
+        allOf(
+          contains("Bugün'den bir deneyim"),
+          contains('Konuş'),
+          contains('Anılar'),
+        ),
       );
       await tester.tap(find.text('Devam et'));
       await tester.pump();
@@ -339,8 +343,8 @@ void main() {
           ),
         );
         await pumpAccount(tester, kit, const PaywallScreen());
-        expect(find.text('Premium açık.'), findsOneWidget);
-        expect(find.text("Hilal Premium'u ikiniz için açtı."), findsOneWidget);
+        expect(find.text('Atcha+ açık.'), findsOneWidget);
+        expect(find.text("Hilal Atcha+'ı ikiniz için açtı."), findsOneWidget);
         expect(
           find.text('Aboneliği yönet'),
           findsNothing,
@@ -361,7 +365,7 @@ void main() {
         ),
       );
       await pumpAccount(tester, kit, const PaywallScreen());
-      expect(find.text('Premium açık.'), findsOneWidget);
+      expect(find.text('Atcha+ açık.'), findsOneWidget);
       expect(find.text('Özel beta erişimi'), findsOneWidget);
       expect(find.text('Aboneliği yönet'), findsNothing);
     });
@@ -516,29 +520,30 @@ void main() {
       expect(find.text('Bu telefonda açık'), findsOneWidget);
     });
 
-    testWidgets('the reminder hour is a choice of four and saves; off hides it', (
-      tester,
-    ) async {
-      final kit = AccountKit();
-      await pumpAccount(
-        tester,
-        kit,
-        const NotificationSettingsScreen(),
-        device: AtchaDevice.standard.withHeight(1600),
-      );
-      expect(find.text('Hatırlatma saati'), findsOneWidget);
-      for (final h in ['09.00', '13.00', '18.00', '20.00']) {
-        expect(find.text(h), findsOneWidget);
-      }
-      expect(kit.settings.prefs.reminderHour, 20);
-      await tester.tap(find.text('09.00'));
-      await tester.pump();
-      expect(kit.settings.prefs.reminderHour, 9);
-      expect(kit.settings.prefs.toRow()['reminder_hour'], 9);
-      await tester.tap(find.text('Günlük hatırlatmalar'));
-      await tester.pump();
-      expect(find.text('Hatırlatma saati'), findsNothing);
-    });
+    testWidgets(
+      'the reminder hour is a choice of four and saves; off hides it',
+      (tester) async {
+        final kit = AccountKit();
+        await pumpAccount(
+          tester,
+          kit,
+          const NotificationSettingsScreen(),
+          device: AtchaDevice.standard.withHeight(1600),
+        );
+        expect(find.text('Hatırlatma saati'), findsOneWidget);
+        for (final h in ['09.00', '13.00', '18.00', '20.00']) {
+          expect(find.text(h), findsOneWidget);
+        }
+        expect(kit.settings.prefs.reminderHour, 20);
+        await tester.tap(find.text('09.00'));
+        await tester.pump();
+        expect(kit.settings.prefs.reminderHour, 9);
+        expect(kit.settings.prefs.toRow()['reminder_hour'], 9);
+        await tester.tap(find.text('Günlük hatırlatmalar'));
+        await tester.pump();
+        expect(find.text('Hatırlatma saati'), findsNothing);
+      },
+    );
 
     testWidgets('denied: says where to turn it on; choices still save', (
       tester,

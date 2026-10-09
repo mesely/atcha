@@ -13,6 +13,7 @@ import '../../couple/presentation/connected_moment.dart';
 import '../../couple/presentation/widgets/enter_code_panel.dart';
 import '../../couple/presentation/widgets/invite_panel.dart';
 import '../../couple/presentation/widgets/pair_mark.dart';
+import '../../safety/legal_acceptance.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
@@ -264,6 +265,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       _finishError = null;
     });
     try {
+      if (!await ensureLegalAcceptance(context, ref)) return;
       final session = ref.read(sessionProvider).value;
       // Joining someone who already set a start date keeps theirs.
       final sharedStart = session != null && session.isConnected

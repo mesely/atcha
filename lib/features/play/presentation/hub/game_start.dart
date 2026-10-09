@@ -121,7 +121,7 @@ class FreeLimitCard extends StatelessWidget {
               const SizedBox(height: AtchaSpace.md),
               AtchaButton.premium(
                 label: action.$1,
-                icon: AtchaIcons.crown,
+                icon: AtchaIcons.sparkle,
                 compact: true,
                 onPressed: action.$2,
               ),
