@@ -6,6 +6,38 @@
 > release remain untouched; release versioning stays deferred. Original audit: `docs/1.0.3_AUDIT.md`.
 
 
+## Production release 1.0.3 (build 10) — 2026-10-10
+
+Supersedes the candidate checkpoints below. Full record:
+`docs/1.0.3_REGRESSION_RECOVERY.md`; competitors: `docs/1.0.3_COMPETITIVE_RESEARCH.md`.
+
+- **Production backend upgraded** (`fbjmfrfafdmpanbmjhlj`): 19 forward migrations
+  (`20261010000100`–`20261010001900`), no reseed; `push-dispatch` v9. Legacy
+  answers, memories, photos, messages, purchases, dates and storage verified
+  byte-identical; only the documented 72 h preview backfill touched `couples`.
+- **Root cause of "Anılar yüklenemedi" / Keşfet failures**: the 1.0.3 candidate
+  ran against a LAN stack and production lacked the 1.0.3 contracts. Production
+  data was never lost. Hosted smoke with temporary accounts: 34/34, three runs.
+- **Defects fixed in this pass**: R2 cap dropped by the rebuilt round selector;
+  duplicate "started" push; account deletion failing after a saved date plan
+  (P0, found on production, fixed forward); untestable legal acceptance; emoji-
+  style Red/Green flags; stale smoke tooling and golden harnesses.
+- **Content**: 40 recent items audited, 13 KEEP / 27 REWRITE (7 polished
+  further), 0 deleted; 180-day selector: 16 packs, 14 recent questions.
+- **Tests**: backend 337/338 (the one failure is the local Realtime pulse
+  test timing out only under full-suite load; it passes alone, and a
+  production probe with temporary accounts delivered the pulse 3/3 in
+  344–544 ms);
+  Edge 91/91; Flutter functional 771/771; goldens regenerated and reviewed;
+  analyzer clean; content validator PASS; fresh + upgrade chains PASS.
+- **APK**: `build/app/outputs/flutter-apk/app-release.apk` and
+  `~/Desktop/Atcha-HS-1.0.3.apk` — Atcha HS 1.0.3 (10), `app.atcha.atcha`,
+  81,867,569 bytes, sha256 `0339db88…22b3`, v2-signed with the 1.0.2
+  certificate `aa81e6a0…6921`; hosted production backend, push enabled; no
+  local/LAN URL, server secret, test account or dev sign-in in the binary.
+- **Not verified**: OS-level push display, grouping and tap routing on a real
+  phone (no device or emulator on this Mac).
+
 ## Latest owner feedback checkpoint — 2026-10-10
 
 Recovered clean `claude/atcha-1.0.3` at `8b959168412fbcb5e2505e1b1d758c425da7621e`.
