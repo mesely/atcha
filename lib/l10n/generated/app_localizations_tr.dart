@@ -744,7 +744,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String connectShareMessage(String link, String code) {
-    return 'Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: $link\nKodumuz: $code';
+    return 'Sana Atcha HS\'te bir soru bıraktım. Sen de cevaplayınca ikimizinki birlikte açılacak: $link\nKodumuz: $code';
   }
 
   @override
@@ -784,15 +784,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String connectInvitedYou(String name) {
-    return '$name seni davet etti.';
+    return '$name sana bir soru bıraktı.';
   }
 
   @override
-  String get connectInvitedYouAnonymous => 'Bir davetin var.';
+  String get connectInvitedYouAnonymous => 'Sana bir soru bırakıldı.';
 
   @override
   String get connectJoinBody =>
-      'Katıldığınızda her gün aynı soruyu cevaplayacaksınız. Cevaplar, ikiniz de yazınca birlikte açılır.';
+      'Sen de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.';
 
   @override
   String get connectJoin => 'Katıl';
@@ -4466,4 +4466,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsNotifReminderAt(String hour) {
     return '$hour.00';
   }
+
+  @override
+  String get waitingRoomTitle => 'Senin tarafın tamam';
+
+  @override
+  String waitingRoomBody(String name) {
+    return '$name katılınca cevaplarınız birlikte açılacak. Bu arada:';
+  }
+
+  @override
+  String get waitingRoomBodyAnonymous =>
+      'Partnerin katılınca cevaplarınız birlikte açılacak. Bu arada:';
+
+  @override
+  String get waitingRoomAnswerFirst =>
+      'Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.';
+
+  @override
+  String get waitingRoomShare => 'Davetini paylaş';
+
+  @override
+  String get waitingRoomIdea => 'Bir buluşma fikri kaydet';
+
+  @override
+  String get waitingRoomDate => 'Başlangıç tarihinizi ya da özel bir günü ekle';
 }

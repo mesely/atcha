@@ -66,7 +66,7 @@ void main() {
 
     // An onboarded account goes straight to the invite it came for.
     expect(router.state.uri.path, link);
-    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
   });
 
@@ -75,7 +75,7 @@ void main() {
   ) async {
     final fakes = FlowFakes(session: TestSessions.solo());
     final router = await pumpFlowApp(tester, fakes, initialLocation: link);
-    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
     expect(fakes.couple.accepted, isEmpty, reason: 'nothing before consent');
 
     fakes.sessions.snapshot = joined();
@@ -190,7 +190,7 @@ void main() {
       probe.fakes.couple.previewFailure = null;
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
-      expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+      expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
     });
 
     testWidgets('unavailable at the last moment', (tester) async {

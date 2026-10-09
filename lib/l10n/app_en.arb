@@ -176,7 +176,7 @@
   "connectShare": "Share the link",
   "connectShareAgain": "Share again",
   "connectShareSubject": "An invite to Atcha HS",
-  "connectShareMessage": "Shall we answer one question a day together? Join me on Atcha HS with this link: {link}\nOur code: {code}",
+  "connectShareMessage": "I left you a question on Atcha HS. Answer it too and both of ours open together: {link}\nOur code: {code}",
   "connectRegenerate": "Create a new code",
   "connectRegenerated": "Your new code is ready. The old one no longer works.",
   "connectCancelInvite": "Cancel invite",
@@ -188,9 +188,9 @@
   "connectCreate": "Create an invite code",
   "connectViewInvite": "View invite",
   "connectCodeFieldLabel": "Invite code",
-  "connectInvitedYou": "{name} invited you.",
-  "connectInvitedYouAnonymous": "You have an invite.",
-  "connectJoinBody": "Once you join, you'll both get the same question each day. Answers open once you've both replied.",
+  "connectInvitedYou": "{name} left you a question.",
+  "connectInvitedYouAnonymous": "Someone left you a question.",
+  "connectJoinBody": "Answer it too and both answers open together. Then a new question waits for you every day.",
   "connectJoin": "Join",
   "connectOtherCode": "Enter a different code",
   "joinProblemInvalidTitle": "This invite is no longer valid.",
@@ -1266,6 +1266,20 @@
   "@settingsNotifReminderAt": {
     "placeholders": {
       "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingRoomTitle": "Your side is done",
+  "waitingRoomBody": "When {name} joins, your answers open together. Meanwhile:",
+  "waitingRoomBodyAnonymous": "When your partner joins, your answers open together. Meanwhile:",
+  "waitingRoomAnswerFirst": "Leave your own answer to today's question first; it opens together when your partner joins.",
+  "waitingRoomShare": "Share your invite",
+  "waitingRoomIdea": "Save a date idea",
+  "waitingRoomDate": "Add your start date or a special day",
+  "@waitingRoomBody": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }

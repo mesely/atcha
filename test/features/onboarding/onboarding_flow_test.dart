@@ -148,7 +148,7 @@ void main() {
 
     // Straight to whose invite it is: no typing, no extra tap.
     expect(fakes.couple.previewed, ['H3LALX9Q']);
-    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
     expect(fakes.couple.created, 0);
 
     await tester.tap(find.text('Katıl'));

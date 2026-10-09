@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectShareMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}'**
+  /// **'Sana Atcha HS\'te bir soru bıraktım. Sen de cevaplayınca ikimizinki birlikte açılacak: {link}\nKodumuz: {code}'**
   String connectShareMessage(String link, String code);
 
   /// No description provided for @connectRegenerate.
@@ -1229,19 +1229,19 @@ abstract class AppLocalizations {
   /// No description provided for @connectInvitedYou.
   ///
   /// In tr, this message translates to:
-  /// **'{name} seni davet etti.'**
+  /// **'{name} sana bir soru bıraktı.'**
   String connectInvitedYou(String name);
 
   /// No description provided for @connectInvitedYouAnonymous.
   ///
   /// In tr, this message translates to:
-  /// **'Bir davetin var.'**
+  /// **'Sana bir soru bırakıldı.'**
   String get connectInvitedYouAnonymous;
 
   /// No description provided for @connectJoinBody.
   ///
   /// In tr, this message translates to:
-  /// **'Katıldığınızda her gün aynı soruyu cevaplayacaksınız. Cevaplar, ikiniz de yazınca birlikte açılır.'**
+  /// **'Sen de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.'**
   String get connectJoinBody;
 
   /// No description provided for @connectJoin.
@@ -7159,6 +7159,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{hour}.00'**
   String settingsNotifReminderAt(String hour);
+
+  /// No description provided for @waitingRoomTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın tamam'**
+  String get waitingRoomTitle;
+
+  /// No description provided for @waitingRoomBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} katılınca cevaplarınız birlikte açılacak. Bu arada:'**
+  String waitingRoomBody(String name);
+
+  /// No description provided for @waitingRoomBodyAnonymous.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin katılınca cevaplarınız birlikte açılacak. Bu arada:'**
+  String get waitingRoomBodyAnonymous;
+
+  /// No description provided for @waitingRoomAnswerFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.'**
+  String get waitingRoomAnswerFirst;
+
+  /// No description provided for @waitingRoomShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetini paylaş'**
+  String get waitingRoomShare;
+
+  /// No description provided for @waitingRoomIdea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir buluşma fikri kaydet'**
+  String get waitingRoomIdea;
+
+  /// No description provided for @waitingRoomDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç tarihinizi ya da özel bir günü ekle'**
+  String get waitingRoomDate;
 }
 
 class _AppLocalizationsDelegate

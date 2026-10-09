@@ -475,7 +475,7 @@
   "connectShare": "Bağlantıyı paylaş",
   "connectShareAgain": "Yeniden paylaş",
   "connectShareSubject": "Atcha HS daveti",
-  "connectShareMessage": "Her gün birbirimize bir soru soralım mı? Atcha HS uygulamasında bana bu bağlantıyla katılabilirsin: {link}\nKodumuz: {code}",
+  "connectShareMessage": "Sana Atcha HS'te bir soru bıraktım. Sen de cevaplayınca ikimizinki birlikte açılacak: {link}\nKodumuz: {code}",
   "@connectShareMessage": {
     "placeholders": {
       "link": {
@@ -497,7 +497,7 @@
   "connectCreate": "Davet kodu oluştur",
   "connectViewInvite": "Daveti gör",
   "connectCodeFieldLabel": "Davet kodu",
-  "connectInvitedYou": "{name} seni davet etti.",
+  "connectInvitedYou": "{name} sana bir soru bıraktı.",
   "@connectInvitedYou": {
     "placeholders": {
       "name": {
@@ -505,8 +505,8 @@
       }
     }
   },
-  "connectInvitedYouAnonymous": "Bir davetin var.",
-  "connectJoinBody": "Katıldığınızda her gün aynı soruyu cevaplayacaksınız. Cevaplar, ikiniz de yazınca birlikte açılır.",
+  "connectInvitedYouAnonymous": "Sana bir soru bırakıldı.",
+  "connectJoinBody": "Sen de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.",
   "connectJoin": "Katıl",
   "connectOtherCode": "Başka bir kod gir",
   "joinProblemInvalidTitle": "Bu davet artık geçerli değil.",
@@ -2944,6 +2944,20 @@
   "@settingsNotifReminderAt": {
     "placeholders": {
       "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingRoomTitle": "Senin tarafın tamam",
+  "waitingRoomBody": "{name} katılınca cevaplarınız birlikte açılacak. Bu arada:",
+  "waitingRoomBodyAnonymous": "Partnerin katılınca cevaplarınız birlikte açılacak. Bu arada:",
+  "waitingRoomAnswerFirst": "Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.",
+  "waitingRoomShare": "Davetini paylaş",
+  "waitingRoomIdea": "Bir buluşma fikri kaydet",
+  "waitingRoomDate": "Başlangıç tarihinizi ya da özel bir günü ekle",
+  "@waitingRoomBody": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }

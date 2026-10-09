@@ -81,7 +81,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'h3lalx9q');
     await settle(tester);
-    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
     await tester.tap(find.text('Katıl'));
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
@@ -230,7 +230,7 @@ void main() {
     await pumpFlowApp(tester, fakes, initialLocation: '/join/h3la-lx9q');
     await nameStep(tester);
     expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
-    expect(find.text('Hilal seni davet etti.'), findsOneWidget);
+    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
   });
 
   test('joinedHilal keeps the couple\'s own date', () {

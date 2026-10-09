@@ -26,9 +26,9 @@ import '../domain/today_payload.dart';
 import 'today_controller.dart';
 import 'widgets/daily_question_invitation.dart';
 import 'widgets/daily_round_card.dart';
-import 'widgets/secondary_line.dart';
 import 'widgets/today_hero.dart';
 import 'widgets/today_progress.dart';
+import 'widgets/waiting_room.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3).
 const todayPollInterval = Duration(seconds: 30);
@@ -346,17 +346,20 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _roundStep(rounds?.quiz),
       _roundStep(rounds?.game),
     ];
+    // Before the partner joins: the user's own first answer, then a waiting
+    // room with three things to do; no x/3 progress and no locked rounds.
+    if (card.stage == TodayStage.partnerNotLinked) {
+      final invited = view.payload.partner?.firstName;
+      return [
+        hero,
+        const SizedBox(height: 14),
+        WaitingRoomCard(answered: card.myAnswered, partnerName: invited),
+      ];
+    }
     return [
       TodayProgressLabel(steps: steps),
       const SizedBox(height: AtchaSpace.md),
       TodayRailRow(step: questionStep, child: hero),
-      if (card.stage == TodayStage.partnerNotLinked) ...[
-        const SizedBox(height: AtchaSpace.lg),
-        TodaySecondaryLine(
-          label: l10n.todayInvite,
-          onPressed: () => context.push(Routes.connect),
-        ),
-      ],
       ..._rounds(context, view, session, steps: steps),
       PushPromptOnFirstReveal(revealed: revealed),
     ];

@@ -181,7 +181,7 @@ void main() {
     },
   );
 
-  testWidgets('state 0 offers the invite as its one secondary line', (
+  testWidgets('state 0 is a waiting room: own answer first, then three small things', (
     tester,
   ) async {
     final env = RitualEnv(
@@ -191,7 +191,16 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
     expect(find.text('Cevapla'), findsOneWidget);
-    await tester.tap(find.text('Partnerini davet et'));
+    expect(
+      find.text('Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.'),
+      findsOneWidget,
+    );
+    expect(find.text('Bir buluşma fikri kaydet'), findsOneWidget);
+    expect(find.text('Başlangıç tarihinizi ya da özel bir günü ekle'), findsOneWidget);
+    // No guilt copy while the partner has not joined.
+    expect(find.textContaining('bekliyor'), findsNothing);
+    await tester.ensureVisible(find.text('Davetini paylaş'));
+    await tester.tap(find.text('Davetini paylaş'));
     await tester.pumpAndSettle();
     expect(find.text('connect'), findsOneWidget);
   });

@@ -756,7 +756,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectShareMessage(String link, String code) {
-    return 'Shall we answer one question a day together? Join me on Atcha HS with this link: $link\nOur code: $code';
+    return 'I left you a question on Atcha HS. Answer it too and both of ours open together: $link\nOur code: $code';
   }
 
   @override
@@ -796,15 +796,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectInvitedYou(String name) {
-    return '$name invited you.';
+    return '$name left you a question.';
   }
 
   @override
-  String get connectInvitedYouAnonymous => 'You have an invite.';
+  String get connectInvitedYouAnonymous => 'Someone left you a question.';
 
   @override
   String get connectJoinBody =>
-      'Once you join, you\'ll both get the same question each day. Answers open once you\'ve both replied.';
+      'Answer it too and both answers open together. Then a new question waits for you every day.';
 
   @override
   String get connectJoin => 'Join';
@@ -4530,4 +4530,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsNotifReminderAt(String hour) {
     return '$hour:00';
   }
+
+  @override
+  String get waitingRoomTitle => 'Your side is done';
+
+  @override
+  String waitingRoomBody(String name) {
+    return 'When $name joins, your answers open together. Meanwhile:';
+  }
+
+  @override
+  String get waitingRoomBodyAnonymous =>
+      'When your partner joins, your answers open together. Meanwhile:';
+
+  @override
+  String get waitingRoomAnswerFirst =>
+      'Leave your own answer to today\'s question first; it opens together when your partner joins.';
+
+  @override
+  String get waitingRoomShare => 'Share your invite';
+
+  @override
+  String get waitingRoomIdea => 'Save a date idea';
+
+  @override
+  String get waitingRoomDate => 'Add your start date or a special day';
 }
