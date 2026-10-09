@@ -29,8 +29,15 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
   @override
   Future<DiscussionDetail> build() async {
     ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
-    return _repo.get(activityId);
+    final detail = await _repo.get(activityId);
+    _markRead();
+    return detail;
   }
+
+  /// The thread is on screen: Konuş's unread dot for it goes away. Best
+  /// effort; a failure only leaves the dot until the next open.
+  void _markRead() =>
+      unawaited(_repo.markRead(activityId).catchError((Object _) {}));
 
   /// Bumped by every refresh; only the newest may write.
   int _generation = 0;
@@ -42,6 +49,7 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     try {
       final fresh = await _repo.get(activityId);
       if (!ref.mounted || generation != _generation) return;
+      _markRead();
       final current = state.value;
       if (current == null) {
         state = AsyncData(fresh);

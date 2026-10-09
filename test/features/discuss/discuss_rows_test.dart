@@ -1,0 +1,98 @@
+import 'package:atcha/features/discuss/data/discussion_repository.dart';
+import 'package:atcha/features/discuss/domain/discussion.dart';
+import 'package:atcha/features/discuss/presentation/discuss_screen.dart';
+import 'package:atcha/features/discuss/presentation/discussion_providers.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/fake_discussion_repository.dart';
+import '../../helpers/pump.dart';
+import '../play/play_test_harness.dart';
+
+DiscussionSummary _row(
+  String id, {
+  Map<String, Object?>? last,
+  bool unread = false,
+}) => DiscussionSummary.fromJson({
+  'id': id,
+  'kind': 'daily',
+  'category': 'question',
+  'day': '2026-10-01',
+  'at': '2026-10-01T18:00:00Z',
+  'prompt': {'tr': 'Birlikte en çok güldüğümüz an?'},
+  'total': 1,
+  'my_answered': 1,
+  'partner_answered': 1,
+  'revealed': 1,
+  'message_count': last == null ? 0 : 3,
+  'reactions': const [],
+  'last_message': ?last,
+  'unread': unread,
+});
+
+Future<ProviderContainer> _pump(
+  WidgetTester tester,
+  FakeDiscussionRepository repo,
+  Widget child,
+) async {
+  final overrides = await PlayKit().overrides();
+  await pumpScreen(
+    tester,
+    ProviderScope(
+      overrides: [
+        ...overrides,
+        discussionRepositoryProvider.overrideWithValue(repo),
+      ],
+      child: child,
+    ),
+  );
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  return ProviderScope.containerOf(tester.element(find.byWidget(child)));
+}
+
+void main() {
+  testWidgets('rows preview the newest message and mark unread ones', (
+    tester,
+  ) async {
+    final repo = FakeDiscussionRepository()
+      ..rows.addAll([
+        _row(
+          'a1',
+          last: {
+            'body': 'Bunu çok\nsevdim',
+            'mine': false,
+            'at': '2026-10-01T18:05:00Z',
+          },
+          unread: true,
+        ),
+        _row(
+          'a2',
+          last: {
+            'body': 'Haftaya yine',
+            'mine': true,
+            'at': '2026-10-01T17:00:00Z',
+          },
+        ),
+      ]);
+    await _pump(tester, repo, const DiscussScreen());
+    expect(find.text('Hilal: Bunu çok sevdim'), findsOneWidget);
+    expect(find.text('Sen: Haftaya yine'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Yeni mesaj var')), findsOneWidget);
+  });
+
+  test('opening a thread marks it read', () async {
+    final repo = FakeDiscussionRepository();
+    final container = ProviderContainer(
+      overrides: [discussionRepositoryProvider.overrideWithValue(repo)],
+    );
+    addTearDown(container.dispose);
+    final sub = container.listen(discussionProvider('a1'), (_, _) {});
+    addTearDown(sub.close);
+    await container.read(discussionProvider('a1').future);
+    await Future<void>.delayed(Duration.zero);
+    expect(repo.reads, ['a1']);
+  });
+}

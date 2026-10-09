@@ -11,6 +11,7 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
@@ -168,10 +169,8 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
       slivers = [
         SliverList.separated(
           itemCount: data.rows.length,
-          separatorBuilder: (context, _) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Divider(color: context.colors.borderSubtle, height: 1),
-          ),
+          separatorBuilder: (context, _) =>
+              const SizedBox(height: AtchaSpace.sm + 2),
           itemBuilder: (context, i) => _HistoryRow(
             summary: data.rows[i],
             onOpen: () => context.push(Routes.discussion(data.rows[i].id)),
@@ -228,9 +227,10 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
   }
 }
 
-/// One activity in the history: its type and day, what it was, how you
-/// both answered (or that your partner hasn't yet), reactions and how much
-/// you talked.
+/// One activity in the history as a quiet card: its type and when it last
+/// moved, what it was, and the freshest thing in it — the newest message,
+/// else how you both answered (or that your partner hasn't yet) — plus
+/// reactions, how much you talked and an unread dot.
 class _HistoryRow extends ConsumerWidget {
   const _HistoryRow({required this.summary, required this.onOpen});
 
@@ -252,11 +252,16 @@ class _HistoryRow extends ConsumerWidget {
         ? session!.partner!.firstName
         : l10n.partnerFallbackName;
     final (:title, :subtitle) = discussionTitle(context, s);
-
     String? line;
     final item = s.item;
+    final last = s.lastMessage;
     if (!s.partnerDone) {
       line = l10n.discussPartnerPending(partnerName);
+    } else if (last != null) {
+      final body = last.body.replaceAll(RegExp(r'\s+'), ' ');
+      line = last.mine
+          ? l10n.discussLastMine(body)
+          : l10n.discussLastPartner(partnerName, body);
     } else if (item != null && item.mine != null && item.partner != null) {
       final mine = discussionAnswerText(
         context,
@@ -278,7 +283,7 @@ class _HistoryRow extends ConsumerWidget {
     } else if (s.same != null) {
       line = l10n.discussSameCount(s.same!.same, s.same!.total);
     }
-
+    final when = _when(l10n, locale, last?.at ?? s.at, s.day);
     return AtchaPressable(
       onPressed: onOpen,
       borderRadius: AtchaRadius.lgAll,
@@ -287,14 +292,27 @@ class _HistoryRow extends ConsumerWidget {
         discussionCategoryLabel(context, s),
         title,
         ?line,
+        if (s.unread) l10n.discussUnreadSemantics,
         if (s.messageCount > 0) l10n.discussMessageCount(s.messageCount),
       ].join(', '),
       excludeChildSemantics: true,
       builder: (context, state) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
+        padding: const EdgeInsets.fromLTRB(
+          AtchaSpace.lg,
+          AtchaSpace.md + 2,
+          AtchaSpace.lg,
+          AtchaSpace.md + 2,
+        ),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
-          color: state.highlighted ? context.veil(0.06) : Colors.transparent,
+          color: state.highlighted
+              ? context.veil(0.08)
+              : colors.surfaceElevated.withValues(alpha: 0.42),
+          border: Border.all(
+            color: s.unread
+                ? colors.rose.withValues(alpha: 0.4)
+                : colors.borderSubtle,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,24 +321,35 @@ class _HistoryRow extends ConsumerWidget {
               children: [
                 Icon(
                   discussionIcon(s),
-                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                  size: AtchaIcons.scaled(context, 14),
                   color: colors.textTertiary,
                 ),
-                const SizedBox(width: AtchaSpace.sm),
+                const SizedBox(width: AtchaSpace.xs + 2),
                 Expanded(
-                  child: Eyebrow.parts([
-                    discussionCategoryLabel(context, s),
-                    if (s.day != null) DateFormat.MMMMd(locale).format(s.day!),
-                  ]),
+                  child: Text(
+                    [discussionCategoryLabel(context, s), ?when].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.footnote.copyWith(color: colors.textTertiary),
+                  ),
                 ),
+                if (s.unread)
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: colors.rose,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
               ],
             ),
-            const SizedBox(height: AtchaSpace.sm),
+            const SizedBox(height: AtchaSpace.xs + 2),
             Text(
               title,
-              maxLines: 3,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: type.title3.copyWith(color: colors.textPrimary),
+              style: type.headline.copyWith(color: colors.textPrimary),
             ),
             if (subtitle != null && subtitle.isNotEmpty && !s.single) ...[
               const SizedBox(height: 2),
@@ -332,16 +361,18 @@ class _HistoryRow extends ConsumerWidget {
               ),
             ],
             if (line != null) ...[
-              const SizedBox(height: AtchaSpace.sm),
+              const SizedBox(height: AtchaSpace.xs + 2),
               Text(
                 line,
-                maxLines: 2,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: type.subhead.copyWith(color: colors.textSecondary),
+                style: type.subhead.copyWith(
+                  color: s.unread ? colors.textPrimary : colors.textSecondary,
+                ),
               ),
             ],
             if (s.reactions.isNotEmpty || s.messageCount > 0) ...[
-              const SizedBox(height: AtchaSpace.md),
+              const SizedBox(height: AtchaSpace.sm),
               Row(
                 children: [
                   Expanded(
@@ -349,14 +380,14 @@ class _HistoryRow extends ConsumerWidget {
                       [for (final r in s.reactions.take(6)) r.emoji].join(' '),
                       maxLines: 1,
                       overflow: TextOverflow.clip,
-                      style: const TextStyle(fontSize: 15, height: 1.2),
+                      style: const TextStyle(fontSize: 13, height: 1.2),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),
                   if (s.messageCount > 0) ...[
                     Icon(
                       AtchaIcons.talk,
-                      size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                      size: AtchaIcons.scaled(context, 14),
                       color: colors.textTertiary,
                     ),
                     const SizedBox(width: AtchaSpace.xs),
@@ -374,6 +405,26 @@ class _HistoryRow extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// "14:20" today, "Dün", then "12 Eki".
+  static String? _when(
+    AppLocalizations l10n,
+    String locale,
+    DateTime? at,
+    DateTime? day,
+  ) {
+    final moment = at?.toLocal();
+    if (moment == null) {
+      return day == null ? null : DateFormat.MMMd(locale).format(day);
+    }
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final that = DateTime(moment.year, moment.month, moment.day);
+    final diff = today.difference(that).inDays;
+    if (diff == 0) return DateFormat.Hm(locale).format(moment);
+    if (diff == 1) return l10n.discussYesterday;
+    return DateFormat.MMMd(locale).format(moment);
   }
 }
 
@@ -411,18 +462,19 @@ class _HistoryFilter extends StatelessWidget {
     inMutuallyExclusiveGroup: true,
     semanticLabel: label,
     excludeChildSemantics: true,
-    minSize: const Size(0, 48),
+    minSize: const Size(0, 44),
     borderRadius: BorderRadius.circular(24),
     builder: (context, state) => AnimatedContainer(
       duration: context.motion.fast,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: selected ? context.colors.todayQuestion : Colors.transparent,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Text(
         label,
-        style: context.type.buttonSmall.copyWith(
+        style: context.type.subhead.copyWith(
+          fontWeight: FontWeight.w600,
           color: selected
               ? context.colors.onPaper
               : context.colors.textSecondary,

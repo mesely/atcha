@@ -369,18 +369,21 @@ class _MessageComposerState extends State<MessageComposer> {
                     cursorColor: colors.rose,
                     // Collapsed and borderless in every state: the pill
                     // around it is the field, not the theme's outline.
-                    decoration: InputDecoration.collapsed(
-                      hintText: widget.hint,
-                      hintStyle: type.body.copyWith(color: colors.textTertiary),
-                    ).copyWith(
-                      counterText: '',
-                      filled: false,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
-                      errorBorder: InputBorder.none,
-                      focusedErrorBorder: InputBorder.none,
-                    ),
+                    decoration:
+                        InputDecoration.collapsed(
+                          hintText: widget.hint,
+                          hintStyle: type.body.copyWith(
+                            color: colors.textTertiary,
+                          ),
+                        ).copyWith(
+                          counterText: '',
+                          filled: false,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          disabledBorder: InputBorder.none,
+                          errorBorder: InputBorder.none,
+                          focusedErrorBorder: InputBorder.none,
+                        ),
                   ),
                 ),
               ),

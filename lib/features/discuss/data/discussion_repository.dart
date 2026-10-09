@@ -22,6 +22,9 @@ abstract interface class DiscussionRepository {
   /// One activity's result, reactions and messages.
   Future<DiscussionDetail> get(String activityId);
 
+  /// Marks the thread as read up to now (the history row's unread dot).
+  Future<void> markRead(String activityId);
+
   /// Sends a message; idempotent by [clientId] (a retry returns the stored
   /// message).
   Future<DiscussionMessage> send(
@@ -46,6 +49,18 @@ abstract interface class DiscussionRepository {
 }
 
 class SupabaseDiscussionRepository implements DiscussionRepository {
+  @override
+  Future<void> markRead(String activityId) async {
+    try {
+      await _client.rpc<Object?>(
+        'mark_discussion_read',
+        params: {'p_activity': activityId},
+      );
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
   SupabaseDiscussionRepository(this._client);
 
   final SupabaseClient _client;

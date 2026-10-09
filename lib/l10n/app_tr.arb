@@ -3194,5 +3194,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "discussLastMine": "Sen: {body}",
+  "@discussLastMine": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "discussLastPartner": "{name}: {body}",
+  "@discussLastPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "discussUnreadSemantics": "Yeni mesaj var"
 }

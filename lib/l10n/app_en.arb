@@ -1383,5 +1383,8 @@
   "guideAnswerInstruction": "Write your own answer. {name} can't see it yet; it opens once you've both answered.",
   "guidePartnerNotStarted": "{name} hasn't started yet",
   "guidePartnerAnswering": "{name} is answering · {done}/{total}",
-  "guidePartnerDone": "{name} finished their answers"
+  "guidePartnerDone": "{name} finished their answers",
+  "discussLastMine": "You: {body}",
+  "discussLastPartner": "{name}: {body}",
+  "discussUnreadSemantics": "New message"
 }

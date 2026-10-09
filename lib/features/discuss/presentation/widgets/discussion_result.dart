@@ -37,7 +37,7 @@ class DiscussionResult extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: (single ? type.title3 : type.title2).copyWith(
+            style: type.title3.copyWith(
               color: colors.textPrimary,
             ),
             textScaler: AtchaType.displayScaler(context),

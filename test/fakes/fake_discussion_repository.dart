@@ -8,6 +8,9 @@ class FakeDiscussionRepository implements DiscussionRepository {
   List<ReactionSummary> reactions = [];
   bool failSend = false, failReaction = false;
   int gets = 0;
+  final reads = <String>[];
+  @override
+  Future<void> markRead(String activityId) async => reads.add(activityId);
   @override
   Future<DiscussionDetail> get(String id) async {
     gets++;

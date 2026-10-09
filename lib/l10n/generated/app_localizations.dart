@@ -7801,6 +7801,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} cevaplarını bitirdi'**
   String guidePartnerDone(String name);
+
+  /// No description provided for @discussLastMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen: {body}'**
+  String discussLastMine(String body);
+
+  /// No description provided for @discussLastPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {body}'**
+  String discussLastPartner(String name, String body);
+
+  /// No description provided for @discussUnreadSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni mesaj var'**
+  String get discussUnreadSemantics;
 }
 
 class _AppLocalizationsDelegate

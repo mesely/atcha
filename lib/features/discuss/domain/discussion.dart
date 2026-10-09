@@ -207,6 +207,16 @@ class DiscussionItem {
   }
 }
 
+/// The newest message of a thread, for the Konuş row preview.
+@immutable
+class LastMessage {
+  const LastMessage({required this.body, required this.mine, this.at});
+
+  final String body;
+  final bool mine;
+  final DateTime? at;
+}
+
 /// One activity in the couple's history (`discussion_history`), and the
 /// head of its conversation (`get_discussion`).
 @immutable
@@ -232,10 +242,13 @@ class DiscussionSummary {
     this.dailySlot,
     this.item,
     this.same,
+    this.lastMessage,
+    this.unread = false,
   });
 
   factory DiscussionSummary.fromJson(Map<String, Object?> json) {
     final pack = (json['pack'] as Map?)?.cast<String, Object?>();
+    final last = (json['last_message'] as Map?)?.cast<String, Object?>();
     final item = (json['item'] as Map?)?.cast<String, Object?>();
     final same = (json['same'] as Map?)?.cast<String, Object?>();
     return DiscussionSummary(
@@ -268,8 +281,22 @@ class DiscussionSummary {
             ),
       reactions: ReactionSummary.listFromJson(json['reactions']),
       messageCount: (json['message_count'] as num?)?.toInt() ?? 0,
+      lastMessage: last == null || last['body'] is! String
+          ? null
+          : LastMessage(
+              body: last['body']! as String,
+              mine: last['mine'] == true,
+              at: DateTime.tryParse(last['at'] as String? ?? ''),
+            ),
+      unread: json['unread'] == true,
     );
   }
+
+  /// The newest message in the thread (a one-line, in-app preview).
+  final LastMessage? lastMessage;
+
+  /// Your partner wrote since you last opened the thread.
+  final bool unread;
 
   final String id;
   final ActivityKind kind;
@@ -310,6 +337,8 @@ class DiscussionSummary {
   DiscussionSummary copyWith({
     List<ReactionSummary>? reactions,
     int? messageCount,
+    LastMessage? lastMessage,
+    bool? unread,
   }) => DiscussionSummary(
     id: id,
     kind: kind,
@@ -331,6 +360,8 @@ class DiscussionSummary {
     same: same,
     reactions: reactions ?? this.reactions,
     messageCount: messageCount ?? this.messageCount,
+    lastMessage: lastMessage ?? this.lastMessage,
+    unread: unread ?? this.unread,
   );
 }
 

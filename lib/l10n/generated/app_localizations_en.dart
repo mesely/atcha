@@ -4962,4 +4962,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String guidePartnerDone(String name) {
     return '$name finished their answers';
   }
+
+  @override
+  String discussLastMine(String body) {
+    return 'You: $body';
+  }
+
+  @override
+  String discussLastPartner(String name, String body) {
+    return '$name: $body';
+  }
+
+  @override
+  String get discussUnreadSemantics => 'New message';
 }
