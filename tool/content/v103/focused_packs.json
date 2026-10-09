@@ -1,0 +1,1158 @@
+{
+  "content_packs": [
+    {
+      "id": "onarim_baglanma",
+      "title": {
+        "tr": "Onarım & Yeniden Bağlanma",
+        "en": "Repair & Reconnection"
+      },
+      "description": {
+        "tr": "Küçük anlaşmazlıklarda sakinleşmek, anlaşılmak ve yeniden konuşmak üzerine.",
+        "en": "Explore calming down, feeling understood and reconnecting after small disagreements."
+      },
+      "tone": "deep",
+      "is_premium": false,
+      "sort_order": 170,
+      "is_active": true,
+      "art": "letter"
+    },
+    {
+      "id": "takdir_minnet",
+      "title": {
+        "tr": "Takdir & Minnet",
+        "en": "Appreciation & Gratitude"
+      },
+      "description": {
+        "tr": "Gündelik iyilikleri fark etmek ve birbirinize somut teşekkürler söylemek üzerine.",
+        "en": "Notice everyday kindness and share specific, personal thanks."
+      },
+      "tone": "light",
+      "is_premium": false,
+      "sort_order": 171,
+      "is_active": true,
+      "art": "sparkles"
+    },
+    {
+      "id": "iyi_haber",
+      "title": {
+        "tr": "İyi Haber / Birlikte Sevinme",
+        "en": "Good News / Shared Joy"
+      },
+      "description": {
+        "tr": "Küçük başarıları ve iyi haberleri merakla paylaşmak, birlikte sevinmek üzerine.",
+        "en": "Share small successes and good news with curiosity, and enjoy them together."
+      },
+      "tone": "light",
+      "is_premium": false,
+      "sort_order": 172,
+      "is_active": true,
+      "art": "balloon"
+    }
+  ],
+  "questions": [
+    {
+      "id": "v103_onarim_baglanma_01",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Küçük bir anlaşmazlıktan sonra yeniden konuşmaya hazır olduğunu nasıl belli edersin?",
+        "en": "How do you show you are ready to talk again after a small disagreement?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2100,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_02",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Gergin bir anda benden duyunca sana iyi gelen kısa bir cümle ne olabilir?",
+        "en": "What short sentence from me might help in a tense moment?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2101,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_03",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bir konuşmaya ara vermek istediğinde bunu nasıl söylememi istersin?",
+        "en": "How would you like me to say I need a break from a conversation?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2102,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_04",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Yakın zamanda birbirimizi yanlış anladığımız küçük bir anda neyi daha açık söyleyebilirdik?",
+        "en": "In a recent small misunderstanding, what could we have said more clearly?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2103,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_05",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Konuşmaya döndüğümüzde ilk olarak anlaşılmasını istediğin şey ne olur?",
+        "en": "When we return to a conversation, what do you want understood first?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2104,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_06",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bir özrü senin için anlamlı kılan küçük davranış ne?",
+        "en": "What small action makes an apology meaningful to you?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": 2105,
+      "is_active": true,
+      "presentation": "conversation",
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_07",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Gerginlik geçince ilk nasıl yeniden yakınlaşmayı tercih edersin?",
+        "en": "How do you prefer to reconnect once tension has eased?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_08",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Bir konuşmayı yeniden denemek için hangi ortamda daha rahat hissedersin?",
+        "en": "Where do you feel most comfortable trying a conversation again?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_09",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Kendini yanlış anlaşılmış hissettiğinde hangi soruyu duymak istersin?",
+        "en": "What question would you like to hear when you feel misunderstood?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_10",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Küçük bir anlaşmazlığı kapatmadan önce neyin netleşmesini istersin?",
+        "en": "What would you like to clarify before closing a small disagreement?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_11",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Konuşmaya ara verdiğinde geri dönüş için nasıl bir anlaşma istersin?",
+        "en": "When you pause a conversation, what agreement would you like about returning to it?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_onarim_baglanma_12",
+      "pack_id": "onarim_baglanma",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Bugün partnerinden hangi küçük onarım adımını istersin?",
+        "en": "What small repair step would you like from your partner today?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "deep",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "repair",
+      "depth": 2,
+      "risk": "R1",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "validate",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_01",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bu hafta yaptığım hangi küçük şey gününü kolaylaştırdı?",
+        "en": "What small thing I did this week made your day easier?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2120,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_02",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bende fark edip teşekkür etmeyi unuttuğun bir emek var mı?",
+        "en": "Is there an effort of mine you noticed but forgot to thank me for?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2121,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_03",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Sıradan bir günümüzde en çok hangi davranışımı seviyorsun?",
+        "en": "Which thing I do do you most appreciate on an ordinary day?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2122,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_04",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Yakın zamanda kendini düşünülmüş hissettiğin bir anı anlatır mısın?",
+        "en": "Can you describe a recent moment when you felt thought of?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2123,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_05",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bir teşekkürün senin için daha kişisel olması için ne eklenebilir?",
+        "en": "What could make a thank-you feel more personal to you?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2124,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_06",
+      "pack_id": "takdir_minnet",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Beraber üstlendiğimiz hangi küçük iş için birbirimize teşekkür edebiliriz?",
+        "en": "What small task we share could we thank each other for?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2125,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_07",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Bu hafta hangi çabanın fark edilmesini istersin?",
+        "en": "Which effort of yours would you like noticed this week?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_08",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Teşekkürünü hangi yolla söylemek sana daha doğal gelir?",
+        "en": "What way of saying thank you feels most natural to you?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_09",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Partnerinin hangi gündelik alışkanlığını içten içe takdir ediyorsun?",
+        "en": "Which everyday habit of your partner do you quietly appreciate?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_10",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Son günlerde partnerinin hangi küçük desteği aklında kaldı?",
+        "en": "What small support from your partner has stayed with you recently?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_11",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Yaptığın bir iyiliğin hangi ayrıntısının görülmesini istersin?",
+        "en": "Which detail of a kind act of yours would you like to be noticed?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_takdir_minnet_12",
+      "pack_id": "takdir_minnet",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Birlikte yaşadığınız hangi sıradan an için teşekkür etmek istersin?",
+        "en": "Which ordinary moment together would you like to say thank you for?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "appreciation",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "curiosity",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_01",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Son günlerde yüzünü güldüren küçük bir haber neydi?",
+        "en": "What small piece of news made you smile recently?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2140,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_02",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "İyi bir haber anlatırken karşımdan en çok ne duymak istersin?",
+        "en": "What would you most like to hear from me when sharing good news?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2141,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_03",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Yakın zamanda başardığın ama henüz kutlamadığımız küçük bir şey var mı?",
+        "en": "Is there a small recent achievement we have not celebrated yet?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2142,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_04",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Güzel bir gelişmeyi bana anlatırken en çok hangi ayrıntıda heyecanlanırsın?",
+        "en": "Which detail excites you most when telling me about a good development?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2143,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_05",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Küçük bir sevincini birlikte nasıl biraz uzatabiliriz?",
+        "en": "How could we make one small happy moment last a little longer together?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2144,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_06",
+      "pack_id": "iyi_haber",
+      "game_type_id": null,
+      "format": "text",
+      "prompt": {
+        "tr": "Bir sonraki güzel haberinde sana hangi meraklı soruyu sormamı istersin?",
+        "en": "What curious question would you like me to ask about your next piece of good news?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": 2145,
+      "is_active": true,
+      "presentation": "question",
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_07",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Küçük bir başarını nasıl kutlamayı tercih edersin?",
+        "en": "How do you prefer to celebrate a small success of yours?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_08",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Şu sıralar beklediğin güzel bir gelişme ne?",
+        "en": "What good development are you looking forward to right now?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_09",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "İyi haberini anlatırken hangi ayrıntıya özellikle dönmek istersin?",
+        "en": "Which detail would you especially like to return to when sharing good news?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_10",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Son günlerde sana en çok gurur veren küçük şey ne?",
+        "en": "What small thing has made you proudest recently?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_11",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Güzel bir haber alınca ilk kiminle paylaşmak istersin?",
+        "en": "Who do you want to tell first when you receive good news?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    },
+    {
+      "id": "v103_iyi_haber_12",
+      "pack_id": "iyi_haber",
+      "game_type_id": "predict",
+      "format": "text",
+      "prompt": {
+        "tr": "Partnerinin sevincine katıldığını hangi küçük davranışla gösterirsin?",
+        "en": "What small action do you use to join in your partner’s joy?"
+      },
+      "options": null,
+      "scale_labels": null,
+      "tone": "light",
+      "daily_rank": null,
+      "is_active": true,
+      "presentation": null,
+      "follow_up": null,
+      "construct": "capitalization",
+      "depth": 2,
+      "risk": "R0",
+      "target_effect": "Invite a concrete, voluntary conversation; no score or treatment claim.",
+      "followup_type": "capitalize",
+      "review_level": "editorial",
+      "reviewed_by": "Atcha content candidate",
+      "content_version": 1
+    }
+  ],
+  "guides": [
+    {
+      "id": "g_v103_yeniden_basla",
+      "pack_id": "onarim_baglanma",
+      "category": "repair",
+      "title": {
+        "tr": "Konuşmayı yeniden başlat",
+        "en": "Restart the conversation"
+      },
+      "subtitle": {
+        "tr": "Küçük bir anlaşmazlıktan sonra, ikiniz de hazırken yeniden başlayın.",
+        "en": "Restart after a small disagreement when you both feel ready."
+      },
+      "intro": {
+        "tr": "Bu küçük konuşma, ikiniz de sakin ve güvende hissederken içindir. Konu ağırlaşıyorsa durun; devam etmek zorunda değilsiniz.",
+        "en": "Choose a moment when you both feel calm and safe. If the conversation becomes overwhelming, stop; you do not have to continue."
+      },
+      "minutes": 8,
+      "tone": "deep",
+      "is_premium": true,
+      "art": "letter",
+      "sort_order": 1,
+      "is_active": true,
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "İkiniz de konuşmak istiyor musunuz? Biriniz hazır değilse şimdi durun; dönmek için uygun bir zaman kararlaştırın. Baskı veya korku varsa birlikte egzersiz yapmak zorunda değilsiniz.",
+            "en": "Do you both want to talk? If one is not ready, stop and agree on a time to return. You do not have to do an exercise together when there is pressure or fear."
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Biriniz tek bir küçük anı anlatsın: “Şu olduğunda böyle hissettim.” Diğeri savunmaya geçmeden ne duyduğunu kendi sözleriyle söylesin. Sonra yer değiştirin.",
+            "en": "One person describes one small moment: “When this happened, I felt this.” The other reflects what they heard in their own words. Then switch."
+          }
+        },
+        {
+          "kind": "answer",
+          "format": "text",
+          "prompt": {
+            "tr": "Konuşmayı daha sakin sürdürmek için bugün üstlenebileceğin küçük bir adım ne?",
+            "en": "What small step could you take today to continue more calmly?"
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Cevaplarınızı okuyun. Birbirinizden tek bir somut, mümkün rica isteyin. İkiniz için de uygunsa deneyin; anlaşmak için baskı yapmayın.",
+            "en": "Read your answers. Ask each other for one concrete, possible action. Try it if it works for both of you; do not pressure agreement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "g_v103_tesekkur",
+      "pack_id": "takdir_minnet",
+      "category": "appreciation",
+      "title": {
+        "tr": "Bir teşekkürün içi",
+        "en": "A thank-you with detail"
+      },
+      "subtitle": {
+        "tr": "Bir küçük davranışı ve sende bıraktığı etkiyi sırayla paylaşın.",
+        "en": "Take turns naming one small action and what it meant to you."
+      },
+      "intro": {
+        "tr": "Büyük jest aramayın. Bugünden veya bu haftadan küçük, somut bir davranış seçin; neden aklınızda kaldığını söyleyin.",
+        "en": "Choose one small, specific act from today or this week. Say why it stayed with you; no grand gesture is needed."
+      },
+      "minutes": 5,
+      "tone": "light",
+      "is_premium": true,
+      "art": "sparkles",
+      "sort_order": 2,
+      "is_active": true,
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "Büyük bir jest aramayın. Son birkaç günde partnerinizin yaptığı küçük, somut bir şeyi hatırlayın. Borç çıkarma veya karşılık bekleme yok.",
+            "en": "Choose a small, concrete thing your partner did in recent days. This is not about owing something or expecting a return."
+          }
+        },
+        {
+          "kind": "answer",
+          "format": "text",
+          "prompt": {
+            "tr": "Hangi davranışına teşekkür etmek istiyorsun; senin için neyi kolaylaştırdı?",
+            "en": "What action do you want to thank them for, and what did it make easier for you?"
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Cevaplarınızı açın. Sırayla teşekkürünüzü kendi sözlerinizle söyleyin. Dinleyen kişi isterse “Bunu duyunca…” diye başlayan bir cümle eklesin.",
+            "en": "Open your answers. Take turns giving thanks in your own words. The listener can add a sentence beginning “Hearing this…” if they wish."
+          }
+        }
+      ]
+    },
+    {
+      "id": "g_v103_iyi_haber",
+      "pack_id": "iyi_haber",
+      "category": "conversation",
+      "title": {
+        "tr": "İyi habere yer aç",
+        "en": "Make room for good news"
+      },
+      "subtitle": {
+        "tr": "Küçük bir iyi haberi anlatın; diğeri merakla ayrıntısını sorsun.",
+        "en": "Share a small good thing; let the other ask about its details."
+      },
+      "intro": {
+        "tr": "İyi haberin büyük olması gerekmiyor. Anlatan o anı paylaşsın; dinleyen merakla ayrıntısını sorsun ve sevince yer açsın.",
+        "en": "Good news can be small. One person shares the moment; the other asks with curiosity and makes room for the joy."
+      },
+      "minutes": 5,
+      "tone": "light",
+      "is_premium": true,
+      "art": "sparkles",
+      "sort_order": 3,
+      "is_active": true,
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "Biriniz yakın zamanda sevindiği küçük bir şeyi seçsin. Diğeri birkaç dakika dikkatini versin. Büyük bir başarı olması gerekmiyor.",
+            "en": "One person chooses a small recent good thing. The other gives it a few minutes of attention. It does not need to be a major achievement."
+          }
+        },
+        {
+          "kind": "answer",
+          "format": "text",
+          "prompt": {
+            "tr": "Paylaşmak istediğin iyi haber ne; senin için en güzel kısmı hangisiydi?",
+            "en": "What good news would you like to share, and what was the best part for you?"
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Cevaplarınızı okuyun. Sırayla dinleyin ve “O anda en çok neye sevindin?” gibi bir soru sorun. Tavsiye veya kendi haberinize geçmeden biraz onun sevincinde kalın.",
+            "en": "Read your answers. Take turns listening and asking a question such as “What pleased you most in that moment?” Stay with their joy before offering advice or changing to your own news."
+          }
+        }
+      ]
+    },
+    {
+      "id": "g_v103_once_anla",
+      "pack_id": "onarim_baglanma",
+      "category": "communication",
+      "title": {
+        "tr": "Önce anla, sonra düşün",
+        "en": "Understand before solving"
+      },
+      "subtitle": {
+        "tr": "Biriniz anlatırken diğeri önce ne anladığını söylesin; çözüm isteğini sorsun.",
+        "en": "Reflect what you heard before asking whether solutions would help."
+      },
+      "intro": {
+        "tr": "Dinleyen önce duyduğunu kendi sözleriyle söylesin. Ardından anlatanın dinlenmek mi, birlikte düşünmek mi istediğini sorsun.",
+        "en": "The listener first reflects what they heard in their own words. Then ask whether the speaker wants to be heard or to think through ideas together."
+      },
+      "minutes": 6,
+      "tone": "light",
+      "is_premium": true,
+      "art": "sparkles",
+      "sort_order": 4,
+      "is_active": true,
+      "steps": [
+        {
+          "kind": "read",
+          "body": {
+            "tr": "Çözüme atlamak kolay. Bu kez gününüzden ağır olmayan bir konu seçin ve önce birbirinizi anlamaya çalışın. İstemediğiniz ayrıntıları paylaşmak zorunda değilsiniz.",
+            "en": "Choose an ordinary topic from your day and first try to understand each other. You do not have to share details you would rather keep private."
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Biriniz iki dakika anlatsın. Dinleyen kişi “Seni doğru anladıysam…” diye kendi sözleriyle özetlesin. Anlatan kişi eksik kalan yeri düzeltsin. Sonra yer değiştirin.",
+            "en": "One person talks for two minutes. The listener summarizes in their own words, beginning “If I understood you…” The speaker can correct what was missed. Then switch."
+          }
+        },
+        {
+          "kind": "answer",
+          "format": "text",
+          "prompt": {
+            "tr": "Böyle bir anda benden dinlememi mi, birlikte düşünmemizi mi istersin?",
+            "en": "At a moment like this, would you want listening or thinking together?"
+          }
+        },
+        {
+          "kind": "together",
+          "body": {
+            "tr": "Cevaplarınızı açın. Tercihler farklı olabilir. Bir dahaki konuşmada başlamadan bu soruyu sormayı deneyin: “Şimdi sana nasıl eşlik edeyim?”",
+            "en": "Open your answers. Preferences can differ. Before the next conversation, try asking “How can I be here with you right now?”"
+          }
+        }
+      ]
+    }
+  ]
+}
