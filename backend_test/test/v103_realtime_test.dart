@@ -44,7 +44,7 @@ void main() {
       final today = await c.b.today();
       final before =
           await Db.scalar(
-                "select version from couple_pulse where couple_id=@c and topic='today'",
+                "select coalesce((select version from couple_pulse where couple_id=@c and topic='today'),0)",
                 {'c': c.id},
               )
               as int;

@@ -43,7 +43,18 @@ void main() {
     'seven messages: one group, counted; the card opens the newest thread',
     () async {
       final c = await linkedCouple('PushMsg');
-      final thread = uuid();
+      final daily = await c.a.today();
+      final item = daily['item'] as Map;
+      await c.a.submit(item['id'] as String, answerFor(item));
+      await c.b.submit(item['id'] as String, answerFor(item));
+      final thread = item['activity_id'] as String;
+      for (var i = 0; i < 7; i++) {
+        await c.b.rpc('send_message', {
+          'p_activity': thread,
+          'p_body': 'Mesaj $i',
+          'p_client_id': uuid(),
+        });
+      }
       for (var i = 0; i < 6; i++) {
         await queue(
           c,
@@ -68,7 +79,7 @@ void main() {
   );
 
   test(
-    'activity events group per activity; a round reaction opens its thread',
+    'latest activity group state keeps its exact resource; reaction routes to thread',
     () async {
       final c = await linkedCouple('PushAct');
       final today = await c.a.today();
@@ -97,11 +108,25 @@ void main() {
       await queue(c, c.a, c.b, 'game_turn', activity, 'gt-${uuid()}');
       await queue(c, c.a, c.b, 'date_plan_reminder', uuid(), 'pl-${uuid()}');
       final rows = {for (final r in await claimFor(c.a)) r['kind']: r};
-      expect(rows['partner_answered']!['target_type'], 'item');
-      expect(rows['partner_answered']!['group_key'], 'act:$dailyActivity');
-      expect(rows['partner_reacted']!['target_type'], 'thread');
+      expect(rows.containsKey('partner_answered'), false);
+      final questionTarget = (await Db.sql(
+        "select * from notification_target('partner_answered',@i::uuid)",
+        {'i': dailyItem},
+      )).first.toColumnMap();
+      expect(questionTarget['target_type'], 'item');
+      expect(questionTarget['group_key'], 'act:$dailyActivity');
       expect(
-        rows['partner_reacted']!['target_id'],
+        rows.containsKey('partner_reacted'),
+        false,
+        reason: 'newest activity state supersedes the older reaction',
+      );
+      final reaction = (await Db.sql(
+        "select * from notification_target('partner_reacted',@i::uuid)",
+        {'i': gameItem},
+      )).first.toColumnMap();
+      expect(reaction['target_type'], 'thread');
+      expect(
+        reaction['target_id'],
         activity,
         reason: "the round's conversation, not its first item",
       );
