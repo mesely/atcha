@@ -87,6 +87,7 @@ class PushCoordinator {
             props: {AnalyticsProp.source: tap.kind},
           ),
     );
+    if (tap.nid case final nid?) unawaited(_markOpened(nid));
     final route = pushRoute(tap);
     final router = _ref.read(routerProvider);
     const tabs = {Routes.today, Routes.play, Routes.us};
@@ -94,6 +95,17 @@ class PushCoordinator {
       router.go(route);
     } else {
       unawaited(router.push<Object?>(route));
+    }
+  }
+
+  /// Closes the delivery funnel on the server (queued → sent → opened).
+  Future<void> _markOpened(int nid) async {
+    try {
+      await _ref.read(rpcInvokerProvider)('mark_notification_opened', {
+        'p_id': nid,
+      });
+    } on Object {
+      // Telemetry only; the tap itself already worked.
     }
   }
 

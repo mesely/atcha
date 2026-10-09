@@ -1309,7 +1309,7 @@
   "settingsFlirtyMutual": "Açık. Arada bir flörtöz sorular gelir.",
   "settingsSectionNotifications": "Bildirimler",
   "settingsPushAllow": "Bildirimlere izin ver",
-  "settingsPushAllowDetail": "Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.",
+  "settingsPushAllowDetail": "Partnerin cevapladığında ve yazdığında haber veririz. Günde en fazla iki hatırlatma.",
   "settingsPushDenied": "Bildirimler kapalı",
   "settingsPushDeniedDetail": "Telefonunun ayarlarından Atcha HS için açabilirsin.",
   "settingsPushUnavailable": "Bildirim bağlantısı kurulamadı",
@@ -1319,7 +1319,7 @@
   "settingsNotifPartnerDetail": "Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.",
   "settingsNotifMilestones": "Önemli günler",
   "settingsNotifReminder": "Günlük hatırlatmalar",
-  "settingsNotifReminderDetail": "Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.",
+  "settingsNotifReminderDetail": "Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.",
   "settingsSectionPremium": "Premium",
   "settingsPremium": "Atcha Premium",
   "settingsPremiumOn": "Açık",
@@ -1335,8 +1335,8 @@
   "settingsDeleteBody": "Hesabın ve ortak alanınız kalıcı olarak silinir: cevaplar, oyunlar, anılar ve fotoğraflar. Partnerin alanın kapatıldığını görür. Aboneliğin varsa mağaza ayarlarından ayrıca iptal etmelisin. Bu işlem geri alınamaz.",
   "settingsDeleteWord": "sil",
   "settingsDeleteConfirm": "Hesabımı kalıcı olarak sil",
-  "pushPromptTitle": "Cevaplar açılınca haber verelim mi?",
-  "pushPromptBody": "Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar'dan istediğin zaman değiştirebilirsin.",
+  "pushPromptTitle": "Partnerin cevaplayınca haber verelim mi?",
+  "pushPromptBody": "Partnerin cevapladığında, yazdığında ve günün sorusu hazır olduğunda. Günde en fazla iki hatırlatma; Ayarlar'dan istediğin zaman değiştirebilirsin.",
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
   "sessionResultsJudging": "Tahminler açıldı.",
@@ -2935,6 +2935,15 @@
   "@memoriesSuggestion": {
     "placeholders": {
       "key": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifReminderHour": "Hatırlatma saati",
+  "settingsNotifReminderAt": "{hour}.00",
+  "@settingsNotifReminderAt": {
+    "placeholders": {
+      "hour": {
         "type": "String"
       }
     }

@@ -2033,7 +2033,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPushAllowDetail =>
-      'Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.';
+      'Partnerin cevapladığında ve yazdığında haber veririz. Günde en fazla iki hatırlatma.';
 
   @override
   String get settingsPushDenied => 'Bildirimler kapalı';
@@ -2067,7 +2067,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsNotifReminderDetail =>
-      'Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.';
+      'Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.';
 
   @override
   String get settingsSectionPremium => 'Premium';
@@ -2118,11 +2118,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsDeleteConfirm => 'Hesabımı kalıcı olarak sil';
 
   @override
-  String get pushPromptTitle => 'Cevaplar açılınca haber verelim mi?';
+  String get pushPromptTitle => 'Partnerin cevaplayınca haber verelim mi?';
 
   @override
   String get pushPromptBody =>
-      'Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar\'dan istediğin zaman değiştirebilirsin.';
+      'Partnerin cevapladığında, yazdığında ve günün sorusu hazır olduğunda. Günde en fazla iki hatırlatma; Ayarlar\'dan istediğin zaman değiştirebilirsin.';
 
   @override
   String get pushPromptAllow => 'Bildirimleri aç';
@@ -4457,5 +4457,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'other': 'Belki yalnızca ikinizin bildiği bir yer?',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get settingsNotifReminderHour => 'Hatırlatma saati';
+
+  @override
+  String settingsNotifReminderAt(String hour) {
+    return '$hour.00';
   }
 }

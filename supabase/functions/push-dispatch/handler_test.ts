@@ -70,7 +70,7 @@ Deno.test('push-dispatch: FCM not configured -> 503 and the outbox is untouched'
   assertEquals(repo.pending.length, 1);
 });
 
-Deno.test('push-dispatch: renders localized copy from kind + first name; data is {kind, ref_id} only', async () => {
+Deno.test('push-dispatch: renders localized copy from kind + first name; data is {kind, ref_id, nid} only', async () => {
   const sender = new ScriptedSender();
   const { handler, repo } = setup([
     row({
@@ -93,15 +93,15 @@ Deno.test('push-dispatch: renders localized copy from kind + first name; data is
   const stats = await res.json();
   assertEquals([stats.claimed, stats.sent], [2, 2]);
   const byToken = Object.fromEntries(sender.sent.map((m) => [m.token, m]));
-  assertEquals(byToken['tok-tr'].body, 'Hilal bugünün sorusunu cevapladı.');
-  assertEquals(byToken['tok-en'].body, "Hilal answered today's question.");
+  assertEquals(byToken['tok-tr'].body, 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
+  assertEquals(byToken['tok-en'].body, 'Hilal left their answer. Answer too and both open together.');
   assertEquals(sender.sent.filter((m) => m.kind === 'daily_ready').map((m) => m.body), [
     'Bugünün sorusu hazır.',
   ]);
   assertEquals(byToken['tok-tr'].kind, 'partner_answered');
   assertEquals(byToken['tok-tr'].refId, '6f1c7d1e-0000-4000-8000-000000000001');
-  // Only kind, ref id, token and the rendered body ever reach the sender.
-  assertEquals(Object.keys(byToken['tok-tr']).sort(), ['body', 'kind', 'refId', 'token']);
+  // Only kind, ref id, outbox id, token and the rendered body ever reach the sender.
+  assertEquals(Object.keys(byToken['tok-tr']).sort(), ['body', 'kind', 'nid', 'refId', 'token']);
   assertEquals(repo.sent.sort(), [1, 2]);
 });
 
@@ -179,8 +179,8 @@ Deno.test('push-dispatch: end-to-end with the FCM v1 client (OAuth + UNREGISTERE
   assertEquals(repo.deleted, ['gone']);
   assertEquals(repo.sent, [1]);
   const sends = ff.callsTo(/messages:send/).map((c) => JSON.parse(c.body).message);
-  assertEquals(sends[1].data, { kind: 'partner_answered', ref_id: '6f1c7d1e-0000-4000-8000-000000000001' });
-  assertEquals(sends[1].notification, { body: 'Hilal bugünün sorusunu cevapladı.' });
+  assertEquals(sends[1].data, { kind: 'partner_answered', ref_id: '6f1c7d1e-0000-4000-8000-000000000001', nid: '1' });
+  assertEquals(sends[1].notification, { body: 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.' });
   const dump = JSON.stringify(log.lines);
   assert(!dump.includes('live') && !dump.includes('Hilal'), 'no tokens or names in logs');
 });

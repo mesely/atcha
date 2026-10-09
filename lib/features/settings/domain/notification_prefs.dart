@@ -12,7 +12,14 @@ class NotificationPrefs {
     this.messages = true,
     this.memories = true,
     this.reactions = true,
+    this.reminderHour = defaultReminderHour,
   });
+
+  /// The hour the daily reminder comes, local time (server default 20:00).
+  static const defaultReminderHour = 20;
+
+  /// The choices offered in Settings: morning, noon, early evening, evening.
+  static const reminderHours = [9, 13, 18, 20];
 
   factory NotificationPrefs.fromJson(Map<String, Object?> json) =>
       NotificationPrefs(
@@ -23,6 +30,10 @@ class NotificationPrefs {
         messages: json['messages'] != false,
         memories: json['memories'] != false,
         reactions: json['reactions'] != false,
+        reminderHour: switch (json['reminder_hour']) {
+          final int h when h >= 8 && h <= 22 => h,
+          _ => defaultReminderHour,
+        },
       );
 
   final bool dailyQuestion;
@@ -32,6 +43,7 @@ class NotificationPrefs {
   final bool messages;
   final bool memories;
   final bool reactions;
+  final int reminderHour;
 
   Map<String, Object?> toRow() => {
     'daily_question': dailyQuestion,
@@ -41,6 +53,7 @@ class NotificationPrefs {
     'messages': messages,
     'memories': memories,
     'reactions': reactions,
+    'reminder_hour': reminderHour,
   };
 
   NotificationPrefs copyWith({
@@ -51,6 +64,7 @@ class NotificationPrefs {
     bool? messages,
     bool? memories,
     bool? reactions,
+    int? reminderHour,
   }) => NotificationPrefs(
     dailyQuestion: dailyQuestion ?? this.dailyQuestion,
     partnerActivity: partnerActivity ?? this.partnerActivity,
@@ -59,6 +73,7 @@ class NotificationPrefs {
     messages: messages ?? this.messages,
     memories: memories ?? this.memories,
     reactions: reactions ?? this.reactions,
+    reminderHour: reminderHour ?? this.reminderHour,
   );
 
   @override
@@ -70,7 +85,8 @@ class NotificationPrefs {
       other.gentleReminder == gentleReminder &&
       other.messages == messages &&
       other.memories == memories &&
-      other.reactions == reactions;
+      other.reactions == reactions &&
+      other.reminderHour == reminderHour;
 
   @override
   int get hashCode => Object.hash(
@@ -81,5 +97,6 @@ class NotificationPrefs {
     messages,
     memories,
     reactions,
+    reminderHour,
   );
 }

@@ -200,6 +200,34 @@ class _NotificationSettingsScreenState
           )
         else
           Skeleton(child: SkeletonBox.lines(4, height: 18)),
+        if (p != null && p.dailyQuestion && p.gentleReminder) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+            child: Text(
+              l10n.settingsNotifReminderHour,
+              style: type.subhead.copyWith(
+                color: colors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Wrap(
+            spacing: AtchaSpace.sm,
+            runSpacing: AtchaSpace.sm,
+            children: [
+              for (final h in NotificationPrefs.reminderHours)
+                AtchaChip(
+                  label: l10n.settingsNotifReminderAt(
+                    h.toString().padLeft(2, '0'),
+                  ),
+                  selected: p.reminderHour == h,
+                  onPressed: () => _save(p.copyWith(reminderHour: h)),
+                ),
+            ],
+          ),
+        ],
         if (p != null && off) ...[
           const SizedBox(height: AtchaSpace.md),
           Padding(

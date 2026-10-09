@@ -4,8 +4,8 @@ import { firstName, normalizeLocale, PUSH_KINDS, pushTemplates, renderPushCopy }
 Deno.test('push copy: exact Turkish strings', () => {
   const tr = (k: Parameters<typeof renderPushCopy>[0]) => renderPushCopy(k, 'Hilal', 'tr');
   assertEquals(tr('daily_ready'), 'Bugünün sorusu hazır.');
-  assertEquals(tr('partner_answered'), 'Hilal bugünün sorusunu cevapladı.');
-  assertEquals(tr('reveal_ready'), 'Cevaplar açılmaya hazır.');
+  assertEquals(tr('partner_answered'), 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
+  assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.');
   assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
   assertEquals(tr('game_started'), 'Hilal yeni bir oyun başlattı.');
   assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
@@ -19,12 +19,12 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('partner_left'), 'Ortak alanınız kapatıldı.');
   assertEquals(tr('anniversary'), 'Bugün sizin için özel bir gün.');
   assertEquals(tr('milestone'), 'Yeni bir dönüm noktası.');
-  assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hâlâ açık.');
+  assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.');
   assertEquals(tr('premium_shared'), "Hilal Premium'u ikiniz için açtı.");
 });
 
 Deno.test('push copy: English strings exist for every kind and are natural', () => {
-  assertEquals(renderPushCopy('partner_answered', 'Can', 'en'), "Can answered today's question.");
+  assertEquals(renderPushCopy('partner_answered', 'Can', 'en'), 'Can left their answer. Answer too and both open together.');
   assertEquals(renderPushCopy('premium_shared', 'Can', 'en'), 'Can unlocked Premium for both of you.');
   for (const k of PUSH_KINDS) assert(renderPushCopy(k, 'Can', 'en').length > 5, k);
 });
@@ -80,14 +80,14 @@ Deno.test('push copy: renderer only accepts kind + name + locale and never leaks
   }
   // A display name is reduced to a first name; anything after it is dropped.
   const out = renderPushCopy('partner_answered', 'Hilal Seni çok seviyorum gizli cevap', 'tr');
-  assertEquals(out, 'Hilal bugünün sorusunu cevapladı.');
+  assertEquals(out, 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
   // Kinds without {name} never include it.
   assertEquals(renderPushCopy('daily_ready', 'Hilal', 'tr').includes('Hilal'), false);
 });
 
 Deno.test('push copy: name sanitising and fallbacks', () => {
-  assertEquals(renderPushCopy('partner_answered', null, 'tr'), 'Partnerin bugünün sorusunu cevapladı.');
-  assertEquals(renderPushCopy('partner_answered', '   ', 'en'), "Your partner answered today's question.");
+  assertEquals(renderPushCopy('partner_answered', null, 'tr'), 'Partnerin cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
+  assertEquals(renderPushCopy('partner_answered', '   ', 'en'), 'Your partner left their answer. Answer too and both open together.');
   assertEquals(firstName('  Ayşe\u0000‮ Nur '), 'Ayşe');
   assertEquals(firstName('{name}x'), 'name');
   assertEquals(firstName('Abcdefghijklmnopqrstuvwxyz0123'), 'Abcdefghijklmnopqrstuvwx');

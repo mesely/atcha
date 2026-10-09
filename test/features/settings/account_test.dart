@@ -502,6 +502,30 @@ void main() {
       expect(find.text('Bu telefonda açık'), findsOneWidget);
     });
 
+    testWidgets('the reminder hour is a choice of four and saves; off hides it', (
+      tester,
+    ) async {
+      final kit = AccountKit();
+      await pumpAccount(
+        tester,
+        kit,
+        const NotificationSettingsScreen(),
+        device: AtchaDevice.standard.withHeight(1600),
+      );
+      expect(find.text('Hatırlatma saati'), findsOneWidget);
+      for (final h in ['09.00', '13.00', '18.00', '20.00']) {
+        expect(find.text(h), findsOneWidget);
+      }
+      expect(kit.settings.prefs.reminderHour, 20);
+      await tester.tap(find.text('09.00'));
+      await tester.pump();
+      expect(kit.settings.prefs.reminderHour, 9);
+      expect(kit.settings.prefs.toRow()['reminder_hour'], 9);
+      await tester.tap(find.text('Günlük hatırlatmalar'));
+      await tester.pump();
+      expect(find.text('Hatırlatma saati'), findsNothing);
+    });
+
     testWidgets('denied: says where to turn it on; choices still save', (
       tester,
     ) async {

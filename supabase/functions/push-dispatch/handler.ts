@@ -60,7 +60,7 @@ async function deliver(
   const dead: string[] = [];
   for (const t of tokens) {
     const body = renderPushCopy(kind, row.partner_name, normalizeLocale(t.locale));
-    const r = await fcm.send({ token: t.token, body, kind, refId: row.ref_id });
+    const r = await fcm.send({ token: t.token, body, kind, refId: row.ref_id, nid: row.id });
     results.push(r);
     if (r === 'invalid') dead.push(t.token);
   }

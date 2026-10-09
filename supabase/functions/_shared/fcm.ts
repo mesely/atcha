@@ -1,8 +1,13 @@
 // Firebase Cloud Messaging HTTP v1 sender. APNs delivery goes through FCM
 // (upload the APNs auth key in Firebase project settings).
 //
-// Payload contract: a localized notification body plus data `{kind, ref_id}`.
-// Nothing else — no content, no names in data.
+// Payload contract: a localized notification body plus data `{kind, ref_id, nid}`
+// (nid = outbox row, so the app can report the open). Nothing else — no
+// content, no names in data.
+//
+// Priority and lifetime follow docs/research/deep-research-2026-10 report 3:
+// reminders are normal priority and expire at once (a stale reminder is worse
+// than none); what the partner just did is high priority with a short life.
 
 import { ConfigError, UpstreamError } from './errors.ts';
 import { GoogleTokenProvider, parseServiceAccount, SCOPE_FCM } from './google_auth.ts';
@@ -14,6 +19,17 @@ export interface FcmMessage {
   body: string;
   kind: string;
   refId: string | null;
+  /** The outbox row id, echoed back by the app when the push is opened. */
+  nid?: number;
+}
+
+const REMINDERS = ['daily_ready', 'gentle_reminder', 'daily_urgent'];
+
+/** Seconds a push may wait for a device that is offline. */
+export function pushTtlSeconds(kind: string): number {
+  if (REMINDERS.includes(kind)) return 0;
+  if (kind === 'partner_answered' || kind === 'reveal_ready') return 6 * 3600;
+  return 24 * 3600;
 }
 
 /**
@@ -39,14 +55,29 @@ export function fcmProjectFromEnv(env: EnvGetter): { projectId: string; json: st
 }
 
 export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
-  const reminder = ['daily_ready', 'gentle_reminder', 'daily_urgent'].includes(msg.kind);
+  const reminder = REMINDERS.includes(msg.kind);
+  const ttl = pushTtlSeconds(msg.kind);
   return {
     message: {
       token: msg.token,
       notification: { body: msg.body },
-      data: { kind: msg.kind, ref_id: msg.refId ?? '' },
-      android: { priority: 'high', ttl: reminder ? '0s' : '86400s', ...(reminder ? { collapse_key: 'daily-reminder', notification: { tag: 'daily-reminder' } } : {}) },
-      apns: { headers: { 'apns-priority': '10', ...(reminder ? { 'apns-expiration': '0', 'apns-collapse-id': 'daily-reminder' } : {}) }, payload: { aps: { sound: 'default' } } },
+      data: { kind: msg.kind, ref_id: msg.refId ?? '', nid: msg.nid == null ? '' : String(msg.nid) },
+      android: {
+        // High priority only for something the partner just did; FCM demotes
+        // apps whose high-priority pushes are not user-visible social events.
+        priority: reminder ? 'normal' : 'high',
+        ttl: `${ttl}s`,
+        ...(reminder ? { collapse_key: 'daily-reminder', notification: { tag: 'daily-reminder' } } : {}),
+      },
+      apns: {
+        headers: {
+          'apns-priority': reminder ? '5' : '10',
+          ...(reminder
+            ? { 'apns-expiration': '0', 'apns-collapse-id': 'daily-reminder' }
+            : { 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl) }),
+        },
+        payload: { aps: { sound: 'default' } },
+      },
     },
   };
 }

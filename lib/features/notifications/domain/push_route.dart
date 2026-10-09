@@ -1,9 +1,9 @@
 import '../../question/data/answer_repository.dart' show isItemId;
 
-/// A tapped notification's data payload (`{kind, ref_id}`), nothing else:
-/// copy is rendered on the server and content never travels in a push.
+/// A tapped notification's data payload (`{kind, ref_id, nid}`), nothing
+/// else: copy is rendered on the server and content never travels in a push.
 class PushTap {
-  const PushTap({required this.kind, this.refId});
+  const PushTap({required this.kind, this.refId, this.nid});
 
   factory PushTap.fromData(Map<String, Object?> data) => PushTap(
     kind: (data['kind'] as String?) ?? '',
@@ -11,10 +11,18 @@ class PushTap {
       final String s when s.isNotEmpty => s,
       _ => null,
     },
+    nid: switch (data['nid']) {
+      final String s => int.tryParse(s),
+      final int n => n,
+      _ => null,
+    },
   );
 
   final String kind;
   final String? refId;
+
+  /// The server's outbox row, so the open can be reported back.
+  final int? nid;
 }
 
 /// Where a tapped notification opens. Unknown kinds and malformed ids land

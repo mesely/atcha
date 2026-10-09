@@ -3257,7 +3257,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPushAllowDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Sadece işine yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir.'**
+  /// **'Partnerin cevapladığında ve yazdığında haber veririz. Günde en fazla iki hatırlatma.'**
   String get settingsPushAllowDetail;
 
   /// No description provided for @settingsPushDenied.
@@ -3317,7 +3317,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotifReminderDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplamadıysan 10.00–22.00 arasında yaklaşık iki saatte bir. Yeni hesaplarda açık.'**
+  /// **'Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.'**
   String get settingsNotifReminderDetail;
 
   /// No description provided for @settingsSectionPremium.
@@ -3413,13 +3413,13 @@ abstract class AppLocalizations {
   /// No description provided for @pushPromptTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplar açılınca haber verelim mi?'**
+  /// **'Partnerin cevaplayınca haber verelim mi?'**
   String get pushPromptTitle;
 
   /// No description provided for @pushPromptBody.
   ///
   /// In tr, this message translates to:
-  /// **'Sadece işe yarayanlar: soru hazır, partnerin cevapladı, cevaplar açılabilir. Ayarlar\'dan istediğin zaman değiştirebilirsin.'**
+  /// **'Partnerin cevapladığında, yazdığında ve günün sorusu hazır olduğunda. Günde en fazla iki hatırlatma; Ayarlar\'dan istediğin zaman değiştirebilirsin.'**
   String get pushPromptBody;
 
   /// No description provided for @pushPromptAllow.
@@ -7147,6 +7147,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{key, select, s0{Belki sabaha kadar konuştuğunuz o gece?} s1{Belki ona âşık olduğunu ilk hissettiğin gün?} s2{Belki birlikte en çok güldüğünüz akşam?} s3{Belki birlikte çıktığınız ilk yolculuk?} s4{Belki yağmura yakalandığınız o gün?} s5{Belki birlikte pişirdiğiniz ilk yemek?} s6{Belki bir şarkının artık sizin olduğu an?} other{Belki yalnızca ikinizin bildiği bir yer?}}'**
   String memoriesSuggestion(String key);
+
+  /// No description provided for @settingsNotifReminderHour.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma saati'**
+  String get settingsNotifReminderHour;
+
+  /// No description provided for @settingsNotifReminderAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hour}.00'**
+  String settingsNotifReminderAt(String hour);
 }
 
 class _AppLocalizationsDelegate

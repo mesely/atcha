@@ -526,7 +526,7 @@
   "settingsFlirtyMutual": "You've both turned them on. Flirty questions can appear.",
   "settingsSectionNotifications": "Notifications",
   "settingsPushAllow": "Allow notifications",
-  "settingsPushAllowDetail": "Only the useful ones: the question is ready, your partner answered, answers can open.",
+  "settingsPushAllowDetail": "We tell you when your partner answers or writes. At most two reminders a day.",
   "settingsPushDenied": "Notifications are off",
   "settingsPushDeniedDetail": "You can turn them on for Atcha HS in your phone's settings.",
   "settingsPushUnavailable": "Notifications could not connect",
@@ -536,7 +536,7 @@
   "settingsNotifPartnerDetail": "When they answer, when answers can open, when it's your turn in a game.",
   "settingsNotifMilestones": "Important days",
   "settingsNotifReminder": "Daily reminders",
-  "settingsNotifReminderDetail": "About every two hours, 10:00–22:00, until you answer. On for new accounts.",
+  "settingsNotifReminderDetail": "Once at your chosen hour; if you pick morning or noon, once more in the evening. Never more than two a day, and none once either of you has answered.",
   "settingsSectionPremium": "Premium",
   "settingsPremium": "Atcha Premium",
   "settingsPremiumOn": "On",
@@ -552,8 +552,8 @@
   "settingsDeleteBody": "Your account and your shared space are deleted for good: answers, games, memories and photos. Your partner will see the space was closed. If you have a subscription, cancel it separately in your store settings. This can't be undone.",
   "settingsDeleteWord": "delete",
   "settingsDeleteConfirm": "Delete my account for good",
-  "pushPromptTitle": "Should we let you know when answers open?",
-  "pushPromptBody": "Only what's useful: the question is ready, your partner answered, answers can open. Change it any time in Settings.",
+  "pushPromptTitle": "Should we tell you when your partner answers?",
+  "pushPromptBody": "When your partner answers or writes, and when today's question is ready. At most two reminders a day; change it any time in Settings.",
   "pushPromptAllow": "Turn on notifications",
   "pushPromptLater": "Not now",
   "sessionResultsJudging": "The guesses are open.",
@@ -1257,6 +1257,15 @@
   "@memoriesSuggestion": {
     "placeholders": {
       "key": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotifReminderHour": "Reminder time",
+  "settingsNotifReminderAt": "{hour}:00",
+  "@settingsNotifReminderAt": {
+    "placeholders": {
+      "hour": {
         "type": "String"
       }
     }

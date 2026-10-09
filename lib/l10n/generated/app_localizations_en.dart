@@ -2056,7 +2056,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPushAllowDetail =>
-      'Only the useful ones: the question is ready, your partner answered, answers can open.';
+      'We tell you when your partner answers or writes. At most two reminders a day.';
 
   @override
   String get settingsPushDenied => 'Notifications are off';
@@ -2090,7 +2090,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsNotifReminderDetail =>
-      'About every two hours, 10:00–22:00, until you answer. On for new accounts.';
+      'Once at your chosen hour; if you pick morning or noon, once more in the evening. Never more than two a day, and none once either of you has answered.';
 
   @override
   String get settingsSectionPremium => 'Premium';
@@ -2141,11 +2141,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDeleteConfirm => 'Delete my account for good';
 
   @override
-  String get pushPromptTitle => 'Should we let you know when answers open?';
+  String get pushPromptTitle => 'Should we tell you when your partner answers?';
 
   @override
   String get pushPromptBody =>
-      'Only what\'s useful: the question is ready, your partner answered, answers can open. Change it any time in Settings.';
+      'When your partner answers or writes, and when today\'s question is ready. At most two reminders a day; change it any time in Settings.';
 
   @override
   String get pushPromptAllow => 'Turn on notifications';
@@ -4521,5 +4521,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'other': 'Maybe a place only you two know?',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get settingsNotifReminderHour => 'Reminder time';
+
+  @override
+  String settingsNotifReminderAt(String hour) {
+    return '$hour:00';
   }
 }

@@ -12,18 +12,35 @@ const fcmError = (status: number, grpc: string, errorCode?: string, message = 'x
   },
 });
 
-Deno.test('fcm: payload carries body + data {kind, ref_id} only', () => {
+Deno.test('fcm: payload carries body + data {kind, ref_id, nid} only', () => {
   const p = buildFcmPayload({
     token: 'tok',
     body: 'Bugünün sorusu hazır.',
     kind: 'daily_ready',
     refId: null,
+    nid: 42,
   });
   const m = p.message as Record<string, Record<string, unknown>>;
-  assertEquals(m.data, { kind: 'daily_ready', ref_id: '' });
+  assertEquals(m.data, { kind: 'daily_ready', ref_id: '', nid: '42' });
   assertEquals(m.android.ttl, '0s');
+  assertEquals(m.android.priority, 'normal', 'reminders are not urgent');
   assertEquals(m.notification, { body: 'Bugünün sorusu hazır.' });
   assertEquals(Object.keys(m).sort(), ['android', 'apns', 'data', 'notification', 'token']);
+});
+
+Deno.test('fcm: partner events are high priority with a short life; messages last a day', () => {
+  const answered = buildFcmPayload({ token: 't', body: 'b', kind: 'partner_answered', refId: 'r' })
+    .message as Record<string, Record<string, unknown>>;
+  assertEquals(answered.android.priority, 'high');
+  assertEquals(answered.android.ttl, '21600s');
+  assertEquals((answered.apns.headers as Record<string, string>)['apns-priority'], '10');
+  const message = buildFcmPayload({ token: 't', body: 'b', kind: 'discussion_message', refId: 'r' })
+    .message as Record<string, Record<string, unknown>>;
+  assertEquals(message.android.ttl, '86400s');
+  const evening = buildFcmPayload({ token: 't', body: 'b', kind: 'daily_urgent', refId: null })
+    .message as Record<string, Record<string, unknown>>;
+  assertEquals(evening.android.priority, 'normal');
+  assertEquals(evening.android.ttl, '0s');
 });
 
 Deno.test('fcm: error classification', () => {

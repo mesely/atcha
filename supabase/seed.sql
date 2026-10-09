@@ -31,7 +31,7 @@ on conflict (id) do update set
   category = excluded.category;
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- Content packs. Free: gunluk (daily pool), eglenceli, romantik, anilar, derin, iletisim.
+-- Content packs. Free: gunluk (daily pool), eglenceli, romantik, anilar, derin, iletisim, flortoz (20261008000500).
 -- ─────────────────────────────────────────────────────────────────────────────
 insert into public.content_packs (id, title, description, tone, is_premium, sort_order, is_active, art) values
   ('gunluk', '{"tr": "Günlük", "en": "Daily"}'::jsonb, '{"tr": "Her gün başka bir bahane: bir soru, küçük bir tahmin, kısa bir sohbet.", "en": "A new reason each day: a question, a little prediction, a short conversation."}'::jsonb, 'light', false, 0, true, 'coffee'),
@@ -49,7 +49,7 @@ insert into public.content_packs (id, title, description, tone, is_premium, sort
   ('kariyer', '{"tr": "Kariyer", "en": "Career"}'::jsonb, '{"tr": "İş, okul, yoğun haftalar ve planları birbirine uydurmak.", "en": "Work, school, busy weeks and fitting your plans together."}'::jsonb, 'deep', true, 120, true, 'train'),
   ('evlilik', '{"tr": "Evlilik", "en": "Marriage"}'::jsonb, '{"tr": "Beklentiler, düğün hayalleri ve \"bir gün\" soruları.", "en": "Expectations, wedding dreams and \"someday\" questions."}'::jsonb, 'deep', true, 130, true, 'flower'),
   ('kiskanclik', '{"tr": "Kıskançlık", "en": "Jealousy"}'::jsonb, '{"tr": "Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.", "en": "Who minds what, and how much. No judgment, just curiosity."}'::jsonb, 'deep', true, 140, true, 'puzzle'),
-  ('flortoz', '{"tr": "Flörtöz", "en": "Flirty"}'::jsonb, '{"tr": "Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.", "en": "A little bold, a little shy. Only if you both want it."}'::jsonb, 'flirty', true, 150, true, 'wine')
+  ('flortoz', '{"tr": "Flörtöz", "en": "Flirty"}'::jsonb, '{"tr": "Biraz cesur, biraz utangaç. Sadece ikiniz de isterseniz.", "en": "A little bold, a little shy. Only if you both want it."}'::jsonb, 'flirty', false, 150, true, 'wine')
 on conflict (id) do update set
   title = excluded.title, description = excluded.description, tone = excluded.tone,
   is_premium = excluded.is_premium, sort_order = excluded.sort_order, is_active = excluded.is_active,
