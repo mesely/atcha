@@ -4,7 +4,10 @@ import { firstName, normalizeLocale, PUSH_KINDS, pushTemplates, renderPushCopy }
 Deno.test('push copy: exact Turkish strings', () => {
   const tr = (k: Parameters<typeof renderPushCopy>[0]) => renderPushCopy(k, 'Hilal', 'tr');
   assertEquals(tr('daily_ready'), 'Bugünün sorusu hazır.');
-  assertEquals(tr('partner_answered'), 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
+  assertEquals(
+    tr('partner_answered'),
+    'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+  );
   assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.');
   assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
   assertEquals(tr('game_started'), 'Hilal yeni bir oyun başlattı.');
@@ -24,7 +27,10 @@ Deno.test('push copy: exact Turkish strings', () => {
 });
 
 Deno.test('push copy: English strings exist for every kind and are natural', () => {
-  assertEquals(renderPushCopy('partner_answered', 'Can', 'en'), 'Can left their answer. Answer too and both open together.');
+  assertEquals(
+    renderPushCopy('partner_answered', 'Can', 'en'),
+    'Can left their answer. Answer too and both open together.',
+  );
   assertEquals(renderPushCopy('premium_shared', 'Can', 'en'), 'Can unlocked Premium for both of you.');
   for (const k of PUSH_KINDS) assert(renderPushCopy(k, 'Can', 'en').length > 5, k);
 });
@@ -49,7 +55,11 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'anniversary',
     'milestone',
     'gentle_reminder',
-    'premium_shared', 'daily_urgent', 'discussion_message', 'memory_added', 'memory_message',
+    'premium_shared',
+    'daily_urgent',
+    'discussion_message',
+    'memory_added',
+    'memory_message',
   ];
   assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
   for (const k of PUSH_KINDS) {
@@ -86,8 +96,14 @@ Deno.test('push copy: renderer only accepts kind + name + locale and never leaks
 });
 
 Deno.test('push copy: name sanitising and fallbacks', () => {
-  assertEquals(renderPushCopy('partner_answered', null, 'tr'), 'Partnerin cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
-  assertEquals(renderPushCopy('partner_answered', '   ', 'en'), 'Your partner left their answer. Answer too and both open together.');
+  assertEquals(
+    renderPushCopy('partner_answered', null, 'tr'),
+    'Partnerin cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+  );
+  assertEquals(
+    renderPushCopy('partner_answered', '   ', 'en'),
+    'Your partner left their answer. Answer too and both open together.',
+  );
   assertEquals(firstName('  Ayşe\u0000‮ Nur '), 'Ayşe');
   assertEquals(firstName('{name}x'), 'name');
   assertEquals(firstName('Abcdefghijklmnopqrstuvwxyz0123'), 'Abcdefghijklmnopqrstuvwx');

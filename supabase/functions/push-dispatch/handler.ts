@@ -66,7 +66,13 @@ async function deliver(
   }
   // Delivered to at least one device, or nothing left worth retrying.
   if (results.includes('ok')) return { outcome: 'sent', deadTokens: dead, status: 'sent' };
-  if (!results.includes('retry')) return { outcome: 'skipped', deadTokens: dead, status: results.every((r) => r === 'invalid') ? 'invalid_token' : 'failed' };
+  if (!results.includes('retry')) {
+    return {
+      outcome: 'skipped',
+      deadTokens: dead,
+      status: results.every((r) => r === 'invalid') ? 'invalid_token' : 'failed',
+    };
+  }
   return { outcome: 'deferred', deadTokens: dead };
 }
 
