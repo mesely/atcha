@@ -83,31 +83,126 @@ def parse_tuple(sql: str, i: int) -> tuple[list[object], int]:
         raise ValueError(f'unexpected {sql[i:i + 40]!r}')
 
 
+def parse_string(sql: str, i: int) -> tuple[str, int]:
+    """A standard SQL string literal ('' is a quote) starting at sql[i]."""
+    assert sql[i] == "'"
+    j = i + 1
+    out = []
+    while True:
+        if j >= len(sql):
+            raise ValueError(f'unterminated string at {sql[i:i + 40]!r}')
+        if sql[j] == "'":
+            if sql.startswith("''", j):
+                out.append("'")
+                j += 2
+                continue
+            return ''.join(out), j + 1
+        out.append(sql[j])
+        j += 1
+
+
+def parse_array_literal(text: str) -> list[str | None]:
+    """A one-dimensional PostgreSQL array literal such as '{a,"b, c",NULL}'.
+
+    Follows the array input rules: elements are separated by commas,
+    double quotes protect commas, braces and spaces, a backslash escapes the
+    next character inside or outside quotes, an unquoted NULL is a null and
+    whitespace around unquoted elements is dropped. Nested arrays and
+    anything malformed raise ValueError.
+    """
+    s = text.strip()
+    if len(s) < 2 or s[0] != '{' or s[-1] != '}':
+        raise ValueError(f'not an array literal: {text!r}')
+    body = s[1:-1]
+    if not body.strip():
+        return []
+    items: list[str | None] = []
+    i, n = 0, len(body)
+    while True:
+        while i < n and body[i].isspace():
+            i += 1
+        out: list[str] = []
+        quoted = False
+        if i < n and body[i] == '"':
+            quoted = True
+            i += 1
+            while True:
+                if i >= n:
+                    raise ValueError(f'unterminated quote in {text!r}')
+                c = body[i]
+                if c == '\\':
+                    if i + 1 >= n:
+                        raise ValueError(f'dangling backslash in {text!r}')
+                    out.append(body[i + 1])
+                    i += 2
+                elif c == '"':
+                    i += 1
+                    break
+                else:
+                    out.append(c)
+                    i += 1
+            while i < n and body[i].isspace():
+                i += 1
+        else:
+            while i < n and body[i] != ',':
+                c = body[i]
+                if c in '{}"':
+                    raise ValueError(f'unexpected {c!r} in {text!r}')
+                if c == '\\':
+                    if i + 1 >= n:
+                        raise ValueError(f'dangling backslash in {text!r}')
+                    out.append(body[i + 1])
+                    i += 2
+                    continue
+                out.append(c)
+                i += 1
+        element = ''.join(out)
+        if not quoted:
+            element = element.strip()
+            if not element:
+                raise ValueError(f'empty element in {text!r}')
+        items.append(None if not quoted and element.upper() == 'NULL' else element)
+        if i >= n:
+            return items
+        if body[i] != ',':
+            raise ValueError(f'expected , in {text!r} at {body[i:i + 20]!r}')
+        i += 1
+
+
 def parse_value(sql: str, i: int) -> tuple[object, int]:
     if sql[i] == "'":
-        j = i + 1
-        out = []
-        while True:
-            if sql[j] == "'":
-                if sql[j + 1] == "'":
-                    out.append("'")
-                    j += 2
-                    continue
-                j += 1
-                break
-            out.append(sql[j])
-            j += 1
-        text = ''.join(out)
+        text, j = parse_string(sql, i)
         if sql.startswith('::jsonb', j):
             return json.loads(text), j + len('::jsonb')
         if sql.startswith('::text[]', j):
-            return [x for x in text.strip('{}').split(',') if x], j + len('::text[]')
+            return parse_array_literal(text), j + len('::text[]')
         return text, j
     if sql.startswith('array[', i):
-        j = sql.index(']', i)
-        inner = sql[i + len('array['):j]
-        items = [s.strip().strip("'") for s in inner.split(',') if s.strip()]
-        j += 1
+        # array['a', 'b']::text[]: SQL literals (or null) separated by commas.
+        j = i + len('array[')
+        items: list[object] = []
+        while True:
+            while sql[j].isspace():
+                j += 1
+            if sql[j] == ']' and not items:
+                j += 1
+                break
+            if sql[j] == "'":
+                item, j = parse_string(sql, j)
+            elif sql.startswith('null', j):
+                item, j = None, j + len('null')
+            else:
+                raise ValueError(f'unsupported array element {sql[j:j + 40]!r}')
+            items.append(item)
+            while sql[j].isspace():
+                j += 1
+            if sql[j] == ',':
+                j += 1
+                continue
+            if sql[j] == ']':
+                j += 1
+                break
+            raise ValueError(f'unexpected {sql[j:j + 40]!r} in array')
         if sql.startswith('::text[]', j):
             j += len('::text[]')
         return items, j
