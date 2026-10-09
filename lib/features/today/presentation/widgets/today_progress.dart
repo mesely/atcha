@@ -13,41 +13,50 @@ enum TodayStep {
   both,
 }
 
-/// "2/3" above Today's cards: how many of the three you have finished.
+/// One natural sentence about the viewer's remaining activities.
+String todaySummary(List<TodayStep> steps, {bool english = false}) {
+  final left = [
+    for (var i = 0; i < steps.length; i++)
+      if (steps[i] == TodayStep.open) i,
+  ];
+  if (left.isEmpty) {
+    return english
+        ? "You finished today's activities."
+        : 'Bugünün etkinliklerini tamamladınız.';
+  }
+  if (english) {
+    return switch (left.join(',')) {
+      '0' => 'Today’s question is waiting for you.',
+      '1' => 'Today’s quiz is waiting for you.',
+      '2' => 'The game is waiting for you.',
+      '1,2' => 'Answer the quiz and play the game.',
+      '0,1' => 'Today’s question and quiz are waiting for you.',
+      '0,2' => 'Today’s question and game are waiting for you.',
+      _ => 'Today’s question, quiz and game are ready.',
+    };
+  }
+  return switch (left.join(',')) {
+    '0' => 'Günün sorusu sizi bekliyor.',
+    '1' => 'Bugünün quiz’i sizi bekliyor.',
+    '2' => 'Oyun sizi bekliyor.',
+    '1,2' => 'Quiz ve oyunu cevaplayın.',
+    '0,1' => 'Günün sorusu ve quiz sizi bekliyor.',
+    '0,2' => 'Günün sorusu ve oyun sizi bekliyor.',
+    _ => 'Bugünün sorusu, quiz ve oyun hazır.',
+  };
+}
+
 class TodayProgressLabel extends StatelessWidget {
   const TodayProgressLabel({super.key, required this.steps});
-
   final List<TodayStep> steps;
-
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final done = steps.where((s) => s != TodayStep.open).length;
-    final together = steps.where((s) => s == TodayStep.both).length;
-    return Semantics(
-      label: l10n.todayProgressSemantics(done, steps.length, together),
-      excludeSemantics: true,
-      child: Wrap(
-        spacing: AtchaSpace.sm,
-        children: [
-          Text(
-            l10n.todayProgress(done, steps.length),
-            style: context.type.footnote.copyWith(
-              color: context.colors.textSecondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          if (together > 0)
-            Text(
-              l10n.todayProgressTogether(together),
-              style: context.type.footnote.copyWith(
-                color: context.colors.textTertiary,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Text(
+    todaySummary(
+      steps,
+      english: Localizations.localeOf(context).languageCode == 'en',
+    ),
+    style: context.type.footnote.copyWith(color: context.colors.textSecondary),
+  );
 }
 
 /// One of Today's cards with its piece of the vertical progress rail on the

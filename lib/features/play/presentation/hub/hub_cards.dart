@@ -51,7 +51,7 @@ class ThemeCard extends StatelessWidget {
               object: AtchaObject.forPack(pack.id),
               world: context.colors.family(AtchaFamily.predict),
               objectSize: panelHeight * 0.86,
-              dimmed: pack.locked,
+              glyph: true,
               child: pack.locked
                   ? const Positioned(
                       top: AtchaSpace.sm,

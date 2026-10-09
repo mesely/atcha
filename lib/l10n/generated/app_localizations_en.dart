@@ -4347,7 +4347,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayRoundDone => 'Results are open · Talk';
+  String get todayRoundDone => 'Results open';
 
   @override
   String todayRoundDoneTalk(int count) {

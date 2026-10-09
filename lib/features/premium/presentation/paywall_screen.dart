@@ -140,7 +140,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         _purchaseReturned = true;
         unawaited(
           Future<void>.delayed(const Duration(milliseconds: 900), () {
-            if (mounted && (ModalRoute.of(context)?.isCurrent ?? false) && Navigator.of(context).canPop()) {
+            if (mounted &&
+                (ModalRoute.of(context)?.isCurrent ?? false) &&
+                Navigator.of(context).canPop()) {
               Navigator.of(context).pop(true);
             }
           }),

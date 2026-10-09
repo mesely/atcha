@@ -239,14 +239,14 @@ class AtchaTones {
     inkTop: Color(0xFF7A2042),
     inkBottom: Color(0xFF4A1028),
     worlds: {
-      AtchaFamily.predict: (Color(0xFFE6A8D2), Color(0xFF632E44)),
-      AtchaFamily.whoMore: (Color(0xFFF4A9BA), Color(0xFF662E40)),
-      AtchaFamily.wouldYouRather: (Color(0xFFF0C890), Color(0xFF653437)),
-      AtchaFamily.thisOrThat: (Color(0xFFF5AA88), Color(0xFF662E36)),
-      AtchaFamily.whatWouldYouDo: (Color(0xFFCDB0E6), Color(0xFF5E2F48)),
-      AtchaFamily.redGreen: (Color(0xFFAED2AB), Color(0xFF58363D)),
-      AtchaFamily.guess: (Color(0xFFA7D2CF), Color(0xFF563644)),
-      AtchaFamily.guides: (Color(0xFFEEDDCF), Color(0xFF643844)),
+      AtchaFamily.predict: (Color(0xFFE1BCC5), Color(0xFF51303D)),
+      AtchaFamily.whoMore: (Color(0xFFE5B8C0), Color(0xFF55313E)),
+      AtchaFamily.wouldYouRather: (Color(0xFFE4C9A9), Color(0xFF56383B)),
+      AtchaFamily.thisOrThat: (Color(0xFFE2B9AC), Color(0xFF57343C)),
+      AtchaFamily.whatWouldYouDo: (Color(0xFFDCC0CA), Color(0xFF53343F)),
+      AtchaFamily.redGreen: (Color(0xFFDBC6B8), Color(0xFF52343C)),
+      AtchaFamily.guess: (Color(0xFFD9C6BF), Color(0xFF503640)),
+      AtchaFamily.guides: (Color(0xFFEEDDCF), Color(0xFF563640)),
     },
   );
 
@@ -303,13 +303,13 @@ class AtchaTones {
     inkTop: Color(0xFFA65A14),
     inkBottom: Color(0xFF7A400B),
     worlds: {
-      AtchaFamily.predict: (Color(0xFFA23D6B), Color(0xFFF9DDEA)),
-      AtchaFamily.whoMore: (Color(0xFFAE4430), Color(0xFFFDE0D2)),
-      AtchaFamily.wouldYouRather: (Color(0xFF865800), Color(0xFFFCEAB4)),
+      AtchaFamily.predict: (Color(0xFF8A543E), Color(0xFFFAE8D8)),
+      AtchaFamily.whoMore: (Color(0xFF92523C), Color(0xFFFDE0D2)),
+      AtchaFamily.wouldYouRather: (Color(0xFF7F5D2C), Color(0xFFFCEAB4)),
       AtchaFamily.thisOrThat: (Color(0xFFA04F12), Color(0xFFFDE3C6)),
-      AtchaFamily.whatWouldYouDo: (Color(0xFF6B4596), Color(0xFFEEE3F7)),
-      AtchaFamily.redGreen: (Color(0xFF4C6A2A), Color(0xFFE5EFD2)),
-      AtchaFamily.guess: (Color(0xFF2F6A60), Color(0xFFDAF0E9)),
+      AtchaFamily.whatWouldYouDo: (Color(0xFF875B3C), Color(0xFFF5E6D6)),
+      AtchaFamily.redGreen: (Color(0xFF805D37), Color(0xFFF5E9D7)),
+      AtchaFamily.guess: (Color(0xFF825E48), Color(0xFFF6E8DB)),
       AtchaFamily.guides: (Color(0xFF7A5A2E), Color(0xFFF6EAD5)),
     },
   );
@@ -400,7 +400,7 @@ abstract final class AtchaPalette {
   static const Color wine500 = Color(0xFFB4345A);
 
   // Rose: the partner, warmth, reactions.
-  static const Color rose300 = Color(0xFFF4A9BA);
+  static const Color rose300 = Color(0xFFE5B8C0);
   static const Color rose200 = Color(0xFFF9CBD5);
   static const Color blush100 = Color(0xFFFDE7EA);
 
@@ -413,7 +413,7 @@ abstract final class AtchaPalette {
   static const Color ivory200 = Color(0xFFEEDDCF);
 
   // Accents, used deliberately.
-  static const Color champagne = Color(0xFFF0C890);
+  static const Color champagne = Color(0xFFE4C9A9);
   static const Color sage = Color(0xFFA9CEA7);
   static const Color terracotta = Color(0xFFF39478);
 
@@ -753,13 +753,13 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
 
   /// Today invitation surfaces, shared with the Figma implementation reference.
   Color get todayQuestion =>
-      isLight ? const Color(0xFFFFFDF5) : const Color(0xFFFBE5EA);
+      isLight ? const Color(0xFFFFFDF5) : const Color(0xFFEDD3D5);
   Color get todayQuestionAccent =>
       isLight ? const Color(0xFF963D25) : const Color(0xFFA82956);
   Color get todayQuiz =>
-      isLight ? const Color(0xFFF7E9D4) : const Color(0xFF64384D);
+      isLight ? const Color(0xFFF7E9D4) : const Color(0xFF56323F);
   Color get todayGame =>
-      isLight ? const Color(0xFFFADEC9) : const Color(0xFF6B343E);
+      isLight ? const Color(0xFFFADEC9) : const Color(0xFF59343E);
 
   /// The world of a game family.
   AtchaFamilyWorld family(AtchaFamily family) {

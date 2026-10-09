@@ -2810,7 +2810,7 @@
       }
     }
   },
-  "todayRoundDone": "Sonuçlar açık · Konuşun",
+  "todayRoundDone": "Sonuçlar açık",
   "todayRoundDoneTalk": "Sonuçlar açık · {count} mesaj",
   "@todayRoundDoneTalk": {
     "placeholders": {

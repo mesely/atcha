@@ -278,7 +278,7 @@ class GuideRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Opacity(
-              opacity: guide.locked ? 0.6 : 1,
+              opacity: 1,
               child: Padding(
                 padding: const EdgeInsets.only(top: AtchaSpace.xs),
                 child: ObjectGlyph(

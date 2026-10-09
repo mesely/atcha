@@ -149,7 +149,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           child: ArtPanel(
             object: guideObject(art, category),
             glyph: true,
-            world: panelWorld(context, art.isEmpty ? category.name : art),
+            world: guidesWorld(context),
             objectSize: 190,
             borderRadius: AtchaRadius.xlAll,
           ),

@@ -45,15 +45,9 @@ class DailyRoundCard extends StatelessWidget {
     final state = r.state;
     final status = switch (state) {
       DailyRoundState.yourTurn when r.myAnswered == 0 => l10n.playStart,
-      DailyRoundState.yourTurn => l10n.todayRoundContinue(
-        r.myAnswered,
-        r.total,
-      ),
+      DailyRoundState.yourTurn => l10n.commonContinue,
       DailyRoundState.waitingForPartner => l10n.todayRoundWaiting(partnerName),
-      DailyRoundState.done =>
-        r.messageCount > 0
-            ? l10n.todayRoundDoneTalk(r.messageCount)
-            : l10n.todayRoundDone,
+      DailyRoundState.done => l10n.todayRoundDone,
     };
     final art = SizedBox(
       width: 56,
@@ -90,7 +84,13 @@ class DailyRoundCard extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: locked
           ? l10n.todayLockedSemantics([label, family, ?topic].join('. '))
-          : [label, family, ?topic, status].join('. '),
+          : [
+              label,
+              family,
+              ?topic,
+              status,
+              if (r.unreadCount > 0) '${r.unreadCount} yeni mesaj',
+            ].join('. '),
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       pressScale: context.motion.pressScaleSubtle,
@@ -111,21 +111,7 @@ class DailyRoundCard extends StatelessWidget {
               children: [
                 Expanded(child: Eyebrow(label, color: colors.textPrimary)),
                 const SizedBox(width: 8),
-                if (locked)
-                  const AtchaPlusPill(dense: true)
-                else
-                  Text(
-                    quiz
-                        ? l10n.todayQuizSteps(
-                            (ordinal ?? 2).toString().padLeft(2, '0'),
-                            r.total,
-                          )
-                        : l10n.todayGameSteps(
-                            (ordinal ?? 3).toString().padLeft(2, '0'),
-                            r.total,
-                          ),
-                    style: type.caption.copyWith(color: colors.textPrimary),
-                  ),
+                if (locked) const AtchaPlusPill(dense: true),
               ],
             ),
             const SizedBox(height: 8),
@@ -141,6 +127,13 @@ class DailyRoundCard extends StatelessWidget {
                   Expanded(child: words),
                 ],
               ),
+            if (r.unreadCount > 0) ...[
+              const SizedBox(height: 6),
+              Text(
+                '${r.unreadCount} yeni mesaj',
+                style: type.footnote.copyWith(color: colors.textSecondary),
+              ),
+            ],
             const SizedBox(height: 8),
             Row(
               children: [

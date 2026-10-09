@@ -14,6 +14,7 @@ import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/presentation/push_prompt.dart';
+import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
@@ -21,6 +22,7 @@ import '../../question/presentation/answer_intent.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../domain/daily_insight.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -267,10 +269,20 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                     720) ...[
                                   const TodayGap(min: 8, max: 14),
                                   Text(
-                                    context.l10n.todayIntimateGreeting,
+                                    dailyInsight(
+                                      coupleId: session?.couple?.id ?? '',
+                                      day:
+                                          view?.payload.day ??
+                                          ref.read(clockProvider)(),
+                                      topic: item?.packId,
+                                      english:
+                                          Localizations.localeOf(context)
+                                              .languageCode ==
+                                          'en',
+                                    ),
                                     style: context.type.moment.copyWith(
-                                      fontSize: 22,
-                                      height: 28 / 22,
+                                      fontSize: 15,
+                                      height: 21 / 15,
                                       letterSpacing: 0,
                                       color: context.colors.textPrimary,
                                     ),
@@ -362,7 +374,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
     final label = switch (card.stage) {
       TodayStage.bothAnswered => l10n.todayReveal,
-      TodayStage.revealed || TodayStage.reacted => l10n.navDiscuss,
+      TodayStage.revealed || TodayStage.reacted => l10n.todayRoundDone,
       _ when card.myAnswered => l10n.todayRoundWaiting(partnerName),
       _ when card.partnerAnswered => l10n.todayPartnerAnsweredCopy(partnerName),
       _ => l10n.todayAnswer,
@@ -375,6 +387,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ordinal: (view.payload.access?.order.indexOf('question') ?? 0) + 1,
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
       status: label,
+      unreadCount: view.payload.discussion?.unreadCount ?? 0,
       waiting: card.stage == TodayStage.youAnswered,
       complete: revealed,
       locked: questionLocked,
@@ -509,8 +522,28 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
-    Widget railed(int i, Widget child) =>
-        steps == null ? child : TodayRailRow(step: steps[i], child: child);
+    Widget railed(int i, Widget child) {
+      final round = i == 1 ? rounds.quiz : rounds.game;
+      final eligible = i == 0
+          ? view.payload.item?.status.myAnswered == true &&
+                view.payload.item?.status.partnerAnswered == false
+          : round != null &&
+                round.meaningfullyParticipated &&
+                round.partnerAnswered < round.total &&
+                round.state != DailyRoundState.done;
+      final id = i == 0 ? view.payload.item?.activityId : round?.activityId;
+      final content = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          child,
+          if (eligible && id != null) ActivityNudge(activityId: id),
+        ],
+      );
+      return steps == null
+          ? content
+          : TodayRailRow(step: steps[i], child: content);
+    }
+
     final order =
         view.payload.access?.order ?? const ['question', 'quiz', 'game'];
     final slots = [

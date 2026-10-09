@@ -147,7 +147,7 @@ class ArtPanel extends StatelessWidget {
             Align(
               alignment: alignment,
               child: Opacity(
-                opacity: dimmed ? 0.55 : 1,
+                opacity: 1,
                 child: glyph
                     ? ObjectGlyph(
                         object,

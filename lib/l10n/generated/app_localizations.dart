@@ -6893,7 +6893,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayRoundDone.
   ///
   /// In tr, this message translates to:
-  /// **'Sonuçlar açık · Konuşun'**
+  /// **'Sonuçlar açık'**
   String get todayRoundDone;
 
   /// No description provided for @todayRoundDoneTalk.

@@ -4292,7 +4292,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get todayRoundDone => 'Sonuçlar açık · Konuşun';
+  String get todayRoundDone => 'Sonuçlar açık';
 
   @override
   String todayRoundDoneTalk(int count) {

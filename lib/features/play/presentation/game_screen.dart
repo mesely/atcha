@@ -581,7 +581,7 @@ class _PackTile extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             Opacity(
-              opacity: locked ? 0.55 : 1,
+              opacity: 1,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

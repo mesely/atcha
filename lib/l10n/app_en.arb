@@ -1146,7 +1146,7 @@
   "todayRoundStart": "Start · {total} questions",
   "todayRoundContinue": "Continue · {done}/{total}",
   "todayRoundWaiting": "Waiting for {name}",
-  "todayRoundDone": "Results are open · Talk",
+  "todayRoundDone": "Results open",
   "todayRoundDoneTalk": "Results are open · {count, plural, =1{1 message} other{{count} messages}}",
   "todayRoundTopic": "Topic: {topic}",
   "todayRoundNeedsPartner": "Once your partner joins, a quiz and a game wait here every day.",

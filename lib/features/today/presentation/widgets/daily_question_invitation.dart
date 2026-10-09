@@ -16,6 +16,7 @@ class DailyQuestionInvitation extends StatelessWidget {
     this.complete = false,
     this.locked = false,
     this.ordinal = 1,
+    this.unreadCount = 0,
   });
 
   final String prompt;
@@ -28,6 +29,7 @@ class DailyQuestionInvitation extends StatelessWidget {
   /// would answer), marked Atcha+, and a tap opens Atcha+.
   final bool locked;
   final int ordinal;
+  final int unreadCount;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class DailyQuestionInvitation extends StatelessWidget {
           ? context.l10n.todayLockedSemantics(
               '${context.l10n.todayQuestionLabel}. $prompt',
             )
-          : '${context.l10n.todayQuestionLabel}. $prompt. $status',
+          : '${context.l10n.todayQuestionLabel}. $prompt. $status. ${unreadCount > 0 ? '$unreadCount yeni mesaj' : ''}',
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       builder: (context, pressed) => Container(
@@ -67,15 +69,7 @@ class DailyQuestionInvitation extends StatelessWidget {
                     color: colors.todayQuestionAccent,
                   ),
                 ),
-                if (locked)
-                  const AtchaPlusPill(onPaper: true, dense: true)
-                else
-                  Text(
-                    ordinal.toString().padLeft(2, '0'),
-                    style: context.type.caption.copyWith(
-                      color: colors.todayQuestionAccent,
-                    ),
-                  ),
+                if (locked) const AtchaPlusPill(onPaper: true, dense: true),
               ],
             ),
             const SizedBox(height: 10),
@@ -93,6 +87,15 @@ class DailyQuestionInvitation extends StatelessWidget {
                   ),
                 ],
               ),
+            if (unreadCount > 0) ...[
+              const SizedBox(height: 6),
+              Text(
+                '$unreadCount yeni mesaj',
+                style: context.type.footnote.copyWith(
+                  color: colors.todayQuestionAccent,
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             Row(
               children: [
