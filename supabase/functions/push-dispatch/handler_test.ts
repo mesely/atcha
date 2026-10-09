@@ -106,12 +106,19 @@ Deno.test('push-dispatch: renders localized copy from kind + first name; data is
   // Only kind, ids, the routing target, grouping and the rendered body
   // ever reach the sender: no names beyond the body, no content.
   assertEquals(Object.keys(byToken['tok-tr']).sort(), [
+    'activityId',
     'body',
     'count',
+    'coupleDay',
+    'coupleId',
+    'eventAt',
     'groupKey',
     'kind',
     'nid',
+    'questionId',
     'refId',
+    'resourceId',
+    'resourceType',
     'targetId',
     'targetType',
     'token',
@@ -195,6 +202,16 @@ Deno.test('push-dispatch: end-to-end with the FCM v1 client (OAuth + UNREGISTERE
   const sends = ff.callsTo(/messages:send/).map((c) => JSON.parse(c.body).message);
   assertEquals(sends[1].data, {
     kind: 'partner_answered',
+    event_type: 'partner_answered',
+    payload_version: '2',
+    couple_id: '',
+    event_at: '',
+    activity_id: '',
+    question_id: '',
+    couple_day: '',
+    thread_id: '',
+    resource_type: '',
+    resource_id: '',
     ref_id: '6f1c7d1e-0000-4000-8000-000000000001',
     nid: '1',
     target_type: '',

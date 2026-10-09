@@ -1,8 +1,7 @@
 import '../../question/data/answer_repository.dart' show isItemId;
 
-/// A tapped notification's data payload: `{kind, ref_id, nid, target_type,
-/// target_id}`, nothing else. Copy is rendered on the server and content
-/// never travels in a push.
+/// Routing fields from the versioned resource/event payload.
+/// Copy is rendered on the server; answer/message content never travels in data.
 class PushTap {
   const PushTap({
     required this.kind,
@@ -79,14 +78,17 @@ String pushRoute(PushTap tap) {
     'discussion_message' when id != null => '/discussion/$id',
     'memory_message' when id != null => '/memories/$id/discussion',
     'memory_added' when id != null => '/memories/$id',
+    'question_nudge' ||
     'partner_answered' ||
     'reveal_ready' ||
     'partner_reacted' ||
     'question_asked' ||
     'question_answered' when id != null => '/answer/$id',
+    'guide_nudge' ||
     'guide_started' ||
     'guide_turn' ||
     'guide_results' when id != null => '/guides/session/$id',
+    'game_nudge' ||
     'game_started' ||
     'game_turn' ||
     'game_results' when id != null => '/play/session/$id',
@@ -94,8 +96,11 @@ String pushRoute(PushTap tap) {
     'important_date' when id != null => '/dates?focus=$id',
     'discussion_message' => '/discuss',
     'memory_message' || 'memory_added' => '/memories',
-    'game_started' || 'game_turn' || 'game_results' => '/play',
-    'guide_started' || 'guide_turn' || 'guide_results' => '/play',
+    'game_nudge' || 'game_started' || 'game_turn' || 'game_results' => '/play',
+    'guide_nudge' ||
+    'guide_started' ||
+    'guide_turn' ||
+    'guide_results' => '/play',
     'date_plan_reminder' => '/play/ideas',
     'important_date' => '/dates',
     'anniversary' || 'milestone' => '/us',

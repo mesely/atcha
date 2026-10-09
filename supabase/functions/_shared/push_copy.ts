@@ -8,6 +8,9 @@
 // "bekliyor", no sad emoji, no exclamation pressure.
 
 export const PUSH_KINDS = [
+  'game_nudge',
+  'guide_nudge',
+  'question_nudge',
   'daily_ready',
   'partner_answered',
   'reveal_ready',
@@ -39,6 +42,9 @@ export type PushLocale = 'tr' | 'en';
 
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
+    game_nudge: '{name} seni dürttü — oyunda sıra sende.',
+    guide_nudge: '{name} seni dürttü — rehberde sıra sende.',
+    question_nudge: '{name} seni dürttü — soruda sıra sende.',
     daily_urgent: 'Bugünün sorusu hâlâ açık. Bir dakika yeter.',
     discussion_message: '{name} sana bir mesaj yazdı.',
     memory_added: '{name} yeni bir anı ekledi.',
@@ -47,10 +53,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     partner_answered: '{name} cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
     reveal_ready: 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.',
     partner_reacted: '{name} cevabına tepki verdi.',
-    game_started: '{name} yeni bir oyun başlattı.',
+    game_started: '{name} oyunu cevaplamaya başladı.',
     game_turn: '{name} kendi turunu bitirdi. Sıra sende.',
     game_results: 'Oyunun sonuçları açılmaya hazır.',
-    guide_started: '{name} bir rehber başlattı.',
+    guide_started: '{name} rehberi cevaplamaya başladı.',
     guide_turn: '{name} rehberdeki cevaplarını tamamladı.',
     guide_results: 'Rehberdeki cevaplar açılmaya hazır.',
     question_asked: '{name} sana bir soru sordu.',
@@ -65,6 +71,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Bugün takviminizde özel bir gün var.',
   },
   en: {
+    game_nudge: '{name} nudged you — it’s your turn in the game.',
+    guide_nudge: '{name} nudged you — it’s your turn in the guide.',
+    question_nudge: '{name} nudged you — it’s your turn to answer.',
     daily_urgent: "Today's question is still open. A minute is enough.",
     discussion_message: '{name} sent a message in your conversation.',
     memory_added: '{name} added a memory.',

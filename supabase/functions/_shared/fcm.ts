@@ -1,9 +1,8 @@
 // Firebase Cloud Messaging HTTP v1 sender. APNs delivery goes through FCM
 // (upload the APNs auth key in Firebase project settings).
 //
-// Payload contract: a localized notification body plus data `{kind, ref_id, nid}`
-// (nid = outbox row, so the app can report the open). Nothing else — no
-// content, no names in data.
+// Payload contract: localized body plus exact resource/event metadata.
+// No answers, conversation text or names in data.
 //
 // Priority and lifetime follow docs/research/deep-research-2026-10 report 3:
 // reminders are normal priority and expire at once (a stale reminder is worse
@@ -28,6 +27,13 @@ export interface FcmMessage {
   groupKey?: string | null;
   /** How many messages the message card stands for. */
   count?: number;
+  coupleId?: string;
+  eventAt?: string;
+  activityId?: string | null;
+  questionId?: string | null;
+  coupleDay?: string | null;
+  resourceType?: string | null;
+  resourceId?: string | null;
 }
 
 /**
@@ -35,7 +41,7 @@ export interface FcmMessage {
  * One card per group: a newer push with the same tag replaces the older
  * one on Android; iOS collapses by id and threads the cards.
  *   messages        one card for every message, with a count
- *   act:<activity>  one card per question, round or guide; newest state wins
+ *   act:<activity>  one Android activity card / iOS resource child; newest state wins
  *   reminders       the daily reminder (unchanged)
  */
 export function pushGrouping(msg: FcmMessage): { tag: string | null; thread: string } {
@@ -81,6 +87,9 @@ export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
   const reminder = REMINDERS.includes(msg.kind);
   const ttl = pushTtlSeconds(msg.kind);
   const { tag, thread } = pushGrouping(msg);
+  // Android shows two primary cards; each replacement keeps its exact target.
+  // iOS keeps resource children in the common activity thread.
+  const androidTag = thread === 'atcha-activity' ? 'atcha-activity' : tag;
   const count = msg.count != null && msg.count > 1 ? msg.count : null;
   return {
     message: {
@@ -88,6 +97,16 @@ export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
       notification: { body: msg.body },
       data: {
         kind: msg.kind,
+        event_type: msg.kind,
+        payload_version: '2',
+        couple_id: msg.coupleId ?? '',
+        event_at: msg.eventAt ?? '',
+        activity_id: msg.activityId ?? '',
+        question_id: msg.questionId ?? '',
+        couple_day: msg.coupleDay ?? '',
+        thread_id: msg.targetType === 'thread' ? msg.targetId ?? '' : '',
+        resource_type: msg.resourceType ?? msg.targetType ?? '',
+        resource_id: msg.resourceId ?? msg.targetId ?? '',
         ref_id: msg.refId ?? '',
         nid: msg.nid == null ? '' : String(msg.nid),
         target_type: msg.targetType ?? '',
@@ -99,7 +118,15 @@ export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
         priority: reminder ? 'normal' : 'high',
         ttl: `${ttl}s`,
         ...(reminder ? { collapse_key: 'daily-reminder' } : {}),
-        ...(tag ? { notification: { tag, ...(count ? { notification_count: count } : {}) } } : {}),
+        ...(androidTag
+          ? {
+            notification: {
+              tag: androidTag,
+              ...(msg.eventAt ? { event_time: msg.eventAt } : {}),
+              ...(count ? { notification_count: count } : {}),
+            },
+          }
+          : {}),
       },
       apns: {
         headers: {

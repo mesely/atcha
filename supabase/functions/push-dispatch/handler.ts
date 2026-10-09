@@ -71,6 +71,13 @@ async function deliver(
       targetId: row.target_id ?? null,
       groupKey: row.group_key ?? null,
       count,
+      coupleId: row.couple_id,
+      eventAt: row.event_at,
+      activityId: row.activity_id,
+      questionId: row.question_id,
+      coupleDay: row.couple_day,
+      resourceType: row.resource_type,
+      resourceId: row.resource_id,
     });
     results.push(r);
     if (r === 'invalid') dead.push(t.token);

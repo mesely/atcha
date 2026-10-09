@@ -24,6 +24,13 @@ export interface ClaimedNotification {
   group_key?: string | null;
   /** Unopened messages this card stands for (message group only). */
   bundle_count?: number | null;
+  couple_id?: string;
+  event_at?: string;
+  activity_id?: string | null;
+  question_id?: string | null;
+  couple_day?: string | null;
+  resource_type?: string | null;
+  resource_id?: string | null;
 }
 
 export interface NotificationRepo {

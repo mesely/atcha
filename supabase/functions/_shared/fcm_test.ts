@@ -21,7 +21,23 @@ Deno.test('fcm: payload carries body + data {kind, ref_id, nid, target} only', (
     nid: 42,
   });
   const m = p.message as Record<string, Record<string, unknown>>;
-  assertEquals(m.data, { kind: 'daily_ready', ref_id: '', nid: '42', target_type: '', target_id: '' });
+  assertEquals(m.data, {
+    kind: 'daily_ready',
+    event_type: 'daily_ready',
+    payload_version: '2',
+    couple_id: '',
+    event_at: '',
+    activity_id: '',
+    question_id: '',
+    couple_day: '',
+    thread_id: '',
+    resource_type: '',
+    resource_id: '',
+    ref_id: '',
+    nid: '42',
+    target_type: '',
+    target_id: '',
+  });
   assertEquals(m.android.ttl, '0s');
   assertEquals(m.android.priority, 'normal', 'reminders are not urgent');
   assertEquals(m.notification, { body: 'Bugünün sorusu hazır.' });
@@ -43,7 +59,7 @@ Deno.test('fcm: partner events are high priority with a short life; messages las
   assertEquals(evening.android.ttl, '0s');
 });
 
-Deno.test('fcm: messages share one card with a count; activity events replace per activity', () => {
+Deno.test('fcm: two primary Android cards retain exact targets; iOS activities have resource children', () => {
   type M = Record<string, Record<string, unknown>>;
   const msg = (i: number) =>
     buildFcmPayload({
@@ -73,21 +89,33 @@ Deno.test('fcm: messages share one card with a count; activity events replace pe
   const answered = act('partner_answered', 'act:A');
   const revealed = act('reveal_ready', 'act:A');
   const otherGame = act('game_turn', 'act:B');
-  assertEquals((answered.android.notification as Record<string, unknown>).tag, 'act:A');
+  assertEquals((answered.android.notification as Record<string, unknown>).tag, 'atcha-activity');
   assertEquals(
     (revealed.android.notification as Record<string, unknown>).tag,
-    'act:A',
+    'atcha-activity',
     'newest state replaces',
   );
   assertEquals(
     (otherGame.android.notification as Record<string, unknown>).tag,
-    'act:B',
-    'another activity stays reachable',
+    'atcha-activity',
+    'latest activity replaces the card with its exact target',
   );
   assertEquals(
     (revealed.apns.payload as { aps: Record<string, unknown> }).aps['thread-id'],
     'atcha-activity',
   );
+
+  assertEquals((otherGame.apns.headers as Record<string, string>)['apns-collapse-id'], 'act:B');
+  const exact = buildFcmPayload({
+    token: 't',
+    body: 'b',
+    kind: 'game_turn',
+    refId: 'B',
+    groupKey: 'act:B',
+    targetType: 'session',
+    targetId: 'B',
+  }).message as M;
+  assertEquals(exact.data.target_id, 'B');
 
   // Low-frequency kinds keep their own card.
   const plan = buildFcmPayload({ token: 't', body: 'b', kind: 'date_plan_reminder', refId: 'p' })

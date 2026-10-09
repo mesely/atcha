@@ -10,10 +10,10 @@ Deno.test('push copy: exact Turkish strings', () => {
   );
   assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.');
   assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
-  assertEquals(tr('game_started'), 'Hilal yeni bir oyun başlattı.');
+  assertEquals(tr('game_started'), 'Hilal oyunu cevaplamaya başladı.');
   assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
   assertEquals(tr('game_results'), 'Oyunun sonuçları açılmaya hazır.');
-  assertEquals(tr('guide_started'), 'Hilal bir rehber başlattı.');
+  assertEquals(tr('guide_started'), 'Hilal rehberi cevaplamaya başladı.');
   assertEquals(tr('guide_turn'), 'Hilal rehberdeki cevaplarını tamamladı.');
   assertEquals(tr('guide_results'), 'Rehberdeki cevaplar açılmaya hazır.');
   assertEquals(tr('question_asked'), 'Hilal sana bir soru sordu.');
@@ -47,6 +47,9 @@ Deno.test('push copy: English strings exist for every kind and are natural', () 
 Deno.test('push copy: every kind the outbox accepts has copy in both locales', () => {
   // Mirrors notification_outbox_kind_check (20261010000200_date_plans.sql).
   const outboxKinds = [
+    'game_nudge',
+    'guide_nudge',
+    'question_nudge',
     'daily_ready',
     'partner_answered',
     'reveal_ready',
