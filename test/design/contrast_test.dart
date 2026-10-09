@@ -72,6 +72,30 @@ void _checks(AtchaColors c) {
     ('terracotta (error) on raised', c.terracotta, c.surfaceElevated, body),
     // Paper.
     ('onPaper on paper', c.onPaper, paper, body),
+    (
+      'selected answer words on paper',
+      c.onPaperSelection,
+      c.paperSelection,
+      body,
+    ),
+    (
+      'selected answer supporting text',
+      c.paperSelectionSecondary,
+      c.paperSelection,
+      body,
+    ),
+    (
+      'waiting medallion words',
+      c.onStageAction,
+      c.stageActionGradient.colors.first,
+      body,
+    ),
+    (
+      'waiting medallion words at bottom',
+      c.onStageAction,
+      c.stageActionGradient.colors.last,
+      body,
+    ),
     ('onPaper on paperShade', c.onPaper, c.paperShade, body),
     ('onPaperSecondary on paper', c.onPaperSecondary, paper, body),
     ('onPaperTertiary on paper', c.onPaperTertiary, paper, body),

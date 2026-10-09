@@ -37,8 +37,8 @@ class AtchaChip extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final ink = context.ink;
-    final selectedFill = onPaper ? colors.ink : colors.selectedFill;
-    final selectedInk = onPaper ? colors.paperHighlight : colors.onSelected;
+    final selectedFill = onPaper ? colors.paperSelection : colors.selectedFill;
+    final selectedInk = onPaper ? colors.onPaperSelection : colors.onSelected;
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -442,9 +442,11 @@ class _CheckMark extends StatelessWidget {
     final colors = context.colors;
     final motion = context.motion;
     final onPaper = context.onPaper;
-    final fill = onPaper ? colors.ink : colors.rose;
-    final glyph = onPaper || colors.isLight
-        ? colors.paperHighlight
+    final fill = onPaper ? colors.paperSelection : colors.rose;
+    final glyph = onPaper
+        ? colors.onPaperSelection
+        : colors.isLight
+        ? colors.onRose
         : colors.onSelected;
     final radius = round
         ? AtchaRadius.pillAll
@@ -516,10 +518,10 @@ class AnswerOptionTile extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final ink = context.ink;
-    final selectedFill = onPaper ? colors.ink : colors.selectedFill;
-    final selectedInk = onPaper ? colors.paperHighlight : colors.onSelected;
+    final selectedFill = onPaper ? colors.paperSelection : colors.selectedFill;
+    final selectedInk = onPaper ? colors.onPaperSelection : colors.onSelected;
     final selectedInkSecondary = onPaper
-        ? colors.paperHighlight.withValues(alpha: 0.82)
+        ? colors.paperSelectionSecondary
         : colors.onPaperSecondary;
 
     return AtchaPressable(

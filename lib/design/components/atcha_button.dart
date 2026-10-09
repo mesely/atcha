@@ -464,14 +464,14 @@ class AtchaIconButton extends StatelessWidget {
           AtchaIconButtonStyle.filled => (
             state.highlighted
                 ? (onPaper
-                      ? colors.tones.inkTop
+                      ? colors.paperSelection
                       : Color.lerp(
                           colors.selectedFill,
                           colors.onSelected,
                           0.08,
                         )!)
-                : (onPaper ? colors.ink : colors.selectedFill),
-            onPaper ? colors.paperHighlight : colors.onSelected,
+                : (onPaper ? colors.paperSelection : colors.selectedFill),
+            onPaper ? colors.onPaperSelection : colors.onSelected,
             null,
           ),
         };

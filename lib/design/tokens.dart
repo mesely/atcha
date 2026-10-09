@@ -275,7 +275,7 @@ class AtchaTones {
     actionTop: Color(0xFFFAD9B9),
     actionBottom: Color(0xFFF4C99E),
     onAction: Color(0xFF3A2405),
-    selectedFill: Color(0xFFF8CD5E),
+    selectedFill: Color(0xFFF3D7A8),
     onSelected: Color(0xFF3A2405),
     youFill: Color(0xFFF7DFBA),
     onYou: Color(0xFF3A2405),
@@ -698,6 +698,19 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   Color get onAction => tones.onAction;
 
   /// The selected state on the world.
+  /// A selected answer on paper uses a pale honey fill in GÜNEŞ.
+  /// Keep dark ink for words/outlines, rather than flooding the card with brown.
+  Color get paperSelection => isLight ? tones.selectedFill : ink;
+  Color get onPaperSelection => isLight ? onPaper : paperHighlight;
+  Color get paperSelectionSecondary =>
+      isLight ? onPaperSecondary : paperHighlight.withValues(alpha: 0.82);
+  Color get selectionOutline => isLight ? ink : paperSelection;
+
+  /// Small waiting/reveal medallions share the action palette.
+  LinearGradient get stageActionGradient =>
+      isLight ? actionGradient : inkGradient;
+  Color get onStageAction => isLight ? onAction : paperHighlight;
+
   Color get selectedFill => tones.selectedFill;
   Color get onSelected => tones.onSelected;
 
@@ -774,13 +787,13 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// contact shadow.
   List<BoxShadow> get paperShadow => [
     BoxShadow(
-      color: tones.shadow.withValues(alpha: 0.5),
+      color: tones.shadow.withValues(alpha: isLight ? 0.16 : 0.5),
       offset: const Offset(0, 22),
       blurRadius: 48,
       spreadRadius: -12,
     ),
     BoxShadow(
-      color: tones.shadow.withValues(alpha: 0.28),
+      color: tones.shadow.withValues(alpha: isLight ? 0.10 : 0.28),
       offset: const Offset(0, 3),
       blurRadius: 8,
     ),
@@ -789,7 +802,7 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   /// Floating layers (toasts, popovers, the wide-screen nav pill).
   List<BoxShadow> get floatingShadow => [
     BoxShadow(
-      color: tones.shadow.withValues(alpha: 0.42),
+      color: tones.shadow.withValues(alpha: isLight ? 0.16 : 0.42),
       offset: const Offset(0, 16),
       blurRadius: 40,
       spreadRadius: -8,

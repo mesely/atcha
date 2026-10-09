@@ -884,7 +884,7 @@ class CountBadge extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
         padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs + 2),
         decoration: BoxDecoration(
-          color: context.onPaper ? colors.ink : colors.selectedFill,
+          color: context.onPaper ? colors.paperSelection : colors.selectedFill,
           borderRadius: AtchaRadius.pillAll,
         ),
         child: Center(
@@ -898,7 +898,7 @@ class CountBadge extends StatelessWidget {
                 .tabular(context.type.caption)
                 .copyWith(
                   color: context.onPaper
-                      ? colors.paperHighlight
+                      ? colors.onPaperSelection
                       : colors.onSelected,
                   fontWeight: FontWeight.w600,
                 ),

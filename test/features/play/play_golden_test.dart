@@ -128,7 +128,7 @@ void main() {
     await golden('round_answer', AtchaDevice.standard);
   });
 
-  testWidgets('round: guessing', (tester) async {
+  testWidgets('round: selected answer', (tester) async {
     final kit = PlayKit(
       play: FakePlayRepository(
         sessions: {'act-1': PlayFixtures.round(myAnswered: 1)},
@@ -142,9 +142,10 @@ void main() {
     );
     await tester.tap(find.text('Evde film'));
     await tester.pump();
-    await tester.tap(find.text('Devam'));
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 400));
+    // Choices commit after the short selection feedback, without a second
+    // prediction screen. Capture the selected state before that commit.
+    expect(find.text('Evde film'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await golden('round_guess', AtchaDevice.standard);
   });
 
@@ -193,7 +194,6 @@ void main() {
       const SessionScreen(activityId: 'act-1'),
       forGolden: true,
     );
-    await tester.tap(find.text('Kartı aç'));
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

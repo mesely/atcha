@@ -124,11 +124,11 @@ class RoundOptionRow extends StatelessWidget {
     final motion = context.motion;
     final onPaper = context.onPaper;
     final fill = partner
-        ? (onPaper ? colors.ink : colors.rose)
-        : (onPaper ? colors.ink : colors.selectedFill);
+        ? (onPaper ? colors.paperSelection : colors.rose)
+        : (onPaper ? colors.paperSelection : colors.selectedFill);
     final fillInk = partner
-        ? (onPaper ? colors.paperHighlight : colors.onSelected)
-        : (onPaper ? colors.paperHighlight : colors.onSelected);
+        ? (onPaper ? colors.onPaperSelection : colors.onSelected)
+        : (onPaper ? colors.onPaperSelection : colors.onSelected);
     final ink = context.ink;
     return AtchaPressable(
       onPressed: onPressed,

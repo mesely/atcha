@@ -307,10 +307,25 @@ class _FamilyRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ArtObject(
-              AtchaObject.forGameType(game.id),
-              size: 64,
-              glowColor: world.ink,
+            // The family's bespoke art, as on Keşfet; its object until built.
+            SizedBox.square(
+              dimension: 64,
+              child: switch (AtchaArtwork.forGameType(game.id)) {
+                final a? => AtchaArt(
+                  a,
+                  maxHeight: 56,
+                  fallback: ArtObject(
+                    AtchaObject.forGameType(game.id),
+                    size: 64,
+                    glowColor: world.ink,
+                  ),
+                ),
+                null => ArtObject(
+                  AtchaObject.forGameType(game.id),
+                  size: 64,
+                  glowColor: world.ink,
+                ),
+              },
             ),
             const SizedBox(width: AtchaSpace.sm),
             Expanded(

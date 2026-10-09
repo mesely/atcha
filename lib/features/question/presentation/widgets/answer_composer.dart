@@ -152,14 +152,14 @@ class _Letter extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected
-            ? colors.wine800
+            ? colors.paperSelection
             : colors.textPrimary.withValues(alpha: 0.08),
       ),
       child: Text(
         String.fromCharCode(0x41 + index),
         textScaler: TextScaler.noScaling,
         style: context.type.caption.copyWith(
-          color: selected ? colors.paperHighlight : colors.textSecondary,
+          color: selected ? colors.onPaperSelection : colors.textSecondary,
         ),
       ),
     );
@@ -370,7 +370,7 @@ class SplitComposer extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [colors.wine600, colors.wine800],
+                colors: colors.stageActionGradient.colors,
               ),
               border: Border.all(
                 color: colors.backgroundPrimary,
@@ -381,9 +381,7 @@ class SplitComposer extends StatelessWidget {
             child: Text(
               context.l10n.faceOr,
               textScaler: TextScaler.noScaling,
-              style: context.type.caption.copyWith(
-                color: colors.paperHighlight,
-              ),
+              style: context.type.caption.copyWith(color: colors.onStageAction),
             ),
           ),
         ),

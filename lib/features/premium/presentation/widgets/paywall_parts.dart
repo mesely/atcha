@@ -521,7 +521,7 @@ class _PlanRadio extends StatelessWidget {
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? colors.ink : Colors.transparent,
+        color: selected ? colors.paperSelection : Colors.transparent,
         border: Border.all(
           color: selected
               ? colors.ink
@@ -530,7 +530,11 @@ class _PlanRadio extends StatelessWidget {
         ),
       ),
       child: selected
-          ? Icon(AtchaIcons.check, size: 14, color: colors.champagne).atchaPop()
+          ? Icon(
+              AtchaIcons.check,
+              size: 14,
+              color: colors.onPaperSelection,
+            ).atchaPop()
           : null,
     );
   }

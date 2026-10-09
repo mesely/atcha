@@ -38,7 +38,6 @@ class RoundWaiting extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    final world = look.world(context);
     return RoundStage(
       look: look,
       title: gameTitle,
@@ -95,12 +94,7 @@ class RoundWaiting extends StatelessWidget {
                       height: 60,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            Color.lerp(world.ink, colors.wine500, 0.25)!,
-                            colors.wine600,
-                          ],
-                        ),
+                        gradient: colors.stageActionGradient,
                         boxShadow: colors.floatingShadow,
                         border: Border.all(
                           color: colors.paperHighlight.withValues(alpha: 0.6),
@@ -109,7 +103,7 @@ class RoundWaiting extends StatelessWidget {
                       ),
                       child: Icon(
                         AtchaIcons.lockFill,
-                        color: colors.paperHighlight,
+                        color: colors.onStageAction,
                         size: AtchaIcons.sizeLarge,
                       ),
                     ).atchaPop(),
