@@ -4875,4 +4875,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planShelfTitle => 'Your plans';
+
+  @override
+  String get togetherTitle => 'Carry on together';
+
+  @override
+  String get togetherKindQuiz => 'Quiz';
+
+  @override
+  String get togetherKindGame => 'Game';
+
+  @override
+  String get togetherKindGuide => 'Guide';
+
+  @override
+  String togetherPartnerStarted(String name) {
+    return '$name started it · Your turn';
+  }
+
+  @override
+  String get togetherYouStarted => 'Pick up where you left off';
+
+  @override
+  String togetherPartnerNext(String name) {
+    return 'You\'re done · $name is next';
+  }
+
+  @override
+  String get togetherResultsReady => 'Answers are ready to open';
+
+  @override
+  String togetherSemantics(String kind, String title, String status) {
+    return '$kind: $title. $status';
+  }
 }

@@ -7693,6 +7693,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Planlarınız'**
   String get planShelfTitle;
+
+  /// No description provided for @togetherTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte devam edin'**
+  String get togetherTitle;
+
+  /// No description provided for @togetherKindQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz'**
+  String get togetherKindQuiz;
+
+  /// No description provided for @togetherKindGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun'**
+  String get togetherKindGame;
+
+  /// No description provided for @togetherKindGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehber'**
+  String get togetherKindGuide;
+
+  /// No description provided for @togetherPartnerStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} başlattı · Sıra sende'**
+  String togetherPartnerStarted(String name);
+
+  /// No description provided for @togetherYouStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığın yerden devam et'**
+  String get togetherYouStarted;
+
+  /// No description provided for @togetherPartnerNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen bitirdin · {name} devam edecek'**
+  String togetherPartnerNext(String name);
+
+  /// No description provided for @togetherResultsReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açılmaya hazır'**
+  String get togetherResultsReady;
+
+  /// No description provided for @togetherSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{kind}: {title}. {status}'**
+  String togetherSemantics(String kind, String title, String status);
 }
 
 class _AppLocalizationsDelegate

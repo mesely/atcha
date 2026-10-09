@@ -3091,5 +3091,41 @@
   "planForget": "Planı kaldır",
   "planForgetConfirmTitle": "Plan kaldırılsın mı?",
   "planForgetConfirmBody": "Fikir kaydedilenlerden çıkar; eklediğiniz mekân, tarih ve fotoğraf silinir.",
-  "planShelfTitle": "Planlarınız"
+  "planShelfTitle": "Planlarınız",
+  "togetherTitle": "Birlikte devam edin",
+  "togetherKindQuiz": "Quiz",
+  "togetherKindGame": "Oyun",
+  "togetherKindGuide": "Rehber",
+  "togetherPartnerStarted": "{name} başlattı · Sıra sende",
+  "@togetherPartnerStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "togetherYouStarted": "Kaldığın yerden devam et",
+  "togetherPartnerNext": "Sen bitirdin · {name} devam edecek",
+  "@togetherPartnerNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "togetherResultsReady": "Cevaplar açılmaya hazır",
+  "togetherSemantics": "{kind}: {title}. {status}",
+  "@togetherSemantics": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  }
 }

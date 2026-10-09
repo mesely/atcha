@@ -1365,5 +1365,14 @@
   "planForget": "Remove the plan",
   "planForgetConfirmTitle": "Remove this plan?",
   "planForgetConfirmBody": "The idea leaves your saved ones; the place, day and photo you added are deleted.",
-  "planShelfTitle": "Your plans"
+  "planShelfTitle": "Your plans",
+  "togetherTitle": "Carry on together",
+  "togetherKindQuiz": "Quiz",
+  "togetherKindGame": "Game",
+  "togetherKindGuide": "Guide",
+  "togetherPartnerStarted": "{name} started it · Your turn",
+  "togetherYouStarted": "Pick up where you left off",
+  "togetherPartnerNext": "You're done · {name} is next",
+  "togetherResultsReady": "Answers are ready to open",
+  "togetherSemantics": "{kind}: {title}. {status}"
 }

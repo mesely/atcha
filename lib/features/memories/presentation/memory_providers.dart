@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics.dart';
+import '../../../core/realtime/couple_pulse.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../session/presentation/session_controller.dart';
@@ -31,6 +32,8 @@ class MemoriesController extends AsyncNotifier<List<Memory>> {
       sessionProvider.selectAsync((s) => s?.couple?.id),
     );
     if (coupleId == null) return const [];
+    // A memory your partner just added appears without a pull to refresh.
+    ref.watch(pulseProvider(PulseTopic.memories));
     final rows = await ref
         .watch(memoryRepositoryProvider)
         .list(coupleId: coupleId);

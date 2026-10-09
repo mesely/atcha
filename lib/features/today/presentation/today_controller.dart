@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/realtime/couple_pulse.dart';
 import '../../../core/supabase/failure.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/today_repository.dart';
@@ -45,6 +46,12 @@ class TodayController extends AsyncNotifier<TodayView> {
       sessionProvider.selectAsync((s) => s?.userId),
     );
     if (userId == null) throw const AuthFailure(AuthFailureKind.sessionExpired);
+    // The partner answered, a round moved, or the couple's Atcha+ access
+    // changed: re-read in place (what is on screen stays until it lands).
+    void onPulse(int? _, int _) => unawaited(refresh());
+    ref
+      ..listen(pulseProvider(PulseTopic.today), onPulse)
+      ..listen(pulseProvider(PulseTopic.access), onPulse);
     final cached = ref.read(todayRepositoryProvider).cached(userId);
     if (cached != null) {
       unawaited(Future.microtask(refresh));

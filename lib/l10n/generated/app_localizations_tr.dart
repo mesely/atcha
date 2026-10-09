@@ -4815,4 +4815,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get planShelfTitle => 'Planlarınız';
+
+  @override
+  String get togetherTitle => 'Birlikte devam edin';
+
+  @override
+  String get togetherKindQuiz => 'Quiz';
+
+  @override
+  String get togetherKindGame => 'Oyun';
+
+  @override
+  String get togetherKindGuide => 'Rehber';
+
+  @override
+  String togetherPartnerStarted(String name) {
+    return '$name başlattı · Sıra sende';
+  }
+
+  @override
+  String get togetherYouStarted => 'Kaldığın yerden devam et';
+
+  @override
+  String togetherPartnerNext(String name) {
+    return 'Sen bitirdin · $name devam edecek';
+  }
+
+  @override
+  String get togetherResultsReady => 'Cevaplar açılmaya hazır';
+
+  @override
+  String togetherSemantics(String kind, String title, String status) {
+    return '$kind: $title. $status';
+  }
 }

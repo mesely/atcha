@@ -4,6 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics.dart';
+import '../../../core/realtime/couple_pulse.dart';
+import '../../../core/time/clock.dart';
+import '../../guides/presentation/guide_providers.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
@@ -11,6 +14,7 @@ import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/game_session.dart';
 import '../domain/play_catalog.dart';
+import '../domain/together.dart';
 
 /// The Play catalog. Re-read when the couple, its flirty consent or its
 /// premium state changes, so a purchase or a mutual opt-in shows at once.
@@ -29,7 +33,23 @@ final playSessionsProvider = FutureProvider.autoDispose<List<SessionSummary>>((
 ) async {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple));
   if (couple == null || !couple.isConnected) return const [];
+  // The partner started, answered or finished a round: read again.
+  ref.watch(pulseProvider(PulseTopic.sessions));
   return ref.watch(playRepositoryProvider).listSessions();
+});
+
+/// Keşfet's "Birlikte devam edin": open optional rounds and guides, your
+/// move first. Empty (the section hides) when nothing is open or while the
+/// lists load.
+final togetherProvider = Provider.autoDispose<List<TogetherActivity>>((ref) {
+  final rounds = ref.watch(playSessionsProvider).value ?? const [];
+  final guides = ref.watch(guideSessionsProvider).value ?? const [];
+  return togetherActivities(
+    rounds: rounds,
+    guides: guides,
+    catalog: ref.watch(playCatalogProvider).value,
+    now: ref.watch(clockProvider)(),
+  );
 });
 
 /// Everything the round screen shows. Answers are present only as the

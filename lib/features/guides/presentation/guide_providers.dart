@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics.dart';
+import '../../../core/realtime/couple_pulse.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
@@ -37,6 +38,7 @@ final guideSessionsProvider =
     FutureProvider.autoDispose<List<GuideSessionSummary>>((ref) async {
       final couple = ref.watch(sessionProvider.select((s) => s.value?.couple));
       if (couple == null || !couple.isConnected) return const [];
+      ref.watch(pulseProvider(PulseTopic.sessions));
       return ref.watch(guidesRepositoryProvider).listSessions();
     });
 
