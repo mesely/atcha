@@ -110,11 +110,18 @@ void main() {
     final idea = await Db.scalar("select id from date_ideas where is_active and not is_premium order by sort_order limit 1")
         as String;
     await c.a.rpc('save_date_plan', {'p_idea': idea, 'p_venue': 'Ev'});
+    final historicalGuide = await Db.scalar("select id from guides where is_active order by sort_order limit 1");
+    final oldSession = await c.a.rpc('start_guide', {'p_guide': historicalGuide, 'p_client_id': uuid()});
     await endPreview(c.id);
+    expect(await c.b.rpc('get_session', {'p_activity': oldSession}), isA<Map>(),
+        reason: 'historical Guide snapshots remain readable after preview');
     await expectCode(c.a.rpc('start_game', {'p_game_type': await anyGame(), 'p_pack': null, 'p_client_id': uuid()}),
         'premium_required');
     final guide = await Db.scalar("select id from guides where is_active and not is_premium order by sort_order limit 1");
     await expectCode(c.a.rpc('start_guide', {'p_guide': guide, 'p_client_id': uuid()}), 'premium_required');
+    await expectCode(c.a.rpc('get_guide', {'p_guide': guide}), 'premium_required');
+    expect(await c.a.client.from('guides').select('id'), isEmpty);
+    expect(((await c.a.rpc('guide_catalog') as Map)['guides'] as List).every((g) => g['locked'] == true), true);
     final other = await Db.scalar(
         "select id from date_ideas where is_active and not is_premium and id <> @i order by sort_order limit 1",
         {'i': idea}) as String;
