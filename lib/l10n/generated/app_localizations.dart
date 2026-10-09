@@ -2945,7 +2945,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumLead.
   ///
   /// In tr, this message translates to:
-  /// **'Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.'**
+  /// **'Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.'**
   String get premiumLead;
 
   /// No description provided for @premiumBenefitPacks.
@@ -5927,7 +5927,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumForBoth.
   ///
   /// In tr, this message translates to:
-  /// **'Biriniz alır, ikiniz de kullanırsınız.'**
+  /// **'Tek üyelik, ikiniz için.'**
   String get premiumForBoth;
 
   /// No description provided for @premiumForBothDetail.
@@ -7435,6 +7435,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hızlı çık'**
   String get safetyQuickExit;
+
+  /// No description provided for @premiumFreeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hep ücretsiz kalanlar'**
+  String get premiumFreeTitle;
+
+  /// No description provided for @premiumFreeList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet ve eşleşme · Günün sorusu · Günün quiz\'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma'**
+  String get premiumFreeList;
+
+  /// No description provided for @premiumYearlyRenewal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {price}, yılda bir kez. Bugün başlarsan {date} tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.'**
+  String premiumYearlyRenewal(String price, String date);
+
+  /// No description provided for @premiumMonthlyRenewal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{price}, ayda bir kez. Bugün başlarsan {date} tarihinde yenilenir.'**
+  String premiumMonthlyRenewal(String price, String date);
 }
 
 class _AppLocalizationsDelegate

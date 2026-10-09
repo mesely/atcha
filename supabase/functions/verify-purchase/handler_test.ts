@@ -85,7 +85,7 @@ Deno.test('verify-purchase: CORS preflight and method guard', async () => {
 
 Deno.test('verify-purchase: unauthenticated -> 401', async () => {
   const { handler } = setup();
-  const body = { platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '1' };
+  const body = { platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '1' };
   assertEquals((await call(handler, post(body, null))).status, 401);
   assertEquals((await call(handler, post(body, 'jwt-forged'))).status, 401);
 });
@@ -96,11 +96,11 @@ Deno.test('verify-purchase: missing / malformed fields -> 400', async () => {
     ['not json', undefined],
     [[], undefined],
     [{}, 'platform'],
-    [{ platform: 'web', product_id: 'atcha_premium_monthly', receipt: 'r' }, 'platform'],
+    [{ platform: 'web', product_id: 'atcha_plus_monthly', receipt: 'r' }, 'platform'],
     [{ platform: 'app_store', receipt: 'r' }, 'product_id'],
-    [{ platform: 'app_store', product_id: 'atcha_premium_monthly' }, 'receipt'],
-    [{ platform: 'play_store', product_id: 'atcha_premium_monthly', receipt: '   ' }, 'receipt'],
-    [{ platform: 'play_store', product_id: 'atcha_premium_monthly', receipt: 'x'.repeat(20_000) }, 'receipt'],
+    [{ platform: 'app_store', product_id: 'atcha_plus_monthly' }, 'receipt'],
+    [{ platform: 'play_store', product_id: 'atcha_plus_monthly', receipt: '   ' }, 'receipt'],
+    [{ platform: 'play_store', product_id: 'atcha_plus_monthly', receipt: 'x'.repeat(20_000) }, 'receipt'],
   ];
   for (const [body, field] of cases) {
     const r = await call(handler, post(body));
@@ -117,9 +117,26 @@ Deno.test('verify-purchase: unknown product -> 400 unknown_product (env-configur
   const custom = setup({ env: { ATCHA_PRODUCT_IDS: 'atcha_lifetime' } });
   const r2 = await call(
     custom.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '1' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '1' }),
   );
   assertEquals([r2.status, r2.body.error], [400, 'unknown_product']);
+});
+
+Deno.test('verify-purchase: the default list is Atcha+ plus the pre-1.0.2 ids, nothing else', async () => {
+  const { handler } = setup();
+  // Accepted ids get past the product check and stop at the missing store keys.
+  for (
+    const id of ['atcha_plus_monthly', 'atcha_plus_yearly', 'atcha_premium_monthly', 'atcha_premium_yearly']
+  ) {
+    const r = await call(handler, post({ platform: 'play_store', product_id: id, receipt: 'tok' }));
+    assertEquals([r.status, r.body.error], [503, 'store_not_configured'], id);
+  }
+  for (
+    const id of ['atcha_plus_weekly', 'atcha_plus_lifetime', 'ATCHA_PLUS_MONTHLY', 'atcha_plus_monthly ']
+  ) {
+    const r = await call(handler, post({ platform: 'play_store', product_id: id, receipt: 'tok' }));
+    assertEquals([r.status, r.body.error], [400, 'unknown_product'], id);
+  }
 });
 
 Deno.test('verify-purchase: missing store credentials -> 503 store_not_configured, nothing written', async () => {
@@ -127,7 +144,7 @@ Deno.test('verify-purchase: missing store credentials -> 503 store_not_configure
   for (const platform of ['app_store', 'play_store']) {
     const r = await call(
       handler,
-      post({ platform, product_id: 'atcha_premium_monthly', receipt: '2000000000000001' }),
+      post({ platform, product_id: 'atcha_plus_monthly', receipt: '2000000000000001' }),
     );
     assertEquals([r.status, r.body.error], [503, 'store_not_configured'], platform);
   }
@@ -137,14 +154,14 @@ Deno.test('verify-purchase: missing store credentials -> 503 store_not_configure
   const partial = setup({ env: { APPLE_ISSUER_ID: 'x', APPLE_KEY_ID: 'y' } });
   const r = await call(
     partial.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '1' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '1' }),
   );
   assertEquals(r.status, 503);
   // Invalid Google JSON is reported as not configured, never as success.
   const bad = setup({ env: { GOOGLE_SERVICE_ACCOUNT_JSON: '{', GOOGLE_PACKAGE_NAME: 'app.atcha.android' } });
   const r2 = await call(
     bad.handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_monthly', receipt: 'tok' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_monthly', receipt: 'tok' }),
   );
   assertEquals([r2.status, r2.body.error], [503, 'store_not_configured']);
 });
@@ -165,11 +182,11 @@ Deno.test('verify-purchase/apple: signed transaction JWS -> verified, bound, ent
   const receipt = await apple.signTx({
     transactionId: '2000000000000002',
     originalTransactionId: '2000000000000001',
-    productId: 'atcha_premium_monthly',
+    productId: 'atcha_plus_monthly',
   });
   const r = await call(
     handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt }),
   );
   assertEquals(r.status, 200);
   assertEquals(r.body.is_premium, true);
@@ -204,7 +221,7 @@ Deno.test('verify-purchase/apple: production 404 falls back to sandbox', async (
   const { handler, repo } = setup({ env: apple.env, ff });
   const r = await call(
     handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '2000000000000012' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '2000000000000012' }),
   );
   assertEquals(r.status, 200);
   assertEquals(repo.rows[0].environment, 'sandbox');
@@ -220,7 +237,7 @@ Deno.test('verify-purchase/apple: sandbox disabled -> not found in production is
   const { handler } = setup({ env: { ...apple.env, APPLE_ALLOW_SANDBOX: 'false' }, ff });
   const r = await call(
     handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '2000000000000099' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '2000000000000099' }),
   );
   assertEquals([r.status, r.body.error], [400, 'invalid_receipt']);
   assertEquals(ff.callsTo(new RegExp(APPLE_SANDBOX_URL.replace(/\./g, '\\.'))).length, 0);
@@ -235,7 +252,7 @@ Deno.test('verify-purchase/apple: forged receipt JWS (wrong root) -> 400, store 
   const { handler, repo } = setup({ env: apple.env, ff });
   const r = await call(
     handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: forged }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: forged }),
   );
   assertEquals([r.status, r.body.error], [400, 'invalid_receipt']);
   assertEquals(repo.rows.length, 0);
@@ -251,7 +268,7 @@ Deno.test('verify-purchase/apple: receipt already bound to another account -> 40
     expiresDate: Date.now() + DAY,
   });
   const { handler, repo } = setup({ env: apple.env, ff: new FakeFetch(routes) });
-  const body = { platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '2000000000000022' };
+  const body = { platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '2000000000000022' };
   assertEquals((await call(handler, post(body, 'jwt-alice'))).status, 200);
   const r = await call(handler, post(body, 'jwt-bob'));
   assertEquals([r.status, r.body.error], [409, 'receipt_in_use']);
@@ -275,7 +292,7 @@ Deno.test('verify-purchase/apple: auto-renew off -> cancelled (still premium unt
   });
   const r = await call(
     a.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '31' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '31' }),
   );
   assertEquals([r.status, r.body.status, r.body.will_renew], [200, 'cancelled', false]);
 
@@ -293,7 +310,7 @@ Deno.test('verify-purchase/apple: auto-renew off -> cancelled (still premium unt
   });
   const r2 = await call(
     b.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '41' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '41' }),
   );
   assertEquals([r2.status, r2.body.is_premium], [200, false]);
   assertEquals(b.repo.rows[0].status, 'refunded');
@@ -315,7 +332,7 @@ Deno.test('verify-purchase/apple: wrong bundle or disallowed product -> 400', as
   });
   const r = await call(
     wrongBundle.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '51' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '51' }),
   );
   assertEquals([r.status, r.body.error], [400, 'invalid_receipt']);
   const otherProduct = setup({
@@ -332,7 +349,7 @@ Deno.test('verify-purchase/apple: wrong bundle or disallowed product -> 400', as
   });
   const r2 = await call(
     otherProduct.handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '61' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '61' }),
   );
   assertEquals([r2.status, r2.body.error], [400, 'invalid_receipt']);
   assertEquals(otherProduct.repo.rows.length, 0);
@@ -344,7 +361,7 @@ Deno.test('verify-purchase/apple: store outage -> 502, nothing granted', async (
   const { handler, repo } = setup({ env: apple.env, ff });
   const r = await call(
     handler,
-    post({ platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: '71' }),
+    post({ platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: '71' }),
   );
   assertEquals([r.status, r.body.error], [502, 'store_unavailable']);
   assertEquals(repo.rows.length, 0);
@@ -379,7 +396,7 @@ Deno.test('verify-purchase/google: active purchase -> acknowledged, bound, entit
   const { handler, repo } = setup({ env: google.env, ff });
   const r = await call(
     handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-1' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-1' }),
   );
   assertEquals(r.status, 200);
   assertEquals(r.body.is_premium, true);
@@ -387,10 +404,40 @@ Deno.test('verify-purchase/google: active purchase -> acknowledged, bound, entit
   assertEquals(repo.rows[0].status, 'active');
   assertEquals(ff.callsTo(/:acknowledge$/).length, 1);
   assertEquals(
-    ff.callsTo(/:acknowledge$/)[0].url.includes('/subscriptions/atcha_premium_yearly/tokens/tok-1'),
+    ff.callsTo(/:acknowledge$/)[0].url.includes('/subscriptions/atcha_plus_yearly/tokens/tok-1'),
     true,
   );
   assertEquals(ff.callsTo(/subscriptionsv2/)[0].headers.get('authorization'), 'Bearer ya29.test-access');
+});
+
+Deno.test('verify-purchase/google: a pre-1.0.2 atcha_premium_* subscription still verifies (restore)', async () => {
+  const { google } = await fixtures();
+  const ff = new FakeFetch(
+    playRoutes(
+      'tok-legacy',
+      playSubscription({ state: 'SUBSCRIPTION_STATE_ACTIVE', productId: 'atcha_premium_yearly' }),
+    ),
+  );
+  const { handler, repo } = setup({ env: google.env, ff });
+  const r = await call(
+    handler,
+    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-legacy' }),
+  );
+  assertEquals(r.status, 200);
+  assertEquals(r.body.is_premium, true);
+  assertEquals(repo.rows[0].product_id, 'atcha_premium_yearly');
+});
+
+Deno.test('verify-purchase/google: the same token sent twice by its owner is one purchase', async () => {
+  const { google } = await fixtures();
+  const ff = new FakeFetch(playRoutes('tok-twice', playSubscription({ state: 'SUBSCRIPTION_STATE_ACTIVE' })));
+  const { handler, repo } = setup({ env: google.env, ff });
+  const body = { platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-twice' };
+  assertEquals((await call(handler, post(body))).status, 200);
+  const again = await call(handler, post(body));
+  assertEquals([again.status, again.body.is_premium], [200, true]);
+  assertEquals(repo.rows.length, 1);
+  assertEquals(repo.rows[0].user_id, 'alice');
 });
 
 Deno.test('verify-purchase/google: already acknowledged -> no ack call; test purchase stored as sandbox', async () => {
@@ -402,7 +449,7 @@ Deno.test('verify-purchase/google: already acknowledged -> no ack call; test pur
   assertEquals(
     (await call(
       handler,
-      post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-2' }),
+      post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-2' }),
     )).status,
     200,
   );
@@ -421,7 +468,7 @@ Deno.test('verify-purchase/google: pending payment -> 409 purchase_pending, noth
   const { handler, repo } = setup({ env: google.env, ff });
   const r = await call(
     handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-3' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-3' }),
   );
   assertEquals([r.status, r.body.error], [409, 'purchase_pending']);
   assertEquals(repo.rows.length, 0);
@@ -434,7 +481,7 @@ Deno.test('verify-purchase/google: unknown/expired token (404/410) -> 400 invali
     const { handler, repo } = setup({ env: google.env, ff: new FakeFetch(playRoutes('tok-x', code)) });
     const r = await call(
       handler,
-      post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-x' }),
+      post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-x' }),
     );
     assertEquals([r.status, r.body.error], [400, 'invalid_receipt']);
     assertEquals(repo.rows.length, 0);
@@ -449,13 +496,13 @@ Deno.test('verify-purchase/google: token bound to another user -> 409 and not ac
   assertEquals(
     (await call(
       first.handler,
-      post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-4' }, 'jwt-bob'),
+      post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-4' }, 'jwt-bob'),
     )).status,
     200,
   );
   const r = await call(
     first.handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-4' }, 'jwt-alice'),
+    post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-4' }, 'jwt-alice'),
   );
   assertEquals([r.status, r.body.error], [409, 'receipt_in_use']);
   assertEquals(repo.rows.map((x) => x.user_id), ['bob']);
@@ -467,7 +514,7 @@ Deno.test('verify-purchase/google: upgrade retires the linked token of the same 
   const ff = new FakeFetch([
     ...playRoutes(
       'tok-old',
-      playSubscription({ state: 'SUBSCRIPTION_STATE_ACTIVE', productId: 'atcha_premium_monthly' }),
+      playSubscription({ state: 'SUBSCRIPTION_STATE_ACTIVE', productId: 'atcha_plus_monthly' }),
     ),
     ...playRoutes(
       'tok-new',
@@ -477,11 +524,11 @@ Deno.test('verify-purchase/google: upgrade retires the linked token of the same 
   const { handler } = setup({ env: google.env, ff, repo });
   await call(
     handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_monthly', receipt: 'tok-old' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_monthly', receipt: 'tok-old' }),
   );
   const r = await call(
     handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-new' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-new' }),
   );
   assertEquals(r.status, 200);
   assertEquals(repo.rows.find((x) => x.store_ref === 'tok-old')!.status, 'expired');
@@ -496,7 +543,7 @@ Deno.test('verify-purchase: logs never contain receipts or tokens', async () => 
   const { handler, log } = setup({ env: google.env, ff });
   await call(
     handler,
-    post({ platform: 'play_store', product_id: 'atcha_premium_yearly', receipt: 'tok-secret-value' }),
+    post({ platform: 'play_store', product_id: 'atcha_plus_yearly', receipt: 'tok-secret-value' }),
   );
   const dump = JSON.stringify(log.lines);
   assert(!dump.includes('tok-secret-value'));

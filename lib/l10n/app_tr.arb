@@ -1222,7 +1222,7 @@
   },
   "premiumEyebrow": "Atcha Premium",
   "premiumTitle": "Birlikte daha derine.",
-  "premiumLead": "Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.",
+  "premiumLead": "Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.",
   "premiumBenefitPacks": "Tüm konu paketleri: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
   "premiumBenefitRounds": "Günde ikiden fazla oyun turu",
   "premiumBenefitPhotos": "50 fotoğraf sınırı olmadan anılar",
@@ -2508,7 +2508,7 @@
   "lockedWaitPlayBody": "Kısa bir tur başlat; sırası gelince o da oynar.",
   "lockedWaitMemoryTitle": "Bir anı ekle",
   "lockedWaitMemoryBody": "Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.",
-  "premiumForBoth": "Biriniz alır, ikiniz de kullanırsınız.",
+  "premiumForBoth": "Tek üyelik, ikiniz için.",
   "premiumForBothDetail": "{name} için ayrıca ödeme yok.",
   "@premiumForBothDetail": {
     "placeholders": {
@@ -3028,5 +3028,29 @@
   "safetyKadesDetail": "Kadın Acil Destek uygulaması; uygulama mağazasında “KADES” olarak bulunur.",
   "safetyCall": "Ara",
   "safetyProfessional": "Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.",
-  "safetyQuickExit": "Hızlı çık"
+  "safetyQuickExit": "Hızlı çık",
+  "premiumFreeTitle": "Hep ücretsiz kalanlar",
+  "premiumFreeList": "Davet ve eşleşme · Günün sorusu · Günün quiz'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma",
+  "premiumYearlyRenewal": "Toplam {price}, yılda bir kez. Bugün başlarsan {date} tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.",
+  "@premiumYearlyRenewal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumMonthlyRenewal": "{price}, ayda bir kez. Bugün başlarsan {date} tarihinde yenilenir.",
+  "@premiumMonthlyRenewal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

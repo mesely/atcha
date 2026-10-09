@@ -236,13 +236,24 @@ void main() {
       await tester.tap(find.text('Yıllık'));
       await tester.pump();
       expect(tester.widget<Text>(footer).data, 'Yıllık · 399,99 TL');
+      // The total and the renewal date sit on the same screen (report 5).
       expect(
         tester
             .widget<Text>(
               find.byKey(const ValueKey('premium_selected_renewal')),
             )
             .data,
-        'Yılda bir kez yenilenir',
+        allOf(
+          startsWith('Toplam 399,99 TL, yılda bir kez. Bugün başlarsan '),
+          contains('tarihinde yenilenir'),
+        ),
+      );
+      // What never costs anything is said plainly.
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('premium_always_free')))
+            .data,
+        allOf(contains('Günün sorusu'), contains('Davet ve eşleşme')),
       );
       await tester.tap(find.text('Devam et'));
       await tester.pump();
@@ -274,7 +285,10 @@ void main() {
           const ValueKey('premium_selected_renewal'),
         );
         expect(tester.widget<Text>(price).data, 'Aylık · 49,99 TL');
-        expect(tester.widget<Text>(recurrence).data, 'Her ay yenilenir');
+        expect(
+          tester.widget<Text>(recurrence).data,
+          startsWith('49,99 TL, ayda bir kez.'),
+        );
         expect(tester.getRect(price).top, greaterThan(24));
         expect(tester.getRect(recurrence).bottom, lessThan(690 - 16));
         expect(tester.takeException(), isNull);

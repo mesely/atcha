@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
+import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -248,6 +249,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         : null;
     final products = ref.watch(storeProductsProvider);
     final list = products.value ?? const [];
+    final now = ref.watch(clockProvider)();
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    String renewal(Duration period) =>
+        DateFormat.yMMMMd(locale).format(now.add(period));
     // No plan is pushed: the shortest commitment comes first and selected.
     final selected = _selected ?? (list.isEmpty ? null : list.first.id);
     final selectedProduct = list.where((p) => p.id == selected).firstOrNull;
@@ -297,9 +302,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             ),
             const SizedBox(height: AtchaSpace.xs),
             Text(
+              // The total and the renewal date on the same screen (report 5).
               selectedProduct.isYearly
-                  ? l10n.premiumYearlyDetail
-                  : l10n.premiumMonthlyDetail,
+                  ? l10n.premiumYearlyRenewal(
+                      selectedProduct.price,
+                      renewal(const Duration(days: 365)),
+                    )
+                  : l10n.premiumMonthlyRenewal(
+                      selectedProduct.price,
+                      renewal(const Duration(days: 30)),
+                    ),
               key: const ValueKey('premium_selected_renewal'),
               textAlign: TextAlign.center,
               style: type.caption.copyWith(color: colors.textSecondary),
@@ -344,6 +356,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         SectionHeader(title: l10n.premiumFeaturesTitle),
         const SizedBox(height: AtchaSpace.md),
         PremiumFeatureShelf(features: premiumFeatures(context)),
+        const SizedBox(height: AtchaSpace.x2l),
+        SectionHeader(title: l10n.premiumFreeTitle),
+        const SizedBox(height: AtchaSpace.sm),
+        Text(
+          l10n.premiumFreeList,
+          key: const ValueKey('premium_always_free'),
+          style: type.subhead.copyWith(color: colors.textSecondary),
+        ),
         const SizedBox(height: AtchaSpace.x2l),
         if (!storeDown) ...[
           SectionHeader(title: l10n.premiumPlansTitle),

@@ -425,7 +425,7 @@ Future<void> grantPremium(TestUser user, {Duration validFor = const Duration(day
   await service.from('purchases').insert({
     'user_id': user.id,
     'platform': 'app_store',
-    'product_id': 'atcha.premium.monthly',
+    'product_id': 'atcha_plus_monthly',
     'store_ref': 't_${uuid()}',
     'status': status,
     'auto_renewing': true,

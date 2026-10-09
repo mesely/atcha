@@ -68,7 +68,7 @@ export async function appleFixture(): Promise<AppleFixture> {
       const tx = await signTx({
         transactionId: o.transactionId,
         originalTransactionId: o.originalTransactionId,
-        productId: o.productId ?? 'atcha_premium_monthly',
+        productId: o.productId ?? 'atcha_plus_monthly',
         expiresDate: o.expiresDate,
         revocationDate: o.revocationDate,
         bundleId: o.bundleId ?? BUNDLE_ID,
@@ -76,7 +76,7 @@ export async function appleFixture(): Promise<AppleFixture> {
       const renewal = await signRenewal({
         originalTransactionId: o.originalTransactionId,
         autoRenewStatus: o.autoRenewStatus ?? 1,
-        autoRenewProductId: o.productId ?? 'atcha_premium_monthly',
+        autoRenewProductId: o.productId ?? 'atcha_plus_monthly',
         gracePeriodExpiresDate: o.gracePeriodExpiresDate,
       });
       return [
@@ -157,7 +157,7 @@ export function playSubscription(o: {
     linkedPurchaseToken: o.linkedPurchaseToken,
     testPurchase: o.test ? {} : undefined,
     lineItems: [{
-      productId: o.productId ?? 'atcha_premium_yearly',
+      productId: o.productId ?? 'atcha_plus_yearly',
       expiryTime: new Date(o.expiry ?? Date.now() + 30 * DAY).toISOString(),
       autoRenewingPlan: { autoRenewEnabled: o.autoRenew ?? true },
     }],

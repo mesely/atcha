@@ -13,7 +13,7 @@ const NOW = new Date('2026-10-01T12:00:00Z');
 const snap = (o: Partial<StoreSnapshot> = {}): StoreSnapshot => ({
   platform: 'play_store',
   storeRef: 'token-A',
-  productId: 'atcha_premium_yearly',
+  productId: 'atcha_plus_yearly',
   status: 'active',
   autoRenewing: true,
   expiresAt: '2027-10-01T12:00:00.000Z',
@@ -23,7 +23,13 @@ const snap = (o: Partial<StoreSnapshot> = {}): StoreSnapshot => ({
 });
 
 Deno.test('product ids: env list with default', () => {
-  assertEquals([...allowedProductIds(envOf({}))], ['atcha_premium_monthly', 'atcha_premium_yearly']);
+  // Atcha+ ids, and the earlier ones so purchases from before 1.0.2 still verify.
+  assertEquals([...allowedProductIds(envOf({}))], [
+    'atcha_plus_monthly',
+    'atcha_plus_yearly',
+    'atcha_premium_monthly',
+    'atcha_premium_yearly',
+  ]);
   assertEquals([...allowedProductIds(envOf({ ATCHA_PRODUCT_IDS: ' a , b,,' }))], ['a', 'b']);
 });
 

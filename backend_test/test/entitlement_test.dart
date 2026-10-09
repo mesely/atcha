@@ -23,7 +23,7 @@ void main() {
     expect(eb['is_premium'], true);
     expect(eb['purchased_by_partner'], true);
     expect(eb['purchased_by_me'], false);
-    expect(eb['product_id'], 'atcha.premium.monthly');
+    expect(eb['product_id'], 'atcha_plus_monthly');
     expect(eb['will_renew'], true);
     expect(eb.containsKey('store_payload'), isFalse);
     final ea = await c.a.rpc('my_entitlement') as Map;
@@ -61,12 +61,38 @@ void main() {
     expect((await c.a.rpc('my_entitlement') as Map)['is_premium'], true);
   });
 
+  test('the purchaser carries Atcha+ into a new couple; an expired one carries nothing', () async {
+    Future<TestUser> repair(TestUser a, String label) async {
+      final c = await newUser(label);
+      await a.today();
+      final code = ((await a.rpc('create_invite')) as List).first['code'] as String;
+      await c.rpc('accept_invite', {'p_code': code});
+      return c;
+    }
+
+    final paid = await linkedCouple('EntCarry');
+    await grantPremium(paid.a);
+    await paid.b.rpc('leave_couple');
+    final newPartner = await repair(paid.a, 'EntCarryC');
+    final e = await newPartner.rpc('my_entitlement') as Map;
+    expect(e['is_premium'], true);
+    expect(e['purchased_by_partner'], true);
+    expect((await paid.b.rpc('my_entitlement') as Map)['is_premium'], false);
+
+    final lapsed = await linkedCouple('EntLapsed');
+    await grantPremium(lapsed.a, validFor: const Duration(days: -1));
+    await lapsed.b.rpc('leave_couple');
+    final other = await repair(lapsed.a, 'EntLapsedC');
+    expect((await other.rpc('my_entitlement') as Map)['is_premium'], false);
+    expect((await lapsed.a.rpc('my_entitlement') as Map)['is_premium'], false);
+  });
+
   test('clients cannot write purchases (entitlement spoofing)', () async {
     final u = await newUser('EntSpoof');
     final r = await u.rest('POST', 'purchases', body: {
       'user_id': u.id,
       'platform': 'app_store',
-      'product_id': 'atcha.premium.monthly',
+      'product_id': 'atcha_plus_monthly',
       'store_ref': 'fake-${uuid()}',
       'status': 'active',
       'expires_at': '2099-01-01T00:00:00Z',

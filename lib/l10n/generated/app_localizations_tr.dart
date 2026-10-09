@@ -1853,7 +1853,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Günlük soru, cevaplar ve anılarınız hep ücretsiz. Premium, birlikte keşfedecek çok daha fazlasını açar.';
+      'Bugünkü bağınız ücretsiz. Hep öyle kalacak. Atcha+ birlikte keşfedecek çok daha fazlasını açar.';
 
   @override
   String get premiumBenefitPacks =>
@@ -3747,7 +3747,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.';
 
   @override
-  String get premiumForBoth => 'Biriniz alır, ikiniz de kullanırsınız.';
+  String get premiumForBoth => 'Tek üyelik, ikiniz için.';
 
   @override
   String premiumForBothDetail(String name) {
@@ -4674,4 +4674,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get safetyQuickExit => 'Hızlı çık';
+
+  @override
+  String get premiumFreeTitle => 'Hep ücretsiz kalanlar';
+
+  @override
+  String get premiumFreeList =>
+      'Davet ve eşleşme · Günün sorusu · Günün quiz\'i ve oyunu · Cevaplar üzerine sohbet · Anılar ve özel günler · Flört tercihin · Verilerini dışa aktarma';
+
+  @override
+  String premiumYearlyRenewal(String price, String date) {
+    return 'Toplam $price, yılda bir kez. Bugün başlarsan $date tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.';
+  }
+
+  @override
+  String premiumMonthlyRenewal(String price, String date) {
+    return '$price, ayda bir kez. Bugün başlarsan $date tarihinde yenilenir.';
+  }
 }

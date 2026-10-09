@@ -4,22 +4,26 @@
 
 ## Products
 
-| Product id | Type |
-|---|---|
-| `atcha_premium_monthly` | auto-renewable, 1 month |
-| `atcha_premium_yearly` | auto-renewable, 1 year |
+| Product id | Type | Price (TR) |
+|---|---|---|
+| `atcha_plus_monthly` | auto-renewable, 1 month | ₺119,99 |
+| `atcha_plus_yearly` | auto-renewable, 1 year, 7-day free trial for new subscribers | ₺699,99 |
 
-Override with `ATCHA_PRODUCT_IDS`; other products are rejected.
+The app sells only these two (`PremiumProducts` in `lib/features/premium/domain/store.dart`); prices always
+come from the store. The server (`DEFAULT_PRODUCT_IDS` in `supabase/functions/_shared/purchases.ts`) also
+accepts the pre-1.0.2 ids `atcha_premium_monthly` / `atcha_premium_yearly` so any earlier purchase still
+restores. `ATCHA_PRODUCT_IDS` overrides the server list (list all four if you set it); other products are
+rejected. Test plan: `docs/release-1.0.2/billing-test-plan.md`.
 
 ## Store setup
 
 **App Store Connect**
-1. One subscription group, "ATCHA Premium", containing both products (enables upgrades/downgrades).
+1. One subscription group, "Atcha+", containing both products (enables upgrades/downgrades).
 2. Users and Access → Integrations → In-App Purchase: generate a key; set `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (.p8), `APPLE_BUNDLE_ID`.
 3. App Information → App Store Server Notifications: set **Version 2** for both Production and Sandbox, pointing at the webhook URL below.
 
 **Google Play Console**
-1. Subscriptions `atcha_premium_monthly` and `atcha_premium_yearly`, one auto-renewing base plan each; enable grace period and account hold.
+1. Subscriptions `atcha_plus_monthly` and `atcha_plus_yearly`, one auto-renewing base plan each (yearly with a 7-day free-trial offer for new customers); enable grace period and account hold.
 2. Create a Cloud service account and grant it "View financial data" and "Manage orders and subscriptions". Put its key in `GOOGLE_SERVICE_ACCOUNT_JSON` and set `GOOGLE_PACKAGE_NAME`.
 3. Monetization setup → Real-time developer notifications: a Pub/Sub topic (Publisher: `google-play-developer-notifications@system.gserviceaccount.com`) with an authenticated **push** subscription to the webhook URL; audience = `GOOGLE_PUBSUB_AUDIENCE` (optionally pin `GOOGLE_PUBSUB_SERVICE_ACCOUNT`).
 

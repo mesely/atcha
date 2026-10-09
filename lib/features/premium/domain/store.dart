@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
 
 /// Subscription products (App Store Connect / Play Console ids, see
-/// docs/monetization.md). The server accepts nothing else.
+/// docs/monetization.md and docs/release-1.0.2/billing-test-plan.md):
+/// Atcha+ monthly and yearly. The server also still accepts the earlier
+/// `atcha_premium_*` ids for purchases made before 1.0.2.
 abstract final class PremiumProducts {
-  static const monthly = 'atcha_premium_monthly';
-  static const yearly = 'atcha_premium_yearly';
+  static const monthly = 'atcha_plus_monthly';
+  static const yearly = 'atcha_plus_yearly';
   static const all = {monthly, yearly};
 }
 

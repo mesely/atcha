@@ -59,7 +59,7 @@ async function seed(
     toWrite({
       platform,
       storeRef,
-      productId: 'atcha_premium_monthly',
+      productId: 'atcha_plus_monthly',
       status: 'active',
       autoRenewing: true,
       expiresAt: new Date(Date.now() + DAY).toISOString(),
@@ -92,7 +92,7 @@ async function appleNotification(
   const signedTransactionInfo = await apple.signTx({
     transactionId: txId,
     originalTransactionId: origId,
-    productId: 'atcha_premium_monthly',
+    productId: 'atcha_plus_monthly',
   });
   return {
     signedPayload: await apple.chain.sign({
@@ -247,7 +247,7 @@ Deno.test('store-notifications/google: valid OIDC + SUBSCRIPTION_RENEWED updates
           version: '1.0',
           notificationType: 2,
           purchaseToken: 'gtok-1',
-          subscriptionId: 'atcha_premium_yearly',
+          subscriptionId: 'atcha_plus_yearly',
         },
       }),
       { authorization: `Bearer ${await mint()}` },
@@ -255,7 +255,7 @@ Deno.test('store-notifications/google: valid OIDC + SUBSCRIPTION_RENEWED updates
   );
   assertEquals([r.status, r.body.result], [200, 'updated']);
   assertEquals(repo.rows[0].expires_at, new Date(expiry).toISOString());
-  assertEquals(repo.rows[0].product_id, 'atcha_premium_yearly');
+  assertEquals(repo.rows[0].product_id, 'atcha_plus_yearly');
 });
 
 Deno.test('store-notifications/google: missing / invalid / wrong-audience OIDC token -> 401', async () => {

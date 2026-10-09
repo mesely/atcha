@@ -41,7 +41,7 @@ assert.ok(session.access_token, 'OTP verification must return a user JWT');
 const storage = await request('/storage/v1/bucket', undefined, env.SUPABASE_SERVICE_ROLE_KEY);
 assert.equal(storage.status, 200, 'The real Storage API must serve bucket metadata');
 const edge = await request('/functions/v1/verify-purchase', {
-  platform: 'app_store', product_id: 'atcha_premium_monthly', receipt: 'not-a-real-transaction',
+  platform: 'app_store', product_id: 'atcha_plus_monthly', receipt: 'not-a-real-transaction',
 }, session.access_token);
 assert.equal(edge.status, 503, 'Without store credentials, authenticated verification must refuse');
 assert.equal((await edge.json()).error, 'store_not_configured');

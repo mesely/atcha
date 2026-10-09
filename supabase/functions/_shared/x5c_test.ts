@@ -43,7 +43,7 @@ Deno.test("x5c: the parsed test certificates look like Apple's (CA flags, curves
 
 Deno.test('x5c: tampered payload fails', async () => {
   const chain = await makeTestChain();
-  const jws = await chain.sign({ productId: 'atcha_premium_monthly', expiresDate: 1 });
+  const jws = await chain.sign({ productId: 'atcha_plus_monthly', expiresDate: 1 });
   const [h, p, s] = jws.split('.');
   const forged = JSON.parse(fromUtf8(b64urlDecode(p)));
   forged.expiresDate = 4102444800000;

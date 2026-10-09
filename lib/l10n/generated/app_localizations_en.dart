@@ -1875,7 +1875,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'The daily question, your answers and memories stay free. Premium opens much more to explore together.';
+      'Your daily connection is free, and it always will be. Atcha+ opens much more to explore together.';
 
   @override
   String get premiumBenefitPacks =>
@@ -3797,7 +3797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedWaitMemoryBody => 'Keep a photo from today in your story.';
 
   @override
-  String get premiumForBoth => 'One of you buys it, both of you get it.';
+  String get premiumForBoth => 'One membership, for both of you.';
 
   @override
   String premiumForBothDetail(String name) {
@@ -4734,4 +4734,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safetyQuickExit => 'Leave quickly';
+
+  @override
+  String get premiumFreeTitle => 'Always free';
+
+  @override
+  String get premiumFreeList =>
+      'Invites and pairing · The daily question · The daily quiz and game · Talking about your answers · Memories and special days · Your flirty setting · Exporting your data';
+
+  @override
+  String premiumYearlyRenewal(String price, String date) {
+    return '$price in total, once a year. Start today and it renews on $date; with a free trial, the first payment comes after the trial.';
+  }
+
+  @override
+  String premiumMonthlyRenewal(String price, String date) {
+    return '$price, once a month. Start today and it renews on $date.';
+  }
 }

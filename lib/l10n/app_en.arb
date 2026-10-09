@@ -474,7 +474,7 @@
   "datesStorySince": "Since {date}",
   "premiumEyebrow": "Atcha Premium",
   "premiumTitle": "Go deeper, together.",
-  "premiumLead": "The daily question, your answers and memories stay free. Premium opens much more to explore together.",
+  "premiumLead": "Your daily connection is free, and it always will be. Atcha+ opens much more to explore together.",
   "premiumBenefitPacks": "Every topic pack: Money, Family, Future, Jealousy, Marriage and more",
   "premiumBenefitRounds": "More than two game rounds a day",
   "premiumBenefitPhotos": "Memories without the 50-photo limit",
@@ -985,7 +985,7 @@
   "lockedWaitPlayBody": "Start a short round; they play when it's their turn.",
   "lockedWaitMemoryTitle": "Add a memory",
   "lockedWaitMemoryBody": "Keep a photo from today in your story.",
-  "premiumForBoth": "One of you buys it, both of you get it.",
+  "premiumForBoth": "One membership, for both of you.",
   "premiumForBothDetail": "Nothing extra to pay for {name}.",
   "premiumForBothSolo": "When your partner joins, it opens for them too.",
   "premiumFeaturesTitle": "What Premium opens",
@@ -1322,5 +1322,9 @@
   "safetyKadesDetail": "Women's emergency support app; find “KADES” in your app store.",
   "safetyCall": "Call",
   "safetyProfessional": "For the things that are hard for you, talking to a psychologist or a couples counsellor can be a good step.",
-  "safetyQuickExit": "Leave quickly"
+  "safetyQuickExit": "Leave quickly",
+  "premiumFreeTitle": "Always free",
+  "premiumFreeList": "Invites and pairing · The daily question · The daily quiz and game · Talking about your answers · Memories and special days · Your flirty setting · Exporting your data",
+  "premiumYearlyRenewal": "{price} in total, once a year. Start today and it renews on {date}; with a free trial, the first payment comes after the trial.",
+  "premiumMonthlyRenewal": "{price}, once a month. Start today and it renews on {date}."
 }

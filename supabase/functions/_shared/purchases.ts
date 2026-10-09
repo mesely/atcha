@@ -26,7 +26,13 @@ export const GRANTING: ReadonlySet<PurchaseStatus> = new Set([
   'cancelled',
 ]);
 
-export const DEFAULT_PRODUCT_IDS = ['atcha_premium_monthly', 'atcha_premium_yearly'];
+// Atcha+ (1.0.2) plus the earlier ids, so older purchases keep verifying.
+export const DEFAULT_PRODUCT_IDS = [
+  'atcha_plus_monthly',
+  'atcha_plus_yearly',
+  'atcha_premium_monthly',
+  'atcha_premium_yearly',
+];
 
 export function allowedProductIds(env: EnvGetter): Set<string> {
   const raw = env('ATCHA_PRODUCT_IDS');
