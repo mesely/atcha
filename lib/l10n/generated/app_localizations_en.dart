@@ -4589,6 +4589,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is no longer today\'s question. Refresh the page.';
 
   @override
+  String get failureQuestionChanged =>
+      'Today\'s question just changed. Go back to see the new one.';
+
+  @override
   String get whyTitle => 'Why this question?';
 
   @override

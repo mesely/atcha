@@ -7229,7 +7229,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailySkipNotForUs.
   ///
   /// In tr, this message translates to:
-  /// **'Bize uygun değil'**
+  /// **'Bize göre değil'**
   String get dailySkipNotForUs;
 
   /// No description provided for @dailySkipNotForUsDetail.
@@ -7255,6 +7255,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.'**
   String get failureNotToday;
+
+  /// No description provided for @failureQuestionChanged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sorusu az önce değişti. Geri dönüp yeni soruya bakabilirsin.'**
+  String get failureQuestionChanged;
 
   /// No description provided for @whyTitle.
   ///

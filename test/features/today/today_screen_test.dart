@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.text('Bu soruyu geç'));
     await tester.pumpAndSettle();
     expect(find.text('Bu soruyu geçelim mi?'), findsOneWidget);
-    await tester.tap(find.text('Bize uygun değil'));
+    await tester.tap(find.text('Bize göre değil'));
     await tester.pumpAndSettle();
     expect(env.trust.skips, [('item-1', SkipReason.notForUs)]);
     expect(env.today.fetchCount, greaterThan(fetches));

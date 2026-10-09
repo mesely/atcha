@@ -226,6 +226,7 @@ class ActivityItem {
     this.day,
     this.position = 0,
     this.presentation,
+    this.questionId,
   });
 
   factory ActivityItem.fromJson(Map<String, Object?> json) {
@@ -254,6 +255,7 @@ class ActivityItem {
       day: _date(json['day']),
       position: (json['position'] as num?)?.toInt() ?? 0,
       presentation: DailyPresentation.parse(json['presentation']),
+      questionId: json['question_id'] as String?,
       status: ItemStatus.fromJson(json),
     );
   }
@@ -275,6 +277,11 @@ class ActivityItem {
 
   /// How Today frames a daily item; null for game, guide and custom items.
   final DailyPresentation? presentation;
+
+  /// The catalog question this item shows, when the server sent it. A
+  /// skipped daily question swaps it in place; answers carry it so one
+  /// written for the old question is not stored under the new one.
+  final String? questionId;
 
   ItemOption? option(String id) {
     for (final o in options) {
@@ -298,6 +305,7 @@ class ActivityItem {
     day: day,
     position: position,
     presentation: presentation,
+    questionId: questionId,
     status: status,
   );
 }

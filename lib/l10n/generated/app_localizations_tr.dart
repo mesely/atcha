@@ -4506,7 +4506,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dailySkipAnother => 'Başka bir soru göster';
 
   @override
-  String get dailySkipNotForUs => 'Bize uygun değil';
+  String get dailySkipNotForUs => 'Bize göre değil';
 
   @override
   String get dailySkipNotForUsDetail =>
@@ -4523,6 +4523,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get failureNotToday =>
       'Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.';
+
+  @override
+  String get failureQuestionChanged =>
+      'Bugünün sorusu az önce değişti. Geri dönüp yeni soruya bakabilirsin.';
 
   @override
   String get whyTitle => 'Bu soru neden burada?';

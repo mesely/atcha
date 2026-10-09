@@ -7,8 +7,13 @@
 --   content editors, never the answer text (there is none yet).
 -- * question_context: what "Bu soru neden burada?" shows for an item: its
 --   construct, follow-up kind, review level and evidence sources. A reviewer
---   name is shown only when a real review was recorded.
+--   name is shown only when a real review was recorded. The risk tier stays
+--   internal.
 -- * Rounds and pack games take at most one R2 (sensitive) item per round.
+-- * submit_answer takes the question the client answered (p_question). A
+--   partner who still had the skipped question open, or an answer that waited
+--   in the offline outbox, is refused with question_changed instead of being
+--   stored against the replacement question. Older clients omit it.
 
 create table public.question_skips (
   id bigint generated always as identity primary key,
@@ -302,7 +307,6 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'construct', q.construct,
     'followup_type', q.followup_type,
-    'risk', q.risk,
     'review_level', q.review_level,
     -- A name only when someone actually reviewed it.
     'reviewed_by', case when q.reviewed_at is not null and q.review_level <> 'editorial' then q.reviewed_by end,
@@ -315,3 +319,77 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.question_context(uuid) from public, anon;
 grant execute on function public.question_context(uuid) to authenticated;
+
+-- Same body as 20261008000200, plus the p_question guard.
+drop function public.submit_answer(uuid, jsonb, jsonb, uuid);
+create function public.submit_answer(
+  p_item uuid, p_value jsonb, p_prediction jsonb default null, p_client_id uuid default null,
+  p_question text default null
+) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid := auth.uid();
+  v_item activity_items;
+  v_existing answers;
+  v_value jsonb;
+  v_prediction jsonb;
+  v_client uuid := coalesce(p_client_id, gen_random_uuid());
+  v_count integer;
+begin
+  if v_uid is null then
+    raise exception 'not_authenticated' using errcode = '28000';
+  end if;
+
+  -- Idempotent retry: the same client_id returns the current state unchanged.
+  select * into v_existing from answers where client_id = v_client;
+  if v_existing.id is not null then
+    if v_existing.user_id <> v_uid or v_existing.item_id <> p_item or not public.is_couple_member(v_existing.couple_id) then
+      raise exception 'invalid_request' using errcode = '22023';
+    end if;
+    return public.item_status(v_existing.item_id);
+  end if;
+
+  select * into v_item from activity_items where id = p_item for update;
+  if v_item.id is null or not public.is_couple_member(v_item.couple_id) then
+    -- Same error for "does not exist" and "not yours": no ID probing.
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  -- The daily question was skipped after this answer was written.
+  if p_question is not null and v_item.question_id is distinct from p_question then
+    raise exception 'question_changed' using errcode = 'P0001';
+  end if;
+
+  v_value := public.normalize_answer(v_item.format, v_item.options, p_value);
+  if p_prediction is not null and jsonb_typeof(p_prediction) <> 'null' then
+    if not v_item.allow_prediction then
+      raise exception 'invalid_answer' using errcode = '22023';
+    end if;
+    v_prediction := public.normalize_answer(v_item.format, v_item.options, p_prediction);
+  end if;
+
+  if v_item.revealed_at is not null or public.is_item_revealed(v_item.id) then
+    raise exception 'already_revealed' using errcode = 'P0001';
+  end if;
+
+  insert into answers (item_id, couple_id, user_id, value, prediction, client_id)
+  values (v_item.id, v_item.couple_id, v_uid, v_value, v_prediction, v_client)
+  on conflict (item_id, user_id) do update
+    set value = excluded.value, prediction = coalesce(excluded.prediction, answers.prediction),
+        client_id = excluded.client_id, updated_at = now();
+
+  v_count := public.item_answer_count(v_item.id);
+  if v_count >= 2 then
+    update activity_items set revealed_at = now() where id = v_item.id;
+    update activities a set completed_at = now()
+      where a.id = v_item.activity_id and a.completed_at is null
+        and not exists (select 1 from activity_items i where i.activity_id = a.id and i.revealed_at is null);
+    perform public.notify_partner('reveal_ready', v_item.id);
+    perform public.notify_user(v_uid, 'reveal_ready', v_item.id, true);
+  else
+    perform public.notify_partner('partner_answered', v_item.id);
+  end if;
+
+  return public.item_status(v_item.id);
+end $$;
+revoke execute on function public.submit_answer(uuid, jsonb, jsonb, uuid, text) from public, anon;
+grant execute on function public.submit_answer(uuid, jsonb, jsonb, uuid, text) to authenticated;

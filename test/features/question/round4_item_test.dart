@@ -62,6 +62,13 @@ void main() {
       );
     });
 
+    test('the catalog question id is read and kept through withStatus', () {
+      final item = ActivityItem.fromJson({..._item(), 'question_id': 'd_042'});
+      expect(item.questionId, 'd_042');
+      expect(item.withStatus(ItemStatus.empty).questionId, 'd_042');
+      expect(ActivityItem.fromJson(_item()).questionId, isNull);
+    });
+
     test('Today exposes the follow-up only when the server sent one', () {
       Map<String, Object?> doc(Object? followUp) => TodayPayload.document(
         today: {

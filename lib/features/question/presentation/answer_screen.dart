@@ -172,6 +172,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           itemId: _itemId,
           value: normalized,
           prediction: data.mine?.prediction,
+          questionId: data.item.questionId,
         );
     if (!mounted) return;
     setState(() => _submittedId = id);

@@ -27,11 +27,13 @@ class AnswerOutbox {
   final StreamController<String> _changes = StreamController.broadcast();
 
   /// Queues [value] (and optional [prediction]) for [itemId] and starts
-  /// sending. Returns the client id.
+  /// sending. Returns the client id. With [questionId] the server refuses
+  /// the answer if the item has since been swapped to another question.
   Future<String> submit({
     required String itemId,
     required AnswerValue value,
     AnswerValue? prediction,
+    String? questionId,
   }) async {
     await _outbox.ready;
     for (final old in _outbox.items.toList()) {
@@ -52,6 +54,7 @@ class AnswerOutbox {
             ? null
             : AnswerRules.normalize(prediction).toJson(),
         'p_client_id': id,
+        'p_question': ?questionId,
       },
     );
     _notify(itemId);

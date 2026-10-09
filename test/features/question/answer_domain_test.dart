@@ -148,6 +148,18 @@ void main() {
       });
     });
 
+    test('the answered question rides along, so a skipped question is not '
+        'answered by mistake', () async {
+      final answers = build();
+      await answers.submit(
+        itemId: 'item-1',
+        value: const ChoiceAnswer('a'),
+        questionId: 'd_042',
+      );
+      await pumpEventQueue();
+      expect(server.calls.single.$2['p_question'], 'd_042');
+    });
+
     test('an edit after delivery gets a NEW client id (server would ignore a '
         'repeated one)', () async {
       final answers = build();
