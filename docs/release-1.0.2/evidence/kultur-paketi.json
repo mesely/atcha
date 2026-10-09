@@ -1,0 +1,210 @@
+{
+  "date": "2026-10-09",
+  "goal": "Türk kültürü paketi, mevcut içeriğin yarısı kadar (985 → +480)",
+  "migrations": [
+    "supabase/migrations/20261009000400_kultur_paketi.sql",
+    "supabase/migrations/20261009000500_content_tags.sql"
+  ],
+  "process": [
+    "6 writer subagents (BRIEF.md)",
+    "2 critic subagents (CRITIC_BRIEF.md) → critic_a.json, critic_b.json",
+    "owner verbatim fix → critic_owner.json",
+    "validate_kultur.py on shipped text (fixes applied) + tool/content/validate.py",
+    "local isolated DB: before/after diff of every existing row"
+  ],
+  "packs": {
+    "kayin_aile": {
+      "title_tr": "Aileler & Kayınlar",
+      "premium": false,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 31,
+        "R1": 35,
+        "R2": 14
+      }
+    },
+    "sinirlar": {
+      "title_tr": "Sınırlar & Kıskançlık",
+      "premium": false,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 22,
+        "R1": 31,
+        "R2": 27
+      }
+    },
+    "bizim_evde": {
+      "title_tr": "Bizim Evde",
+      "premium": false,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 63,
+        "R1": 15,
+        "R2": 2
+      }
+    },
+    "dugun_nisan": {
+      "title_tr": "Söz, Nişan, Düğün",
+      "premium": true,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 47,
+        "R1": 18,
+        "R2": 15
+      }
+    },
+    "gelenek_degerler": {
+      "title_tr": "Gelenekler & Değerler",
+      "premium": true,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 47,
+        "R1": 24,
+        "R2": 9
+      }
+    },
+    "para_hayat": {
+      "title_tr": "Para & Hayat Düzeni",
+      "premium": true,
+      "items": 80,
+      "daily": 20,
+      "by_game": {
+        "daily": 20,
+        "predict": 14,
+        "this_or_that": 14,
+        "who_more": 10,
+        "what_would_you_do": 14,
+        "red_green": 8
+      },
+      "risk": {
+        "R0": 36,
+        "R1": 28,
+        "R2": 16
+      }
+    }
+  },
+  "total_new": 480,
+  "dropped": [],
+  "critic_findings": {
+    "critic_a.json": {
+      "P0": 2,
+      "P1": 19,
+      "P2": 15
+    },
+    "critic_b.json": {
+      "P0": 1,
+      "P1": 23,
+      "P2": 15
+    },
+    "critic_owner.json": {
+      "P1": 1
+    }
+  },
+  "risk_overrides": {
+    "k_sn_tot_03": "R0",
+    "k_be_rg_05": "R1",
+    "k_dn_tot_07": "R0",
+    "k_ph_wwyd_06": "R2"
+  },
+  "owner_examples": {
+    "Partnerin kıyafetine karışsa tepkin ne olur?": [
+      "k_sn_pr_01"
+    ],
+    "Partnerimin kıyafetime karışması ayrılık sebebidir.": [
+      "k_sn_pr_02"
+    ],
+    "Partnerinin ailesi seni kabul etmezse ne yaparsın?": [
+      "k_ka_wwyd_01"
+    ],
+    "Partnerinin ailesi senden hayat tarzını değiştirmeni istese ne yaparsın?": [
+      "k_ka_wwyd_02"
+    ]
+  },
+  "existing_catalog": {
+    "tagged": 985,
+    "risk": {
+      "R0": 736,
+      "R1": 216,
+      "R2": 33
+    },
+    "flirty_intensity": {
+      "low": 37
+    },
+    "safety_fixes": {
+      "reworded": [
+        "who_flortoz_01"
+      ],
+      "retired": [
+        "rg_kiskanclik_03"
+      ]
+    },
+    "r2_left_daily_pool": [
+      "d_125",
+      "d_252",
+      "d_262"
+    ]
+  },
+  "local_diff": {
+    "before": 1007,
+    "after": 1487,
+    "new": 480,
+    "removed": 0,
+    "changed": {
+      "prompt": [
+        "who_flortoz_01"
+      ],
+      "daily_rank_to_null": 3
+    },
+    "note": "rg_kiskanclik_03 is_active=false"
+  },
+  "expert_review": "NOT DONE — review_level stays unreviewed; no \"uzman onaylı\" claim anywhere (docs/content/uzman-inceleme-protokolu.md)",
+  "tests": [
+    "backend_test/test/culture_pack_test.dart (5)",
+    "flutter test --exclude-tags golden: 705 passed"
+  ]
+}

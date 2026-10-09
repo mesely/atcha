@@ -1,0 +1,2754 @@
+[
+  {
+    "id": "k_gd_d_01",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailende asker uğurlaması ya da asker dönüşüyle ilgili hep anlatılan bir hikâye var mı?",
+      "en": "Is there a story your family always tells about sending someone off to military service or welcoming them back?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "askerlik",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_d_02",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Memleketinden ya da büyüdüğün yerden en çok neyi özlüyorsun?",
+      "en": "What do you miss most about your hometown or the place you grew up?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_gd_d_03",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Memleketinde ya da büyüdüğün yerde yenen, başka hiçbir yerde aynı tadı vermeyen yemek hangisi?",
+      "en": "Which dish from your hometown or where you grew up never tastes the same anywhere else?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "memleket",
+      "yoresel_yemek"
+    ]
+  },
+  {
+    "id": "k_gd_d_04",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukluğunda kapısı herkese açık bir komşunuz var mıydı? Biraz anlatsana.",
+      "en": "Did you have a neighbor growing up whose door was always open to everyone? Tell me a bit about them."
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_d_05",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailende duyduğun en komik batıl inanç hangisi?",
+      "en": "What's the funniest superstition you've heard in your family?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "batil_inanc",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_d_06",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken doğum günlerin nasıl kutlanırdı?",
+      "en": "How were your birthdays celebrated when you were a kid?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "dogum_gunu"
+    ]
+  },
+  {
+    "id": "k_gd_d_07",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailende gördüğün hangi değeri kendi hayatında da sürdürmek istiyorsun?",
+      "en": "Which value you saw growing up in your family do you want to carry on in your own life?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "degerler",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_d_08",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Yıllar sonra bizi tanıyanlar “Onların evinde hep şu olurdu” desin istersin; o şey ne olsun?",
+      "en": "Years from now, what would you like people to say \"there was always this at their place\" about?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "gelenek",
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_d_09",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram şekeri tabağında ilk hangisine uzanırsın?",
+      "en": "Which one do you reach for first on the bayram candy plate?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Lokuma",
+          "en": "Turkish delight"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akide şekerine",
+          "en": "Hard candy"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Çikolataya",
+          "en": "Chocolate"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Badem şekerine",
+          "en": "Sugared almonds"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "bayram_sekeri"
+    ]
+  },
+  {
+    "id": "k_gd_d_10",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşı gecesini en çok nerede geçirmek istersin?",
+      "en": "Where would you most like to spend New Year's Eve?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Evde, yakın arkadaşlarla",
+          "en": "At home with close friends"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ailecek, kalabalık sofrada",
+          "en": "With family at a big table"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Dışarıda, eğlencede",
+          "en": "Out somewhere, celebrating"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Evde, erkenden uyuyarak",
+          "en": "At home, asleep early"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi"
+    ]
+  },
+  {
+    "id": "k_gd_d_11",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Misafir “Biz kalkalım artık” deyince sen genelde ne yaparsın?",
+      "en": "When guests say \"We should get going,\" what do you usually do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "“Daha erken, nereye?” derim",
+          "en": "I say \"It's early, where to?\""
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir çay daha koymaya kalkarım",
+          "en": "I get up to pour one more tea"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "“Yine bekleriz” deyip uğurlarım",
+          "en": "I say \"Come again\" and see them off"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sessizce montları getiririm",
+          "en": "I quietly bring their coats"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_d_12",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeni taşındığın bir apartmanda komşularla tanışmak için ilk adımın ne olur?",
+      "en": "When you move into a new building, what's your first step to meet the neighbors?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kapılarını çalıp tanışırım",
+          "en": "I knock and introduce myself"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir tabak tatlı götürürüm",
+          "en": "I bring over a plate of dessert"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Asansörde selamlaşmak yeter",
+          "en": "Saying hi in the elevator is enough"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Onların gelmesini beklerim",
+          "en": "I wait for them to come to me"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_d_13",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Nazar boncuğuyla aran nasıl?",
+      "en": "What's your relationship with the evil eye bead?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her yerde bir tane var",
+          "en": "I have one everywhere"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Biri hediye etti, duruyor",
+          "en": "Someone gave me one; it's still around"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Süs olarak severim",
+          "en": "I like it as decoration"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Pek ilgimi çekmez",
+          "en": "It doesn't really interest me"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "nazar",
+      "batil_inanc"
+    ]
+  },
+  {
+    "id": "k_gd_d_14",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken bayram ziyaretlerinde en çok neyi beklerdin?",
+      "en": "As a kid, what did you look forward to most on bayram visits?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Harçlığı",
+          "en": "The pocket money"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Şekeri, çikolatayı",
+          "en": "The candy and chocolate"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kuzenlerle oyunu",
+          "en": "Playing with my cousins"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bayram sofrasını",
+          "en": "The bayram meal"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "harclik"
+    ]
+  },
+  {
+    "id": "k_gd_d_15",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bugün memleketini ne kadar özledin?",
+      "en": "How much did you miss your hometown today?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç aklıma gelmedi",
+        "en": "Didn't cross my mind"
+      },
+      "max": {
+        "tr": "Hemen yola çıkarım",
+        "en": "I'd hit the road right now"
+      }
+    },
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_gd_d_16",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bugün canın ne kadar ev yemeği çekiyor?",
+      "en": "How much are you craving home cooking today?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç, dışarıda yerim",
+        "en": "Not at all, I'll eat out"
+      },
+      "max": {
+        "tr": "Tencere yemeği şart",
+        "en": "I need a proper home-cooked meal"
+      }
+    },
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "yoresel_yemek"
+    ]
+  },
+  {
+    "id": "k_gd_d_17",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Şu an oturduğun yerde komşularınla ne kadar tanışıksın?",
+      "en": "How well do you know your neighbors where you live now?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Yüzlerini bile bilmem",
+        "en": "I don't even know their faces"
+      },
+      "max": {
+        "tr": "Anahtar bırakacak kadar",
+        "en": "Well enough to leave them a key"
+      }
+    },
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_d_18",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Evin şu an misafire ne kadar hazır?",
+      "en": "How ready is your place for guests right now?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Kimse gelmesin",
+        "en": "Nobody come over"
+      },
+      "max": {
+        "tr": "Buyursunlar",
+        "en": "Come on in"
+      }
+    },
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_d_19",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda hangisi: memlekette kalabalık bir sofra mı, ikimize ait sakin bir kaçamak mı?",
+      "en": "For bayram, which one: a crowded table back home, or a quiet getaway just for us?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Memlekette kalabalık sofra",
+          "en": "A crowded table back home"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İkimize ait bir kaçamak",
+          "en": "A getaway just for us"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "bayram",
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_gd_d_20",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşında hangisi: her yıl aynı gelenek mi, her yıl bambaşka bir kutlama mı?",
+      "en": "For New Year's, which one: the same tradition every year, or a totally different celebration each time?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her yıl aynı gelenek",
+          "en": "The same tradition every year"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Her yıl bambaşka kutlama",
+          "en": "A different celebration each year"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_expansion",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_gd_pr_01",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ramazan denince aklına gelen ilk anı ya da tat ne?",
+      "en": "When you think of Ramadan, what's the first memory or taste that comes to mind?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "ramazan",
+      "iftar"
+    ]
+  },
+  {
+    "id": "k_gd_pr_02",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir çocuğa isim koyacak olsan aklına ilk gelen isim ne?",
+      "en": "If you were naming a child, what's the first name that comes to mind?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "isim_koyma"
+    ]
+  },
+  {
+    "id": "k_gd_pr_03",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Senin için misafir ağırlamanın olmazsa olmazı ne?",
+      "en": "What's the one thing you can't skip when hosting guests?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_pr_04",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşında hiç bozmadığın küçük bir ritüelin var mı?",
+      "en": "Do you have a little New Year's ritual you never skip?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_gd_pr_05",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Hayatında “Bundan asla vazgeçmem” dediğin bir değer hangisi?",
+      "en": "What's one value in your life you'd say you'd never give up?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "degerler"
+    ]
+  },
+  {
+    "id": "k_gd_pr_06",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken bayram harçlığını genelde ne yapardın?",
+      "en": "As a kid, what did you usually do with your bayram money?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen bakkalda harcardım",
+          "en": "Spent it right away at the corner shop"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kumbaraya atardım",
+          "en": "Put it in my piggy bank"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Büyüklere emanet ederdim",
+          "en": "Handed it to the grown-ups to keep"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Biriktirip büyük bir şey alırdım",
+          "en": "Saved up for something big"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "harclik"
+    ]
+  },
+  {
+    "id": "k_gd_pr_07",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram sabahının en sevdiğin kısmı hangisi?",
+      "en": "What's your favorite part of a bayram morning?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bayramlıkları giymek",
+          "en": "Putting on new bayram clothes"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Büyüklerin elini öpmek",
+          "en": "Kissing the elders' hands"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kalabalık kahvaltı sofrası",
+          "en": "The big family breakfast"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Öğleden sonraki uyku",
+          "en": "The afternoon nap"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "el_opme"
+    ]
+  },
+  {
+    "id": "k_gd_pr_08",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Biri sana “Nazar değmiş” dese ilk tepkin ne olur?",
+      "en": "If someone told you \"You've been hit by the evil eye,\" what would your first reaction be?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülüp geçerim",
+          "en": "I laugh it off"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "“Maşallah” deyip geçerim",
+          "en": "I say \"maşallah\" and move on"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Hemen tahtaya vururum",
+          "en": "I knock on wood right away"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Açıkçası biraz inanırım",
+          "en": "Honestly, I half believe it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "nazar",
+      "batil_inanc"
+    ]
+  },
+  {
+    "id": "k_gd_pr_09",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Komşuluk anlayışın hangisine daha yakın?",
+      "en": "Which is closest to your idea of being a good neighbor?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Selam verip geçmek",
+          "en": "Saying hello and moving on"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bayramda tatlı götürmek",
+          "en": "Bringing dessert at bayram"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kapımın her an çalınabilmesi",
+          "en": "My door being open anytime"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Yedek anahtarın onlarda durması",
+          "en": "Them keeping a spare key"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_pr_10",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Doğum günün yaklaşırken sen hangisisin?",
+      "en": "Which one are you when your birthday is coming up?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Haftalar önce hatırlatırım",
+          "en": "I remind everyone weeks ahead"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kimse bilmesin isterim",
+          "en": "I'd rather nobody knew"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ailemle sade kutlarım",
+          "en": "I keep it simple with family"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bütün haftayı kutlarım",
+          "en": "I celebrate all week"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "dogum_gunu"
+    ]
+  },
+  {
+    "id": "k_gd_pr_11",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Farklı inançtan bir arkadaşın seni kendi bayramına davet etse ne yaparsın?",
+      "en": "If a friend of a different faith invited you to their holiday celebration, what would you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Seve seve giderim",
+          "en": "I'd gladly go"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce nasıl yapıldığını sorarım",
+          "en": "I'd first ask how it's done"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Giderim ama kenarda dururum",
+          "en": "I'd go but stay in the background"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Teşekkür eder, gitmem",
+          "en": "I'd thank them but not go"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "inanc",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_gd_pr_12",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram ziyaretleri senin için ne kadar vazgeçilmez?",
+      "en": "How essential are bayram visits to you?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Atlasam da olur",
+        "en": "I could skip them"
+      },
+      "max": {
+        "tr": "Asla aksatmam",
+        "en": "I never miss them"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_pr_13",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailenden gelen gelenekleri kendi hayatında sürdürmek senin için ne kadar önemli?",
+      "en": "How important is it to you to keep your family's traditions alive in your own life?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Pek önemli değil",
+        "en": "Not very important"
+      },
+      "max": {
+        "tr": "Çok önemli",
+        "en": "Very important"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "gelenek",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_pr_14",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "“Bir ilişkide inanç farkı konuşa konuşa aşılabilir.” Ne kadar katılıyorsun?",
+      "en": "\"Differences in faith in a relationship can be worked through by talking.\" How much do you agree?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç katılmıyorum",
+        "en": "Strongly disagree"
+      },
+      "max": {
+        "tr": "Tamamen katılıyorum",
+        "en": "Strongly agree"
+      }
+    },
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 4,
+    "cultural_tags": [
+      "inanc",
+      "degerler"
+    ]
+  },
+  {
+    "id": "k_gd_tot_01",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram kahvaltısı: börek mi, gözleme mi?",
+      "en": "Bayram breakfast: börek or gözleme?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Börek",
+          "en": "Börek"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gözleme",
+          "en": "Gözleme"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "yoresel_yemek"
+    ]
+  },
+  {
+    "id": "k_gd_tot_02",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram şekeri: lokum mu, çikolata mı?",
+      "en": "Bayram treats: Turkish delight or chocolate?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Lokum",
+          "en": "Turkish delight"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Çikolata",
+          "en": "Chocolate"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "bayram_sekeri"
+    ]
+  },
+  {
+    "id": "k_gd_tot_03",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram harçlığı: zarfta mı, avuca sıkıştırılmış mı?",
+      "en": "Bayram money: in an envelope, or tucked into your palm?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Zarfta",
+          "en": "In an envelope"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Avuca sıkıştırılmış",
+          "en": "Tucked into the palm"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "harclik"
+    ]
+  },
+  {
+    "id": "k_gd_tot_04",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İftar: kalabalık bir sofra mı, baş başa sade bir masa mı?",
+      "en": "Iftar: a crowded table, or a simple meal just the two of us?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kalabalık bir sofra",
+          "en": "A crowded table"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Baş başa sade bir masa",
+          "en": "A simple meal for two"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "ramazan",
+      "iftar"
+    ]
+  },
+  {
+    "id": "k_gd_tot_05",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ramazan pidesi: sade mi, yumurtalı mı?",
+      "en": "Ramadan pide: plain or with egg glaze?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sade",
+          "en": "Plain"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yumurtalı",
+          "en": "With egg glaze"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "ramazan",
+      "yoresel_yemek"
+    ]
+  },
+  {
+    "id": "k_gd_tot_06",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşı sofrası: hindi mi, evde ne varsa o mu?",
+      "en": "New Year's table: turkey, or whatever's in the fridge?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hindi",
+          "en": "Turkey"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Evde ne varsa o",
+          "en": "Whatever's at home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi"
+    ]
+  },
+  {
+    "id": "k_gd_tot_07",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşı gecesi: dışarıda geri sayım mı, evde pijamayla televizyon mu?",
+      "en": "New Year's Eve: counting down outside, or TV at home in pajamas?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Dışarıda geri sayım",
+          "en": "Countdown outside"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Evde pijamayla televizyon",
+          "en": "TV at home in pajamas"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi"
+    ]
+  },
+  {
+    "id": "k_gd_tot_08",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Memleketten dönüşte bagajda: yufka mı, peynir mi?",
+      "en": "Coming back from your hometown, in the trunk: yufka or cheese?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yufka",
+          "en": "Yufka"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Peynir",
+          "en": "Cheese"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "memleket",
+      "yoresel_yemek"
+    ]
+  },
+  {
+    "id": "k_gd_tot_09",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Doğum günü pastası: yaş pasta mı, ev yapımı kek mi?",
+      "en": "Birthday cake: a cream cake or a homemade sponge cake?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yaş pasta",
+          "en": "Cream cake"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ev yapımı kek",
+          "en": "Homemade cake"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dogum_gunu"
+    ]
+  },
+  {
+    "id": "k_gd_tot_10",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Nazara karşı: nazar boncuğu mu, üç kere tahtaya vurmak mı?",
+      "en": "Against the evil eye: an evil eye bead, or knocking on wood three times?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Nazar boncuğu",
+          "en": "Evil eye bead"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Üç kere tahtaya vurmak",
+          "en": "Knocking on wood three times"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "nazar",
+      "batil_inanc"
+    ]
+  },
+  {
+    "id": "k_gd_tot_11",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocuğa isim: bir büyüğün adı mı, tamamen yeni bir isim mi?",
+      "en": "Naming a child: after an elder, or a completely new name?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir büyüğün adı",
+          "en": "An elder's name"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Tamamen yeni bir isim",
+          "en": "A completely new name"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "isim_koyma",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_tot_12",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Misafire ikram: Türk kahvesi mi, demlik demlik çay mı?",
+      "en": "Treating guests: Turkish coffee, or pot after pot of tea?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Türk kahvesi",
+          "en": "Turkish coffee"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Demlik demlik çay",
+          "en": "Pot after pot of tea"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_tot_13",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Komşuluk: kapı önü sohbeti mi, apartman WhatsApp grubu mu?",
+      "en": "Neighborliness: chats at the doorstep, or the building's WhatsApp group?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kapı önü sohbeti",
+          "en": "Doorstep chats"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Apartman WhatsApp grubu",
+          "en": "The building WhatsApp group"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_tot_14",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Uzaktaki büyüklerle bayramlaşma: kısa bir ziyaret mi, uzun bir görüntülü arama mı?",
+      "en": "Bayram greetings with faraway elders: a short visit, or a long video call?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kısa bir ziyaret",
+          "en": "A short visit"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Uzun bir görüntülü arama",
+          "en": "A long video call"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_who_01",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bayram sabahı erkenden kalkıp herkesi uyandırır?",
+      "en": "Which of us gets up early on bayram morning and wakes everyone up?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_gd_who_02",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bayram şekeri tabağından gizlice bir tane daha alır?",
+      "en": "Which of us sneaks one more from the bayram candy plate?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "bayram_sekeri"
+    ]
+  },
+  {
+    "id": "k_gd_who_03",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz memleketten dönerken bagajı erzakla doldurur?",
+      "en": "Which of us fills the trunk with food on the way back from our hometown?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_gd_who_04",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz misafire “Biraz daha alın” diye ısrar etmekte üstüne yoktur?",
+      "en": "Which of us is unbeatable at insisting guests \"have a little more\"?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_who_05",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bir şey övülünce hemen “Maşallah” der?",
+      "en": "Which of us says \"maşallah\" the moment something gets praised?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "nazar",
+      "batil_inanc"
+    ]
+  },
+  {
+    "id": "k_gd_who_06",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz apartmandaki komşuların hepsini adıyla tanır?",
+      "en": "Which of us knows every neighbor in the building by name?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_who_07",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz yeni yıl kararlarını daha ocak bitmeden unutur?",
+      "en": "Which of us forgets their New Year's resolutions before January is even over?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "yilbasi"
+    ]
+  },
+  {
+    "id": "k_gd_who_08",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz akrabaların doğum günlerini takvime bakmadan hatırlar?",
+      "en": "Which of us remembers relatives' birthdays without checking a calendar?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dogum_gunu",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_who_09",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz iftar sofrasına bir tabak daha eklemeden duramaz?",
+      "en": "Which of us can't stop adding one more dish to the iftar table?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "ramazan",
+      "iftar"
+    ]
+  },
+  {
+    "id": "k_gd_who_10",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz büyüklerin yanında birden çok daha ağırbaşlı oluverir?",
+      "en": "Which of us suddenly turns extra proper around the elders?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_01",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram ziyaretinde bir büyüğün herkesin önünde “Ee, ne zaman evleniyorsunuz?” diye sordu. Ne yaparsın?",
+      "en": "On a bayram visit, an elder asks in front of everyone, \"So, when are you two getting married?\" What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülüp konuyu değiştiririm",
+          "en": "I laugh and change the subject"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "“Zamanı gelince” derim",
+          "en": "I say \"When the time is right\""
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Cevabı sevgilime bırakırım",
+          "en": "I leave the answer to my partner"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sonra kendisiyle ayrıca konuşurum",
+          "en": "I talk to them privately later"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "bayram",
+      "kok_aile",
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_02",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramın ilk günü iki aile de sizi aynı saatte yemeğe çağırıyor. Ne yaparsın?",
+      "en": "On the first day of bayram, both families invite you to a meal at the same time. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Birine öğlen, birine akşam giderim",
+          "en": "I go to one at noon, the other at dinner"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bu yıl birine, seneye diğerine giderim",
+          "en": "One this year, the other next year"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İki aileyi bir sofrada toplamayı denerim",
+          "en": "I try to bring both to one table"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce sevgilimle konuşurum",
+          "en": "I talk it over with my partner first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_03",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin ailesinde bayramda el öpülüyor ama sizde bu âdet yok. Ne yaparsın?",
+      "en": "In your partner's family, people kiss elders' hands at bayram, but that's not a custom in yours. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Onlara uyar, ben de öperim",
+          "en": "I follow along and kiss hands too"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce nasıl yapıldığını sorarım",
+          "en": "I ask how it's done first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Tokalaşıp bayramlarını kutlarım",
+          "en": "I shake hands and wish them a happy bayram"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimin yaptığına bakarım",
+          "en": "I watch what my partner does"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "bayram",
+      "el_opme",
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_04",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Artık çalışıyorsun ama bir büyüğün bayramda yine eline harçlık sıkıştırıyor. Ne yaparsın?",
+      "en": "You have a job now, but an elder still slips bayram money into your hand. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Teşekkür edip alırım",
+          "en": "I thank them and take it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Nazikçe geri çeviririm",
+          "en": "I politely turn it down"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Alıp çocuklara dağıtırım",
+          "en": "I take it and hand it out to the kids"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Alır, bir kenara ayırırım",
+          "en": "I take it and put it aside"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "appreciation",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "harclik",
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_05",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin oruç tutuyor, sen tutmuyorsun; gün boyu birlikte olacaksınız. Ne yaparsın?",
+      "en": "Your partner is fasting and you're not; you'll be spending the whole day together. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yanında bir şey yiyip içmem",
+          "en": "I don't eat or drink in front of them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ona rahatsız olur mu diye sorarım",
+          "en": "I ask whether it bothers them"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Günü iftara göre planlarım",
+          "en": "I plan the day around iftar"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "O gün ben de denemek isterim",
+          "en": "I'd like to try fasting that day too"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "inanc",
+      "ramazan"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_06",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Sevgilinin ailesi kandil gecesi sizi çağırıyor; bu gelenek sana pek tanıdık değil. Ne yaparsın?",
+      "en": "Your partner's family invites you over on a kandil night, a tradition you're not very familiar with. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gider, merak ettiklerimi sorarım",
+          "en": "I go and ask about what I'm curious about"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gider, sessizce eşlik ederim",
+          "en": "I go and quietly join in"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce sevgilime ne beklendiğini sorarım",
+          "en": "I first ask my partner what's expected"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Teşekkür edip bu sefer gitmem",
+          "en": "I thank them but skip it this time"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "curiosity",
+    "depth": 3,
+    "cultural_tags": [
+      "inanc",
+      "kandil",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_07",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Komşunuz kapıya bir tabak sarma bırakmış; tabağı geri vereceksin. Ne yaparsın?",
+      "en": "Your neighbor left a plate of stuffed grape leaves at your door, and now you're returning the plate. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Tabağı tatlıyla doldururum",
+          "en": "I fill the plate with a dessert"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yıkayıp boş veririm",
+          "en": "I wash it and return it empty"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Tabakla birlikte onları çaya çağırırım",
+          "en": "I return it and invite them for tea"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "İçine biraz kuruyemiş koyarım",
+          "en": "I put a few nuts in it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "appreciation",
+    "depth": 1,
+    "cultural_tags": [
+      "komsuluk"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_08",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Akrabalar habersiz geldi, akşama kalacaklar; sizin de başka planınız vardı. Ne yaparsın?",
+      "en": "Relatives showed up unannounced and will stay into the evening, but you two had other plans. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Planı erteleyip ağırlarım",
+          "en": "I postpone the plans and host them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Çay ikram eder, planımızı söylerim",
+          "en": "I serve tea and mention our plans"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Onları da planımıza katarım",
+          "en": "I bring them along on our plans"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimle göz göze gelip karar veririm",
+          "en": "I lock eyes with my partner and decide"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "misafir",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_09",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Misafirliktesin, ev sahibi tabağını üçüncü kez dolduruyor ama sen çoktan doydun. Ne yaparsın?",
+      "en": "You're a guest and the host is filling your plate for the third time, but you're already full. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Elimle tabağı kapatırım",
+          "en": "I cover my plate with my hand"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ayıp olmasın, biraz daha yerim",
+          "en": "I eat a bit more to be polite"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "“Ellerinize sağlık, çok doydum” derim",
+          "en": "I say \"It was lovely, I'm so full\""
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kalanı paket yapmalarını rica ederim",
+          "en": "I ask to take the rest home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_10",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İleride çocuğunuz olursa sevgilin ona bir aile büyüğünün adını koymak istiyor. Ne yaparsın?",
+      "en": "If you have a child someday, your partner wants to name them after a family elder. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neden önemli olduğunu sorarım",
+          "en": "I ask why it matters to them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İkinci isim olarak öneririm",
+          "en": "I suggest it as a middle name"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kendi önerimi de masaya koyarım",
+          "en": "I put my own suggestion on the table"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Anlamlı bulur, kabul ederim",
+          "en": "I find it meaningful and agree"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "isim_koyma",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_11",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin ailesinde askerlik anıları her sofrada uzun uzun anlatılıyor. Ne yaparsın?",
+      "en": "In your partner's family, military service stories get told at length at every meal. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Merakla dinler, soru sorarım",
+          "en": "I listen with interest and ask questions"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ben de kendi ailemden anlatırım",
+          "en": "I share stories from my own family"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Gülümseyip dinlerim",
+          "en": "I smile and listen"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Konuyu nazikçe başka yere çekerim",
+          "en": "I gently steer the topic elsewhere"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "askerlik",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_12",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yılbaşını sen arkadaşlarla, sevgilin ailesiyle geçirmek istiyor. Ne yaparsın?",
+      "en": "You want to spend New Year's with friends, and your partner wants to spend it with family. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Geceyi ikiye bölmeyi öneririm",
+          "en": "I suggest splitting the night"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bu yıl onun dediğini yaparım",
+          "en": "I go with their plan this year"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Seneye benim dediğim olsun derim",
+          "en": "I say next year we do mine"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Üçüncü bir plan öneririm",
+          "en": "I suggest a third plan"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "repair",
+    "depth": 2,
+    "cultural_tags": [
+      "yilbasi",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_13",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram ziyaretinde bir büyüğün seni hemen tanıyor ama sen onu bir türlü çıkaramıyorsun. Ne yaparsın?",
+      "en": "On a bayram visit, an elder recognizes you right away, but you just can't place them. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Tanıyormuş gibi sohbet ederim",
+          "en": "I chat as if I know them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kibarca kim olduğunu sorarım",
+          "en": "I politely ask who they are"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Göz ucuyla aileden yardım isterim",
+          "en": "I signal my family for help"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hâl hatır sorup zaman kazanırım",
+          "en": "I ask how they are to buy time"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "buyuklere_saygi"
+    ]
+  },
+  {
+    "id": "k_gd_wwyd_14",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Sevgilinle inanç konusunda farklı yerlerdesiniz ve bunu ilk kez enine boyuna konuşacaksınız. Ne yaparsın?",
+      "en": "You and your partner are in different places when it comes to faith, and you're about to talk it through for the first time. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Önce onu dinlerim",
+          "en": "I listen to them first"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kendi hikâyemi anlatarak başlarım",
+          "en": "I start by sharing my own story"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ortak değerlerimizi bulmaya çalışırım",
+          "en": "I try to find our shared values"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Acele etmeden zamana yayarım",
+          "en": "I take it slowly, over time"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "inanc",
+      "degerler"
+    ]
+  },
+  {
+    "id": "k_gd_rg_01",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram ziyaretinde ne kadar kalacağınızı önceden birlikte konuşmak.",
+      "en": "Agreeing together in advance on how long you'll stay on a bayram visit."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_rg_02",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin inancıyla başkalarının yanında dalga geçmek.",
+      "en": "Making fun of your partner's faith in front of others."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "inanc"
+    ]
+  },
+  {
+    "id": "k_gd_rg_03",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Farklı inançtan sevgilinin bayramını onunla birlikte kutlamak.",
+      "en": "Celebrating your partner's religious holiday with them when your faiths differ."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "inanc",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_gd_rg_04",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Memleket ziyaretinden önce sevgiline akrabaların kim olduğunu tek tek anlatmak.",
+      "en": "Walking your partner through who's who among your relatives before a hometown visit."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "memleket",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_rg_05",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Misafir geldiğinde bütün ev işini tek kişiye bırakmak.",
+      "en": "Leaving all the housework to one person when guests come over."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "misafir",
+      "ev_isi"
+    ]
+  },
+  {
+    "id": "k_gd_rg_06",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gelecekteki çocuğun adını sevgiline sormadan ailene söz vermek.",
+      "en": "Promising your family a name for your future child without asking your partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "isim_koyma",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_gd_rg_07",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Doğum günlerini hep kendi ailendeki gibi kutlamakta ısrar etmek.",
+      "en": "Insisting that birthdays always be celebrated the way your own family does them."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "dogum_gunu",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_gd_rg_08",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Büyüklerin yanında biraz daha mesafeli durmayı sevgilinden önceden rica etmek.",
+      "en": "Asking your partner ahead of time to keep a bit more distance around the elders."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "buyuklere_saygi",
+      "kok_aile"
+    ]
+  }
+]

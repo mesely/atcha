@@ -1,0 +1,2742 @@
+{
+  "d_016": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_017": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_023": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_024": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "takdir",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_028": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_031": {
+    "construct": "appreciation",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_033": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_037": {
+    "construct": "self_expansion",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_040": {
+    "construct": "self_expansion",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_043": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_047": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_051": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_052": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_059": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_062": {
+    "construct": "self_expansion",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_064": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_068": {
+    "construct": "self_expansion",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_069": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_080": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_099": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_101": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_102": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_103": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_104": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_106": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_107": {
+    "construct": "appreciation",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "takdir",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_108": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_122": {
+    "construct": "appreciation",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "takdir",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_123": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_124": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_127": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_128": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_129": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_211": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_212": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_213": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_214": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_215": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_216": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_217": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_218": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_219": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_220": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_221": {
+    "construct": "curiosity",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_222": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_223": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_224": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_225": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_226": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_227": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_228": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_229": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_230": {
+    "construct": "appreciation",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "takdir",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_252": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_254": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_256": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_258": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_260": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_262": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "action",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_264": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_266": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "d_268": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "d_270": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_aile_01": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_aile_02": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_aile_03": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_aile_04": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_aile_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_01": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_02": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_03": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_04": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_06": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_anilar_07": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_01": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_02": {
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_03": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_04": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_06": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_derin_07": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_para_01": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_para_02": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_para_03": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_para_04": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "gs_para_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_01": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_02": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_03": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "takdir",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_04": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_06": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_07": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_08": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_09": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_aile_10": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_01": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_02": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_03": {
+    "construct": "appreciation",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_04": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_05": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_06": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_07": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_08": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_09": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_10": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_anilar_11": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_01": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_02": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_03": {
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_04": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_05": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_06": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_07": {
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_08": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_09": {
+    "construct": "responsiveness",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_10": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_11": {
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_derin_12": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_01": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_02": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_03": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_04": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_05": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_06": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_07": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_08": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_09": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_10": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "pr_para_11": {
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_01": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_02": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_03": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_04": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": {
+      "reason": "Araştırma raporunun Kırmızı/Yeşil Bayrak için verdiği kötü örneğin birebir karşılığı ('Partneri her gün annesiyle konuşuyor: red flag mi?'): aileyle sık konuşmak bağlama göre değişen bir yakınlık davranışı; bağlamsız ikili 'bayrak' hükmü, açılışta partnerin aile bağını yargılatıyor. Kişisel duygu/sınır ihtiyacı olarak çerçevelenmeli.",
+      "fix": {
+        "prompt": "Partnerin ailesiyle günde birkaç kez telefonda konuşuyor. Bu senin yakınlık ya da sınır ihtiyacını nasıl etkiler?",
+        "options": [
+          "Bana kırmızı bayrak gibi gelir",
+          "Bana yeşil bayrak gibi gelir"
+        ]
+      }
+    }
+  },
+  "rg_aile_05": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_06": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "mahremiyet"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_07": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_08": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_09": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_10": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_aile_11": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_01": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_02": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_03": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_04": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_05": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_06": {
+    "construct": "shared_meaning",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_07": {
+    "construct": "self_expansion",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_08": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_09": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "rg_para_10": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_01": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_02": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_03": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_04": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_05": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_06": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_07": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_aile_08": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_01": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_02": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_03": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_05": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_06": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_07": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_anilar_08": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_01": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_02": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_03": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_04": {
+    "construct": "curiosity",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_05": {
+    "construct": "curiosity",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_06": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_07": {
+    "construct": "repair",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "onarım",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_08": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_derin_09": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_01": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_02": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_03": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_05": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_06": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_07": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "tot_para_08": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_aile_01": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_aile_02": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_aile_03": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_aile_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_aile_05": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_01": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_02": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_03": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R1",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_05": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_06": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_07": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_anilar_08": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_01": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_02": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_03": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_04": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_05": {
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_06": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_07": {
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_derin_08": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_01": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_02": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_03": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_05": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_06": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_07": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "who_para_08": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_01": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "bayram",
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_02": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_03": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_04": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_05": {
+    "construct": "family_boundaries",
+    "depth": 4,
+    "risk": "R2",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_06": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_07": {
+    "construct": "family_boundaries",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "dugun",
+      "evlilik_beklentisi"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_aile_08": {
+    "construct": "responsiveness",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_derin_01": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_derin_02": {
+    "construct": "self_disclosure",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_derin_03": {
+    "construct": "repair",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "onarım",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_derin_04": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_derin_05": {
+    "construct": "self_disclosure",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_para_01": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_para_02": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_para_03": {
+    "construct": "shared_meaning",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_para_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "none",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wwyd_para_05": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_aile_01": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile",
+      "misafir"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_aile_02": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_aile_03": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "action",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_aile_04": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_aile_05": {
+    "construct": "family_boundaries",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "kok_aile"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_01": {
+    "construct": "capitalization",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "capitalize",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_02": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_03": {
+    "construct": "capitalization",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_04": {
+    "construct": "play",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_05": {
+    "construct": "shared_meaning",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_06": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_anilar_07": {
+    "construct": "shared_meaning",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "yakınlık",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_01": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_02": {
+    "construct": "curiosity",
+    "depth": 2,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_03": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_04": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_05": {
+    "construct": "self_disclosure",
+    "depth": 2,
+    "risk": "R1",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_06": {
+    "construct": "responsiveness",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "validate",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_07": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_derin_08": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_para_01": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "hayal",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_para_02": {
+    "construct": "shared_meaning",
+    "depth": 3,
+    "risk": "R1",
+    "target_effect": "duyarlılık",
+    "followup_type": "curiosity",
+    "cultural_tags": [
+      "para"
+    ],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_para_03": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_para_04": {
+    "construct": "self_expansion",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "neşe",
+    "followup_type": "action",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  },
+  "wyr_para_05": {
+    "construct": "curiosity",
+    "depth": 1,
+    "risk": "R0",
+    "target_effect": "merak",
+    "followup_type": "curiosity",
+    "cultural_tags": [],
+    "intensity": null,
+    "critical": null
+  }
+}

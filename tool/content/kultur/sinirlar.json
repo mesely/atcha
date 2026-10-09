@@ -1,0 +1,2721 @@
+[
+  {
+    "id": "k_sn_d_01",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Sadece sana ait bir akşamın olsa onu nasıl geçirirdin?",
+      "en": "If you had an evening all to yourself, how would you spend it?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_d_02",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Sana kendini güvende hissettiren, benim yaptığım küçük bir şey ne?",
+      "en": "What's a small thing I do that makes you feel safe with me?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "appreciation",
+    "depth": 2,
+    "cultural_tags": [
+      "guven"
+    ]
+  },
+  {
+    "id": "k_sn_d_03",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Gece dışarıdan dönünce 'Eve geldim' mesajı atmak senin için ne anlama geliyor?",
+      "en": "What does texting \"I'm home\" after a night out mean to you?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari",
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_d_04",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaş ortamında yanında en rahat hissettiğim an sence hangisiydi?",
+      "en": "When do you think I felt most at ease beside you around friends?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_d_05",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çiftlerin sosyal medyada paylaştığı şeylerden hangisi seni gülümsetir?",
+      "en": "Which kind of couple post on social media makes you smile?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_d_06",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir sınırını bana söylediğinde nasıl karşılanmak istersin?",
+      "en": "When you tell me about a boundary, how would you like me to respond?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_d_07",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Birbirimize güvenimizin büyüdüğü bir anı düşün. Ne olmuştu, sende ne değişti?",
+      "en": "Think of a moment our trust grew. What happened, and what changed for you?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "guven"
+    ]
+  },
+  {
+    "id": "k_sn_d_08",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "İlişkide 'ben' olarak kalmak senin için ne demek? Kendine ait tutmak istediğin bir alan var mı?",
+      "en": "What does staying \"me\" in a relationship mean to you? Is there a space you want to keep your own?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "kendi_alan",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_d_09",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaşlarla gece dışarıdayken bana nasıl haber verirsin?",
+      "en": "When you're out with friends at night, how do you keep me posted?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Çıkınca ve eve varınca yazarım",
+          "en": "I text when I leave and when I get home"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aklıma geldikçe arada bir",
+          "en": "Now and then, whenever I think of it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sadece plan değişirse",
+          "en": "Only if plans change"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eve dönünce hepsini anlatırım",
+          "en": "I tell you everything once I'm home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari",
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_d_10",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Sosyal medyada ilişkimizi paylaşmak sence nasıl olmalı?",
+      "en": "How do you think we should share our relationship on social media?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Arada bir, özel günlerde",
+          "en": "Now and then, on special days"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İçimizden geldikçe, bol bol",
+          "en": "Freely, whenever we feel like it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sadece yakın arkadaşlara",
+          "en": "Only with close friends"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiç paylaşmasak da olur",
+          "en": "We don't have to share at all"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_d_11",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kendine ayırdığın yalnız zamanda en çok ne yaparsın?",
+      "en": "What do you do most in your alone time?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir dizi ya da film açarım",
+          "en": "Put on a show or a movie"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yürüyüşe çıkarım",
+          "en": "Go for a walk"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kitap okur, müzik dinlerim",
+          "en": "Read or listen to music"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiçbir şey, sadece dinlenirim",
+          "en": "Nothing, I just rest"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_d_12",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeni bir kıyafet alırken fikrimi ne zaman sorarsın?",
+      "en": "When do you ask my opinion on new clothes?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Almadan önce fotoğraf atarım",
+          "en": "I send a photo before buying"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aldıktan sonra gösteririm",
+          "en": "I show you after buying"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Giyince fark etmeni beklerim",
+          "en": "I wait for you to notice when I wear it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Pek sormam, kendi zevkim",
+          "en": "I rarely ask, it's my taste"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_sn_d_13",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Gün içinde gelen bir 'Neredesin?' mesajı sana nasıl gelir?",
+      "en": "How does a \"Where are you?\" text during the day feel to you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "İlgi gibi, hoşuma gider",
+          "en": "Like care, I like it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ne zaman sorulduğuna bağlı",
+          "en": "Depends on when it's asked"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sık gelirse biraz daralırım",
+          "en": "If it's frequent, I feel a bit boxed in"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiç düşünmedim açıkçası",
+          "en": "Honestly, never thought about it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_d_14",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Konum paylaşmak sana en çok hangi durumda mantıklı geliyor?",
+      "en": "When does sharing your location make the most sense to you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Uzun bir yolculukta",
+          "en": "On a long trip"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gece geç dönerken",
+          "en": "Coming home late at night"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Buluşacağımız yeri bulurken",
+          "en": "When finding where we're meeting"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiçbirinde, gerek görmem",
+          "en": "Never, I don't see the need"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "konum"
+    ]
+  },
+  {
+    "id": "k_sn_d_15",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bugün kendine ne kadar alan ayırabildin?",
+      "en": "How much space were you able to give yourself today?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç ayıramadım",
+        "en": "None at all"
+      },
+      "max": {
+        "tr": "Bolca ayırdım",
+        "en": "Plenty"
+      }
+    },
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_d_16",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu aralar bana ne kadar rahat 'hayır' diyebiliyorsun?",
+      "en": "These days, how easily can you say \"no\" to me?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç rahat değilim",
+        "en": "Not easily at all"
+      },
+      "max": {
+        "tr": "Çok rahat diyorum",
+        "en": "Very easily"
+      }
+    },
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_d_17",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu hafta ilişkimizde kendini ne kadar güvende hissettin?",
+      "en": "How safe did you feel in our relationship this week?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Pek hissetmedim",
+        "en": "Not very"
+      },
+      "max": {
+        "tr": "Tamamen güvende",
+        "en": "Completely safe"
+      }
+    },
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "guven"
+    ]
+  },
+  {
+    "id": "k_sn_d_18",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu hafta arkadaşlarına ne kadar vakit ayırabildin?",
+      "en": "How much time did you get to spend with your friends this week?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç fırsat olmadı",
+        "en": "No chance at all"
+      },
+      "max": {
+        "tr": "Doya doya",
+        "en": "As much as I wanted"
+      }
+    },
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_d_19",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisi içini daha çok rahatlatır: gün içinde kısa haberleşmek mi, akşam her şeyi anlatmak mı?",
+      "en": "Which puts you more at ease: short check-ins during the day, or telling each other everything in the evening?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gün içinde kısa haberleşmek",
+          "en": "Short check-ins during the day"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akşam her şeyi anlatmak",
+          "en": "Telling everything in the evening"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_d_20",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Boş bir cumartesi: tek başına bir gün mü, kendi arkadaşlarınla bir gün mü?",
+      "en": "A free Saturday: a day on your own, or a day with your own friends?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Tek başına bir gün",
+          "en": "A day on my own"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Arkadaşlarımla bir gün",
+          "en": "A day with my friends"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kendi_alan",
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_pr_01",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Partnerin kıyafetine karışsa tepkin ne olur?",
+      "en": "If your partner tried to tell you what to wear, how would you react?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neden rahatsız olduğunu sorarım",
+          "en": "I'd ask why it bothers them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kararın bende olduğunu söylerim",
+          "en": "I'd say the choice is mine"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bu seferlik değiştirir, sonra konuşuruz",
+          "en": "I'd change this once, then we'd talk"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Tartışırız, sakinleşince konuşuruz",
+          "en": "We'd argue, then talk once calm"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 4,
+    "cultural_tags": [
+      "kiyafet",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_pr_02",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "“Partnerin kıyafetine karışması ayrılık sebebidir.” Ne kadar katılıyorsun?",
+      "en": "\"A partner meddling with your clothes is a reason to break up.\" How much do you agree?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç katılmıyorum",
+        "en": "Strongly disagree"
+      },
+      "max": {
+        "tr": "Tamamen katılıyorum",
+        "en": "Strongly agree"
+      }
+    },
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 4,
+    "cultural_tags": [
+      "kiyafet",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_pr_03",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Eski sevgililer konusunda seni rahat ettiren bir sınır ne olurdu?",
+      "en": "When it comes to exes, what's one boundary that would put you at ease?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 4,
+    "cultural_tags": [
+      "eski_sevgili",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_pr_04",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Seni en kolay kıskandıran küçük şey ne?",
+      "en": "What's the small thing that makes you jealous most easily?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_pr_05",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gece dışarı çıktığında kafandaki 'makul dönüş saati' kaç?",
+      "en": "When you go out at night, what's a \"reasonable time to be home\" in your head?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari"
+    ]
+  },
+  {
+    "id": "k_sn_pr_06",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İkimizin bir fotoğrafını paylaşmadan önce neye dikkat edersin?",
+      "en": "Before posting a photo of us, what do you pay attention to?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_pr_07",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yalnız kalmaya ihtiyacın olduğunu ilk hangi işaretten anlarsın?",
+      "en": "What's the first sign that tells you you need some time alone?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_pr_08",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Telefonunun şifresini bilmem sana nasıl gelir?",
+      "en": "How would you feel about me knowing your phone passcode?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sorun değil, bilebilirsin",
+          "en": "Fine, you can know it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bilebilirsin ama açmanı istemem",
+          "en": "You can know it, but don't open it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Şifrem bana özel kalsın",
+          "en": "I'd rather keep it to myself"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiç düşünmedim",
+          "en": "Never thought about it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "telefon",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_sn_pr_09",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Karşı cinsten bir arkadaşınla baş başa kahveye çıkacaksan bunu bana nasıl söylersin?",
+      "en": "If you were going for coffee alone with a friend of the opposite sex, how would you tell me?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Önceden haber veririm",
+          "en": "I'd tell you beforehand"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akşam sohbette anlatırım",
+          "en": "I'd mention it over dinner"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sorarsan anlatırım",
+          "en": "I'd tell you if you asked"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Seni de çağırırım",
+          "en": "I'd invite you along"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "karsi_cins_arkadas"
+    ]
+  },
+  {
+    "id": "k_sn_pr_10",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ben gece dışarıdayken sen evde ne yaparsın?",
+      "en": "When I'm out for the night, what do you do at home?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Keyfime bakarım",
+          "en": "Enjoy my own time"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Arada bir telefona bakarım",
+          "en": "Check my phone now and then"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Dönmeni beklerim, uyuyamam",
+          "en": "Wait up, I can't sleep"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ben de kendime plan yaparım",
+          "en": "Make plans of my own"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari"
+    ]
+  },
+  {
+    "id": "k_sn_pr_11",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Paylaştığın bir story'yi beğenmediğimi fark etsen ne düşünürsün?",
+      "en": "If you noticed I didn't like a story you posted, what would you think?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Fark etmem bile",
+          "en": "I wouldn't even notice"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Görmemiştir, derim",
+          "en": "I'd assume you hadn't seen it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Aklıma takılır, sorarım",
+          "en": "It'd bug me, so I'd ask"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Şakayla laf atarım",
+          "en": "I'd tease you about it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_pr_12",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İş yerinde biri sana fazla yakın davransa bunu bana anlatır mısın?",
+      "en": "If someone at work acted too familiar with you, would you tell me?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen anlatırım",
+          "en": "Right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Rahatsız olursam anlatırım",
+          "en": "If it bothered me"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce kendim hallederim",
+          "en": "I'd handle it myself first"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Gerek görmem, anlatmam",
+          "en": "I wouldn't see the need"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "is_yeri"
+    ]
+  },
+  {
+    "id": "k_sn_pr_13",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gün içinde birkaç saat haberleşmesek bu seni ne kadar huzursuz eder?",
+      "en": "If we didn't talk for a few hours during the day, how uneasy would that make you?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç etmez",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Epey eder",
+        "en": "Quite a lot"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_pr_14",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaşlarınla buluşurken benim de gelmemi ne kadar istersin?",
+      "en": "When you meet your friends, how much do you want me to come along?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Genelde tek gitmek isterim",
+        "en": "I usually prefer going alone"
+      },
+      "max": {
+        "tr": "Hep gelmeni isterim",
+        "en": "I always want you there"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_tot_01",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Eve geç kalınca: aramak mı, mesaj atmak mı?",
+      "en": "Running late getting home: call, or text?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aramak",
+          "en": "Call"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Mesaj atmak",
+          "en": "Text"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_tot_02",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sosyal medyada ilişkimiz: herkese açık mı, bize özel mi?",
+      "en": "Our relationship on social media: open to everyone, or just for us?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Herkese açık",
+          "en": "Open to everyone"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bize özel",
+          "en": "Just for us"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_tot_03",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Telefon şifresi: paylaşmak mı, kendine saklamak mı?",
+      "en": "Phone passcodes: share them, or keep them to yourself?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Paylaşmak",
+          "en": "Share"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kendine saklamak",
+          "en": "Keep it to yourself"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "telefon",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_sn_tot_04",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kıskandığında: hemen söylemek mi, önce biraz sindirmek mi?",
+      "en": "When you feel jealous: say it right away, or let it settle first?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen söylemek",
+          "en": "Say it right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce biraz sindirmek",
+          "en": "Let it settle first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_tot_05",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaş ortamında: hep yan yana mı, herkes kendi sohbetinde mi?",
+      "en": "Around friends: always side by side, or each in our own conversations?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hep yan yana",
+          "en": "Always side by side"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Herkes kendi sohbetinde",
+          "en": "Each in our own conversations"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_tot_06",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gece dışarı çıkınca: belli bir dönüş saati mi, akışına bırakmak mı?",
+      "en": "Going out at night: a set time to be home, or go with the flow?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Belli bir dönüş saati",
+          "en": "A set time to be home"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akışına bırakmak",
+          "en": "Go with the flow"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari"
+    ]
+  },
+  {
+    "id": "k_sn_tot_07",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kendine ayrılan zaman: haftada bir gün mü, her gün biraz mı?",
+      "en": "Time for yourself: one day a week, or a little every day?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Haftada bir gün",
+          "en": "One day a week"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Her gün biraz",
+          "en": "A little every day"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_tot_08",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Konum paylaşımı: sadece yolculukta mı, hiç gerek yok mu?",
+      "en": "Location sharing: only when traveling, or no need at all?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sadece yolculukta",
+          "en": "Only when traveling"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Hiç gerek yok",
+          "en": "No need at all"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "konum"
+    ]
+  },
+  {
+    "id": "k_sn_tot_09",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeni kıyafet alırken: birbirimize sormak mı, sürpriz yapmak mı?",
+      "en": "Buying new clothes: ask each other, or surprise each other?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Birbirimize sormak",
+          "en": "Ask each other"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sürpriz yapmak",
+          "en": "Surprise each other"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_sn_tot_10",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Eski sevgiliden mesaj gelirse: hemen göstermek mi, akşam anlatmak mı?",
+      "en": "If an ex texts: show it right away, or mention it in the evening?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen göstermek",
+          "en": "Show it right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akşam anlatmak",
+          "en": "Mention it in the evening"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "eski_sevgili"
+    ]
+  },
+  {
+    "id": "k_sn_tot_11",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ortak fotoğrafımızı paylaşırken: önce sormak mı, direkt paylaşmak mı?",
+      "en": "Posting a photo of us: ask first, or just post it?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Önce sormak",
+          "en": "Ask first"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Direkt paylaşmak",
+          "en": "Just post it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_tot_12",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kıskançlık anında: bir sarılma mı, açık bir konuşma mı?",
+      "en": "In a jealous moment: a hug, or an honest talk?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir sarılma",
+          "en": "A hug"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Açık bir konuşma",
+          "en": "An honest talk"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_tot_13",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Güven: zamanla kazanılan mı, baştan verilen mi?",
+      "en": "Trust: earned over time, or given from the start?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Zamanla kazanılan",
+          "en": "Earned over time"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Baştan verilen",
+          "en": "Given from the start"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "guven"
+    ]
+  },
+  {
+    "id": "k_sn_tot_14",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İş yerindeki kutlamalar: sevgiliyle gitmek mi, tek başına gitmek mi?",
+      "en": "Work celebrations: bring your partner, or go on your own?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sevgiliyle gitmek",
+          "en": "Bring your partner"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Tek başına gitmek",
+          "en": "Go on your own"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "is_yeri"
+    ]
+  },
+  {
+    "id": "k_sn_who_01",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz diğerinin telefonu titreyince ekrana göz ucuyla bakar?",
+      "en": "Which of us sneaks a glance at the screen when the other's phone buzzes?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "telefon"
+    ]
+  },
+  {
+    "id": "k_sn_who_02",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz story'yi kimlerin gördüğüne bakmadan duramaz?",
+      "en": "Which of us can't resist checking who viewed their story?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_who_03",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz gece dışarıdan dönünce 'Geldim' mesajını atmayı unutur?",
+      "en": "Which of us forgets to text \"I'm home\" after a night out?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "gece_disari",
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_who_04",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz 'Ne giyeyim?' diye sorup sonunda yine kendi seçtiğini giyer?",
+      "en": "Which of us asks \"What should I wear?\" and then wears their own pick anyway?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_sn_who_05",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz yalnız kalmak istediğini kulaklığı takarak belli eder?",
+      "en": "Which of us signals they want alone time by putting on headphones?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_who_06",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz arkadaş ortamında 'Kalkalım mı?' bakışını ilk atar?",
+      "en": "Which of us is first to give the \"Shall we go?\" look around friends?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_who_07",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz ortak fotoğrafımızı paylaşmadan önce on kere filtre değiştirir?",
+      "en": "Which of us switches filters ten times before posting a photo of us?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_who_08",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz yeni bir arkadaşını anlatırken 'Tanısan çok seversin' der?",
+      "en": "Which of us says \"You'd love them if you met them\" when talking about a new friend?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "arkadas_ortami"
+    ]
+  },
+  {
+    "id": "k_sn_who_09",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz 'Neredesin?' mesajına yazmak yerine fotoğraf atar?",
+      "en": "Which of us answers \"Where are you?\" with a photo instead of words?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_who_10",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz biraz kıskanınca bunu şakaya vurur?",
+      "en": "Which of us turns a little jealousy into a joke?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_01",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin giydiği bir şey içine sinmedi ama karar onun. Ne yaparsın?",
+      "en": "You're not keen on something your partner is wearing, but it's their call. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hiçbir şey söylemem",
+          "en": "I say nothing"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Neden takıldığımı kendime sorarım",
+          "en": "I ask myself why it bothers me"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Fikrimi söyler, kararı ona bırakırım",
+          "en": "I share my view and leave it to them"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "O an değil, sonra konuşurum",
+          "en": "Not now; I bring it up later"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "kiyafet",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_02",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin telefonunun şifresini öğrenmek istedi. Ne yaparsın?",
+      "en": "Your partner asks for your phone passcode. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neden istediğini sorarım",
+          "en": "I ask why they want it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Söylerim, saklayacak bir şeyim yok",
+          "en": "I tell them, I have nothing to hide"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Özel kalsın isterim, bunu anlatırım",
+          "en": "I explain I'd like to keep it private"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Karşılıklı olursa söylerim",
+          "en": "I tell them if it goes both ways"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 4,
+    "cultural_tags": [
+      "telefon",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_03",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaşlarla dışarıdasın ve eve dönüş sandığından geç olacak. Ne yaparsın?",
+      "en": "You're out with friends and getting home will be later than you thought. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen bir mesaj atarım",
+          "en": "I send a quick text right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Arayıp durumu anlatırım",
+          "en": "I call and explain"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Çıkarken haber veririm",
+          "en": "I let them know when I leave"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eve gelince anlatırım",
+          "en": "I explain once I'm home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "gece_disari",
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_04",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir saat içinde sevgilinden üç kez 'Neredesin?' mesajı geldi. Ne yaparsın?",
+      "en": "Your partner has texted \"Where are you?\" three times in an hour. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Konum atıp geçerim",
+          "en": "I send my location and move on"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir şey mi oldu, diye sorarım",
+          "en": "I ask if something's wrong"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Akşam bunu konuşmak isterim",
+          "en": "I ask to talk about it tonight"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bunaldığımı açıkça söylerim",
+          "en": "I say plainly that I feel smothered"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "haberlesme",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_05",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin, eski sevgilisinin düğününe davet edildiğini söyledi. Ne yaparsın?",
+      "en": "Your partner tells you they've been invited to their ex's wedding. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gitmek isteyip istemediğini sorarım",
+          "en": "I ask whether they want to go"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Rahatsız olduğumu açıkça söylerim",
+          "en": "I openly say it bothers me"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Birlikte gitmeyi öneririm",
+          "en": "I suggest we go together"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kararı tamamen ona bırakırım",
+          "en": "I leave the decision entirely to them"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 4,
+    "cultural_tags": [
+      "eski_sevgili",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_06",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin ilişkinizi sosyal medyada paylaşmak istiyor, sen pek istemiyorsun. Ne yaparsın?",
+      "en": "Your partner wants to share your relationship on social media; you're not so keen. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Nedenimi anlatırım",
+          "en": "I explain my reasons"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce onun neden istediğini dinlerim",
+          "en": "I first hear why they want to"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Küçük bir paylaşımla orta yol bulurum",
+          "en": "I find a middle ground with a small post"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Onun için kabul ederim",
+          "en": "I agree for their sake"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_07",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Karşı cinsten bir arkadaşın seni doğum günü yemeğine çağırdı, sevgilin davetli değil. Ne yaparsın?",
+      "en": "A friend of the opposite sex invites you to their birthday dinner; your partner isn't invited. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Haber verip giderim",
+          "en": "I let them know and go"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Onu da getirebilir miyim, diye sorarım",
+          "en": "I ask if I can bring them"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce nasıl hissettiğini sorarım",
+          "en": "I first ask how they feel"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kısa uğrar, erken dönerim",
+          "en": "I drop by briefly and leave early"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "karsi_cins_arkadas"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_08",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin kendine ait bir hafta sonu istediğini söyledi. Ne yaparsın?",
+      "en": "Your partner says they want a weekend to themselves. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ben de kendime plan yaparım",
+          "en": "I make plans of my own"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir şey mi oldu, diye sorarım",
+          "en": "I ask if something's up"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Biraz bozulurum ama saygı duyarım",
+          "en": "I'm a bit hurt but I respect it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "İyi gelecek bir şey öneririm",
+          "en": "I suggest something that might do them good"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_09",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İş yerinde biri sürekli iltifat ediyor ve bu seni rahatsız ediyor. Ne yaparsın?",
+      "en": "Someone at work keeps complimenting you and it makes you uncomfortable. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kendisine net bir dille söylerim",
+          "en": "I tell them clearly"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Mesafemi korurum",
+          "en": "I keep my distance"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sevgilimle konuşurum",
+          "en": "I talk to my partner about it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bir yöneticiye anlatırım",
+          "en": "I tell a manager"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "is_yeri"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_10",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir davette sevgilin biriyle uzun uzun sohbet ediyor, sen biraz kıskandın. Ne yaparsın?",
+      "en": "At a party your partner is deep in conversation with someone, and you feel a bit jealous. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yanlarına gidip sohbete katılırım",
+          "en": "I go over and join the conversation"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kendi sohbetime dönerim",
+          "en": "I go back to my own conversation"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Şakayla karışık söylerim",
+          "en": "I mention it half-jokingly"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eve dönünce konuşurum",
+          "en": "I bring it up when we get home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_11",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin telefonunu masada bırakıp çıktı ve bir mesaj geldi. Ne yaparsın?",
+      "en": "Your partner left their phone on the table and stepped out; a message comes in. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bakmam, dönünce söylerim",
+          "en": "I don't look; I tell them when they're back"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ekrana göz ucuyla bakarım",
+          "en": "I glance at the screen"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Hiç fark etmemiş gibi yaparım",
+          "en": "I act like I didn't notice"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önemli olabilir, diye seslenirim",
+          "en": "I call out that it might be important"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "telefon",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_12",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin konumunu sürekli açık tutmanı istedi. Ne yaparsın?",
+      "en": "Your partner asks you to keep your location on all the time. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Nedenini sorarım",
+          "en": "I ask why"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sadece gece dönüşlerinde açarım",
+          "en": "I share it only on late nights home"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İstemediğimi net söylerim",
+          "en": "I say clearly that I don't want to"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Karşılıklı olursa açarım",
+          "en": "I'll share it if it goes both ways"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 4,
+    "cultural_tags": [
+      "konum",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_13",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaş grubunda biri sevgiline üst üste laf soktu. Ne yaparsın?",
+      "en": "Someone in your friend group keeps taking jabs at your partner. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "O an yerinde uyarırım",
+          "en": "I call it out on the spot"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sonra baş başa konuşurum",
+          "en": "I talk to them privately later"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Şakayla geçiştiririm",
+          "en": "I brush it off with a joke"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilime ne istediğini sorarım",
+          "en": "I ask my partner what they'd like"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "arkadas_ortami",
+      "sinir"
+    ]
+  },
+  {
+    "id": "k_sn_wwyd_14",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin söylediği saatte gelmedi ve telefonu kapalı. Ne yaparsın?",
+      "en": "Your partner didn't show up when they said and their phone is off. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Biraz bekler, sonra ararım",
+          "en": "I wait a bit, then call"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ortak bir arkadaşa sorarım",
+          "en": "I ask a mutual friend"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Gelince ne olduğunu sorarım",
+          "en": "I ask what happened when they arrive"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Telaşlanır, art arda ararım",
+          "en": "I panic and call again and again"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "guven",
+      "haberlesme"
+    ]
+  },
+  {
+    "id": "k_sn_rg_01",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin ne giyeceğine onun yerine karar vermek.",
+      "en": "Deciding what your partner wears for them."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_sn_rg_02",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kıskandığını suçlamadan, sakin bir dille anlatmak.",
+      "en": "Talking about your jealousy calmly, without blaming."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "kiskanclik"
+    ]
+  },
+  {
+    "id": "k_sn_rg_03",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin story'lerine kimlerin baktığını tek tek kontrol etmek.",
+      "en": "Checking one by one who viewed your partner's stories."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_sn_rg_04",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Telefon şifresini bilmek ama izinsiz açmamak.",
+      "en": "Knowing the phone passcode but never opening it without asking."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "telefon",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_sn_rg_05",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin arkadaşlarıyla dışarıdayken saat başı 'Neredesin?' diye yazmak.",
+      "en": "Texting \"Where are you?\" every hour while your partner is out with friends."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "haberlesme",
+      "gece_disari"
+    ]
+  },
+  {
+    "id": "k_sn_rg_06",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinden karşı cinsten arkadaşlarıyla görüşmeyi bırakmasını istemek.",
+      "en": "Asking your partner to stop seeing friends of the opposite sex."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "karsi_cins_arkadas"
+    ]
+  },
+  {
+    "id": "k_sn_rg_07",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kendi başına geçirmek istediğin bir akşamı açıkça söylemek.",
+      "en": "Openly saying you want an evening to yourself."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "kendi_alan"
+    ]
+  },
+  {
+    "id": "k_sn_rg_08",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İş yerindeki yakın arkadaşını sevgilinle tanıştırmak.",
+      "en": "Introducing your close work friend to your partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "is_yeri",
+      "guven"
+    ]
+  }
+]

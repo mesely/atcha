@@ -1,0 +1,815 @@
+[
+  {
+    "id": "k_be_wwyd_03",
+    "severity": "P0",
+    "problem": "d seçeneğinde Kiril harfleri var: 'beklетirim' ('е','т' Kiril). Arama/eşleşmede ve bazı fontlarda bozuk görünür; validator yakalamıyor.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Sakin bir anda konuyu açarım",
+            "en": "I bring it up at a calm moment"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "İşleri yeniden bölüşmeyi öneririm",
+            "en": "I suggest dividing the chores again"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir süre ben yapar, sonra konuşurum",
+            "en": "I do it for a while, then we talk"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Ben de kendi payımı bekletirim",
+            "en": "I put my share on hold too"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_wwyd_04",
+    "severity": "P0",
+    "problem": "c seçeneği dilbilgisi hatalı: 'Oturup maçı dertleşmesini dinlerim' ('maçı' belirtme durumu 'dertleşmesini' ile bağlanmıyor).",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Biraz kendi hâline bırakırım",
+            "en": "I give them some space"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Takılıp güldürmeye çalışırım",
+            "en": "I tease them a bit to make them laugh"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Oturur, maç dertlerini dinlerim",
+            "en": "I sit and listen to them vent about the match"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Kafa dağıtacak bir plan öneririm",
+            "en": "I suggest something to take their mind off it"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_pr_09",
+    "severity": "P1",
+    "problem": "'Karşı cinsten arkadaş' farklı cinsiyetten çift varsayıyor (brief: cinsiyet varsayma). Nötr 'yakın bir arkadaş' soruyu bozmuyor. Mevcut katalogdaki red_green 'Yakın bir arkadaşınla baş başa yemeğe çıkmak' ile konu komşu ama format/soru farklı, kalabilir.",
+    "fix": {
+      "prompt": {
+        "tr": "Yakın bir arkadaşınla baş başa kahveye çıkacaksan bunu bana nasıl söylersin?",
+        "en": "If you were going for coffee alone with a close friend, how would you tell me?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_wwyd_07",
+    "severity": "P1",
+    "problem": "'Karşı cinsten bir arkadaş' farklı cinsiyetten çift varsayıyor. Senaryonun gerilimi 'sevgilin davetli değil' kısmından geliyor; nötr hâli de çalışıyor. Seçenekler aynen kalır.",
+    "fix": {
+      "prompt": {
+        "tr": "Yakın bir arkadaşın seni doğum günü yemeğine çağırdı, sevgilin davetli değil. Ne yaparsın?",
+        "en": "A close friend invites you to their birthday dinner; your partner isn't invited. What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_rg_06",
+    "severity": "P1",
+    "problem": "'Karşı cinsten arkadaşlar' farklı cinsiyetten çift varsayıyor. Asıl davranış (kıskançlık yüzünden arkadaşlıktan uzaklaştırma) cinsiyetsiz yazılınca daha net bir davranış ifadesi oluyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Kıskandığın için sevgilinden bir arkadaşıyla görüşmeyi bırakmasını istemek.",
+        "en": "Asking your partner to stop seeing a friend because you're jealous."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_who_01",
+    "severity": "P1",
+    "problem": "Partnerin telefon ekranına göz atmayı oyunbaz bir 'Hangimiz' özelliği yaparak normalleştiriyor (kontrol davranışı) ve 'sen bakıyorsun' suçlamasına dönüşebilir; k_sn_wwyd_11-b ile de çakışıyor. Aynı temada (ulaşılabilirlik) zararsız bir davranışla değiştirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz telefonu sessizde unutup “Aramışsın, duymadım” der?",
+        "en": "Which of us leaves their phone on silent and then says, “Oh, you called? Didn't hear it”?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_tot_09",
+    "severity": "P1",
+    "problem": "'Sürpriz yapmak' belirsiz: kendine mi kıyafet alıyorsun, birbirinize mi? EN 'surprise each other' farklı okunuyor. Ayrıca k_sn_d_12 ile aynı soru (alırken fikir sormak) ve pakette kıyafet zaten 7 öğede var. Pakette eksik kalan 'ayrı arkadaş çevresi' sınırıyla değiştirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Arkadaş çevresi: hep ortak mı, biraz da ayrı mı?",
+        "en": "Friend circles: always shared, or partly separate?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hep ortak",
+            "en": "Always shared"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Biraz da ayrı",
+            "en": "Partly separate"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_wwyd_10",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki '[what_would_you_do] Bir davette biri partnerinle uzun uzun sohbet ediyor. Ne yaparsın?' ile neredeyse aynı. Kıskançlık temasını koruyan farklı bir senaryo; seçenekler kontrol değil, öz-yansıtma/konuşma odaklı.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin bir arkadaşı her paylaşımına ilk yorumu yapıyor ve bu sana biraz batıyor. Ne yaparsın?",
+        "en": "A friend of your partner's is always first to comment on everything they post, and it gets to you a little. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Önce neden battığını kendime sorarım",
+            "en": "I first ask myself why it bothers me"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şakayla karışık söylerim",
+            "en": "I mention it half-jokingly"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Sakin bir anda konuyu açarım",
+            "en": "I bring it up at a calm moment"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Görmezden gelirim",
+            "en": "I let it go"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_pr_06",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki '[daily] İkimizin fotoğrafını paylaşırken hangi ayrıntıyı önceden konuşalım?' ile neredeyse aynı; pakette ortak fotoğraf ayrıca tot_11 ve who_07'de var. Kişisel mahremiyet sınırına çevrildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Sosyal medyada seninle ilgili neyin paylaşılmasını hiç istemezsin?",
+        "en": "What would you never want shared about you on social media?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_tot_03",
+    "severity": "P1",
+    "problem": "k_sn_pr_08 ile aynı soru (şifreyi paylaşmak mı, saklamak mı); şifre konusu pakette 4 öğede (pr_08, tot_03, wwyd_02, rg_04). Hafif bir 'kişisel alan' tercihiyle değiştirildi (risk R0'a inebilir).",
+    "fix": {
+      "prompt": {
+        "tr": "Dizi platformunda: ortak profil mi, ayrı profiller mi?",
+        "en": "On the streaming service: one shared profile, or separate ones?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Ortak profil",
+            "en": "One shared profile"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ayrı profiller",
+            "en": "Separate profiles"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_d_17",
+    "severity": "P1",
+    "problem": "Günlük check-in'de 'ilişkimizde kendini ne kadar güvende hissettin?' cevabı partnere açılıyor. Kontrol/şiddet yaşayan biri için dürüst cevap risk yaratır; araştırma çerçevesi güvenlik konusunu ortak akıştan ayırıyor. Aynı duygusal nabzı güvenlik çağrışımı olmadan soran sürüm.",
+    "fix": {
+      "prompt": {
+        "tr": "Bu hafta ilişkimizde kendini ne kadar huzurlu hissettin?",
+        "en": "How at peace did you feel in our relationship this week?"
+      },
+      "options": null,
+      "scale_labels": {
+        "min": {
+          "tr": "Pek huzurlu değildim",
+          "en": "Not very at peace"
+        },
+        "max": {
+          "tr": "Çok huzurluydum",
+          "en": "Completely at peace"
+        }
+      }
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_wwyd_08",
+    "severity": "P1",
+    "problem": "Verdict: fix. 'Torun ne zaman?' evli çift ve çocuk planı varsayıyor; evli olmayanları dışlıyor, doğurganlık hassasiyetine doğrudan dokunuyor. Tüm aşamaları kapsayan 'Eee, ne zaman?' takılması aynı kültürel durumu yakalıyor; seçenekler aynen kalır.",
+    "fix": {
+      "prompt": {
+        "tr": "Her aile yemeğinde biri “Eee, ne zaman?” diye takılıyor: nişan, düğün, çocuk… Ne yaparsın?",
+        "en": "At every family dinner someone teases, “So, when?” Engagement, wedding, kids… What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_tot_09",
+    "severity": "P1",
+    "problem": "Verdict: fix. Aşure (dinî çağrışımlı) ile yılbaşı tombalası (seküler çağrışımlı) karşı karşıya konunca soru bir hayat tarzı ya da inanç ekseni seçtiriyor; brief'in 'inançta taraf tutma' kuralına takılır. İki seküler-folklorik gelenekle değiştirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Yaşatmak istediğimiz gelenek: Hıdrellez'de dilek tutmak mı, yılbaşında tombala mı?",
+        "en": "A tradition we'd keep alive: making a wish at Hıdrellez, or bingo on New Year's Eve?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hıdrellez'de dilek tutmak",
+            "en": "Making a wish at Hıdrellez"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yılbaşında tombala",
+            "en": "Bingo on New Year's Eve"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_rg_03",
+    "severity": "P1",
+    "problem": "Verdict: fix. Belirsizlik iyi, ama çift olumsuz ('fikrini almadan … vermemek') hızlı kaydırmada yanlış okunuyor; EN ise TR'de olmayan bir 'Never' ekliyor. Belirsizliği koruyan (fikir ≠ onay), tek okumalı olumlu cümle.",
+    "fix": {
+      "prompt": {
+        "tr": "Her büyük karardan önce ailesinin fikrini almak.",
+        "en": "Getting their family's opinion before every big decision."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_wwyd_05",
+    "severity": "P1",
+    "problem": "Verdict: fix. 'Sevgilinin annesi gelip evi toplamış' klasik kaynana kalıbını cinsiyetli kuruyor. Ayrıca ortak ev varsayımı açık değil. Mevcut 'Ailen haber vermeden kapıya geldi' ile birebir aynı değil, kalabilir. Cinsiyetsiz hâli ve seçeneklerin buna uyarlanmış dizisi aşağıda.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin ailesinden biri yedek anahtarla habersiz gelip ortak evinizi toplamış. Ne yaparsın?",
+        "en": "Someone from your partner's family used the spare key to drop by unannounced and tidy your shared place. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Teşekkür eder, dert etmem",
+            "en": "I thank them and don't make a fuss"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önce sevgilimle konuşurum",
+            "en": "I talk to my partner first"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Nazikçe haber vermesini rica ederim",
+            "en": "I kindly ask them to let us know first"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Anahtar meselesini açarım",
+            "en": "I bring up the key issue"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_d_05",
+    "severity": "P1",
+    "problem": "Günlük soruda 'Annem ya da babam' iki ebeveynin de hayatta ve ulaşılabilir olduğunu varsayıyor; ebeveyn kaybı yaşamış biri için acı verici olabilir. Katalogdaki kapsayıcı dil ('seni büyütenler', 'ailemden biri') ile uyumlu hâle getirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Ailemden biriyle baş başa kalsan onunla neyi konuşmak isterdin?",
+        "en": "If you were left alone with someone from my family, what would you want to talk about?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_pr_06",
+    "severity": "P1",
+    "problem": "a seçeneği 'Ne zaman evleneceğimizi' evli çiftleri dışlıyor. Tüm aşamaları kapsayan seçenek.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Sıradaki adımımızı (düğün, çocuk…)",
+            "en": "Our next step (wedding, kids…)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Birbirimize nasıl davrandığımızı",
+            "en": "How we treat each other"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Ne iş yaptığımızı, nasıl geçindiğimizi",
+            "en": "Our jobs and how we get by"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Pek bir şey sormazlar",
+            "en": "They don't ask much"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_tot_03",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki '[this_or_that] Sesli mesaj mı, uzun bir yazı mı?' ile aynı ikili; 'aile grubunda' öneki farkı yetmiyor. Aile grubuna özgü bir ikilemle değiştirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Aile grubunda bayram mesajı: kendin yazmak mı, hazır görsel atmak mı?",
+        "en": "Holiday greetings in the family group: write your own, or send a ready-made image?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kendin yazmak",
+            "en": "Write your own"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hazır görsel atmak",
+            "en": "Send a ready-made image"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_pr_05",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki '[predict] Bir gün evcil bir hayvanımız olsa adı ne olurdu?' ile neredeyse aynı. Pakete uygun, isim koyma oyununu koruyan sürüm.",
+    "fix": {
+      "prompt": {
+        "tr": "Evimize bir isim koysak ne olurdu?",
+        "en": "If we gave our home a name, what would it be?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_rg_05",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki '[red_green] Birlikte yaşasanız evin yedek anahtarını aileye bırakmak.' ile neredeyse aynı ('sormadan' tek fark). Yedek anahtar konusu k_ka_wwyd_05'te de var. Paketin ev temasında yeni bir davranışla değiştirildi (risk R1'e inebilir; 'kendine ait köşe' mevcut katalogda olduğu için seçilmedi).",
+    "fix": {
+      "prompt": {
+        "tr": "Ortak evin dekorasyonunu diğerine sormadan baştan değiştirmek.",
+        "en": "Redecorating the shared home from scratch without asking the other person."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_who_04",
+    "severity": "P1",
+    "problem": "Paketler arası tekrar: k_ka_who_09 ('bagajı erzakla doldurur') ve k_ka_who_02 ('daha tok döner') ile aynı şaka (aile ziyaretinden yemekle dönmek). Ev hayatına özgü başka bir davranış. (gelenek_degerler'deki 'ısrar' ve 'tabak' öğeleriyle de çakışmıyor.)",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz misafir kapıdan çıkar çıkmaz pijamaya geçer?",
+        "en": "Which of us changes into pajamas the moment the guests are out the door?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_d_09",
+    "severity": "P2",
+    "problem": "Seçenekler paralel değil ('konusunda / konusunda / muhabbetinde / anarken'), oysa soru 'hangi konuda' diye soruyor.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yemek ve sofra konusunda",
+            "en": "Food and the table"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bizi övme konusunda",
+            "en": "Praising the two of us"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Futbol konusunda",
+            "en": "Football"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "“Eskiden her şey güzeldi” konusunda",
+            "en": "“Things were better back then”"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_d_18",
+    "severity": "P2",
+    "problem": "Günlük check-in aileden uzakta yaşamayı varsayıyor; aynı şehirdekiler cevaplayamaz. Ayrıca min ('ağır gelmiyor') ve max ('özlüyorum') etiketleri aynı ölçeği anlatmıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Bu aralar aileni ne kadar özlüyorsun?",
+        "en": "How much do you miss your family these days?"
+      },
+      "options": null,
+      "scale_labels": {
+        "min": {
+          "tr": "Özleyecek fırsat olmadı",
+          "en": "Haven't had the chance to"
+        },
+        "max": {
+          "tr": "Çok özlüyorum",
+          "en": "I miss them a lot"
+        }
+      }
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_pr_11",
+    "severity": "P2",
+    "problem": "'Sıkılırsın' (canın sıkılmak) seçeneklerdeki müdahaleci sorulara uymuyor; EN 'bores or bothers'. 'Bunalmak' anlamı tam karşılıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Aile yemeklerinde hangi konu açılınca en çok bunalırsın?",
+        "en": "Which topic at family dinners wears on you the most?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_tot_05",
+    "severity": "P2",
+    "problem": "Paket içi tekrar: ailelerin tanışması k_ka_d_13 (nerede), pr_09, who_07, wwyd_07'de zaten var; mevcut katalogda da '[this_or_that] Aile tanışmasını ne zaman yapalım?' bulunuyor. Aile ziyaretine özgü başka bir ikilem.",
+    "fix": {
+      "prompt": {
+        "tr": "Aile ziyaretinde: salonda oturmak mı, mutfakta yardım etmek mi?",
+        "en": "At a family visit: sit in the living room, or help out in the kitchen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Salonda oturmak",
+            "en": "Sit in the living room"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Mutfakta yardım etmek",
+            "en": "Help out in the kitchen"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_tot_04",
+    "severity": "P2",
+    "problem": "'Kayınlar' hem pek kullanılan bir söz değil hem de evliliği varsayıyor (kayın = evlilikle akraba). Seçenekler aynen kalır.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin ailesiyle ilk tatil: aynı otel mi, aynı şehirde ayrı yerler mi?",
+        "en": "First trip with your partner's family: same hotel, or same city but separate places?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_tot_06",
+    "severity": "P2",
+    "problem": "'Yılda iki uzun tatil' ailelere yapılan ziyareti anlatıyor ama 'tatil' başka bir şey anlatıyor (EN 'stays'). 'Ziyaret' ile prompt ve seçenek tutarlı olur.",
+    "fix": {
+      "prompt": {
+        "tr": "Ailelerden uzaktayken: her ay kısa ziyaret mi, yılda iki uzun ziyaret mi?",
+        "en": "Living far from family: a short visit every month, or two long stays a year?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Her ay kısa ziyaret",
+            "en": "A short visit every month"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yılda iki uzun ziyaret",
+            "en": "Two long stays a year"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ka_who_06",
+    "severity": "P2",
+    "problem": "'daha erken söyleyiverir' karşılaştırma ile -iver- ekini zorlama birleştiriyor. 'Ağzından kaçırıvermek' hem doğal hem EN 'blurt out' ile birebir.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz güzel bir haberi ailesine ağzından kaçırıverir?",
+        "en": "Which of us lets good news slip to their family first?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_d_15",
+    "severity": "P2",
+    "problem": "'Kendine alan ayırmak' çeviri/terapi kokuyor ve mevcut katalogdaki '[predict] Bu ay kendine ne kadar vakit ayırabildin?' ile çok yakın. Gündelik dille yazılan sürüm.",
+    "fix": {
+      "prompt": {
+        "tr": "Bugün ne kadar kendi kafana göre takılabildin?",
+        "en": "How much did you get to just do your own thing today?"
+      },
+      "options": null,
+      "scale_labels": {
+        "min": {
+          "tr": "Hiç olmadı",
+          "en": "Not at all"
+        },
+        "max": {
+          "tr": "Gönlümce",
+          "en": "As much as I liked"
+        }
+      }
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_tot_02",
+    "severity": "P2",
+    "problem": "k_sn_d_10 ile aynı soru (ilişkiyi sosyal medyada ne kadar açık paylaşmak); mevcut red_green 'Sosyal medyada ilişkini hiç paylaşmamak' de var. Pakette sosyal medya paylaşımı zaten 6 öğede geçiyor. Kişisel alan ikilemiyle değiştirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Zor bir günün sonunda: hemen anlatmak mı, önce biraz yalnız kalmak mı?",
+        "en": "At the end of a hard day: talk right away, or some time alone first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hemen anlatmak",
+            "en": "Talk right away"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önce biraz yalnız kalmak",
+            "en": "Some time alone first"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_tot_13",
+    "severity": "P2",
+    "problem": "'Zamanla kazanılan mı, baştan verilen mi?' sıfat-fiille kurulunca yarım kalmış gibi duruyor. Çekimli fiil doğal.",
+    "fix": {
+      "prompt": {
+        "tr": "Güven: zamanla kazanılır mı, baştan verilir mi?",
+        "en": "Trust: earned over time, or given from the start?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Zamanla kazanılır",
+            "en": "Earned over time"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Baştan verilir",
+            "en": "Given from the start"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_sn_pr_11",
+    "severity": "P2",
+    "problem": "'Story'yi beğenmediğimi' hem 'kalp atmadım' hem 'hoşuma gitmedi' diye okunabiliyor. Pakette (k_ka_who_01) kullanılan 'kalp atmak' ifadesi belirsizliği gideriyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Paylaştığın bir story'ye kalp atmadığımı fark etsen ne düşünürsün?",
+        "en": "If you noticed I didn't heart a story you posted, what would you think?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_wwyd_02",
+    "severity": "P2",
+    "problem": "'Daha uyanmamışken kapı çaldı' kendi içinde çelişkili (uyanmadan kapıyı duyamazsın); EN 'barely awake' doğru anlamı veriyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Pazar sabahı daha yeni uyanmışken kapı çaldı; komşu habersiz çaya gelmiş. Ne yaparsın?",
+        "en": "It's Sunday morning, you're barely awake, and the neighbor drops by unannounced for tea. What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_wwyd_01",
+    "severity": "P2",
+    "problem": "Pakette 'sevgilinin annesi yemek yapar' dört kez geçiyor (wwyd_01, wwyd_12, wwyd_14, rg_08), bu da 'yemek yapan anne' kalıbını büyütüyor. wwyd_14 ve rg_08 kalabilir; bunun cinsiyetsiz hâli de doğal.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin ailesi senin için özenle bir yemek yapmış ama sen o yemeği hiç sevmezsin. Ne yaparsın?",
+        "en": "Your partner's family made a dish especially for you, but it's one you really dislike. What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_wwyd_12",
+    "severity": "P2",
+    "problem": "Aynı 'anne = mutfak' yığılması (bkz. k_be_wwyd_01). Cinsiyetsiz hâli senaryoyu bozmuyor; seçenekler aynen kalır.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin ailesi seni turşu kurmaya çağırdı; sen hayatında hiç turşu kurmadın. Ne yaparsın?",
+        "en": "Your partner's family invites you to make pickles with them, and you've never made pickles in your life. What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_be_d_16",
+    "severity": "P2",
+    "problem": "'üstlendin gibi hissediyorsun' çekimli fiil + 'gibi hissetmek' karışımı çeviri gibi duruyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Sence bu hafta ev işlerinin ne kadarını sen üstlendin?",
+        "en": "How much of the housework do you think you took on this week?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  }
+]

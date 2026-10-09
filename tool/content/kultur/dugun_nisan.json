@@ -1,0 +1,2763 @@
+[
+  {
+    "id": "k_dn_d_01",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Tuzlu kahve geleneğini ilk duyduğunda aklından ne geçmişti?",
+      "en": "What went through your mind when you first heard about the salty coffee tradition?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_d_02",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Gittiğin düğünler arasında aklında en çok kalan an hangisi?",
+      "en": "Of all the weddings you've been to, which moment stuck with you the most?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_03",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kına gecesi denince gözünün önüne ilk hangi sahne geliyor?",
+      "en": "When you hear 'henna night', what's the first scene that comes to mind?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "kina",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_d_04",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir çeyiz sandığına senden tek bir şey girecek olsa ne olurdu?",
+      "en": "If you could put just one thing of yours into a hope chest, what would it be?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "ceyiz"
+    ]
+  },
+  {
+    "id": "k_dn_d_05",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğün albümünde mutlaka olmasını istediğin kare hangisi?",
+      "en": "Which shot would you absolutely want in a wedding album?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun",
+      "fotograf"
+    ]
+  },
+  {
+    "id": "k_dn_d_06",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailende anlatıla anlatıla bitmeyen bir düğün hikâyesi var mı?",
+      "en": "Is there a wedding story in your family that never gets old in the retelling?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_07",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Çocukken hayal ettiğin düğünle bugün gönlünden geçen arasında ne değişti?",
+      "en": "What has changed between the wedding you dreamed of as a kid and the one you'd want today?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "dugun",
+      "hayal"
+    ]
+  },
+  {
+    "id": "k_dn_d_08",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailende gördüğün hangi düğün geleneğini yaşatmak isterdin, hangisini geride bırakırdın?",
+      "en": "Which wedding tradition from your family would you keep alive, and which would you leave behind?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "gelenek",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_09",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kız istemeye çikolata götürecek olsan hangisini seçerdin?",
+      "en": "If you were bringing chocolate to a marriage proposal visit, which would you pick?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Klasik, gümüş tepside çikolata",
+          "en": "Classic chocolates on a silver tray"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Pastaneden özel tasarım kutu",
+          "en": "A custom box from a patisserie"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Çiçekle birlikte sade bir kutu",
+          "en": "A simple box with flowers"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Çikolata yerine baklava",
+          "en": "Baklava instead of chocolate"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_d_10",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğünde ilk hangi havada pistte olursun?",
+      "en": "At a wedding, which kind of tune gets you on the dance floor first?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Halay",
+          "en": "Halay"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Roman havası",
+          "en": "Romani tunes"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Zeybek ya da horon",
+          "en": "Zeybek or horon"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiçbiri, masada alkış tutarım",
+          "en": "None, I clap from the table"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "halay",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_11",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğünde içten içe en çok neyi merak edersin?",
+      "en": "At a wedding, what are you secretly most curious about?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gelinliği ve damatlığı",
+          "en": "The wedding outfits"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yemeğin ne olacağını",
+          "en": "What the food will be"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Müziğin nasıl olacağını",
+          "en": "What the music will be like"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kimin kiminle geldiğini",
+          "en": "Who came with whom"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_12",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Takı töreninde sıra sana geldi. Ne yaparsın?",
+      "en": "It's your turn at the gift-pinning ceremony. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Takıp hızlıca çekilirim",
+          "en": "Pin it and step away quickly"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sarılıp bir de fotoğraf çektiririm",
+          "en": "Hug them and pose for a photo"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Zarfı uzatıp kalabalığa karışırım",
+          "en": "Hand over an envelope and blend in"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sıranın sonuna kaçarım",
+          "en": "Sneak to the back of the line"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "taki_toreni",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_13",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Balayı dendiğinde hangisi seni daha çok çeker?",
+      "en": "When it comes to a honeymoon, what appeals to you most?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Deniz, kum ve hiçbir şey yapmamak",
+          "en": "Sea, sand and doing nothing"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Şehir şehir gezmek",
+          "en": "Hopping from city to city"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Dağ, yayla, doğa",
+          "en": "Mountains, highlands, nature"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Evde kalıp dinlenmek",
+          "en": "Staying home and resting"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_expansion",
+    "depth": 1,
+    "cultural_tags": [
+      "balayi"
+    ]
+  },
+  {
+    "id": "k_dn_d_14",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğünden sonraki ilk evde olmazsa olmaz dediğin şey hangisi?",
+      "en": "What's the one must-have in the first home after the wedding?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Rahat bir yatak",
+          "en": "A comfortable bed"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İyi bir kahve makinesi",
+          "en": "A good coffee machine"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kalabalık sofra kurulacak bir masa",
+          "en": "A table big enough for a crowd"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Gömülüp oturulacak bir koltuk",
+          "en": "A sofa you can sink into"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 1,
+    "cultural_tags": [
+      "ilk_ev",
+      "ev"
+    ]
+  },
+  {
+    "id": "k_dn_d_15",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kalabalık düğünler sana ne kadar keyif verir?",
+      "en": "How much do you enjoy big, crowded weddings?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç keyif vermez",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Bayılırım",
+        "en": "I love them"
+      }
+    },
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_16",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Söz, nişan, kına gibi geleneklerin düğünde ne kadar yaşatılmasını istersin?",
+      "en": "How much would you want traditions like the promise, engagement and henna night kept alive?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç gerek yok",
+        "en": "No need at all"
+      },
+      "max": {
+        "tr": "Hepsi olsun",
+        "en": "All of them"
+      }
+    },
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "gelenek",
+      "nisan",
+      "kina"
+    ]
+  },
+  {
+    "id": "k_dn_d_17",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Halay çekmekte kendine kaç puan verirsin?",
+      "en": "How would you rate yourself at dancing the halay?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Adımları bile bilmem",
+        "en": "I don't even know the steps"
+      },
+      "max": {
+        "tr": "Başı ben çekerim",
+        "en": "I lead the line"
+      }
+    },
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "halay"
+    ]
+  },
+  {
+    "id": "k_dn_d_18",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğün hazırlığını düşününce ne hissediyorsun?",
+      "en": "How do you feel when you think about planning a wedding?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Gözüm korkuyor",
+        "en": "It overwhelms me"
+      },
+      "max": {
+        "tr": "Heyecanlanıyorum",
+        "en": "It excites me"
+      }
+    },
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "dugun",
+      "hazirlik"
+    ]
+  },
+  {
+    "id": "k_dn_d_19",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisini tercih ederdin: düğünde sürpriz bir dans mı, sürpriz bir konuşma mı?",
+      "en": "Which would you rather do at a wedding: a surprise dance or a surprise speech?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sürpriz bir dans",
+          "en": "A surprise dance"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sürpriz bir konuşma",
+          "en": "A surprise speech"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_d_20",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisini tercih ederdin: bütün misafirlerle tek tek fotoğraf mı, takı töreninde saatlerce ayakta durmak mı?",
+      "en": "Which would you rather: a photo with every single guest, or standing for hours at the gift-pinning?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Herkesle tek tek fotoğraf",
+          "en": "A photo with every guest"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Takı töreninde saatlerce ayakta",
+          "en": "Hours on your feet at the gift-pinning"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "taki_toreni",
+      "fotograf"
+    ]
+  },
+  {
+    "id": "k_dn_pr_01",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kız isteme gecesinde en çok hangi an seni gerer?",
+      "en": "Which moment of a marriage proposal visit would make you most nervous?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kiz_isteme"
+    ]
+  },
+  {
+    "id": "k_dn_pr_02",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir büyüğünden ilk evine kalmasını istediğin bir eşya var mı?",
+      "en": "Is there something from an elder in your family you'd love to have in your first home?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "ceyiz",
+      "ilk_ev",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_pr_03",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğünde ailenden ilk kim ağlar?",
+      "en": "At a wedding, who in your family would be the first to cry?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_04",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kına gecesinde “bu mutlaka olsun” dediğin bir şey var mı?",
+      "en": "Is there anything you'd insist on having at a henna night?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kina",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_pr_05",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğünün masrafında asla kısmam dediğin tek kalem ne olurdu?",
+      "en": "In a wedding budget, what's the one thing you'd never cut back on?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_06",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Nikâh şahidin kim olurdu?",
+      "en": "Who would be your witness at the civil ceremony?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "En eski arkadaşım",
+          "en": "My oldest friend"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ailemden biri",
+          "en": "Someone from my family"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İkimizi de iyi tanıyan biri",
+          "en": "Someone who knows us both well"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kim uygunsa o",
+          "en": "Whoever is available"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "nikah",
+      "sahit"
+    ]
+  },
+  {
+    "id": "k_dn_pr_07",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Aileler düğün masrafını üstlenmek isterse ne dersin?",
+      "en": "If the families offered to cover the wedding costs, what would you say?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Teşekkür eder, kabul ederim",
+          "en": "I'd thank them and accept"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir kısmını kabul ederim",
+          "en": "I'd accept part of it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kendimiz karşılarız derim",
+          "en": "I'd say we'll cover it ourselves"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce karşılığında ne beklediklerini sorarım",
+          "en": "I'd first ask what they expect in return"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_08",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gelinlik ya da damatlık seçerken kimin fikri senin için önemli?",
+      "en": "When choosing a wedding dress or suit, whose opinion matters most to you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sevgilimin",
+          "en": "My partner's"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Annemin ya da babamın",
+          "en": "My mom's or dad's"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "En yakın arkadaşımın",
+          "en": "My best friend's"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Yalnızca kendimin",
+          "en": "Only my own"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "gelinlik",
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_dn_pr_09",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğünde takılan altınlar sence neye gitmeli?",
+      "en": "What do you think the gold given at a wedding should go toward?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yeni evin birikimine",
+          "en": "Savings for the new home"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Düğün masrafını kapatmaya",
+          "en": "Covering the wedding costs"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bir kenarda dursun, dokunulmasın",
+          "en": "Kept aside, untouched"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Zamanı gelince birlikte karar veririz",
+          "en": "We'd decide together when the time comes"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "taki_toreni",
+      "para"
+    ]
+  },
+  {
+    "id": "k_dn_pr_10",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Davetli listesi sence ne kadar kalabalık olmalı?",
+      "en": "How big do you think the guest list should be?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sadece en yakınlar",
+          "en": "Only the closest people"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yüz, yüz elli kişi",
+          "en": "A hundred or a hundred and fifty"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bütün mahalle gelsin",
+          "en": "The whole neighborhood"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ailelerin listesi belirlesin",
+          "en": "The families' lists decide"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "davetli",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_11",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğünden sonraki ilk ev sence nerede olmalı?",
+      "en": "Where do you think the first home after the wedding should be?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kendi aileme yakın",
+          "en": "Close to my family"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sevgilimin ailesine yakın",
+          "en": "Close to my partner's family"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İki aileye de eşit mesafede",
+          "en": "Equally far from both families"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "İki aileden de biraz uzak",
+          "en": "A bit far from both families"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "ilk_ev",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_pr_12",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün fotoğrafçısına ne kadar önem verirsin?",
+      "en": "How much does the wedding photographer matter to you?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Telefon kamerası yeter",
+        "en": "A phone camera will do"
+      },
+      "max": {
+        "tr": "En iyisi olmalı",
+        "en": "It has to be the best"
+      }
+    },
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "fotograf",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_13",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "“Düğün iki kişinin değil, iki ailenin işidir.” Ne kadar katılıyorsun?",
+      "en": "\"A wedding is the business of two families, not two people.\" How much do you agree?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç katılmıyorum",
+        "en": "Strongly disagree"
+      },
+      "max": {
+        "tr": "Tamamen katılıyorum",
+        "en": "Strongly agree"
+      }
+    },
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_pr_14",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayalindeki düğün sade ile gösterişli arasında nerede duruyor?",
+      "en": "Where does your dream wedding fall between simple and lavish?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Sade olsun",
+        "en": "Simple"
+      },
+      "max": {
+        "tr": "Gösterişli olsun",
+        "en": "Lavish"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "dugun",
+      "sade_gosterisli"
+    ]
+  },
+  {
+    "id": "k_dn_tot_01",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kız istemeye giderken: çikolata mı, çiçek mi?",
+      "en": "Going to ask for someone's hand: chocolate or flowers?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Çikolata",
+          "en": "Chocolate"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Çiçek",
+          "en": "Flowers"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme"
+    ]
+  },
+  {
+    "id": "k_dn_tot_02",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Tuzlu kahve hazırlasan: bir tutam tuz mu, bol acı biber mi?",
+      "en": "If you made the salty coffee: a pinch of salt or loads of chili?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir tutam tuz",
+          "en": "A pinch of salt"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bol acı biber",
+          "en": "Loads of chili"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_tot_03",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Söz ve nişan: ayrı ayrı mı, tek gecede mi?",
+      "en": "Promise ceremony and engagement: separately or on one night?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ayrı ayrı",
+          "en": "Separately"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Tek gecede",
+          "en": "On one night"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "soz",
+      "nisan"
+    ]
+  },
+  {
+    "id": "k_dn_tot_04",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Çeyiz: el emeği dantel mi, birlikte seçtiğimiz eşyalar mı?",
+      "en": "Dowry: handmade lace or things we pick together?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "El emeği dantel",
+          "en": "Handmade lace"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Birlikte seçtiğimiz eşyalar",
+          "en": "Things we pick together"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "ceyiz"
+    ]
+  },
+  {
+    "id": "k_dn_tot_05",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kına gecesi: geleneksel mi, parti havasında mı?",
+      "en": "Henna night: traditional or party-style?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Geleneksel",
+          "en": "Traditional"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Parti havasında",
+          "en": "Party-style"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 1,
+    "cultural_tags": [
+      "kina"
+    ]
+  },
+  {
+    "id": "k_dn_tot_06",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün yeri: memlekette mi, yaşadığımız şehirde mi?",
+      "en": "Wedding venue: in the hometown or in the city we live in?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Memlekette",
+          "en": "In the hometown"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yaşadığımız şehirde",
+          "en": "In the city we live in"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "memleket",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_tot_07",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Evlilik kutlaması: düğün mü, sadece nikâh mı?",
+      "en": "Celebrating the marriage: a wedding or just the civil ceremony?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Düğün",
+          "en": "A wedding"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sadece nikâh",
+          "en": "Just the civil ceremony"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "nikah",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_tot_08",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğünde müzik: davul zurna mı, DJ mi?",
+      "en": "Wedding music: drum and zurna or a DJ?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Davul zurna",
+          "en": "Drum and zurna"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "DJ",
+          "en": "A DJ"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun",
+      "muzik"
+    ]
+  },
+  {
+    "id": "k_dn_tot_09",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Halayda: en başta olmak mı, ortada kaybolmak mı?",
+      "en": "In the halay line: leading at the front or getting lost in the middle?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "En başta olmak",
+          "en": "Leading at the front"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ortada kaybolmak",
+          "en": "Getting lost in the middle"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "halay"
+    ]
+  },
+  {
+    "id": "k_dn_tot_10",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün fotoğrafları: poz poz mu, doğal anlar mı?",
+      "en": "Wedding photos: posed shots or candid moments?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Poz poz",
+          "en": "Posed shots"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Doğal anlar",
+          "en": "Candid moments"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "fotograf"
+    ]
+  },
+  {
+    "id": "k_dn_tot_11",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gelinlik ve damatlık: kiralamak mı, satın almak mı?",
+      "en": "Wedding dress and suit: rent or buy?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kiralamak",
+          "en": "Rent"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Satın almak",
+          "en": "Buy"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "gelinlik",
+      "para"
+    ]
+  },
+  {
+    "id": "k_dn_tot_12",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Balayı: yurt içi mi, yurt dışı mı?",
+      "en": "Honeymoon: in Türkiye or abroad?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yurt içi",
+          "en": "In Türkiye"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yurt dışı",
+          "en": "Abroad"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_expansion",
+    "depth": 1,
+    "cultural_tags": [
+      "balayi"
+    ]
+  },
+  {
+    "id": "k_dn_tot_13",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün masrafı: aileler mi, kendimiz mi?",
+      "en": "Wedding costs: the families or ourselves?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aileler",
+          "en": "The families"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kendimiz",
+          "en": "Ourselves"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_tot_14",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İlk ev: eşyalı mı, sıfırdan mı?",
+      "en": "First home: furnished or from scratch?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Eşyalı",
+          "en": "Furnished"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sıfırdan",
+          "en": "From scratch"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 1,
+    "cultural_tags": [
+      "ilk_ev"
+    ]
+  },
+  {
+    "id": "k_dn_who_01",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz tuzlu kahveyi içerken gülmesini tutamaz?",
+      "en": "Which of us couldn't keep a straight face drinking the salty coffee?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme"
+    ]
+  },
+  {
+    "id": "k_dn_who_02",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz takı töreninde kimin ne taktığını aklında tutar?",
+      "en": "Which of us remembers who pinned what at the gift ceremony?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "taki_toreni"
+    ]
+  },
+  {
+    "id": "k_dn_who_03",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz kına gecesinde ilk gözyaşını döker?",
+      "en": "Which of us sheds the first tear at a henna night?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kina"
+    ]
+  },
+  {
+    "id": "k_dn_who_04",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz halayda mendili kapıp başa geçer?",
+      "en": "Which of us grabs the handkerchief and leads the halay?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "halay"
+    ]
+  },
+  {
+    "id": "k_dn_who_05",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz düğün davetiyesinin yazı tipine bile saatlerce takılır?",
+      "en": "Which of us would spend hours on even the font of a wedding invitation?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun",
+      "davetiye"
+    ]
+  },
+  {
+    "id": "k_dn_who_06",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz davetli listesine “o da gelsin” diye durmadan isim ekler?",
+      "en": "Which of us keeps adding names to the guest list saying 'they should come too'?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "davetli"
+    ]
+  },
+  {
+    "id": "k_dn_who_07",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz kıyafet provasında “bir tane daha deneyeyim” der durur?",
+      "en": "Which of us keeps saying 'just one more' at an outfit fitting?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "gelinlik",
+      "kiyafet"
+    ]
+  },
+  {
+    "id": "k_dn_who_08",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz balayı planını gün gün, saat saat çıkarır?",
+      "en": "Which of us would plan the honeymoon day by day, hour by hour?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "balayi"
+    ]
+  },
+  {
+    "id": "k_dn_who_09",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz düğün fotoğraflarında gözleri kapalı çıkar?",
+      "en": "Which of us ends up with eyes closed in wedding photos?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "fotograf"
+    ]
+  },
+  {
+    "id": "k_dn_who_10",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz “Sıra sizde!” diyen akrabaya daha tatlı bir cevap verir?",
+      "en": "Which of us has the sweeter comeback when a relative says 'You're next!'?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_01",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kız isteme gecesi önüne gelen kahvenin tuzlu olduğunu anladın. Ne yaparsın?",
+      "en": "At the proposal visit, you realize the coffee you were served is salty. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hiç bozmadan sonuna kadar içerim",
+          "en": "Drink it all without flinching"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir yudum alıp şakayla bırakırım",
+          "en": "Take a sip and set it down with a joke"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Yüzümü buruşturup herkesi güldürürüm",
+          "en": "Pull a face and make everyone laugh"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Gülümseyip bir bardak su isterim",
+          "en": "Smile and ask for a glass of water"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kiz_isteme",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_02",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "İsteme gecesinde iki aile büyüğü, hangi geleneğe göre yapılacağını tartışmaya başladı. Ne yaparsın?",
+      "en": "At the proposal visit, two elders start arguing over whose traditions to follow. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülerek araya girip konuyu değiştiririm",
+          "en": "Step in with a laugh and change the subject"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sessizce bekleyip sonra konuşurum",
+          "en": "Wait quietly and talk about it later"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İki geleneği de yaparız derim",
+          "en": "Say we'll do both traditions"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimle göz göze gelip ona bırakırım",
+          "en": "Catch my partner's eye and let them handle it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kiz_isteme",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_03",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Takı töreninde bir akraban kimin ne taktığını yüksek sesle yorumlamaya başladı. Ne yaparsın?",
+      "en": "At the gift-pinning ceremony, a relative starts loudly commenting on who gave what. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Duymazdan gelirim",
+          "en": "Pretend I didn't hear"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gülümseyip nazikçe uyarırım",
+          "en": "Smile and gently call it out"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Müziği açtırıp konuyu kapatırım",
+          "en": "Get the music turned up to end it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "O an susar, sonra ailemle konuşurum",
+          "en": "Stay quiet, then talk to my family later"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "taki_toreni",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_04",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen, ilk eve sığmayacak kadar çok çeyiz hazırlamış. Ne yaparsın?",
+      "en": "Your family has prepared more dowry items than your first home can fit. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Teşekkür edip hepsini kabul ederim",
+          "en": "Thank them and accept it all"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Seçip bir kısmını alırım",
+          "en": "Pick and take only some of it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Nazikçe ihtiyacımız olmadığını söylerim",
+          "en": "Gently tell them we don't need it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce sevgilimle konuşurum",
+          "en": "Talk it over with my partner first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "ceyiz",
+      "kok_aile",
+      "ilk_ev"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_05",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Kına gecesi için ailen geleneksel bir program, sevgilin daha eğlenceli bir gece istiyor. Ne yaparsın?",
+      "en": "Your family wants a traditional henna night; your partner wants something more fun. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "İkisini aynı gecede birleştiririm",
+          "en": "Combine both into one night"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ailemi ikna etmeye çalışırım",
+          "en": "Try to win my family over"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bu gecede ailemin dediği olsun derim",
+          "en": "Say my family gets their way on this one"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimin isteğini öne alırım",
+          "en": "Put my partner's wish first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kina",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_06",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "İki aile de düğünün kendi şehrinde olmasını istiyor. Ne yaparsın?",
+      "en": "Both families want the wedding held in their own city. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "İki şehirde iki kutlama öneririm",
+          "en": "Suggest two celebrations in two cities"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yaşadığımız şehri öneririm",
+          "en": "Suggest the city we live in"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bütçeye göre karar verelim derim",
+          "en": "Say we should decide by budget"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce sevgilimle baş başa konuşurum",
+          "en": "Talk it through with my partner first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "memleket",
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_07",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Siz küçük bir nikâh istiyorsunuz ama aileler “Düğünsüz olmaz” diyor. Ne yaparsın?",
+      "en": "You two want a small civil ceremony, but the families insist there must be a wedding. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kararımızın arkasında dururum",
+          "en": "Stand by our decision"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Küçük bir düğünle orta yolu bulurum",
+          "en": "Find a middle ground with a small wedding"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ailelerin isteğine uyarım",
+          "en": "Go along with the families"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Neden bu kadar istediklerini sorarım",
+          "en": "Ask why it matters so much to them"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "nikah",
+      "dugun",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_08",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir düğünde biri seni halaya kaldırmaya uğraşıyor ama hiç havanda değilsin. Ne yaparsın?",
+      "en": "At a wedding, someone keeps pulling you up for the halay, but you're not in the mood. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir tur katılıp çıkarım",
+          "en": "Join for one round, then slip out"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gülümseyip kibarca reddederim",
+          "en": "Smile and politely decline"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sevgilimi öne sürerim",
+          "en": "Send my partner in my place"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Mendili kapıp başa geçerim",
+          "en": "Grab the handkerchief and lead"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "halay",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_09",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğün masrafları planladığınızın çok üstüne çıktı. Ne yaparsın?",
+      "en": "The wedding costs have gone way over what you planned. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Davetli listesini kısarım",
+          "en": "Cut the guest list"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Süsten ve gösterişten kısarım",
+          "en": "Cut back on decor and extras"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ailelerden destek isterim",
+          "en": "Ask the families for help"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Tarihi erteleyip biriktiririm",
+          "en": "Postpone the date and save up"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_10",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailen, senin hiç tanımadığın onlarca kişiyi davetli listesine eklemek istiyor. Ne yaparsın?",
+      "en": "Your family wants to add dozens of people you've never met to the guest list. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Mutlu olsunlar diye eklerim",
+          "en": "Add them to keep everyone happy"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir üst sınır belirlerim",
+          "en": "Set a cap on the numbers"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Masrafı kimin karşılayacağını konuşurum",
+          "en": "Bring up who's paying for it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimle birlikte karar veririm",
+          "en": "Decide together with my partner"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "davetli",
+      "kok_aile",
+      "para"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_11",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İki yakın arkadaşın da nikâh şahidin olmak istiyor ama tek yer kaldı. Ne yaparsın?",
+      "en": "Two close friends both want to be your wedding witness, but there's only one spot left. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kura çekerim",
+          "en": "Draw lots"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Daha eski arkadaşımı seçerim",
+          "en": "Pick the friend I've known longer"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İkisiyle de açık açık konuşurum",
+          "en": "Talk openly with both of them"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Birine başka özel bir görev veririm",
+          "en": "Give one of them another special role"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "nikah",
+      "sahit"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_12",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayalindeki gelinliği ya da damatlığı buldun ama bütçeyi epey aşıyor. Ne yaparsın?",
+      "en": "You found your dream wedding dress or suit, but it's well over budget. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Başka bir kalemden kısıp alırım",
+          "en": "Cut something else and buy it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kiralamanın yolunu ararım",
+          "en": "Look into renting it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Benzerini daha uyguna ararım",
+          "en": "Hunt for a cheaper look-alike"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Vazgeçerim, o kadar önemli değil",
+          "en": "Let it go, it's not that important"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "gelinlik",
+      "para"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_13",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Balayında sen gezmek istiyorsun, sevgilin otelden hiç çıkmamak. Ne yaparsın?",
+      "en": "On the honeymoon you want to explore, but your partner never wants to leave the hotel. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Günleri yarı yarıya bölerim",
+          "en": "Split the days half and half"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gündüz ben gezerim, akşam buluşuruz",
+          "en": "Explore by day, meet up in the evening"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sevgilime uyar, dinlenirim",
+          "en": "Go along and rest too"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bir gün birlikte gezmeye ikna ederim",
+          "en": "Talk them into one day out together"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "balayi"
+    ]
+  },
+  {
+    "id": "k_dn_wwyd_14",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün fotoğrafları geldi ama en sevdiğin anın tek bir karesi yok. Ne yaparsın?",
+      "en": "The wedding photos arrived, but there's not a single shot of your favorite moment. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Misafirlerden fotoğraf isterim",
+          "en": "Ask the guests for their photos"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Fotoğrafçıyı arayıp sorarım",
+          "en": "Call the photographer and ask"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "O anı yazıya döküp saklarım",
+          "en": "Write the moment down and keep it"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Aklımda olması yeter derim",
+          "en": "Decide that the memory is enough"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "fotograf",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_rg_01",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğünle ilgili kararları partnerine danışmadan ailenle kesinleştirmek.",
+      "en": "Finalizing wedding decisions with your family without consulting your partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_rg_02",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Takılan altınları ortak karar almadan bozdurmak.",
+      "en": "Cashing in the wedding gold without deciding together."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "shared_meaning",
+    "depth": 4,
+    "cultural_tags": [
+      "taki_toreni",
+      "para"
+    ]
+  },
+  {
+    "id": "k_dn_rg_03",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kız istemeden önce iki aileyi tanıştırmak için küçük bir buluşma ayarlamak.",
+      "en": "Setting up a small get-together so both families meet before the proposal visit."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kiz_isteme",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_dn_rg_04",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kına gecesinde sevgiline sürpriz bir şarkı ya da konuşma hazırlamak.",
+      "en": "Preparing a surprise song or speech for your partner at the henna night."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "appreciation",
+    "depth": 2,
+    "cultural_tags": [
+      "kina"
+    ]
+  },
+  {
+    "id": "k_dn_rg_05",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün bütçesini konuşurken bütün rakamları açıkça masaya koymak.",
+      "en": "Putting every number openly on the table when discussing the wedding budget."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_rg_06",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğün hazırlığındaki her tartışmayı “Benim ailem böyle istiyor” diyerek kapatmak.",
+      "en": "Ending every wedding-planning argument with 'This is what my family wants.'"
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "dugun"
+    ]
+  },
+  {
+    "id": "k_dn_rg_07",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Düğün fotoğraflarını partnerine sormadan sosyal medyada paylaşmak.",
+      "en": "Posting wedding photos on social media without asking your partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "fotograf",
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_dn_rg_08",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İlk evi döşerken sevgilinin zevkine de yer açmak.",
+      "en": "Making room for your partner's taste when furnishing the first home."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "ilk_ev",
+      "ceyiz"
+    ]
+  }
+]

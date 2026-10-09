@@ -100,6 +100,8 @@ def parse_value(sql: str, i: int) -> tuple[object, int]:
         text = ''.join(out)
         if sql.startswith('::jsonb', j):
             return json.loads(text), j + len('::jsonb')
+        if sql.startswith('::text[]', j):
+            return [x for x in text.strip('{}').split(',') if x], j + len('::text[]')
         return text, j
     if sql.startswith('array[', i):
         j = sql.index(']', i)

@@ -1,0 +1,975 @@
+[
+  {
+    "id": "k_gd_who_04",
+    "severity": "P0",
+    "problem": "Dilbilgisi: '…üstüne yok' deyimi iyelik ister ('-in üstüne yok'); 'Hangimiz … ısrar etmekte üstüne yoktur' kurulamıyor. Sade who_more kalıbına çevrildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz misafire “Biraz daha alın” diye en çok ısrar eder?",
+        "en": "Which of us insists the most that guests “have a little more”?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_tot_07",
+    "severity": "P1",
+    "problem": "Yazarın şüphesi doğru (verdict: fix). 'Düğün mü, sadece nikâh mı?' mevcut katalogdaki 'Bir düğün planlasan hangisi olurdu?' (kalabalık düğün / küçük tören / ikimiz ve iki şahit) ve 'Düğün bütçesi elinde olsa…' ile aynı ekseni soruyor; pakette de k_dn_pr_14 ve k_dn_wwyd_07 aynı ayrımı işliyor. Yerine pakette olmayan, çok Türk bir düğün ayrıntısı. Risk R0'a inebilir.",
+    "fix": {
+      "prompt": {
+        "tr": "Nikâh şekeri: klasik tül keseler mi, yaratıcı bir hediye mi?",
+        "en": "Wedding favors: classic tulle pouches of sugared almonds or something creative?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Klasik tül keseler",
+            "en": "Classic tulle pouches"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yaratıcı bir hediye",
+            "en": "Something creative"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_pr_06",
+    "severity": "P1",
+    "problem": "Verdict: fix. Mevcut 'Bir nikâh düşünsen en yakınında kimin olmasını istersin?' sorusuyla neredeyse aynı; aynı pakette k_dn_wwyd_11 de nikâh şahidini işliyor (üç şahit sorusu oluyor). Tahmin oyununa uygun, eğlenceli ve evli/evli olmayan herkesin cevaplayabileceği yeni bir nikâh anı.",
+    "fix": {
+      "prompt": {
+        "tr": "Nikâh masasında “Evet” derken sesin nasıl çıkar?",
+        "en": "How does your voice come out when you say “I do” at the ceremony?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Gür, herkes duysun",
+            "en": "Loud, for everyone to hear"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kısık, utana sıkıla",
+            "en": "Quiet and a little shy"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Gülmekten zor çıkar",
+            "en": "Barely, through giggles"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Titrek, ağlamaklı",
+            "en": "Shaky and teary"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_pr_07",
+    "severity": "P1",
+    "problem": "Verdict: fix (yalnız d). 'Önce karşılığında ne beklediklerini sorarım' aileleri art niyetli gösteriyor ve sorulsa kırıcı olur. Altta yatan gerçek kaygı (para verenin söz hakkı) sınır diliyle verildi.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Teşekkür eder, kabul ederim",
+            "en": "I'd thank them and accept"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bir kısmını kabul ederim",
+            "en": "I'd accept part of it"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kendimiz karşılarız derim",
+            "en": "I'd say we'll cover it ourselves"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Kararlar bizde kalırsa kabul ederim",
+            "en": "I'd accept if the decisions stay ours"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_d_09",
+    "severity": "P1",
+    "problem": "Paket içi tekrar: k_dn_tot_01 ('Kız istemeye giderken: çikolata mı, çiçek mi?') ile aynı konu, seçeneklerde de çiçek var. Ayrıca 'götürecek olsan' damat tarafını varsayıyor. Yerine memleket sohbeti açan bir düğün sorusu.",
+    "fix": {
+      "prompt": {
+        "tr": "Düğün yemeği denince aklına ilk ne gelir?",
+        "en": "When you hear “wedding food”, what comes to mind first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Keşkek",
+            "en": "Keşkek (wheat and meat stew)"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Pilav üstü kavurma",
+            "en": "Braised meat over rice"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kokteyl tabakları",
+            "en": "Cocktail-party bites"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Düğün pastası",
+            "en": "Wedding cake"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_pr_11",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki 'Birlikte bir ev kursak neresi olsun isterdin? (Ailelerimize yakın / biraz uzakta)' ile aynı soru, yalnız seçenek sayısı farklı. Yerine pakette ve katalogda olmayan bir evlilik kararı. Construct shared_meaning daha uygun olur; R2 kalabilir.",
+    "fix": {
+      "prompt": {
+        "tr": "Evlilikte soyadı konusunda sana en yakın görüş hangisi?",
+        "en": "On surnames in marriage, which view is closest to yours?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Herkes kendi soyadını korusun",
+            "en": "Everyone keeps their own surname"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Çiftin ortak bir soyadı olsun",
+            "en": "The couple shares one surname"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "İki soyadı birlikte kullanılsın",
+            "en": "Both surnames are used together"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Pek düşünmedim",
+            "en": "I haven't really thought about it"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_wwyd_01",
+    "severity": "P1",
+    "problem": "Verdict: fix. Evli çiftleri dışlıyor (yalnız evli olmayanlara sorulabilir) ve mevcut 'Bir aile büyüğü düğün tarihini soruyor ama böyle bir planınız yok' ile aynı sahne. 'Torun ne zaman?' gibi hassas bir alana kaymadan, herkesin yaşadığı bayram sorgusuna çevrildi; seçenekler korunuyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Bayram sofrasında bir büyüğün herkesin önünde ikinize ev, iş, maaş ne varsa sormaya başladı. Ne yaparsın?",
+        "en": "At the bayram table, an elder starts quizzing you two in front of everyone about home, work, salary, you name it. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Gülüp konuyu değiştiririm",
+            "en": "I laugh and change the subject"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "“Her şey yolunda” deyip geçerim",
+            "en": "I say “All's well” and move on"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Cevabı sevgilime bırakırım",
+            "en": "I leave the answer to my partner"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Sonra kendisiyle ayrıca konuşurum",
+            "en": "I talk to them privately later"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_wwyd_02",
+    "severity": "P1",
+    "problem": "Paketler arası tekrar: k_ka_wwyd_03 ('Bayramın ilk günü iki aile de sizi öğle yemeğine bekliyor') ile neredeyse aynı; seçenekler de mevcut 'Bayramlar için ideal plan' sorusunu tekrarlıyor. Yerine aynı aile-sınırı gerilimini taşıyan farklı bir sahne.",
+    "fix": {
+      "prompt": {
+        "tr": "Memlekette bir akraba düğünü var; bütün aile sizi de bekliyor ama yol uzun ve masraflı. Ne yaparsın?",
+        "en": "There's a relative's wedding back in the hometown; the whole family expects you too, but the trip is long and costly. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Gider, aileyi sevindiririm",
+            "en": "I go and make the family happy"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hediyemi gönderip görüntülü ararım",
+            "en": "I send a gift and video-call"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bütçeye bakıp öyle karar veririm",
+            "en": "I check the budget, then decide"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Sadece birimiz gidelim derim",
+            "en": "I suggest only one of us goes"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_who_03",
+    "severity": "P1",
+    "problem": "Paketler arası tekrar: k_ka_who_09 ('Hangimiz aile evinden dönerken bagajı erzakla doldurur?') ile neredeyse birebir aynı. Memleket temasında yeni bir oyunbaz davranış.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz memlekete varır varmaz yöresel ağızla konuşmaya başlar?",
+        "en": "Which of us slips into the local accent the moment we reach the hometown?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_rg_01",
+    "severity": "P1",
+    "problem": "Mevcut katalogdaki 'Aile ziyaretinin ne zaman biteceğini önceden konuşmak.' ile aynı davranış; k_ka_rg_06 da bayram planını birlikte konuşmayı soruyor. Yerine bağlama göre tartışılabilen bir bayram davranışı.",
+    "fix": {
+      "prompt": {
+        "tr": "Bayramda büyükleri arama işini hep sevgiline bırakmak.",
+        "en": "Always leaving the bayram calls to the elders to your partner."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_rg_03",
+    "severity": "P1",
+    "problem": "Verdict: fix. Kırmızı/yeşil ikiliğinde 'kırmızı' diyen inançlı kişi hoşgörüsüz damgası yer; yani bir inanç tutumunu doğru ilan ediyor. Ayrıca yalnız farklı inançtan çiftlere uyuyor. Katılım değil merak/özen davranışına çevrildi; aynı inançtan ve farklı inançtan çiftlerin hepsine uyar, kimseyi kutlamaya zorlamaz.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilinin önem verdiği bir dini günü hatırlayıp nasıl geçirmek istediğini sormak.",
+        "en": "Remembering a religious day that matters to your partner and asking how they'd like to spend it."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_tot_02",
+    "severity": "P1",
+    "problem": "Paket içi tekrar: k_gd_d_09 bayram şekeri tabağında lokum/çikolata seçtiriyor; k_gd_who_02 de aynı tabakta. Bayram sofrası için başka bir ikilem.",
+    "fix": {
+      "prompt": {
+        "tr": "Bayram tatlısı: baklava mı, şekerpare mi?",
+        "en": "Bayram dessert: baklava or şekerpare?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Baklava",
+            "en": "Baklava"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şekerpare",
+            "en": "Şekerpare"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_pr_09",
+    "severity": "P1",
+    "problem": "Seçenekler paralel değil: iki mastar ('geçmek', 'götürmek') ve iki -ması yapısı ('çalınabilmesi', 'durması') karışık. c ve d de pasif ve dolaylı kalıyor.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Selam verip geçmek",
+            "en": "Saying hello and moving on"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bayramda tatlı götürmek",
+            "en": "Bringing dessert at bayram"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kapımı her an açık tutmak",
+            "en": "Keeping my door open anytime"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Yedek anahtar bırakacak kadar yakın olmak",
+            "en": "Being close enough to leave them a spare key"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_rg_02",
+    "severity": "P1",
+    "problem": "Paketler arası tekrar: k_dn_rg_02 ('Takılan altınları ortak karar almadan bozdurmak.') ile aynı cümle; k_ph_wwyd_03 de aynı konuyu işliyor. Pakette rg'lerin çoğu kırmızıya yatkın; yerine aile ve para sınırında yeşile yatkın, bağlama göre tartışılabilen bir davranış.",
+    "fix": {
+      "prompt": {
+        "tr": "Ailesinin maddi beklentilerini sevgilisiyle açıkça konuşmak.",
+        "en": "Talking openly with their partner about their family's financial expectations."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_rg_03",
+    "severity": "P1",
+    "problem": "Verdict: fix. Mevcut 'Hesabı kuruşuna kadar değil yaklaşık bölüşmek.' ile aynı eksen (kuruşu kuruşuna mı, yaklaşık mı); ayrı/ortak hesap konusu da pakette 4 kez geçiyor (pr_06, tot_05, pr_12, wwyd_09). Yerine merak mı kontrol mü diye tartıştıran, bağlamlı bir para davranışı.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilisinin aldığı her şeyin fiyatını sormak.",
+        "en": "Asking the price of everything their partner buys."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_tot_01",
+    "severity": "P1",
+    "problem": "Verdict: fix. Hesap ödeme konusu doymuş durumda: katalogda 'Hesap gelince: sırayla ödemek mi, o anda bölüşmek mi?', 'İlk buluşmada hesabı bölüşmeyi teklif etmek', 'Hangimiz hesabı ödemek için daha çok atılır?' var; pakette de k_ph_d_11 ve k_ph_rg_05 aynı konuda. Yerine katalogda olmayan bir para alışkanlığı.",
+    "fix": {
+      "prompt": {
+        "tr": "Alışverişte: pazarlık etmek mi, etiket fiyatına almak mı?",
+        "en": "Shopping: haggle, or pay the sticker price?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Pazarlık etmek",
+            "en": "Haggle"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Etiket fiyatına almak",
+            "en": "Pay the sticker price"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_tot_02",
+    "severity": "P1",
+    "problem": "Paket içi tekrar: k_ph_pr_09'un a ve b seçenekleri (kirada rahat / krediyle ev) birebir bu ikilem. Konut temasında farklı bir ikilem.",
+    "fix": {
+      "prompt": {
+        "tr": "Ev seçerken: merkezde küçük mü, dışarıda büyük mü?",
+        "en": "Choosing a home: small and central, or big and further out?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Merkezde küçük",
+            "en": "Small and central"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Dışarıda büyük",
+            "en": "Big and further out"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_tot_05",
+    "severity": "P1",
+    "problem": "Mevcut 'Ortak bir hayatta hangisi? (Tek ortak hesap / ayrı hesap + ortak kumbara)' ile aynı; pakette k_ph_pr_06 ve k_ph_pr_12 de aynı soruyu soruyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Ay sonunda artan para: birikime mi, küçük bir keyfe mi?",
+        "en": "Money left at month's end: into savings, or a little treat?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Birikime",
+            "en": "Into savings"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Küçük bir keyfe",
+            "en": "A little treat"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_tot_07",
+    "severity": "P1",
+    "problem": "'Gittiğimiz yerde serbest' doğal değil; Türkçede bu ikilemin yerleşik adı 'oda kahvaltı'.",
+    "fix": {
+      "prompt": {
+        "tr": "Tatil: her şey dâhil mi, oda kahvaltı mı?",
+        "en": "Vacation: all-inclusive or bed and breakfast?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Her şey dâhil",
+            "en": "All-inclusive"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Oda kahvaltı",
+            "en": "Bed and breakfast"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_tot_11",
+    "severity": "P1",
+    "problem": "Paket içi tekrar: k_ph_rg_07 ('Yan gelir için her akşam ve hafta sonu çalışmak') ile aynı ikilem; yan gelir pakette 4 kez geçiyor (pr_11, tot_11, rg_07, who_09).",
+    "fix": {
+      "prompt": {
+        "tr": "Faturalar: otomatik talimatla mı, son gün elle mi?",
+        "en": "Bills: on autopay, or by hand on the due date?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Otomatik talimatla",
+            "en": "On autopay"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Son gün elle",
+            "en": "By hand on the due date"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_wwyd_06",
+    "severity": "P1",
+    "problem": "Verdict: fix. Katalogda 'Bir iş fırsatı başka bir şehirde olsa…' (günlük), 'Hayalindeki iş için şehir değiştirir misin?' ve 'Şehir değiştirmemiz gerekse…' var; pakette de k_ph_tot_10 aynı ikilem. a seçeneği de 'doğru cevap' gibi duruyor. Yerine paketin para teması içinde yeni bir ortak karar. Risk R2'ye çıkmalı.",
+    "fix": {
+      "prompt": {
+        "tr": "Sevgilin kendi işini kurmak istiyor ve ortak birikiminizin bir kısmı gerekecek. Ne yaparsın?",
+        "en": "Your partner wants to start their own business, and it would take part of your shared savings. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Planını ayrıntısıyla dinlerim",
+            "en": "I hear the plan out in detail"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önce yan iş olarak denemesini öneririm",
+            "en": "I suggest trying it on the side first"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Bir üst sınır koyup destek olurum",
+            "en": "I set a limit and back them"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Birikime dokunmak istemediğimi söylerim",
+            "en": "I say I'd rather not touch the savings"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_d_02",
+    "severity": "P1",
+    "problem": "Paket içi tekrar: k_ph_d_09'un c seçeneği ('Kendime küçük bir şey alırım') aynı soruyu soruyor; ikisi de 'maaş yattığı gün'.",
+    "fix": {
+      "prompt": {
+        "tr": "Bugüne kadar aldığın en iyi ikinci el şey ne?",
+        "en": "What's the best secondhand thing you've ever bought?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_d_17",
+    "severity": "P1",
+    "problem": "Günlük soru 'ev düzenimiz' diyerek birlikte yaşamayan çiftleri dışlıyor. Tekil hâli herkese uyar.",
+    "fix": {
+      "prompt": {
+        "tr": "Bu ay ev düzenin (faturalar, alışveriş, işler) sana ne kadar oturmuş geliyor?",
+        "en": "How settled does your home routine (bills, shopping, chores) feel to you this month?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_wwyd_07",
+    "severity": "P1",
+    "problem": "'Beklediğinizden' ortak kirayı varsayıyor, birlikte yaşamayan çiftlere uymuyor. Tekil hâli herkese uyar; seçenekler aynı kalıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Ev sahibi kiraya beklediğinden çok daha yüksek bir zam yaptı. Ne yaparsın?",
+        "en": "Your landlord raised the rent much more than you expected. What do you do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_d_12",
+    "severity": "P2",
+    "problem": "Verdict: fix (hafif). Günlük choice'un 'Ne yaparsın?' ile bitmesi onu wwyd ikilemi gibi gösteriyor; 'genelde' eklenince alışkanlık sorusu olarak okunuyor. Seçenekler aynı kalıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Takı töreninde sıra sana gelince genelde ne yaparsın?",
+        "en": "When it's your turn at the gift-pinning ceremony, what do you usually do?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_d_16",
+    "severity": "P2",
+    "problem": "Söz, nişan ve kına düğünün içinde yapılmaz; 'düğünde' anlamı kaydırıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Söz, nişan, kına gibi geleneklerin ne kadar yaşatılmasını istersin?",
+        "en": "How much would you want traditions like the promise ceremony, engagement and henna night kept alive?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_pr_08",
+    "severity": "P2",
+    "problem": "TR 'önemli' diyor, EN 'matters most' diyor; seçeneklerden biri seçileceği için 'en çok' gerekiyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Gelinlik ya da damatlık seçerken en çok kimin fikri önemli?",
+        "en": "When choosing a wedding dress or suit, whose opinion matters most?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_wwyd_05",
+    "severity": "P2",
+    "problem": "'Daha eğlenceli' geleneksel programı sıkıcı gibi gösteriyor (k_dn_tot_05 ile aynı dil kullanılmalı: 'parti havasında'). c'deki 'Bu gecede' doğal değil.",
+    "fix": {
+      "prompt": {
+        "tr": "Kına gecesi için ailen geleneksel bir program, sevgilin parti havasında bir gece istiyor. Ne yaparsın?",
+        "en": "Your family wants a traditional henna night; your partner wants a party-style one. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "İkisini aynı gecede birleştiririm",
+            "en": "Combine both into one night"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Ailemi ikna etmeye çalışırım",
+            "en": "Try to win my family over"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Kınada ailemin dediği olsun derim",
+            "en": "Say my family gets their way on the henna night"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Sevgilimin isteğini öne alırım",
+            "en": "Put my partner's wish first"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_who_04",
+    "severity": "P2",
+    "problem": "Halay pakette 5 kez geçiyor (d_10, d_17, tot_09, who_04, wwyd_08); k_dn_d_17'nin üst etiketi ('Başı ben çekerim') ve k_dn_tot_09 ile aynı davranış. Yerine düğünün başka bir anı.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz düğün konvoyunda en çok korna çalar?",
+        "en": "Which of us honks the most in the wedding convoy?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_dn_who_10",
+    "severity": "P2",
+    "problem": "“Sıra sizde!” evli olmayanlara söylenir; evli çiftler için ölü soru. Aynı şakayı herkese uyan biçimde soruyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz akrabaların imalı sorularına daha tatlı bir cevap verir?",
+        "en": "Which of us has the sweeter comeback to relatives' pointed questions?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_tot_05",
+    "severity": "P2",
+    "problem": "Verdict: R0 doğru, ifade düzeltilmeli. Ramazan pidesi neredeyse hep yumurtalı yapılır; 'sade mi, yumurtalı mı?' gerçek bir ikilem değil. Herkesin bildiği asıl tartışma: elle koparmak mı, bıçakla kesmek mi?",
+    "fix": {
+      "prompt": {
+        "tr": "Ramazan pidesi: elle koparmak mı, bıçakla kesmek mi?",
+        "en": "Ramadan pide: tear it by hand or cut it with a knife?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Elle koparmak",
+            "en": "Tear it by hand"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bıçakla kesmek",
+            "en": "Cut it with a knife"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_pr_08",
+    "severity": "P2",
+    "problem": "b'deki 'Maşallah' nazara karşı övgüden önce söylenir; 'nazar değmiş' denince söylenmez. Daha doğal tepki 'Allah korusun'.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Gülüp geçerim",
+            "en": "I laugh it off"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "“Allah korusun” deyip geçerim",
+            "en": "I say “God forbid” and move on"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Hemen tahtaya vururum",
+            "en": "I knock on wood right away"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Açıkçası biraz inanırım",
+            "en": "Honestly, I half believe it"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_d_08",
+    "severity": "P2",
+    "problem": "Uzun, iki parçalı ve hantal ('…desin istersin; o şey ne olsun?'). Tek cümleye indirildi.",
+    "fix": {
+      "prompt": {
+        "tr": "Yıllar sonra insanlar “Onların evinde hep … olurdu” dese, o şey ne olsun isterdin?",
+        "en": "Years from now, if people said “There was always … at their place,” what would you want that to be?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_gd_rg_08",
+    "severity": "P2",
+    "problem": "Verdict: keep, ifade somutlaştırılmalı. Rica etmek ve önceden konuşmak kontrol değil, müzakere; davranış bağlama bağlı ve tartıştırıyor. Ama 'mesafeli durmak' duygusal soğukluk gibi de okunuyor (EN 'keep distance' daha da belirsiz). Kastedilen fiziksel yakınlık; açık yazılmalı.",
+    "fix": {
+      "prompt": {
+        "tr": "Büyüklerin yanında el ele tutuşmamayı sevgilinden önceden rica etmek.",
+        "en": "Asking your partner ahead of time not to hold hands in front of the elders."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_pr_07",
+    "severity": "P2",
+    "problem": "Verdict: keep, hafif çerçeve. Geleneksel norm, dört görüşten biri olarak seçenekte durabilir (BRIEF: soru olarak sorulabilir, dayatılmaz). Gerçek bir görüş ve b'den farklı (damada takılan ziynet de geline sayılır). Ama olgu gibi değil, geleneğe dayanan bir görüş gibi okunmalı.",
+    "fix": {
+      "prompt": null,
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Çiftin ortak birikimidir",
+            "en": "It's the couple's joint savings"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kime takıldıysa onundur",
+            "en": "It belongs to whoever it was pinned on"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Geleneğe göre gelinin güvencesidir",
+            "en": "By tradition, it's the bride's security"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "tr": "Çift birlikte karar verir",
+            "en": "The couple decides together"
+          }
+        }
+      ],
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_rg_05",
+    "severity": "P2",
+    "problem": "Verdict: keep, ifade düzeltilmeli. Cevabı bariz değil: 'hesabı erkek öder' normu yüzünden gerçekten tartıştırır. Ama 'Her buluşmada … hep' iki kez söylüyor, 'buluşma' da yalnız flört dönemine uyuyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Dışarıda hesabı her seferinde aynı kişinin ödemesini beklemek.",
+        "en": "Expecting the same person to pay every time you go out."
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_d_06",
+    "severity": "P2",
+    "problem": "'Gülüp geçmek' umursamamak demek; kastedilen fiyata acı acı gülmek.",
+    "fix": {
+      "prompt": {
+        "tr": "Eskiden üç kuruşa aldığın, şimdi fiyatını duyunca acı acı güldüğün şey ne?",
+        "en": "What did you once buy for pennies that now makes you laugh bitterly when you hear the price?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_who_06",
+    "severity": "P2",
+    "problem": "k_be_who_02 ('misafir gelmeden toparlanmaya başlar') ile aynı espri; ayrıca temizlikçi tutmayı varsayıyor.",
+    "fix": {
+      "prompt": {
+        "tr": "Hangimiz para üstünü saymadan cebine koyar?",
+        "en": "Which of us pockets the change without counting it?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  },
+  {
+    "id": "k_ph_d_01",
+    "severity": "P2",
+    "problem": "k_gd_pr_06 ('Çocukken bayram harçlığını genelde ne yapardın?') ile paketler arası yakın tekrar.",
+    "fix": {
+      "prompt": {
+        "tr": "İlk kazandığın parayla ne yapmıştın?",
+        "en": "What did you do with the first money you ever earned?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  }
+]

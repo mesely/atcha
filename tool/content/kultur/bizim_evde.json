@@ -1,0 +1,439 @@
+[
+  {"id": "k_be_d_01", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Senin evinde çay nasıl demlenirdi? Demliğin başında kim dururdu?", "en": "How was tea brewed in your home growing up? Who was in charge of the teapot?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "self_disclosure", "depth": 2, "cultural_tags": ["cay", "kok_aile"]},
+  {"id": "k_be_d_02", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Evde yapılınca \"İşte bu benim çocukluğum\" dediğin yemek hangisi?", "en": "Which home-cooked dish makes you say \"This is my childhood\"?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "self_disclosure", "depth": 2, "cultural_tags": ["ev_yemegi", "kok_aile"]},
+  {"id": "k_be_d_03", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Yazlığa ya da tatile giderken sizin evde hiç değişmeyen bir alışkanlık var mıydı?", "en": "When your family went to the summer house or on holiday, was there a habit that never changed?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "curiosity", "depth": 2, "cultural_tags": ["yazlik", "tatil", "kok_aile"]},
+  {"id": "k_be_d_04", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Bir gün birlikte ev bakacak olsak, \"Bu olmazsa olmaz\" diyeceğin tek özellik ne?", "en": "If we ever go house hunting together, what's the one feature you'd call a must-have?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "self_expansion", "depth": 2, "cultural_tags": ["tasinma", "ev_secme"]},
+  {"id": "k_be_d_05", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Tuttuğun takımı nasıl tutmaya başladın? Yoksa hiç takım tutmadın mı?", "en": "How did you start supporting your team? Or have you never had one?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "curiosity", "depth": 1, "cultural_tags": ["futbol", "mac"]},
+  {"id": "k_be_d_06", "game_type_id": null, "format": "text", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Eve gelince ilk yaptığın üç şey ne?", "en": "What are the first three things you do when you get home?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "curiosity", "depth": 1, "cultural_tags": ["ev_rutini"]},
+  {"id": "k_be_d_07", "game_type_id": null, "format": "text", "presentation": "conversation", "tone": "deep",
+   "prompt": {"tr": "Kendi evimiz olsa, büyüdüğün evden neyi yanında getirmek, neyi kapıda bırakmak isterdin?", "en": "If we had our own home, what would you bring along from the home you grew up in, and what would you leave at the door?"},
+   "options": null, "scale_labels": null, "risk": "R1", "construct": "shared_meaning", "depth": 3, "cultural_tags": ["kok_aile", "ortak_ev"]},
+  {"id": "k_be_d_08", "game_type_id": null, "format": "text", "presentation": "conversation", "tone": "deep",
+   "prompt": {"tr": "Sence bir evi yuva yapan ne? Eşyalar mı, kokular mı, insanlar mı, küçük alışkanlıklar mı?", "en": "What do you think turns a house into a home? The things, the smells, the people or the little routines?"},
+   "options": null, "scale_labels": null, "risk": "R1", "construct": "shared_meaning", "depth": 3, "cultural_tags": ["ortak_ev", "yuva"]},
+  {"id": "k_be_d_09", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Pazar kahvaltısında sofrada mutlaka olması gereken hangisi?", "en": "Which one has to be on the Sunday breakfast table?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Menemen", "en": "Menemen"}},
+     {"id": "b", "label": {"tr": "Sucuklu yumurta", "en": "Eggs with sucuk"}},
+     {"id": "c", "label": {"tr": "Bal kaymak", "en": "Honey and clotted cream"}},
+     {"id": "d", "label": {"tr": "Sıcak simit", "en": "Warm simit"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kahvalti", "pazar_kahvaltisi"]},
+  {"id": "k_be_d_10", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Kahveler içildi, sıra fala geldi. Sen hangisisin?", "en": "The coffee's finished and it's time for fortune-telling. Which one are you?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Fincanımı ilk ben kapatırım", "en": "I'm the first to turn my cup over"}},
+     {"id": "b", "label": {"tr": "Dinlerim ama pek inanmam", "en": "I listen, but I don't really believe it"}},
+     {"id": "c", "label": {"tr": "Fincanımı kapatmam bile", "en": "I don't even turn my cup over"}},
+     {"id": "d", "label": {"tr": "Falcı ben olurum", "en": "I'm the one doing the reading"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["turk_kahvesi", "fal"]},
+  {"id": "k_be_d_11", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Eve misafir geldi; ilk ikramın ne olur?", "en": "A guest has just arrived; what do you offer first?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Taze demlenmiş çay", "en": "Freshly brewed tea"}},
+     {"id": "b", "label": {"tr": "Türk kahvesi", "en": "Turkish coffee"}},
+     {"id": "c", "label": {"tr": "Meyve tabağı", "en": "A plate of fruit"}},
+     {"id": "d", "label": {"tr": "Ne isterlerse o", "en": "Whatever they'd like"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "curiosity", "depth": 1, "cultural_tags": ["misafir", "ikram"]},
+  {"id": "k_be_d_12", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Hafta sonu evde en sevdiğin hâl hangisi?", "en": "What's your favorite weekend mood at home?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Mutfakta bir şeyler pişerken", "en": "When something's cooking in the kitchen"}},
+     {"id": "b", "label": {"tr": "Ev tertemiz, mis gibi kokarken", "en": "When the place is spotless and smells great"}},
+     {"id": "c", "label": {"tr": "Kanepede battaniye, dizi açıkken", "en": "On the couch with a blanket and a show on"}},
+     {"id": "d", "label": {"tr": "Herkes kendi köşesinde, sessizken", "en": "When it's quiet and everyone's in their corner"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "self_disclosure", "depth": 1, "cultural_tags": ["ev_duzeni", "hafta_sonu"]},
+  {"id": "k_be_d_13", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Hafta içi genelde saat kaçta yatarsın?", "en": "On weeknights, what time do you usually go to bed?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Gece yarısından önce", "en": "Before midnight"}},
+     {"id": "b", "label": {"tr": "On iki ile bir arası", "en": "Between twelve and one"}},
+     {"id": "c", "label": {"tr": "Bir ile iki arası", "en": "Between one and two"}},
+     {"id": "d", "label": {"tr": "İkiden sonra, gece kuşuyum", "en": "After two, I'm a night owl"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "curiosity", "depth": 1, "cultural_tags": ["uyku_duzeni"]},
+  {"id": "k_be_d_14", "game_type_id": null, "format": "choice", "presentation": "question", "tone": "light",
+   "prompt": {"tr": "Semt pazarında sepetin en çabuk neyle dolar?", "en": "At the neighborhood market, what fills your bag the fastest?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Mevsim meyveleriyle", "en": "Seasonal fruit"}},
+     {"id": "b", "label": {"tr": "Sebze ve yeşillikle", "en": "Vegetables and greens"}},
+     {"id": "c", "label": {"tr": "Peynir ve zeytinle", "en": "Cheese and olives"}},
+     {"id": "d", "label": {"tr": "Listede olmayan şeylerle", "en": "Things that weren't on the list"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["pazar_alisverisi"]},
+  {"id": "k_be_d_15", "game_type_id": null, "format": "scale", "presentation": "check_in", "tone": "light",
+   "prompt": {"tr": "Bugün evde ne kadar dinlenebildin?", "en": "How much were you able to rest at home today?"},
+   "options": null, "scale_labels": {"min": {"tr": "Hiç fırsat olmadı", "en": "Didn't get the chance"}, "max": {"tr": "Bol bol dinlendim", "en": "Rested plenty"}},
+   "risk": "R0", "construct": "responsiveness", "depth": 1, "cultural_tags": ["ev_rutini"]},
+  {"id": "k_be_d_16", "game_type_id": null, "format": "scale", "presentation": "check_in", "tone": "light",
+   "prompt": {"tr": "Bu hafta ev işlerinin ne kadarını sen üstlendin gibi hissediyorsun?", "en": "How much of the housework do you feel you took on this week?"},
+   "options": null, "scale_labels": {"min": {"tr": "Çok azını", "en": "Very little"}, "max": {"tr": "Neredeyse hepsini", "en": "Almost all of it"}},
+   "risk": "R1", "construct": "responsiveness", "depth": 2, "cultural_tags": ["ev_isi"]},
+  {"id": "k_be_d_17", "game_type_id": null, "format": "scale", "presentation": "check_in", "tone": "light",
+   "prompt": {"tr": "Şu an evin ne kadar derli toplu?", "en": "How tidy is your place right now?"},
+   "options": null, "scale_labels": {"min": {"tr": "Savaş alanı", "en": "A war zone"}, "max": {"tr": "Misafir gelse utanmam", "en": "Ready for guests"}},
+   "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_duzeni", "misafir"]},
+  {"id": "k_be_d_18", "game_type_id": null, "format": "scale", "presentation": "check_in", "tone": "light",
+   "prompt": {"tr": "Bu akşam ne kadar \"Evde kalalım\" modundasın?", "en": "How much are you in a \"let's stay in\" mood tonight?"},
+   "options": null, "scale_labels": {"min": {"tr": "Hemen dışarı çıkalım", "en": "Let's go out right now"}, "max": {"tr": "Battaniyeden çıkmam", "en": "Not leaving the blanket"}},
+   "risk": "R0", "construct": "responsiveness", "depth": 1, "cultural_tags": ["ev_rutini"]},
+  {"id": "k_be_d_19", "game_type_id": null, "format": "binary", "presentation": "would_you_rather", "tone": "light",
+   "prompt": {"tr": "Ev partisinde: ev sahibi olmak mı, misafir olmak mı?", "en": "At a house party: be the host or be a guest?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Ev sahibi olmak", "en": "Be the host"}},
+     {"id": "b", "label": {"tr": "Misafir olmak", "en": "Be a guest"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_partisi", "misafir"]},
+  {"id": "k_be_d_20", "game_type_id": null, "format": "binary", "presentation": "would_you_rather", "tone": "light",
+   "prompt": {"tr": "Yazın bir ay: denize sıfır bir yazlık mı, serin bir yayla evi mi?", "en": "A month in summer: a beachfront summer house or a cool highland cottage?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Denize sıfır yazlık", "en": "Beachfront summer house"}},
+     {"id": "b", "label": {"tr": "Serin yayla evi", "en": "Cool highland cottage"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["yazlik", "tatil"]},
+
+  {"id": "k_be_pr_01", "game_type_id": "predict", "format": "text", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Bir misafire ikram etmekten en çok gurur duyduğun şey ne?", "en": "What are you proudest to serve a guest?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 2, "cultural_tags": ["misafir", "ikram"]},
+  {"id": "k_be_pr_02", "game_type_id": "predict", "format": "text", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Evde hangi işi yapmaktan gizliden gizliye keyif alırsın?", "en": "Which household chore do you secretly enjoy?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["ev_isi"]},
+  {"id": "k_be_pr_03", "game_type_id": "predict", "format": "text", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Dizi ya da maç akşamı için vazgeçemediğin atıştırmalık ne?", "en": "What snack can't you do without on a series or match night?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["dizi", "mac"]},
+  {"id": "k_be_pr_04", "game_type_id": "predict", "format": "text", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Büyürken evde en çok duyduğun uyarı neydi? (\"Kapıyı kapat, sıcak kaçıyor!\" gibi)", "en": "What warning did you hear most at home growing up? (Like \"Close the door, the heat's escaping!\")"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 2, "cultural_tags": ["kok_aile", "ev_kurali"]},
+  {"id": "k_be_pr_05", "game_type_id": "predict", "format": "text", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Bir ev bitkisi ya da evcil hayvan edinsen ona ne isim koyardın?", "en": "If you got a houseplant or a pet, what would you name it?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_bitkisi", "evcil_hayvan"]},
+  {"id": "k_be_pr_06", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Türk kahveni nasıl içersin?", "en": "How do you take your Turkish coffee?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Sade", "en": "Plain"}},
+     {"id": "b", "label": {"tr": "Az şekerli", "en": "Lightly sweet"}},
+     {"id": "c", "label": {"tr": "Orta", "en": "Medium sweet"}},
+     {"id": "d", "label": {"tr": "Şekerli", "en": "Sweet"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["turk_kahvesi"]},
+  {"id": "k_be_pr_07", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Çayını nasıl seversin?", "en": "How do you like your tea?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Tavşan kanı, tam kıvamında", "en": "Classic ruby red, just right"}},
+     {"id": "b", "label": {"tr": "Açık ve hafif", "en": "Light and mild"}},
+     {"id": "c", "label": {"tr": "Koyu ve demli", "en": "Dark and strong"}},
+     {"id": "d", "label": {"tr": "Çay yerine bitki çayı", "en": "Herbal tea instead"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["cay"]},
+  {"id": "k_be_pr_08", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Evine gelenler için ayakkabı kuralın ne?", "en": "What's your shoe rule for people coming into your home?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Kapıda çıkarılır, terlik verilir", "en": "Off at the door, slippers provided"}},
+     {"id": "b", "label": {"tr": "Çıkarılır, çorapla gezilir", "en": "Off, socks are fine"}},
+     {"id": "c", "label": {"tr": "Misafire karışmam, ben çıkarırım", "en": "Guests decide; I take mine off"}},
+     {"id": "d", "label": {"tr": "Kısa ziyaretse ayakkabıyla girilir", "en": "Shoes are fine for a quick visit"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["terlik", "ev_kurali", "misafir"]},
+  {"id": "k_be_pr_09", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Kış hazırlığı yapılıyor. Hangi işin başına geçersin?", "en": "Winter preserves are being made. Which job do you take on?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Turşu kurmak", "en": "Making pickles"}},
+     {"id": "b", "label": {"tr": "Reçel kaynatmak", "en": "Cooking jam"}},
+     {"id": "c", "label": {"tr": "Salça ya da kurutmalık yapmak", "en": "Making paste or drying vegetables"}},
+     {"id": "d", "label": {"tr": "Hazırını almaya gitmek", "en": "Going out to buy them ready-made"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["kis_hazirligi", "tursu", "recel"]},
+  {"id": "k_be_pr_10", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Dağınıklık konusunda sana en çok hangisi uyar?", "en": "When it comes to mess, which one fits you best?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Her şeyin bir yeri var", "en": "Everything has its place"}},
+     {"id": "b", "label": {"tr": "Dağınık ama ben bulurum", "en": "Messy, but I can find things"}},
+     {"id": "c", "label": {"tr": "Haftada bir büyük toplama", "en": "One big tidy-up a week"}},
+     {"id": "d", "label": {"tr": "Misafir gelince toplanır", "en": "It gets tidied when guests come"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["ev_duzeni"]},
+  {"id": "k_be_pr_11", "game_type_id": "predict", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Maç açıkken sen hangisisin?", "en": "When a match is on, which one are you?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Formalı, sesli tribün", "en": "Jersey on, loud fan"}},
+     {"id": "b", "label": {"tr": "Sakin ama pür dikkat", "en": "Calm but fully focused"}},
+     {"id": "c", "label": {"tr": "Sadece skoru soran", "en": "The one who just asks the score"}},
+     {"id": "d", "label": {"tr": "Atıştırmalık için gelen", "en": "The one who's there for the snacks"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["mac", "futbol"]},
+  {"id": "k_be_pr_12", "game_type_id": "predict", "format": "scale", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Habersiz misafir gelmesi seni ne kadar rahatsız eder?", "en": "How much does it bother you when guests drop by unannounced?"},
+   "options": null, "scale_labels": {"min": {"tr": "Hiç, kapım hep açık", "en": "Not at all, my door's always open"}, "max": {"tr": "Çok, haber versinler", "en": "A lot, they should call first"}},
+   "risk": "R1", "construct": "empathic_accuracy", "depth": 2, "cultural_tags": ["misafir", "komsu", "mahremiyet"]},
+  {"id": "k_be_pr_13", "game_type_id": "predict", "format": "scale", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Uyurken ne kadar hassassın? Işık, ses, oda sıcaklığı…", "en": "How sensitive are you when you sleep? Light, noise, room temperature…"},
+   "options": null, "scale_labels": {"min": {"tr": "Her yerde uyurum", "en": "I can sleep anywhere"}, "max": {"tr": "Her şey tam olmalı", "en": "Everything has to be just right"}},
+   "risk": "R0", "construct": "empathic_accuracy", "depth": 1, "cultural_tags": ["uyku_duzeni"]},
+  {"id": "k_be_pr_14", "game_type_id": "predict", "format": "scale", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Bitki bakımında kendine kaç puan verirsin?", "en": "How would you rate yourself at caring for plants?"},
+   "options": null, "scale_labels": {"min": {"tr": "Kaktüsü bile kuruttum", "en": "I've killed a cactus"}, "max": {"tr": "Evim botanik bahçesi", "en": "My home is a botanical garden"}},
+   "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_bitkisi"]},
+
+  {"id": "k_be_tot_01", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Çay saati: ince belli bardak mı, kocaman kupa mı?", "en": "Tea time: tulip-shaped glass or a big mug?"},
+   "options": [
+     {"id": "a", "label": {"tr": "İnce belli bardak", "en": "Tulip-shaped glass"}},
+     {"id": "b", "label": {"tr": "Kocaman kupa", "en": "Big mug"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["cay"]},
+  {"id": "k_be_tot_02", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Kahveden sonra: fala bakmak mı, sohbete devam mı?", "en": "After coffee: read the grounds or keep chatting?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Fala bakmak", "en": "Read the grounds"}},
+     {"id": "b", "label": {"tr": "Sohbete devam", "en": "Keep chatting"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["turk_kahvesi", "fal"]},
+  {"id": "k_be_tot_03", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Pazar kahvaltısı: evde serpme mi, dışarıda kahvaltıcı mı?", "en": "Sunday breakfast: a spread at home or a breakfast place out?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Evde serpme", "en": "A spread at home"}},
+     {"id": "b", "label": {"tr": "Dışarıda kahvaltıcı", "en": "A breakfast place out"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kahvalti", "pazar_kahvaltisi"]},
+  {"id": "k_be_tot_04", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Menemen: soğanlı mı, soğansız mı?", "en": "Menemen: with onions or without?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Soğanlı", "en": "With onions"}},
+     {"id": "b", "label": {"tr": "Soğansız", "en": "Without onions"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kahvalti"]},
+  {"id": "k_be_tot_05", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Misafir sofrası: salonda mı, mutfakta mı?", "en": "Dinner with guests: in the living room or in the kitchen?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Salonda", "en": "Living room"}},
+     {"id": "b", "label": {"tr": "Mutfakta", "en": "Kitchen"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["misafir", "misafir_odasi"]},
+  {"id": "k_be_tot_06", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Misafire ikram: ev yapımı kek mi, pastaneden tatlı mı?", "en": "For guests: homemade cake or dessert from the bakery?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Ev yapımı kek", "en": "Homemade cake"}},
+     {"id": "b", "label": {"tr": "Pastaneden tatlı", "en": "Bakery dessert"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["misafir", "ikram"]},
+  {"id": "k_be_tot_07", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ütü: her şeyi ütülemek mi, asıp düzelmesini beklemek mi?", "en": "Ironing: iron everything or hang it up and wait for the wrinkles to drop?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Her şeyi ütülemek", "en": "Iron everything"}},
+     {"id": "b", "label": {"tr": "Asıp beklemek", "en": "Hang it and wait"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_isi", "utu"]},
+  {"id": "k_be_tot_08", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Akşam ekranı: dizi mi, maç mı?", "en": "Evening screen time: a series or a match?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Dizi", "en": "A series"}},
+     {"id": "b", "label": {"tr": "Maç", "en": "A match"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["dizi", "mac"]},
+  {"id": "k_be_tot_09", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Kumanda: tek kişide mi, sırayla mı?", "en": "The remote: one person keeps it, or we take turns?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Tek kişide", "en": "One person keeps it"}},
+     {"id": "b", "label": {"tr": "Sırayla", "en": "Take turns"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kumanda", "dizi"]},
+  {"id": "k_be_tot_10", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Tatil: her yıl aynı yazlık mı, her yıl yeni bir yer mi?", "en": "Holidays: the same summer house every year, or somewhere new each time?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Her yıl aynı yazlık", "en": "Same summer house"}},
+     {"id": "b", "label": {"tr": "Her yıl yeni bir yer", "en": "Somewhere new"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["yazlik", "tatil"]},
+  {"id": "k_be_tot_11", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ev seçimi: merkezde küçük bir daire mi, uzakta bahçeli bir ev mi?", "en": "Choosing a home: a small flat in the center or a house with a garden farther out?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Merkezde küçük daire", "en": "Small flat in the center"}},
+     {"id": "b", "label": {"tr": "Uzakta bahçeli ev", "en": "House with a garden farther out"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 2, "cultural_tags": ["tasinma", "ev_secme"]},
+  {"id": "k_be_tot_12", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Evde: bol yeşillik mi, bir evcil hayvan mı?", "en": "At home: lots of plants or a pet?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Bol yeşillik", "en": "Lots of plants"}},
+     {"id": "b", "label": {"tr": "Bir evcil hayvan", "en": "A pet"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_bitkisi", "evcil_hayvan"]},
+  {"id": "k_be_tot_13", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Turşu suyu: içilir mi, içilmez mi?", "en": "Pickle juice: do you drink it or not?"},
+   "options": [
+     {"id": "a", "label": {"tr": "İçilir", "en": "Drink it"}},
+     {"id": "b", "label": {"tr": "İçilmez", "en": "No way"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kis_hazirligi", "tursu"]},
+  {"id": "k_be_tot_14", "game_type_id": "this_or_that", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Yatak odası: zifiri karanlık mı, sabah ışığı mı?", "en": "Bedroom: pitch dark or morning light?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Zifiri karanlık", "en": "Pitch dark"}},
+     {"id": "b", "label": {"tr": "Sabah ışığı", "en": "Morning light"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["uyku_duzeni"]},
+
+  {"id": "k_be_who_01", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz çayı demlemeyi unutup suyu üçüncü kez kaynatır?", "en": "Which of us forgets to brew the tea and boils the water a third time?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["cay"]},
+  {"id": "k_be_who_02", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz misafir gelmeden beş dakika önce toparlanmaya başlar?", "en": "Which of us starts tidying up five minutes before the guests arrive?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["misafir", "ev_duzeni"]},
+  {"id": "k_be_who_03", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz kahve falında her fincanda bir yol görür?", "en": "Which of us sees a journey in every coffee cup reading?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["turk_kahvesi", "fal"]},
+  {"id": "k_be_who_04", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz aile ziyaretinden mutlaka bir kap yemekle döner?", "en": "Which of us always comes back from a family visit with a container of food?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_yemegi", "kok_aile"]},
+  {"id": "k_be_who_05", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz maç izlerken ekrana hakem gibi bağırır?", "en": "Which of us yells at the screen like a referee during a match?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["mac", "futbol"]},
+  {"id": "k_be_who_06", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz dizinin başında uyuyakalıp \"İzliyordum ama\" der?", "en": "Which of us dozes off in front of the show and then insists \"I was watching\"?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["dizi", "uyku_duzeni"]},
+  {"id": "k_be_who_07", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz ev bitkileriyle konuşur?", "en": "Which of us talks to the houseplants?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_bitkisi"]},
+  {"id": "k_be_who_08", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz ütülenecekleri \"Yarın yaparım\" diye dağ gibi biriktirir?", "en": "Which of us lets the ironing pile up like a mountain, saying \"I'll do it tomorrow\"?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_isi", "utu"]},
+  {"id": "k_be_who_09", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz ev partisinde bütün gece mutfaktan çıkmaz?", "en": "Which of us spends the whole house party in the kitchen?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_partisi"]},
+  {"id": "k_be_who_10", "game_type_id": "who_more", "format": "who", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Hangimiz turşu kurup her gün kavanozu kontrol eder?", "en": "Which of us makes pickles and checks the jar every single day?"},
+   "options": null, "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kis_hazirligi", "tursu"]},
+
+  {"id": "k_be_wwyd_01", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin annesi senin için özenle bir yemek yaptı ama sen o yemeği hiç sevmezsin. Ne yaparsın?", "en": "Your partner's mother made a dish especially for you, but it's one you really dislike. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Sevmesem de bir tabak bitiririm", "en": "I finish a plate anyway"}},
+     {"id": "b", "label": {"tr": "Az alır, diğer yemeklerle doyarım", "en": "I take a little and fill up on other dishes"}},
+     {"id": "c", "label": {"tr": "Pek yiyemediğimi nazikçe söylerim", "en": "I kindly say it's not really for me"}}
+   ], "scale_labels": null, "risk": "R1", "construct": "family_boundaries", "depth": 2, "cultural_tags": ["kayin_aile", "ev_yemegi"]},
+  {"id": "k_be_wwyd_02", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Pazar sabahı daha uyanmamışken kapı çaldı; komşu habersiz çaya gelmiş. Ne yaparsın?", "en": "It's Sunday morning, you're barely awake, and the neighbor drops by unannounced for tea. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Kalkar, hemen çayı demlerim", "en": "I get up and put the tea on"}},
+     {"id": "b", "label": {"tr": "Kapıda kısa bir sohbetle uğurlarım", "en": "I chat briefly at the door and say goodbye"}},
+     {"id": "c", "label": {"tr": "Başka bir gün gelmesini rica ederim", "en": "I ask them to come another day"}},
+     {"id": "d", "label": {"tr": "Duymamış gibi yaparım", "en": "I pretend I didn't hear"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["komsu", "misafir", "cay"]},
+  {"id": "k_be_wwyd_03", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ev işlerini paylaştınız ama sevgilin kendi payını sürekli erteliyor. Ne yaparsın?", "en": "You've split the chores, but your partner keeps putting off their share. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Sakin bir anda konuyu açarım", "en": "I bring it up at a calm moment"}},
+     {"id": "b", "label": {"tr": "İşleri yeniden bölüşmeyi öneririm", "en": "I suggest dividing the chores again"}},
+     {"id": "c", "label": {"tr": "Bir süre ben yapar, sonra konuşurum", "en": "I do it for a while, then we talk"}},
+     {"id": "d", "label": {"tr": "Ben de kendi payımı beklетirim", "en": "I put my share on hold too"}}
+   ], "scale_labels": null, "risk": "R1", "construct": "repair", "depth": 3, "cultural_tags": ["ev_isi"]},
+  {"id": "k_be_wwyd_04", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin tuttuğu takım kaybetti ve bütün akşam suratı asık. Ne yaparsın?", "en": "Your partner's team lost and they've been sulking all evening. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Biraz kendi hâline bırakırım", "en": "I give them some space"}},
+     {"id": "b", "label": {"tr": "Takılıp güldürmeye çalışırım", "en": "I tease them a bit to make them laugh"}},
+     {"id": "c", "label": {"tr": "Oturup maçı dertleşmesini dinlerim", "en": "I sit and listen to them vent about the match"}},
+     {"id": "d", "label": {"tr": "Kafa dağıtacak bir plan öneririm", "en": "I suggest something to take their mind off it"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "responsiveness", "depth": 2, "cultural_tags": ["mac", "futbol"]},
+  {"id": "k_be_wwyd_05", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Aynı akşam hem senin dizinin finali hem sevgilinin maçı var, televizyon tek. Ne yaparsın?", "en": "Your show's finale and your partner's match are on the same night, and there's only one TV. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Maçı açarım, diziyi sonra izlerim", "en": "I put the match on and watch my show later"}},
+     {"id": "b", "label": {"tr": "Diziyi açmak için pazarlık ederim", "en": "I negotiate to put my show on"}},
+     {"id": "c", "label": {"tr": "Yazı tura atmayı öneririm", "en": "I suggest flipping a coin"}},
+     {"id": "d", "label": {"tr": "Telefondan izlemeyi ben üstlenirim", "en": "I'll be the one watching on my phone"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["kumanda", "dizi", "mac"]},
+  {"id": "k_be_wwyd_06", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Yeni eve taşınıyorsunuz; sevgilin eski koltuğunu da getirmek istiyor, sen o koltuğu hiç sevmiyorsun. Ne yaparsın?", "en": "You're moving into a new place; your partner wants to bring their old couch, and you really don't like it. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Onun için önemliyse itiraz etmem", "en": "If it matters to them, I don't object"}},
+     {"id": "b", "label": {"tr": "Yeni bir kılıf geçirmeyi öneririm", "en": "I suggest getting it a new cover"}},
+     {"id": "c", "label": {"tr": "Göze batmayan bir köşe ararım", "en": "I look for a corner where it won't stand out"}},
+     {"id": "d", "label": {"tr": "Sevmediğimi açıkça söylerim", "en": "I say plainly that I don't like it"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "repair", "depth": 2, "cultural_tags": ["tasinma", "ortak_ev"]},
+  {"id": "k_be_wwyd_07", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ailenden biri bir saat sonra gelecek ve ev darmadağın. Ne yaparsın?", "en": "Someone from your family is arriving in an hour and the place is a mess. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Önce salonu toparlarım", "en": "I tidy the living room first"}},
+     {"id": "b", "label": {"tr": "Kapıları kapatıp görüneni hallederim", "en": "I shut the doors and fix what's visible"}},
+     {"id": "c", "label": {"tr": "Hiç dokunmam, olduğu gibi karşılarım", "en": "I leave it and welcome them as is"}},
+     {"id": "d", "label": {"tr": "İşleri sevgilimle bölüşürüm", "en": "I split the work with my partner"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_duzeni", "misafir", "kok_aile"]},
+  {"id": "k_be_wwyd_08", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin ailesi sizi yazlığa çağırdı; iki hafta hep birlikte kalınacak. Ne yaparsın?", "en": "Your partner's family invited you both to their summer house for two weeks together. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Seve seve giderim", "en": "I happily go"}},
+     {"id": "b", "label": {"tr": "Birkaç gün kalmayı öneririm", "en": "I suggest staying a few days"}},
+     {"id": "c", "label": {"tr": "Önce sevgilimle beklentileri konuşurum", "en": "I talk expectations through with my partner first"}},
+     {"id": "d", "label": {"tr": "Nazikçe başka bir zamana bırakırım", "en": "I politely save it for another time"}}
+   ], "scale_labels": null, "risk": "R2", "construct": "family_boundaries", "depth": 3, "cultural_tags": ["kayin_aile", "yazlik", "tatil"]},
+  {"id": "k_be_wwyd_09", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Evdeki boş oda için sevgilin misafir odası istiyor, sen çalışma odası. Ne yaparsın?", "en": "Your partner wants the spare room to be a guest room; you want a study. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "İkisine de uyan bir düzen ararım", "en": "I look for a setup that works for both"}},
+     {"id": "b", "label": {"tr": "Ne sıklıkla misafir geldiğine bakarım", "en": "I look at how often guests actually stay"}},
+     {"id": "c", "label": {"tr": "Bu sefer onun dediği olsun derim", "en": "I say we'll go with their choice this time"}},
+     {"id": "d", "label": {"tr": "Benim için neden önemli olduğunu anlatırım", "en": "I explain why it matters to me"}}
+   ], "scale_labels": null, "risk": "R1", "construct": "repair", "depth": 2, "cultural_tags": ["misafir_odasi", "ortak_ev"]},
+  {"id": "k_be_wwyd_10", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilin yatmadan önce dizi izlemek istiyor, sen ışık ve sesle uyuyamıyorsun. Ne yaparsın?", "en": "Your partner likes watching a show before bed, but you can't sleep with light and noise. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Kulaklık takmasını rica ederim", "en": "I ask them to wear headphones"}},
+     {"id": "b", "label": {"tr": "Uyku maskesi ve kulak tıkacı alırım", "en": "I get an eye mask and earplugs"}},
+     {"id": "c", "label": {"tr": "Salonda izlemesini öneririm", "en": "I suggest watching in the living room"}},
+     {"id": "d", "label": {"tr": "Bir bölüm birlikte izleyip uyurum", "en": "I watch one episode with them, then sleep"}}
+   ], "scale_labels": null, "risk": "R1", "construct": "repair", "depth": 2, "cultural_tags": ["uyku_duzeni", "dizi"]},
+  {"id": "k_be_wwyd_11", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin kedisi ya da köpeği hep yatağa çıkıyor, sen bunu istemiyorsun. Ne yaparsın?", "en": "Your partner's cat or dog always gets on the bed, and you'd rather it didn't. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Rahatsız olduğumu açıkça söylerim", "en": "I say clearly that it bothers me"}},
+     {"id": "b", "label": {"tr": "Yatağa ayrı bir örtü sermeyi öneririm", "en": "I suggest a separate blanket on the bed"}},
+     {"id": "c", "label": {"tr": "Ona yumuşacık bir yatak alırım", "en": "I buy it a cozy bed of its own"}},
+     {"id": "d", "label": {"tr": "Zamanla alışmaya çalışırım", "en": "I try to get used to it over time"}}
+   ], "scale_labels": null, "risk": "R1", "construct": "repair", "depth": 2, "cultural_tags": ["evcil_hayvan", "ortak_ev"]},
+  {"id": "k_be_wwyd_12", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin annesi seni turşu kurmaya çağırdı; sen hayatında hiç turşu kurmadın. Ne yaparsın?", "en": "Your partner's mother invites you to make pickles with her, and you've never made pickles in your life. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Seve seve gider, öğrenirim", "en": "I happily go and learn"}},
+     {"id": "b", "label": {"tr": "Gitmeden önce videodan çalışırım", "en": "I study a video before going"}},
+     {"id": "c", "label": {"tr": "Sevgilimi de yanımda götürürüm", "en": "I bring my partner along"}},
+     {"id": "d", "label": {"tr": "Kavanozları yıkamayı üstlenirim", "en": "I volunteer to wash the jars"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "self_expansion", "depth": 2, "cultural_tags": ["kis_hazirligi", "tursu", "kayin_aile"]},
+  {"id": "k_be_wwyd_13", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Evde küçük bir parti verdin; gece bitti ama bir arkadaşın kalkmak bilmiyor. Ne yaparsın?", "en": "You threw a small party at home; the night's over but one friend just won't leave. What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Masayı toplamaya başlarım", "en": "I start clearing the table"}},
+     {"id": "b", "label": {"tr": "Yarın erken kalkacağımı söylerim", "en": "I mention I have to get up early"}},
+     {"id": "c", "label": {"tr": "Esneyip saate bakarım", "en": "I yawn and check the time"}},
+     {"id": "d", "label": {"tr": "Bir çay daha koyarım, kalsın", "en": "I put on more tea and let them stay"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "play", "depth": 1, "cultural_tags": ["ev_partisi", "misafir"]},
+  {"id": "k_be_wwyd_14", "game_type_id": "what_would_you_do", "format": "choice", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilin annesinin tarifini denedi ama \"Anneminki gibi olmadı\" diye üzgün. Ne yaparsın?", "en": "Your partner tried their mother's recipe but is down because \"it's not like Mom's.\" What do you do?"},
+   "options": [
+     {"id": "a", "label": {"tr": "Bence çok güzel olmuş derim", "en": "I tell them I think it turned out great"}},
+     {"id": "b", "label": {"tr": "Annesine püf noktasını sormayı öneririm", "en": "I suggest asking their mom for the secret"}},
+     {"id": "c", "label": {"tr": "Bir dahakine birlikte yapalım derim", "en": "I say we'll make it together next time"}},
+     {"id": "d", "label": {"tr": "Bu da bizim tarifimiz olsun derim", "en": "I say this can be our own version"}}
+   ], "scale_labels": null, "risk": "R0", "construct": "responsiveness", "depth": 2, "cultural_tags": ["ev_yemegi", "tarif"]},
+
+  {"id": "k_be_rg_01", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ev işlerinde kimin neyi yaptığını sürekli sayıp yüze vurmak.", "en": "Constantly keeping score of who did which chore and throwing it in the other's face."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R1", "construct": "repair", "depth": 2, "cultural_tags": ["ev_isi"]},
+  {"id": "k_be_rg_02", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ortak evde kendi ailesinin ev düzenini tek doğru kabul etmek.", "en": "Treating your own family's way of running a home as the only right way in a shared home."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R2", "construct": "family_boundaries", "depth": 3, "cultural_tags": ["kok_aile", "ortak_ev", "ev_duzeni"]},
+  {"id": "k_be_rg_03", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin ailesine giderken eli boş gitmemek için bir şeyler hazırlamak.", "en": "Making something to bring so you don't arrive empty-handed at your partner's family's home."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R0", "construct": "appreciation", "depth": 2, "cultural_tags": ["kayin_aile", "misafir", "ikram"]},
+  {"id": "k_be_rg_04", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Tuttuğu takım kaybedince günlerce suratsız dolaşmak.", "en": "Moping around for days after your team loses."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R1", "construct": "responsiveness", "depth": 2, "cultural_tags": ["mac", "futbol"]},
+  {"id": "k_be_rg_05", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Ortak evin yedek anahtarını sormadan kendi ailesine vermek.", "en": "Giving your family a spare key to your shared home without asking first."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R2", "construct": "family_boundaries", "depth": 3, "cultural_tags": ["mahremiyet", "kok_aile", "ortak_ev"]},
+  {"id": "k_be_rg_06", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Birlikte oturulacak evi diğerine danışmadan tutmak.", "en": "Renting the home you'll share without consulting the other person."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R1", "construct": "shared_meaning", "depth": 3, "cultural_tags": ["tasinma", "ev_secme", "ortak_ev"]},
+  {"id": "k_be_rg_07", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Misafir gelecek diye sevgilinin ortadaki eşyalarını sormadan dolaba tıkmak.", "en": "Stuffing your partner's things into a cupboard without asking because guests are coming."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R1", "construct": "responsiveness", "depth": 2, "cultural_tags": ["misafir", "ev_duzeni"]},
+  {"id": "k_be_rg_08", "game_type_id": "red_green", "format": "binary", "presentation": null, "tone": "light",
+   "prompt": {"tr": "Sevgilinin yaptığı her yemeği kendi annesinin yemekleriyle kıyaslamak.", "en": "Comparing every dish your partner makes with your own mother's cooking."},
+   "options": [{"id": "red", "label": {"tr": "Kırmızı bayrak", "en": "Red flag"}}, {"id": "green", "label": {"tr": "Yeşil bayrak", "en": "Green flag"}}],
+   "scale_labels": null, "risk": "R1", "construct": "appreciation", "depth": 2, "cultural_tags": ["ev_yemegi", "kok_aile"]}
+]

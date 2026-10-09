@@ -23,7 +23,8 @@ const artKeys = [
 const packIds = [
   'gunluk', 'eglenceli', 'romantik', 'anilar', 'derin', 'iletisim', //
   'birlikte_yasam', 'sosyal_hayat', 'uzak_mesafe', 'gelecek', 'para', 'aile',
-  'kariyer', 'evlilik', 'kiskanclik', 'flortoz',
+  'kariyer', 'evlilik', 'kiskanclik', 'flortoz', 'kayin_aile', 'sinirlar',
+  'bizim_evde', 'dugun_nisan', 'gelenek_degerler', 'para_hayat',
 ];
 
 const gameTypes = [

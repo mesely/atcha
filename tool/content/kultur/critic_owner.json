@@ -1,0 +1,16 @@
+[
+  {
+    "id": "k_sn_pr_02",
+    "severity": "P1",
+    "problem": "Ürün sahibinin örnek cümlesi birebir korunmalı: 'Partnerimin kıyafetime karışması ayrılık sebebidir.'",
+    "fix": {
+      "prompt": {
+        "tr": "“Partnerimin kıyafetime karışması ayrılık sebebidir.” Ne kadar katılıyorsun?",
+        "en": "\"My partner meddling with my clothes is a reason to break up.\" How much do you agree?"
+      },
+      "options": null,
+      "scale_labels": null
+    },
+    "drop": false
+  }
+]

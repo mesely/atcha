@@ -1,0 +1,2797 @@
+[
+  {
+    "id": "k_ph_d_01",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken harçlığını en çok neye harcardın?",
+      "en": "As a kid, what did you spend most of your pocket money on?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "cocukluk"
+    ]
+  },
+  {
+    "id": "k_ph_d_02",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Maaş yattığı gün kendine ufak bir şey alır mısın? Genelde ne olur bu?",
+      "en": "Do you buy yourself a little something on payday? What is it usually?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "maas"
+    ]
+  },
+  {
+    "id": "k_ph_d_03",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayatında “iyi ki biriktirmişim” dediğin bir an oldu mu?",
+      "en": "Has there been a moment in your life when you thought, “I'm so glad I saved”?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "birikim"
+    ]
+  },
+  {
+    "id": "k_ph_d_04",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Emekli olunca yaşamak istediğin yeri bugünden seçsen neresi olurdu?",
+      "en": "If you picked today where you'd live after retiring, where would it be?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "gelecek",
+      "emeklilik",
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_ph_d_05",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu aralar en çok neye para vermekten keyif alıyorsun?",
+      "en": "What do you enjoy spending money on most these days?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_d_06",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir zamanlar üç kuruşa aldığın, şimdi fiyatını duyunca gülüp geçtiğin şey ne?",
+      "en": "What used to cost next to nothing but now just makes you laugh when you hear the price?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "hayat_pahaliligi"
+    ]
+  },
+  {
+    "id": "k_ph_d_07",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Büyürken evde para konusunda neler gördün? Bizim evde neyi aynen sürdürmek, neyi değiştirmek isterdin?",
+      "en": "What did you see about money at home growing up? What would you keep the same in our home, and what would you change?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_d_08",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Senin için “rahat bir hayat” neye benziyor? Ne kadar parayla değil, nasıl bir günle anlat.",
+      "en": "What does a “comfortable life” look like to you? Describe it as a day, not as an amount of money."
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_d_09",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Maaş yattığı gün ilk ne yaparsın?",
+      "en": "What's the first thing you do on payday?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Faturaları öderim",
+          "en": "I pay the bills"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir kısmını kenara ayırırım",
+          "en": "I put some aside"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kendime küçük bir şey alırım",
+          "en": "I buy myself a little something"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bakiyeye bakıp derin bir nefes alırım",
+          "en": "I check the balance and take a deep breath"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "maas"
+    ]
+  },
+  {
+    "id": "k_ph_d_10",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kenara biraz para koyacak olsan içini en çok hangisi rahatlatır?",
+      "en": "If you were putting some money aside, which would put your mind most at ease?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Altın: bilezik, çeyrek, gram",
+          "en": "Gold: bangles, coins, grams"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Döviz",
+          "en": "Foreign currency"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bankada vadeli hesap",
+          "en": "A savings account at the bank"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Yastık altı, elimin altında nakit",
+          "en": "Cash under the mattress, close at hand"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "birikim",
+      "altin"
+    ]
+  },
+  {
+    "id": "k_ph_d_11",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Arkadaşlarla yemekte hesap gelince sizin masada en sık ne olur?",
+      "en": "When the bill comes at dinner with friends, what usually happens at your table?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Herkes kendi yediğini öder",
+          "en": "Everyone pays for what they had"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Eşit bölüşülür",
+          "en": "It's split evenly"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sırayla ödenir",
+          "en": "We take turns paying"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Biri kapıp öder, “ayıp ettin” faslı başlar",
+          "en": "Someone grabs it and the “you shouldn't have” begins"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "hesap",
+      "sosyal_hayat"
+    ]
+  },
+  {
+    "id": "k_ph_d_12",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayat pahalılığına karşı en çok hangi küçük taktiği kullanırsın?",
+      "en": "Which little trick do you use most against the rising cost of living?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Pazara kapanışa doğru giderim",
+          "en": "I go to the market near closing time"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Market market fiyat karşılaştırırım",
+          "en": "I compare prices store by store"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Evden yemek götürürüm",
+          "en": "I bring food from home"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kampanyaları kollarım",
+          "en": "I keep an eye out for deals"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "hayat_pahaliligi"
+    ]
+  },
+  {
+    "id": "k_ph_d_13",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bütçe elverse ilk hangi ev işini birine devrederdin?",
+      "en": "If the budget allowed, which household chore would you hand off to someone first?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Temizliği",
+          "en": "Cleaning"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ütüyü",
+          "en": "Ironing"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Yemeği",
+          "en": "Cooking"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiçbirini, kendim yaparım",
+          "en": "None, I'd do it myself"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "ev_isi",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_d_14",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgiline hediye alırken bütçeyle aran nasıl?",
+      "en": "How do you handle the budget when buying your partner a gift?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Önceden bir üst sınır koyarım",
+          "en": "I set a limit in advance"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gördüğüm an alırım, fiyata bakmam",
+          "en": "I buy it on sight, no matter the price"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Biriktirip büyük bir şey alırım",
+          "en": "I save up for something big"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Parayla değil, emekle bir şey yaparım",
+          "en": "I make something by hand instead"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "hediye"
+    ]
+  },
+  {
+    "id": "k_ph_d_15",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu ay bütçe konusunda kendini ne kadar rahat hissediyorsun?",
+      "en": "How at ease do you feel about the budget this month?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç rahat değilim",
+        "en": "Not at all at ease"
+      },
+      "max": {
+        "tr": "Gayet rahatım",
+        "en": "Very much at ease"
+      }
+    },
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "butce"
+    ]
+  },
+  {
+    "id": "k_ph_d_16",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Birikim konusunda bu ay kendinden ne kadar memnunsun?",
+      "en": "How happy are you with yourself about saving this month?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç memnun değilim",
+        "en": "Not happy at all"
+      },
+      "max": {
+        "tr": "Çok memnunum",
+        "en": "Very happy"
+      }
+    },
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "birikim"
+    ]
+  },
+  {
+    "id": "k_ph_d_17",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu ay ev düzenimiz (faturalar, alışveriş, işler) sana ne kadar oturmuş geliyor?",
+      "en": "How settled does our home routine (bills, shopping, chores) feel to you this month?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç oturmadı",
+        "en": "Not settled at all"
+      },
+      "max": {
+        "tr": "Tıkır tıkır işliyor",
+        "en": "Running like clockwork"
+      }
+    },
+    "risk": "R0",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "ev_isi",
+      "butce"
+    ]
+  },
+  {
+    "id": "k_ph_d_18",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Önümüzdeki beş yıl için hayallerimiz sana bugün ne kadar ulaşılabilir görünüyor?",
+      "en": "How within reach do our dreams for the next five years feel to you today?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Çok uzak",
+        "en": "Very far off"
+      },
+      "max": {
+        "tr": "Çok yakın",
+        "en": "Very close"
+      }
+    },
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "gelecek",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_d_19",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisi: sevdiğin bir işte ortalama maaş mı, sıkıldığın bir işte yüksek maaş mı?",
+      "en": "Which one: an average salary at a job you love, or a high salary at a job that bores you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sevdiğim işte ortalama maaş",
+          "en": "Average pay, job I love"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sıkıldığım işte yüksek maaş",
+          "en": "High pay, job that bores me"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "is"
+    ]
+  },
+  {
+    "id": "k_ph_d_20",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisi: piyangodan bir kerede büyük ikramiye mi, ömür boyu her ay ikinci bir maaş mı?",
+      "en": "Which one: a big lottery jackpot all at once, or a second salary every month for life?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir kerede büyük ikramiye",
+          "en": "A big jackpot all at once"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ömür boyu ikinci maaş",
+          "en": "A second salary for life"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_pr_01",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "En son taksitle aldığın şey neydi?",
+      "en": "What's the last thing you bought in installments?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "taksit"
+    ]
+  },
+  {
+    "id": "k_ph_pr_02",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayatında verdiğin en iyi para kararı neydi?",
+      "en": "What's the best money decision you've ever made?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_pr_03",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailen için bir gün maddi olarak mutlaka yapmak istediğin bir şey var mı?",
+      "en": "Is there something you really want to do for your family financially one day?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_pr_04",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Birine verdiğin borcu geri alamadığın oldu mu? Şimdi dönüp bakınca ne hissediyorsun?",
+      "en": "Have you ever lent money and not gotten it back? Looking back now, how do you feel about it?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "borc"
+    ]
+  },
+  {
+    "id": "k_ph_pr_05",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangi harcamada kendini “bunu hak ettim” diye en kolay ikna edersin?",
+      "en": "On what kind of purchase do you most easily convince yourself “I deserve this”?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_pr_06",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Birlikte yaşayan bir çiftin hesap düzeni sence nasıl olmalı?",
+      "en": "How do you think a couple living together should set up their bank accounts?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her şey tek ortak hesapta",
+          "en": "Everything in one joint account"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ortak masraflar ortak, gerisi ayrı",
+          "en": "Shared costs joint, the rest separate"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Herkes kendi hesabını tutar",
+          "en": "Everyone keeps their own account"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Henüz hiç düşünmedim",
+          "en": "I haven't thought about it yet"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "ortak_hesap"
+    ]
+  },
+  {
+    "id": "k_ph_pr_07",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğünde takılan takılar sence kime aittir?",
+      "en": "Who do you think the gold and jewelry pinned at a wedding belong to?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Çiftin ortak birikimidir",
+          "en": "It's the couple's joint savings"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kime takıldıysa onundur",
+          "en": "It belongs to whoever it was pinned on"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Gelinin güvencesidir, onundur",
+          "en": "It's the bride's security, so it's hers"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Çift birlikte karar verir",
+          "en": "The couple decides together"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 4,
+    "cultural_tags": [
+      "dugun",
+      "taki",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_pr_08",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailene düzenli maddi destek gerekse nasıl yapmak istersin?",
+      "en": "If your family needed regular financial support, how would you want to handle it?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kendi payımdan öderim",
+          "en": "I'd pay from my own share"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ortak bütçeden, birlikte karar vererek",
+          "en": "From our joint budget, deciding together"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kardeşlerimle bölüşürüm",
+          "en": "I'd split it with my siblings"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce konuşur, imkâna göre bakarız",
+          "en": "We'd talk first and see what we can do"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_pr_09",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ev konusunda sana en yakın plan hangisi?",
+      "en": "Which housing plan feels closest to you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kirada kalıp rahat yaşamak",
+          "en": "Rent and live comfortably"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Krediyle bir an önce ev almak",
+          "en": "Buy a home with a loan as soon as possible"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Biriktirip peşin almak",
+          "en": "Save up and buy outright"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Aile desteğiyle ev almak",
+          "en": "Buy a home with family support"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "ev",
+      "para",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_pr_10",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kredi kartı senin için daha çok ne?",
+      "en": "What is a credit card to you, mostly?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sadece acil durumlar için",
+          "en": "Just for emergencies"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Taksit ve puan fırsatı",
+          "en": "A way to get installments and points"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Her şey kartla, ay sonu öderim",
+          "en": "Everything on the card, paid off monthly"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Elimden alınsa daha iyi olur",
+          "en": "Better off taken away from me"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "kredi_karti"
+    ]
+  },
+  {
+    "id": "k_ph_pr_11",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bir yan gelir fırsatı çıksa en çok hangisini denerdin?",
+      "en": "If a side income opportunity came up, which would you most likely try?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "İnternetten bir şeyler satardım",
+          "en": "Sell things online"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Özel ders ya da danışmanlık verirdim",
+          "en": "Tutor or consult"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Hobimi işe çevirirdim",
+          "en": "Turn my hobby into a business"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Denemezdim, boş vaktimi korurum",
+          "en": "I wouldn't; I'd guard my free time"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "yan_gelir"
+    ]
+  },
+  {
+    "id": "k_ph_pr_12",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "“Birlikte yaşayan bir çiftin bütün parası ortak olmalı.” Ne kadar katılıyorsun?",
+      "en": "“A couple who lives together should share all their money.” How much do you agree?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç katılmıyorum",
+        "en": "Strongly disagree"
+      },
+      "max": {
+        "tr": "Tamamen katılıyorum",
+        "en": "Strongly agree"
+      }
+    },
+    "risk": "R2",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "ortak_hesap"
+    ]
+  },
+  {
+    "id": "k_ph_pr_13",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hayat pahalılığı gelecek planlarını ne kadar etkiliyor?",
+      "en": "How much is the cost of living affecting your plans for the future?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç etkilemiyor",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Çok etkiliyor",
+        "en": "A lot"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "hayat_pahaliligi",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_pr_14",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hiç birikim yapamadan geçen bir ay seni ne kadar huzursuz eder?",
+      "en": "How uneasy does a month without any saving make you?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç etmez",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Çok eder",
+        "en": "Very much"
+      }
+    },
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "birikim"
+    ]
+  },
+  {
+    "id": "k_ph_tot_01",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Dışarıda yemekte hesap: davet edenden mi, yarı yarıya mı?",
+      "en": "Dinner out, the bill: on whoever invited, or split down the middle?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Davet edenden",
+          "en": "On whoever invited"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yarı yarıya",
+          "en": "Split down the middle"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "hesap"
+    ]
+  },
+  {
+    "id": "k_ph_tot_02",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Önümüzdeki yıllar: kirada rahat bir hayat mı, krediyle kendi evimiz mi?",
+      "en": "The years ahead: an easy life renting, or our own home with a mortgage?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kirada rahat bir hayat",
+          "en": "An easy life renting"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Krediyle kendi evimiz",
+          "en": "Our own home with a mortgage"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 3,
+    "cultural_tags": [
+      "ev",
+      "para",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_tot_03",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Birikim: her ay biraz mı, fırsat çıkınca toplu mu?",
+      "en": "Saving: a little every month, or a lump sum when a chance comes up?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her ay biraz",
+          "en": "A little every month"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Fırsat çıkınca toplu",
+          "en": "A lump sum when a chance comes up"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "birikim"
+    ]
+  },
+  {
+    "id": "k_ph_tot_04",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İlk büyük alım: araba mı, ev için peşinat mı?",
+      "en": "First big purchase: a car, or a down payment on a home?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Araba",
+          "en": "A car"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ev için peşinat",
+          "en": "A down payment on a home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "ev",
+      "araba"
+    ]
+  },
+  {
+    "id": "k_ph_tot_05",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Maaşlar: tek ortak hesapta mı, iki ayrı hesapta mı?",
+      "en": "Salaries: in one joint account, or two separate ones?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Tek ortak hesapta",
+          "en": "In one joint account"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İki ayrı hesapta",
+          "en": "In two separate accounts"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "ortak_hesap"
+    ]
+  },
+  {
+    "id": "k_ph_tot_06",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeni telefon: peşin indirimle mi, on iki taksitle mi?",
+      "en": "A new phone: paid upfront with a discount, or in twelve installments?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Peşin indirimle",
+          "en": "Upfront with a discount"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "On iki taksitle",
+          "en": "In twelve installments"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "taksit"
+    ]
+  },
+  {
+    "id": "k_ph_tot_07",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Tatil: her şey dâhil mi, gittiğimiz yerde serbest mi?",
+      "en": "Vacation: all-inclusive, or free to spend as we go?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her şey dâhil",
+          "en": "All-inclusive"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gittiğimiz yerde serbest",
+          "en": "Free to spend as we go"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "tatil",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_tot_08",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Para konuşması: ay sonunda oturup mu, aklımıza geldikçe mi?",
+      "en": "Money talks: sit down at the end of the month, or whenever it comes up?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ay sonunda oturup",
+          "en": "Sit down at month's end"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aklımıza geldikçe",
+          "en": "Whenever it comes up"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "butce"
+    ]
+  },
+  {
+    "id": "k_ph_tot_09",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda yeğenlere: harçlık mı, hediye mi?",
+      "en": "For nieces and nephews at the holiday: pocket money, or a gift?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Harçlık",
+          "en": "Pocket money"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Hediye",
+          "en": "A gift"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "para",
+      "hediye"
+    ]
+  },
+  {
+    "id": "k_ph_tot_10",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İş teklifi: aynı şehirde orta maaş mı, başka şehirde yüksek maaş mı?",
+      "en": "A job offer: a modest salary in our city, or a high salary in another city?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aynı şehirde orta maaş",
+          "en": "Modest pay in our city"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Başka şehirde yüksek maaş",
+          "en": "High pay in another city"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 3,
+    "cultural_tags": [
+      "is",
+      "sehir",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_tot_11",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yan gelir: hafta sonu çalışmak mı, hafta sonunu korumak mı?",
+      "en": "Side income: work weekends, or protect our weekends?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hafta sonu çalışmak",
+          "en": "Work weekends"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Hafta sonunu korumak",
+          "en": "Protect our weekends"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "yan_gelir"
+    ]
+  },
+  {
+    "id": "k_ph_tot_12",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Emeklilik hayali: bir bağ evi mi, sahilde küçük bir pansiyon mu?",
+      "en": "Retirement dream: a vineyard house, or a small guesthouse by the sea?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bir bağ evi",
+          "en": "A vineyard house"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sahilde küçük bir pansiyon",
+          "en": "A small guesthouse by the sea"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "gelecek",
+      "emeklilik"
+    ]
+  },
+  {
+    "id": "k_ph_tot_13",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelere destek: her ay düzenli mi, ihtiyaç oldukça mı?",
+      "en": "Supporting our families: regularly every month, or as needs come up?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her ay düzenli",
+          "en": "Regularly every month"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İhtiyaç oldukça",
+          "en": "As needs come up"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "curiosity",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_tot_14",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bütçe sıkışınca ilk kesinti: dışarıda yemek mi, kıyafet alışverişi mi?",
+      "en": "When money's tight, first cut: eating out, or clothes shopping?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Dışarıda yemek",
+          "en": "Eating out"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kıyafet alışverişi",
+          "en": "Clothes shopping"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "butce",
+      "hayat_pahaliligi"
+    ]
+  },
+  {
+    "id": "k_ph_who_01",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz maaş günü banka bildirimini daha heyecanla bekler?",
+      "en": "Which of us waits more eagerly for the bank notification on payday?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "maas"
+    ]
+  },
+  {
+    "id": "k_ph_who_02",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz kart ekstresini görünce “bunu ben mi almışım?” der?",
+      "en": "Which of us looks at the card statement and says, “Did I really buy that?”"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "kredi_karti"
+    ]
+  },
+  {
+    "id": "k_ph_who_03",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bir fiyatı duyunca “eskiden bunun yarısıydı” diye anlatmaya başlar?",
+      "en": "Which of us hears a price and starts saying, “This used to be half that”?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "hayat_pahaliligi"
+    ]
+  },
+  {
+    "id": "k_ph_who_04",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bayramda yeğenlere daha cömert harçlık verir?",
+      "en": "Which of us gives nieces and nephews more generous holiday money?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "bayram",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_who_05",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz altın fiyatlarını haber bülteni gibi takip eder?",
+      "en": "Which of us follows gold prices like the evening news?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "altin"
+    ]
+  },
+  {
+    "id": "k_ph_who_06",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz temizlikçi gelmeden önce evi toparlar?",
+      "en": "Which of us tidies up the house before the cleaner comes?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "ev_isi",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_who_07",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz piyango çıksa ne yapacağını en ince ayrıntısına kadar planlamıştır?",
+      "en": "Which of us has planned down to the last detail what to do if we won the lottery?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_who_08",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz emlak ilanlarına sırf bakmak için girer?",
+      "en": "Which of us browses real estate listings just for fun?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "ev",
+      "gelecek"
+    ]
+  },
+  {
+    "id": "k_ph_who_09",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz “bundan iş çıkar” diye daha sık yeni bir fikirle gelir?",
+      "en": "Which of us more often shows up with a new “this could be a business” idea?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "para",
+      "yan_gelir"
+    ]
+  },
+  {
+    "id": "k_ph_who_10",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz tatil kumbarasına daha düzenli para atar?",
+      "en": "Which of us puts money in the vacation jar more regularly?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "tatil",
+      "birikim"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_01",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Yakın bir arkadaşın yüklü bir borç istedi; ne zaman ödeyeceği belli değil. Ne yaparsın?",
+      "en": "A close friend asked to borrow a large sum, with no clear payback date. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Verebileceğim kadarını veririm",
+          "en": "I give what I can afford"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce sevgilimle konuşurum",
+          "en": "I talk it over with my partner first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Nazikçe hayır derim",
+          "en": "I kindly say no"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bir ödeme planı isterim",
+          "en": "I ask for a repayment plan"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "borc"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_02",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Bir akraban kredi çekecek ve senden kefil olmanı istiyor. Ne yaparsın?",
+      "en": "A relative is taking out a loan and asks you to be the guarantor. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kefil olmam, başka türlü yardım ederim",
+          "en": "I won't co-sign, but I help another way"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce sevgilimle konuşurum",
+          "en": "I talk it over with my partner first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ayrıntıları öğrenip karar veririm",
+          "en": "I learn the details, then decide"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Aile için kefil olurum",
+          "en": "I co-sign; it's family"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "borc",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_03",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğün takılarını ev için bozdurmak istiyorsunuz ama bir aile büyüğünüz buna karşı. Ne yaparsın?",
+      "en": "You want to cash in the wedding gold for a home, but an elder in the family objects. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kararın bizde olduğunu söylerim",
+          "en": "I say the decision is ours"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Nedenini dinler, orta yol ararım",
+          "en": "I listen to why and look for a middle way"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bir kısmını saklar, gerisini bozdururum",
+          "en": "I keep some and cash in the rest"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Biraz bekler, sonra yeniden konuşurum",
+          "en": "I wait a bit and bring it up again"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "dugun",
+      "taki",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_04",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailene para göndermek istiyorsun ama bu ay bütçe sıkışık. Ne yaparsın?",
+      "en": "You want to send money to your family, but the budget is tight this month. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kendi harcamalarımdan kısarım",
+          "en": "I cut back on my own spending"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sevgilimle konuşup birlikte karar veririm",
+          "en": "I talk with my partner and we decide"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bu ay azını gönderir, sonra tamamlarım",
+          "en": "I send less now and make it up later"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Durumu aileme açıkça anlatırım",
+          "en": "I explain the situation to my family"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_05",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İki aile birlikte yemeğe çıktınız; hesap gelince ikisi de ödemek için atıldı. Ne yaparsın?",
+      "en": "Both families went out to dinner together, and when the bill came, both rushed to pay. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "“Bu sefer bizden” deyip öderim",
+          "en": "I say “this one's on us” and pay"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İki aileye bölüşmeyi öneririm",
+          "en": "I suggest the families split it"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bu sefer birine, sonrakini diğerine bırakırım",
+          "en": "This time one pays, next time the other"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Karışmam, büyükler halletsin",
+          "en": "I stay out of it; the elders can sort it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "hesap",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_06",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Başka şehirden daha iyi maaşlı bir teklif aldın ama sevgilinin işi burada. Ne yaparsın?",
+      "en": "You got a better-paying offer in another city, but your partner's job is here. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Artıları eksileri birlikte yazmayı öneririm",
+          "en": "I suggest we list the pros and cons together"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Uzaktan çalışma imkânını sorarım",
+          "en": "I ask about working remotely"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Teklifi geri çeviririm",
+          "en": "I turn the offer down"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bir süre gidip denemek isterim",
+          "en": "I'd want to go and try it for a while"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "is",
+      "sehir",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_07",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ev sahibi kiraya beklediğinizden çok daha yüksek bir zam yaptı. Ne yaparsın?",
+      "en": "The landlord raised the rent much more than you expected. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Pazarlık etmeyi denerim",
+          "en": "I try to negotiate"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Daha uygun bir ev bakmaya başlarım",
+          "en": "I start looking for a cheaper place"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Başka yerden kısar, kalırım",
+          "en": "I cut back elsewhere and stay"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ev almak için hesap yapmaya başlarım",
+          "en": "I start running the numbers on buying"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "ev",
+      "kira",
+      "hayat_pahaliligi"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_08",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Sevgilin pahalı bir şeyi taksitle almış, sana sonradan söyledi. Ne yaparsın?",
+      "en": "Your partner bought something expensive in installments and told you afterward. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neden istediğini merakla sorarım",
+          "en": "I ask with curiosity why they wanted it"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Büyük alımlarda haberleşmeyi öneririm",
+          "en": "I suggest we check in on big purchases"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bütçeye etkisine birlikte bakarım",
+          "en": "I look at the budget impact with them"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kendi parası, karışmam",
+          "en": "It's their money; I stay out of it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "taksit"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_09",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ortak bir ev hesabı açıyorsunuz ama maaşlarınız arasında fark var. Ne yaparsın?",
+      "en": "You're opening a joint household account, but your salaries differ. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gelire oranla katkı öneririm",
+          "en": "I suggest contributing in proportion to income"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yarı yarıya koymayı öneririm",
+          "en": "I suggest putting in half each"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sadece ortak masraf kadarını yatırırım",
+          "en": "I only put in enough for shared costs"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bütün maaşımı ortak hesaba yatırırım",
+          "en": "I put my whole salary in the joint account"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "ortak_hesap"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_10",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu yılın tatil parası beklenmedik bir masrafa gitti. Ne yaparsın?",
+      "en": "This year's vacation money went to an unexpected expense. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Daha yakın ve uygun bir yer öneririm",
+          "en": "I suggest somewhere closer and cheaper"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Tatili seneye ertelerim",
+          "en": "I push the vacation to next year"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Taksitle de olsa gitmeyi öneririm",
+          "en": "I suggest going anyway, even in installments"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Evde tatil havası yaratırım",
+          "en": "I create a vacation vibe at home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "repair",
+    "depth": 2,
+    "cultural_tags": [
+      "tatil",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_11",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Temizlikçi tutmak istiyorsun ama sevgilin buna para vermeyi gereksiz buluyor. Ne yaparsın?",
+      "en": "You want to hire a cleaner, but your partner thinks it's not worth the money. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ayda bir denemeyi öneririm",
+          "en": "I suggest trying it once a month"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ücretini kendi payımdan öderim",
+          "en": "I pay for it from my own share"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İşleri yeniden bölüşmeyi öneririm",
+          "en": "I suggest we divide the chores again"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Şimdilik vazgeçerim",
+          "en": "I let it go for now"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "repair",
+    "depth": 2,
+    "cultural_tags": [
+      "ev_isi",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_12",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yakın bir arkadaşın evleniyor ve altın fiyatları çok yükselmiş. Ne yaparsın?",
+      "en": "A close friend is getting married and gold prices have shot up. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yine de çeyrek takarım",
+          "en": "I still pin a gold coin"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Gram altın takarım",
+          "en": "I pin a gram of gold instead"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Zarfa uygun bir miktar koyarım",
+          "en": "I put a fitting amount in an envelope"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Arkadaşlarla ortak hediye alırım",
+          "en": "I chip in on a group gift with friends"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "curiosity",
+    "depth": 1,
+    "cultural_tags": [
+      "dugun",
+      "altin",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_13",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Sevgilinin ailesi ev alırken size para yardımı teklif etti. Ne yaparsın?",
+      "en": "Your partner's family offered to help you with money to buy a home. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Teşekkür edip kibarca geri çeviririm",
+          "en": "I thank them and politely decline"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Borç olarak kabul ederim",
+          "en": "I accept it as a loan"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce sevgilimle baş başa konuşurum",
+          "en": "I talk it over with my partner alone first"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Şartsızsa minnetle kabul ederim",
+          "en": "If there are no strings, I gratefully accept"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "ev",
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_wwyd_14",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ay sonuna on gün var ve hesapta beklediğinden az para kaldı. Ne yaparsın?",
+      "en": "There are ten days left in the month and less money in the account than you expected. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Harcamalarıma bakıp açığı bulurum",
+          "en": "I go over my spending to find the gap"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Kredi kartıyla idare ederim",
+          "en": "I get by on the credit card"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Durumu sevgilime söylerim",
+          "en": "I tell my partner what's going on"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ay sonuna kadar kemer sıkarım",
+          "en": "I tighten my belt until payday"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 2,
+    "cultural_tags": [
+      "para",
+      "butce",
+      "kredi_karti"
+    ]
+  },
+  {
+    "id": "k_ph_rg_01",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ailesine yaptığı düzenli yardımı sevgilisinden saklamak.",
+      "en": "Hiding regular financial help to their family from their partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "para",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_rg_02",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Düğün takılarını birlikte karar vermeden bozdurmak.",
+      "en": "Cashing in the wedding gold without deciding together."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "dugun",
+      "taki",
+      "para"
+    ]
+  },
+  {
+    "id": "k_ph_rg_03",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ayrı hesap tutup ortak masrafları her ay kuruşu kuruşuna hesaplaşmak.",
+      "en": "Keeping separate accounts and settling shared costs to the penny every month."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "ortak_hesap"
+    ]
+  },
+  {
+    "id": "k_ph_rg_04",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Arkadaşına verdiği borcu sevgilisine sonradan söylemek.",
+      "en": "Telling their partner only afterward about money lent to a friend."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "repair",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "borc"
+    ]
+  },
+  {
+    "id": "k_ph_rg_05",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Her buluşmada hesabı hep aynı kişinin ödemesini beklemek.",
+      "en": "Expecting the same person to pay the bill on every date."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "hesap"
+    ]
+  },
+  {
+    "id": "k_ph_rg_06",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "Ev alırken ailesinin fikrini sevgilisinden önce sormak.",
+      "en": "Asking their family's opinion before their partner's when buying a home."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "ev",
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ph_rg_07",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yan gelir için her akşam ve hafta sonu çalışmak.",
+      "en": "Working every evening and weekend for side income."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "yan_gelir"
+    ]
+  },
+  {
+    "id": "k_ph_rg_08",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Gelecek için birikim yapmayı “daha gencik” diyerek ertelemek.",
+      "en": "Putting off saving for the future because “we're still young.”"
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "para",
+      "gelecek",
+      "emeklilik"
+    ]
+  }
+]

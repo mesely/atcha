@@ -256,6 +256,13 @@ const _packs = <String, AtchaObject>{
   'evlilik': AtchaObject.ring,
   'kiskanclik': AtchaObject.eyes,
   'flortoz': AtchaObject.kissMark,
+  // Türk kültürü paketi (20261009000400_kultur_paketi.sql).
+  'kayin_aile': AtchaObject.houseWithGarden,
+  'sinirlar': AtchaObject.lockedWithKey,
+  'bizim_evde': AtchaObject.couchAndLamp,
+  'dugun_nisan': AtchaObject.bouquet,
+  'gelenek_degerler': AtchaObject.candle,
+  'para_hayat': AtchaObject.shoppingBags,
 };
 
 const _games = <String, AtchaObject>{

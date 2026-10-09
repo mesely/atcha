@@ -1,0 +1,2793 @@
+[
+  {
+    "id": "k_ka_d_01",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailenden gelen hangi geleneği bizim evimizde de yaşatmak isterdin?",
+      "en": "Which tradition from your family would you like us to keep alive in our home too?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_ka_d_02",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken aile yemeklerinde sofrada en çok kim konuşurdu?",
+      "en": "When you were a kid, who talked the most at family dinners?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_d_03",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Kardeşinle ya da bir kuzeninle çocukluktan kalma en komik anın ne?",
+      "en": "What's the funniest childhood moment you share with a sibling or cousin?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "kardes"
+    ]
+  },
+  {
+    "id": "k_ka_d_04",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailemle ilk tanıştığında aklında kalan ilk ayrıntı neydi?",
+      "en": "When you first met my family, what was the first detail that stuck with you?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_d_05",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Annem ya da babamla baş başa kalsan neyi konuşmak isterdin?",
+      "en": "If you were left alone with my mom or dad, what would you want to talk about?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "curiosity",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin"
+    ]
+  },
+  {
+    "id": "k_ka_d_06",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen bizi birlikte görünce en çok neye seviniyor sence?",
+      "en": "What do you think makes your family happiest when they see us together?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "appreciation",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_d_07",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Seni büyütenlerin birbirine davranışından bizim ilişkimize taşımak istediğin bir şey var mı?",
+      "en": "Is there something in how the people who raised you treated each other that you'd like to carry into our relationship?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_ka_d_08",
+    "game_type_id": null,
+    "format": "text",
+    "presentation": "conversation",
+    "tone": "deep",
+    "prompt": {
+      "tr": "Sence ailen ilişkimizi nasıl görüyor, sana bunu en çok ne hissettiriyor?",
+      "en": "How do you think your family sees our relationship, and what makes you feel that most?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_d_09",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Sence ailelerimiz en çok hangi konuda anlaşır?",
+      "en": "What do you think our families would agree on most?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sofra ve yemek konusunda",
+          "en": "Food and the table"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bizi övme konusunda",
+          "en": "Praising the two of us"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Futbol muhabbetinde",
+          "en": "Football talk"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eski günleri anarken",
+          "en": "Reminiscing about the old days"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_d_10",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailene güzel bir haberi genelde nasıl verirsin?",
+      "en": "How do you usually share good news with your family?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen ararım",
+          "en": "I call right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aile grubuna yazarım",
+          "en": "I post it in the family group"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Yüz yüze söylemeyi beklerim",
+          "en": "I wait to tell them face to face"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Birine söylerim, o yayar",
+          "en": "I tell one person and they spread it"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "haber_verme"
+    ]
+  },
+  {
+    "id": "k_ka_d_11",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile yemeğinde sofrada genelde hangi işi üstlenirsin?",
+      "en": "What job do you usually take on at a family dinner?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Tabakları ben taşırım",
+          "en": "I carry the plates"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sohbeti ben açarım",
+          "en": "I get the conversation going"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Çayı ben demlerim",
+          "en": "I brew the tea"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sessizce yemeğimi yerim",
+          "en": "I quietly eat my food"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_d_12",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram ziyaretlerinde en sevdiğin an hangisi?",
+      "en": "What's your favorite moment of holiday visits?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kapıda karşılanmak",
+          "en": "Being greeted at the door"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bayram sofrası",
+          "en": "The holiday table"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Çocukların harçlık sevinci",
+          "en": "The kids' joy over pocket money"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eve dönüş yolu",
+          "en": "The ride back home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_d_13",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelerimizin ilk tanışması nerede olsun isterdin?",
+      "en": "Where would you like our families to meet for the first time?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bizim evde",
+          "en": "At our place"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ailelerden birinin evinde",
+          "en": "At one of our families' homes"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Güzel bir restoranda",
+          "en": "At a nice restaurant"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Bir piknikte, rahat ortamda",
+          "en": "At a relaxed picnic"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_d_14",
+    "game_type_id": null,
+    "format": "choice",
+    "presentation": "question",
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeğenlerle ya da ailedeki çocuklarla vakit geçirirken hangisi sensin?",
+      "en": "When you spend time with nieces, nephews or the kids in the family, which one is you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen oyuna katılırım",
+          "en": "I jump right into the game"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Hep bir hediyeyle giderim",
+          "en": "I always show up with a gift"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Biraz uzaktan izlerim",
+          "en": "I watch from a bit of a distance"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Masal, hikâye anlatırım",
+          "en": "I tell them stories"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "self_disclosure",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "kardes",
+      "yegen"
+    ]
+  },
+  {
+    "id": "k_ka_d_15",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu aralar ailelerimizle görüşme sıklığımız sana nasıl geliyor?",
+      "en": "How does the amount we see our families these days feel to you?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Çok az geliyor",
+        "en": "Too little"
+      },
+      "max": {
+        "tr": "Çok fazla geliyor",
+        "en": "Too much"
+      }
+    },
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "ziyaret"
+    ]
+  },
+  {
+    "id": "k_ka_d_16",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Benim ailemin yanında kendini ne kadar evinde gibi hissediyorsun?",
+      "en": "How at home do you feel around my family?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç hissetmiyorum",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Tamamen evimdeyim",
+        "en": "Completely at home"
+      }
+    },
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "kabul"
+    ]
+  },
+  {
+    "id": "k_ka_d_17",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bu hafta aile işleri seni ne kadar meşgul etti?",
+      "en": "How much did family matters keep you busy this week?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç etmedi",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Epey yordu",
+        "en": "It wore me out"
+      }
+    },
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_d_18",
+    "game_type_id": null,
+    "format": "scale",
+    "presentation": "check_in",
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailenden uzakta olmak bu aralar sana ne kadar ağır geliyor?",
+      "en": "How heavy does being far from your family feel these days?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç ağır gelmiyor",
+        "en": "Not heavy at all"
+      },
+      "max": {
+        "tr": "Çok özlüyorum",
+        "en": "I miss them a lot"
+      }
+    },
+    "risk": "R1",
+    "construct": "self_disclosure",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "memleket",
+      "uzak"
+    ]
+  },
+  {
+    "id": "k_ka_d_19",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangisini seçerdin: ailelerimize yakın küçük bir ev mi, uzakta ama hayalindeki ev mi?",
+      "en": "Which would you pick: a small home close to our families, or your dream home far away?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ailelere yakın küçük bir ev",
+          "en": "A small home near our families"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Uzakta, hayalimdeki ev",
+          "en": "My dream home, far away"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "ev",
+      "uzak"
+    ]
+  },
+  {
+    "id": "k_ka_d_20",
+    "game_type_id": null,
+    "format": "binary",
+    "presentation": "would_you_rather",
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda hangisini seçerdin: bütün akrabaları ilk gün gezmek mi, ziyaretleri bayrama yaymak mı?",
+      "en": "On a holiday, which would you pick: visiting all the relatives on day one, or spreading the visits over the holiday?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hepsini ilk gün gezmek",
+          "en": "All of them on day one"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Ziyaretleri bayrama yaymak",
+          "en": "Spread them over the holiday"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_pr_01",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailenin evinde sana hâlâ çocukmuşsun gibi davranıldığını hissettiren şey ne?",
+      "en": "What at your family's home still makes you feel like you're treated as a kid?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_pr_02",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailemden en kolay kiminle anlaşıyorsun?",
+      "en": "Who in my family do you get along with most easily?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin"
+    ]
+  },
+  {
+    "id": "k_ka_pr_03",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile yemeğinde asla vazgeçemediğin tek yemek hangisi?",
+      "en": "What's the one dish you can never skip at a family meal?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_pr_04",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Çocukken senin evinde asla tartışmaya açılmayan bir ev kuralı neydi?",
+      "en": "What was a house rule in your home growing up that was never up for debate?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "bizim_ev"
+    ]
+  },
+  {
+    "id": "k_ka_pr_05",
+    "game_type_id": "predict",
+    "format": "text",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Önemli bir kararını ailende ilk kime söylersin?",
+      "en": "Who in your family do you tell first about an important decision?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "haber_verme"
+    ]
+  },
+  {
+    "id": "k_ka_pr_06",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen ilişkimiz hakkında en çok neyi sorar?",
+      "en": "What does your family ask about our relationship the most?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ne zaman evleneceğimizi",
+          "en": "When we'll get married"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Birbirimize nasıl davrandığımızı",
+          "en": "How we treat each other"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Ne iş yaptığımızı, nasıl geçindiğimizi",
+          "en": "Our jobs and how we get by"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Pek bir şey sormazlar",
+          "en": "They don't ask much"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "evlilik_baskisi"
+    ]
+  },
+  {
+    "id": "k_ka_pr_07",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda iki aileye ziyaret sırası sence nasıl belirlenmeli?",
+      "en": "How do you think the visiting order between two families should be decided on a holiday?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her yıl sırayla değişmeli",
+          "en": "It should alternate every year"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce en büyüklere gidilmeli",
+          "en": "The eldest should come first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Yol hangisine uygunsa",
+          "en": "Whichever fits the route"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Gün ikiye bölünmeli",
+          "en": "The day should be split in two"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_pr_08",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen evimizin düzenine yorum yapsa ilk tepkin ne olur?",
+      "en": "If your family commented on how we keep our home, what would your first reaction be?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülüp geçerim",
+          "en": "I laugh it off"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Neyi kastettiklerini sorarım",
+          "en": "I ask what they mean"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Burası bizim evimiz derim",
+          "en": "I say this is our home"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sonra sana dert yanarım",
+          "en": "I vent to you later"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "karisma",
+      "ev"
+    ]
+  },
+  {
+    "id": "k_ka_pr_09",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelerimiz ilk kez tanışacak; en çok neyden çekinirsin?",
+      "en": "Our families are meeting for the first time; what are you most nervous about?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sessiz, tuhaf anlardan",
+          "en": "Awkward silences"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yanlış bir şaka yapılmasından",
+          "en": "Someone making the wrong joke"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Yemeğin beğenilmemesinden",
+          "en": "The food not going over well"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiçbir şeyden, rahatım",
+          "en": "Nothing, I'm relaxed"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_pr_10",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailenden uzak bir şehirde yaşamak senin için nasıl olur?",
+      "en": "What would living in a city far from your family be like for you?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Özgürlük gibi gelir",
+          "en": "It would feel like freedom"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir süre güzel, sonra özlerim",
+          "en": "Nice for a while, then I'd miss them"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Zorlanırım ama alışırım",
+          "en": "Hard, but I'd adjust"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Düşünmesi bile zor",
+          "en": "Hard to even imagine"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "memleket",
+      "uzak"
+    ]
+  },
+  {
+    "id": "k_ka_pr_11",
+    "game_type_id": "predict",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile yemeklerinde hangi konu açılınca en çok sıkılırsın?",
+      "en": "Which topic at family dinners bores or bothers you the most?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "İş ve maaş soruları",
+          "en": "Questions about work and salary"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Evlilik ve çocuk soruları",
+          "en": "Questions about marriage and kids"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Kilo ve görünüş yorumları",
+          "en": "Comments on weight and looks"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Eski aile meseleleri",
+          "en": "Old family issues"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "empathic_accuracy",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra",
+      "evlilik_baskisi"
+    ]
+  },
+  {
+    "id": "k_ka_pr_12",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile WhatsApp grubunda ne kadar aktifsin?",
+      "en": "How active are you in the family WhatsApp group?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç yazmam",
+        "en": "I never write"
+      },
+      "max": {
+        "tr": "Grubun neşesi benim",
+        "en": "I'm the life of the group"
+      }
+    },
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp",
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_ka_pr_13",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen senin kararlarına ne kadar karışır?",
+      "en": "How much does your family get involved in your decisions?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç karışmaz",
+        "en": "Not at all"
+      },
+      "max": {
+        "tr": "Her şeye karışır",
+        "en": "In everything"
+      }
+    },
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "karisma"
+    ]
+  },
+  {
+    "id": "k_ka_pr_14",
+    "game_type_id": "predict",
+    "format": "scale",
+    "presentation": null,
+    "tone": "deep",
+    "prompt": {
+      "tr": "“Ailem ilişkimizi onaylamasa da yolumdan dönmem.” Ne kadar katılıyorsun?",
+      "en": "“Even if my family didn't approve of our relationship, I wouldn't back down.” How much do you agree?"
+    },
+    "options": null,
+    "scale_labels": {
+      "min": {
+        "tr": "Hiç katılmıyorum",
+        "en": "Strongly disagree"
+      },
+      "max": {
+        "tr": "Tamamen katılıyorum",
+        "en": "Strongly agree"
+      }
+    },
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "kabul"
+    ]
+  },
+  {
+    "id": "k_ka_tot_01",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda ilk durak: yolu yakın olan mı, en büyüğün evi mi?",
+      "en": "First stop on a holiday: whoever's closest, or the eldest's home?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Yolu yakın olan",
+          "en": "Whoever's closest"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "En büyüğün evi",
+          "en": "The eldest's home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_tot_02",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile sofrasında: sohbet uzasın mı, tatlıdan sonra kalkalım mı?",
+      "en": "At the family table: let the chat run long, or get up after dessert?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sohbet uzasın",
+          "en": "Let the chat run long"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Tatlıdan sonra kalkalım",
+          "en": "Get up after dessert"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_tot_03",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile WhatsApp grubunda: sesli mesaj mı, uzun paragraf mı?",
+      "en": "In the family WhatsApp group: voice message, or a long paragraph?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Sesli mesaj",
+          "en": "Voice message"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Uzun paragraf",
+          "en": "Long paragraph"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp",
+      "sosyal_medya"
+    ]
+  },
+  {
+    "id": "k_ka_tot_04",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kayınlarla ilk ortak tatil: aynı otel mi, aynı şehirde ayrı yerler mi?",
+      "en": "First trip with the in-laws: same hotel, or same city but separate places?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aynı otel",
+          "en": "Same hotel"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aynı şehirde ayrı yerler",
+          "en": "Same city, separate places"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin",
+      "tatil"
+    ]
+  },
+  {
+    "id": "k_ka_tot_05",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelerimizin tanışması: kahvede mi, akşam yemeğinde mi?",
+      "en": "Our families meeting: over coffee, or at dinner?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kahvede",
+          "en": "Over coffee"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akşam yemeğinde",
+          "en": "At dinner"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_tot_06",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelerden uzaktayken: her ay kısa ziyaret mi, yılda iki uzun tatil mi?",
+      "en": "Living far from family: a short visit every month, or two long stays a year?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Her ay kısa ziyaret",
+          "en": "A short visit every month"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yılda iki uzun tatil",
+          "en": "Two long stays a year"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "uzak",
+      "ziyaret"
+    ]
+  },
+  {
+    "id": "k_ka_tot_07",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yeğenlerle bir gün: lunapark mı, evde oyun mu?",
+      "en": "A day with the nieces and nephews: amusement park, or games at home?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Lunapark",
+          "en": "Amusement park"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Evde oyun",
+          "en": "Games at home"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "yegen"
+    ]
+  },
+  {
+    "id": "k_ka_tot_08",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile yemeğinden sonra: bulaşık mı, çay servisi mi?",
+      "en": "After a family dinner: dishes, or serving the tea?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Bulaşık",
+          "en": "Dishes"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Çay servisi",
+          "en": "Serving the tea"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra",
+      "ev_isi"
+    ]
+  },
+  {
+    "id": "k_ka_tot_09",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Yaşatmak istediğimiz gelenek: aşure dağıtmak mı, yılbaşında tombala mı?",
+      "en": "A tradition we'd keep alive: handing out ashure, or bingo on New Year's Eve?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aşure dağıtmak",
+          "en": "Handing out ashure"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Yılbaşında tombala",
+          "en": "Bingo on New Year's Eve"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "shared_meaning",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_ka_tot_10",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Güzel bir haberi ailelere: aynı anda mı, önce biri sonra öbürü mü?",
+      "en": "Good news for our families: tell them at the same time, or one after the other?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Aynı anda",
+          "en": "At the same time"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce biri, sonra öbürü",
+          "en": "One, then the other"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "haber_verme"
+    ]
+  },
+  {
+    "id": "k_ka_tot_11",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hafta sonu daveti: benim ailemle kahvaltı mı, seninkilerle akşam yemeği mi?",
+      "en": "Weekend invite: breakfast with my family, or dinner with yours?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Benim ailemle kahvaltı",
+          "en": "Breakfast with my family"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Seninkilerle akşam yemeği",
+          "en": "Dinner with yours"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin"
+    ]
+  },
+  {
+    "id": "k_ka_tot_12",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Kardeşlerle buluşma: kalabalık bir sofra mı, baş başa bir kahve mi?",
+      "en": "Meeting up with siblings: a big crowded table, or a one-on-one coffee?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Kalabalık bir sofra",
+          "en": "A big crowded table"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Baş başa bir kahve",
+          "en": "A one-on-one coffee"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "kardes"
+    ]
+  },
+  {
+    "id": "k_ka_tot_13",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile evine gidince: gece kalmak mı, akşam dönmek mi?",
+      "en": "Visiting family: stay the night, or head back in the evening?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gece kalmak",
+          "en": "Stay the night"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Akşam dönmek",
+          "en": "Head back in the evening"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "ziyaret"
+    ]
+  },
+  {
+    "id": "k_ka_tot_14",
+    "game_type_id": "this_or_that",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayram tatili: memlekette aileyle mi, ikimiz bir yerlerde mi?",
+      "en": "The holiday break: back home with family, or just the two of us somewhere?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Memlekette aileyle",
+          "en": "Back home with family"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "İkimiz bir yerlerde",
+          "en": "Just us, somewhere"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram",
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_ka_who_01",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz aile grubundaki günaydın görsellerine daha çok kalp atar?",
+      "en": "Which of us hearts more of the good-morning images in the family group?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp"
+    ]
+  },
+  {
+    "id": "k_ka_who_02",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz aile ziyaretinden daha tok döner?",
+      "en": "Which of us comes back from family visits more stuffed?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_who_03",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz yeğenlerle oyunda daha çabuk yorulur?",
+      "en": "Which of us gets tired faster playing with the nieces and nephews?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "yegen"
+    ]
+  },
+  {
+    "id": "k_ka_who_04",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bayram ziyaretinde kolonya ikramını hiç geri çevirmez?",
+      "en": "Which of us never turns down the cologne offered on holiday visits?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_who_05",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz aile sofrasından ilk kalkıp bulaşığa yönelir?",
+      "en": "Which of us is first to leave the family table and head for the dishes?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "sofra",
+      "ev_isi"
+    ]
+  },
+  {
+    "id": "k_ka_who_06",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz bir müjdeyi kendi ailesine daha erken söyleyiverir?",
+      "en": "Which of us is quicker to blurt out good news to their own family?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "haber_verme"
+    ]
+  },
+  {
+    "id": "k_ka_who_07",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz ailelerin tanışma gününde daha çok heyecanlanır?",
+      "en": "Which of us gets more nervous on the day our families meet?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_who_08",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz ailesiyle telefonda daha uzun konuşur?",
+      "en": "Which of us talks longer on the phone with their family?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_who_09",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz aile evinden dönerken bagajı erzakla doldurur?",
+      "en": "Which of us fills the trunk with food supplies when leaving the family home?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "ziyaret"
+    ]
+  },
+  {
+    "id": "k_ka_who_10",
+    "game_type_id": "who_more",
+    "format": "who",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Hangimiz akrabalarda kimin kimin nesi olduğunu daha iyi bilir?",
+      "en": "Which of us knows better who's related to whom in the family?"
+    },
+    "options": null,
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "akraba"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_01",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Partnerinin ailesi seni kabul etmezse ne yaparsın?",
+      "en": "If your partner's family didn't accept you, what would you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Zaman tanır, sabırlı olurum",
+          "en": "I give it time and stay patient"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce partnerimle aramızda konuşurum",
+          "en": "I talk it over with my partner first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Onlarla açık açık konuşmayı denerim",
+          "en": "I try talking openly with them"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Mesafemi korurum",
+          "en": "I keep my distance"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "kabul"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_02",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Partnerinin ailesi senden hayat tarzını değiştirmeni istese ne yaparsın?",
+      "en": "If your partner's family asked you to change your lifestyle, what would you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neyi kastettiklerini anlamaya çalışırım",
+          "en": "I try to understand what they mean"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Sınırımı nazikçe ama net söylerim",
+          "en": "I state my boundary kindly but clearly"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce partnerimin ne düşündüğünü sorarım",
+          "en": "I first ask what my partner thinks"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Küçük şeylerde uyarım, önemlilerde uymam",
+          "en": "I go along on small things, not on big ones"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "karisma"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_03",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramın ilk günü iki aile de sizi öğle yemeğine bekliyor. Ne yaparsın?",
+      "en": "On the first day of the holiday, both families expect you for lunch. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Birine öğlen, öbürüne akşam giderim",
+          "en": "I go to one for lunch, the other for dinner"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bu yıl birine, seneye öbürüne giderim",
+          "en": "One this year, the other next year"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "İki aileyi aynı sofrada toplamayı denerim",
+          "en": "I try to bring both families to one table"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Önce sevgilimle ortak bir karar veririm",
+          "en": "I make a joint decision with my partner first"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_04",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aile grubunda ikinizin fotoğrafı paylaşıldı, yorumlar yağıyor. Ne yaparsın?",
+      "en": "A photo of the two of you was shared in the family group and comments are pouring in. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülen bir emojiyle geçiştiririm",
+          "en": "I brush it off with a laughing emoji"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Teşekkür edip sohbete katılırım",
+          "en": "I say thanks and join the chat"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sevgilime sorup kaldırılmasını isterim",
+          "en": "I check with my partner and ask for it to be removed"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Hiç yazmam, sessiz kalırım",
+          "en": "I don't write anything and stay quiet"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_05",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin annesi yedek anahtarla habersiz gelip evi toplamış. Ne yaparsın?",
+      "en": "Your partner's mom used the spare key to drop by unannounced and tidy your place. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Teşekkür eder, dert etmem",
+          "en": "I thank her and don't make a fuss"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Önce sevgilimle konuşurum",
+          "en": "I talk to my partner first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Nazikçe haber vermesini rica ederim",
+          "en": "I kindly ask her to let us know first"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Anahtar meselesini açarım",
+          "en": "I bring up the key issue"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin",
+      "karisma",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_06",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailen her pazar gelmenizi bekliyor, sevgilin ayda birkaç kez yeter diyor. Ne yaparsın?",
+      "en": "Your family expects you every Sunday; your partner thinks a few times a month is enough. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ortada bir sıklık öneririm",
+          "en": "I suggest something in between"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aileme durumu ben anlatırım",
+          "en": "I explain the situation to my family myself"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bazı pazarlar tek başıma giderim",
+          "en": "I go alone on some Sundays"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimi ikna etmeye çalışırım",
+          "en": "I try to persuade my partner"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "ziyaret"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_07",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailelerin tanıştığı yemekte bir konu yüzünden ortam gerildi. Ne yaparsın?",
+      "en": "At the dinner where your families meet, things get tense over a topic. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Hemen konuyu değiştiririm",
+          "en": "I change the subject right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Çay ve tatlı servisine geçerim",
+          "en": "I move on to serving tea and dessert"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bir espriyle havayı yumuşatırım",
+          "en": "I lighten the mood with a joke"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Karışmam, kendi aralarında çözsünler",
+          "en": "I stay out of it and let them sort it out"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "tanisma"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_08",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Her aile yemeğinde biri “Torun ne zaman?” diye soruyor. Ne yaparsın?",
+      "en": "At every family dinner, someone asks, “When are the grandkids coming?” What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülerek konuyu değiştiririm",
+          "en": "I laugh and change the subject"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "“Zamanı gelince” deyip geçerim",
+          "en": "I say “when the time comes” and move on"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bunun bizim kararımız olduğunu söylerim",
+          "en": "I say it's our decision"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sevgilimle ortak bir cevap belirlerim",
+          "en": "I agree on a shared answer with my partner"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "evlilik_baskisi",
+      "torun"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_09",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin kardeşi evinizde birkaç hafta kalmak istiyor. Ne yaparsın?",
+      "en": "Your partner's sibling wants to stay at your place for a few weeks. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Seve seve kabul ederim",
+          "en": "I happily say yes"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Süreyi baştan netleştiririm",
+          "en": "I pin down how long up front"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Önce sevgilimle baş başa konuşurum",
+          "en": "I talk it over with my partner privately first"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Kısa bir süre için kabul ederim",
+          "en": "I agree to a shorter stay"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "kardes",
+      "misafir"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_10",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin ailesinde herkes oturmadan yemeğe başlanmıyor, sen çoktan bir lokma aldın. Ne yaparsın?",
+      "en": "In your partner's family nobody eats until everyone's seated, and you've already taken a bite. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Gülüp özür dilerim",
+          "en": "I laugh and apologize"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Hiçbir şey olmamış gibi beklerim",
+          "en": "I wait as if nothing happened"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "“Bizim evde böyleydi” diye espri yaparım",
+          "en": "I joke that it's how we did it at home"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Sonra sevgilime diğer kuralları sorarım",
+          "en": "Later I ask my partner about other rules"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R0",
+    "construct": "play",
+    "depth": 1,
+    "cultural_tags": [
+      "kok_aile",
+      "bizim_ev",
+      "sofra"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_11",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Başka bir şehre taşınma fırsatı çıktı ama ailen buna çok üzülecek. Ne yaparsın?",
+      "en": "A chance to move to another city came up, but your family will be really upset. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Önce ikimiz karar veririz, sonra anlatırım",
+          "en": "We decide first, then I tell them"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Aileme önce ben yumuşakça açarım",
+          "en": "I gently bring it up with my family first"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sık sık geleceğimize söz veririm",
+          "en": "I promise we'll visit often"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Fırsatı bırakır, yakın kalırım",
+          "en": "I let it go and stay close"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "uzak",
+      "memleket"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_12",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Güzel haberinizi önce bir aile duydu, öbür aile buna alındı. Ne yaparsın?",
+      "en": "One family heard your good news first, and the other family is hurt. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Arayıp gönlünü alırım",
+          "en": "I call and smooth things over"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bilerek yapmadığımızı anlatırım",
+          "en": "I explain we didn't do it on purpose"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bir dahakine aynı anda söyleriz derim",
+          "en": "I say next time we'll tell both at once"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Büyütmem, zamanla geçer",
+          "en": "I don't make a big deal; it'll pass"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "haber_verme"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_13",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilinin babası seninle pek konuşmuyor, hep kısa cevaplar veriyor. Ne yaparsın?",
+      "en": "Your partner's dad barely talks to you and always gives short answers. What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Ortak bir ilgi alanı ararım",
+          "en": "I look for a shared interest"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Zorlamam, zamana bırakırım",
+          "en": "I don't push; I leave it to time"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Sevgilime nasıl biri olduğunu sorarım",
+          "en": "I ask my partner what he's like"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ben de mesafemi korurum",
+          "en": "I keep my distance too"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "kayin",
+      "kabul"
+    ]
+  },
+  {
+    "id": "k_ka_wwyd_14",
+    "game_type_id": "what_would_you_do",
+    "format": "choice",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Sevgilin, ailenden gelen sevdiğin bir geleneği “gereksiz” buluyor. Ne yaparsın?",
+      "en": "Your partner finds a tradition you love from your family “pointless.” What do you do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "tr": "Neden önemli olduğunu anlatırım",
+          "en": "I explain why it matters to me"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "tr": "Bir kez birlikte denemesini isterim",
+          "en": "I ask them to try it with me once"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "tr": "Bu geleneği kendi başıma sürdürürüm",
+          "en": "I keep the tradition up on my own"
+        }
+      },
+      {
+        "id": "d",
+        "label": {
+          "tr": "Ortada bir yol bulmaya çalışırım",
+          "en": "I try to find a middle ground"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "shared_meaning",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "gelenek"
+    ]
+  },
+  {
+    "id": "k_ka_rg_01",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "İlişkinizle ilgili bir haberi sevgiline sormadan aile grubunda paylaşmak.",
+      "en": "Sharing news about your relationship in the family group without asking your partner."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_ka_rg_02",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Aranızdaki bir tartışmayı ailesine ayrıntısıyla anlatmak.",
+      "en": "Telling their family about an argument between you two in detail."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile",
+      "mahremiyet"
+    ]
+  },
+  {
+    "id": "k_ka_rg_03",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailesinin fikrini almadan büyük bir karar vermemek.",
+      "en": "Never making a big decision without getting their family's opinion."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_rg_04",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Seni aile grubuna eklemeden önce onayını almak.",
+      "en": "Asking for your OK before adding you to the family group."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "whatsapp"
+    ]
+  },
+  {
+    "id": "k_ka_rg_05",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Her anlaşmazlıkta “Bizim evde böyle yapılır” demek.",
+      "en": "Saying “This is how we do it in my family” in every disagreement."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile",
+      "bizim_ev"
+    ]
+  },
+  {
+    "id": "k_ka_rg_06",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Bayramda hangi aileye önce gidileceğini her yıl birlikte konuşmak.",
+      "en": "Deciding together every year which family to visit first on the holiday."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "family_boundaries",
+    "depth": 2,
+    "cultural_tags": [
+      "kok_aile",
+      "bayram"
+    ]
+  },
+  {
+    "id": "k_ka_rg_07",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailesinin yanındayken seni sohbete hiç dahil etmemek.",
+      "en": "Never including you in the conversation when you're with their family."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R1",
+    "construct": "responsiveness",
+    "depth": 3,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  },
+  {
+    "id": "k_ka_rg_08",
+    "game_type_id": "red_green",
+    "format": "binary",
+    "presentation": null,
+    "tone": "light",
+    "prompt": {
+      "tr": "Ailesiyle aranızdaki bir sorunu seninle konuşmadan onlarla çözmeye çalışmak.",
+      "en": "Trying to solve an issue between you and their family with them, without talking to you first."
+    },
+    "options": [
+      {
+        "id": "red",
+        "label": {
+          "tr": "Kırmızı bayrak",
+          "en": "Red flag"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "tr": "Yeşil bayrak",
+          "en": "Green flag"
+        }
+      }
+    ],
+    "scale_labels": null,
+    "risk": "R2",
+    "construct": "family_boundaries",
+    "depth": 4,
+    "cultural_tags": [
+      "kok_aile"
+    ]
+  }
+]

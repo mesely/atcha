@@ -10,8 +10,8 @@ abstract final class SeedPlayContent {
       'id': 'gunluk',
       'title': {'tr': 'Günlük', 'en': 'Daily'},
       'description': {
-        'tr': 'Her gün tek bir soru. Küçük başlar, zamanla derinleşir.',
-        'en': 'One question a day. Starts small, goes deeper over time.',
+        'tr': 'Her gün başka bir bahane: bir soru, küçük bir tahmin, kısa bir sohbet.',
+        'en': 'A new reason each day: a question, a little prediction, a short conversation.',
       },
       'tone': 'light',
       'is_premium': false,
@@ -78,8 +78,8 @@ abstract final class SeedPlayContent {
       'id': 'birlikte_yasam',
       'title': {'tr': 'Birlikte Yaşam', 'en': 'Living Together'},
       'description': {
-        'tr': 'Bulaşıklar, kombi ayarı ve kişisel alan: ortak evin küçük meseleleri.',
-        'en': 'Dishes, the thermostat and personal space: the small stuff of a shared home.',
+        'tr': 'Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.',
+        'en': 'What would living together be like? Sleep, guests, chores and time to yourselves.',
       },
       'tone': 'light',
       'is_premium': true,
@@ -122,8 +122,8 @@ abstract final class SeedPlayContent {
       'id': 'para',
       'title': {'tr': 'Para', 'en': 'Money'},
       'description': {
-        'tr': 'Harcamak, biriktirmek ve hesabı kim öder meselesi.',
-        'en': 'Spending, saving and the question of who pays.',
+        'tr': 'Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.',
+        'en': 'Small treats, different budgets and shared spending.',
       },
       'tone': 'deep',
       'is_premium': true,
@@ -144,8 +144,8 @@ abstract final class SeedPlayContent {
       'id': 'kariyer',
       'title': {'tr': 'Kariyer', 'en': 'Career'},
       'description': {
-        'tr': 'İş, hırs, denge ve şehir değiştirme ihtimali.',
-        'en': 'Work, ambition, balance and the chance of moving cities.',
+        'tr': 'İş, okul, yoğun haftalar ve planları birbirine uydurmak.',
+        'en': 'Work, school, busy weeks and fitting your plans together.',
       },
       'tone': 'deep',
       'is_premium': true,
@@ -181,8 +181,74 @@ abstract final class SeedPlayContent {
         'en': 'A little bold, a little shy. Only if you both want it.',
       },
       'tone': 'flirty',
-      'is_premium': true,
+      'is_premium': false,
       'art': 'wine',
+    },
+    {
+      'id': 'kayin_aile',
+      'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+      'description': {
+        'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
+        'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
+      },
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'tea',
+    },
+    {
+      'id': 'sinirlar',
+      'title': {'tr': 'Sınırlar & Kıskançlık', 'en': 'Boundaries & Jealousy'},
+      'description': {
+        'tr': 'Telefon, sosyal medya, arkadaşlar ve kendi alanın: neyin bize iyi geldiğini konuşun.',
+        'en': 'Phones, social media, friends and your own space: talk about what works for you.',
+      },
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'book',
+    },
+    {
+      'id': 'bizim_evde',
+      'title': {'tr': 'Bizim Evde', 'en': 'At Home, Turkish Style'},
+      'description': {
+        'tr': 'Çay, kahvaltı, misafir, ev işleri ve kumanda: ev hayatının küçük meseleleri.',
+        'en': 'Tea, breakfast, guests, chores and the remote: the small matters of home life.',
+      },
+      'tone': 'light',
+      'is_premium': false,
+      'art': 'cooking',
+    },
+    {
+      'id': 'dugun_nisan',
+      'title': {'tr': 'Söz, Nişan, Düğün', 'en': 'Engagement & Wedding'},
+      'description': {
+        'tr': 'Kız istemeden halaya, hayalinizdeki ya da yaşadığınız düğün üzerine.',
+        'en': 'From the proposal visit to the halay: the wedding you dream of or remember.',
+      },
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'dance',
+    },
+    {
+      'id': 'gelenek_degerler',
+      'title': {'tr': 'Gelenekler & Değerler', 'en': 'Traditions & Values'},
+      'description': {
+        'tr': 'Bayramlar, memleket, inançlar ve çocuklarımıza aktarmak istediklerimiz.',
+        'en': 'Holidays, hometowns, beliefs and what we want to pass on.',
+      },
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'dessert',
+    },
+    {
+      'id': 'para_hayat',
+      'title': {'tr': 'Para & Hayat Düzeni', 'en': 'Money & Life'},
+      'description': {
+        'tr': 'Hesap, birikim, ev, iş ve aile: suçlamadan, birlikte konuşmak için.',
+        'en': 'Bills, savings, home, work and family: to talk it through together, without blame.',
+      },
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'gift',
     },
   ];
 
@@ -220,8 +286,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Birinci tur', 'en': 'Round one'},
           'body': {
-            'tr': 'Biriniz başlasın ve ilk şeyi söylesin. Diğeri yalnızca "teşekkür ederim" desin; açıklama yok, "yok canım" yok. Sonra yer değiştirin.',
-            'en': 'One of you starts with the first thing. The other just says "thank you": no explaining, no brushing it off. Then switch.',
+            'tr': 'Biriniz ilk küçük şeyi söylesin, diğeri dinlesin. Sonra sırayı değiştirin. Aramada ya da sesli mesajla da olur.',
+            'en': 'One of you names the first small thing while the other listens. Then switch turns. A call or voice messages work too.',
           },
         },
         {
@@ -273,10 +339,10 @@ abstract final class SeedPlayContent {
         {
           'position': 1,
           'kind': 'together',
-          'title': {'tr': 'Gül, diken, tomurcuk', 'en': 'Rose, thorn, bud'},
+          'title': {'tr': 'Günün üç anı', 'en': 'Three moments of the day'},
           'body': {
-            'tr': 'Sırayla üç şey anlatın: günün güzel anı (gül), zor anı (diken) ve yarın için heyecanla beklediğin bir şey (tomurcuk). Dinleyen sadece dinlesin.',
-            'en': 'Take turns sharing three things: the best moment of the day (rose), the hard one (thorn) and something you\'re looking forward to tomorrow (bud). The listener just listens.',
+            'tr': 'Sırayla günün güzel bir anını, zor bir anını ve yarın beklediğiniz bir şeyi anlatın. İsterseniz aramada ya da sesli mesajla yapın.',
+            'en': 'Take turns sharing a good moment, a hard moment and something you are looking forward to tomorrow. A call or voice messages work too.',
           },
           'timer_seconds': 240,
         },
@@ -290,7 +356,7 @@ abstract final class SeedPlayContent {
           'format': 'scale',
           'scale_labels': {
             'min': {'tr': 'Tükendim', 'en': 'Drained'},
-            'max': {'tr': 'Doluyum', 'en': 'Full of it'},
+            'max': {'tr': 'Enerjim yerinde', 'en': 'Feeling energetic'},
           },
         },
         {
@@ -326,8 +392,8 @@ abstract final class SeedPlayContent {
           'position': 0,
           'kind': 'answer',
           'prompt': {
-            'tr': 'Beni ilk kez gördüğün anı tek cümleyle anlat.',
-            'en': 'Describe the first time you saw me in one sentence.',
+            'tr': 'İlk konuşmamızdan aklında kalan bir ayrıntı ne?',
+            'en': 'What detail do you remember from our first conversation?',
           },
           'format': 'text',
         },
@@ -372,8 +438,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Hikâyeyi tamamlayın', 'en': 'Fill in the story'},
           'body': {
-            'tr': 'Cevaplar açılınca sırayla ilk ayınızdan aklınızda kalan üç sahneyi anlatın. Birinin hatırladığını diğeri hiç hatırlamıyorsa, o sahneyi birlikte yeniden kurun.',
-            'en': 'Once the answers open, take turns telling three scenes you remember from your first month. If one of you remembers something the other doesn\'t, rebuild that scene together.',
+            'tr': 'Cevaplar açılınca başlangıcınızdan birer sahne anlatın. Biriniz farklı hatırlıyorsa onun anlattığını da dinleyin; aynı hatırlamak zorunda değilsiniz.',
+            'en': 'Once answers open, each tell a scene from your beginning. Listen if you remember it differently; you do not have to agree.',
           },
         },
         {
@@ -400,8 +466,8 @@ abstract final class SeedPlayContent {
         'en': 'Listening without interrupting, then saying what you heard.',
       },
       'intro': {
-        'tr': 'Çoğu tartışma kimin haklı olduğundan değil, kimsenin kendini duyulmuş hissetmemesinden büyür. Bu alıştırma basit: biri anlatır, diğeri sadece dinler.',
-        'en': 'Most arguments grow not from who\'s right, but from nobody feeling heard. This exercise is simple: one talks, the other only listens.',
+        'tr': 'Bu akşam birbirinize iki dakika ayırın. Biriniz anlatsın, diğeri araya girmeden dinlesin; sonra sıra değişsin. Yan yana ya da aramada deneyebilirsiniz.',
+        'en': 'Give each other two minutes tonight. One talks while the other listens without interrupting, then switch. Try it together or on a call.',
       },
       'minutes': 10,
       'tone': 'light',
@@ -440,8 +506,8 @@ abstract final class SeedPlayContent {
           'position': 3,
           'kind': 'answer',
           'prompt': {
-            'tr': 'Dinlenirken sana en çok ne iyi geldi?',
-            'en': 'While you were being listened to, what felt best?',
+            'tr': 'Sözün kesilmeden dinlenmek sana nasıl geldi?',
+            'en': 'How did it feel to be listened to without interruption?',
           },
           'format': 'text',
         },
@@ -482,8 +548,8 @@ abstract final class SeedPlayContent {
           'position': 0,
           'kind': 'read',
           'body': {
-            'tr': 'Küçük söz, bir hafta içinde kolayca tutulabilecek bir şeydir: "Çarşamba akşamı yemeği ben yaparım", "Öğle arasında bir kez ararım". Ölçüsü basit: söylerken gülümsetiyorsa doğru boyuttadır.',
-            'en': 'A small promise is something easy to keep within a week: "I\'ll cook on Wednesday evening", "I\'ll call you once at lunch". The test is simple: if it makes you smile to say it, it\'s the right size.',
+            'tr': 'Bu hafta gerçekten yapabileceğiniz küçük bir şey düşünün: bir arama, bir işi üstlenmek ya da beraber bir mola. İkinizin de zamanına uysun.',
+            'en': 'Think of a small thing you can actually do this week: a call, taking on a task or a break together. Make it fit both your schedules.',
           },
         },
         {
@@ -615,8 +681,8 @@ abstract final class SeedPlayContent {
           'kind': 'read',
           'title': {'tr': 'Önce bir kural', 'en': 'One rule first'},
           'body': {
-            'tr': 'Bu rehberde kimin haklı olduğunu konuşmuyoruz. Amaç, ikinizin de nasıl hissettiğini anlamak. Suçlayan cümleler yerine kendinizden söz edin: "Sen hep…" yerine "Ben … hissettim".',
-            'en': 'This guide isn\'t about who was right. The aim is to understand how you each felt. Speak about yourself instead of blaming: not "You always…" but "I felt…".',
+            'tr': 'İkiniz de sakinleştiyseniz başlayın. Sırayla o anı kendi gözünüzden anlatın. Konuşmak için hazır değilseniz başka bir zaman seçin.',
+            'en': 'Begin if you have both calmed down. Take turns describing the moment from your own perspective. If you are not ready to talk, choose another time.',
           },
         },
         {
@@ -642,8 +708,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Duyduğunu söyle', 'en': 'Say what you heard'},
           'body': {
-            'tr': 'Cevaplar açılınca sırayla partnerinin cevabını kendi cümlelerinle tekrar et: "Senin için zor olan…". Katılmasan da anladığını göstermen yeter.',
-            'en': 'Once the answers open, take turns repeating your partner\'s answer in your own words: "What was hard for you was…". Even if you disagree, it\'s enough to show you understood.',
+            'tr': 'Cevaplar açılınca duyduğunuzdan bir cümleyi kendi sözlerinizle söyleyin. Eksik anladıysanız sorun. Bunu aramada da yapabilirsiniz.',
+            'en': 'Once answers open, put one thing you heard into your own words. Ask if you missed anything. You can do this on a call too.',
           },
         },
         {
@@ -727,16 +793,16 @@ abstract final class SeedPlayContent {
       'pack_id': 'romantik',
       'category': 'appreciation',
       'title': {
-        'tr': 'Sevildiğini nasıl hissedersin?',
-        'en': 'How do you feel loved?',
+        'tr': 'Küçük şeyler gözden kaçmasın',
+        'en': 'Do not miss the small things',
       },
       'subtitle': {
-        'tr': 'Sevgiyi gösterme ve hissetme biçimlerinizi yan yana koyun.',
-        'en': 'Put the ways you each show and feel love side by side.',
+        'tr': 'Son günlerde birbiriniz için yaptıklarınızı hatırlayın.',
+        'en': 'Remember what you have done for each other recently.',
       },
       'intro': {
-        'tr': 'Kimi bir sarılmayla, kimi bulaşıkları yıkanmış bir mutfakla sevildiğini hisseder. Çoğumuz sevgiyi kendi hissettiğimiz gibi gösteririz. Bu rehber ikinizin biçimini yan yana koyuyor.',
-        'en': 'Some people feel loved with a hug, others with a kitchen where the dishes are done. Most of us show love the way we feel it. This guide puts your two ways side by side.',
+        'tr': 'Bazen bir işi kolaylaştırmak ya da tam zamanında mesaj atmak akılda kalır. Bu akşam son günlerin küçük jestlerini konuşun.',
+        'en': 'Sometimes making a task easier or sending a message at the right time stays with you. Talk about those recent little gestures tonight.',
       },
       'minutes': 10,
       'tone': 'light',
@@ -747,100 +813,35 @@ abstract final class SeedPlayContent {
           'position': 0,
           'kind': 'answer',
           'prompt': {
-            'tr': 'Hangisi seni daha çok sevilmiş hissettirir?',
-            'en': 'Which makes you feel most loved?',
+            'tr': 'Son günlerde yaptığım hangi küçük şey hoşuna gitti?',
+            'en': 'What small thing I did recently did you like?',
           },
-          'format': 'choice',
-          'options': [
-            {
-              'id': 'a',
-              'label': {'tr': 'Güzel bir söz', 'en': 'Kind words'},
-            },
-            {
-              'id': 'b',
-              'label': {
-                'tr': 'Kesintisiz, birlikte geçen zaman',
-                'en': 'Undivided time together',
-              },
-            },
-            {
-              'id': 'c',
-              'label': {
-                'tr': 'Bir işini benim üstlenmem',
-                'en': 'Me taking something off your plate',
-              },
-            },
-            {
-              'id': 'd',
-              'label': {
-                'tr': 'Küçük bir hediye ya da sürpriz',
-                'en': 'A small gift or surprise',
-              },
-            },
-            {
-              'id': 'e',
-              'label': {'tr': 'Sarılmak, dokunmak', 'en': 'A hug, a touch'},
-            },
-          ],
+          'format': 'text',
         },
         {
           'position': 1,
           'kind': 'answer',
           'prompt': {
-            'tr': 'Sen sevgini en çok nasıl gösterirsin?',
-            'en': 'How do you show your love most?',
+            'tr': 'Beni düşündüğün için son yaptığın şey neydi?',
+            'en': 'What was the last thing you did because you were thinking of me?',
           },
-          'format': 'choice',
-          'options': [
-            {
-              'id': 'a',
-              'label': {'tr': 'Güzel bir sözle', 'en': 'With kind words'},
-            },
-            {
-              'id': 'b',
-              'label': {
-                'tr': 'Birlikte zaman ayırarak',
-                'en': 'By making time together',
-              },
-            },
-            {
-              'id': 'c',
-              'label': {
-                'tr': 'Bir işini üstlenerek',
-                'en': 'By taking something off your plate',
-              },
-            },
-            {
-              'id': 'd',
-              'label': {
-                'tr': 'Küçük bir hediye ya da sürprizle',
-                'en': 'With a small gift or surprise',
-              },
-            },
-            {
-              'id': 'e',
-              'label': {
-                'tr': 'Sarılarak, dokunarak',
-                'en': 'With a hug, a touch',
-              },
-            },
-          ],
+          'format': 'text',
         },
         {
           'position': 2,
           'kind': 'together',
           'title': {'tr': 'Karşılaştırın', 'en': 'Compare'},
           'body': {
-            'tr': 'Cevaplar açılınca bakın: sizi sevilmiş hissettiren şeyle sevginizi gösterme biçiminiz aynı mı? Farklıysa, ikiniz de geçen haftadan birer örnek verin.',
-            'en': 'Once the answers open, look: is what makes you feel loved the same as the way you show love? If not, each give an example from last week.',
+            'tr': 'Cevapları okuyunca o anların hikâyesini anlatın. Birinizin küçük sandığı bir şey öbürü için günün güzel anı olmuş olabilir.',
+            'en': 'Read the answers and tell the stories of those moments. Something one of you thought tiny may have been the other’s bright spot.',
           },
         },
         {
           'position': 3,
           'kind': 'answer',
           'prompt': {
-            'tr': 'Bu hafta partnerine, onun sevdiği biçimde göstereceğin bir şey?',
-            'en': 'Something you\'ll show your partner this week, in the way they love?',
+            'tr': 'Bu hafta benim için yapmak istediğin küçük bir şey ne?',
+            'en': 'What small thing would you like to do for me this week?',
           },
           'format': 'text',
         },
@@ -852,8 +853,9 @@ abstract final class SeedPlayContent {
       'category': 'communication',
       'title': {'tr': 'Para hakkında rahatça', 'en': 'Talking money, calmly'},
       'subtitle': {
-        'tr': 'Harcamak, biriktirmek ve hesabı kim öder üzerine sakin bir sohbet.',
-        'en': 'A calm chat about spending, saving and who pays.',
+        'tr': 'Harcama, birikim ve hesabı paylaşmak üzerine sakin bir sohbet.',
+        'en':
+            'A calm conversation about spending, saving and sharing the bill.',
       },
       'intro': {
         'tr': 'Para, çiftlerin en çok düşünüp en az konuştuğu konulardan biri. Burada rakam yok; sadece alışkanlıklar ve hisler var.',
@@ -948,8 +950,8 @@ abstract final class SeedPlayContent {
         'en': 'Family ties, boundaries and holiday plans.',
       },
       'intro': {
-        'tr': 'İki kişi bir araya gelince iki aile de bir şekilde hayata girer. Bu rehber kimin ailesinin "doğru" yaptığını değil, sizin ne istediğinizi konuşmak için.',
-        'en': 'When two people come together, two families come along in some way. This guide isn\'t about whose family does it "right", but about what you two want.',
+        'tr': 'Aileyle yakınlık herkes için aynı değil. Ziyaretleri, özel konuları ve kendi planlarınızı nasıl konuşmak istediğinize on dakika ayırın.',
+        'en': 'Closeness with family differs for everyone. Take ten minutes to talk about visits, private matters and your own plans.',
       },
       'minutes': 12,
       'tone': 'deep',
@@ -979,8 +981,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Bayram sorusu', 'en': 'The holiday question'},
           'body': {
-            'tr': 'Bir sonraki bayramı ya da uzun tatili düşünün. Sırayla kendi ideal planınızı anlatın: kiminle, ne kadar, ne yaparak. Sonra ikisinin ortasını bulun.',
-            'en': 'Think about the next bayram or long holiday. Take turns describing your ideal plan: with whom, for how long, doing what. Then find the middle ground.',
+            'tr': 'Bir tatil ya da aile ziyareti düşünün. Her biriniz ne kadar zaman ayırmak istediğinizi anlatın. Aileyle görüşmek istemiyorsanız bunu da söyleyebilirsiniz. İkinize uyan bir plan arayın.',
+            'en': 'Think of a holiday or family visit. Each say how much time you would like to set aside. You can also say if you do not want to see family. Look for a plan that fits you both.',
           },
         },
         {
@@ -1007,8 +1009,8 @@ abstract final class SeedPlayContent {
         'en': 'Talk about who minds what, without judgment.',
       },
       'intro': {
-        'tr': 'Biraz kıskançlık çoğu ilişkide vardır. Onu konuşulabilir kılmak büyümesini engeller. Burada doğru cevap yok; merak var.',
-        'en': 'A little jealousy shows up in most relationships. Making it something you can talk about keeps it from growing. There are no right answers here, only curiosity.',
+        'tr': 'Eski fotoğraflar, beğeniler, yeni arkadaşlar… Hangisi aklınıza takılıyor, hangisi takılmıyor? Birbirinizin sınırlarını sakin bir zamanda konuşun.',
+        'en': 'Old photos, likes, new friends: what bothers you and what does not? Talk about your boundaries at a calm moment.',
       },
       'minutes': 12,
       'tone': 'deep',
@@ -1220,8 +1222,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Bir haftalık takas', 'en': 'A one-week swap'},
           'body': {
-            'tr': 'Cevaplar açılınca, birinizin sevmediği işi diğeri üstlenebilir mi bakın. Bir haftalık deneme takası yapın.',
-            'en': 'Once the answers open, see whether one of you could take on the chore the other dislikes. Try a one-week swap.',
+            'tr': 'Birlikte yaşıyorsanız bu hafta için tek bir işi paylaşmayı deneyin. Yaşamıyorsanız ileride nasıl bölüşmek istediğinizi konuşun. İşin takibini kimin yapacağını da düşünün.',
+            'en': 'If you live together, try sharing one task this week. If you do not, discuss how you would divide it in the future. Include who keeps track of it.',
           },
         },
       ],
@@ -1334,8 +1336,8 @@ abstract final class SeedPlayContent {
           'position': 0,
           'kind': 'read',
           'body': {
-            'tr': 'Bir mum yakın ya da ışıkları kısın. Telefonlar başka odada. Burada acelesi olan hiçbir şey yok.',
-            'en': 'Light a candle or dim the lights. Phones in another room. Nothing here is in a hurry.',
+            'tr': 'Yan yanaysanız rahat bir köşe seçin; uzaktaysanız aramayı açın. Bildirimleri sessize alın. İkiniz de istediğiniz adımı deneyin, istemediğinizde geçin.',
+            'en': 'Choose a comfortable spot together, or open a call if apart. Silence notifications. Try the steps you both want, and skip any you do not.',
           },
         },
         {
@@ -1352,8 +1354,8 @@ abstract final class SeedPlayContent {
           'kind': 'together',
           'title': {'tr': 'Bir dakika', 'en': 'One minute'},
           'body': {
-            'tr': 'Bir dakika boyunca konuşmadan birbirinizin gözlerine bakın. Gülmek serbest.',
-            'en': 'For one minute, look into each other\'s eyes without speaking. Laughing is allowed.',
+            'tr': 'İsterseniz bir dakika birbirinize bakın; aramada da olur. Gülmek ya da daha kısa tutmak serbest.',
+            'en': 'If you like, look at each other for a minute; a call works too. Laugh or keep it shorter if you prefer.',
           },
           'timer_seconds': 60,
         },
@@ -1373,6 +1375,1346 @@ abstract final class SeedPlayContent {
           'body': {
             'tr': 'Akşamı, partnerine onu neden sevdiğini tek bir cümleyle söyleyerek bitirin.',
             'en': 'End the evening by telling your partner, in one sentence, why you love them.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_telefon_molasi',
+      'pack_id': 'iletisim',
+      'category': 'ritual',
+      'title': {'tr': 'Ekrana küçük bir ara', 'en': 'A short screen break'},
+      'subtitle': {
+        'tr': 'Beş dakika, tek sohbet.',
+        'en': 'Five minutes, one conversation.',
+      },
+      'intro': {
+        'tr': 'Bu akşam beş dakikalığına başka bildirimleri susturup birbirinize dönün.',
+        'en': 'Silence other notifications for five minutes tonight and turn to each other.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'letter',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Birinizin acil bir iş beklemediği saati seçin. Yan yana ya da aramada başlayabilirsiniz.',
+            'en': 'Choose a time neither is waiting for something urgent. Begin together or on a call.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Birlikteyken telefonu en çok hangi anda eline alıyorsun?',
+            'en': 'When do you most often pick up your phone while together?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Telefonsuz beş dakikada ne yapmak istersin?',
+            'en': 'What would you like to do in five minutes without phones?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Yan yanaysanız telefonu kenara koyun; uzaktaysanız sadece arama açık kalsın. Beş dakika bir konu konuşun, sonra bunun hangi saatte kolay olacağını seçin.',
+            'en': 'Put phones aside together; if apart, keep only the call open. Talk about one topic for five minutes, then choose a time this would be easy.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_hafta_plani',
+      'pack_id': 'gunluk',
+      'category': 'ritual',
+      'title': {
+        'tr': 'Takvimde bize de yer var',
+        'en': 'Room for us in the calendar',
+      },
+      'subtitle': {
+        'tr': 'Küçük planı takvime yazalım.',
+        'en': 'Put a little plan on the calendar.',
+      },
+      'intro': {
+        'tr': 'Bu haftaya ikinizin de yapabileceği küçük bir plan ekleyin.',
+        'en': 'Add one little plan you can both make this week.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': false,
+      'art': 'coffee',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Takvimlerinizi açın. Önce boş saatleri bulun; etkinliği sonra seçebilirsiniz.',
+            'en': 'Open your calendars. Find free times first; choose the activity later.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu hafta gerçekten boş olduğun zaman ne?',
+            'en': 'When are you actually free this week?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'O zamanda birlikte ne yapmak istersin?',
+            'en': 'What would you like us to do then?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Cevaplara bakıp bir ortak saat seçin. Yan yana bir buluşma ya da kısa bir arama olsun; takvime yazın.',
+            'en': 'Choose one shared time from your answers. Make it a date together or a short call and put it in the calendar.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_yogun_hafta',
+      'pack_id': 'kariyer',
+      'category': 'conversation',
+      'title': {
+        'tr': 'Bu hafta sende neler var?',
+        'en': 'What is on your plate this week?',
+      },
+      'subtitle': {
+        'tr': 'İş, ders ve aradaki boşluklar.',
+        'en': 'Work, study and the gaps between.',
+      },
+      'intro': {
+        'tr': 'Yoğun haftanızın başında birbirinizin programını on dakikada öğrenin.',
+        'en': 'Learn about each other’s schedule in ten minutes at the start of a busy week.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'book',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Bu haftanın programını önünüze alın. İş, ders ve diğer sorumlulukların hepsi sayılır.',
+            'en': 'Have this week’s schedule handy. Work, study and other responsibilities all count.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu haftanın en yoğun günü hangisi, neden?',
+            'en': 'What is your busiest day this week, and why?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'O gün benden isteyeceğin küçük yardım ne?',
+            'en': 'What small help would you ask me for that day?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Birinizin yoğun gününde öbürünün yapabileceği tek bir kolaylık seçin. Ders, mesai ya da bakım işi olabilir; aramada da konuşabilirsiniz.',
+            'en': 'Choose one small way to help on the other’s busy day. It may be study, work or caregiving; a call works too.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_uygun_butce',
+      'pack_id': 'para',
+      'category': 'communication',
+      'title': {'tr': 'İkimize uyan bütçe', 'en': 'A budget that fits us both'},
+      'subtitle': {
+        'tr': 'Pahalı geleni rahatça söylemek.',
+        'en': 'Say comfortably when it feels expensive.',
+      },
+      'intro': {
+        'tr': 'Bir plan pahalı geliyorsa bunu söylemenin rahat bir yolunu birlikte bulun.',
+        'en': 'Find a comfortable way to say when a plan feels too expensive.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'market',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Küçük bir dışarı çıkma planını düşünün. Rakam söylemek istemezseniz uygun, biraz pahalı gibi tariflerle başlayın.',
+            'en': 'Think of a small outing. If you do not want to name figures, start with descriptions like affordable or a little expensive.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir planın bütçemi aştığını sana nasıl söylemek isterim?',
+            'en': 'How would I like to tell you a plan is over my budget?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu ay ikimize iyi gelecek uygun fiyatlı plan ne?',
+            'en': 'What affordable plan would feel good for us this month?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'İkinizin rahat ettiği bir plan seçin. Kimin ne kadar kazandığını açıklamak şart değil. Biriniz vazgeçmek isterse daha sade bir seçenek bulun.',
+            'en': 'Choose a plan both feel comfortable with. No need to disclose income. If either wants to opt out, find a simpler option.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_yeniden_mesaj',
+      'pack_id': 'iletisim',
+      'category': 'repair',
+      'title': {
+        'tr': 'Mesajı yeniden okuyalım',
+        'en': 'Let us reread the message',
+      },
+      'subtitle': {
+        'tr': 'O cümlede ne demek istedin?',
+        'en': 'What did you mean in that sentence?',
+      },
+      'intro': {
+        'tr': 'Bir mesaj yanlış anlaşıldıysa ikiniz de sakinleşince kısa bir konuşma açın.',
+        'en': 'If a message was misunderstood, start a short conversation once you are both calm.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'letter',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'İkiniz de hazır değilseniz bekleyin. Hazırsanız sadece yanlış anlaşılan bir cümleyi seçin, bütün geçmişi açmak gerekmiyor.',
+            'en': 'Wait if either of you is not ready. Otherwise choose just one misunderstood sentence; no need to revisit everything.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Mesajda aslında söylemek istediğin şey neydi?',
+            'en': 'What did you actually want to say in the message?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Cevabı okurken hangi ayrıntıyı kaçırmış olabilirsin?',
+            'en': 'What detail might you have missed while reading the reply?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Sırayla birer cümleyle ne anladığınızı söyleyin. Hâlâ konuşmak istemiyorsanız sonraki zamanı seçin; kısa bir arama da olur.',
+            'en': 'Take turns saying what you understood in one sentence. If you do not want to talk yet, choose a later time; a short call works too.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_arama_enerjisi',
+      'pack_id': 'uzak_mesafe',
+      'category': 'communication',
+      'title': {
+        'tr': 'Her arama uzun olmak zorunda değil',
+        'en': 'Not every call has to be long',
+      },
+      'subtitle': {
+        'tr': 'Kısa mesaj da yakınlık olabilir.',
+        'en': 'A short message can feel close too.',
+      },
+      'intro': {
+        'tr': 'Uzaktayken haberleşmenin ikinizi de yormayan biçimini bulun.',
+        'en': 'Find a way of keeping in touch from afar that does not tire either of you.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'videocall',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Yoğun bir günü ve rahat bir günü düşünün. İkisinde de aynı uzunlukta arama yapmak zorunda değilsiniz.',
+            'en': 'Think of a busy day and an easy day. Calls need not be equally long on both.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Yorgunken hangi haberleşme sana kolay geliyor?',
+            'en': 'What way of keeping in touch feels easy when tired?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Uzun bir konuşma için sana en uygun zaman hangisi?',
+            'en':
+                'When is the best time for you to have a longer conversation?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Yoğun gün ve boş gün için birer seçenek belirleyin. Bir gün aramamak da olabilir; kararınızı sonraki hafta yeniden konuşun.',
+            'en': 'Choose an option for busy days and free days. Skipping a call can be an option too; revisit it next week.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_aile_daveti',
+      'pack_id': 'aile',
+      'category': 'communication',
+      'title': {
+        'tr': 'Davet geldi, planımız ne?',
+        'en': 'An invitation arrived; what is our plan?',
+      },
+      'subtitle': {'tr': 'Önce bizim takvimimiz.', 'en': 'Our calendar first.'},
+      'intro': {
+        'tr': 'Bir aile davetini kabul etmeden önce kendi takviminize birlikte bakın.',
+        'en': 'Look at your own calendars together before accepting a family invitation.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'breakfast',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Gerçek ya da olası bir davet seçin. Aileyle görüşmek istemiyorsanız başka bir yakınınızın davetini düşünebilirsiniz.',
+            'en': 'Choose a real or possible invitation. If you do not want to see family, consider another loved one’s invitation.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu ziyarette ne kadar kalmak sana rahat gelir?',
+            'en': 'How long would you feel comfortable staying for this visit?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr':
+                'Gitmek istemediğin bir gün olsa bunu nasıl söylemek istersin?',
+            'en': 'How would you like to say if there were a day you did not want to go?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Görüşmek istiyorsanız bir ziyaret planı kurun. Kabul, kısa ziyaret ya da başka gün seçeneklerinden ikinize uyanı seçip cevap cümlenizi yazın.',
+            'en': 'If you want to meet, plan a visit. Choose accepting, a short visit or another day and write your reply.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_paylasmadan_once',
+      'pack_id': 'kiskanclik',
+      'category': 'trust',
+      'title': {
+        'tr': 'Fotoğrafı paylaşmadan önce',
+        'en': 'Before posting the photo',
+      },
+      'subtitle': {
+        'tr': 'Hangi kare, kimlere açık?',
+        'en': 'Which picture, visible to whom?',
+      },
+      'intro': {
+        'tr': 'Birlikte fotoğraf paylaşmak için neyi sormak istediğinizi konuşun.',
+        'en':
+            'Talk about what you want to ask before sharing a photo together.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'camera',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Bir fotoğrafı açabilirsiniz ama paylaşmak şart değil. Her biriniz kendiniz için neyin rahat olduğunu anlatın.',
+            'en': 'You may open a photo, but posting is optional. Each explain what feels comfortable for you.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir fotoğrafta paylaşmak istemediğin ayrıntı ne olabilir?',
+            'en': 'What detail might you not want shared in a photo?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'İkimizin fotoğrafı hangi kişilere açık olsun isterdin?',
+            'en': 'Who would you want a photo of us to be visible to?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bir fotoğraf seçmek zorunda değilsiniz. Biriniz paylaşmak istemediğinde nasıl haber vereceğini konuşun; yan yana ya da aramada yapın.',
+            'en': 'No need to choose a photo. Talk about how to say when either does not want to post; together or on a call.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_isin_takibi',
+      'pack_id': 'birlikte_yasam',
+      'category': 'communication',
+      'title': {'tr': 'İşi kim hatırlıyor?', 'en': 'Who remembers the task?'},
+      'subtitle': {
+        'tr': 'Sadece yapmak değil, hatırlamak da.',
+        'en': 'Remembering it as well as doing it.',
+      },
+      'intro': {
+        'tr': 'Ev işini yapmak kadar hatırlamak da vakit alıyor. Bir işi baştan sona konuşun.',
+        'en': 'Remembering a household task takes time too. Talk through one task from start to finish.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'home',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Birlikte yaşasanız yapılacak tek bir iş seçin: alışveriş, çamaşır ya da fatura takibi. Başından sonuna kim neyi fark ediyor?',
+            'en': 'Choose one task you would have if living together: shopping, laundry or bills. Who notices each part from start to finish?',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Birlikte yaşasak hangi işi fark etmek hep bana kalabilir?',
+            'en': 'If we lived together, what task might I always end up noticing?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir işi hatırlamak, malzemesini almak ve tamamlamak: hangisi sana daha kolay gelir?',
+            'en': 'Remembering a task, getting supplies or finishing it: which feels easiest to you?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Birlikte yaşıyorsanız tek bir işin takibini bir hafta paylaşın. Yaşamıyorsanız örnek bir market alışverişini nasıl böleceğinizi konuşun.',
+            'en': 'If you live together, share tracking one task for a week. If not, discuss how you would divide a sample grocery shop.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_tatil_ilk_adim',
+      'pack_id': 'gelecek',
+      'category': 'conversation',
+      'title': {
+        'tr': 'Tatilin ilk on dakikası',
+        'en': 'The first ten minutes of a holiday',
+      },
+      'subtitle': {
+        'tr': 'Önce nasıl bir mola?',
+        'en': 'First, what kind of break?',
+      },
+      'intro': {
+        'tr': 'Bilet bakmadan önce nasıl bir mola istediğinizi öğrenin.',
+        'en': 'Before browsing tickets, learn what kind of break you want.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'map',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Yakın ya da uzak bir gezi düşünün. Bugün bilet almıyoruz; sadece ikinizin ne beklediğini öğrenin.',
+            'en': 'Imagine a nearby or distant trip. No booking today; just learn what you each want from it.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir tatilde en çok neyi azaltmak istiyorsun?',
+            'en': 'What do you most want less of on a holiday?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Tatil bütçesinde sana en çok değecek şey ne?',
+            'en': 'What would feel most worth the money in a holiday budget?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'İkinizi de heyecanlandıran iki rota not edin. Tarih ve para uymuyorsa yakın bir yerde küçük bir gün planı da seçebilirsiniz.',
+            'en': 'Note two routes that excite both of you. If dates or budget do not fit, choose a small local day out.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_sinav_destegi',
+      'pack_id': 'kariyer',
+      'category': 'appreciation',
+      'title': {
+        'tr': 'Teslimden önce yanında olayım',
+        'en': 'Let me be there before the deadline',
+      },
+      'subtitle': {
+        'tr': 'Yoğun günde işe yarayan yardım.',
+        'en': 'Help that works on a busy day.',
+      },
+      'intro': {
+        'tr': 'Sınav ya da teslim haftasında işe yarayan küçük desteği seçin.',
+        'en':
+            'Choose a little support that helps during exam or deadline week.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'tea',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Yaklaşan bir teslim ya da sınav varsa onu seçin. Yoksa yoğun geçtiğini hatırladığınız bir güne bakın.',
+            'en': 'Choose an upcoming deadline or exam if there is one. Otherwise recall a busy day.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Yoğunken yapılan hangi küçük şey seni rahatlatır?',
+            'en': 'What little thing helps you when busy?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bana destek olmak isterken hangi şeyi sorman iyi gelir?',
+            'en': 'What would it help to ask when you want to support me?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bir sonraki yoğun gün için bir kolaylık seçin: yemek, kısa arama ya da sessiz zaman. İkinizin de sınırına uyacak kadar küçük tutun.',
+            'en': 'Choose a help for the next busy day: food, a short call or quiet time. Keep it small enough for both of you.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_ortak_rutin',
+      'pack_id': 'romantik',
+      'category': 'ritual',
+      'title': {'tr': 'Bize uyan bir alışkanlık', 'en': 'A habit that fits us'},
+      'subtitle': {
+        'tr': 'Yapınca iyi gelen küçük tekrarlar.',
+        'en': 'Little repeats that feel good.',
+      },
+      'intro': {
+        'tr': 'Her gün şart olmayan, yapınca iyi gelen küçük bir rutin bulun.',
+        'en': 'Find a small routine that feels good without being compulsory every day.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': false,
+      'art': 'music',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Her gün yapmak zorunda olmayacağınız bir keyif arayın. Bir haftalık deneme yeter.',
+            'en': 'Look for a pleasure you do not have to repeat daily. A one-week trial is enough.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Birlikte tekrarlamak istediğin küçük keyif ne?',
+            'en': 'What small pleasure would you like to repeat together?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bunu hangi sıklıkta yapmak sana rahat gelir?',
+            'en': 'How often would feel comfortable to you?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bir hafta deneyin: bir şarkı, kısa kahve araması ya da yürüyüş olabilir. Bir gün yapamadığınızda sonraki güne borç yazmayın.',
+            'en': 'Try it for a week: a song, short coffee call or walk. Missing a day does not create a debt for the next.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_ayin_detaylari',
+      'pack_id': 'anilar',
+      'category': 'appreciation',
+      'title': {'tr': 'Bu ay gözden kaçmasın', 'en': 'Do not miss this month'},
+      'subtitle': {
+        'tr': 'Büyük olay değil, küçük iyi an.',
+        'en': 'Small good moments, not big events.',
+      },
+      'intro': {
+        'tr': 'Son haftaların büyük olayları yerine küçük iyi anlarını hatırlayın.',
+        'en': 'Remember the small good moments from recent weeks rather than big events.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': false,
+      'art': 'camera',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'İlk konuşmanızdan bugüne bir an seçebilirsiniz. Bir ayı doldurmuş olmanız gerekmiyor.',
+            'en': 'Choose a moment from your first conversation onward. No need to have been together for a month.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu ay aramızda geçen hangi küçük şey aklında kaldı?',
+            'en': 'What small moment between us stayed with you this month?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'O anda bana söylemediğin güzel bir ayrıntı neydi?',
+            'en': 'What lovely detail did you not tell me then?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Her biriniz bir anı anlatın; yeni tanıştıysanız ilk konuşmalar da olur. İsterseniz tek bir fotoğraf ya da kısa notla saklayın.',
+            'en': 'Each tell a moment; early conversations count if you just met. Save it with one photo or short note if you like.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_arkadas_zamani',
+      'pack_id': 'sosyal_hayat',
+      'category': 'trust',
+      'title': {'tr': 'Dostlara da zaman', 'en': 'Time for friends too'},
+      'subtitle': {
+        'tr': 'Kendi dostlarımız, ortak takvimimiz.',
+        'en': 'Our own friends, our shared calendar.',
+      },
+      'intro': {
+        'tr': 'Kendi arkadaşlarınızla görüşmek için takviminizde nasıl yer açacağınızı konuşun.',
+        'en': 'Talk about making room in your calendars for your own friends.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'music',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Bir arkadaş buluşması düşünün. Birlikte katılmak da ayrı gitmek de konuşabileceğiniz seçenekler.',
+            'en': 'Think of a gathering with friends. Attending together or separately are both options.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu aralar görüşmek istediğin bir dostun kim?',
+            'en': 'Who is a friend you would like to see lately?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Birlikte gelmemi istediğin ve yalnız gitmek istediğin buluşmalar nasıl farklı?',
+            'en': 'How do gatherings you want me at differ from ones you would attend alone?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bu hafta kendinize ait birer buluşma zamanı düşünün. İzin alma konuşması yapmadan, sadece takvimlerin nasıl uyuşacağını paylaşın.',
+            'en': 'Think of a gathering each for this week. Share how your schedules fit without turning it into asking permission.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_uyku_duzeni',
+      'pack_id': 'birlikte_yasam',
+      'category': 'ritual',
+      'title': {
+        'tr': 'Gece başka, sabah başka',
+        'en': 'Different nights, different mornings',
+      },
+      'subtitle': {
+        'tr': 'Işık, ses ve sabah alarmı.',
+        'en': 'Lights, sounds and the morning alarm.',
+      },
+      'intro': {
+        'tr': 'Birlikte bir gece geçirseniz farklı uyku saatlerinize nasıl uyum sağlarsınız?',
+        'en': 'If you spent a night together, how would you accommodate different bedtimes?',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'moon',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Birlikte bir gece geçirdiğinizi hayal edin. Gerçek bir ortak eviniz olması gerekmiyor.',
+            'en': 'Imagine spending a night together. No need to have an actual shared home.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Uykuya hazırlanırken sessiz olmasını istediğin şey ne?',
+            'en': 'What would you want quiet while getting ready to sleep?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Erken uyuyanı rahatsız etmeden akşamını nasıl sürdürürsün?',
+            'en': 'How would you continue your evening without disturbing an early sleeper?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Birlikte yaşamıyorsanız bir ziyaret gecesini düşünün. Işık, ses ve alarm için birer küçük tercih belirleyin; aramada da planlayabilirsiniz.',
+            'en': 'If you do not live together, imagine an overnight visit. Choose small preferences for light, sound and alarms; you can plan on a call.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_hediye_sohbeti',
+      'pack_id': 'para',
+      'category': 'appreciation',
+      'title': {
+        'tr': 'Hediyenin bütçesi konuşulur',
+        'en': 'Gift budgets can be discussed',
+      },
+      'subtitle': {
+        'tr': 'Sürprizi bozmadan ölçüsünü seçmek.',
+        'en': 'Choose the scale without spoiling the surprise.',
+      },
+      'intro': {
+        'tr': 'Kutlama yaklaşırken bütçeyi ve hoşunuza giden küçük şeyleri konuşun.',
+        'en': 'Discuss budget and little things you like before a celebration.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'gift',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Yaklaşan bir kutlamayı ya da sıradan bir jesti düşünün. Hediye almak zorunda değilsiniz.',
+            'en': 'Think of an upcoming celebration or an everyday gesture. Buying a gift is optional.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu kutlamada hediyeden çok neyi hatırlamak istersin?',
+            'en': 'What would you want to remember beyond a gift at this celebration?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bütçeyi önceden konuşsak sana nasıl gelir?',
+            'en': 'How would discussing the budget ahead of time feel?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Her biriniz maddi olmayan bir fikir de önerin. İkinizin rahat ettiği ölçüyü bulun; sürprizin bütün ayrıntılarını açmak gerekmiyor.',
+            'en': 'Each suggest a non-material idea too. Find a level both feel comfortable with; you need not reveal the whole surprise.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_plan_degisti',
+      'pack_id': 'iletisim',
+      'category': 'repair',
+      'title': {
+        'tr': 'Plan değişti, güzel bir şey kalsın',
+        'en': 'Plans changed; keep something to enjoy',
+      },
+      'subtitle': {
+        'tr': 'İptal olduysa başka bir yol var.',
+        'en': 'There is another way after cancellation.',
+      },
+      'intro': {
+        'tr': 'İptal olan bir planın ardından ikiniz de hazırken başka bir seçenek bulun.',
+        'en': 'Find another option after a canceled plan when you are both ready.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'map',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'İkiniz de hazır olduğunuzda açın. Son iptal olan küçük planı seçin; önce hevesinizin hangi kısmının yarım kaldığını anlatın.',
+            'en': 'Open this when you are both ready. Choose the last small canceled plan and first explain what you missed about it.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'O planda en çok hangi kısmı bekliyordun?',
+            'en': 'What part of that plan were you most looking forward to?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bugün onun küçük bir parçasını nasıl yapabiliriz?',
+            'en': 'How could we do a small part of it today?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Önce birbirinizin hevesini dinleyin. Yeni bir gün seçmek ya da kısa bir arama yapmak yeter; aynı akşam telafi etmek şart değil.',
+            'en': 'Listen to what each was looking forward to. Choosing a new day or a short call is enough; no need to make it up that same evening.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_kendime_zaman',
+      'pack_id': 'derin',
+      'category': 'conversation',
+      'title': {'tr': 'Biraz da kendi zamanım', 'en': 'Some time of my own'},
+      'subtitle': {
+        'tr': 'Kendimize ayırdığımız bir saat.',
+        'en': 'An hour we keep for ourselves.',
+      },
+      'intro': {
+        'tr': 'Yalnız kalma isteğini kişisel bir ihtiyaç olarak konuşun.',
+        'en': 'Talk about wanting time alone as a personal need.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': false,
+      'art': 'book',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Kendi başınıza geçen bir saat düşünün. Bunu birlikte zamandan vazgeçmek gibi değil, günlük bir tercih olarak anlatın.',
+            'en': 'Imagine an hour on your own. Describe it as an everyday preference rather than giving up time together.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Kendine ayırdığın bir saatte en çok ne yapmak istersin?',
+            'en': 'What would you most want to do in an hour to yourself?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bu zamanı istediğini bana nasıl söylemek istersin?',
+            'en': 'How would you like to tell me you want that time?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'İkinizin de kendine ait zamanını düşünün. Bunu yüz yüze ya da aramada paylaşın; ardından birlikte yapmak istediğiniz küçük bir şeyi de seçin.',
+            'en': 'Think about individual time for both of you. Share it together or on a call, then choose one small thing you would enjoy together too.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_ziyaret_yolu',
+      'pack_id': 'uzak_mesafe',
+      'category': 'conversation',
+      'title': {
+        'tr': 'Yol da planın bir parçası',
+        'en': 'The journey is part of the plan',
+      },
+      'subtitle': {
+        'tr': 'Biletin yanında dinlenme vakti de var.',
+        'en': 'There is rest time alongside the ticket.',
+      },
+      'intro': {
+        'tr': 'Ziyaret gününün yolunu, masrafını ve dinlenme vaktini birlikte düşünün.',
+        'en': 'Think through travel, cost and rest time for a visit together.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': true,
+      'art': 'train',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Bir sonraki buluşmanın olası yolunu düşünün. Henüz tarih yoksa örnek bir hafta sonu yeter.',
+            'en': 'Think of a possible journey for the next visit. If no date is set, a sample weekend is enough.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir ziyarette yolun en yorucu kısmı senin için ne?',
+            'en': 'What part of traveling for a visit is most tiring for you?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Buluşmanın ilk saatinde nasıl bir tempo istersin?',
+            'en': 'What pace would you like for the first hour together?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bir sonraki ziyaret için ulaşımı ve ilk saati konuşun. Henüz tarih yoksa olası bir hafta sonu üzerinden düşünün; hemen bilet almak gerekmez.',
+            'en': 'Discuss travel and the first hour of your next visit. If no date is set, imagine a possible weekend; no need to buy tickets now.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_kutlama_bizim',
+      'pack_id': 'evlilik',
+      'category': 'conversation',
+      'title': {'tr': 'Kutlama kime göre?', 'en': 'Whose kind of celebration?'},
+      'subtitle': {
+        'tr': 'Bizim sevdiğimiz gibi kutlamak.',
+        'en': 'Celebrate the way we like.',
+      },
+      'intro': {
+        'tr': 'Bir nikâh ya da önemli kutlama düşünseniz kendinize ait hangi tercihleri korursunuz?',
+        'en': 'If imagining a wedding ceremony or a major celebration, what choices would you keep your own?',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'flower',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Evlilik istiyorsanız bir nikâhı, istemiyorsanız başka bir dönüm noktasını hayal edin. Bugün kesin karar vermeniz gerekmiyor.',
+            'en': 'Imagine a ceremony if you want marriage, or another milestone if you do not. No final decisions needed today.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Böyle bir kutlamada sana yük gelecek beklenti ne olabilir?',
+            'en': 'What expectation might feel like a burden at a celebration like that?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Küçük de olsa mutlaka olsun istediğin ayrıntı ne?',
+            'en': 'What detail would you definitely want, however small?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Hayalî bir kutlama için üç satırlık plan yazın. Evlilik istemiyorsanız başka bir dönüm noktasını seçin; başkalarının listesi yerine sizin fikriniz olsun.',
+            'en': 'Write a three-line plan for an imagined celebration. If you do not want marriage, choose another milestone; use your own ideas.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_begeniler',
+      'pack_id': 'kiskanclik',
+      'category': 'communication',
+      'title': {
+        'tr': 'Bir beğeninin hikâyesi',
+        'en': 'The story behind a like',
+      },
+      'subtitle': {
+        'tr': 'Etiket koymadan merak etmek.',
+        'en': 'Be curious without labeling.',
+      },
+      'intro': {
+        'tr': 'Aklınıza takılan dijital bir alışkanlığı etiketlemeden konuşun.',
+        'en':
+            'Talk about a digital habit that bothers you without labeling it.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'puzzle',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'İkiniz de sakin olduğunuzda örnek bir beğeni ya da yorumu konuşun. Gerçek hesapları açmanız gerekmiyor.',
+            'en': 'Discuss a sample like or comment when you are both calm. No need to open actual accounts.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir beğeni ya da yorumda seni düşündüren ayrıntı ne?',
+            'en': 'What detail of a like or comment makes you wonder?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Böyle bir şeyi sormak için hangi cümle sana rahat gelir?',
+            'en': 'What sentence would feel comfortable for asking about it?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Telefonları kontrol etmeden örnek bir durumu konuşun. Her biriniz neyi bilmek istediğinizi anlatın; sonra konuyu kapatmak için sakin bir an seçin.',
+            'en': 'Talk through a sample situation without checking phones. Each explain what you would like to know, then choose a calm moment to close the topic.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_ilk_adim_yeni',
+      'pack_id': 'eglenceli',
+      'category': 'ritual',
+      'title': {'tr': 'Birlikte ilk deneme', 'en': 'A first try together'},
+      'subtitle': {
+        'tr': 'On dakika, ilk deneme.',
+        'en': 'Ten minutes, a first try.',
+      },
+      'intro': {
+        'tr': 'On dakikalık yeni bir uğraş seçin; iyi yapmanız gerekmiyor.',
+        'en': 'Choose a new ten-minute activity; you do not have to be good at it.',
+      },
+      'minutes': 10,
+      'tone': 'light',
+      'is_premium': false,
+      'art': 'palette',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Yanınıza kâğıt kalem ya da bir deste kart alın. Uzaktaysanız kamerada gösterebileceğiniz basit bir şey seçin.',
+            'en': 'Bring paper and pencil or a deck of cards. If apart, choose something simple you can show on camera.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bana öğretmek için hangi küçük beceriyi seçerdin?',
+            'en': 'What small skill would you choose to teach me?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'İlk denemede en çok hangi kısmına güleriz?',
+            'en': 'What part would make us laugh most on the first try?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Bir katlama, çizim ya da kelime oyunu deneyin. Yan yana ya da görüntülü yapın; bitirince yeniden denemek isteyip istemediğinizi söyleyin.',
+            'en': 'Try folding, drawing or a word game together or on video. At the end, say whether you would like another try.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_bulusma_ipucu',
+      'pack_id': 'flortoz',
+      'category': 'ritual',
+      'title': {
+        'tr': 'Akşama küçük bir ipucu',
+        'en': 'A little hint for tonight',
+      },
+      'subtitle': {
+        'tr': 'Bir mesaj, küçük bir merak.',
+        'en': 'One message, a little curiosity.',
+      },
+      'intro': {
+        'tr': 'Bir sonraki buluşmanıza ikinizin de hoşuna giden küçük bir ayrıntı ekleyin.',
+        'en': 'Add one little detail you both like to your next date.',
+      },
+      'minutes': 10,
+      'tone': 'flirty',
+      'is_premium': true,
+      'art': 'sparkles',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'İkiniz de isterseniz başlayın. Bir iltifat ya da kıyafet ayrıntısı yeter; rahat etmediğiniz adımı geçin.',
+            'en': 'Begin if you both want to. A compliment or outfit detail is enough; skip any step you do not feel comfortable with.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bir buluşmada beni görünce en çok hangi ayrıntıyı fark edersin?',
+            'en': 'What detail do you notice most when you see me on a date?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Bana önceden vereceğin tatlı bir ipucu ne olurdu?',
+            'en': 'What sweet hint would you give me beforehand?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'İkiniz de isterseniz mesajla birer ipucu gönderin. Yan yana ya da görüntülü buluşmanızda sonra açıklayın; istemediğiniz adımı geçin.',
+            'en': 'If you both like, send one hint each by message. Explain it on a date together or on video; skip any step you do not want.',
+          },
+        },
+      ],
+    },
+    {
+      'id': 'g_gelecek_degisebilir',
+      'pack_id': 'gelecek',
+      'category': 'conversation',
+      'title': {'tr': 'Plan değişebilir', 'en': 'Plans can change'},
+      'subtitle': {
+        'tr': 'Eski hayal, yeni fikir.',
+        'en': 'An old dream, a new idea.',
+      },
+      'intro': {
+        'tr': 'Geçmiş bir hayaliniz bugün farklıysa onu sakince anlatın.',
+        'en': 'Talk calmly if an old dream looks different today.',
+      },
+      'minutes': 10,
+      'tone': 'deep',
+      'is_premium': true,
+      'art': 'map',
+      'steps': [
+        {
+          'position': 0,
+          'kind': 'read',
+          'body': {
+            'tr': 'Bir zamanlar istediğiniz küçük bir planı düşünün. Bütün geleceği tek konuşmada çözmek gerekmiyor.',
+            'en': 'Think of a small plan you once wanted. No need to settle your whole future in one conversation.',
+          },
+        },
+        {
+          'position': 1,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Eskiden istediğin ama şimdi sana uymayan bir plan ne?',
+            'en': 'What plan did you once want that no longer fits you?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 2,
+          'kind': 'answer',
+          'prompt': {
+            'tr': 'Yeni fikrini anlatırken benden ilk ne duymak istersin?',
+            'en': 'What would you want to hear first when you tell me your new idea?',
+          },
+          'format': 'text',
+        },
+        {
+          'position': 3,
+          'kind': 'together',
+          'body': {
+            'tr': 'Birbirinizin fikrini hemen çözüme çevirmeden dinleyin. Sonra araştırılacak tek bir soruyu seçin; yan yana ya da aramada konuşabilirsiniz.',
+            'en': 'Listen without turning each idea into a solution immediately. Then choose one question to explore; talk together or on a call.',
           },
         },
       ],
@@ -1433,7 +2775,7 @@ abstract final class SeedPlayContent {
     'di_kagit_mektup': {'art': 'letter', 'minutes': 30},
     'di_doga_yuruyusu': {'art': 'mountain', 'minutes': 300},
     'di_evde_karaoke': {'art': 'music', 'minutes': 60},
-    'di_uzaktan_sabah_kahvesi': {'art': 'coffee', 'minutes': 20},
+    'di_uzaktan_sabah_kahvesi': {'art': 'coffee', 'minutes': 5},
     'di_su_kenari': {'art': 'beach', 'minutes': 60},
     'di_yeni_kart_oyunu': {'art': 'boardgame', 'minutes': 45},
     'di_tren_yolculugu': {'art': 'train', 'minutes': 240},
@@ -1442,5 +2784,44 @@ abstract final class SeedPlayContent {
     'di_ortak_album': {'art': 'camera', 'minutes': 90},
     'di_evde_festival': {'art': 'film', 'minutes': 360},
     'di_mum_isigi': {'art': 'candle', 'minutes': 90},
+    'di_mahalle_harfleri': {'art': 'walk', 'minutes': 30},
+    'di_pencere_manzarasi': {'art': 'palette', 'minutes': 20},
+    'di_ucretsiz_etkinlik': {'art': 'book', 'minutes': 90},
+    'di_raf_hikayesi': {'art': 'home', 'minutes': 25},
+    'di_ses_haritasi': {'art': 'music', 'minutes': 30},
+    'di_dolap_menusu': {'art': 'cooking', 'minutes': 45},
+    'di_iki_masalci': {'art': 'book', 'minutes': 20},
+    'di_bes_kare_gun': {'art': 'camera', 'minutes': 25},
+    'di_haritada_hayal': {'art': 'map', 'minutes': 40},
+    'di_ters_playlist': {'art': 'music', 'minutes': 30},
+    'di_kelime_defteri': {'art': 'letter', 'minutes': 20},
+    'di_esya_silueti': {'art': 'moon', 'minutes': 20},
+    'di_semt_renkleri': {'art': 'camera', 'minutes': 40},
+    'di_on_dakika_cizim': {'art': 'palette', 'minutes': 20},
+    'di_sanal_sergi': {'art': 'museum', 'minutes': 40},
+    'di_tersten_rota': {'art': 'walk', 'minutes': 30},
+    'di_kutuphanede_secim': {'art': 'book', 'minutes': 60},
+    'di_eski_tarif_notu': {'art': 'cooking', 'minutes': 30},
+    'di_bir_tatli_iki_kasik': {'art': 'dessert', 'minutes': 40},
+    'di_sahaf_kapaklari': {'art': 'book', 'minutes': 60},
+    'di_feribot_molasi': {'art': 'train', 'minutes': 90},
+    'di_firin_secimi': {'art': 'breakfast', 'minutes': 40},
+    'di_kartpostal_yazisi': {'art': 'letter', 'minutes': 40},
+    'di_cay_tadimi': {'art': 'tea', 'minutes': 40},
+    'di_pazar_tek_urun': {'art': 'market', 'minutes': 90},
+    'di_minik_foto_baski': {'art': 'book', 'minutes': 45},
+    'di_kucuk_surpriz_teslim': {'art': 'gift', 'minutes': 30},
+    'di_iki_kisilik_simit': {'art': 'tea', 'minutes': 45},
+    'di_kucuk_tohum_takas': {'art': 'plant', 'minutes': 40},
+    'di_muze_kucuk_rota': {'art': 'museum', 'minutes': 90},
+    'di_iki_malzeme_tatli': {'art': 'dessert', 'minutes': 50},
+    'di_bowling_ilk_tur': {'art': 'sport', 'minutes': 90},
+    'di_resim_atolyesi': {'art': 'palette', 'minutes': 120},
+    'di_matine_sohbeti': {'art': 'theatre', 'minutes': 150},
+    'di_farkli_mutfak': {'art': 'cooking', 'minutes': 90},
+    'di_trenle_gunubirlik': {'art': 'train', 'minutes': 300},
+    'di_acik_hava_sinema': {'art': 'film', 'minutes': 150},
+    'di_kahve_atolyesi': {'art': 'coffee', 'minutes': 120},
+    'di_kacis_oyunu': {'art': 'puzzle', 'minutes': 90},
   };
 }

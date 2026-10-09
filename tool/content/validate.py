@@ -44,7 +44,7 @@ def main():
    if game in ['this_or_that','would_you_rather','red_green']:assert r['format']=='binary',id
    if game=='red_green':assert {o['id'] for o in r['options']}=={'red','green'},id
    elif r['format']=='binary':assert {o['id'] for o in r['options']}=={'a','b'},id
-   if game=='what_would_you_do':assert r['format']=='choice' and 3<=len(r['options'])<=4 and r['prompt']['tr'].endswith('Ne yaparsın?'),id
+   if game=='what_would_you_do':assert r['format']=='choice' and 3<=len(r['options'])<=4 and r['prompt']['tr'].lower().endswith('ne yaparsın?'),id
    if r['is_active']:pairs[game,r['pack_id']]+=1
   else:
    assert r['daily_rank'] is not None and p in ['question','prediction','would_you_rather','check_in','tiny_challenge','memory_prompt','conversation'],id
