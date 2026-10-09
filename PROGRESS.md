@@ -49,9 +49,9 @@ It is still an owner-review candidate, not the final release.
   sign-in with test-only mail viewer `192.168.1.121:55324`. No baked test credentials or dev
   auth bypass. Push registration disabled because isolated stack has no FCM service account;
   actual OS delivery and store purchase/restore remain owner/staging review checks.
-- Mail remains unsent: requested `slmnylmz200@gmail.com` differs from connected
-  `slmnylmz2002@gmail.com`; earlier clarification was unanswered. Use Drive link in mail
-  after clarification; Gmail blocks APK attachments.
+- Owner confirmed `slmnylmz2002@gmail.com` as both sender and recipient on 2026-10-10.
+  Build 9 Drive link emailed successfully to the same account; Gmail confirmed SENT
+  (message ID `1a12287ec6d0215b`). Email includes LAN test requirements and push limitation.
 
 See `docs/1.0.3_FEEDBACK_REPORT.md` for A–N behavior, semantics table, exact suites,
 APK inspection, Drive path, owner checks and limitations. Candidate commits are pushed
