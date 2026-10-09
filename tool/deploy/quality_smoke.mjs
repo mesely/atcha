@@ -64,6 +64,25 @@ try {
  await rpc(a,'send_memory_message',{p_memory:memory.id,p_body:'Creator reply',p_client_id:crypto.randomUUID()});
  const comments=await rpc(b,'get_memory_discussion',{p_memory:memory.id});check(comments.messages.length===2,'both partners converse on memory');
  const deniedChat=await call('/rest/v1/rpc/get_memory_discussion',{token:outside.token,method:'POST',body:{p_memory:memory.id}});check(!deniedChat.r.ok,'outsider cannot read memory discussion');
+ // 1.0.2: skip, stale answers, question context, culture pack, products.
+ const c=await makeUser('c'),d=await makeUser('d');
+ await rpc(c,'get_today',{p_timezone:'Europe/Istanbul'});
+ const inv2=await rpc(c,'create_invite');await rpc(d,'accept_invite',{p_code:inv2[0].code});
+ const t2=await rpc(c,'get_today_all',{p_timezone:'Europe/Istanbul'});const day2=(t2.today??t2).item;
+ const before=(await ok(`/rest/v1/activity_items?id=eq.${day2.id}&select=question_id`))[0].question_id;
+ const skipped=await rpc(c,'skip_daily_question',{p_item:day2.id,p_reason:'not_for_us'});
+ check(skipped.item_id===day2.id&&skipped.question_id!==before,'skipping swaps today\'s question in place');
+ const stale=await call('/rest/v1/rpc/submit_answer',{token:d.token,method:'POST',body:{p_item:day2.id,p_value:{text:'x'},p_client_id:crypto.randomUUID(),p_question:before}});
+ check(!stale.r.ok&&JSON.stringify(stale.data).includes('question_changed'),'an answer for the skipped question is refused');
+ const ctx=await rpc(d,'question_context',{p_item:day2.id});
+ check(typeof ctx.construct==='string'&&!('risk' in ctx)&&ctx.reviewed_by===null,'question context explains without risk tier or invented reviewer');
+ const culture=await rpc(c,'start_game',{p_game_type:'what_would_you_do',p_pack:'kayin_aile',p_client_id:crypto.randomUUID()});
+ const cultureRound=await rpc(c,'get_session',{p_activity:culture});check(cultureRound.items.length>=5,'a free culture pack plays a full round');
+ const retired=(await ok('/rest/v1/questions?id=in.(rg_aile_04,rg_kiskanclik_03)&select=id,is_active'));
+ check(retired.length===2&&retired.every(q=>q.is_active===false),'retired red/green items stay in the catalog, inactive');
+ const plus=await call('/functions/v1/verify-purchase',{token:c.token,method:'POST',body:{platform:'play_store',product_id:'atcha_plus_monthly',receipt:'smoke-not-a-token'}});
+ const unknown=await call('/functions/v1/verify-purchase',{token:c.token,method:'POST',body:{platform:'play_store',product_id:'atcha_lifetime',receipt:'smoke-not-a-token'}});
+ check(unknown.r.status===400&&unknown.data?.error==='unknown_product'&&plus.data?.error!=='unknown_product','verify-purchase accepts atcha_plus_*, rejects unknown products');
  console.log(`HOSTED SMOKE ${passes} passed / 0 failed`);
 } finally {
  for (const u of users) {

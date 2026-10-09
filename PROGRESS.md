@@ -498,6 +498,37 @@ sertifika) · L. Git (dal, HEAD, upstream) · M. Dış engeller listesi (§0.5) 
 
 ---
 
+# 2026-10-09 Atcha HS 1.0.2 (build 6) — takeover finish, production deploy
+
+Full report: `docs/release-1.0.2/REPORT-final.md`; evidence `docs/release-1.0.2/evidence/build6.json`.
+
+- Recovered from `70297e9` (most of WS1/WS2/WS3/WS6/WS7 already committed); finished the uncommitted
+  Atcha+ work and the failed docs agent's output; nothing reset.
+- Fixed: `text[]` seed parser (21 tests); the seed's integrity check (fresh chain failed because it still
+  treated flirty as premium); an answer for a skipped daily question was stored under the replacement
+  (`submit_answer(p_question)` → `question_changed`); a cold-start notification tap landed on Today.
+- Production: migrations `20261009000100`–`000700` applied (dry run first); verify-purchase v5,
+  store-notifications v5, push-dispatch v8. User data identical before/after; 1,465 questions
+  (1,463 active, R3 0). Hosted smoke 19/0.
+- Tests: Flutter 719/0/0, backend 297/0/6, Edge 90/0/0, parser 21/0/0, fresh chain + upgrade path PASS.
+- APK 1.0.2 (6), same certificate `aa81e6a0…6921`, updates build 5 in place.
+
+| WS | Status |
+|---|---|
+| §2 seed hotfix | done |
+| WS1 culture pack | done, in production |
+| WS2 content science | done except 2.4 "Daha cesur sorular" opt-in (medium/high stays blocked by constraint) |
+| WS3 notifications | server policy in production; emulator run (3.6) and device protocol not done |
+| WS4 rhythm, WS5 widget, WS9 share cards, WS10 memories, WS11 journeys | not started |
+| WS6 onboarding/invite | waiting room + question-carrying invite done; App Link files ready (publishing blocked); Install Referrer not done |
+| WS7 measurement | done, in production |
+| WS8 revenue | done in code and tests; live sandbox blocked (store products/credentials) |
+| WS12 store/KVKK | documents done; Report/Block + Terms/18+ acceptance not done (store blocker) |
+| WS13 quality debt | not done (7 capture scripts target removed UI) |
+| WS14 release | done for build 6 |
+
+---
+
 # 2026-10-09 Atcha HS 1.0.2 (build 5) — design touch-ups, source `d78ac79`
 
 - Guides, date ideas, Kendi sorunu sor, Sizden notlar, Premium: theme-coloured

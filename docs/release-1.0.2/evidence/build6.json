@@ -1,0 +1,171 @@
+{
+ "build": {
+  "package": "app.atcha.atcha",
+  "label": "Atcha HS",
+  "version_name": "1.0.2",
+  "version_code": 6,
+  "previous_highest_version_code": 5,
+  "bytes": 80671465,
+  "sha256": "bcfefab11300fc7144f9e89d904cda60c64ecd5e8678e387d5c048cfd88d48ff",
+  "signer_certificate_sha256": "aa81e6a05c7b159f91803defba798c6574c3172753f4286051bef71bb0ed6921",
+  "same_certificate_as_build_5": true,
+  "signature_scheme": "v2",
+  "signature_verified": true,
+  "android_resources_identical_to_build_5": true,
+  "flutter_assets_identical_to_build_5": true,
+  "production_project": "fbjmfrfafdmpanbmjhlj",
+  "supabase_urls_in_binary": [
+   "https://fbjmfrfafdmpanbmjhlj.supabase.co"
+  ],
+  "local_endpoints": false,
+  "embedded_jwts": 0,
+  "server_credentials_in_client": false,
+  "note_sb_secret_literal": "the string 'sb_secret_' is the key-type prefix check in supabase-2.16.2 lib/src/api_key.dart; no key follows it (also present in build 5)",
+  "development_signin_markers_absent": true,
+  "physical_device_install_verified": false
+ },
+ "tests": {
+  "content_validators": {
+   "validate.py": "PASS",
+   "validate_kultur.py": "PASS (480 items, bizim_evde 80)",
+   "build_content_deterministic": "two runs, no diff"
+  },
+  "seed_parser_python": {
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0
+  },
+  "flutter_unit_widget": {
+   "passed": 719,
+   "failed": 0,
+   "skipped": 0,
+   "note": "--exclude-tags golden"
+  },
+  "flutter_analyze": "0 issues",
+  "backend": {
+   "passed": 297,
+   "failed": 0,
+   "skipped": 6,
+   "skip_reason": "Storage HTTP API not running in the native isolated stack (STORAGE_MODE=stub); hosted smoke covers real storage"
+  },
+  "edge_functions_deno": {
+   "passed": 90,
+   "failed": 0,
+   "skipped": 0,
+   "fmt": "clean",
+   "lint": "clean",
+   "check": "clean"
+  },
+  "fresh_chain": "43 migrations + seed on an empty database: PASS",
+  "upgrade_path": "migrations through 20261008000700 + production catalog export, then the 7 new migrations: PASS; 480 rows added, 0 removed; changed on existing rows: 2 prompts (d_235, who_flortoz_01), 3 R2 daily ranks, rg_aile_04 retired",
+  "hosted_smoke": {
+   "passed": 19,
+   "failed": 0,
+   "accounts_left": 0
+  },
+  "render_today_premium_answer": "premium and answer pass; 5 today capture scenarios fail before and after this work: they scroll to the 'Biraz daha biz' module Today no longer renders (same class as the known us/play capture failures, WS13)"
+ },
+ "production": {
+  "migrations_applied": [
+   "20261009000100_tiny_challenge_fix",
+   "20261009000200_content_metadata",
+   "20261009000300_notification_policy",
+   "20261009000400_kultur_paketi",
+   "20261009000500_content_tags",
+   "20261009000600_measurement",
+   "20261009000700_content_trust"
+  ],
+  "functions_deployed": {
+   "verify-purchase": 5,
+   "store-notifications": 5,
+   "push-dispatch": 8
+  },
+  "content_after": {
+   "questions": 1465,
+   "active": 1463,
+   "R3_active": 0,
+   "untagged_active": 0,
+   "R2_in_daily_pool": 0,
+   "bizim_evde": 80,
+   "aile_red_green_active": 10,
+   "rg_aile_04_active": false,
+   "flortoz_is_premium": false,
+   "packs": 22
+  },
+  "counts": {
+   "after_deploy": {
+    "active_questions": 1463,
+    "activities": 47,
+    "activity_items": 133,
+    "activity_reactions": 12,
+    "answers": 73,
+    "couple_members": 2,
+    "couples": 2,
+    "device_tokens": 1,
+    "discussion_messages": 7,
+    "important_dates": 1,
+    "memories": 2,
+    "memory_media": 15,
+    "notification_outbox": 73,
+    "notification_prefs": 1,
+    "prediction_verdicts": 3,
+    "profiles": 2,
+    "purchases": 1,
+    "questions": 1465,
+    "reactions": 13,
+    "saved_items": 0,
+    "storage_objects": 16,
+    "users": 2
+   },
+   "after_hosted_smoke": {
+    "active_questions": 1463,
+    "activities": 47,
+    "activity_items": 133,
+    "activity_reactions": 12,
+    "answers": 73,
+    "couple_members": 2,
+    "couples": 2,
+    "device_tokens": 1,
+    "discussion_messages": 7,
+    "important_dates": 1,
+    "memories": 2,
+    "memory_media": 15,
+    "notification_outbox": 73,
+    "notification_prefs": 1,
+    "prediction_verdicts": 3,
+    "profiles": 2,
+    "purchases": 1,
+    "questions": 1465,
+    "reactions": 13,
+    "saved_items": 0,
+    "storage_objects": 18,
+    "users": 2
+   },
+   "before_deploy": {
+    "active_questions": 984,
+    "activities": 47,
+    "activity_items": 133,
+    "activity_reactions": 12,
+    "answers": 73,
+    "couple_members": 2,
+    "couples": 2,
+    "device_tokens": 1,
+    "discussion_messages": 7,
+    "important_dates": 1,
+    "memories": 2,
+    "memory_media": 15,
+    "notification_outbox": 73,
+    "notification_prefs": 1,
+    "prediction_verdicts": 3,
+    "profiles": 2,
+    "purchases": 1,
+    "questions": 985,
+    "reactions": 13,
+    "saved_items": 0,
+    "storage_objects": 16,
+    "users": 2
+   }
+  },
+  "storage_note": "storage_objects 16 -> 18 after hosted smoke: the two smoke photos, queued in media_deletion_queue for media-janitor (every 10 min)"
+ }
+}
