@@ -306,6 +306,9 @@ class _GuidesShelf extends ConsumerWidget {
   }
 }
 
+/// "Buluşma fikirleri": the header always comes with something under it —
+/// a skeleton while loading, the error with a retry, an honest empty line,
+/// or the ideas. Never a header over nothing.
 class _IdeasShelf extends ConsumerWidget {
   const _IdeasShelf({required this.side, required this.catalog});
 
@@ -315,18 +318,57 @@ class _IdeasShelf extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final ideas = ref.watch(dateIdeasProvider).value?.ideas ?? const [];
+    final async = ref.watch(dateIdeasProvider);
+    final ideas = async.value?.ideas;
     const shown = 6;
     void open() => context.push(Routes.dateIdeas);
     final growth = textGrowth(context);
-    final more = ideas.length - shown;
+    final height = 116 + 52 * growth;
+    Widget inset(Widget child) => Padding(
+      padding: EdgeInsets.symmetric(horizontal: side),
+      child: child,
+    );
+
+    final Widget body;
+    if (ideas == null && async.hasError && !async.isLoading) {
+      body = inset(
+        ErrorState(
+          compact: true,
+          message: l10n.ideasShelfError,
+          onRetry: () => ref.invalidate(dateIdeasProvider),
+        ),
+      );
+    } else if (ideas == null) {
+      body = _IdeasShelfSkeleton(side: side, height: height);
+    } else if (ideas.isEmpty) {
+      body = inset(
+        Text(
+          l10n.ideasShelfEmpty,
+          style: context.type.subhead.copyWith(color: context.inkTertiary),
+        ),
+      );
+    } else {
+      final more = ideas.length - shown;
+      body = ShelfOrGrid(
+        side: side,
+        itemWidth: 132,
+        minTileWidth: 140,
+        maxGridItems: shown + 1,
+        height: height,
+        children: [
+          for (final i in ideas.take(shown))
+            IdeaTeaserCard(idea: i, onPressed: open),
+          if (more > 0)
+            MoreIdeasCard(label: l10n.playHubIdeasMore(more), onPressed: open),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: atchaSectionGap),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
+        inset(
+          SectionHeader(
             title: l10n.ideasTitle,
             subtitle: l10n.playHubIdeasSubtitle,
             actionLabel: l10n.commonSeeAll,
@@ -334,24 +376,41 @@ class _IdeasShelf extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        if (ideas.isNotEmpty)
-          ShelfOrGrid(
-            side: side,
-            itemWidth: 132,
-            minTileWidth: 140,
-            maxGridItems: shown + 1,
-            height: 116 + 52 * growth,
-            children: [
-              for (final i in ideas.take(shown))
-                IdeaTeaserCard(idea: i, onPressed: open),
-              if (more > 0)
-                MoreIdeasCard(
-                  label: l10n.playHubIdeasMore(more),
-                  onPressed: open,
-                ),
-            ],
-          ),
+        body,
       ],
+    );
+  }
+}
+
+/// Three teaser-sized placeholders in the shelf's own footprint, so the
+/// section keeps its shape while the ideas load.
+class _IdeasShelfSkeleton extends StatelessWidget {
+  const _IdeasShelfSkeleton({required this.side, required this.height});
+
+  final double side;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: context.l10n.commonLoading,
+      child: SizedBox(
+        height: height,
+        child: Skeleton(
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: side),
+            itemCount: 3,
+            separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.md),
+            itemBuilder: (_, _) => const SkeletonBox(
+              width: 132,
+              height: double.infinity,
+              radius: AtchaRadius.lgAll,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -12,6 +12,7 @@ import '../features/couple/presentation/join_screen.dart';
 import '../features/custom_question/presentation/ask_screen.dart';
 import '../features/dates/presentation/date_ideas_screen.dart';
 import '../features/dates/presentation/important_dates_screen.dart';
+import '../features/dates/presentation/plans/plan_screen.dart';
 import '../features/discuss/presentation/discuss_screen.dart';
 import '../features/discuss/presentation/discussion_screen.dart';
 import '../features/guides/presentation/guide_screen.dart';
@@ -93,6 +94,7 @@ abstract final class Routes {
     queryParameters: focus ? {'focus': '1'} : null,
   ).toString();
   static String session(String activityId) => '/play/session/$activityId';
+  static String plan(String planId) => '/play/plans/$planId';
   static String memory(String memoryId) => '/memories/$memoryId';
   static String editMemory(String memoryId) => '/memories/$memoryId/edit';
   static String photo(String memoryId, int index) =>
@@ -330,6 +332,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.dateIdeas,
         pageBuilder: (context, state) => _page(state, const DateIdeasScreen()),
+      ),
+      GoRoute(
+        path: '/play/plans/:planId',
+        pageBuilder: (context, state) =>
+            _page(state, PlanScreen(planId: state.pathParameters['planId']!)),
       ),
       GoRoute(
         path: '/play/game/:gameTypeId',

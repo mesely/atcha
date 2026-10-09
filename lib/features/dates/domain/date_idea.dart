@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../../question/domain/activity_item.dart';
+import 'date_plan.dart';
+
+export 'date_plan.dart';
 
 /// Facets a date idea can carry (`date_ideas.tags`). Places come first,
 /// then cost, then mood. Unknown tags from a newer catalog are ignored.
@@ -99,13 +102,46 @@ class DateIdea {
 /// `date_ideas` policy decides) and the ones they kept.
 @immutable
 class DateIdeasData {
-  const DateIdeasData({required this.ideas, required this.saved});
+  const DateIdeasData({
+    required this.ideas,
+    required this.saved,
+    this.plans = const {},
+  });
 
   final List<DateIdea> ideas;
 
   /// Saved idea ids.
   final Set<String> saved;
 
-  DateIdeasData withSaved(Set<String> next) =>
-      DateIdeasData(ideas: ideas, saved: next);
+  /// The couple's plans by idea id (one per saved idea; possibly bare).
+  final Map<String, DatePlan> plans;
+
+  DateIdeasData withSaved(Set<String> next) => DateIdeasData(
+    ideas: ideas,
+    saved: next,
+    plans: {
+      for (final e in plans.entries)
+        if (next.contains(e.key)) e.key: e.value,
+    },
+  );
+
+  DateIdeasData withPlan(DatePlan plan) => DateIdeasData(
+    ideas: ideas,
+    saved: {...saved, plan.ideaId},
+    plans: {...plans, plan.ideaId: plan},
+  );
+
+  DatePlan? planById(String planId) {
+    for (final p in plans.values) {
+      if (p.planId == planId) return p;
+    }
+    return null;
+  }
+
+  DateIdea? idea(String id) {
+    for (final i in ideas) {
+      if (i.id == id) return i;
+    }
+    return null;
+  }
 }

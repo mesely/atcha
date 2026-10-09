@@ -1,11 +1,15 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/analytics/analytics.dart';
+import '../../../../core/realtime/couple_pulse.dart';
+import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../memories/data/photo_processor.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../data/date_ideas_repository.dart';
 import '../../domain/date_idea.dart';
@@ -13,13 +17,31 @@ import '../../domain/date_idea.dart';
 final dateIdeasProvider =
     AsyncNotifierProvider.autoDispose<DateIdeasController, DateIdeasData>(
       DateIdeasController.new,
+      retry: dateIdeasRetry,
     );
+
+/// Two quick retries, then the error shows with its retry action. Riverpod's
+/// default (ten retries, about 38 s) kept Keşfet's ideas shelf and this page
+/// in "loading" for half a minute on a flaky connection.
+Duration? dateIdeasRetry(int retryCount, Object error) =>
+    retryCount < 2 ? Duration(milliseconds: 600 * (retryCount + 1)) : null;
 
 /// Loads the ideas and keeps the saved set, toggled optimistically.
 class DateIdeasController extends AsyncNotifier<DateIdeasData> {
   @override
   Future<DateIdeasData> build() {
-    ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+    ref
+      ..watch(sessionProvider.select((s) => s.value?.couple?.id))
+      // The partner saved or changed a plan: read the plans again.
+      ..watch(pulseProvider(PulseTopic.plans));
+    // A failed load is never sticky: Keşfet keeps this provider alive, so
+    // coming back to the app retries a load that had failed.
+    final lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (state.hasError && !state.isLoading) ref.invalidateSelf();
+      },
+    );
+    ref.onDispose(lifecycle.dispose);
     return ref.watch(dateIdeasRepositoryProvider).fetch();
   }
 
@@ -46,6 +68,41 @@ class DateIdeasController extends AsyncNotifier<DateIdeasData> {
       }
       rethrow;
     }
+  }
+
+  /// Saves [ideaId] as a plan with [draft]. A [newPhoto] is processed like a
+  /// memory photo (orientation applied, metadata stripped, bounded size),
+  /// uploaded into the plan's folder and then attached. Returns the plan.
+  Future<DatePlan> savePlan(
+    String ideaId,
+    PlanDraft draft, {
+    Uint8List? newPhoto,
+  }) async {
+    final repo = ref.read(dateIdeasRepositoryProvider);
+    var plan = await repo.savePlan(ideaId, draft);
+    if (newPhoto != null) {
+      final couple = ref.read(sessionProvider).value?.couple?.id;
+      if (couple == null) throw const UnknownFailure();
+      final processed = await ref
+          .read(photoProcessorProvider)
+          .process(newPhoto);
+      final path = await repo.uploadPlanPhoto(
+        coupleId: couple,
+        planId: plan.planId,
+        photo: processed,
+      );
+      plan = await repo.savePlan(ideaId, draft.copyWith(photoPath: path));
+    }
+    if (ref.mounted) {
+      final current = state.value;
+      if (current != null) state = AsyncData(current.withPlan(plan));
+    }
+    if (draft.when != null || draft.venue != null || newPhoto != null) {
+      unawaited(
+        ref.read(analyticsProvider).track(AnalyticsEvent.dateIdeaSaved),
+      );
+    }
+    return plan;
   }
 }
 

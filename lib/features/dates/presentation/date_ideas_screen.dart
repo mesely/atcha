@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,7 @@ import '../domain/date_idea.dart';
 import 'ideas/date_ideas_controller.dart';
 import 'ideas/idea_cards.dart';
 import 'ideas/idea_sheet.dart';
+import 'plans/plan_editor.dart';
 
 export 'ideas/date_ideas_controller.dart'
     show DateIdeasController, dateIdeasProvider, ideaTagLabel;
@@ -66,17 +69,38 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     final locked = ref.watch(playCatalogProvider).value?.dateIdeasLocked ?? 0;
     final data = async.value;
 
+    // Every state is explicit: a skeleton while loading, the error with a
+    // way back, the catalog, or an honest empty state. Never a blank page.
     final List<Widget> content;
     if (data == null) {
       content = [
-        if (async.hasError && !async.isLoading)
-          ErrorState(
-            title: l10n.ideasLoadErrorTitle,
-            message: mapError(async.error!).message(l10n),
-            onRetry: () => ref.invalidate(dateIdeasProvider),
-          )
-        else
-          const _IdeasSkeleton(),
+        SliverToBoxAdapter(
+          child: async.hasError && !async.isLoading
+              ? Padding(
+                  padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+                  child: ErrorState(
+                    title: l10n.ideasLoadErrorTitle,
+                    message: mapError(async.error!).message(l10n),
+                    onRetry: () => ref.invalidate(dateIdeasProvider),
+                  ),
+                )
+              : const _IdeasSkeleton(),
+        ),
+      ];
+    } else if (data.ideas.isEmpty) {
+      content = [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+            child: EmptyState(
+              title: l10n.ideasNoneTitle,
+              message: l10n.ideasNoneMessage,
+              motif: AtchaStateKind.missing,
+              actionLabel: l10n.commonRetry,
+              onAction: _refresh,
+            ),
+          ),
+        ),
       ];
     } else {
       content = _content(context, data, locked);
@@ -87,44 +111,52 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       notice: _notice,
       maxWidth: AtchaSpace.hub,
       onRefresh: _refresh,
-      children: [
-        const AtchaHeroArt(
-          AtchaArtwork.ideasHero,
-          heightFraction: 0.2,
-          maxHeight: 160,
-        ),
-        AtchaPageTitle(title: l10n.ideasTitle, lead: l10n.ideasLead),
-        const SizedBox(height: AtchaSpace.xl),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
-            child: SegmentedControl<_View>(
-              segments: [
-                Segment(value: _View.all, label: l10n.ideasPlaceAll),
-                Segment(
-                  value: _View.saved,
-                  label: l10n.ideasSavedFilter,
-                  icon: savedCount > 0 ? AtchaIcons.saved : AtchaIcons.save,
-                ),
-              ],
-              selected: _view,
-              onChanged: (v) => setState(() => _view = v),
+      slivers: [
+        SliverList.list(
+          children: [
+            const AtchaHeroArt(
+              AtchaArtwork.ideasHero,
+              heightFraction: 0.2,
+              maxHeight: 160,
             ),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        _FacetBar(
-          selected: _filters,
-          onToggle: (t) => setState(() {
-            if (!_filters.remove(t)) _filters.add(t);
-          }),
+            AtchaPageTitle(title: l10n.ideasTitle, lead: l10n.ideasLead),
+            const SizedBox(height: AtchaSpace.xl),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AtchaSpace.readable,
+                ),
+                child: SegmentedControl<_View>(
+                  segments: [
+                    Segment(value: _View.all, label: l10n.ideasPlaceAll),
+                    Segment(
+                      value: _View.saved,
+                      label: l10n.ideasSavedFilter,
+                      icon: savedCount > 0 ? AtchaIcons.saved : AtchaIcons.save,
+                    ),
+                  ],
+                  selected: _view,
+                  onChanged: (v) => setState(() => _view = v),
+                ),
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.lg),
+            _FacetBar(
+              selected: _filters,
+              onToggle: (t) => setState(() {
+                if (!_filters.remove(t)) _filters.add(t);
+              }),
+            ),
+          ],
         ),
         ...content,
       ],
     );
   }
 
+  /// The page below the filters, as slivers: the long catalog is built
+  /// row by row as it scrolls in.
   List<Widget> _content(BuildContext context, DateIdeasData data, int locked) {
     final l10n = context.l10n;
     final filtering = _filters.isNotEmpty;
@@ -148,51 +180,58 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
 
     if (_view == _View.saved && data.saved.isEmpty) {
       return [
-        const SizedBox(height: AtchaSpace.x2l),
-        EmptyState(
-          title: l10n.ideasSavedEmptyTitle,
-          message: l10n.ideasSavedEmptyMessage,
-          art: const AtchaEmptyStateArt(
-            AtchaArtwork.savedEmpty,
-            maxHeight: 120,
-            fallback: AtchaStateMotif(
-              AtchaStateKind.saved,
-              size: AtchaStateMotifSize.state,
+        SliverList.list(
+          children: [
+            const SizedBox(height: AtchaSpace.x2l),
+            EmptyState(
+              title: l10n.ideasSavedEmptyTitle,
+              message: l10n.ideasSavedEmptyMessage,
+              art: const AtchaEmptyStateArt(
+                AtchaArtwork.savedEmpty,
+                maxHeight: 120,
+                fallback: AtchaStateMotif(
+                  AtchaStateKind.saved,
+                  size: AtchaStateMotifSize.state,
+                ),
+              ),
+              actionLabel: l10n.ideasPlaceAll,
+              onAction: () => setState(() => _view = _View.all),
             ),
-          ),
-          actionLabel: l10n.ideasPlaceAll,
-          onAction: () => setState(() => _view = _View.all),
+          ],
         ),
       ];
     }
 
     if (filtering || _view == _View.saved) {
       return [
-        const SizedBox(height: AtchaSpace.lg),
-        _ResultLine(
-          count: shown.length,
-          onClear: filtering ? () => setState(_filters.clear) : null,
+        SliverList.list(
+          children: [
+            const SizedBox(height: AtchaSpace.lg),
+            _ResultLine(
+              count: shown.length,
+              onClear: filtering ? () => setState(_filters.clear) : null,
+            ),
+            const SizedBox(height: AtchaSpace.lg),
+            if (shown.isEmpty)
+              EmptyState(
+                title: l10n.ideasEmptyTitle,
+                message: l10n.ideasEmptyMessage,
+                icon: AtchaIcons.filter,
+                actionLabel: l10n.ideasClearFilters,
+                onAction: _clear,
+              ),
+          ],
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        if (shown.isEmpty)
-          EmptyState(
-            title: l10n.ideasEmptyTitle,
-            message: l10n.ideasEmptyMessage,
-            icon: AtchaIcons.filter,
-            actionLabel: l10n.ideasClearFilters,
-            onAction: _clear,
-          )
-        else
-          mosaic(shown),
+        if (shown.isNotEmpty) mosaic(shown),
       ];
     }
 
     // The browsing view: a featured idea, your saved shelf, short ones,
     // then everything.
-    final featured = data.ideas.isEmpty ? null : data.ideas.first;
+    final featured = data.ideas.first;
     final rest = [
       for (final i in data.ideas)
-        if (i.id != featured?.id) i,
+        if (i.id != featured.id) i,
     ];
     final savedIdeas = [
       for (final i in data.ideas)
@@ -202,70 +241,154 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       for (final i in rest)
         if (ideaIsShort(i)) i,
     ];
+    final planned = [
+      for (final i in data.ideas)
+        if (data.plans[i.id] case final p? when !p.isBare) (i, p),
+    ];
     final growth = textGrowth(context);
+    Widget shelf(List<DateIdea> ideas, {required bool allSaved}) => _BleedShelf(
+      height: 140 + 84 * growth,
+      itemWidth: 168,
+      itemCount: ideas.length,
+      itemBuilder: (context, n) {
+        final i = ideas[n];
+        return IdeaTile(
+          idea: i,
+          saved: allSaved || data.saved.contains(i.id),
+          panelHeight: 120,
+          onToggle: () => _toggle(i.id),
+          onOpen: () => _open(i),
+        );
+      },
+    );
     return [
-      if (featured != null) ...[
-        const SizedBox(height: AtchaSpace.xl),
-        IdeaFeatureCard(
-          idea: featured,
-          saved: data.saved.contains(featured.id),
-          onToggle: () => _toggle(featured.id),
-          onOpen: () => _open(featured),
-        ),
-      ],
-      if (savedIdeas.isNotEmpty) ...[
-        const SizedBox(height: atchaSectionGap),
-        SectionHeader(
-          title: l10n.ideasSavedShelf,
-          actionLabel: l10n.commonSeeAll,
-          onAction: () => setState(() => _view = _View.saved),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        _BleedShelf(
-          height: 140 + 84 * growth,
-          itemWidth: 168,
-          children: [
-            for (final i in savedIdeas)
-              IdeaTile(
-                idea: i,
-                saved: true,
-                panelHeight: 120,
-                onToggle: () => _toggle(i.id),
-                onOpen: () => _open(i),
-              ),
+      SliverList.list(
+        children: [
+          if (planned.isNotEmpty) ...[
+            const SizedBox(height: AtchaSpace.xl),
+            SectionHeader(title: l10n.planShelfTitle),
+            const SizedBox(height: AtchaSpace.md),
+            _BleedShelf(
+              height: 112 + 60 * growth,
+              itemWidth: 236,
+              itemCount: planned.length,
+              itemBuilder: (context, n) {
+                final (idea, plan) = planned[n];
+                return _PlanCard(
+                  idea: idea,
+                  plan: plan,
+                  onPressed: () => context.push(Routes.plan(plan.planId)),
+                );
+              },
+            ),
           ],
-        ),
-      ],
-      if (short.length >= 3) ...[
-        const SizedBox(height: atchaSectionGap),
-        SectionHeader(
-          title: l10n.ideasShortShelf,
-          subtitle: l10n.ideasShortShelfSubtitle,
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        _BleedShelf(
-          height: 140 + 84 * growth,
-          itemWidth: 168,
-          children: [
-            for (final i in short)
-              IdeaTile(
-                idea: i,
-                saved: data.saved.contains(i.id),
-                panelHeight: 120,
-                onToggle: () => _toggle(i.id),
-                onOpen: () => _open(i),
-              ),
+          const SizedBox(height: AtchaSpace.xl),
+          IdeaFeatureCard(
+            idea: featured,
+            saved: data.saved.contains(featured.id),
+            onToggle: () => _toggle(featured.id),
+            onOpen: () => _open(featured),
+          ),
+          if (savedIdeas.isNotEmpty) ...[
+            const SizedBox(height: atchaSectionGap),
+            SectionHeader(
+              title: l10n.ideasSavedShelf,
+              actionLabel: l10n.commonSeeAll,
+              onAction: () => setState(() => _view = _View.saved),
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            shelf(savedIdeas, allSaved: true),
           ],
-        ),
-      ],
-      const SizedBox(height: atchaSectionGap),
-      SectionHeader(
-        title: l10n.ideasAllTitle,
-        subtitle: l10n.ideasResultCount(data.ideas.length),
+          if (short.length >= 3) ...[
+            const SizedBox(height: atchaSectionGap),
+            SectionHeader(
+              title: l10n.ideasShortShelf,
+              subtitle: l10n.ideasShortShelfSubtitle,
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            shelf(short, allSaved: false),
+          ],
+          const SizedBox(height: atchaSectionGap),
+          SectionHeader(
+            title: l10n.ideasAllTitle,
+            subtitle: l10n.ideasResultCount(data.ideas.length),
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+        ],
       ),
-      const SizedBox(height: AtchaSpace.lg),
       mosaic(rest, lockedAt: 4),
     ];
+  }
+}
+
+/// One of your plans: when (or "Planınız"), the idea, the place.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.idea,
+    required this.plan,
+    required this.onPressed,
+  });
+
+  final DateIdea idea;
+  final DatePlan plan;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = localized(context, idea.title);
+    final when = planWhenLine(context, plan);
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: [title, ?when, ?plan.venue].join(', '),
+      excludeChildSemantics: true,
+      borderRadius: AtchaRadius.lgAll,
+      builder: (context, state) => PaperCard(
+        padding: const EdgeInsets.all(AtchaSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  AtchaIcons.calendar,
+                  size: AtchaIcons.scaled(context, 14),
+                  color: context.inkSecondary,
+                ),
+                const SizedBox(width: AtchaSpace.xs),
+                Expanded(
+                  child: Text(
+                    when ?? context.l10n.planEyebrow,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.type.footnote.copyWith(
+                      color: context.inkSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: context.type.headline.copyWith(color: context.ink),
+            ),
+            if (plan.venue != null) ...[
+              const Spacer(),
+              Text(
+                plan.venue!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.type.subhead.copyWith(
+                  color: context.inkSecondary,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -337,20 +460,26 @@ class _ResultLine extends StatelessWidget {
 }
 
 /// A horizontal shelf that bleeds past the page's side padding to the
-/// screen edges.
+/// screen edges. Item shelves build their cards as they scroll in.
 class _BleedShelf extends StatelessWidget {
   const _BleedShelf({
-    required this.children,
+    required this.itemCount,
+    required this.itemBuilder,
     required this.height,
     required this.itemWidth,
-  }) : row = false;
+  }) : children = const [],
+       row = false;
 
   const _BleedShelf.wrapRow({required this.children})
     : height = 0,
       itemWidth = 0,
+      itemCount = 0,
+      itemBuilder = null,
       row = true;
 
   final List<Widget> children;
+  final int itemCount;
+  final IndexedWidgetBuilder? itemBuilder;
   final double height;
   final double itemWidth;
   final bool row;
@@ -372,10 +501,11 @@ class _BleedShelf extends StatelessWidget {
               ],
             ),
           )
-        : AtchaShelf.children(
+        : AtchaShelf(
             itemWidth: itemWidth,
             height: height,
-            children: children,
+            itemCount: itemCount,
+            itemBuilder: itemBuilder!,
           );
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -389,9 +519,91 @@ class _BleedShelf extends StatelessWidget {
   }
 }
 
-/// The catalog as a mosaic: on phones, two-up rows broken every few rows
-/// by one wide card; on wide screens a growing grid. [locked] premium
-/// ideas appear once, as an invitation after [lockedAt] tiles.
+/// One row of the mosaic, decided before anything is built.
+sealed class _MosaicRow<T> {
+  const _MosaicRow();
+}
+
+/// Up to [columns] ideas side by side ([items] may be shorter on the last
+/// row; empty slots stay empty).
+class _TilesRow<T> extends _MosaicRow<T> {
+  const _TilesRow(this.items, this.columns);
+  final List<T> items;
+  final int columns;
+}
+
+class _WideRow<T> extends _MosaicRow<T> {
+  const _WideRow(this.item);
+  final T item;
+}
+
+class _LockedRow<T> extends _MosaicRow<T> {
+  const _LockedRow();
+}
+
+/// The mosaic's rows for [count] ideas, in a testable form: a list of
+/// indices for a tiles row, `wide:<index>` for a wide card and `locked`
+/// for the premium invitation.
+@visibleForTesting
+List<Object> ideaMosaicPlan(
+  int count, {
+  required int columns,
+  required bool phone,
+  int lockedAt = -1,
+}) => [
+  for (final r in _plan(
+    List<int>.generate(count, (i) => i),
+    columns: columns,
+    phone: phone,
+    lockedAt: lockedAt,
+  ))
+    switch (r) {
+      _TilesRow(:final items) => items,
+      _WideRow(:final item) => 'wide:$item',
+      _LockedRow() => 'locked',
+    },
+];
+
+/// The phone pattern is pair, pair, wide, repeat; wide screens use rows of
+/// [columns]. A non-negative [lockedAt] places the premium invitation once,
+/// after that many ideas.
+List<_MosaicRow<T>> _plan<T>(
+  List<T> items, {
+  required int columns,
+  required bool phone,
+  required int lockedAt,
+}) {
+  final rows = <_MosaicRow<T>>[];
+  var i = 0;
+  var pattern = 0;
+  var placedLocked = lockedAt < 0;
+  while (i < items.length) {
+    if (!placedLocked && i >= lockedAt) {
+      rows.add(_LockedRow<T>());
+      placedLocked = true;
+      continue;
+    }
+    if (phone && pattern == 2) {
+      rows.add(_WideRow<T>(items[i]));
+      i += 1;
+    } else {
+      final take = phone ? 2 : columns;
+      var end = math.min(i + take, items.length);
+      // A row stops at the invitation, so it lands after exactly lockedAt.
+      if (!placedLocked && lockedAt > i && lockedAt < end) end = lockedAt;
+      rows.add(_TilesRow<T>(items.sublist(i, end), take));
+      i = end;
+    }
+    pattern = (pattern + 1) % 3;
+  }
+  if (!placedLocked) rows.add(_LockedRow<T>());
+  return rows;
+}
+
+/// The catalog as a mosaic, built lazily row by row: on phones, two-up rows
+/// broken every few rows by one wide card; on wide screens a growing grid.
+/// [locked] premium ideas appear once, as an invitation after [lockedAt]
+/// tiles.
 class _IdeaMosaic extends StatelessWidget {
   const _IdeaMosaic({
     required this.ideas,
@@ -411,97 +623,62 @@ class _IdeaMosaic extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget tile(DateIdea i) => IdeaTile(
-      idea: i,
-      saved: saved.contains(i.id),
-      onToggle: () => onToggle(i.id),
-      onOpen: () => onOpen(i),
-    );
-    final lockedCard = locked > 0
-        ? LockedIdeasCard(
-            count: locked,
-            onPressed: () => context.push(Routes.premium(source: 'ideas')),
-          )
-        : null;
-
-    if (context.breakpoint.isWide) {
-      final before = lockedAt < 0 ? ideas : ideas.take(lockedAt).toList();
-      final after = lockedAt < 0 ? <DateIdea>[] : ideas.skip(lockedAt).toList();
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AtchaGrid(
-            minTileWidth: 200,
-            runSpacing: AtchaSpace.xl,
-            children: [for (final i in before) tile(i)],
-          ),
-          if (lockedCard != null) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            lockedCard,
-          ],
-          if (after.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            AtchaGrid(
-              minTileWidth: 200,
-              runSpacing: AtchaSpace.xl,
-              children: [for (final i in after) tile(i)],
-            ),
-          ],
-        ],
-      );
-    }
-
-    // Phones: pair, pair, wide, repeat.
-    final rows = <Widget>[];
-    var i = 0;
-    var pattern = 0;
-    var placedLocked = lockedCard == null;
-    while (i < ideas.length) {
-      if (!placedLocked && i >= lockedAt) {
-        rows.add(lockedCard!);
-        placedLocked = true;
-        continue;
-      }
-      if (pattern == 2) {
-        rows.add(
-          _WideIdea(
-            idea: ideas[i],
-            saved: saved.contains(ideas[i].id),
-            onToggle: () => onToggle(ideas[i].id),
-            onOpen: () => onOpen(ideas[i]),
-          ),
+    final wide = context.breakpoint.isWide;
+    return SliverLayoutBuilder(
+      builder: (context, constraints) {
+        final columns = wide
+            ? AtchaLayout.columnsFor(
+                constraints.crossAxisExtent,
+                minTileWidth: 200,
+              )
+            : 2;
+        final rows = _plan<DateIdea>(
+          ideas,
+          columns: columns,
+          phone: !wide,
+          lockedAt: locked > 0 ? lockedAt : -1,
         );
-        i += 1;
-      } else {
-        final a = ideas[i];
-        final b = i + 1 < ideas.length ? ideas[i + 1] : null;
-        rows.add(
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: tile(a)),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(child: b == null ? const SizedBox() : tile(b)),
-              ],
-            ),
-          ),
+        return SliverList.separated(
+          itemCount: rows.length,
+          separatorBuilder: (_, _) => const SizedBox(height: AtchaSpace.xl),
+          itemBuilder: (context, n) => _row(context, rows[n]),
         );
-        i += b == null ? 1 : 2;
-      }
-      pattern = (pattern + 1) % 3;
-    }
-    if (!placedLocked) rows.add(lockedCard!);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (n, r) in rows.indexed) ...[
-          if (n > 0) const SizedBox(height: AtchaSpace.xl),
-          r,
-        ],
-      ],
+      },
     );
   }
+
+  Widget _tile(DateIdea i) => IdeaTile(
+    idea: i,
+    saved: saved.contains(i.id),
+    onToggle: () => onToggle(i.id),
+    onOpen: () => onOpen(i),
+  );
+
+  Widget _row(BuildContext context, _MosaicRow<DateIdea> row) => switch (row) {
+    _LockedRow() => LockedIdeasCard(
+      count: locked,
+      onPressed: () => context.push(Routes.premium(source: 'ideas')),
+    ),
+    _WideRow(item: final idea) => _WideIdea(
+      idea: idea,
+      saved: saved.contains(idea.id),
+      onToggle: () => onToggle(idea.id),
+      onOpen: () => onOpen(idea),
+    ),
+    _TilesRow(items: final ideas, :final columns) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var c = 0; c < columns; c++) ...[
+            if (c > 0) const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: c < ideas.length ? _tile(ideas[c]) : const SizedBox(),
+            ),
+          ],
+        ],
+      ),
+    ),
+  };
 }
 
 /// A wide idea for the phone mosaic: the panel on the left, the idea and

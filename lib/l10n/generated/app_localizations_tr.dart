@@ -4695,4 +4695,124 @@ class AppLocalizationsTr extends AppLocalizations {
   String premiumMonthlyRenewal(String price, String date) {
     return '$price, ayda bir kez. Bugün başlarsan $date tarihinde yenilenir.';
   }
+
+  @override
+  String get ideasNoneTitle => 'Şu an gösterilecek fikir yok.';
+
+  @override
+  String get ideasNoneMessage =>
+      'Fikirler birazdan burada olur. Biraz sonra tekrar bakın.';
+
+  @override
+  String get ideasShelfError => 'Buluşma fikirleri yüklenemedi.';
+
+  @override
+  String get ideasShelfEmpty => 'Şu an gösterilecek buluşma fikri yok.';
+
+  @override
+  String get planMake => 'Planlayın';
+
+  @override
+  String get planOpen => 'Planınızı açın';
+
+  @override
+  String get planEditTitle => 'Planınız';
+
+  @override
+  String get planEditLead =>
+      'Hepsi isteğe bağlı. Bildiklerinizi ekleyin, gerisini sonra tamamlarsınız.';
+
+  @override
+  String get planVenueLabel => 'Mekân';
+
+  @override
+  String get planVenueHint => 'Mekân ekle: bir kafe, bir park, evde…';
+
+  @override
+  String get planWhenLabel => 'Ne zaman?';
+
+  @override
+  String get planWhenDate => 'Tarih seç';
+
+  @override
+  String get planWhenThisWeek => 'Bu hafta';
+
+  @override
+  String get planWhenThisWeekend => 'Bu hafta sonu';
+
+  @override
+  String get planWhenNextWeek => 'Gelecek hafta';
+
+  @override
+  String get planWhenOpen => 'Henüz belli değil';
+
+  @override
+  String get planDatePickerTitle => 'Hangi gün?';
+
+  @override
+  String get planPhotoLabel => 'Fotoğraf';
+
+  @override
+  String get planPhotoAdd => 'Fotoğraf ekle';
+
+  @override
+  String get planPhotoReplace => 'Değiştir';
+
+  @override
+  String get planPhotoRemove => 'Kaldır';
+
+  @override
+  String get planPhotoSemantics => 'Planınızın fotoğrafı';
+
+  @override
+  String get planRemindLabel => 'Bir gün önce hatırlat';
+
+  @override
+  String get planRemindNote => 'İkinize de, bir gün önce sabah.';
+
+  @override
+  String get planBroadNote =>
+      'Kesin günü seçtiğinizde bir gün önce hatırlatırız.';
+
+  @override
+  String get planSave => 'Planı kaydet';
+
+  @override
+  String get planSaved => 'Planınız kaydedildi.';
+
+  @override
+  String get planEyebrow => 'Planınız';
+
+  @override
+  String get planEdit => 'Düzenle';
+
+  @override
+  String get planNoDetails =>
+      'Henüz yalnızca kaydettiniz. İsterseniz bir gün, mekân ya da fotoğraf ekleyin.';
+
+  @override
+  String get planRemindOn => 'Bir gün önce hatırlatılacak';
+
+  @override
+  String get planRemindOff => 'Hatırlatma kapalı';
+
+  @override
+  String get planPast => 'Bu planın zamanı geçti.';
+
+  @override
+  String get planMissingNotice =>
+      'Bu plan artık yok. Buluşma fikirlerine döndünüz.';
+
+  @override
+  String get planForget => 'Planı kaldır';
+
+  @override
+  String get planForgetConfirmTitle => 'Plan kaldırılsın mı?';
+
+  @override
+  String get planForgetConfirmBody =>
+      'Fikir kaydedilenlerden çıkar; eklediğiniz mekân, tarih ve fotoğraf silinir.';
+
+  @override
+  String get planShelfTitle => 'Planlarınız';
 }

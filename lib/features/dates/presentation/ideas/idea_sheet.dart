@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/router.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../play/presentation/hub/play_visuals.dart';
 import '../../../play/presentation/play_format.dart';
 import '../../domain/date_idea.dart';
+import '../plans/plan_editor.dart';
 import 'date_ideas_controller.dart';
 
 /// One idea, close up: the object large, the whole text, every facet and
@@ -30,8 +33,10 @@ class _IdeaSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final type = context.type;
     final colors = context.colors;
-    final saved =
-        ref.watch(dateIdeasProvider).value?.saved.contains(idea.id) ?? false;
+    final data = ref.watch(dateIdeasProvider).value;
+    final saved = data?.saved.contains(idea.id) ?? false;
+    final plan = data?.plans[idea.id];
+    final planLine = plan == null ? null : planWhenLine(context, plan);
     final tags = [
       for (final t in ideaFacets)
         if (idea.tags.contains(t)) t,
@@ -84,6 +89,24 @@ class _IdeaSheet extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AtchaSpace.xl),
+          if (plan != null && !plan.isBare) ...[
+            PaperCard(
+              padding: const EdgeInsets.all(AtchaSpace.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Eyebrow(l10n.planEyebrow),
+                  const SizedBox(height: AtchaSpace.sm),
+                  Text(
+                    [?planLine, ?plan.venue].join(' · '),
+                    style: type.callout.copyWith(color: context.ink),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.lg),
+          ],
+          // Saving stays one tap; making it a plan is the optional next step.
           AtchaButton(
             variant: saved
                 ? AtchaButtonVariant.secondary
@@ -92,6 +115,30 @@ class _IdeaSheet extends ConsumerWidget {
             icon: saved ? AtchaIcons.saved : AtchaIcons.save,
             haptic: AtchaHaptic.selection,
             onPressed: onToggle,
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          AtchaButton.tertiary(
+            label: plan != null && !plan.isBare ? l10n.planOpen : l10n.planMake,
+            icon: AtchaIcons.calendar,
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              if (plan != null && !plan.isBare) {
+                navigator.pop();
+                await GoRouter.of(context).push(Routes.plan(plan.planId));
+                return;
+              }
+              final saved = await showPlanEditor(
+                context,
+                idea: idea,
+                plan: plan,
+              );
+              if (saved != null && navigator.mounted) {
+                navigator.pop();
+                if (context.mounted) {
+                  await GoRouter.of(context).push(Routes.plan(saved.planId));
+                }
+              }
+            },
           ),
         ],
       ),

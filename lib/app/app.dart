@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/realtime/couple_pulse.dart';
 import '../design/design.dart';
 import '../features/notifications/presentation/push_coordinator.dart';
 import '../features/premium/data/purchase_coordinator.dart';
@@ -44,6 +45,9 @@ class AtchaApp extends ConsumerWidget {
       // Keeps the device registered and opens tapped notifications.
       ..watch(pushCoordinatorProvider);
     _prepareDesign();
+    // One realtime channel per couple, open on every screen (also when a
+    // notification opens a pushed route before the tabs exist).
+    ref.watch(pulseListenerProvider);
     final variant = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,

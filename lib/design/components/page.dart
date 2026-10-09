@@ -21,7 +21,8 @@ enum AtchaPageExit { back, close }
 class AtchaPage extends StatelessWidget {
   const AtchaPage({
     super.key,
-    required this.children,
+    this.children = const [],
+    this.slivers,
     this.exit = AtchaPageExit.back,
     this.onExit,
     this.exitLabel,
@@ -42,6 +43,11 @@ class AtchaPage extends StatelessWidget {
   });
 
   final List<Widget> children;
+
+  /// Lazily built content instead of [children]: long, image-led pages
+  /// (catalogs, galleries) pass slivers so only what nears the viewport is
+  /// built. Kept to [maxWidth] and inset by [padding] like [children].
+  final List<Widget>? slivers;
   final AtchaPageExit exit;
 
   /// Defaults to popping the route.
@@ -79,21 +85,35 @@ class AtchaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget content = ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: padding,
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidth),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: children,
-            ),
-          ),
-        ),
-      ],
-    );
+    final lazy = slivers;
+    Widget content = lazy != null
+        ? CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: padding,
+                sliver: SliverReadable(
+                  maxWidth: maxWidth,
+                  sliver: SliverMainAxisGroup(slivers: lazy),
+                ),
+              ),
+            ],
+          )
+        : ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: padding,
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
+              ),
+            ],
+          );
     if (onRefresh != null) {
       content = AtchaRefresh(onRefresh: onRefresh!, child: content);
     }

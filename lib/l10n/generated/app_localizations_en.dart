@@ -4755,4 +4755,124 @@ class AppLocalizationsEn extends AppLocalizations {
   String premiumMonthlyRenewal(String price, String date) {
     return '$price, once a month. Start today and it renews on $date.';
   }
+
+  @override
+  String get ideasNoneTitle => 'No ideas to show right now.';
+
+  @override
+  String get ideasNoneMessage =>
+      'Ideas will be here soon. Check back in a little while.';
+
+  @override
+  String get ideasShelfError => 'Couldn\'t load the date ideas.';
+
+  @override
+  String get ideasShelfEmpty => 'No date ideas to show right now.';
+
+  @override
+  String get planMake => 'Make it a plan';
+
+  @override
+  String get planOpen => 'Open your plan';
+
+  @override
+  String get planEditTitle => 'Your plan';
+
+  @override
+  String get planEditLead =>
+      'All optional. Add what you know; the rest can wait.';
+
+  @override
+  String get planVenueLabel => 'Place';
+
+  @override
+  String get planVenueHint => 'Add a place: a café, a park, at home…';
+
+  @override
+  String get planWhenLabel => 'When?';
+
+  @override
+  String get planWhenDate => 'Pick a day';
+
+  @override
+  String get planWhenThisWeek => 'This week';
+
+  @override
+  String get planWhenThisWeekend => 'This weekend';
+
+  @override
+  String get planWhenNextWeek => 'Next week';
+
+  @override
+  String get planWhenOpen => 'Not decided yet';
+
+  @override
+  String get planDatePickerTitle => 'Which day?';
+
+  @override
+  String get planPhotoLabel => 'Photo';
+
+  @override
+  String get planPhotoAdd => 'Add a photo';
+
+  @override
+  String get planPhotoReplace => 'Replace';
+
+  @override
+  String get planPhotoRemove => 'Remove';
+
+  @override
+  String get planPhotoSemantics => 'Your plan\'s photo';
+
+  @override
+  String get planRemindLabel => 'Remind us the day before';
+
+  @override
+  String get planRemindNote => 'Both of you, the morning before.';
+
+  @override
+  String get planBroadNote =>
+      'Pick the exact day and we\'ll remind you the day before.';
+
+  @override
+  String get planSave => 'Save the plan';
+
+  @override
+  String get planSaved => 'Your plan is saved.';
+
+  @override
+  String get planEyebrow => 'Your plan';
+
+  @override
+  String get planEdit => 'Edit';
+
+  @override
+  String get planNoDetails =>
+      'Saved, nothing more yet. Add a day, a place or a photo if you like.';
+
+  @override
+  String get planRemindOn => 'Reminder the day before';
+
+  @override
+  String get planRemindOff => 'No reminder';
+
+  @override
+  String get planPast => 'This plan\'s time has passed.';
+
+  @override
+  String get planMissingNotice =>
+      'That plan is gone. Here are your date ideas.';
+
+  @override
+  String get planForget => 'Remove the plan';
+
+  @override
+  String get planForgetConfirmTitle => 'Remove this plan?';
+
+  @override
+  String get planForgetConfirmBody =>
+      'The idea leaves your saved ones; the place, day and photo you added are deleted.';
+
+  @override
+  String get planShelfTitle => 'Your plans';
 }

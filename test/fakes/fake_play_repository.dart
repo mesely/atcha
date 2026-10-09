@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/domain/date_idea.dart';
+import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/play/data/play_repository.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/domain/play_catalog.dart';
@@ -98,11 +99,56 @@ class FakeDateIdeasRepository implements DateIdeasRepository {
   Completer<void>? gate;
   AppFailure? fetchFailure;
 
+  /// Plans by idea id, as the server keeps them.
+  final plans = <String, DatePlan>{};
+  final planCalls = <(String, PlanDraft)>[];
+  final uploads = <String>[];
+  AppFailure? planFailure;
+
   @override
   Future<DateIdeasData> fetch() async {
     await gate?.future;
     if (fetchFailure case final f?) throw f;
-    return DateIdeasData(ideas: ideas, saved: {...saved});
+    return DateIdeasData(
+      ideas: ideas,
+      saved: {...saved, ...plans.keys},
+      plans: {
+        for (final id in {...saved, ...plans.keys})
+          id: plans[id] ?? DatePlan(planId: 'plan_$id', ideaId: id),
+      },
+    );
+  }
+
+  @override
+  Future<DatePlan> savePlan(String ideaId, PlanDraft draft) async {
+    planCalls.add((ideaId, draft));
+    if (planFailure case final f?) throw f;
+    saved.add(ideaId);
+    final broad = draft.when != null && draft.when!.isBroad;
+    final plan = DatePlan(
+      planId: 'plan_$ideaId',
+      ideaId: ideaId,
+      venue: draft.venue?.trim().isEmpty ?? true ? null : draft.venue!.trim(),
+      photoPath: draft.photoPath,
+      when: draft.when,
+      date: draft.when == PlanWhen.date ? draft.date : null,
+      windowStart: broad ? DateTime(2026, 10, 10) : null,
+      windowEnd: broad ? DateTime(2026, 10, 11) : null,
+      remind: draft.remind,
+    );
+    plans[ideaId] = plan;
+    return plan;
+  }
+
+  @override
+  Future<String> uploadPlanPhoto({
+    required String coupleId,
+    required String planId,
+    required ProcessedPhoto photo,
+  }) async {
+    final path = '$coupleId/$planId/photo${uploads.length}.jpg';
+    uploads.add(path);
+    return path;
   }
 
   @override
@@ -114,6 +160,7 @@ class FakeDateIdeasRepository implements DateIdeasRepository {
       this.saved.add(ideaId);
     } else {
       this.saved.remove(ideaId);
+      plans.remove(ideaId);
     }
   }
 }

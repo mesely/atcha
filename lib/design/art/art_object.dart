@@ -56,10 +56,17 @@ class ArtObject extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final objectSide = size * objectScale;
+    // Decode at the drawn size, not the source PNG's: a catalog of these
+    // must not hold dozens of full-size bitmaps.
+    final decodeWidth = math.max(
+      1,
+      (objectSide * MediaQuery.devicePixelRatioOf(context)).ceil(),
+    );
     final image = Image.asset(
       object.assetPath,
       width: objectSide,
       height: objectSide,
+      cacheWidth: decodeWidth,
       excludeFromSemantics: true,
       gaplessPlayback: true,
     );

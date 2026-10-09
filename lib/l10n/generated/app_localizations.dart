@@ -7465,6 +7465,234 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{price}, ayda bir kez. Bugün başlarsan {date} tarihinde yenilenir.'**
   String premiumMonthlyRenewal(String price, String date);
+
+  /// No description provided for @ideasNoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an gösterilecek fikir yok.'**
+  String get ideasNoneTitle;
+
+  /// No description provided for @ideasNoneMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fikirler birazdan burada olur. Biraz sonra tekrar bakın.'**
+  String get ideasNoneMessage;
+
+  /// No description provided for @ideasShelfError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma fikirleri yüklenemedi.'**
+  String get ideasShelfError;
+
+  /// No description provided for @ideasShelfEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an gösterilecek buluşma fikri yok.'**
+  String get ideasShelfEmpty;
+
+  /// No description provided for @planMake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlayın'**
+  String get planMake;
+
+  /// No description provided for @planOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınızı açın'**
+  String get planOpen;
+
+  /// No description provided for @planEditTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınız'**
+  String get planEditTitle;
+
+  /// No description provided for @planEditLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi isteğe bağlı. Bildiklerinizi ekleyin, gerisini sonra tamamlarsınız.'**
+  String get planEditLead;
+
+  /// No description provided for @planVenueLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân'**
+  String get planVenueLabel;
+
+  /// No description provided for @planVenueHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mekân ekle: bir kafe, bir park, evde…'**
+  String get planVenueHint;
+
+  /// No description provided for @planWhenLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman?'**
+  String get planWhenLabel;
+
+  /// No description provided for @planWhenDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih seç'**
+  String get planWhenDate;
+
+  /// No description provided for @planWhenThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get planWhenThisWeek;
+
+  /// No description provided for @planWhenThisWeekend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta sonu'**
+  String get planWhenThisWeekend;
+
+  /// No description provided for @planWhenNextWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecek hafta'**
+  String get planWhenNextWeek;
+
+  /// No description provided for @planWhenOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz belli değil'**
+  String get planWhenOpen;
+
+  /// No description provided for @planDatePickerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi gün?'**
+  String get planDatePickerTitle;
+
+  /// No description provided for @planPhotoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get planPhotoLabel;
+
+  /// No description provided for @planPhotoAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get planPhotoAdd;
+
+  /// No description provided for @planPhotoReplace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get planPhotoReplace;
+
+  /// No description provided for @planPhotoRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get planPhotoRemove;
+
+  /// No description provided for @planPhotoSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınızın fotoğrafı'**
+  String get planPhotoSemantics;
+
+  /// No description provided for @planRemindLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün önce hatırlat'**
+  String get planRemindLabel;
+
+  /// No description provided for @planRemindNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinize de, bir gün önce sabah.'**
+  String get planRemindNote;
+
+  /// No description provided for @planBroadNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kesin günü seçtiğinizde bir gün önce hatırlatırız.'**
+  String get planBroadNote;
+
+  /// No description provided for @planSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı kaydet'**
+  String get planSave;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınız kaydedildi.'**
+  String get planSaved;
+
+  /// No description provided for @planEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınız'**
+  String get planEyebrow;
+
+  /// No description provided for @planEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get planEdit;
+
+  /// No description provided for @planNoDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yalnızca kaydettiniz. İsterseniz bir gün, mekân ya da fotoğraf ekleyin.'**
+  String get planNoDetails;
+
+  /// No description provided for @planRemindOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün önce hatırlatılacak'**
+  String get planRemindOn;
+
+  /// No description provided for @planRemindOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma kapalı'**
+  String get planRemindOff;
+
+  /// No description provided for @planPast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu planın zamanı geçti.'**
+  String get planPast;
+
+  /// No description provided for @planMissingNotice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu plan artık yok. Buluşma fikirlerine döndünüz.'**
+  String get planMissingNotice;
+
+  /// No description provided for @planForget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı kaldır'**
+  String get planForget;
+
+  /// No description provided for @planForgetConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan kaldırılsın mı?'**
+  String get planForgetConfirmTitle;
+
+  /// No description provided for @planForgetConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fikir kaydedilenlerden çıkar; eklediğiniz mekân, tarih ve fotoğraf silinir.'**
+  String get planForgetConfirmBody;
+
+  /// No description provided for @planShelfTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlarınız'**
+  String get planShelfTitle;
 }
 
 class _AppLocalizationsDelegate

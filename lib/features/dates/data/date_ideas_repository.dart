@@ -2,9 +2,12 @@ import 'dart:async' as async;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
+import '../../memories/data/memory_repository.dart' show coupleMediaBucket;
+import '../../memories/data/photo_processor.dart';
 import '../domain/date_idea.dart';
 
 /// Date ideas and the couple's saved ones. Which ideas are readable is the
@@ -15,6 +18,18 @@ abstract interface class DateIdeasRepository {
 
   /// Saves or forgets [ideaId] for the couple.
   Future<void> setSaved(String ideaId, {required bool saved});
+
+  /// Saves [ideaId] if needed and replaces its plan with [draft]
+  /// (`save_date_plan`).
+  Future<DatePlan> savePlan(String ideaId, PlanDraft draft);
+
+  /// Uploads a processed photo into the plan's folder (the memory photos'
+  /// bucket and policy) and returns its storage path.
+  Future<String> uploadPlanPhoto({
+    required String coupleId,
+    required String planId,
+    required ProcessedPhoto photo,
+  });
 }
 
 class SupabaseDateIdeasRepository implements DateIdeasRepository {
@@ -30,11 +45,13 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
             .from('date_ideas')
             .select('id, title, body, tags, budget, art, minutes')
             .order('sort_order'),
-        _client.from('saved_date_ideas').select('idea_id'),
+        _client.from('saved_date_ideas').select(DatePlan.columns),
       ).wait;
+      final plans = [for (final r in saved) DatePlan.fromJson(r)];
       return DateIdeasData(
         ideas: [for (final r in ideas) DateIdea.fromJson(r)],
-        saved: {for (final r in saved) r['idea_id']! as String},
+        saved: {for (final p in plans) p.ideaId},
+        plans: {for (final p in plans) p.ideaId: p},
       );
     } on ParallelWaitError<Object?, Object?> catch (e) {
       final errors = e.errors;
@@ -54,6 +71,41 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
         'set_date_idea_saved',
         params: {'p_idea': ideaId, 'p_saved': saved},
       );
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<DatePlan> savePlan(String ideaId, PlanDraft draft) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'save_date_plan',
+        params: draft.toParams(ideaId),
+      );
+      return DatePlan.fromJson((json! as Map).cast<String, Object?>());
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<String> uploadPlanPhoto({
+    required String coupleId,
+    required String planId,
+    required ProcessedPhoto photo,
+  }) async {
+    try {
+      final name = const Uuid().v4().replaceAll('-', '');
+      final path = '$coupleId/$planId/$name.jpg';
+      await _client.storage
+          .from(coupleMediaBucket)
+          .uploadBinary(
+            path,
+            photo.bytes,
+            fileOptions: const FileOptions(contentType: 'image/jpeg'),
+          );
+      return path;
     } catch (e) {
       throw mapError(e);
     }
