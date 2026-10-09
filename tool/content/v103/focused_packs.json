@@ -81,8 +81,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Gergin bir anda benden duyunca sana iyi gelen kısa bir cümle ne olabilir?",
-        "en": "What short sentence from me might help in a tense moment?"
+        "tr": "Sesimiz yükselmeye başlayınca ne dersem biraz sakinleşirsin?",
+        "en": "When our voices start rising, what could I say that would help you calm down a little?"
       },
       "options": null,
       "scale_labels": null,
@@ -106,8 +106,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Bir konuşmaya ara vermek istediğinde bunu nasıl söylememi istersin?",
-        "en": "How would you like me to say I need a break from a conversation?"
+        "tr": "Konuşmaya biraz ara vermem gerekse, bunu sana nasıl söyleyeyim?",
+        "en": "How would you like me to tell you I need a short break from a conversation?"
       },
       "options": null,
       "scale_labels": null,
@@ -131,8 +131,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Yakın zamanda birbirimizi yanlış anladığımız küçük bir anda neyi daha açık söyleyebilirdik?",
-        "en": "In a recent small misunderstanding, what could we have said more clearly?"
+        "tr": "Son zamanlarda yanlış anladığımız bir mesajı düşün. Aslında ne demek istemiştin?",
+        "en": "Think of a recent message we misunderstood. What did you actually mean?"
       },
       "options": null,
       "scale_labels": null,
@@ -156,8 +156,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Konuşmaya döndüğümüzde ilk olarak anlaşılmasını istediğin şey ne olur?",
-        "en": "When we return to a conversation, what do you want understood first?"
+        "tr": "Tartıştıktan sonra yeniden konuşurken önce neyi anlatmak istersin?",
+        "en": "What would you want to explain first when we talk again after an argument?"
       },
       "options": null,
       "scale_labels": null,
@@ -181,8 +181,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Bir özrü senin için anlamlı kılan küçük davranış ne?",
-        "en": "What small action makes an apology meaningful to you?"
+        "tr": "Özür dilediğimde ne yaparsam seni gerçekten anladığımı hissedersin?",
+        "en": "When I apologize, what could I do that makes you feel I really understood you?"
       },
       "options": null,
       "scale_labels": null,
@@ -231,8 +231,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Bir konuşmayı yeniden denemek için hangi ortamda daha rahat hissedersin?",
-        "en": "Where do you feel most comfortable trying a conversation again?"
+        "tr": "Zor bir konuyu yüz yüze mi, yürürken mi, telefonda mı daha rahat konuşursun?",
+        "en": "Is it easier for you to discuss a difficult topic face to face, on a walk or on the phone?"
       },
       "options": null,
       "scale_labels": null,
@@ -256,8 +256,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Kendini yanlış anlaşılmış hissettiğinde hangi soruyu duymak istersin?",
-        "en": "What question would you like to hear when you feel misunderstood?"
+        "tr": "Seni yanlış anladığımda, hangi ayrıntıyı tekrar sormamı istersin?",
+        "en": "When I misunderstand you, which detail would you like me to ask about again?"
       },
       "options": null,
       "scale_labels": null,
@@ -281,8 +281,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Küçük bir anlaşmazlığı kapatmadan önce neyin netleşmesini istersin?",
-        "en": "What would you like to clarify before closing a small disagreement?"
+        "tr": "Bir tartışmadan sonra, aklında kalan şeyi hemen mi konuşursun, biraz sonra mı?",
+        "en": "After an argument, do you talk about what is still on your mind right away or a little later?"
       },
       "options": null,
       "scale_labels": null,
@@ -306,8 +306,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Konuşmaya ara verdiğinde geri dönüş için nasıl bir anlaşma istersin?",
-        "en": "When you pause a conversation, what agreement would you like about returning to it?"
+        "tr": "Konuşmaya ara verdiğimizde, ne zaman devam edeceğimizi nasıl kararlaştıralım?",
+        "en": "How should we agree when to return to a conversation after a break?"
       },
       "options": null,
       "scale_labels": null,
@@ -331,8 +331,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Bugün partnerinden hangi küçük onarım adımını istersin?",
-        "en": "What small repair step would you like from your partner today?"
+        "tr": "Aramız biraz gerginken bir çay koymam mı, mesaj atmam mı, yanında oturmam mı iyi gelir? Başka bir şey de olabilir.",
+        "en": "When things feel tense between us, would making tea, sending a message or sitting beside you help? It can be something else too."
       },
       "options": null,
       "scale_labels": null,
@@ -381,8 +381,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Bende fark edip teşekkür etmeyi unuttuğun bir emek var mı?",
-        "en": "Is there an effort of mine you noticed but forgot to thank me for?"
+        "tr": "Son günlerde yaptığın ama fark etmediğimi düşündüğün bir şey var mı?",
+        "en": "Is there something you did recently that you think I did not notice?"
       },
       "options": null,
       "scale_labels": null,
@@ -431,8 +431,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Yakın zamanda kendini düşünülmüş hissettiğin bir anı anlatır mısın?",
-        "en": "Can you describe a recent moment when you felt thought of?"
+        "tr": "Bir kahve, bir mesaj, biraz zaman… Senin için yaptığım küçük bir şey en son ne zaman hoşuna gitti?",
+        "en": "A coffee, a message, a little time… When did something small I did for you last make you happy?"
       },
       "options": null,
       "scale_labels": null,
@@ -456,8 +456,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Bir teşekkürün senin için daha kişisel olması için ne eklenebilir?",
-        "en": "What could make a thank-you feel more personal to you?"
+        "tr": "Sadece “sağ ol” demek yerine hangi ayrıntıyı duymak hoşuna gider?",
+        "en": "Which detail would you enjoy hearing instead of just “thanks”?"
       },
       "options": null,
       "scale_labels": null,
@@ -481,8 +481,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Beraber üstlendiğimiz hangi küçük iş için birbirimize teşekkür edebiliriz?",
-        "en": "What small task we share could we thank each other for?"
+        "tr": "Birlikte hallettiğimiz son küçük iş neydi? O işte benim yaptığım neyi beğendin?",
+        "en": "What was the last small task we handled together? What did you like about my part in it?"
       },
       "options": null,
       "scale_labels": null,
@@ -556,8 +556,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Partnerinin hangi gündelik alışkanlığını içten içe takdir ediyorsun?",
-        "en": "Which everyday habit of your partner do you quietly appreciate?"
+        "tr": "Çay demlemek, akşam mesajı, hafta sonu planı… Hangi küçük alışkanlığım hoşuna gidiyor?",
+        "en": "Brewing tea, an evening text, weekend plans… Which small habit of mine do you like?"
       },
       "options": null,
       "scale_labels": null,
@@ -581,8 +581,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Son günlerde partnerinin hangi küçük desteği aklında kaldı?",
-        "en": "What small support from your partner has stayed with you recently?"
+        "tr": "Yoğun bir iş ya da okul gününde yaptığım hangi şey sana iyi gelmişti?",
+        "en": "What did I do that helped you on a busy work or school day?"
       },
       "options": null,
       "scale_labels": null,
@@ -606,8 +606,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Yaptığın bir iyiliğin hangi ayrıntısının görülmesini istersin?",
-        "en": "Which detail of a kind act of yours would you like to be noticed?"
+        "tr": "Bu hafta uğraştığın hangi şeyi sana sormamı isterdin?",
+        "en": "What have you been working on this week that you would like me to ask about?"
       },
       "options": null,
       "scale_labels": null,
@@ -631,8 +631,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Birlikte yaşadığınız hangi sıradan an için teşekkür etmek istersin?",
-        "en": "Which ordinary moment together would you like to say thank you for?"
+        "tr": "Son günlerde beraber yaptığımız hangi sıradan şey için “iyi ki” diyorsun?",
+        "en": "Which ordinary thing we did together lately makes you think “I am glad we did that”?"
       },
       "options": null,
       "scale_labels": null,
@@ -681,8 +681,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "İyi bir haber anlatırken karşımdan en çok ne duymak istersin?",
-        "en": "What would you most like to hear from me when sharing good news?"
+        "tr": "Sana güzel bir haber verdiğimde ilk tepkin genelde ne olur?",
+        "en": "What is usually your first reaction when I share good news?"
       },
       "options": null,
       "scale_labels": null,
@@ -731,8 +731,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Güzel bir gelişmeyi bana anlatırken en çok hangi ayrıntıda heyecanlanırsın?",
-        "en": "Which detail excites you most when telling me about a good development?"
+        "tr": "Güzel bir haberini anlatırken hangi kısmını tekrar tekrar anlatmak istersin?",
+        "en": "Which part of a good-news story would you love to tell again?"
       },
       "options": null,
       "scale_labels": null,
@@ -756,8 +756,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Küçük bir sevincini birlikte nasıl biraz uzatabiliriz?",
-        "en": "How could we make one small happy moment last a little longer together?"
+        "tr": "İşlerin rast gittiği bir günü nasıl kutlayalım: kahve, yürüyüş ya da sevdiğin bir yemek?",
+        "en": "How should we celebrate a day that went well: coffee, a walk or a meal you love?"
       },
       "options": null,
       "scale_labels": null,
@@ -781,8 +781,8 @@
       "game_type_id": null,
       "format": "text",
       "prompt": {
-        "tr": "Bir sonraki güzel haberinde sana hangi meraklı soruyu sormamı istersin?",
-        "en": "What curious question would you like me to ask about your next piece of good news?"
+        "tr": "İşte ya da okulda iyi geçen bir gününü anlatırken sana ne sormamı istersin?",
+        "en": "What would you like me to ask when you tell me about a good day at work or school?"
       },
       "options": null,
       "scale_labels": null,
@@ -856,8 +856,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "İyi haberini anlatırken hangi ayrıntıya özellikle dönmek istersin?",
-        "en": "Which detail would you especially like to return to when sharing good news?"
+        "tr": "Beklediğin güzel haber gelince bana ilk hangi ayrıntıyı anlatırsın?",
+        "en": "When good news you have been waiting for arrives, which detail would you tell me first?"
       },
       "options": null,
       "scale_labels": null,
@@ -906,8 +906,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Güzel bir haber alınca ilk kiminle paylaşmak istersin?",
-        "en": "Who do you want to tell first when you receive good news?"
+        "tr": "Güzel bir haber aldığında hemen mesaj mı atarsın, arar mısın, yoksa yüz yüze anlatmayı mı beklersin?",
+        "en": "When you get good news, do you text right away, call, or wait to tell me in person?"
       },
       "options": null,
       "scale_labels": null,
@@ -931,8 +931,8 @@
       "game_type_id": "predict",
       "format": "text",
       "prompt": {
-        "tr": "Partnerinin sevincine katıldığını hangi küçük davranışla gösterirsin?",
-        "en": "What small action do you use to join in your partner’s joy?"
+        "tr": "Güzel bir haberine sevindiğimi en çok nasıl anlarsın?",
+        "en": "How can you best tell that I am happy about your good news?"
       },
       "options": null,
       "scale_labels": null,
@@ -1011,12 +1011,12 @@
       "pack_id": "takdir_minnet",
       "category": "appreciation",
       "title": {
-        "tr": "Bir teşekkürün içi",
-        "en": "A thank-you with detail"
+        "tr": "Teşekkür etmek istedim",
+        "en": "I wanted to say thank you"
       },
       "subtitle": {
-        "tr": "Bir küçük davranışı ve sende bıraktığı etkiyi sırayla paylaşın.",
-        "en": "Take turns naming one small action and what it meant to you."
+        "tr": "Son günlerden küçük bir iyiliği hatırlayın ve neden sevindiğinizi birbirinize söyleyin.",
+        "en": "Recall a small kindness from recent days and tell each other why it mattered."
       },
       "intro": {
         "tr": "Büyük jest aramayın. Bugünden veya bu haftadan küçük, somut bir davranış seçin; neden aklınızda kaldığını söyleyin.",
@@ -1058,12 +1058,12 @@
       "pack_id": "iyi_haber",
       "category": "conversation",
       "title": {
-        "tr": "İyi habere yer aç",
-        "en": "Make room for good news"
+        "tr": "Bugünün güzel haberi",
+        "en": "Today’s good news"
       },
       "subtitle": {
-        "tr": "Küçük bir iyi haberi anlatın; diğeri merakla ayrıntısını sorsun.",
-        "en": "Share a small good thing; let the other ask about its details."
+        "tr": "Biriniz sevindiği bir şeyi anlatsın; diğeri merak ettiği ayrıntıyı sorsun.",
+        "en": "One shares something that made them happy; the other asks about a detail."
       },
       "intro": {
         "tr": "İyi haberin büyük olması gerekmiyor. Anlatan o anı paylaşsın; dinleyen merakla ayrıntısını sorsun ve sevince yer açsın.",

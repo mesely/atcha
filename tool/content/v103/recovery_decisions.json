@@ -1,0 +1,282 @@
+[
+  {
+    "id": "v103_onarim_baglanma_01",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Küçük bir anlaşmazlıktan sonra yeniden konuşmaya hazır olduğunu nasıl belli edersin?",
+    "after": "Küçük bir anlaşmazlıktan sonra yeniden konuşmaya hazır olduğunu nasıl belli edersin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_02",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Gergin bir anda benden duyunca sana iyi gelen kısa bir cümle ne olabilir?",
+    "after": "Sesimiz yükselmeye başlayınca ne dersem biraz sakinleşirsin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_03",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bir konuşmaya ara vermek istediğinde bunu nasıl söylememi istersin?",
+    "after": "Konuşmaya biraz ara vermem gerekse, bunu sana nasıl söyleyeyim?"
+  },
+  {
+    "id": "v103_onarim_baglanma_04",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Yakın zamanda birbirimizi yanlış anladığımız küçük bir anda neyi daha açık söyleyebilirdik?",
+    "after": "Son zamanlarda yanlış anladığımız bir mesajı düşün. Aslında ne demek istemiştin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_05",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Konuşmaya döndüğümüzde ilk olarak anlaşılmasını istediğin şey ne olur?",
+    "after": "Tartıştıktan sonra yeniden konuşurken önce neyi anlatmak istersin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_06",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bir özrü senin için anlamlı kılan küçük davranış ne?",
+    "after": "Özür dilediğimde ne yaparsam seni gerçekten anladığımı hissedersin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_07",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Gerginlik geçince ilk nasıl yeniden yakınlaşmayı tercih edersin?",
+    "after": "Gerginlik geçince ilk nasıl yeniden yakınlaşmayı tercih edersin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_08",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bir konuşmayı yeniden denemek için hangi ortamda daha rahat hissedersin?",
+    "after": "Zor bir konuyu yüz yüze mi, yürürken mi, telefonda mı daha rahat konuşursun?"
+  },
+  {
+    "id": "v103_onarim_baglanma_09",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Kendini yanlış anlaşılmış hissettiğinde hangi soruyu duymak istersin?",
+    "after": "Seni yanlış anladığımda, hangi ayrıntıyı tekrar sormamı istersin?"
+  },
+  {
+    "id": "v103_onarim_baglanma_10",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Küçük bir anlaşmazlığı kapatmadan önce neyin netleşmesini istersin?",
+    "after": "Bir tartışmadan sonra, aklında kalan şeyi hemen mi konuşursun, biraz sonra mı?"
+  },
+  {
+    "id": "v103_onarim_baglanma_11",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Konuşmaya ara verdiğinde geri dönüş için nasıl bir anlaşma istersin?",
+    "after": "Konuşmaya ara verdiğimizde, ne zaman devam edeceğimizi nasıl kararlaştıralım?"
+  },
+  {
+    "id": "v103_onarim_baglanma_12",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bugün partnerinden hangi küçük onarım adımını istersin?",
+    "after": "Aramız biraz gerginken bir çay koymam mı, mesaj atmam mı, yanında oturmam mı iyi gelir? Başka bir şey de olabilir."
+  },
+  {
+    "id": "v103_takdir_minnet_01",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Bu hafta yaptığım hangi küçük şey gününü kolaylaştırdı?",
+    "after": "Bu hafta yaptığım hangi küçük şey gününü kolaylaştırdı?"
+  },
+  {
+    "id": "v103_takdir_minnet_02",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bende fark edip teşekkür etmeyi unuttuğun bir emek var mı?",
+    "after": "Son günlerde yaptığın ama fark etmediğimi düşündüğün bir şey var mı?"
+  },
+  {
+    "id": "v103_takdir_minnet_03",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Sıradan bir günümüzde en çok hangi davranışımı seviyorsun?",
+    "after": "Sıradan bir günümüzde en çok hangi davranışımı seviyorsun?"
+  },
+  {
+    "id": "v103_takdir_minnet_04",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Yakın zamanda kendini düşünülmüş hissettiğin bir anı anlatır mısın?",
+    "after": "Bir kahve, bir mesaj, biraz zaman… Senin için yaptığım küçük bir şey en son ne zaman hoşuna gitti?"
+  },
+  {
+    "id": "v103_takdir_minnet_05",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bir teşekkürün senin için daha kişisel olması için ne eklenebilir?",
+    "after": "Sadece “sağ ol” demek yerine hangi ayrıntıyı duymak hoşuna gider?"
+  },
+  {
+    "id": "v103_takdir_minnet_06",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Beraber üstlendiğimiz hangi küçük iş için birbirimize teşekkür edebiliriz?",
+    "after": "Birlikte hallettiğimiz son küçük iş neydi? O işte benim yaptığım neyi beğendin?"
+  },
+  {
+    "id": "v103_takdir_minnet_07",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Bu hafta hangi çabanın fark edilmesini istersin?",
+    "after": "Bu hafta hangi çabanın fark edilmesini istersin?"
+  },
+  {
+    "id": "v103_takdir_minnet_08",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Teşekkürünü hangi yolla söylemek sana daha doğal gelir?",
+    "after": "Teşekkürünü hangi yolla söylemek sana daha doğal gelir?"
+  },
+  {
+    "id": "v103_takdir_minnet_09",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Partnerinin hangi gündelik alışkanlığını içten içe takdir ediyorsun?",
+    "after": "Çay demlemek, akşam mesajı, hafta sonu planı… Hangi küçük alışkanlığım hoşuna gidiyor?"
+  },
+  {
+    "id": "v103_takdir_minnet_10",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Son günlerde partnerinin hangi küçük desteği aklında kaldı?",
+    "after": "Yoğun bir iş ya da okul gününde yaptığım hangi şey sana iyi gelmişti?"
+  },
+  {
+    "id": "v103_takdir_minnet_11",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Yaptığın bir iyiliğin hangi ayrıntısının görülmesini istersin?",
+    "after": "Bu hafta uğraştığın hangi şeyi sana sormamı isterdin?"
+  },
+  {
+    "id": "v103_takdir_minnet_12",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Birlikte yaşadığınız hangi sıradan an için teşekkür etmek istersin?",
+    "after": "Son günlerde beraber yaptığımız hangi sıradan şey için “iyi ki” diyorsun?"
+  },
+  {
+    "id": "v103_iyi_haber_01",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Son günlerde yüzünü güldüren küçük bir haber neydi?",
+    "after": "Son günlerde yüzünü güldüren küçük bir haber neydi?"
+  },
+  {
+    "id": "v103_iyi_haber_02",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "İyi bir haber anlatırken karşımdan en çok ne duymak istersin?",
+    "after": "Sana güzel bir haber verdiğimde ilk tepkin genelde ne olur?"
+  },
+  {
+    "id": "v103_iyi_haber_03",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Yakın zamanda başardığın ama henüz kutlamadığımız küçük bir şey var mı?",
+    "after": "Yakın zamanda başardığın ama henüz kutlamadığımız küçük bir şey var mı?"
+  },
+  {
+    "id": "v103_iyi_haber_04",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Güzel bir gelişmeyi bana anlatırken en çok hangi ayrıntıda heyecanlanırsın?",
+    "after": "Güzel bir haberini anlatırken hangi kısmını tekrar tekrar anlatmak istersin?"
+  },
+  {
+    "id": "v103_iyi_haber_05",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Küçük bir sevincini birlikte nasıl biraz uzatabiliriz?",
+    "after": "İşlerin rast gittiği bir günü nasıl kutlayalım: kahve, yürüyüş ya da sevdiğin bir yemek?"
+  },
+  {
+    "id": "v103_iyi_haber_06",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Bir sonraki güzel haberinde sana hangi meraklı soruyu sormamı istersin?",
+    "after": "İşte ya da okulda iyi geçen bir gününü anlatırken sana ne sormamı istersin?"
+  },
+  {
+    "id": "v103_iyi_haber_07",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Küçük bir başarını nasıl kutlamayı tercih edersin?",
+    "after": "Küçük bir başarını nasıl kutlamayı tercih edersin?"
+  },
+  {
+    "id": "v103_iyi_haber_08",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Şu sıralar beklediğin güzel bir gelişme ne?",
+    "after": "Şu sıralar beklediğin güzel bir gelişme ne?"
+  },
+  {
+    "id": "v103_iyi_haber_09",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "İyi haberini anlatırken hangi ayrıntıya özellikle dönmek istersin?",
+    "after": "Beklediğin güzel haber gelince bana ilk hangi ayrıntıyı anlatırsın?"
+  },
+  {
+    "id": "v103_iyi_haber_10",
+    "classification": "A — KEEP",
+    "reason": "Specific, answerable and natural",
+    "before": "Son günlerde sana en çok gurur veren küçük şey ne?",
+    "after": "Son günlerde sana en çok gurur veren küçük şey ne?"
+  },
+  {
+    "id": "v103_iyi_haber_11",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Güzel bir haber alınca ilk kiminle paylaşmak istersin?",
+    "after": "Güzel bir haber aldığında hemen mesaj mı atarsın, arar mısın, yoksa yüz yüze anlatmayı mı beklersin?"
+  },
+  {
+    "id": "v103_iyi_haber_12",
+    "classification": "B — REWRITE",
+    "reason": "Concrete everyday language; removes abstract therapy phrasing",
+    "before": "Partnerinin sevincine katıldığını hangi küçük davranışla gösterirsin?",
+    "after": "Güzel bir haberine sevindiğimi en çok nasıl anlarsın?"
+  },
+  {
+    "id": "g_v103_yeniden_basla",
+    "classification": "A — KEEP",
+    "reason": "Concrete, voluntary exercise with listening/safety limits",
+    "before": "Konuşmayı yeniden başlat",
+    "after": "Konuşmayı yeniden başlat"
+  },
+  {
+    "id": "g_v103_tesekkur",
+    "classification": "B — REWRITE",
+    "reason": "Natural exercise identity; existing safe, concrete steps preserved",
+    "before": "Bir teşekkürün içi",
+    "after": "Teşekkür etmek istedim"
+  },
+  {
+    "id": "g_v103_iyi_haber",
+    "classification": "B — REWRITE",
+    "reason": "Natural exercise identity; existing safe, concrete steps preserved",
+    "before": "İyi habere yer aç",
+    "after": "Bugünün güzel haberi"
+  },
+  {
+    "id": "g_v103_once_anla",
+    "classification": "A — KEEP",
+    "reason": "Concrete, voluntary exercise with listening/safety limits",
+    "before": "Önce anla, sonra düşün",
+    "after": "Önce anla, sonra düşün"
+  }
+]
