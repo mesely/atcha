@@ -244,6 +244,9 @@ class DiscussionSummary {
     this.same,
     this.lastMessage,
     this.unread = false,
+    this.unreadCount = 0,
+    this.partnerActionAt,
+    this.partnerAction,
   });
 
   factory DiscussionSummary.fromJson(Map<String, Object?> json) {
@@ -289,6 +292,11 @@ class DiscussionSummary {
               at: DateTime.tryParse(last['at'] as String? ?? ''),
             ),
       unread: json['unread'] == true,
+      unreadCount: (json['unread_count'] as num?)?.toInt() ?? 0,
+      partnerActionAt: DateTime.tryParse(
+        json['latest_partner_action_at'] as String? ?? '',
+      ),
+      partnerAction: json['latest_partner_action'] as String?,
     );
   }
 
@@ -297,6 +305,9 @@ class DiscussionSummary {
 
   /// Your partner wrote since you last opened the thread.
   final bool unread;
+  final int unreadCount;
+  final DateTime? partnerActionAt;
+  final String? partnerAction;
 
   final String id;
   final ActivityKind kind;
@@ -362,6 +373,9 @@ class DiscussionSummary {
     messageCount: messageCount ?? this.messageCount,
     lastMessage: lastMessage ?? this.lastMessage,
     unread: unread ?? this.unread,
+    unreadCount: unreadCount,
+    partnerActionAt: partnerActionAt,
+    partnerAction: partnerAction,
   );
 }
 

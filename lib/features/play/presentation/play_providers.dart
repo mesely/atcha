@@ -121,10 +121,9 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
   @override
   Future<GameRoundData> build() async {
     // The partner answered or the answers opened: re-read in place, live.
-    ref.listen(
-      pulseProvider(PulseTopic.sessions),
-      (_, _) => unawaited(refresh()),
-    );
+    for (final topic in [PulseTopic.sessions, PulseTopic.today]) {
+      ref.listen(pulseProvider(topic), (_, _) => unawaited(refresh()));
+    }
     ref.onDispose(() {
       for (final s in _subscriptions) {
         unawaited(s.cancel());

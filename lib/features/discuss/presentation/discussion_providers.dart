@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/analytics/analytics.dart';
+import '../../../core/realtime/couple_pulse.dart';
 import '../../../core/supabase/failure.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/discussion_repository.dart';
@@ -306,6 +307,9 @@ class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
   @override
   Future<DiscussionHistory> build() async {
     ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+    for (final topic in [PulseTopic.today, PulseTopic.sessions]) {
+      ref.listen(pulseProvider(topic), (_, _) => unawaited(refresh()));
+    }
     return _first();
   }
 

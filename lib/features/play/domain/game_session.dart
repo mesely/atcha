@@ -100,6 +100,8 @@ class SessionSummary {
     required this.myAnswered,
     required this.partnerAnswered,
     required this.createdAt,
+    this.lastMeaningfulAt,
+    this.partnerActionAt,
     this.packId,
     this.completedAt,
     this.createdByMe = false,
@@ -113,6 +115,8 @@ class SessionSummary {
     myAnswered: (json['my_answered'] as num?)?.toInt() ?? 0,
     partnerAnswered: (json['partner_answered'] as num?)?.toInt() ?? 0,
     createdAt: _date(json['created_at']) ?? DateTime.now(),
+    lastMeaningfulAt: _date(json['last_meaningful_activity_at']),
+    partnerActionAt: _date(json['latest_partner_action_at']),
     completedAt: _date(json['completed_at']),
     createdByMe: json['created_by_me'] == true,
   );
@@ -124,6 +128,8 @@ class SessionSummary {
   final int myAnswered;
   final int partnerAnswered;
   final DateTime createdAt;
+  final DateTime? lastMeaningfulAt;
+  final DateTime? partnerActionAt;
   final DateTime? completedAt;
   final bool createdByMe;
 

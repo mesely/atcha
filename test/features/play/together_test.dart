@@ -24,6 +24,8 @@ SessionSummary _round(
   myAnswered: mine,
   partnerAnswered: partner,
   createdAt: at ?? DateTime(2026, 10, 2, 9),
+  lastMeaningfulAt: mine + partner > 0 ? at ?? DateTime(2026, 10, 2, 9) : null,
+  partnerActionAt: partner > 0 ? at ?? DateTime(2026, 10, 2, 9) : null,
   completedAt: done ? DateTime(2026, 10, 2, 9, 30) : null,
   createdByMe: byMe,
 );
@@ -49,6 +51,8 @@ void main() {
             myAnswered: 2,
             partnerAnswered: 2,
             createdAt: DateTime(2026, 10, 2, 8),
+            lastMeaningfulAt: DateTime(2026, 10, 2, 8),
+            partnerActionAt: DateTime(2026, 10, 2, 8),
           ),
         ],
         catalog: PlayFixtures.catalog(),
@@ -56,13 +60,13 @@ void main() {
       );
       expect(
         [for (final a in list) a.id],
-        ['partner-started', 'g1', 'mine-done'],
+        ['mine-done', 'partner-started', 'g1'],
       );
-      expect(list[0].state, TogetherState.partnerStarted);
-      expect(list[0].kind, TogetherKind.quiz);
-      expect(list[1].state, TogetherState.resultsReady);
-      expect(list[1].kind, TogetherKind.guide);
-      expect(list[2].state, TogetherState.partnerNext);
+      expect(list[1].state, TogetherState.partnerStarted);
+      expect(list[1].kind, TogetherKind.quiz);
+      expect(list[2].state, TogetherState.resultsReady);
+      expect(list[2].kind, TogetherKind.guide);
+      expect(list[0].state, TogetherState.partnerNext);
     });
   });
 

@@ -3,15 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
@@ -243,7 +242,6 @@ class _HistoryRow extends ConsumerWidget {
     final type = context.type;
     final l10n = context.l10n;
     final s = summary;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final session = ref.watch(sessionProvider).value;
     final myName = (session?.me.firstName.isNotEmpty ?? false)
         ? session!.me.firstName
@@ -283,7 +281,6 @@ class _HistoryRow extends ConsumerWidget {
     } else if (s.same != null) {
       line = l10n.discussSameCount(s.same!.same, s.same!.total);
     }
-    final when = _when(l10n, locale, last?.at ?? s.at, s.day);
     return AtchaPressable(
       onPressed: onOpen,
       borderRadius: AtchaRadius.lgAll,
@@ -327,7 +324,7 @@ class _HistoryRow extends ConsumerWidget {
                 const SizedBox(width: AtchaSpace.xs + 2),
                 Expanded(
                   child: Text(
-                    [discussionCategoryLabel(context, s), ?when].join(' · '),
+                    discussionCategoryLabel(context, s),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: type.footnote.copyWith(color: colors.textTertiary),
@@ -344,6 +341,20 @@ class _HistoryRow extends ConsumerWidget {
                   ),
               ],
             ),
+            if (s.partnerActionAt != null)
+              RelativeActivityLabel(
+                at: s.partnerActionAt!,
+                prefix: s.partnerAction == 'message'
+                    ? '$partnerName mesaj yazdı'
+                    : '$partnerName cevapladı',
+              ),
+            if (s.unread)
+              Text(
+                s.unreadCount > 0
+                    ? '${s.unreadCount} yeni mesaj'
+                    : 'Yeni mesaj',
+                style: type.footnote.copyWith(color: colors.rose),
+              ),
             const SizedBox(height: AtchaSpace.xs + 2),
             Text(
               title,
@@ -405,26 +416,6 @@ class _HistoryRow extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  /// "14:20" today, "Dün", then "12 Eki".
-  static String? _when(
-    AppLocalizations l10n,
-    String locale,
-    DateTime? at,
-    DateTime? day,
-  ) {
-    final moment = at?.toLocal();
-    if (moment == null) {
-      return day == null ? null : DateFormat.MMMd(locale).format(day);
-    }
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final that = DateTime(moment.year, moment.month, moment.day);
-    final diff = today.difference(that).inDays;
-    if (diff == 0) return DateFormat.Hm(locale).format(moment);
-    if (diff == 1) return l10n.discussYesterday;
-    return DateFormat.MMMd(locale).format(moment);
   }
 }
 

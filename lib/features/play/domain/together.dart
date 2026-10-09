@@ -33,6 +33,11 @@ class TogetherActivity {
     required this.title,
     required this.state,
     required this.at,
+    this.partnerActionAt,
+    this.gameTypeId,
+    this.art = '',
+    this.participated = false,
+    this.partnerPending = false,
   });
 
   final String id;
@@ -40,6 +45,12 @@ class TogetherActivity {
   final LocalizedText title;
   final TogetherState state;
   final DateTime at;
+  final DateTime? partnerActionAt;
+  final String? gameTypeId;
+  final String art;
+  final bool participated;
+  final bool partnerPending;
+  bool get canNudge => participated && partnerPending;
 
   bool get needsYou =>
       state == TogetherState.partnerStarted ||
@@ -63,8 +74,8 @@ TogetherState _state({
       : TogetherState.resultsReady;
 }
 
-/// The open activities, freshest move first and your turn before your
-/// partner's. Finished ones and ones older than [maxAge] drop out, so the
+/// Open activities sorted by the latest partner move, or own participation
+/// when the partner hasn't answered. Finished/older than [maxAge] drop out, so the
 /// section never becomes a to-do list of forgotten rounds.
 List<TogetherActivity> togetherActivities({
   required List<SessionSummary> rounds,
@@ -78,7 +89,11 @@ List<TogetherActivity> togetherActivities({
   };
   final out = <TogetherActivity>[
     for (final r in rounds)
-      if (!r.completed && r.total > 0 && now.difference(r.createdAt) <= maxAge)
+      if (!r.completed &&
+          r.total > 0 &&
+          r.myAnswered + r.partnerAnswered > 0 &&
+          r.lastMeaningfulAt != null &&
+          now.difference(r.lastMeaningfulAt!) <= maxAge)
         if (families[r.gameTypeId] case final family?)
           TogetherActivity(
             id: r.id,
@@ -90,10 +105,18 @@ List<TogetherActivity> togetherActivities({
               partner: r.partnerAnswered,
               createdByMe: r.createdByMe,
             ),
-            at: r.createdAt,
+            at: r.partnerActionAt ?? r.lastMeaningfulAt!,
+            partnerActionAt: r.partnerActionAt,
+            gameTypeId: r.gameTypeId,
+            participated: r.myAnswered > 0,
+            partnerPending: r.partnerAnswered < r.total,
           ),
     for (final g in guides)
-      if (!g.completed && g.total > 0 && now.difference(g.createdAt) <= maxAge)
+      if (!g.completed &&
+          g.total > 0 &&
+          g.myAnswered + g.partnerAnswered > 0 &&
+          g.lastMeaningfulAt != null &&
+          now.difference(g.lastMeaningfulAt!) <= maxAge)
         TogetherActivity(
           id: g.id,
           kind: TogetherKind.guide,
@@ -104,12 +127,16 @@ List<TogetherActivity> togetherActivities({
             partner: g.partnerAnswered,
             createdByMe: g.createdByMe,
           ),
-          at: g.createdAt,
+          at: g.partnerActionAt ?? g.lastMeaningfulAt!,
+          partnerActionAt: g.partnerActionAt,
+          art: g.art,
+          participated: g.myAnswered > 0,
+          partnerPending: g.partnerAnswered < g.total,
         ),
   ];
   out.sort((a, b) {
-    if (a.needsYou != b.needsYou) return a.needsYou ? -1 : 1;
-    return b.at.compareTo(a.at);
+    final order = b.at.compareTo(a.at);
+    return order != 0 ? order : a.id.compareTo(b.id);
   });
   return out;
 }

@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../guides/presentation/guide_providers.dart';
+import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/play_catalog.dart';
@@ -308,15 +310,9 @@ class TogetherRow extends StatelessWidget {
       TogetherState.resultsReady => l10n.togetherResultsReady,
     };
     final title = localized(context, activity.title);
-    final icon = switch (activity.kind) {
-      TogetherKind.quiz => AtchaIcons.predict,
-      TogetherKind.game => AtchaIcons.games,
-      TogetherKind.guide => AtchaIcons.guides,
-    };
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: l10n.togetherSemantics(kind, title, status),
-      excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       builder: (context, state) => Container(
         padding: const EdgeInsets.fromLTRB(
@@ -336,7 +332,21 @@ class TogetherRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            IconBadge(icon: icon, size: 40),
+            SizedBox(
+              width: 64,
+              height: 56,
+              child: activity.kind == TogetherKind.guide
+                  ? ArtObject(
+                      AtchaObject.forArtKey(activity.art),
+                      size: 56,
+                      glow: false,
+                    )
+                  : AtchaArt(
+                      AtchaArtwork.forGameType(activity.gameTypeId) ??
+                          AtchaArtwork.miniQuiz,
+                      maxHeight: 56,
+                    ),
+            ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(
               child: Column(
@@ -361,6 +371,9 @@ class TogetherRow extends StatelessWidget {
                           : colors.textSecondary,
                     ),
                   ),
+                  if (activity.partnerActionAt != null)
+                    RelativeActivityLabel(at: activity.partnerActionAt!),
+                  if (activity.canNudge) ActivityNudge(activityId: activity.id),
                 ],
               ),
             ),

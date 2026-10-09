@@ -31,6 +31,8 @@ class DailyRound {
     required this.partnerAnswered,
     required this.revealed,
     required this.messageCount,
+    this.unreadCount = 0,
+    this.actualMyAnswered,
     this.packId,
     this.packTitle,
     this.packArt,
@@ -64,6 +66,8 @@ class DailyRound {
       ),
       revealed: n('revealed'),
       messageCount: n('message_count'),
+      unreadCount: n('unread_count'),
+      actualMyAnswered: n('my_answered'),
     );
   }
 
@@ -83,6 +87,9 @@ class DailyRound {
   final int partnerAnswered;
   final int revealed;
   final int messageCount;
+  final int unreadCount;
+  final int? actualMyAnswered;
+  bool get meaningfullyParticipated => (actualMyAnswered ?? myAnswered) > 0;
 
   DailyRoundState get state {
     if (total > 0 &&
@@ -124,14 +131,20 @@ class TodayRounds {
 /// Reactions and talk on today's question, once you may see them.
 @immutable
 class TodayDiscussion {
-  const TodayDiscussion({required this.reactions, required this.messageCount});
+  const TodayDiscussion({
+    required this.reactions,
+    required this.messageCount,
+    this.unreadCount = 0,
+  });
 
   factory TodayDiscussion.fromJson(Map<String, Object?> json) =>
       TodayDiscussion(
         reactions: ReactionSummary.listFromJson(json['reactions']),
         messageCount: (json['message_count'] as num?)?.toInt() ?? 0,
+        unreadCount: (json['unread_count'] as num?)?.toInt() ?? 0,
       );
 
   final List<ReactionSummary> reactions;
   final int messageCount;
+  final int unreadCount;
 }

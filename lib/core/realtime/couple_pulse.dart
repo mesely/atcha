@@ -135,11 +135,12 @@ final pulseProvider = Provider.family<int, PulseTopic>(
 /// Keeps the couple's channel open while someone is signed in to a couple.
 /// The app shell watches it; nothing else needs to.
 final pulseListenerProvider = Provider<void>((ref) {
-  final couple = ref.watch(
-    sessionProvider.select((s) => s.value?.couple?.id),
-  );
+  final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
   if (couple == null) return;
   final versions = ref.read(pulseVersionsProvider.notifier);
-  final sub = ref.watch(pulseSourceProvider).watch(couple).listen(versions.bump);
+  final sub = ref
+      .watch(pulseSourceProvider)
+      .watch(couple)
+      .listen(versions.bump);
   ref.onDispose(sub.cancel);
 });

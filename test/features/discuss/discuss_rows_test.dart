@@ -1,3 +1,4 @@
+import 'package:atcha/core/realtime/couple_pulse.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discuss_screen.dart';
@@ -95,4 +96,27 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(repo.reads, ['a1']);
   });
+  testWidgets(
+    'a partner pulse refreshes history order without an app restart',
+    (tester) async {
+      final repo = FakeDiscussionRepository()
+        ..rows.addAll([_row('old'), _row('new')]);
+      final c = await _pump(tester, repo, const DiscussScreen());
+      repo.rows
+        ..clear()
+        ..addAll([_row('new'), _row('old')]);
+      c.read(pulseVersionsProvider.notifier).bump(PulseTopic.sessions);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(
+        c
+            .read(discussionHistoryProvider(DiscussionFilter.all))
+            .value!
+            .rows
+            .first
+            .id,
+        'new',
+      );
+    },
+  );
 }

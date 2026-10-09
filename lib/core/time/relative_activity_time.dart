@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../design/design.dart';
+import 'clock.dart';
+
+/// Persisted event time only. One shared minute timer while labels are visible.
+final activityMinuteProvider = StreamProvider.autoDispose<DateTime>((ref) {
+  final stream = StreamController<DateTime>();
+  final clock = ref.read(clockProvider);
+  final timer = Timer.periodic(
+    const Duration(minutes: 1),
+    (_) => stream.add(clock()),
+  );
+  final lifecycle = AppLifecycleListener(onResume: () => stream.add(clock()));
+  ref.onDispose(() {
+    timer.cancel();
+    lifecycle.dispose();
+    unawaited(stream.close());
+  });
+  stream.add(clock());
+  return stream.stream;
+});
+
+String relativeActivityTime(DateTime at, DateTime now, {String locale = 'tr'}) {
+  final elapsed = now.difference(at);
+  final tr = locale.startsWith('tr');
+  if (elapsed.inMinutes < 1) return tr ? 'Az önce' : 'Just now';
+  if (elapsed.inMinutes < 60) {
+    return tr ? '${elapsed.inMinutes} dk önce' : '${elapsed.inMinutes} min ago';
+  }
+  final local = at.toLocal(), today = now.toLocal();
+  final days = DateTime(
+    today.year,
+    today.month,
+    today.day,
+  ).difference(DateTime(local.year, local.month, local.day)).inDays;
+  if (days == 1) return tr ? 'Dün' : 'Yesterday';
+  if (elapsed.inHours < 24) {
+    return tr ? '${elapsed.inHours} saat önce' : '${elapsed.inHours} hr ago';
+  }
+  if (days < 7) return tr ? '$days gün önce' : '$days days ago';
+  return DateFormat.MMMd(locale).format(local);
+}
+
+class RelativeActivityLabel extends ConsumerWidget {
+  const RelativeActivityLabel({super.key, required this.at, this.prefix});
+  final DateTime at;
+  final String? prefix;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now =
+        ref.watch(activityMinuteProvider).value ?? ref.read(clockProvider)();
+    return Text(
+      [
+        ?prefix,
+        relativeActivityTime(
+          at,
+          now,
+          locale: Localizations.localeOf(context).languageCode,
+        ),
+      ].join(' · '),
+      style: context.type.footnote.copyWith(
+        color: context.colors.textSecondary,
+      ),
+    );
+  }
+}
