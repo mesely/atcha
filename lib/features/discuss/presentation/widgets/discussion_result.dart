@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
+import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../question/domain/activity_item.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
@@ -24,22 +26,42 @@ class DiscussionResult extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
-    final l10n = context.l10n;
     final s = detail.summary;
     final (:title, :subtitle) = discussionTitle(context, s);
     final same = s.same;
     final single = detail.items.length == 1;
+    final en = Localizations.localeOf(context).languageCode == 'en';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (!single) ...[
+          SizedBox(
+            height: 86,
+            child: AtchaArt(
+              AtchaArtwork.forGameType(s.gameTypeId) ??
+                  AtchaArtwork.conversation,
+              maxHeight: 86,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            s.revealed
+                ? (en
+                      ? 'Your answers, side by side.'
+                      : 'İkinizin cevapları yan yana.')
+                : (en ? 'Your answers are ready.' : 'Senin cevapların hazır.'),
+            style: type.title2.copyWith(color: colors.textPrimary),
+          ),
+          const SizedBox(height: 8),
+        ],
+        if (s.myAnswered > 0 && !s.partnerDone && !s.revealed)
+          ActivityNudge(activityId: s.id),
         Semantics(
           header: true,
           child: Text(
             title,
-            style: type.title3.copyWith(
-              color: colors.textPrimary,
-            ),
+            style: type.title3.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
@@ -53,7 +75,17 @@ class DiscussionResult extends StatelessWidget {
         if (!single && same != null) ...[
           const SizedBox(height: AtchaSpace.sm),
           Text(
-            l10n.discussSameCount(same.same, same.total),
+            same.same == same.total
+                ? (en
+                      ? 'You found common ground this round.'
+                      : 'Bu turda aynı yerlerde buluştunuz.')
+                : same.same == 0
+                ? (en
+                      ? 'Different perspectives can open a new conversation.'
+                      : 'Farklı bakışlarınız yeni bir sohbet açabilir.')
+                : (en
+                      ? 'Some answers matched; others offer something new to discover.'
+                      : 'Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.'),
             style: type.footnote.copyWith(color: colors.textTertiary),
           ),
         ],

@@ -1,22 +1,12 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 
-/// The reveal, as a ceremony rather than a database result.
-///
-///   0.00–0.35  the two circles drift together (a medium haptic as they
-///              touch), the lens lights in champagne
-///   0.35–0.62  your answer unveils: it rises, sharpens and settles
-///   0.55–0.85  your partner's answer unveils beside it
-///   0.85–1.00  what follows (agree/differ, guesses, reactions) arrives,
-///              with the success haptic
-///
-/// Without [animate] (opened earlier) it renders its end state at once.
-/// Under reduced motion it does too, and [onRevealed] still fires once.
+/// A brief reveal with both answers readable immediately.
+/// Reduced motion renders the final state and reports the reveal once.
 class RevealCeremony extends StatefulWidget {
   const RevealCeremony({
     super.key,
@@ -41,8 +31,8 @@ class RevealCeremony extends StatefulWidget {
   final VoidCallback? onRevealed;
   final String? motifLabel;
 
-  /// The full ceremony, standard motion.
-  static const duration = Duration(milliseconds: 2600);
+  /// A quick, nonblocking reveal; content is readable from its first frame.
+  static const duration = Duration(milliseconds: 220);
 
   @override
   State<RevealCeremony> createState() => _RevealCeremonyState();
@@ -121,9 +111,9 @@ class _RevealCeremonyState extends State<RevealCeremony>
         final meet = AtchaMotion.emphasizedDecelerate.transform(
           _span(t, 0, 0.35),
         );
-        final first = _span(t, 0.35, 0.62);
-        final second = _span(t, 0.55, 0.85);
-        final rest = _span(t, 0.82, 1);
+        final first = t;
+        final second = t;
+        const rest = 1.0;
 
         final motif = Center(
           child: AtchaRevealMotif(
@@ -164,13 +154,7 @@ class _RevealCeremonyState extends State<RevealCeremony>
               theirs,
             ],
             if (widget.after != null)
-              Opacity(
-                opacity: rest,
-                child: Transform.translate(
-                  offset: Offset(0, (1 - rest) * AtchaSpace.lg),
-                  child: widget.after,
-                ),
-              ),
+              Opacity(opacity: rest, child: widget.after),
           ],
         );
       },
@@ -190,22 +174,9 @@ class _Unveil extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = AtchaMotion.emphasizedDecelerate.transform(progress);
     if (p >= 1) return child;
-    final blur = (1 - p) * AtchaSpace.md;
-    return ExcludeSemantics(
-      excluding: p < 0.5,
-      child: Opacity(
-        opacity: p,
-        child: Transform.translate(
-          offset: Offset(0, (1 - p) * AtchaSpace.x2l),
-          child: Transform.scale(
-            scale: 0.94 + 0.06 * p,
-            child: ImageFiltered(
-              imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-              child: child,
-            ),
-          ),
-        ),
-      ),
+    return Opacity(
+      opacity: 0.85 + 0.15 * p,
+      child: Transform.translate(offset: Offset(0, (1 - p) * 4), child: child),
     );
   }
 }

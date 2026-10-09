@@ -75,21 +75,21 @@ class AtchaMotion {
   Duration get fast =>
       reduced ? Duration.zero : const Duration(milliseconds: 140);
   Duration get base =>
-      reduced ? _reducedDuration : const Duration(milliseconds: 240);
+      reduced ? _reducedDuration : const Duration(milliseconds: 180);
   Duration get slow =>
       reduced ? _reducedDuration : const Duration(milliseconds: 300);
 
   /// Large compositions: a seal, a stage change.
   Duration get slower =>
-      reduced ? _reducedDuration : const Duration(milliseconds: 420);
+      reduced ? _reducedDuration : const Duration(milliseconds: 220);
 
   /// Total duration of the signature reveal.
   Duration get reveal =>
-      reduced ? _reducedDuration : const Duration(milliseconds: 900);
+      reduced ? _reducedDuration : const Duration(milliseconds: 220);
 
   /// Delay between your quote and your partner's quote in the reveal.
   Duration get revealStagger =>
-      reduced ? Duration.zero : const Duration(milliseconds: 180);
+      reduced ? Duration.zero : const Duration(milliseconds: 40);
 
   /// Delay between items of a staggered entrance.
   Duration get stagger =>

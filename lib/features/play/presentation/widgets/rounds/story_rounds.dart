@@ -48,7 +48,7 @@ class FlagsComposer extends StatelessWidget {
       children: [
         TweenAnimationBuilder<double>(
           tween: Tween(end: redPicked ? -1 : (greenPicked ? 1 : 0)),
-          duration: motion.slower,
+          duration: motion.base,
           curve: motion.snapCurve,
           builder: (context, lean, child) => Transform.rotate(
             angle: 0.022 * lean,
@@ -88,7 +88,7 @@ class FlagsComposer extends StatelessWidget {
                 left: AtchaSpace.xl,
                 right: AtchaSpace.xl,
                 child: AnimatedContainer(
-                  duration: motion.slow,
+                  duration: motion.fast,
                   height: 4,
                   decoration: BoxDecoration(
                     color: edge,
@@ -168,7 +168,16 @@ class _FlagTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final motion = context.motion;
-    final label = turn.optionLabel(context, option);
+    final label = turn
+        .optionLabel(context, option)
+        .replaceAll(
+          RegExp(
+            r'[\u{1F6A9}\u{1F7E2}\u{1F7E9}\u{1F7E5}\u{1F534}\u{FE0F}]',
+            unicode: true,
+          ),
+          '',
+        )
+        .trim();
     return AtchaPressable(
       onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
       selected: selected,
@@ -178,12 +187,12 @@ class _FlagTile extends StatelessWidget {
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       builder: (context, state) => AnimatedOpacity(
-        duration: motion.slow,
-        opacity: dimmed ? 0.45 : 1,
+        duration: motion.fast,
+        opacity: dimmed ? 0.8 : 1,
         child: AnimatedContainer(
-          duration: motion.slow,
+          duration: motion.fast,
           curve: motion.snapCurve,
-          transform: Matrix4.translationValues(0, selected ? -10 : 0, 0),
+          transform: Matrix4.translationValues(0, selected ? -3 : 0, 0),
           padding: const EdgeInsets.fromLTRB(
             AtchaSpace.md,
             AtchaSpace.md,
@@ -196,7 +205,7 @@ class _FlagTile extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                color.withValues(alpha: selected ? 0.34 : 0.14),
+                color.withValues(alpha: selected ? 0.14 : 0.06),
                 colors.backgroundPrimary.withValues(alpha: 0.6),
               ],
             ),
@@ -204,25 +213,16 @@ class _FlagTile extends StatelessWidget {
               color: color.withValues(alpha: selected ? 1 : 0.35),
               width: selected ? 2 : 1,
             ),
-            boxShadow: [
-              for (final g in colors.glowShadow(color, strength: 0.9))
-                BoxShadow(
-                  color: selected ? g.color : g.color.withValues(alpha: 0),
-                  blurRadius: g.blurRadius,
-                  spreadRadius: g.spreadRadius,
-                  offset: g.offset,
-                ),
-            ],
           ),
           child: Column(
             children: [
               AnimatedRotation(
-                duration: motion.slower,
+                duration: motion.base,
                 curve: AtchaMotion.pop,
                 turns: selected ? lean * 0.025 : 0,
                 child: ArtObject(
                   object,
-                  size: 132,
+                  size: 84,
                   objectScale: 0.7,
                   tilt: lean * 6,
                   glowColor: color,
@@ -350,7 +350,7 @@ class _StoryPage extends StatelessWidget {
         Positioned(
           top: -AtchaSpace.xl,
           right: -AtchaSpace.sm,
-          child: ArtObject(object, size: 76, tilt: 14, glowColor: ink),
+          child: ObjectGlyph(object, size: 56, color: ink),
         ),
       ],
     );
@@ -404,7 +404,7 @@ class _Paths extends StatelessWidget {
                       child: Row(
                         children: [
                           AnimatedContainer(
-                            duration: motion.slow,
+                            duration: motion.fast,
                             curve: motion.snapCurve,
                             width: 44,
                             height: 44,
@@ -428,7 +428,7 @@ class _Paths extends StatelessWidget {
                           const SizedBox(width: AtchaSpace.md),
                           Expanded(
                             child: AnimatedContainer(
-                              duration: motion.slow,
+                              duration: motion.fast,
                               curve: motion.snapCurve,
                               constraints: const BoxConstraints(
                                 minHeight: AtchaSpace.buttonHeight,
@@ -517,12 +517,7 @@ class GuessComposer extends StatelessWidget {
       children: [
         Row(
           children: [
-            ArtObject(
-              turn.look.object,
-              size: 56,
-              tilt: 10,
-              glowColor: world.ink,
-            ),
+            ObjectGlyph(turn.look.object, size: 48, color: world.ink),
             const SizedBox(width: AtchaSpace.sm),
             Expanded(
               child: RoundStepLabel(
@@ -589,7 +584,7 @@ class GuessMeter extends StatelessWidget {
                 onTapUp: (d) => pickAt(d.localPosition, size),
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(end: (value ?? 3).toDouble()),
-                  duration: motion.slower,
+                  duration: motion.base,
                   curve: motion.snapCurve,
                   builder: (context, v, _) => CustomPaint(
                     size: size,
@@ -787,7 +782,7 @@ class _GuessGrid extends StatelessWidget {
                       excludeChildSemantics: true,
                       borderRadius: AtchaRadius.lgAll,
                       builder: (context, state) => AnimatedContainer(
-                        duration: motion.slow,
+                        duration: motion.fast,
                         curve: motion.snapCurve,
                         constraints: const BoxConstraints(minHeight: 116),
                         padding: const EdgeInsets.all(AtchaSpace.lg),

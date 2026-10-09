@@ -57,7 +57,6 @@ class RoundWaiting extends StatelessWidget {
                 alignment: Alignment.topCenter,
                 children: [
                   PaperCard(
-                    tilt: -0.03,
                     stack: 2,
                     padding: const EdgeInsets.fromLTRB(
                       AtchaSpace.xl,
@@ -87,12 +86,7 @@ class RoundWaiting extends StatelessWidget {
                   Positioned(
                     right: -AtchaSpace.x2l,
                     bottom: -AtchaSpace.xl,
-                    child: ArtObject(
-                      look.object,
-                      size: 84,
-                      tilt: 14,
-                      glowColor: world.ink,
-                    ),
+                    child: ObjectGlyph(look.object, size: 84),
                   ),
                   Positioned(
                     top: -28,

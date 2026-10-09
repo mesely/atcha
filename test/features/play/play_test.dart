@@ -14,12 +14,13 @@ import 'play_test_harness.dart';
 
 void main() {
   Future<void> openThemes(WidgetTester tester) async {
-    await Scrollable.ensureVisible(
-      tester.element(find.text('Tema seç')),
-      alignment: 0.5,
+    await tester.scrollUntilVisible(
+      find.text('Konu seç'),
+      180,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pump();
-    await tester.tap(find.text('Tema seç'));
+    await tester.tap(find.text('Konu seç'));
     await tester.pump();
   }
 
@@ -179,7 +180,7 @@ void main() {
           find.text('Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.'),
           findsOneWidget,
         );
-        expect(find.text("Premium'a bak"), findsOneWidget);
+        expect(find.text("Atcha+'a bakın"), findsOneWidget);
         await tester.pump(const Duration(seconds: 1));
       },
     );
@@ -188,7 +189,12 @@ void main() {
         'an optional choice, folded', (tester) async {
       final kit = PlayKit();
       await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
-      expect(find.text('Tema (isteğe bağlı)'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Konu (isteğe bağlı)'),
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Konu (isteğe bağlı)'), findsOneWidget);
       expect(find.text('Derin'), findsNothing, reason: 'topics stay folded');
       await tester.tap(find.text('Karışık başla'));
       await tester.pump();
@@ -207,7 +213,7 @@ void main() {
       );
       await openThemes(tester);
       expect(find.text('Para'), findsOneWidget);
-      expect(find.text('Premium ile açılır'), findsNWidgets(2));
+      expect(find.text('Atcha+ ile açılır'), findsNWidgets(2));
     });
 
     testWidgets('without a partner the action is the invite', (tester) async {
@@ -228,7 +234,7 @@ void main() {
       (tester) async {
         await pumpPlay(tester, PlayKit(), const PlayScreen());
         expect(find.text('Sıra sende'), findsNothing);
-        expect(find.text('Tema seç'), findsNothing);
+        expect(find.text('Konu seç'), findsNothing);
         expect(find.text("Quiz'ler"), findsOneWidget);
         expect(find.text('Oyunlar'), findsOneWidget);
       },

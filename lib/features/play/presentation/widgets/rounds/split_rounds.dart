@@ -56,12 +56,7 @@ class WouldYouRatherComposer extends StatelessWidget {
               top: -AtchaSpace.x2l,
               right: -AtchaSpace.md,
               child: IgnorePointer(
-                child: ArtObject(
-                  turn.look.object,
-                  size: 80,
-                  tilt: 10,
-                  glowColor: turn.look.world(context).ink,
-                ),
+                child: ObjectGlyph(turn.look.object, size: 80),
               ),
             ),
           ],
@@ -101,7 +96,7 @@ class _WyrHalf extends StatelessWidget {
 
     Widget face(AtchaPressState state) {
       final card = AnimatedContainer(
-        duration: motion.slow,
+        duration: motion.fast,
         curve: motion.snapCurve,
         width: double.infinity,
         alignment: Alignment.center,
@@ -162,7 +157,7 @@ class _WyrHalf extends StatelessWidget {
             top: AtchaSpace.md,
             right: AtchaSpace.md,
             child: AnimatedScale(
-              duration: motion.slow,
+              duration: motion.fast,
               curve: motion.snapCurve,
               scale: selected ? 1 : 0,
               child: Container(
@@ -185,10 +180,10 @@ class _WyrHalf extends StatelessWidget {
     }
 
     final half = AnimatedOpacity(
-      duration: motion.slow,
-      opacity: dimmed ? 0.42 : 1,
+      duration: motion.fast,
+      opacity: dimmed ? 0.8 : 1,
       child: AnimatedScale(
-        duration: motion.slow,
+        duration: motion.fast,
         curve: motion.snapCurve,
         scale: selected ? 1.03 : (dimmed ? 0.94 : 1),
         child: Transform.rotate(
@@ -348,12 +343,7 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
                   child: AnimatedOpacity(
                     duration: context.motion.base,
                     opacity: picked == null ? 1 : 0,
-                    child: ArtObject(
-                      AtchaObject.highVoltage,
-                      size: 76,
-                      tilt: 8,
-                      glowColor: world.ink,
-                    ),
+                    child: const ObjectGlyph(AtchaObject.highVoltage, size: 76),
                   ),
                 ),
               ],
@@ -415,7 +405,7 @@ class _TotHalf extends StatelessWidget {
         excludeChildSemantics: true,
         borderRadius: radius,
         builder: (context, state) => AnimatedContainer(
-          duration: motion.slow,
+          duration: motion.fast,
           curve: motion.snapCurve,
           padding: const EdgeInsets.all(AtchaSpace.lg),
           decoration: BoxDecoration(
@@ -447,7 +437,7 @@ class _TotHalf extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 AnimatedScale(
-                  duration: motion.slow,
+                  duration: motion.fast,
                   curve: motion.snapCurve,
                   scale: selected ? 1 : 0,
                   child: Container(
@@ -507,7 +497,7 @@ class _DeckPips extends StatelessWidget {
         children: [
           for (var i = 1; i <= total; i++)
             AnimatedContainer(
-              duration: motion.slow,
+              duration: motion.fast,
               curve: motion.snapCurve,
               width: i == index ? 22 : 14,
               height: 6,

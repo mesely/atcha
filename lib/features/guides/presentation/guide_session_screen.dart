@@ -1029,11 +1029,7 @@ class _Completion extends ConsumerWidget {
       return Column(
         children: [
           const SizedBox(height: AtchaSpace.lg),
-          ArtObject(
-            AtchaObject.partyPopper,
-            size: 148,
-            glowColor: colors.champagne,
-          ).atchaPop(),
+          const AtchaArt(AtchaArtwork.conversation, maxHeight: 88),
           const SizedBox(height: AtchaSpace.lg),
           avatars,
           const SizedBox(height: AtchaSpace.xl),

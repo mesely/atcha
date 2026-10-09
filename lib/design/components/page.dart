@@ -99,20 +99,16 @@ class AtchaPage extends StatelessWidget {
               ),
             ],
           )
-        : ListView(
+        : ListView.builder(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: padding,
-            children: [
-              Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
-                  ),
-                ),
+            itemCount: children.length,
+            itemBuilder: (context, index) => Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxWidth),
+                child: SizedBox(width: double.infinity, child: children[index]),
               ),
-            ],
+            ),
           );
     if (onRefresh != null) {
       content = AtchaRefresh(onRefresh: onRefresh!, child: content);

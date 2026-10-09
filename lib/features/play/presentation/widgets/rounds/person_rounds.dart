@@ -19,12 +19,10 @@ class PredictComposer extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    final world = turn.look.world(context);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         PaperCard(
-          tilt: -0.012,
           stack: 1,
           child: Builder(
             builder: (context) => Column(
@@ -53,12 +51,7 @@ class PredictComposer extends StatelessWidget {
         Positioned(
           top: -AtchaSpace.x2l,
           right: -AtchaSpace.md,
-          child: ArtObject(
-            turn.look.object,
-            size: 72,
-            tilt: 10,
-            glowColor: world.ink,
-          ),
+          child: ObjectGlyph(turn.look.object, size: 72),
         ),
       ],
     );
@@ -147,7 +140,7 @@ class RoundOptionRow extends StatelessWidget {
       focusRingColor: onPaper ? colors.onPaper : null,
       minSize: const Size(double.infinity, AtchaSpace.buttonHeight),
       builder: (context, state) => AnimatedContainer(
-        duration: motion.slow,
+        duration: motion.fast,
         curve: motion.snapCurve,
         constraints: const BoxConstraints(minHeight: AtchaSpace.buttonHeight),
         padding: const EdgeInsets.symmetric(
@@ -337,10 +330,10 @@ class _Person extends StatelessWidget {
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.xlAll,
       builder: (context, state) => AnimatedOpacity(
-        duration: motion.slow,
+        duration: motion.fast,
         opacity: dimmed ? 0.4 : 1,
         child: AnimatedScale(
-          duration: motion.slow,
+          duration: motion.fast,
           curve: motion.snapCurve,
           scale: selected ? 1.08 : (dimmed ? 0.9 : 1),
           child: Padding(
@@ -356,7 +349,7 @@ class _Person extends StatelessWidget {
                     children: [
                       // The spotlight under the one you point at.
                       AnimatedOpacity(
-                        duration: motion.slow,
+                        duration: motion.fast,
                         opacity: selected ? 1 : 0,
                         child: Container(
                           width: size * 1.7,
@@ -377,15 +370,12 @@ class _Person extends StatelessWidget {
                         Positioned(
                           top: -AtchaSpace.x2l,
                           child: AnimatedScale(
-                            duration: motion.slow,
+                            duration: motion.fast,
                             curve: AtchaMotion.pop,
                             scale: selected ? 1 : 0,
-                            child: const ArtObject(
-                              AtchaObject.crown,
+                            child: const ObjectGlyph(
+                              AtchaObject.peopleHugging,
                               size: 76,
-                              objectScale: 0.8,
-                              tilt: mineTilt,
-                              glow: false,
                             ),
                           ),
                         ),
@@ -411,6 +401,4 @@ class _Person extends StatelessWidget {
       ),
     );
   }
-
-  static const double mineTilt = -12;
 }

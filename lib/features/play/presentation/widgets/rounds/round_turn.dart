@@ -56,8 +56,22 @@ class RoundTurn {
     _ => null,
   };
 
-  String optionLabel(BuildContext context, ItemOption option) =>
-      option.label.resolve(Localizations.localeOf(context).languageCode);
+  String optionLabel(BuildContext context, ItemOption option) {
+    final label = option.label.resolve(
+      Localizations.localeOf(context).languageCode,
+    );
+    return look.grammar == RoundGrammar.flags
+        ? label
+              .replaceAll(
+                RegExp(
+                  r'[\u{1F6A9}\u{1F7E2}\u{1F7E9}\u{1F7E5}\u{1F534}\u{FE0F}]',
+                  unicode: true,
+                ),
+                '',
+              )
+              .trim()
+        : label;
+  }
 
   String scaleLabel(BuildContext context, {required bool max}) =>
       (max ? item.scaleMax : item.scaleMin)?.resolve(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/text/tr_case.dart';
+import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import 'round_look.dart';
 
@@ -112,6 +113,8 @@ class RoundStage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (AtchaArtwork.forGameType(look.gameTypeId) case final artwork?)
+                SizedBox(height: 64, child: AtchaArt(artwork, maxHeight: 64)),
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
@@ -272,7 +275,7 @@ class RoundSwitcher extends StatelessWidget {
     final motion = context.motion;
     final reduced = context.reduceMotion;
     return AnimatedSwitcher(
-      duration: motion.slow,
+      duration: motion.fast,
       reverseDuration: motion.base,
       switchInCurve: AtchaMotion.emphasizedDecelerate,
       switchOutCurve: AtchaMotion.emphasizedAccelerate,
