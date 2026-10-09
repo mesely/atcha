@@ -1,4 +1,239 @@
-# ŞİMDİKİ GÖREV — Atcha HS 1.0.2 final: red flag kapatma + Türk kültürü paketi
+# Atcha HS 1.0.3 Planning
+
+> **DO NOT IMPLEMENT UNTIL OWNER APPROVES.** This section is a plan written 9 Oct 2026 from a static
+> audit. No 1.0.3 code, migration, content, asset, version bump or deploy exists yet. Selman adds,
+> removes and reprioritises items first; the approved list replaces "§10 Recommended scope".
+> Evidence, full tables and competitor sources: `docs/1.0.3_AUDIT.md`.
+
+## 1. Locked baseline
+
+- Atcha HS **1.0.2 build 7** is locked: commit `27807f2`, branch `claude/funny-davinci-32y33k` (pushed),
+  APK `~/Desktop/Atcha-HS-1.0.2.apk` (sha256 `8bce6320…c0f7`, cert `aa81e6a0…6921`). Production has
+  migrations through `20261009000700`, Edge Functions verify-purchase v5, store-notifications v5,
+  push-dispatch v8. Do not modify the 1.0.2 tree; 1.0.3 starts from `27807f2` on a new branch.
+- 1.0.3 versioning: `pubspec.yaml` → `1.0.3+8` only at release time.
+
+## 2. Architecture relevant to 1.0.3
+
+| Area | Where |
+|---|---|
+| Routes (45) | `lib/app/router.dart`; tabs Bugün/Keşfet/Konuş/Anılar/Biz (shell `extendBody: true`) |
+| Today | `lib/features/today/presentation/today_screen.dart`, widgets `daily_question_invitation.dart`, `daily_round_card.dart`, `daily_skip.dart`, `today_progress.dart`; data `get_today_all` RPC |
+| Question / reveal | `lib/features/question/presentation/answer_screen.dart` (1,341 lines), `widgets/why_this_question.dart`; RPC `submit_answer(p_question)`, `question_context`, `skip_daily_question` |
+| Rounds | `lib/features/play/presentation/session_screen.dart`, `game_screen.dart`, `widgets/rounds/*`; results shown in `lib/features/discuss/presentation/widgets/discussion_result.dart` (`_RoundRow`) |
+| Conversation | `lib/features/discuss/presentation/discuss_screen.dart` (Konuş list), `discussion_screen.dart`, `widgets/message_thread.dart`, `lib/design/components/emoji_reactions.dart` |
+| Memories | `lib/features/memories/presentation/*` (feed, detail, editor, photo viewer) |
+| Important days | `lib/features/dates/presentation/important_dates_screen.dart`, `important_dates/date_widgets.dart` |
+| Guides | `lib/features/guides/presentation/guides_screen.dart`, `guide_screen.dart`, `guide_session_screen.dart` |
+| Design system | `lib/design/components/*` (`feedback.dart` EmptyState/ErrorState, `selection.dart`, `atcha_button.dart`, `cards.dart`, `lists.dart`), `lib/design/typography.dart`, `lib/design/tokens.dart` |
+| Visual object systems | `lib/design/art/atcha_artwork.dart` (28 bespoke artworks), `art_object.dart` (`ArtObject`, 46 call sites, 3D objects), `object_glyph.dart` (`ObjectGlyph`, 16) |
+| Content source | `supabase/seed.sql` + forward migrations; culture-pack pipeline `tool/content/kultur/build_content.py` (writer JSON → critic JSON → SQL), validators `tool/content/validate.py`, `validate_kultur.py`; tags `tool/content/metadata/*.json` |
+| Selection | `pick_daily_question`, `ensure_daily_rounds`, `start_game` (latest in `20261009000700_content_trust.sql`) |
+| Render harness | `screens_test/*_screens_test.dart` (`SCREENS_THEME/TEXT_SCALE/DEVICES/OUT`) |
+| No widget code exists | no `home_widget`, no `android/app/src/main/.../AppWidgetProvider`, no iOS WidgetKit target |
+
+## 3. Method (summary)
+
+All ~330 harness scenarios rendered (iPhone 15, BORDO, 1×) and reviewed; code census of art/icon systems;
+Turkish copy terminology census; content inventory from a fresh DB; competitor listings and reviews read on
+9 Oct 2026 (Paired, Agapé, Between, Widgetable). No device, purchase or push testing (out of scope).
+Scoring: owner's fallback 100-point rubric (no weighted rubric existed in the repo; R1's 0–3 matrix kept
+for features).
+
+## 4. Scores
+
+| App | Score /100 |
+|---|---|
+| **Atcha HS 1.0.2** | **64** |
+| Paired (best relevant competitor) | **73.5** |
+| Between | 63.5 |
+| Agapé | 61.5 |
+| Widgetable | 55.5 |
+| **Atcha 1.0.3 target** | **≥ 77** (P0 ≈ 76.5, P0 + P1 ≈ 81, raw estimates) |
+
+Atcha's lowest categories vs weight: Widgets/Platform 0.5/7, Personalization 3.5/8, Retention 3.5/8,
+Memories 5/8, Visual cohesion 10.5/15 (detail pages). Strongest: Ritual 9.5/12, Content 9/12, Conversation
+7.5/10, Turkish/cultural fit (not a rubric row; unique in the market).
+
+## 5. Identified gaps (ranked)
+
+1. **No home-screen widget** (Widgetable's core; new entrants all ship one).
+2. **Detail pages one design generation behind** (Konuş list, memory chat, guide session/intro, Important
+   Days, empty/error states, waiting list, reveal density).
+3. **Three visual object systems mixed** (bespoke art + 3D `ArtObject` + `ObjectGlyph`) → "dağınık".
+4. **Round results cannot be visually verified**: 20 `rounds` + 5 `today` + 3 `us` + 1 `play` capture
+   scenarios fail (harness drift). QA blind spot on the most-used detail screens.
+5. **No gentle continuity** (rhythm) and **no resurfacing** ("Geçen yıl bugün", anniversary rewind).
+6. **Personalization thin**: no relationship stage / interest opt-ins (Agapé's strength).
+7. **Terminology drift**: tema/konu/paket; Premium/Atcha Premium/Atcha+; sohbet/konuşma/Konuş/mesaj.
+8. **Content imbalance**: repair 48, appreciation 39, capitalization 42, flirty 37 (low only) vs play 324;
+   only 3 repair guides; no articles or multi-day journeys.
+9. **Store blocker**: no Report/Block for user content, no Terms/18+ acceptance (WS12).
+
+## 6. Detail-page modernization (P0)
+
+Generation key: A current · B needs polish · C older · D redesign. Full table: AUDIT §4.
+
+| Screen / component | Gen | Score | Required change (exact) |
+|---|---|---|---|
+| Answer header (`answer_screen.dart` top bar) | A− | 8 | Remove the small 3D object beside the title (or use the family's `AtchaArtwork` at 40 px); icon buttons ⓘ and bookmark share one circular chrome component |
+| Waiting/sealed state | B | 7 | "Beklerken" list must clear the fixed bottom button (bottom padding = button height + `AtchaSpace.lg` + safe inset); replace 3D dice/camera with `ObjectGlyph` |
+| Reveal (`revealed_*`) | B+ | 7.5 | Micro-reactions ("Seni anladım/Bunu bilmiyordum/Daha çok merak ettim/İyi geldi") in one horizontally scrolling row; conversation entry (first follow-up line + composer button) above the fold on 393×852 |
+| Round results (`discussion_result.dart`) | ? | — | First fix harness (§9 step 0), then review `_RoundRow`/summary against reveal cards; same card language |
+| Quiz item | A− | 8 | Drop crystal-ball 3D badge on the card; balance vertical space between card and Önceki/Atla |
+| Konuş list (`discuss_screen.dart`) | B− | 6 | Conversation card: family glyph, item title, "ikiniz de cevapladı" status, last message preview (1 line), unread dot, relative time; 12 px between cards |
+| Discussion detail (daily) | B | 6.5 | Compact answers recap header always visible above messages (verify `_SingleResult` renders in `quality/thread`) |
+| Memory chat | B− | 6 | Header with photo thumbnail (48 px, radius 12), title, date |
+| Guide catalog / intro | B | 6.5 | Cover art per category (asset `guide_covers`); intro hero = cover, not glyph tile |
+| Guide session read step | B | 6.5 | Vertically centre the card or add step illustration; no >40% empty band |
+| Memory editor | B− | 6.5 | Photo-first layout (photo slot as hero), single-line horizontally scrolling category chips |
+| Important days (`important_dates/date_widgets.dart`) | C | 6 | Replace 3D emoji (cake, gift heart, calendar) in hero, list rows and type picker with line glyphs; hero stays typographic |
+| Connected moment | B | 7 | "Şimdi sizi bekleyenler" rows → glyphs |
+| Global EmptyState/ErrorState (`feedback.dart`) | B− | 6 | One centred composition (art 120–160 px, title, body, action) used everywhere; no left-aligned tiny motif |
+| Game intro free-limit | A | 8.5 | Show "Ücretsiz planda günde 2 tur" as a chip directly above the CTA (currently cut under it) |
+
+## 7. Component cleanup
+
+| Component | Problem | Action |
+|---|---|---|
+| Icon button (top bars) | ⓘ without chrome, bookmark/edit/delete with circle | one `AtchaIconButton` (44 px target, circle chrome) |
+| Object systems | `ArtObject` 3D used in 28 files after build 5 chose quieter glyphs | rule: bespoke `AtchaArtwork` for heroes/states, `ObjectGlyph` for rows/pickers, `ArtObject` only where an artwork does not exist yet; migrate dates, connected moment, waiting list, answer header, quiz badge |
+| Chips | 3+ chip styles (reactions, filters, categories) | two styles: filter (segmented) and choice chip |
+| EmptyState/ErrorState | inconsistent composition | §6 |
+| Konuş row | plain text row | conversation card (§6) |
+| Micro-reaction chips | two rows | single scroll row |
+
+Spacing rhythm (do not use one universal value): screen gutter 20/16; section gap 28; card-to-card 10–12;
+card inner padding 16–18; title→subtitle 4–6; bottom content clearance = nav/inset + 16. Apply to Konuş,
+guides, dates, empty states, reveal.
+
+## 8. Terminology (canonical vocabulary)
+
+| Concept | Canonical | Replace |
+|---|---|---|
+| content pack (`content_packs`) | **Konu** (plural Konular) | "tema", "konu paketi", "paket" in UI (`themes*`, `gamePackPick`, `premiumBenefitPacks`) |
+| colour theme | **Görünüm** (Bordo / Güneş) | — |
+| subscription | **Atcha+** | "Premium", "Atcha Premium" in UI (`premium*`, `settingsPremium`, `bizPremiumTitle`) — keep `premium` in code |
+| talking under an item | **Konuşma** (tab: Konuş) | "Sohbet" for chat; keep "Sohbet" only as the daily presentation name? → owner decision D6 |
+| five-item play | **Tur** (quiz turu / oyun turu) | mixed "oyun", "tur" |
+| quiz family / game family | **Quiz** / **Oyun** | — |
+| guide | **Rehber** | — |
+| one message | **Mesaj**; emoji = **Tepki** | — |
+
+## 9. Implementation ordering (after approval)
+
+0. **Harness repair** (S, P0): fix `screens_test/rounds_screens_test.dart` (fixtures resolve to a custom
+   activity), `today` (5, removed "Biraz daha biz" module), `us` (3, removed timeline), `play` (1). Goal: all
+   capture tests green so detail work has visual baselines.
+1. Terminology + component cleanup (§7, §8).
+2. Detail-page modernization (§6).
+3. Widget V1 (§11).
+4. Memory resurfacing + (if approved) Birlikte Ritim.
+5. Content packs and guides through the kultur pipeline (writer → 2 critics → validators → migration +
+   seed, R2/R3 tagging, no live id/en changes).
+6. Report/Block + Terms/18+ acceptance.
+7. Release: renders BORDO/GÜNEŞ × 1×/2×, full test matrix, fresh chain + upgrade path, hosted smoke,
+   APK `1.0.3+8`.
+
+## 10. Recommended 1.0.3 scope — "Bütünlük ve Yakınlık" (cohesion & closeness)
+
+| # | P | Task | Effort | Risk | Category: now → after (Δ) |
+|---|---|---|---|---|---|
+| 1 | P0 | Harness repair (step 0) | S | LOW | enabler (0) |
+| 2 | P0 | Detail-page modernization (§6) | L | MED | Visual 10.5 → 12.5 (+2); Conversation 7.5 → 8.5 (+1) |
+| 3 | P0 | Object-system unification + component cleanup (§7) | M | LOW | Visual 12.5 → 13.5 (+1) |
+| 4 | P0 | Terminology unification (§8) | S | LOW | IA 5 → 6 (+1) |
+| 5 | P0 | Android home-screen widget "Bugün" (§11) + iOS code prepared | L | MED | Widgets 0.5 → 4 (+3.5); Retention 3.5 → 4.5 (+1) |
+| 6 | P0 | "Geçen yıl bugün" + anniversary rewind (WS10) | M | LOW | Memories 5 → 6 (+1); Retention 4.5 → 5 (+0.5) |
+| 7 | P0 | Content: Onarım & Yeniden Bağlanma (30) + Takdir & Minnet (30) + İyi Haber (20) | M | LOW | Content 9 → 10 (+1) |
+| 8 | P0 | Report/Block + Terms/18+ acceptance (store blocker) | M | MED | Trust 2.5 → 3 (+0.5) |
+| 9 | P1 | Personalization: relationship stage + interest opt-ins weighting `pick_daily_question` | M | MED | Personalization 3.5 → 5.5 (+2) |
+| 10 | P1 | Birlikte Ritim (forgiving rhythm, PROGRESS WS4 spec) | L | MED | Retention 5 → 6 (+1); Ritual 9.5 → 10 (+0.5) |
+| 11 | P1 | 4 evidence-based guides (Önce Anla Sonra Çöz, İyi Haberi Büyüt, Takdir, Tartışmayı Yeniden Başlat) | M | LOW | Content 10 → 10.5 (+0.5); Premium 2 → 2.5 (+0.5) |
+
+Raw estimates: P0 only 64 + 12.5 = **≈76.5** (above Paired 73.5 by a thin margin); P0 + all P1 = **≈81**.
+Deltas are optimistic and nothing is device-verified, so the target is **≥ 77**: take all P0 and at least
+P1 #9 (personalization); #10/#11 add safety margin.
+
+## 11. Widgets (top 3, ranked)
+
+1. **"Bugün" status widget** (P0): small + medium; states "Bugünün sorusu hazır" / "Sen ✓ · {Ad} bekleniyor" /
+   "İkiniz de tamamladınız ✓"; medium adds x/3 progress. No question text, no answers, no flirty hint.
+   Tap → `/today` (or `/answer/<id>` when sealed). Android: `home_widget` + `AppWidgetProvider` (RemoteViews or
+   Glance); update on app open, after `submit_answer`, when a partner push is handled; periodic ≥30 min;
+   never silent high-priority push. Shows "Son güncelleme HH:mm" when stale. iOS: WidgetKit code under
+   `ios/AtchaWidget/` + App Group, documented, not built (Xcode licence blocker).
+2. **Days-together / next special day** (P0 as a size/variant of #1): "1078. gün · Yıldönümünüze 12 gün".
+3. **Memory throwback photo** (P2, opt-in, 1.1): photo on the home screen is a privacy decision.
+
+## 12. Proposed new features (beyond §10)
+
+| Feature | Problem | User value | Competitor | Complexity | Risk | P | Score impact |
+|---|---|---|---|---|---|---|---|
+| Weekly recap card ("Bu hafta") | no weekly closure | reflection, W3C nudge | Agapé/Paired emails (inference) | S | LOW | P2 | Retention +0.5 |
+| Mood / "bugün nasılsın" one-tap check-in | no lightweight status | low-effort presence | Widgetable Mood, Between mood Q | M | MED (pressure to share) | P2 | Personalization/Conversation +0.5 |
+| Seasonal daily-mix themes (bayram, 14 Şubat) | no events | timeliness | Paired events | S | LOW | P2 | Ritual +0.5 |
+| Mini journeys (5–7 days) | no guided path | depth | Paired journeys | L | MED | P3 (1.1) | Content +1 |
+| Short articles from "neden burada?" | evidence shallow | trust | Paired articles | M | MED (claims) | P2 | Trust/Content +0.5 |
+| Flirty "Daha cesur" double opt-in (WS2.4) | flirty depth | consenting couples | Agapé spicy | M | HIGH (store rating, consent) | owner decision | Content +0.5 |
+
+## 13. Assets (wishlist; details AUDIT §8)
+
+P0: `widget_today` states (if widget approved); `day_glyphs` line set (code). P1: `guide_covers` (6),
+`state_empty/offline/missing`, `rhythm_mark` (if Ritim). P2: `memory_thread_mark`, `throwback_card`,
+`round_result`. All in BORDO and GÜNEŞ, transparent, no text inside images.
+
+## 14. Content and guides (do not write until approved)
+
+Packs: AUDIT §9 (Onarım 30, Takdir 30, İyi Haber 20 = P0; Flörtöz +30 low P1; Zor Günlerde Destek 15 P1;
+Çocuk & Aile Planı 20 P2). Rules: kultur pipeline, R0–R3 tags, R2 out of daily pool, no live id/en edits,
+Turkish critic pass, `validate_kultur.py` + `validate.py`. Guides: AUDIT §10. Literature map: AUDIT §10.
+No "uzman onaylı"/"bilimsel olarak kanıtlanmış" until a real review exists.
+
+## 15. 1.0.3 Micro polish (exact)
+
+1. `answer_screen` top bar: ⓘ gets the same circular chrome as bookmark.
+2. Answer waiting: list clears the "Tamam" button.
+3. Reveal: micro-reactions single row; "Konuşma" visible without scrolling on 393×852.
+4. Answer/quiz cards: remove small 3D badges (cloud, crystal ball).
+5. Quiz/game item: reduce the dead band above Önceki/Atla.
+6. Game intro: free-limit chip above CTA.
+7. Konuş rows → cards with preview and unread dot.
+8. Memory chat header with photo.
+9. Guide read step vertical balance; guide catalog covers.
+10. Important days: glyphs instead of 3D emoji (hero, rows, picker).
+11. Connected moment rows: glyphs.
+12. Empty/error states centred composition.
+13. Memory editor: photo first; one-line category chips.
+14. Paywall eyebrow and Settings/Biz rows: "Atcha+".
+15. Game meta "132 soru · 8 konu" + "Tema seç" → one term.
+
+## 16. Explicitly deferred (1.1+)
+
+Mini journeys; memory photo widget; mood status; full chat/voice; seasonal events engine; iOS release
+(needs Xcode licence + Apple account); expert review badges (needs reviewer); medium/high flirty unless
+owner opts in.
+
+## 17. Do not copy
+
+Virtual pets/plants, sleep/poop tracking, live distance/location sharing (control risk), ads/gems/coins,
+sticker store, punitive streak loss or "seri bozulacak" copy, compatibility scores/percentages, "Miss you"
+counters, unlimited free chat/voice calls, friends & family relationships (off-strategy).
+
+## 18. DECISIONS FOR SELMAN
+
+1. Widget: only the Android "Bugün" status widget, or also the days-together/next-day variant in 1.0.3?
+2. Birlikte Ritim in 1.0.3 (forgiving, no loss copy) or 1.1? How much continuity mechanics is acceptable?
+3. Personalization (relationship stage + interest opt-ins) in 1.0.3 as P1, or later?
+4. Content: approve Onarım + Takdir + İyi Haber as P0? Open medium-intensity flirty with double opt-in?
+5. Evidence-based guides now (team-written, "Atcha içerik ekibi") or wait for an expert reviewer?
+6. Naming: "Atcha+" everywhere and "Konu" for packs; keep "Sohbet" as the daily conversation type name?
+7. Report/Block + Terms/18+ in 1.0.3 (required before any store submission)?
+8. Assets: who produces the P0/P1 art (designer vs the previous AI-art pipeline)?
+
+---
+
+# (TAMAMLANDI, 1.0.2 kilitli `27807f2`) Atcha HS 1.0.2 final planı: red flag kapatma + Türk kültürü paketi
 
 > **Bu bölümü okuyan agent için:** Sahip "PROGRESS.md'yi oku ve yap" dediğinde bu bölümün
 > TAMAMINI uygula. Sıra: §0 → §1 → §2 (P0 hotfix) → §4'teki iş akışları (WS) → §5 kapanış.
