@@ -90,7 +90,10 @@ async function ensureAccount(p) {
   return { ...p, id: s.json.user.id, token: s.json.access_token };
 }
 
-const rpc = (u, fn, args = {}) => call(`/rest/v1/rpc/${fn}`, { token: u.token, body: args });
+const rpc = async (u, fn, args = {}) => {
+  if (fn === 'complete_onboarding') ok(await call('/rest/v1/rpc/accept_legal', {token:u.token, body:{p_adult:true,p_terms_version:'2026-10-09',p_privacy_version:'2026-10-09'}}), 'legal acceptance');
+  return call(`/rest/v1/rpc/${fn}`, { token: u.token, body: args });
+};
 const state = async (u) => ok(await rpc(u, 'get_session_state'), 'get_session_state').json;
 
 function processedPhoto(file) {

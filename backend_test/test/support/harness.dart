@@ -32,8 +32,12 @@ class StackEnv {
       final i = line.indexOf('=');
       if (i > 0) map[line.substring(0, i)] = line.substring(i + 1);
     }
-    return StackEnv(map['SUPABASE_URL']!, map['SUPABASE_ANON_KEY']!, map['SUPABASE_SERVICE_ROLE_KEY']!,
-        Uri.parse(map['DATABASE_URL']!));
+    return StackEnv(
+      map['SUPABASE_URL']!,
+      map['SUPABASE_ANON_KEY']!,
+      map['SUPABASE_SERVICE_ROLE_KEY']!,
+      Uri.parse(map['DATABASE_URL']!),
+    );
   }
 
   static String _defaultEnvPath() {
@@ -47,7 +51,8 @@ class StackEnv {
 
 final env = StackEnv.load();
 final _rand = Random.secure();
-final runId = '${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}${_rand.nextInt(1 << 20).toRadixString(36)}';
+final runId =
+    '${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}${_rand.nextInt(1 << 20).toRadixString(36)}';
 var _userSeq = 0;
 final _clients = <SupabaseClient>[];
 
@@ -70,10 +75,16 @@ class TestUser {
   final String email;
   final String accessToken;
 
-  Future<dynamic> rpc(String fn, [Map<String, dynamic>? params]) => client.rpc(fn, params: params ?? {});
+  Future<dynamic> rpc(String fn, [Map<String, dynamic>? params]) =>
+      client.rpc(fn, params: params ?? {});
 
   /// Raw REST call with this user's JWT (for filters/headers the SDK hides).
-  Future<RestResponse> rest(String method, String path, {Object? body, Map<String, String>? headers}) =>
+  Future<RestResponse> rest(
+    String method,
+    String path, {
+    Object? body,
+    Map<String, String>? headers,
+  }) =>
       restCall(method, path, token: accessToken, body: body, headers: headers);
 
   Future<List<dynamic>> select(String path) async {
@@ -82,16 +93,22 @@ class TestUser {
     return r.json as List<dynamic>;
   }
 
-  Future<Map<String, dynamic>> today() async => (await rpc('get_today', {'p_timezone': tz})) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> today() async =>
+      (await rpc('get_today', {'p_timezone': tz})) as Map<String, dynamic>;
 
-  Future<Map<String, dynamic>> submit(String item, Map<String, dynamic> value,
-      {Map<String, dynamic>? prediction, String? clientId}) async {
+  Future<Map<String, dynamic>> submit(
+    String item,
+    Map<String, dynamic> value, {
+    Map<String, dynamic>? prediction,
+    String? clientId,
+  }) async {
     return (await rpc('submit_answer', {
-      'p_item': item,
-      'p_value': value,
-      'p_prediction': prediction,
-      'p_client_id': clientId ?? uuid(),
-    })) as Map<String, dynamic>;
+          'p_item': item,
+          'p_value': value,
+          'p_prediction': prediction,
+          'p_client_id': clientId ?? uuid(),
+        }))
+        as Map<String, dynamic>;
   }
 
   @override
@@ -99,8 +116,14 @@ class TestUser {
 }
 
 SupabaseClient _newClient(String key) {
-  final c = SupabaseClient(env.url, key,
-      authOptions: const AuthClientOptions(autoRefreshToken: false, authFlowType: AuthFlowType.implicit));
+  final c = SupabaseClient(
+    env.url,
+    key,
+    authOptions: const AuthClientOptions(
+      autoRefreshToken: false,
+      authFlowType: AuthFlowType.implicit,
+    ),
+  );
   _clients.add(c);
   return c;
 }
@@ -108,8 +131,24 @@ SupabaseClient _newClient(String key) {
 Future<TestUser> newUser(String label) async {
   final c = _newClient(env.anonKey);
   final email = 't_${runId}_${label.toLowerCase()}_${_userSeq++}@atcha.test';
-  final res = await c.auth.signUp(email: email, password: 'Pw-$runId-x9!', data: {'display_name': label});
-  expect(res.session, isNotNull, reason: 'GoTrue autoconfirm must return a session');
+  final res = await c.auth.signUp(
+    email: email,
+    password: 'Pw-$runId-x9!',
+    data: {'display_name': label},
+  );
+  expect(
+    res.session,
+    isNotNull,
+    reason: 'GoTrue autoconfirm must return a session',
+  );
+  await c.rpc(
+    'accept_legal',
+    params: {
+      'p_adult': true,
+      'p_terms_version': '2026-10-09',
+      'p_privacy_version': '2026-10-09',
+    },
+  );
   return TestUser(label, c, res.user!.id, email, res.session!.accessToken);
 }
 
@@ -137,7 +176,8 @@ Future<Couple> linkedCouple(String tag) async {
   final b = await newUser('${tag}B');
   await a.today();
   final code = ((await a.rpc('create_invite')) as List).first['code'] as String;
-  final acc = ((await b.rpc('accept_invite', {'p_code': code})) as List).first as Map;
+  final acc =
+      ((await b.rpc('accept_invite', {'p_code': code})) as List).first as Map;
   expect(acc['restored'], false);
   return Couple(a, b, acc['couple_id'] as String);
 }
@@ -160,7 +200,8 @@ class RestResponse {
   dynamic get json => body.isEmpty ? null : jsonDecode(body);
   bool get ok => status >= 200 && status < 300;
   String? get code => json is Map ? (json as Map)['code'] as String? : null;
-  String? get message => json is Map ? (json as Map)['message'] as String? : null;
+  String? get message =>
+      json is Map ? (json as Map)['message'] as String? : null;
   @override
   String toString() => 'HTTP $status $body';
 }
@@ -168,8 +209,14 @@ class RestResponse {
 final _http = http.Client();
 
 /// [token] null = anon key (no user). Pass `''` to send no Authorization.
-Future<RestResponse> restCall(String method, String path,
-    {String? token, Object? body, Map<String, String>? headers, String? apikey}) async {
+Future<RestResponse> restCall(
+  String method,
+  String path, {
+  String? token,
+  Object? body,
+  Map<String, String>? headers,
+  String? apikey,
+}) async {
   final uri = Uri.parse('${env.url}/rest/v1/$path');
   final req = http.Request(method, uri);
   req.headers['apikey'] = apikey ?? env.anonKey;
@@ -195,7 +242,11 @@ Future<void> expectCode(Future<dynamic> f, String code) async {
     final v = await f;
     fail('expected "$code" but call succeeded with: $v');
   } on PostgrestException catch (e) {
-    expect(e.message, code, reason: 'full error: ${e.code} ${e.message} ${e.details}');
+    expect(
+      e.message,
+      code,
+      reason: 'full error: ${e.code} ${e.message} ${e.details}',
+    );
   }
 }
 
@@ -205,7 +256,11 @@ Future<void> expectDenied(Future<dynamic> f) async {
     final v = await f;
     fail('expected permission denied but call succeeded with: $v');
   } on PostgrestException catch (e) {
-    expect(e.code, anyOf('42501', 'PGRST202', '401', '403'), reason: 'full error: ${e.code} ${e.message}');
+    expect(
+      e.code,
+      anyOf('42501', 'PGRST202', '401', '403'),
+      reason: 'full error: ${e.code} ${e.message}',
+    );
   }
 }
 
@@ -222,7 +277,11 @@ void expectNoData(RestResponse r, {String? what}) {
 
 void expectRefused(RestResponse r, {String? what}) {
   expect(r.ok, isFalse, reason: '${what ?? ''} -> $r');
-  expect(r.status, anyOf(400, 401, 403, 404, 409), reason: '${what ?? ''} -> $r');
+  expect(
+    r.status,
+    anyOf(400, 401, 403, 404, 409),
+    reason: '${what ?? ''} -> $r',
+  );
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -270,7 +329,10 @@ class Db {
   static Future<Result> sql(String q, [Map<String, dynamic>? params]) async =>
       (await conn).execute(Sql.named(q), parameters: params);
 
-  static Future<dynamic> scalar(String q, [Map<String, dynamic>? params]) async {
+  static Future<dynamic> scalar(
+    String q, [
+    Map<String, dynamic>? params,
+  ]) async {
     final r = await sql(q, params);
     return r.isEmpty ? null : r.first[0];
   }
@@ -283,13 +345,21 @@ class Db {
 
 /// Runs [body] as an `authenticated` Postgres session for [uid], exactly like
 /// PostgREST/Storage do (`set role` + `request.jwt.claims`). Always rolls back.
-Future<T> asUser<T>(String? uid, Future<T> Function(Connection c) body, {String role = 'authenticated'}) async {
+Future<T> asUser<T>(
+  String? uid,
+  Future<T> Function(Connection c) body, {
+  String role = 'authenticated',
+}) async {
   final c = await Db.open();
   try {
     await c.execute('begin');
     await c.execute('set local role $role');
-    await c.execute(Sql.named("select set_config('request.jwt.claims', @c, true)"),
-        parameters: {'c': jsonEncode({if (uid != null) 'sub': uid, 'role': role})});
+    await c.execute(
+      Sql.named("select set_config('request.jwt.claims', @c, true)"),
+      parameters: {
+        'c': jsonEncode({if (uid != null) 'sub': uid, 'role': role}),
+      },
+    );
     return await body(c);
   } finally {
     try {
@@ -421,7 +491,11 @@ on conflict (id) do update set pack_id = excluded.pack_id, is_premium = excluded
 
 /// Grants [user] an active subscription exactly as the verify-purchase edge
 /// function does: a service-role insert into `purchases`.
-Future<void> grantPremium(TestUser user, {Duration validFor = const Duration(days: 30), String status = 'active'}) async {
+Future<void> grantPremium(
+  TestUser user, {
+  Duration validFor = const Duration(days: 30),
+  String status = 'active',
+}) async {
   await service.from('purchases').insert({
     'user_id': user.id,
     'platform': 'app_store',
@@ -437,10 +511,10 @@ Future<void> grantPremium(TestUser user, {Duration validFor = const Duration(day
 /// Ends a couple's three-day Atcha+ preview (as if it had run out), so the
 /// couple is on the free plan unless someone paid.
 Future<void> endPreview(String coupleId) => Db.sql(
-      "update couples set preview_started_at = now() - interval '4 days', "
-      "preview_expires_at = now() - interval '1 day' where id = @c",
-      {'c': coupleId},
-    );
+  "update couples set preview_started_at = now() - interval '4 days', "
+  "preview_expires_at = now() - interval '1 day' where id = @c",
+  {'c': coupleId},
+);
 
 /// A linked couple on the free plan (preview over, nobody paid).
 Future<Couple> freeCouple(String tag) async {
