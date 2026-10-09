@@ -14,7 +14,7 @@ const section = (name, update) => {
   const stop = end < 0 ? config.length : end;
   config = config.slice(0, start) + update(config.slice(start, stop)) + config.slice(stop);
 };
-for (const name of ['auth.external.apple', 'auth.external.google', 'studio', 'realtime', 'local_smtp']) {
+for (const name of ['auth.external.apple', 'auth.external.google', 'studio', 'local_smtp']) {
   section(name, (value) => value.replace('enabled = true', 'enabled = false'));
 }
 section('auth.email', (value) => value

@@ -1,9 +1,62 @@
-# Atcha HS 1.0.3 Planning
+# Atcha HS 1.0.3 Candidate
 
-> **DO NOT IMPLEMENT UNTIL OWNER APPROVES.** This section is a plan written 9 Oct 2026 from a static
-> audit. No 1.0.3 code, migration, content, asset, version bump or deploy exists yet. Selman adds,
-> removes and reprioritises items first; the approved list replaces "§10 Recommended scope".
-> Evidence, full tables and competitor sources: `docs/1.0.3_AUDIT.md`.
+> **Historical planning section.** The owner explicitly approved the HS 1.0.3 candidate scope
+> in the interrupted-work continuation request. The implementation checkpoint below supersedes
+> the earlier “do not implement”/“no code exists” statements. Production and the locked 1.0.2
+> release remain untouched; release versioning stays deferred. Original audit: `docs/1.0.3_AUDIT.md`.
+
+
+## Current candidate continuation — 2026-10-09
+
+Recovered `claude/atcha-1.0.3` at `2de5aa5c5921a7c12a3a43853a59a09306dc8f17`,
+already matching upstream. The earlier +2266 work was already committed; 20 modified
+files and one new file held the interrupted Atcha+ UI pass. Preserved that work and
+continued the semantic crown→sparkle audit. No reset/clean/restore or baseline rewrite.
+
+| Previous confirmed pass | Status | Verification |
+|---|---|---|
+| Today spacing | DONE / OWNER FEEDBACK | Focused layout checks and browser |
+| Couple-day/order | DONE | Server timezone/shared selection tests |
+| Explore shared activity | DONE | Opaque couple pulses, isolation and UI realtime tests |
+| Guide clarity/realtime | DONE / OWNER FEEDBACK | Instructions, exact session routing and progress tests |
+| Date Ideas resilience/performance | DONE | Loading/error/retry/empty/stale recovery, lazy slivers, bounded art |
+| Saved Date Plans | DONE / OWNER FEEDBACK | Additive schema, venue/photo/date/broad window, reminder and route tests |
+| Discuss density | DONE / OWNER FEEDBACK | Compact rows and read-state tests |
+| Notification grouping/routing | DONE | Focused backend notification/deep-link checks; OS delivery deferred |
+
+| Approved new scope | Status | Candidate implementation |
+|---|---|---|
+| Couple 72-hour preview | DONE | Server window; paid always wins; restore keeps window |
+| Free/locked Today | DONE / OWNER FEEDBACK | All three visible, server first free, started history preserved; corrected printed order |
+| Free Explore | DONE / OWNER FEEDBACK | Locked families/Topics/Guides/Ideas; direct starts/bodies server gated |
+| Atcha+ paywall/purchase return | DONE / OWNER FEEDBACK | Four honest benefits, preview can buy, verified paid-only return once; native store QA deferred |
+| Preferences cache | DONE | Explicit optional test cache; scoped offline hint; real init/persistence errors visible |
+| Personalization | DONE / OWNER FEEDBACK | Private optional stage + up to six canonical IDs, shared soft affinity/diversity |
+| Geçen yıl bugün | DONE / OWNER FEEDBACK | Server couple calendar; independent of pagination; leap years, multiple/no match; free |
+| Three small packs | DONE / OWNER FEEDBACK | 12 items each, 36 total; bilingual, stable IDs |
+| Targeted content quality | DONE | Three vague Turkish flirty stems repaired without new flirty volume |
+| Evidence Guides | DONE / OWNER FEEDBACK | Four editorial guides with primary source notes; no clinical efficacy claims |
+| Reporting | DONE / OWNER FEEDBACK | Private scoped write-only client RPC; no partner notification; no admin console/SLA |
+| Terms/Privacy/18+ | DONE / OWNER FEEDBACK | Versioned server acceptance required for new onboarding; existing links retained |
+| Block/unlink | DONE (existing unlink retained) | No new permanent block model; existing restore semantics documented |
+| Terminology | DONE | Atcha+, Konu/Konular, Konuş/Sohbet; backend identifiers stable |
+| Visual hierarchy/Important Days | DONE / OWNER FEEDBACK | Artwork primary, vector/icon secondary, legacy 3D deprecated for new UI |
+| Assets 01–10 | DONE (spec) / OWNER FEEDBACK | 20 themed outputs planned; PROMPT NOT YET APPROVED / NOT GENERATED |
+| Together Rhythm/streaks | DEFERRED TO 1.1+ | No implementation |
+| OS home-screen widgets | DEFERRED TO 1.1+ | No implementation |
+
+Focused validation: 88 unique tests passed (63 client / 25 backend), no failures
+or skips in the completed targeted suites; Flutter analyze and content validators pass.
+Local Realtime delivery was verified with real authenticated sessions. Chrome was
+opened on the candidate, and touched/new flows were inspected in both themes.
+One mistaken runner argument was stopped before completion and retried as the
+intended two legal checks; no completed full-release run is claimed. Isolated local migrations through
+`20261010001200` plus seed/content validators pass; no hosted migration was applied.
+See `docs/1.0.3_CANDIDATE_REPORT.md` for final counts/browser evidence and
+`docs/1.0.3_CANDIDATE_CONTRACT.md` for access, history, personalization, safety and
+local preview/free/paid review controls. No version bump, release APK, certification,
+full screenshot suite, production replay or exhaustive device QA. Stop after push
+for owner visual/product feedback.
 
 ## 1. Locked baseline
 
