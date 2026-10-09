@@ -6,6 +6,58 @@
 > release remain untouched; release versioning stays deferred. Original audit: `docs/1.0.3_AUDIT.md`.
 
 
+## Latest owner feedback checkpoint — 2026-10-10
+
+Recovered clean `claude/atcha-1.0.3` at `8b959168412fbcb5e2505e1b1d758c425da7621e`.
+Preserved the preceding candidate and continued the concrete owner feedback.
+This section supersedes older “no APK/version bump yet” delivery statements below.
+It is still an owner-review candidate, not the final release.
+
+- Today: natural remaining-state sentence; no progress fractions/ordinals/percentages.
+  19 curated evidence-informed micro-insights rotate deterministically by couple/day/topic.
+  Revealed status and actual unread message count are separate.
+- Theme harmony: wine/rose/blush/champagne and cream/honey/apricot/pale gold.
+  Continue uses family artwork; Topics/Guides use existing monochrome glyphs.
+  Locked/free cards preserve visual quality.
+- Persisted answers/messages drive activation and partner recency. Zero-answer opens
+  neither notify nor appear in Continue. Server history/list/cursor order uses actual
+  partner timestamps, with own participation fallback only when no partner action exists.
+  Opaque Realtime updates lists; a shared minute/resume clock updates only time labels.
+- Dürt: real participation + outstanding partner work; server membership/state checks,
+  six-hour global actor cooldown, max two/couple day, notification preference and dedupe.
+  No client reads of its private table. Exact resource routing and common activity group.
+- Notifications: exact versioned event/resource metadata; latest social state supersedes
+  stale queue states. Android two primary replacing cards; iOS per-resource children in
+  a common activity thread. Seven actual messages count as seven, not seven top-level cards.
+- Games/results: compact canonical family art, meaningful answer/reaction emoji retained,
+  quiet canonical flag assets, comparison-to-conversation flow. Reveal is readable immediately,
+  finishes in 220 ms, no heavy blur/glow or delayed content. Pushed pages build per list child;
+  Date Ideas keeps lazy catalogs and resilient loading/error/empty/cache handling.
+- Focused validation: **118 functional checks pass** (82 client, 19 server, 17 Edge),
+  **26 focused renders** reviewed (13 BORDO + 13 GÜNEŞ). Flutter analyze: no issues.
+  Initial engine/path/legacy-test-copy failures were repaired and affected suites rerun.
+  No giant final QA/device/store matrix, production deployment or new ten asset families.
+- Signed review APK: `1.0.3+9`, `app.atcha.atcha`, existing 1.0.2 certificate,
+  81,605,861 bytes. `/Users/selmanyilmaz/Desktop/Atcha-HS-1.0.3-candidate-build9.apk`.
+  SHA-256 `6c2ef4e4754337cc7dcb17d26fe2f6cd77b91999d13af919b40ca10f6ed59d17`.
+  Binary identity/icon/signature, endpoint and credential/dev-marker checks pass.
+  Old 1.0.2/build 8 artifacts preserved.
+- Uploaded a **new versioned file** to the same **My Drive root** workflow, account
+  `slmnylmz2002@gmail.com`: [build 9 APK](https://drive.google.com/open?id=1RWEb2QY9xypT-tYCH8pUKxXs_naQOmI_).
+  Upload complete UI and final viewer link access were captured locally.
+- Review environment: Mac LAN `192.168.1.121:55321`, same Wi-Fi required; normal code
+  sign-in with test-only mail viewer `192.168.1.121:55324`. No baked test credentials or dev
+  auth bypass. Push registration disabled because isolated stack has no FCM service account;
+  actual OS delivery and store purchase/restore remain owner/staging review checks.
+- Mail remains unsent: requested `slmnylmz200@gmail.com` differs from connected
+  `slmnylmz2002@gmail.com`; earlier clarification was unanswered. Use Drive link in mail
+  after clarification; Gmail blocks APK attachments.
+
+See `docs/1.0.3_FEEDBACK_REPORT.md` for A–N behavior, semantics table, exact suites,
+APK inspection, Drive path, owner checks and limitations. Candidate commits are pushed
+on the existing branch; stop for owner review.
+
+
 ## Current candidate continuation — 2026-10-09
 
 Recovered `claude/atcha-1.0.3` at `2de5aa5c5921a7c12a3a43853a59a09306dc8f17`,

@@ -127,6 +127,7 @@ List<ScreenDevice> activeDevices() {
 /// A setting read from the environment or a `--dart-define`.
 String screenSetting(String name, String fallback) {
   final defined = switch (name) {
+    'SCREENS_THEME' => const String.fromEnvironment('SCREENS_THEME'),
     'SCREENS_BRIGHTNESS' => const String.fromEnvironment('SCREENS_BRIGHTNESS'),
     'SCREENS_TEXT_SCALE' => const String.fromEnvironment('SCREENS_TEXT_SCALE'),
     'SCREENS_CHROME' => const String.fromEnvironment('SCREENS_CHROME'),
