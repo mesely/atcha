@@ -28,7 +28,7 @@ Supersedes the candidate checkpoints below. Full record:
   test timing out only under full-suite load; it passes alone, and a
   production probe with temporary accounts delivered the pulse 3/3 in
   344–544 ms);
-  Edge 91/91; Flutter functional 771/771; goldens regenerated and reviewed;
+  Edge 91/91; Flutter functional 771/771; goldens 202/202 after regeneration and review;
   analyzer clean; content validator PASS; fresh + upgrade chains PASS.
 - **APK**: `build/app/outputs/flutter-apk/app-release.apk` and
   `~/Desktop/Atcha-HS-1.0.3.apk` — Atcha HS 1.0.3 (10), `app.atcha.atcha`,
