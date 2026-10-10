@@ -1,0 +1,829 @@
+{
+ "sources": [
+  {
+   "id": "gable2004",
+   "authors": "Gable, Reis, Impett, Asher",
+   "year": 2004,
+   "title": "What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events",
+   "summary": {
+    "tr": "Partner güzel bir haberi paylaştığında ilgiyle ve sevinçle karşılık vermek, ilişkiden duyulan memnuniyet ve yakınlıkla ilişkili bulundu. Sevinci paylaşmak, olayın bıraktığı iyi hissi de artırabiliyor.",
+    "en": "Responding to a partner’s good news with interest and enthusiasm was linked to more satisfaction and closeness; sharing a good event can also amplify its benefit."
+   },
+   "limits": {
+    "tr": "Örneklemler çoğunlukla ABD’li öğrenciler ve çiftlerdi; ilişki gösterir, kesin neden-sonuç göstermez.",
+    "en": "Samples were mostly US students and couples; the findings are correlational."
+   }
+  },
+  {
+   "id": "reis2010",
+   "authors": "Reis, Smith, Carmichael, Caprariello, Tsai, Rodrigues, Maniaci",
+   "year": 2010,
+   "title": "Are you happy for me? How sharing positive events with others provides personal and interpersonal benefits",
+   "summary": {
+    "tr": "Güzel bir olayı anlatmak ve karşı tarafın ilgiyle karşılaması, olayın değerini ve karşıdakine duyulan güveni artırdı.",
+    "en": "Telling someone about a good event, and having them respond with interest, increased the event’s value and trust in the listener."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "algoe2012",
+   "authors": "Algoe",
+   "year": 2012,
+   "title": "Find, remind, and bind: The functions of gratitude in everyday relationships",
+   "summary": {
+    "tr": "Bu kuramsal makaleye göre minnet; iyi bir partneri fark etmeye, ona değer verdiğimizi hatırlamaya ve bağı güçlendirmeye yardım eden bir duygu.",
+    "en": "This theory paper describes gratitude as an emotion that helps us notice a good partner, remember their value and strengthen the bond."
+   },
+   "limits": {
+    "tr": "Bir kuram ve derleme makalesi; tek bir deneyin sonucu değil.",
+    "en": "A theory and review paper, not a single experiment."
+   }
+  },
+  {
+   "id": "gordon2012",
+   "authors": "Gordon, Impett, Kogan, Oveis, Keltner",
+   "year": 2012,
+   "title": "To have and to hold: Gratitude promotes relationship maintenance in intimate bonds",
+   "summary": {
+    "tr": "Partnerinden takdir gördüğünü hisseden kişiler partnerine daha çok değer verdi ve ilişkiyi sürdürmeye daha istekliydi; takdir karşılıklı bir döngü kurabiliyor.",
+    "en": "People who felt appreciated by their partner appreciated them more in return and were more committed; appreciation can become a mutual cycle."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "aron1997",
+   "authors": "Aron, Melinat, Aron, Vallone, Bator",
+   "year": 1997,
+   "title": "The experimental generation of interpersonal closeness: A procedure and some preliminary findings",
+   "summary": {
+    "tr": "Giderek derinleşen soruları sırayla cevaplamak, birbirini tanımayan kişiler arasında bile yakınlık hissini artırdı. Açılmanın karşılıklı ve kademeli olması önemli.",
+    "en": "Taking turns answering gradually deeper questions increased closeness even between strangers; reciprocal, step-by-step disclosure mattered."
+   },
+   "limits": {
+    "tr": "Çoğunlukla birbirini tanımayan öğrencilerle yapıldı; uzun ilişkilere etkisi doğrudan ölçülmedi.",
+    "en": "Mostly done with strangers; long-term couples were not studied directly."
+   }
+  },
+  {
+   "id": "aron2000",
+   "authors": "Aron, Norman, Aron, McKenna, Heyman",
+   "year": 2000,
+   "title": "Couples’ shared participation in novel and arousing activities and experienced relationship quality",
+   "summary": {
+    "tr": "Birlikte yeni ve heyecan verici şeyler yapmak, sıradan hoş etkinliklere göre ilişki kalitesi algısını daha çok artırdı.",
+    "en": "Doing new and exciting things together raised perceived relationship quality more than pleasant but familiar activities."
+   },
+   "limits": {
+    "tr": "Deneyler kısa süreli etkinliklerdi; etkinin ne kadar sürdüğü sınırlı ölçüldü.",
+    "en": "The experiments used short activities; how long the effect lasts was measured only briefly."
+   }
+  },
+  {
+   "id": "driver2004",
+   "authors": "Driver, Gottman",
+   "year": 2004,
+   "title": "Daily marital interactions and positive affect during marital conflict among newlywed couples",
+   "summary": {
+    "tr": "Yeni evli çiftlerin gündelik küçük ilgi çağrılarına karşılık verme sıklığı, tartışma sırasında da daha fazla mizah ve sıcaklık gösterebilmeleriyle ilişkiliydi.",
+    "en": "How often newlyweds turned toward each other’s small bids for attention was linked to more humor and warmth during conflict."
+   },
+   "limits": {
+    "tr": "Küçük bir yeni evli örneklemi; farklı ilişki türlerine genellemek dikkat ister.",
+    "en": "A small newlywed sample; generalize with care."
+   }
+  },
+  {
+   "id": "gottman1998",
+   "authors": "Gottman, Coan, Carrere, Swanson",
+   "year": 1998,
+   "title": "Predicting marital happiness and stability from newlywed interactions",
+   "summary": {
+    "tr": "Tartışmaların nasıl başladığı ve gerginliği yumuşatma girişimlerinin kabul edilmesi, evliliğin sonraki yıllarını öngörmede önemli bulundu.",
+    "en": "How conflicts started, and whether attempts to soften tension were accepted, helped predict later marital outcomes."
+   },
+   "limits": {
+    "tr": "Belirli bir dönem ve ülkedeki çiftlerle; tek tek çiftler için kehanet değildir.",
+    "en": "Couples from one time and country; not a prediction for any single couple."
+   }
+  },
+  {
+   "id": "fincham2004",
+   "authors": "Fincham, Beach, Davila",
+   "year": 2004,
+   "title": "Forgiveness and conflict resolution in marriage",
+   "summary": {
+    "tr": "Partnerini affedebilme eğilimi, çatışmaları daha yapıcı çözebilmekle ilişkili bulundu; affetmek kırgınlığın konuşulabilmesine alan açıyor.",
+    "en": "A tendency to forgive was linked to resolving conflicts more constructively."
+   },
+   "limits": {
+    "tr": "Affetmek her durumda uygun değildir; zarar veren davranışlarda güvenlik önce gelir.",
+    "en": "Forgiveness is not always appropriate; safety comes first where there is harm."
+   }
+  },
+  {
+   "id": "hazan1987",
+   "authors": "Hazan, Shaver",
+   "year": 1987,
+   "title": "Romantic love conceptualized as an attachment process",
+   "summary": {
+    "tr": "Yetişkin romantik ilişkilerinin de bağlanma örüntülerine benzer biçimde güvenli ya da kaygılı/kaçınan yaşanabildiğini öne süren öncü çalışma.",
+    "en": "A pioneering study proposing that adult romantic love can follow secure or anxious/avoidant attachment patterns."
+   },
+   "limits": {
+    "tr": "Erken dönem bir anket çalışması; bağlanma stilleri sabit değildir.",
+    "en": "An early survey study; attachment styles are not fixed categories."
+   }
+  },
+  {
+   "id": "feeney2004",
+   "authors": "Feeney",
+   "year": 2004,
+   "title": "A secure base: Responsive support of goal strivings and exploration in adult intimate relationships",
+   "summary": {
+    "tr": "Partnerinin hedeflerini engellemeden, istekle desteklemek (\"güvenli üs\" olmak), kişinin hedeflerine yönelmesini ve ilişki doyumunu destekledi.",
+    "en": "Supporting a partner’s goals without interfering (being a \"secure base\") supported their goal pursuit and relationship satisfaction."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "laurenceau1998",
+   "authors": "Laurenceau, Barrett, Pietromonaco",
+   "year": 1998,
+   "title": "Intimacy as an interpersonal process: The importance of self-disclosure, partner disclosure, and perceived partner responsiveness in interpersonal exchanges",
+   "summary": {
+    "tr": "Günlük konuşmalarda yakınlık hissini en çok, açılan kişinin karşısındakinden anlayış gördüğünü hissetmesi besledi; nasıl karşılandığınız önemli.",
+    "en": "In daily conversations, intimacy grew most when the person who opened up felt understood by the listener."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "maisel2009",
+   "authors": "Maisel, Gable",
+   "year": 2009,
+   "title": "The paradox of received social support: The importance of responsiveness",
+   "summary": {
+    "tr": "Destek, ancak karşı taraf onu anlayışlı ve duyarlı bulduğunda iyi geldi; duyarsız algılanan yardımın faydası azaldı.",
+    "en": "Support helped when it was perceived as responsive; the same help perceived as unresponsive helped less."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "sprecher2004",
+   "authors": "Sprecher, Hendrick",
+   "year": 2004,
+   "title": "Self-disclosure in intimate relationships: Associations with individual and relationship characteristics over time",
+   "summary": {
+    "tr": "Kendini açmak ve partnerin açılması, zaman içinde ilişki doyumu ve sevgiyle birlikte seyretti.",
+    "en": "Self-disclosure and partner disclosure went together with satisfaction and love over time."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "kashdan2004",
+   "authors": "Kashdan, Roberts",
+   "year": 2004,
+   "title": "Trait and state curiosity in the genesis of intimacy: Differentiation from related constructs",
+   "summary": {
+    "tr": "Merak düzeyi yüksek kişilerle yapılan tanışma sohbetlerinde yakınlık hissi daha fazlaydı; meraklı sorular bağ kurmaya yardım ediyor.",
+    "en": "Conversations with more curious people produced more closeness; curious questions help connection."
+   },
+   "limits": {
+    "tr": "Tanışan kişilerle kısa sohbetler; uzun ilişkilere aktarım dikkat ister.",
+    "en": "Short conversations between new acquaintances; apply to long relationships with care."
+   }
+  },
+  {
+   "id": "simpson2003",
+   "authors": "Simpson, Orina, Ickes",
+   "year": 2003,
+   "title": "When accuracy hurts, and when it helps: A test of the empathic accuracy model in marital interactions",
+   "summary": {
+    "tr": "Partnerin ne düşündüğünü doğru anlamak çoğu konuşmada ilişkiye iyi geliyor; ancak tehdit edici konularda bunun karmaşıklaşabildiğini gösteriyor.",
+    "en": "Accurately reading a partner usually helps, but it can be more complicated on threatening topics."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "slatcher2010",
+   "authors": "Slatcher",
+   "year": 2010,
+   "title": "When Harry and Sally met Dick and Jane: Creating closeness between couples",
+   "summary": {
+    "tr": "Başka bir çiftle karşılıklı, giderek derinleşen sohbetler yapan çiftler hem o çifte hem de birbirlerine daha yakın hissetti.",
+    "en": "Couples who had a gradually deepening conversation with another couple felt closer to them and to each other."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "bryant2001",
+   "authors": "Bryant, Conger, Meehan",
+   "year": 2001,
+   "title": "The influence of in-laws on change in marital success",
+   "summary": {
+    "tr": "Eşlerin birbirlerinin aileleriyle ilişkisi ve aileden gelen gerginlik, evlilik doyumundaki değişimle ilişkili bulundu.",
+    "en": "Relationships with in-laws and tension from family were linked to changes in marital success."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "fiese2002",
+   "authors": "Fiese, Tomcho, Douglas, Josephs, Poltrock, Baker",
+   "year": 2002,
+   "title": "A review of 50 years of research on naturally occurring family routines and rituals: Cause for celebration?",
+   "summary": {
+    "tr": "Aile rutinleri ve ritüellerinin (birlikte yemek, kutlamalar) aidiyet ve iyi oluşla ilişkili olduğunu gösteren, yarım yüzyıllık araştırmayı toplayan bir derleme.",
+    "en": "A review spanning half a century of research linking family routines and rituals to belonging and well-being."
+   },
+   "limits": {
+    "tr": "Derleme; çoğu çalışma aileler ve çocuklar üzerine.",
+    "en": "A review; most studies concern families with children."
+   }
+  },
+  {
+   "id": "crespo2008",
+   "authors": "Crespo, Davide, Costa, Fletcher",
+   "year": 2008,
+   "title": "Family rituals in married couples: Links with attachment, relationship quality, and closeness",
+   "summary": {
+    "tr": "Çiftlerin kendi ritüellerine verdikleri anlam, ilişki kalitesi ve yakınlıkla ilişkiliydi.",
+    "en": "The meaning couples gave their own rituals was linked to relationship quality and closeness."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "dew2012",
+   "authors": "Dew, Britt, Huston",
+   "year": 2012,
+   "title": "Examining the relationship between financial issues and divorce",
+   "summary": {
+    "tr": "Para konusundaki anlaşmazlıklar, diğer anlaşmazlık türlerine göre ayrılığı daha güçlü öngördü; parayı erken ve açık konuşmak önemli.",
+    "en": "Money disagreements predicted divorce more strongly than other disagreements."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "papp2009",
+   "authors": "Papp, Cummings, Goeke-Morey",
+   "year": 2009,
+   "title": "For richer, for poorer: Money as a topic of marital conflict in the home",
+   "summary": {
+    "tr": "Evdeki para tartışmaları diğer konulara göre daha uzun, tekrarlayan ve daha gergin seyretti.",
+    "en": "Money conflicts at home lasted longer, recurred more and were more tense than other topics."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "jiang2013",
+   "authors": "Jiang, Hancock",
+   "year": 2013,
+   "title": "Absence makes the communication grow fonder: Geographic separation, interpersonal media, and intimacy in dating relationships",
+   "summary": {
+    "tr": "Uzak mesafe çiftleri birbirlerine daha çok açıldıklarını ve partnerlerini daha olumlu gördüklerini bildirdi; bu da yakınlığı destekledi.",
+    "en": "Long-distance couples reported more disclosure and more positive views of each other, which supported intimacy."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "montesi2011",
+   "authors": "Montesi, Fauber, Gordon, Heimberg",
+   "year": 2011,
+   "title": "The specific importance of communicating about sex to couples’ sexual and overall relationship satisfaction",
+   "summary": {
+    "tr": "Cinsellik hakkında açık konuşabilmek, genel iletişimden bağımsız olarak hem cinsel hem genel ilişki doyumuyla ilişkiliydi.",
+    "en": "Talking openly about sex was linked to sexual and overall satisfaction beyond general communication."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "byers2005",
+   "authors": "Byers",
+   "year": 2005,
+   "title": "Relationship satisfaction and sexual satisfaction: A longitudinal study of individuals in long-term relationships",
+   "summary": {
+    "tr": "Uzun süreli ilişkilerde ilişki doyumu ve cinsel doyum birlikte değişti; iletişim kalitesi ikisiyle de ilişkiliydi.",
+    "en": "In long-term relationships, relationship and sexual satisfaction changed together; communication quality related to both."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "aune2002",
+   "authors": "Aune, Wong",
+   "year": 2002,
+   "title": "Antecedents and consequences of adult play in romantic relationships",
+   "summary": {
+    "tr": "Romantik ilişkide oyunbazlık ve birlikte eğlenmek, olumlu duygular ve ilişki memnuniyetiyle ilişkiliydi.",
+    "en": "Playfulness and having fun together were linked to positive emotion and relationship satisfaction."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "proyer2019",
+   "authors": "Proyer, Brauer, Wolf, Chick",
+   "year": 2019,
+   "title": "Adult playfulness and relationship satisfaction: An APIM analysis of romantic couples",
+   "summary": {
+    "tr": "Oyunbaz kişiler ve partnerleri daha yüksek ilişki doyumu bildirdi.",
+    "en": "Playful people and their partners reported higher relationship satisfaction."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "acevedo2009",
+   "authors": "Acevedo, Aron",
+   "year": 2009,
+   "title": "Does a long-term relationship kill romantic love?",
+   "summary": {
+    "tr": "Uzun ilişkilerde de yoğun romantik sevginin (takıntılı kısmı olmadan) sürebildiğini ve bunun doyumla ilişkili olduğunu gösteren derleme.",
+    "en": "A review showing intense romantic love (without obsession) can last in long relationships and goes with satisfaction."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "rusbult2009",
+   "authors": "Rusbult, Finkel, Kumashiro",
+   "year": 2009,
+   "title": "The Michelangelo phenomenon",
+   "summary": {
+    "tr": "Partnerlerin birbirini olmak istediği kişiye doğru desteklemesi, hem kişisel gelişimi hem ilişkiyi destekliyor.",
+    "en": "Partners who support each other toward their ideal selves foster both personal growth and the relationship."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "kumashiro2008",
+   "authors": "Kumashiro, Rusbult, Finkel",
+   "year": 2008,
+   "title": "Navigating personal and relational concerns: The quest for equilibrium",
+   "summary": {
+    "tr": "Kişisel ihtiyaçlarla ilişki ihtiyaçları arasında denge kurmak iyi oluşu destekliyor; biri uzun süre ihmal edildiğinde denge arayışı başlıyor.",
+    "en": "Balancing personal and relationship needs supports well-being; neglecting one prompts a search for balance."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "dandurand2014",
+   "authors": "Dandurand, Lafontaine",
+   "year": 2014,
+   "title": "Jealousy and couple satisfaction: A romantic attachment perspective",
+   "summary": {
+    "tr": "Kıskançlığın nasıl yaşandığı bağlanma kaygısıyla ilişkili ve ilişki doyumunu farklı biçimlerde etkiliyor.",
+    "en": "How jealousy is experienced relates to attachment anxiety and affects satisfaction in different ways."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "alea2007",
+   "authors": "Alea, Bluck",
+   "year": 2007,
+   "title": "I’ll keep you in mind: The intimacy function of autobiographical memory",
+   "summary": {
+    "tr": "Ortak anıları hatırlamak ve paylaşmak, partnere duyulan sıcaklık ve yakınlık hissiyle ilişkiliydi.",
+    "en": "Remembering and sharing relationship memories was linked to warmth and closeness toward the partner."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "karney1995",
+   "authors": "Karney, Bradbury",
+   "year": 1995,
+   "title": "The longitudinal course of marital quality and stability: A review of theory, methods, and research",
+   "summary": {
+    "tr": "Evlilik kalitesini zaman içinde etkileyen kişisel özellikler, stresli olaylar ve uyum süreçlerini birlikte ele alan derleme.",
+    "en": "A review of how personal traits, stressful events and adaptation shape marital quality over time."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "stanley2006",
+   "authors": "Stanley, Rhoades, Markman",
+   "year": 2006,
+   "title": "Sliding versus deciding: Inertia and the premarital cohabitation effect",
+   "summary": {
+    "tr": "Büyük adımlara kendiliğinden kayarak değil, bilinçli karar vererek geçmenin önemine dikkat çeken çalışma.",
+    "en": "Highlights the importance of deciding, rather than sliding, into big relationship steps."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "gaunt2006",
+   "authors": "Gaunt",
+   "year": 2006,
+   "title": "Couple similarity and marital satisfaction: Are similar spouses happier?",
+   "summary": {
+    "tr": "Kişilik ve değerlerdeki benzerliğin evlilik doyumuyla nasıl ilişkili olduğunu inceleyen çalışma; kişilik benzerliği daha belirleyiciydi.",
+    "en": "Examines how similarity in personality and values relates to marital satisfaction; personality similarity mattered more."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "agnew1998",
+   "authors": "Agnew, Van Lange, Rusbult, Langston",
+   "year": 1998,
+   "title": "Cognitive interdependence: Commitment and the mental representation of close relationships",
+   "summary": {
+    "tr": "Bağlılığı yüksek kişiler kendilerinden daha sık \"biz\" diye söz ediyor; ortak bir \"biz\" algısı bağlılıkla birlikte gelişiyor.",
+    "en": "More committed partners think and speak in terms of \"we\"; a shared \"we\" grows with commitment."
+   },
+   "limits": {
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez.",
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple."
+   }
+  },
+  {
+   "id": "carlson2016",
+   "authors": "Carlson, Miller, Sassler, Hanson",
+   "year": 2016,
+   "title": "The gendered division of housework and couples’ sexual relationships: A reexamination",
+   "summary": {
+    "tr": "Ev işlerini adil paylaşan çiftler ilişkilerinden ve cinsel yaşamlarından daha memnun olduğunu bildirdi.",
+    "en": "Couples who shared housework fairly reported more relationship and sexual satisfaction."
+   },
+   "limits": {
+    "tr": "ABD’de kadın-erkek çiftlerle yapıldı; farklı ilişki türlerine genellemek dikkat ister.",
+    "en": "US different-sex couples; generalize with care."
+   }
+  }
+ ],
+ "packs": {
+  "aile": {
+   "source": "fiese2002",
+   "applies": {
+    "tr": "Aile ziyaretleri, bayramlar ve birlikte yemek gibi alışkanlıklarınızı konuşarak ikinize uyan ritüelleri bulmanıza yardım ediyor.",
+    "en": "Helps you find rituals that suit you both around family visits, holidays and meals."
+   }
+  },
+  "anilar": {
+   "source": "alea2007",
+   "applies": {
+    "tr": "Ortak anılarınızı birlikte hatırlatıyor; aynı hikâyeyi iki ayrı yerden anlatıyorsunuz.",
+    "en": "Brings back shared memories so you tell the same story from two sides."
+   }
+  },
+  "birlikte_yasam": {
+   "source": "carlson2016",
+   "applies": {
+    "tr": "Ev işi, düzen ve kişisel alan gibi gündelik paylaşımları suçlamadan konuşmanıza alan açıyor.",
+    "en": "Makes room to talk about chores, order and space without blame."
+   }
+  },
+  "bizim_evde": {
+   "source": "crespo2008",
+   "applies": {
+    "tr": "Evdeki küçük ritüellerinizi (kahvaltı, akşam çayı) fark edip sahiplenmenize yardım ediyor.",
+    "en": "Helps you notice and own your small home rituals."
+   }
+  },
+  "derin": {
+   "source": "aron1997",
+   "applies": {
+    "tr": "Sorular kademeli olarak derinleşiyor; sırayla açıldıkça yakınlık hissi büyüyebiliyor.",
+    "en": "Questions deepen step by step; closeness can grow as you take turns opening up."
+   }
+  },
+  "dugun_nisan": {
+   "source": "stanley2006",
+   "applies": {
+    "tr": "Büyük adımlarla ilgili beklentileri önceden ve bilinçli kararlarla konuşmanızı kolaylaştırıyor.",
+    "en": "Helps you talk about big steps early and decide them deliberately."
+   }
+  },
+  "eglenceli": {
+   "source": "aune2002",
+   "applies": {
+    "tr": "Hafif ve oyunbaz sorularla birlikte gülmeye ve keyif almaya yer açıyor.",
+    "en": "Light, playful questions make room to laugh and enjoy each other."
+   }
+  },
+  "evlilik": {
+   "source": "karney1995",
+   "applies": {
+    "tr": "Uzun soluklu bir birlikteliği etkileyen stres, beklenti ve uyum konularını sakin bir anda konuşmanızı sağlıyor.",
+    "en": "Lets you discuss stress, expectations and adaptation calmly."
+   }
+  },
+  "flortoz": {
+   "source": "montesi2011",
+   "applies": {
+    "tr": "Yalnızca ikinizin de açtığı bu konuda istekleri ve sınırları rahatça konuşabilmenize yardım ediyor.",
+    "en": "In a topic you both opted into, helps you talk about wishes and limits."
+   }
+  },
+  "gelecek": {
+   "source": "rusbult2009",
+   "applies": {
+    "tr": "Birbirinizin hayallerini ve olmak istediği kişiyi duymanızı, ona destek olmanızı kolaylaştırıyor.",
+    "en": "Helps you hear each other’s hopes and support who the other wants to become."
+   }
+  },
+  "gelenek_degerler": {
+   "source": "gaunt2006",
+   "applies": {
+    "tr": "Benzediğiniz ve ayrıştığınız değerleri yargılamadan görmenizi sağlıyor.",
+    "en": "Shows where your values meet and differ, without judgment."
+   }
+  },
+  "gunluk": {
+   "source": "laurenceau1998",
+   "applies": {
+    "tr": "Günün küçük ayrıntılarını paylaşırken karşılık görmek, yakınlığın gündelik yolu.",
+    "en": "Being met when you share small daily details is everyday intimacy."
+   }
+  },
+  "iletisim": {
+   "source": "driver2004",
+   "applies": {
+    "tr": "Birbirinizin küçük ilgi çağrılarını fark etmeye ve onlara dönmeye odaklanıyor.",
+    "en": "Focuses on noticing and turning toward each other’s small bids."
+   }
+  },
+  "iyi_haber": {
+   "source": "gable2004",
+   "applies": {
+    "tr": "Birbirinizin güzel haberlerine ilgiyle ve sevinçle karşılık vermeyi pratik ettiriyor.",
+    "en": "Practices responding to each other’s good news with interest and joy."
+   }
+  },
+  "kariyer": {
+   "source": "feeney2004",
+   "applies": {
+    "tr": "İş ve okul hedeflerinizde birbirinize güvenli bir üs olmanın yollarını konuşmanızı sağlıyor.",
+    "en": "Helps you be a secure base for each other’s work and study goals."
+   }
+  },
+  "kayin_aile": {
+   "source": "bryant2001",
+   "applies": {
+    "tr": "Birbirinizin aileleriyle ilgili beklenti ve sınırları ortak bir dille konuşmanıza yardım ediyor.",
+    "en": "Helps you agree on expectations and boundaries with each other’s families."
+   }
+  },
+  "kiskanclik": {
+   "source": "dandurand2014",
+   "applies": {
+    "tr": "Kıskançlık anlarında neye ihtiyaç duyduğunuzu suçlamadan anlatmanıza alan açıyor.",
+    "en": "Makes room to say what you need in jealous moments, without blame."
+   }
+  },
+  "onarim_baglanma": {
+   "source": "gottman1998",
+   "applies": {
+    "tr": "Gergin anlardan sonra yumuşak bir başlangıç ve onarım girişimi yapmayı kolaylaştırıyor.",
+    "en": "Makes a soft start and a repair attempt easier after tension."
+   }
+  },
+  "para": {
+   "source": "dew2012",
+   "applies": {
+    "tr": "Para alışkanlıklarınızı erken ve rakam vermeden konuşmanızı sağlıyor.",
+    "en": "Lets you talk about money habits early, without numbers."
+   }
+  },
+  "para_hayat": {
+   "source": "papp2009",
+   "applies": {
+    "tr": "Harcama ve birikim kararlarını tartışmaya dönüşmeden ele almanıza yardım ediyor.",
+    "en": "Helps you handle spending and saving decisions before they become fights."
+   }
+  },
+  "romantik": {
+   "source": "acevedo2009",
+   "applies": {
+    "tr": "Uzun süre sonra da romantizmi besleyen küçük jestleri hatırlatıyor.",
+    "en": "Reminds you of small gestures that keep romance alive over time."
+   }
+  },
+  "sinirlar": {
+   "source": "kumashiro2008",
+   "applies": {
+    "tr": "Kendinize ve ilişkiye ayırdığınız alanın dengesini konuşmanızı kolaylaştırıyor.",
+    "en": "Helps you talk about balancing time for yourself and for the relationship."
+   }
+  },
+  "sosyal_hayat": {
+   "source": "slatcher2010",
+   "applies": {
+    "tr": "Arkadaşlar ve sosyal çevreyle ilgili tercihlerinizi birlikte planlamanıza yardım ediyor.",
+    "en": "Helps you plan your social life and friendships together."
+   }
+  },
+  "takdir_minnet": {
+   "source": "algoe2012",
+   "applies": {
+    "tr": "Birbirinizde fark ettiğiniz emeği söze dökerek bağınızı güçlendirmeye odaklanıyor.",
+    "en": "Focuses on putting the effort you notice into words."
+   }
+  },
+  "uzak_mesafe": {
+   "source": "jiang2013",
+   "applies": {
+    "tr": "Mesafeye rağmen açılmayı ve birbirinizi yakından tanımayı sürdürmenize yardım ediyor.",
+    "en": "Helps you keep opening up and knowing each other across distance."
+   }
+  }
+ },
+ "constructs": {
+  "appreciation": {
+   "source": "gordon2012",
+   "applies": {
+    "tr": "Bugünün sorusu, birbirinizde değer verdiğiniz şeyi söylemeye davet ediyor.",
+    "en": "Today’s question invites you to say what you value in each other."
+   }
+  },
+  "capitalization": {
+   "source": "reis2010",
+   "applies": {
+    "tr": "Bugünün sorusu, iyi giden bir şeyi paylaşıp birlikte sevinmenize alan açıyor.",
+    "en": "Today’s question makes room to share something good and enjoy it together."
+   }
+  },
+  "curiosity": {
+   "source": "kashdan2004",
+   "applies": {
+    "tr": "Bugünün sorusu, partnerinizin dünyasına merakla bakmanızı istiyor.",
+    "en": "Today’s question asks you to look at your partner’s world with curiosity."
+   }
+  },
+  "empathic_accuracy": {
+   "source": "simpson2003",
+   "applies": {
+    "tr": "Bugünün sorusu, partnerinizin ne düşündüğünü tahmin edip sonra gerçeğiyle karşılaştırmanızı sağlıyor.",
+    "en": "Today’s question lets you guess what your partner thinks, then compare."
+   }
+  },
+  "family_boundaries": {
+   "source": "bryant2001",
+   "applies": {
+    "tr": "Bugünün sorusu, aileyle ilgili beklentilerinizi sakin bir anda konuşmanıza yardım ediyor.",
+    "en": "Today’s question helps you talk about family expectations at a calm moment."
+   }
+  },
+  "play": {
+   "source": "proyer2019",
+   "applies": {
+    "tr": "Bugünün sorusu, birlikte gülmeye ve oyunbaz olmaya davet ediyor.",
+    "en": "Today’s question invites you to laugh and be playful together."
+   }
+  },
+  "repair": {
+   "source": "fincham2004",
+   "applies": {
+    "tr": "Bugünün sorusu, gerginlikten sonra nasıl yeniden yakınlaştığınızı konuşmanızı sağlıyor.",
+    "en": "Today’s question lets you talk about how you reconnect after tension."
+   }
+  },
+  "responsiveness": {
+   "source": "maisel2009",
+   "applies": {
+    "tr": "Bugünün sorusu, birbirinize nasıl destek olmak istediğinizi netleştiriyor.",
+    "en": "Today’s question clarifies how you want to be supported."
+   }
+  },
+  "self_disclosure": {
+   "source": "sprecher2004",
+   "applies": {
+    "tr": "Bugünün sorusu, kendinizden bir parçayı paylaşmaya davet ediyor.",
+    "en": "Today’s question invites you to share a piece of yourself."
+   }
+  },
+  "self_expansion": {
+   "source": "aron2000",
+   "applies": {
+    "tr": "Bugünün sorusu, birlikte deneyebileceğiniz yeni şeyleri düşündürüyor.",
+    "en": "Today’s question gets you thinking about new things to try together."
+   }
+  },
+  "sexual_communication": {
+   "source": "byers2005",
+   "applies": {
+    "tr": "Bugünün sorusu, yakınlık hakkında rahatça konuşabilmenize yardım ediyor.",
+    "en": "Today’s question helps you talk about intimacy comfortably."
+   }
+  },
+  "shared_meaning": {
+   "source": "agnew1998",
+   "applies": {
+    "tr": "Bugünün sorusu, \"biz\" dediğiniz ortak hikâyeyi konuşmanızı sağlıyor.",
+    "en": "Today’s question lets you talk about the shared story you call \"us\"."
+   }
+  }
+ },
+ "guide_categories": {
+  "appreciation": {
+   "source": "gordon2012",
+   "applies": {
+    "tr": "Bu rehber, birbirinize gösterdiğiniz emeği görünür kılmak için adım adım ilerliyor.",
+    "en": "This guide makes each other’s effort visible step by step."
+   }
+  },
+  "communication": {
+   "source": "driver2004",
+   "applies": {
+    "tr": "Bu rehber, birbirinizin ilgi çağrılarını fark edip karşılık vermeyi pratik ettiriyor.",
+    "en": "This guide practices noticing and answering bids for attention."
+   }
+  },
+  "conversation": {
+   "source": "aron1997",
+   "applies": {
+    "tr": "Bu rehberdeki sorular sırayla ve kademeli olarak derinleşiyor.",
+    "en": "The questions in this guide deepen in turns, step by step."
+   }
+  },
+  "repair": {
+   "source": "gottman1998",
+   "applies": {
+    "tr": "Bu rehber, sakinleştikten sonra yumuşak bir başlangıçla yeniden konuşmanıza yardım ediyor.",
+    "en": "This guide helps you restart softly after calming down."
+   }
+  },
+  "ritual": {
+   "source": "crespo2008",
+   "applies": {
+    "tr": "Bu rehber, ikinize özel küçük bir ritüel kurmanıza yardım ediyor.",
+    "en": "This guide helps you build a small ritual of your own."
+   }
+  },
+  "trust": {
+   "source": "hazan1987",
+   "applies": {
+    "tr": "Bu rehber, birbirinize güvenli bir liman olmanın küçük yollarını konuşturuyor.",
+    "en": "This guide explores small ways to be a safe haven for each other."
+   }
+  }
+ }
+}
