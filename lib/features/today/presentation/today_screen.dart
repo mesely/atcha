@@ -20,7 +20,6 @@ import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../session/domain/session_snapshot.dart';
-import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/daily_insight.dart';
 import '../domain/daily_round.dart';
@@ -261,7 +260,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                 _Header(
                                   day: view?.payload.day,
                                   session: session,
-                                  onMark: () => context.push(Routes.settings),
                                 ),
                                 // On short phones (SE class) the line gives
                                 // its room to the three cards.
@@ -596,18 +594,13 @@ class TodayGap extends StatelessWidget {
   );
 }
 
-/// The date as a quiet eyebrow, a warm greeting by name, and the two of
-/// you as overlapping circles (the way into profile and settings).
+/// The date as a quiet eyebrow and a warm greeting by name. The bell and
+/// the two of you sit in the shell's pinned top actions.
 class _Header extends ConsumerWidget {
-  const _Header({
-    required this.day,
-    required this.session,
-    required this.onMark,
-  });
+  const _Header({required this.day, required this.session});
 
   final DateTime? day;
   final SessionSnapshot? session;
-  final VoidCallback onMark;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -615,7 +608,6 @@ class _Header extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final now = ref.read(clockProvider)();
     final date = day ?? now;
-    final partner = session?.partner?.firstName;
     final name = session?.me.firstName ?? '';
     final greeting = switch (now.hour) {
       >= 5 && < 12 => l10n.todayGreetingMorning,
@@ -652,17 +644,6 @@ class _Header extends ConsumerWidget {
               ),
             ],
           ),
-        ),
-        const SizedBox(width: AtchaSpace.md),
-        PairedAvatars(
-          size: 32,
-          yourName: name,
-          partnerName: partner == null || partner.isEmpty ? null : partner,
-          yourImage: ref.watch(myAvatarImageProvider),
-          partnerImage: partner == null || partner.isEmpty
-              ? null
-              : ref.watch(partnerAvatarImageProvider),
-          onPressed: onMark,
         ),
       ],
     );

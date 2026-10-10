@@ -1207,7 +1207,9 @@
   "todayQuizSteps": "{order} · {count} QUESTIONS",
   "@todayQuizSteps": {
     "placeholders": {
-      "order": {"type": "String"},
+      "order": {
+        "type": "String"
+      },
       "count": {
         "type": "int"
       }
@@ -1216,7 +1218,9 @@
   "todayGameSteps": "{order} · {count} PICKS",
   "@todayGameSteps": {
     "placeholders": {
-      "order": {"type": "String"},
+      "order": {
+        "type": "String"
+      },
       "count": {
         "type": "int"
       }
@@ -1434,5 +1438,50 @@
   "legalAcceptanceAdult": "I am 18 or older.",
   "legalAcceptanceTerms": "I accept the Terms of Use.",
   "legalAcceptancePrivacy": "You can read our Privacy Policy. This is not marketing consent.",
-  "legalAcceptanceContinue": "Confirm and continue"
+  "legalAcceptanceContinue": "Confirm and continue",
+  "inboxTitle": "Notifications",
+  "inboxLead": "Your partner’s latest moves and what is waiting for you.",
+  "inboxYourTurn": "Your turn",
+  "inboxMessages": "Messages",
+  "inboxActivities": "Couple activities",
+  "inboxEmptyTitle": "All quiet for now.",
+  "inboxEmptyBody": "When your partner writes, answers or nudges you, you will see it here.",
+  "inboxLoadError": "Notifications could not be loaded.",
+  "inboxMore": "Show older",
+  "inboxBell": "Notifications",
+  "inboxBellUnread": "Notifications, {count} unread",
+  "inboxUnavailable": "This is gone; opening its section.",
+  "inboxMessageOne": "{name} wrote to you",
+  "inboxMessageMany": "{name}: {count} new messages",
+  "inboxMemoryMessage": "{name} commented on a memory",
+  "inboxMemoryAdded": "{name} added a memory",
+  "inboxAnswered": "{name} answered today’s question",
+  "inboxRevealed": "Your answers opened together",
+  "inboxReacted": "{name} reacted to your answer",
+  "inboxAsked": "{name} asked you a question",
+  "inboxGameStarted": "{name} started a game",
+  "inboxGameTurn": "{name} finished their turn · Your turn",
+  "inboxGameResults": "The game’s results are open",
+  "inboxGuideStarted": "{name} started a guide",
+  "inboxGuideTurn": "{name} finished their guide steps · Your turn",
+  "inboxGuideResults": "Your guide answers are open",
+  "inboxNudge": "{name} nudged you",
+  "inboxJoined": "{name} joined · It’s the two of you now",
+  "inboxPremium": "{name} turned on Atcha+ for you both",
+  "inboxPlan": "Your plan is coming up",
+  "inboxDate": "An important day is coming up",
+  "inboxOther": "Something new happened",
+  "strengthenTitle": "How does this strengthen your relationship?",
+  "strengthenSays": "What the research says",
+  "strengthenHere": "How this set uses it",
+  "strengthenLimits": "Its limits",
+  "strengthenOpen": "Open the article",
+  "strengthenNote": "Atcha is not therapy; for hard topics, support from a professional can help.",
+  "settingsTogetherDays": "Together with {name} for {days} days.",
+  "settingsSectionLegal": "Legal",
+  "settingsNotifEnabled": "Receive notifications",
+  "settingsNotifActivities": "Couple activities",
+  "settingsNotifPlans": "Plans and important days",
+  "settingsUnlinkPartner": "Unlink from your partner",
+  "settingsWidgetNames": "Show names on widget"
 }

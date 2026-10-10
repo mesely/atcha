@@ -184,7 +184,7 @@ class _DateCard extends StatelessWidget {
             const SizedBox(height: AtchaSpace.sm),
             Text(
               title,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: type.subhead.copyWith(
                 color: colors.textPrimary,

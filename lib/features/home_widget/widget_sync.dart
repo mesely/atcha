@@ -1,0 +1,154 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:home_widget/home_widget.dart';
+
+import '../../app/router.dart';
+import '../../app/theme_choice.dart';
+import '../../core/storage/preferences.dart';
+import '../../design/tokens.dart';
+import '../inbox/presentation/inbox_providers.dart';
+import '../session/presentation/session_controller.dart';
+import '../today/presentation/today_controller.dart';
+import 'widget_snapshot.dart';
+
+const widgetShowNamesKey = 'widget.show_names';
+final widgetShowNamesProvider = NotifierProvider<WidgetNamePreference, bool>(
+  WidgetNamePreference.new,
+);
+
+class WidgetNamePreference extends Notifier<bool> {
+  @override
+  bool build() =>
+      ref.read(sharedPreferencesProvider).getBool(widgetShowNamesKey) ?? true;
+  void set(bool show) {
+    state = show;
+    unawaited(
+      ref.read(sharedPreferencesProvider).setBool(widgetShowNamesKey, show),
+    );
+  }
+}
+
+abstract interface class WidgetStore {
+  Future<void> write(AtchaWidgetSnapshot snapshot);
+}
+
+class NativeWidgetStore implements WidgetStore {
+  @override
+  Future<void> write(AtchaWidgetSnapshot snapshot) async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final c = AtchaColors.forVariant(
+      snapshot.theme == 'sun'
+          ? AtchaThemeVariant.yellow
+          : AtchaThemeVariant.red,
+    );
+    await HomeWidget.saveWidgetData('snapshot', jsonEncode(snapshot.toJson()));
+    await HomeWidget.saveWidgetData(
+      'background',
+      c.backgroundPrimary.toARGB32(),
+    );
+    await HomeWidget.saveWidgetData('ink', c.textPrimary.toARGB32());
+    await HomeWidget.saveWidgetData('secondary', c.textSecondary.toARGB32());
+    await HomeWidget.saveWidgetData('accent', c.rose.toARGB32());
+    for (final name in [
+      'AtchaSmallWidgetProvider',
+      'AtchaMediumWidgetProvider',
+    ]) {
+      await HomeWidget.updateWidget(androidName: name);
+    }
+  }
+}
+
+final widgetStoreProvider = Provider<WidgetStore>((ref) => NativeWidgetStore());
+
+/// Runs once per app scope. Metadata only; a signed-out/unlinked user clears
+/// the shared native snapshot. Updates are serialized to prevent stale writes.
+final widgetSyncProvider = Provider<void>((ref) {
+  var serial = Future<void>.value();
+  void update() {
+    final s = ref.read(sessionProvider).value;
+    final p = ref.read(todayControllerProvider).value?.payload;
+    final events = ref.read(inboxProvider).value;
+    final latest = events == null || events.isEmpty ? null : events.first;
+    final theme = ref.read(themeChoiceProvider) == AtchaThemeVariant.yellow
+        ? 'sun'
+        : 'red';
+    final showNames = ref.read(widgetShowNamesProvider);
+    final snapshot = s?.isConnected != true
+        ? AtchaWidgetSnapshot(theme: theme, showNames: showNames)
+        : AtchaWidgetSnapshot(
+            coupleId: s!.couple!.id,
+            partnerName: s.partner?.firstName ?? '',
+            showNames: showNames,
+            theme: theme,
+            states: AtchaWidgetSnapshot.todayStates(p),
+            kind: latest?.kind ?? '',
+            targetType: latest?.targetType,
+            targetId: latest?.available == true ? latest?.targetId : null,
+            eventAt: latest?.createdAt,
+          );
+    final store = ref.read(widgetStoreProvider);
+    serial = serial
+        .then((_) => store.write(snapshot))
+        .catchError((Object _) {});
+  }
+
+  ref
+    ..listen(sessionProvider, (_, _) => update())
+    ..listen(todayControllerProvider, (_, _) => update())
+    ..listen(inboxProvider, (_, _) => update())
+    ..listen(themeChoiceProvider, (_, _) => update())
+    ..listen(widgetShowNamesProvider, (_, _) => update());
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    Uri? pending;
+    void open(Uri? uri) {
+      if (!ref.mounted) return;
+      if (ref.read(sessionProvider).value == null) {
+        pending = uri;
+        return;
+      }
+      final route = widgetRoute(uri);
+      if (route != null) ref.read(routerProvider).push(route);
+    }
+
+    final sub = HomeWidget.widgetClicked.listen(open);
+    ref.onDispose(() => unawaited(sub.cancel()));
+    unawaited(HomeWidget.initiallyLaunchedFromHomeWidget().then(open));
+    ref.listen(sessionProvider, (_, next) {
+      if (next.value != null && pending != null) {
+        final uri = pending;
+        pending = null;
+        open(uri);
+      }
+    });
+  }
+});
+
+/// Background FCM refresh uses only allowlisted event metadata and preserves
+/// the explicit name privacy choice. Foreign/stale events cannot replace it.
+Future<void> updateWidgetFromPush(Map<String, Object?> data) async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+  final raw = await HomeWidget.getWidgetData<String>('snapshot');
+  if (raw == null) return;
+  final before = AtchaWidgetSnapshot.fromJson((jsonDecode(raw) as Map).cast());
+  if (before.coupleId == null || data['couple_id'] != before.coupleId) return;
+  final at = DateTime.tryParse('${data['event_at']}');
+  if (at == null || (before.eventAt != null && !at.isAfter(before.eventAt!))) {
+    return;
+  }
+  await NativeWidgetStore().write(
+    AtchaWidgetSnapshot(
+      coupleId: before.coupleId,
+      partnerName: before.partnerName,
+      showNames: before.showNames,
+      theme: before.theme,
+      states: before.states,
+      kind: data['kind'] as String? ?? '',
+      targetType: data['target_type'] as String?,
+      targetId: data['target_id'] as String?,
+      eventAt: at,
+    ),
+  );
+}

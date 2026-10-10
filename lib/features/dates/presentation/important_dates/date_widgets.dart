@@ -272,11 +272,20 @@ class DateRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight:
+                          MediaQuery.textScalerOf(context)
+                              .scale(type.headline.fontSize!) *
+                          (type.headline.height ?? 1.2) *
+                          2,
+                    ),
+                    child: Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: type.headline.copyWith(color: colors.textPrimary),
+                    ),
                   ),
                   const SizedBox(height: AtchaSpace.xxs),
                   Wrap(

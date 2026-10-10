@@ -49,14 +49,7 @@ class BizTabHeader extends StatelessWidget {
             semanticLabel: l10n.usAddMemory,
             onPressed: onAddMemory,
           ),
-          const SizedBox(width: AtchaSpace.sm),
         ],
-        AtchaIconButton(
-          icon: AtchaIcons.settings,
-          style: AtchaIconButtonStyle.glass,
-          semanticLabel: l10n.settingsTitle,
-          onPressed: onAvatarsPressed,
-        ),
       ],
     );
   }

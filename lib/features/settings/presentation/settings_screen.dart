@@ -14,17 +14,17 @@ import '../../../design/design.dart';
 import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../notifications/data/push_service.dart';
 import '../../notifications/presentation/push_coordinator.dart';
-
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
-import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/export_sharer.dart';
 import '../data/settings_repository.dart';
+import 'profile_screen.dart';
 import 'settings_providers.dart';
+import 'widgets/notification_preferences_panel.dart';
 import 'widgets/settings_parts.dart';
 
 /// Profile, partner link, question tone, notifications, premium and the
@@ -136,65 +136,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  Future<void> _unlink(SessionSnapshot s) async {
-    final l10n = context.l10n;
-    final proceed = await showAtchaBottomSheet<bool>(
-      context,
-      title: l10n.settingsUnlinkTitle,
-      // Scrolls when large text makes it taller than the screen.
-      builder: (sheet) => SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.settingsUnlinkBody,
-              style: sheet.type.body.copyWith(
-                color: sheet.colors.textSecondary,
-              ),
-            ),
-            const SizedBox(height: AtchaSpace.xl),
-            AtchaButton.secondary(
-              label: l10n.settingsUnlinkExportFirst,
-              icon: AtchaIcons.export,
-              onPressed: () {
-                Navigator.of(sheet).pop(false);
-                unawaited(_export());
-              },
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.destructive(
-              label: l10n.settingsUnlink,
-              onPressed: () => Navigator.of(sheet).pop(true),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (proceed != true || !mounted) return;
-    final confirmed = await showAtchaConfirm(
-      context,
-      title: l10n.settingsUnlinkConfirmTitle,
-      message: l10n.settingsUnlinkConfirmBody,
-      confirmLabel: l10n.settingsUnlink,
-      destructive: true,
-      typedConfirmation: l10n.settingsUnlinkWord,
-    );
-    if (!confirmed || !mounted) return;
-    setState(() => _busy = true);
-    final ok = await _run(_repo.leaveCouple);
-    if (ok) {
-      await _refreshSession();
-      ref.invalidate(entitlementProvider);
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (ok) {
-      Toast.show(context, l10n.settingsUnlinked);
-      GoRouter.maybeOf(context)?.go(Routes.today);
-    }
-  }
-
   Future<void> _signOut() async {
     final l10n = context.l10n;
     final ok = await showAtchaConfirm(
@@ -249,22 +190,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
-  String _notificationSummary(PushPermission? permission) {
-    final l10n = context.l10n;
-    return switch (permission) {
-      PushPermission.granted => l10n.settingsNotifSummaryOn,
-      PushPermission.denied => l10n.settingsNotifSummaryDenied,
-      PushPermission.unavailable => l10n.settingsNotifSummaryUnavailable,
-      PushPermission.notDetermined => l10n.settingsNotifSummaryAsk,
-      null => '',
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final permission = ref.watch(pushPermissionProvider).value;
     final premium = ref.watch(isPremiumProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
 
@@ -302,25 +231,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       children: [
         AtchaPageTitle(title: l10n.settingsTitle),
         const SizedBox(height: AtchaSpace.lg),
-        CoupleHeader(
-          yourName: session.me.firstName,
-          partnerName: connected ? partnerFirst : null,
-          yourImage: ref.watch(myAvatarImageProvider),
-          partnerImage: connected
-              ? ref.watch(partnerAvatarImageProvider)
-              : null,
-          title: connected
-              ? l10n.settingsCoupleNames(session.me.firstName, partner)
-              : session.displayName,
-          subtitle: connected
-              ? start == null
-                    ? l10n.settingsHeaderNoDate
-                    : l10n.settingsHeaderDays(daysTogether(start, today))
-              : couple == null
-              ? l10n.settingsHeaderEdit
-              : l10n.settingsHeaderSolo,
-          onPressed: () => context.push(Routes.profile),
-        ).atchaEntrance(),
+        const ProfileScreen(compact: true),
+        if (connected) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            start == null
+                ? l10n.settingsConnectedWith(partner)
+                : l10n.settingsTogetherDays(
+                    partner,
+                    daysTogether(start, today),
+                  ),
+            style: context.type.footnote.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+        ],
+        gap(),
+        const ThemeChoice(),
+        gap(),
+        const NotificationPreferencesPanel(),
+        AtchaListTile(
+          leading: AtchaIcons.notifications,
+          title: switch (ref.watch(pushPermissionProvider).value) {
+            PushPermission.granted => l10n.settingsNotifSummaryOn,
+            PushPermission.denied => l10n.settingsNotifSummaryDenied,
+            PushPermission.unavailable => l10n.settingsNotifSummaryUnavailable,
+            _ => l10n.settingsPushAllow,
+          },
+          onPressed: () => context.push(Routes.notificationSettings),
+        ),
+        gap(),
         if (couple != null) ...[
           gap(),
           AtchaListGroup(
@@ -345,43 +285,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
         ],
-        gap(),
-        if (couple == null)
-          // The shared space was closed (an unlink, by either of you).
-          PartnerLeftCard(
-            title: l10n.settingsPartnerLeftTitle,
-            body: l10n.settingsPartnerLeftBody,
-            actionLabel: l10n.settingsReconnect,
-            onAction: () => context.push(Routes.connect),
-          )
-        else
-          AtchaListGroup(
-            title: l10n.settingsSectionPartner,
-            children: [
-              if (connected) ...[
-                AtchaListTile(
-                  leading: AtchaIcons.us,
-                  title: l10n.settingsConnectedWith(partner),
-                  subtitle: couple.connectedAt == null
-                      ? null
-                      : l10n.settingsConnectedSince(
-                          DateFormat.yMMMMd(locale).format(couple.connectedAt!),
-                        ),
-                ),
-                AtchaListTile(
-                  leading: AtchaIcons.unlink,
-                  title: l10n.settingsUnlink,
-                  destructive: true,
-                  onPressed: _busy ? null : () => _unlink(session),
-                ),
-              ] else
-                AtchaListTile(
-                  leading: AtchaIcons.link,
-                  title: l10n.settingsInvite,
-                  onPressed: () => context.push(Routes.connect),
-                ),
-            ],
-          ),
         gap(),
         AtchaListGroup(
           title: l10n.settingsSectionQuestions,
@@ -408,28 +311,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
         ),
         gap(),
-        AtchaListGroup(
-          title: l10n.settingsSectionNotifications,
-          children: [
-            AtchaListTile(
-              leading:
-                  permission == PushPermission.denied ||
-                      permission == PushPermission.unavailable
-                  ? AtchaIcons.notificationsOff
-                  : AtchaIcons.notifications,
-              title: l10n.settingsSectionNotifications,
-              value: largeText ? null : _notificationSummary(permission),
-              subtitle: largeText ? _notificationSummary(permission) : null,
-              onPressed: () async {
-                await context.push(Routes.notificationSettings);
-                ref.invalidate(pushPermissionProvider);
-              },
-            ),
-          ],
-        ),
-        gap(),
-        const ThemeChoice(),
-        gap(),
         PremiumEntry(
           title: l10n.settingsPremium,
           subtitle: premium
@@ -455,6 +336,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               subtitle: l10n.settingsSafetyDetail,
               onPressed: () => context.push(Routes.safety),
             ),
+          ],
+        ),
+        gap(),
+        AtchaListGroup(
+          title: l10n.settingsSectionLegal,
+          children: [
             AtchaListTile(
               leading: AtchaIcons.privacy,
               title: l10n.legalPrivacy,

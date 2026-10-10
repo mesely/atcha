@@ -5074,4 +5074,174 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legalAcceptanceContinue => 'Onayla ve devam et';
+
+  @override
+  String get inboxTitle => 'Bildirimler';
+
+  @override
+  String get inboxLead =>
+      'Partnerinin son hareketleri ve sırası sende olanlar.';
+
+  @override
+  String get inboxYourTurn => 'Sıra sende';
+
+  @override
+  String get inboxMessages => 'Mesajlar';
+
+  @override
+  String get inboxActivities => 'Çift etkinlikleri';
+
+  @override
+  String get inboxEmptyTitle => 'Şimdilik sessiz.';
+
+  @override
+  String get inboxEmptyBody =>
+      'Partnerin bir şey yazdığında, cevapladığında ya da seni dürttüğünde burada göreceksin.';
+
+  @override
+  String get inboxLoadError => 'Bildirimler yüklenemedi.';
+
+  @override
+  String get inboxMore => 'Daha eskileri göster';
+
+  @override
+  String get inboxBell => 'Bildirimler';
+
+  @override
+  String inboxBellUnread(int count) {
+    return 'Bildirimler, $count okunmamış';
+  }
+
+  @override
+  String get inboxUnavailable => 'Bu artık yok; ilgili bölümü açıyoruz.';
+
+  @override
+  String inboxMessageOne(String name) {
+    return '$name sana yazdı';
+  }
+
+  @override
+  String inboxMessageMany(String name, int count) {
+    return '$name: $count yeni mesaj';
+  }
+
+  @override
+  String inboxMemoryMessage(String name) {
+    return '$name bir anınıza yorum yaptı';
+  }
+
+  @override
+  String inboxMemoryAdded(String name) {
+    return '$name yeni bir anı ekledi';
+  }
+
+  @override
+  String inboxAnswered(String name) {
+    return '$name günün sorusunu cevapladı';
+  }
+
+  @override
+  String get inboxRevealed => 'Cevaplarınız birlikte açıldı';
+
+  @override
+  String inboxReacted(String name) {
+    return '$name cevabına tepki verdi';
+  }
+
+  @override
+  String inboxAsked(String name) {
+    return '$name sana bir soru sordu';
+  }
+
+  @override
+  String inboxGameStarted(String name) {
+    return '$name bir oyuna başladı';
+  }
+
+  @override
+  String inboxGameTurn(String name) {
+    return '$name turunu bitirdi · Sıra sende';
+  }
+
+  @override
+  String get inboxGameResults => 'Oyunun sonuçları açıldı';
+
+  @override
+  String inboxGuideStarted(String name) {
+    return '$name bir rehbere başladı';
+  }
+
+  @override
+  String inboxGuideTurn(String name) {
+    return '$name rehberdeki adımlarını bitirdi · Sıra sende';
+  }
+
+  @override
+  String get inboxGuideResults => 'Rehberdeki cevaplarınız açıldı';
+
+  @override
+  String inboxNudge(String name) {
+    return '$name seni dürttü';
+  }
+
+  @override
+  String inboxJoined(String name) {
+    return '$name katıldı · Artık ikinizsiniz';
+  }
+
+  @override
+  String inboxPremium(String name) {
+    return '$name Atcha+\'ı ikiniz için açtı';
+  }
+
+  @override
+  String get inboxPlan => 'Planınız yaklaşıyor';
+
+  @override
+  String get inboxDate => 'Önemli bir gününüz yaklaşıyor';
+
+  @override
+  String get inboxOther => 'Yeni bir hareket var';
+
+  @override
+  String get strengthenTitle => 'Bu, ilişkinizi nasıl güçlendirir?';
+
+  @override
+  String get strengthenSays => 'Araştırma ne diyor';
+
+  @override
+  String get strengthenHere => 'Bu sette nasıl kullanıyoruz';
+
+  @override
+  String get strengthenLimits => 'Sınırları';
+
+  @override
+  String get strengthenOpen => 'Makaleyi aç';
+
+  @override
+  String get strengthenNote =>
+      'Atcha bir terapi değildir; zorlandığınız konularda bir uzmandan destek almak iyi gelebilir.';
+
+  @override
+  String settingsTogetherDays(String name, int days) {
+    return '$name ile $days gündür birliktesiniz.';
+  }
+
+  @override
+  String get settingsSectionLegal => 'Yasal';
+
+  @override
+  String get settingsNotifEnabled => 'Bildirimleri al';
+
+  @override
+  String get settingsNotifActivities => 'Çift etkinlikleri';
+
+  @override
+  String get settingsNotifPlans => 'Planlar ve önemli günler';
+
+  @override
+  String get settingsUnlinkPartner => 'Partnerle bağlantıyı kaldır';
+
+  @override
+  String get settingsWidgetNames => 'Widget’ta isim göster';
 }

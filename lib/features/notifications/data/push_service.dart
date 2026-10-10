@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/env.dart';
+import '../../home_widget/widget_sync.dart';
 import '../domain/push_route.dart';
 
 enum PushPermission {
@@ -85,6 +86,7 @@ class FirebasePushService implements PushService {
           ),
         );
       }
+      FirebaseMessaging.onBackgroundMessage(atchaBackgroundMessage);
       return true;
     } on Object {
       return false;
@@ -183,3 +185,16 @@ final pushServiceProvider = Provider<PushService>(
   (ref) =>
       Env.pushEnabled ? FirebasePushService() : const UnavailablePushService(),
 );
+
+@pragma('vm:entry-point')
+Future<void> atchaBackgroundMessage(RemoteMessage message) async {
+  await Firebase.initializeApp(
+    options: firebaseOptionsFrom(
+      apiKey: Env.firebaseApiKey,
+      appId: Env.firebaseAppId,
+      senderId: Env.firebaseSenderId,
+      projectId: Env.firebaseProjectId,
+    ),
+  );
+  await updateWidgetFromPush(message.data.cast<String, Object?>());
+}

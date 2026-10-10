@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
-"""Resize the original Atcha HS couple artwork for every platform.
-
-No generated faces, retouching or logo substitutions. The immutable source is
-atcha_hs_icon.jpeg, copied byte-for-byte from ~/Downloads/atcha_hs_icon.jpeg.
-Legacy/iOS icons retain the full square. The adaptive foreground bleeds just
-past the launcher viewport (no hard photo edge under any mask) with both faces
-inside the safe circle; web maskable icons are full bleed. Run from anywhere.
+"""Resize the accepted Atcha HS 1.0.3 icon for the existing native pipeline.
+Master remains intact. Legacy/iOS keep its full frame; adaptive/splash use
+an icon-derived foreground centered within the platform's safe area.
 """
 from pathlib import Path
 import hashlib
@@ -13,7 +9,7 @@ import json
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = Path(__file__).with_name('atcha_hs_icon.jpeg')
+SOURCE = ROOT / 'assets/generated/atcha_1_0_3/icon/app_icon_bordo.png'
 WINE = (54, 11, 26)
 ART = ImageOps.exif_transpose(Image.open(SOURCE)).convert('RGB')
 assert ART.width == ART.height, 'Review any non-square source crop explicitly'
@@ -38,15 +34,15 @@ for density, size in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
     save(icon(size), res / f'mipmap-{density}/ic_launcher.png')
 for density, size in {'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':432}.items():
     # 0.74: the art bleeds past the 72dp viewport (no hard photo edge under
-    # any mask) while both faces stay inside the 66dp safe circle.
+    # any mask) while the central mark stays inside the 66dp safe circle.
     save(icon(size, 0.74, True), res / f'mipmap-{density}/ic_launcher_foreground.png')
     old = res / f'mipmap-{density}/ic_launcher_monochrome.png'
     if old.exists():
-        old.unlink()  # A photograph has no faithful monochrome launcher variant.
+        old.unlink()  # The glass mark has no faithful monochrome launcher variant.
 for density, scale in {'mdpi':1,'hdpi':1.5,'xhdpi':2,'xxhdpi':3,'xxxhdpi':4}.items():
     save(icon(round(240*scale), 0.56, True), res / f'drawable-{density}/splash_mark.png')
 (res / 'mipmap-anydpi-v26/ic_launcher.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
-<!-- Original Atcha HS couple artwork; no monochrome logo substitution. -->
+<!-- Accepted Atcha HS 1.0.3 glass mark; existing adaptive icon architecture. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/atcha_world"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
@@ -61,6 +57,6 @@ for name, scale in [('LaunchImage.png',1),('LaunchImage@2x.png',2),('LaunchImage
 save(icon(64), ROOT/'web/favicon.png')
 for size in [192,512]:
     save(icon(size), ROOT/f'web/icons/Icon-{size}.png')
-    save(icon(size), ROOT/f'web/icons/Icon-maskable-{size}.png')  # full bleed; faces sit in the 80% safe zone
-print('Original couple artwork SHA-256:', hashlib.sha256(SOURCE.read_bytes()).hexdigest())
+    save(icon(size), ROOT/f'web/icons/Icon-maskable-{size}.png')  # full bleed; the mark sits in the 80% safe zone
+print('Approved icon SHA-256:', hashlib.sha256(SOURCE.read_bytes()).hexdigest())
 print('Android, iOS, Web and splash icons generated from that artwork.')

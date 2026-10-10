@@ -3,13 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/data/push_service.dart';
 import '../../notifications/presentation/push_coordinator.dart';
-import '../domain/notification_prefs.dart';
 import 'settings_providers.dart';
+import 'widgets/notification_preferences_panel.dart';
 
 /// Notifications: this phone's permission (ask / on / off in the phone's
 /// settings / not available), then which kinds the server may send. The
@@ -25,7 +24,6 @@ class NotificationSettingsScreen extends ConsumerStatefulWidget {
 
 class _NotificationSettingsScreenState
     extends ConsumerState<NotificationSettingsScreen> {
-  String? _notice;
   bool _asking = false;
   late final AppLifecycleListener _lifecycle;
 
@@ -42,15 +40,6 @@ class _NotificationSettingsScreenState
   void dispose() {
     _lifecycle.dispose();
     super.dispose();
-  }
-
-  Future<void> _save(NotificationPrefs next) async {
-    setState(() => _notice = null);
-    try {
-      await ref.read(notificationPrefsProvider.notifier).save(next);
-    } on Object catch (e) {
-      if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
-    }
   }
 
   Future<void> _ask() async {
@@ -77,7 +66,6 @@ class _NotificationSettingsScreenState
 
     final ritual = AtchaArtwork.dailyRitual.isBuilt(colors.variant);
     return AtchaPage(
-      notice: _notice,
       children: [
         // The daily ritual (#39/40) leads; the small object steps aside.
         if (ritual) ...[
@@ -147,87 +135,7 @@ class _NotificationSettingsScreenState
           ),
         ),
         const SizedBox(height: AtchaSpace.x2l),
-        if (p != null)
-          AtchaListGroup(
-            title: l10n.notifTypesTitle,
-            children: [
-              AtchaSwitchTile(
-                leading: AtchaIcons.heart,
-                title: l10n.settingsNotifPartner,
-                subtitle: l10n.settingsNotifPartnerDetail,
-                value: p.partnerActivity,
-                onChanged: (v) => _save(p.copyWith(partnerActivity: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.chat,
-                title: l10n.settingsNotifMessages,
-                value: p.messages,
-                onChanged: (v) => _save(p.copyWith(messages: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.timeline,
-                title: l10n.settingsNotifMemories,
-                value: p.memories,
-                onChanged: (v) => _save(p.copyWith(memories: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.heart,
-                title: l10n.settingsNotifReactions,
-                value: p.reactions,
-                onChanged: (v) => _save(p.copyWith(reactions: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.anniversary,
-                title: l10n.settingsNotifMilestones,
-                value: p.milestones,
-                onChanged: (v) => _save(p.copyWith(milestones: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.moon,
-                title: l10n.settingsNotifReminder,
-                subtitle: l10n.settingsNotifReminderDetail,
-                value: p.dailyQuestion && p.gentleReminder,
-                onChanged: (v) =>
-                    _save(p.copyWith(dailyQuestion: v, gentleReminder: v)),
-              ),
-            ],
-          )
-        else if (prefs.hasError)
-          ErrorState(
-            compact: true,
-            message: mapError(prefs.error!).message(l10n),
-            onRetry: () => ref.invalidate(notificationPrefsProvider),
-          )
-        else
-          Skeleton(child: SkeletonBox.lines(4, height: 18)),
-        if (p != null && p.dailyQuestion && p.gentleReminder) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-            child: Text(
-              l10n.settingsNotifReminderHour,
-              style: type.subhead.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final h in NotificationPrefs.reminderHours)
-                AtchaChip(
-                  label: l10n.settingsNotifReminderAt(
-                    h.toString().padLeft(2, '0'),
-                  ),
-                  selected: p.reminderHour == h,
-                  onPressed: () => _save(p.copyWith(reminderHour: h)),
-                ),
-            ],
-          ),
-        ],
+        const NotificationPreferencesPanel(),
         if (p != null && off) ...[
           const SizedBox(height: AtchaSpace.md),
           Padding(

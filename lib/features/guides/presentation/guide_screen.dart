@@ -144,15 +144,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       notice: failure?.message(l10n),
       bottom: bottom,
       children: [
-        SizedBox(
-          height: 150,
-          child: ArtPanel(
-            object: guideObject(art, category),
-            glyph: true,
-            world: guidesWorld(context),
-            objectSize: 190,
-            borderRadius: AtchaRadius.xlAll,
-          ),
+        ClipRRect(
+          borderRadius: AtchaRadius.xlAll,
+          child: AtchaArt(guideArtwork(widget.guideId, category, art)),
         ).atchaEntrance(),
         const SizedBox(height: AtchaSpace.xl),
         Center(
@@ -436,11 +430,7 @@ class _ErrorPage extends ConsumerWidget {
         const SizedBox(height: AtchaSpace.x2l),
         switch (failure) {
           BackendFailure(code: BackendCode.toneNotEnabled) => EmptyState(
-            art: ArtObject(
-              AtchaObject.fire,
-              size: 120,
-              glowColor: context.colors.terracotta,
-            ),
+            art: const AtchaArt(AtchaArtwork.conversation, width: 120),
             title: l10n.guideToneTitle,
             message: l10n.guideToneMessage,
             actionLabel: l10n.guideToneAction,

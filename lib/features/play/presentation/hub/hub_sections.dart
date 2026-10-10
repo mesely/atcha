@@ -269,11 +269,12 @@ class IdeaTeaserCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ArtPanel(
-                  object: AtchaObject.forArtKey(idea.art),
-                  world: context.colors.family(AtchaFamily.guides),
-                  objectSize: panelHeight * 0.95,
-                  glyph: true,
+                ClipRRect(
+                  borderRadius: AtchaRadius.lgAll,
+                  child: AtchaArt(
+                    dateIdeaArtwork(idea),
+                    maxHeight: panelHeight,
+                  ),
                 ),
                 if (locked)
                   const Positioned(

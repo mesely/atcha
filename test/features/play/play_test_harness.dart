@@ -35,10 +35,12 @@ class PlayKit {
     SessionSnapshot? session,
     FakePlayRepository? play,
     FakeDateIdeasRepository? ideas,
+    FakeDiscussionRepository? discussion,
     bool premium = false,
   }) : session = session ?? TestSessions.connected(),
        play = play ?? FakePlayRepository(),
        ideas = ideas ?? FakeDateIdeasRepository(),
+       discussion = discussion ?? FakeDiscussionRepository(),
        entitlement = FakeEntitlementRepository(
          premium ? const Entitlement(isPremium: true) : Entitlement.free,
        );
@@ -52,7 +54,7 @@ class PlayKit {
   final answers = FakeAnswerRepository();
 
   /// The conversation and side-by-side results a finished round embeds.
-  final discussion = FakeDiscussionRepository();
+  final FakeDiscussionRepository discussion;
   final server = FakeRpcServer();
   final analytics = RecordingAnalytics();
   bool online = true;

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:atcha/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +25,31 @@ void main() {
       () => _checks(AtchaColors.forVariant(variant)),
     );
   }
+
+  // Paper never glares: tinted toward the theme, CIE L* between 90 and 94.
+  test('paper surfaces stay soft (L* 90–94) in both themes', () {
+    double lStar(Color c) {
+      final y = c.computeLuminance();
+      final f = y > 0.008856
+          ? math.pow(y, 1 / 3).toDouble()
+          : 7.787 * y + 16 / 116;
+      return 116 * f - 16;
+    }
+
+    for (final variant in AtchaThemeVariant.values) {
+      final c = AtchaColors.forVariant(variant);
+      expect(
+        lStar(c.paper),
+        inInclusiveRange(90, 94),
+        reason: '${variant.name} paper',
+      );
+      expect(
+        lStar(c.paperHighlight),
+        lessThanOrEqualTo(96),
+        reason: '${variant.name} highlight',
+      );
+    }
+  });
 
   test('red is a deep world (dark chrome), yellow a light one', () {
     expect(buildAtchaTheme().brightness, Brightness.dark);

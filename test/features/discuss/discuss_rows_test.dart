@@ -37,17 +37,8 @@ Future<ProviderContainer> _pump(
   FakeDiscussionRepository repo,
   Widget child,
 ) async {
-  final overrides = await PlayKit().overrides();
-  await pumpScreen(
-    tester,
-    ProviderScope(
-      overrides: [
-        ...overrides,
-        discussionRepositoryProvider.overrideWithValue(repo),
-      ],
-      child: child,
-    ),
-  );
+  final overrides = await PlayKit(discussion: repo).overrides();
+  await pumpScreen(tester, ProviderScope(overrides: overrides, child: child));
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
@@ -105,7 +96,7 @@ void main() {
       repo.rows
         ..clear()
         ..addAll([_row('new'), _row('old')]);
-      c.read(pulseVersionsProvider.notifier).bump(PulseTopic.sessions);
+      c.read(pulseVersionsProvider.notifier).bump(PulseTopic.threads);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(

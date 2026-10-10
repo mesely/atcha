@@ -1,0 +1,183 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../design/design.dart';
+import '../features/inbox/presentation/inbox_providers.dart';
+import '../features/session/presentation/avatar_providers.dart';
+import '../features/session/presentation/session_controller.dart';
+import 'router.dart';
+
+/// Height of the pinned top strip the tabs start below.
+const topActionsBarHeight = 52.0;
+
+/// The pinned top-right actions of every tab: the notification bell (with
+/// its unread badge) and, beside it, either the two of you (Bugün, Keşfet,
+/// Konuş, Anılar: the way to Biz) or Settings (on Biz itself). Same place,
+/// size and spacing everywhere; it never scrolls away.
+class TopActions extends ConsumerWidget {
+  const TopActions({super.key, required this.onBiz, required this.onBizTab});
+
+  /// Opens the Biz tab (from the avatars).
+  final VoidCallback onBiz;
+
+  /// Whether Biz is the current tab (then Settings replaces the avatars).
+  final bool onBizTab;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final session = ref.watch(sessionProvider).value;
+    final unread = ref.watch(inboxUnreadProvider).value ?? 0;
+    final partner = session?.partner?.firstName;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            AtchaIconButton(
+              key: const ValueKey('top-actions-bell'),
+              icon: unread > 0
+                  ? AtchaIcons.notificationsFill
+                  : AtchaIcons.notifications,
+              style: AtchaIconButtonStyle.glass,
+              size: 48,
+              semanticLabel: unread > 0
+                  ? l10n.inboxBellUnread(unread)
+                  : l10n.inboxBell,
+              onPressed: () => unawaited(context.push(Routes.inbox)),
+            ),
+            if (unread > 0)
+              Positioned(
+                right: 2,
+                top: 2,
+                child: IgnorePointer(child: _Badge(count: unread)),
+              ),
+          ],
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        if (onBizTab)
+          AtchaIconButton(
+            key: const ValueKey('top-actions-settings'),
+            icon: AtchaIcons.settings,
+            style: AtchaIconButtonStyle.glass,
+            size: 48,
+            semanticLabel: l10n.settingsTitle,
+            onPressed: () => unawaited(context.push(Routes.settings)),
+          )
+        else
+          SizedBox(
+            key: const ValueKey('top-actions-avatars'),
+            height: 48,
+            child: Center(
+              child: PairedAvatars(
+                size: 32,
+                yourName: session?.me.firstName ?? '',
+                partnerName: partner == null || partner.isEmpty
+                    ? null
+                    : partner,
+                yourImage: ref.watch(myAvatarImageProvider),
+                partnerImage: partner == null || partner.isEmpty
+                    ? null
+                    : ref.watch(partnerAvatarImageProvider),
+                onPressed: onBiz,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final label = count > 9 ? '9+' : '$count';
+    return Container(
+      key: const ValueKey('top-actions-badge'),
+      constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(
+        color: colors.rose,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: colors.backgroundPrimary, width: 1.5),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: context.type.caption.copyWith(
+          color: colors.onRose,
+          fontWeight: FontWeight.w700,
+          height: 1.1,
+        ),
+        textScaler: TextScaler.noScaling,
+      ),
+    );
+  }
+}
+
+/// The tabs' pinned top strip: content starts below it (the safe-area top
+/// grows by its height) and scrolls under a short fade, so the actions stay
+/// legible over anything.
+class PinnedTopActions extends StatelessWidget {
+  const PinnedTopActions({
+    super.key,
+    required this.child,
+    required this.actions,
+  });
+
+  final Widget child;
+  final Widget actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final top = mq.padding.top;
+    final colors = context.colors;
+    return Stack(
+      children: [
+        MediaQuery(
+          data: mq.copyWith(
+            padding: mq.padding.copyWith(top: top + topActionsBarHeight),
+          ),
+          child: child,
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: top + topActionsBarHeight + AtchaSpace.md,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    colors.backgroundPrimary,
+                    colors.backgroundPrimary.withValues(alpha: 0.85),
+                    colors.backgroundPrimary.withValues(alpha: 0),
+                  ],
+                  stops: const [0, 0.7, 1],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: top + (topActionsBarHeight - 48) / 2,
+          right: AtchaSpace.gutter,
+          child: actions,
+        ),
+      ],
+    );
+  }
+}

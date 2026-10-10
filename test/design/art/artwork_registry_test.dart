@@ -36,13 +36,13 @@ void main() {
   const variants = AtchaThemeVariant.values;
 
   group('semantic map', () {
-    test('IDs 1–56 each belong to exactly one concept and theme', () {
-      expect(byId.keys.toSet(), {for (var i = 1; i <= 56; i++) i});
+    test('IDs 1–80 each belong to exactly one concept and theme', () {
+      expect(byId.keys.toSet(), {for (var i = 1; i <= 80; i++) i});
       final ids = [
         for (final a in AtchaArtwork.values) ...[a.redId, a.sunId],
       ];
-      expect(ids.length, 56);
-      expect(ids.toSet(), {for (var i = 1; i <= 56; i++) i});
+      expect(ids.length, 80);
+      expect(ids.toSet(), {for (var i = 1; i <= 80; i++) i});
       for (final a in AtchaArtwork.values) {
         expect(a.redId.isOdd, isTrue, reason: '$a: BORDO IDs are odd');
       }
@@ -98,7 +98,7 @@ void main() {
           ),
       });
       // ignore: avoid_print
-      print('art library: ${built.length}/56 built');
+      print('art library: ${built.length}/80 built');
     });
 
     test(
@@ -188,6 +188,13 @@ void main() {
       }
       for (final e in built) {
         final file = (e['source'] as Map)['file'] as String;
+        if ((e['id'] as int) > 56) {
+          expect(
+            file,
+            matches(RegExp(r'^(date|guide)_[a-z_]+_(bordo|gunes)\.png$')),
+          );
+          continue;
+        }
         expect(
           file,
           matches(

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../design/art/art.dart';
 import '../design/design.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
@@ -18,6 +21,7 @@ import '../features/discuss/presentation/discussion_screen.dart';
 import '../features/guides/presentation/guide_screen.dart';
 import '../features/guides/presentation/guide_session_screen.dart';
 import '../features/guides/presentation/guides_screen.dart';
+import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/insights/presentation/insights_screen.dart';
 import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
@@ -47,6 +51,7 @@ import '../features/us/presentation/us_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
+import 'top_actions.dart';
 
 /// Route paths. Features navigate with these, never with string literals.
 abstract final class Routes {
@@ -83,6 +88,7 @@ abstract final class Routes {
   static const guides = '/guides';
   static const ask = '/ask';
   static const saved = '/saved';
+  static const inbox = '/notifications';
   static const insights = '/insights';
   static const notificationSettings = '/settings/notifications';
   static const personalization = '/settings/personalization';
@@ -317,6 +323,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _page(state, const AskScreen()),
       ),
       GoRoute(
+        path: Routes.inbox,
+        pageBuilder: (context, state) => _page(state, const InboxScreen()),
+      ),
+      GoRoute(
         path: Routes.saved,
         pageBuilder: (context, state) => _page(state, const SavedScreen()),
       ),
@@ -525,7 +535,18 @@ class AppShell extends ConsumerWidget {
       // open (the inviter's side of the link).
       body: ConnectedMomentListener(
         onConnected: (_) => context.push(Routes.connected),
-        child: shell,
+        child: _ArtPrecache(
+          child: PinnedTopActions(
+            actions: TopActions(
+              onBizTab: tab == AppTab.us,
+              onBiz: () {
+                ref.read(appTabProvider.notifier).show(AppTab.us);
+                shell.goBranch(AppTab.us.index);
+              },
+            ),
+            child: shell,
+          ),
+        ),
       ),
       bottomNavigationBar: AtchaNavBar(
         currentIndex: shell.currentIndex,
@@ -550,6 +571,55 @@ class AppShell extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Decodes the art of tiles that appear in lists (game families, guide
+/// concepts) once per theme, so rows show their art instead of filling in.
+class _ArtPrecache extends StatefulWidget {
+  const _ArtPrecache({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ArtPrecache> createState() => _ArtPrecacheState();
+}
+
+class _ArtPrecacheState extends State<_ArtPrecache> {
+  AtchaThemeVariant? _done;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final variant = context.colors.variant;
+    if (_done == variant) return;
+    _done = variant;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        precacheAtchaArt(context, {
+          for (final key in const [
+            'predict',
+            'who_more',
+            'would_you_rather',
+            'this_or_that',
+            'what_would_you_do',
+            'red_green',
+            'guess',
+          ])
+            ?AtchaArtwork.forGameType(key),
+          AtchaArtwork.miniQuiz,
+          AtchaArtwork.conversation,
+          AtchaArtwork.dailyRitual,
+          AtchaArtwork.sharedHistory,
+          AtchaArtwork.ideasHero,
+          AtchaArtwork.checkIn,
+        }, logicalWidth: 64),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 extension on Map<String, String> {

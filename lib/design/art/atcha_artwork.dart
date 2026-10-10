@@ -17,6 +17,7 @@ enum AtchaArtworkCategory {
   dates,
   saved,
   ideas,
+  guides,
 }
 
 /// The bespoke Atcha art library (56 images: 28 concepts, each drawn once for
@@ -51,7 +52,23 @@ enum AtchaArtwork {
   savedEmpty(49, AtchaArtworkCategory.saved, 'saved_empty'),
   memoriesHero(51, AtchaArtworkCategory.memories, 'memories_hero'),
   ideasHero(53, AtchaArtworkCategory.ideas, 'ideas_hero'),
-  premiumHero(55, AtchaArtworkCategory.premium, 'premium_hero');
+  premiumHero(55, AtchaArtworkCategory.premium, 'premium_hero'),
+  dateEvde(57, AtchaArtworkCategory.ideas, 'date_evde'),
+  dateDisarida(59, AtchaArtworkCategory.ideas, 'date_disarida'),
+  dateYemek(61, AtchaArtworkCategory.ideas, 'date_yemek'),
+  dateKulturSanat(63, AtchaArtworkCategory.ideas, 'date_kultur_sanat'),
+  dateDoga(65, AtchaArtworkCategory.ideas, 'date_doga'),
+  dateRomantik(67, AtchaArtworkCategory.ideas, 'date_romantik'),
+  dateUcretsizBasit(69, AtchaArtworkCategory.ideas, 'date_ucretsiz_basit'),
+  dateUzakMesafe(71, AtchaArtworkCategory.ideas, 'date_uzak_mesafe'),
+  guideSohbet(73, AtchaArtworkCategory.guides, 'guide_sohbet'),
+  guideAksamRitueli(75, AtchaArtworkCategory.guides, 'guide_aksam_ritueli'),
+  guideHayallerGelecek(
+    77,
+    AtchaArtworkCategory.guides,
+    'guide_hayaller_gelecek',
+  ),
+  guideOnarim(79, AtchaArtworkCategory.guides, 'guide_onarim');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -92,6 +109,16 @@ enum AtchaArtwork {
   /// Whether this concept's art has been built for [variant].
   bool isBuilt(AtchaThemeVariant variant) =>
       atchaArtworkSizes.containsKey(assetFor(variant));
+
+  /// A guide's art, by its catalog art key (`coffee`, `moon`, …): one of the
+  /// bespoke concepts, never the emoji-like 3D objects.
+  static AtchaArtwork forGuideArt(String? art) => switch (art) {
+    'moon' || 'candle' || 'music' || 'wine' => dailyRitual,
+    'camera' || 'letter' || 'flower' || 'gift' => sharedHistory,
+    'map' || 'mountain' || 'train' || 'palette' => ideasHero,
+    'home' || 'puzzle' || 'market' || 'videocall' || 'sparkles' => checkIn,
+    _ => conversation,
+  };
 
   /// The game family's hero, by catalog key (`who_more`, `red_green`, …).
   static AtchaArtwork? forGameType(String? key) => switch (key) {
@@ -238,10 +265,35 @@ class _AtchaArtState extends State<AtchaArt> {
                 alignment: widget.alignment,
                 gaplessPlayback: true,
                 excludeFromSemantics: true,
+                // Until the bitmap decodes: a quiet tinted shape of the final
+                // size (never an empty gap that pops, never a stand-in glyph),
+                // then a short fade.
+                frameBuilder: (context, child, frame, sync) {
+                  if (sync) return child;
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      AnimatedOpacity(
+                        opacity: frame == null ? 1 : 0,
+                        duration: context.reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 120),
+                        child: _ArtPlaceholder(width: w, height: h),
+                      ),
+                      AnimatedOpacity(
+                        opacity: frame == null ? 0 : 1,
+                        duration: context.reduceMotion
+                            ? Duration.zero
+                            : const Duration(milliseconds: 120),
+                        child: child,
+                      ),
+                    ],
+                  );
+                },
                 errorBuilder: (context, error, stack) =>
-                    widget.fallback ?? SizedBox(width: w, height: h),
+                    widget.fallback ?? _ArtPlaceholder(width: w, height: h),
               )
-            : SizedBox(key: const ValueKey('unbuilt'), width: w, height: h);
+            : _ArtPlaceholder(width: w, height: h);
 
         if (widget.fadeBottom > 0 || widget.fadeTop > 0) {
           image = ShaderMask(
@@ -283,6 +335,45 @@ class _AtchaArtState extends State<AtchaArt> {
       },
     );
   }
+}
+
+/// The reserved space of art that is still decoding.
+class _ArtPlaceholder extends StatelessWidget {
+  const _ArtPlaceholder({required this.width, required this.height});
+
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('art-placeholder'),
+    width: width,
+    height: height,
+    decoration: BoxDecoration(
+      color: context.colors.textPrimary.withValues(alpha: 0.05),
+      borderRadius: BorderRadius.circular(math.min(width, height) * 0.28),
+    ),
+  );
+}
+
+/// Decodes [artworks] for [variant] at the bucket a [logicalWidth] tile uses,
+/// so lists of tiles appear with their art instead of filling in.
+Future<void> precacheAtchaArt(
+  BuildContext context,
+  Iterable<AtchaArtwork> artworks, {
+  required double logicalWidth,
+}) {
+  final variant = context.colors.variant;
+  final physical = logicalWidth * MediaQuery.devicePixelRatioOf(context);
+  return Future.wait([
+    for (final a in artworks)
+      if (a.isBuilt(variant))
+        precacheImage(
+          atchaArtworkImage(a, variant, physicalWidth: physical),
+          context,
+          onError: (error, stack) {},
+        ),
+  ]);
 }
 
 /// A hero: the dominant art of a screen or state, with a soft dissolve into

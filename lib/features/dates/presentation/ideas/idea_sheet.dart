@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
-import '../../../play/presentation/hub/play_visuals.dart';
+import '../../../play/presentation/hub/play_visuals.dart' show MetaRow;
 import '../../../play/presentation/play_format.dart';
 import '../../domain/date_idea.dart';
 import '../plans/plan_editor.dart';
@@ -49,12 +49,9 @@ class _IdeaSheet extends ConsumerWidget {
         children: [
           SizedBox(
             height: 188,
-            child: ArtPanel(
-              object: AtchaObject.forArtKey(idea.art),
-              glyph: true,
-              world: panelWorld(context, idea.art ?? idea.id),
-              objectSize: 200,
-              tilt: -8,
+            child: ClipRRect(
+              borderRadius: AtchaRadius.lgAll,
+              child: AtchaArt(dateIdeaArtwork(idea), maxHeight: 188),
             ),
           ),
           const SizedBox(height: AtchaSpace.xl),

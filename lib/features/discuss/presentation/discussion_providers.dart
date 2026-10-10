@@ -30,6 +30,10 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
   @override
   Future<DiscussionDetail> build() async {
     ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+    ref.listen(
+      pulseProvider(PulseTopic.threads),
+      (_, _) => unawaited(refresh()),
+    );
     final detail = await _repo.get(activityId);
     _markRead();
     return detail;
@@ -307,7 +311,12 @@ class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
   @override
   Future<DiscussionHistory> build() async {
     ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
-    for (final topic in [PulseTopic.today, PulseTopic.sessions]) {
+    for (final topic in [
+      PulseTopic.today,
+      PulseTopic.sessions,
+      PulseTopic.threads,
+      PulseTopic.memories,
+    ]) {
       ref.listen(pulseProvider(topic), (_, _) => unawaited(refresh()));
     }
     return _first();

@@ -13,8 +13,9 @@ enum TodayStep {
   both,
 }
 
-/// One natural sentence about the viewer's remaining activities.
-String todaySummary(List<TodayStep> steps, {bool english = false}) {
+/// One natural sentence about the viewer's remaining activities, or null
+/// when all three are still open (the cards already say so).
+String? todaySummary(List<TodayStep> steps, {bool english = false}) {
   final left = [
     for (var i = 0; i < steps.length; i++)
       if (steps[i] == TodayStep.open) i,
@@ -32,7 +33,7 @@ String todaySummary(List<TodayStep> steps, {bool english = false}) {
       '1,2' => 'Answer the quiz and play the game.',
       '0,1' => 'Today’s question and quiz are waiting for you.',
       '0,2' => 'Today’s question and game are waiting for you.',
-      _ => 'Today’s question, quiz and game are ready.',
+      _ => null,
     };
   }
   return switch (left.join(',')) {
@@ -42,7 +43,7 @@ String todaySummary(List<TodayStep> steps, {bool english = false}) {
     '1,2' => 'Quiz ve oyunu cevaplayın.',
     '0,1' => 'Günün sorusu ve quiz sizi bekliyor.',
     '0,2' => 'Günün sorusu ve oyun sizi bekliyor.',
-    _ => 'Bugünün sorusu, quiz ve oyun hazır.',
+    _ => null,
   };
 }
 
@@ -50,13 +51,19 @@ class TodayProgressLabel extends StatelessWidget {
   const TodayProgressLabel({super.key, required this.steps});
   final List<TodayStep> steps;
   @override
-  Widget build(BuildContext context) => Text(
-    todaySummary(
+  Widget build(BuildContext context) {
+    final text = todaySummary(
       steps,
       english: Localizations.localeOf(context).languageCode == 'en',
-    ),
-    style: context.type.footnote.copyWith(color: context.colors.textSecondary),
-  );
+    );
+    if (text == null) return const SizedBox.shrink();
+    return Text(
+      text,
+      style: context.type.footnote.copyWith(
+        color: context.colors.textSecondary,
+      ),
+    );
+  }
 }
 
 /// One of Today's cards with its piece of the vertical progress rail on the

@@ -2885,7 +2885,9 @@
   "todayQuizSteps": "{order} · {count} SORU",
   "@todayQuizSteps": {
     "placeholders": {
-      "order": {"type": "String"},
+      "order": {
+        "type": "String"
+      },
       "count": {
         "type": "int"
       }
@@ -2894,7 +2896,9 @@
   "todayGameSteps": "{order} · {count} SEÇİM",
   "@todayGameSteps": {
     "placeholders": {
-      "order": {"type": "String"},
+      "order": {
+        "type": "String"
+      },
       "count": {
         "type": "int"
       }
@@ -3290,5 +3294,168 @@
   "legalAcceptanceAdult": "18 yaşındayım veya daha büyüğüm.",
   "legalAcceptanceTerms": "Kullanım Koşullarını kabul ediyorum.",
   "legalAcceptancePrivacy": "Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.",
-  "legalAcceptanceContinue": "Onayla ve devam et"
+  "legalAcceptanceContinue": "Onayla ve devam et",
+  "inboxTitle": "Bildirimler",
+  "inboxLead": "Partnerinin son hareketleri ve sırası sende olanlar.",
+  "inboxYourTurn": "Sıra sende",
+  "inboxMessages": "Mesajlar",
+  "inboxActivities": "Çift etkinlikleri",
+  "inboxEmptyTitle": "Şimdilik sessiz.",
+  "inboxEmptyBody": "Partnerin bir şey yazdığında, cevapladığında ya da seni dürttüğünde burada göreceksin.",
+  "inboxLoadError": "Bildirimler yüklenemedi.",
+  "inboxMore": "Daha eskileri göster",
+  "inboxBell": "Bildirimler",
+  "inboxBellUnread": "Bildirimler, {count} okunmamış",
+  "@inboxBellUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxUnavailable": "Bu artık yok; ilgili bölümü açıyoruz.",
+  "inboxMessageOne": "{name} sana yazdı",
+  "@inboxMessageOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxMessageMany": "{name}: {count} yeni mesaj",
+  "@inboxMessageMany": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxMemoryMessage": "{name} bir anınıza yorum yaptı",
+  "@inboxMemoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxMemoryAdded": "{name} yeni bir anı ekledi",
+  "@inboxMemoryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxAnswered": "{name} günün sorusunu cevapladı",
+  "@inboxAnswered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxRevealed": "Cevaplarınız birlikte açıldı",
+  "inboxReacted": "{name} cevabına tepki verdi",
+  "@inboxReacted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxAsked": "{name} sana bir soru sordu",
+  "@inboxAsked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGameStarted": "{name} bir oyuna başladı",
+  "@inboxGameStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGameTurn": "{name} turunu bitirdi · Sıra sende",
+  "@inboxGameTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGameResults": "Oyunun sonuçları açıldı",
+  "inboxGuideStarted": "{name} bir rehbere başladı",
+  "@inboxGuideStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGuideTurn": "{name} rehberdeki adımlarını bitirdi · Sıra sende",
+  "@inboxGuideTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGuideResults": "Rehberdeki cevaplarınız açıldı",
+  "inboxNudge": "{name} seni dürttü",
+  "@inboxNudge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxJoined": "{name} katıldı · Artık ikinizsiniz",
+  "@inboxJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPremium": "{name} Atcha+'ı ikiniz için açtı",
+  "@inboxPremium": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxPlan": "Planınız yaklaşıyor",
+  "inboxDate": "Önemli bir gününüz yaklaşıyor",
+  "inboxOther": "Yeni bir hareket var",
+  "strengthenTitle": "Bu, ilişkinizi nasıl güçlendirir?",
+  "strengthenSays": "Araştırma ne diyor",
+  "strengthenHere": "Bu sette nasıl kullanıyoruz",
+  "strengthenLimits": "Sınırları",
+  "strengthenOpen": "Makaleyi aç",
+  "strengthenNote": "Atcha bir terapi değildir; zorlandığınız konularda bir uzmandan destek almak iyi gelebilir.",
+  "settingsTogetherDays": "{name} ile {days} gündür birliktesiniz.",
+  "settingsSectionLegal": "Yasal",
+  "settingsNotifEnabled": "Bildirimleri al",
+  "settingsNotifActivities": "Çift etkinlikleri",
+  "settingsNotifPlans": "Planlar ve önemli günler",
+  "settingsUnlinkPartner": "Partnerle bağlantıyı kaldır",
+  "@settingsTogetherDays": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsWidgetNames": "Widget’ta isim göster"
 }

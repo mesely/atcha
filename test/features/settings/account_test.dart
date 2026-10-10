@@ -27,6 +27,7 @@ import 'package:atcha/features/settings/data/settings_repository.dart';
 import 'package:atcha/features/settings/domain/notification_prefs.dart';
 import 'package:atcha/features/settings/presentation/notification_settings_screen.dart';
 import 'package:atcha/features/settings/presentation/profile_screen.dart';
+import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:atcha/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -383,10 +384,18 @@ void main() {
       (tester) async {
         final kit = AccountKit();
         await pumpAccount(tester, kit, const SettingsScreen());
+        await tester.scrollUntilVisible(
+          find.text('Flörtöz sorular'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(
           find.text('Kapattın. Açarsan flörtöz sorular yeniden gelir.'),
           findsOneWidget,
         );
+        await tester.ensureVisible(find.text('Flörtöz sorular'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Flörtöz sorular'));
         await tester.pump();
         await tester.pump();
@@ -401,10 +410,10 @@ void main() {
         await pumpAccount(
           tester,
           kit,
-          const SettingsScreen(),
+          const SafetyScreen(),
           device: AtchaDevice.standard.withHeight(2000),
         );
-        await tester.tap(find.text('Bağlantıyı kaldır'));
+        await tester.tap(find.text('Partnerle bağlantıyı kaldır'));
         await tester.pumpAndSettle();
         expect(
           find.textContaining('30 gün içinde yeniden bağlanırsanız'),
@@ -465,27 +474,40 @@ void main() {
         const SettingsScreen(),
         device: AtchaDevice.standard.withHeight(2000),
       );
+      await tester.scrollUntilVisible(
+        find.text('Verilerimi indir'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Verilerimi indir'));
       await tester.pump();
       await tester.pump();
       expect(kit.sharer.shared.single.$1, 'atcha-2026-10-02.json');
     });
 
-    testWidgets('the header opens the profile; notifications show a summary', (
-      tester,
-    ) async {
-      final kit = AccountKit();
-      await pumpAccount(
-        tester,
-        kit,
-        const SettingsScreen(),
-        device: AtchaDevice.standard.withHeight(2000),
-      );
-      expect(find.text('Selman ve Hilal'), findsOneWidget);
-      expect(find.text('İzin bekliyor'), findsOneWidget);
-      // Name editing moved to the profile.
-      expect(find.text('Adın'), findsNothing);
-    });
+    testWidgets(
+      'profile controls are direct and notifications stay on Settings',
+      (tester) async {
+        final kit = AccountKit();
+        await pumpAccount(
+          tester,
+          kit,
+          const SettingsScreen(),
+          device: AtchaDevice.standard.withHeight(2000),
+        );
+        expect(
+          find.byKey(const ValueKey('settings-edit-name')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('settings-edit-photo')),
+          findsOneWidget,
+        );
+        expect(find.text('Bildirimleri al'), findsOneWidget);
+        expect(find.text('Bağlantıyı kaldır'), findsNothing);
+      },
+    );
 
     testWidgets('licenses open the licenses page', (tester) async {
       final kit = AccountKit();
@@ -495,6 +517,12 @@ void main() {
         const SettingsScreen(),
         device: AtchaDevice.standard.withHeight(2000),
       );
+      await tester.scrollUntilVisible(
+        find.text('Lisanslar ve teşekkürler'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Lisanslar ve teşekkürler'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
@@ -568,7 +596,7 @@ void main() {
       );
       expect(find.text('Bildirimler kapalı'), findsOneWidget);
       expect(find.text('Bildirimlere izin ver'), findsNothing);
-      await tester.tap(find.text('Önemli günler'));
+      await tester.tap(find.text('Planlar ve önemli günler'));
       await tester.pump();
       expect(kit.settings.prefs.milestones, isFalse);
     });

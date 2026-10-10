@@ -1,0 +1,242 @@
+[
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_evde_bordo.png",
+    "source_sha256": "3e17f8fbbe5e8dfde70cf6f3193b2ce6da7ea95f325fe19ad8bdc3fed6ff3c24",
+    "output": "assets/atcha/ideas/date_evde_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "5fdef833bc7acfb98fecd58e07044f178f1f1c572018cc6126e5546b9956dde6"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_evde_gunes.png",
+    "source_sha256": "2c03251203ad98074afb7a5bf9661c68d1b555dc859ab127136b3507fe5d6244",
+    "output": "assets/atcha/ideas/date_evde_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "29f88e0533bc909c1919dbca4963aa4c2ada0e154856c25819e7d4181b88b56d"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_disarida_bordo.png",
+    "source_sha256": "54648f0ca6eab20f5cfd330a35c00e27295bd4efb3ff7d7a0970f09bf1c51832",
+    "output": "assets/atcha/ideas/date_disarida_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "7925111c23dca382e6e4fb92a32222a90d5b18f7118e8844c7d2e978aefc0b12"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_disarida_gunes.png",
+    "source_sha256": "0fd41a0fd87bf4fce66fa660e9eb5f7f4c618870e0ff05431b5ff896cf5b9c35",
+    "output": "assets/atcha/ideas/date_disarida_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "3b759a32324c8d955655345047af812237a5f40153aae52d5f5c1a79b08ee866"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_yemek_bordo.png",
+    "source_sha256": "600738afa9a261c2d115613bedca223a23e1449aeac9f791d9bce23a0746b753",
+    "output": "assets/atcha/ideas/date_yemek_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "3d58d0d410db1024ff7751ecbf282c2288aa5972badea38839c903508c0bd7cc"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_yemek_gunes.png",
+    "source_sha256": "39365f4b60a311956f1b7f0550c9c91be9c1c1a8a86ab5ba2f5b2e56c33747cd",
+    "output": "assets/atcha/ideas/date_yemek_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "9dcaec1c8b5f562a9aab1eff95d2c13540cae5c8b6d808ad8e4dc94bbf81f5d6"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_kultur_sanat_bordo.png",
+    "source_sha256": "ddd0c46658215de7fb1cec1a242e1963fb224df865a6b186b072ada6e14f3670",
+    "output": "assets/atcha/ideas/date_kultur_sanat_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "dfd7e4bc8b30b4fc6a554fa62976ae989a53d80fee0ff291533c72085e3400a2"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_kultur_sanat_gunes.png",
+    "source_sha256": "44c17675782b877b2b02ee2679e818bf0ea2788a82a80bbe43cc36074cc21c14",
+    "output": "assets/atcha/ideas/date_kultur_sanat_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "d1e72616b790effb27eb816c092c5018e8981d82d6106739f21d135f33886fda"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_doga_bordo.png",
+    "source_sha256": "9eda7f099e9949ea8700d3acadd8d2385458297ecda42c43bb62326e571b7a55",
+    "output": "assets/atcha/ideas/date_doga_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "7cb8217bb692f59fb7be886e4c41a1baa6ed655e7d205dc55c1461554e44d490"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_doga_gunes.png",
+    "source_sha256": "f00e3474790626ec4c4a895bc6050ba91aed40bceb1168eecc09b96537e86c3b",
+    "output": "assets/atcha/ideas/date_doga_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "3c16c8e80f8cf9f2fbdb1ca35a0066a86ce7a29cc7017d0183527c9a432747d2"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_romantik_bordo.png",
+    "source_sha256": "9365ea312be20ed7bf579b57c73c12539d2955d97e83241a8d0e7333520ee1b7",
+    "output": "assets/atcha/ideas/date_romantik_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "7538ebe43a8c0d99e305655ee347c9947d075a4a28935f62505680e668917dbd"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_romantik_gunes.png",
+    "source_sha256": "47d08cadfecf4aeac148158833e4c297749698d763ec85f1acfd084656b580e3",
+    "output": "assets/atcha/ideas/date_romantik_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "fb84ddc353317f5f5903986f38d944a84890f315afef34075a30114a16235d8f"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_ucretsiz_basit_bordo.png",
+    "source_sha256": "b6c7e2cd2c5c9d9cacf6155ec2fd61a0a35c8aaebc9e74334096bab23fd4b382",
+    "output": "assets/atcha/ideas/date_ucretsiz_basit_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "7713a08d8a90113e5f9a25ea1280d9b5a791374baf607299bd3d10eb83594e6b"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_ucretsiz_basit_gunes.png",
+    "source_sha256": "1b8a56ab1ec4e309dbb1c60e12c5b8146dfbce4e5df530be7b007ccea3df5fb9",
+    "output": "assets/atcha/ideas/date_ucretsiz_basit_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "616ffb3c97ac5ad99a9937642912d9e8d8dfa7ddbb5596ee3579b3659017a889"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_uzak_mesafe_bordo.png",
+    "source_sha256": "b8364ab328f5161a31ee15d6cebbf961dd8d355dfbf0647eb8b2be42ec5be2ac",
+    "output": "assets/atcha/ideas/date_uzak_mesafe_red.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "d0cf8759455bbee3222cb2bd1005f58876ad95ccae27b1f571409327746af4bf"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/date_ideas/date_uzak_mesafe_gunes.png",
+    "source_sha256": "008f630767164fca45edd3e2f6d4fcd3f6f79777ddc8b8a531d47f98e8d72c78",
+    "output": "assets/atcha/ideas/date_uzak_mesafe_sun.webp",
+    "size": [
+      1440,
+      1440
+    ],
+    "sha256": "90428330886fc193a28a6b47c19b374fe2d04b51395f9817078b3b553f514886"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_sohbet_bordo.png",
+    "source_sha256": "bbe82a3a75807b4d74701147941edfd19de20354e6081575eacfb0bdc9589f9d",
+    "output": "assets/atcha/guides/guide_sohbet_red.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "1544b059460650fd0be918aa5e6ef3b6f3fc7358db09c90e9683dc0a1faa6fc2"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_sohbet_gunes.png",
+    "source_sha256": "3acee7c990a7d8d15024c61fa711ee0db82e91d48c3837a0b27abc93c9aeca35",
+    "output": "assets/atcha/guides/guide_sohbet_sun.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "729c88dcba7d080e0eb5243e8127621cdcd67912ee58445a6f8c272ee1fa6976"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_aksam_ritueli_bordo.png",
+    "source_sha256": "5368d9b7dce7560343c3c566697fff1c66039e3596bdd5dad734fe6cb851f4fc",
+    "output": "assets/atcha/guides/guide_aksam_ritueli_red.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "c444aaa8d1712be115286ff90eeeef9e1322f31cac33152f8f4e7534e7f5a14c"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_aksam_ritueli_gunes.png",
+    "source_sha256": "eb526818d2518a9f9b1966ce26b6309c925787fe784820dcef9fe419d3eb55be",
+    "output": "assets/atcha/guides/guide_aksam_ritueli_sun.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "f1520ddaa2dd612e3c7521a31e8a85fc25a9a7226e37eeb1b0ae09930653e28e"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_hayaller_gelecek_bordo.png",
+    "source_sha256": "adfe5937ada30f55f7c6caa548616e438190baa760945cbbf3eb6d3d58d1b4c5",
+    "output": "assets/atcha/guides/guide_hayaller_gelecek_red.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "dcc6dbb0ef92cf5e8b86550fea08d9da9ee5a5ed2c290ff239b174b03978a7d8"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_hayaller_gelecek_gunes.png",
+    "source_sha256": "d267ceb60e67b28965a3009dc04c6cf320fc860126b69f89a76f8f09adc5239d",
+    "output": "assets/atcha/guides/guide_hayaller_gelecek_sun.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "ae26ddab7b39766591635d85565fa554936ceb836db6da9159bd8f254dfd1737"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_onarim_bordo.png",
+    "source_sha256": "5e2d28d77c6313ffa52a43fa482948c3b525465051c4a584167219605a1328a1",
+    "output": "assets/atcha/guides/guide_onarim_red.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "00bb2cf11f7616a35d934b3178b8131eaa5a187e68e291401b8d570f8464d9ba"
+  },
+  {
+    "source": "assets/generated/atcha_1_0_3/guides/guide_onarim_gunes.png",
+    "source_sha256": "2ee3fc132087b5f6f3f5c47eb66cb73f2a03b2c5b16dfb8d4ba1269e78d43bdc",
+    "output": "assets/atcha/guides/guide_onarim_sun.webp",
+    "size": [
+      1440,
+      960
+    ],
+    "sha256": "f7a07e6567aff04d0adad2b480ebb26020c25f37bcc17fff6446b43b0cdb8c26"
+  }
+]

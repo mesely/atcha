@@ -30,6 +30,7 @@ class WouldYouRatherComposer extends StatelessWidget {
           style: type.title2.copyWith(color: colors.textPrimary),
           textScaler: AtchaType.displayScaler(context),
         ),
+        turn.evidence(),
         const SizedBox(height: AtchaSpace.x2l),
         Stack(
           clipBehavior: Clip.none,
@@ -309,6 +310,7 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
           textAlign: TextAlign.center,
           style: type.headline.copyWith(color: colors.textSecondary),
         ),
+        turn.evidence(),
         const SizedBox(height: AtchaSpace.lg),
         GestureDetector(
           onHorizontalDragEnd: options.length < 2

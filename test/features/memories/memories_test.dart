@@ -467,7 +467,11 @@ void main() {
         expect(find.text('5 ay sonra'), findsOneWidget);
         // The first date's fourth year, and the couple's (2023 → 2027).
         expect(find.textContaining('4. yıl'), findsNWidgets(2));
-        await tester.ensureVisible(find.text('Geçti'));
+        await tester.scrollUntilVisible(
+          find.text('Geçti'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text('Geçti'), findsOneWidget);
         await tester.tap(find.text('Gün ekle'));
         await tester.pumpAndSettle();
@@ -604,7 +608,7 @@ void main() {
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
-      await settleImages(tester);
+      await settleImages(tester, finishArtFade: true);
       await golden('important_dates');
     }, tags: 'golden');
 
@@ -617,7 +621,7 @@ void main() {
       );
       await tester.tap(find.text('Gün ekle'));
       await tester.pumpAndSettle();
-      await settleImages(tester);
+      await settleImages(tester, finishArtFade: true);
       await golden('important_date_sheet');
     }, tags: 'golden');
   });

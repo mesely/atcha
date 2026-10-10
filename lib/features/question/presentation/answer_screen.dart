@@ -34,6 +34,7 @@ import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
+import 'widgets/strengthen_link.dart';
 import 'widgets/why_this_question.dart';
 
 /// How often a locked item re-checks whether the partner answered.
@@ -482,6 +483,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       parts: [face.label(context), eyebrow.last],
       prompt: prompt,
       date: eyebrow.first,
+      itemId: data.item.id,
     );
 
     String quote(AnswerValue v, {required bool mine}) => answerText(
@@ -751,6 +753,7 @@ class _FaceHeader extends StatelessWidget {
     required this.parts,
     required this.prompt,
     required this.date,
+    this.itemId,
     this.compact = false,
   });
 
@@ -758,6 +761,9 @@ class _FaceHeader extends StatelessWidget {
   final List<String> parts;
   final String prompt;
   final String date;
+
+  /// The item, for "Bu, ilişkinizi nasıl güçlendirir?" under the question.
+  final String? itemId;
   final bool compact;
 
   _FaceHeader get small => _FaceHeader(
@@ -765,6 +771,7 @@ class _FaceHeader extends StatelessWidget {
     parts: parts,
     prompt: prompt,
     date: date,
+    itemId: itemId,
     compact: true,
   );
 
@@ -831,6 +838,7 @@ class _FaceHeader extends StatelessWidget {
                   ),
                 ),
               ),
+              if (itemId != null) StrengthenLink(itemId: itemId!),
             ],
           ),
         ),
@@ -950,7 +958,7 @@ class _ComposeBody extends StatelessWidget {
     this.short = false,
   });
 
-  final Widget header;
+  final _FaceHeader header;
   final Widget composer;
   final String reassurance;
   final String actionLabel;

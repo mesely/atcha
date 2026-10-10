@@ -23,7 +23,13 @@ enum PulseTopic {
   access,
 
   /// Anılar.
-  memories;
+  memories,
+
+  /// The notification inbox and the bell's badge.
+  inbox,
+
+  /// Open conversations: messages and reactions (activity and memory threads).
+  threads;
 
   static PulseTopic? parse(Object? v) {
     for (final t in values) {
@@ -77,7 +83,9 @@ class SupabasePulseSource implements PulseSource {
               callback: (payload) {
                 // Your own change is already on your screen.
                 final actor = payload.newRecord['actor_id'];
-                if (actor != null && actor == _client.auth.currentUser?.id) {
+                if (actor != null &&
+                    actor == _client.auth.currentUser?.id &&
+                    payload.newRecord['topic'] != 'inbox') {
                   return;
                 }
                 final topic = PulseTopic.parse(payload.newRecord['topic']);

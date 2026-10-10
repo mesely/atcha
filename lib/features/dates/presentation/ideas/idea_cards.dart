@@ -112,12 +112,12 @@ class IdeaTile extends StatelessWidget {
             children: [
               SizedBox(
                 height: panelHeight,
-                child: ArtPanel(
-                  object: AtchaObject.forArtKey(idea.art),
-                  glyph: true,
-                  world: panelWorld(context, idea.art ?? idea.id),
-                  objectSize: panelHeight * 0.92,
-                  alignment: const Alignment(0, 0.15),
+                child: ClipRRect(
+                  borderRadius: AtchaRadius.lgAll,
+                  child: AtchaArt(
+                    dateIdeaArtwork(idea),
+                    maxHeight: panelHeight,
+                  ),
                 ),
               ),
               const SizedBox(height: AtchaSpace.sm + 2),
@@ -181,27 +181,12 @@ class IdeaFeatureCard extends StatelessWidget {
             borderRadius: AtchaRadius.xlAll,
             child: Stack(
               children: [
-                Positioned.fill(
-                  child: ArtPanel(
-                    object: AtchaObject.forArtKey(idea.art),
-                    glyph: true,
-                    world: world,
-                    objectSize: 180,
-                    alignment: const Alignment(0.82, -0.35),
-                    borderRadius: AtchaRadius.xlAll,
-                    tilt: -10,
-                  ),
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [colors.settle(0), colors.settle(0.55)],
-                        stops: const [0.35, 1],
-                      ),
-                    ),
+                Positioned(
+                  top: AtchaSpace.lg,
+                  right: AtchaSpace.lg,
+                  child: ClipRRect(
+                    borderRadius: AtchaRadius.lgAll,
+                    child: AtchaArt(dateIdeaArtwork(idea), width: 112),
                   ),
                 ),
                 Padding(

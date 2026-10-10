@@ -311,19 +311,11 @@ class _FamilyRow extends StatelessWidget {
             SizedBox.square(
               dimension: 64,
               child: switch (AtchaArtwork.forGameType(game.id)) {
-                final a? => AtchaArt(
-                  a,
-                  maxHeight: 56,
-                  fallback: ArtObject(
-                    AtchaObject.forGameType(game.id),
-                    size: 64,
-                    glowColor: world.ink,
-                  ),
-                ),
-                null => ArtObject(
+                final a? => AtchaArt(a, maxHeight: 56),
+                null => ObjectGlyph(
                   AtchaObject.forGameType(game.id),
                   size: 64,
-                  glowColor: world.ink,
+                  color: world.ink,
                 ),
               },
             ),

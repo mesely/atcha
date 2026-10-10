@@ -262,6 +262,10 @@ Future<void> _settleImages(WidgetTester tester) async {
     );
     await tester.pump();
   }
+  // A decoded frame starts the existing artwork fade. Capture its final
+  // appearance, not the first frame of the placeholder transition.
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 250));
 }
 
 String _baseTab(String location) {

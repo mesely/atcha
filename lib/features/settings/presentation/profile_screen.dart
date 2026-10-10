@@ -19,7 +19,9 @@ import '../data/settings_repository.dart';
 /// included), then uploaded to your private folder; only your partner can
 /// read it.
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.compact = false});
+
+  final bool compact;
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
@@ -66,6 +68,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (!mounted) return;
       setState(() => _uploading = false);
       unawaited(AtchaHaptics.success());
+      if (widget.compact) {
+        setState(() => _notice = l10n.profilePhotoUpdated);
+        return;
+      }
       Toast.show(
         context,
         l10n.profilePhotoUpdated,
@@ -161,6 +167,75 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final busy = _uploading || _removing;
     final partner = session.isConnected ? session.partner?.firstName : null;
     final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
+
+    if (widget.compact) {
+      return GlassSurface(
+        padding: const EdgeInsets.all(AtchaSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                AtchaPressable(
+                  key: const ValueKey('settings-edit-photo'),
+                  semanticLabel: l10n.profileEditPhotoLabel,
+                  onPressed: busy ? null : _pickPhoto,
+                  builder: (context, state) => Avatar(
+                    initial: session.me.firstName,
+                    image: image,
+                    size: 64,
+                  ),
+                ),
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(
+                  child: AtchaPressable(
+                    key: const ValueKey('settings-edit-name'),
+                    semanticLabel: l10n.settingsNameSheet,
+                    onPressed: busy ? null : () => _editName(session),
+                    builder: (context, state) => ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              session.displayName,
+                              style: type.title2.copyWith(
+                                color: colors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: AtchaSpace.sm),
+                          Icon(
+                            AtchaIcons.edit,
+                            size: 18,
+                            color: colors.textSecondary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (busy)
+              const Padding(
+                padding: EdgeInsets.only(top: AtchaSpace.sm),
+                child: AtchaSpinner(),
+              ),
+            if (hasPhoto)
+              AtchaButton.tertiary(
+                label: l10n.profileRemovePhoto,
+                compact: true,
+                onPressed: busy ? null : _removePhoto,
+              ),
+            if (_error ?? _notice case final message?) ...[
+              const SizedBox(height: AtchaSpace.sm),
+              _ErrorNote(message: message),
+            ],
+          ],
+        ),
+      );
+    }
 
     return AtchaPage(
       notice: _notice,
@@ -404,24 +479,30 @@ class _NameSheetState extends State<_NameSheet> {
     final l10n = context.l10n;
     final text = _controller.text.trim();
     final valid = text.isNotEmpty && text.length <= 40;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AtchaTextField(
-          controller: _controller,
-          label: l10n.settingsName,
-          maxLength: 40,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          onChanged: (_) => setState(() {}),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton.primary(
-          label: l10n.commonSave,
-          onPressed: valid ? () => Navigator.of(context).pop(text) : null,
-        ),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AtchaTextField(
+            controller: _controller,
+            label: l10n.settingsName,
+            maxLength: 40,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              if (valid) Navigator.of(context).pop(text);
+            },
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: AtchaSpace.xl),
+          AtchaButton.primary(
+            label: l10n.commonSave,
+            onPressed: valid ? () => Navigator.of(context).pop(text) : null,
+          ),
+        ],
+      ),
     );
   }
 }

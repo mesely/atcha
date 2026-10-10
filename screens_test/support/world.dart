@@ -18,6 +18,8 @@ import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/guides/data/guides_repository.dart';
+import 'package:atcha/features/home_widget/widget_sync.dart';
+import 'package:atcha/features/inbox/data/inbox_repository.dart';
 import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
@@ -34,6 +36,7 @@ import 'package:atcha/features/premium/data/store_gateway.dart';
 import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/data/answer_repository.dart';
+import 'package:atcha/features/question/data/set_evidence_repository.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/saved/data/saved_items_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
@@ -60,6 +63,7 @@ import '../../test/fakes/fake_session_repository.dart';
 import '../../test/fakes/fake_space_repositories.dart';
 import '../../test/fakes/fake_today_repository.dart';
 import '../../test/fakes/fake_us_repository.dart';
+import '../../test/fakes/fake_v103_repositories.dart';
 import '../../test/fakes/mock_preferences.dart';
 import '../../test/fakes/recording_analytics.dart';
 import '../../test/fakes/seed_content.dart';
@@ -104,6 +108,8 @@ class ScreenWorld {
   /// Signed in, onboarding not finished.
   factory ScreenWorld.fresh() => ScreenWorld(session: Showcase.fresh());
 
+  final inbox = FakeInboxRepository();
+  final evidence = FakeSetEvidenceRepository();
   final bool signedOut;
   DateTime now = Showcase.now;
   bool online = true;
@@ -352,6 +358,9 @@ class ScreenWorld {
       storeGatewayProvider.overrideWithValue(store),
       purchaseVerifierProvider.overrideWithValue(verifier),
       settingsRepositoryProvider.overrideWithValue(settings),
+      inboxRepositoryProvider.overrideWithValue(inbox),
+      widgetSyncProvider.overrideWith((ref) {}),
+      setEvidenceRepositoryProvider.overrideWithValue(evidence),
       exportSharerProvider.overrideWithValue(exportSharer),
       pushServiceProvider.overrideWithValue(push),
     ];

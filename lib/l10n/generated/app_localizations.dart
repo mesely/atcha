@@ -8095,6 +8095,276 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Onayla ve devam et'**
   String get legalAcceptanceContinue;
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerinin son hareketleri ve sırası sende olanlar.'**
+  String get inboxLead;
+
+  /// No description provided for @inboxYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get inboxYourTurn;
+
+  /// No description provided for @inboxMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar'**
+  String get inboxMessages;
+
+  /// No description provided for @inboxActivities.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çift etkinlikleri'**
+  String get inboxActivities;
+
+  /// No description provided for @inboxEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdilik sessiz.'**
+  String get inboxEmptyTitle;
+
+  /// No description provided for @inboxEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin bir şey yazdığında, cevapladığında ya da seni dürttüğünde burada göreceksin.'**
+  String get inboxEmptyBody;
+
+  /// No description provided for @inboxLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler yüklenemedi.'**
+  String get inboxLoadError;
+
+  /// No description provided for @inboxMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha eskileri göster'**
+  String get inboxMore;
+
+  /// No description provided for @inboxBell.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler'**
+  String get inboxBell;
+
+  /// No description provided for @inboxBellUnread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler, {count} okunmamış'**
+  String inboxBellUnread(int count);
+
+  /// No description provided for @inboxUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu artık yok; ilgili bölümü açıyoruz.'**
+  String get inboxUnavailable;
+
+  /// No description provided for @inboxMessageOne.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sana yazdı'**
+  String inboxMessageOne(String name);
+
+  /// No description provided for @inboxMessageMany.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {count} yeni mesaj'**
+  String inboxMessageMany(String name, int count);
+
+  /// No description provided for @inboxMemoryMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bir anınıza yorum yaptı'**
+  String inboxMemoryMessage(String name);
+
+  /// No description provided for @inboxMemoryAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} yeni bir anı ekledi'**
+  String inboxMemoryAdded(String name);
+
+  /// No description provided for @inboxAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} günün sorusunu cevapladı'**
+  String inboxAnswered(String name);
+
+  /// No description provided for @inboxRevealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız birlikte açıldı'**
+  String get inboxRevealed;
+
+  /// No description provided for @inboxReacted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevabına tepki verdi'**
+  String inboxReacted(String name);
+
+  /// No description provided for @inboxAsked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sana bir soru sordu'**
+  String inboxAsked(String name);
+
+  /// No description provided for @inboxGameStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bir oyuna başladı'**
+  String inboxGameStarted(String name);
+
+  /// No description provided for @inboxGameTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} turunu bitirdi · Sıra sende'**
+  String inboxGameTurn(String name);
+
+  /// No description provided for @inboxGameResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunun sonuçları açıldı'**
+  String get inboxGameResults;
+
+  /// No description provided for @inboxGuideStarted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bir rehbere başladı'**
+  String inboxGuideStarted(String name);
+
+  /// No description provided for @inboxGuideTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} rehberdeki adımlarını bitirdi · Sıra sende'**
+  String inboxGuideTurn(String name);
+
+  /// No description provided for @inboxGuideResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rehberdeki cevaplarınız açıldı'**
+  String get inboxGuideResults;
+
+  /// No description provided for @inboxNudge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni dürttü'**
+  String inboxNudge(String name);
+
+  /// No description provided for @inboxJoined.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} katıldı · Artık ikinizsiniz'**
+  String inboxJoined(String name);
+
+  /// No description provided for @inboxPremium.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} Atcha+\'ı ikiniz için açtı'**
+  String inboxPremium(String name);
+
+  /// No description provided for @inboxPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planınız yaklaşıyor'**
+  String get inboxPlan;
+
+  /// No description provided for @inboxDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli bir gününüz yaklaşıyor'**
+  String get inboxDate;
+
+  /// No description provided for @inboxOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir hareket var'**
+  String get inboxOther;
+
+  /// No description provided for @strengthenTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu, ilişkinizi nasıl güçlendirir?'**
+  String get strengthenTitle;
+
+  /// No description provided for @strengthenSays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araştırma ne diyor'**
+  String get strengthenSays;
+
+  /// No description provided for @strengthenHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sette nasıl kullanıyoruz'**
+  String get strengthenHere;
+
+  /// No description provided for @strengthenLimits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırları'**
+  String get strengthenLimits;
+
+  /// No description provided for @strengthenOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Makaleyi aç'**
+  String get strengthenOpen;
+
+  /// No description provided for @strengthenNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha bir terapi değildir; zorlandığınız konularda bir uzmandan destek almak iyi gelebilir.'**
+  String get strengthenNote;
+
+  /// No description provided for @settingsTogetherDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ile {days} gündür birliktesiniz.'**
+  String settingsTogetherDays(String name, int days);
+
+  /// No description provided for @settingsSectionLegal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yasal'**
+  String get settingsSectionLegal;
+
+  /// No description provided for @settingsNotifEnabled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimleri al'**
+  String get settingsNotifEnabled;
+
+  /// No description provided for @settingsNotifActivities.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çift etkinlikleri'**
+  String get settingsNotifActivities;
+
+  /// No description provided for @settingsNotifPlans.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlar ve önemli günler'**
+  String get settingsNotifPlans;
+
+  /// No description provided for @settingsUnlinkPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerle bağlantıyı kaldır'**
+  String get settingsUnlinkPartner;
+
+  /// No description provided for @settingsWidgetNames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Widget’ta isim göster'**
+  String get settingsWidgetNames;
 }
 
 class _AppLocalizationsDelegate

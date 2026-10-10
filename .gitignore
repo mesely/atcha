@@ -76,3 +76,6 @@ tool/deploy/client.env
 
 # Raw art sources (Gemini exports): kept locally, never pushed.
 assets_raw/
+
+# Kotlin compiler sessions generated during native builds
+android/.kotlin/

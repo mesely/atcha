@@ -162,7 +162,7 @@ Future<void> expectFlowGolden(
     await tester.pump(const Duration(milliseconds: 500));
   }
   // Decode the art before capturing (image loads are async).
-  await settleImages(tester);
+  await settleImages(tester, finishArtFade: settle);
   try {
     await expectLater(
       find.byType(WidgetsApp).first,

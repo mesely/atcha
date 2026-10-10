@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';
 import '../../fakes/fake_session_repository.dart';
+import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 import 'play_test_harness.dart';
 
@@ -185,6 +186,7 @@ void main() {
       const SessionScreen(activityId: 'act-1'),
       forGolden: true,
     );
+    await settleImages(tester, finishArtFade: true);
     await golden('round_waiting', AtchaDevice.standard);
   });
 
@@ -232,6 +234,7 @@ void main() {
       forGolden: true,
     );
     expect(tester.takeException(), isNull);
+    await settleImages(tester, finishArtFade: true);
     await golden('date_ideas', AtchaDevice.standard);
   });
 }

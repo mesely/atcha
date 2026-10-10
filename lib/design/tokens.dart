@@ -605,15 +605,18 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   // ---------------------------------------------------------------------
   // Paper.
 
-  /// The ivory card surface.
-  Color get paper => tones.isLight ? tones.ivory100 : const Color(0xFFF5DDE3);
+  /// The card surface. Tinted toward the theme so it never glares:
+  /// GÜNEŞ cream-honey, BORDO blush (CIE L* 90–94, test/design/contrast_test).
+  Color get paper =>
+      tones.isLight ? const Color(0xFFF7EAD5) : const Color(0xFFF5DDE3);
 
   /// The lit top edge of paper; also the primary button fill.
   Color get paperHighlight =>
-      tones.isLight ? tones.ivory50 : const Color(0xFFFFE9ED);
+      tones.isLight ? const Color(0xFFFAF1E1) : const Color(0xFFFFE9ED);
 
   /// Paper in shade: stacked sheets, borders on paper, pressed paper.
-  Color get paperShade => tones.ivory200;
+  Color get paperShade =>
+      tones.isLight ? const Color(0xFFEFDFC5) : tones.ivory200;
   Color get onPaper => tones.onPaper;
   Color get onPaperSecondary => tones.onPaperSecondary;
 

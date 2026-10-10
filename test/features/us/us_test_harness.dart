@@ -21,6 +21,7 @@ import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
+import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 
 /// Fresh in-memory preferences, optionally pre-filled.
@@ -84,4 +85,5 @@ Future<void> pumpUs(
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
+  if (forGolden) await settleImages(tester, finishArtFade: true);
 }

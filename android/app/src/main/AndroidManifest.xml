@@ -50,6 +50,16 @@
                 <data android:scheme="atcha" android:host="auth"/>
             </intent-filter>
         </activity>
+        <receiver android:name=".AtchaSmallWidgetProvider" android:exported="false" android:label="Atcha HS · Small">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/atcha_widget_small_info"/>
+        </receiver>
+        <receiver android:name=".AtchaMediumWidgetProvider" android:exported="false" android:label="Atcha HS · Medium">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/atcha_widget_medium_info"/>
+        </receiver>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -62,6 +72,10 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <intent><action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/></intent>
+        <intent><action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="http"/></intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

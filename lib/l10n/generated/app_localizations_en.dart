@@ -5134,4 +5134,174 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalAcceptanceContinue => 'Confirm and continue';
+
+  @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxLead =>
+      'Your partner’s latest moves and what is waiting for you.';
+
+  @override
+  String get inboxYourTurn => 'Your turn';
+
+  @override
+  String get inboxMessages => 'Messages';
+
+  @override
+  String get inboxActivities => 'Couple activities';
+
+  @override
+  String get inboxEmptyTitle => 'All quiet for now.';
+
+  @override
+  String get inboxEmptyBody =>
+      'When your partner writes, answers or nudges you, you will see it here.';
+
+  @override
+  String get inboxLoadError => 'Notifications could not be loaded.';
+
+  @override
+  String get inboxMore => 'Show older';
+
+  @override
+  String get inboxBell => 'Notifications';
+
+  @override
+  String inboxBellUnread(int count) {
+    return 'Notifications, $count unread';
+  }
+
+  @override
+  String get inboxUnavailable => 'This is gone; opening its section.';
+
+  @override
+  String inboxMessageOne(String name) {
+    return '$name wrote to you';
+  }
+
+  @override
+  String inboxMessageMany(String name, int count) {
+    return '$name: $count new messages';
+  }
+
+  @override
+  String inboxMemoryMessage(String name) {
+    return '$name commented on a memory';
+  }
+
+  @override
+  String inboxMemoryAdded(String name) {
+    return '$name added a memory';
+  }
+
+  @override
+  String inboxAnswered(String name) {
+    return '$name answered today’s question';
+  }
+
+  @override
+  String get inboxRevealed => 'Your answers opened together';
+
+  @override
+  String inboxReacted(String name) {
+    return '$name reacted to your answer';
+  }
+
+  @override
+  String inboxAsked(String name) {
+    return '$name asked you a question';
+  }
+
+  @override
+  String inboxGameStarted(String name) {
+    return '$name started a game';
+  }
+
+  @override
+  String inboxGameTurn(String name) {
+    return '$name finished their turn · Your turn';
+  }
+
+  @override
+  String get inboxGameResults => 'The game’s results are open';
+
+  @override
+  String inboxGuideStarted(String name) {
+    return '$name started a guide';
+  }
+
+  @override
+  String inboxGuideTurn(String name) {
+    return '$name finished their guide steps · Your turn';
+  }
+
+  @override
+  String get inboxGuideResults => 'Your guide answers are open';
+
+  @override
+  String inboxNudge(String name) {
+    return '$name nudged you';
+  }
+
+  @override
+  String inboxJoined(String name) {
+    return '$name joined · It’s the two of you now';
+  }
+
+  @override
+  String inboxPremium(String name) {
+    return '$name turned on Atcha+ for you both';
+  }
+
+  @override
+  String get inboxPlan => 'Your plan is coming up';
+
+  @override
+  String get inboxDate => 'An important day is coming up';
+
+  @override
+  String get inboxOther => 'Something new happened';
+
+  @override
+  String get strengthenTitle => 'How does this strengthen your relationship?';
+
+  @override
+  String get strengthenSays => 'What the research says';
+
+  @override
+  String get strengthenHere => 'How this set uses it';
+
+  @override
+  String get strengthenLimits => 'Its limits';
+
+  @override
+  String get strengthenOpen => 'Open the article';
+
+  @override
+  String get strengthenNote =>
+      'Atcha is not therapy; for hard topics, support from a professional can help.';
+
+  @override
+  String settingsTogetherDays(String name, int days) {
+    return 'Together with $name for $days days.';
+  }
+
+  @override
+  String get settingsSectionLegal => 'Legal';
+
+  @override
+  String get settingsNotifEnabled => 'Receive notifications';
+
+  @override
+  String get settingsNotifActivities => 'Couple activities';
+
+  @override
+  String get settingsNotifPlans => 'Plans and important days';
+
+  @override
+  String get settingsUnlinkPartner => 'Unlink from your partner';
+
+  @override
+  String get settingsWidgetNames => 'Show names on widget';
 }

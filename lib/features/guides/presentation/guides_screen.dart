@@ -182,16 +182,16 @@ class _FeaturedGuide extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Transform.translate(
-                    offset: Offset.zero,
-                    child: ObjectGlyph(
-                      guideObject(guide.art, guide.category),
-                      size: 52,
-                      onPaper: true,
-                    ),
-                  ),
                 ],
               ),
+              const SizedBox(height: AtchaSpace.sm),
+              ClipRRect(
+                borderRadius: AtchaRadius.lgAll,
+                child: AtchaArt(
+                  guideArtwork(guide.id, guide.category, guide.art),
+                ),
+              ),
+              const SizedBox(height: AtchaSpace.md),
               Text(
                 title,
                 style: type.title1.copyWith(color: context.ink),
@@ -281,9 +281,15 @@ class GuideRow extends StatelessWidget {
               opacity: 1,
               child: Padding(
                 padding: const EdgeInsets.only(top: AtchaSpace.xs),
-                child: ObjectGlyph(
-                  guideObject(guide.art, guide.category),
-                  size: 48,
+                child: ClipRRect(
+                  borderRadius: AtchaRadius.smAll,
+                  child: SizedBox(
+                    width: 96,
+                    height: 64,
+                    child: AtchaArt(
+                      guideArtwork(guide.id, guide.category, guide.art),
+                    ),
+                  ),
                 ),
               ),
             ),

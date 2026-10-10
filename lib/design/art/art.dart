@@ -12,4 +12,5 @@ export 'atcha_motif.dart';
 export 'atcha_object.dart';
 export 'atcha_scene.dart';
 export 'atcha_state_motif.dart';
+export 'content_artwork.dart';
 export 'object_glyph.dart';

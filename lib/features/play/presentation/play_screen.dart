@@ -4,21 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../guides/presentation/guide_providers.dart';
-import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/play_catalog.dart';
-import '../domain/together.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
-import 'play_format.dart';
 import 'play_providers.dart';
 
 /// Keşfet: optional depth, for when you want more than Today's three. What
@@ -121,7 +117,6 @@ class PlayScreen extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
         ] else ...[
-          padded(const _TogetherSection()),
           if (locked)
             padded(
               PaperCard(
@@ -236,155 +231,6 @@ class _Header extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// "Birlikte devam edin": optional rounds and guides that are open for the
-/// two of you — above all one your partner started. Not a daily to-do list:
-/// it appears only while something is open and disappears when it ends.
-class _TogetherSection extends ConsumerWidget {
-  const _TogetherSection();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final open = ref.watch(togetherProvider);
-    if (open.isEmpty) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    final partner = ref.watch(
-      sessionProvider.select((s) => s.value?.partner?.firstName),
-    );
-    final name = partner == null || partner.isEmpty
-        ? l10n.partnerFallbackName
-        : partner;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: AtchaSpace.xl),
-        SectionHeader(title: l10n.togetherTitle),
-        const SizedBox(height: AtchaSpace.md),
-        for (final (i, a) in open.take(3).indexed) ...[
-          if (i > 0) const SizedBox(height: AtchaSpace.sm),
-          TogetherRow(
-            activity: a,
-            partnerName: name,
-            onPressed: () => context.push(
-              a.kind == TogetherKind.guide
-                  ? Routes.guideSession(a.id)
-                  : Routes.session(a.id),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// One open activity: its type in a quiet glyph, the title, whose move.
-class TogetherRow extends StatelessWidget {
-  const TogetherRow({
-    super.key,
-    required this.activity,
-    required this.partnerName,
-    required this.onPressed,
-  });
-
-  final TogetherActivity activity;
-  final String partnerName;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final kind = switch (activity.kind) {
-      TogetherKind.quiz => l10n.togetherKindQuiz,
-      TogetherKind.game => l10n.togetherKindGame,
-      TogetherKind.guide => l10n.togetherKindGuide,
-    };
-    final status = switch (activity.state) {
-      TogetherState.partnerStarted => l10n.togetherPartnerStarted(partnerName),
-      TogetherState.yourPartLeft => l10n.togetherYouStarted,
-      TogetherState.partnerNext => l10n.togetherPartnerNext(partnerName),
-      TogetherState.resultsReady => l10n.togetherResultsReady,
-    };
-    final title = localized(context, activity.title);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: l10n.togetherSemantics(kind, title, status),
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.sm,
-          AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surfaceElevated.withValues(alpha: 0.55),
-          borderRadius: AtchaRadius.lgAll,
-          border: Border.all(
-            color: activity.needsYou
-                ? colors.rose.withValues(alpha: 0.45)
-                : colors.borderSubtle,
-          ),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 64,
-              height: 56,
-              child: activity.kind == TogetherKind.guide
-                  ? ArtObject(
-                      AtchaObject.forArtKey(activity.art),
-                      size: 56,
-                      glow: false,
-                    )
-                  : AtchaArt(
-                      AtchaArtwork.forGameType(activity.gameTypeId) ??
-                          AtchaArtwork.miniQuiz,
-                      maxHeight: 56,
-                    ),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    kind,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    status,
-                    style: type.footnote.copyWith(
-                      color: activity.needsYou
-                          ? colors.rose
-                          : colors.textSecondary,
-                    ),
-                  ),
-                  if (activity.partnerActionAt != null)
-                    RelativeActivityLabel(at: activity.partnerActionAt!),
-                  if (activity.canNudge) ActivityNudge(activityId: activity.id),
-                ],
-              ),
-            ),
-            Icon(
-              AtchaIcons.chevron,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.textTertiary,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

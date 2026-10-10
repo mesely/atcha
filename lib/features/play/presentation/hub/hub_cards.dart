@@ -251,11 +251,10 @@ class FamilyTile extends StatelessWidget {
         : l10n.playLockedPremium;
     final object = Transform.translate(
       offset: const Offset(-AtchaSpace.sm, 0),
-      child: ArtObject(
+      child: ObjectGlyph(
         AtchaObject.forGameType(game.id),
         size: 72,
-        glowColor: world.ink,
-        objectScale: 0.7,
+        color: world.ink,
       ),
     );
     // An odd last family spans the row: text beside its art.
@@ -266,7 +265,6 @@ class FamilyTile extends StatelessWidget {
         a,
         maxHeight: height,
         alignment: wide ? Alignment.center : Alignment.centerLeft,
-        fallback: object,
       ),
       null => object,
     };

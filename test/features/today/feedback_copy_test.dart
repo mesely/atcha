@@ -22,13 +22,16 @@ void main() {
       todaySummary([TodayStep.both, TodayStep.both, TodayStep.both]),
       'Bugünün etkinliklerini tamamladınız.',
     );
-    for (var bits = 0; bits < 8; bits++) {
+    // All three open: the cards say it; no redundant "hazır" sentence.
+    expect(todaySummary([TodayStep.open, TodayStep.open, TodayStep.open]), isNull);
+    for (var bits = 1; bits < 8; bits++) {
       final text = todaySummary([
         for (var i = 0; i < 3; i++)
           bits & (1 << i) == 0 ? TodayStep.open : TodayStep.both,
       ]);
+      expect(text, isNotNull);
       expect(text, isNot(contains('/')));
-      expect(RegExp(r'\d|%').hasMatch(text), false);
+      expect(RegExp(r'\d|%').hasMatch(text!), false);
     }
   });
   test('insight is stable for both partners and rotates on adjacent days', () {

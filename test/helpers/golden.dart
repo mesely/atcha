@@ -54,7 +54,10 @@ Future<void> expectScreenGolden(String name, AtchaDevice device) async {
 /// Decodes every image on screen (3D art objects, photos) and repaints, so
 /// a golden never races asset decoding: in a long suite an image may already
 /// be cached, alone it may not, and the capture would differ.
-Future<void> settleImages(WidgetTester tester) async {
+Future<void> settleImages(
+  WidgetTester tester, {
+  bool finishArtFade = false,
+}) async {
   final elements = find.byType(Image).evaluate().toList();
   await tester.runAsync(() async {
     for (final element in elements) {
@@ -62,4 +65,9 @@ Future<void> settleImages(WidgetTester tester) async {
     }
   });
   await tester.pump();
+  // Final-frame captures can finish the decoded artwork's existing 120 ms
+  // transition. Mid-animation goldens keep their explicitly chosen clock.
+  if (finishArtFade) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
 }

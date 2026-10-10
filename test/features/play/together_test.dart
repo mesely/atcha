@@ -1,12 +1,15 @@
 import 'package:atcha/core/realtime/couple_pulse.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
+import 'package:atcha/features/inbox/data/inbox_repository.dart';
+import 'package:atcha/features/inbox/presentation/inbox_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/domain/together.dart';
-import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';
+import '../../fakes/fake_v103_repositories.dart';
+import '../../helpers/pump.dart';
 import 'play_test_harness.dart';
 
 SessionSummary _round(
@@ -70,14 +73,24 @@ void main() {
     });
   });
 
-  group('Keşfet: Birlikte devam edin', () {
+  group('Inbox: Sıra sende', () {
     testWidgets('a partner-started round is easy to find and opens it', (
       tester,
     ) async {
       final play = FakePlayRepository(
         summaries: [_round('r1', partner: 5, at: DateTime(2026, 10, 2, 9))],
       );
-      await pumpPlay(tester, PlayKit(play: play), const PlayScreen());
+      await pumpScreen(
+        tester,
+        ProviderScope(
+          overrides: [
+            ...await PlayKit(play: play).overrides(),
+            inboxRepositoryProvider.overrideWithValue(FakeInboxRepository()),
+          ],
+          child: const InboxScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Birlikte devam edin'), findsOneWidget);
       expect(find.text('Beni Ne Kadar Tanıyorsun?'), findsWidgets);
       expect(find.textContaining('başlattı · Sıra sende'), findsOneWidget);
@@ -89,11 +102,21 @@ void main() {
       tester,
     ) async {
       final play = FakePlayRepository();
-      await pumpPlay(tester, PlayKit(play: play), const PlayScreen());
+      await pumpScreen(
+        tester,
+        ProviderScope(
+          overrides: [
+            ...await PlayKit(play: play).overrides(),
+            inboxRepositoryProvider.overrideWithValue(FakeInboxRepository()),
+          ],
+          child: const InboxScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Birlikte devam edin'), findsNothing);
 
       final container = ProviderScope.containerOf(
-        tester.element(find.byType(PlayScreen)),
+        tester.element(find.byType(InboxScreen)),
       );
       play.summaries = [_round('r2', partner: 5, at: DateTime(2026, 10, 2, 9))];
       container.read(pulseVersionsProvider.notifier).bump(PulseTopic.sessions);
