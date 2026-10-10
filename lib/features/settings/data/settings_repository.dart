@@ -70,7 +70,7 @@ class SupabaseSettingsRepository implements SettingsRepository {
     final row = await _client
         .from('notification_prefs')
         .select(
-          'daily_question, partner_activity, milestones, gentle_reminder, messages, memories, reactions',
+          'enabled, date_plans, reminder_hour, daily_question, partner_activity, milestones, gentle_reminder, messages, memories, reactions',
         )
         .maybeSingle();
     return row == null

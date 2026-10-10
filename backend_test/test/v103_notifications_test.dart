@@ -32,12 +32,68 @@ void main() {
   );
 
   Future<List<Map<String, dynamic>>> claimFor(TestUser u) async {
-    final r = await Db.sql(
-      'select * from claim_notifications(500) where user_id = @u',
-      {'u': u.id},
-    );
-    return [for (final row in r) row.toColumnMap()];
+    // claim_notifications is global: earlier fixtures may have >500 queued
+    // rows. Drain bounded batches rather than assuming an empty shared stack.
+    final own = <Map<String, dynamic>>[];
+    for (var attempt = 0; attempt < 20; attempt++) {
+      final r = await Db.sql('select * from claim_notifications(500)');
+      own.addAll([
+        for (final row in r)
+          if (row.toColumnMap()['user_id'].toString() == u.id)
+            row.toColumnMap(),
+      ]);
+      if (own.isNotEmpty || r.isEmpty) break;
+    }
+    return own;
   }
+
+  test(
+    'master push opt-out preserves categories and does not suppress inbox',
+    () async {
+      final c = await linkedCouple('MasterPrefs');
+      await c.a.client.from('notification_prefs').upsert({
+        'user_id': c.a.id,
+        'enabled': false,
+        'messages': false,
+        'reactions': false,
+        'reminder_hour': 13,
+      });
+      final daily = await c.b.today();
+      final item = daily['item'] as Map;
+      await c.b.submit(item['id'] as String, answerFor(item));
+      expect(
+        await Db.scalar("select pref_allows(@u::uuid, 'partner_answered')", {
+          'u': c.a.id,
+        }),
+        isFalse,
+      );
+      expect(await c.a.rpc('inbox_unread_count'), greaterThan(0));
+      await c.a.client
+          .from('notification_prefs')
+          .update({'enabled': true})
+          .eq('user_id', c.a.id);
+      final prefs = await c.a.client
+          .from('notification_prefs')
+          .select()
+          .eq('user_id', c.a.id)
+          .single();
+      expect(prefs['messages'], isFalse);
+      expect(prefs['reactions'], isFalse);
+      expect(prefs['reminder_hour'], 13);
+      expect(
+        await Db.scalar("select pref_allows(@u::uuid, 'discussion_message')", {
+          'u': c.a.id,
+        }),
+        isFalse,
+      );
+      expect(
+        await Db.scalar("select pref_allows(@u::uuid, 'partner_answered')", {
+          'u': c.a.id,
+        }),
+        isTrue,
+      );
+    },
+  );
 
   test(
     'seven messages: one group, counted; the card opens the newest thread',

@@ -11,6 +11,7 @@ if (!adminKey || !anon) throw Error('Missing keys');
 const run = 'quality-smoke-' + Date.now();
 const users = [];
 const couples = [];
+const photos = [];
 let passes = 0;
 function check(ok, label, detail) { if (!ok) throw Error(label + (detail === undefined ? '' : ' :: ' + JSON.stringify(detail))); passes++; console.log('PASS', label); }
 async function call(path, {token=adminKey, method='GET', body, headers={}, raw=false}={}) {
@@ -70,10 +71,28 @@ try {
  const thread=await rpc(b,'get_discussion',{p_activity:aid});check(thread.messages.some(m=>m.body==='Isolated conversation'),'partner receives contextual chat');
  await rpc(a,'toggle_reaction',{p_activity:aid,p_emoji:'❤️',p_on:true});await rpc(a,'toggle_reaction',{p_activity:aid,p_emoji:'✨',p_on:true});
  const reactions=await rpc(b,'get_discussion',{p_activity:aid});check(reactions.reactions.length===2,'multiple emoji reactions preserved');
+ // Recovered W3/W6/W8 contracts, including explicit opt-outs.
+ const evidence=await rpc(b,'set_evidence',{p_item:item.id});
+ check(Boolean(evidence?.source?.citation&&evidence?.source?.url&&evidence?.applies?.tr),'per-set evidence resolves source, application and external article');
+ const inbox=await rpc(b,'my_inbox');
+ check(inbox.some(e=>e.target_type==='thread'&&e.target_id===aid&&e.unread),'inbox preserves exact conversation destination');
+ check(await rpc(b,'inbox_unread_count')>0,'inbox badge reports partner events');
+ await rpc(b,'mark_inbox_seen');
+ check(await rpc(b,'inbox_unread_count')===0,'opening inbox clears badge');
+ await ok('/rest/v1/notification_prefs',{token:b.token,method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:{user_id:b.id,enabled:false,messages:false,reactions:false,reminder_hour:13}});
+ const pref=(await ok('/rest/v1/notification_prefs?select=enabled,messages,reactions,reminder_hour',{token:b.token}))[0];
+ check(pref.enabled===false&&pref.messages===false&&pref.reactions===false&&pref.reminder_hour===13,'master and category opt-outs persist with reminder time');
+ await rpc(a,'send_message',{p_activity:aid,p_body:'Temporary opt-out proof',p_client_id:crypto.randomUUID()});
+ check(await rpc(b,'inbox_unread_count')>0,'push opt-out never removes inbox history');
+ await ok('/rest/v1/notification_prefs?user_id=eq.'+b.id,{token:b.token,method:'PATCH',body:{enabled:true}});
+ const restored=(await ok('/rest/v1/notification_prefs?select=enabled,messages,reactions,reminder_hour',{token:b.token}))[0];
+ check(restored.enabled&&restored.messages===false&&restored.reactions===false&&restored.reminder_hour===13,'reenabling master retains every explicit category choice');
+
  await rpc(a,'accept_legal',{p_adult:true,p_terms_version:'2026-10-09',p_privacy_version:'2026-10-09'});
  check((await ok('/rest/v1/legal_acceptances?select=user_id',{token:a.token})).length===1,'legal acceptance persists for the authenticated customer');
  const memory=(await ok('/rest/v1/memories',{token:a.token,method:'POST',headers:{Prefer:'return=representation'},body:{couple_id:couple,title:'Isolated smoke memory',body:'Temporary validation',happened_on:'2026-10-08'}}))[0];
  const photoPath=`${couple}/${memory.id}/${crypto.randomUUID().replaceAll('-','')}.jpg`;
+ photos.push(photoPath);
  const photo=fs.readFileSync(new URL('../../screens_test/fixtures/photos/coffee.jpg',import.meta.url));
  await ok('/storage/v1/object/couple-media/'+photoPath,{token:a.token,method:'POST',headers:{'Content-Type':'image/jpeg'},body:photo,raw:true});
  await ok('/rest/v1/memory_media',{token:a.token,method:'POST',body:{couple_id:couple,memory_id:memory.id,storage_path:photoPath,width:600,height:600,position:0}});
@@ -140,6 +159,10 @@ try {
   const left=await ok('/rest/v1/couples?id=eq.'+couple+'&select=id');
   if (left.length) failures.push('couple left behind '+couple);
  }
- console.log('Temporary smoke accounts cleaned');
+ for (const path of photos) {
+  if(!couples.includes(path.split('/')[0])) throw Error('Photo cleanup scope mismatch');
+  await ok('/storage/v1/object/couple-media',{method:'DELETE',body:{prefixes:[path]}});
+ }
+ console.log('Temporary smoke accounts, couples and photos cleaned');
  if (failures.length) { console.log('CLEANUP FAILURES', failures); process.exitCode=1; }
 }

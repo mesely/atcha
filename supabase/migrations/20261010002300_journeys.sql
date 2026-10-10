@@ -39,6 +39,10 @@ create policy couple_journeys_members on public.couple_journeys for select to au
 revoke all on public.journeys, public.journey_steps, public.couple_journeys from public, anon, authenticated;
 grant select on public.journeys, public.journey_steps, public.couple_journeys to authenticated;
 
+-- Fresh schema chains run before seed.sql; upgrade catalogs already exist.
+-- The same idempotent catalog inserts run after content in seed.sql.
+do $$ begin
+if exists (select 1 from public.content_packs where id = 'gelecek') then
 insert into public.journeys (id, title, subtitle, evidence_pack, art, sort_order) values
  ('j_yakinlasmak', '{"tr":"Yeniden yakınlaşmak","en":"Coming closer again"}',
   '{"tr":"Beş günde dinlemekten onarıma: kısa, sakin adımlar.","en":"Five days from listening to repair, in short calm steps."}',
@@ -66,6 +70,8 @@ insert into public.journey_steps (journey_id, day, guide_id, note) values
  ('j_gelecek', 3, 'g_bes_yil_sonra', '{"tr":"Beş yıl sonrası için hayaller, ayrı ayrı sonra birlikte.","en":"Hopes for five years from now, apart then together."}'),
  ('j_gelecek', 4, 'g_gelecek_degisebilir', '{"tr":"Değişen bir planı çözüme koşmadan konuşun.","en":"Talk about a changing plan without rushing to fix it."}'),
  ('j_gelecek', 5, 'g_kutlama_bizim', '{"tr":"Size göre bir kutlamanın üç satırlık planı.","en":"A three-line plan for a celebration that fits you."}');
+end if;
+end $$;
 
 -- A journey with each day's state for the caller's couple.
 create or replace function public.journey_json(j journeys, p_couple uuid) returns jsonb

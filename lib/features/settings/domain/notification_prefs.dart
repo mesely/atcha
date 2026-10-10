@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 @immutable
 class NotificationPrefs {
   const NotificationPrefs({
+    this.enabled = true,
+    this.datePlans = true,
     this.dailyQuestion = true,
     this.partnerActivity = true,
     this.milestones = true,
@@ -23,6 +25,8 @@ class NotificationPrefs {
 
   factory NotificationPrefs.fromJson(Map<String, Object?> json) =>
       NotificationPrefs(
+        enabled: json['enabled'] != false,
+        datePlans: json['date_plans'] != false,
         dailyQuestion: json['daily_question'] != false,
         partnerActivity: json['partner_activity'] != false,
         milestones: json['milestones'] != false,
@@ -36,6 +40,8 @@ class NotificationPrefs {
         },
       );
 
+  final bool enabled;
+  final bool datePlans;
   final bool dailyQuestion;
   final bool partnerActivity;
   final bool milestones;
@@ -46,6 +52,8 @@ class NotificationPrefs {
   final int reminderHour;
 
   Map<String, Object?> toRow() => {
+    'enabled': enabled,
+    'date_plans': datePlans,
     'daily_question': dailyQuestion,
     'partner_activity': partnerActivity,
     'milestones': milestones,
@@ -57,6 +65,8 @@ class NotificationPrefs {
   };
 
   NotificationPrefs copyWith({
+    bool? enabled,
+    bool? datePlans,
     bool? dailyQuestion,
     bool? partnerActivity,
     bool? milestones,
@@ -66,6 +76,8 @@ class NotificationPrefs {
     bool? reactions,
     int? reminderHour,
   }) => NotificationPrefs(
+    enabled: enabled ?? this.enabled,
+    datePlans: datePlans ?? this.datePlans,
     dailyQuestion: dailyQuestion ?? this.dailyQuestion,
     partnerActivity: partnerActivity ?? this.partnerActivity,
     milestones: milestones ?? this.milestones,
@@ -79,6 +91,8 @@ class NotificationPrefs {
   @override
   bool operator ==(Object other) =>
       other is NotificationPrefs &&
+      other.enabled == enabled &&
+      other.datePlans == datePlans &&
       other.dailyQuestion == dailyQuestion &&
       other.partnerActivity == partnerActivity &&
       other.milestones == milestones &&
@@ -90,6 +104,8 @@ class NotificationPrefs {
 
   @override
   int get hashCode => Object.hash(
+    enabled,
+    datePlans,
     dailyQuestion,
     partnerActivity,
     milestones,

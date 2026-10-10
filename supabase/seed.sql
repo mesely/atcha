@@ -3950,3 +3950,32 @@ update public.questions set prompt=jsonb_set(prompt,'{tr}','"Buluştuğumuzda ha
 update public.questions set prompt=jsonb_set(prompt,'{tr}','"Bir buluşmada niyetini nasıl belli etmek daha doğal gelir?"'::jsonb) where id='wyr_flortoz_02';
 
 update public.questions set prompt=jsonb_set(prompt,'{tr}','"Yakınlaşmak için ilk adımı kim atsın istersin?"'::jsonb) where id='wyr_flortoz_05';
+
+-- Journey catalog after its guide/pack dependencies (fresh installs).
+insert into public.journeys (id, title, subtitle, evidence_pack, art, sort_order) values
+ ('j_yakinlasmak', '{"tr":"Yeniden yakınlaşmak","en":"Coming closer again"}',
+  '{"tr":"Beş günde dinlemekten onarıma: kısa, sakin adımlar.","en":"Five days from listening to repair, in short calm steps."}',
+  'onarim_baglanma', 'coffee', 1),
+ ('j_takdir', '{"tr":"Takdiri görünür kılmak","en":"Making appreciation visible"}',
+  '{"tr":"Beş günde birbirinizde fark ettiğiniz emeği söze dökün.","en":"Five days of putting the effort you notice into words."}',
+  'takdir_minnet', 'letter', 2),
+ ('j_gelecek', '{"tr":"Birlikte geleceği konuşmak","en":"Talking about the future together"}',
+  '{"tr":"Beş günde hayallerden takvime: aceleye getirmeden.","en":"Five days from dreams to the calendar, unhurried."}',
+  'gelecek', 'compass', 3) on conflict (id) do nothing;
+
+insert into public.journey_steps (journey_id, day, guide_id, note) values
+ ('j_yakinlasmak', 1, 'g_kesintisiz_dinleme', '{"tr":"Önce iki dakika, sözü kesmeden dinleyin.","en":"Start with two minutes of uninterrupted listening."}'),
+ ('j_yakinlasmak', 2, 'g_yeniden_mesaj', '{"tr":"Yanlış anlaşılan bir mesajı birlikte yeniden okuyun.","en":"Re-read a misunderstood message together."}'),
+ ('j_yakinlasmak', 3, 'g_v103_once_anla', '{"tr":"Cevap vermeden önce anladığınızı söyleyin.","en":"Say what you understood before answering."}'),
+ ('j_yakinlasmak', 4, 'g_tartismadan_sonra', '{"tr":"Sakinleşince o anı ikiniz de anlatın.","en":"Once calm, both tell that moment."}'),
+ ('j_yakinlasmak', 5, 'g_v103_yeniden_basla', '{"tr":"Zor bir konuşmayı yumuşak bir başlangıçla yeniden açın.","en":"Reopen a hard talk with a soft start."}'),
+ ('j_takdir', 1, 'g_uc_guzel_sey', '{"tr":"Bu hafta fark ettiğiniz üç küçük iyilik.","en":"Three small kindnesses you noticed this week."}'),
+ ('j_takdir', 2, 'g_ayin_detaylari', '{"tr":"Bu ay gözden kaçan güzel ayrıntılar.","en":"Good details from this month you might have missed."}'),
+ ('j_takdir', 3, 'g_sevildigini_hissetmek', '{"tr":"Size sevildiğinizi hissettiren küçük şeyler.","en":"Small things that make you feel loved."}'),
+ ('j_takdir', 4, 'g_v103_tesekkur', '{"tr":"Teşekkürünüzü nedeniyle birlikte söyleyin.","en":"Say thank you, and why."}'),
+ ('j_takdir', 5, 'g_kucuk_sozler', '{"tr":"Önümüzdeki hafta için tutabileceğiniz küçük birer söz.","en":"A small promise each for the coming week."}'),
+ ('j_gelecek', 1, 'g_bir_gun_mutlaka', '{"tr":"Bir gün birlikte yapmak istedikleriniz.","en":"Things you want to do together one day."}'),
+ ('j_gelecek', 2, 'g_hafta_plani', '{"tr":"Bu haftanın takviminde size de yer açın.","en":"Make room for the two of you this week."}'),
+ ('j_gelecek', 3, 'g_bes_yil_sonra', '{"tr":"Beş yıl sonrası için hayaller, ayrı ayrı sonra birlikte.","en":"Hopes for five years from now, apart then together."}'),
+ ('j_gelecek', 4, 'g_gelecek_degisebilir', '{"tr":"Değişen bir planı çözüme koşmadan konuşun.","en":"Talk about a changing plan without rushing to fix it."}'),
+ ('j_gelecek', 5, 'g_kutlama_bizim', '{"tr":"Size göre bir kutlamanın üç satırlık planı.","en":"A three-line plan for a celebration that fits you."}') on conflict (journey_id, day) do nothing;

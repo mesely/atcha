@@ -145,7 +145,20 @@ void main() {
           "select count(*) from notification_outbox where ref_id=@m::uuid and kind='memory_added'",
           {'m': other},
         ),
-        0,
+        1,
+        reason: 'W3 keeps opted-out events as inbox history',
+      );
+      expect(
+        await Db.scalar("select pref_allows(@u::uuid,'memory_added')", {
+          'u': c.b.id,
+        }),
+        isFalse,
+      );
+      expect(
+        (await c.b.rpc('my_inbox') as List).where(
+          (r) => r['target_id'] == other,
+        ),
+        hasLength(1),
       );
       expect(
         await Db.scalar(
