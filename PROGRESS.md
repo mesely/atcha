@@ -6,6 +6,60 @@
 > release remain untouched; release versioning stays deferred. Original audit: `docs/1.0.3_AUDIT.md`.
 
 
+## Category leadership plan — 1.0.3 final (written 2026-10-10, not yet implemented)
+
+Owner goal: Atcha HS leads **every** rubric category. Where a competitor leads,
+reach **≥ 1.10 × the best competitor's score** (capped at the category weight);
+where Atcha already leads, aim for **full points**. Store review, real-device
+checks, test data on a phone and iOS builds are **out of scope for now** (owner
+instruction): no points are claimed for them and no work waits on them.
+Executable instructions: `prompt.md` (repo root). Rubric and competitor
+evidence: `docs/1.0.3_COMPETITIVE_RESEARCH.md`.
+
+### Scores and targets (honest baseline 10 Oct 2026)
+
+| Category (weight) | Atcha now | Best competitor | Target | Gap |
+|---|---|---|---|---|
+| Visual design & cohesion (15) | 11 | Paired 12 | **≥ 13.5** (aim 14.5) | +2.5 |
+| Core couple ritual (12) | 10.5 | Paired 10.5 | **12** | +1.5 |
+| Questions / games / content (12) | 9.5 | Paired 11.5 | **12** (1.1×11.5 > cap) | +2.5 |
+| Conversation / emotional depth (10) | 8.5 | Between 9 | **10** | +1.5 |
+| Memories / shared history (8) | 6 | Between 7.5 | **8** | +2 |
+| Personalization (8) | 5 | Widgetable 6.5 | **≥ 7.2** (aim 7.5) | +2.5 |
+| Retention / re-engagement (8) | 4.5 | Widgetable 7.5 | **8** | +3.5 |
+| Widgets / platform (7) | 0.5 | Widgetable 7 | **7** (Android only, iOS out of scope) | +6.5 |
+| IA / UX (7) | 5.5 | Paired/Agapé 6 | **7** | +1.5 |
+| Performance perception (4) | 2.5 | Paired 3.5 | **4** | +1.5 |
+| Accessibility (3) | 2.5 | (Atcha leads) | **3** | +0.5 |
+| Trust / privacy / safety (3) | 3 | (Atcha leads) | **3** (keep) | 0 |
+| Premium value (3) | 2 | Between 2.5 | **3** | +1 |
+| **Total** | **71** | Paired 74 | **≥ 98** (minimum 81.4 = 1.1 × 74) | |
+
+A category's target counts as reached only when every acceptance criterion for
+that category in `prompt.md` is met **and** proven (test, render, or hosted
+probe). Self-scoring without that proof is not allowed.
+
+### Already done toward these targets (and to what extent)
+
+| Area | Done | Extent / what is missing |
+|---|---|---|
+| Production backend parity | 19 migrations live, push-dispatch v9, hosted smoke 34/34, Realtime probe 3/3 | Complete for the 1.0.3 contracts that exist; new features below need new forward migrations |
+| Visual | GÜNEŞ pale selections; real Red/Green art in tiles and topic rows; 0 decorative emoji; goldens 202/202 | Placeholder ✦ on Date Ideas; Guide detail is one glyph; Continue tiles flash emoji-like `ArtObject` before `AtchaArt` decodes; Today question card paper is too white |
+| Ritual | Natural Today state; topic-aware daily insight; first-answer activation; partner recency | "Bugünün sorusu, quiz ve oyun hazır." is redundant (owner); no per-set "how this strengthens you" evidence |
+| Content | 1,501 questions, 44 guides, 100 ideas; 40 recent items audited | No visible research grounding per set (only the ⓘ "Bu soru neden burada?" on revealed items) |
+| Conversation | Threads under every item, reactions, unread separate, memory reactions | Realtime on every surface not proven by tests (only Today pulse); no in-app notification inbox |
+| Memories | Gallery, comments, reactions, "Geçen yıl bugün" | No year/month timeline, no D-day counters on cards |
+| Personalization | Stage + interests (soft), flirty consent, theme | Theme and notification choices are buried; name/photo edit takes too many taps; no per-category push toggles |
+| Retention | Grouped pushes, exact targets, Dürt | No inbox, no widget |
+| Widgets | — | Nothing yet |
+| IA/UX | 5 tabs, terminology fixed | No persistent top-right header; Settings is cluttered ("Bağlantıyı kaldır", the "Hilal ile bağlandınız" row looks like a button); Important Dates titles truncate with "…" |
+| Performance | Bounded decode, 220 ms motion | Art not precached → placeholder flash |
+| Accessibility | 2× text renders, semantics, contrast tests | New surfaces need the same |
+| Premium | 72 h couple preview, free plan, history never locked | Paywall does not show the new value (evidence, journeys, widget) |
+
+`prompt.md` holds the exact work items, file paths, data model, acceptance
+criteria, verification and delivery steps.
+
 ## Production release 1.0.3 (build 10) — 2026-10-10
 
 Supersedes the candidate checkpoints below. Full record:
