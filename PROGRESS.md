@@ -1,9 +1,52 @@
-# Atcha HS 1.0.3 Candidate
+# Atcha HS 1.0.3 — verified build 11 continuation (2026-10-10)
 
-> **Historical planning section.** The owner explicitly approved the HS 1.0.3 candidate scope
-> in the interrupted-work continuation request. The implementation checkpoint below supersedes
-> the earlier “do not implement”/“no code exists” statements. Production and the locked 1.0.2
-> release remain untouched; release versioning stays deferred. Original audit: `docs/1.0.3_AUDIT.md`.
+Recovered Claude's existing branch and dirty worktree without reset/clean or
+discarding its four backend commits. Release source: `68022bc6b518e91d4461c70885ecab29e6ccc8d6`. Full recovery,
+asset mapping, verification ledger and release record:
+[1.0.3 continuation report](docs/1.0.3_CONTINUATION.md).
+
+| Area | Current status |
+|---|---|
+| W1–W5 | DONE; Today copy, pinned actions, inbox move, quiet artwork loading and pale GÜNEŞ contrast retained/verified |
+| W6 Settings | DONE; direct profile edit, appearance, inline existing notification preferences, relationship/content, Atcha+, data/safety/privacy, legal, deletion last |
+| W7 title balance | DONE; two-line Important Dates/Biz titles, targeted small/2× renders |
+| W8 evidence | DONE; question, quiz/game and Guide step, modest sources/limits, external articles, one link per question, 2× scrollable sheet |
+| W9 Realtime | DONE; seven local topics, four hosted propagation actions; inbox burst recency and same-user mark-seen sync fixed |
+| W10 Android widget | IMPLEMENTED + COMPILED; metadata/privacy/theme/exact routing and unlink/sign-out reset tested. Actual picker/background/device checks remain unavailable |
+| Asset generation | COMPLETE; all 25 accepted masters and original downloads preserved, 25/25 master hashes unchanged |
+| Asset integration | DONE; all eight Date Idea and four Guide BORDO/GÜNEŞ pairs, central existing resolver, full-frame bounded WebPs |
+| Launcher / splash / notification icon | DONE; approved master through existing pipeline, native monochrome two-ring notification mask |
+| Release APK | DONE; signed 1.0.3+11, actual manifest/certificate/content/alignment verified, Desktop copy delivered, build 10 preserved |
+
+Final validation: **787 Flutter functional + 202 reference screenshot + 356
+backend + 91 Edge Function tests pass**, analyzer **no issues**. Hosted smoke
+**41/41 on three consecutive runs**; hosted Realtime **4/4**. Both themes,
+common/small widths and 2× text were rendered and reviewed on touched surfaces.
+Decorative colorful emoji audit in touched UI: **0**. No comparator tolerance
+was increased; only visually reviewed stale baselines were updated.
+
+Production received forward migrations **020–025**, no reseed/reset. Fresh and
+legacy upgrade chains match (43 baseline + 25 forward); existing content IDs
+and all 14 monitored production history hashes are preserved after temporary
+probe cleanup. Unrelated category-plan client work remains DEFERRED under the
+handoff freeze; retained backend contracts are not claimed as complete UI.
+
+Actual APK: `app.atcha.atcha`, **1.0.3 / build 11**, **83,180,893 bytes**, same
+release certificate as build 10; hosted HTTPS/public client configuration on
+all three ABIs, no local/LAN endpoint or known server/dev credential. Delivered
+to `~/Desktop/Atcha-HS-1.0.3.apk`; canonical output is
+`build/app/outputs/flutter-apk/app-release.apk`. Full SHA/certificate in report.
+
+Device-only verification gap: no Android device/emulator; iOS Simulator blocked
+by the pre-existing unaccepted Xcode license. No native install/session restore,
+real widget picker/background FCM, store purchase or device FPS result is claimed.
+No release-build blocker remains.
+
+---
+
+# Historical Atcha HS 1.0.3 candidate planning
+
+> **Historical planning section.** This material is retained for context. The verified build 11 continuation above supersedes earlier claims that production/release versioning remained untouched. No new category-leadership scores are claimed.
 
 
 ## Category leadership plan — 1.0.3 final (written 2026-10-10, not yet implemented)
