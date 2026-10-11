@@ -70,22 +70,33 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
         : (ref.watch(activityMinuteProvider).value ??
               ref.read(clockProvider)());
     final cooling = _availableAt?.isAfter(now) ?? false;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 8,
-      children: [
-        TextButton(
-          onPressed: _busy || cooling || _unavailable ? null : _send,
-          child: Text(tr ? 'Dürt' : 'Nudge'),
-        ),
-        if (_notice != null)
-          Text(
-            _notice!,
-            style: context.type.footnote.copyWith(
-              color: context.colors.textSecondary,
+    // One centered, glass pill: an intentional action, not a stray link.
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Center(
+            child: AtchaPillButton(
+              key: const ValueKey('activity-nudge'),
+              label: tr ? 'Dürt' : 'Nudge',
+              icon: AtchaIcons.notifications,
+              glass: true,
+              onPressed: _busy || cooling || _unavailable ? null : _send,
             ),
           ),
-      ],
+          if (_notice != null) ...[
+            const SizedBox(height: AtchaSpace.xs),
+            Text(
+              _notice!,
+              textAlign: TextAlign.center,
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

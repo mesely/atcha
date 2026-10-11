@@ -8,59 +8,66 @@ import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
 import '../../data/set_evidence_repository.dart';
 
-/// "Bu, ilişkinizi nasıl güçlendirir?" — directly under a question. Opens
-/// the verified research behind this question set: what it says, how this
-/// set uses it, its limits, and the article itself. Shows before answering
-/// and reveals nothing about the partner. Hidden when the set has no source.
+/// "Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?" — one
+/// compact box on the activity page only, above Dürt. The research stays
+/// closed until tapped: a short explanation, how it helps, and the article.
+/// Reveals nothing about the partner. Hidden when the set has no source.
 class StrengthenLink extends ConsumerWidget {
-  const StrengthenLink({super.key, required this.itemId, this.onPaper = false});
+  const StrengthenLink({super.key, required this.itemId});
 
   final String itemId;
-
-  /// Drawn on a paper card (ink colors) rather than on the world.
-  final bool onPaper;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final evidence = ref.watch(setEvidenceProvider(itemId)).value;
     if (evidence == null) return const SizedBox.shrink();
     final colors = context.colors;
-    final ink = onPaper ? colors.onPaperSecondary : colors.textSecondary;
     final label = context.l10n.strengthenTitle;
-    final lang = Localizations.localeOf(context).languageCode;
-    final explanation = conciseEvidence(evidence.pick(evidence.applies, lang));
     return Padding(
       key: ValueKey('strengthen-$itemId'),
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(explanation, style: context.type.footnote.copyWith(color: ink)),
-          const SizedBox(height: 6),
-          AtchaPressable(
-            semanticLabel: label,
-            onPressed: () => unawaited(
-              showAtchaBottomSheet<void>(
-                context,
-                title: label,
-                builder: (_) => UncontrolledProviderScope(
-                  container: ProviderScope.containerOf(context),
-                  child: StrengthenSheet(itemId: itemId),
-                ),
-              ),
-            ),
-            builder: (c, state) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                evidence.citation,
-                style: c.type.caption.copyWith(
-                  color: ink,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
+      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+      child: AtchaPressable(
+        semanticLabel: label,
+        borderRadius: AtchaRadius.lgAll,
+        pressScale: context.motion.pressScaleSubtle,
+        onPressed: () => unawaited(
+          showAtchaBottomSheet<void>(
+            context,
+            title: label,
+            builder: (_) => UncontrolledProviderScope(
+              container: ProviderScope.containerOf(context),
+              child: StrengthenSheet(itemId: itemId),
             ),
           ),
-        ],
+        ),
+        builder: (c, state) => GlassSurface(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AtchaSpace.md,
+            vertical: AtchaSpace.md - 2,
+          ),
+          child: Row(
+            children: [
+              Icon(
+                AtchaIcons.handHeart,
+                size: AtchaIcons.scaled(c, 20),
+                color: colors.rose,
+              ),
+              const SizedBox(width: AtchaSpace.sm + 2),
+              Expanded(
+                child: Text(
+                  label,
+                  style: c.type.subhead.copyWith(color: colors.textPrimary),
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.sm),
+              Icon(
+                AtchaIcons.chevron,
+                size: AtchaIcons.scaled(c, 16),
+                color: colors.textTertiary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -78,6 +85,17 @@ class StrengthenSheet extends ConsumerWidget {
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
     final body = type.subhead.copyWith(color: colors.textSecondary);
+    Widget section(String title, Widget child) => Padding(
+      padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Eyebrow(title, color: colors.textTertiary),
+          const SizedBox(height: AtchaSpace.xs),
+          child,
+        ],
+      ),
+    );
     return ref
         .watch(setEvidenceProvider(itemId))
         .when(
@@ -93,26 +111,37 @@ class StrengthenSheet extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
-                  const SizedBox(height: AtchaSpace.md),
-                  Text(
-                    e.citation,
-                    style: type.footnote.copyWith(
-                      color: colors.textTertiary,
-                      fontStyle: FontStyle.italic,
+                  section(
+                    l10n.strengthenBrief,
+                    Text(conciseEvidence(e.pick(e.summary, lang)), style: body),
+                  ),
+                  section(
+                    l10n.strengthenHelps,
+                    Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
+                  ),
+                  section(
+                    l10n.strengthenSource,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          e.citation,
+                          style: type.footnote.copyWith(
+                            color: colors.textTertiary,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                        if (e.url != null) ...[
+                          const SizedBox(height: AtchaSpace.md),
+                          AtchaButton.secondary(
+                            label: l10n.strengthenOpen,
+                            onPressed: () =>
+                                unawaited(_openArticle(context, e.url!)),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
-                  if (e.url != null) ...[
-                    const SizedBox(height: AtchaSpace.md),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: AtchaButton.secondary(
-                        label: l10n.strengthenOpen,
-                        onPressed: () =>
-                            unawaited(_openArticle(context, e.url!)),
-                      ),
-                    ),
-                  ],
                 ],
               ),
             );

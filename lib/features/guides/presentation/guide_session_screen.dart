@@ -17,7 +17,6 @@ import '../../question/domain/answer_rules.dart';
 import '../../question/presentation/answer_controller.dart';
 import '../../question/presentation/answer_text.dart';
 import '../../question/presentation/widgets/answer_composer.dart';
-import '../../question/presentation/widgets/strengthen_link.dart';
 import '../../saved/data/saved_items_repository.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
@@ -233,7 +232,6 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
                 ),
                 textScaler: AtchaType.displayScaler(context),
               ),
-              StrengthenLink(itemId: item.id),
               const SizedBox(height: AtchaSpace.lg),
               AnswerComposer(
                 item: item,

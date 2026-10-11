@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../art/art_tone.dart';
 import '../icons.dart';
 import '../responsive.dart';
 import '../theme.dart';
@@ -278,10 +279,15 @@ class AtchaGrid extends StatelessWidget {
     this.maxColumns = 6,
     this.aspectRatio,
     this.fillLastRow = false,
-  });
+    this.tones,
+  }) : assert(tones == null || tones.length == children.length);
 
   final List<Widget> children;
   final double minTileWidth;
+
+  /// Each child's artwork weight (0 light, 1 dark). When given, the tiles
+  /// are arranged so dark and light art alternate and the columns balance.
+  final List<double>? tones;
 
   /// An incomplete last row shares the full width between its tiles (an odd
   /// third family spans both columns) instead of leaving a hole.
@@ -304,6 +310,17 @@ class AtchaGrid extends StatelessWidget {
           spacing: spacing,
           maxColumns: maxColumns,
         );
+        final tones = this.tones;
+        final children = tones == null
+            ? this.children
+            : [
+                for (final i in balancedOrder(
+                  List<int>.generate(this.children.length, (i) => i),
+                  (i) => tones[i],
+                  columns: columns,
+                ))
+                  this.children[i],
+              ];
         final rows = (children.length / columns).ceil();
         final lastCount = children.length - (rows - 1) * columns;
         Widget tile(int r, int i) {

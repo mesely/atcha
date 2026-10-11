@@ -69,40 +69,72 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
     final history = ref.watch(discussionHistoryProvider(_filter));
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
+    // Same quiet header as Anılar: the title with a small scene beside it,
+    // one lead line and the saved shelf as a pill.
+    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    final saved = AtchaPillButton(
+      label: l10n.discussSaved,
+      icon: AtchaIcons.bookmark,
+      glass: true,
+      onPressed: () => context.push(Routes.saved),
+    );
+    final lead = Text(
+      l10n.discussSubtitle,
+      style: type.subhead.copyWith(color: colors.textSecondary),
+    );
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Stack(
-          children: [
-            const CatalogArt(CatalogVisual.conversation, maxHeight: 176),
-            Positioned(
-              top: 12,
-              left: 16,
-              right: 12,
-              child: Row(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
                 children: [
                   Expanded(
                     child: Semantics(
                       header: true,
                       child: Text(
                         l10n.discussTitle,
-                        style: type.title1.copyWith(color: colors.onPaper),
+                        style: type.title1.copyWith(color: colors.textPrimary),
                         textScaler: AtchaType.displayScaler(context),
                       ),
                     ),
                   ),
-                  AtchaIconButton(
-                    icon: AtchaIcons.bookmark,
-                    style: AtchaIconButtonStyle.glass,
-                    semanticLabel: l10n.discussSaved,
-                    onPressed: () => context.push(Routes.saved),
-                  ),
+                  if (!stacked) ...[
+                    const SizedBox(width: AtchaSpace.md),
+                    const ExcludeSemantics(
+                      child: SizedBox(
+                        key: ValueKey('discuss-art'),
+                        width: 88,
+                        height: 72,
+                        child: CatalogArt(
+                          CatalogVisual.conversation,
+                          maxHeight: 72,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: AtchaSpace.md),
+              if (stacked) ...[
+                lead,
+                const SizedBox(height: AtchaSpace.md),
+                Align(alignment: Alignment.centerLeft, child: saved),
+              ] else
+                Row(
+                  children: [
+                    Expanded(child: lead),
+                    const SizedBox(width: AtchaSpace.md),
+                    saved,
+                  ],
+                ),
+            ],
+          ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AtchaSpace.lg),
         SegmentedControl<DiscussionFilter>(
           segments: [
             for (final f in DiscussionFilter.values)

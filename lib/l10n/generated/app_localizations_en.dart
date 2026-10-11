@@ -5264,7 +5264,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxOther => 'Something new happened';
 
   @override
-  String get strengthenTitle => 'How does this strengthen your relationship?';
+  String get strengthenTitle =>
+      'How does this activity help strengthen your relationship?';
+
+  @override
+  String get strengthenBrief => 'In short';
+
+  @override
+  String get strengthenHelps => 'How it helps';
+
+  @override
+  String get strengthenSource => 'Article / source';
 
   @override
   String get strengthenSays => 'What the research says';

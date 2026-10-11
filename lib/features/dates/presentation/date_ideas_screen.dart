@@ -122,12 +122,27 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       slivers: [
         SliverList.list(
           children: [
-            const AtchaHeroArt(
-              AtchaArtwork.ideasHero,
-              heightFraction: 0.2,
-              maxHeight: 160,
+            // Title left, a small scene right: the Anılar / Konuş header.
+            Row(
+              children: [
+                Expanded(
+                  child: AtchaPageTitle(
+                    title: l10n.ideasTitle,
+                    lead: l10n.ideasLead,
+                  ),
+                ),
+                if (MediaQuery.textScalerOf(context).scale(13) <= 19.5) ...[
+                  const SizedBox(width: AtchaSpace.md),
+                  const ExcludeSemantics(
+                    child: SizedBox(
+                      width: 88,
+                      height: 80,
+                      child: AtchaArt(AtchaArtwork.ideasHero, maxHeight: 80),
+                    ),
+                  ),
+                ],
+              ],
             ),
-            AtchaPageTitle(title: l10n.ideasTitle, lead: l10n.ideasLead),
             const SizedBox(height: AtchaSpace.xl),
             Align(
               child: ConstrainedBox(
@@ -541,8 +556,11 @@ class _TilesRow<T> extends _MosaicRow<T> {
 }
 
 class _WideRow<T> extends _MosaicRow<T> {
-  const _WideRow(this.item);
+  const _WideRow(this.item, {this.mirrored = false});
   final T item;
+
+  /// Art on the right: wide cards alternate sides so the page stays even.
+  final bool mirrored;
 }
 
 class _LockedRow<T> extends _MosaicRow<T> {
@@ -580,27 +598,37 @@ List<_MosaicRow<T>> _plan<T>(
   required int columns,
   required bool phone,
   required int lockedAt,
+  double Function(T)? tone,
 }) {
   final rows = <_MosaicRow<T>>[];
-  var i = 0;
+  final rest = [...items];
+  final take = phone ? 2 : columns;
+  final balancer = tone == null ? null : ToneBalancer<T>(tone, columns: take);
+  var placed = 0;
   var pattern = 0;
+  var wide = 0;
   var placedLocked = lockedAt < 0;
-  while (i < items.length) {
-    if (!placedLocked && i >= lockedAt) {
+  while (rest.isNotEmpty) {
+    if (!placedLocked && placed >= lockedAt) {
       rows.add(_LockedRow<T>());
       placedLocked = true;
       continue;
     }
     if (phone && pattern == 2) {
-      rows.add(_WideRow<T>(items[i]));
-      i += 1;
+      rows.add(_WideRow<T>(rest.removeAt(0), mirrored: wide.isOdd));
+      wide += 1;
+      placed += 1;
     } else {
-      final take = phone ? 2 : columns;
-      var end = math.min(i + take, items.length);
+      var n = math.min(take, rest.length);
       // A row stops at the invitation, so it lands after exactly lockedAt.
-      if (!placedLocked && lockedAt > i && lockedAt < end) end = lockedAt;
-      rows.add(_TilesRow<T>(items.sublist(i, end), take));
-      i = end;
+      if (!placedLocked && lockedAt > placed && lockedAt < placed + n) {
+        n = lockedAt - placed;
+      }
+      final row = balancer == null
+          ? [for (var k = 0; k < n; k++) rest.removeAt(0)]
+          : balancer.take(rest, n);
+      rows.add(_TilesRow<T>(row, take));
+      placed += n;
     }
     pattern = (pattern + 1) % 3;
   }
@@ -640,11 +668,13 @@ class _IdeaMosaic extends StatelessWidget {
                 minTileWidth: 200,
               )
             : 2;
+        final variant = context.colors.variant;
         final rows = _plan<DateIdea>(
           ideas,
           columns: columns,
           phone: !wide,
           lockedAt: locked > 0 ? lockedAt : -1,
+          tone: (i) => dateIdeaTone(i, variant),
         );
         return SliverList.separated(
           itemCount: rows.length,
@@ -667,8 +697,9 @@ class _IdeaMosaic extends StatelessWidget {
       count: locked,
       onPressed: () => context.push(Routes.premium(source: 'ideas')),
     ),
-    _WideRow(item: final idea) => _WideIdea(
+    _WideRow(item: final idea, :final mirrored) => _WideIdea(
       idea: idea,
+      mirrored: mirrored,
       saved: saved.contains(idea.id),
       onToggle: () => onToggle(idea.id),
       onOpen: () => onOpen(idea),
@@ -697,9 +728,11 @@ class _WideIdea extends StatelessWidget {
     required this.saved,
     required this.onToggle,
     required this.onOpen,
+    this.mirrored = false,
   });
 
   final DateIdea idea;
+  final bool mirrored;
   final bool saved;
   final VoidCallback onToggle;
   final VoidCallback onOpen;
@@ -721,6 +754,11 @@ class _WideIdea extends StatelessWidget {
           builder: (context, state) => IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              textDirection: mirrored
+                  ? (Directionality.of(context) == TextDirection.ltr
+                        ? TextDirection.rtl
+                        : TextDirection.ltr)
+                  : null,
               children: [
                 SizedBox(
                   width: 128,
@@ -732,9 +770,9 @@ class _WideIdea extends StatelessWidget {
                 const SizedBox(width: AtchaSpace.lg),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(
+                    padding: EdgeInsets.only(
                       top: AtchaSpace.xs,
-                      right: AtchaSpace.x2l,
+                      right: mirrored ? 0 : AtchaSpace.x2l,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

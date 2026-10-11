@@ -33,61 +33,64 @@ void main() {
     expect(Uri.parse(e.url!).scheme, 'https');
   });
   for (final theme in AtchaThemeVariant.values) {
-    testWidgets(
-      '${theme.name}: link stays secondary; sheet scrolls at 360px/2x',
-      (tester) async {
-        final repo = FakeSetEvidenceRepository()..rows['item'] = evidence();
-        await pumpScreen(
-          tester,
-          ProviderScope(
-            overrides: [setEvidenceRepositoryProvider.overrideWithValue(repo)],
-            child: const Scaffold(
-              body: Padding(
-                padding: EdgeInsets.all(24),
-                child: StrengthenLink(itemId: 'item'),
-              ),
+    testWidgets('${theme.name}: one closed box; sheet scrolls at 360px/2x', (
+      tester,
+    ) async {
+      final repo = FakeSetEvidenceRepository()..rows['item'] = evidence();
+      await pumpScreen(
+        tester,
+        ProviderScope(
+          overrides: [setEvidenceRepositoryProvider.overrideWithValue(repo)],
+          child: const Scaffold(
+            body: Padding(
+              padding: EdgeInsets.all(24),
+              child: StrengthenLink(itemId: 'item'),
             ),
           ),
-          variant: theme,
-          device: AtchaDevice.small,
-          textScale: 2,
-        );
-        await tester.pumpAndSettle();
-        final link = find.byKey(const ValueKey('strengthen-item'));
-        expect(link, findsOneWidget);
-        expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
-        final launches = <MethodCall>[];
-        const channel = MethodChannel('plugins.flutter.io/url_launcher');
-        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        ),
+        variant: theme,
+        device: AtchaDevice.small,
+        textScale: 2,
+      );
+      await tester.pumpAndSettle();
+      final link = find.byKey(const ValueKey('strengthen-item'));
+      expect(link, findsOneWidget);
+      expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
+      // Closed by default: only the question, no research text or source.
+      expect(find.text('Reis & Shaver (1988)'), findsNothing);
+      final launches = <MethodCall>[];
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+        call,
+      ) async {
+        launches.add(call);
+        return true;
+      });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
           channel,
-          (call) async {
-            launches.add(call);
-            return true;
-          },
-        );
-        addTearDown(
-          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-            channel,
-            null,
-          ),
-        );
-        await tester.tap(find.text('Reis & Shaver (1988)'));
-        await tester.pumpAndSettle();
-        expect(find.text('Araştırma ne diyor'), findsNothing);
-        await tester.ensureVisible(find.text('Makaleyi aç'));
-        await tester.pumpAndSettle();
-        expect(find.text('Reis & Shaver (1988)'), findsNWidgets(2));
-        await tester.tap(find.text('Makaleyi aç'));
-        await tester.pumpAndSettle();
-        expect(launches.single.method, 'launch');
-        final arguments = (launches.single.arguments as Map)
-            .cast<String, Object?>();
-        expect(arguments['url'], evidence().url);
-        expect(arguments['useWebView'], isFalse);
-        expect(arguments['useSafariVC'], isFalse);
-        expect(tester.takeException(), isNull);
-      },
-    );
+          null,
+        ),
+      );
+      await tester.tap(
+        find.text('Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('KISACA'), findsOneWidget);
+      expect(find.text('NASIL YARDIM EDİYOR'), findsOneWidget);
+      await tester.ensureVisible(find.text('Makaleyi aç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reis & Shaver (1988)'), findsOneWidget);
+      await tester.tap(find.text('Makaleyi aç'));
+      await tester.pumpAndSettle();
+      expect(launches.single.method, 'launch');
+      final arguments = (launches.single.arguments as Map)
+          .cast<String, Object?>();
+      expect(arguments['url'], evidence().url);
+      expect(arguments['useWebView'], isFalse);
+      expect(arguments['useSafariVC'], isFalse);
+      expect(tester.takeException(), isNull);
+    });
   }
   testWidgets('an unmapped custom question has no evidence link', (
     tester,

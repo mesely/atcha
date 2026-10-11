@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
 import '../../../../question/domain/answer_rules.dart';
-import '../../../../question/presentation/widgets/strengthen_link.dart';
 import '../../play_format.dart';
 import 'round_look.dart';
 
@@ -39,9 +38,6 @@ class RoundTurn {
 
   /// Quick-fire families send without a button; null when a button sends.
   final VoidCallback? onCommit;
-
-  Widget evidence({bool onPaper = false}) =>
-      StrengthenLink(itemId: item.id, onPaper: onPaper);
 
   String prompt(BuildContext context) => localized(context, item.prompt);
 

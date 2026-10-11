@@ -149,6 +149,14 @@ class DateIdeasData {
   }
 }
 
+/// Ideas taken out of browsing because no artwork represents them well.
+/// A couple who already saved or planned one still keeps it.
+const retiredDateIdeas = {
+  'di_tek_cicek',
+  'di_bitki_buyutun',
+  'di_kucuk_tohum_takas',
+};
+
 LocalizedText dateIdeaDisplayTitle(String id, LocalizedText original) {
   const titles = <String, (String, String)>{
     'di_iki_masalci': (

@@ -11,7 +11,8 @@ import '../play_format.dart';
 import 'play_visuals.dart';
 
 /// A theme as an image-led card: the pack's object on its tinted panel,
-/// the title and one line of meta underneath (bare type, no box).
+/// the title underneath (bare type, no box). No counts: a topic is a
+/// mood to pick, not a quantity.
 class ThemeCard extends StatelessWidget {
   const ThemeCard({super.key, required this.pack, required this.onPressed});
 
@@ -24,14 +25,10 @@ class ThemeCard extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, pack.title);
-    final meta = pack.questionCount > 0
-        ? l10n.themeQuestions(pack.questionCount)
-        : '${pack.guideCount} ${Localizations.localeOf(context).languageCode == 'en' ? 'journeys' : 'yolculuk'}';
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
         title,
-        meta,
         if (pack.locked) l10n.playLockedPremium,
       ].join(', '),
       excludeChildSemantics: true,
@@ -65,13 +62,6 @@ class ThemeCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: type.headline.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: AtchaSpace.xxs),
-          Text(
-            meta,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: type.footnote.copyWith(color: colors.textTertiary),
           ),
         ],
       ),

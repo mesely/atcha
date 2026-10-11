@@ -49,7 +49,12 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
       ).wait;
       final plans = [for (final r in saved) DatePlan.fromJson(r)];
       return DateIdeasData(
-        ideas: [for (final r in ideas) DateIdea.fromJson(r)],
+        ideas: [
+          for (final r in ideas)
+            if (!retiredDateIdeas.contains(r['id']) ||
+                plans.any((p) => p.ideaId == r['id']))
+              DateIdea.fromJson(r),
+        ],
         saved: {for (final p in plans) p.ideaId},
         plans: {for (final p in plans) p.ideaId: p},
       );

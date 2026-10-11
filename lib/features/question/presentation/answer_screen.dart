@@ -34,7 +34,6 @@ import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
-import 'widgets/strengthen_link.dart';
 import 'widgets/why_this_question.dart';
 
 /// How often a locked item re-checks whether the partner answered.
@@ -838,7 +837,6 @@ class _FaceHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              if (itemId != null) StrengthenLink(itemId: itemId!),
             ],
           ),
         ),

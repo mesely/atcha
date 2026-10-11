@@ -56,8 +56,6 @@ class DiscussionResult extends StatelessWidget {
           ),
           const SizedBox(height: 8),
         ],
-        if (s.myAnswered > 0 && !s.partnerDone && !s.revealed)
-          ActivityNudge(activityId: s.id),
         Semantics(
           header: true,
           child: Text(
@@ -91,7 +89,6 @@ class DiscussionResult extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AtchaSpace.lg),
-        if (single) StrengthenLink(itemId: detail.items.first.item.id),
         if (single)
           _SingleResult(
             entry: detail.items.first,
@@ -109,6 +106,13 @@ class DiscussionResult extends StatelessWidget {
               partnerName: partnerName,
             ),
           ],
+        // The activity page's one evidence box, right above Dürt.
+        if (detail.items.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          StrengthenLink(itemId: detail.items.first.item.id),
+        ],
+        if (s.myAnswered > 0 && !s.partnerDone && !s.revealed)
+          ActivityNudge(activityId: s.id),
       ],
     );
   }
@@ -370,7 +374,6 @@ class _RoundRow extends StatelessWidget {
             ],
           ],
         ),
-        StrengthenLink(itemId: item.id),
         const SizedBox(height: AtchaSpace.sm),
         Padding(
           padding: const EdgeInsets.only(left: AtchaSpace.xl),

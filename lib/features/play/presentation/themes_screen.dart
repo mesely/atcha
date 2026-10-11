@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 
 import '../domain/pack_catalog.dart';
@@ -102,6 +103,9 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
         AtchaGrid(
           minTileWidth: 150,
           runSpacing: AtchaSpace.xl,
+          tones: [
+            for (final p in packs) topicTone(p.id, context.colors.variant),
+          ],
           children: [
             for (final p in packs)
               ThemeCard(

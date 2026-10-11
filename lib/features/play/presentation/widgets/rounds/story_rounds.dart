@@ -80,7 +80,6 @@ class FlagsComposer extends StatelessWidget {
                       style: type.title2.copyWith(color: colors.onPaper),
                       textScaler: AtchaType.displayScaler(context),
                     ),
-                    turn.evidence(onPaper: true),
                   ],
                 ),
               ),
@@ -275,7 +274,6 @@ class ScenarioComposer extends StatelessWidget {
           question ?? l10n.roundScenarioYou,
           style: type.title3.copyWith(color: colors.textPrimary),
         ),
-        turn.evidence(),
         const SizedBox(height: AtchaSpace.lg),
         _Paths(turn: turn, ink: world.ink),
       ],
@@ -533,7 +531,6 @@ class GuessComposer extends StatelessWidget {
           style: type.title2.copyWith(color: colors.textPrimary),
           textScaler: AtchaType.displayScaler(context),
         ),
-        if (turn.item.format != AnswerFormat.who) turn.evidence(),
         const SizedBox(height: AtchaSpace.xl),
         switch (turn.item.format) {
           AnswerFormat.scale => GuessMeter(turn: turn),

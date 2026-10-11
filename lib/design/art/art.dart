@@ -5,6 +5,7 @@ library;
 export 'art_licenses.dart' show registerArtLicenses;
 export 'art_object.dart';
 export 'art_palette.dart';
+export 'art_tone.dart';
 export 'atcha_artwork.dart';
 export 'atcha_grain.dart';
 export 'atcha_lottie.dart';

@@ -488,6 +488,10 @@ class _TopicsShelf extends ConsumerWidget {
           AtchaGrid(
             minTileWidth: 150,
             maxColumns: 4,
+            tones: [
+              for (final p in packs.take(4))
+                topicTone(p.id, context.colors.variant),
+            ],
             children: [
               for (final p in packs.take(4))
                 ThemeCard(

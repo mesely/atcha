@@ -143,8 +143,8 @@ class IdeaTile extends StatelessWidget {
   }
 }
 
-/// The featured idea: a wide panel with the object large on the right and
-/// the idea set in type on the left.
+/// The featured idea as one glass card: eyebrow and title beside the art,
+/// then the idea and its meta, all on the card's own inset.
 class IdeaFeatureCard extends StatelessWidget {
   const IdeaFeatureCard({
     super.key,
@@ -174,59 +174,56 @@ class IdeaFeatureCard extends StatelessWidget {
           excludeChildSemantics: true,
           borderRadius: AtchaRadius.xlAll,
           pressScale: context.motion.pressScaleSubtle,
-          builder: (context, state) => ClipRRect(
+          builder: (context, state) => GlassSurface(
             borderRadius: AtchaRadius.xlAll,
-            child: Stack(
+            padding: const EdgeInsets.all(AtchaSpace.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Positioned(
-                  top: AtchaSpace.lg,
-                  right: AtchaSpace.lg,
-                  child: ClipRRect(
-                    borderRadius: AtchaRadius.lgAll,
-                    child: DateIdeaArt(idea, width: 112, maxHeight: 96),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Eyebrow(l10n.ideasFeaturedEyebrow, color: world.ink),
+                          const SizedBox(height: AtchaSpace.sm),
+                          Text(
+                            title,
+                            style: type.title2.copyWith(
+                              color: colors.textPrimary,
+                            ),
+                            textScaler: AtchaType.displayScaler(context),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AtchaSpace.md),
+                    ClipRRect(
+                      borderRadius: AtchaRadius.lgAll,
+                      child: DateIdeaArt(idea, width: 112, maxHeight: 96),
+                    ),
+                  ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AtchaSpace.xl,
-                    AtchaSpace.xl,
-                    AtchaSpace.xl,
-                    AtchaSpace.xl,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Eyebrow(l10n.ideasFeaturedEyebrow, color: world.ink),
-                      const SizedBox(height: AtchaSpace.x5l + AtchaSpace.x2l),
-                      Text(
-                        title,
-                        style: type.title1.copyWith(color: colors.textPrimary),
-                        textScaler: AtchaType.displayScaler(context),
-                      ),
-                      const SizedBox(height: AtchaSpace.sm),
-                      Text(
-                        localized(context, idea.body),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: type.callout.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AtchaSpace.md),
-                      MetaRow(
-                        items: ideaMeta(l10n, idea),
-                        color: colors.textSecondary,
-                      ),
-                    ],
-                  ),
+                const SizedBox(height: AtchaSpace.md),
+                Text(
+                  localized(context, idea.body),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.callout.copyWith(color: colors.textSecondary),
+                ),
+                const SizedBox(height: AtchaSpace.md),
+                MetaRow(
+                  items: ideaMeta(l10n, idea),
+                  color: colors.textSecondary,
                 ),
               ],
             ),
           ),
         ),
         Positioned(
-          top: AtchaSpace.md,
-          right: AtchaSpace.md,
+          top: AtchaSpace.xs,
+          right: AtchaSpace.xs,
           child: IdeaSaveButton(
             saved: saved,
             title: title,

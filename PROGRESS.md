@@ -1,3 +1,21 @@
+# Görsel denge ve etkinlik sayfası — 1.0.4+20 (11 Ekim 2026)
+
+Odaklı devam; tasarım dili (BORDO/GÜNEŞ) ve gezinme korunarak yalnız istenen yüzeyler değişti.
+
+- **Görsel denge:** `tool/assets/art_tones.py` kabul edilmiş orijinallerden her görselin tema bazlı koyuluğunu ölçer → `lib/design/art/art_tone_data.g.dart`. `ToneBalancer` / `balancedOrder` (art_tone.dart) satırda koyu+açık eşler, sütun toplamlarını dengeler; sırayı en fazla 2 öğe ileriden ödünç alarak korur. `AtchaGrid(tones:)` ile Konular ve Keşfet konu rafı; Buluşma mozaiğinde ikili satırlar dengeli, geniş kartlar sırayla görsel solda/sağda. BORDO'da eski sahne görselleri koyu (~0.7), yeni konu hücreleri açık (~0.2) olduğu için dengesizlik buradan geliyordu.
+- **Konular:** kart ve konu detayındaki "N soru" ve oyun satırındaki soru sayısı kaldırıldı.
+- **Buluşma fikirleri:** başlık Anılar düzeninde (başlık solda, küçük görsel sağda); "Bu hafta için" kartı tek cam kart, başlık görselin yanında (eski girintili/boşluklu düzen yok). Görsel eşleme düzeltildi: bike→bisiklet, boardgame→zar, letter→defter+kalem, gift→hediye kutusu, train/car→pusula+yol, map→pinli harita, tea→çay fincanı, tatlı/pizza/kahvaltı→yemek, etkinlik takvimi→takvim; 7 id bazlı düzeltme. Uygun görseli olmayan **3 fikir taramadan kaldırıldı**: di_tek_cicek, di_bitki_buyutun, di_kucuk_tohum_takas (DB silinmedi; kaydeden/planlayan çiftte görünmeye devam eder).
+- **Konuş:** ağır tam genişlik hero yerine Anılar gibi başlık + sağda 88×72 görsel, açıklama satırı ve Kaydedilenler hap düğmesi. Sohbet işlevi değişmedi.
+- **Bu hafta biz → Konular:** tüm zamanlar verisi yerine o haftanın `week.topics` satırları (yalnız count>0), konu görseli + haftalık aynı/farklı barı; tıklanamaz, oyuna götürmez.
+- **Etkinlik kanıtı:** araştırma metni cevap/yolculuk/oyun turu/sonuç satırlarından kaldırıldı. Yalnız etkinlik sonuç sayfasında tek kompakt kutu ("Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?") Dürt'ün hemen üstünde; dokununca Kısaca / Nasıl yardım ediyor / Makale-kaynak.
+- **Dürt:** ortalanmış cam hap düğme (bildirim ikonu), mesaj altında ortalı.
+- Doğrulama: yeni `test/features/polish/continuation20_test.dart` (8) + ilgili polish/weekly/dates/discuss/play/evidence paketleri: 93 test geçti; iki topics golden yeni tasarıma güncellendi; `flutter analyze` temiz. İki tema önizlemeleri `docs/previews/v104-build20-*` incelendi.
+- **Android APK 1.0.4 (20):** `~/Desktop/son/Atcha-HS-1.0.4.apk`, SHA-256 `58271fc5c69e6acd68a950df397a6e3158a66d8f4d7479a569036e64d9bedc5a`; app.atcha.atcha, label Atcha HS, aynı release sertifikası (aa81e6a0…), production Supabase, ONNX yok. Build19 APK `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.4-build19.apk`. Bu turda bağlı Android cihaz yoktu; APK cihaza kurulmadı.
+- **iPhone 1.0.4 (20):** Android cihaz bağlı olmadığından bağlı iPhone 12 güncellendi. Release build (ios-client-defines + ios-usb.xcconfig, nice 20, -jobs 1) başarılı, deep/strict imza geçti; mevcut uygulama üstüne kuruldu, cihaz kaydı 1.0.4 / 20. Açıldı; Runner PID 6293 ~25 sn sonra çalışıyor. Kanıt: /tmp/atcha20-ios-{build.log,install,launch,processes-a,processes-b}.json, tool/.stack/ios-build20-verification.json. Ekranlar cihazda otomatik gezilmedi.
+- Build notları: önceki tur Gradle transforms cache'ini silmişti; canlı daemon eski girdiyi tutuyordu → `gradlew --stop`. R8 1 GB heap'te GC thrashing → 2.5 GB heap ile başarılı. Doğrulanmış build sonrası transforms ve build/app/intermediates yine temizlendi (disk ~0.8→4.3 GiB).
+
+---
+
 # Odaklı devam — 1.0.4+19 iPhone güncellemesi (11 Ekim 2026)
 
 Kullanıcının yeni ekindeki talep uygulanıyor; build18/1.0.4 ve mevcut kirli çalışma korunarak ilerleniyor. Son kullanıcı talebi teslimi 1.0.4 yeni build19 ve bağlı iPhone üzerinde kurulum/açılış doğrulaması olarak düzeltti. Mevcut branch/signing/applicationId korunacak. Ağır işler sıra ile düşük öncelik/tek işçi; Bu geçişte OS widget geliştirmesi yok; önceki kirli çalışma içindeki widget snapshot/sync kodları kullanıcı isteğiyle korunuyor.

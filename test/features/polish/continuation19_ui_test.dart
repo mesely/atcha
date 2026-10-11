@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/dates/domain/date_idea.dart';
@@ -34,7 +35,7 @@ Future<void> capture(WidgetTester tester, String name) async {
         .renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first)
         .toImage(pixelRatio: 1.5);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('docs/previews/v104-build19-$name.png')
+    File('docs/previews/v104-build20-$name.png')
         .writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
@@ -71,11 +72,24 @@ void main() {
         for (var i = 0; i < 4; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
+        // This week's own topics, display-only (no all-time leftovers).
         expect(
           find.text('Birlikte geçirdiğiniz tüm zamanlardan'),
+          findsNothing,
+        );
+        expect(find.byKey(const ValueKey('week-topic-gunluk')), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('week-topic-romantik')),
           findsOneWidget,
         );
-        expect(find.text('31 / 40'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('week-topic-gunluk')),
+            matching: find.byType(AtchaPressable),
+          ),
+          findsNothing,
+        );
+        expect(find.byType(TopicArt), findsNWidgets(2));
         await capture(tester, 'week-topics-${theme.name}');
         await tester.tap(find.text('Öğrendiklerimiz'));
         for (var i = 0; i < 4; i++) {
@@ -199,7 +213,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 50));
         }
         expect(find.byKey(const ValueKey('strengthen-item')), findsOneWidget);
-        expect(find.text(evidence().citation), findsOneWidget);
+        expect(find.text(evidence().citation), findsNothing);
         expect(find.text('Araştırma ne diyor'), findsNothing);
         await capture(tester, 'history-evidence-${theme.name}');
         expect(tester.takeException(), isNull);

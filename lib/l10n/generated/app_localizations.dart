@@ -8291,8 +8291,26 @@ abstract class AppLocalizations {
   /// No description provided for @strengthenTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu, ilişkinizi nasıl güçlendirir?'**
+  /// **'Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'**
   String get strengthenTitle;
+
+  /// No description provided for @strengthenBrief.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısaca'**
+  String get strengthenBrief;
+
+  /// No description provided for @strengthenHelps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl yardım ediyor'**
+  String get strengthenHelps;
+
+  /// No description provided for @strengthenSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Makale / kaynak'**
+  String get strengthenSource;
 
   /// No description provided for @strengthenSays.
   ///

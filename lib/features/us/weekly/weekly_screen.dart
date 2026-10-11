@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
@@ -337,8 +338,8 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           ),
           const SizedBox(height: 20),
         ],
-        if (tab != _WeekTab.overview && reportId == null)
-          WeeklySharedInsights(learned: tab == _WeekTab.learned)
+        if (tab == _WeekTab.learned && reportId == null)
+          const WeeklySharedInsights()
         else if (week == null)
           if (error != null)
             ErrorState(
@@ -356,6 +357,8 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             )
           else
             const SkeletonBox(height: 260, radius: AtchaRadius.lgAll)
+        else if (tab == _WeekTab.topics && reportId == null)
+          _WeekTopics(week)
         else ...[
           PaperCard(
             child: Builder(
@@ -427,6 +430,104 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// This week's topics only (what you both answered since Monday), shown
+/// for reading: each with its art and the week's same/different split.
+/// Deliberately not tappable; the original game lives in Keşfet.
+class _WeekTopics extends StatelessWidget {
+  const _WeekTopics(this.week);
+  final WeekSummary week;
+  @override
+  Widget build(BuildContext c) {
+    final rows = [
+      for (final row in week.topics)
+        if (weekInt(row, 'count') > 0) row,
+    ]..sort((a, b) => weekInt(b, 'count').compareTo(weekInt(a, 'count')));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          wt(c, 'Bu hafta konuştuğunuz konular', 'Topics from this week'),
+          style: c.type.title3.copyWith(color: c.ink),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          weekRange(c, week.start),
+          style: c.type.caption.copyWith(color: c.inkSecondary),
+        ),
+        const SizedBox(height: 16),
+        if (rows.isEmpty)
+          Text(
+            wt(
+              c,
+              'Bu hafta ikinizin de cevapladığı bir konu henüz yok.',
+              'No topic answered by you both this week yet.',
+            ),
+            style: c.type.body.copyWith(color: c.inkSecondary),
+          ),
+        for (final (i, row) in rows.indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          _WeekTopicRow(row),
+        ],
+      ],
+    );
+  }
+}
+
+class _WeekTopicRow extends StatelessWidget {
+  const _WeekTopicRow(this.row);
+  final Map<String, dynamic> row;
+  @override
+  Widget build(BuildContext c) {
+    final id = row['id'] as String?;
+    final same = weekInt(row, 'same'), different = weekInt(row, 'different');
+    final count = weekInt(row, 'count');
+    final open = row.containsKey('open_text')
+        ? weekInt(row, 'open_text')
+        : (count - same - different).clamp(0, count);
+    return GlassSurface(
+      key: ValueKey('week-topic-${id ?? 'custom'}'),
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: SizedBox(
+              width: 76,
+              height: 60,
+              child: id == null
+                  ? const CatalogArt(CatalogVisual.conversation, maxHeight: 60)
+                  : TopicArt(id, width: 76, maxHeight: 60),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  weekTitle(
+                    c,
+                    row['title'],
+                    wt(c, 'Kendi sorularınız', 'Your questions'),
+                  ),
+                  style: c.type.headline.copyWith(color: c.ink),
+                ),
+                const SizedBox(height: 8),
+                WeeklyAlignment(
+                  same: same,
+                  different: different,
+                  openText: open,
+                  compact: true,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

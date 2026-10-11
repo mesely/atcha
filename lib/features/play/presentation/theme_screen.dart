@@ -164,20 +164,10 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         Center(
           child: ClipRRect(
             borderRadius: AtchaRadius.lgAll,
-            child: SizedBox(
-              width: 220,
-              height: 220,
-              child: TopicArt(pack.id),
-            ),
+            child: SizedBox(width: 220, height: 220, child: TopicArt(pack.id)),
           ),
         ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.md),
-        Center(
-          child: Eyebrow.parts([
-            l10n.themeQuestions(pack.questionCount),
-          ], color: world.ink),
-        ),
-        const SizedBox(height: AtchaSpace.sm + 2),
+        const SizedBox(height: AtchaSpace.lg),
         Semantics(
           header: true,
           child: Text(
@@ -281,10 +271,7 @@ class _FamilyRow extends StatelessWidget {
     final colors = context.colors;
     final world = familyWorld(context, game.id);
     final title = localized(context, game.title);
-    final detail = [
-      l10n.themeQuestions(game.questionCount),
-      game.fullRound ? l10n.themeFullRound : l10n.themeShortRound,
-    ].join(' · ');
+    final detail = game.fullRound ? l10n.themeFullRound : l10n.themeShortRound;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: '$title. $detail',

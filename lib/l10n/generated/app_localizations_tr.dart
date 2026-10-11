@@ -5204,7 +5204,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get inboxOther => 'Yeni bir hareket var';
 
   @override
-  String get strengthenTitle => 'Bu, ilişkinizi nasıl güçlendirir?';
+  String get strengthenTitle =>
+      'Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?';
+
+  @override
+  String get strengthenBrief => 'Kısaca';
+
+  @override
+  String get strengthenHelps => 'Nasıl yardım ediyor';
+
+  @override
+  String get strengthenSource => 'Makale / kaynak';
 
   @override
   String get strengthenSays => 'Araştırma ne diyor';

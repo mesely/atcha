@@ -233,41 +233,72 @@ class DateIdeaArt extends StatelessWidget {
   }
 }
 
-CatalogVisual dateVisual(DateIdea idea) => switch (idea.art) {
-  'tennis' || 'sport' => CatalogVisual.sport,
-  'bicycle' => CatalogVisual.bicycle,
-  'picnic' => CatalogVisual.picnic,
-  'mountain' || 'tent' => CatalogVisual.hiking,
-  'coffee' => CatalogVisual.coffee,
-  'film' || 'cinema' || 'movie' || 'ticket' => CatalogVisual.cinema,
-  'beach' || 'sunset' => CatalogVisual.beach,
-  'museum' => CatalogVisual.museum,
-  'theatre' => CatalogVisual.theatre,
-  'dice' || 'puzzle' || 'game' || 'cards' => CatalogVisual.play,
-  'camera' => CatalogVisual.camera,
-  'music' || 'headphones' || 'headphone' || 'dance' => CatalogVisual.music,
-  'palette' || 'craft' || 'cooking_art' => CatalogVisual.craft,
-  'book' || 'library' => CatalogVisual.reading,
-  'spa' || 'bath' || 'bathtub' => CatalogVisual.rest,
-  'food' || 'cooking' || 'restaurant' || 'market' => CatalogVisual.food,
-  'home' => CatalogVisual.home,
-  'videocall' || 'phone' => CatalogVisual.distance,
-  'flower' || 'heart' || 'wine' => CatalogVisual.hearts,
-  'moon' || 'candle' || 'stars' => CatalogVisual.evening,
-  'plant' || 'walk' || 'map' => CatalogVisual.walk,
-  _ =>
-    idea.tags.contains(IdeaTag.uzakMesafe)
-        ? CatalogVisual.distance
-        : idea.tags.contains(IdeaTag.yemek)
-        ? CatalogVisual.food
-        : idea.tags.contains(IdeaTag.kultur)
-        ? CatalogVisual.museum
-        : idea.tags.contains(IdeaTag.romantik)
-        ? CatalogVisual.hearts
-        : idea.tags.contains(IdeaTag.evde)
-        ? CatalogVisual.home
-        : CatalogVisual.walk,
+/// Ideas whose own subject reads better than their shared art key.
+const _dateVisualOverrides = <String, CatalogVisual>{
+  'di_eski_mesajlar': CatalogVisual.distance,
+  'di_ucretsiz_etkinlik': CatalogVisual.calendar,
+  'di_iki_masalci': CatalogVisual.journal,
+  'di_salonda_kamp': CatalogVisual.evening,
+  'di_gun_batimi_yuruyusu': CatalogVisual.walk,
+  'di_feribot_molasi': CatalogVisual.beach,
+  'di_esya_silueti': CatalogVisual.play,
+  // Retired from browsing (no fitting art); only shown if already saved.
+  'di_tek_cicek': CatalogVisual.gratitude,
+  'di_bitki_buyutun': CatalogVisual.home,
+  'di_kucuk_tohum_takas': CatalogVisual.home,
 };
+
+CatalogVisual dateVisual(DateIdea idea) =>
+    _dateVisualOverrides[idea.id] ??
+    switch (idea.art) {
+      'tennis' || 'sport' => CatalogVisual.sport,
+      'bicycle' || 'bike' => CatalogVisual.bicycle,
+      'picnic' => CatalogVisual.picnic,
+      'mountain' || 'tent' => CatalogVisual.hiking,
+      'coffee' || 'tea' => CatalogVisual.coffee,
+      'film' || 'cinema' || 'movie' || 'ticket' => CatalogVisual.cinema,
+      'beach' || 'sunset' => CatalogVisual.beach,
+      'museum' => CatalogVisual.museum,
+      'theatre' => CatalogVisual.theatre,
+      'dice' ||
+      'puzzle' ||
+      'game' ||
+      'cards' ||
+      'boardgame' => CatalogVisual.play,
+      'camera' => CatalogVisual.camera,
+      'music' || 'headphones' || 'headphone' || 'dance' => CatalogVisual.music,
+      'palette' || 'craft' || 'cooking_art' => CatalogVisual.craft,
+      'book' || 'library' => CatalogVisual.reading,
+      'letter' => CatalogVisual.journal,
+      'gift' => CatalogVisual.gratitude,
+      'spa' || 'bath' || 'bathtub' => CatalogVisual.rest,
+      'food' ||
+      'cooking' ||
+      'restaurant' ||
+      'market' ||
+      'breakfast' ||
+      'pizza' ||
+      'dessert' => CatalogVisual.food,
+      'home' => CatalogVisual.home,
+      'videocall' || 'phone' => CatalogVisual.distance,
+      'flower' || 'heart' || 'wine' || 'sparkles' => CatalogVisual.hearts,
+      'moon' || 'candle' || 'stars' => CatalogVisual.evening,
+      'map' => CatalogVisual.planning,
+      'train' || 'car' => CatalogVisual.future,
+      'plant' || 'walk' => CatalogVisual.walk,
+      _ =>
+        idea.tags.contains(IdeaTag.uzakMesafe)
+            ? CatalogVisual.distance
+            : idea.tags.contains(IdeaTag.yemek)
+            ? CatalogVisual.food
+            : idea.tags.contains(IdeaTag.kultur)
+            ? CatalogVisual.museum
+            : idea.tags.contains(IdeaTag.romantik)
+            ? CatalogVisual.hearts
+            : idea.tags.contains(IdeaTag.evde)
+            ? CatalogVisual.home
+            : CatalogVisual.walk,
+    };
 
 String? datePrimaryIdentity(CatalogVisual visual) => switch (visual) {
   CatalogVisual.hearts => 'date:romance',
