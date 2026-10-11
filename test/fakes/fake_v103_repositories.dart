@@ -3,6 +3,9 @@ import 'package:atcha/features/inbox/domain/inbox_entry.dart';
 import 'package:atcha/features/question/data/set_evidence_repository.dart';
 
 class FakeInboxRepository implements InboxRepository {
+  @override
+  Future<void> complete(InboxEntry entry) async {}
+
   List<InboxEntry> rows = [];
   int unseen = 0;
   int reads = 0;

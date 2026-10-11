@@ -27,49 +27,40 @@ class StrengthenLink extends ConsumerWidget {
     final colors = context.colors;
     final ink = onPaper ? colors.onPaperSecondary : colors.textSecondary;
     final label = context.l10n.strengthenTitle;
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: AtchaPressable(
-        key: ValueKey('strengthen-$itemId'),
-        semanticLabel: label,
-        onPressed: () => unawaited(
-          showAtchaBottomSheet<void>(
-            context,
-            title: label,
-            builder: (_) => UncontrolledProviderScope(
-              container: ProviderScope.containerOf(context),
-              child: StrengthenSheet(itemId: itemId),
+    final lang = Localizations.localeOf(context).languageCode;
+    final explanation = conciseEvidence(evidence.pick(evidence.applies, lang));
+    return Padding(
+      key: ValueKey('strengthen-$itemId'),
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(explanation, style: context.type.footnote.copyWith(color: ink)),
+          const SizedBox(height: 6),
+          AtchaPressable(
+            semanticLabel: label,
+            onPressed: () => unawaited(
+              showAtchaBottomSheet<void>(
+                context,
+                title: label,
+                builder: (_) => UncontrolledProviderScope(
+                  container: ProviderScope.containerOf(context),
+                  child: StrengthenSheet(itemId: itemId),
+                ),
+              ),
             ),
-          ),
-        ),
-        builder: (context, state) => ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  AtchaIcons.sparkle,
-                  size: AtchaIcons.scaled(context, 16),
+            builder: (c, state) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                evidence.citation,
+                style: c.type.caption.copyWith(
                   color: ink,
+                  decoration: TextDecoration.underline,
                 ),
-                const SizedBox(width: AtchaSpace.xs),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: context.type.footnote.copyWith(
-                      color: ink,
-                      fontWeight: FontWeight.w600,
-                      decoration: TextDecoration.underline,
-                      decorationColor: ink.withValues(alpha: 0.4),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -87,7 +78,6 @@ class StrengthenSheet extends ConsumerWidget {
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
     final body = type.subhead.copyWith(color: colors.textSecondary);
-    final heading = type.headline.copyWith(color: colors.textPrimary);
     return ref
         .watch(setEvidenceProvider(itemId))
         .when(
@@ -103,18 +93,8 @@ class StrengthenSheet extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(l10n.strengthenSays, style: heading),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(e.pick(e.summary, lang), style: body),
-                  const SizedBox(height: AtchaSpace.lg),
-                  Text(l10n.strengthenHere, style: heading),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(e.pick(e.applies, lang), style: body),
-                  const SizedBox(height: AtchaSpace.lg),
-                  Text(l10n.strengthenLimits, style: heading),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(e.pick(e.limits, lang), style: body),
-                  const SizedBox(height: AtchaSpace.lg),
+                  Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
+                  const SizedBox(height: AtchaSpace.md),
                   Text(
                     e.citation,
                     style: type.footnote.copyWith(
@@ -133,11 +113,6 @@ class StrengthenSheet extends ConsumerWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(height: AtchaSpace.md),
-                  Text(
-                    l10n.strengthenNote,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
                 ],
               ),
             );
@@ -158,3 +133,7 @@ Future<void> _openArticle(BuildContext context, String url) async {
     Toast.show(context, context.l10n.failureUnknown, kind: ToastKind.error);
   }
 }
+
+/// Two natural sentences at most; attribution remains separate.
+String conciseEvidence(String text) =>
+    text.trim().split(RegExp(r'(?<=[.!?])\s+')).take(2).join(' ');

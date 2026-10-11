@@ -27,10 +27,11 @@ bool shouldShowConnectedMoment({
   return !age.isNegative && age < connectedMomentWindow;
 }
 
-/// Whole days from [start] to [today], by calendar date (immune to DST).
+/// Relationship calendar day: start is day 1; future dates are 0.
+/// Inputs are calendar dates, not elapsed durations (immune to DST).
 int daysTogether(DateTime start, DateTime today) {
   final a = DateTime.utc(start.year, start.month, start.day);
   final b = DateTime.utc(today.year, today.month, today.day);
   final days = b.difference(a).inDays;
-  return days < 0 ? 0 : days;
+  return days < 0 ? 0 : days + 1;
 }

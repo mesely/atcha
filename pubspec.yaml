@@ -1,7 +1,7 @@
 name: atcha
 description: "ATCHA — iki kişilik, özel bir alan. Her gün biraz daha yakın."
 publish_to: 'none'
-version: 1.0.3+11
+version: 1.0.4+19
 
 environment:
   sdk: ^3.13.4
@@ -48,6 +48,8 @@ dev_dependencies:
   mocktail: ^1.0.5
 
 flutter:
+  config:
+    enable-swift-package-manager: false
   uses-material-design: true
   generate: true
 
@@ -69,6 +71,17 @@ flutter:
     - assets/atcha/premium/
     - assets/atcha/saved/
     - assets/atcha/today/
+    - assets/atcha/topics/
+    - assets/atcha/catalog/scenes_1.jpeg
+    - assets/atcha/catalog/scenes_2.jpeg
+    - assets/atcha/catalog/scenes_3.jpeg
+    - assets/atcha/catalog/scenes_4.jpeg
+    - assets/atcha/catalog/scenes_5.jpeg
+    - assets/atcha/catalog/scenes_6.jpeg
+    - assets/atcha/catalog/scenes_7.jpeg
+    - assets/atcha/catalog/conversation_red.jpeg
+    - assets/atcha/catalog/conversation_sun.jpeg
+    - assets/atcha/catalog/unique/
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-Fraunces.txt
 

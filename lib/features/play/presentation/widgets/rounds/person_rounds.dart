@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
+import '../../../../session/presentation/avatar_providers.dart';
 import 'round_stage.dart';
 import 'round_turn.dart';
 
@@ -31,7 +32,7 @@ class PredictComposer extends StatelessWidget {
                 RoundStepLabel(
                   label: l10n.roundStepYou,
                   color: colors.onPaperSecondary,
-                  leading: Avatar(initial: turn.myName, size: 22),
+                  leading: SessionAvatar(initial: turn.myName, size: 22),
                 ),
                 const SizedBox(height: AtchaSpace.lg),
                 Padding(
@@ -367,7 +368,7 @@ class _Person extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Avatar(initial: name, role: role, size: size),
+                      SessionAvatar(initial: name, role: role, size: size),
                       if (!compact)
                         Positioned(
                           top: -AtchaSpace.x2l,

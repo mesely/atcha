@@ -78,6 +78,7 @@ async function deliver(
       coupleDay: row.couple_day,
       resourceType: row.resource_type,
       resourceId: row.resource_id,
+      weekStats: row.week_stats,
     });
     results.push(r);
     if (r === 'invalid') dead.push(t.token);

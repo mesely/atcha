@@ -8,11 +8,13 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/photo_picker.dart';
 import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
+import 'plan_memory_import.dart';
 import 'widgets/memory_category.dart';
 import 'widgets/memory_photos.dart';
 
@@ -67,6 +69,99 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   void _edit(MemoryDraft Function(MemoryDraft d) change) {
     final s = ref.read(memoryEditorProvider(widget.memoryId)).value;
     if (s != null) _controller.edit(change(s.draft));
+  }
+
+  Future<void> _importPlan() async {
+    final planId = await showAtchaBottomSheet<String>(
+      context,
+      title: 'Planlardan aktar',
+      builder: (c) => UncontrolledProviderScope(
+        container: ProviderScope.containerOf(context),
+        child: Consumer(
+          builder: (c, ref, _) {
+            final async = ref.watch(dateIdeasProvider);
+            final data = async.value;
+            if (data == null) {
+              return async.hasError
+                  ? ErrorState(
+                      message: mapError(async.error!).message(c.l10n),
+                      onRetry: () => ref.invalidate(dateIdeasProvider),
+                    )
+                  : const Center(child: AtchaSpinner());
+            }
+            final plans = data.plans.values.toList()
+              ..sort(
+                (a, b) => (b.updatedAt ?? DateTime(1970)).compareTo(
+                  a.updatedAt ?? DateTime(1970),
+                ),
+              );
+            return ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 440),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (plans.isEmpty)
+                      Text(
+                        'Henüz kaydettiğiniz bir plan yok.',
+                        style: c.type.body.copyWith(color: c.inkSecondary),
+                      ),
+                    for (final p in plans)
+                      if (data.idea(p.ideaId) case final idea?)
+                        AtchaListTile(
+                          title: idea.title.resolve(
+                            Localizations.localeOf(c).languageCode,
+                          ),
+                          subtitle: p.venue,
+                          onPressed: () => Navigator.of(c).pop(p.planId),
+                        ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    if (planId == null || !mounted) return;
+    final data = ref.read(dateIdeasProvider).value;
+    final plan = data?.planById(planId);
+    final idea = plan == null ? null : data?.idea(plan.ideaId);
+    if (plan == null || idea == null) return;
+    final current = ref.read(memoryEditorProvider(widget.memoryId)).value;
+    if (current == null || current.saving) return;
+    final draft = memoryFromPlan(
+      idea,
+      plan,
+      Localizations.localeOf(context).languageCode,
+      ref.read(clockProvider)(),
+    );
+    _controller.edit(
+      current.draft.copyWith(
+        title: draft.title,
+        happenedOn: draft.happenedOn,
+        locationLabel: draft.locationLabel,
+        category: draft.category,
+      ),
+    );
+    _title.text = draft.title;
+    _location.text = draft.locationLabel;
+    if (plan.photoPath == null || !current.canAddPhotos) return;
+    setState(() => _picking = true);
+    try {
+      final bytes = await ref.read(planPhotoImportProvider)(plan.photoPath!);
+      final photo = await ref.read(photoProcessorProvider).process(bytes);
+      if (mounted) _controller.addPhotos([photo]);
+    } on Object {
+      if (mounted) {
+        setState(
+          () => _notice = 'Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
   }
 
   Future<void> _pickDate(MemoryDraft draft) async {
@@ -238,6 +333,16 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
               ),
         children: [
           AtchaPageTitle(title: title),
+          if (widget.memoryId == null) ...[
+            const SizedBox(height: 12),
+            AtchaButton.secondary(
+              key: const ValueKey('import-plan'),
+              label: 'Planlardan aktar',
+              icon: AtchaIcons.anniversary,
+              loading: _picking,
+              onPressed: s.saving || _picking ? null : _importPlan,
+            ),
+          ],
           const SizedBox(height: AtchaSpace.x2l),
           AtchaTextField(
             controller: _title,

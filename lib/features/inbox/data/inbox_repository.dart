@@ -15,12 +15,30 @@ abstract interface class InboxRepository {
 
   /// The inbox was opened: everything so far is seen.
   Future<void> markSeen();
+
+  /// A destination was visited; the server keeps unfinished answer tasks.
+  Future<void> complete(InboxEntry entry);
 }
 
 class SupabaseInboxRepository implements InboxRepository {
   SupabaseInboxRepository(this._client);
 
   final SupabaseClient _client;
+
+  @override
+  Future<void> complete(InboxEntry entry) async {
+    try {
+      await _client.rpc<Object?>(
+        'complete_inbox_entry',
+        params: {
+          'p_id': entry.id,
+          'p_event_at': entry.createdAt.toUtc().toIso8601String(),
+        },
+      );
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
 
   @override
   Future<List<InboxEntry>> list({InboxEntry? after, int limit = 30}) async {

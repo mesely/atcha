@@ -71,12 +71,12 @@ void main() {
             null,
           ),
         );
-        await tester.tap(link);
+        await tester.tap(find.text('Reis & Shaver (1988)'));
         await tester.pumpAndSettle();
-        expect(find.text('Araştırma ne diyor'), findsOneWidget);
+        expect(find.text('Araştırma ne diyor'), findsNothing);
         await tester.ensureVisible(find.text('Makaleyi aç'));
         await tester.pumpAndSettle();
-        expect(find.text('Reis & Shaver (1988)'), findsOneWidget);
+        expect(find.text('Reis & Shaver (1988)'), findsNWidgets(2));
         await tester.tap(find.text('Makaleyi aç'));
         await tester.pumpAndSettle();
         expect(launches.single.method, 'launch');

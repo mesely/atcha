@@ -13,16 +13,10 @@ import 'play_visuals.dart';
 /// A theme as an image-led card: the pack's object on its tinted panel,
 /// the title and one line of meta underneath (bare type, no box).
 class ThemeCard extends StatelessWidget {
-  const ThemeCard({
-    super.key,
-    required this.pack,
-    required this.onPressed,
-    this.panelHeight = 132,
-  });
+  const ThemeCard({super.key, required this.pack, required this.onPressed});
 
   final ThemePack pack;
   final VoidCallback onPressed;
-  final double panelHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +24,9 @@ class ThemeCard extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, pack.title);
-    final meta = playToneLabel(l10n, pack.tone);
+    final meta = pack.questionCount > 0
+        ? l10n.themeQuestions(pack.questionCount)
+        : '${pack.guideCount} ${Localizations.localeOf(context).languageCode == 'en' ? 'journeys' : 'yolculuk'}';
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
@@ -45,20 +41,22 @@ class ThemeCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            height: panelHeight,
-            child: ArtPanel(
-              object: AtchaObject.forPack(pack.id),
-              world: context.colors.family(AtchaFamily.predict),
-              objectSize: panelHeight * 0.86,
-              glyph: true,
-              child: pack.locked
-                  ? const Positioned(
-                      top: AtchaSpace.sm,
-                      right: AtchaSpace.sm,
-                      child: LockBadge(),
-                    )
-                  : null,
+          AspectRatio(
+            aspectRatio: 1.65,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRRect(
+                  borderRadius: AtchaRadius.lgAll,
+                  child: TopicArt(pack.id),
+                ),
+                if (pack.locked)
+                  const Positioned(
+                    top: AtchaSpace.sm,
+                    right: AtchaSpace.sm,
+                    child: LockBadge(),
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: AtchaSpace.sm + 2),
@@ -127,6 +125,14 @@ class GuideCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
             children: [
+              ClipRRect(
+                borderRadius: AtchaRadius.smAll,
+                child: AspectRatio(
+                  aspectRatio: 1.5,
+                  child: GuideArt(guide.id, guide.category, guide.art),
+                ),
+              ),
+              const SizedBox(height: AtchaSpace.md),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -136,16 +142,6 @@ class GuideCard extends StatelessWidget {
                       child: Text(
                         category.toUpperCase(),
                         style: type.overline.copyWith(color: colors.roseDeep),
-                      ),
-                    ),
-                  ),
-                  ExcludeSemantics(
-                    child: Transform.translate(
-                      offset: const Offset(0, -AtchaSpace.xs),
-                      child: ObjectGlyph(
-                        guideObject(guide.art, guide.category),
-                        size: 40,
-                        onPaper: true,
                       ),
                     ),
                   ),

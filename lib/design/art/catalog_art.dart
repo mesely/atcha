@@ -1,0 +1,339 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../features/dates/domain/date_idea.dart';
+import '../../features/guides/domain/guide.dart';
+import '../design.dart';
+import 'catalog_scene_data.g.dart';
+import 'unique_primary_data.g.dart';
+
+export 'unique_primary_data.g.dart' show uniquePrimaryCells;
+
+// Gemini originals are preserved. Full scene cells cover their viewport;
+// no background keying or separate side-panel colors are applied.
+enum CatalogVisual {
+  journal,
+  play,
+  hearts,
+  camera,
+  future,
+  wallet,
+  family,
+  home,
+  distance,
+  gratitude,
+  repair,
+  jealousy,
+  boundaries,
+  career,
+  wedding,
+  sport,
+  coffee,
+  cinema,
+  beach,
+  museum,
+  listening,
+  evening,
+  planning,
+  conversation,
+  calendar,
+  bicycle,
+  picnic,
+  hiking,
+  food,
+  music,
+  craft,
+  reading,
+  rest,
+  walk,
+  theatre,
+}
+
+CatalogVisual topicVisual(String id) => switch (id) {
+  'gunluk' => CatalogVisual.journal,
+  'eglenceli' || 'bizim_evde' => CatalogVisual.play,
+  'romantik' || 'flortoz' => CatalogVisual.hearts,
+  'anilar' => CatalogVisual.camera,
+  'gelecek' => CatalogVisual.future,
+  'para' => CatalogVisual.wallet,
+  'aile' || 'kayin_aile' => CatalogVisual.family,
+  'birlikte_yasam' => CatalogVisual.home,
+  'uzak_mesafe' => CatalogVisual.distance,
+  'takdir_minnet' || 'iyi_haber' => CatalogVisual.gratitude,
+  'onarim_baglanma' => CatalogVisual.repair,
+  'kiskanclik' => CatalogVisual.jealousy,
+  'sinirlar' => CatalogVisual.boundaries,
+  'kariyer' => CatalogVisual.career,
+  'evlilik' => CatalogVisual.wedding,
+  _ => CatalogVisual.listening,
+};
+
+const _sceneGroups = [
+  [
+    CatalogVisual.journal,
+    CatalogVisual.play,
+    CatalogVisual.hearts,
+    CatalogVisual.camera,
+    CatalogVisual.future,
+  ],
+  [
+    CatalogVisual.wallet,
+    CatalogVisual.family,
+    CatalogVisual.home,
+    CatalogVisual.distance,
+    CatalogVisual.gratitude,
+  ],
+  [
+    CatalogVisual.repair,
+    CatalogVisual.jealousy,
+    CatalogVisual.boundaries,
+    CatalogVisual.career,
+    CatalogVisual.wedding,
+  ],
+  [
+    CatalogVisual.sport,
+    CatalogVisual.coffee,
+    CatalogVisual.cinema,
+    CatalogVisual.beach,
+    CatalogVisual.museum,
+  ],
+  [
+    CatalogVisual.listening,
+    CatalogVisual.evening,
+    CatalogVisual.planning,
+    CatalogVisual.calendar,
+    CatalogVisual.bicycle,
+  ],
+  [
+    CatalogVisual.picnic,
+    CatalogVisual.hiking,
+    CatalogVisual.food,
+    CatalogVisual.music,
+    CatalogVisual.craft,
+  ],
+  [CatalogVisual.reading, CatalogVisual.rest, CatalogVisual.walk],
+];
+
+/// Cover the entire panel with a single scene. The slight cell inset keeps
+/// generated grid separators out of the viewport without masking the glass.
+class CatalogArt extends StatelessWidget {
+  const CatalogArt(this.visual, {super.key, this.width, this.maxHeight = 150});
+  final CatalogVisual visual;
+  final double? width;
+  final double maxHeight;
+  @override
+  Widget build(BuildContext context) {
+    final red = context.colors.variant == AtchaThemeVariant.red;
+    return SizedBox(
+      width: width,
+      height: maxHeight,
+      child: ClipRRect(
+        borderRadius: AtchaRadius.mdAll,
+        child: visual == CatalogVisual.conversation
+            ? Image.asset(
+                'assets/atcha/catalog/conversation_${red ? 'red' : 'sun'}.jpeg',
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+                cacheWidth: 1080,
+                excludeFromSemantics: true,
+              )
+            : LayoutBuilder(
+                builder: (context, bounds) {
+                  final group = _sceneGroups.indexWhere(
+                    (g) => g.contains(visual),
+                  );
+                  final row = _sceneGroups[group].indexOf(visual);
+                  final (sourceWidth, sourceHeight) =
+                      catalogSceneSizes[group + 1]!;
+                  final cellWidth = sourceWidth / 2;
+                  final cellHeight = sourceHeight / _sceneGroups[group].length;
+                  final w = bounds.hasBoundedWidth
+                      ? bounds.maxWidth
+                      : maxHeight * 1.5;
+                  final h = bounds.maxHeight;
+                  // Craft's measured top separator ends at source y=2137,
+                  // beyond a 2% inset of its last 531px cell. 3% excludes it.
+                  final usableCell = visual == CatalogVisual.craft ? .94 : .96;
+                  final scale = math.max(
+                    w / (cellWidth * usableCell),
+                    h / (cellHeight * usableCell),
+                  );
+                  return SizedBox(
+                    width: w,
+                    height: h,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: w / 2 - (red ? .5 : 1.5) * cellWidth * scale,
+                          top: h / 2 - (row + .5) * cellHeight * scale,
+                          width: sourceWidth * scale,
+                          height: sourceHeight * scale,
+                          child: Image.asset(
+                            'assets/atcha/catalog/scenes_${group + 1}.jpeg',
+                            fit: BoxFit.fill,
+                            cacheWidth: 1280,
+                            excludeFromSemantics: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+      ),
+    );
+  }
+}
+
+class TopicArt extends StatelessWidget {
+  const TopicArt(this.id, {super.key, this.width, this.maxHeight = 104});
+  final String id;
+  final double? width;
+  final double maxHeight;
+  @override
+  Widget build(BuildContext c) => uniquePrimaryCells.containsKey('topic:$id')
+      ? UniquePrimaryArt('topic:$id', width: width, maxHeight: maxHeight)
+      : CatalogArt(topicVisual(id), width: width, maxHeight: maxHeight);
+}
+
+class GuideArt extends StatelessWidget {
+  const GuideArt(
+    this.id,
+    this.category,
+    this.art, {
+    super.key,
+    this.width,
+    this.maxHeight = 216,
+  });
+  final String id;
+  final GuideCategory category;
+  final String? art;
+  final double? width;
+  final double maxHeight;
+  @override
+  Widget build(BuildContext c) {
+    return UniquePrimaryArt('guide:$id', width: width, maxHeight: maxHeight);
+  }
+}
+
+class DateIdeaArt extends StatelessWidget {
+  const DateIdeaArt(this.idea, {super.key, this.width, this.maxHeight = 150});
+  final DateIdea idea;
+  final double? width;
+  final double maxHeight;
+  @override
+  Widget build(BuildContext c) {
+    final visual = dateVisual(idea);
+    final identity = datePrimaryIdentity(visual);
+    return identity == null
+        ? CatalogArt(visual, width: width, maxHeight: maxHeight)
+        : UniquePrimaryArt(identity, width: width, maxHeight: maxHeight);
+  }
+}
+
+CatalogVisual dateVisual(DateIdea idea) => switch (idea.art) {
+  'tennis' || 'sport' => CatalogVisual.sport,
+  'bicycle' => CatalogVisual.bicycle,
+  'picnic' => CatalogVisual.picnic,
+  'mountain' || 'tent' => CatalogVisual.hiking,
+  'coffee' => CatalogVisual.coffee,
+  'film' || 'cinema' || 'movie' || 'ticket' => CatalogVisual.cinema,
+  'beach' || 'sunset' => CatalogVisual.beach,
+  'museum' => CatalogVisual.museum,
+  'theatre' => CatalogVisual.theatre,
+  'dice' || 'puzzle' || 'game' || 'cards' => CatalogVisual.play,
+  'camera' => CatalogVisual.camera,
+  'music' || 'headphones' || 'headphone' || 'dance' => CatalogVisual.music,
+  'palette' || 'craft' || 'cooking_art' => CatalogVisual.craft,
+  'book' || 'library' => CatalogVisual.reading,
+  'spa' || 'bath' || 'bathtub' => CatalogVisual.rest,
+  'food' || 'cooking' || 'restaurant' || 'market' => CatalogVisual.food,
+  'home' => CatalogVisual.home,
+  'videocall' || 'phone' => CatalogVisual.distance,
+  'flower' || 'heart' || 'wine' => CatalogVisual.hearts,
+  'moon' || 'candle' || 'stars' => CatalogVisual.evening,
+  'plant' || 'walk' || 'map' => CatalogVisual.walk,
+  _ =>
+    idea.tags.contains(IdeaTag.uzakMesafe)
+        ? CatalogVisual.distance
+        : idea.tags.contains(IdeaTag.yemek)
+        ? CatalogVisual.food
+        : idea.tags.contains(IdeaTag.kultur)
+        ? CatalogVisual.museum
+        : idea.tags.contains(IdeaTag.romantik)
+        ? CatalogVisual.hearts
+        : idea.tags.contains(IdeaTag.evde)
+        ? CatalogVisual.home
+        : CatalogVisual.walk,
+};
+
+String? datePrimaryIdentity(CatalogVisual visual) => switch (visual) {
+  CatalogVisual.hearts => 'date:romance',
+  CatalogVisual.home => 'date:home',
+  CatalogVisual.distance => 'date:remote',
+  CatalogVisual.play => 'date:game',
+  CatalogVisual.camera => 'date:photo',
+  CatalogVisual.theatre => 'date:theatre',
+  _ => null,
+};
+
+/// A semantic cell, never a generic fallback shared by unrelated journeys.
+class UniquePrimaryArt extends StatelessWidget {
+  const UniquePrimaryArt(
+    this.identity, {
+    super.key,
+    this.width,
+    this.maxHeight = 150,
+  });
+  final String identity;
+  final double? width;
+  final double maxHeight;
+  @override
+  Widget build(BuildContext c) {
+    final cell = uniquePrimaryCells[identity];
+    if (cell == null) return SizedBox(width: width, height: maxHeight);
+    final theme = c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun';
+    return SizedBox(
+      width: width,
+      height: maxHeight,
+      child: ClipRRect(
+        borderRadius: AtchaRadius.mdAll,
+        child: LayoutBuilder(
+          builder: (c, bounds) {
+            // Original source dimensions are generated after visual acceptance.
+            final source = uniquePrimarySizes['${cell.$1}_$theme']!;
+            final cw = source.$1 / 2;
+            final ch = source.$2 / 3;
+            final w = bounds.hasBoundedWidth
+                ? bounds.maxWidth
+                : maxHeight * 1.5;
+            final h = bounds.maxHeight;
+            final scale = math.max(w / (cw * .96), h / (ch * .96));
+            return Stack(
+              children: [
+                Positioned(
+                  left: w / 2 - (cell.$2 % 2 + .5) * cw * scale,
+                  top:
+                      h / 2 -
+                      (cell.$2 ~/ 2 + (identity == 'topic:derin' ? .48 : .5)) *
+                          ch *
+                          scale,
+                  width: source.$1 * scale,
+                  height: source.$2 * scale,
+                  child: Image.asset(
+                    'assets/atcha/catalog/unique/primary_${cell.$1.toString().padLeft(2, '0')}_$theme.jpeg',
+                    fit: BoxFit.fill,
+                    cacheWidth: 1280,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

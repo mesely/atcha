@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../design/design.dart';
 import '../../settings/data/avatar_repository.dart';
 import 'session_controller.dart';
 
@@ -13,7 +14,10 @@ final avatarUrlProvider = FutureProvider.autoDispose.family<String, String>((
   path,
 ) async {
   final link = ref.keepAlive();
-  final timer = Timer(const Duration(minutes: 45), link.close);
+  final timer = Timer(const Duration(minutes: 45), () {
+    link.close();
+    ref.invalidateSelf();
+  });
   ref.onDispose(timer.cancel);
   return ref.watch(avatarRepositoryProvider).signedUrl(path);
 });
@@ -49,3 +53,44 @@ final partnerAvatarImageProvider = Provider.autoDispose<ImageProvider?>((ref) {
   final path = ref.watch(sessionProvider).value?.partner?.avatarPath;
   return ref.watch(avatarImageProvider(path));
 });
+
+/// Uses the authenticated user's or partner's database photo; never a hardcoded name.
+class SessionAvatar extends ConsumerWidget {
+  const SessionAvatar({
+    super.key,
+    this.initial,
+    this.role = AvatarRole.you,
+    this.size = 40,
+    this.waiting = false,
+    this.breathe = false,
+    this.image,
+    this.gapColor,
+    this.semanticLabel,
+  });
+  final String? initial;
+  final AvatarRole role;
+  final double size;
+  final bool waiting, breathe;
+  final ImageProvider? image;
+  final Color? gapColor;
+  final String? semanticLabel;
+  @override
+  Widget build(BuildContext c, WidgetRef ref) {
+    final session = ref.watch(sessionProvider).value;
+    final partner = role == AvatarRole.partner;
+    final photo =
+        image ??
+        ref.watch(partner ? partnerAvatarImageProvider : myAvatarImageProvider);
+    final name = partner ? session?.partner?.firstName : session?.me.firstName;
+    return Avatar(
+      initial: name ?? initial,
+      role: role,
+      size: size,
+      image: photo,
+      waiting: photo == null && waiting,
+      breathe: photo == null && breathe,
+      gapColor: gapColor,
+      semanticLabel: semanticLabel,
+    );
+  }
+}

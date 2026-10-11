@@ -30,30 +30,53 @@ void main() {
     for (final c in cases) {
       expect(dateIdeaArtwork(c.$1), c.$2);
     }
+    expect(
+      dateIdeaArtwork(idea({IdeaTag.disarida}, 'tennis')),
+      AtchaArtwork.dateDisarida,
+    );
+    expect(
+      dateIdeaArtwork(idea({IdeaTag.romantik}, 'bath')),
+      AtchaArtwork.dateDinlenmek,
+    );
+    expect(
+      dateIdeaArtwork(idea({IdeaTag.kultur}, 'book')),
+      AtchaArtwork.dateKitap,
+    );
+    expect(
+      dateIdeaArtwork(idea({IdeaTag.evde}, 'dice')),
+      AtchaArtwork.dateOyun,
+    );
     expect(dateIdeaArtwork(idea({})), AtchaArtwork.ideasHero);
   });
-  test('guide cover mapping is semantic; unrelated guides retain existing fallback', () {
-    expect(
-      guideArtwork('g_v103_once_anla', GuideCategory.communication, 'sparkles'),
-      AtchaArtwork.guideSohbet,
-    );
-    expect(
-      guideArtwork('g_gunun_sonunda', GuideCategory.ritual, 'moon'),
-      AtchaArtwork.guideAksamRitueli,
-    );
-    expect(
-      guideArtwork('g_bes_yil_sonra', GuideCategory.conversation, 'mountain'),
-      AtchaArtwork.guideHayallerGelecek,
-    );
-    expect(
-      guideArtwork('g_tartismadan_sonra', GuideCategory.repair, 'tea'),
-      AtchaArtwork.guideOnarim,
-    );
-    expect(
-      guideArtwork('g_guvenebilirsin', GuideCategory.trust, 'candle'),
-      AtchaArtwork.dailyRitual,
-    );
-  });
+  test(
+    'every journey has a visible cover from the approved journey family',
+    () {
+      expect(
+        guideArtwork(
+          'g_v103_once_anla',
+          GuideCategory.communication,
+          'sparkles',
+        ),
+        AtchaArtwork.guideSohbet,
+      );
+      expect(
+        guideArtwork('g_gunun_sonunda', GuideCategory.ritual, 'moon'),
+        AtchaArtwork.guideAksamRitueli,
+      );
+      expect(
+        guideArtwork('g_bes_yil_sonra', GuideCategory.conversation, 'mountain'),
+        AtchaArtwork.guideHayallerGelecek,
+      );
+      expect(
+        guideArtwork('g_tartismadan_sonra', GuideCategory.repair, 'tea'),
+        AtchaArtwork.guideOnarim,
+      );
+      expect(
+        guideArtwork('g_guvenebilirsin', GuideCategory.trust, 'candle'),
+        AtchaArtwork.guideSohbet,
+      );
+    },
+  );
   testWidgets(
     'theme switches the actual image provider and decode stays bounded',
     (tester) async {

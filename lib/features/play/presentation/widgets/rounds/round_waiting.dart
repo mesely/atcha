@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
+import '../../../../session/presentation/avatar_providers.dart';
 import 'round_look.dart';
 import 'round_stage.dart';
 
@@ -127,7 +128,7 @@ class RoundWaiting extends StatelessWidget {
                     partnerName,
                   ),
                 ),
-                Avatar(
+                SessionAvatar(
                   initial: partnerName,
                   role: AvatarRole.partner,
                   size: 76,

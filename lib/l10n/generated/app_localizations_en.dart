@@ -2562,7 +2562,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String todayModuleGuideMinutes(int minutes) {
-    return 'Guide · $minutes min';
+    return 'Journey · $minutes min';
   }
 
   @override
@@ -2754,13 +2754,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playHubYourTurnTitle => 'Your turn';
 
   @override
-  String get playHubYourTurnSubtitle => 'Rounds and guides waiting for you';
+  String get playHubYourTurnSubtitle => 'Rounds and journeys waiting for you';
 
   @override
   String get playHubKindRound => 'Round';
 
   @override
-  String get playHubKindGuide => 'Guide';
+  String get playHubKindGuide => 'Journey';
 
   @override
   String get playHubGamesTitle => 'Games';
@@ -2776,7 +2776,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Optional: pick a topic, play it in any game';
 
   @override
-  String get playHubGuidesTitle => 'Guides';
+  String get playHubGuidesTitle => 'Journeys';
 
   @override
   String get playHubGuidesSubtitle => 'Unhurried, step by step, together';
@@ -2862,7 +2862,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideInProgressBadge => 'In progress';
 
   @override
-  String get guidesTitle => 'Guides';
+  String get guidesTitle => 'Journeys';
 
   @override
   String get guidesLead =>
@@ -2875,14 +2875,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guidesContinueEyebrow => 'Pick up where you left off';
 
   @override
-  String get guidesLoadErrorTitle => 'Guides couldn\'t load.';
+  String get guidesLoadErrorTitle => 'Journeys couldn\'t load.';
 
   @override
-  String get guidesEmptyTitle => 'No guides yet.';
+  String get guidesEmptyTitle => 'No journeys yet.';
 
   @override
   String get guidesEmptyMessage =>
-      'New guides will show up here as they\'re added.';
+      'New journeys will show up here as they\'re added.';
 
   @override
   String get guideStepsTitle => 'Steps';
@@ -2900,7 +2900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideStepAnswerHint => 'Answers open once you\'ve both written.';
 
   @override
-  String get guideStart => 'Start the guide';
+  String get guideStart => 'Start the journey';
 
   @override
   String get guideContinue => 'Continue';
@@ -2910,10 +2910,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideLockedNote =>
-      'Guides open with Atcha+: from saying thank you to after an argument, all of them.';
+      'Journeys open with Atcha+: from saying thank you to after an argument, all of them.';
 
   @override
-  String get guideToneTitle => 'This guide waits for both of you to opt in.';
+  String get guideToneTitle => 'This journey waits for both of you to opt in.';
 
   @override
   String get guideToneMessage =>
@@ -2923,13 +2923,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideToneAction => 'Go to Settings';
 
   @override
-  String get guideNotFoundTitle => 'This guide is no longer here.';
+  String get guideNotFoundTitle => 'This journey is no longer here.';
 
   @override
-  String get guideLoadErrorTitle => 'The guide couldn\'t load.';
+  String get guideLoadErrorTitle => 'The journey couldn\'t load.';
 
   @override
-  String get guideBackToGuides => 'Back to guides';
+  String get guideBackToGuides => 'Back to journeys';
 
   @override
   String guideSessionProgress(int index, int total) {
@@ -3070,14 +3070,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeShortRound => 'Short round';
 
   @override
-  String get themeGuidesTitle => 'Guides in this theme';
+  String get themeGuidesTitle => 'Journeys in this theme';
 
   @override
   String get themeLockedTitle => 'This topic is in Atcha+.';
 
   @override
   String get themeLockedBody =>
-      'With Atcha+, every topic, game and guide opens for both of you.';
+      'With Atcha+, every topic, game and journey opens for both of you.';
 
   @override
   String get themeNotFoundTitle => 'This theme is no longer here.';
@@ -3215,7 +3215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameHowGuess2 => 'Then give your own answer.';
 
   @override
-  String get todayModuleGuideContinue => 'Guide · pick up where you left off';
+  String get todayModuleGuideContinue => 'Journey · pick up where you left off';
 
   @override
   String get todayModulePremium => 'Atcha+';
@@ -3424,7 +3424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usStorySubtitle => 'Everything you did together, on its own day.';
 
   @override
-  String get timelineGuide => 'Guide';
+  String get timelineGuide => 'Journey';
 
   @override
   String timelineGuideAnswers(int count) {
@@ -3493,8 +3493,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'guides completed',
-      one: 'guide completed',
+      other: 'journeys completed',
+      one: 'journey completed',
     );
     return '$_temp0';
   }
@@ -3554,7 +3554,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String insightsMonthExtras(int games, int guides, int memories) {
-    return '$games games · $guides guides · $memories memories';
+    return '$games games · $guides journeys · $memories memories';
   }
 
   @override
@@ -3823,7 +3823,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumFeatRoundsDetail => 'Not just two a day';
 
   @override
-  String get premiumFeatGuides => 'Guided talks';
+  String get premiumFeatGuides => 'Journeys to explore together';
 
   @override
   String get premiumFeatGuidesDetail => 'Big topics, step by step';
@@ -3940,7 +3940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPremiumTeaser =>
-      'All three of Today, every game and guide';
+      'All three of Today, every game and journey';
 
   @override
   String get settingsPremiumActiveDetail => 'Open for you both';
@@ -4119,7 +4119,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayPickNeedsPartner => 'When your partner joins';
 
   @override
-  String get todayGuideTitle => 'Today\'s guide';
+  String get todayGuideTitle => 'Today\'s journey';
 
   @override
   String todayGuideOptional(int minutes) {
@@ -4135,7 +4135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gameThemeOptional => 'Theme (optional)';
+  String get gameThemeOptional => 'Topic';
 
   @override
   String get gameThemeMixedNow => 'Mixed: questions from every open theme.';
@@ -4222,7 +4222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discussKindCustom => 'Your question';
 
   @override
-  String get discussKindGuide => 'Guide';
+  String get discussKindGuide => 'Journey';
 
   @override
   String get discussKindQuiz => 'Quiz';
@@ -4884,7 +4884,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get togetherKindGame => 'Game';
 
   @override
-  String get togetherKindGuide => 'Guide';
+  String get togetherKindGuide => 'Journey';
 
   @override
   String togetherPartnerStarted(String name) {
@@ -4985,13 +4985,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Every game, quiz and guide, and your own questions';
+      'Every game, quiz and journey, and your own questions';
 
   @override
   String get premiumFeatNew => 'New Atcha+ content';
 
   @override
-  String get premiumFeatNewDetail => 'New topics and guides as they arrive';
+  String get premiumFeatNewDetail => 'New topics and journeys as they arrive';
 
   @override
   String get atchaPlus => 'Atcha+';
@@ -5013,7 +5013,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exploreLockedBody =>
-      'Games, quizzes, guides and date ideas open for both of you with Atcha+. You can look around here.';
+      'Games, quizzes, journeys and date ideas open for both of you with Atcha+. You can look around here.';
 
   @override
   String get exploreLockedAction => 'See Atcha+';
@@ -5152,7 +5152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxActivities => 'Couple activities';
 
   @override
-  String get inboxEmptyTitle => 'All quiet for now.';
+  String get inboxEmptyTitle => 'You\'re all caught up.';
 
   @override
   String get inboxEmptyBody =>
@@ -5228,16 +5228,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inboxGuideStarted(String name) {
-    return '$name started a guide';
+    return '$name started a journey';
   }
 
   @override
   String inboxGuideTurn(String name) {
-    return '$name finished their guide steps · Your turn';
+    return '$name finished their journey steps · Your turn';
   }
 
   @override
-  String get inboxGuideResults => 'Your guide answers are open';
+  String get inboxGuideResults => 'Your journey answers are open';
 
   @override
   String inboxNudge(String name) {
@@ -5294,7 +5294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotifEnabled => 'Receive notifications';
 
   @override
-  String get settingsNotifActivities => 'Couple activities';
+  String get settingsNotifActivities => 'Activities';
 
   @override
   String get settingsNotifPlans => 'Plans and important days';
@@ -5304,4 +5304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsWidgetNames => 'Show names on widget';
+
+  @override
+  String get inboxWeeklyReport => 'Your weekly report is ready.';
 }

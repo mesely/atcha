@@ -187,9 +187,7 @@ class _FeaturedGuide extends StatelessWidget {
               const SizedBox(height: AtchaSpace.sm),
               ClipRRect(
                 borderRadius: AtchaRadius.lgAll,
-                child: AtchaArt(
-                  guideArtwork(guide.id, guide.category, guide.art),
-                ),
+                child: GuideArt(guide.id, guide.category, guide.art),
               ),
               const SizedBox(height: AtchaSpace.md),
               Text(
@@ -286,9 +284,7 @@ class GuideRow extends StatelessWidget {
                   child: SizedBox(
                     width: 96,
                     height: 64,
-                    child: AtchaArt(
-                      guideArtwork(guide.id, guide.category, guide.art),
-                    ),
+                    child: GuideArt(guide.id, guide.category, guide.art),
                   ),
                 ),
               ),

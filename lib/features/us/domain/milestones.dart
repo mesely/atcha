@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../question/domain/activity_item.dart';
 import 'calendar.dart';
 import 'timeline_entry.dart';
@@ -145,7 +146,7 @@ CoupleClock coupleClock({
     connectedAt: connectedAt,
   );
   if (origin == null) return CoupleClock.none;
-  final dayNumber = daysBetween(origin, today) + 1;
+  final dayNumber = daysTogether(origin, today);
 
   Milestone? nextDay;
   for (final n in dayMilestoneNumbers()) {
@@ -211,7 +212,7 @@ List<Milestone> pastMilestones({
   final origin = start ?? connected;
 
   if (origin != null) {
-    final dayNumber = daysBetween(origin, today) + 1;
+    final dayNumber = daysTogether(origin, today);
     for (final n in dayMilestoneNumbers()) {
       if (n > dayNumber) break;
       out.add(
@@ -236,7 +237,7 @@ List<Milestone> pastMilestones({
     out.add(Milestone(kind: MilestoneKind.storyStart, date: start, value: 1));
   }
   if (connected != null && (start == null || connected != start)) {
-    final n = start == null ? 1 : daysBetween(start, connected) + 1;
+    final n = start == null ? 1 : daysTogether(start, connected);
     out.add(
       Milestone(
         kind: MilestoneKind.connected,

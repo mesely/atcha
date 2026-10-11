@@ -22,7 +22,6 @@ import '../features/guides/presentation/guide_screen.dart';
 import '../features/guides/presentation/guide_session_screen.dart';
 import '../features/guides/presentation/guides_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
-import '../features/insights/presentation/insights_screen.dart';
 import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
 import '../features/memories/presentation/memory_editor_screen.dart';
@@ -47,7 +46,9 @@ import '../features/settings/presentation/profile_screen.dart';
 import '../features/settings/presentation/safety_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/today/presentation/today_screen.dart';
+import '../features/us/calendar/calendar_screen.dart';
 import '../features/us/presentation/us_screen.dart';
+import '../features/us/weekly/weekly_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
@@ -331,8 +332,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _page(state, const SavedScreen()),
       ),
       GoRoute(
+        path: '/us/calendar',
+        pageBuilder: (context, state) =>
+            _page(state, const CoupleCalendarScreen()),
+      ),
+      GoRoute(
+        path: '/us/week',
+        pageBuilder: (context, state) => _page(state, const WeeklyScreen()),
+      ),
+      GoRoute(
+        path: '/us/weeks/:reportId',
+        pageBuilder: (context, state) => _page(
+          state,
+          WeeklyScreen(reportId: state.pathParameters['reportId']!),
+        ),
+      ),
+      GoRoute(
         path: Routes.insights,
-        pageBuilder: (context, state) => _page(state, const InsightsScreen()),
+        redirect: (context, state) => '/us/week',
       ),
       GoRoute(
         path: Routes.themes,

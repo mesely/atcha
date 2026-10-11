@@ -40,6 +40,19 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
             views.setContentDescription(id, "$label · $words")
         }
         if (medium) {
+            val week = json.optJSONObject("week")
+            val end = try { java.time.Instant.parse(week?.optString("end_at")).toEpochMilli() } catch (_:Exception) { 0L }
+            val fresh = active && end > System.currentTimeMillis()
+            val answers = if (fresh) week?.optInt("answers",0) ?: 0 else 0
+            val games = if (fresh) week?.optInt("games",0) ?: 0 else 0
+            val same = if (fresh) week?.optInt("same",0) ?: 0 else 0
+            val different = if (fresh) week?.optInt("different",0) ?: 0 else 0
+            views.setTextViewText(R.id.widget_week, if (english) "Our week · $answers answers · $games rounds\n$same same · $different different"
+                else "Bu hafta · $answers cevap · $games tur\n$same aynı · $different farklı")
+            views.setTextColor(R.id.widget_week, ink)
+            val weekUri = Uri.Builder().scheme("atcha").authority("widget").appendQueryParameter("target_type","weekly_report").build()
+            views.setOnClickPendingIntent(R.id.widget_week, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, weekUri))
+
             val action = if (active) action(json.optString("kind"), english) else if (english) "Open your private space" else "Özel alanınızı açın"
             val time = if (active) relativeTime(json.optString("event_at"), english) else ""
             views.setTextViewText(R.id.widget_activity, listOfNotNull(name.takeIf { it.isNotEmpty() }, action).joinToString(" "))
@@ -78,7 +91,7 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
         "discussion_message", "memory_message" -> "wrote to you"
         "partner_answered", "question_answered" -> "answered a question"
         "game_started", "game_turn" -> "answered in a game"
-        "guide_started", "guide_turn" -> "continued a guide"
+        "guide_started", "guide_turn" -> "continued a journey"
         "memory_added" -> "added a memory"
         "game_nudge", "guide_nudge", "question_nudge" -> "nudged you"
         "reveal_ready", "game_results", "guide_results" -> "Your answers are ready"
@@ -87,7 +100,7 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
         "discussion_message", "memory_message" -> "sana yazdı"
         "partner_answered", "question_answered" -> "soruyu cevapladı"
         "game_started", "game_turn" -> "oyunda cevapladı"
-        "guide_started", "guide_turn" -> "rehberde ilerledi"
+        "guide_started", "guide_turn" -> "yolculukta ilerledi"
         "memory_added" -> "bir anı ekledi"
         "game_nudge", "guide_nudge", "question_nudge" -> "seni dürttü"
         "reveal_ready", "game_results", "guide_results" -> "Cevaplarınız açıldı"

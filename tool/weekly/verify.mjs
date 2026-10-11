@@ -1,0 +1,133 @@
+// Run with ATCHA_PGLITE_MODULE pointing to an installed @electric-sql/pglite module.
+// This database is in memory only; it never connects to a hosted project.
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const {PGlite}=await import(process.env.ATCHA_PGLITE_MODULE ?? '@electric-sql/pglite');
+const db=new PGlite();
+await db.exec(`
+create role anon; create role authenticated; create role service_role;
+create schema auth; create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create table couples(id uuid primary key,status text,timezone text,connected_at timestamptz);
+create table couple_members(couple_id uuid,user_id uuid,left_at timestamptz);
+create function my_couple_id() returns uuid language sql stable security definer as $$select couple_id from couple_members where user_id=auth.uid() and left_at is null limit 1$$;
+create function is_couple_member(c uuid) returns boolean language sql stable security definer as $$select exists(select 1 from couple_members where couple_id=c and user_id=auth.uid() and left_at is null)$$;
+create function couple_day(c uuid) returns date language sql stable as $$select (now() at time zone timezone)::date from couples where id=c$$;
+create function bump_pulse(c uuid,t text,a uuid) returns void language sql as $$select$$;
+create table content_packs(id text primary key,title jsonb);
+create table game_types(id text primary key,title jsonb);
+create table activities(id uuid primary key,couple_id uuid,kind text,game_type_id text,completed_at timestamptz);
+create table activity_items(id uuid primary key,couple_id uuid,activity_id uuid,pack_id text,format text,mode text,revealed_at timestamptz,prompt jsonb);
+create table answers(item_id uuid,user_id uuid,value jsonb);
+create table memories(id uuid,couple_id uuid,happened_on date);
+create table saved_date_ideas(plan_id uuid); create table important_dates(id uuid);
+create table notification_outbox(id bigint generated always as identity primary key,user_id uuid,couple_id uuid,actor_id uuid,kind text,ref_id uuid,dedupe_key text,deliver_after timestamptz,expires_at timestamptz,unique(user_id,dedupe_key),constraint notification_outbox_kind_check check(kind in ('game_started')));
+`);
+await db.exec(await fs.readFile(new URL('../../supabase/migrations/20261010002700_weekly_reports.sql',import.meta.url),'utf8'));
+const c='10000000-0000-0000-0000-000000000001', c2='10000000-0000-0000-0000-000000000002';
+const u='20000000-0000-0000-0000-000000000001',v='20000000-0000-0000-0000-000000000002', outsider='20000000-0000-0000-0000-000000000003';
+await db.exec(`insert into auth.users values('${u}'),('${v}'),('${outsider}');
+insert into couples values('${c}','active','Europe/Istanbul',now()-interval '10 days'),('${c2}','active','America/New_York',now()-interval '10 days');
+insert into couple_members values('${c}','${u}',null),('${c}','${v}',null),('${c2}','${outsider}',null);
+insert into content_packs values('daily','{"tr":"Günlük"}'); insert into game_types values('who_more','{"tr":"Hangimiz"}');
+insert into activities values('30000000-0000-0000-0000-000000000001','${c}','game','who_more','2026-10-05T10:00:00Z');
+`);
+let n=0;
+async function pair({format='choice',mode='match',a={choice:'a'},b={choice:'a'},at='2026-10-05T10:00:00Z',revealed=true}={}){
+ const id=`40000000-0000-0000-0000-${String(++n).padStart(12,'0')}`;
+ await db.query('insert into activity_items values($1,$2,$3,$4,$5,$6,$7,$8)',[id,c,'30000000-0000-0000-0000-000000000001','daily',format,mode,revealed?at:null,{tr:'Birlikte ne yapalım?'}]);
+ await db.query('insert into answers values($1,$2,$3),($1,$4,$5)',[id,u,a,v,b]);return id;
+}
+await pair(); await pair({b:{choice:'b'}});
+await pair({mode:'who',format:'who',a:{who:'me'},b:{who:'partner'}});
+await pair({revealed:false}); // Even two rows do not bypass the reveal gate.
+const text=await pair({format:'text',a:{text:'Evde kalalım'},b:{text:'Evde olalım'}});
+await pair({at:'2026-10-04T20:59:59Z'}); // Sunday in Istanbul: excluded.
+await pair({at:'2026-10-04T21:00:00Z'}); // Monday 00:00 in Istanbul: included.
+let summary=(await db.query('select week_summary($1,$2) s',[c,'2026-10-05'])).rows[0].s;
+assert.equal(summary.answered_together,5);assert.equal(summary.same,3);assert.equal(summary.different,1);assert.equal(summary.text_uncertain,1);
+assert.equal(summary.games,1);assert.equal(summary.days[0].count,5);assert.equal(summary.formats[0].count,1);
+assert.equal((await db.query('select pending_weekly_semantics() s')).rows[0].s.length,0);
+await db.exec(`set request.jwt.claim.sub='${u}'; select set_weekly_ai_consent(true);`);
+assert.equal((await db.query('select pending_weekly_semantics() s')).rows[0].s.length,0);
+await db.exec(`set request.jwt.claim.sub='${v}'; select set_weekly_ai_consent(true);`);
+assert.equal((await db.query('select pending_weekly_semantics() s')).rows[0].s.length,1);
+await db.query('select record_weekly_semantics($1,$2,$3)',[text,'similar','fixture']);
+summary=(await db.query('select week_summary($1,$2) s',[c,'2026-10-05'])).rows[0].s;
+assert.equal(summary.text_similar,1);assert.equal(summary.text_uncertain,0);
+await db.exec(`set role authenticated; set request.jwt.claim.sub='${u}';`);
+const overview=(await db.query('select weekly_overview() s')).rows[0].s;assert.equal(overview.ai_both,true);
+await assert.rejects(db.query('select pending_weekly_semantics()'));
+await assert.rejects(db.query('select week_summary($1,$2)',[c,'2026-10-05']));
+await db.exec('reset role');
+const first=(await db.query('select close_weekly_reports() n')).rows[0].n;
+assert.equal(first,2);assert.equal((await db.query('select close_weekly_reports() n')).rows[0].n,0);
+const report=(await db.query('select id,summary from weekly_reports where couple_id=$1',[c])).rows[0];
+assert.equal((await db.query('select count(*) n from notification_outbox where couple_id=$1',[c])).rows[0].n,2);
+assert.equal((await db.query("select target_type from notification_target('weekly_report',$1)",[report.id])).rows[0].target_type,'weekly_report');
+assert.equal((await db.query("select inbox_section('weekly_report') s")).rows[0].s,'activity');
+await db.exec(`set role authenticated; set request.jwt.claim.sub='${outsider}';`);
+await assert.rejects(db.query('select weekly_report($1)',[report.id]));
+assert.equal((await db.query('select count(*) n from weekly_reports where couple_id=$1',[c])).rows[0].n,0);
+await db.exec(`set request.jwt.claim.sub='${u}';`);
+assert.deepEqual((await db.query('select weekly_report($1) s',[report.id])).rows[0].s,{...report.summary,report_id:report.id});
+// 1.0.14: actual local BERT RPC migration, with auth/reveal/consent isolation.
+await db.exec('reset role');
+await db.exec(await fs.readFile(new URL('../../supabase/migrations/20261010002800_local_bert.sql',import.meta.url),'utf8'));
+const local=await pair({format:'text',a:{text:'Birlikte evde film izleyelim'},b:{text:'Evde beraber film seyredelim'}});
+const sealed=await pair({format:'text',revealed:false});
+const revoked=await pair({format:'text'});
+await db.exec(`set role authenticated; set request.jwt.claim.sub='${u}';`);
+let queue=(await db.query('select local_weekly_text_pairs(1) s')).rows[0].s;
+assert.equal(queue.length,1);assert.equal(queue[0].id,local);
+assert.deepEqual(Object.keys(queue[0]).sort(),['a','b','id']);
+await assert.rejects(db.query('select * from answer_semantics'));
+await assert.rejects(db.query('select record_local_weekly_text($1,$2)',[local,'compatible']));
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[sealed,'similar'])).rows[0].b,false);
+await db.exec(`set request.jwt.claim.sub='${outsider}';`);
+assert.deepEqual((await db.query('select local_weekly_text_pairs() s')).rows[0].s,[]);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[local,'similar'])).rows[0].b,false);
+await db.exec(`set request.jwt.claim.sub='${u}';`);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[local,'similar'])).rows[0].b,true);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[local,'different'])).rows[0].b,false);
+await db.exec(`set request.jwt.claim.sub='${v}'; select set_weekly_ai_consent(false);`);
+assert.deepEqual((await db.query('select local_weekly_text_pairs() s')).rows[0].s,[]);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[revoked,'similar'])).rows[0].b,false);
+await db.exec('select set_weekly_ai_consent(true); reset role;');
+await db.query("insert into weekly_reports(couple_id,week_start,timezone,summary) values($1,date_trunc('week',couple_day($1))::date,'Europe/Istanbul','{}')",[c]);
+await db.exec(`set role authenticated; set request.jwt.claim.sub='${u}';`);
+assert.deepEqual((await db.query('select local_weekly_text_pairs() s')).rows[0].s,[]);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) b',[revoked,'similar'])).rows[0].b,false);
+await db.exec('set role anon;');
+await assert.rejects(db.query('select local_weekly_text_pairs()'));
+await db.exec('reset role;');
+assert.equal((await db.query("select model from answer_semantics where item_id=$1",[local])).rows[0].model,'distiluse-multilingual-v2-local-1');
+await assert.rejects(db.query('select pending_weekly_semantics()'));
+console.log('Weekly SQL checks passed, including local BERT: own-couple only, current revealed pairs, mutual consent, invalid verdict rejection, idempotent writes, sealed/foreign/archived/revoked protection, private result table and removed external queue.');
+
+// Choice distribution release: model deferred, every active catalog row has a neutral empty state.
+await db.exec('reset role');
+await db.exec(`alter table game_types add column is_active boolean default true;
+alter table game_types add column sort_order integer default 0;
+alter table content_packs add column is_active boolean default true;
+alter table content_packs add column sort_order integer default 0;
+insert into content_packs(id,title) values('unused','{"tr":"Henüz keşfetmedik"}');
+insert into game_types(id,title) values('red_green','{"tr":"Bayraklar"}');`);
+const archiveBefore=(await db.query('select summary from weekly_reports where id=$1',[report.id])).rows[0].summary;
+await db.exec(await fs.readFile(new URL('../../supabase/migrations/20261011002900_weekly_alignment.sql',import.meta.url),'utf8'));
+const alignment=(await db.query('select week_summary($1,$2) s',[c,'2026-10-05'])).rows[0].s;
+assert.equal(alignment.same,3); assert.equal(alignment.different,1);
+assert.equal(alignment.open_text,3); assert.equal(alignment.text_similar,undefined);
+const who=alignment.formats.find(x=>x.id==='who_more');
+assert.equal(who.same,3);assert.equal(who.different,1);assert.equal(who.open_text,3);assert.equal(who.answers,7);
+const unused=alignment.topics.find(x=>x.id==='unused');
+assert.equal(unused.count,0);assert.equal(unused.same,0);assert.equal(unused.open_text,0);
+assert.equal(alignment.formats.find(x=>x.id==='red_green').answers,0);
+assert.deepEqual((await db.query('select summary from weekly_reports where id=$1',[report.id])).rows[0].summary,archiveBefore);
+await db.exec(`set role authenticated; set request.jwt.claim.sub='${u}';`);
+assert.deepEqual((await db.query('select local_weekly_text_pairs() s')).rows[0].s,[]);
+assert.equal((await db.query('select record_local_weekly_text($1,$2) s',[local,'similar'])).rows[0].s,false);
+await assert.rejects(db.query('select week_summary($1,$2)',[c,'2026-10-05']));
+console.log('029 distribution: exact choices, neutral open/empty, archived data and access preserved; old inference disabled.');
+
+await db.close();

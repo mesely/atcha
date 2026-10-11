@@ -58,7 +58,7 @@ void main() {
     },
   );
 
-  testWidgets('photo directly picks and name saves in two taps at 360px / 2x', (
+  testWidgets('photo viewer precedes explicit edit; name still saves at 360px / 2x', (
     tester,
   ) async {
     final kit = AccountKit();
@@ -71,6 +71,9 @@ void main() {
       textScale: 2,
     );
     await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
+    await tester.pumpAndSettle();
+    expect(kit.avatars.uploaded, isEmpty);
+    await tester.tap(find.text('Fotoğrafı değiştir'));
     await tester.pumpAndSettle();
     expect(kit.avatars.uploaded, hasLength(1));
     await tester.tap(find.byKey(const ValueKey('settings-edit-name')));

@@ -11,6 +11,10 @@ final inboxUnreadProvider = FutureProvider.autoDispose<int>((ref) async {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
   if (couple == null) return 0;
   ref.watch(pulseProvider(PulseTopic.inbox));
+  ref.watch(pulseProvider(PulseTopic.today));
+  ref.watch(pulseProvider(PulseTopic.sessions));
+  ref.watch(pulseProvider(PulseTopic.threads));
+  ref.watch(pulseProvider(PulseTopic.memories));
   return ref.watch(inboxRepositoryProvider).unreadCount();
 });
 
@@ -19,5 +23,9 @@ final inboxProvider = FutureProvider.autoDispose<List<InboxEntry>>((ref) async {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
   if (couple == null) return const [];
   ref.watch(pulseProvider(PulseTopic.inbox));
+  ref.watch(pulseProvider(PulseTopic.today));
+  ref.watch(pulseProvider(PulseTopic.sessions));
+  ref.watch(pulseProvider(PulseTopic.threads));
+  ref.watch(pulseProvider(PulseTopic.memories));
   return ref.watch(inboxRepositoryProvider).list();
 });

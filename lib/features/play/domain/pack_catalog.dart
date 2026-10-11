@@ -17,7 +17,10 @@ class ThemeGame {
   factory ThemeGame.fromJson(Map<String, Object?> json) => ThemeGame(
     id: json['id']! as String,
     title: LocalizedText.fromJson(json['title']),
-    mode: CompareMode.parse(json['mode']),
+    mode: switch (CompareMode.parse(json['mode'])) {
+      CompareMode.predict => CompareMode.match,
+      final mode => mode,
+    },
     roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
     questionCount: (json['question_count'] as num?)?.toInt() ?? 0,
     fullRound: json['full_round'] == true,
@@ -103,7 +106,10 @@ class PackCatalog {
     isPremium: json['is_premium'] == true,
     packs: [
       for (final p in (json['packs'] as List?) ?? const [])
-        if (p is Map) ThemePack.fromJson(p.cast<String, Object?>()),
+        if (p is Map &&
+            ((p['question_count'] as num? ?? 0) > 0 ||
+                (p['guide_count'] as num? ?? 0) > 0))
+          ThemePack.fromJson(p.cast<String, Object?>()),
     ],
   );
 

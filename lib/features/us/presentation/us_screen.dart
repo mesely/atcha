@@ -12,6 +12,8 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../weekly/weekly_data.dart';
+import '../weekly/weekly_screen.dart';
 import 'us_providers.dart';
 import 'widgets/biz_hero.dart';
 import 'widgets/biz_sections.dart';
@@ -76,16 +78,10 @@ class _BizSpace extends ConsumerWidget {
 
     final dates = ref.watch(usUpcomingDatesProvider);
     final links = <Widget>[
-      if (connected)
-        LinkEntry(
-          title: l10n.usInsightsTitle,
-          detail: l10n.bizInsightsDetail,
-          leading: const Icon(AtchaIcons.insights),
-          onPressed: () => context.push(Routes.insights),
-        ),
       LinkEntry(
         title: l10n.bizPremiumTitle,
         detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
+        last: true,
         leading: const SizedBox(
           width: 64,
           height: 64,
@@ -93,40 +89,67 @@ class _BizSpace extends ConsumerWidget {
         ),
         onPressed: () => context.push(Routes.premium(source: 'biz')),
       ),
-      LinkEntry(
-        title: l10n.settingsTitle,
-        detail: l10n.bizSettingsDetail,
-        leading: const Icon(AtchaIcons.settings),
-        onPressed: openSettings,
-        last: true,
-      ),
     ];
 
     final slivers = <Widget>[
-      SliverSafeArea(
-        bottom: false,
-        sliver: SliverPadding(
-          padding: EdgeInsets.fromLTRB(side, AtchaSpace.lg, side, 0),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                BizTabHeader(
-                  yourName: session.me.firstName,
-                  partnerName: partnerName,
-                  yourImage: yourImage,
-                  partnerImage: partnerImage,
-                  onAvatarsPressed: openSettings,
+      SliverLayoutBuilder(
+        builder: (context, bounds) => SliverToBoxAdapter(
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(side, 16, side, 12),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: connected
+                      ? math.max(
+                          0,
+                          bounds.viewportMainAxisExtent -
+                              MediaQuery.paddingOf(context).vertical -
+                              28,
+                        )
+                      : 0,
                 ),
-                BizHero(
-                  yourName: session.me.firstName,
-                  partnerName: partnerName,
-                  yourImage: yourImage,
-                  partnerImage: partnerImage,
-                  clock: clock,
-                  onAvatarsPressed: openSettings,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        BizTabHeader(
+                          yourName: session.me.firstName,
+                          partnerName: partnerName,
+                          yourImage: yourImage,
+                          partnerImage: partnerImage,
+                          onAvatarsPressed: openSettings,
+                        ),
+                        BizHero(
+                          compact: connected,
+                          yourName: session.me.firstName,
+                          partnerName: partnerName,
+                          yourImage: yourImage,
+                          partnerImage: partnerImage,
+                          clock: clock,
+                          onAvatarsPressed: openSettings,
+                        ),
+                      ],
+                    ),
+                    if (connected)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            WeeklyCard(),
+                            SizedBox(height: 8),
+                            _CalendarButton(),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -169,6 +192,7 @@ class _BizSpace extends ConsumerWidget {
     return AtchaRefresh(
       onRefresh: () async {
         ref.invalidate(usUpcomingDatesProvider);
+        ref.invalidate(weeklyOverviewProvider);
         await ref
             .read(usUpcomingDatesProvider.future)
             .catchError((Object _) => const <ImportantDate>[]);
@@ -179,6 +203,34 @@ class _BizSpace extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _CalendarButton extends StatelessWidget {
+  const _CalendarButton();
+  @override
+  Widget build(BuildContext context) => GlassSurface(
+    key: const ValueKey('biz-calendar'),
+    child: AtchaPressable(
+      onPressed: () => context.push('/us/calendar'),
+      semanticLabel: wt(context, 'Takvimimiz', 'Our calendar'),
+      builder: (context, state) => Padding(
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          children: [
+            const CatalogArt(CatalogVisual.calendar, width: 64, maxHeight: 44),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                wt(context, 'Takvimimiz', 'Our calendar'),
+                style: context.type.headline,
+              ),
+            ),
+            const Icon(AtchaIcons.forward, size: 18),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Before a partner joins: the space is introduced on paper, with one way

@@ -52,7 +52,6 @@ class WhyThisQuestionSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    final lang = Localizations.localeOf(context).languageCode;
     final ctx = ref.watch(questionContextProvider(itemId));
     final body = type.subhead.copyWith(color: colors.textSecondary);
 
@@ -69,44 +68,11 @@ class WhyThisQuestionSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l10n.whyConstructTitle(construct),
-              style: type.headline.copyWith(color: colors.textPrimary),
-            ),
-            const SizedBox(height: AtchaSpace.xs),
             Text(l10n.whyConstructBody(construct), style: body),
-            const SizedBox(height: AtchaSpace.lg),
-            if (evidence.isEmpty)
-              Text(l10n.whyNoEvidence, style: body)
-            else ...[
-              Eyebrow(l10n.whyEvidence),
-              const SizedBox(height: AtchaSpace.sm),
-              for (final e in evidence) ...[
-                Text(
-                  e.citation,
-                  style: type.footnote.copyWith(color: colors.textPrimary),
-                ),
-                const SizedBox(height: AtchaSpace.xs),
-                Text(
-                  '${l10n.whyShows}: ${e.shows.resolve(lang)}',
-                  style: type.footnote.copyWith(color: colors.textSecondary),
-                ),
-                Text(
-                  '${l10n.whyLimits}: ${e.limits.resolve(lang)}',
-                  style: type.footnote.copyWith(color: colors.textSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-              ],
-            ],
-            const SizedBox(height: AtchaSpace.sm),
-            Text(l10n.whyNotClinical, style: body),
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              c?.reviewedBy == null
-                  ? l10n.whyTeam
-                  : l10n.whyReviewed(c!.reviewedBy!),
-              style: type.footnote.copyWith(color: colors.textTertiary),
-            ),
+            const SizedBox(height: AtchaSpace.md),
+            if (evidence.isEmpty) Text(l10n.whyNoEvidence, style: body),
+            for (final e in evidence.take(1))
+              Text(e.citation, style: type.footnote.copyWith(color: colors.textTertiary)),
             const SizedBox(height: AtchaSpace.lg),
           ],
         );

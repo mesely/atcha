@@ -6,6 +6,7 @@
 <ImageView android:id="@+id/widget_ring" android:src="@drawable/ic_notification" android:layout_width="32dp" android:layout_height="32dp" android:importantForAccessibility="no"/>
 <TextView android:id="@+id/widget_partner" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Atcha HS" android:textColor="#FFF8E9E3" android:textSize="16sp" android:maxLines="1" android:ellipsize="end" android:textStyle="bold"/>
 </LinearLayout>
+<TextView android:id="@+id/widget_week" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#FFF8E9E3" android:maxLines="3" android:paddingBottom="6dp"/>
 <TextView android:id="@+id/widget_activity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ortak alanınız sizi bekliyor" android:textColor="#FFF8E9E3" android:textSize="14sp" android:maxLines="2"/>
 <TextView android:id="@+id/widget_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#FFE0BCC9"/>
 <TextView android:id="@+id/widget_question" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="○○  Soru" android:textSize="13sp" android:textColor="#FFE0BCC9" android:paddingTop="4dp"/>

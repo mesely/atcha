@@ -1,0 +1,43 @@
+{
+  "version": "1.0.4+17",
+  "source": "https://gemini.google.com/app/755ddb4be23c5240",
+  "processing": "Original JPEGs unchanged. Flutter displays atlas cells; no background removal.",
+  "files": [
+    {
+      "file": "assets/atcha/catalog/atlas_extra.jpeg",
+      "size": [
+        2912,
+        1440
+      ],
+      "sha256": "454e8b619fe8091a487e4c7ab182e527912eb385d27aa7247f056662de01bfb0",
+      "grid": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "assets/atcha/catalog/atlas_red.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "b02cf30cb864cdd0bdc501fba37379699bc3474cd02c16f50433d23640ecb9be",
+      "grid": [
+        5,
+        5
+      ]
+    },
+    {
+      "file": "assets/atcha/catalog/atlas_sun.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "c4be9233299634c1416213186a5bea3e362137f0c8001189173d51ca238259df",
+      "grid": [
+        5,
+        5
+      ]
+    }
+  ]
+}

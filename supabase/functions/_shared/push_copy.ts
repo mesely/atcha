@@ -35,6 +35,7 @@ export const PUSH_KINDS = [
   'memory_message',
   'date_plan_reminder',
   'important_date',
+  'weekly_report',
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
@@ -42,8 +43,9 @@ export type PushLocale = 'tr' | 'en';
 
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
+    weekly_report: 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakın.',
     game_nudge: '{name} seni dürttü — oyunda sıra sende.',
-    guide_nudge: '{name} seni dürttü — rehberde sıra sende.',
+    guide_nudge: '{name} seni dürttü — yolculukta sıra sende.',
     question_nudge: '{name} seni dürttü — soruda sıra sende.',
     daily_urgent: 'Bugünün sorusu hâlâ açık. Bir dakika yeter.',
     discussion_message: '{name} sana bir mesaj yazdı.',
@@ -56,9 +58,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     game_started: '{name} oyunu cevaplamaya başladı.',
     game_turn: '{name} kendi turunu bitirdi. Sıra sende.',
     game_results: 'Oyunun sonuçları açılmaya hazır.',
-    guide_started: '{name} rehberi cevaplamaya başladı.',
-    guide_turn: '{name} rehberdeki cevaplarını tamamladı.',
-    guide_results: 'Rehberdeki cevaplar açılmaya hazır.',
+    guide_started: '{name} yolculuğu cevaplamaya başladı.',
+    guide_turn: '{name} yolculuktaki cevaplarını tamamladı.',
+    guide_results: 'Yolculuktaki cevaplar açılmaya hazır.',
     question_asked: '{name} sana bir soru sordu.',
     question_answered: '{name} sorduğun soruyu cevapladı.',
     partner_joined: '{name} katıldı. Artık ikiniz de buradasınız.',
@@ -71,8 +73,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Bugün takviminizde özel bir gün var.',
   },
   en: {
+    weekly_report: 'Your weekly report is ready. Look back on your week together.',
     game_nudge: '{name} nudged you — it’s your turn in the game.',
-    guide_nudge: '{name} nudged you — it’s your turn in the guide.',
+    guide_nudge: '{name} nudged you — it’s your turn in the journey.',
     question_nudge: '{name} nudged you — it’s your turn to answer.',
     daily_urgent: "Today's question is still open. A minute is enough.",
     discussion_message: '{name} sent a message in your conversation.',
@@ -85,9 +88,9 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     game_started: '{name} started a new game.',
     game_turn: '{name} finished their turn in your game.',
     game_results: 'Your game results are ready to open.',
-    guide_started: '{name} started a guide for you two.',
-    guide_turn: '{name} finished their answers in your guide.',
-    guide_results: 'Your guide answers are ready to open.',
+    guide_started: '{name} started a journey for you two.',
+    guide_turn: '{name} finished their answers in your journey.',
+    guide_results: 'Your journey answers are ready to open.',
     question_asked: '{name} asked you a question.',
     question_answered: '{name} answered the question you asked.',
     partner_joined: "{name} joined. You're both here now.",

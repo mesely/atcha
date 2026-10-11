@@ -271,10 +271,7 @@ class IdeaTeaserCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: AtchaRadius.lgAll,
-                  child: AtchaArt(
-                    dateIdeaArtwork(idea),
-                    maxHeight: panelHeight,
-                  ),
+                  child: DateIdeaArt(idea, maxHeight: panelHeight),
                 ),
                 if (locked)
                   const Positioned(

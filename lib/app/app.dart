@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/realtime/couple_pulse.dart';
 import '../design/design.dart';
 import '../features/home_widget/widget_sync.dart';
+import '../features/memories/presentation/memory_providers.dart';
 import '../features/notifications/presentation/push_coordinator.dart';
 import '../features/premium/data/purchase_coordinator.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -50,6 +51,13 @@ class AtchaApp extends ConsumerWidget {
     // notification opens a pushed route before the tabs exist).
     ref.watch(pulseListenerProvider);
     ref.watch(widgetSyncProvider);
+    final memories = ref.watch(memoriesProvider).value;
+    // Sign the first gallery thumbnails while another tab is visible.
+    for (final memory in (memories ?? const []).take(6)) {
+      if (memory.photos.isNotEmpty) {
+        ref.watch(photoUrlProvider(memory.photos.first.storagePath));
+      }
+    }
     final variant = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,

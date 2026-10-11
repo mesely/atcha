@@ -130,11 +130,8 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
             AtchaPageTitle(title: l10n.ideasTitle, lead: l10n.ideasLead),
             const SizedBox(height: AtchaSpace.xl),
             Align(
-              alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AtchaSpace.readable,
-                ),
+                constraints: const BoxConstraints(minWidth: double.infinity),
                 child: SegmentedControl<_View>(
                   segments: [
                     Segment(value: _View.all, label: l10n.ideasPlaceAll),
@@ -153,7 +150,10 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
             _FacetBar(
               selected: _filters,
               onToggle: (t) => setState(() {
-                if (!_filters.remove(t)) _filters.add(t);
+                final next = toggleIdeaFacet(_filters, t);
+                _filters
+                  ..clear()
+                  ..addAll(next);
               }),
             ),
           ],
@@ -726,12 +726,7 @@ class _WideIdea extends StatelessWidget {
                   width: 128,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 128),
-                    child: ArtPanel(
-                      object: AtchaObject.forArtKey(idea.art),
-                      glyph: true,
-                      world: panelWorld(context, idea.art ?? idea.id),
-                      objectSize: 120,
-                    ),
+                    child: DateIdeaArt(idea, maxHeight: 128),
                   ),
                 ),
                 const SizedBox(width: AtchaSpace.lg),

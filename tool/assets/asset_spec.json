@@ -1143,6 +1143,230 @@
    ],
    "requirements": "Full frame, no crop or visual modification.",
    "output": "assets/atcha/guides/guide_onarim_sun.webp"
+  },
+  {
+   "id": 81,
+   "twin": 82,
+   "key": "topic_gunluk",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_gunluk",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_gunluk_red.webp"
+  },
+  {
+   "id": 82,
+   "twin": 81,
+   "key": "topic_gunluk",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_gunluk",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_gunluk_sun.webp"
+  },
+  {
+   "id": 83,
+   "twin": 84,
+   "key": "topic_para",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_para",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_para_red.webp"
+  },
+  {
+   "id": 84,
+   "twin": 83,
+   "key": "topic_para",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_para",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_para_sun.webp"
+  },
+  {
+   "id": 85,
+   "twin": 86,
+   "key": "topic_aile",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_aile",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_aile_red.webp"
+  },
+  {
+   "id": 86,
+   "twin": 85,
+   "key": "topic_aile",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_aile",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_aile_sun.webp"
+  },
+  {
+   "id": 87,
+   "twin": 88,
+   "key": "date_oyun",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_oyun",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_oyun_red.webp"
+  },
+  {
+   "id": 88,
+   "twin": 87,
+   "key": "date_oyun",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_oyun",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_oyun_sun.webp"
+  },
+  {
+   "id": 89,
+   "twin": 90,
+   "key": "date_muzik",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_muzik",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_muzik_red.webp"
+  },
+  {
+   "id": 90,
+   "twin": 89,
+   "key": "date_muzik",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_muzik",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_muzik_sun.webp"
+  },
+  {
+   "id": 91,
+   "twin": 92,
+   "key": "date_uretmek",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_uretmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_uretmek_red.webp"
+  },
+  {
+   "id": 92,
+   "twin": 91,
+   "key": "date_uretmek",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_uretmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_uretmek_sun.webp"
+  },
+  {
+   "id": 93,
+   "twin": 94,
+   "key": "date_kitap",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_kitap",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_kitap_red.webp"
+  },
+  {
+   "id": 94,
+   "twin": 93,
+   "key": "date_kitap",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_kitap",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_kitap_sun.webp"
+  },
+  {
+   "id": 95,
+   "twin": 96,
+   "key": "date_dinlenmek",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_dinlenmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_dinlenmek_red.webp"
+  },
+  {
+   "id": 96,
+   "twin": 95,
+   "key": "date_dinlenmek",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_dinlenmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_dinlenmek_sun.webp"
   }
  ]
 }

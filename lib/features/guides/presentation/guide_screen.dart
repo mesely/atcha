@@ -146,7 +146,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       children: [
         ClipRRect(
           borderRadius: AtchaRadius.xlAll,
-          child: AtchaArt(guideArtwork(widget.guideId, category, art)),
+          child: GuideArt(widget.guideId, category, art),
         ).atchaEntrance(),
         const SizedBox(height: AtchaSpace.xl),
         Center(

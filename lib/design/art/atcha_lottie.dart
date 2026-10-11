@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:lottie/lottie.dart';
 
 import 'atcha_object.dart';
+import 'object_glyph.dart';
 
 /// Google Noto animated emoji (Lottie, CC BY 4.0) for reactions and
 /// celebration moments. Attribution: `docs/assets.md` and the in-app
@@ -78,34 +79,11 @@ class AtchaLottie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final Widget child;
-    if (still) {
-      child = Image.asset(
-        animation.fallback.assetPath,
-        width: size,
-        height: size,
-        excludeFromSemantics: true,
-      );
-    } else {
-      child = Lottie.asset(
-        animation.assetPath,
-        width: size,
-        height: size,
-        repeat: repeat,
-        controller: controller,
-        onLoaded: onLoaded,
-        options: LottieOptions(enableMergePaths: true),
-        frameBuilder: (context, child, composition) =>
-            composition == null ? SizedBox.square(dimension: size) : child,
-        errorBuilder: (context, error, stack) => Image.asset(
-          animation.fallback.assetPath,
-          width: size,
-          height: size,
-          excludeFromSemantics: true,
-        ),
-      );
-    }
+    final Widget child = ObjectGlyph(
+      animation.fallback,
+      size: size,
+      tile: false,
+    );
     final label = semanticLabel;
     if (label == null) return ExcludeSemantics(child: child);
     return Semantics(image: true, label: label, child: child);

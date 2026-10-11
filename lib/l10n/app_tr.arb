@@ -1670,7 +1670,7 @@
   "todayModuleDateUnit": "gün",
   "todayModuleMemory": "Son anınız",
   "todayModuleGuide": "Birlikte deneyin",
-  "todayModuleGuideMinutes": "Rehber · {minutes} dk",
+  "todayModuleGuideMinutes": "Yolculuk · {minutes} dk",
   "@todayModuleGuideMinutes": {
     "placeholders": {
       "minutes": {
@@ -1783,14 +1783,14 @@
     }
   },
   "playHubYourTurnTitle": "Sıra sende",
-  "playHubYourTurnSubtitle": "Seni bekleyen turlar ve rehberler",
+  "playHubYourTurnSubtitle": "Seni bekleyen turlar ve yolculuklar",
   "playHubKindRound": "Tur",
-  "playHubKindGuide": "Rehber",
+  "playHubKindGuide": "Yolculuk",
   "playHubGamesTitle": "Oyunlar",
   "playHubGamesSubtitle": "Yedi ayrı oyun, aynı merak",
   "playHubThemesTitle": "Konular",
   "playHubThemesSubtitle": "İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın",
-  "playHubGuidesTitle": "Rehberler",
+  "playHubGuidesTitle": "Yolculuklar",
   "playHubGuidesSubtitle": "Acele etmeden, adım adım birlikte",
   "playHubIdeasSubtitle": "Birlikte yapacak küçük şeyler",
   "playHubIdeasMore": "{count, plural, other{+{count} fikir}}",
@@ -1847,28 +1847,28 @@
   },
   "guideCompletedBadge": "Tamamladınız",
   "guideInProgressBadge": "Devam ediyor",
-  "guidesTitle": "Rehberler",
+  "guidesTitle": "Yolculuklar",
   "guidesLead": "Birlikte, acele etmeden yapılan kısa sohbetler ve küçük ritüeller. Her biri 5–15 dakika.",
   "guidesFeaturedEyebrow": "Bu akşam için",
   "guidesContinueEyebrow": "Kaldığınız yerden",
-  "guidesLoadErrorTitle": "Rehberler yüklenemedi.",
-  "guidesEmptyTitle": "Henüz rehber yok.",
-  "guidesEmptyMessage": "Yeni rehberler eklendikçe burada görünecek.",
+  "guidesLoadErrorTitle": "Yolculuklar yüklenemedi.",
+  "guidesEmptyTitle": "Henüz yolculuk yok.",
+  "guidesEmptyMessage": "Yeni yolculuklar eklendikçe burada görünecek.",
   "guideStepsTitle": "Adımlar",
   "guideStepRead": "Birlikte okuyun",
   "guideStepTogether": "Birlikte yapın",
   "guideStepAnswer": "İkiniz de cevaplayın",
   "guideStepAnswerHint": "Cevaplar ikiniz de yazınca açılır.",
-  "guideStart": "Rehbere başla",
+  "guideStart": "Yolculuğa başla",
   "guideContinue": "Devam et",
   "guideUnlock": "Atcha+ ile aç",
-  "guideLockedNote": "Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.",
+  "guideLockedNote": "Yolculuklar Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.",
   "guideToneTitle": "Flörtöz içerikler şu an kapalı.",
-  "guideToneMessage": "Biriniz Ayarlar'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.",
+  "guideToneMessage": "Biriniz Ayarlar'dan kapattığı için bu yolculuk gizli. İkiniz de açık tutarsanız yeniden görünür.",
   "guideToneAction": "Ayarlara git",
-  "guideNotFoundTitle": "Bu rehber artık yok.",
-  "guideLoadErrorTitle": "Rehber yüklenemedi.",
-  "guideBackToGuides": "Rehberlere dön",
+  "guideNotFoundTitle": "Bu yolculuk artık yok.",
+  "guideLoadErrorTitle": "Yolculuk yüklenemedi.",
+  "guideBackToGuides": "Yolculuklara dön",
   "guideSessionProgress": "{index}/{total}",
   "@guideSessionProgress": {
     "placeholders": {
@@ -1957,7 +1957,7 @@
   "guideBackToPlay": "Oyna'ya dön",
   "guideAnswersTitle": "Cevaplarınız",
   "themesTitle": "Konular",
-  "themesLead": "Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.",
+  "themesLead": "Bir konu seçin; oyunlarla ve yolculuklarla biraz daha yakından bakın.",
   "themesLoadErrorTitle": "Konular yüklenemedi.",
   "themeToneLightTitle": "Hafif ve eğlenceli",
   "themeToneDeepTitle": "Derin sohbetler",
@@ -1973,9 +1973,9 @@
   "themePlayAsTitle": "Bu konuyu şöyle oynayın",
   "themeFullRound": "Tam tur",
   "themeShortRound": "Kısa tur",
-  "themeGuidesTitle": "Bu konunun rehberleri",
+  "themeGuidesTitle": "Bu konunun yolculukları",
   "themeLockedTitle": "Bu konu Atcha+'ta.",
-  "themeLockedBody": "Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.",
+  "themeLockedBody": "Atcha+ ile tüm konular, oyunlar ve yolculuklar ikinize açılır.",
   "themeNotFoundTitle": "Bu konu artık yok.",
   "gameHowTitle": "Nasıl oynanır",
   "gameHowPredict1": "Her soruda önce kendin için cevapla.",
@@ -2083,7 +2083,7 @@
     }
   },
   "gameHowGuess2": "Sonra kendi cevabını ver.",
-  "todayModuleGuideContinue": "Rehber · kaldığınız yerden",
+  "todayModuleGuideContinue": "Yolculuk · kaldığınız yerden",
   "todayModulePremium": "Atcha+",
   "todayModuleYourTurn": "Sıra sende · {done}/{total}",
   "@todayModuleYourTurn": {
@@ -2256,7 +2256,7 @@
   "usSavedEmptyBody": "Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.",
   "usStoryTitle": "Hikâyemiz",
   "usStorySubtitle": "Birlikte yaptığınız her şey, gün gün.",
-  "timelineGuide": "Rehber",
+  "timelineGuide": "Yolculuk",
   "timelineGuideAnswers": "{count, plural, other{{count} cevap}}",
   "@timelineGuideAnswers": {
     "placeholders": {
@@ -2303,7 +2303,7 @@
       }
     }
   },
-  "insightsTotalGuides": "{count, plural, other{rehber tamamladınız}}",
+  "insightsTotalGuides": "{count, plural, other{yolculuk tamamladınız}}",
   "@insightsTotalGuides": {
     "placeholders": {
       "count": {
@@ -2352,7 +2352,7 @@
       }
     }
   },
-  "insightsMonthExtras": "{games} oyun · {guides} rehber · {memories} anı",
+  "insightsMonthExtras": "{games} oyun · {guides} yolculuk · {memories} anı",
   "@insightsMonthExtras": {
     "placeholders": {
       "games": {
@@ -2523,7 +2523,7 @@
   "premiumFeatThemesDetail": "Para, aile, gelecek ve fazlası",
   "premiumFeatRounds": "Sınırsız tur",
   "premiumFeatRoundsDetail": "Günde iki turla sınırlı değil",
-  "premiumFeatGuides": "Rehberli sohbetler",
+  "premiumFeatGuides": "Birlikte keşif yolculukları",
   "premiumFeatGuidesDetail": "Önemli konular, adım adım",
   "premiumFeatAsk": "Kendi sorularınız",
   "premiumFeatAskDetail": "Birbirinize özel sorular sorun",
@@ -2581,7 +2581,7 @@
   "settingsFlirtyTogether": "Birlikte",
   "settingsLicenses": "Lisanslar ve teşekkürler",
   "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
-  "settingsPremiumTeaser": "Bugün'ün üçü de, tüm oyunlar ve rehberler",
+  "settingsPremiumTeaser": "Bugün'ün üçü de, tüm oyunlar ve yolculuklar",
   "settingsPremiumActiveDetail": "İkiniz için açık",
   "settingsPartnerLeftTitle": "Ortak alanınız kapandı",
   "settingsPartnerLeftBody": "Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.",
@@ -2656,7 +2656,7 @@
   },
   "todayPickRevealed": "Açıldı",
   "todayPickNeedsPartner": "Partnerin katılınca",
-  "todayGuideTitle": "Bugünün rehberi",
+  "todayGuideTitle": "Bugünün yolculuğu",
   "todayGuideOptional": "Canınız isterse · {minutes} dk",
   "@todayGuideOptional": {
     "placeholders": {
@@ -2674,7 +2674,7 @@
       }
     }
   },
-  "gameThemeOptional": "Konu (isteğe bağlı)",
+  "gameThemeOptional": "Konu",
   "gameThemeMixedNow": "Karışık: açık konuların hepsinden sorular.",
   "gameThemeChosen": "Seçilen konu: {theme}",
   "@gameThemeChosen": {
@@ -2721,7 +2721,7 @@
   "discussAnswerAction": "Cevapla",
   "discussKindDaily": "Günün sorusu",
   "discussKindCustom": "Sizin sorunuz",
-  "discussKindGuide": "Rehber",
+  "discussKindGuide": "Yolculuk",
   "discussKindQuiz": "Quiz",
   "discussKindGame": "Oyun",
   "discussSameCount": "Aynı cevap: {same}/{total}",
@@ -3101,7 +3101,7 @@
   "togetherTitle": "Birlikte devam edin",
   "togetherKindQuiz": "Quiz",
   "togetherKindGame": "Oyun",
-  "togetherKindGuide": "Rehber",
+  "togetherKindGuide": "Yolculuk",
   "togetherPartnerStarted": "{name} başlattı · Sıra sende",
   "@togetherPartnerStarted": {
     "placeholders": {
@@ -3159,7 +3159,7 @@
       }
     }
   },
-  "guideHowDone": "İkinizin de cevapları açılınca rehber tamamlanır ve Konuş'ta kalır.",
+  "guideHowDone": "İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş'ta kalır.",
   "@guideHowDone": {
     "description": "Konuş is the conversations tab name"
   },
@@ -3224,9 +3224,9 @@
   "premiumFeatToday": "Bugün'ün üç deneyimi",
   "premiumFeatTodayDetail": "Soru, quiz ve oyun; her gün üçü de",
   "premiumFeatExplore": "Keşfet'in tamamı",
-  "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve rehberler",
+  "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve yolculuklar",
   "premiumFeatNew": "Yeni Atcha+ içerikleri",
-  "premiumFeatNewDetail": "Yeni konular ve rehberler geldikçe",
+  "premiumFeatNewDetail": "Yeni konular ve yolculuklar geldikçe",
   "atchaPlus": "Atcha+",
   "todayLockedStatus": "Atcha+ ile açılır",
   "todayLockedSemantics": "{title}. Atcha+ gerektirir. Atcha+'ı görmek için dokun.",
@@ -3239,7 +3239,7 @@
   },
   "todayFreeNote": "Bugün biri sizin için açık; üçü de Atcha+ ile.",
   "exploreLockedTitle": "Keşfet, Atcha+ ile açılıyor",
-  "exploreLockedBody": "Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
+  "exploreLockedBody": "Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
   "exploreLockedAction": "Atcha+'a bakın",
   "lockedItemSemantics": "{title}, Atcha+ gerektirir",
   "@lockedItemSemantics": {
@@ -3300,7 +3300,7 @@
   "inboxYourTurn": "Sıra sende",
   "inboxMessages": "Mesajlar",
   "inboxActivities": "Çift etkinlikleri",
-  "inboxEmptyTitle": "Şimdilik sessiz.",
+  "inboxEmptyTitle": "Şu an bildirimin yok.",
   "inboxEmptyBody": "Partnerin bir şey yazdığında, cevapladığında ya da seni dürttüğünde burada göreceksin.",
   "inboxLoadError": "Bildirimler yüklenemedi.",
   "inboxMore": "Daha eskileri göster",
@@ -3391,7 +3391,7 @@
     }
   },
   "inboxGameResults": "Oyunun sonuçları açıldı",
-  "inboxGuideStarted": "{name} bir rehbere başladı",
+  "inboxGuideStarted": "{name} bir yolculuğa başladı",
   "@inboxGuideStarted": {
     "placeholders": {
       "name": {
@@ -3399,7 +3399,7 @@
       }
     }
   },
-  "inboxGuideTurn": "{name} rehberdeki adımlarını bitirdi · Sıra sende",
+  "inboxGuideTurn": "{name} yolculuktaki adımlarını bitirdi · Sıra sende",
   "@inboxGuideTurn": {
     "placeholders": {
       "name": {
@@ -3407,7 +3407,7 @@
       }
     }
   },
-  "inboxGuideResults": "Rehberdeki cevaplarınız açıldı",
+  "inboxGuideResults": "Yolculuktaki cevaplarınız açıldı",
   "inboxNudge": "{name} seni dürttü",
   "@inboxNudge": {
     "placeholders": {
@@ -3444,7 +3444,7 @@
   "settingsTogetherDays": "{name} ile {days} gündür birliktesiniz.",
   "settingsSectionLegal": "Yasal",
   "settingsNotifEnabled": "Bildirimleri al",
-  "settingsNotifActivities": "Çift etkinlikleri",
+  "settingsNotifActivities": "Etkinlikler",
   "settingsNotifPlans": "Planlar ve önemli günler",
   "settingsUnlinkPartner": "Partnerle bağlantıyı kaldır",
   "@settingsTogetherDays": {
@@ -3457,5 +3457,6 @@
       }
     }
   },
-  "settingsWidgetNames": "Widget’ta isim göster"
+  "settingsWidgetNames": "Widget’ta isim göster",
+  "inboxWeeklyReport": "Haftalık raporunuz hazır."
 }

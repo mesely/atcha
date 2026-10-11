@@ -8,6 +8,7 @@ import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_controller.dart';
+import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,6 +59,7 @@ void main() {
             await SharedPreferences.getInstance(),
           ),
           sessionProvider.overrideWith(_Session.new),
+          weeklyOverviewProvider.overrideWith((ref) async => null),
           todayControllerProvider.overrideWith(_Today.new),
           inboxProvider.overrideWith((ref) async => []),
           widgetStoreProvider.overrideWithValue(store),

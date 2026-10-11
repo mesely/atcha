@@ -34,6 +34,7 @@ export interface FcmMessage {
   coupleDay?: string | null;
   resourceType?: string | null;
   resourceId?: string | null;
+  weekStats?: Record<string, unknown>;
 }
 
 /**
@@ -111,6 +112,7 @@ export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
         nid: msg.nid == null ? '' : String(msg.nid),
         target_type: msg.targetType ?? '',
         target_id: msg.targetId ?? '',
+        ...(msg.weekStats ? { week_stats: JSON.stringify(closedWeekStats(msg.weekStats)) } : {}),
       },
       android: {
         // High priority only for something the partner just did; FCM demotes
@@ -118,15 +120,13 @@ export function buildFcmPayload(msg: FcmMessage): Record<string, unknown> {
         priority: reminder ? 'normal' : 'high',
         ttl: `${ttl}s`,
         ...(reminder ? { collapse_key: 'daily-reminder' } : {}),
-        ...(androidTag
-          ? {
-            notification: {
-              tag: androidTag,
-              ...(msg.eventAt ? { event_time: msg.eventAt } : {}),
-              ...(count ? { notification_count: count } : {}),
-            },
-          }
-          : {}),
+        notification: {
+          icon: 'ic_notification',
+          color: '#9C3F5E',
+          ...(androidTag ? { tag: androidTag } : {}),
+          ...(msg.eventAt ? { event_time: msg.eventAt } : {}),
+          ...(count ? { notification_count: count } : {}),
+        },
       },
       apns: {
         headers: {
@@ -201,4 +201,18 @@ export class FcmClient implements FcmSender {
     }
     return result;
   }
+}
+
+/** Keep accidental extra fields out of OS-visible widget metadata. */
+function closedWeekStats(raw: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of ['start', 'end_at']) {
+    if (typeof raw[key] === 'string' && !Number.isNaN(Date.parse(raw[key] as string))) out[key] = raw[key];
+  }
+  for (const key of ['answers', 'games', 'same', 'different']) {
+    if (typeof raw[key] === 'number' && Number.isFinite(raw[key])) {
+      out[key] = Math.max(0, Math.min(1000000, Math.trunc(raw[key] as number)));
+    }
+  }
+  return out;
 }

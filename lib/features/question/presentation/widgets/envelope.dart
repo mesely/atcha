@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
+import '../../../session/presentation/avatar_providers.dart';
 
 /// Whose answer an envelope holds: the seal's color follows the partner
 /// columns (you wine, your partner rose).
@@ -248,26 +249,12 @@ class EnvelopeSlot extends StatelessWidget {
         width: width,
         height: h,
         child: Center(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Avatar(
-                role: AvatarRole.partner,
-                size: h * 0.42,
-                waiting: true,
-                breathe: true,
-              ),
-              Text(
-                Avatar.initialsOf(partnerName),
-                textScaler: TextScaler.noScaling,
-                style: context.type.title3.copyWith(
-                  fontSize: h * 0.18,
-                  color: (onPaper ? colors.roseDeep : colors.rose).withValues(
-                    alpha: 0.7,
-                  ),
-                ),
-              ),
-            ],
+          child: SessionAvatar(
+            initial: partnerName,
+            role: AvatarRole.partner,
+            size: h * 0.42,
+            waiting: true,
+            breathe: true,
           ),
         ),
       ),

@@ -15,12 +15,12 @@ import 'play_test_harness.dart';
 void main() {
   Future<void> openThemes(WidgetTester tester) async {
     await tester.scrollUntilVisible(
-      find.text('Konu seç'),
+      find.text('Karışık'),
       180,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pump();
-    await tester.tap(find.text('Konu seç'));
+    await tester.tap(find.text('Karışık'));
     await tester.pump();
   }
 
@@ -186,15 +186,15 @@ void main() {
     );
 
     testWidgets('mixed is the default and the main action; the topic is '
-        'an optional choice, folded', (tester) async {
+        'folded, with the full mixed row tappable', (tester) async {
       final kit = PlayKit();
       await pumpPlay(tester, kit, const GameScreen(gameTypeId: 'predict'));
       await tester.scrollUntilVisible(
-        find.text('Konu (isteğe bağlı)'),
+        find.text('Konu'),
         180,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Konu (isteğe bağlı)'), findsOneWidget);
+      expect(find.text('Konu'), findsOneWidget);
       expect(find.text('Derin'), findsNothing, reason: 'topics stay folded');
       await tester.tap(find.text('Karışık başla'));
       await tester.pump();
@@ -234,7 +234,7 @@ void main() {
       (tester) async {
         await pumpPlay(tester, PlayKit(), const PlayScreen());
         expect(find.text('Sıra sende'), findsNothing);
-        expect(find.text('Konu seç'), findsNothing);
+        expect(find.text('Karışık'), findsNothing);
         expect(find.text("Quiz'ler"), findsOneWidget);
         expect(find.text('Oyunlar'), findsOneWidget);
       },

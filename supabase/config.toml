@@ -119,3 +119,6 @@ verify_jwt = false
 
 [functions.media-janitor]
 verify_jwt = false
+
+[functions.weekly-semantics]
+verify_jwt = false

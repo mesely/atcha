@@ -114,10 +114,7 @@ class IdeaTile extends StatelessWidget {
                 height: panelHeight,
                 child: ClipRRect(
                   borderRadius: AtchaRadius.lgAll,
-                  child: AtchaArt(
-                    dateIdeaArtwork(idea),
-                    maxHeight: panelHeight,
-                  ),
+                  child: DateIdeaArt(idea, maxHeight: panelHeight),
                 ),
               ),
               const SizedBox(height: AtchaSpace.sm + 2),
@@ -186,7 +183,7 @@ class IdeaFeatureCard extends StatelessWidget {
                   right: AtchaSpace.lg,
                   child: ClipRRect(
                     borderRadius: AtchaRadius.lgAll,
-                    child: AtchaArt(dateIdeaArtwork(idea), width: 112),
+                    child: DateIdeaArt(idea, width: 112, maxHeight: 96),
                   ),
                 ),
                 Padding(

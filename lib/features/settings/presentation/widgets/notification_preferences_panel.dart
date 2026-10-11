@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
-import '../../../home_widget/widget_sync.dart';
+import '../../../notifications/data/ios_local_notifications.dart';
+import '../../../notifications/data/push_service.dart';
+import '../../../notifications/presentation/push_coordinator.dart';
 import '../../domain/notification_prefs.dart';
 import '../settings_providers.dart';
 
@@ -18,6 +20,22 @@ class NotificationPreferencesPanel extends ConsumerStatefulWidget {
 class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
   String? _notice;
   bool _saving = false;
+  bool _authorizing = false;
+  Future<void> _allow() async {
+    if (_authorizing) return;
+    setState(() => _authorizing = true);
+    try {
+      await ref.read(pushCoordinatorProvider).requestAndRegister();
+    } on Object catch (e) {
+      if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
+    } finally {
+      if (mounted) {
+        ref.invalidate(pushPermissionProvider);
+        setState(() => _authorizing = false);
+      }
+    }
+  }
+
   Future<void> _save(NotificationPrefs next) async {
     if (_saving) return;
     setState(() {
@@ -43,6 +61,26 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (ref.watch(pushPermissionProvider).value ==
+            PushPermission.notDetermined)
+          AtchaButton.secondary(
+            label: l10n.settingsPushAllow,
+            loading: _authorizing,
+            onPressed: _allow,
+          ),
+        if (ref.watch(pushPermissionProvider).value == PushPermission.denied)
+          AtchaListTile(
+            title: l10n.settingsPushDenied,
+            value: 'Ayarları aç',
+            onPressed: () async {
+              final service = ref.read(pushServiceProvider);
+              if (service is IosLocalNotifications) {
+                await service.openSettings();
+              } else {
+                Toast.show(context, context.l10n.settingsPushDeniedDetail);
+              }
+            },
+          ),
         if (p != null)
           AtchaListGroup(
             title: l10n.settingsSectionNotifications,
@@ -56,7 +94,6 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
               AtchaSwitchTile(
                 leading: AtchaIcons.heart,
                 title: l10n.settingsNotifActivities,
-                subtitle: l10n.settingsNotifPartnerDetail,
                 value: p.partnerActivity,
                 onChanged: (v) => _save(p.copyWith(partnerActivity: v)),
               ),
@@ -88,7 +125,6 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
               AtchaSwitchTile(
                 leading: AtchaIcons.moon,
                 title: l10n.settingsNotifReminder,
-                subtitle: l10n.settingsNotifReminderDetail,
                 value: p.dailyQuestion && p.gentleReminder,
                 onChanged: (v) =>
                     _save(p.copyWith(dailyQuestion: v, gentleReminder: v)),
@@ -132,12 +168,6 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
           ),
         ],
 
-        AtchaSwitchTile(
-          leading: AtchaIcons.privacy,
-          title: l10n.settingsWidgetNames,
-          value: ref.watch(widgetShowNamesProvider),
-          onChanged: ref.read(widgetShowNamesProvider.notifier).set,
-        ),
         if (_notice case final notice?)
           Text(
             notice,

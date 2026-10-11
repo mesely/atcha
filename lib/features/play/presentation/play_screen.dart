@@ -196,41 +196,10 @@ class PlayScreen extends ConsumerWidget {
                   AtchaSpace.x3l +
                   MediaQuery.paddingOf(context).bottom,
             ),
-            children: [padded(const _Header()), ...body],
+            children: body.skip(body.firstOrNull is SizedBox ? 1 : 0).toList(),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.exploreTitle,
-            style: context.type.title1.copyWith(
-              color: context.colors.textPrimary,
-            ),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          l10n.exploreSubtitle,
-          style: context.type.subhead.copyWith(
-            color: context.colors.textSecondary,
-          ),
-        ),
-      ],
     );
   }
 }

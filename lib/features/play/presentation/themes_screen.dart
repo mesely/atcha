@@ -5,18 +5,25 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/design.dart';
-import '../../question/domain/activity_item.dart';
+
 import '../domain/pack_catalog.dart';
 import 'hub/hub_cards.dart';
 import 'hub/theme_providers.dart';
 
-/// Every theme to browse, grouped by tone: light, deep and (when both
-/// opted in) flirty. Image-led cards; locked themes say so quietly.
-class ThemesScreen extends ConsumerWidget {
-  const ThemesScreen({super.key});
+/// Image-led topics with centered content filters. Empty packs are omitted
+/// by the catalog; flirty visibility still follows mutual opt-in.
+enum _TopicFilter { all, questions, quizzes, games }
 
+class ThemesScreen extends ConsumerStatefulWidget {
+  const ThemesScreen({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ThemesScreen> createState() => _ThemesScreenState();
+}
+
+class _ThemesScreenState extends ConsumerState<ThemesScreen> {
+  _TopicFilter filter = _TopicFilter.all;
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final async = ref.watch(packCatalogProvider);
     final data = async.value;
@@ -42,28 +49,71 @@ class ThemesScreen extends ConsumerWidget {
           ),
       ];
     } else {
+      final packs = data.packs
+          .where(
+            (p) => switch (filter) {
+              _TopicFilter.all => true,
+              _TopicFilter.questions => p.questionCount > 0,
+              _TopicFilter.quizzes => p.games.any(
+                (g) => const {'predict', 'who_more', 'guess'}.contains(g.id),
+              ),
+              _TopicFilter.games => p.games.any(
+                (g) => !const {'predict', 'who_more', 'guess'}.contains(g.id),
+              ),
+            },
+          )
+          .toList();
       content = [
-        for (final tone in Tone.values)
-          if (_ofTone(data, tone) case final packs when packs.isNotEmpty) ...[
-            const SizedBox(height: atchaSectionGap),
-            SectionHeader(title: _toneTitle(context, tone)),
-            const SizedBox(height: AtchaSpace.lg),
-            AtchaGrid(
-              minTileWidth: 150,
-              runSpacing: AtchaSpace.xl,
-              children: [
-                for (final p in packs)
-                  ThemeCard(
-                    pack: p,
-                    onPressed: () => context.push(
-                      p.locked
-                          ? Routes.premium(source: 'topic')
-                          : Routes.theme(p.id),
-                    ),
-                  ),
-              ],
+        const SizedBox(height: AtchaSpace.xl),
+        SegmentedControl<_TopicFilter>(
+          selected: filter,
+          onChanged: (v) => setState(() => filter = v),
+          segments: [
+            Segment(
+              value: _TopicFilter.all,
+              label: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'All'
+                  : 'Tümü',
+            ),
+            Segment(
+              value: _TopicFilter.questions,
+              label: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Questions'
+                  : 'Sorular',
+            ),
+            const Segment(value: _TopicFilter.quizzes, label: 'Quiz'),
+            Segment(
+              value: _TopicFilter.games,
+              label: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Games'
+                  : 'Oyunlar',
             ),
           ],
+        ),
+        const SizedBox(height: AtchaSpace.xl),
+        if (packs.isEmpty)
+          EmptyState(
+            message: l10n.themesLead,
+            title: Localizations.localeOf(context).languageCode == 'en'
+                ? 'No topics in this filter.'
+                : 'Bu filtrede konu yok.',
+            icon: AtchaIcons.guides,
+          ),
+        AtchaGrid(
+          minTileWidth: 150,
+          runSpacing: AtchaSpace.xl,
+          children: [
+            for (final p in packs)
+              ThemeCard(
+                pack: p,
+                onPressed: () => context.push(
+                  p.locked
+                      ? Routes.premium(source: 'topic')
+                      : Routes.theme(p.id),
+                ),
+              ),
+          ],
+        ),
       ];
     }
 
@@ -81,15 +131,4 @@ class ThemesScreen extends ConsumerWidget {
       ],
     );
   }
-
-  static List<ThemePack> _ofTone(PackCatalog data, Tone tone) => [
-    for (final p in data.packs)
-      if (p.tone == tone) p,
-  ];
-
-  static String _toneTitle(BuildContext context, Tone tone) => switch (tone) {
-    Tone.light => context.l10n.themeToneLightTitle,
-    Tone.deep => context.l10n.themeToneDeepTitle,
-    Tone.flirty => context.l10n.themeToneFlirtyTitle,
-  };
 }

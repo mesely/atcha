@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../theme.dart';
 import 'art_palette.dart';
 import 'atcha_object.dart';
+import 'object_glyph.dart';
 
 /// A 3D object with ATCHA's consistent treatment: it sits on a soft glow
 /// disc, turned slightly, over a warm contact shadow.
@@ -56,20 +57,7 @@ class ArtObject extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final objectSide = size * objectScale;
-    // Decode at the drawn size, not the source PNG's: a catalog of these
-    // must not hold dozens of full-size bitmaps.
-    final decodeWidth = math.max(
-      1,
-      (objectSide * MediaQuery.devicePixelRatioOf(context)).ceil(),
-    );
-    final image = Image.asset(
-      object.assetPath,
-      width: objectSide,
-      height: objectSide,
-      cacheWidth: decodeWidth,
-      excludeFromSemantics: true,
-      gaplessPlayback: true,
-    );
+    final image = ObjectGlyph(object, size: objectSide, tile: false);
     final art = SizedBox.square(
       dimension: size,
       child: CustomPaint(

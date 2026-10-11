@@ -31,6 +31,7 @@ export interface ClaimedNotification {
   couple_day?: string | null;
   resource_type?: string | null;
   resource_id?: string | null;
+  week_stats?: Record<string, unknown>;
 }
 
 export interface NotificationRepo {

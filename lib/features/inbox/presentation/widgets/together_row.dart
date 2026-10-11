@@ -84,7 +84,7 @@ class TogetherRow extends StatelessWidget {
                   ),
                   Text(
                     title,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: type.headline.copyWith(color: colors.textPrimary),
                   ),

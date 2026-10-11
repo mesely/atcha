@@ -245,15 +245,15 @@ void main() {
 
   group('daysTogether', () {
     test('counts calendar days', () {
-      expect(daysTogether(DateTime(2023, 5, 14), DateTime(2026, 10, 2)), 1237);
-      expect(daysTogether(DateTime(2026, 10, 2), DateTime(2026, 10, 2, 23)), 0);
+      expect(daysTogether(DateTime(2023, 5, 14), DateTime(2026, 10, 2)), 1238);
+      expect(daysTogether(DateTime(2026, 10, 2), DateTime(2026, 10, 2, 23)), 1);
     });
 
     test('is not thrown off by a DST change', () {
       // Europe: clocks go back on 25 Oct 2026; local midnights are 25 h apart.
       expect(
         daysTogether(DateTime(2026, 10, 24), DateTime(2026, 10, 26, 0, 30)),
-        2,
+        3,
       );
     });
 

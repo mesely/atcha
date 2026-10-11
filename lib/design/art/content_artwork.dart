@@ -5,6 +5,26 @@ import 'atcha_artwork.dart';
 /// The canonical date facets and catalog art keys, never translated titles.
 AtchaArtwork dateIdeaArtwork(DateIdea idea) {
   final tags = idea.tags;
+  if (const {'tennis', 'sport', 'bicycle'}.contains(idea.art)) {
+    return tags.contains(IdeaTag.evde)
+        ? AtchaArtwork.dateEvde
+        : AtchaArtwork.dateDisarida;
+  }
+  if (const {'dice', 'puzzle', 'game', 'cards'}.contains(idea.art)) {
+    return AtchaArtwork.dateOyun;
+  }
+  if (const {'music', 'headphones', 'headphone', 'dance'}.contains(idea.art)) {
+    return AtchaArtwork.dateMuzik;
+  }
+  if (const {'palette', 'craft', 'cooking_art'}.contains(idea.art)) {
+    return AtchaArtwork.dateUretmek;
+  }
+  if (const {'book', 'library'}.contains(idea.art)) {
+    return AtchaArtwork.dateKitap;
+  }
+  if (const {'spa', 'bath', 'bathtub'}.contains(idea.art)) {
+    return AtchaArtwork.dateDinlenmek;
+  }
   if (tags.contains(IdeaTag.uzakMesafe)) return AtchaArtwork.dateUzakMesafe;
   if (const {
     'mountain',
@@ -56,5 +76,23 @@ AtchaArtwork guideArtwork(String id, GuideCategory category, String? art) {
   }.contains(id)) {
     return AtchaArtwork.guideSohbet;
   }
-  return AtchaArtwork.forGuideArt(art);
+  return category == GuideCategory.ritual
+      ? AtchaArtwork.guideAksamRitueli
+      : AtchaArtwork.guideSohbet;
 }
+
+/// Topic art names follow the catalog's stable semantic ids.
+AtchaArtwork topicArtwork(String id) => switch (id) {
+  'gunluk' => AtchaArtwork.topicGunluk,
+  'eglenceli' || 'bizim_evde' => AtchaArtwork.gameThisOrThat,
+  'romantik' || 'flortoz' => AtchaArtwork.dateRomantik,
+  'anilar' => AtchaArtwork.memoriesHero,
+  'gelecek' || 'kariyer' => AtchaArtwork.guideHayallerGelecek,
+  'para' => AtchaArtwork.topicPara,
+  'aile' || 'kayin_aile' || 'evlilik' => AtchaArtwork.topicAile,
+  'birlikte_yasam' => AtchaArtwork.dateEvde,
+  'uzak_mesafe' => AtchaArtwork.dateUzakMesafe,
+  'takdir_minnet' => AtchaArtwork.sharedHistory,
+  'onarim_baglanma' || 'kiskanclik' || 'sinirlar' => AtchaArtwork.guideOnarim,
+  _ => AtchaArtwork.guideSohbet,
+};

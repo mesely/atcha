@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/env.dart';
 import '../../home_widget/widget_sync.dart';
 import '../domain/push_route.dart';
+import 'ios_local_notifications.dart';
 
 enum PushPermission {
   /// Never asked: the system prompt can still be shown.
@@ -181,10 +182,16 @@ FirebaseOptions? firebaseOptionsFrom({
   );
 }
 
-final pushServiceProvider = Provider<PushService>(
-  (ref) =>
-      Env.pushEnabled ? FirebasePushService() : const UnavailablePushService(),
-);
+final pushServiceProvider = Provider<PushService>((ref) {
+  if (!kIsWeb && Platform.isIOS) {
+    final local = IosLocalNotifications();
+    ref.onDispose(local.dispose);
+    return local;
+  }
+  return Env.pushEnabled
+      ? FirebasePushService()
+      : const UnavailablePushService();
+});
 
 @pragma('vm:entry-point')
 Future<void> atchaBackgroundMessage(RemoteMessage message) async {

@@ -156,6 +156,14 @@ const ideaFacets = [
 const _placeGroup = {IdeaTag.evde, IdeaTag.disarida};
 const _budgetGroup = {IdeaTag.ucretsiz, IdeaTag.dusukButce, IdeaTag.ortaButce};
 
+/// Budget is single-select; places are intentionally multi-select.
+Set<IdeaTag> toggleIdeaFacet(Set<IdeaTag> selected, IdeaTag tag) {
+  final next = {...selected};
+  if (next.remove(tag)) return next;
+  if (_budgetGroup.contains(tag)) next.removeAll(_budgetGroup);
+  return next..add(tag);
+}
+
 /// Multi-select filtering: within "where" and within "budget" any chosen
 /// facet will do (at home or outside); every other chosen facet must
 /// apply, so adding a mood always narrows.

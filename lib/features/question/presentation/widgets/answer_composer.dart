@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../design/design.dart';
+import '../../../session/presentation/avatar_providers.dart';
 import '../../domain/activity_item.dart';
 import '../../domain/answer_rules.dart';
 
@@ -795,7 +796,7 @@ class _WhoTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Avatar(initial: avatarName, role: role, size: AtchaSpace.x4l),
+              SessionAvatar(initial: avatarName, role: role, size: AtchaSpace.x4l),
               const SizedBox(height: AtchaSpace.md),
               Text(
                 label,

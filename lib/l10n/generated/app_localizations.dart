@@ -4121,7 +4121,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayModuleGuideMinutes.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber · {minutes} dk'**
+  /// **'Yolculuk · {minutes} dk'**
   String todayModuleGuideMinutes(int minutes);
 
   /// No description provided for @todayModuleAsk.
@@ -4463,7 +4463,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubYourTurnSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Seni bekleyen turlar ve rehberler'**
+  /// **'Seni bekleyen turlar ve yolculuklar'**
   String get playHubYourTurnSubtitle;
 
   /// No description provided for @playHubKindRound.
@@ -4475,7 +4475,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubKindGuide.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber'**
+  /// **'Yolculuk'**
   String get playHubKindGuide;
 
   /// No description provided for @playHubGamesTitle.
@@ -4505,7 +4505,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubGuidesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberler'**
+  /// **'Yolculuklar'**
   String get playHubGuidesTitle;
 
   /// No description provided for @playHubGuidesSubtitle.
@@ -4619,7 +4619,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberler'**
+  /// **'Yolculuklar'**
   String get guidesTitle;
 
   /// No description provided for @guidesLead.
@@ -4643,19 +4643,19 @@ abstract class AppLocalizations {
   /// No description provided for @guidesLoadErrorTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberler yüklenemedi.'**
+  /// **'Yolculuklar yüklenemedi.'**
   String get guidesLoadErrorTitle;
 
   /// No description provided for @guidesEmptyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz rehber yok.'**
+  /// **'Henüz yolculuk yok.'**
   String get guidesEmptyTitle;
 
   /// No description provided for @guidesEmptyMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Yeni rehberler eklendikçe burada görünecek.'**
+  /// **'Yeni yolculuklar eklendikçe burada görünecek.'**
   String get guidesEmptyMessage;
 
   /// No description provided for @guideStepsTitle.
@@ -4691,7 +4691,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStart.
   ///
   /// In tr, this message translates to:
-  /// **'Rehbere başla'**
+  /// **'Yolculuğa başla'**
   String get guideStart;
 
   /// No description provided for @guideContinue.
@@ -4709,7 +4709,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideLockedNote.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.'**
+  /// **'Yolculuklar Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.'**
   String get guideLockedNote;
 
   /// No description provided for @guideToneTitle.
@@ -4721,7 +4721,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideToneMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Biriniz Ayarlar\'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.'**
+  /// **'Biriniz Ayarlar\'dan kapattığı için bu yolculuk gizli. İkiniz de açık tutarsanız yeniden görünür.'**
   String get guideToneMessage;
 
   /// No description provided for @guideToneAction.
@@ -4733,19 +4733,19 @@ abstract class AppLocalizations {
   /// No description provided for @guideNotFoundTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu rehber artık yok.'**
+  /// **'Bu yolculuk artık yok.'**
   String get guideNotFoundTitle;
 
   /// No description provided for @guideLoadErrorTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber yüklenemedi.'**
+  /// **'Yolculuk yüklenemedi.'**
   String get guideLoadErrorTitle;
 
   /// No description provided for @guideBackToGuides.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberlere dön'**
+  /// **'Yolculuklara dön'**
   String get guideBackToGuides;
 
   /// No description provided for @guideSessionProgress.
@@ -4913,7 +4913,7 @@ abstract class AppLocalizations {
   /// No description provided for @themesLead.
   ///
   /// In tr, this message translates to:
-  /// **'Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.'**
+  /// **'Bir konu seçin; oyunlarla ve yolculuklarla biraz daha yakından bakın.'**
   String get themesLead;
 
   /// No description provided for @themesLoadErrorTitle.
@@ -4967,7 +4967,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeGuidesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu konunun rehberleri'**
+  /// **'Bu konunun yolculukları'**
   String get themeGuidesTitle;
 
   /// No description provided for @themeLockedTitle.
@@ -4979,7 +4979,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeLockedBody.
   ///
   /// In tr, this message translates to:
-  /// **'Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.'**
+  /// **'Atcha+ ile tüm konular, oyunlar ve yolculuklar ikinize açılır.'**
   String get themeLockedBody;
 
   /// No description provided for @themeNotFoundTitle.
@@ -5189,7 +5189,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayModuleGuideContinue.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber · kaldığınız yerden'**
+  /// **'Yolculuk · kaldığınız yerden'**
   String get todayModuleGuideContinue;
 
   /// No description provided for @todayModulePremium.
@@ -5471,7 +5471,7 @@ abstract class AppLocalizations {
   /// No description provided for @timelineGuide.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber'**
+  /// **'Yolculuk'**
   String get timelineGuide;
 
   /// No description provided for @timelineGuideAnswers.
@@ -5543,7 +5543,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsTotalGuides.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{rehber tamamladınız}}'**
+  /// **'{count, plural, other{yolculuk tamamladınız}}'**
   String insightsTotalGuides(int count);
 
   /// No description provided for @insightsTotalMemories.
@@ -5585,7 +5585,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsMonthExtras.
   ///
   /// In tr, this message translates to:
-  /// **'{games} oyun · {guides} rehber · {memories} anı'**
+  /// **'{games} oyun · {guides} yolculuk · {memories} anı'**
   String insightsMonthExtras(int games, int guides, int memories);
 
   /// No description provided for @insightsThemesTitle.
@@ -5975,7 +5975,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatGuides.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberli sohbetler'**
+  /// **'Birlikte keşif yolculukları'**
   String get premiumFeatGuides;
 
   /// No description provided for @premiumFeatGuidesDetail.
@@ -6179,7 +6179,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPremiumTeaser.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün\'ün üçü de, tüm oyunlar ve rehberler'**
+  /// **'Bugün\'ün üçü de, tüm oyunlar ve yolculuklar'**
   String get settingsPremiumTeaser;
 
   /// No description provided for @settingsPremiumActiveDetail.
@@ -6503,7 +6503,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayGuideTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün rehberi'**
+  /// **'Bugünün yolculuğu'**
   String get todayGuideTitle;
 
   /// No description provided for @todayGuideOptional.
@@ -6527,7 +6527,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameThemeOptional.
   ///
   /// In tr, this message translates to:
-  /// **'Konu (isteğe bağlı)'**
+  /// **'Konu'**
   String get gameThemeOptional;
 
   /// No description provided for @gameThemeMixedNow.
@@ -6689,7 +6689,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussKindGuide.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber'**
+  /// **'Yolculuk'**
   String get discussKindGuide;
 
   /// No description provided for @discussKindQuiz.
@@ -7715,7 +7715,7 @@ abstract class AppLocalizations {
   /// No description provided for @togetherKindGuide.
   ///
   /// In tr, this message translates to:
-  /// **'Rehber'**
+  /// **'Yolculuk'**
   String get togetherKindGuide;
 
   /// No description provided for @togetherPartnerStarted.
@@ -7775,7 +7775,7 @@ abstract class AppLocalizations {
   /// Konuş is the conversations tab name
   ///
   /// In tr, this message translates to:
-  /// **'İkinizin de cevapları açılınca rehber tamamlanır ve Konuş\'ta kalır.'**
+  /// **'İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş\'ta kalır.'**
   String get guideHowDone;
 
   /// No description provided for @guideAnswerInstruction.
@@ -7841,7 +7841,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatExploreDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm oyunlar, quizler ve rehberler'**
+  /// **'Tüm oyunlar, quizler ve yolculuklar'**
   String get premiumFeatExploreDetail;
 
   /// No description provided for @premiumFeatNew.
@@ -7853,7 +7853,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatNewDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Yeni konular ve rehberler geldikçe'**
+  /// **'Yeni konular ve yolculuklar geldikçe'**
   String get premiumFeatNewDetail;
 
   /// No description provided for @atchaPlus.
@@ -7889,7 +7889,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreLockedBody.
   ///
   /// In tr, this message translates to:
-  /// **'Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.'**
+  /// **'Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.'**
   String get exploreLockedBody;
 
   /// No description provided for @exploreLockedAction.
@@ -8129,7 +8129,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxEmptyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Şimdilik sessiz.'**
+  /// **'Şu an bildirimin yok.'**
   String get inboxEmptyTitle;
 
   /// No description provided for @inboxEmptyBody.
@@ -8237,19 +8237,19 @@ abstract class AppLocalizations {
   /// No description provided for @inboxGuideStarted.
   ///
   /// In tr, this message translates to:
-  /// **'{name} bir rehbere başladı'**
+  /// **'{name} bir yolculuğa başladı'**
   String inboxGuideStarted(String name);
 
   /// No description provided for @inboxGuideTurn.
   ///
   /// In tr, this message translates to:
-  /// **'{name} rehberdeki adımlarını bitirdi · Sıra sende'**
+  /// **'{name} yolculuktaki adımlarını bitirdi · Sıra sende'**
   String inboxGuideTurn(String name);
 
   /// No description provided for @inboxGuideResults.
   ///
   /// In tr, this message translates to:
-  /// **'Rehberdeki cevaplarınız açıldı'**
+  /// **'Yolculuktaki cevaplarınız açıldı'**
   String get inboxGuideResults;
 
   /// No description provided for @inboxNudge.
@@ -8345,7 +8345,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotifActivities.
   ///
   /// In tr, this message translates to:
-  /// **'Çift etkinlikleri'**
+  /// **'Etkinlikler'**
   String get settingsNotifActivities;
 
   /// No description provided for @settingsNotifPlans.
@@ -8365,6 +8365,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Widget’ta isim göster'**
   String get settingsWidgetNames;
+
+  /// No description provided for @inboxWeeklyReport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık raporunuz hazır.'**
+  String get inboxWeeklyReport;
 }
 
 class _AppLocalizationsDelegate

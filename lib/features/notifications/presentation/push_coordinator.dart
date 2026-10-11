@@ -10,6 +10,8 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../settings/presentation/settings_providers.dart';
+import '../data/ios_local_notifications.dart';
 import '../data/push_service.dart';
 import '../domain/push_route.dart';
 
@@ -22,8 +24,26 @@ class PushCoordinator {
       ..add(push.taps.listen(open))
       ..add(push.tokenRefresh.listen((t) => unawaited(_register(t))));
     _ref.listen(authUserIdProvider.select((v) => v.value), (_, userId) {
-      if (userId != null) unawaited(registerIfAllowed());
+      if (userId != null) {
+        unawaited(registerIfAllowed().catchError((Object _) {}));
+      } else if (push is IosLocalNotifications) {
+        unawaited(push.sync(null, language: 'tr').catchError((Object _) {}));
+      }
     }, fireImmediately: true);
+    if (push is IosLocalNotifications) {
+      _ref.listen(notificationPrefsProvider, (_, next) {
+        if (next.hasValue && _ref.read(authUserIdProvider).value != null) {
+          unawaited(
+            push
+                .sync(
+                  next.value,
+                  language: PlatformDispatcher.instance.locale.languageCode,
+                )
+                .catchError((Object _) {}),
+          );
+        }
+      }, fireImmediately: true);
+    }
     unawaited(_openInitial());
   }
 
@@ -34,6 +54,15 @@ class PushCoordinator {
   Future<void> registerIfAllowed() async {
     final push = _ref.read(pushServiceProvider);
     if (await push.permission() != PushPermission.granted) return;
+    final userId = _ref.read(authUserIdProvider).value;
+    if (push is IosLocalNotifications && userId != null) {
+      final prefs = await _ref.read(notificationPrefsProvider.future);
+      if (_ref.read(authUserIdProvider).value != userId) return;
+      await push.sync(
+        prefs,
+        language: PlatformDispatcher.instance.locale.languageCode,
+      );
+    }
     final token = await push.token();
     if (token != null) await _register(token);
   }
@@ -41,7 +70,9 @@ class PushCoordinator {
   /// Shows the system prompt, then registers on a yes.
   Future<PushPermission> requestAndRegister() async {
     final result = await _ref.read(pushServiceProvider).requestPermission();
-    if (result == PushPermission.granted) await registerIfAllowed();
+    if (result == PushPermission.granted) {
+      await registerIfAllowed();
+    }
     return result;
   }
 
@@ -74,6 +105,7 @@ class PushCoordinator {
       }
     }
     if (push is FirebasePushService) await push.resetToken();
+    if (push is IosLocalNotifications) await push.sync(null, language: 'tr');
   }
 
   /// A notification that launched the app. Until the session is known the

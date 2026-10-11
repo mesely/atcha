@@ -1,8 +1,8 @@
 {
  "version": 1,
  "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
- "selected": 80,
- "total": 80,
+ "selected": 96,
+ "total": 96,
  "entries": [
   {
    "id": 1,
@@ -4407,6 +4407,486 @@
     "height": 960,
     "bytes": 23536,
     "sha256": "f7a07e6567aff04d0adad2b480ebb26020c25f37bcc17fff6446b43b0cdb8c26"
+   }
+  },
+  {
+   "id": 81,
+   "twin": 82,
+   "key": "topic_gunluk",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_gunluk",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_gunluk_red.webp",
+   "source": {
+    "file": "topic_gunluk_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_gunluk_bordo.png",
+    "sha256": "93424f14c358f1bc14f0331a871a3741babf95d68dec10f3172892ad981438c7"
+   },
+   "selection": {
+    "file": "topic_gunluk_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 52574,
+    "sha256": "c1e4a8f47fb6ed5f50cdf03277bd20e6fadb84390ed97d6164a564c8d7837304"
+   }
+  },
+  {
+   "id": 82,
+   "twin": 81,
+   "key": "topic_gunluk",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_gunluk",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_gunluk_sun.webp",
+   "source": {
+    "file": "topic_gunluk_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_gunluk_gunes.png",
+    "sha256": "7dff23c3b22294cf63d1cca2aa6043dec191cfb55f16fce9ab0611d35f4ee837"
+   },
+   "selection": {
+    "file": "topic_gunluk_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 43764,
+    "sha256": "3c81b249213c28b7ac5ef6ac295910f69308b5f502546ddda72a00bc6c64d3d5"
+   }
+  },
+  {
+   "id": 83,
+   "twin": 84,
+   "key": "topic_para",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_para",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_para_red.webp",
+   "source": {
+    "file": "topic_para_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_para_bordo.png",
+    "sha256": "a73210038d2b0090c623eb124bd4085de0f97e9ed803148d56e96ea570b0bf4a"
+   },
+   "selection": {
+    "file": "topic_para_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 79688,
+    "sha256": "69b4a87eb6c840a8dd274300b684ed34cf6beffefef4a29420f65f5ce23ae720"
+   }
+  },
+  {
+   "id": 84,
+   "twin": 83,
+   "key": "topic_para",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_para",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_para_sun.webp",
+   "source": {
+    "file": "topic_para_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_para_gunes.png",
+    "sha256": "3d08d35525e5e95b159008f23cca994e8a9e7cb63829c45605225f9b81788b24"
+   },
+   "selection": {
+    "file": "topic_para_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 41464,
+    "sha256": "02a7ea2bea65e2e6222dd7eb02f1137410449bac56ae2fad59c928c57e243379"
+   }
+  },
+  {
+   "id": 85,
+   "twin": 86,
+   "key": "topic_aile",
+   "theme": "red",
+   "category": "topics",
+   "name": "topic_aile",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_aile_red.webp",
+   "source": {
+    "file": "topic_aile_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_aile_bordo.png",
+    "sha256": "e725492b8c1884b5d9b204eead737a5ada722fbbd9eada45fe8688a9e067af09"
+   },
+   "selection": {
+    "file": "topic_aile_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 86946,
+    "sha256": "83413e68244032fe40a93cb37fca97c3976d21ce75e847dea802e52487553da8"
+   }
+  },
+  {
+   "id": 86,
+   "twin": 85,
+   "key": "topic_aile",
+   "theme": "sun",
+   "category": "topics",
+   "name": "topic_aile",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Topics"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/topics/topic_aile_sun.webp",
+   "source": {
+    "file": "topic_aile_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/topics/topic_aile_gunes.png",
+    "sha256": "3d59dab976f52f781f14a3044a1be9638aefb9ca2aacbda61b237769e96539f9"
+   },
+   "selection": {
+    "file": "topic_aile_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 44798,
+    "sha256": "128ba411c7f46ca561141afae41a3009b41bba30520b5b8bc31f68fcccee463c"
+   }
+  },
+  {
+   "id": 87,
+   "twin": 88,
+   "key": "date_oyun",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_oyun",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_oyun_red.webp",
+   "source": {
+    "file": "date_oyun_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_oyun_bordo.png",
+    "sha256": "f35d7b4dcf226f9d4e150785046e84bff7144e262c3b5fb6377f82d5a5988598"
+   },
+   "selection": {
+    "file": "date_oyun_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 40808,
+    "sha256": "c29c077ae7e84a61b10c0366cee799b6165176a77aa071e3b03c45cbf396e068"
+   }
+  },
+  {
+   "id": 88,
+   "twin": 87,
+   "key": "date_oyun",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_oyun",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_oyun_sun.webp",
+   "source": {
+    "file": "date_oyun_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_oyun_gunes.png",
+    "sha256": "25c503a81ae940f9949b99ee554a98b5c62a805ecd75bf21b0a8c2207dbde94f"
+   },
+   "selection": {
+    "file": "date_oyun_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 38522,
+    "sha256": "c872778eb696c0a8b81a5d2ab8723056ec4af13c2ec8060e46590f2d71e6b6c4"
+   }
+  },
+  {
+   "id": 89,
+   "twin": 90,
+   "key": "date_muzik",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_muzik",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_muzik_red.webp",
+   "source": {
+    "file": "date_muzik_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_muzik_bordo.png",
+    "sha256": "d431c193ec3a42546e2651ca6f8e2699056ccb00f081dbbf3dbcb63eff022be0"
+   },
+   "selection": {
+    "file": "date_muzik_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 111712,
+    "sha256": "d37986b35b772e17ebffa7d12747f2347e49ee2c27c5467a22f8bd8143eb5a44"
+   }
+  },
+  {
+   "id": 90,
+   "twin": 89,
+   "key": "date_muzik",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_muzik",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_muzik_sun.webp",
+   "source": {
+    "file": "date_muzik_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_muzik_gunes.png",
+    "sha256": "7d905982b4c528ee508f773359507bd9df238e5b65546425f330d52f5a487c5e"
+   },
+   "selection": {
+    "file": "date_muzik_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 79792,
+    "sha256": "1b92b8d9d4b81ea866e83c319deaad182c7e8621bf13d3542446ca7b93beda3b"
+   }
+  },
+  {
+   "id": 91,
+   "twin": 92,
+   "key": "date_uretmek",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_uretmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_uretmek_red.webp",
+   "source": {
+    "file": "date_uretmek_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_uretmek_bordo.png",
+    "sha256": "ff0b2d7d9a84f9d1eaaef5e4ea05ba6647c7ba5a1623409b3858d5410d6fc74e"
+   },
+   "selection": {
+    "file": "date_uretmek_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 77380,
+    "sha256": "a79c3a57797d6080a9d0c62d8e3c913fd796ee98997e719ae4a58d9a2d2705c3"
+   }
+  },
+  {
+   "id": 92,
+   "twin": 91,
+   "key": "date_uretmek",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_uretmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_uretmek_sun.webp",
+   "source": {
+    "file": "date_uretmek_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_uretmek_gunes.png",
+    "sha256": "4f3e791eb4cc43cc9144832eab801c731bf8321182d844a4018f798962a2f7a2"
+   },
+   "selection": {
+    "file": "date_uretmek_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 46618,
+    "sha256": "69554b96e9f513969a127f59a5c98a904920d90231cd1fa3f41c36cde64459cb"
+   }
+  },
+  {
+   "id": 93,
+   "twin": 94,
+   "key": "date_kitap",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_kitap",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_kitap_red.webp",
+   "source": {
+    "file": "date_kitap_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_kitap_bordo.png",
+    "sha256": "28c4e7358b6385430c947483d3c1d14859cb5622d1eeb578a637eb999097e533"
+   },
+   "selection": {
+    "file": "date_kitap_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 55488,
+    "sha256": "8d66e28ac8b04ecd0364e78520f6244844401bb80269d8bb02367e27ea0dc6ed"
+   }
+  },
+  {
+   "id": 94,
+   "twin": 93,
+   "key": "date_kitap",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_kitap",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_kitap_sun.webp",
+   "source": {
+    "file": "date_kitap_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_kitap_gunes.png",
+    "sha256": "3a8af342f671910dcb116f80695f0b632d1203b0c04c4dabd2a31b14c570e14c"
+   },
+   "selection": {
+    "file": "date_kitap_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 49796,
+    "sha256": "23c24f48164fb9960766a4a67f5e8493476c4b335211f6b2e1a49a6368e4bec9"
+   }
+  },
+  {
+   "id": 95,
+   "twin": 96,
+   "key": "date_dinlenmek",
+   "theme": "red",
+   "category": "ideas",
+   "name": "date_dinlenmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_dinlenmek_red.webp",
+   "source": {
+    "file": "date_dinlenmek_bordo.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_dinlenmek_bordo.png",
+    "sha256": "7e6c177a15f6befe5cc649adfc30edb380c99a478ad2227c77fb2828cef0c5f4"
+   },
+   "selection": {
+    "file": "date_dinlenmek_bordo.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 48794,
+    "sha256": "121a2c18245b42cf1a854e39b502881cd7b973d60784b0a379702ebb4349f6e4"
+   }
+  },
+  {
+   "id": 96,
+   "twin": 95,
+   "key": "date_dinlenmek",
+   "theme": "sun",
+   "category": "ideas",
+   "name": "date_dinlenmek",
+   "purpose": "Atcha HS 1.0.4 semantic topic/date artwork generated through Gemini web.",
+   "integration_targets": [
+    "Date Ideas"
+   ],
+   "requirements": "Full frame, paired composition, no words or decorative emoji.",
+   "output": "assets/atcha/ideas/date_dinlenmek_sun.webp",
+   "source": {
+    "file": "date_dinlenmek_gunes.png",
+    "path": "assets/generated/atcha_1_0_4/date_ideas/date_dinlenmek_gunes.png",
+    "sha256": "52dbf2410145f6647820737532bcd39dc8fedba6fdf7df1f04ea5d4690e75dc4"
+   },
+   "selection": {
+    "file": "date_dinlenmek_gunes.png",
+    "reason": "Reviewed Gemini original, correct semantic motif",
+    "mode": "C"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1440,
+    "bytes": 42494,
+    "sha256": "37946ccb1e80d46ab5f1225bbc9152d0e759e2fc7f7c3b97ad079045fe46c864"
    }
   }
  ]

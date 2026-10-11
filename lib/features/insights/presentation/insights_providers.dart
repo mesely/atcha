@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/realtime/couple_pulse.dart';
+
 import '../../session/presentation/session_controller.dart';
 import '../data/insights_repository.dart';
 import '../domain/insights_overview.dart';
@@ -21,5 +23,8 @@ final insightsOverviewProvider = FutureProvider<InsightsOverview?>((ref) async {
     ),
   );
   if (couple == null) return null;
+  ref.watch(pulseProvider(PulseTopic.today));
+  ref.watch(pulseProvider(PulseTopic.sessions));
+  ref.watch(pulseProvider(PulseTopic.threads));
   return ref.read(insightsRepositoryProvider).fetchOverview();
 }, retry: (_, _) => null);

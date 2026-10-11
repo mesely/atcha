@@ -68,7 +68,10 @@ class DateIdea {
 
   factory DateIdea.fromJson(Map<String, Object?> json) => DateIdea(
     id: json['id']! as String,
-    title: LocalizedText.fromJson(json['title']),
+    title: dateIdeaDisplayTitle(
+      json['id']! as String,
+      LocalizedText.fromJson(json['title']),
+    ),
     body: LocalizedText.fromJson(json['body']),
     tags: {
       for (final t in (json['tags'] as List?) ?? const [])
@@ -144,4 +147,27 @@ class DateIdeasData {
     }
     return null;
   }
+}
+
+LocalizedText dateIdeaDisplayTitle(String id, LocalizedText original) {
+  const titles = <String, (String, String)>{
+    'di_iki_masalci': (
+      'Birlikte kısa bir hikâye yazın',
+      'Write a short story together',
+    ),
+    'di_haritada_hayal': (
+      'Haritada hayalinizdeki günü planlayın',
+      'Plan your dream day on a map',
+    ),
+    'di_ters_playlist': (
+      'Birbirinize üç şarkı seçin',
+      'Choose three songs for each other',
+    ),
+    'di_bes_kare_gun': (
+      'Gününüzü beş fotoğrafla anlatın',
+      'Share your day in five photos',
+    ),
+  };
+  final t = titles[id];
+  return t == null ? original : LocalizedText({'tr': t.$1, 'en': t.$2});
 }

@@ -52,9 +52,22 @@ class GameFamily {
 
   factory GameFamily.fromJson(Map<String, Object?> json) => GameFamily(
     id: json['id']! as String,
-    title: LocalizedText.fromJson(json['title']),
-    subtitle: LocalizedText.fromJson(json['subtitle']),
-    mode: CompareMode.parse(json['mode']),
+    title: json['id'] == 'predict' && json['mode'] == 'predict'
+        ? const LocalizedText({
+            'tr': 'Ne Kadar Benziyoruz?',
+            'en': 'How Alike Are We?',
+          })
+        : LocalizedText.fromJson(json['title']),
+    subtitle: json['id'] == 'predict' && json['mode'] == 'predict'
+        ? const LocalizedText({
+            'tr': 'İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
+            'en': 'Answer for yourselves, then see your answers side by side.',
+          })
+        : LocalizedText.fromJson(json['subtitle']),
+    mode: switch (CompareMode.parse(json['mode'])) {
+      CompareMode.predict => CompareMode.match,
+      final mode => mode,
+    },
     roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
     // Families from an older server carry no category; the self-answer and
     // who-of-us families are the quizzes.

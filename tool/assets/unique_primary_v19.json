@@ -1,0 +1,554 @@
+{
+  "version": "1.0.4+19",
+  "source": "https://gemini.google.com/app/797eca02e3888ba3",
+  "layout": {
+    "columns": 2,
+    "rows": 3
+  },
+  "concepts": [
+    {
+      "key": "topic:derin",
+      "motif": "a large water droplet holding a pearl"
+    },
+    {
+      "key": "topic:iletisim",
+      "motif": "two curved quotation ribbons facing each other"
+    },
+    {
+      "key": "topic:sosyal_hayat",
+      "motif": "three sculptural stools around a circular table"
+    },
+    {
+      "key": "topic:flortoz",
+      "motif": "perfume bottle beside a curved kiss ribbon"
+    },
+    {
+      "key": "topic:kayin_aile",
+      "motif": "two tiny houses joined by one arch"
+    },
+    {
+      "key": "topic:bizim_evde",
+      "motif": "domino tiles beside a round game token"
+    },
+    {
+      "key": "topic:dugun_nisan",
+      "motif": "a flower-draped ceremonial arch and two narrow glasses"
+    },
+    {
+      "key": "topic:gelenek_degerler",
+      "motif": "a tea tray with two tulip tea glasses"
+    },
+    {
+      "key": "topic:para_hayat",
+      "motif": "a balance scale holding a coin and a tiny house"
+    },
+    {
+      "key": "topic:iyi_haber",
+      "motif": "a small trumpet surrounded by three floating star shapes"
+    },
+    {
+      "key": "guide:g_uc_guzel_sey",
+      "motif": "three blooming buds in a slender vase",
+      "title": "Üç güzel şey"
+    },
+    {
+      "key": "guide:g_gunun_sonunda",
+      "motif": "a crescent moon resting against a small rounded clock",
+      "title": "Günün sonunda"
+    },
+    {
+      "key": "guide:g_ilk_zamanlar",
+      "motif": "a stack of two blank polaroid frames with a tiny flower",
+      "title": "İlk zamanlarımız"
+    },
+    {
+      "key": "guide:g_kesintisiz_dinleme",
+      "motif": "two sculptural ear forms facing a single wave ribbon",
+      "title": "İki dakika, kesintisiz"
+    },
+    {
+      "key": "guide:g_kucuk_sozler",
+      "motif": "a tied promise knot with two ribbon tails",
+      "title": "Küçük sözler"
+    },
+    {
+      "key": "guide:g_bir_gun_mutlaka",
+      "motif": "an open doorway with a distant compass arrow",
+      "title": "Bir gün mutlaka"
+    },
+    {
+      "key": "guide:g_tartismadan_sonra",
+      "motif": "two chipped teacups joined by a golden seam",
+      "title": "Tartışmadan sonra"
+    },
+    {
+      "key": "guide:g_guvenebilirsin",
+      "motif": "a translucent padlock with two keys",
+      "title": "Bana güvenebilirsin"
+    },
+    {
+      "key": "guide:g_sevildigini_hissetmek",
+      "motif": "a wrapped little gift beside a single flower petal",
+      "title": "Küçük şeyler gözden kaçmasın"
+    },
+    {
+      "key": "guide:g_para_rahatca",
+      "motif": "a coin tray and two tiny abacus rails",
+      "title": "Para hakkında rahatça"
+    },
+    {
+      "key": "guide:g_aileler_ve_biz",
+      "motif": "three arched doorways around one warm hearth",
+      "title": "Aileler ve biz"
+    },
+    {
+      "key": "guide:g_kiskanclik_acik",
+      "motif": "two unequal puzzle arcs separated by a pearl",
+      "title": "Kıskançlık üzerine, açık açık"
+    },
+    {
+      "key": "guide:g_aradaki_kilometreler",
+      "motif": "a glass bridge spanning a tiny valley with a pair of lanterns",
+      "title": "Aradaki kilometreler"
+    },
+    {
+      "key": "guide:g_ortak_ev",
+      "motif": "a house floorplan with two chairs and a broom",
+      "title": "Ortak evin küçük meseleleri"
+    },
+    {
+      "key": "guide:g_bes_yil_sonra",
+      "motif": "five stepped glass blocks ending in a little paired flag",
+      "title": "Beş yıl sonra biz"
+    },
+    {
+      "key": "guide:g_yavas_bir_aksam",
+      "motif": "an hourglass lying beside a soft cushion",
+      "title": "Yavaş bir akşam"
+    },
+    {
+      "key": "guide:g_telefon_molasi",
+      "motif": "a phone resting face down beside two resting pebbles",
+      "title": "Ekrana küçük bir ara"
+    },
+    {
+      "key": "guide:g_hafta_plani",
+      "motif": "a blank calendar with two raised pebbles marking one square",
+      "title": "Takvimde bize de yer var"
+    },
+    {
+      "key": "guide:g_yogun_hafta",
+      "motif": "a stack of blank envelopes beside a small desk lamp",
+      "title": "Bu hafta sende neler var?"
+    },
+    {
+      "key": "guide:g_uygun_butce",
+      "motif": "two bowls of coins nested in one tray",
+      "title": "İkimize uyan bütçe"
+    },
+    {
+      "key": "guide:g_yeniden_mesaj",
+      "motif": "an unfolded blank envelope with a curling message ribbon",
+      "title": "Mesajı yeniden okuyalım"
+    },
+    {
+      "key": "guide:g_arama_enerjisi",
+      "motif": "a telephone handset beside a small hourglass",
+      "title": "Her arama uzun olmak zorunda değil"
+    },
+    {
+      "key": "guide:g_aile_daveti",
+      "motif": "two chairs at a dining place beside a miniature flower invitation",
+      "title": "Davet geldi, planımız ne?"
+    },
+    {
+      "key": "guide:g_paylasmadan_once",
+      "motif": "a camera frame enclosed by a translucent privacy shield",
+      "title": "Fotoğrafı paylaşmadan önce"
+    },
+    {
+      "key": "guide:g_isin_takibi",
+      "motif": "a tiny broom beside a loop of reminder beads",
+      "title": "İşi kim hatırlıyor?"
+    },
+    {
+      "key": "guide:g_tatil_ilk_adim",
+      "motif": "a folded route map with a suitcase handle",
+      "title": "Tatilin ilk on dakikası"
+    },
+    {
+      "key": "guide:g_sinav_destegi",
+      "motif": "a desk lamp illuminating a blank notebook and a resting hand shape",
+      "title": "Teslimden önce yanında olayım"
+    },
+    {
+      "key": "guide:g_ortak_rutin",
+      "motif": "two interwoven circular routine ribbons",
+      "title": "Bize uyan bir alışkanlık"
+    },
+    {
+      "key": "guide:g_ayin_detaylari",
+      "motif": "a magnifying glass above a small bowl of pearls",
+      "title": "Bu ay gözden kaçmasın"
+    },
+    {
+      "key": "guide:g_arkadas_zamani",
+      "motif": "three separate cups with a little free standing bench",
+      "title": "Dostlara da zaman"
+    },
+    {
+      "key": "guide:g_uyku_duzeni",
+      "motif": "two pillows underneath a crescent and a rising sun disc",
+      "title": "Gece başka, sabah başka"
+    },
+    {
+      "key": "guide:g_hediye_sohbeti",
+      "motif": "a tiny gift on one side of a balanced coin tray",
+      "title": "Hediyenin bütçesi konuşulur"
+    },
+    {
+      "key": "guide:g_plan_degisti",
+      "motif": "a small complete Y-shaped fork sculpture with a movable arrow on its center",
+      "title": "Plan değişti, güzel bir şey kalsın"
+    },
+    {
+      "key": "guide:g_kendime_zaman",
+      "motif": "a single armchair inside an open airy sphere",
+      "title": "Biraz da kendi zamanım"
+    },
+    {
+      "key": "guide:g_ziyaret_yolu",
+      "motif": "a miniature train beside an arched tunnel",
+      "title": "Yol da planın bir parçası"
+    },
+    {
+      "key": "guide:g_kutlama_bizim",
+      "motif": "two different champagne goblets inside a petal wreath",
+      "title": "Kutlama kime göre?"
+    },
+    {
+      "key": "guide:g_begeniler",
+      "motif": "a raised thumb-shaped glass curve beside a little comment ribbon",
+      "title": "Bir beğeninin hikâyesi"
+    },
+    {
+      "key": "guide:g_ilk_adim_yeni",
+      "motif": "two unfinished sculptural rings beside a small brush",
+      "title": "Birlikte ilk deneme"
+    },
+    {
+      "key": "guide:g_bulusma_ipucu",
+      "motif": "a closed tiny envelope beside a candle with a curved trail",
+      "title": "Akşama küçük bir ipucu"
+    },
+    {
+      "key": "guide:g_gelecek_degisebilir",
+      "motif": "a branching glass tree with three unoccupied branches",
+      "title": "Plan değişebilir"
+    },
+    {
+      "key": "guide:g_v103_yeniden_basla",
+      "motif": "two speech-wave ribbons meeting across a small stepping stone",
+      "title": "Konuşmayı yeniden başlat"
+    },
+    {
+      "key": "guide:g_v103_tesekkur",
+      "motif": "a bowed flower stem resting beside a small grateful hand form",
+      "title": "Teşekkür etmek istedim"
+    },
+    {
+      "key": "guide:g_v103_iyi_haber",
+      "motif": "a rising sun inside a glass bell jar beside a tiny flower",
+      "title": "Bugünün güzel haberi"
+    },
+    {
+      "key": "guide:g_v103_once_anla",
+      "motif": "a listening funnel with two ribbons entering one clear sphere",
+      "title": "Önce anla, sonra düşün"
+    },
+    {
+      "key": "date:romance",
+      "motif": "two wine goblets and a single rose petal"
+    },
+    {
+      "key": "date:home",
+      "motif": "a soft couch with two little tea cups"
+    },
+    {
+      "key": "date:remote",
+      "motif": "two miniature phones connected by a floating light ribbon"
+    },
+    {
+      "key": "date:game",
+      "motif": "a round die on a board path with two small tokens"
+    },
+    {
+      "key": "date:photo",
+      "motif": "a camera lens and two blank postcard frames"
+    },
+    {
+      "key": "date:theatre",
+      "motif": "two sculptural theatre masks beside a velvet curtain arch"
+    }
+  ],
+  "accepted": {
+    "01_red": {
+      "file": "assets/atcha/catalog/unique/primary_01_red.jpeg",
+      "source_name": "Gemini_Generated_Image_kyq1k1kyq1k1kyq1.jpeg",
+      "sha256": "67e1447b485477f1a617af8482adeacec3d4aa2584455f924d41c0dd3e30d54a",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "01_sun": {
+      "file": "assets/atcha/catalog/unique/primary_01_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_ypia1wypia1wypia.jpeg",
+      "sha256": "816c37b39305bf72d688e3af15cb0f787450ba6abf5d603e41793a6d40b0fabd",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "02_red": {
+      "file": "assets/atcha/catalog/unique/primary_02_red.jpeg",
+      "source_name": "Gemini_Generated_Image_esulncesulncesul.jpeg",
+      "sha256": "10af02c599114123510d93c3d0455ab3be2b68b8a67b6a3b0c1f5b751e879508",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "02_sun": {
+      "file": "assets/atcha/catalog/unique/primary_02_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_gvl2mngvl2mngvl2.jpeg",
+      "sha256": "9bf59e9b0af1c6d55bfda759a94df8709c7ee726a7a4387e847f8a1bfff25a5f",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "03_red": {
+      "file": "assets/atcha/catalog/unique/primary_03_red.jpeg",
+      "source_name": "Gemini_Generated_Image_ms05ufms05ufms05.jpeg",
+      "sha256": "23be852431fbedce39fd4b069410b3fbc845be0767e15d505e5e1bb52e6c127a",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "03_sun": {
+      "file": "assets/atcha/catalog/unique/primary_03_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_5d4wvt5d4wvt5d4w.jpeg",
+      "sha256": "3ded69919878e8f93aab3468f3da094abd31d375bdee2efea7314a84d735810e",
+      "size": [
+        1856,
+        2304
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "04_red": {
+      "file": "assets/atcha/catalog/unique/primary_04_red.jpeg",
+      "source_name": "Gemini_Generated_Image_7jpq3g7jpq3g7jpq.jpeg",
+      "sha256": "388ad9e7a9e3303f2ebc7d27c2f43f08e4fdd0fa0d15ec77282bace312687457",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "04_sun": {
+      "file": "assets/atcha/catalog/unique/primary_04_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_j2lt56j2lt56j2lt.jpeg",
+      "sha256": "9dba0354c046df4100e782178be030dd3e1ca70f41e9299d77ab0c74d68fa363",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "05_red": {
+      "file": "assets/atcha/catalog/unique/primary_05_red.jpeg",
+      "source_name": "Gemini_Generated_Image_o31dj8o31dj8o31d.jpeg",
+      "sha256": "8bff9b386a358e3a1c71c4d97427d2af67b388fbc1eab8c9133d23a17d9d7e22",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "05_sun": {
+      "file": "assets/atcha/catalog/unique/primary_05_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_4eoemy4eoemy4eoe.jpeg",
+      "sha256": "24181da16d569ddbaa74a78d9ae84ed7e05dd54ca8983e61aca29bce83888ec5",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "06_red": {
+      "file": "assets/atcha/catalog/unique/primary_06_red.jpeg",
+      "source_name": "Gemini_Generated_Image_tz56kgtz56kgtz56.jpeg",
+      "sha256": "4f7bdf353ad4317ccdcf42c1f7c20cc0ad0a640b4110e0189621eba68a7468a7",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "06_sun": {
+      "file": "assets/atcha/catalog/unique/primary_06_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_49j5vc49j5vc49j5.jpeg",
+      "sha256": "ac9ed998f0eb15ccfb313a75bc81839bd45e23ff33d08e149c77354c405df379",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "07_red": {
+      "file": "assets/atcha/catalog/unique/primary_07_red.jpeg",
+      "source_name": "Gemini_Generated_Image_o8bqewo8bqewo8bq.jpeg",
+      "sha256": "c8961fe2b019d29c59841d9bf39df299eec44c89bda307185c87a12f1137528c",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "07_sun": {
+      "file": "assets/atcha/catalog/unique/primary_07_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_dp2nesdp2nesdp2n.jpeg",
+      "sha256": "6a46fcdc33e544bef672af161d669459ee2cd32ec40b9c494bbab584ea94bb78",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02,
+      "source": "https://gemini.google.com/app/797eca02e3888ba3"
+    },
+    "08_red": {
+      "file": "assets/atcha/catalog/unique/primary_08_red.jpeg",
+      "source_name": "Gemini_Generated_Image_f7gmypf7gmypf7gm.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "e1512dc5af62e60f8e1461ec272c2cfe13af189be393ad389f3bb7617f31f2f3",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    },
+    "08_sun": {
+      "file": "assets/atcha/catalog/unique/primary_08_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_47504e47504e4750.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "4ffbe7bf72aa74d1a514647500c51b644c01751bbd183146465afb10ac37cbb3",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    },
+    "09_red": {
+      "file": "assets/atcha/catalog/unique/primary_09_red.jpeg",
+      "source_name": "Gemini_Generated_Image_ugcxn2ugcxn2ugcx.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "747d6b3f279e5e562a9a27b64f52aa8ea400e13fdd6bcccfbd9f791b08bcd01d",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    },
+    "09_sun": {
+      "file": "assets/atcha/catalog/unique/primary_09_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_ir5cpoir5cpoir5c.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "e927961412bc0d3bcc9a17a5c9b6e64d49a7bc1b3e3fbbe5b7f80bfaf8e7d1b3",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    },
+    "10_red": {
+      "file": "assets/atcha/catalog/unique/primary_10_red.jpeg",
+      "source_name": "Gemini_Generated_Image_ppc2i2ppc2i2ppc2.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "fa2d49c281401d8a710b7e1923efc7864a437003f0e009350f7ee0a9333a346f",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    },
+    "10_sun": {
+      "file": "assets/atcha/catalog/unique/primary_10_sun.jpeg",
+      "source_name": "Gemini_Generated_Image_31p35q31p35q31p3.jpeg",
+      "source": "https://gemini.google.com/app/8892d8228911e1e6",
+      "sha256": "de863ed88840a62877e85f2a00876cd426833558bdfa234a0d78f8dfdf58da61",
+      "size": [
+        2528,
+        1696
+      ],
+      "inspected": true,
+      "grid_inset": 0.02
+    }
+  },
+  "rejected": [
+    {
+      "source_name": "Gemini_Generated_Image_xqb9rvxqb9rvxqb9.jpeg",
+      "reason": "Group4 SUN has seven cells instead of six."
+    },
+    {
+      "source_name": "Gemini_Generated_Image_fc4yz8fc4yz8fc4y.jpeg",
+      "reason": "Group8 BORDO luggage tag contains a letter; branching sculpture cut at sheet edges."
+    },
+    {
+      "source_name": "Gemini_Generated_Image_61b6nu61b6nu61b6.jpeg",
+      "reason": "Group8 BORDO retry still has monogram on luggage tag; not accepted."
+    }
+  ],
+  "sources": [
+    "https://gemini.google.com/app/797eca02e3888ba3",
+    "https://gemini.google.com/app/8892d8228911e1e6"
+  ]
+}

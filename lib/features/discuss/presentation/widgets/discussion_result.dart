@@ -4,6 +4,7 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../question/domain/activity_item.dart';
+import '../../../question/presentation/widgets/strengthen_link.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
 import '../discussion_screen.dart';
@@ -90,6 +91,7 @@ class DiscussionResult extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AtchaSpace.lg),
+        if (single) StrengthenLink(itemId: detail.items.first.item.id),
         if (single)
           _SingleResult(
             entry: detail.items.first,
@@ -368,6 +370,7 @@ class _RoundRow extends StatelessWidget {
             ],
           ],
         ),
+        StrengthenLink(itemId: item.id),
         const SizedBox(height: AtchaSpace.sm),
         Padding(
           padding: const EdgeInsets.only(left: AtchaSpace.xl),

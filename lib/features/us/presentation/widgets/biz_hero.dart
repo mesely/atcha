@@ -72,8 +72,10 @@ class BizHero extends StatelessWidget {
     this.partnerName,
     this.yourImage,
     this.partnerImage,
+    this.compact = false,
   });
 
+  final bool compact;
   final String yourName;
   final String? partnerName;
   final ImageProvider? yourImage;
@@ -94,6 +96,60 @@ class BizHero extends StatelessWidget {
     final origin = clock.origin;
     final locale = Localizations.localeOf(context).toLanguageTag();
 
+    if (compact) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AtchaSpace.md),
+        child: Row(
+          children: [
+            PairedAvatars(
+              yourName: yourName,
+              partnerName: partner,
+              yourImage: yourImage,
+              partnerImage: partnerImage,
+              size: 48,
+              onPressed: onAvatarsPressed,
+            ),
+            const SizedBox(width: AtchaSpace.md),
+            Expanded(
+              child: Text(
+                names,
+                style: type.headline.copyWith(color: colors.textPrimary),
+              ),
+            ),
+            if (dayNumber != null) ...[
+              const SizedBox(width: 12),
+              Flexible(
+                child: Semantics(
+                  label: l10n.usDaysTogetherSemantics(dayNumber),
+                  excludeSemantics: true,
+                  child: Column(
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '$dayNumber',
+                          style: type.heroNumeral.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                          textScaler: AtchaType.heroNumeralScaler(context),
+                        ),
+                      ),
+                      Text(
+                        l10n.usDaysTogetherLabel(dayNumber),
+                        textAlign: TextAlign.center,
+                        style: type.caption.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
     return Stack(
       alignment: Alignment.topCenter,
       clipBehavior: Clip.none,

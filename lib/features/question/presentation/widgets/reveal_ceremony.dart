@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
+import '../../../session/presentation/avatar_providers.dart';
 
 /// A brief reveal with both answers readable immediately.
 /// Reduced motion renders the final state and reports the reveal once.
@@ -237,7 +238,7 @@ class VoiceCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Avatar(initial: name, role: role, size: AtchaSpace.x2l),
+                  SessionAvatar(initial: name, role: role, size: AtchaSpace.x2l),
                   const SizedBox(width: AtchaSpace.sm),
                   Expanded(
                     child: Text(

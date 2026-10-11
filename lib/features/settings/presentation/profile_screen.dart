@@ -40,6 +40,61 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Future<void> _refreshSession() =>
       ref.read(sessionProvider.notifier).refresh();
 
+  Future<void> _viewPhoto() async {
+    final action = await showAtchaBottomSheet<bool>(
+      context,
+      title: context.l10n.profileTitle,
+      builder: (c) => UncontrolledProviderScope(
+        container: ProviderScope.containerOf(context),
+        child: Consumer(
+          builder: (c, ref, _) {
+            final path = ref.watch(sessionProvider).value?.avatarPath;
+            final url = path == null
+                ? null
+                : ref.watch(avatarUrlProvider(path)).value;
+            final image = url == null
+                ? ref.watch(myAvatarImageProvider)
+                : NetworkImage(url);
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius: AtchaRadius.lgAll,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 280,
+                    child: image == null
+                        ? Center(
+                            child: Avatar(
+                              initial: ref
+                                  .watch(sessionProvider)
+                                  .value
+                                  ?.me
+                                  .firstName,
+                              size: 180,
+                            ),
+                          )
+                        : InteractiveViewer(
+                            child: Image(image: image, fit: BoxFit.contain,
+                            errorBuilder: (c, error, stack) => Center(child: Avatar(initial: ref.watch(sessionProvider).value?.me.firstName, size: 180))),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                AtchaButton.secondary(
+                  label: context.l10n.profileChangePhoto,
+                  icon: AtchaIcons.edit,
+                  onPressed: () => Navigator.of(c).pop(true),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+    if (action == true && mounted) await _pickPhoto();
+  }
+
   Future<void> _pickPhoto() async {
     final l10n = context.l10n;
     setState(() => _error = null);
@@ -179,7 +234,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 AtchaPressable(
                   key: const ValueKey('settings-edit-photo'),
                   semanticLabel: l10n.profileEditPhotoLabel,
-                  onPressed: busy ? null : _pickPhoto,
+                  onPressed: busy ? null : _viewPhoto,
                   builder: (context, state) => Avatar(
                     initial: session.me.firstName,
                     image: image,
@@ -247,7 +302,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             name: session.me.firstName,
             image: image,
             uploading: _uploading,
-            onEdit: busy ? null : _pickPhoto,
+            onEdit: busy ? null : _viewPhoto,
           ),
         ),
         const SizedBox(height: AtchaSpace.xl),
@@ -373,16 +428,19 @@ class _AvatarStage extends StatelessWidget {
               ),
             ),
           ),
-          Semantics(
-            label: l10n.profilePhotoLabel,
-            image: true,
-            child: AnimatedSwitcher(
-              duration: context.motion.base,
-              child: Avatar(
-                key: ValueKey(image),
-                initial: name,
-                image: image,
-                size: _size,
+          GestureDetector(
+            onTap: onEdit,
+            child: Semantics(
+              label: l10n.profilePhotoLabel,
+              image: true,
+              child: AnimatedSwitcher(
+                duration: context.motion.base,
+                child: Avatar(
+                  key: ValueKey(image),
+                  initial: name,
+                  image: image,
+                  size: _size,
+                ),
               ),
             ),
           ),

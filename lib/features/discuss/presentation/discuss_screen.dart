@@ -11,11 +11,9 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../session/presentation/session_controller.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
-import 'discussion_screen.dart';
 
 /// Konuş: everything you answered together, newest first, and the
 /// conversations on it. One quiet filter row; each row opens its result
@@ -72,67 +70,58 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     final header = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        Stack(
           children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  l10n.discussTitle,
-                  style: type.title1.copyWith(color: colors.textPrimary),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
+            const CatalogArt(CatalogVisual.conversation, maxHeight: 176),
+            Positioned(
+              top: 12,
+              left: 16,
+              right: 12,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.discussTitle,
+                        style: type.title1.copyWith(color: colors.onPaper),
+                        textScaler: AtchaType.displayScaler(context),
+                      ),
+                    ),
+                  ),
+                  AtchaIconButton(
+                    icon: AtchaIcons.bookmark,
+                    style: AtchaIconButtonStyle.glass,
+                    semanticLabel: l10n.discussSaved,
+                    onPressed: () => context.push(Routes.saved),
+                  ),
+                ],
               ),
-            ),
-            AtchaIconButton(
-              icon: AtchaIcons.bookmark,
-              style: AtchaIconButtonStyle.glass,
-              size: 40,
-              semanticLabel: l10n.discussSaved,
-              onPressed: () => context.push(Routes.saved),
             ),
           ],
         ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          l10n.discussSubtitle,
-          style: type.subhead.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
-          child: Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: context.veil(0.06),
-              borderRadius: BorderRadius.circular(28),
-            ),
-            child: Row(
-              children: [
-                for (final f in DiscussionFilter.values) ...[
-                  _HistoryFilter(
-                    label: switch (f) {
-                      DiscussionFilter.all => l10n.discussFilterAll,
-                      DiscussionFilter.questions => l10n.discussFilterQuestions,
-                      DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
-                      DiscussionFilter.games => l10n.discussFilterGames,
-                    },
-                    selected: f == _filter,
-                    onPressed: () {
-                      if (_filter == f) return;
-                      setState(() => _filter = f);
-                      if (_scroll.hasClients) _scroll.jumpTo(0);
-                    },
-                  ),
-                  if (f != DiscussionFilter.values.last)
-                    const SizedBox(width: 2),
-                ],
-              ],
-            ),
-          ),
+        const SizedBox(height: 12),
+        SegmentedControl<DiscussionFilter>(
+          segments: [
+            for (final f in DiscussionFilter.values)
+              Segment(
+                value: f,
+                label: switch (f) {
+                  DiscussionFilter.all => l10n.discussFilterAll,
+                  DiscussionFilter.questions => l10n.discussFilterQuestions,
+                  DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
+                  DiscussionFilter.games => l10n.discussFilterGames,
+                },
+              ),
+          ],
+          selected: _filter,
+          onChanged: (f) {
+            if (_filter == f) return;
+            setState(() => _filter = f);
+            if (_scroll.hasClients) _scroll.jumpTo(0);
+          },
         ),
         const SizedBox(height: AtchaSpace.lg),
       ],
@@ -226,10 +215,8 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
   }
 }
 
-/// One activity in the history as a quiet card: its type and when it last
-/// moved, what it was, and the freshest thing in it — the newest message,
-/// else how you both answered (or that your partner hasn't yet) — plus
-/// reactions, how much you talked and an unread dot.
+/// A compact history row: title, last activity time and unread marker.
+/// Answers, reactions and messages remain available in its detail screen.
 class _HistoryRow extends ConsumerWidget {
   const _HistoryRow({required this.summary, required this.onOpen});
 
@@ -242,45 +229,8 @@ class _HistoryRow extends ConsumerWidget {
     final type = context.type;
     final l10n = context.l10n;
     final s = summary;
-    final session = ref.watch(sessionProvider).value;
-    final myName = (session?.me.firstName.isNotEmpty ?? false)
-        ? session!.me.firstName
-        : l10n.you;
-    final partnerName = (session?.partner?.firstName.isNotEmpty ?? false)
-        ? session!.partner!.firstName
-        : l10n.partnerFallbackName;
-    final (:title, :subtitle) = discussionTitle(context, s);
-    String? line;
-    final item = s.item;
-    final last = s.lastMessage;
-    if (!s.partnerDone) {
-      line = l10n.discussPartnerPending(partnerName);
-    } else if (last != null) {
-      final body = last.body.replaceAll(RegExp(r'\s+'), ' ');
-      line = last.mine
-          ? l10n.discussLastMine(body)
-          : l10n.discussLastPartner(partnerName, body);
-    } else if (item != null && item.mine != null && item.partner != null) {
-      final mine = discussionAnswerText(
-        context,
-        item.item,
-        item.mine!,
-        mine: true,
-        myName: myName,
-        partnerName: partnerName,
-      );
-      final theirs = discussionAnswerText(
-        context,
-        item.item,
-        item.partner!,
-        mine: false,
-        myName: myName,
-        partnerName: partnerName,
-      );
-      line = '${l10n.you}: $mine  ·  $partnerName: $theirs';
-    } else if (s.same != null) {
-      line = l10n.discussSameCount(s.same!.same, s.same!.total);
-    }
+    final title = discussionTitle(context, s).title;
+    final at = s.partnerActionAt ?? s.lastMessage?.at ?? s.at ?? s.day;
     return AtchaPressable(
       onPressed: onOpen,
       borderRadius: AtchaRadius.lgAll,
@@ -288,18 +238,12 @@ class _HistoryRow extends ConsumerWidget {
       semanticLabel: [
         discussionCategoryLabel(context, s),
         title,
-        ?line,
         if (s.unread) l10n.discussUnreadSemantics,
         if (s.messageCount > 0) l10n.discussMessageCount(s.messageCount),
       ].join(', '),
       excludeChildSemantics: true,
       builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.lg,
-          AtchaSpace.md + 2,
-          AtchaSpace.lg,
-          AtchaSpace.md + 2,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
           color: state.highlighted
@@ -311,107 +255,38 @@ class _HistoryRow extends ConsumerWidget {
                 : colors.borderSubtle,
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            Row(
-              children: [
-                Icon(
-                  discussionIcon(s),
-                  size: AtchaIcons.scaled(context, 14),
-                  color: colors.textTertiary,
-                ),
-                const SizedBox(width: AtchaSpace.xs + 2),
-                Expanded(
-                  child: Text(
-                    discussionCategoryLabel(context, s),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.footnote.copyWith(color: colors.textTertiary),
-                  ),
-                ),
-                if (s.unread)
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: colors.rose,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-              ],
-            ),
-            if (s.partnerActionAt != null)
-              RelativeActivityLabel(
-                at: s.partnerActionAt!,
-                prefix: s.partnerAction == 'message'
-                    ? '$partnerName mesaj yazdı'
-                    : '$partnerName cevapladı',
-              ),
-            if (s.unread)
-              Text(
-                s.unreadCount > 0
-                    ? '${s.unreadCount} yeni mesaj'
-                    : 'Yeni mesaj',
-                style: type.footnote.copyWith(color: colors.rose),
-              ),
-            const SizedBox(height: AtchaSpace.xs + 2),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: type.headline.copyWith(color: colors.textPrimary),
-            ),
-            if (subtitle != null && subtitle.isNotEmpty && !s.single) ...[
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: type.footnote.copyWith(color: colors.textSecondary),
-              ),
-            ],
-            if (line != null) ...[
-              const SizedBox(height: AtchaSpace.xs + 2),
-              Text(
-                line,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: type.subhead.copyWith(
-                  color: s.unread ? colors.textPrimary : colors.textSecondary,
-                ),
-              ),
-            ],
-            if (s.reactions.isNotEmpty || s.messageCount > 0) ...[
-              const SizedBox(height: AtchaSpace.sm),
-              Row(
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      [for (final r in s.reactions.take(6)) r.emoji].join(' '),
-                      maxLines: 1,
-                      overflow: TextOverflow.clip,
-                      style: const TextStyle(fontSize: 13, height: 1.2),
-                      textScaler: TextScaler.noScaling,
-                    ),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.headline.copyWith(color: colors.textPrimary),
                   ),
-                  if (s.messageCount > 0) ...[
-                    Icon(
-                      AtchaIcons.talk,
-                      size: AtchaIcons.scaled(context, 14),
-                      color: colors.textTertiary,
-                    ),
-                    const SizedBox(width: AtchaSpace.xs),
-                    Text(
-                      '${s.messageCount}',
-                      style: type
-                          .tabular(type.footnote)
-                          .copyWith(color: colors.textSecondary),
-                    ),
+                  if (at != null) ...[
+                    const SizedBox(height: 4),
+                    RelativeActivityLabel(at: at),
                   ],
                 ],
               ),
+            ),
+            if (s.unread) ...[
+              const SizedBox(width: 12),
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: colors.rose,
+                  shape: BoxShape.circle,
+                ),
+              ),
             ],
+            const SizedBox(width: 10),
+            Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
           ],
         ),
       ),
@@ -428,49 +303,11 @@ class _HistorySkeleton extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < 4; i++) ...[
-            const SkeletonBox(height: 104, radius: AtchaRadius.lgAll),
+            const SkeletonBox(height: 76, radius: AtchaRadius.lgAll),
             const SizedBox(height: AtchaSpace.md),
           ],
         ],
       ),
     );
   }
-}
-
-class _HistoryFilter extends StatelessWidget {
-  const _HistoryFilter({
-    required this.label,
-    required this.selected,
-    required this.onPressed,
-  });
-  final String label;
-  final bool selected;
-  final VoidCallback onPressed;
-  @override
-  Widget build(BuildContext context) => AtchaPressable(
-    onPressed: onPressed,
-    selected: selected,
-    inMutuallyExclusiveGroup: true,
-    semanticLabel: label,
-    excludeChildSemantics: true,
-    minSize: const Size(0, 44),
-    borderRadius: BorderRadius.circular(24),
-    builder: (context, state) => AnimatedContainer(
-      duration: context.motion.fast,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: selected ? context.colors.todayQuestion : Colors.transparent,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Text(
-        label,
-        style: context.type.subhead.copyWith(
-          fontWeight: FontWeight.w600,
-          color: selected
-              ? context.colors.onPaper
-              : context.colors.textSecondary,
-        ),
-      ),
-    ),
-  );
 }

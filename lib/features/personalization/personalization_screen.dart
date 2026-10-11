@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/supabase/failure.dart';
 import '../../core/supabase/supabase_providers.dart';
+import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../guides/presentation/guide_providers.dart';
 import '../play/presentation/hub/theme_providers.dart';
@@ -82,6 +83,11 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           lead: l.personalizationLead,
         ),
         const SizedBox(height: AtchaSpace.xl),
+        const ClipRRect(
+          borderRadius: AtchaRadius.lgAll,
+          child: AtchaArt(AtchaArtwork.connectedMoment),
+        ),
+        const SizedBox(height: AtchaSpace.xl),
         if (prefs.hasError)
           ErrorState(
             message: mapError(prefs.error!).message(l),
@@ -101,14 +107,31 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
             'established': l.stageEstablished,
             'transition': l.stageTransition,
           }.entries)
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(choice.value, style: context.type.body),
-              value: _stage == choice.key,
-              onChanged: _busy
-                  ? null
-                  : (v) =>
-                        setState(() => _stage = v == true ? choice.key : null),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: Colors.transparent,
+                borderRadius: AtchaRadius.lgAll,
+                clipBehavior: Clip.antiAlias,
+                child: CheckboxListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: AtchaRadius.lgAll,
+                  ),
+                  tileColor: context.colors.glassBorder.withValues(alpha: 0.25),
+                  selected: _stage == choice.key,
+                  title: Text(choice.value, style: context.type.body),
+                  value: _stage == choice.key,
+                  onChanged: _busy
+                      ? null
+                      : (v) => setState(
+                          () => _stage = v == true ? choice.key : null,
+                        ),
+                ),
+              ),
             ),
           const SizedBox(height: AtchaSpace.xl),
           SectionHeader(
@@ -130,6 +153,18 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
               children: [
                 for (final p in packs.value!.packs)
                   FilterChip(
+                    avatar: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: SizedBox(
+                        width: 28,
+                        height: 28,
+                        child: TopicArt(p.id),
+                      ),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 10,
+                    ),
                     label: Text(
                       p.title.resolve(
                         Localizations.localeOf(context).languageCode,

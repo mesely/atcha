@@ -12,6 +12,7 @@ import '../../design/tokens.dart';
 import '../inbox/presentation/inbox_providers.dart';
 import '../session/presentation/session_controller.dart';
 import '../today/presentation/today_controller.dart';
+import '../us/weekly/weekly_data.dart';
 import 'widget_snapshot.dart';
 
 const widgetShowNamesKey = 'widget.show_names';
@@ -76,6 +77,8 @@ final widgetSyncProvider = Provider<void>((ref) {
         ? 'sun'
         : 'red';
     final showNames = ref.read(widgetShowNamesProvider);
+    final week = ref.read(weeklyOverviewProvider).value?.current;
+
     final snapshot = s?.isConnected != true
         ? AtchaWidgetSnapshot(theme: theme, showNames: showNames)
         : AtchaWidgetSnapshot(
@@ -88,6 +91,16 @@ final widgetSyncProvider = Provider<void>((ref) {
             targetType: latest?.targetType,
             targetId: latest?.available == true ? latest?.targetId : null,
             eventAt: latest?.createdAt,
+            week: week == null
+                ? const {}
+                : {
+                    'start': week.data['week_start'],
+                    'end_at': week.data['week_end_at'],
+                    'answers': week.answers,
+                    'games': week.games,
+                    'same': week.same,
+                    'different': week.different,
+                  },
           );
     final store = ref.read(widgetStoreProvider);
     serial = serial
@@ -100,6 +113,7 @@ final widgetSyncProvider = Provider<void>((ref) {
     ..listen(todayControllerProvider, (_, _) => update())
     ..listen(inboxProvider, (_, _) => update())
     ..listen(themeChoiceProvider, (_, _) => update())
+    ..listen(weeklyOverviewProvider, (_, _) => update())
     ..listen(widgetShowNamesProvider, (_, _) => update());
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     Uri? pending;
@@ -149,6 +163,22 @@ Future<void> updateWidgetFromPush(Map<String, Object?> data) async {
       targetType: data['target_type'] as String?,
       targetId: data['target_id'] as String?,
       eventAt: at,
+      week: parsePushWeek(data['week_stats']) ?? before.week,
     ),
   );
+}
+
+/// A malformed optional metadata field must not break notification delivery.
+Map<String, Object?>? parsePushWeek(Object? raw) {
+  if (raw is! String) return null;
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) return null;
+    final safe = safeWidgetWeek(decoded.cast<String, Object?>());
+    return safe.isEmpty ? null : safe;
+  } on FormatException {
+    return null;
+  } on TypeError {
+    return null;
+  }
 }

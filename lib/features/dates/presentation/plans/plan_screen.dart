@@ -7,7 +7,6 @@ import '../../../../core/supabase/failure.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../memories/presentation/widgets/memory_photos.dart';
-import '../../../play/presentation/hub/play_visuals.dart';
 import '../../../play/presentation/play_format.dart';
 import '../../domain/date_idea.dart';
 import '../ideas/date_ideas_controller.dart';
@@ -119,16 +118,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                   semanticLabel: l10n.planPhotoSemantics,
                   aspectRatio: 4 / 3,
                 )
-              : SizedBox(
-                  height: 180,
-                  child: ArtPanel(
-                    object: AtchaObject.forArtKey(idea.art),
-                    glyph: true,
-                    world: panelWorld(context, idea.art ?? idea.id),
-                    objectSize: 200,
-                    borderRadius: AtchaRadius.xlAll,
-                  ),
-                ),
+              : SizedBox(height: 180, child: DateIdeaArt(idea, maxHeight: 180)),
         ),
         const SizedBox(height: AtchaSpace.xl),
         AtchaPageTitle(

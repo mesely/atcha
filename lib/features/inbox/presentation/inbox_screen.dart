@@ -10,6 +10,7 @@ import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../guides/presentation/guide_providers.dart';
 import '../../play/domain/together.dart';
 import '../../play/presentation/play_providers.dart';
 import '../../session/presentation/session_controller.dart';
@@ -19,8 +20,8 @@ import 'inbox_providers.dart';
 import 'widgets/together_row.dart';
 
 /// Bildirimler: what is waiting for you ("Sıra sende", moved here from
-/// Keşfet) and your partner's latest moves, grouped as Mesajlar and Çift
-/// etkinlikleri, newest first with when they really happened. Every row
+/// Keşfet) and your partner's latest moves in one calm feed, with recent
+/// events newest first and when they really happened. Every row
 /// opens its exact destination (the push routing table). Opening the
 /// screen marks everything seen; the list stays live through the pulse.
 class InboxScreen extends ConsumerStatefulWidget {
@@ -75,11 +76,45 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     }
   }
 
-  void _open(InboxEntry entry) {
+  Future<void> _open(InboxEntry entry) async {
     if (!entry.available) {
       Toast.show(context, context.l10n.inboxUnavailable);
     }
-    unawaited(context.push(entry.route));
+    await context.push<void>(entry.route);
+    if (!mounted) return;
+    try {
+      await ref.read(inboxRepositoryProvider).complete(entry);
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+    if (mounted) _refreshAfterReturn();
+  }
+
+  void _refreshAfterReturn() {
+    setState(() {
+      _older.clear();
+      _hasMore = true;
+    });
+    ref
+      ..invalidate(inboxProvider)
+      ..invalidate(inboxUnreadProvider)
+      ..invalidate(playSessionsProvider)
+      ..invalidate(guideSessionsProvider);
+  }
+
+  Future<void> _openTogether(TogetherActivity activity) async {
+    await context.push<void>(
+      activity.kind == TogetherKind.guide
+          ? Routes.guideSession(activity.id)
+          : Routes.session(activity.id),
+    );
+    if (mounted) _refreshAfterReturn();
   }
 
   @override
@@ -99,7 +134,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       _hasMore = true;
       ref
         ..invalidate(inboxProvider)
-        ..invalidate(playSessionsProvider);
+        ..invalidate(playSessionsProvider)
+        ..invalidate(guideSessionsProvider);
       await ref
           .read(inboxProvider.future)
           .catchError((Object _) => const <InboxEntry>[]);
@@ -108,18 +144,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
 
     final first = inbox.value;
     final entries = [...?first, ..._older];
-    final messages = entries
-        .where((e) => e.section == InboxSection.messages)
-        .toList();
-    final activity = entries
-        .where((e) => e.section != InboxSection.messages)
-        .toList();
-    // Everything open between you (as Keşfet's "Birlikte devam edin" was),
-    // your move first; partner-next rows keep their Dürt.
-    final yourTurn = [
-      ...together.where((a) => a.needsYou),
-      ...together.where((a) => !a.needsYou),
-    ];
+    // Once your part is complete, waiting for the partner is not a task.
+    final yourTurn = together.where((a) => a.needsYou).toList();
 
     final List<Widget> body;
     if (first == null && inbox.hasError) {
@@ -149,35 +175,18 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     } else {
       body = [
         if (yourTurn.isNotEmpty) ...[
-          SectionHeader(title: l10n.togetherTitle),
-          const SizedBox(height: AtchaSpace.md),
           for (final (i, a) in yourTurn.take(5).indexed) ...[
             if (i > 0) const SizedBox(height: AtchaSpace.sm),
             TogetherRow(
               activity: a,
               partnerName: name,
-              onPressed: () => context.push(
-                a.kind == TogetherKind.guide
-                    ? Routes.guideSession(a.id)
-                    : Routes.session(a.id),
-              ),
+              onPressed: () => unawaited(_openTogether(a)),
             ),
           ],
-          const SizedBox(height: AtchaSpace.x2l),
+          if (entries.isNotEmpty) const SizedBox(height: AtchaSpace.md),
         ],
-        if (messages.isNotEmpty) ...[
-          SectionHeader(title: l10n.inboxMessages),
-          const SizedBox(height: AtchaSpace.sm),
-          for (final e in messages)
-            _InboxRow(entry: e, partnerName: name, onPressed: () => _open(e)),
-          const SizedBox(height: AtchaSpace.x2l),
-        ],
-        if (activity.isNotEmpty) ...[
-          SectionHeader(title: l10n.inboxActivities),
-          const SizedBox(height: AtchaSpace.sm),
-          for (final e in activity)
-            _InboxRow(entry: e, partnerName: name, onPressed: () => _open(e)),
-        ],
+        for (final e in entries)
+          _InboxRow(entry: e, partnerName: name, onPressed: () => _open(e)),
         if (_hasMore && entries.length >= 30) ...[
           const SizedBox(height: AtchaSpace.lg),
           AtchaButton.secondary(
@@ -207,6 +216,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
       ? partnerName
       : e.actorName!.split(' ').first;
   return switch (e.kind) {
+    'weekly_report' => l10n.inboxWeeklyReport,
     'discussion_message' =>
       e.count > 1
           ? l10n.inboxMessageMany(name, e.count)
@@ -232,25 +242,25 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
   };
 }
 
-IconData _iconFor(InboxEntry e) => switch (e.kind) {
-  'discussion_message' || 'memory_message' => AtchaIcons.discuss,
-  'memory_added' => AtchaIcons.timeline,
+AtchaArtwork _artFor(InboxEntry e) => switch (e.kind) {
+  'weekly_report' => AtchaArtwork.sharedHistory,
+  'discussion_message' => AtchaArtwork.conversation,
+  'memory_message' || 'memory_added' => AtchaArtwork.memoriesHero,
   'game_started' ||
   'game_turn' ||
   'game_results' ||
-  'game_nudge' => AtchaIcons.games,
+  'game_nudge' => AtchaArtwork.miniQuiz,
   'guide_started' ||
   'guide_turn' ||
   'guide_results' ||
-  'guide_nudge' => AtchaIcons.guides,
-  'question_nudge' => AtchaIcons.handHeart,
-  'partner_reacted' => AtchaIcons.heart,
-  'date_plan_reminder' ||
-  'important_date' ||
-  'anniversary' ||
-  'milestone' => AtchaIcons.calendar,
-  'partner_joined' || 'premium_shared' => AtchaIcons.us,
-  _ => AtchaIcons.today,
+  'guide_nudge' => AtchaArtwork.guideSohbet,
+  'question_nudge' => AtchaArtwork.waitingSealed,
+  'partner_reacted' => AtchaArtwork.reveal,
+  'date_plan_reminder' => AtchaArtwork.ideasHero,
+  'important_date' || 'anniversary' || 'milestone' => AtchaArtwork.datesEmpty,
+  'partner_joined' => AtchaArtwork.connectedMoment,
+  'premium_shared' => AtchaArtwork.premiumSupport,
+  _ => AtchaArtwork.dailyQuestion,
 };
 
 class _InboxRow extends StatelessWidget {
@@ -279,18 +289,10 @@ class _InboxRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colors.textPrimary.withValues(alpha: 0.06),
-              ),
-              child: Icon(
-                _iconFor(entry),
-                size: AtchaIcons.scaled(context, 20),
-                color: entry.unread ? colors.rose : colors.textSecondary,
-              ),
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: AtchaArt(_artFor(entry), maxHeight: 48),
             ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(

@@ -1,0 +1,112 @@
+{
+  "version": "1.0.4+18",
+  "source": "https://gemini.google.com/app/797eca02e3888ba3",
+  "style": "Glossy ruby/blush glass or amber/cream glass, full landscape scenes.",
+  "processing": "Original downloads unchanged. Flutter cover viewport uses 2% cell edge inset to exclude separators; no masking/keying.",
+  "concepts": 34,
+  "theme_variants": 68,
+  "files": [
+    {
+      "file": "assets/atcha/catalog/scenes_1.jpeg",
+      "size": [
+        1536,
+        2752
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "c257a81ae06e9b0170282a0b57c348c9d084246324efbf49587fec91baa1f8a2"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_2.jpeg",
+      "size": [
+        1600,
+        2656
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "784a7d1733de5124f8e3933c018372e60b8de8f2f5d38187eb0680e4e57f89f3"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_3.jpeg",
+      "size": [
+        1600,
+        2656
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "abbe89d833c686726cb81f3c6a03f87a49e68176078cea734a8c526ed9e69550"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_4.jpeg",
+      "size": [
+        1600,
+        2656
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "466d8452b11c16a3acde7b949542c35a4fe88430f4e5fa914df22f993b35c227"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_5.jpeg",
+      "size": [
+        1600,
+        2656
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "52ba7e62d262348dc98ea5ef9f48c110fe90d08c353ca5ccc382fb3775d45f60"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_6.jpeg",
+      "size": [
+        1600,
+        2656
+      ],
+      "grid": [
+        2,
+        5
+      ],
+      "sha256": "8cc628044b86f1884e1a41146de7c6ce86e453c6fd477dd1196997b24621016a"
+    },
+    {
+      "file": "assets/atcha/catalog/scenes_7.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "grid": [
+        2,
+        3
+      ],
+      "sha256": "f5bec68b17610bbe534e329ce853609bab35e98a625006c230a57380ccc64f7a"
+    },
+    {
+      "file": "assets/atcha/catalog/conversation_red.jpeg",
+      "size": [
+        2528,
+        1696
+      ],
+      "grid": null,
+      "sha256": "94632876419fbb0b5605774a379b7e907fed527a30894cc4edfe7dbfa5cf8a59"
+    },
+    {
+      "file": "assets/atcha/catalog/conversation_sun.jpeg",
+      "size": [
+        2528,
+        1696
+      ],
+      "grid": null,
+      "sha256": "a790629c1516bb37d4799194d1a46aab26738fe9e3adea3a3a27054a897ab263"
+    }
+  ]
+}

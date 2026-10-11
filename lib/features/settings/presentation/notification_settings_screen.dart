@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../notifications/data/ios_local_notifications.dart';
 import '../../notifications/data/push_service.dart';
 import '../../notifications/presentation/push_coordinator.dart';
 import 'settings_providers.dart';
@@ -124,6 +125,17 @@ class _NotificationSettingsScreenState
                 iconColor: colors.terracotta,
                 title: l10n.settingsPushDenied,
                 body: l10n.settingsPushDeniedDetail,
+                action: AtchaButton.secondary(
+                  label: 'Ayarları aç',
+                  onPressed: () async {
+                    final service = ref.read(pushServiceProvider);
+                    if (service is IosLocalNotifications) {
+                      await service.openSettings();
+                    } else {
+                      Toast.show(context, context.l10n.settingsPushDeniedDetail);
+                    }
+                  },
+                ),
               ),
               PushPermission.unavailable => _PermissionCard(
                 icon: AtchaIcons.notificationsOff,

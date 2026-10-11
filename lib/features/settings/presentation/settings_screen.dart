@@ -12,7 +12,6 @@ import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
-import '../../notifications/data/push_service.dart';
 import '../../notifications/presentation/push_coordinator.dart';
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
@@ -62,6 +61,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ..invalidate(pushPermissionProvider)
       ..invalidate(entitlementProvider);
     await ref.read(sessionProvider.notifier).refresh();
+    if (mounted) {
+      unawaited(
+        ref
+            .read(pushCoordinatorProvider)
+            .registerIfAllowed()
+            .catchError((Object _) {}),
+      );
+    }
   }
 
   @override
@@ -212,11 +219,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final partner = partnerFirst.isEmpty
         ? l10n.partnerFallbackName
         : partnerFirst;
-    final flirtyNote = couple?.flirtyEnabled == true
-        ? l10n.settingsFlirtyMutual
-        : session.allowFlirty
-        ? l10n.settingsFlirtyMine
-        : l10n.settingsFlirtyOff;
     final start = couple?.relationshipStart;
     final today = ref.read(clockProvider)();
 
@@ -249,17 +251,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         gap(),
         const ThemeChoice(),
         gap(),
-        const NotificationPreferencesPanel(),
-        AtchaListTile(
-          leading: AtchaIcons.notifications,
-          title: switch (ref.watch(pushPermissionProvider).value) {
-            PushPermission.granted => l10n.settingsNotifSummaryOn,
-            PushPermission.denied => l10n.settingsNotifSummaryDenied,
-            PushPermission.unavailable => l10n.settingsNotifSummaryUnavailable,
-            _ => l10n.settingsPushAllow,
-          },
-          onPressed: () => context.push(Routes.notificationSettings),
+        AtchaListGroup(
+          title: l10n.settingsSectionQuestions,
+          children: [
+            AtchaListTile(
+              leading: AtchaIcons.sparkle,
+              title: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Topics & preferences'
+                  : 'Konular ve tercihler',
+              onPressed: () => context.push(Routes.personalization),
+            ),
+            AtchaSwitchTile(
+              leading: AtchaIcons.flirty,
+              title: l10n.settingsFlirty,
+              value: session.allowFlirty,
+              onChanged: _flirtyBusy ? null : _setFlirty,
+            ),
+          ],
         ),
+        gap(),
+        const NotificationPreferencesPanel(),
         gap(),
         if (couple != null) ...[
           gap(),
@@ -286,31 +297,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ],
         gap(),
-        AtchaListGroup(
-          title: l10n.settingsSectionQuestions,
-          children: [
-            AtchaListTile(
-              leading: AtchaIcons.sparkle,
-              title: l10n.personalizationTitle,
-              subtitle: l10n.personalizationOptional,
-              onPressed: () => context.push(Routes.personalization),
-            ),
-            AtchaSwitchTile(
-              leading: AtchaIcons.flirty,
-              title: l10n.settingsFlirty,
-              subtitle: flirtyNote,
-              value: session.allowFlirty,
-              onChanged: _flirtyBusy ? null : _setFlirty,
-            ),
-            if (connected)
-              FlirtyConsentPanel(
-                mine: session.allowFlirty,
-                mutual: couple?.flirtyEnabled == true,
-                partnerName: partner,
-              ),
-          ],
-        ),
-        gap(),
         PremiumEntry(
           title: l10n.settingsPremium,
           subtitle: premium
@@ -326,14 +312,37 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             AtchaListTile(
               leading: AtchaIcons.export,
               title: l10n.settingsExport,
-              subtitle: l10n.settingsExportDetail,
               trailing: _exporting ? const AtchaSpinner(size: 16) : null,
               onPressed: _busy ? null : _export,
             ),
             AtchaListTile(
+              leading: AtchaIcons.chat,
+              title: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Support'
+                  : 'Destek',
+              onPressed: () => showAtchaBottomSheet<void>(
+                context,
+                title: 'Destek',
+                builder: (c) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.',
+                      style: c.type.body.copyWith(color: c.inkSecondary),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.',
+                      style: c.type.body.copyWith(color: c.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AtchaListTile(
               leading: AtchaIcons.handHeart,
               title: l10n.settingsSafety,
-              subtitle: l10n.settingsSafetyDetail,
               onPressed: () => context.push(Routes.safety),
             ),
           ],
@@ -345,7 +354,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             AtchaListTile(
               leading: AtchaIcons.privacy,
               title: l10n.legalPrivacy,
-              subtitle: l10n.settingsLegalDetail,
               trailing: Icon(
                 AtchaIcons.external,
                 size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
@@ -356,7 +364,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             AtchaListTile(
               leading: AtchaIcons.info,
               title: l10n.legalTerms,
-              subtitle: l10n.settingsLegalDetail,
               trailing: Icon(
                 AtchaIcons.external,
                 size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
@@ -367,8 +374,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             AtchaListTile(
               leading: AtchaIcons.info,
               title: l10n.settingsLicenses,
-              subtitle: l10n.settingsLicensesDetail,
               onPressed: _openLicenses,
+            ),
+            AtchaListTile(
+              leading: AtchaIcons.heart,
+              title: Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Thanks'
+                  : 'Teşekkür',
+              onPressed: () => showAtchaBottomSheet<void>(
+                context,
+                title: 'Teşekkür',
+                builder: (c) => Text(
+                  'Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.',
+                  style: c.type.body.copyWith(color: c.ink),
+                ),
+              ),
             ),
           ],
         ),

@@ -13,9 +13,9 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('game_started'), 'Hilal oyunu cevaplamaya başladı.');
   assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
   assertEquals(tr('game_results'), 'Oyunun sonuçları açılmaya hazır.');
-  assertEquals(tr('guide_started'), 'Hilal rehberi cevaplamaya başladı.');
-  assertEquals(tr('guide_turn'), 'Hilal rehberdeki cevaplarını tamamladı.');
-  assertEquals(tr('guide_results'), 'Rehberdeki cevaplar açılmaya hazır.');
+  assertEquals(tr('guide_started'), 'Hilal yolculuğu cevaplamaya başladı.');
+  assertEquals(tr('guide_turn'), 'Hilal yolculuktaki cevaplarını tamamladı.');
+  assertEquals(tr('guide_results'), 'Yolculuktaki cevaplar açılmaya hazır.');
   assertEquals(tr('question_asked'), 'Hilal sana bir soru sordu.');
   assertEquals(tr('question_answered'), 'Hilal sorduğun soruyu cevapladı.');
   assertEquals(tr('partner_joined'), 'Hilal katıldı. Artık ikiniz de buradasınız.');
@@ -25,6 +25,7 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.');
   assertEquals(tr('premium_shared'), "Hilal Atcha+'ı ikiniz için açtı.");
   assertEquals(tr('date_plan_reminder'), 'Yarın birlikte bir planınız var.');
+  assertEquals(tr('weekly_report'), 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakın.');
   assertEquals(tr('important_date'), 'Bugün takviminizde özel bir gün var.');
   // The message card counts what it stands for; still no message text.
   assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 7), 'Hilal sana 7 yeni mesaj yazdı.');
@@ -74,6 +75,7 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'memory_message',
     'date_plan_reminder',
     'important_date',
+    'weekly_report',
   ];
   assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
   for (const k of PUSH_KINDS) {

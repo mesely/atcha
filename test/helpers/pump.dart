@@ -3,6 +3,8 @@ import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'golden.dart';
@@ -67,6 +69,8 @@ Future<void> pumpScreen(
   bool reduceMotion = false,
   Duration pumpFor = const Duration(seconds: 1),
   bool forGolden = false,
+  bool captureBoundary = false,
+  List<Override>? overrides,
   AtchaThemeVariant variant = AtchaThemeVariant.red,
 }) async {
   // flutter_test paints shadows as hard slabs; goldens show the real ones.
@@ -87,24 +91,31 @@ Future<void> pumpScreen(
   addTearDown(view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
+  final app = MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: buildAtchaTheme(variant),
+    darkTheme: buildAtchaTheme(variant),
+    themeMode: brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
+    locale: locale,
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    home: child,
+  );
+  final scopedApp = overrides == null
+      ? app
+      : ProviderScope(overrides: overrides, child: app);
   await tester.pumpWidget(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: buildAtchaTheme(variant),
-      darkTheme: buildAtchaTheme(variant),
-      themeMode: brightness == Brightness.dark
-          ? ThemeMode.dark
-          : ThemeMode.light,
-      locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: child,
-    ),
+    captureBoundary
+        ? RepaintBoundary(
+            key: const ValueKey('screen-capture'),
+            child: scopedApp,
+          )
+        : scopedApp,
   );
   // A fixed pump, not pumpAndSettle: skeletons and spinners never settle.
   await tester.pump();

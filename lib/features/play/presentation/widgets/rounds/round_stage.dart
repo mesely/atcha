@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/text/tr_case.dart';
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
+import '../../../../session/presentation/avatar_providers.dart';
 import 'round_look.dart';
 
 /// The frame every round screen sits in: the family world's stage (a
@@ -238,7 +239,7 @@ class PartnerPresence extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Avatar(
+          SessionAvatar(
             initial: partnerName,
             role: AvatarRole.partner,
             size: 20,

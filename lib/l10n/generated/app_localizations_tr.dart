@@ -2539,7 +2539,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String todayModuleGuideMinutes(int minutes) {
-    return 'Rehber · $minutes dk';
+    return 'Yolculuk · $minutes dk';
   }
 
   @override
@@ -2729,13 +2729,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playHubYourTurnTitle => 'Sıra sende';
 
   @override
-  String get playHubYourTurnSubtitle => 'Seni bekleyen turlar ve rehberler';
+  String get playHubYourTurnSubtitle => 'Seni bekleyen turlar ve yolculuklar';
 
   @override
   String get playHubKindRound => 'Tur';
 
   @override
-  String get playHubKindGuide => 'Rehber';
+  String get playHubKindGuide => 'Yolculuk';
 
   @override
   String get playHubGamesTitle => 'Oyunlar';
@@ -2751,7 +2751,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın';
 
   @override
-  String get playHubGuidesTitle => 'Rehberler';
+  String get playHubGuidesTitle => 'Yolculuklar';
 
   @override
   String get playHubGuidesSubtitle => 'Acele etmeden, adım adım birlikte';
@@ -2834,7 +2834,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideInProgressBadge => 'Devam ediyor';
 
   @override
-  String get guidesTitle => 'Rehberler';
+  String get guidesTitle => 'Yolculuklar';
 
   @override
   String get guidesLead =>
@@ -2847,14 +2847,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guidesContinueEyebrow => 'Kaldığınız yerden';
 
   @override
-  String get guidesLoadErrorTitle => 'Rehberler yüklenemedi.';
+  String get guidesLoadErrorTitle => 'Yolculuklar yüklenemedi.';
 
   @override
-  String get guidesEmptyTitle => 'Henüz rehber yok.';
+  String get guidesEmptyTitle => 'Henüz yolculuk yok.';
 
   @override
   String get guidesEmptyMessage =>
-      'Yeni rehberler eklendikçe burada görünecek.';
+      'Yeni yolculuklar eklendikçe burada görünecek.';
 
   @override
   String get guideStepsTitle => 'Adımlar';
@@ -2872,7 +2872,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideStepAnswerHint => 'Cevaplar ikiniz de yazınca açılır.';
 
   @override
-  String get guideStart => 'Rehbere başla';
+  String get guideStart => 'Yolculuğa başla';
 
   @override
   String get guideContinue => 'Devam et';
@@ -2882,26 +2882,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideLockedNote =>
-      'Rehberler Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.';
+      'Yolculuklar Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.';
 
   @override
   String get guideToneTitle => 'Flörtöz içerikler şu an kapalı.';
 
   @override
   String get guideToneMessage =>
-      'Biriniz Ayarlar\'dan kapattığı için bu rehber gizli. İkiniz de açık tutarsanız yeniden görünür.';
+      'Biriniz Ayarlar\'dan kapattığı için bu yolculuk gizli. İkiniz de açık tutarsanız yeniden görünür.';
 
   @override
   String get guideToneAction => 'Ayarlara git';
 
   @override
-  String get guideNotFoundTitle => 'Bu rehber artık yok.';
+  String get guideNotFoundTitle => 'Bu yolculuk artık yok.';
 
   @override
-  String get guideLoadErrorTitle => 'Rehber yüklenemedi.';
+  String get guideLoadErrorTitle => 'Yolculuk yüklenemedi.';
 
   @override
-  String get guideBackToGuides => 'Rehberlere dön';
+  String get guideBackToGuides => 'Yolculuklara dön';
 
   @override
   String guideSessionProgress(int index, int total) {
@@ -3006,7 +3006,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get themesLead =>
-      'Bir konu seçin; oyunlarla ve rehberlerle biraz daha yakından bakın.';
+      'Bir konu seçin; oyunlarla ve yolculuklarla biraz daha yakından bakın.';
 
   @override
   String get themesLoadErrorTitle => 'Konular yüklenemedi.';
@@ -3040,14 +3040,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeShortRound => 'Kısa tur';
 
   @override
-  String get themeGuidesTitle => 'Bu konunun rehberleri';
+  String get themeGuidesTitle => 'Bu konunun yolculukları';
 
   @override
   String get themeLockedTitle => 'Bu konu Atcha+\'ta.';
 
   @override
   String get themeLockedBody =>
-      'Atcha+ ile tüm konular, oyunlar ve rehberler ikinize açılır.';
+      'Atcha+ ile tüm konular, oyunlar ve yolculuklar ikinize açılır.';
 
   @override
   String get themeNotFoundTitle => 'Bu konu artık yok.';
@@ -3185,7 +3185,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gameHowGuess2 => 'Sonra kendi cevabını ver.';
 
   @override
-  String get todayModuleGuideContinue => 'Rehber · kaldığınız yerden';
+  String get todayModuleGuideContinue => 'Yolculuk · kaldığınız yerden';
 
   @override
   String get todayModulePremium => 'Atcha+';
@@ -3389,7 +3389,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get usStorySubtitle => 'Birlikte yaptığınız her şey, gün gün.';
 
   @override
-  String get timelineGuide => 'Rehber';
+  String get timelineGuide => 'Yolculuk';
 
   @override
   String timelineGuideAnswers(int count) {
@@ -3455,7 +3455,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'rehber tamamladınız',
+      other: 'yolculuk tamamladınız',
     );
     return '$_temp0';
   }
@@ -3511,7 +3511,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String insightsMonthExtras(int games, int guides, int memories) {
-    return '$games oyun · $guides rehber · $memories anı';
+    return '$games oyun · $guides yolculuk · $memories anı';
   }
 
   @override
@@ -3774,7 +3774,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumFeatRoundsDetail => 'Günde iki turla sınırlı değil';
 
   @override
-  String get premiumFeatGuides => 'Rehberli sohbetler';
+  String get premiumFeatGuides => 'Birlikte keşif yolculukları';
 
   @override
   String get premiumFeatGuidesDetail => 'Önemli konular, adım adım';
@@ -3890,7 +3890,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPremiumTeaser =>
-      'Bugün\'ün üçü de, tüm oyunlar ve rehberler';
+      'Bugün\'ün üçü de, tüm oyunlar ve yolculuklar';
 
   @override
   String get settingsPremiumActiveDetail => 'İkiniz için açık';
@@ -4070,7 +4070,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayPickNeedsPartner => 'Partnerin katılınca';
 
   @override
-  String get todayGuideTitle => 'Bugünün rehberi';
+  String get todayGuideTitle => 'Bugünün yolculuğu';
 
   @override
   String todayGuideOptional(int minutes) {
@@ -4086,7 +4086,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get gameThemeOptional => 'Konu (isteğe bağlı)';
+  String get gameThemeOptional => 'Konu';
 
   @override
   String get gameThemeMixedNow => 'Karışık: açık konuların hepsinden sorular.';
@@ -4173,7 +4173,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get discussKindCustom => 'Sizin sorunuz';
 
   @override
-  String get discussKindGuide => 'Rehber';
+  String get discussKindGuide => 'Yolculuk';
 
   @override
   String get discussKindQuiz => 'Quiz';
@@ -4826,7 +4826,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get togetherKindGame => 'Oyun';
 
   @override
-  String get togetherKindGuide => 'Rehber';
+  String get togetherKindGuide => 'Yolculuk';
 
   @override
   String togetherPartnerStarted(String name) {
@@ -4881,7 +4881,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideHowDone =>
-      'İkinizin de cevapları açılınca rehber tamamlanır ve Konuş\'ta kalır.';
+      'İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş\'ta kalır.';
 
   @override
   String guideAnswerInstruction(String name) {
@@ -4926,13 +4926,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumFeatExplore => 'Keşfet\'in tamamı';
 
   @override
-  String get premiumFeatExploreDetail => 'Tüm oyunlar, quizler ve rehberler';
+  String get premiumFeatExploreDetail => 'Tüm oyunlar, quizler ve yolculuklar';
 
   @override
   String get premiumFeatNew => 'Yeni Atcha+ içerikleri';
 
   @override
-  String get premiumFeatNewDetail => 'Yeni konular ve rehberler geldikçe';
+  String get premiumFeatNewDetail => 'Yeni konular ve yolculuklar geldikçe';
 
   @override
   String get atchaPlus => 'Atcha+';
@@ -4953,7 +4953,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exploreLockedBody =>
-      'Oyunlar, quizler, rehberler ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.';
+      'Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.';
 
   @override
   String get exploreLockedAction => 'Atcha+\'a bakın';
@@ -5092,7 +5092,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get inboxActivities => 'Çift etkinlikleri';
 
   @override
-  String get inboxEmptyTitle => 'Şimdilik sessiz.';
+  String get inboxEmptyTitle => 'Şu an bildirimin yok.';
 
   @override
   String get inboxEmptyBody =>
@@ -5168,16 +5168,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String inboxGuideStarted(String name) {
-    return '$name bir rehbere başladı';
+    return '$name bir yolculuğa başladı';
   }
 
   @override
   String inboxGuideTurn(String name) {
-    return '$name rehberdeki adımlarını bitirdi · Sıra sende';
+    return '$name yolculuktaki adımlarını bitirdi · Sıra sende';
   }
 
   @override
-  String get inboxGuideResults => 'Rehberdeki cevaplarınız açıldı';
+  String get inboxGuideResults => 'Yolculuktaki cevaplarınız açıldı';
 
   @override
   String inboxNudge(String name) {
@@ -5234,7 +5234,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsNotifEnabled => 'Bildirimleri al';
 
   @override
-  String get settingsNotifActivities => 'Çift etkinlikleri';
+  String get settingsNotifActivities => 'Etkinlikler';
 
   @override
   String get settingsNotifPlans => 'Planlar ve önemli günler';
@@ -5244,4 +5244,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsWidgetNames => 'Widget’ta isim göster';
+
+  @override
+  String get inboxWeeklyReport => 'Haftalık raporunuz hazır.';
 }

@@ -51,7 +51,7 @@ class _IdeaSheet extends ConsumerWidget {
             height: 188,
             child: ClipRRect(
               borderRadius: AtchaRadius.lgAll,
-              child: AtchaArt(dateIdeaArtwork(idea), maxHeight: 188),
+              child: DateIdeaArt(idea, maxHeight: 188),
             ),
           ),
           const SizedBox(height: AtchaSpace.xl),

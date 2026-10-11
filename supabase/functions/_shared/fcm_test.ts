@@ -120,7 +120,7 @@ Deno.test('fcm: two primary Android cards retain exact targets; iOS activities h
   // Low-frequency kinds keep their own card.
   const plan = buildFcmPayload({ token: 't', body: 'b', kind: 'date_plan_reminder', refId: 'p' })
     .message as M;
-  assertEquals(plan.android.notification, undefined);
+  assertEquals(plan.android.notification, { icon: 'ic_notification', color: '#9C3F5E' });
 });
 
 Deno.test('fcm: error classification', () => {
@@ -172,4 +172,31 @@ Deno.test('fcm: client authenticates with the FCM scope and posts to the v1 endp
   const assertion = new URLSearchParams(ff.calls[0].body).get('assertion')!;
   const claims = JSON.parse(atob(assertion.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
   assertEquals(claims.scope, 'https://www.googleapis.com/auth/firebase.messaging');
+});
+
+Deno.test('fcm: weekly widget field rejects private text and extra properties', () => {
+  const message = buildFcmPayload({
+    token: 't',
+    body: 'b',
+    kind: 'weekly_report',
+    refId: 'r',
+    weekStats: {
+      start: '2026-10-05',
+      end_at: '2026-10-11T21:00:00Z',
+      answers: 24,
+      games: 4,
+      same: 14,
+      different: 6,
+      text: 'PRIVATE ANSWER',
+      name: 'PRIVATE NAME',
+    },
+  }).message as { data: Record<string, string> };
+  assertEquals(JSON.parse(message.data.week_stats), {
+    start: '2026-10-05',
+    end_at: '2026-10-11T21:00:00Z',
+    answers: 24,
+    games: 4,
+    same: 14,
+    different: 6,
+  });
 });

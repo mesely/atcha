@@ -18,6 +18,7 @@ enum AtchaArtworkCategory {
   saved,
   ideas,
   guides,
+  topics,
 }
 
 /// The bespoke Atcha art library (56 images: 28 concepts, each drawn once for
@@ -68,7 +69,15 @@ enum AtchaArtwork {
     AtchaArtworkCategory.guides,
     'guide_hayaller_gelecek',
   ),
-  guideOnarim(79, AtchaArtworkCategory.guides, 'guide_onarim');
+  guideOnarim(79, AtchaArtworkCategory.guides, 'guide_onarim'),
+  topicGunluk(81, AtchaArtworkCategory.topics, 'topic_gunluk'),
+  topicPara(83, AtchaArtworkCategory.topics, 'topic_para'),
+  topicAile(85, AtchaArtworkCategory.topics, 'topic_aile'),
+  dateOyun(87, AtchaArtworkCategory.ideas, 'date_oyun'),
+  dateMuzik(89, AtchaArtworkCategory.ideas, 'date_muzik'),
+  dateUretmek(91, AtchaArtworkCategory.ideas, 'date_uretmek'),
+  dateKitap(93, AtchaArtworkCategory.ideas, 'date_kitap'),
+  dateDinlenmek(95, AtchaArtworkCategory.ideas, 'date_dinlenmek');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 

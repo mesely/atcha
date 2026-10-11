@@ -11,10 +11,10 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/text/tr_case.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
-import 'hub/play_visuals.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
@@ -241,12 +241,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           textAlign: TextAlign.center,
           style: type.callout.copyWith(color: colors.textSecondary),
         ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          l10n.gameMeta(familyQuestionCount(game), game.openPacks.length),
-          textAlign: TextAlign.center,
-          style: type.footnote.copyWith(color: colors.textSecondary),
-        ),
         const SizedBox(height: AtchaSpace.xl),
         _HowItWorks(
           look: look,
@@ -254,13 +248,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           partnerName: partnerName,
         ),
         const SizedBox(height: AtchaSpace.xl),
-        SectionHeader(
+        AtchaListTile(
           title: l10n.gameThemeOptional,
-          subtitle: chosen == null
-              ? l10n.gameThemeMixedNow
-              : l10n.gameThemeChosen(localized(context, chosen.title)),
-          actionLabel: _themesOpen ? l10n.gameThemeHide : l10n.gameThemeChoose,
-          onAction: () => setState(() => _themesOpen = !_themesOpen),
+          value: chosen == null
+              ? l10n.gamePackMixed
+              : localized(context, chosen.title),
+          onPressed: () => setState(() => _themesOpen = !_themesOpen),
         ),
         if (_themesOpen) ...[
           const SizedBox(height: AtchaSpace.md),
@@ -289,10 +282,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       width: width,
                       child: _PackTile(
                         title: localized(context, pack.title),
-                        detail: pack.locked
-                            ? l10n.gamePackLockedHint
-                            : l10n.gamePackQuestions(pack.questionCount),
-                        object: AtchaObject.forPack(pack.id),
+                        detail: pack.locked ? l10n.gamePackLockedHint : '',
+                        topicId: pack.id,
                         locked: pack.locked,
                         ink: world.ink,
                         selected:
@@ -503,7 +494,7 @@ class _MiniCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Avatar(initial: name, role: role, size: 30),
+              SessionAvatar(initial: name, role: role, size: 30),
               const SizedBox(height: AtchaSpace.sm),
               Icon(
                 glyph,
@@ -528,7 +519,7 @@ class _PackTile extends StatelessWidget {
     required this.selected,
     required this.ink,
     required this.onPressed,
-    this.object,
+    this.topicId,
     this.locked = false,
   });
 
@@ -537,7 +528,7 @@ class _PackTile extends StatelessWidget {
   final bool selected;
   final Color ink;
   final VoidCallback onPressed;
-  final AtchaObject? object;
+  final String? topicId;
   final bool locked;
 
   @override
@@ -585,14 +576,8 @@ class _PackTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (object != null)
-                    ArtObject(
-                      object!,
-                      size: 52,
-                      glow: false,
-                      shadow: false,
-                      objectScale: 0.82,
-                    )
+                  if (topicId != null)
+                    TopicArt(topicId!, width: 64, maxHeight: 52)
                   else
                     SizedBox(
                       height: 52,

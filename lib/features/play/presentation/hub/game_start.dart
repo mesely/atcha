@@ -186,14 +186,17 @@ class PackChoiceCard extends StatelessWidget {
         ),
         child: SizedBox(
           height: 128 * textGrowth(context, max: 1.6),
-          child: ArtPanel(
-            object: object,
-            world: panelWorld(context, worldKey),
-            objectSize: 92,
-            alignment: const Alignment(1.05, -1.1),
-            dimmed: locked,
+          child: ClipRRect(
+            borderRadius: AtchaRadius.lgAll,
             child: Stack(
+              fit: StackFit.expand,
               children: [
+                ColoredBox(color: colors.backgroundSecondary),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: TopicArt(worldKey, width: 88, maxHeight: 76),
+                ),
                 if (locked)
                   const Positioned(
                     top: AtchaSpace.sm,

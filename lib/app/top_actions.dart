@@ -11,12 +11,10 @@ import '../features/session/presentation/session_controller.dart';
 import 'router.dart';
 
 /// Height of the pinned top strip the tabs start below.
-const topActionsBarHeight = 52.0;
+const topActionsBarHeight = 72.0;
 
-/// The pinned top-right actions of every tab: the notification bell (with
-/// its unread badge) and, beside it, either the two of you (Bugün, Keşfet,
-/// Konuş, Anılar: the way to Biz) or Settings (on Biz itself). Same place,
-/// size and spacing everywhere; it never scrolls away.
+/// Balanced tab actions: notifications on the left, avatars or Biz settings
+/// on the right. The safe-area strip stays pinned while content scrolls.
 class TopActions extends ConsumerWidget {
   const TopActions({super.key, required this.onBiz, required this.onBizTab});
 
@@ -33,7 +31,6 @@ class TopActions extends ConsumerWidget {
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final partner = session?.partner?.firstName;
     return Row(
-      mainAxisSize: MainAxisSize.min,
       children: [
         Stack(
           clipBehavior: Clip.none,
@@ -58,7 +55,7 @@ class TopActions extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(width: AtchaSpace.sm),
+        const Spacer(),
         if (onBizTab)
           AtchaIconButton(
             key: const ValueKey('top-actions-settings'),
@@ -174,8 +171,17 @@ class PinnedTopActions extends StatelessWidget {
         ),
         Positioned(
           top: top + (topActionsBarHeight - 48) / 2,
-          right: AtchaSpace.gutter,
-          child: actions,
+          left: mq.padding.left + AtchaSpace.gutter,
+          right: mq.padding.right + AtchaSpace.gutter,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+                child: Align(alignment: Alignment.centerRight, child: actions),
+              ),
+            ),
+          ),
         ),
       ],
     );

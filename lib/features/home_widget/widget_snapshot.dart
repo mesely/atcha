@@ -13,6 +13,7 @@ class AtchaWidgetSnapshot {
     this.targetType,
     this.targetId,
     this.eventAt,
+    this.week = const {},
   });
   final String? coupleId;
   final String partnerName;
@@ -23,6 +24,7 @@ class AtchaWidgetSnapshot {
   final String? targetType;
   final String? targetId;
   final DateTime? eventAt;
+  final Map<String, Object?> week;
 
   static List<String> todayStates(TodayPayload? p) {
     String state(int mine, int partner, int total) => total <= 0
@@ -71,6 +73,7 @@ class AtchaWidgetSnapshot {
     'target_type': targetType,
     'target_id': targetId,
     'event_at': eventAt?.toUtc().toIso8601String(),
+    'week': safeWidgetWeek(week),
   };
   factory AtchaWidgetSnapshot.fromJson(Map<String, Object?> json) =>
       AtchaWidgetSnapshot(
@@ -89,6 +92,11 @@ class AtchaWidgetSnapshot {
         targetType: json['target_type'] as String?,
         targetId: json['target_id'] as String?,
         eventAt: DateTime.tryParse('${json['event_at']}'),
+        week: safeWidgetWeek(
+          json['week'] is Map
+              ? (json['week'] as Map).cast<String, Object?>()
+              : const {},
+        ),
       );
   Uri get link => Uri(
     scheme: 'atcha',
@@ -104,3 +112,16 @@ class AtchaWidgetSnapshot {
 String? widgetRoute(Uri? uri) => uri?.scheme == 'atcha' && uri?.host == 'widget'
     ? pushRoute(PushTap.fromData(uri!.queryParameters))
     : null;
+
+/// Drop any unexpected payload fields, including private free-form text.
+Map<String, Object?> safeWidgetWeek(Map<String, Object?> raw) {
+  final start = DateTime.tryParse('${raw['start']}');
+  final end = DateTime.tryParse('${raw['end_at']}');
+  if (start == null || end == null) return const {};
+  return {
+    'start': start.toIso8601String().split('T').first,
+    'end_at': end.toUtc().toIso8601String(),
+    for (final k in ['answers', 'games', 'same', 'different'])
+      k: (raw[k] is num ? (raw[k] as num).toInt() : 0).clamp(0, 1000000),
+  };
+}

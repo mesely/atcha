@@ -1,4 +1,578 @@
-# Atcha HS 1.0.3 — verified build 11 continuation (2026-10-10)
+# Odaklı devam — 1.0.4+19 iPhone güncellemesi (11 Ekim 2026)
+
+Kullanıcının yeni ekindeki talep uygulanıyor; build18/1.0.4 ve mevcut kirli çalışma korunarak ilerleniyor. Son kullanıcı talebi teslimi 1.0.4 yeni build19 ve bağlı iPhone üzerinde kurulum/açılış doğrulaması olarak düzeltti. Mevcut branch/signing/applicationId korunacak. Ağır işler sıra ile düşük öncelik/tek işçi; Bu geçişte OS widget geliştirmesi yok; önceki kirli çalışma içindeki widget snapshot/sync kodları kullanıcı isteğiyle korunuyor.
+
+Plan / kesintide devam:
+1. Konuş entegre hero/tam genişlik filtre, kaydedilenler; tarihçede mevcut bağlamsal sonuç+sohbet+kanıt erişimi.
+2. Haftalık tema renkleri; eski Sizden Notlar girişini kaldır, özgün konu/sohbet/açık uçlu içerikleri haftalığa kat; tahmin ve başlangıç sorusu UX kaldır.
+3. Tek ilişki gün hesabı ve regresyon; Ayarlar sırası/metinleri/bildirim izin alanı/widget ayarı; fotoğraf görüntüleyici ve ortak avatarlar.
+4. iOS UNUserNotificationCenter izin ve yerel hatırlatıcı; Android remote push korunur, ücretsiz hesap APNs sınırlaması README/PROGRESS kaydı.
+5. Oyun öncesi Konu/Karışık geniş tıklama, katalog sayıları yok; kısa kanıt tarihçede de.
+6. Konu/yolculuk/konuş gerçek asset eşlemesi, yalnız tekrarların Gemini BORDO→GÜNEŞ özgün çiftleri; deterministik kayıt, eski date ikon/crop düzeltme.
+7. Date başlık/filter grup seçimi/AND/tam genişlik üst nav; Anı ekle Planlardan aktar (düzenlenebilir title/date/location/photo).
+8. İlgili testler+flutter analyze, iki tema görsel kontrol. APK release kimlik/imza/backend doğrulaması. Kabul edilmiş kaynakları mantıklı commit/push; secrets/cache/önizleme/ret görselleri hariç.
+
+Durum / bu tur kaynak ilerlemesi:
+- Konuş başlık/asset hero ve tam genişlik filtre, kaydedilenler; mevcut sonuç+alt sohbet akışı korundu. Tarihçedeki her ortak soruya kısa StrengthenLink eklendi; araştırma sheet’leri iki cümle/atıf halinde sadeleşti.
+- Bu hafta biz renkleri roseDeep/blush/nötr tema ailesine taşındı. Haftamız/Konular/Öğrendiklerimiz sekmeleri; özgün tüm-zamanlar konu sıralaması ve en çok paylaşılan3 konu (ortak cevap sayısıyla); son5 ortak açık uçlu paylaşıma bağlamsal sohbet bağlantısı. Sizden Notlar girişini kaldırdık, /insights eski linki haftalığa redirect; tarihsel veri silinmedi. BERT/tahmin UX yok.
+- Ortak daysTogether başlangıç günü1, gelecekte0; Biz milestones dahil tüm yüzeyler aynı hesap. Küçük regresyon eklendi.
+- Ayarlar kişiselleştirme yukarı/“Konular ve tercihler”; flirty sade toggle, alt süs panel yok; notification tekrar girişi/widget isim ayarı yok. Etkinlikler adı ve kısa kategori isimleri, gerekli veri/yasal/destek/teşekkür girişleri.
+- iOS native UNUserNotificationCenter channel + izin/state/sistem Ayarları + tercih saatli yerel günlük hatırlatıcı ve çıkışta iptal. APNs token kaydı yok; Android Firebase servis akışı korunuyor. README Apple kaynak bağlantısı ve ücretsiz hesap notu eklendi.
+- SessionAvatar mevcut DB fotoğraf resolver’ını oyun/soru yüzeylerinde kullanıyor; profil fotoğrafı büyütme→Değiştir açık aksiyonu. Görüntüleyici provider scope/başarısız fotoğraf fallback odaklı test ile düzeltildi.
+- Game pre-start metadata katalog sayıları kaldırıldı, Konu/Karışık tüm satır tıklanır. Date budget single-select + kategoriler AND, konum bilinçli multi-select; üst nav tam genişlik. Saved plan ve list satırı DateIdeaArt kullanıyor. Dört belirsiz date başlığı presentation override ile düzeltildi, IDs korunuyor.
+- Memory Planlardan aktar: mevcut kayıtlı planlar, düzenlenebilir title/date/location/category/date fotoğrafı. Broad window sahte tarih üretmez. Fotoğraf mevcut check_memory_media/janitor kuralları anı klasörüne bağladığından authenticated download→normal metadata-strip upload ile zorunlu güvenli kopya; plan-path doğrudan reuse desteklenmiyor.
+- Son odaklı30 kontrol geçti (oyun/date dahil); ek6 iki-tema weekly tabs/plan import/history-evidence geçti ve kısa evidence4 kontrol geçti. İlk odaklı11 kontrolden10 geçti; fotoğraf scope/fallback düzeltmesi sonrası Settings3 kontrolü geçti. Analyze ilk kodda hata yok, kalan biçim/brace7 info temizlenecek. Swift native izin köprüsü typecheck geçti. Biçim/brace infos düzeltildi; son analyze bekliyor.
+- Asset gerçekseed listesi25 konu/44 yolculuk/100date. On tekrar konu +44 özgün yolculuk +6date-category kavramı:60 gerekli ek semantik kompozisyon,10altılık BORDO→incele→GÜNEŞ grubu. tool/assets/unique_primary_v19.json plan/kabul/hash log; accept_unique_primary.py yalnız incelenen orijinali kopyalar. Grup1–10 iki tema kabul edildi (20 orijinal /60 özgün kavram). Güneş tekrarları, grup4 yedi hücreli yanlış düzen ve boş yanıtlar reddedildi; doğru altılı eşler incelendi. Tüm üretim tamamlandı; byte-exact orijinaller ve kaynak/hash kayıtları kabul edildi. İkinci kaynak sohbet https://gemini.google.com/app/8892d8228911e1e6 ; kabul kayıtlarında kaynak URL ve orijinal SHA ayrı tutuluyor. İlk grup8 harfli etiket denemeleri reddedildi ve pakete alınmadı. On konu +44 yolculuk+6date kimlikli resolver kaynakta hazır; verify_unique_primary.py --generate gerçek boyutları yazdı;20 kaynak SHA/dimension/44 yolculuk coverage kontrolü geçti. Konuş/Biz/Settings/avatar/history-evidence/prestart/topic/journey iki tema kontrolleri geçti; profil sheet scope ve legacy predict→match normalize edildi. Craft kaynak separator y=2137, ölçülmüş3% inset ile dışarıda tutuldu. iOS ON→OFF native hatırlatıcı sırası queue testiyle doğrulandı; geç dönen tercih yanıtı çıkış sonrası hatırlatıcıyı yeniden açamaz. Son4 native bildirim/kapalı uygulama doğru ekran kontrolü geçti. Tam flutter analyze temiz (No issues found); son analyze temiz; iki tema DateIdeas list/detail/saved-plan ve craft beyaz şerit önizlemeleri incelendi,2 Date QA ve2 seed uniqueness kontrolü geçti. Yeni Date testinde lazy-scroll/Navigator provider test kabuğu düzeltilip kontroller tekrar geçti. Android release build19 başarılı. APK label Atcha HS, applicationId app.atcha.atcha, 1.0.4/code19, aynı release sertifikası, production HTTPS backend ve debug=false doğrulandı;31 orijinal asset SHA pakette kaynakla aynı, ONNX yok. Desktop/son/Atcha-HS-1.0.4.apk teslim edildi; eski APK ayrı Atcha-eski-apklar klasöründe korundu. Android ilk denemesi disk dolunca durdu; yalnız VS Code updater/browser disk cache ve doğrulanmış build sonrası Gradle transforms temizlendi. Ek11 weekly/polish (iki tema,2x metin,ayrıntı barları,boş/hata,ortalanmış filtre) kontrolü geçti;6 mevcut golden yeni kabul edilen tasarıma güncellendi, ilgili önizlemeler incelendi. Son flutter analyze No issues found; diff whitespace temiz. Yeni APK teslimi doğrulandı; iPhone hâlâ18,19 release derleniyor.
+
+## iPhone 1.0.4 (19) teslimi — tamamlandı
+
+- Kesilen iOS release derlemesi aslında tamamlanmıştı (/tmp/atcha19-ios-build.log, BUILD SUCCEEDED); yeniden derlenmedi. Derleme sonrası kaynak değişikliği yok. Runner.app Info.plist 1.0.4 / 19 / app.atcha.atcha, deep/strict imza geçti.
+- devicectl ile mevcut uygulamanın üstüne kuruldu (silinmedi); cihaz kaydı version=1.0.4 / bundleVersion=19. Açılış başarılı, Runner PID 5990 ~30 sn sonra hâlâ çalışıyor. Ekranlar otomatik gezilmedi.
+- Kanıtlar: /tmp/atcha19-ios-{install,apps,launch,processes,processes2}.json; tool/.stack/ios-build19-verification.json. Android APK: ~/Desktop/son/Atcha-HS-1.0.4.apk (1.0.4/19, SHA-256 f5bda909…2bb1a3f).
+
+Durum: 1.0.4 (19) Android ve iPhone teslimi tamamlandı; bekleyen kurulum adımı yok.
+
+---
+
+# Görsel uyum ve ekran sadeleştirme — 1.0.4+18 iPhone kurulumu ve açılışı doğrulandı (11 Ekim 2026)
+
+## Bu turun planı / kesintide devam
+
+1. Quiz/oyunlardaki yakut cam + pudra / bal-kehribar cam + krem görsel dilini referans al. Gemini webde en fazla 5–10 kavramlık gruplar üret; Konuş için ayrı, tek kompozisyonlu görseller üret. Yeni görseller konu/buluşma/yolculuklara semantik eşlensin. Kareyi ortalayıp yanları ayrı renkle doldurma; bütün görsel alanı tek kompozisyonla kaplansın. Orijinaller korunsun, içeriği silen maskeleme yok.
+2. Konuş satırları: başlık ve kısa zaman bilgisi, yeni mesaj noktası yeterli. Cevap özeti/altbaşlık/reaksiyon/metin kalabalığını kaldır, detay sayfasına erişim korunsun.
+3. Takvim tamamlanma: yeşil tik/çerçeve yerine tema renginde büyük nokta; küçük etkinlik noktası farklı kalsın. Erişilebilir tamamlanma etiketi korunsun.
+4. Biz: gün sayısı önceki tasarıma yakın büyük; haftalık görsel büyüsün. Haftalık kart ve Takvimimiz düğmesinin tamamı normal iPhone ekranında görünsün; Yaklaşan bölümü kaydırma sonrası gelsin. Büyük metinde kaydırma ve taşmasız içerik korunsun.
+5. Yalnız ilgili ekranlarda iki tema ve dar/büyük yazı kontrolü. Sürüm adı 1.0.4, build 18. Tek işçi/düşük öncelikle iOS derle/imzala; bağlı iPhone'a mevcut uygulama üzerine kur, sürümü/açılışı doğrula. Genel test/Android build yok.
+
+## Bu tur tamamlanan kaynak işleri / kontroller
+
+- Gemini web sohbeti: https://gemini.google.com/app/797eca02e3888ba3 . Altı kez beş kavram×iki tema, son grupta üç kavram×iki tema; Konuş için ayrıca iki tekli görsel. Toplam 34 kavram / 68 tema görseli. Yedi orijinal sahne sayfası ve iki tekli JPEG, `assets/atcha/catalog/scenes_1..7.jpeg` / `conversation_red|sun.jpeg`. Kitap/dinlenme/yürüyüş grubu geniş hücre oranı için yeniden üretildi; ilk uzun deneme kullanılmıyor.
+- Yeni malzeme: bordo yakut/pudra cam, güneş bal-kehribar/krem cam. Dosyalara maskeleme veya arka plan silme yok. Flutter hücre kenarından %2 içeri girip tek sahneyi cover olarak bütün kutuya yayar; kenar dolgu rengi veya ortalanmış kare yok. `catalog_scene_data.g.dart` gerçek boyutlar, `catalog_build18_manifest.json` SHA/oran/kaynak kaydı. Eski üç atlas korunuyor ancak yeni pakete dahil edilmiyor.
+- TopicArt, GuideArt, DateIdeaArt yeni sahneleri kullanıyor. Buluşma fallback'leri de aynı yeni aileye taşındı (müzik, yemek, kitap, üretmek, dinlenmek, yürüyüş dahil); oyun/quiz görselleri korunuyor.
+- Konuş: ayrı tekli görsel, ince satırda sadece başlık/zaman/yeni mesaj noktası ve detay oku; cevap/metin/reaksiyon kalabalığı yok. Detaya erişim ve okunma takibi korunuyor.
+- Biz: 64 px serif gün sayısı, 160 px yüksekliğinde tam kart genişliğinde sağlam master görsel, takvim hemen altında. İlk bölüm ekranın güvenli görünür alanına göre minimum yükseklik kullanır; Yaklaşan bölümü ilk ekranın devamında. Büyük yazıda içerik kesilmez, kaydırılabilir.
+- Takvim: tamamlanan günlerde 9 px tema `roseDeep` noktası, tik ve yeşil çerçeve kaldırıldı. Etkinlik noktası 4 px, tamamlanma erişilebilir etiketi korunuyor.
+- 10 odaklı kontrol geçti (takvim/Biz/görsel/Konuş); fotoğraf büyütüldükten sonra 6 takvim/Biz kontrolü yeniden geçti. İki tema, iPhone 12 ölçüsünde tam takvim düğmesinin nav üstünde kalması ve Yaklaşan'ın aşağıda olması; 2× takvim metni, gün/ay/boş durum, yeni mesaj semantiği ve okundu takibi doğrulandı. `docs/previews/v104-build18-*` incelendi. Genel test ve Android build yok.
+- Backend/RPC değişmedi; BERT/ONNX önceki kararla ertelenmiş halde. İmzalama için mevcut Personal Team ve PUSH_ENABLED=false ayarı korunuyor.
+
+## iPhone teslimi
+
+- Düşük öncelikli tek işçili Xcode release build başarılı; deep/strict imza doğrulandı. Paketin Info.plist sürümü 1.0.4 / build 18; yedi yeni sahne sayfası, iki tekli Konuş orijinali ve iki haftalık master SHA'ları kaynakla aynı. ONNX dosyası yok.
+- Mevcut uygulama silinmeden üstüne kurulum başarılı. Cihaz kaydı `version=1.0.4`, `bundleVersion=18` doğrulandı. iPhone 12 / 00008101-001115563E3A001E / app.atcha.atcha.
+- İlk açılış ekran kilidi nedeniyle engellendi. Kullanıcı kilidi açtıktan sonra uygulama başarıyla başlatıldı; sonraki süreç sorgusunda çalışmaya devam ettiği doğrulandı (PID 4498). `tool/.stack/ios-build18-verification.json` ve `ios-usb-release.json` kayıtları açılış doğrulamasıyla tamamlandı.
+- Kanıtlar: /tmp/atcha18-ios-build.log, ios-install.json, ios-apps.json, ios-launch.json; başarılı açılış /tmp/atcha18-ios-launch-unlocked.json ve süreç /tmp/atcha18-ios-processes-unlocked.json. Paket yolu build18-verification kaydında. 10 odaklı test ve son 6 takvim/Biz kontrolü başarılı; kaynak analizindeki tek gereksiz varsayılan argüman kaldırıldı ve weekly dosyası yeniden analizde temiz. Whitespace kontrolü temiz.
+- Fiziksel telefonda bütün ekranlar otomatik gezilmedi; iki tema ekran önizlemeleri/testler incelendi, native imza/paket/kurulum/sürüm doğrulandı. Kullanıcı uygulamayı kendisi test edecek. Android APK bu tur yeniden derlenmedi.
+
+Durum: bütün istenen kaynak/görsel işleri ve **1.0.4 (18) iPhone kurulumu ve açılış kontrolü tamamlandı**. Kullanıcının telefonda deneyebilmesi için hazır.
+
+---
+
+# iPhone kurulumu ve açılış doğrulandı — 1.0.4+17 (11 Ekim 2026)
+
+Kullanıcı sürüm adını açıkça **1.0.4** olarak düzeltti. Yeni paket 1.0.4+17;
+önceki kurulu 1.0.14+16'nın üstüne aynı bundle id ile kuruldu, uygulama silinmedi.
+Mac donması uyarısı sürüyor: genel tarama ve paralel/ağır derlemeler yok;
+nice 20 ve Xcode -jobs 1. İstenen işlerin ardından iPhone kurulumu tamamlandı.
+
+## Yapılanlar ve teslim durumu
+
+- Keşfet başlığı/açıklaması kaldırıldı; ilk gereksiz bölüm boşluğu da alındı.
+- Konu kartları 1.65 oranında kısa pencere; konu seçimi ve kişiselleştirme aynı
+  semantik görseli kullanıyor. Konuş üstüne çift sohbet balonu görseli eklendi,
+  filtre etiketlerinin 44 px dokunma alanındaki hizası ortalandı.
+- Biz çift kimliği/gün sayısı kompakt satıra alındı; haftalık master görsel
+  108×72 pencerede içeriğini koruyor. Takvimimiz düğmesi haftalık kartın altında.
+- `lib/features/us/calendar/` ve `/us/calendar` eklendi. Ay değiştirme, gün
+  seçimi, gerçek soru başlıkları, tamamlanan oyun/yolculuklar, eklenen anılar,
+  günlük soruların tamamlanma işareti ve seri var. Gün kayıtları 100'er sayfalanır;
+  yükleniyor/hata/tekrar dene/boş/partner yok durumları var, ağ süresi 20 sn.
+- `20261011003000_couple_calendar.sql` production'a uygulandı (tek yeni migration; seed/reset yok).
+  Auth/çift izolasyonu, reveal kapısı, seri/gün boşluğu, anı eklenme tarihi,
+  tarih sınırı ve sayfalama PGlite içinde geçti (`tool/weekly/verify-calendar.mjs`).
+- Gemini webde ilk atlas denemeleri yanlış etiket üretti; bunlar kullanılmadı.
+  Son yazısız 5×5 BORDO/GÜNEŞ orijinalleri `assets/atcha/catalog/` içinde,
+  25 kavram×2 tema. Sınırlar ve açık hava için ek 4×2 orijinal de dahil edildi: çitli bahçe, bisiklet, piknik, yürüyüş. Toplam 28 kullanılan kavram×2 tema; eski sınırlar/yüzük hücresi kullanılmıyor.
+  Kaynak sohbet: https://gemini.google.com/app/755ddb4be23c5240
+- pubspec ve iPhone cihaz kaydı **1.0.4+17**. Kurulum başarılı; `devicectl info apps` ile version=1.0.4 / bundleVersion=17 doğrulandı.
+- Kontroller/önizlemeler: 6 dar kapsamlı takvim/Biz/görsel widget kontrolü geçti. İki tema, 2× metin, boş gün, ay geçişi ve standart iPhone ölçüsünde haftalık kart + takvim düğmesinin görünmesi doğrulandı. docs/previews/v104-build17-* dosyaları incelendi.
+  Genel test, Docker, paralel ağır build yapılmıyor; Mac disk boşluğu ~3 GiB. Kaynak analizi temiz.
+- Gerçekte kullanılan oyun konu seçimi `_PackTile` da yeni TopicArt'a geçirildi; eski, kullanılmayan PackChoiceCard ile karıştırılmadı. Seçim/başlatma ve Keşfet kontrolleri geçti (2 mevcut odaklı test).
+- iPhone bağlı/paired doğrulandı. Mac boş alanı <1 GiB olduğu için yalnız
+  yeniden üretilebilir `build/app` Android çıktıları kaldırıldı; Desktop/son APK
+  ve 16 numaralı build mapping arşivi korundu. Boş alan ~2.2 GiB.
+- iOS 1.0.4+17 config/build başarılı. Son görsel kontrolde bordo takvim okları/işaretleri için paper ink + koyu yeşil seçildi; iOS incremental son derleme başarılı, imza doğrulandı ve install başarılı. İlk açılış ekran kilidi nedeniyle reddedildi; kullanıcı kilidi açtıktan sonra uygulama başarıyla başlatıldı ve çalışan süreç doğrulandı (PID 3992).
+- Son bordo önizleme yeniden kontrol edildi; ay okları ve tamamlanma işaretleri
+  artık kontrastlı. Güncelleme hareketi ağ hatasında kapanır, hata tekrar dene
+  durumunu provider yönetir. Görsel orijinal/hash/grid kayıtları
+  `tool/assets/catalog_v104_manifest.json` içinde.
+
+## Son kontroller / devam noktası
+
+- İki tema + büyük metin + takvim ay/gün/boş durum + Biz kartı ilk ekran:
+  6 yeni widget kontrolü ve 2 mevcut Keşfet/konu-seçimi kontrolü geçti.
+  Son bordo kontrast önizlemesi yeniden üretildi ve incelendi.
+- Kaynak analizinde hata/uyarı yok; whitespace kontrolü temiz.
+- Production calendar RPC migration 030 uygulandı. PGlite izolasyon, reveal,
+  seri/boşluk, anı eklenme günü, tarih sınırı ve 100'lük sayfalama doğrulandı.
+- iOS native release derleme başarılı; deep/strict imza doğrulandı.
+  Üç yeni atlas ve iki haftalık master paket içinde kaynakla birebir SHA eşit.
+  BERT/ONNX ertelenmiş durumda; paket model dosyası taşımıyor (boş eski klasör kalabilir).
+- iPhone'a mevcut uygulama üzerine **1.0.4 (17)** kuruldu; cihaz sürüm kaydı doğrulandı.
+  Kilit açıldıktan sonra açılış başarılı; PID 3992 sonraki süreç sorgusunda çalışmaya devam ediyor.
+  `tool/.stack/ios-build17-verification.json` ve `ios-usb-release.json` güncellendi.
+  iPhone: 00008101-001115563E3A001E / app.atcha.atcha.
+- Kayıtlar: /tmp/atcha17-ios-build-final.log, ios-install.json, ios-launch.json,
+  ios-apps.json; son açılış /tmp/atcha17-ios-launch-unlocked.json ve
+  /tmp/atcha17-ios-processes-unlocked.json; paket yolu ios-build17-verification.json içinde.
+- Bu tur Android APK yeniden derlenmedi; Desktop/son'daki önceki 1.0.14+16 APK
+  korunuyor. Kullanıcı bu tur iPhone kurulumu istedi. Android'i güncellemek istenirse
+  aynı kaynakla 1.0.4+17 build al; eski build scriptinin sürüm alanlarını düzelt.
+- Fiziksel telefonda bütün ekranlar otomatik gezilmedi; kurulum + cihaz sürümü
+  ve açılış/çalışan süreç doğrulandı. Kullanıcı güncel uygulamayı test edecek.
+
+## Plan / kesinti olursa devam sırası
+
+1. Keşfet üstündeki Keşfet başlığını ve “Canınız ne isterse...” açıklamasını
+   kaldır; içerik güvenli üst boşluktan başlasın, profil/bildirim erişimi kalsın.
+2. Konu kartlarını küçük, tutarlı görsel pencerelerine geçir; arka planlı ve
+   şeffaf assetleri aynı tema yüzeyinde sun. Keşfet konu seçicisi de eski ikon
+   yerine konuya ait görselleri kullansın.
+3. Gemini webden belirgin, semantik eşleşen yeni konu/buluşma/yolculuk görselleri
+   ve konuşma/takvim görseli üret, orijinalleri koru. İki tema ve ilgili alanların
+   eşleştirmelerini tek katalogda belgele; alakasız fallback'i azalt.
+4. Konuş üstüne tema uyumlu Atcha görseli koy; üst gezinme satırının üst/alt
+   boşluğunu eşitle. Boş/hata ekranı ve mevcut yönlendirmeleri koru.
+5. Biz ilk ekranını kompakt yap: çift kimliği/gün sayısı ve Bu hafta biz kartı
+   normal telefon viewportunda kaydırmadan bütünüyle görünsün. Büyük yazıda
+   içeriği kesmek yerine kaydırılabilsin. Kart altında takvim assetli buton.
+6. Ayrı takvim sayfası: ay gezinmesi, gün seçimi, o gün eklenen anılar ve
+   açılmış soru/oyun/yolculukların gerçek kayıtları, doğru detay rotaları.
+   Günün soruları tamamlanınca gün işareti; streak yalnız tamamlanan günlük
+   etkinliklerden hesaplansın, geleceğe/sadece etkinlik var diye seri uydurma.
+   Var olan repo/RPC varsa kullan; yoksa çift izolasyonlu dar kapsamlı yeni RPC.
+7. Yalnız değişen alanlarda iki tema/dar ekran, takvim gün/seri ve hata kontrolleri;
+   asset eşleşmeleri ve release 1.0.4+17 doğrulansın. iOS derle/imzala, mevcut
+   iPhone üzerine kur ve aç, cihaz sürümünü doğrula. Her adımı bu başlıkta güncelle.
+
+Durum: bu turdaki görsel/düzen/takvim işleri ve 1.0.4+17 iPhone kurulumu tamamlandı.
+Açılış ve çalışan süreç kontrolü tamamlandı; bekleyen kurulum adımı yok. Aşağıdaki teslimler tarihsel.
+
+---
+
+# Biz uyum görünümü — Android/iOS teslim tamamlandı, BERT ertelendi (11 Ekim 2026)
+
+Kullanıcının son talebi bu bölümdeki planın önceliğini belirler. Yüzde 3 kullanım
+bütçesi nedeniyle yalnız bu değişikliklere odaklanılacak; genel test paketi yok.
+Android teslimi 1.0.14+16; bu işin başında telefon sürümü 1.0.14+15. Son mesajdaki “1.0.4” geçmiş sürüm adıyla
+çakışıyor; kurulu uygulama daha eski sürüme düşürülmeyecek. Yeni teslimin sürümü
+ve derleme sonucu aşağıya açıkça yazılacak; kaynak değişikliği teslim sayılmaz.
+
+## Uygulama planı / başka agent için devam sırası
+
+1. Haftalık karttaki connectedMoment görselinin silinmiş iç alanını incele.
+   Orijinal görseli bul; içeriği koruyan mevcut sağlam görsel/orijinal sunumunu
+   kullan. Tüm art kütüphanesine toplu maskeleme uygulama.
+2. “131 ortak cevap · 29 oyun · 2 yolculuk” düz rapor satırı yerine tema uyumlu
+   büyük sayı + kısa etiketli üç görsel sayaç kullan; sıfır sayıları da anlaşılır
+   sun. Dar ekran ve büyük yazıda taşma olmasın.
+3. Haftalık detayda tek yuvarlatılmış dağılım barı: kesin aynı seçim yeşil,
+   kesin farklı seçim kırmızı, açık uçlu cevaplar gri/nötr. Yüzdeler gerçek
+   sayılardan hesaplansın; veri yokken tam nötr bar ve boş durum gösterilsin.
+   Aynı/farklı/açık uçlu adetleri renk dışında yazıyla da okunabilsin. Bordo ve
+   Güneş için red_green ailesinin sage/rose tonlarına uygun renkler seç.
+4. “Her cevap ... küçük bir fırsat” metnini ve “Haftamıza küçük bir bakış”
+   bölümünü kaldır. Yerine bağımsız “Etkinlik bazlı uyum” ve “Konu bazlı uyum”
+   açılır başlıkları koy. Her biri tek dokunuşta tüm satırları ve küçük barlarını
+   açsın; konuların içinde ikinci açılır katman olmasın. Oynanmamış etkinlik ve
+   cevaplanmamış aktif konu da 0 ve nötr barla yer alsın.
+5. Backend mevcut format verisi yalnız oyun sayısı içeriyor: format bazında
+   same/different/open_text cevap sayılarını doğru hesaplatarak API'ye ekle.
+   Aktif konu/etkinlik kataloğunu sıfır satırlarla birleştir. Geçmiş raporu
+   değiştirme; eski raporda eksik etkinlik dağılımını uydurma, nötr/eksik göster.
+6. BERT koordinatörünü çalıştırmayı bırak; “Yazdıklarımızdaki benzerlikler”,
+   metin benzerliği switch'i ve benzer/farklı tahminlerini UI'dan tamamen kaldır.
+   Önceki onaylar olsa bile yeni çıkarım yapılmasın. Açık uçlular eski model
+   sonucundan bağımsız daima nötr. Model/ONNX paketi teslimden çıkarılabilecekse
+   çıkar; kaynak/model geçmişini silmek gerekmez. BERT sonraki sürümlere ertelendi.
+7. Yalnız değişen alanlarda analyze ve odaklı tema/boş veri/tek tık testleri;
+   gerekirse iki tema önizlemesi. Backend migration doğrulanıp üretime uygulanmalı,
+   yoksa etkinlik barı tamamlandı denmemeli. Release APK derle, sürüm/imza/ZIP
+   doğrula ve ~/Desktop/son içinde yalnız son APK'yı bırak. USB iPhone teslimi
+   ayrıca istenirse yeni derleme/kurulum gerekir; eski APK/iPhone bu değişiklikleri
+   kendiliğinden almaz. Her adımın gerçek sonucunu bu bölümde güncelle.
+
+## Bu isteğin durumu
+
+- Kullanıcının Mac donması uyarısı: genel tarama/test ve paralel derleme yok;
+  işler düşük öncelikle, APK tek Gradle worker / en fazla 1GB Java heap ile.
+- Uygulama kaynakları düzenlendi: ortak cevap/oyun/yolculuk ayrı sayı kartları;
+  tek aynı/farklı/açık uçlu barı; tek katmanlı etkinlik ve konu ayrıntıları;
+  istemediği iki açıklama ve benzerlik ayar bölümü kaldırıldı.
+- Assets_raw/1v3.jpeg ve 2.jpeg sağlam: haftalık kart için aynen kopyalanıp
+  rounded görsel penceresinde kullanıldı. İç cam detaylarını silen renk
+  keying'i bu kartta artık yok; orijinaller üzerinde piksel düzenleme yapılmadı.
+- BERT uygulama koordinatörü kaldırıldı, model asset bildirimi ve iki ONNX
+  bağımlılığı çıkarıldı. Ertelenen kaynak ve test tool/weekly/deferred altında
+  .dart.txt olarak korundu; ileride yeniden değerlendirilir, bu sürüm çalıştırmaz.
+- 029 weekly_alignment migration hazır: aktif konu/etkinlik sıfır satırları,
+  açılmış kesin seçim dağılımı ve nötr açık uçlu adetleri. Eski uygulamaların
+  inference RPC'leri de boş/false dönecek; eski rapor/soru/cevaplar silinmez.
+  İzole PostgreSQL motorunda 029 kontrolü geçti: sayılar, sıfır konu/etkinlik,
+  arşiv değişmezliği, yetki ve eski çıkarımın kapatılması.
+- Yeni paket adı **1.0.14+16**: görünür sürüm aynı, build artırıldı; eski
+  telefondaki +15'in üzerine güncellenebilir. Android final teslimi aşağıda.
+- Odaklı Flutter kontrolleri: 6 geçti (iki tema golden, tek katmanlı detay,
+  açık uçlu gri dağılım, 320px/2x yazı boş hafta, hata/eşleşmemiş hesap,
+  mevcut widget metadata ve rapor rotası). Değişen Dart dosyalarında analyze temiz.
+  İki tema görsel olarak incelendi; barın boyanma yüksekliği düzeltildi.
+- Yalnız 029 migration üretime başarıyla uygulandı; seed/reset yapılmadı.
+  APK derlemesi düşük öncelikle tek worker / 1GB heap; son tur Java 1 işlemci
+  sınırıyla. İlk adayda Android local.properties'ten eski build 15 kaldığı
+  metadata kontrolünde görüldü; teslim edilmedi. Yerel build ayarı 16 düzeltildi;
+  son görsel pencere ve metadata ile final tur başladı.
+  Genel test paketi ve model çıkarımı çalıştırılmadı.
+- Son görsel 3:2 pencere: iki formun tamamı görünür, içeriğe/şeffaflığa işlem yok.
+  Segmentlerin gerçek boyanmış yükseklik/genişlikleri ve sıfır konunun tek tıkla
+  açılması da odaklı testte doğrulandı; 6 kontrol tekrar geçti. Önizlemeler:
+  docs/previews/v1014-build16-weekly-red.png ve -yellow.png.
+- Önceki BERT kayıtları aşağıda tarihsel kayıt olarak korunur, yeni hedef değildir.
+
+## Final teslim / devam edecek agent için kesin durum
+
+### iOS +16 kurulumu tamamlandı (11 Ekim 2026)
+
+- Kullanıcı “iosu da güncelle” dedi. iPhone 12 kabloyla bağlı, paired,
+  geliştirici modu açık; aynı app.atcha.atcha üzerine güncelleme yapılacak.
+- Mac yükü kısıtı korundu: sırayla, nice 20 ve Xcode -jobs 1; genel test yok.
+  Flutter release config/Pods yenilemesi ve Xcode Release derlemesi başarılı.
+- Runner.app sürümü 1.0.14 / build 16, app.atcha.atcha; codesign deep/strict
+  doğrulaması geçti. Paket içinde weekly_bert/model ve ONNX kalmadığı, iki
+  orijinal Biz görselinin kaynak baytlarıyla eşleştiği doğrulandı.
+- devicectl ile mevcut uygulamanın üzerine kuruldu, kaldırılmadı. Açılış başarılı;
+  cihaz uygulama listesinde 1.0.14 / 16 ve çalışan Runner PID 3285 doğrulandı.
+  Yeni Biz kartları/barları ve BERT ayarının kaldırılması iOS paketine de dahil.
+- Önceki USB imzalama/üretim backend ayarları korundu. Geniş ekran/akış testi
+  yapılmadı; bu tur doğrulama derleme, paket/imza, kurulum ve süreç açılışıdır.
+- Kanıtlar /tmp/atcha-build16-ios-{config,build,install,launch,apps,processes}.log
+  ve .json çıktıları; tool/.stack/ios-build16-verification.json ve güncel
+  tool/.stack/ios-usb-release.json. Android son APK teslimi değişmedi.
+
+- **Android 1.0.14+16 teslim edildi:**
+  `/Users/selmanyilmaz/Desktop/son/Atcha-HS-1.0.14.apk`; son klasöründe tek APK.
+  Eski +15 kopyası silinmeden tool/.stack/releases/1.0.14-build15 altında saklandı.
+- Son derleme başarılı (3m52s); 85.853.507 byte (~81,9 MiB), eski ~211 MiB'den
+  küçüldü. SHA-256:
+  `31a5ad2db6e75535740f859d35a89f8895e2010aec4d1a64c35b7a6ab2864f6c`.
+  Paket app.atcha.atcha / versionName 1.0.14 / versionCode 16; aynı release
+  sertifikası, ZIP CRC, model/ONNX yokluğu ve iki orijinal görselin birebir
+  baytları doğrulandı. Teslim kopyasının SHA'sı ve klasörde tek APK oluşu doğrulandı.
+- Güncel veride tüm aktif etkinlikler/konular tek dokunuşta görünür; cevap yoksa
+  nötr boş bar. Geçmiş rapor değişmez: eski format satırında dağılım tutulmamışsa
+  uydurulmaz, nötr bar ve açıklama gösterilir. Eski açık uçlu model verdict'leri
+  yeşil/kırmızı sayılarına eklenmez; gri açık uçlu adedine dönüşür.
+- Kaynaklar, altı odaklı Flutter kontrolü ve izole SQL kontrolleri tamamlandı;
+  yeni APK bağlı gerçek Android cihazda dolaşılarak denenmedi. Genel test paketi
+  çalıştırılmadı. Android'in soru/cevap/mesaj/push akışı bu istekte değiştirilmedi.
+- **iPhone da 1.0.14+16'ya güncellendi ve açıldı:** yukarıdaki kurulum kaydı
+  Android teslimi sırasında kalan iOS adımını tamamladı. Kullanılan ayarlar:
+  tool/.stack/ios-client-defines.json, Runner workspace/scheme Release,
+  tool/.stack/ios-usb.xcconfig; nice 20 ve xcodebuild -jobs 1. Cihaz
+  00008101-001115563E3A001E / wired / developer enabled / paired.
+- Gelecek sürümler: BERT veya başka metin analizi şimdilik rafa kaldırıldı.
+  Tekrar açılması ayrı ürün kararı, doğruluk/izin çalışması ve yeni migration
+  ister; eski koordinatör/consent UI kendiliğinden geri konmamalı. iOS widget
+  ve diğer önceki backlog işleri bu dar kapsamda ele alınmadı.
+- Kayıtlar: /tmp/atcha-week-bars-{tests,analyze,sql,deploy,apk-build}.log;
+  tool/.stack/apk-week-bars-verification.json;
+  tekrar Android teslim araçları tool/.stack/build-apk-week-bars.py ve
+  verify-apk-week-bars.py. Yeni agent önce bu başlığı ve son kullanıcı talebini
+  okusun; eski 1.0.14+15 / BERT metinleri tarihsel kayıtlar, aktif hedef değildir.
+
+---
+
+# Atcha HS 1.0.14 — sade haftalık Biz / yerel BERT (2026-10-11)
+
+Sürüm **1.0.14+15**; kullanıcının istediği sürüm adı korunuyor.
+Android teslimi tamamlandı: **`~/Desktop/son/Atcha-HS-1.0.14.apk`**.
+Klasörde yalnız bu APK var; eski APK silinmeden yerel arşive taşındı.
+Önceki 1.0.4 kaydı aşağıda.
+
+## iPhone güncellemesi — 11 Ekim 2026
+
+- Bağlı iPhone 12'ye **1.0.14+15**, mevcut `app.atcha.atcha` uygulamasının
+  güncellemesi olarak kuruldu; uygulama kaldırılmadı.
+- CocoaPods bileşenleri yeniden kuruldu; Xcode Release derlemesi başarılı.
+  Ürünün sürümü/build'i, kod imzası ve gömülü BERT modelinin SHA değeri doğrulandı.
+- devicectl kurulumu ve açılışı başarılı; cihazdaki uygulama listesi 1.0.14 / 15
+  gösteriyor, açılan Runner işlemi 2254 ayrıca çalışan işlemlerde doğrulandı.
+- Mevcut USB imzalama/üretim backend ayarları korundu. Android teslim APK'sı
+  `~/Desktop/son/Atcha-HS-1.0.14.apk` değişmedi.
+- Kullanıcı sevgilisiyle soru → cevap → bildirim → doğru ekran zincirinin
+  düzgün çalıştığını bildirdi; bu gerçek kullanım beyanı inceleme kanıtına eklendi.
+  Yeni yerel model çıkarımı, widget ve Pazartesi raporu bu kurulumda ayrıca
+  uçtan uca denenmedi. Genel test paketi çalıştırılmadı.
+- Yerel kayıtlar: `/tmp/atcha-v1014-ios-build.log`, `ios-install.json`,
+  `ios-launch.json`, `ios-apps.json`, `ios-processes.json` (aynı v1014 öneki).
+
+## Yapılanlar
+
+- Haftalık Biz, Bordo/Güneş temalarının mevcut PaperCard/GlassSurface ve
+  Atcha görselleriyle kısa bir birliktelik özeti oldu. Gün grafikleri,
+  yüzdeler, renkli dağılım çubukları ve oyun grafikleri kaldırıldı.
+- Ana kartta ortak cevap/oyun/yolculuk tek satır ve kısa cevap özeti var.
+  Oyun adetleri ve konu detayları isteğe bağlı kapalı bölümde;
+  geçmiş haftalar ve benzerlik ayarı da kapalı, sayfa uzun bir rapor değil.
+- Pazartesi sıfırlanması, haftalık arşiv ve kesin rapora açılan bildirimler
+  korundu. Eski raporlar da yeni sade sunumla gösterilir.
+- Llama ve ücretli Hugging Face inference tamamen bırakıldı. Eski model
+  cron işi/global metin kuyruğu kaldırıldı; Edge uç noktası 410 döndürüyor.
+  HF_TOKEN/HF_WEEKLY_MODEL sunucu secret'ları ve yerel geçici HF dosyası silindi.
+- Türkçe destekli Sentence-BERT/DistilBERT tabanlı DistilUSE v2, quantized ONNX,
+  WordPiece tokenizer ve yayıncının tam 512 Dense/Tanh projeksiyonu uygulamaya
+  gömüldü. Telefon CPU'sunda arka plan kuyruğunda çalışır; token/ücret/model
+  indirme gerekmez. Kaynaklar, lisans ve SHA değerleri assets/models/weekly_bert'te.
+- Yalnız güncel haftanın iki kişiye açılmış cevapları ve karşılıklı izin;
+  cevaplar model sağlayıcısına gönderilmez. Atcha sunucusuna yalnız item id
+  ve sınırlı benzer/farklı/belirsiz sonucu yazılır. Başka çift, mühürlü soru,
+  iptal edilmiş izin ve arşivlenmiş hafta için sonuç kabul edilmez.
+- BERT çıktısı **metin benzerliği tahmini**, kesin fikir birliği/ilişki puanı
+  değil. Kısa, olumsuz, kesilmiş veya belirsiz cevaplarda yorum yapılmaz;
+  model hatası bir fikir ayrılığına dönüştürülmez. Kesin seçenek eşleşmesi ayrı.
+- Yeni haftalık RPC'ler 20 saniyede zaman aşımına gider; hata yeniden denemeye
+  açılır. Eşleşmemiş hesap haftalık sayfaya girerse sonsuz yükleme yerine açıklama var.
+
+## Doğrulama / yayın
+
+- Üretime yalnız **028 local_bert** migration uygulandı; seed/reset yok.
+  Eski model işi kapatıldı ve HF secret'ları kaldırıldı.
+- Gerçek modelle sentetik Türkçe deneme: benzer cümle 0.9162, ilgisiz cümle
+  0.2073; olumsuz cümle 0.8818 verdiği için uygulama koruması bu durumda
+  belirsiz bırakır. Türkçe token id'leri yayıncının referansıyla birebir kontrol edildi.
+- İzole gerçek PostgreSQL'de 027+028 migration ve veri/yetki kontrolleri geçti:
+  çift izolasyonu, açılma/izin/güncel hafta kuralları, tekrar yazmama,
+  arşiv/mühürlü cevap koruması ve dış kuyruk kaldırılması dahil.
+- Flutter analyze temiz. Yalnız değişen alanlar kontrol edildi: iki tema,
+  320px/2x yazı, hata/eşleşmemiş hesap, kesin rapor rotası, metin korumaları.
+  Sekiz odaklı kontrol geçti; tam eski test paketi çalıştırılmadı.
+  Hosted yeni RPC üyelik olmadan 401, kaldırılan dış kuyruk 404 döndürüyor.
+  APK 1.0.14 / code 15, mevcut release sertifikasıyla imzalı; ZIP bütünlüğü,
+  gömülü BERT model/tokenizer SHA değerleri ve arm64 ONNX kitaplığı doğrulandı.
+  APK içinde HF token örüntüsü bulunmadı. Derleme BUILD SUCCESSFUL (7m14s).
+  Dosya: 221.415.739 byte (~211 MiB); BERT uygulamaya gömülü olduğu için büyüdü.
+  SHA-256: `935dbe5559aab5b31df713a68dcb06b637d793d0e765db4e8c71c4985f5ef604`.
+  Kopya akışı bu SHA ve dosya boyutuyla kontrol edildi.
+  Önizlemeler: docs/previews/v1014-weekly-red.png ve v1014-weekly-yellow.png
+  (sentetik örnek haftalık veriler).
+- Derleme alanı için eski iOS geçici ara dosyaları ve build/ios çıktıları temizlendi;
+  kaynaklar ve telefona kurulmuş imzalı 1.0.4 ürününün DerivedData kopyası korundu.
+  İlk APK denemesi disk doluluğunda durdu; test önbellekleri ve yeniden üretilebilir
+  Xcode/CocoaPods önbellekleri temizlendi, derleme tek worker / 1GB heap ile yenilendi.
+
+## Kalanlar / gerçek sınırlar
+
+- Yerel BERT için uygulama açık olmalı ve iki kişi ayarı açmalı; app kapalıyken
+  sunucuda metin analizi yapılmaz. Hafta kapanışı o an hazır tahminleri arşivler.
+- Bağlı Android cihaz yok; gerçek cihazda tüm akışları elle dolaşma yapılmadı.
+  İnternet kesilince anlaşılır hata/yeniden deneme gösterilir; çevrimdışı bulut
+  verisini başarıyla yüklemiş gibi gösterme yok.
+- iPhone kurulumu artık **1.0.14+15**; yukarıdaki 11 Ekim kaydı APK teslimi
+  sırasında kalan iOS kurulum işini tamamlıyor. Yeni native model iOS 16+ ister;
+  CocoaPods statik bağlama ve cihaz kurulum/açılış kontrolü geçti. Telefon
+  üstünde gerçek cevaplarla model çıkarımı doğrulaması hâlâ ayrı bir kontroldür.
+- iOS widget uzantısı ve Apple Personal Team dış push kısıtı önceki kayıttaki gibi.
+
+---
+
+# Atcha HS 1.0.4 — haftalık Biz ve görsel geçiş (2026-10-10)
+
+Sürüm **1.0.4+14**. 1.0.3 kapanışı ve USB kurulumu aşağıda korunuyor.
+Android teslimi tamamlandı: `~/Desktop/son/Atcha-HS-1.0.4.apk` (klasörde tek APK).
+iPhone 12’ye aynı uygulamanın güncellemesi olarak **1.0.4+14** kuruldu ve açıldı.
+
+## Yapılanlar
+
+- Bildirim solda; profil/Biz ayarları sağda, güvenli kenarlardan içeride.
+  Biz altındaki ikinci Ayarlar bağlantısı kaldırıldı.
+- Rehberler görünen metinlerde **Yolculuklar** olarak yenilendi (TR/EN).
+  Liste, keşfet kartı ve detay ekranları onaylı yolculuk kapaklarını kullanıyor.
+- Konular tek grid; ortalı Tümü/Sorular/Quiz/Oyunlar filtreleri, içerik sayıları.
+  Soru ve yolculuk içermeyen konular gizleniyor; canlı içerik silinmedi.
+  Tekrarlanan Hafif etiketleri konu kartı ve detaydan kaldırıldı.
+- Dekoratif renkli Fluent/Noto emojileri ortak ArtObject/AtchaLottie sunumundan
+  kaldırıldı; uygulamanın tema renkli çizgi ikonları kullanılıyor.
+- Size göre ekranına Atcha görseli, daha okunaklı tercih kartları ve konu
+  görselli seçimler eklendi. Anı listesi ve ilk altı fotoğrafın imzalı URL'si
+  uygulama açıkken önceden yükleniyor; galeri sorgusuna uygun DB indeksi var.
+- Gemini webden **16 yeni görsel** indirildi: Günlük/Para/Aile ve
+  Oyun/Müzik/Üretmek/Okumak/Dinlenmek, her biri Bordo/Güneş.
+  JPEG orijinaller, 2048 kare PNG masterlar ve SHA manifesti korundu;
+  1440 kare optimize WebP türevleri runtime'a eklendi (ids 81–96).
+  Buluşma eşleştirmeleri semantik art anahtarını önceliklendiriyor;
+  tenis artık zar görseline düşmüyor. 1.0.3 masterları değiştirilmedi.
+- Android OS bildirimlerine Atcha'nın iki cam taşı biçimindeki küçük simgesi
+  ve marka rengi açıkça atanıyor; Launcher ve iOS app icon kaynakları mevcut.
+
+## Haftalık Biz
+
+- Çiftin saat diliminde Pazartesi–Pazar. Yalnız iki kişinin açılmış cevapları
+  sayılır; mühürlü cevaplar ve yalnız tek kişinin verdiği cevaplar dahil değil.
+- Gün grafiği; ortak cevap/bitmiş oyun/yolculuk sayıları; oyun türü adetleri;
+  aynı/farklı seçim dağılımı; açılabilir konu bazlı karşılaştırmalar.
+- Yeni hafta otomatik boş başlar; biten haftanın değişmez özeti arşivlenir.
+  Geçmiş haftaların raporları Biz'den açılır. Kapanış işi tekrar çalışınca
+  çoğaltmaz; sonraki çalışmalarda kaçırılan haftaları da tamamlar.
+- İki kişiye “Haftalık raporunuz hazır” bildirimi; hedef tam rapor UUID'si.
+  Görülünce mevcut bildirim tamamlama akışıyla kutudan kalkar.
+- Android orta widgetta Bu hafta, ortak cevap/oyun/aynı/farklı sayıları;
+  uygulama/pulse güncellemeleri ve FCM'de yalnız kapalı sayı şemasıyla yenilenir.
+  Eski haftanın widget sayıları süre dolunca sıfırlanır; widget Biz haftasına açılır.
+- Açık uçlu metinler ayrı ve tahmin olarak gösterilir. İki kişi de uygulamada
+  izin vermeden dış modele gönderilmez. Yalnız açılmış soru/cevap metni gider;
+  profil kimlikleri, sohbet mesajları, fotoğraflar payload'da yer almaz.
+  Llama 3.3 70B entegrasyonu sunucu tarafında; anahtar gitignored dosyada ve
+  Supabase secret'ta, Flutter/APK'da yok. HTTP hata/prose/bozuk JSON durumunda
+  uydurma fikir birliği yerine “yorumlanmadı” kalır.
+
+## Yayın ve doğrulama
+
+- Üretime yalnız **027 weekly_reports** ileri migration uygulandı; seed/reset yok.
+  push-dispatch ve weekly-semantics Edge işlevleri yayımlandı.
+- İzole gerçek PostgreSQL motorunda migration ve sentetik verilerle:
+  saat dilimi/hafta sınırı, açılma kuralı, Kim Daha ters-perspektif kıyaslaması,
+  karşılıklı izin, worker yetkileri, başka çiftin raporuna erişememe,
+  değişmez/idempotent arşiv ve iki kesin bildirim hedefi geçti.
+- Edge'de 15 odaklı kontrol geçti: hatalı model cevabı, servis kesintisi,
+  veri sınırı, bildirim simgesi ve haftalık widget metadatası dahil.
+- Haftalık ekran ve widget/rota kontrolleri, konu/tercih/yolculuk yerleşimleri
+  iki tema ve 320px/2x yazıyla kontrol edildi; 21 odaklı Flutter kontrolü geçti; tam eski test paketi çalıştırılmadı.
+- Hosted OpenAPI yeni RPC'leri gösteriyor; kimliksiz rapor isteği ve cron
+  anahtarsız model işçisi 401 ile reddediliyor.
+
+Android APK: paket `app.atcha.atcha`, sürüm 1.0.4 / code 14; release imzası, ZIP CRC,
+16 yeni runtime görseli ve HF anahtarı/dev sign-in marker bulunmaması doğrulandı.
+SHA-256: `902536469e752de22ae26cc631329fbf2c38f73ba9cc6368c9c88e0bb7c83be5`.
+Eski APK gitignored `tool/.stack/releases/` içine taşındı.
+
+İPhone: Xcode Release derlemesi başarılı; imzalı ürünün Info.plist sürümü
+1.0.4 / build 14 ve codesign doğrulaması geçti. devicectl kurulumu ve
+`app.atcha.atcha` açılışı başarılı. Kurulan imzalı ürün:
+`/Users/selmanyilmaz/Library/Developer/Xcode/DerivedData/Runner-ehtjcgbiiubwwfdxkybrajxdmhpk/Build/Products/Release-iphoneos/Runner.app`.
+USB yapılandırmasında PUSH_ENABLED=false; üretim entitlement dosyası korunuyor.
+
+Görsel önizlemeler: `docs/previews/v104-ui.png` (örnek haftalık veriler) ve
+`assets/generated/atcha_1_0_4/preview.png` (Gemini görselleri).
+
+## Gerçek engeller / kapsam sınırı
+
+- Hugging Face'in sentetik Llama denemesi **402: kredi yetersiz** döndü.
+  Kullanıcıya kredi ekleme sorusu iletildi; yanıt bekleniyor. Metin sınıflandırma
+  entegrasyonu hazır fakat krediler açılmadan canlı yorum ürettiği söylenemez.
+- Widget Android içindir. iOS native widget uzantısı henüz yok. Ücretsiz
+  Apple Personal Team USB sürümünde APNs/Associated Domains desteklenmiyor;
+  uygulama içi bildirimler ve rapor sayfası çalışabilir, iOS dış push kapalı.
+
+---
+
+# Atcha HS 1.0.3 — kapanış / son kozmetik geçiş (2026-10-10)
+
+1.0.3 kapsamı bu son kozmetik geçişle kapatıldı. Son sürüm **1.0.3+13**;
+1.0.4 teslimi yukarıdaki yeni kayıtta bulunuyor. Tek teslim klasörü `~/Desktop/son/`,
+o tarihteki yükleme dosyası `Atcha-HS-1.0.3.apk` idi; 1.0.4 tesliminde arşive taşındı.
+
+## Son geçişte yapılanlar
+
+- Beş sekmedeki sabit bildirim ve profil/Biz/ayar kontrolleri 10 dp aşağı,
+  12 dp içeri alındı. Güvenli ekran kenarları korunuyor; geniş ekranlarda
+  kontroller içerik sütununa hizalanıyor. İçeriğin başlangıcı da buna göre ayarlandı.
+- Bildirimlerdeki ayrı “Birlikte”, “Mesajlar” ve “Çift etkinlikleri” bölüm
+  başlıkları kaldırıldı. Devam eden işler üstte, tüm son hareketler kategoriye
+  ayrılmadan tarih sırasıyla tek akışta gösteriliyor. Mevcut sıram-sende,
+  Dürt, okunmamış işareti, yenileme, sayfalama ve hedefe açılma davranışları korundu.
+- Bildirim satırlarında genel ikon yuvarlakları yerine mevcut, temaya uygun
+  Atcha çizimleri kullanıldı: sohbet, anı, quiz, Guide, özel gün ve bağlantı.
+  Yeni asset üretilmedi. Devam eden iş başlıkları iki satıra açıldı.
+
+
+## Son bildirim davranışı — build 13
+
+- Bildirim kutusu geçmiş yerine kalan işleri gösterir. Okunan sohbet mesajı,
+  cevaplanan soru ve kullanıcının kendi kısmı tamamlanan oyun/Guide görevleri kalkar.
+  Partneri beklemek artık ayrı bir bildirim görevi sayılmaz.
+- Bildirime basıp cevap vermeden geri çıkmak cevap gerektiren görevi silmez.
+  Sonuç/tepki/özel gün/bağlantı gibi bilgi bildirimleri hedefi ziyaret edip dönünce kapanır.
+- Kapanış sunucuda kullanıcıya özel saklanır; kayıtlar ve mesajlar silinmez.
+  Yeni mesaj/hareket, önceki bildirimin kapatılmasından etkilenmez.
+- Hedeften dönüşte kutu ve açık aktiviteler yenilenir; ilgili Realtime konuları
+  da kutuyu günceller. Tüm işler bitince mevcut çizimle “Şu an bildirimin yok.” gösterilir.
+- Üretime yalnızca **026 inbox_completion** ileri migration uygulandı; seed/reset yok.
+  Tam test paketleri yeniden çalıştırılmadı; değişen bildirim dosyalarının statik
+  kontrolü ve release derlemesi esas alındı. Gerçek cihaz davranışı ayrıca denenmedi.
+
+
+## iPhone USB kurulumu — tamamlandı
+
+- Atcha HS 1.0.3+13, `app.atcha.atcha` kimliğiyle iPhone 12'ye USB üzerinden
+  kuruldu ve profil güveni sonrası devicectl ile başarıyla açıldı (10 Ekim 2026).
+- Xcode ilk kurulumu/lisansı tamamlandı, Geliştirici Modu açıldı ve Apple hesabı
+  yeniden doğrulandı. Runner otomatik imzalaması Personal Team `8YVY52TTXP` kullanıyor.
+- Projede CocoaPods kullanımı etkinleştirildi; Podfile ve kilit dosyası eklendi.
+  Firebase iOS uygulaması ayrı kaydedildi: `1:136389689288:ios:097bef1d410d5398434afd`.
+  Android yapılandırması ve son APK korundu.
+- İmzalı uygulama: `build/ios/iphoneos/Runner.app`; imza ve cihaz profili doğrulandı.
+  Ücretsiz profil 17 Ekim 2026 17:49:08 UTC'de sona eriyor; yeniden imzalama gerekir.
+- Personal Team push ve Associated Domains desteklemediğinden yalnızca bu USB
+  deneme derlemesinde ayrı, gitignored entitlements/xcconfig ile dış push ve
+  evrensel bağlantılar kapatıldı. Üretim entitlements dosyası korundu;
+  uygulama içi bildirim kutusu mevcut. Tam cihaz/akış testi yapılmadı.
+
+## iPhone öncesi alan açma
+
+Boş alan yaklaşık 2,4 GiB'den 24,25 GiB'ye çıkarıldı. Android geçici build
+çıktıları/Gradle, Homebrew/pip/npm ve Chrome önbellekleri, VS Code güncelleme
+önbelleği, iki Linux test çalışma kopyası ve eski aday/beta APK'ları temizlendi.
+Proje kaynakları, kabul edilmiş master assetler, imza anahtarları, recovery
+kanıtları, üretim verileri ve Desktop/son içindeki build 13 APK korundu.
+Kişisel belge, ders arşivi ve videolar silinmedi. Linux test kopyaları sonraki
+çalıştırmada yeniden oluşturulur. iOS paketleri ve Xcode derlemesi sonrası
+kalan alan yaklaşık 8,6 GiB; 24,25 GiB temizliğin hemen sonrasındaki ölçümdür.
+
+## 1.0.3 boyunca tamamlananlar
+
+- Kabul edilen 25 master korundu; sekiz Date Idea ve dört Guide çifti,
+  launcher/splash ve bildirim simgesi entegre edildi.
+- Bugün metinleri ve sabit eylemler, ayarlar/profil düzenleme ve bildirim
+  tercihleri, kaynak/gerekçe bağlantıları, başlık dengesi ve çizim yüklenmesi iyileştirildi.
+- Uygulama içi bildirim kutusu, Realtime güncellemeleri ve mesaj tazeliği
+  düzeltildi. Android widget uygulaması ve gizlilik/tema davranışı tamamlandı.
+- Üretimde 020–025 ileri migration uygulandı; önceki içerik ve kullanıcı
+  geçmişi korundu. Önceki build 11 doğrulamaları aşağıdaki tarihsel kayıtta.
+
+## 1.0.4 ilk öneriler — tarihsel, üstteki kayıt günceldir
+
+1. Gerçek Android cihazında widget ekleme, arka plan bildirimi, APK yükseltme
+   ve oturum devamlılığı; mevcut ekranların küçük cihazda rahatlığı.
+2. Hazır backend sözleşmelerini kullanarak ortak yolculukların sade istemci
+   deneyimi; her seferinde tek, net devam adımı.
+3. Anılarda yıl/ay zaman çizgisi ve fotoğraf/alınmış söz oluşturma akışı.
+4. Atcha+ değerini mevcut kaynaklar, yolculuklar ve widget üzerinden anlatma;
+   gerçek mağaza satın alma/geri yükleme akışının cihazda doğrulanması.
+5. iOS widget ve dağıtım hazırlığı; gerekli Xcode/lisans ve imzalama kurulumu
+   tamamlandıktan sonra ayrı platform geçişi.
+
+Bu öneriler yeni sürüm için aday backlog'dur; yapılmış özellik veya rekabet
+puanı olarak sunulmaz. Son kozmetik geçişte kullanıcının kota talebiyle tam
+test/golden/backend paketleri yeniden çalıştırılmadı. Sadece değişen üç Dart
+dosyasında statik kontrol temiz; son APK derlemesi ve teslim bilgileri aşağıda.
+
+Son APK teslim edildi: **1.0.3+13**, `/Users/selmanyilmaz/Desktop/son/Atcha-HS-1.0.3.apk`, **83,180,893 bayt**.
+APK sürümü paket içinden kontrol edildi; release imzası geçerli.
+SHA-256: `d657b67350c1998de1adb7b040efc8ea5ef249fa90bf5b79030badb14ff39555`. Teslim klasöründe tam olarak **bir APK** var.
+
+---
+
+# Atcha HS 1.0.3 — tarihsel build 11 doğrulaması (2026-10-10)
+
+> Aşağıdaki test sonuçları build 11'e aittir; son build 12 için yeniden çalıştırılmış değildir.
 
 Recovered Claude's existing branch and dirty worktree without reset/clean or
 discarding its four backend commits. Release source: `68022bc6b518e91d4461c70885ecab29e6ccc8d6`. Full recovery,

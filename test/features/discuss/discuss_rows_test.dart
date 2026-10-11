@@ -1,13 +1,19 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:atcha/core/realtime/couple_pulse.dart';
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discuss_screen.dart';
 import 'package:atcha/features/discuss/presentation/discussion_providers.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_discussion_repository.dart';
+import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 
@@ -35,10 +41,15 @@ DiscussionSummary _row(
 Future<ProviderContainer> _pump(
   WidgetTester tester,
   FakeDiscussionRepository repo,
-  Widget child,
-) async {
+  Widget child, {
+  AtchaThemeVariant variant = AtchaThemeVariant.red,
+}) async {
   final overrides = await PlayKit(discussion: repo).overrides();
-  await pumpScreen(tester, ProviderScope(overrides: overrides, child: child));
+  await pumpScreen(
+    tester,
+    ProviderScope(overrides: overrides, child: child),
+    variant: variant,
+  );
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
@@ -46,34 +57,56 @@ Future<ProviderContainer> _pump(
 }
 
 void main() {
-  testWidgets('rows preview the newest message and mark unread ones', (
-    tester,
-  ) async {
-    final repo = FakeDiscussionRepository()
-      ..rows.addAll([
-        _row(
-          'a1',
-          last: {
-            'body': 'Bunu çok\nsevdim',
-            'mine': false,
-            'at': '2026-10-01T18:05:00Z',
-          },
-          unread: true,
-        ),
-        _row(
-          'a2',
-          last: {
-            'body': 'Haftaya yine',
-            'mine': true,
-            'at': '2026-10-01T17:00:00Z',
-          },
-        ),
-      ]);
-    await _pump(tester, repo, const DiscussScreen());
-    expect(find.text('Hilal: Bunu çok sevdim'), findsOneWidget);
-    expect(find.text('Sen: Haftaya yine'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Yeni mesaj var')), findsOneWidget);
-  });
+  for (final theme in AtchaThemeVariant.values) {
+    testWidgets(
+      'compact rows ${theme.name} keep titles, time and unread markers',
+      (tester) async {
+        final repo = FakeDiscussionRepository()
+          ..rows.addAll([
+            _row(
+              'a1',
+              last: {
+                'body': 'Bunu çok\nsevdim',
+                'mine': false,
+                'at': '2026-10-01T18:05:00Z',
+              },
+              unread: true,
+            ),
+            _row(
+              'a2',
+              last: {
+                'body': 'Haftaya yine',
+                'mine': true,
+                'at': '2026-10-01T17:00:00Z',
+              },
+            ),
+          ]);
+        await _pump(
+          tester,
+          repo,
+          const RepaintBoundary(child: DiscussScreen()),
+          variant: theme,
+        );
+        expect(find.text('Birlikte en çok güldüğümüz an?'), findsNWidgets(2));
+        expect(find.textContaining('Bunu çok'), findsNothing);
+        expect(find.textContaining('Haftaya yine'), findsNothing);
+        expect(find.bySemanticsLabel(RegExp('Yeni mesaj var')), findsOneWidget);
+        await settleImages(tester);
+        await tester.runAsync(() async {
+          final image = await tester
+              .renderObject<RenderRepaintBoundary>(
+                find.byType(RepaintBoundary).first,
+              )
+              .toImage(pixelRatio: 2);
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          File('docs/previews/v104-build19-discuss-${theme.name}.png')
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   test('opening a thread marks it read', () async {
     final repo = FakeDiscussionRepository();

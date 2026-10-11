@@ -162,18 +162,18 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
       bottom: bottom,
       children: [
         Center(
-          child: ArtObject(
-            AtchaObject.forPack(pack.id),
-            size: 176,
-            tilt: -8,
-            glowColor: world.ink,
-            objectScale: 0.68,
+          child: ClipRRect(
+            borderRadius: AtchaRadius.lgAll,
+            child: SizedBox(
+              width: 220,
+              height: 220,
+              child: TopicArt(pack.id),
+            ),
           ),
         ).atchaEntrance(),
         const SizedBox(height: AtchaSpace.md),
         Center(
           child: Eyebrow.parts([
-            playToneLabel(l10n, pack.tone),
             l10n.themeQuestions(pack.questionCount),
           ], color: world.ink),
         ),
