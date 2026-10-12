@@ -350,3 +350,104 @@ class _PastPlansPromptState extends ConsumerState<PastPlansPrompt> {
     );
   }
 }
+
+/// "Hilal hakkında öğrendiğin": one thing your partner told you, kept the
+/// size of a memory tile so neither side of Geçmiş outweighs the other.
+class LearnedTile extends StatelessWidget {
+  const LearnedTile({
+    super.key,
+    required this.learned,
+    required this.day,
+    required this.partnerName,
+  });
+
+  final HistoryLearned learned;
+  final DateTime day;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final lang = Localizations.localeOf(context).languageCode;
+    final en = lang == 'en';
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    const radius = BorderRadius.all(Radius.circular(16));
+    final long = learned.text.length > 90;
+    return AtchaPressable(
+      key: ValueKey('learned-${learned.activityId}'),
+      semanticLabel:
+          '${en ? 'You learned about $partnerName' : '$partnerName hakkında öğrendiğin'}: ${learned.text}',
+      excludeChildSemantics: true,
+      borderRadius: radius,
+      pressScale: context.motion.pressScaleSubtle,
+      onPressed: () =>
+          unawaited(context.push(Routes.discussion(learned.activityId))),
+      builder: (context, state) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AspectRatio(
+            aspectRatio: 0.82,
+            child: Container(
+              padding: const EdgeInsets.all(AtchaSpace.md),
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    colors.rose.withValues(alpha: 0.22),
+                    colors.rose.withValues(alpha: 0.06),
+                  ],
+                ),
+                border: Border.all(color: colors.rose.withValues(alpha: 0.35)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(AtchaIcons.sparkleFill, size: 16, color: colors.rose),
+                  const SizedBox(height: AtchaSpace.sm),
+                  Text(
+                    en
+                        ? 'You learned about $partnerName'
+                        : '$partnerName hakkında öğrendiğin',
+                    style: type.caption.copyWith(
+                      color: colors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: AtchaSpace.sm),
+                  Expanded(
+                    child: Text(
+                      '“${learned.text}”',
+                      maxLines: long ? 7 : 5,
+                      overflow: TextOverflow.ellipsis,
+                      style: (long ? type.subhead : type.headline).copyWith(
+                        color: colors.textPrimary,
+                        fontStyle: FontStyle.italic,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            DateFormat.MMMMd(locale).format(day),
+            maxLines: 1,
+            style: type.headline.copyWith(color: colors.textPrimary),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            learned.prompt.resolve(lang),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: type.footnote.copyWith(color: colors.textSecondary),
+          ),
+        ],
+      ),
+    );
+  }
+}

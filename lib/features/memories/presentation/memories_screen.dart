@@ -18,6 +18,7 @@ import '../data/history_repository.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
+import 'memory_suggestions.dart';
 import 'widgets/history_widgets.dart';
 import 'widgets/memory_journal_entry.dart';
 import 'widgets/memory_mosaic.dart';
@@ -51,7 +52,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     final history = ref.watch(historyProvider);
     final days = [
       for (final d in history.value ?? const <HistoryDay>[])
-        if (!d.isEmpty) d,
+        if (d.learned != null) d,
     ];
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
@@ -191,7 +192,8 @@ class _Gallery extends StatelessWidget {
     // Everything on one dated line: a day's card before its memories.
     final entries =
         <(DateTime, Object)>[
-          for (final d in days) (d.day, d),
+          for (final d in days)
+            if (d.learned != null) (d.day, d),
           for (final m in memories) (m.happenedOn, m),
         ]..sort((a, b) {
           final byDay = DateUtils.dateOnly(b.$1)
@@ -211,14 +213,11 @@ class _Gallery extends StatelessWidget {
         month = date;
         rows.add(date);
       }
-      if (entry is HistoryDay) {
-        rows.add(entry);
-      } else if (entry is Memory) {
-        if (rows.last case final List<Memory> pair when pair.length < 2) {
-          pair.add(entry);
-        } else {
-          rows.add(<Memory>[entry]);
-        }
+      // Memories and "what you learned" share the same tiles, two by two.
+      if (rows.last case final List<Object> pair when pair.length < 2) {
+        pair.add(entry);
+      } else {
+        rows.add(<Object>[entry]);
       }
     }
     final colors = context.colors;
@@ -241,16 +240,7 @@ class _Gallery extends StatelessWidget {
             ),
           ),
         ),
-        final HistoryDay day => Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xs,
-            0,
-            AtchaSpace.xs,
-            AtchaSpace.lg,
-          ),
-          child: HistoryDayCard(day: day, partnerName: partnerName),
-        ),
-        final List<Memory> pair => Padding(
+        final List<Object> pair => Padding(
           padding: const EdgeInsets.fromLTRB(
             AtchaSpace.xs,
             0,
@@ -263,12 +253,18 @@ class _Gallery extends StatelessWidget {
               for (var c = 0; c < 2; c++) ...[
                 if (c > 0) const SizedBox(width: 12),
                 Expanded(
-                  child: c < pair.length
-                      ? MemoryGridTile(
-                          memory: pair[c],
-                          onOpen: () => onOpen(pair[c]),
-                        )
-                      : const SizedBox.shrink(),
+                  child: switch (c < pair.length ? pair[c] : null) {
+                    final Memory m => MemoryGridTile(
+                      memory: m,
+                      onOpen: () => onOpen(m),
+                    ),
+                    final HistoryDay d => LearnedTile(
+                      learned: d.learned!,
+                      day: d.day,
+                      partnerName: partnerName,
+                    ),
+                    _ => const SizedBox.shrink(),
+                  },
                 ),
               ],
             ],
@@ -295,8 +291,6 @@ class _Header extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    final list = memories;
-    final photos = list?.fold<int>(0, (n, m) => n + m.photos.length) ?? 0;
     final title = Semantics(
       header: true,
       child: LayoutBuilder(
@@ -320,12 +314,12 @@ class _Header extends StatelessWidget {
         child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 80),
       ),
     );
-    // A different, gentle idea each day for what to add next.
-    final dayOfYear = DateTime.now()
-        .difference(DateTime(DateTime.now().year))
-        .inDays;
+    // A different idea each hour for what to add next.
     final suggestion = Text(
-      l10n.memoriesSuggestion('s${dayOfYear % 8}'),
+      memorySuggestion(
+        Localizations.localeOf(context).languageCode,
+        DateTime.now(),
+      ),
       style: type.subhead.copyWith(
         color: colors.textSecondary,
         fontStyle: FontStyle.italic,
@@ -339,15 +333,6 @@ class _Header extends StatelessWidget {
             onPressed: onAdd!,
           );
     final facts = <Widget>[
-      if (list != null)
-        Text(
-          [
-            l10n.memoriesCount(list.length),
-            if (photos > 0) l10n.memoriesPhotoCount(photos),
-          ].join('  ·  '),
-          style: type.callout.copyWith(color: colors.textSecondary),
-        ),
-      const SizedBox(height: AtchaSpace.xs),
       Row(
         children: [
           Icon(
