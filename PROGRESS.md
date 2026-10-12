@@ -1,4 +1,30 @@
-# Atcha HS 1.0.5 — onaylı plan (UYGULAMA BAŞLADI, 12 Ekim 2026)
+# Atcha HS 1.0.5 (21) — teslim edildi (12 Ekim 2026)
+
+- **Sunucu:** 4 migration (3100 rank format, 3200 core, 3300 içerik, 3400 düello) üretime uygulandı
+  (önce dry-run; seed yok). Öncesi/sonrası sayımlar aynı: answers 375, memories 3, activities 96,
+  messages 153, couples 11; aktif soru 1499 → 1725; 15 düello konusu; kac_kalp/hizli_tur/sirala/guess/bizim_quiz aktif.
+  Yerel doğrulama: `tool/v105/verify.mjs` (PGlite, tüm migration zinciri).
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.5.apk`, 63 MB (önce 139 MB: x86_64 motoru çıkarıldı, katalog WebP).
+  1.0.5/21, app.atcha.atcha, aynı release sertifikası (aa81e6a0…), production Supabase. SHA-256 `cbefdd50…b8d114`.
+  Eski APK `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.4-build20.apk`. Derleme 8 GB RAM için: `--no-daemon`,
+  tek işçi, 2 GB heap, Kotlin in-process (önceki 2,5 GB paralel ayar Mac'i kilitledi).
+- **iPhone:** Release (ios-usb.xcconfig, -jobs 1) başarılı, imza geçti; mevcut uygulama üstüne kuruldu,
+  cihaz kaydı 1.0.5/21; açıldı ve 25 sn sonra çalışıyor (PID 9089). Telefon kilitliyken sunucuya ilk istek
+  görülmedi; kilit açılınca kontrol edilecek.
+- **Testler:** yeni `test/features/polish/v105_test.dart` 17/17 geçti; `flutter analyze` temiz. 1.0.5 kaynaklı
+  kırıklar düzeltildi (Bugün küçük ekranda 8 px taşma → ek satır kaldırıldı; tiyatro CatalogArt; test
+  beklentileri Quiz→Oyun→Soru, Geçmiş/Konuş başlıkları, uzayan Keşfet). Bilerek güncellenen golden'lar:
+  topics, personalization_text2x, journey_text2x.
+- **Legacy (1.0.4'ten kalan, engel değil):** ~180 golden piksel testi (component gallery, answer, couple,
+  today, onboarding, auth, us, play, memories); 1.0.4 metin değişiklikleri ("1.236 gündür" gün sayısı,
+  "365 gün", rehber giriş metni, "İyi haberi büyütmek", ayarlar bildirim/flört metinleri, "Birlikte devam
+  edin", Biz'den kaldırılan "Sizden notlar"/"Ayarlar"), insights büyük yazı, art registry/lottie testleri.
+- Bilerek ertelenen: evre seçimi onboarding'e taşınmadı; istemci tarafında ayrıca yolculuk sıralaması yok;
+  Hızlı Tur'da ayrı zamanlayıcı yok.
+
+---
+
+# Atcha HS 1.0.5 — onaylı plan (12 Ekim 2026)
 
 Durum: Ürün planı. Kod değişmedi. Selman "1.0.5'i yap" dediğinde aşağıdaki maddeler bu sırayla
 ve bu kabul ölçütleriyle uygulanır. Taban: 1.0.4 (20), `134fb5f`. Sürüm hedefi: **1.0.5**.
