@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/realtime/couple_pulse.dart';
 import '../../core/supabase/failure.dart';
@@ -120,70 +122,79 @@ int _stableHash(String s) {
   return h;
 }
 
-/// This week's duel for the couple (`duel_current`).
+/// This week's duel, played together (`duel_match`): one bracket for the
+/// couple. It starts when both have joined; a round moves on only when both
+/// pick the same side.
 @immutable
-class DuelWeek {
-  const DuelWeek({
+class DuelMatch {
+  const DuelMatch({
     required this.week,
     required this.topicId,
     required this.title,
-    required this.tone,
     required this.options,
-    required this.partnerStarted,
-    required this.partnerFinished,
-    this.mine,
-    this.partner,
+    required this.joinedMe,
+    required this.joinedPartner,
+    required this.partnerPicked,
+    required this.conflict,
+    required this.finished,
+    this.state,
+    this.myPick,
+    this.partnerPick,
   });
 
-  factory DuelWeek.fromJson(Map<String, Object?> json) {
+  factory DuelMatch.fromJson(Map<String, Object?> json) {
     final topic = (json['topic']! as Map).cast<String, Object?>();
     final options = [
       for (final o in (topic['options'] as List?) ?? const [])
         if (o is String) o,
     ];
-    final mine = (json['mine'] as Map?)?.cast<String, Object?>();
-    final partner = json['partner_progress'];
-    return DuelWeek(
+    final state = json['state'];
+    return DuelMatch(
       week: DateTime.parse(json['week']! as String),
       topicId: topic['id']! as String,
       title: LocalizedText.fromJson(topic['title']),
-      tone: topic['tone'] as String? ?? 'light',
       options: options,
-      mine: mine == null || mine['progress'] is! Map
-          ? null
-          : DuelProgress.fromJson(
-              (mine['progress']! as Map).cast<String, Object?>(),
-              options.length,
-            ),
-      partnerStarted: json['partner_started'] == true,
-      partnerFinished: json['partner_finished'] == true,
-      partner: partner is Map
-          ? DuelProgress.fromJson(
-              partner.cast<String, Object?>(),
-              options.length,
-            )
+      state: state is Map
+          ? DuelProgress.fromJson(state.cast<String, Object?>(), options.length)
           : null,
+      joinedMe: json['joined_me'] == true,
+      joinedPartner: json['joined_partner'] == true,
+      myPick: json['my_pick'] as String?,
+      partnerPicked: json['partner_picked'] == true,
+      partnerPick: json['partner_pick'] as String?,
+      conflict: json['conflict'] == true,
+      finished: json['finished'] == true,
     );
   }
 
   final DateTime week;
   final String topicId;
   final LocalizedText title;
-  final String tone;
   final List<String> options;
-  final DuelProgress? mine;
-  final bool partnerStarted;
-  final bool partnerFinished;
 
-  /// Sealed until both finished.
-  final DuelProgress? partner;
+  /// The shared bracket; null until someone joined.
+  final DuelProgress? state;
+  final bool joinedMe;
+  final bool joinedPartner;
 
-  String get seed => '$topicId:${week.toIso8601String().substring(0, 10)}';
+  /// `leader` or `challenger` for the open round.
+  final String? myPick;
+  final bool partnerPicked;
+
+  /// Shown only once both picked.
+  final String? partnerPick;
+
+  /// Both picked, differently: pick again until you agree.
+  final bool conflict;
+  final bool finished;
+
+  bool get started => joinedMe && joinedPartner && state != null;
 }
 
 abstract interface class DuelRepository {
-  Future<DuelWeek> current();
-  Future<DuelWeek> save(String topicId, DuelProgress progress);
+  Future<DuelMatch> match();
+  Future<DuelMatch> join();
+  Future<DuelMatch> pick(int next, String side);
 }
 
 class SupabaseDuelRepository implements DuelRepository {
@@ -191,37 +202,101 @@ class SupabaseDuelRepository implements DuelRepository {
 
   final Ref _ref;
 
-  Future<DuelWeek> _call(String fn, [Map<String, Object?>? params]) async {
+  Future<DuelMatch> _call(String fn, [Map<String, Object?>? params]) async {
     try {
       final json = await _ref
           .read(supabaseClientProvider)
           .rpc<Object?>(fn, params: params)
           .timeout(const Duration(seconds: 20));
-      return DuelWeek.fromJson((json! as Map).cast<String, Object?>());
+      return DuelMatch.fromJson((json! as Map).cast<String, Object?>());
     } catch (e) {
       throw mapError(e);
     }
   }
 
   @override
-  Future<DuelWeek> current() => _call('duel_current');
+  Future<DuelMatch> match() => _call('duel_match');
 
   @override
-  Future<DuelWeek> save(String topicId, DuelProgress progress) =>
-      _call('duel_save', {
-        'p_topic': topicId,
-        'p_progress': progress.toJson(),
-        'p_finished': progress.finished,
-      });
+  Future<DuelMatch> join() => _call('duel_join');
+
+  @override
+  Future<DuelMatch> pick(int next, String side) =>
+      _call('duel_pick', {'p_next': next, 'p_side': side});
 }
 
 final duelRepositoryProvider = Provider<DuelRepository>(
   SupabaseDuelRepository.new,
 );
 
-final duelProvider = FutureProvider<DuelWeek?>((ref) async {
+final duelProvider = FutureProvider<DuelMatch?>((ref) async {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple));
   if (couple?.isConnected != true) return null;
   ref.watch(pulseProvider(PulseTopic.sessions));
-  return ref.read(duelRepositoryProvider).current();
+  return ref.read(duelRepositoryProvider).match();
 }, retry: (_, _) => null);
+
+/// "Something changed in our duel": a Realtime broadcast between the two
+/// phones, so the other one refetches at once (nothing stored, no content).
+abstract interface class DuelSignal {
+  Stream<void> changes(String coupleId);
+  void ping(String coupleId);
+}
+
+class SupabaseDuelSignal implements DuelSignal {
+  SupabaseDuelSignal(this._client);
+
+  final SupabaseClient _client;
+  final _channels = <String, RealtimeChannel>{};
+
+  @override
+  Stream<void> changes(String coupleId) {
+    late final StreamController<void> out;
+    out = StreamController<void>(
+      onListen: () {
+        final me = _client.auth.currentUser?.id;
+        _channels[coupleId] = _client.channel('duel:$coupleId')
+          ..onBroadcast(
+            event: 'changed',
+            callback: (payload) {
+              if (payload['user'] != me && !out.isClosed) out.add(null);
+            },
+          )
+          ..subscribe();
+      },
+      onCancel: () async {
+        final channel = _channels.remove(coupleId);
+        if (channel != null) await _client.removeChannel(channel);
+      },
+    );
+    return out.stream;
+  }
+
+  @override
+  void ping(String coupleId) {
+    final channel = _channels[coupleId];
+    if (channel == null) return;
+    unawaited(
+      channel.sendBroadcastMessage(
+        event: 'changed',
+        payload: {'user': _client.auth.currentUser?.id},
+      ),
+    );
+  }
+}
+
+class NoDuelSignal implements DuelSignal {
+  const NoDuelSignal();
+  @override
+  Stream<void> changes(String coupleId) => const Stream.empty();
+  @override
+  void ping(String coupleId) {}
+}
+
+final duelSignalProvider = Provider<DuelSignal>((ref) {
+  try {
+    return SupabaseDuelSignal(ref.watch(supabaseClientProvider));
+  } on Object {
+    return const NoDuelSignal();
+  }
+});

@@ -62,35 +62,57 @@ ActivityItem _item(Map<String, Object?> extra) => ActivityItem.fromJson({
   ...extra,
 });
 
+/// A two-phone duel: the partner's picks come from [partnerSide]; a round
+/// moves only when both sides agree, like duel_pick.
 class _FakeDuels implements DuelRepository {
-  _FakeDuels(this.week);
-  DuelWeek week;
-  DuelProgress? saved;
+  _FakeDuels({this.partnerJoined = true});
+  bool partnerJoined;
+  String? partnerSide;
+  String? myPick;
+  bool joined = false;
+  var state = DuelProgress.start(64, 'tatli');
 
-  @override
-  Future<DuelWeek> current() async => week;
-
-  @override
-  Future<DuelWeek> save(String topicId, DuelProgress progress) async {
-    saved = progress;
-    return week;
-  }
-}
-
-DuelWeek _week({Map<String, Object?>? mine, Map<String, Object?>? partner}) =>
-    DuelWeek.fromJson({
+  Map<String, Object?> _json() {
+    final both = myPick != null && partnerSide != null;
+    return {
       'week': '2026-10-12',
       'topic': {
         'id': 'tatli',
-        'title': const {'tr': 'En iyi tatlı?'},
+        'title': {'tr': 'En iyi tatlı?'},
         'tone': 'light',
         'options': [for (var i = 0; i < 64; i++) 'Tatlı ${i + 1}'],
       },
-      'mine': mine == null ? null : {'progress': mine, 'finished': true},
-      'partner_started': partner != null,
-      'partner_finished': partner != null,
-      'partner_progress': partner,
-    });
+      'state': state.toJson(),
+      'joined_me': joined,
+      'joined_partner': partnerJoined,
+      'my_pick': myPick,
+      'partner_picked': partnerSide != null,
+      'partner_pick': both ? partnerSide : null,
+      'conflict': both && myPick != partnerSide,
+      'finished': state.finished,
+    };
+  }
+
+  @override
+  Future<DuelMatch> match() async => DuelMatch.fromJson(_json());
+
+  @override
+  Future<DuelMatch> join() async {
+    joined = true;
+    return DuelMatch.fromJson(_json());
+  }
+
+  @override
+  Future<DuelMatch> pick(int next, String side) async {
+    myPick = side;
+    if (partnerSide == side) {
+      state = state.pick(leaderWins: side == 'leader');
+      myPick = null;
+      partnerSide = null;
+    }
+    return DuelMatch.fromJson(_json());
+  }
+}
 
 void main() {
   group('Haftanın Düellosu', () {
@@ -345,86 +367,58 @@ void main() {
       );
     });
 
-    testWidgets('duel bracket and sealed results ${theme.name}', (
-      tester,
-    ) async {
-      final repo = _FakeDuels(_week());
-      await pumpScreen(
-        tester,
-        ProviderScope(
-          key: UniqueKey(),
-          overrides: [
-            ...await PlayKit().overrides(),
-            duelRepositoryProvider.overrideWithValue(repo),
-            duelProvider.overrideWith((ref) async => repo.week),
-          ],
-          child: const DuelScreen(key: ValueKey('duel-1')),
-        ),
-        variant: theme,
-        captureBoundary: true,
-      );
-      for (var i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      expect(find.text('1 / 63'), findsOneWidget);
-      await preview(tester, 'duel-${theme.name}');
-      await tester.tap(
-        find.byWidgetPredicate(
-          (w) =>
-              w.key is ValueKey<String> &&
-              (w.key! as ValueKey<String>).value.startsWith('duel-leader-'),
-        ),
-      );
-      await tester.pump();
-      expect(find.text('2 / 63'), findsOneWidget);
-      // Finished, partner not yet: the results stay yours.
-      final done = DuelProgress.start(64, 'x');
-      var p = done;
-      while (!p.finished) {
-        p = p.pick(leaderWins: true);
-      }
-      repo.week = _week(mine: p.toJson());
-      await pumpScreen(
-        tester,
-        ProviderScope(
-          key: UniqueKey(),
-          overrides: [
-            ...await PlayKit().overrides(),
-            duelRepositoryProvider.overrideWithValue(repo),
-            duelProvider.overrideWith((ref) async => repo.week),
-          ],
-          child: const DuelScreen(key: ValueKey('duel-2')),
-        ),
-        variant: theme,
-        captureBoundary: true,
-      );
-      for (var i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      expect(find.text('Senin şampiyonun'), findsOneWidget);
-      expect(find.textContaining('henüz başlamadı'), findsOneWidget);
-      repo.week = _week(mine: p.toJson(), partner: p.toJson());
-      await pumpScreen(
-        tester,
-        ProviderScope(
-          key: UniqueKey(),
-          overrides: [
-            ...await PlayKit().overrides(),
-            duelRepositoryProvider.overrideWithValue(repo),
-            duelProvider.overrideWith((ref) async => repo.week),
-          ],
-          child: const DuelScreen(key: ValueKey('duel-3')),
-        ),
-        variant: theme,
-        captureBoundary: true,
-      );
-      for (var i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      expect(find.textContaining('Aynı şampiyon'), findsOneWidget);
-      await preview(tester, 'duel-results-${theme.name}');
-      expect(tester.takeException(), isNull);
-    });
+    testWidgets(
+      'together duel: waits, agrees, shows a conflict ${theme.name}',
+      (tester) async {
+        final repo = _FakeDuels(partnerJoined: false);
+        Future<void> pump() async {
+          await pumpScreen(
+            tester,
+            ProviderScope(
+              key: UniqueKey(),
+              overrides: [
+                ...await PlayKit().overrides(),
+                duelRepositoryProvider.overrideWithValue(repo),
+                duelSignalProvider.overrideWithValue(const NoDuelSignal()),
+              ],
+              child: DuelScreen(key: UniqueKey()),
+            ),
+            variant: theme,
+            captureBoundary: true,
+          );
+          for (var i = 0; i < 5; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+        }
+
+        await pump();
+        expect(find.byKey(const ValueKey('duel-lobby')), findsOneWidget);
+        repo.partnerJoined = true;
+        await pump();
+        expect(find.text('1 / 63'), findsOneWidget);
+        // My pick alone: nothing moves.
+        await tester.tap(find.byKey(const ValueKey('duel-leader')));
+        await tester.pump();
+        expect(find.text('1 / 63'), findsOneWidget);
+        expect(find.textContaining('seçiyor'), findsOneWidget);
+        // The partner picked the other side: a visible conflict, still round 1.
+        repo.partnerSide = 'challenger';
+        await pump();
+        expect(find.textContaining('Farklı seçtiniz'), findsOneWidget);
+        expect(find.text('1 / 63'), findsOneWidget);
+        await preview(tester, 'duel-conflict-${theme.name}');
+        // Agreeing moves on.
+        await tester.tap(find.byKey(const ValueKey('duel-challenger')));
+        await tester.pump();
+        expect(find.text('2 / 63'), findsOneWidget);
+        while (!repo.state.finished) {
+          repo.state = repo.state.pick(leaderWins: true);
+        }
+        await pump();
+        expect(find.text('Ortak şampiyonunuz'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('Geçmiş day card ${theme.name}', (tester) async {
       final day = HistoryDay.fromJson(const {
