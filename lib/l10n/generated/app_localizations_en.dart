@@ -1454,7 +1454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Memories and Konuş are always free. Atcha+ opens all three of Today\'s experiences and the whole of Keşfet for both of you.';
+      'Memories and Talk are always free. Atcha+ opens all three of Today\'s experiences and the whole of Explore for both of you.';
 
   @override
   String get premiumPlansTitle => 'Choose a plan';
@@ -3066,7 +3066,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bizPremiumActive => 'On for both of you.';
 
   @override
-  String get bizPremiumUpsell => 'All three of Today, all of Keşfet.';
+  String get bizPremiumUpsell => 'All three of Today, all of Explore.';
 
   @override
   String get todayQuestionLabel => 'Today\'s Question';
@@ -3298,7 +3298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'One of Today\'s experiences every day · Konuş and all your conversations · Memories and photos · On this day · Important days and your plans · Personalization · Safety and account settings · Exporting your data';
+      'One of Today\'s experiences every day · Talk and all your conversations · Memories and photos · On this day · Important days and your plans · Personalization · Safety and account settings · Exporting your data';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3483,7 +3483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHowDone =>
-      'It\'s complete once both your answers are open, and it stays in Konuş.';
+      'It\'s complete once both your answers are open, and it stays in Talk.';
 
   @override
   String guideAnswerInstruction(String name) {
@@ -3515,7 +3515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumFeatTodayDetail => 'Question, quiz and game, every day';
 
   @override
-  String get premiumFeatExplore => 'All of Keşfet';
+  String get premiumFeatExplore => 'All of Explore';
 
   @override
   String get premiumFeatExploreDetail =>
@@ -3543,7 +3543,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'One is open for you today; all three with Atcha+.';
 
   @override
-  String get exploreLockedTitle => 'Keşfet opens with Atcha+';
+  String get exploreLockedTitle => 'Explore opens with Atcha+';
 
   @override
   String get exploreLockedBody =>
@@ -4002,7 +4002,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soloOncePartnerLinksFrom =>
-      'Once your partner links from their own phone, daily questions, sealed answers and a shared Geçmiş open. This round moves there too.';
+      'Once your partner links from their own phone, daily questions, sealed answers and a shared History open. This round moves there too.';
 
   @override
   String get soloInvitePartner => 'Invite your partner';
@@ -4187,7 +4187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalNameForTwoOn =>
-      'A name for the two of you on Biz. You both see and can change it.';
+      'A name for the two of you on Us. You both see and can change it.';
 
   @override
   String get personalOurNickname => 'Our nickname';

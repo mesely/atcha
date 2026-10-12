@@ -22,8 +22,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days together',
-      one: 'The first day of your story',
+      other: 'jours ensemble',
+      one: 'Le premier jour de votre histoire',
     );
     return '$_temp0';
   }
@@ -33,30 +33,30 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days together',
-      one: 'The first day of your story',
+      other: '$count jours ensemble',
+      one: 'Le premier jour de votre histoire',
     );
     return '$_temp0';
   }
 
   @override
   String usHorizonDay(int number, String distance) {
-    return 'Day $number in $distance';
+    return 'Jour $number dans $distance';
   }
 
   @override
   String usHorizonYear(int number, String distance) {
-    return 'Year $number in $distance';
+    return 'Année $number dans $distance';
   }
 
   @override
   String usHorizonDayTomorrow(int number) {
-    return 'Day $number is tomorrow';
+    return 'Le jour $number, c’est demain';
   }
 
   @override
   String usHorizonYearTomorrow(int number) {
-    return 'Year $number is tomorrow';
+    return 'L’année $number, c’est demain';
   }
 
   @override
@@ -64,8 +64,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '$count day',
+      other: '$count jours',
+      one: '$count jour',
     );
     return '$_temp0';
   }
@@ -75,8 +75,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count weeks',
-      one: '$count week',
+      other: '$count semaines',
+      one: '$count semaine',
     );
     return '$_temp0';
   }
@@ -86,52 +86,51 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count months',
-      one: '$count month',
+      other: '$count mois',
     );
     return '$_temp0';
   }
 
   @override
-  String get usSoloTitle => 'This space is for the two of you.';
+  String get usSoloTitle => 'Cet espace est à vous deux.';
 
   @override
   String get usSoloMessage =>
-      'When your partner joins, your story will gather here.';
+      'Quand ta moitié vous aura rejoints, votre histoire se rassemblera ici.';
 
   @override
-  String get usSoloAction => 'Invite your partner';
+  String get usSoloAction => 'Invite ta moitié';
 
   @override
-  String get timelineDailyQuestion => 'Question of the day';
+  String get timelineDailyQuestion => 'Question du jour';
 
   @override
-  String get timelineToneLight => 'Light';
+  String get timelineToneLight => 'Léger';
 
   @override
-  String get timelineToneDeep => 'Deep';
+  String get timelineToneDeep => 'Profond';
 
   @override
-  String get timelineToneFlirty => 'Flirty';
+  String get timelineToneFlirty => 'Coquin';
 
   @override
-  String get timelineGame => 'Game';
+  String get timelineGame => 'Jeu';
 
   @override
-  String get timelineMemoryTrip => 'Trip';
+  String get timelineMemoryTrip => 'Voyage';
 
   @override
-  String get timelineMemoryDate => 'Date';
+  String get timelineMemoryDate => 'Rendez-vous';
 
   @override
-  String get timelineMemoryHome => 'Home';
+  String get timelineMemoryHome => 'Maison';
 
   @override
-  String get timelineMemoryMilestone => 'Milestone';
+  String get timelineMemoryMilestone => 'Étape';
 
   @override
   String timelineMemoryByPartner(String name) {
-    return 'Added by $name';
+    return 'Ajouté par $name';
   }
 
   @override
@@ -139,20 +138,20 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You answered $count questions together.',
-      one: 'You answered $count question together.',
+      other: 'Vous avez répondu à $count questions ensemble.',
+      one: 'Vous avez répondu à $count question ensemble.',
     );
     return '$_temp0';
   }
 
   @override
   String insightTopPack(String pack) {
-    return 'You talked most about $pack.';
+    return 'Vous avez surtout parlé de $pack.';
   }
 
   @override
   String insightSameChoice(int same, int total) {
-    return 'On choice questions you picked the same thing $same of $total times.';
+    return 'Aux questions à choix, vous avez choisi la même chose $same fois sur $total.';
   }
 
   @override
@@ -160,8 +159,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You added $count memories.',
-      one: 'You added $count memory.',
+      other: 'Vous avez ajouté $count souvenirs.',
+      one: 'Vous avez ajouté $count souvenir.',
     );
     return '$_temp0';
   }
@@ -171,8 +170,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You finished $count games.',
-      one: 'You finished $count game.',
+      other: 'Vous avez terminé $count jeux.',
+      one: 'Vous avez terminé $count jeu.',
     );
     return '$_temp0';
   }
@@ -182,8 +181,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Your guesses turned up $count new discoveries.',
-      one: 'Your guesses turned up $count new discovery.',
+      other: 'Vos pronostics ont révélé $count découvertes.',
+      one: 'Vos pronostics ont révélé $count découverte.',
     );
     return '$_temp0';
   }
@@ -194,32 +193,33 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get milestoneStoryStartLabel => 'Day one · your story began';
+  String get milestoneStoryStartLabel => 'Jour un · votre histoire commence';
 
   @override
   String milestoneConnectedLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Days in · you joined Atcha HS together',
-      one: 'Day one · you joined Atcha HS together',
+      other: 'Jours depuis vos débuts sur Atcha HS',
+      one: 'Jour un · vous avez rejoint Atcha HS ensemble',
     );
     return '$_temp0';
   }
 
   @override
-  String get milestoneConnectedYearLabel => 'You joined Atcha HS together';
+  String get milestoneConnectedYearLabel =>
+      'Vous avez rejoint Atcha HS ensemble';
 
   @override
-  String get milestoneDayLabel => 'days together';
+  String get milestoneDayLabel => 'jours ensemble';
 
   @override
   String milestoneYearLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'years together',
-      one: 'year together',
+      other: 'ans ensemble',
+      one: 'an ensemble',
     );
     return '$_temp0';
   }
@@ -229,111 +229,112 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'questions answered together',
-      one: 'question answered together',
+      other: 'questions répondues ensemble',
+      one: 'question répondue ensemble',
     );
     return '$_temp0';
   }
 
   @override
-  String get milestoneFirstAnswerNumeral => 'First';
+  String get milestoneFirstAnswerNumeral => 'Première';
 
   @override
-  String get milestoneFirstAnswerLabel => 'answer together';
+  String get milestoneFirstAnswerLabel => 'réponse ensemble';
 
   @override
   String milestoneOnThisDayNumeral(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count years',
-      one: '$count year',
+      other: 'Il y a $count ans',
+      one: 'Il y a $count an',
     );
     return '$_temp0';
   }
 
   @override
-  String get milestoneOnThisDayLabel => 'ago today';
+  String get milestoneOnThisDayLabel => 'jour pour jour';
 
   @override
-  String get commonRetry => 'Try again';
+  String get commonRetry => 'Réessayer';
 
   @override
-  String get commonCancel => 'Cancel';
+  String get commonCancel => 'Annuler';
 
   @override
-  String get commonClose => 'Close';
+  String get commonClose => 'Fermer';
 
   @override
-  String get commonContinue => 'Continue';
+  String get commonContinue => 'Continuer';
 
   @override
-  String get commonDone => 'Done';
+  String get commonDone => 'OK';
 
   @override
-  String get commonLoading => 'Loading';
+  String get commonLoading => 'Chargement';
 
   @override
-  String get commonSkipForNow => 'Skip for now';
+  String get commonSkipForNow => 'Plus tard';
 
   @override
-  String get navToday => 'Today';
+  String get navToday => 'Aujourd’hui';
 
   @override
-  String get navPlay => 'Play';
+  String get navPlay => 'Jouer';
 
   @override
-  String get navUs => 'Us';
+  String get navUs => 'Nous';
 
   @override
-  String get you => 'You';
+  String get you => 'Toi';
 
   @override
-  String get partnerFallbackName => 'Your partner';
+  String get partnerFallbackName => 'Ta moitié';
 
   @override
-  String get coupleMarkLabel => 'Profile and settings';
+  String get coupleMarkLabel => 'Profil et réglages';
 
   @override
-  String get answerHidden => 'Answer hidden';
+  String get answerHidden => 'Réponse cachée';
 
   @override
   String get answerHiddenAnswered =>
-      'Answered, opens when you both have answered';
+      'Répondu ; s’ouvre quand vous aurez répondu tous les deux';
 
   @override
-  String get revealCompleted => 'Answers revealed';
+  String get revealCompleted => 'Réponses dévoilées';
 
   @override
-  String get reactionMeToo => 'Me too';
+  String get reactionMeToo => 'Moi aussi';
 
   @override
-  String get statusSending => 'Sending';
+  String get statusSending => 'Envoi en cours';
 
   @override
-  String get statusSent => 'Sent';
+  String get statusSent => 'Envoyé';
 
   @override
-  String get statusWaiting => 'Waiting for connection';
+  String get statusWaiting => 'En attente de connexion';
 
   @override
-  String get statusFailed => 'Couldn\'t send';
+  String get statusFailed => 'Échec de l’envoi';
 
   @override
-  String get statusOffline => 'Offline, your answer is saved on this device';
+  String get statusOffline =>
+      'Hors ligne : ta réponse est enregistrée sur cet appareil';
 
   @override
   String get offlineBanner =>
-      'You\'re offline. Your answers are saved and will be sent when you reconnect.';
+      'Tu es hors ligne. Tes réponses sont enregistrées et partiront dès que tu seras reconnecté·e.';
 
   @override
   String stepProgress(int current, int total) {
-    return 'Step $current of $total';
+    return 'Étape $current sur $total';
   }
 
   @override
   String progressOf(int current, int total) {
-    return '$current of $total';
+    return '$current sur $total';
   }
 
   @override
@@ -341,38 +342,39 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count characters left',
-      one: '1 character left',
-      zero: 'Character limit reached',
+      other: 'Encore $count caractères',
+      one: 'Encore $count caractère',
+      zero: 'Limite de caractères atteinte',
     );
     return '$_temp0';
   }
 
   @override
-  String get badgeNew => 'New';
+  String get badgeNew => 'Nouveau';
 
   @override
   String countBadgeLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count new',
+      other: '$count nouveaux',
+      one: '$count nouveau',
     );
     return '$_temp0';
   }
 
   @override
   String scaleValueLabel(int value, int max) {
-    return '$value of $max';
+    return '$value sur $max';
   }
 
   @override
   String typeToConfirm(String word) {
-    return 'Type “$word” to confirm.';
+    return 'Écris « $word » pour confirmer.';
   }
 
   @override
-  String get sheetDragHandle => 'Swipe down to close';
+  String get sheetDragHandle => 'Glisse vers le bas pour fermer';
 
   @override
   String mediaTileMore(int count) {
@@ -380,208 +382,211 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get errorTitle => 'Something went wrong';
+  String get errorTitle => 'Un problème est survenu';
 
   @override
-  String get failureOffline => 'No connection. Try again once you\'re online.';
+  String get failureOffline => 'Pas de connexion. Réessaie une fois en ligne.';
 
   @override
-  String get failureTimeout => 'That took too long. Try again in a moment.';
+  String get failureTimeout => 'C’était trop long. Réessaie dans un instant.';
 
   @override
   String get failureNotAuthenticated =>
-      'Your session has ended. Please sign in again.';
+      'Ta session a expiré. Reconnecte-toi, s’il te plaît.';
 
   @override
-  String get failureAuthInvalidCredentials => 'Email or password is incorrect.';
+  String get failureAuthInvalidCredentials =>
+      'E-mail ou mot de passe incorrect.';
 
   @override
-  String get failureAuth => 'Couldn\'t sign in. Try again shortly.';
+  String get failureAuth => 'Connexion impossible. Réessaie dans un moment.';
 
   @override
   String get failureInviteInvalid =>
-      'This invite is no longer valid. You can ask for a new code.';
+      'Cette invitation n’est plus valable. Tu peux demander un nouveau code.';
 
   @override
   String get failureInviteExpired =>
-      'This invite has expired. You can ask for a new code.';
+      'Cette invitation a expiré. Tu peux demander un nouveau code.';
 
   @override
   String get failureInviteOwn =>
-      'This is your own invite code. Share it with your partner.';
+      'C’est ton propre code d’invitation. Partage-le avec ta moitié.';
 
   @override
-  String get failureInviteUnavailable => 'This code belongs to another couple.';
+  String get failureInviteUnavailable =>
+      'Ce code appartient à un autre couple.';
 
   @override
-  String get failureAlreadyConnected => 'You\'re already part of a couple.';
+  String get failureAlreadyConnected => 'Tu es déjà en couple sur l’app.';
 
   @override
   String get failureAlreadyRevealed =>
-      'The answers are open and can\'t be changed now.';
+      'Les réponses sont ouvertes et ne peuvent plus être modifiées.';
 
   @override
-  String get failurePremiumRequired => 'This opens with Atcha+.';
+  String get failurePremiumRequired => 'Ceci se débloque avec Atcha+.';
 
   @override
   String get failureFreeLimitReached =>
-      'That\'s today\'s free rounds. See you tomorrow.';
+      'Les manches gratuites du jour sont terminées. À demain !';
 
   @override
-  String get failurePartnerRequired => 'Your partner needs to join for this.';
+  String get failurePartnerRequired =>
+      'Pour cela, ta moitié doit aussi vous rejoindre.';
 
   @override
-  String get failurePredictionRequired => 'Leave a guess before you continue.';
+  String get failurePredictionRequired =>
+      'Laisse un pronostic avant de continuer.';
 
   @override
   String get failureToneNotEnabled =>
-      'You both need to opt in to this kind of question.';
+      'Les questions coquines sont désactivées. Tu peux les activer dans les Réglages.';
 
   @override
-  String get failureTooManyPhotos => 'You\'ve reached the photo limit.';
+  String get failureTooManyPhotos => 'Vous avez atteint la limite de photos.';
 
   @override
   String get failureRateLimited =>
-      'Let\'s slow down. Try again in a few minutes.';
+      'On ralentit un peu. Réessaie dans quelques minutes.';
 
   @override
-  String get failureNotFound => 'We couldn\'t find that.';
+  String get failureNotFound => 'Introuvable.';
 
   @override
   String get failureInvalidAnswer =>
-      'This answer couldn\'t be saved. Please check it.';
+      'Cette réponse n’a pas pu être enregistrée. Vérifie-la, s’il te plaît.';
 
   @override
-  String get failureInvalidName => 'Please enter a valid name.';
+  String get failureInvalidName => 'Merci d’écrire un prénom valide.';
 
   @override
-  String get failureInvalidDate => 'Please choose a valid date.';
+  String get failureInvalidDate => 'Merci de choisir une date valide.';
 
   @override
-  String get failureNoContent => 'There\'s nothing new to show right now.';
+  String get failureNoContent => 'Rien de nouveau à afficher pour l’instant.';
 
   @override
-  String get failureInvalidRequest => 'This can\'t be done right now.';
+  String get failureInvalidRequest => 'Impossible pour le moment.';
 
   @override
-  String get failureUnknown => 'Something unexpected happened. Try again.';
+  String get failureUnknown => 'Un imprévu est survenu. Réessaie.';
 
   @override
-  String get envMissingTitle => 'Configuration missing';
+  String get envMissingTitle => 'Configuration manquante';
 
   @override
   String get envMissingBody =>
-      'Provide SUPABASE_URL and SUPABASE_ANON_KEY with --dart-define.';
+      'Indique SUPABASE_URL et SUPABASE_ANON_KEY avec --dart-define.';
 
   @override
-  String get welcomeTitle => 'A little closer, every day.';
+  String get welcomeTitle => 'Un peu plus proches, chaque jour.';
 
   @override
-  String get welcomeStart => 'Get started';
+  String get welcomeStart => 'Commencer';
 
   @override
-  String get welcomeHaveCode => 'I have an invite code';
+  String get welcomeHaveCode => 'J’ai un code d’invitation';
 
   @override
-  String get authEmailTitle => 'Let\'s start with your email.';
+  String get authEmailTitle => 'Commençons par ton e-mail.';
 
   @override
   String get authEmailBody =>
-      'We\'ll send you a 6-digit sign-in code. No password, nothing to remember.';
+      'On t’envoie un code de connexion à 6 chiffres. Pas de mot de passe, rien à retenir.';
 
   @override
-  String get authEmailLabel => 'Your email address';
+  String get authEmailLabel => 'Ton adresse e-mail';
 
   @override
-  String get authEmailHint => 'name@example.com';
+  String get authEmailHint => 'prenom@exemple.fr';
 
   @override
   String get authEmailInvalid =>
-      'This address looks incomplete. Could you take another look?';
+      'Cette adresse semble incomplète. Tu peux vérifier ?';
 
   @override
-  String get authSendCode => 'Send code';
+  String get authSendCode => 'Envoyer le code';
 
   @override
-  String get authOrDivider => 'or';
+  String get authOrDivider => 'ou';
 
   @override
-  String get authContinueApple => 'Continue with Apple';
+  String get authContinueApple => 'Continuer avec Apple';
 
   @override
-  String get authContinueGoogle => 'Continue with Google';
+  String get authContinueGoogle => 'Continuer avec Google';
 
   @override
   String get authPrivacyNote =>
-      'We use your address only to sign you in. Your answers stay between the two of you.';
+      'Ton adresse ne sert qu’à te connecter. Vos réponses restent entre vous deux.';
 
   @override
   String get authRateLimited =>
-      'A few codes were requested in a short time. Try again in a minute.';
+      'Plusieurs codes ont été demandés en peu de temps. Réessaie dans une minute.';
 
   @override
   String get authProviderFailed =>
-      'Sign-in didn\'t finish. You can try again or continue with your email.';
+      'La connexion n’a pas abouti. Réessaie ou continue avec ton e-mail.';
 
   @override
-  String get authCodeTitle => 'Check your email.';
+  String get authCodeTitle => 'Regarde tes e-mails.';
 
   @override
-  String get authCodeSentTo => 'We sent a 6-digit code to:';
+  String get authCodeSentTo => 'On a envoyé un code à 6 chiffres à :';
 
   @override
-  String get authCodeFieldLabel => '6-digit sign-in code';
+  String get authCodeFieldLabel => 'Code de connexion à 6 chiffres';
 
   @override
   String get authCodeWrong =>
-      'That code didn\'t work or has expired. You can request a new one.';
+      'Ce code n’a pas fonctionné ou a expiré. Tu peux en demander un nouveau.';
 
   @override
-  String get authVerify => 'Verify';
+  String get authVerify => 'Valider';
 
   @override
-  String get authResend => 'Send a new code';
+  String get authResend => 'Envoyer un nouveau code';
 
   @override
   String authResendIn(int seconds) {
-    return 'New code in ${seconds}s';
+    return 'Nouveau code dans $seconds s';
   }
 
   @override
-  String get authCodeResent => 'We sent a new code.';
+  String get authCodeResent => 'On t’a envoyé un nouveau code.';
 
   @override
-  String get authChangeEmail => 'Change email';
+  String get authChangeEmail => 'Changer d’e-mail';
 
   @override
-  String get authCodeSpamHint =>
-      'Can\'t find it? Take a look in your spam folder.';
+  String get authCodeSpamHint => 'Introuvable ? Jette un œil dans tes spams.';
 
   @override
-  String get onboardingBack => 'Back';
+  String get onboardingBack => 'Retour';
 
   @override
-  String get onboardingNameTitle => 'What should we call you?';
+  String get onboardingNameTitle => 'Comment t’appelle-t-on ?';
 
   @override
   String get onboardingNameBody =>
-      'Your first name is enough. It\'s how your partner will see you.';
+      'Ton prénom suffit. C’est ainsi que ta moitié te verra.';
 
   @override
-  String get onboardingNameHint => 'Your first name';
+  String get onboardingNameHint => 'Ton prénom';
 
   @override
-  String get onboardingUsTitle => 'How long have you been together?';
+  String get onboardingUsTitle => 'Depuis quand êtes-vous ensemble ?';
 
   @override
   String get onboardingUsBody =>
-      'Add the day it all began and we\'ll remember your milestones. Only the two of you can see it.';
+      'Si tu veux, ajoute le jour où tout a commencé : on se souviendra de vos dates importantes. Vous seuls la voyez.';
 
   @override
-  String get onboardingDateLabel => 'Start date';
+  String get onboardingDateLabel => 'Date de début';
 
   @override
-  String get onboardingDatePlaceholder => 'Choose a date';
+  String get onboardingDatePlaceholder => 'Choisir une date';
 
   @override
   String onboardingDateValue(DateTime date) {
@@ -600,52 +605,53 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString days',
-      one: '1 day',
-      zero: 'Today',
+      other: '$countString jours',
+      one: '$countString jour',
+      zero: 'Aujourd’hui',
     );
     return '$_temp0';
   }
 
   @override
-  String get onboardingDateSheetTitle => 'When did it begin?';
+  String get onboardingDateSheetTitle => 'Quand est-ce que ça a commencé ?';
 
   @override
-  String get onboardingLongDistance => 'Long-distance relationship';
+  String get onboardingLongDistance => 'Relation à distance';
 
   @override
   String get onboardingLongDistanceDetail =>
-      'If you live in different cities or countries.';
+      'Si vous vivez dans des villes ou des pays différents.';
 
   @override
-  String get onboardingLater => 'Later';
+  String get onboardingLater => 'Plus tard';
 
   @override
-  String get onboardingConnectTitle => 'Now let\'s connect the two of you.';
+  String get onboardingConnectTitle =>
+      'Maintenant, connectons-vous tous les deux.';
 
   @override
-  String get connectTitle => 'Connect with your partner';
+  String get connectTitle => 'Te connecter à ta moitié';
 
   @override
-  String get connectSegmentInvite => 'Invite';
+  String get connectSegmentInvite => 'Inviter';
 
   @override
-  String get connectSegmentEnter => 'Enter a code';
+  String get connectSegmentEnter => 'Saisir un code';
 
   @override
   String get connectInviteBody =>
-      'Send your partner the link, or just read them the code.';
+      'Envoie le lien à ta moitié, ou dis-lui simplement le code.';
 
   @override
   String get connectEnterBody =>
-      'Type the 8-character code your partner sent you.';
+      'Saisis le code à 8 caractères que ta moitié t’a envoyé.';
 
   @override
-  String get connectCodeEyebrow => 'Your invite code';
+  String get connectCodeEyebrow => 'Ton code d’invitation';
 
   @override
   String connectCodeSemantics(String code) {
-    return 'Invite code $code';
+    return 'Code d’invitation $code';
   }
 
   @override
@@ -653,157 +659,157 @@ class AppLocalizationsFr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return 'Valid until $dateString';
+    return 'Valable jusqu’au $dateString';
   }
 
   @override
   String get connectPending =>
-      'Your invite is ready. You\'ll see it here when your partner joins.';
+      'Ton invitation est prête. Tu verras ici quand ta moitié vous aura rejoints.';
 
   @override
-  String get connectCopy => 'Copy code';
+  String get connectCopy => 'Copier le code';
 
   @override
-  String get connectCopied => 'Copied';
+  String get connectCopied => 'Copié';
 
   @override
-  String get connectShare => 'Share the link';
+  String get connectShare => 'Partager le lien';
 
   @override
-  String get connectShareAgain => 'Share again';
+  String get connectShareAgain => 'Partager à nouveau';
 
   @override
-  String get connectShareSubject => 'An invite to Atcha HS';
+  String get connectShareSubject => 'Une invitation sur Atcha HS';
 
   @override
   String connectShareMessage(String link, String code) {
-    return 'I left you a question on Atcha HS. Answer it too and both of ours open together: $link\nOur code: $code';
+    return 'Je t’ai laissé une question sur Atcha HS. Réponds aussi et nos réponses s’ouvriront ensemble : $link\nNotre code : $code';
   }
 
   @override
-  String get connectRegenerate => 'Create a new code';
+  String get connectRegenerate => 'Créer un nouveau code';
 
   @override
   String get connectRegenerated =>
-      'Your new code is ready. The old one no longer works.';
+      'Ton nouveau code est prêt. L’ancien ne fonctionne plus.';
 
   @override
-  String get connectCancelInvite => 'Cancel invite';
+  String get connectCancelInvite => 'Annuler l’invitation';
 
   @override
-  String get connectCancelTitle => 'Cancel this invite?';
+  String get connectCancelTitle => 'Annuler cette invitation ?';
 
   @override
   String get connectCancelBody =>
-      'Nobody will be able to join with this code. You can create a new one any time.';
+      'Personne ne pourra plus rejoindre avec ce code. Tu peux en créer un nouveau quand tu veux.';
 
   @override
-  String get connectCancelKeep => 'Keep it';
+  String get connectCancelKeep => 'La garder';
 
   @override
-  String get connectCancelled => 'Invite cancelled.';
+  String get connectCancelled => 'Invitation annulée.';
 
   @override
-  String get connectNoInvite => 'You don\'t have an open invite right now.';
+  String get connectNoInvite => 'Tu n’as pas d’invitation en cours.';
 
   @override
-  String get connectCreate => 'Create an invite code';
+  String get connectCreate => 'Créer un code d’invitation';
 
   @override
-  String get connectViewInvite => 'View invite';
+  String get connectViewInvite => 'Voir l’invitation';
 
   @override
-  String get connectCodeFieldLabel => 'Invite code';
+  String get connectCodeFieldLabel => 'Code d’invitation';
 
   @override
   String connectInvitedYou(String name) {
-    return '$name left you a question.';
+    return '$name t’a laissé une question.';
   }
 
   @override
-  String get connectInvitedYouAnonymous => 'Someone left you a question.';
+  String get connectInvitedYouAnonymous => 'Quelqu’un t’a laissé une question.';
 
   @override
   String get connectJoinBody =>
-      'Answer it too and both answers open together. Then a new question waits for you every day.';
+      'Réponds aussi et vos deux réponses s’ouvriront ensemble. Ensuite, une nouvelle question vous attend chaque jour.';
 
   @override
-  String get connectJoin => 'Join';
+  String get connectJoin => 'Rejoindre';
 
   @override
-  String get connectOtherCode => 'Enter a different code';
+  String get connectOtherCode => 'Saisir un autre code';
 
   @override
-  String get joinProblemInvalidTitle => 'This invite is no longer valid.';
+  String get joinProblemInvalidTitle => 'Cette invitation n’est plus valable.';
 
   @override
-  String get joinProblemInvalidBody => 'You can ask for a new code.';
+  String get joinProblemInvalidBody => 'Tu peux demander un nouveau code.';
 
   @override
-  String get joinProblemMalformedTitle => 'That isn\'t an invite code.';
+  String get joinProblemMalformedTitle => 'Ce n’est pas un code d’invitation.';
 
   @override
   String get joinProblemMalformedBody =>
-      'Codes have 8 characters and never contain 0, O, 1 or I. Could you check it once more?';
+      'Les codes ont 8 caractères et ne contiennent jamais 0, O, 1 ni I. Tu peux vérifier encore une fois ?';
 
   @override
-  String get joinProblemExpiredTitle => 'This invite has expired.';
+  String get joinProblemExpiredTitle => 'Cette invitation a expiré.';
 
   @override
-  String get joinAskNewCode => 'You can ask your partner for a new code.';
+  String get joinAskNewCode => 'Tu peux demander un nouveau code à ta moitié.';
 
   @override
-  String get joinProblemOwnTitle => 'This is your own invite.';
+  String get joinProblemOwnTitle => 'C’est ta propre invitation.';
 
   @override
   String get joinProblemOwnBody =>
-      'Send this code to your partner. You\'ll be connected as soon as they join.';
+      'Envoie ce code à ta moitié. Vous serez connectés dès qu’elle vous aura rejoints.';
 
   @override
-  String get joinProblemOwnAction => 'Show my invite';
+  String get joinProblemOwnAction => 'Afficher mon invitation';
 
   @override
-  String get joinProblemConnectedTitle => 'You\'re already part of a couple.';
+  String get joinProblemConnectedTitle => 'Tu es déjà en couple sur l’app.';
 
   @override
   String get joinProblemConnectedBody =>
-      'To accept a new invite, first end your current connection in Settings.';
+      'Pour accepter une nouvelle invitation, mets d’abord fin à ta connexion actuelle dans les Réglages.';
 
   @override
   String get joinProblemUnavailableTitle =>
-      'This code belongs to another couple.';
+      'Ce code appartient à un autre couple.';
 
   @override
-  String get joinProblemRateLimitedTitle => 'Let\'s take a short break.';
+  String get joinProblemRateLimitedTitle => 'Faisons une petite pause.';
 
   @override
   String get joinProblemRateLimitedBody =>
-      'Quite a few codes were tried in a short time. You can try again a little later.';
+      'Beaucoup de codes ont été essayés en peu de temps. Réessaie un peu plus tard.';
 
   @override
-  String get joinProblemOfflineTitle => 'You\'re offline.';
+  String get joinProblemOfflineTitle => 'Tu es hors ligne.';
 
   @override
-  String get joinProblemOfflineBody => 'Try again once you\'re connected.';
+  String get joinProblemOfflineBody => 'Réessaie une fois connecté·e.';
 
   @override
-  String get joinBackToToday => 'Back to Today';
+  String get joinBackToToday => 'Retour à Aujourd’hui';
 
   @override
-  String get joinSignedOutTitle => 'You\'ve been invited.';
+  String get joinSignedOutTitle => 'Tu as reçu une invitation.';
 
   @override
   String get joinSignedOutBody =>
-      'Sign in first. Then you\'ll see who invited you and join with a single tap.';
+      'Connecte-toi d’abord. Tu verras ensuite qui t’a invité·e et tu pourras rejoindre en un geste.';
 
   @override
-  String get joinSignIn => 'Sign in';
+  String get joinSignIn => 'Se connecter';
 
   @override
-  String get joinChecking => 'Checking the invite';
+  String get joinChecking => 'Vérification de l’invitation';
 
   @override
-  String get connectedTitle => 'You\'re connected.';
+  String get connectedTitle => 'Vous êtes connectés.';
 
   @override
   String connectedOn(DateTime date) {
@@ -822,109 +828,109 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Together for $countString days.',
-      one: 'Together for 1 day.',
-      zero: 'Your story starts today.',
+      other: 'Ensemble depuis $countString jours.',
+      one: 'Ensemble depuis $countString jour.',
+      zero: 'Votre histoire commence aujourd’hui.',
     );
     return '$_temp0';
   }
 
   @override
-  String get connectedRestoredTitle => 'Your old space is back.';
+  String get connectedRestoredTitle => 'Votre ancien espace est de retour.';
 
   @override
   String get connectedRestoredBody =>
-      'Everything you collected together is right where you left it.';
+      'Tout ce que vous avez rassemblé est là où vous l’aviez laissé.';
 
   @override
   String connectedPairLabel(String you, String partner) {
-    return '$you and $partner';
+    return '$you et $partner';
   }
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => 'Réglages';
 
   @override
-  String get placeholderBody => 'This page is being prepared.';
+  String get placeholderBody => 'Cette page est en préparation.';
 
   @override
-  String get todayEyebrowToday => 'Today';
+  String get todayEyebrowToday => 'Aujourd’hui';
 
   @override
-  String get answerToneLight => 'Light';
+  String get answerToneLight => 'Léger';
 
   @override
-  String get answerToneDeep => 'Deep';
+  String get answerToneDeep => 'Profond';
 
   @override
-  String get answerToneFlirty => 'Flirty';
+  String get answerToneFlirty => 'Coquin';
 
   @override
-  String get todayAnswer => 'Answer';
+  String get todayAnswer => 'Répondre';
 
   @override
   String get todaySoloAnsweredCopy =>
-      'Your answer is saved. You\'ll open it together once your partner joins.';
+      'Ta réponse est enregistrée. Vous l’ouvrirez ensemble quand ta moitié vous aura rejoints.';
 
   @override
   String todayPartnerAnsweredCopy(String name) {
-    return '$name answered. Once yours is in, both open together.';
+    return '$name a répondu. Dès que ta réponse arrive, les deux s’ouvrent ensemble.';
   }
 
   @override
   String todayAlmostCopy(String name) {
-    return '$name answered. Once your answer arrives, both open together.';
+    return '$name a répondu. Dès que ta réponse arrive, les deux s’ouvrent ensemble.';
   }
 
   @override
-  String get todayReveal => 'Open the answers';
+  String get todayReveal => 'Ouvrir les réponses';
 
   @override
-  String get todayReact => 'React';
+  String get todayReact => 'Réagir';
 
   @override
   String get todayReactedCopy =>
-      'Today\'s page is complete. A new question tomorrow.';
+      'C’est tout pour aujourd’hui. Une nouvelle question demain.';
 
   @override
-  String get todayInvite => 'Invite your partner';
+  String get todayInvite => 'Invite ta moitié';
 
   @override
-  String get todayEmptyTitle => 'Today\'s question is on its way.';
+  String get todayEmptyTitle => 'La question du jour arrive.';
 
   @override
-  String get todayEmptyBody => 'It will be here shortly.';
+  String get todayEmptyBody => 'Elle sera là dans un instant.';
 
   @override
   String answerPrivacy(String name) {
-    return 'Your answer stays hidden until $name answers too.';
+    return 'Ta réponse reste cachée jusqu’à ce que $name réponde aussi.';
   }
 
   @override
   String get answerPrivacySolo =>
-      'Your answer stays hidden until your partner joins and answers.';
+      'Ta réponse reste cachée jusqu’à ce que ta moitié vous rejoigne et réponde.';
 
   @override
-  String get answerTextHint => 'Write what comes to mind…';
+  String get answerTextHint => 'Écris ce qui te vient…';
 
   @override
-  String get answerWhoMe => 'Me';
+  String get answerWhoMe => 'Moi';
 
   @override
-  String get answerEdit => 'Edit';
+  String get answerEdit => 'Modifier';
 
   @override
-  String get answerSaveEdit => 'Save';
+  String get answerSaveEdit => 'Enregistrer';
 
   @override
-  String get answerDiscardTitle => 'Discard your changes?';
+  String get answerDiscardTitle => 'Abandonner les modifications ?';
 
   @override
   String get answerDiscardBody =>
-      'Your edits won\'t be saved; your previous answer stays as it was.';
+      'Tes modifications ne seront pas enregistrées ; ta réponse précédente reste telle quelle.';
 
   @override
-  String get answerDiscardConfirm => 'Discard changes';
+  String get answerDiscardConfirm => 'Abandonner';
 
   @override
   String answerScale(int value, int steps) {
@@ -938,67 +944,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String predictionCta(String name) {
-    return 'Guess what $name wrote';
+    return 'Devine ce que $name a écrit';
   }
 
   @override
-  String get predictionClose => 'So close';
+  String get predictionClose => 'Presque !';
 
   @override
-  String get revealAddNote => 'Add a note';
+  String get revealAddNote => 'Ajouter une note';
 
   @override
-  String get openTitle => 'Open questions';
+  String get openTitle => 'Questions ouvertes';
 
   @override
   String get openSubtitle =>
-      'From the last 30 days: questions you haven\'t opened together yet.';
+      'Des 30 derniers jours : les questions que vous n’avez pas encore ouvertes ensemble.';
 
   @override
   String openStatusPartner(String name) {
-    return '$name answered';
+    return '$name a répondu';
   }
 
   @override
-  String get openStatusMine => 'Your answer is in';
+  String get openStatusMine => 'Ta réponse est prête';
 
   @override
-  String get openStatusNone => 'No answers yet';
+  String get openStatusNone => 'Pas encore de réponse';
 
   @override
-  String get openEmptyTitle => 'All opened.';
+  String get openEmptyTitle => 'Tout est ouvert.';
 
   @override
   String get openEmptyBody =>
-      'You\'ve opened every question from the last 30 days together.';
+      'Vous avez ouvert ensemble toutes les questions des 30 derniers jours.';
 
   @override
-  String get answerNotFoundTitle => 'This question can\'t be opened.';
+  String get answerNotFoundTitle => 'Impossible d’ouvrir cette question.';
 
   @override
   String get answerNotFoundBody =>
-      'The link may be old or broken. Today\'s question is waiting for you.';
+      'Le lien est peut-être ancien ou erroné. La question du jour t’attend.';
 
   @override
-  String get todayViewAnswers => 'See the answers';
+  String get todayViewAnswers => 'Voir les réponses';
 
   @override
   String quoted(String text) {
-    return '“$text”';
+    return '« $text »';
   }
 
   @override
-  String get playSoloTitle => 'Games are for the two of you.';
+  String get playSoloTitle => 'Les jeux, c’est pour vous deux.';
 
   @override
   String get playSoloMessage =>
-      'Once your partner joins, you can play together and see how well you know each other.';
+      'Quand ta moitié vous aura rejoints, vous pourrez jouer ensemble et voir à quel point vous vous connaissez.';
 
   @override
-  String get playSoloAction => 'Invite your partner';
+  String get playSoloAction => 'Invite ta moitié';
 
   @override
-  String get playStart => 'Play';
+  String get playStart => 'Jouer';
 
   @override
   String playRoundSize(int count) {
@@ -1006,7 +1012,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count questions',
-      one: '1 question',
+      one: '$count question',
     );
     return '$_temp0';
   }
@@ -1016,38 +1022,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String playFreeNote(int count) {
-    return 'On the free plan you can play $count rounds a day.';
+    return 'Avec l’offre gratuite, vous pouvez jouer $count manches par jour.';
   }
 
   @override
-  String get playLoadErrorTitle => 'Couldn\'t load the games.';
+  String get playLoadErrorTitle => 'Impossible de charger les jeux.';
 
   @override
-  String get playModePredict => 'Prediction';
+  String get playModePredict => 'Pronostic';
 
   @override
-  String get playModeMatch => 'Match';
+  String get playModeMatch => 'Accord';
 
   @override
-  String get playModeWho => 'Which of us';
+  String get playModeWho => 'Qui de nous deux';
 
   @override
-  String get gamePackMixed => 'Mixed';
+  String get gamePackMixed => 'Mélangé';
 
   @override
-  String get gamePackLockedHint => 'Opens with Atcha+';
+  String get gamePackLockedHint => 'Avec Atcha+';
 
   @override
-  String get gameStart => 'Start';
+  String get gameStart => 'Commencer';
 
   @override
-  String get gameFreeLimitAction => 'See Atcha+';
+  String get gameFreeLimitAction => 'Voir Atcha+';
 
   @override
-  String get gameInviteAction => 'Invite your partner';
+  String get gameInviteAction => 'Invite ta moitié';
 
   @override
-  String get gameNotFoundTitle => 'This game is no longer available.';
+  String get gameNotFoundTitle => 'Ce jeu n’existe plus.';
 
   @override
   String sessionProgress(int index, int total) {
@@ -1056,25 +1062,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sessionProgressSemantics(int index, int total) {
-    return 'Question $index of $total';
+    return 'Question $index sur $total';
   }
 
   @override
-  String get sessionNext => 'Next';
+  String get sessionNext => 'Suivant';
 
   @override
-  String get sessionSend => 'Send';
+  String get sessionSend => 'Envoyer';
 
   @override
   String get sessionPrivacy =>
-      'Your answers stay hidden until you\'ve both finished.';
+      'Tes réponses restent cachées jusqu’à ce que vous ayez terminé tous les deux.';
 
   @override
-  String get sessionWaitingTitle => 'Your round is done.';
+  String get sessionWaitingTitle => 'Ta manche est terminée.';
 
   @override
   String sessionWaitingBody(String name) {
-    return 'It\'s $name\'s turn. When they play too, the results open for both of you.';
+    return 'C’est au tour de $name. Ensuite, les résultats s’ouvriront pour vous deux.';
   }
 
   @override
@@ -1083,156 +1089,158 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sessionBackToPlay => 'Back to Play';
+  String get sessionBackToPlay => 'Retour à Jouer';
 
   @override
-  String get sessionSending => 'Sending';
+  String get sessionSending => 'Envoi en cours';
 
   @override
-  String get sessionQueued => 'Will be sent when you\'re back online';
+  String get sessionQueued =>
+      'Sera envoyé dès que tu seras de nouveau en ligne';
 
   @override
-  String get sessionPlayAgain => 'Another round';
+  String get sessionPlayAgain => 'Encore une manche';
 
   @override
-  String get sessionNotFoundTitle => 'This round can\'t be opened.';
+  String get sessionNotFoundTitle => 'Impossible d’ouvrir cette manche.';
 
   @override
-  String get sessionNotFoundBody => 'The link may be old or broken.';
+  String get sessionNotFoundBody => 'Le lien est peut-être ancien ou erroné.';
 
   @override
-  String get sessionLoadErrorTitle => 'Couldn\'t load the round.';
+  String get sessionLoadErrorTitle => 'Impossible de charger la manche.';
 
   @override
-  String get commonBack => 'Back';
+  String get commonBack => 'Retour';
 
   @override
-  String get commonSave => 'Save';
+  String get commonSave => 'Enregistrer';
 
   @override
-  String get ideasTitle => 'Date ideas';
+  String get ideasTitle => 'Idées de rendez-vous';
 
   @override
   String get ideasLead =>
-      'Small things to do together. You choose where and when.';
+      'Des petites choses à faire ensemble. À vous de choisir où et quand.';
 
   @override
-  String get ideasPlaceAll => 'All';
+  String get ideasPlaceAll => 'Toutes';
 
   @override
-  String get ideasSavedFilter => 'Saved';
+  String get ideasSavedFilter => 'Enregistrées';
 
   @override
-  String get ideasSave => 'Save';
+  String get ideasSave => 'Enregistrer';
 
   @override
-  String get ideasSavedState => 'Saved';
+  String get ideasSavedState => 'Enregistrée';
 
   @override
-  String get ideasEmptyTitle => 'No ideas match.';
+  String get ideasEmptyTitle => 'Aucune idée pour cette sélection.';
 
   @override
-  String get ideasEmptyMessage => 'Remove a filter to see more.';
+  String get ideasEmptyMessage => 'Retire un filtre pour en voir plus.';
 
   @override
-  String get ideasClearFilters => 'Clear filters';
+  String get ideasClearFilters => 'Effacer les filtres';
 
   @override
-  String get ideasSavedEmptyTitle => 'You haven\'t saved any ideas yet.';
+  String get ideasSavedEmptyTitle =>
+      'Vous n’avez encore enregistré aucune idée.';
 
   @override
   String get ideasSavedEmptyMessage =>
-      'Save an idea you like; you\'ll both see it here and in Us.';
+      'Enregistrez une idée qui vous plaît : vous la verrez tous les deux ici et dans Nous.';
 
   @override
-  String get ideasLoadErrorTitle => 'Couldn\'t load the ideas.';
+  String get ideasLoadErrorTitle => 'Impossible de charger les idées.';
 
   @override
-  String get ideasTagEvde => 'At home';
+  String get ideasTagEvde => 'À la maison';
 
   @override
-  String get ideasTagDisarida => 'Outside';
+  String get ideasTagDisarida => 'Dehors';
 
   @override
-  String get ideasTagUcretsiz => 'Free';
+  String get ideasTagUcretsiz => 'Gratuit';
 
   @override
-  String get ideasTagDusukButce => 'Low budget';
+  String get ideasTagDusukButce => 'Petit budget';
 
   @override
-  String get ideasTagOrtaButce => 'Mid budget';
+  String get ideasTagOrtaButce => 'Budget moyen';
 
   @override
-  String get ideasTagKisa => 'Short';
+  String get ideasTagKisa => 'Rapide';
 
   @override
-  String get ideasTagSpontane => 'Spontaneous';
+  String get ideasTagSpontane => 'Spontané';
 
   @override
-  String get ideasTagRomantik => 'Romantic';
+  String get ideasTagRomantik => 'Romantique';
 
   @override
   String get ideasTagEglenceli => 'Fun';
 
   @override
-  String get ideasTagYemek => 'Food';
+  String get ideasTagYemek => 'Cuisine';
 
   @override
   String get ideasTagKultur => 'Culture';
 
   @override
-  String get ideasTagUzakMesafe => 'Long distance';
+  String get ideasTagUzakMesafe => 'À distance';
 
   @override
-  String get timelineIdeaSavedByMe => 'You saved it';
+  String get timelineIdeaSavedByMe => 'Enregistrée par toi';
 
   @override
   String timelineIdeaSavedByPartner(String name) {
-    return '$name saved it';
+    return 'Enregistrée par $name';
   }
 
   @override
-  String get memoryNewTitle => 'New memory';
+  String get memoryNewTitle => 'Nouveau souvenir';
 
   @override
-  String get memoryEditTitle => 'Edit memory';
+  String get memoryEditTitle => 'Modifier le souvenir';
 
   @override
-  String get memoryFieldTitle => 'Title';
+  String get memoryFieldTitle => 'Titre';
 
   @override
-  String get memoryTitleHint => 'Our first concert';
+  String get memoryTitleHint => 'Notre premier concert';
 
   @override
-  String get memoryFieldDate => 'When';
+  String get memoryFieldDate => 'Quand';
 
   @override
-  String get memoryDateSheetTitle => 'When did it happen?';
+  String get memoryDateSheetTitle => 'Quand était-ce ?';
 
   @override
-  String get memoryFieldCategory => 'What kind of memory?';
+  String get memoryFieldCategory => 'Quel genre de souvenir ?';
 
   @override
   String get memoryCategoryMoment => 'Moment';
 
   @override
-  String get memoryCategoryOther => 'Other';
+  String get memoryCategoryOther => 'Autre';
 
   @override
-  String get memoryFieldLocation => 'Place (optional)';
+  String get memoryFieldLocation => 'Lieu (facultatif)';
 
   @override
-  String get memoryLocationHint => 'By the seaside';
+  String get memoryLocationHint => 'Au bord de la mer';
 
   @override
   String get memoryLocationNote =>
-      'Only what you type is kept; no location data is collected.';
+      'Seul ce que tu tapes est enregistré ; ta position n’est pas collectée.';
 
   @override
-  String get memoryFieldBody => 'The story (optional)';
+  String get memoryFieldBody => 'L’histoire (facultatif)';
 
   @override
-  String get memoryBodyHint => 'What stayed with you from that day…';
+  String get memoryBodyHint => 'Ce qui vous reste de ce jour-là…';
 
   @override
   String get memoryPhotosTitle => 'Photos';
@@ -1243,89 +1251,90 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get memoryAddPhoto => 'Add photo';
+  String get memoryAddPhoto => 'Ajouter une photo';
 
   @override
-  String get memoryRemovePhoto => 'Remove photo';
+  String get memoryRemovePhoto => 'Retirer la photo';
 
   @override
   String get memoryPhotoPrivacy =>
-      'Photos are visible only to the two of you. Location and device details are removed before upload.';
+      'Les photos ne sont visibles que par vous deux. Avant l’envoi, on retire la position et les infos de l’appareil.';
 
   @override
-  String get memoryPhotoUploading => 'Uploading';
+  String get memoryPhotoUploading => 'Envoi en cours';
 
   @override
-  String get memoryPhotoFailed => 'Couldn\'t upload';
+  String get memoryPhotoFailed => 'Échec de l’envoi';
 
   @override
-  String get memoryPhotoRetry => 'Try again';
+  String get memoryPhotoRetry => 'Réessayer';
 
   @override
   String get memoryPhotoUnreadable =>
-      'This photo couldn\'t be opened. Try another one.';
+      'Impossible d’ouvrir cette photo. Essaie-en une autre.';
 
   @override
-  String get memoryPhotoTooLarge => 'This photo is too large.';
+  String get memoryPhotoTooLarge => 'Cette photo est trop lourde.';
 
   @override
   String get memoryPhotoPermission =>
-      'Atcha HS can\'t access your photos. You can allow it in Settings.';
+      'Atcha HS n’a pas accès à tes photos. Tu peux l’autoriser dans les réglages de ton téléphone.';
 
   @override
   String memoryPhotosPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Memory saved; $count photos couldn\'t upload.',
-      one: 'Memory saved; 1 photo couldn\'t upload.',
+      other: 'Souvenir enregistré ; $count photos n’ont pas pu être envoyées.',
+      one: 'Souvenir enregistré ; $count photo n’a pas pu être envoyée.',
     );
     return '$_temp0';
   }
 
   @override
-  String get memorySave => 'Save';
+  String get memorySave => 'Enregistrer';
 
   @override
-  String get memoryDone => 'Done';
+  String get memoryDone => 'Terminé';
 
   @override
-  String get memorySaved => 'Memory saved.';
+  String get memorySaved => 'Souvenir enregistré.';
 
   @override
-  String get memoryDiscardTitle => 'Discard changes?';
+  String get memoryDiscardTitle => 'Abandonner les modifications ?';
 
   @override
-  String get memoryDiscardBody => 'Changes you haven\'t saved will be lost.';
+  String get memoryDiscardBody =>
+      'Les modifications non enregistrées seront perdues.';
 
   @override
-  String get memoryDiscardConfirm => 'Discard';
+  String get memoryDiscardConfirm => 'Abandonner';
 
   @override
-  String get memoryDeleteTitle => 'Delete this memory?';
+  String get memoryDeleteTitle => 'Supprimer ce souvenir ?';
 
   @override
   String get memoryDeleteBody =>
-      'It\'s deleted for both of you, with its photos. This can\'t be undone.';
+      'Il sera supprimé pour vous deux, avec ses photos. C’est définitif.';
 
   @override
-  String get memoryDeleteConfirm => 'Delete memory';
+  String get memoryDeleteConfirm => 'Supprimer le souvenir';
 
   @override
-  String get memoryEditAction => 'Edit';
+  String get memoryEditAction => 'Modifier';
 
   @override
-  String get memoryDeleteAction => 'Delete';
+  String get memoryDeleteAction => 'Supprimer';
 
   @override
-  String get memoryNotFoundTitle => 'This memory is gone.';
+  String get memoryNotFoundTitle => 'Ce souvenir n’existe plus.';
 
   @override
   String get memoryNotFoundBody =>
-      'It may have been deleted or belong to another space.';
+      'Il a peut-être été supprimé ou appartient à un autre espace.';
 
   @override
-  String get memoryLoadErrorTitle => 'Couldn\'t load the memory.';
+  String get memoryLoadErrorTitle => 'Impossible de charger le souvenir.';
 
   @override
   String memoryPhotoOf(int index) {
@@ -1333,46 +1342,46 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get datesTitle => 'Important dates';
+  String get datesTitle => 'Dates importantes';
 
   @override
-  String get datesAdd => 'Add a date';
+  String get datesAdd => 'Ajouter une date';
 
   @override
-  String get datesEmptyTitle => 'No dates yet.';
+  String get datesEmptyTitle => 'Pas encore de dates.';
 
   @override
   String get datesEmptyMessage =>
-      'Add birthdays or your first date; you\'ll see a quiet note as they come up.';
+      'Ajoutez vos anniversaires ou votre premier rendez-vous : à l’approche, vous verrez un petit rappel tout doux.';
 
   @override
-  String get datesKindAnniversary => 'Anniversary';
+  String get datesKindAnniversary => 'Anniversaire de couple';
 
   @override
-  String get datesKindBirthday => 'Birthday';
+  String get datesKindBirthday => 'Anniversaire';
 
   @override
-  String get datesKindCustom => 'Special day';
+  String get datesKindCustom => 'Jour spécial';
 
   @override
-  String get datesEveryYear => 'Every year';
+  String get datesEveryYear => 'Chaque année';
 
   @override
-  String get datesOnce => 'Once';
+  String get datesOnce => 'Une fois';
 
   @override
-  String get datesToday => 'Today';
+  String get datesToday => 'Aujourd’hui';
 
   @override
-  String get datesTomorrow => 'Tomorrow';
+  String get datesTomorrow => 'Demain';
 
   @override
   String datesInDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $count days',
-      one: 'in 1 day',
+      other: 'dans $count jours',
+      one: 'dans $count jour',
     );
     return '$_temp0';
   }
@@ -1382,8 +1391,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $count weeks',
-      one: 'in 1 week',
+      other: 'dans $count semaines',
+      one: 'dans $count semaine',
     );
     return '$_temp0';
   }
@@ -1393,323 +1402,324 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'in $count months',
-      one: 'in 1 month',
+      other: 'dans $count mois',
     );
     return '$_temp0';
   }
 
   @override
-  String get datesPast => 'Past';
+  String get datesPast => 'Passé';
 
   @override
-  String get datesSheetNew => 'New date';
+  String get datesSheetNew => 'Nouvelle date';
 
   @override
-  String get datesSheetEdit => 'Edit date';
+  String get datesSheetEdit => 'Modifier la date';
 
   @override
-  String get datesFieldTitle => 'Name';
+  String get datesFieldTitle => 'Nom';
 
   @override
-  String get datesTitleHint => 'Our first date';
+  String get datesTitleHint => 'Notre premier rendez-vous';
 
   @override
   String get datesFieldDate => 'Date';
 
   @override
-  String get datesRecurring => 'Repeat every year';
+  String get datesRecurring => 'Répéter chaque année';
 
   @override
-  String get datesDeleteTitle => 'Delete this date?';
+  String get datesDeleteTitle => 'Supprimer cette date ?';
 
   @override
-  String get datesDeleteBody => 'It\'s removed for both of you.';
+  String get datesDeleteBody => 'Elle disparaît de la liste pour vous deux.';
 
   @override
-  String get datesDeleteConfirm => 'Delete date';
+  String get datesDeleteConfirm => 'Supprimer la date';
 
   @override
-  String get datesLoadErrorTitle => 'Couldn\'t load the dates.';
+  String get datesLoadErrorTitle => 'Impossible de charger les dates.';
 
   @override
-  String get usAddMemory => 'Add a memory';
+  String get usAddMemory => 'Ajouter un souvenir';
 
   @override
-  String get usDatesLink => 'Important dates';
+  String get usDatesLink => 'Dates importantes';
 
   @override
-  String get datesStoryAnniversary => 'Your anniversary';
+  String get datesStoryAnniversary => 'Votre anniversaire de couple';
 
   @override
   String datesStorySince(String date) {
-    return 'Since $date';
+    return 'Depuis le $date';
   }
 
   @override
   String get premiumEyebrow => 'Atcha+';
 
   @override
-  String get premiumTitle => 'More of it, together.';
+  String get premiumTitle => 'Encore plus de vous, ensemble.';
 
   @override
   String get premiumLead =>
-      'Memories and Konuş are always free. Atcha+ opens all three of Today\'s experiences and the whole of Keşfet for both of you.';
+      'Souvenirs et Parler sont toujours gratuits. Atcha+ débloque les trois expériences d’Aujourd’hui et tout Explorer pour vous deux.';
 
   @override
-  String get premiumPlansTitle => 'Choose a plan';
+  String get premiumPlansTitle => 'Choisis une offre';
 
   @override
-  String get premiumMonthly => 'Monthly';
+  String get premiumMonthly => 'Mensuel';
 
   @override
-  String get premiumYearly => 'Yearly';
+  String get premiumYearly => 'Annuel';
 
   @override
-  String get premiumContinue => 'Continue';
+  String get premiumContinue => 'Continuer';
 
   @override
-  String get premiumRestore => 'Restore purchases';
+  String get premiumRestore => 'Restaurer les achats';
 
   @override
   String get premiumTerms =>
-      'The subscription renews at the end of each period until cancelled. Cancel any time in App Store or Google Play settings; it stays on until the period ends.';
+      'L’abonnement se renouvelle à la fin de chaque période jusqu’à résiliation. Tu peux le résilier à tout moment dans les réglages de l’App Store ou de Google Play ; il reste actif jusqu’à la fin de la période.';
 
   @override
   String get premiumStoreUnavailable =>
-      'The store isn\'t responding right now. Try again shortly to see prices.';
+      'Le store ne répond pas pour le moment. Réessaie dans un instant pour voir les prix.';
 
   @override
-  String get premiumStoreUnavailableShort => 'Store unavailable';
+  String get premiumStoreUnavailableShort => 'Store indisponible';
 
   @override
   String get premiumPending =>
-      'Your payment is being processed by the store. Atcha+ will open by itself once it\'s confirmed.';
+      'Ton paiement est en cours de traitement par le store. Atcha+ se débloquera tout seul une fois confirmé.';
 
   @override
   String get premiumReceiptInUse =>
-      'The subscription on this store account belongs to another Atcha HS account.';
+      'L’abonnement de ce compte store appartient à un autre compte Atcha HS.';
 
   @override
   String get premiumInvalid =>
-      'The purchase couldn\'t be verified. If you were charged, contact support.';
+      'L’achat n’a pas pu être vérifié. Si tu as été débité·e, contacte le support.';
 
   @override
   String get premiumTryLater =>
-      'The purchase can\'t be verified right now. If you were charged, don\'t worry; it will be retried automatically.';
+      'Impossible de vérifier l’achat pour le moment. Si tu as été débité·e, pas d’inquiétude : on réessaiera automatiquement.';
 
   @override
   String get premiumUnknownError =>
-      'The purchase couldn\'t be completed. You weren\'t charged.';
+      'L’achat n’a pas pu aboutir. Tu n’as pas été débité·e.';
 
   @override
-  String get premiumNothingToRestore => 'No subscription found to restore.';
+  String get premiumNothingToRestore => 'Aucun abonnement à restaurer.';
 
   @override
-  String get premiumActiveTitle => 'Atcha+ is on.';
+  String get premiumActiveTitle => 'Atcha+ est actif.';
 
   @override
-  String get premiumActiveByMe => 'You opened Atcha+ for both of you.';
+  String get premiumActiveByMe => 'Tu as activé Atcha+ pour vous deux.';
 
   @override
   String premiumActiveByPartner(String name) {
-    return '$name opened Atcha+ for both of you.';
+    return '$name a activé Atcha+ pour vous deux.';
   }
 
   @override
   String premiumRenews(String date) {
-    return 'Renews on $date.';
+    return 'Renouvellement le $date.';
   }
 
   @override
   String premiumEnds(String date) {
-    return 'Renewal is off; on until $date.';
+    return 'Renouvellement désactivé ; actif jusqu’au $date.';
   }
 
   @override
-  String get premiumManage => 'Manage subscription';
+  String get premiumManage => 'Gérer l’abonnement';
 
   @override
-  String get premiumWelcome => 'Atcha+ is open for both of you.';
+  String get premiumWelcome => 'Atcha+ est actif pour vous deux.';
 
   @override
-  String get settingsName => 'Your name';
+  String get settingsName => 'Ton prénom';
 
   @override
-  String get settingsNameSheet => 'What should we call you?';
+  String get settingsNameSheet => 'Comment t’appelle-t-on ?';
 
   @override
-  String get settingsStartDate => 'The day you got together';
+  String get settingsStartDate => 'Le jour où vous vous êtes mis ensemble';
 
   @override
-  String get settingsStartDateEmpty => 'Not set';
+  String get settingsStartDateEmpty => 'Non renseignée';
 
   @override
-  String get settingsLongDistance => 'Long distance';
+  String get settingsLongDistance => 'À distance';
 
   @override
   String get settingsLongDistanceDetail =>
-      'Brings long-distance questions and ideas forward.';
+      'Met en avant les questions et idées pour les couples à distance.';
 
   @override
   String settingsConnectedWith(String name) {
-    return 'Connected with $name';
+    return 'Connecté·e avec $name';
   }
 
   @override
-  String get settingsUnlink => 'Unlink';
+  String get settingsUnlink => 'Se déconnecter du couple';
 
   @override
-  String get settingsUnlinkTitle => 'You\'re about to unlink';
+  String get settingsUnlinkTitle => 'Tu es sur le point de te déconnecter';
 
   @override
   String get settingsUnlinkBody =>
-      'Your shared space closes for both of you right away: answers, games, memories and photos are no longer visible. If the same two of you reconnect within 30 days, everything comes back; after that it is deleted for good.';
+      'Votre espace commun se ferme tout de suite pour vous deux : réponses, jeux, souvenirs et photos ne sont plus visibles. Si vous vous reconnectez tous les deux dans les 30 jours, tout revient ; ensuite, tout est supprimé définitivement.';
 
   @override
-  String get settingsUnlinkExportFirst => 'Download my data first';
+  String get settingsUnlinkExportFirst => 'Télécharger d’abord mes données';
 
   @override
-  String get settingsUnlinkConfirmTitle => 'Unlink now?';
+  String get settingsUnlinkConfirmTitle => 'Se déconnecter maintenant ?';
 
   @override
   String get settingsUnlinkConfirmBody =>
-      'Your partner will lose access to the shared space too.';
+      'Ta moitié perdra aussi l’accès à votre espace commun.';
 
   @override
-  String get settingsUnlinkWord => 'unlink';
+  String get settingsUnlinkWord => 'déconnecter';
 
   @override
-  String get settingsUnlinked => 'Unlinked.';
+  String get settingsUnlinked => 'Déconnecté·e.';
 
   @override
   String get settingsSectionQuestions => 'Questions';
 
   @override
-  String get settingsFlirty => 'Flirty questions';
+  String get settingsFlirty => 'Questions coquines';
 
   @override
   String get settingsSectionNotifications => 'Notifications';
 
   @override
-  String get settingsPushAllow => 'Allow notifications';
+  String get settingsPushAllow => 'Autoriser les notifications';
 
   @override
   String get settingsPushAllowDetail =>
-      'We tell you when your partner answers or writes. At most two reminders a day.';
+      'On te prévient quand ta moitié répond ou t’écrit. Deux rappels par jour au maximum.';
 
   @override
-  String get settingsPushDenied => 'Notifications are off';
+  String get settingsPushDenied => 'Notifications désactivées';
 
   @override
   String get settingsPushDeniedDetail =>
-      'You can turn them on for Atcha HS in your phone\'s settings.';
+      'Tu peux les activer pour Atcha HS dans les réglages de ton téléphone.';
 
   @override
-  String get settingsPushUnavailable => 'Notifications could not connect';
+  String get settingsPushUnavailable =>
+      'Impossible de connecter les notifications';
 
   @override
   String get settingsPushUnavailableDetail =>
-      'Check your connection and try again. Your notification preferences stay saved.';
+      'Vérifie ta connexion et réessaie. Tes préférences de notification restent enregistrées.';
 
   @override
-  String get settingsNotifReminder => 'Daily reminders';
+  String get settingsNotifReminder => 'Rappels quotidiens';
 
   @override
   String get settingsPremium => 'Atcha+';
 
   @override
-  String get settingsPremiumOn => 'On';
+  String get settingsPremiumOn => 'Actif';
 
   @override
-  String get settingsSectionData => 'Privacy and data';
+  String get settingsSectionData => 'Confidentialité et données';
 
   @override
-  String get settingsExport => 'Download my data';
+  String get settingsExport => 'Télécharger mes données';
 
   @override
-  String get settingsExportReady => 'Your data is ready.';
+  String get settingsExportReady => 'Tes données sont prêtes.';
 
   @override
-  String get settingsSignOut => 'Sign out';
+  String get settingsSignOut => 'Se déconnecter';
 
   @override
-  String get settingsSignOutTitle => 'Sign out?';
+  String get settingsSignOutTitle => 'Se déconnecter ?';
 
   @override
   String get settingsSignOutBody =>
-      'Nothing is deleted; everything is here when you sign back in.';
+      'Rien n’est supprimé ; tout sera là quand tu te reconnecteras.';
 
   @override
-  String get settingsDeleteAccount => 'Delete my account';
+  String get settingsDeleteAccount => 'Supprimer mon compte';
 
   @override
-  String get settingsDeleteTitle => 'Delete your account?';
+  String get settingsDeleteTitle => 'Supprimer ton compte ?';
 
   @override
   String get settingsDeleteBody =>
-      'Your account and your shared space are deleted for good: answers, games, memories and photos. Your partner will see the space was closed. If you have a subscription, cancel it separately in your store settings. This can\'t be undone.';
+      'Ton compte et votre espace commun sont supprimés définitivement : réponses, jeux, souvenirs et photos. Ta moitié verra que l’espace a été fermé. Si tu as un abonnement, résilie-le séparément dans les réglages du store. C’est irréversible.';
 
   @override
-  String get settingsDeleteWord => 'delete';
+  String get settingsDeleteWord => 'supprimer';
 
   @override
-  String get settingsDeleteConfirm => 'Delete my account for good';
+  String get settingsDeleteConfirm => 'Supprimer mon compte définitivement';
 
   @override
-  String get pushPromptTitle => 'Should we tell you when your partner answers?';
+  String get pushPromptTitle => 'On te prévient quand ta moitié répond ?';
 
   @override
   String get pushPromptBody =>
-      'When your partner answers or writes, and when today\'s question is ready. At most two reminders a day; change it any time in Settings.';
+      'Quand ta moitié répond ou t’écrit, et quand la question du jour est prête. Deux rappels par jour au maximum ; modifiable à tout moment dans les Réglages.';
 
   @override
-  String get pushPromptAllow => 'Turn on notifications';
+  String get pushPromptAllow => 'Activer les notifications';
 
   @override
-  String get pushPromptLater => 'Not now';
+  String get pushPromptLater => 'Pas maintenant';
 
   @override
-  String get commonSeeAll => 'See all';
+  String get commonSeeAll => 'Tout voir';
 
   @override
-  String get faceQuestion => 'Today\'s question';
+  String get faceQuestion => 'Question du jour';
 
   @override
-  String get faceWouldYouRather => 'Would you rather';
+  String get faceWouldYouRather => 'Tu préfères ?';
 
   @override
-  String get faceCheckIn => 'Check-in';
+  String get faceCheckIn => 'Comment ça va ?';
 
   @override
-  String get faceTinyChallenge => 'Tiny challenge';
+  String get faceTinyChallenge => 'Mini-défi';
 
   @override
-  String get faceMemory => 'A memory';
+  String get faceMemory => 'Un souvenir';
 
   @override
-  String get faceConversation => 'Conversation';
+  String get faceConversation => 'Discussion';
 
   @override
-  String get faceActionPick => 'Make your pick';
+  String get faceActionPick => 'Fais ton choix';
 
   @override
-  String get faceActionCheckIn => 'Mark where you are';
+  String get faceActionCheckIn => 'Indique où tu en es';
 
   @override
-  String get faceActionChallenge => 'Done, let me write';
+  String get faceActionChallenge => 'Fait, je raconte';
 
   @override
-  String get faceActionMemory => 'Tell it';
+  String get faceActionMemory => 'Raconte';
 
   @override
-  String get faceOr => 'or';
+  String get faceOr => 'ou';
 
   @override
-  String get faceChallengeThen => 'Then write';
+  String get faceChallengeThen => 'Puis écris';
 
   @override
-  String get faceConversationHint => 'Write first, then talk it through.';
+  String get faceConversationHint =>
+      'Écrivez d’abord, puis parlez-en face à face.';
 
   @override
   String todayGreeting(String greeting, String name) {
@@ -1717,72 +1727,76 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get todayGreetingMorning => 'Good morning';
+  String get todayGreetingMorning => 'Bonjour';
 
   @override
-  String get todayGreetingDay => 'Good afternoon';
+  String get todayGreetingDay => 'Bonjour';
 
   @override
-  String get todayGreetingEvening => 'Good evening';
+  String get todayGreetingEvening => 'Bonsoir';
 
   @override
-  String get todayGreetingNight => 'Good night';
+  String get todayGreetingNight => 'Bonne nuit';
 
   @override
-  String get presenceNeither => 'Waiting for you both';
+  String get presenceNeither => 'Vous attend tous les deux';
 
   @override
   String presencePartnerAnswered(String name) {
-    return '$name answered, your turn';
+    return '$name a répondu, à toi';
   }
 
   @override
   String presenceYouAnswered(String name) {
-    return 'Opens together once $name answers';
+    return 'S’ouvre dès que $name répond';
   }
 
   @override
-  String get presenceAlmost => 'Yours is on its way; then both open together';
+  String get presenceAlmost =>
+      'La tienne arrive ; ensuite, les deux s’ouvrent ensemble';
 
   @override
-  String get presenceBoth => 'You both answered. Open them together.';
+  String get presenceBoth =>
+      'Vous avez répondu tous les deux. Ouvrez-les ensemble.';
 
   @override
-  String get presenceRevealed => 'The answers are open. Leave a reaction.';
+  String get presenceRevealed =>
+      'Les réponses sont ouvertes. Laisse une réaction.';
 
   @override
-  String get presenceSolo => 'You\'ll open it together once your partner joins';
+  String get presenceSolo =>
+      'Vous l’ouvrirez ensemble quand ta moitié vous aura rejoints';
 
   @override
   String get presenceSoloSealed =>
-      'Sealed; you\'ll open it together once your partner joins';
+      'Scellée ; vous l’ouvrirez ensemble quand ta moitié vous aura rejoints';
 
   @override
-  String get sealedYours => 'Your answer is sealed';
+  String get sealedYours => 'Ta réponse est scellée';
 
   @override
   String sealedTheirs(String name) {
-    return '$name sealed their answer';
+    return '$name a scellé sa réponse';
   }
 
   @override
-  String get voicesSame => 'Same page';
+  String get voicesSame => 'Même choix';
 
   @override
-  String get voicesDiffer => 'You chose differently';
+  String get voicesDiffer => 'Choix différents';
 
   @override
-  String get revealSave => 'Save';
+  String get revealSave => 'Enregistrer';
 
   @override
-  String get revealSaved => 'Saved';
+  String get revealSaved => 'Enregistré';
 
   @override
-  String get roundOr => 'or';
+  String get roundOr => 'ou';
 
   @override
   String roundPartnerNotStarted(String name) {
-    return '$name hasn\'t started yet';
+    return '$name n’a pas encore commencé';
   }
 
   @override
@@ -1792,130 +1806,133 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String roundPartnerDone(String name) {
-    return '$name is done and waiting for you';
+    return '$name a terminé et t’attend';
   }
 
   @override
-  String get roundStepYou => 'Your answer';
+  String get roundStepYou => 'Ta réponse';
 
   @override
-  String get roundTotHint => 'Tap or swipe; it moves on once you pick';
+  String get roundTotHint =>
+      'Touche ou glisse ; on passe à la suite dès que tu choisis';
 
   @override
-  String get roundWhoHint => 'Pick one of you';
+  String get roundWhoHint => 'Choisis l’un de vous deux';
 
   @override
-  String get roundFlagAsk => 'Which is it to you?';
+  String get roundFlagAsk => 'Pour toi, c’est quoi ?';
 
   @override
   String roundScenarioEyebrow(int index) {
-    return 'Scenario $index';
+    return 'Scénario $index';
   }
 
   @override
-  String get roundScenarioYou => 'What would you do?';
+  String get roundScenarioYou => 'Que ferais-tu ?';
 
   @override
   String roundSealedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count answers sealed',
-      one: '1 answer sealed',
+      other: '$count réponses scellées',
+      one: '$count réponse scellée',
     );
     return '$_temp0';
   }
 
   @override
-  String get roundSealedNote => 'They open when you\'ve both finished.';
+  String get roundSealedNote =>
+      'Elles s’ouvrent quand vous avez fini tous les deux.';
 
   @override
-  String get deckOpen => 'Open the card';
+  String get deckOpen => 'Retourner la carte';
 
   @override
-  String get deckNext => 'Next card';
+  String get deckNext => 'Carte suivante';
 
   @override
-  String get deckToSummary => 'What did we find?';
+  String get deckToSummary => 'Qu’avons-nous découvert ?';
 
   @override
-  String get deckJudgeClose => 'So close';
+  String get deckJudgeClose => 'Presque !';
 
   @override
-  String get scalePickHint => 'Pick the spot closest to you';
+  String get scalePickHint => 'Choisis le point le plus proche de toi';
 
   @override
-  String get scaleMiddle => 'Right in the middle';
+  String get scaleMiddle => 'Pile au milieu';
 
   @override
-  String get answerSeal => 'Seal and send';
+  String get answerSeal => 'Sceller et envoyer';
 
   @override
-  String get answerNextGuess => 'Next: your guess';
+  String get answerNextGuess => 'Ensuite : ton pronostic';
 
   @override
-  String get lockedYourCopy => 'Your answer';
+  String get lockedYourCopy => 'Ta réponse';
 
   @override
-  String get readyMoment => 'Both envelopes are in.';
+  String get readyMoment => 'Les deux enveloppes sont là.';
 
   @override
   String get readyLead =>
-      'You both answered. Open them together, at the same moment if you\'re side by side.';
+      'Vous avez répondu tous les deux. Ouvrez-les ensemble, au même moment si vous êtes côte à côte.';
 
   @override
-  String get askTitle => 'Ask your own question';
+  String get askTitle => 'Pose ta propre question';
 
   @override
-  String get introHowTitle => 'How it works';
+  String get introHowTitle => 'Comment ça marche';
 
   @override
   String introWithPartner(String name) {
-    return 'Together with $name';
+    return 'Avec $name';
   }
 
   @override
   String get introSecret =>
-      'Your pick stays hidden; then it\'s your partner\'s turn.';
+      'Ton choix reste caché ; ensuite, c’est au tour de ta moitié.';
 
   @override
-  String get introTot1 => 'Quick round: tap or swipe, and it moves on.';
+  String get introTot1 =>
+      'Manche rapide : touche ou glisse, et on passe à la suite.';
 
   @override
-  String get introWho2 => 'Will you both point at the same person?';
+  String get introWho2 => 'Allez-vous désigner la même personne ?';
 
   @override
-  String get introFlags2 => 'Red or green? Plant your flag.';
+  String get introFlags2 => 'Rouge ou vert ? Plante ton drapeau.';
 
   @override
-  String get gamePackMixedShort => 'A bit of everything';
+  String get gamePackMixedShort => 'Un peu de tout';
 
   @override
-  String get introStepYouAnswer => 'You answer';
+  String get introStepYouAnswer => 'Tu réponds';
 
   @override
-  String get introStepYouPick => 'You pick';
+  String get introStepYouPick => 'Tu choisis';
 
   @override
   String introStepThenPartner(String name) {
-    return 'Then $name';
+    return 'Puis $name';
   }
 
   @override
-  String get introStepReveal => 'Open together';
+  String get introStepReveal => 'Ouvrez ensemble';
 
   @override
   String get askLead =>
-      'Write what you are curious about. Open your answers after you both reply.';
+      'Écris ce que tu as envie de savoir. Ouvrez les réponses une fois que vous avez répondu tous les deux.';
 
   @override
-  String get askText => 'Written answer';
+  String get askText => 'Réponse écrite';
 
   @override
-  String get askChoice => 'Choices';
+  String get askChoice => 'Choix';
 
   @override
-  String get askBinary => 'Either one';
+  String get askBinary => 'L’un ou l’autre';
 
   @override
   String askOption(int number) {
@@ -1923,109 +1940,109 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get askAddOption => 'Add option';
+  String get askAddOption => 'Ajouter une option';
 
   @override
-  String get askRemoveOption => 'Remove last option';
+  String get askRemoveOption => 'Retirer la dernière option';
 
   @override
-  String get askSend => 'Send question';
+  String get askSend => 'Envoyer la question';
 
   @override
-  String get askRecent => 'Your questions';
+  String get askRecent => 'Vos questions';
 
   @override
-  String get askEmpty => 'Let the first question be yours.';
+  String get askEmpty => 'La première question, c’est toi.';
 
   @override
   String get askInvalid =>
-      'Check your question and options. Each option must be different.';
+      'Vérifie ta question et les options. Chaque option doit être différente.';
 
   @override
   String get askPartnerRequired =>
-      'Connect with your partner first to share this question.';
+      'Connecte-toi d’abord à ta moitié pour partager cette question.';
 
   @override
-  String get askPremium => 'Asking your own questions comes with Atcha+.';
+  String get askPremium => 'Poser vos propres questions fait partie d’Atcha+.';
 
   @override
-  String get askExplorePremium => 'See Atcha+';
+  String get askExplorePremium => 'Voir Atcha+';
 
   @override
-  String get askYourTurn => 'Your turn';
+  String get askYourTurn => 'À toi';
 
   @override
-  String get askWaiting => 'Waiting for your partner';
+  String get askWaiting => 'En attente de la réponse de ta moitié';
 
   @override
-  String get askRevealed => 'Opened together';
+  String get askRevealed => 'Ouverte ensemble';
 
   @override
-  String get savedTitle => 'Saved answers';
+  String get savedTitle => 'Enregistrées';
 
   @override
-  String get savedLead => 'Answers you want to keep together.';
+  String get savedLead => 'Les réponses que vous voulez garder ensemble.';
 
   @override
-  String get savedEmptyTitle => 'A place for your favourites.';
+  String get savedEmptyTitle => 'Une place pour vos préférées.';
 
   @override
   String get savedEmptyBody =>
-      'Tap the bookmark on an opened answer. Both your answers stay together here.';
+      'Touche le marque-page sur une réponse ouverte. Vos deux réponses restent ensemble ici.';
 
   @override
-  String get savedMore => 'Show more';
+  String get savedMore => 'Afficher plus';
 
   @override
-  String get todayTogetherTitle => 'A little more us';
+  String get todayTogetherTitle => 'Un peu plus de nous';
 
   @override
-  String get playHubGuidesTitle => 'Journeys';
+  String get playHubGuidesTitle => 'Parcours';
 
   @override
-  String get playHubGuidesSubtitle => 'Unhurried, step by step, together';
+  String get playHubGuidesSubtitle => 'Sans se presser, pas à pas, ensemble';
 
   @override
-  String get playHubIdeasSubtitle => 'Little things to do together';
+  String get playHubIdeasSubtitle => 'Des petites choses à faire ensemble';
 
   @override
   String playHubIdeasMore(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '+$count ideas',
-      one: '+1 idea',
+      other: '+$count idées',
+      one: '+$count idée',
     );
     return '$_temp0';
   }
 
   @override
-  String get playHubAskTitle => 'Ask your own question';
+  String get playHubAskTitle => 'Pose ta propre question';
 
   @override
   String get playHubAskBody =>
-      'Write the question on your mind. It opens once you\'ve both answered.';
+      'Écris la question qui te trotte dans la tête. Elle s’ouvre quand vous avez répondu tous les deux.';
 
   @override
-  String get playHubSoloEyebrow => 'Invite first';
+  String get playHubSoloEyebrow => 'D’abord, invite';
 
   @override
-  String get guideCategoryConversation => 'Conversation';
+  String get guideCategoryConversation => 'Discussion';
 
   @override
-  String get guideCategoryAppreciation => 'Appreciation';
+  String get guideCategoryAppreciation => 'Gratitude';
 
   @override
   String get guideCategoryCommunication => 'Communication';
 
   @override
-  String get guideCategoryTrust => 'Trust';
+  String get guideCategoryTrust => 'Confiance';
 
   @override
-  String get guideCategoryRepair => 'Repair';
+  String get guideCategoryRepair => 'Réconciliation';
 
   @override
-  String get guideCategoryRitual => 'Ritual';
+  String get guideCategoryRitual => 'Rituel';
 
   @override
   String guideMinutes(int count) {
@@ -2037,87 +2054,88 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count steps',
-      one: '1 step',
+      other: '$count étapes',
+      one: '$count étape',
     );
     return '$_temp0';
   }
 
   @override
-  String get guideCompletedBadge => 'Done';
+  String get guideCompletedBadge => 'Terminé';
 
   @override
-  String get guideInProgressBadge => 'In progress';
+  String get guideInProgressBadge => 'En cours';
 
   @override
-  String get guidesTitle => 'Journeys';
+  String get guidesTitle => 'Parcours';
 
   @override
   String get guidesLead =>
-      'Short conversations and small rituals to do together, unhurried. Each takes 5–15 minutes.';
+      'De courtes discussions et de petits rituels à faire ensemble, sans se presser. Chacun dure 5 à 15 minutes.';
 
   @override
-  String get guidesFeaturedEyebrow => 'For tonight';
+  String get guidesFeaturedEyebrow => 'Pour ce soir';
 
   @override
-  String get guidesContinueEyebrow => 'Pick up where you left off';
+  String get guidesContinueEyebrow => 'Reprendre là où vous étiez';
 
   @override
-  String get guidesLoadErrorTitle => 'Journeys couldn\'t load.';
+  String get guidesLoadErrorTitle => 'Impossible de charger les parcours.';
 
   @override
-  String get guidesEmptyTitle => 'No journeys yet.';
+  String get guidesEmptyTitle => 'Pas encore de parcours.';
 
   @override
   String get guidesEmptyMessage =>
-      'New journeys will show up here as they\'re added.';
+      'Les nouveaux parcours apparaîtront ici au fur et à mesure.';
 
   @override
-  String get guideStepsTitle => 'Steps';
+  String get guideStepsTitle => 'Étapes';
 
   @override
-  String get guideStepRead => 'Read together';
+  String get guideStepRead => 'Lisez ensemble';
 
   @override
-  String get guideStepTogether => 'Do it together';
+  String get guideStepTogether => 'Faites-le ensemble';
 
   @override
-  String get guideStepAnswer => 'You both answer';
+  String get guideStepAnswer => 'Répondez tous les deux';
 
   @override
-  String get guideStepAnswerHint => 'Answers open once you\'ve both written.';
+  String get guideStepAnswerHint =>
+      'Les réponses s’ouvrent une fois que vous avez écrit tous les deux.';
 
   @override
-  String get guideStart => 'Start the journey';
+  String get guideStart => 'Commencer le parcours';
 
   @override
-  String get guideContinue => 'Continue';
+  String get guideContinue => 'Continuer';
 
   @override
-  String get guideUnlock => 'Open with Atcha+';
+  String get guideUnlock => 'Débloquer avec Atcha+';
 
   @override
   String get guideLockedNote =>
-      'Journeys open with Atcha+: from saying thank you to after an argument, all of them.';
+      'Les parcours se débloquent avec Atcha+ : de dire merci à l’après-dispute, tous.';
 
   @override
-  String get guideToneTitle => 'This journey waits for both of you to opt in.';
+  String get guideToneTitle => 'Les questions coquines sont désactivées.';
 
   @override
   String get guideToneMessage =>
-      'Flirty content shows once you\'ve both turned it on in Settings. Until then, it\'s shown to neither of you.';
+      'Ce parcours est masqué parce que l’un de vous l’a désactivé dans les Réglages. S’il est activé pour vous deux, il réapparaît.';
 
   @override
-  String get guideToneAction => 'Go to Settings';
+  String get guideToneAction => 'Aller aux Réglages';
 
   @override
-  String get guideNotFoundTitle => 'This journey is no longer here.';
+  String get guideNotFoundTitle => 'Ce parcours n’existe plus.';
 
   @override
-  String get guideLoadErrorTitle => 'The journey couldn\'t load.';
+  String get guideLoadErrorTitle => 'Impossible de charger le parcours.';
 
   @override
-  String get guideBackToGuides => 'Back to journeys';
+  String get guideBackToGuides => 'Retour aux parcours';
 
   @override
   String guideSessionProgress(int index, int total) {
@@ -2126,66 +2144,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String guideSessionProgressSemantics(int index, int total) {
-    return 'Step $index of $total';
+    return 'Étape $index sur $total';
   }
 
   @override
-  String get guideReadEyebrow => 'Read';
+  String get guideReadEyebrow => 'Lisez';
 
   @override
-  String get guideTogetherEyebrow => 'Together';
+  String get guideTogetherEyebrow => 'Ensemble';
 
   @override
-  String get guideAnswerEyebrow => 'Just your answer';
+  String get guideAnswerEyebrow => 'Juste ta réponse';
 
   @override
-  String get guideNext => 'Next';
+  String get guideNext => 'Suivant';
 
   @override
-  String get guideFinish => 'Finish';
+  String get guideFinish => 'Terminer';
 
   @override
-  String get guideTimerStart => 'Start the timer';
+  String get guideTimerStart => 'Lancer le minuteur';
 
   @override
   String get guideTimerPause => 'Pause';
 
   @override
-  String get guideTimerResume => 'Resume';
+  String get guideTimerResume => 'Reprendre';
 
   @override
-  String get guideTimerDone => 'Time\'s up';
+  String get guideTimerDone => 'C’est l’heure';
 
   @override
   String guideTimerSemantics(String time) {
-    return 'Time left $time';
+    return 'Temps restant $time';
   }
 
   @override
-  String get guideSealedTitle => 'Your answer is sealed.';
+  String get guideSealedTitle => 'Ta réponse est scellée.';
 
   @override
   String guideSealedBody(String name) {
-    return 'When $name answers, you\'ll both see it. You can keep going meanwhile.';
+    return 'Quand $name répondra, vous la verrez tous les deux. En attendant, tu peux continuer.';
   }
 
   @override
-  String get guideReadyTitle => 'You\'ve both answered.';
+  String get guideReadyTitle => 'Vous avez répondu tous les deux.';
 
   @override
-  String get guideReadyBody => 'Open the answers together when you\'re ready.';
+  String get guideReadyBody =>
+      'Ouvrez les réponses ensemble quand vous êtes prêts.';
 
   @override
-  String get guideReveal => 'Open the answers';
+  String get guideReveal => 'Ouvrir les réponses';
 
   @override
-  String get guideSave => 'Save';
+  String get guideSave => 'Enregistrer';
 
   @override
-  String get guideSaved => 'Saved';
+  String get guideSaved => 'Enregistré';
 
   @override
-  String get guideDoneTitle => 'You finished it together.';
+  String get guideDoneTitle => 'Vous l’avez terminé ensemble.';
 
   @override
   String guideDoneBody(int count) {
@@ -2193,18 +2212,19 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count answers opened together. What you saved waits for you in Us.',
-      one: '1 answer opened together. What you saved waits for you in Us.',
+          '$count réponses ouvertes ensemble. Ce que vous avez enregistré vous attend dans Nous.',
+      one:
+          '$count réponse ouverte ensemble. Ce que vous avez enregistré vous attend dans Nous.',
     );
     return '$_temp0';
   }
 
   @override
-  String get guideWaitingTitle => 'Your part is done.';
+  String get guideWaitingTitle => 'Ta part est faite.';
 
   @override
   String guideWaitingBody(String name) {
-    return 'Once $name finishes, the answers open for you both.';
+    return 'Quand $name aura terminé, les réponses s’ouvriront pour vous deux.';
   }
 
   @override
@@ -2213,68 +2233,68 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get guideBackToPlay => 'Back to Play';
+  String get guideBackToPlay => 'Retour à Jouer';
 
   @override
-  String get guideAnswersTitle => 'Your answers';
+  String get guideAnswersTitle => 'Vos réponses';
 
   @override
-  String get themesTitle => 'Themes';
+  String get themesTitle => 'Thèmes';
 
   @override
   String get themesLead =>
-      'Each theme is a topic. Play it with any game, as much as you like.';
+      'Choisissez un thème et explorez-le de plus près avec des jeux et des parcours.';
 
   @override
-  String get themesLoadErrorTitle => 'Themes couldn\'t load.';
+  String get themesLoadErrorTitle => 'Impossible de charger les thèmes.';
 
   @override
-  String get themePlayAsTitle => 'Play this theme as';
+  String get themePlayAsTitle => 'Jouez ce thème en';
 
   @override
-  String get themeFullRound => 'Full round';
+  String get themeFullRound => 'Manche complète';
 
   @override
-  String get themeShortRound => 'Short round';
+  String get themeShortRound => 'Manche courte';
 
   @override
-  String get themeGuidesTitle => 'Journeys in this theme';
+  String get themeGuidesTitle => 'Parcours de ce thème';
 
   @override
-  String get themeLockedTitle => 'This topic is in Atcha+.';
+  String get themeLockedTitle => 'Ce thème fait partie d’Atcha+.';
 
   @override
   String get themeLockedBody =>
-      'With Atcha+, every topic, game and journey opens for both of you.';
+      'Avec Atcha+, tous les thèmes, jeux et parcours s’ouvrent pour vous deux.';
 
   @override
-  String get themeNotFoundTitle => 'This theme is no longer here.';
+  String get themeNotFoundTitle => 'Ce thème n’existe plus.';
 
   @override
-  String get gameLimitTitle => 'That\'s it for today.';
+  String get gameLimitTitle => 'C’est tout pour aujourd’hui.';
 
   @override
-  String get ideasFeaturedEyebrow => 'For this week';
+  String get ideasFeaturedEyebrow => 'Pour cette semaine';
 
   @override
-  String get ideasShortShelf => 'Short and sweet';
+  String get ideasShortShelf => 'Court et doux';
 
   @override
-  String get ideasShortShelfSubtitle => 'Under an hour';
+  String get ideasShortShelfSubtitle => 'Moins d’une heure';
 
   @override
-  String get ideasSavedShelf => 'Your saved ideas';
+  String get ideasSavedShelf => 'Vos idées enregistrées';
 
   @override
-  String get ideasAllTitle => 'All ideas';
+  String get ideasAllTitle => 'Toutes les idées';
 
   @override
   String ideasResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ideas',
-      one: '1 idea',
+      other: '$count idées',
+      one: '$count idée',
     );
     return '$_temp0';
   }
@@ -2290,75 +2310,76 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get ideasBudgetFree => 'Free';
+  String get ideasBudgetFree => 'Gratuit';
 
   @override
-  String get ideasBudgetLow => 'Low budget';
+  String get ideasBudgetLow => 'Petit budget';
 
   @override
-  String get ideasBudgetMid => 'Mid budget';
+  String get ideasBudgetMid => 'Budget moyen';
 
   @override
   String ideasLockedTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more ideas with Atcha+',
-      one: 'One more idea with Atcha+',
+      other: '$count idées de plus avec Atcha+',
+      one: 'Une idée de plus avec Atcha+',
     );
     return '$_temp0';
   }
 
   @override
-  String get ideasLockedBody => 'From weekend escapes to surprises at home.';
+  String get ideasLockedBody =>
+      'Des escapades du week-end aux surprises à la maison.';
 
   @override
   String ideasSaveSemantics(String title) {
-    return 'Save: $title';
+    return 'Enregistrer : $title';
   }
 
   @override
   String ideasUnsaveSemantics(String title) {
-    return 'Saved: $title. Tap to remove.';
+    return 'Enregistrée : $title. Touche pour retirer.';
   }
 
   @override
-  String get ideasFiltersLabel => 'Filters';
+  String get ideasFiltersLabel => 'Filtres';
 
   @override
   String askFor(String name) {
-    return 'For $name';
+    return 'Pour $name';
   }
 
   @override
-  String get askFormatLabel => 'How will you answer?';
+  String get askFormatLabel => 'Comment allez-vous répondre ?';
 
   @override
   String get askLockedSample =>
-      'When you picture us growing old together, what comes to mind first?';
+      'Quand tu nous imagines vieillir ensemble, qu’est-ce qui te vient en premier ?';
 
   @override
-  String get askAskedByYou => 'You asked';
+  String get askAskedByYou => 'Ta question';
 
   @override
   String askAskedByPartner(String name) {
-    return '$name asked';
+    return 'Question de $name';
   }
 
   @override
   String get askSoloLead =>
-      'Once your partner joins, questions travel between the two of you.';
+      'Quand ta moitié vous aura rejoints, les questions feront l’aller-retour entre vous deux.';
 
   @override
-  String get memoriesTitle => 'Your history';
+  String get memoriesTitle => 'Votre historique';
 
   @override
   String memoriesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count souvenirs',
+      one: '$count souvenir',
     );
     return '$_temp0';
   }
@@ -2369,29 +2390,29 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count photos',
-      one: '1 photo',
+      one: '$count photo',
     );
     return '$_temp0';
   }
 
   @override
-  String get memoriesOnlyYou => 'Only the two of you can see them';
+  String get memoriesOnlyYou => 'Visibles par vous deux seulement';
 
   @override
-  String get memoriesAdd => 'Add a memory';
+  String get memoriesAdd => 'Ajouter un souvenir';
 
   @override
-  String get memoriesEmptyTitle => 'Keep your first memory together.';
+  String get memoriesEmptyTitle => 'Gardez ensemble votre premier souvenir.';
 
   @override
   String get memoriesEmptyBody =>
-      'A photo, a few lines, a small day. Everything you keep here is seen only by the two of you.';
+      'Une photo, quelques lignes, une petite journée. Tout ce que vous gardez ici n’est visible que par vous deux.';
 
   @override
-  String get memoriesEmptyAction => 'Add your first memory';
+  String get memoriesEmptyAction => 'Ajouter votre premier souvenir';
 
   @override
-  String get memoriesLoadErrorTitle => 'Couldn\'t load your memories.';
+  String get memoriesLoadErrorTitle => 'Impossible de charger vos souvenirs.';
 
   @override
   String memoriesTileLabel(String title, String date) {
@@ -2405,7 +2426,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String memoryViewerPhotoLabel(int index, int total) {
-    return 'Photo $index of $total';
+    return 'Photo $index sur $total';
   }
 
   @override
@@ -2414,36 +2435,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get memoryOpenPhotos => 'Open the photos full screen';
+  String get memoryOpenPhotos => 'Ouvrir les photos en plein écran';
 
   @override
   String usSinceDate(String date) {
-    return 'Since $date';
+    return 'Depuis le $date';
   }
 
   @override
-  String get usUpcomingTitle => 'Coming up';
+  String get usUpcomingTitle => 'Bientôt';
 
   @override
-  String get usDatesEmptyTitle => 'Days worth remembering';
+  String get usDatesEmptyTitle => 'Des jours à ne pas oublier';
 
   @override
   String get usDatesEmptyBody =>
-      'Add birthdays, your anniversary and the days that are yours. They show up here as they come closer.';
+      'Ajoutez les anniversaires, votre anniversaire de couple et vos jours à vous. Ils apparaîtront ici à l’approche.';
 
   @override
-  String get usDatesEmptyAction => 'Add a date';
+  String get usDatesEmptyAction => 'Ajouter une date';
 
   @override
-  String get usDateAdd => 'New date';
+  String get usDateAdd => 'Nouvelle date';
 
   @override
   String usCountdownDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days to go',
-      one: 'day to go',
+      other: 'jours',
+      one: 'jour',
     );
     return '$_temp0';
   }
@@ -2453,8 +2474,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'months to go',
-      one: 'month to go',
+      other: 'mois',
     );
     return '$_temp0';
   }
@@ -2465,48 +2485,48 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get usMemoriesEmptyTitle => 'Your first memory will live here';
+  String get usMemoriesEmptyTitle => 'Votre premier souvenir vivra ici';
 
   @override
   String get usMemoriesEmptyBody =>
-      'A photo, a place, a sentence. What you keep is visible to the two of you only.';
+      'Une photo, un lieu, une phrase. Ce que vous gardez n’est visible que par vous deux.';
 
   @override
   String usInsightsAnsweredLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'questions answered together',
-      one: 'question answered together',
+      other: 'questions répondues ensemble',
+      one: 'question répondue ensemble',
     );
     return '$_temp0';
   }
 
   @override
   String get usInsightsEarly =>
-      'Answer a few more questions together and small notes about you two will appear here.';
+      'Répondez encore à quelques questions ensemble et de petites notes sur vous deux apparaîtront ici.';
 
   @override
-  String get timelineGuide => 'Journey';
+  String get timelineGuide => 'Parcours';
 
   @override
-  String get timelineAsk => 'Your own question';
+  String get timelineAsk => 'Votre propre question';
 
   @override
   String insightsMonthDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You both answered on $count days this month.',
-      one: 'You both answered on 1 day this month.',
-      zero: 'This month\'s first shared answer is waiting for you.',
+      other: 'Ce mois-ci, vous avez répondu tous les deux $count jours.',
+      one: 'Ce mois-ci, vous avez répondu tous les deux $count jour.',
+      zero: 'La première réponse commune du mois vous attend.',
     );
     return '$_temp0';
   }
 
   @override
   String insightsThemesThisMonth(String pack) {
-    return 'This month you talked most about $pack.';
+    return 'Ce mois-ci, vous avez surtout parlé de $pack.';
   }
 
   @override
@@ -2514,177 +2534,180 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You learned $count new things about each other.',
-      one: 'You learned 1 new thing about each other.',
+      other: 'Vous avez appris $count nouvelles choses l’un sur l’autre.',
+      one: 'Vous avez appris $count nouvelle chose l’un sur l’autre.',
     );
     return '$_temp0';
   }
 
   @override
-  String get savedUnsave => 'Remove from saved';
+  String get savedUnsave => 'Retirer des enregistrées';
 
   @override
-  String get savedRemoved => 'Removed from saved.';
+  String get savedRemoved => 'Retirée des enregistrées.';
 
   @override
-  String get savedUndo => 'Undo';
+  String get savedUndo => 'Annuler';
 
   @override
   String savedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count answers',
-      one: '1 answer',
+      other: '$count réponses',
+      one: '$count réponse',
     );
     return '$_temp0';
   }
 
   @override
-  String get savedOpen => 'Open the answers';
+  String get savedOpen => 'Ouvrir les réponses';
 
   @override
-  String get datesAnniversaryHint => 'Start date lives in Settings';
+  String get datesAnniversaryHint =>
+      'La date de début se trouve dans les Réglages';
 
   @override
   String datesDaysLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days to go',
-      one: 'day to go',
+      other: 'jours',
+      one: 'jour',
     );
     return '$_temp0';
   }
 
   @override
-  String get datesFieldKind => 'What kind of day?';
+  String get datesFieldKind => 'Quel genre de jour ?';
 
   @override
-  String get datesLater => 'Later';
+  String get datesLater => 'Plus tard';
 
   @override
-  String get datesNextUp => 'Next up';
+  String get datesNextUp => 'Prochain';
 
   @override
-  String get datesPastSection => 'Passed';
+  String get datesPastSection => 'Passées';
 
   @override
-  String get datesRecurringHint => 'When off, it\'s remembered once.';
+  String get datesRecurringHint =>
+      'Désactivé, on ne s’en souvient qu’une fois.';
 
   @override
-  String get datesThisMonth => 'This month';
+  String get datesThisMonth => 'Ce mois-ci';
 
   @override
-  String get datesTodayCheer => 'Today is your day.';
+  String get datesTodayCheer => 'Aujourd’hui, c’est votre jour.';
 
   @override
   String datesYearCount(int count) {
-    return 'Year $count';
+    return 'Année $count';
   }
 
   @override
   String get welcomeStoryBody1 =>
-      'One question a day, just for the two of you.';
+      'Une question par jour, rien que pour vous deux.';
 
   @override
-  String get welcomeStoryTitle2 => 'Answer on your own first.';
+  String get welcomeStoryTitle2 => 'Réponds d’abord seul·e.';
 
   @override
   String get welcomeStoryBody2 =>
-      'Your answer is sealed. No one sees it until your partner has written theirs too.';
+      'Ta réponse est scellée. Personne ne la voit avant que ta moitié ait écrit la sienne.';
 
   @override
-  String get welcomeStoryTitle3 => 'Then open them together.';
+  String get welcomeStoryTitle3 => 'Puis ouvrez-les ensemble.';
 
   @override
   String get welcomeStoryBody3 =>
-      'Once you\'ve both written, the answers open at the same moment. Laugh, be surprised, talk.';
+      'Quand vous avez écrit tous les deux, les réponses s’ouvrent au même instant. Riez, étonnez-vous, parlez.';
 
   @override
-  String get welcomeStoryTitle4 => 'Watch your story grow.';
+  String get welcomeStoryTitle4 => 'Faites grandir votre histoire.';
 
   @override
   String get welcomeStoryBody4 =>
-      'Answers, memories and the days that matter gather in one place that\'s yours.';
+      'Réponses, souvenirs et dates importantes se rassemblent en un seul endroit, le vôtre.';
 
   @override
   String welcomePage(int page, int total) {
-    return 'Story $page of $total';
+    return 'Histoire $page sur $total';
   }
 
   @override
-  String get onboardingNamePreview => 'This is how your partner will see you.';
+  String get onboardingNamePreview => 'C’est ainsi que ta moitié te verra.';
 
   @override
   String get onboardingDateEmpty =>
-      'Pick one and we\'ll show how many days you\'ve been together.';
+      'Choisis une date et on te montrera depuis combien de jours vous êtes ensemble.';
 
   @override
-  String get lockedWaitEyebrow => 'While you wait';
+  String get lockedWaitEyebrow => 'En attendant';
 
   @override
-  String get lockedWaitPlayTitle => 'A game together';
+  String get lockedWaitPlayTitle => 'Un jeu à deux';
 
   @override
   String get lockedWaitPlayBody =>
-      'Start a short round; they play when it\'s their turn.';
+      'Lance une petite manche ; ta moitié jouera quand ce sera son tour.';
 
   @override
-  String get lockedWaitMemoryTitle => 'Add a memory';
+  String get lockedWaitMemoryTitle => 'Ajoute un souvenir';
 
   @override
-  String get lockedWaitMemoryBody => 'Keep a photo from today in your story.';
+  String get lockedWaitMemoryBody =>
+      'Qu’une photo d’aujourd’hui reste dans votre histoire.';
 
   @override
-  String get premiumForBoth => 'One membership, for both of you.';
+  String get premiumForBoth => 'Un seul abonnement, pour vous deux.';
 
   @override
   String premiumForBothDetail(String name) {
-    return 'Nothing extra to pay for $name.';
+    return 'Rien de plus à payer pour $name.';
   }
 
   @override
   String get premiumForBothSolo =>
-      'When your partner joins, it opens for them too.';
+      'Quand ta moitié vous rejoindra, ce sera débloqué pour elle aussi.';
 
   @override
-  String get premiumFeaturesTitle => 'With Atcha+';
+  String get premiumFeaturesTitle => 'Avec Atcha+';
 
   @override
-  String get premiumFeatIdeas => 'Every date idea';
+  String get premiumFeatIdeas => 'Toutes les idées de rendez-vous';
 
   @override
-  String get premiumFeatIdeasDetail => 'At home, out, or apart';
+  String get premiumFeatIdeasDetail => 'À la maison, dehors ou à distance';
 
   @override
-  String get premiumMonthlyDetail => 'Renews every month';
+  String get premiumMonthlyDetail => 'Renouvelé chaque mois';
 
   @override
-  String get premiumYearlyDetail => 'Renews once a year';
+  String get premiumYearlyDetail => 'Renouvelé une fois par an';
 
   @override
-  String get premiumPendingTitle => 'Waiting for approval';
+  String get premiumPendingTitle => 'En attente de validation';
 
   @override
-  String get premiumErrorTitle => 'The purchase didn\'t go through';
+  String get premiumErrorTitle => 'L’achat n’a pas abouti';
 
   @override
-  String get premiumRestoreTitle => 'No subscription found';
+  String get premiumRestoreTitle => 'Aucun abonnement trouvé';
 
   @override
-  String get premiumSuccessEyebrow => 'Welcome';
+  String get premiumSuccessEyebrow => 'Bienvenue';
 
   @override
-  String get premiumActiveUnlocked => 'Open to you both';
+  String get premiumActiveUnlocked => 'Ouvert pour vous deux';
 
   @override
   String premiumActiveManagedBy(String name) {
-    return '$name manages the subscription.';
+    return '$name gère l’abonnement.';
   }
 
   @override
-  String get settingsHeaderEdit => 'Edit your profile';
+  String get settingsHeaderEdit => 'Modifier ton profil';
 
   @override
   String settingsCoupleNames(String you, String partner) {
@@ -2692,321 +2715,322 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settingsSectionRelationship => 'Your relationship';
+  String get settingsSectionRelationship => 'Votre relation';
 
   @override
-  String get settingsSectionAccount => 'Account';
+  String get settingsSectionAccount => 'Compte';
 
   @override
-  String get settingsNotifSummaryAsk => 'Not allowed yet';
+  String get settingsNotifSummaryAsk => 'Pas encore autorisées';
 
   @override
   String get settingsFlirtyExplain =>
-      'Your choice stays private. Your partner only finds out once you\'ve both turned it on; they never see that you turned it on alone.';
+      'Ton choix reste privé. Si l’un de vous les désactive, les questions coquines s’arrêtent pour vous deux.';
 
   @override
-  String get settingsFlirtyYou => 'You';
+  String get settingsFlirtyYou => 'Toi';
 
   @override
-  String get settingsFlirtyStateOn => 'On';
+  String get settingsFlirtyStateOn => 'Activées';
 
   @override
-  String get settingsFlirtyStateOff => 'Off';
+  String get settingsFlirtyStateOff => 'Désactivées';
 
   @override
-  String get settingsFlirtyStateHidden => 'Private';
+  String get settingsFlirtyStateHidden => 'Privé';
 
   @override
-  String get settingsLicenses => 'Licenses and credits';
+  String get settingsLicenses => 'Licences et remerciements';
 
   @override
-  String get settingsLicensesDetail => 'Fonts, artwork and open source';
+  String get settingsLicensesDetail => 'Polices, illustrations et open source';
 
   @override
   String get settingsPremiumTeaser =>
-      'All three of Today, every game and journey';
+      'Les trois d’Aujourd’hui, tous les jeux et parcours';
 
   @override
-  String get settingsPremiumActiveDetail => 'Open for you both';
+  String get settingsPremiumActiveDetail => 'Ouvert pour vous deux';
 
   @override
-  String get profileTitle => 'Your profile';
+  String get profileTitle => 'Ton profil';
 
   @override
-  String get profileAddPhoto => 'Add a photo';
+  String get profileAddPhoto => 'Ajouter une photo';
 
   @override
-  String get profileChangePhoto => 'Change photo';
+  String get profileChangePhoto => 'Changer de photo';
 
   @override
-  String get profileRemovePhoto => 'Remove photo';
+  String get profileRemovePhoto => 'Retirer la photo';
 
   @override
   String profilePhotoPrivacy(String name) {
-    return 'Only $name can see your photo.';
+    return 'Seul·e $name peut voir ta photo.';
   }
 
   @override
-  String get profilePhotoPrivacySolo =>
-      'Only your partner will see your photo.';
+  String get profilePhotoPrivacySolo => 'Seule ta moitié verra ta photo.';
 
   @override
   String get profilePhotoClean =>
-      'Location and other hidden details are removed from the photo before it\'s uploaded.';
+      'La position et les autres infos cachées sont retirées de la photo avant l’envoi.';
 
   @override
-  String get profileUploading => 'Uploading photo…';
+  String get profileUploading => 'Envoi de la photo…';
 
   @override
-  String get profilePhotoUpdated => 'Your photo is updated.';
+  String get profilePhotoUpdated => 'Ta photo est à jour.';
 
   @override
-  String get profilePhotoRemoved => 'Your photo is removed.';
+  String get profilePhotoRemoved => 'Ta photo a été retirée.';
 
   @override
   String get profilePhotoDenied =>
-      'Atcha HS can\'t reach your photos. You can allow it in your phone\'s settings.';
+      'Atcha HS n’a pas accès à tes photos. Tu peux l’autoriser dans les réglages de ton téléphone.';
 
   @override
   String get profilePhotoUnreadable =>
-      'This photo couldn\'t be opened. Try another one.';
+      'Impossible d’ouvrir cette photo. Essaie-en une autre.';
 
   @override
   String get profilePhotoTooLarge =>
-      'This photo is too large. Try a smaller one.';
+      'Cette photo est trop lourde. Essaie-en une plus petite.';
 
   @override
-  String get profileRemoveTitle => 'Remove your photo?';
+  String get profileRemoveTitle => 'Retirer ta photo ?';
 
   @override
-  String get profileRemoveBody => 'Your initial shows instead.';
+  String get profileRemoveBody => 'Ton initiale s’affichera à la place.';
 
   @override
-  String get profileRemoveConfirm => 'Remove';
+  String get profileRemoveConfirm => 'Retirer';
 
   @override
-  String get profilePhotoLabel => 'Your profile photo';
+  String get profilePhotoLabel => 'Ta photo de profil';
 
   @override
-  String get profileEditPhotoLabel => 'Edit your photo';
+  String get profileEditPhotoLabel => 'Modifier ta photo';
 
   @override
-  String get profileSectionAbout => 'About you';
+  String get profileSectionAbout => 'À propos de toi';
 
   @override
   String get notifLead =>
-      'Only what matters to you two. Everything else stays quiet.';
+      'Seulement ce qui compte pour vous deux. Le reste reste silencieux.';
 
   @override
-  String get notifGrantedTitle => 'On for this phone';
+  String get notifGrantedTitle => 'Activées sur ce téléphone';
 
   @override
-  String get notifGrantedDetail => 'Choose below which ones arrive.';
+  String get notifGrantedDetail =>
+      'Choisis ci-dessous celles que tu veux recevoir.';
 
   @override
   String get notifDeniedNote =>
-      'These wait until you allow notifications on the phone.';
+      'Ces choix attendent que tu autorises les notifications sur le téléphone.';
 
   @override
-  String get pushPromptEyebrow => 'Answers revealed';
+  String get pushPromptEyebrow => 'Réponses dévoilées';
 
   @override
-  String get connectedNextEyebrow => 'Waiting for you now';
+  String get connectedNextEyebrow => 'Ce qui vous attend maintenant';
 
   @override
-  String get connectedNextDaily => 'Today\'s question is waiting for you both';
+  String get connectedNextDaily =>
+      'La question du jour vous attend tous les deux';
 
   @override
-  String get connectedNextPlay => 'Games to play together are open';
+  String get connectedNextPlay => 'Les jeux à deux sont ouverts';
 
   @override
-  String get connectedNextUs => 'Your memories and dates will gather in Us';
+  String get connectedNextUs =>
+      'Vos souvenirs et vos dates se rassembleront dans Nous';
 
   @override
-  String get settingsSectionAppearance => 'Appearance';
+  String get settingsSectionAppearance => 'Apparence';
 
   @override
-  String get settingsThemeRed => 'Burgundy';
+  String get settingsThemeRed => 'Bordeaux';
 
   @override
-  String get settingsThemeRedDetail => 'Night wine, rose and ivory';
+  String get settingsThemeRedDetail => 'Vin du soir, rose et ivoire';
 
   @override
-  String get settingsThemeYellow => 'Sunlight';
+  String get settingsThemeYellow => 'Soleil';
 
   @override
-  String get settingsThemeYellowDetail => 'Honey, peach and cream';
+  String get settingsThemeYellowDetail => 'Miel, pêche et crème';
 
   @override
-  String get settingsThemeNote => 'Changes on this device only.';
+  String get settingsThemeNote => 'Change seulement sur cet appareil.';
 
   @override
-  String get legalPrivacy => 'Privacy Policy';
+  String get legalPrivacy => 'Politique de confidentialité';
 
   @override
-  String get legalTerms => 'Terms of Use';
+  String get legalTerms => 'Conditions d’utilisation';
 
   @override
-  String get connectedSharedSpace => 'You now share one space.';
+  String get connectedSharedSpace => 'Vous partagez désormais le même espace.';
 
   @override
   String get authServerFailed =>
-      'We couldn\'t send the code just now. Try again in a few minutes.';
+      'Impossible d’envoyer le code pour le moment. Réessaie dans quelques minutes.';
 
   @override
-  String get gameStartMixed => 'Start mixed';
+  String get gameStartMixed => 'Lancer en mélangé';
 
   @override
   String gameStartWithTheme(String theme) {
-    return 'Start · $theme';
+    return 'Lancer · $theme';
   }
 
   @override
-  String get gameThemeOptional => 'Topic';
+  String get gameThemeOptional => 'Thème';
 
   @override
-  String get premiumPrivateBeta => 'Private beta access';
+  String get premiumPrivateBeta => 'Accès bêta privé';
 
   @override
-  String get navExplore => 'Explore';
+  String get navExplore => 'Explorer';
 
   @override
-  String get navDiscuss => 'Talk';
+  String get navDiscuss => 'Parler';
 
   @override
-  String get navTimeline => 'History';
+  String get navTimeline => 'Historique';
 
   @override
   String reactionChipSemantics(String emoji, int count, String who) {
-    return '$emoji, $count: $who';
+    return '$emoji, $count : $who';
   }
 
   @override
-  String get reactionAdd => 'Add a reaction';
+  String get reactionAdd => 'Ajouter une réaction';
 
   @override
-  String get reactionPickerTitle => 'Pick a reaction';
+  String get reactionPickerTitle => 'Choisis une réaction';
 
   @override
-  String get reactionTypeHint => 'Type any other emoji';
+  String get reactionTypeHint => 'Tape n’importe quel autre emoji';
 
   @override
-  String get reactionGroupLove => 'Love';
+  String get reactionGroupLove => 'Amour';
 
   @override
-  String get reactionGroupLaugh => 'Laughs';
+  String get reactionGroupLaugh => 'Rires';
 
   @override
-  String get reactionGroupFeel => 'Feelings';
+  String get reactionGroupFeel => 'Émotions';
 
   @override
-  String get reactionGroupThink => 'Thinking';
+  String get reactionGroupThink => 'Pensif';
 
   @override
-  String get reactionGroupHands => 'Hands';
+  String get reactionGroupHands => 'Mains';
 
   @override
-  String get reactionGroupParty => 'Celebrate';
+  String get reactionGroupParty => 'Fête';
 
   @override
-  String get reactionGroupThings => 'Little things';
+  String get reactionGroupThings => 'Petites choses';
 
   @override
-  String get discussNotFoundTitle => 'This conversation isn\'t here anymore';
+  String get discussNotFoundTitle => 'Cette discussion n’est plus là';
 
   @override
   String get discussNotFoundBody =>
-      'It may have been removed, or it is no longer in your shared space.';
+      'Elle a peut-être été retirée ou ne fait plus partie de votre espace commun.';
 
   @override
   String get discussAnswerFirst =>
-      'Answer first. Then you\'ll see both answers and your conversation here.';
+      'Réponds d’abord. Ensuite, tu verras ici vos deux réponses et votre discussion.';
 
   @override
-  String get discussAnswerAction => 'Answer';
+  String get discussAnswerAction => 'Répondre';
 
   @override
-  String get discussKindDaily => 'Question of the day';
+  String get discussKindDaily => 'Question du jour';
 
   @override
-  String get discussKindCustom => 'Your question';
+  String get discussKindCustom => 'Votre question';
 
   @override
-  String get discussKindGuide => 'Journey';
+  String get discussKindGuide => 'Parcours';
 
   @override
   String get discussKindQuiz => 'Quiz';
 
   @override
-  String get discussKindGame => 'Game';
+  String get discussKindGame => 'Jeu';
 
   @override
   String discussPartnerPending(String name) {
-    return '$name hasn\'t answered yet';
+    return '$name n’a pas encore répondu';
   }
 
   @override
-  String get discussPartnerPendingShort => 'waiting';
+  String get discussPartnerPendingShort => 'en attente';
 
   @override
-  String get discussSame => 'You\'re on the same page';
+  String get discussSame => 'Vous êtes sur la même longueur d’onde';
 
   @override
-  String get discussDifferent => 'You chose differently';
+  String get discussDifferent => 'Choix différents';
 
   @override
-  String get discussThreadEmpty =>
-      'Nobody has written yet. Say the first word.';
+  String get discussThreadEmpty => 'Personne n’a encore écrit. Lance-toi.';
 
   @override
-  String get discussToday => 'Today';
+  String get discussToday => 'Aujourd’hui';
 
   @override
-  String get discussYesterday => 'Yesterday';
+  String get discussYesterday => 'Hier';
 
   @override
-  String get discussThreadLabel => 'Conversation';
+  String get discussThreadLabel => 'Discussion';
 
   @override
-  String get discussRetry => 'Send again';
+  String get discussRetry => 'Renvoyer';
 
   @override
-  String get discussFailedRetry => 'Not sent · Try again';
+  String get discussFailedRetry => 'Non envoyé · Réessayer';
 
   @override
-  String get discussSending => 'Sending…';
+  String get discussSending => 'Envoi…';
 
   @override
-  String get discussSend => 'Send';
+  String get discussSend => 'Envoyer';
 
   @override
-  String get discussSaved => 'Saved';
+  String get discussSaved => 'Enregistrées';
 
   @override
   String get discussSubtitle =>
-      'What you answered together, and what you said about it.';
+      'Ce à quoi vous avez répondu ensemble, et ce que vous en avez dit.';
 
   @override
-  String get discussFilterAll => 'All';
+  String get discussFilterAll => 'Tout';
 
   @override
   String get discussFilterQuestions => 'Questions';
 
   @override
-  String get discussFilterQuizzes => 'Quizzes';
+  String get discussFilterQuizzes => 'Quiz';
 
   @override
-  String get discussFilterGames => 'Games';
+  String get discussFilterGames => 'Jeux';
 
   @override
-  String get discussEmptyTitle => 'Nothing here yet';
+  String get discussEmptyTitle => 'Rien ici pour l’instant';
 
   @override
   String get discussEmptyBody =>
-      'Answer today\'s question and it shows up here, ready to talk about.';
+      'Répondez à la question du jour : elle apparaîtra ici, prête à en parler.';
 
   @override
-  String get discussEmptyFilteredBody => 'Nothing of this kind yet.';
+  String get discussEmptyFilteredBody => 'Rien de ce type pour l’instant.';
 
   @override
   String discussMessageCount(int count) {
@@ -3014,455 +3038,461 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages',
-      one: '1 message',
+      one: '$count message',
     );
     return '$_temp0';
   }
 
   @override
-  String get todayQuizLabel => 'Today\'s quiz';
+  String get todayQuizLabel => 'Quiz du jour';
 
   @override
-  String get todayGameLabel => 'Today\'s game';
+  String get todayGameLabel => 'Jeu du jour';
 
   @override
   String todayRoundWaiting(String name) {
-    return 'Waiting for $name';
+    return 'En attente de $name';
   }
 
   @override
-  String get todayRoundDone => 'Results open';
+  String get todayRoundDone => 'Résultats ouverts';
 
   @override
   String get todayRoundNeedsPartner =>
-      'Once your partner joins, a quiz and a game wait here every day.';
+      'Quand ta moitié vous aura rejoints, un quiz et un jeu vous attendront ici chaque jour.';
 
   @override
   String get todayRoundNone =>
-      'Couldn\'t be prepared today. There\'s more in Explore.';
+      'Rien n’a pu être préparé aujourd’hui. Il y a plus dans Explorer.';
 
   @override
   String get introSideBySide =>
-      'You each answer for yourselves, then see them side by side.';
+      'Chacun répond pour soi ; à la fin, vous voyez tout côte à côte.';
 
   @override
-  String get exploreQuizzesTitle => 'Quizzes';
+  String get exploreQuizzesTitle => 'Quiz';
 
   @override
   String get exploreQuizzesSubtitle =>
-      'Five questions about yourselves, side by side at the end.';
+      'Cinq questions chacun. À la fin, vos réponses côte à côte.';
 
   @override
-  String get exploreGamesTitle => 'Games';
+  String get exploreGamesTitle => 'Jeux';
 
   @override
   String get exploreGamesSubtitle =>
-      'Five quick picks each. Are you on the same side?';
+      'Cinq choix rapides. Serez-vous du même côté ?';
 
   @override
   String get bizPremiumTitle => 'Atcha+';
 
   @override
-  String get bizPremiumActive => 'On for both of you.';
+  String get bizPremiumActive => 'Actif pour vous deux.';
 
   @override
-  String get bizPremiumUpsell => 'All three of Today, all of Keşfet.';
+  String get bizPremiumUpsell => 'Les trois d’Aujourd’hui, tout Explorer.';
 
   @override
-  String get todayQuestionLabel => 'Today\'s Question';
+  String get todayQuestionLabel => 'Question du jour';
 
   @override
-  String get roundPrevious => 'Previous';
+  String get roundPrevious => 'Précédent';
 
   @override
-  String get roundSkip => 'Skip';
+  String get roundSkip => 'Passer';
 
   @override
-  String get roundFinish => 'Finish';
+  String get roundFinish => 'Terminer';
 
   @override
-  String get roundSkippedTitle => 'Some questions are unanswered';
+  String get roundSkippedTitle => 'Certaines questions sont sans réponse';
 
   @override
   String roundSkippedBody(int count) {
-    return 'You skipped $count questions. Finish anyway?';
+    return 'Tu as passé $count questions. Terminer quand même ?';
   }
 
   @override
-  String get roundReturn => 'Go back';
+  String get roundReturn => 'Revenir';
 
   @override
-  String get memoryConversation => 'Talk about this memory';
+  String get memoryConversation => 'Parlez de ce souvenir';
 
   @override
   String get settingsNotifMessages => 'Messages';
 
   @override
-  String get settingsNotifMemories => 'Memories';
+  String get settingsNotifMemories => 'Souvenirs';
 
   @override
-  String get settingsNotifReactions => 'Reactions';
+  String get settingsNotifReactions => 'Réactions';
 
   @override
-  String get discussOlderMessages => 'Older messages';
+  String get discussOlderMessages => 'Messages précédents';
 
   @override
-  String get memoriesOlder => 'Older memories';
+  String get memoriesOlder => 'Souvenirs précédents';
 
   @override
-  String get messageComposerHint => 'Write a message…';
+  String get messageComposerHint => 'Écris un message…';
 
   @override
   String todayQuizInvitation(String topic) {
-    return '$topic · Little discoveries';
+    return '$topic · Petites découvertes';
   }
 
   @override
   String todayGameInvitation(String topic) {
-    return '$topic · Go with your heart';
+    return '$topic · Suis ton cœur';
   }
 
   @override
-  String get settingsNotifReminderHour => 'Reminder time';
+  String get settingsNotifReminderHour => 'Heure du rappel';
 
   @override
   String settingsNotifReminderAt(String hour) {
-    return '$hour:00';
+    return '$hour h';
   }
 
   @override
-  String get waitingRoomTitle => 'Your side is done';
+  String get waitingRoomTitle => 'Ta part est faite';
 
   @override
   String waitingRoomBody(String name) {
-    return 'When $name joins, your answers open together. Meanwhile:';
+    return 'Quand $name vous rejoindra, vos réponses s’ouvriront ensemble. En attendant :';
   }
 
   @override
   String get waitingRoomBodyAnonymous =>
-      'When your partner joins, your answers open together. Meanwhile:';
+      'Quand ta moitié vous rejoindra, vos réponses s’ouvriront ensemble. En attendant :';
 
   @override
   String get waitingRoomAnswerFirst =>
-      'Leave your own answer to today\'s question first; it opens together when your partner joins.';
+      'Laisse d’abord ta réponse à la question du jour ; elle s’ouvrira avec celle de ta moitié quand elle vous rejoindra.';
 
   @override
-  String get waitingRoomShare => 'Share your invite';
+  String get waitingRoomShare => 'Partager ton invitation';
 
   @override
-  String get waitingRoomIdea => 'Save a date idea';
+  String get waitingRoomIdea => 'Enregistrer une idée de rendez-vous';
 
   @override
-  String get waitingRoomDate => 'Add your start date or a special day';
+  String get waitingRoomDate =>
+      'Ajouter votre date de début ou un jour spécial';
 
   @override
-  String get dailySkip => 'Skip this question';
+  String get dailySkip => 'Passer cette question';
 
   @override
-  String get dailySkipTitle => 'Skip this one?';
+  String get dailySkipTitle => 'On passe celle-ci ?';
 
   @override
   String get dailySkipBody =>
-      'A new question takes its place for both of you. You can skip one question a day.';
+      'Une nouvelle question prend sa place pour vous deux. Vous pouvez passer une question par jour.';
 
   @override
-  String get dailySkipAnother => 'Show another question';
+  String get dailySkipAnother => 'Afficher une autre question';
 
   @override
-  String get dailySkipNotForUs => 'Not for us';
+  String get dailySkipNotForUs => 'Pas pour nous';
 
   @override
   String get dailySkipNotForUsDetail =>
-      'It won\'t come back to you, and our content team will see it.';
+      'Elle ne vous reviendra plus, et notre équipe contenu en sera informée.';
 
   @override
   String get failureAlreadyAnswered =>
-      'Someone already answered this one, so it can\'t be skipped.';
+      'Quelqu’un a déjà répondu à cette question, impossible de la passer.';
 
   @override
   String get failureSkipLimit =>
-      'You already skipped a question today. A new one comes tomorrow.';
+      'Vous avez déjà passé une question aujourd’hui. Une nouvelle arrive demain.';
 
   @override
   String get failureNotToday =>
-      'This is no longer today\'s question. Refresh the page.';
+      'Ce n’est plus la question du jour. Actualise la page.';
 
   @override
   String get failureQuestionChanged =>
-      'Today\'s question just changed. Go back to see the new one.';
+      'La question du jour vient de changer. Reviens en arrière pour voir la nouvelle.';
 
   @override
-  String get whyTitle => 'Why this question?';
+  String get whyTitle => 'Pourquoi cette question ?';
 
   @override
   String whyConstructBody(String construct) {
     String _temp0 = intl.Intl.selectLogic(construct, {
-      'curiosity': 'A small, curious question to get to know each other again.',
-      'self_disclosure': 'Sharing a small piece of yourself; when it goes both ways it can build closeness.',
-      'responsiveness': 'What matters is less the answer than how it is received: being heard and understood.',
-      'capitalization': 'Growing something good together makes the good moments more visible.',
-      'appreciation': 'Putting the small kindnesses you notice into words.',
-      'self_expansion': 'Imagining or trying new, exciting things together.',
-      'empathic_accuracy': 'Guess what your partner will say, then ask. The point is curiosity, not being right.',
-      'repair': 'Talking about how you find your way back to each other after tension.',
-      'shared_meaning':
-          'Talking about your dreams, rituals and what makes you “us”.',
+      'curiosity':
+          'Une petite question curieuse pour réapprendre à vous connaître.',
+      'self_disclosure': 'Partager un petit morceau de toi ; quand c’est réciproque, ça peut rapprocher.',
+      'responsiveness': 'Ce qui compte, c’est moins la réponse que la façon dont elle est accueillie : être écouté·e et compris·e.',
+      'capitalization': 'Fêter ensemble une bonne chose rend les beaux moments plus visibles.',
+      'appreciation':
+          'Mettre des mots sur les petites attentions que tu remarques.',
+      'self_expansion':
+          'Imaginer ou essayer ensemble des choses nouvelles et excitantes.',
+      'empathic_accuracy': 'Devine ce que ta moitié va dire, puis demande. Le but, c’est la curiosité, pas d’avoir raison.',
+      'repair':
+          'Parler de la façon dont vous vous retrouvez après une tension.',
+      'shared_meaning': 'Parler de vos rêves, de vos rituels et de ce qui fait votre « nous ».',
       'family_boundaries':
-          'Talking about the “us” you build between two families.',
-      'play': 'Laughing and having fun together is part of a relationship too.',
+          'Parler du « nous » que vous construisez entre deux familles.',
+      'play': 'Rire et s’amuser ensemble fait aussi partie d’une relation.',
       'sexual_communication':
-          'Being able to talk about intimacy with ease and respect.',
-      'other': 'A small, curious question to get to know each other again.',
+          'Pouvoir parler d’intimité avec aisance et respect.',
+      'other':
+          'Une petite question curieuse pour réapprendre à vous connaître.',
     });
     return '$_temp0';
   }
 
   @override
   String get whyNoEvidence =>
-      'We didn\'t tie this one to research; it\'s here for talk and fun.';
+      'Nous n’avons pas relié cette question à une étude ; elle est là pour discuter et se faire plaisir.';
 
   @override
   String revealBridge(String followup) {
     String _temp0 = intl.Intl.selectLogic(followup, {
-      'capitalize': 'Grow the good news: what was the best part?',
-      'validate':
-          'Before solving anything: say what you understood in one sentence.',
-      'curiosity': 'Curious why they picked that?',
-      'action': 'Want to turn this into one small step this week?',
+      'capitalize':
+          'Savourez la bonne nouvelle : quel a été le meilleur moment ?',
+      'validate': 'Avant de résoudre quoi que ce soit : dis en une phrase ce que tu as compris.',
+      'curiosity': 'Curieux·se de savoir pourquoi ce choix ?',
+      'action': 'Envie d’en faire un petit pas cette semaine ?',
       'other': '',
     });
     return '$_temp0';
   }
 
   @override
-  String get microUnderstood => 'I hear you';
+  String get microUnderstood => 'Je te comprends';
 
   @override
-  String get microDidntKnow => 'I didn\'t know that';
+  String get microDidntKnow => 'Je ne le savais pas';
 
   @override
-  String get microCurious => 'Tell me more';
+  String get microCurious => 'Dis-m’en plus';
 
   @override
-  String get microFeelsGood => 'That felt good';
+  String get microFeelsGood => 'Ça m’a fait du bien';
 
   @override
-  String get microSent => 'Sent to your conversation';
+  String get microSent => 'Envoyé dans votre discussion';
 
   @override
-  String get settingsSafety => 'Support and safety';
+  String get settingsSafety => 'Aide et sécurité';
 
   @override
   String get safetyLead =>
-      'Atcha HS is not therapy or counselling. The questions are there to start conversations; they don\'t score or diagnose your relationship.';
+      'Atcha HS n’est ni une thérapie ni un service de conseil. Les questions servent à lancer des discussions ; elles ne notent pas votre relation et ne posent aucun diagnostic.';
 
   @override
-  String get safetyHelpTitle => 'If you don\'t feel safe';
+  String get safetyHelpTitle => 'Si tu ne te sens pas en sécurité';
 
   @override
   String get safetyHelpBody =>
-      'If you face pressure, threats or violence in your relationship, you are not alone. Your partner can\'t see that you opened this screen; no notification is sent.';
+      'Si tu subis des pressions, des menaces ou des violences dans ta relation, tu n’es pas seul·e. Ta moitié ne peut pas voir que tu as ouvert cet écran ; aucune notification n’est envoyée.';
 
   @override
-  String get safety112 => '112 Emergency';
+  String get safety112 => '112 Urgences';
 
   @override
-  String get safety112Detail => 'When life is at risk or there is violence';
+  String get safety112Detail => 'En cas de danger de mort ou de violence';
 
   @override
   String get safetyAlo183 => 'ALO 183';
 
   @override
   String get safetyAlo183Detail =>
-      'Social support line for families, women, children and people with disabilities';
+      'Ligne d’aide sociale pour les familles, les femmes, les enfants et les personnes handicapées';
 
   @override
   String get safetyKades => 'KADES';
 
   @override
   String get safetyKadesDetail =>
-      'Women\'s emergency support app; find “KADES” in your app store.';
+      'Appli d’urgence pour les femmes ; à chercher sous « KADES » dans ton store.';
 
   @override
-  String get safetyCall => 'Call';
+  String get safetyCall => 'Appeler';
 
   @override
   String get safetyProfessional =>
-      'For the things that are hard for you, talking to a psychologist or a couples counsellor can be a good step.';
+      'Pour ce qui est difficile, parler à un·e psychologue ou à un·e thérapeute de couple peut être une bonne étape.';
 
   @override
-  String get safetyQuickExit => 'Leave quickly';
+  String get safetyQuickExit => 'Sortir vite';
 
   @override
-  String get premiumFreeTitle => 'Always free';
+  String get premiumFreeTitle => 'Toujours gratuit';
 
   @override
   String get premiumFreeList =>
-      'One of Today\'s experiences every day · Konuş and all your conversations · Memories and photos · On this day · Important days and your plans · Personalization · Safety and account settings · Exporting your data';
+      'Une expérience d’Aujourd’hui chaque jour · Parler et toutes vos discussions · Souvenirs et photos · Jour pour jour · Dates importantes et vos projets · Personnalisation · Sécurité et réglages du compte · Export de tes données';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
-    return '$price in total, once a year. Start today and it renews on $date; with a free trial, the first payment comes after the trial.';
+    return '$price au total, une fois par an. Si tu commences aujourd’hui, il se renouvelle le $date ; avec un essai gratuit, le premier paiement arrive après l’essai.';
   }
 
   @override
   String premiumMonthlyRenewal(String price, String date) {
-    return '$price, once a month. Start today and it renews on $date.';
+    return '$price, une fois par mois. Si tu commences aujourd’hui, il se renouvelle le $date.';
   }
 
   @override
-  String get ideasNoneTitle => 'No ideas to show right now.';
+  String get ideasNoneTitle => 'Aucune idée à afficher pour l’instant.';
 
   @override
   String get ideasNoneMessage =>
-      'Ideas will be here soon. Check back in a little while.';
+      'Les idées arrivent bientôt. Reviens dans un petit moment.';
 
   @override
-  String get ideasShelfError => 'Couldn\'t load the date ideas.';
+  String get ideasShelfError =>
+      'Impossible de charger les idées de rendez-vous.';
 
   @override
-  String get ideasShelfEmpty => 'No date ideas to show right now.';
+  String get ideasShelfEmpty => 'Aucune idée de rendez-vous pour l’instant.';
 
   @override
-  String get planMake => 'Make it a plan';
+  String get planMake => 'En faire un projet';
 
   @override
-  String get planOpen => 'Open your plan';
+  String get planOpen => 'Ouvrir votre projet';
 
   @override
-  String get planEditTitle => 'Your plan';
+  String get planEditTitle => 'Votre projet';
 
   @override
   String get planEditLead =>
-      'All optional. Add what you know; the rest can wait.';
+      'Tout est facultatif. Ajoutez ce que vous savez ; le reste peut attendre.';
 
   @override
-  String get planVenueLabel => 'Place';
+  String get planVenueLabel => 'Lieu';
 
   @override
-  String get planVenueHint => 'Add a place: a café, a park, at home…';
+  String get planVenueHint => 'Ajoute un lieu : un café, un parc, à la maison…';
 
   @override
-  String get planWhenLabel => 'When?';
+  String get planWhenLabel => 'Quand ?';
 
   @override
-  String get planWhenDate => 'Pick a day';
+  String get planWhenDate => 'Choisir un jour';
 
   @override
-  String get planWhenThisWeek => 'This week';
+  String get planWhenThisWeek => 'Cette semaine';
 
   @override
-  String get planWhenThisWeekend => 'This weekend';
+  String get planWhenThisWeekend => 'Ce week-end';
 
   @override
-  String get planWhenNextWeek => 'Next week';
+  String get planWhenNextWeek => 'La semaine prochaine';
 
   @override
-  String get planDatePickerTitle => 'Which day?';
+  String get planDatePickerTitle => 'Quel jour ?';
 
   @override
   String get planPhotoLabel => 'Photo';
 
   @override
-  String get planPhotoAdd => 'Add a photo';
+  String get planPhotoAdd => 'Ajouter une photo';
 
   @override
-  String get planPhotoReplace => 'Replace';
+  String get planPhotoReplace => 'Remplacer';
 
   @override
-  String get planPhotoRemove => 'Remove';
+  String get planPhotoRemove => 'Retirer';
 
   @override
-  String get planPhotoSemantics => 'Your plan\'s photo';
+  String get planPhotoSemantics => 'La photo de votre projet';
 
   @override
-  String get planRemindLabel => 'Remind us the day before';
+  String get planRemindLabel => 'Nous le rappeler la veille';
 
   @override
   String get planBroadNote =>
-      'Pick the exact day and we\'ll remind you the day before.';
+      'Choisissez le jour exact et on vous le rappellera la veille.';
 
   @override
-  String get planSave => 'Save the plan';
+  String get planSave => 'Enregistrer le projet';
 
   @override
-  String get planEyebrow => 'Your plan';
+  String get planEyebrow => 'Votre projet';
 
   @override
-  String get planEdit => 'Edit';
+  String get planEdit => 'Modifier';
 
   @override
   String get planNoDetails =>
-      'Saved, nothing more yet. Add a day, a place or a photo if you like.';
+      'Enregistré, rien de plus pour l’instant. Ajoutez un jour, un lieu ou une photo si vous voulez.';
 
   @override
-  String get planRemindOn => 'Reminder the day before';
+  String get planRemindOn => 'Rappel la veille';
 
   @override
-  String get planRemindOff => 'No reminder';
+  String get planRemindOff => 'Pas de rappel';
 
   @override
-  String get planPast => 'This plan\'s time has passed.';
+  String get planPast => 'La date de ce projet est passée.';
 
   @override
   String get planMissingNotice =>
-      'That plan is gone. Here are your date ideas.';
+      'Ce projet n’existe plus. Voici vos idées de rendez-vous.';
 
   @override
-  String get planForget => 'Remove the plan';
+  String get planForget => 'Retirer le projet';
 
   @override
-  String get planForgetConfirmTitle => 'Remove this plan?';
+  String get planForgetConfirmTitle => 'Retirer ce projet ?';
 
   @override
   String get planForgetConfirmBody =>
-      'The idea leaves your saved ones; the place, day and photo you added are deleted.';
+      'L’idée quitte vos enregistrées ; le lieu, le jour et la photo que vous avez ajoutés sont supprimés.';
 
   @override
-  String get planShelfTitle => 'Your plans';
+  String get planShelfTitle => 'Vos projets';
 
   @override
   String get togetherKindQuiz => 'Quiz';
 
   @override
-  String get togetherKindGame => 'Game';
+  String get togetherKindGame => 'Jeu';
 
   @override
-  String get togetherKindGuide => 'Journey';
+  String get togetherKindGuide => 'Parcours';
 
   @override
   String togetherPartnerStarted(String name) {
-    return '$name started it · Your turn';
+    return '$name a commencé · À toi';
   }
 
   @override
-  String get togetherYouStarted => 'Pick up where you left off';
+  String get togetherYouStarted => 'Reprends là où tu en étais';
 
   @override
   String togetherPartnerNext(String name) {
-    return 'You\'re done · $name is next';
+    return 'Tu as fini · Au tour de $name';
   }
 
   @override
-  String get togetherResultsReady => 'Answers are ready to open';
+  String get togetherResultsReady => 'Les réponses sont prêtes à être ouvertes';
 
   @override
   String togetherSemantics(String kind, String title, String status) {
-    return '$kind: $title. $status';
+    return '$kind : $title. $status';
   }
 
   @override
-  String get guideHowTitle => 'How it works';
+  String get guideHowTitle => 'Comment ça marche';
 
   @override
   String guideHowAnswers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You each answer $count questions on your own.',
-      one: 'You each answer one question on your own.',
+      other: 'Chacun répond seul à $count questions.',
+      one: 'Chacun répond seul à une question.',
     );
-    return '$_temp0 The answers open together once you both have.';
+    return '$_temp0 Les réponses s’ouvrent ensemble une fois que vous avez répondu tous les deux.';
   }
 
   @override
@@ -3470,376 +3500,382 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count steps you do together:',
-      one: 'One step you do together:',
+      other: '$count étapes à faire ensemble :',
+      one: 'Une étape à faire ensemble :',
     );
-    return '$_temp0 side by side or on a call, talking.';
+    return '$_temp0 côte à côte ou en appel, en discutant.';
   }
 
   @override
   String guideHowTime(int minutes) {
-    return 'About $minutes minutes in all. Pause any time and pick it up later.';
+    return 'Environ $minutes minutes au total. Faites une pause quand vous voulez et reprenez plus tard.';
   }
 
   @override
   String get guideHowDone =>
-      'It\'s complete once both your answers are open, and it stays in Konuş.';
+      'Le parcours est terminé quand vos deux réponses sont ouvertes, et il reste dans Parler.';
 
   @override
   String guideAnswerInstruction(String name) {
-    return 'Write your own answer. $name can\'t see it yet; it opens once you\'ve both answered.';
+    return 'Écris ta propre réponse. $name ne peut pas encore la voir ; elle s’ouvre quand vous avez répondu tous les deux.';
   }
 
   @override
   String guidePartnerNotStarted(String name) {
-    return '$name hasn\'t started yet';
+    return '$name n’a pas encore commencé';
   }
 
   @override
   String guidePartnerAnswering(String name, int done, int total) {
-    return '$name is answering · $done/$total';
+    return '$name est en train de répondre · $done/$total';
   }
 
   @override
   String guidePartnerDone(String name) {
-    return '$name finished their answers';
+    return '$name a terminé ses réponses';
   }
 
   @override
-  String get discussUnreadSemantics => 'New message';
+  String get discussUnreadSemantics => 'Nouveau message';
 
   @override
-  String get premiumFeatToday => 'All of Today';
+  String get premiumFeatToday => 'Tout Aujourd’hui';
 
   @override
-  String get premiumFeatTodayDetail => 'Question, quiz and game, every day';
+  String get premiumFeatTodayDetail =>
+      'Question, quiz et jeu : les trois, chaque jour';
 
   @override
-  String get premiumFeatExplore => 'All of Keşfet';
+  String get premiumFeatExplore => 'Tout Explorer';
 
   @override
   String get premiumFeatExploreDetail =>
-      'Every game, quiz and journey, and your own questions';
+      'Tous les jeux, quiz et parcours, et vos propres questions';
 
   @override
-  String get premiumFeatNew => 'New Atcha+ content';
+  String get premiumFeatNew => 'Nouveaux contenus Atcha+';
 
   @override
-  String get premiumFeatNewDetail => 'New topics and journeys as they arrive';
+  String get premiumFeatNewDetail =>
+      'De nouveaux thèmes et parcours au fil de l’eau';
 
   @override
   String get atchaPlus => 'Atcha+';
 
   @override
-  String get todayLockedStatus => 'Opens with Atcha+';
+  String get todayLockedStatus => 'Avec Atcha+';
 
   @override
   String todayLockedSemantics(String title) {
-    return '$title. Needs Atcha+. Tap to see Atcha+.';
+    return '$title. Nécessite Atcha+. Touche pour voir Atcha+.';
   }
 
   @override
   String get todayFreeNote =>
-      'One is open for you today; all three with Atcha+.';
+      'Une est ouverte pour vous aujourd’hui ; les trois avec Atcha+.';
 
   @override
-  String get exploreLockedTitle => 'Keşfet opens with Atcha+';
+  String get exploreLockedTitle => 'Explorer se débloque avec Atcha+';
 
   @override
   String get exploreLockedBody =>
-      'Games, quizzes, journeys and date ideas open for both of you with Atcha+. You can look around here.';
+      'Jeux, quiz, parcours et idées de rendez-vous s’ouvrent pour vous deux avec Atcha+. Vous pouvez jeter un œil ici.';
 
   @override
   String previewPaywallNote(String date) {
-    return 'Your three-day welcome access ends $date. After that one of Today stays open; with Atcha+, everything does.';
+    return 'Votre accès de bienvenue de trois jours se termine le $date. Ensuite, une d’Aujourd’hui reste ouverte ; avec Atcha+, tout.';
   }
 
   @override
-  String get previewTitle => 'Welcome access is on';
+  String get previewTitle => 'Accès de bienvenue actif';
 
   @override
-  String get personalizationTitle => 'For you';
+  String get personalizationTitle => 'Pour vous';
 
   @override
   String get personalizationLead =>
-      'A few optional preferences. Both partners shape suggestions, with room for other topics.';
+      'Quelques préférences facultatives. Vos choix à tous les deux orientent les suggestions, avec de la place pour d’autres thèmes.';
 
   @override
-  String get personalizationStage => 'Your relationship right now';
+  String get personalizationStage => 'Votre relation en ce moment';
 
   @override
-  String get personalizationOptional => 'Optional; change these anytime.';
+  String get personalizationOptional =>
+      'Facultatif ; modifiable à tout moment.';
 
   @override
-  String get stageDiscovering => 'We just started';
+  String get stageDiscovering => 'On vient de commencer';
 
   @override
-  String get stageEstablished => 'Together for a long time';
+  String get stageEstablished => 'Ensemble depuis longtemps';
 
   @override
-  String get stageCommitted => 'Engaged / married';
+  String get stageCommitted => 'Fiancés / mariés';
 
   @override
-  String get stageLongDistance => 'Long distance';
+  String get stageLongDistance => 'À distance';
 
   @override
-  String get personalizationTopics => 'Topics you are curious about';
+  String get personalizationTopics => 'Les thèmes qui t’intriguent';
 
   @override
   String get personalizationTopicsNote =>
-      'Up to six topics. Your individual choices stay private.';
+      'Jusqu’à six thèmes. Tes choix ne sont pas montrés un par un à ta moitié.';
 
   @override
-  String get personalizationSaved => 'Preferences saved.';
+  String get personalizationSaved => 'Préférences enregistrées.';
 
   @override
-  String get memoryResurfacingTitle => 'On this day';
+  String get memoryResurfacingTitle => 'Jour pour jour';
 
   @override
   String get memoryResurfacingLead =>
-      'Memories from this calendar day in earlier years.';
+      'Des souvenirs de ce même jour, les années précédentes.';
 
   @override
-  String get reportTitle => 'Report';
+  String get reportTitle => 'Signaler';
 
   @override
   String get reportLead =>
-      'This report stays private and sends no notification to your partner. This is not an emergency service.';
+      'Ce signalement reste privé et n’envoie aucune notification à ta moitié. Ce n’est pas un service d’urgence.';
 
   @override
-  String get reportReason => 'Why are you reporting?';
+  String get reportReason => 'Pourquoi fais-tu ce signalement ?';
 
   @override
-  String get reportHarassment => 'Harassment';
+  String get reportHarassment => 'Insultes ou harcèlement';
 
   @override
-  String get reportCoercion => 'Coercion or threats';
+  String get reportCoercion => 'Pression ou menaces';
 
   @override
-  String get reportSexual => 'Unwanted sexual content';
+  String get reportSexual => 'Contenu sexuel non désiré';
 
   @override
   String get reportSpam => 'Spam';
 
   @override
-  String get reportOther => 'Other';
+  String get reportOther => 'Autre raison';
 
   @override
-  String get reportDetail => 'Anything to add? (Optional)';
+  String get reportDetail => 'Tu veux ajouter quelque chose ? (Facultatif)';
 
   @override
-  String get reportSubmit => 'Send report';
+  String get reportSubmit => 'Envoyer le signalement';
 
   @override
-  String get reportSent => 'Report received. It will stay private.';
+  String get reportSent =>
+      'Ton signalement a bien été reçu. Ta moitié ne le verra pas.';
 
   @override
-  String get legalAcceptanceTitle => 'Before you begin';
+  String get legalAcceptanceTitle => 'Avant de commencer';
 
   @override
-  String get legalAcceptanceAdult => 'I am 18 or older.';
+  String get legalAcceptanceAdult => 'J’ai 18 ans ou plus.';
 
   @override
-  String get legalAcceptanceTerms => 'I accept the Terms of Use.';
+  String get legalAcceptanceTerms => 'J’accepte les Conditions d’utilisation.';
 
   @override
   String get legalAcceptancePrivacy =>
-      'You can read our Privacy Policy. This is not marketing consent.';
+      'Tu peux lire notre Politique de confidentialité. Cette confirmation n’est pas un consentement marketing.';
 
   @override
-  String get legalAcceptanceContinue => 'Confirm and continue';
+  String get legalAcceptanceContinue => 'Confirmer et continuer';
 
   @override
   String get inboxTitle => 'Notifications';
 
   @override
   String get inboxLead =>
-      'Your partner’s latest moves and what is waiting for you.';
+      'Les dernières nouvelles de ta moitié et ce qui t’attend.';
 
   @override
-  String get inboxEmptyTitle => 'You\'re all caught up.';
+  String get inboxEmptyTitle => 'Tu es à jour.';
 
   @override
   String get inboxEmptyBody =>
-      'When your partner writes, answers or nudges you, you will see it here.';
+      'Quand ta moitié écrit, répond ou te fait un petit coucou, tu le verras ici.';
 
   @override
-  String get inboxLoadError => 'Notifications could not be loaded.';
+  String get inboxLoadError => 'Impossible de charger les notifications.';
 
   @override
-  String get inboxMore => 'Show older';
+  String get inboxMore => 'Afficher les plus anciennes';
 
   @override
   String get inboxBell => 'Notifications';
 
   @override
   String inboxBellUnread(int count) {
-    return 'Notifications, $count unread';
+    return 'Notifications, $count non lues';
   }
 
   @override
-  String get inboxUnavailable => 'This is gone; opening its section.';
+  String get inboxUnavailable =>
+      'Ceci n’existe plus ; ouverture de la rubrique.';
 
   @override
   String inboxMessageOne(String name) {
-    return '$name wrote to you';
+    return '$name t’a écrit';
   }
 
   @override
   String inboxMessageMany(String name, int count) {
-    return '$name: $count new messages';
+    return '$name : $count nouveaux messages';
   }
 
   @override
   String inboxMemoryMessage(String name) {
-    return '$name commented on a memory';
+    return '$name a commenté un souvenir';
   }
 
   @override
   String inboxMemoryAdded(String name) {
-    return '$name added a memory';
+    return '$name a ajouté un souvenir';
   }
 
   @override
   String inboxAnswered(String name) {
-    return '$name answered today’s question';
+    return '$name a répondu à la question du jour';
   }
 
   @override
-  String get inboxRevealed => 'Your answers opened together';
+  String get inboxRevealed => 'Vos réponses se sont ouvertes ensemble';
 
   @override
   String inboxReacted(String name) {
-    return '$name reacted to your answer';
+    return '$name a réagi à ta réponse';
   }
 
   @override
   String inboxAsked(String name) {
-    return '$name asked you a question';
+    return '$name t’a posé une question';
   }
 
   @override
   String inboxGameStarted(String name) {
-    return '$name started a game';
+    return '$name a lancé un jeu';
   }
 
   @override
   String inboxGameTurn(String name) {
-    return '$name finished their turn · Your turn';
+    return '$name a fini son tour · À toi';
   }
 
   @override
-  String get inboxGameResults => 'The game’s results are open';
+  String get inboxGameResults => 'Les résultats du jeu sont ouverts';
 
   @override
   String inboxGuideStarted(String name) {
-    return '$name started a journey';
+    return '$name a commencé un parcours';
   }
 
   @override
   String inboxGuideTurn(String name) {
-    return '$name finished their journey steps · Your turn';
+    return '$name a fini ses étapes du parcours · À toi';
   }
 
   @override
-  String get inboxGuideResults => 'Your journey answers are open';
+  String get inboxGuideResults => 'Vos réponses du parcours sont ouvertes';
 
   @override
   String inboxNudge(String name) {
-    return '$name nudged you';
+    return '$name t’a fait un petit coucou';
   }
 
   @override
   String inboxJoined(String name) {
-    return '$name joined · It’s the two of you now';
+    return '$name vous a rejoints · Vous êtes maintenant deux';
   }
 
   @override
   String inboxPremium(String name) {
-    return '$name turned on Atcha+ for you both';
+    return '$name a activé Atcha+ pour vous deux';
   }
 
   @override
-  String get inboxPlan => 'Your plan is coming up';
+  String get inboxPlan => 'Votre projet approche';
 
   @override
-  String get inboxDate => 'An important day is coming up';
+  String get inboxDate => 'Un jour important approche';
 
   @override
-  String get inboxOther => 'Something new happened';
+  String get inboxOther => 'Il y a du nouveau';
 
   @override
   String get strengthenTitle =>
-      'How does this activity help strengthen your relationship?';
+      'Comment cette activité aide-t-elle à renforcer votre relation ?';
 
   @override
   String settingsTogetherDays(String name, int days) {
-    return 'Together with $name for $days days.';
+    return 'Ensemble avec $name depuis $days jours.';
   }
 
   @override
-  String get settingsSectionLegal => 'Legal';
+  String get settingsSectionLegal => 'Mentions légales';
 
   @override
-  String get settingsNotifEnabled => 'Receive notifications';
+  String get settingsNotifEnabled => 'Recevoir des notifications';
 
   @override
-  String get settingsNotifActivities => 'Activities';
+  String get settingsNotifActivities => 'Activités';
 
   @override
-  String get settingsNotifPlans => 'Plans and important days';
+  String get settingsNotifPlans => 'Projets et dates importantes';
 
   @override
-  String get settingsUnlinkPartner => 'Unlink from your partner';
+  String get settingsUnlinkPartner => 'Te déconnecter de ta moitié';
 
   @override
-  String get inboxWeeklyReport => 'Your weekly report is ready.';
+  String get inboxWeeklyReport => 'Votre bilan de la semaine est prêt.';
 
   @override
   String memoryEditedBy(String name) {
-    return 'edited by $name';
+    return 'modifié par $name';
   }
 
   @override
-  String get strengthenDone => 'Got it';
+  String get strengthenDone => 'Compris';
 
   @override
   String askHintWith(String nameWith) {
-    return 'Write a question to answer together with $nameWith.';
+    return 'Écris une question à laquelle répondre avec $nameWith.';
   }
 
   @override
-  String get askHintHearts => 'Write a statement; you each give it 0–5 hearts.';
+  String get askHintHearts =>
+      'Écris une phrase ; chacun lui donne de 1 à 5 cœurs.';
 
   @override
   String get askHintRank =>
-      'What should you rank? Write it, then add the items below.';
+      'Qu’allez-vous classer ? Écris-le, puis ajoute les éléments ci-dessous.';
 
   @override
   String get askKindQuestion => 'Question';
 
   @override
-  String get askKindHearts => 'How many hearts?';
+  String get askKindHearts => 'Combien de cœurs ?';
 
   @override
-  String get askKindRank => 'Rank it';
+  String get askKindRank => 'Classer';
 
   @override
   String inboxDuelInvite(String name) {
-    return '$name invited you to the Duel of the week';
+    return '$name t’invite au Duel de la semaine';
   }
 
   @override
-  String get todayExploreCta => 'More games are waiting in Explore';
+  String get todayExploreCta => 'D’autres jeux vous attendent dans Explorer';
 
   @override
-  String get historyAnswerLabel => 'Answer';
+  String get historyAnswerLabel => 'Réponse';
 
   @override
-  String get duelDuelWeek => 'Duel of the week';
+  String get duelDuelWeek => 'Duel de la semaine';
 
   @override
-  String get duelDuelWeek2 => 'DUEL OF THE WEEK';
+  String get duelDuelWeek2 => 'DUEL DE LA SEMAINE';
 
   @override
   String duelOptions(int count) {
@@ -3847,319 +3883,319 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count options',
-      one: '1 option',
+      one: '$count option',
     );
     return '$_temp0';
   }
 
   @override
-  String get duelAreBothHere => 'You are both here';
+  String get duelAreBothHere => 'Vous êtes là tous les deux';
 
   @override
   String duelJoinedWaitingFor(String partner) {
-    return 'You joined · waiting for $partner';
+    return 'Tu es là · en attente de $partner';
   }
 
   @override
   String duelJoinedWaitingFor2(String partner) {
-    return '$partner joined · waiting for you';
+    return '$partner est là · t’attend';
   }
 
   @override
-  String get duelWaitingForBoth => 'Waiting for you both';
+  String get duelWaitingForBoth => 'Vous attend tous les deux';
 
   @override
   String get duelDuelStartsWhenAre =>
-      'The duel starts when you are both here. Each round moves on when you both pick the same side.';
+      'Le duel commence quand vous êtes là tous les deux. Chaque manche avance quand vous choisissez le même côté.';
 
   @override
-  String get duelAgree => 'You agree';
+  String get duelAgree => 'Vous êtes d’accord';
 
   @override
   String duelDifferPickAgainUntil(String value, String partner, String value2) {
-    return 'You differ: you “$value”, $partner “$value2”. Pick again until you agree.';
+    return 'Choix différents : toi « $value », $partner « $value2 ». Rechoisissez jusqu’à être d’accord.';
   }
 
   @override
   String duelChoosing(String partner) {
-    return '$partner is choosing…';
+    return '$partner est en train de choisir…';
   }
 
   @override
   String duelPickedTurn(String partner) {
-    return '$partner picked, your turn';
+    return '$partner a choisi, à toi';
   }
 
   @override
-  String get duelBothPick => 'Both of you pick';
+  String get duelBothPick => 'Choisissez tous les deux';
 
   @override
-  String get duelLeaderStays => 'The leader stays';
+  String get duelLeaderStays => 'Le tenant reste';
 
   @override
   String duelLeaderWins(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wins',
-      one: '1 win',
+      other: '$count victoires',
+      one: '$count victoire',
     );
-    return 'Leader · $_temp0';
+    return 'Tenant · $_temp0';
   }
 
   @override
-  String get duelLeader => 'Leader';
+  String get duelLeader => 'Tenant';
 
   @override
-  String get duelOr => 'or';
+  String get duelOr => 'ou';
 
   @override
   String get duelChallenger => 'Challenger';
 
   @override
-  String get duelPick => 'Your pick';
+  String get duelPick => 'Ton choix';
 
   @override
-  String get duelSharedChampion => 'Your shared champion';
+  String get duelSharedChampion => 'Votre champion commun';
 
   @override
-  String get duelNewDuelArrivesOn => 'A new duel arrives on Monday.';
+  String get duelNewDuelArrivesOn => 'Un nouveau duel arrive lundi.';
 
   @override
   String get duelNewTopicEveryWeek =>
-      'A new topic every week: narrow it down together and find your shared favourite.';
+      'Un nouveau thème chaque semaine : éliminez ensemble et trouvez votre favori commun.';
 
   @override
   String duelNotificationSent(String partner, String partnerDative) {
-    return 'Notification sent to $partner';
+    return 'Notification envoyée à $partner';
   }
 
   @override
   String duelInvite(String partner, String partnerAccusative) {
-    return 'Invite $partner';
+    return 'Inviter $partner';
   }
 
   @override
-  String get soloText => 'You';
+  String get soloText => 'Toi';
 
   @override
-  String get soloPartner => 'Your partner';
+  String get soloPartner => 'Ta moitié';
 
   @override
-  String get soloNoQuestionsYet => 'No questions yet';
+  String get soloNoQuestionsYet => 'Pas encore de questions';
 
   @override
   String get soloNothingLeftForThis =>
-      'Nothing left for this game on one phone. Try another one.';
+      'Plus de questions de ce jeu pour un seul téléphone. Essayez-en un autre.';
 
   @override
-  String get soloStart => 'Start';
+  String get soloStart => 'Commencer';
 
   @override
-  String get soloOnOnePhone => 'ON ONE PHONE';
+  String get soloOnOnePhone => 'SUR UN SEUL TÉLÉPHONE';
 
   @override
   String get soloOneAnswersThenHands =>
-      'One of you answers, then hands over the phone; when you have both finished, your answers open together.';
+      'L’un répond puis passe le téléphone à l’autre ; quand vous avez fini tous les deux, vos réponses s’ouvrent ensemble.';
 
   @override
-  String get soloFirstPlayer => 'First player';
+  String get soloFirstPlayer => 'Joue en premier';
 
   @override
-  String get soloSecondPlayer => 'Second player';
+  String get soloSecondPlayer => 'Joue en second';
 
   @override
   String soloIAmReady(String second) {
-    return 'I\'m $second, ready';
+    return 'C’est $second, c’est parti';
   }
 
   @override
   String soloHandPhone(String second, String secondDative) {
-    return 'Hand the phone to $second';
+    return 'Passe le téléphone à $second';
   }
 
   @override
   String soloSAnswersStayClosed(String first, String firstGenitive) {
-    return '$first\'s answers stay closed until you have both finished.';
+    return 'Les réponses de $first restent fermées jusqu’à ce que vous ayez fini tous les deux.';
   }
 
   @override
-  String get soloNext => 'Next';
+  String get soloNext => 'Suivant';
 
   @override
-  String get soloFinish => 'Finish';
+  String get soloFinish => 'Terminer';
 
   @override
   String soloSTurn(String player) {
-    return '$player\'S TURN';
+    return 'AU TOUR DE $player';
   }
 
   @override
-  String get soloDone => 'Done';
+  String get soloDone => 'Terminé';
 
   @override
-  String get soloAnswers => 'YOUR ANSWERS';
+  String get soloAnswers => 'VOS RÉPONSES';
 
   @override
   String get soloOncePartnerLinksFrom =>
-      'Once your partner links from their own phone, daily questions, sealed answers and a shared Geçmiş open. This round moves there too.';
+      'Quand ta moitié se connectera depuis son propre téléphone, les questions du jour, les réponses scellées et un Historique commun s’ouvriront. Cette manche y passera aussi.';
 
   @override
-  String get soloInvitePartner => 'Invite your partner';
+  String get soloInvitePartner => 'Invite ta moitié';
 
   @override
-  String get soloPlayOnOnePhone => 'Play on one phone';
+  String get soloPlayOnOnePhone => 'Jouez sur un seul téléphone';
 
   @override
   String get soloSideBySideTake =>
-      'Side by side, take turns; open your answers together.';
+      'Côte à côte, chacun son tour ; ouvrez vos réponses ensemble.';
 
   @override
-  String get checkinCloseness => 'Closeness';
+  String get checkinCloseness => 'Proximité';
 
   @override
-  String get checkinSupport => 'Support';
+  String get checkinSupport => 'Soutien';
 
   @override
-  String get checkinTalking => 'Talking';
+  String get checkinTalking => 'Communication';
 
   @override
-  String get checkinTimeTogether => 'Time together';
+  String get checkinTimeTogether => 'Temps ensemble';
 
   @override
-  String get checkinFun => 'Fun';
+  String get checkinFun => 'Plaisir';
 
   @override
-  String get checkinSaveMyHearts => 'Save my hearts';
+  String get checkinSaveMyHearts => 'Enregistrer mes cœurs';
 
   @override
   String get checkinOptionalFiveThemesFew =>
-      'Optional: five themes, a few hearts each. Your partner sees yours once they fill theirs in.';
+      'Facultatif : cinq thèmes, quelques cœurs chacun. Vous verrez ceux de l’autre une fois que vous aurez rempli tous les deux.';
 
   @override
-  String get checkinFillIn => 'Fill in';
+  String get checkinFillIn => 'Remplir';
 
   @override
-  String get checkinNotThisMonth => 'Not this month';
+  String get checkinNotThisMonth => 'Pas ce mois-ci';
 
   @override
-  String get checkinBothDone => 'Both done.';
+  String get checkinBothDone => 'Vous avez rempli tous les deux.';
 
   @override
   String get checkinHeartsAreSavedThey =>
-      'Your hearts are saved. They open side by side once your partner fills theirs in.';
+      'Tes cœurs sont enregistrés. Ils s’ouvriront côte à côte quand ta moitié aura rempli les siens.';
 
   @override
-  String get checkinChange => 'Change';
+  String get checkinChange => 'Modifier';
 
   @override
-  String get checkinHowAreWe => 'HOW ARE WE';
+  String get checkinHowAreWe => 'COMMENT ÇA VA, NOUS ?';
 
   @override
   String checkinLeftRightPartnerWorth(String topic) {
-    return 'Left: you, right: your partner. Worth talking about: “$topic”.';
+    return 'À gauche toi, à droite ta moitié. Ça vaut la peine d’en parler : « $topic ».';
   }
 
   @override
-  String get heartsTapHearts => 'Tap the hearts';
+  String get heartsTapHearts => 'Touche les cœurs';
 
   @override
   String heartsHearts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hearts',
-      one: '1 heart',
+      other: '$count cœurs',
+      one: '$count cœur',
     );
     return '$_temp0';
   }
 
   @override
-  String get heartsNoHearts => 'No hearts';
+  String get heartsNoHearts => 'Aucun cœur';
 
   @override
-  String get heartsNone => 'None';
+  String get heartsNone => 'Aucun';
 
   @override
   String heartsText(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hearts',
-      one: '1 heart',
+      other: '$count cœurs',
+      one: '$count cœur',
     );
     return '$_temp0';
   }
 
   @override
-  String get heartsMostImportantAtTop => 'Most important at the top';
+  String get heartsMostImportantAtTop => 'Le plus important en haut';
 
   @override
-  String get heartsMoveUp => 'Move up';
+  String get heartsMoveUp => 'Monter';
 
   @override
-  String get heartsMoveDown => 'Move down';
+  String get heartsMoveDown => 'Descendre';
 
   @override
-  String get heartsThisMyOrder => 'This is my order';
+  String get heartsThisMyOrder => 'Voilà mon classement';
 
   @override
-  String get resultAnswersSideBySide => 'Your answers, side by side.';
+  String get resultAnswersSideBySide => 'Vos réponses, côte à côte.';
 
   @override
-  String get resultAnswersAreReady => 'Your answers are ready.';
+  String get resultAnswersAreReady => 'Tes réponses sont prêtes.';
 
   @override
   String get resultFoundCommonGroundThis =>
-      'You found common ground this round.';
+      'Dans cette manche, vous vous êtes retrouvés.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
-      'Different perspectives can open a new conversation.';
+      'Vos regards différents peuvent ouvrir une nouvelle discussion.';
 
   @override
   String get resultSomeAnswersMatchedOthers =>
-      'Some answers matched; others offer something new to discover.';
+      'Certaines réponses se rejoignent, d’autres vous laissent vous découvrir.';
 
   @override
-  String get resultBothKnewIt => 'You both knew it';
+  String get resultBothKnewIt => 'Vous aviez vu juste tous les deux';
 
   @override
-  String get resultKnewIt => 'You knew it';
+  String get resultKnewIt => 'Tu avais vu juste';
 
   @override
   String resultKnewIt2(String partnerName) {
-    return '$partnerName knew it';
+    return '$partnerName avait vu juste';
   }
 
   @override
-  String get resultNeitherThisTime => 'Neither of you this time';
+  String get resultNeitherThisTime => 'Personne n’a trouvé cette fois';
 
   @override
-  String get resultAnswer => 'Answer';
+  String get resultAnswer => 'Réponse';
 
   @override
-  String get resultGuessedRight => 'You guessed right!';
+  String get resultGuessedRight => 'Bien vu !';
 
   @override
-  String get resultNotThisTime => 'Not this time';
+  String get resultNotThisTime => 'Pas cette fois';
 
   @override
   String resultKnows(String partnerName) {
-    return '$partnerName knows you';
+    return '$partnerName te connaît';
   }
 
   @override
   String resultGuessedDifferently(String partnerName) {
-    return '$partnerName guessed differently';
+    return '$partnerName a pronostiqué autre chose';
   }
 
   @override
-  String get resultExactlySameOrder => 'Exactly the same order';
+  String get resultExactlySameOrder => 'Exactement le même ordre';
 
   @override
   String resultDifferMostOn(String apart) {
-    return 'You differ most on “$apart”';
+    return 'Là où vous divergez le plus : « $apart »';
   }
 
   @override
@@ -4167,217 +4203,219 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       gap,
       locale: localeName,
-      other: '$gap hearts apart',
-      one: '1 heart apart',
+      other: '$gap cœurs d’écart',
+      one: '$gap cœur d’écart',
     );
-    return '$_temp0: worth talking about';
+    return '$_temp0 : parlez-en';
   }
 
   @override
-  String get resultSameNumberHearts => 'Same number of hearts';
+  String get resultSameNumberHearts => 'Autant de cœurs';
 
   @override
-  String get resultClose => 'Close';
+  String get resultClose => 'Très proches';
 
   @override
-  String get personalSaved => 'Saved.';
+  String get personalSaved => 'Enregistré.';
 
   @override
-  String get personalForTwoUs => 'For the two of us';
+  String get personalForTwoUs => 'Pour nous deux';
 
   @override
   String get personalNameForTwoOn =>
-      'A name for the two of you on Biz. You both see and can change it.';
+      'Un nom pour vous deux dans Nous. Vous le voyez tous les deux et pouvez le changer.';
 
   @override
-  String get personalOurNickname => 'Our nickname';
+  String get personalOurNickname => 'Notre surnom';
 
   @override
-  String get personalEGTwoUs => 'e.g. The two of us';
+  String get personalEGTwoUs => 'Ex. : Nous deux';
 
   @override
-  String get personalSaveForTwoUs => 'Save for the two of us';
+  String get personalSaveForTwoUs => 'Enregistrer pour nous deux';
 
   @override
   String roundsGuess(String partnerName) {
-    return 'Your guess · $partnerName';
+    return 'Ton pronostic · $partnerName';
   }
 
   @override
   String convoTyping(String name) {
-    return '$name is typing';
+    return '$name est en train d’écrire';
   }
 
   @override
-  String get threadWhatSaidEachOther => 'What you said to each other';
+  String get threadWhatSaidEachOther => 'Ce que vous vous êtes dit ce jour-là';
 
   @override
-  String get weeklySharedAnswers => 'Shared answers';
+  String get weeklySharedAnswers => 'Réponses communes';
 
   @override
-  String get weeklyGames => 'Games';
+  String get weeklyGames => 'Jeux';
 
   @override
-  String get weeklyJourneys => 'Journeys';
+  String get weeklyJourneys => 'Parcours';
 
   @override
-  String get weeklyColorsOurAnswers => 'The colors of our answers';
+  String get weeklyColorsOurAnswers => 'Les couleurs de nos réponses';
 
   @override
   String weeklySameDifferentOpenAnswers(int same, int different, int openText) {
-    return '$same same, $different different, $openText open answers';
+    return '$same identiques, $different différentes, $openText ouvertes';
   }
 
   @override
-  String get weeklySame => 'Same';
+  String get weeklySame => 'Identiques';
 
   @override
-  String get weeklyDifferent => 'Different';
+  String get weeklyDifferent => 'Différentes';
 
   @override
-  String get weeklyOpenAnswers => 'Open answers';
+  String get weeklyOpenAnswers => 'Ouvertes';
 
   @override
-  String get weeklyCanTryAgain => 'You can try again.';
+  String get weeklyCanTryAgain => 'Tu peux réessayer.';
 
   @override
-  String get weeklyCouldNotLoadWeek => 'Could not load your week.';
+  String get weeklyCouldNotLoadWeek => 'Impossible de charger votre semaine.';
 
   @override
-  String get weeklyOurWeek => 'Our week';
+  String get weeklyOurWeek => 'Notre semaine';
 
   @override
-  String get weeklyTopics => 'Topics';
+  String get weeklyTopics => 'Thèmes';
 
   @override
-  String get weeklyDiscoveries => 'Discoveries';
+  String get weeklyDiscoveries => 'Découvertes';
 
   @override
   String get weeklyWeekTakesShapeHere =>
-      'Your week takes shape here once you connect.';
+      'Votre semaine prendra forme ici une fois connectés.';
 
   @override
-  String get weeklyByActivity => 'By activity';
+  String get weeklyByActivity => 'Par activité';
 
   @override
-  String get weeklyByTopic => 'By topic';
+  String get weeklyByTopic => 'Par thème';
 
   @override
-  String get weeklyOurPastWeeks => 'Our past weeks';
+  String get weeklyOurPastWeeks => 'Nos semaines passées';
 
   @override
   String get weeklyWhenWeekEndsThis =>
-      'When the week ends, this little recap stays in your history.';
+      'À la fin de la semaine, ce petit bilan restera dans votre historique.';
 
   @override
-  String get weeklyTopicsFromThisWeek => 'Topics from this week';
+  String get weeklyTopicsFromThisWeek => 'Thèmes de la semaine';
 
   @override
   String get weeklyNoTopicAnsweredBy =>
-      'No topic answered by you both this week yet.';
+      'Pas encore de thème auquel vous avez répondu tous les deux cette semaine.';
 
   @override
-  String get weeklyQuestions => 'Your questions';
+  String get weeklyQuestions => 'Vos questions';
 
   @override
-  String get weeklyRecentOpenEndedAnswers => 'Recent open-ended answers';
+  String get weeklyRecentOpenEndedAnswers => 'Réponses ouvertes récentes';
 
   @override
   String get weeklyOpenQuestionsBothAnswer =>
-      'Open questions you both answer will appear here.';
+      'Les questions ouvertes auxquelles vous répondez tous les deux apparaîtront ici.';
 
   @override
-  String get usOurCalendar => 'Our calendar';
+  String get usOurCalendar => 'Notre calendrier';
 
   @override
-  String get calendarOurCalendar => 'Our calendar';
+  String get calendarOurCalendar => 'Notre calendrier';
 
   @override
-  String get calendarCouldNotLoadCalendar => 'Could not load calendar';
+  String get calendarCouldNotLoadCalendar =>
+      'Impossible de charger le calendrier';
 
   @override
-  String get calendarPleaseTryAgain => 'Please try again.';
+  String get calendarPleaseTryAgain => 'Réessaie.';
 
   @override
   String get calendarConnectWithPartnerSee =>
-      'Connect with your partner to see your calendar.';
+      'Connecte-toi à ta moitié pour voir votre calendrier.';
 
   @override
   String calendarDayStreak(int streak) {
     String _temp0 = intl.Intl.pluralLogic(
       streak,
       locale: localeName,
-      other: '$streak days',
-      one: '1 day',
+      other: '$streak jours',
+      one: '$streak jour',
     );
-    return 'Your rhythm: $_temp0';
+    return 'Votre rythme : $_temp0';
   }
 
   @override
-  String get calendarPreviousMonth => 'Previous month';
+  String get calendarPreviousMonth => 'Mois précédent';
 
   @override
-  String get calendarNextMonth => 'Next month';
+  String get calendarNextMonth => 'Mois suivant';
 
   @override
   String get calendarDailyQuestionsCompletedActivity =>
-      'Daily questions completed   · Activity';
+      'Questions du jour terminées   · Activité';
 
   @override
-  String get calendarNoActivitiesOnThis => 'No activities on this day yet.';
+  String get calendarNoActivitiesOnThis => 'Pas encore d’activité ce jour-là.';
 
   @override
-  String get calendarLoadMore => 'Load more';
+  String get calendarLoadMore => 'Charger plus';
 
   @override
-  String get calendarDailyQuestionsCompleted => ', daily questions completed';
+  String get calendarDailyQuestionsCompleted => ', questions du jour terminées';
 
   @override
-  String get calendarAnsweredTogether => 'Answered together';
+  String get calendarAnsweredTogether => 'Répondu ensemble';
 
   @override
-  String get calendarAddedMemory => 'Added a memory';
+  String get calendarAddedMemory => 'Souvenir ajouté';
 
   @override
-  String get calendarJourneyCompleted => 'Journey completed';
+  String get calendarJourneyCompleted => 'Parcours terminé';
 
   @override
-  String get calendarGameCompleted => 'Game completed';
+  String get calendarGameCompleted => 'Jeu terminé';
 
   @override
-  String get calendarRetry => 'Retry';
+  String get calendarRetry => 'Réessayer';
 
   @override
-  String get calendarTodayDone => 'Today’s questions are done';
+  String get calendarTodayDone => 'Les questions du jour sont terminées';
 
   @override
-  String get calendarRhythmContinues => 'Your rhythm continues · today is next';
+  String get calendarRhythmContinues =>
+      'Votre rythme continue · aujourd’hui, c’est la suite';
 
   @override
-  String get calendarRhythmStart => 'Today can start a new rhythm';
+  String get calendarRhythmStart => 'Aujourd’hui peut lancer un nouveau rythme';
 
   @override
   String get weeklyNoDistributionSaved =>
-      'This past week has no saved distribution.';
+      'Aucune répartition enregistrée pour cette semaine passée.';
 
   @override
-  String get weeklyNoSharedAnswersYet => 'No shared answers yet.';
+  String get weeklyNoSharedAnswersYet => 'Pas encore de réponses communes.';
 
   @override
-  String get weeklyTitleThisWeek => 'Our week';
+  String get weeklyTitleThisWeek => 'Notre semaine';
 
   @override
-  String get weeklyTitlePastWeek => 'Our week together';
+  String get weeklyTitlePastWeek => 'Notre semaine ensemble';
 
   @override
   String historyAnswersAlikeDifferent(int structured, int same, int different) {
     String _temp0 = intl.Intl.pluralLogic(
       structured,
       locale: localeName,
-      other: 'Of $structured answers',
-      one: 'Of 1 answer',
+      other: 'Sur $structured réponses',
+      one: 'Sur $structured réponse',
     );
-    return '$_temp0, $same alike and $different different.';
+    return '$_temp0, $same identiques et $different différentes.';
   }
 
   @override
@@ -4385,186 +4423,212 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       answered,
       locale: localeName,
-      other: 'You opened $answered answers together.',
-      one: 'You opened 1 answer together.',
+      other: 'Vous avez ouvert $answered réponses ensemble.',
+      one: 'Vous avez ouvert $answered réponse ensemble.',
     );
     return '$_temp0';
   }
 
   @override
   String historyWhatLearned(learned.text text) {
-    return 'What you learned: $text';
+    return 'Ce que tu as appris : $text';
   }
 
   @override
-  String get historyQuestionDay => 'Question of the day';
+  String get historyQuestionDay => 'Question du jour';
 
   @override
   String historyOnePhoneAlike(int same, int different) {
-    return 'One phone · $same alike, $different different';
+    return 'Un seul téléphone · $same identiques, $different différentes';
   }
 
   @override
   String historyHowWas(title title) {
-    return 'How was “$title”?';
+    return 'Comment c’était, « $title » ?';
   }
 
   @override
-  String get historyAddMemory => 'Add a memory';
+  String get historyAddMemory => 'Ajouter un souvenir';
 
   @override
-  String get historyNotNow => 'Not now';
+  String get historyNotNow => 'Pas maintenant';
 
   @override
   String historyLearnedAbout(partnerName partnerName) {
-    return 'You learned about $partnerName';
+    return 'Ce que tu as appris sur $partnerName';
   }
 
   @override
-  String get nudgeCouldNotSendRight => 'Şu an gönderilemedi.';
+  String get nudgeCouldNotSendRight => 'Impossible d’envoyer pour le moment.';
 
   @override
-  String get nudgeNudged => 'Dürtüldü';
+  String get nudgeNudged => 'Coucou envoyé';
 
   @override
   String get nudgePartnerSActivityNotifications =>
-      'Partnerinin etkinlik bildirimleri kapalı.';
+      'Les notifications d’activité de ta moitié sont désactivées.';
 
   @override
   String get nudgeCanNudgeAgainTomorrow =>
-      'Bugünlük bu kadar. Yarın tekrar dürtebilirsin.';
+      'C’est tout pour aujourd’hui. Tu pourras refaire un coucou demain.';
 
   @override
-  String get nudgeCanNudgeAgainLater => 'Biraz sonra tekrar dürtebilirsin.';
+  String get nudgeCanNudgeAgainLater =>
+      'Tu pourras refaire un coucou un peu plus tard.';
 
   @override
-  String get nudgeNudge => 'Dürt';
+  String get nudgeNudge => 'Faire un coucou';
 
   @override
-  String get themesAll => 'Tümü';
+  String get themesAll => 'Tous';
 
   @override
-  String get themesQuestions => 'Sorular';
+  String get themesQuestions => 'Questions';
 
   @override
-  String get themesGames => 'Oyunlar';
+  String get themesGames => 'Jeux';
 
   @override
-  String get themesNoTopicsInThis => 'Bu filtrede konu yok.';
+  String get themesNoTopicsInThis => 'Aucun thème pour ce filtre.';
 
   @override
-  String get gameStartOurQuiz => 'Quizimizi başlat';
+  String get gameStartOurQuiz => 'Lancer notre quiz';
 
   @override
-  String get discussConversations => 'Konuşmalarınız';
+  String get discussConversations => 'Vos discussions';
 
   @override
   String todayHLeft(int hours) {
-    return '$hours saat kaldı';
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Encore $hours heures',
+      one: 'Encore $hours heure',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get settingsTopicsPreferences => 'Konular ve tercihler';
+  String get settingsTopicsPreferences => 'Thèmes et préférences';
 
   @override
-  String get settingsSupport => 'Destek';
+  String get settingsSupport => 'Aide';
 
   @override
-  String get settingsThanks => 'Teşekkür';
+  String get settingsThanks => 'Merci';
 
   @override
   String get settingsSupportReveal =>
-      'Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.';
+      'Vos réponses s’ouvrent l’une à l’autre une fois que vous avez répondu tous les deux. Ouvrir une activité ne compte pas comme y répondre.';
 
   @override
   String get settingsSupportControls =>
-      'Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.';
+      'Gère l’autorisation des notifications et l’heure des rappels dans la rubrique notifications des Réglages. « Télécharger mes données » te donne une copie de ce que tu as partagé.';
 
   @override
   String get settingsThanksBody =>
-      'Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.';
+      'Merci aux couples qui font grandir Atcha avec nous, et aux contributeurs open source.';
 
   @override
-  String get settingsOpenSystemSettings => 'Ayarları aç';
+  String get settingsOpenSystemSettings => 'Ouvrir les réglages';
 
   @override
-  String get personalHomeScreenWidget => 'Ana ekran widget’ı';
+  String get personalHomeScreenWidget => 'Widget de l’écran d’accueil';
 
   @override
-  String get personalThisWeek => 'Bu hafta';
+  String get personalThisWeek => 'Cette semaine';
 
   @override
-  String get personalOurDays => 'Gün sayımız';
+  String get personalOurDays => 'Nos jours';
 
   @override
-  String get memoryEditorNoPlans => 'Henüz kaydettiğiniz bir plan yok.';
+  String get memoryEditorNoPlans =>
+      'Vous n’avez pas encore de projet enregistré.';
 
   @override
   String get memoryEditorPlanPhotoFailed =>
-      'Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.';
+      'Les infos du projet ont été reprises, mais pas la photo. Réessaie ou choisis une photo.';
 
   @override
-  String get timeJustNow => 'Az önce';
+  String get timeJustNow => 'À l’instant';
 
   @override
   String timeMinutesAgo(int minutes) {
-    return '$minutes dk önce';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Il y a $minutes min',
+      one: 'Il y a $minutes min',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get timeYesterday => 'Dün';
+  String get timeYesterday => 'Hier';
 
   @override
   String timeHoursAgo(int hours) {
-    return '$hours saat önce';
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Il y a $hours h',
+      one: 'Il y a $hours h',
+    );
+    return '$_temp0';
   }
 
   @override
   String timeDaysAgo(int days) {
-    return '$days gün önce';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Il y a $days jours',
+      one: 'Il y a $days jour',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get todaySummaryAllDone => 'Bugünün etkinliklerini tamamladınız.';
+  String get todaySummaryAllDone => 'Vous avez terminé les activités du jour.';
 
   @override
   String todaySummaryWaitingFor(String name) {
-    return 'Senin tarafın tamam, $name bekleniyor.';
+    return 'Ta part est faite ; on attend $name.';
   }
 
   @override
-  String get todaySummaryPartnerFallback => 'Partnerin';
+  String get todaySummaryPartnerFallback => 'ta moitié';
 
   @override
-  String get todaySummaryQuestion => 'Günün sorusu sizi bekliyor.';
+  String get todaySummaryQuestion => 'La question du jour vous attend.';
 
   @override
-  String get todaySummaryQuiz => 'Bugünün quiz’i sizi bekliyor.';
+  String get todaySummaryQuiz => 'Le quiz du jour vous attend.';
 
   @override
-  String get todaySummaryGame => 'Oyun sizi bekliyor.';
+  String get todaySummaryGame => 'Le jeu vous attend.';
 
   @override
-  String get todaySummaryQuizAndGame => 'Quiz ve oyunu cevaplayın.';
+  String get todaySummaryQuizAndGame => 'Répondez au quiz et jouez au jeu.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
-      'Günün sorusu ve quiz sizi bekliyor.';
+      'La question et le quiz du jour vous attendent.';
 
   @override
   String get todaySummaryQuestionAndGame =>
-      'Günün sorusu ve oyun sizi bekliyor.';
+      'La question du jour et le jeu vous attendent.';
 
   @override
-  String get settingsLanguage => 'Dil';
+  String get settingsLanguage => 'Langue';
 
   @override
-  String get settingsLanguageSystem => 'Telefonun dili';
+  String get settingsLanguageSystem => 'Langue du téléphone';
 
   @override
-  String get settingsLanguageSelected => 'Seçili';
+  String get settingsLanguageSelected => 'Sélectionnée';
 
   @override
   String get settingsLanguageCoreContent =>
-      'Temel içerik; yeni sorular ekleniyor';
+      'Contenu de base ; d’autres questions arrivent';
 }
