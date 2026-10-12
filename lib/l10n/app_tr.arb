@@ -1742,7 +1742,6 @@
   "introStepReveal": "Birlikte açın",
   "askLead": "Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.",
   "askPrompt": "Sorun",
-  "askHint": "Birlikte neyi merak edelim?",
   "askText": "Yazılı cevap",
   "askChoice": "Seçenekler",
   "askBinary": "İkisinden biri",
@@ -3438,13 +3437,9 @@
   "inboxDate": "Önemli bir gününüz yaklaşıyor",
   "inboxOther": "Yeni bir hareket var",
   "strengthenTitle": "Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?",
-  "strengthenBrief": "Kısaca",
-  "strengthenHelps": "Nasıl yardım ediyor",
-  "strengthenSource": "Makale / kaynak",
   "strengthenSays": "Araştırma ne diyor",
   "strengthenHere": "Bu sette nasıl kullanıyoruz",
   "strengthenLimits": "Sınırları",
-  "strengthenOpen": "Makaleyi aç",
   "strengthenNote": "Atcha bir terapi değildir; zorlandığınız konularda bir uzmandan destek almak iyi gelebilir.",
   "settingsTogetherDays": "{name} ile {days} gündür birliktesiniz.",
   "settingsSectionLegal": "Yasal",
@@ -3463,5 +3458,37 @@
     }
   },
   "settingsWidgetNames": "Widget’ta isim göster",
-  "inboxWeeklyReport": "Haftalık raporunuz hazır."
+  "inboxWeeklyReport": "Haftalık raporunuz hazır.",
+  "memoryEditedBy": "{name} düzenledi",
+  "@memoryEditedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthenDone": "Anladım",
+  "askHintWith": "{nameWith} birlikte cevaplamak istediğin soruyu yaz.",
+  "@askHintWith": {
+    "placeholders": {
+      "nameWith": {
+        "type": "String"
+      }
+    }
+  },
+  "askHintHearts": "Bir cümle yaz, ikiniz de kaç kalp verdiğinizi seçin.",
+  "askHintRank": "Neyi sıralayalım? Soruyu yaz, maddeleri aşağıya ekle.",
+  "askKindQuestion": "Soru",
+  "askKindHearts": "Kaç Kalp?",
+  "askKindRank": "Sırala",
+  "inboxDuelInvite": "{name} seni Haftanın Düellosu’na çağırdı",
+  "@inboxDuelInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayExploreCta": "Daha fazla oyun için Keşfet’e göz atın",
+  "historyAnswerLabel": "Cevap"
 }

@@ -2666,9 +2666,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askPrompt => 'Your question';
 
   @override
-  String get askHint => 'What shall we wonder about together?';
-
-  @override
   String get askText => 'Written answer';
 
   @override
@@ -5274,15 +5271,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'How does this activity help strengthen your relationship?';
 
   @override
-  String get strengthenBrief => 'In short';
-
-  @override
-  String get strengthenHelps => 'How it helps';
-
-  @override
-  String get strengthenSource => 'Article / source';
-
-  @override
   String get strengthenSays => 'What the research says';
 
   @override
@@ -5290,9 +5278,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strengthenLimits => 'Its limits';
-
-  @override
-  String get strengthenOpen => 'Open the article';
 
   @override
   String get strengthenNote =>
@@ -5323,4 +5308,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxWeeklyReport => 'Your weekly report is ready.';
+
+  @override
+  String memoryEditedBy(String name) {
+    return 'edited by $name';
+  }
+
+  @override
+  String get strengthenDone => 'Got it';
+
+  @override
+  String askHintWith(String nameWith) {
+    return 'Write a question to answer together with $nameWith.';
+  }
+
+  @override
+  String get askHintHearts => 'Write a statement; you each give it 0–5 hearts.';
+
+  @override
+  String get askHintRank =>
+      'What should you rank? Write it, then add the items below.';
+
+  @override
+  String get askKindQuestion => 'Question';
+
+  @override
+  String get askKindHearts => 'How many hearts?';
+
+  @override
+  String get askKindRank => 'Rank it';
+
+  @override
+  String inboxDuelInvite(String name) {
+    return '$name invited you to the Duel of the week';
+  }
+
+  @override
+  String get todayExploreCta => 'More games are waiting in Explore';
+
+  @override
+  String get historyAnswerLabel => 'Answer';
 }

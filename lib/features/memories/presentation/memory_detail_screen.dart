@@ -464,11 +464,16 @@ class _TitleBlock extends StatelessWidget {
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final mine = people.isMine(memory);
-    final author = mine
-        ? l10n.timelineMemoryByMe
-        : l10n.timelineMemoryByPartner(
-            people.partnerName ?? l10n.partnerFallbackName,
-          );
+    String nameOf(String? id) => id != null && id == people.myId
+        ? people.myName
+        : (people.partnerName ?? l10n.partnerFallbackName);
+    // The creator stays the creator; a partner's later edit is added after.
+    final editor = memory.editedBy;
+    final author = [
+      l10n.timelineMemoryByPartner(nameOf(memory.createdBy)),
+      if (editor != null && editor != memory.createdBy)
+        l10n.memoryEditedBy(nameOf(editor)),
+    ].join(' · ');
     final meta = type.subhead.copyWith(color: colors.textSecondary);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -503,7 +508,13 @@ class _TitleBlock extends StatelessWidget {
                   size: 24,
                 ),
                 const SizedBox(width: AtchaSpace.sm),
-                Text(author, style: meta),
+                Flexible(
+                  child: Text(
+                    author,
+                    key: const ValueKey('memory-author'),
+                    style: meta,
+                  ),
+                ),
               ],
             ),
             if (memory.locationLabel case final place?)

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../core/text/tr_case.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -64,10 +65,35 @@ String personalizePrompt(String text, String partnerName, String lang) {
   return out;
 }
 
-enum TurkishCase { genitive, dative, accusative }
+enum TurkishCase {
+  genitive,
+  dative,
+  accusative,
+
+  /// "ile" as a suffix: Hilal'le, Emre'yle.
+  comitative,
+}
+
+/// Names whose last syllable takes front endings despite a back vowel
+/// (a soft, palatal l): Hilal'i, Kemal'e, Celal'in.
+const _palatalNames = {
+  'hilal',
+  'kemal',
+  'celal',
+  'cemal',
+  'bilal',
+  'nihal',
+  'visal',
+  'iclal',
+  'ikbal',
+  'hayal',
+  'resul',
+  'rasul',
+};
 
 /// A name with its case ending after an apostrophe, by vowel harmony.
 String turkishCase(String name, TurkishCase c) {
+  if (name.isEmpty) return name;
   const vowels = 'aıoueiöüAIOUEİÖÜ';
   final lower = name.toLowerCase();
   String last = 'e';
@@ -78,7 +104,8 @@ String turkishCase(String name, TurkishCase c) {
     }
   }
   final endsWithVowel = vowels.contains(lower[lower.length - 1]);
-  final back = 'aıou'.contains(last);
+  final palatal = _palatalNames.contains(trLower(name));
+  final back = !palatal && 'aıou'.contains(last);
   final round = 'ouöü'.contains(last);
   final suffix = switch (c) {
     TurkishCase.genitive =>
@@ -86,6 +113,7 @@ String turkishCase(String name, TurkishCase c) {
     TurkishCase.dative => '${endsWithVowel ? 'y' : ''}${back ? 'a' : 'e'}',
     TurkishCase.accusative =>
       '${endsWithVowel ? 'y' : ''}${round ? (back ? 'u' : 'ü') : (back ? 'ı' : 'i')}',
+    TurkishCase.comitative => '${endsWithVowel ? 'y' : ''}l${back ? 'a' : 'e'}',
   };
   return "$name'$suffix";
 }

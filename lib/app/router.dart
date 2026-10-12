@@ -109,9 +109,18 @@ abstract final class Routes {
   static String game(String gameTypeId) => '/play/game/$gameTypeId';
 
   /// One activity's result and conversation; [focus] opens the keyboard.
-  static String discussion(String activityId, {bool focus = false}) => Uri(
+  /// [recap] is Geçmiş's read-only record of it (no new messages).
+  static String discussion(
+    String activityId, {
+    bool focus = false,
+    bool recap = false,
+  }) => Uri(
     path: '/discussion/$activityId',
-    queryParameters: focus ? {'focus': '1'} : null,
+    queryParameters: focus
+        ? {'focus': '1'}
+        : recap
+        ? {'recap': '1'}
+        : null,
   ).toString();
   static String session(String activityId) => '/play/session/$activityId';
   static String plan(String planId) => '/play/plans/$planId';
@@ -439,6 +448,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           DiscussionScreen(
             activityId: state.pathParameters['activityId']!,
             focusComposer: state.uri.queryParameters['focus'] == '1',
+            recap: state.uri.queryParameters['recap'] == '1',
           ),
         ),
       ),

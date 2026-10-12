@@ -268,7 +268,62 @@ assert.equal((await db.query(`select is_active from game_types where id = 'guess
 assert.equal((await db.query(`select sort_order from game_types where id = 'bizim_quiz'`)).rows[0].sort_order, 99);
 assert.ok((await db.query(`select prompt->>'tr' t from questions where id = 'v105_kk_sinirlar_03'`)).rows[0].t.includes('sosyal medyada'));
 
+step = '1.0.5 (23) refinements';
+// ── A shared memory: both edit, the creator stays, the editor is recorded ──
+// Supabase's default table grants (RLS decides the rows).
+await db.exec(`grant select, insert, update, delete on public.memories, public.memory_media to authenticated;
+  grant execute on function public.is_couple_member(uuid), public.touch_updated_at() to authenticated;
+  grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated`);
+const mem = (await as(A, `insert into memories (couple_id, title, happened_on, category)
+  values ('${couple}', 'Deniz', current_date, 'date') returning id, created_by`))[0];
+assert.equal(mem.created_by, A);
+await as(B, `update memories set title = 'Deniz kenarı' where id = $1`, [mem.id]);
+let row = (await db.query('select created_by, edited_by, title from memories where id = $1', [mem.id])).rows[0];
+assert.deepEqual([row.created_by, row.edited_by, row.title], [A, B, 'Deniz kenarı']);
+// Trying to take over the creator does nothing.
+await as(B, `update memories set created_by = $2 where id = $1`, [mem.id, B]);
+assert.equal((await db.query('select created_by from memories where id = $1', [mem.id])).rows[0].created_by, A);
+// The creator's own edit keeps the partner's mark.
+await as(A, `update memories set body = 'Rüzgar' where id = $1`, [mem.id]);
+assert.equal((await db.query('select edited_by from memories where id = $1', [mem.id])).rows[0].edited_by, B);
+// A partner's photo counts as an edit; someone outside the couple can do nothing.
+const mem2 = (await as(A, `insert into memories (couple_id, title, happened_on, category)
+  values ('${couple}', 'Kahvaltı', current_date, 'date') returning id`))[0].id;
+await as(B, `insert into memory_media (memory_id, couple_id, storage_path) values ($1, '${couple}', $2)`,
+  [mem2, `${couple}/${mem2}/abcdefgh1234.jpg`]);
+assert.equal((await db.query('select edited_by from memories where id = $1', [mem2])).rows[0].edited_by, B);
+assert.equal((await as(C, `update memories set title = 'x' where id = $1 returning id`, [mem.id])).length, 0);
+
+// ── Duel invite: one notification, then 10 minutes of rest ──
+let inv = await one(A, 'select public.duel_invite() r');
+assert.equal(inv.sent, true);
+inv = await one(A, 'select public.duel_invite() r');
+assert.equal(inv.sent, false, 'second invite within 10 minutes is refused');
+assert.equal((await db.query(`select count(*)::int c from notification_outbox where user_id = '${B}' and kind = 'duel_invite'`)).rows[0].c, 1);
+assert.equal((await db.query(`select section from inbox_rows('${B}') where kind = 'duel_invite'`)).rows[0]?.section, 'activity');
+assert.equal((await db.query(`select target_type from notification_target('duel_invite', null)`)).rows[0].target_type, 'duel');
+await assert.rejects(one(C, 'select public.duel_invite() r'), /partner_required/);
+
+// ── Custom questions as Kaç Kalp? and Sırala ──
+const askHearts = await one(A, `select public.ask_partner($1, 'hearts', null, $2) r`, ['Kahvaltılarımız haftamın en güzel anı.', cid()]);
+let item = (await db.query('select format, scale_labels, options from activity_items where id = $1', [askHearts.item_id])).rows[0];
+assert.equal(item.format, 'scale');
+assert.equal(item.scale_labels.kind, 'hearts');
+assert.equal(item.options, null);
+await answer(B, askHearts.item_id, { scale: 0 });
+const askRank = await one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3) r`,
+  ['İdeal pazar için sırala', JSON.stringify(['Kahvaltı', 'Yürüyüş', 'Film']), cid()]);
+item = (await db.query('select format, options from activity_items where id = $1', [askRank.item_id])).rows[0];
+assert.equal(item.format, 'rank');
+assert.equal(item.options.length, 3);
+await answer(B, askRank.item_id, { rank: ['c', 'a', 'b'] });
+await assert.rejects(one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3) r`,
+  ['Sırala', JSON.stringify(['A', 'B']), cid()]), /invalid_request/);
+await assert.rejects(one(A, `select public.ask_partner($1, 'choice', $2::jsonb, $3) r`,
+  ['Hangisi?', JSON.stringify(['A', 'B', 'C', 'D', 'E']), cid()]), /invalid_request/);
+
 await db.close();
 await fs.rm(dataDir, { recursive: true, force: true });
 console.log('1.0.5 backend: daily order/rounds, hearts 0–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
-  'sealed duel, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons and locked covers passed.');
+  'sealed duel, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons, locked covers,',
+  'shared memory editing, duel invites and custom Kaç Kalp?/Sırala passed.');

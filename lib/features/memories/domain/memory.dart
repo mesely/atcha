@@ -56,6 +56,7 @@ class Memory {
     this.body,
     this.locationLabel,
     this.createdBy,
+    this.editedBy,
   });
 
   factory Memory.fromJson(Map<String, Object?> json) => Memory(
@@ -68,6 +69,7 @@ class Memory {
     locationLabel: _nonEmpty(json['location_label']),
     category: MemoryCategory.parse(json['category']),
     createdBy: json['created_by'] as String?,
+    editedBy: json['edited_by'] as String?,
     photos: [
       for (final p in (json['memory_media'] as List?) ?? const [])
         MemoryPhoto.fromJson((p as Map).cast<String, Object?>()),
@@ -81,6 +83,10 @@ class Memory {
   final String? locationLabel;
   final MemoryCategory category;
   final String? createdBy;
+
+  /// The partner who last changed it, when that is not [createdBy] (the
+  /// creator stays the creator).
+  final String? editedBy;
   final List<MemoryPhoto> photos;
 
   MemoryDraft toDraft() => MemoryDraft(

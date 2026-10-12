@@ -52,7 +52,9 @@ class DailyRoundCard extends StatelessWidget {
     final art = SizedBox(
       width: 56,
       height: 48,
-      child: switch (AtchaArtwork.forGameType(r.gameTypeId)) {
+      // The day's topic, when it is in the pool; else the family's own art.
+      child: switch (AtchaArtwork.forTopic(r.packId) ??
+          AtchaArtwork.forGameType(r.gameTypeId)) {
         final a? => AtchaArt(a, maxHeight: 48),
         null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 48),
       },

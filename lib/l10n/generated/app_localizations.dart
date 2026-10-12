@@ -4298,12 +4298,6 @@ abstract class AppLocalizations {
   /// **'Sorun'**
   String get askPrompt;
 
-  /// No description provided for @askHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte neyi merak edelim?'**
-  String get askHint;
-
   /// No description provided for @askText.
   ///
   /// In tr, this message translates to:
@@ -8306,24 +8300,6 @@ abstract class AppLocalizations {
   /// **'Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'**
   String get strengthenTitle;
 
-  /// No description provided for @strengthenBrief.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kısaca'**
-  String get strengthenBrief;
-
-  /// No description provided for @strengthenHelps.
-  ///
-  /// In tr, this message translates to:
-  /// **'Nasıl yardım ediyor'**
-  String get strengthenHelps;
-
-  /// No description provided for @strengthenSource.
-  ///
-  /// In tr, this message translates to:
-  /// **'Makale / kaynak'**
-  String get strengthenSource;
-
   /// No description provided for @strengthenSays.
   ///
   /// In tr, this message translates to:
@@ -8341,12 +8317,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sınırları'**
   String get strengthenLimits;
-
-  /// No description provided for @strengthenOpen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Makaleyi aç'**
-  String get strengthenOpen;
 
   /// No description provided for @strengthenNote.
   ///
@@ -8401,6 +8371,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Haftalık raporunuz hazır.'**
   String get inboxWeeklyReport;
+
+  /// No description provided for @memoryEditedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} düzenledi'**
+  String memoryEditedBy(String name);
+
+  /// No description provided for @strengthenDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get strengthenDone;
+
+  /// No description provided for @askHintWith.
+  ///
+  /// In tr, this message translates to:
+  /// **'{nameWith} birlikte cevaplamak istediğin soruyu yaz.'**
+  String askHintWith(String nameWith);
+
+  /// No description provided for @askHintHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir cümle yaz, ikiniz de kaç kalp verdiğinizi seçin.'**
+  String get askHintHearts;
+
+  /// No description provided for @askHintRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neyi sıralayalım? Soruyu yaz, maddeleri aşağıya ekle.'**
+  String get askHintRank;
+
+  /// No description provided for @askKindQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru'**
+  String get askKindQuestion;
+
+  /// No description provided for @askKindHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç Kalp?'**
+  String get askKindHearts;
+
+  /// No description provided for @askKindRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırala'**
+  String get askKindRank;
+
+  /// No description provided for @inboxDuelInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni Haftanın Düellosu’na çağırdı'**
+  String inboxDuelInvite(String name);
+
+  /// No description provided for @todayExploreCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla oyun için Keşfet’e göz atın'**
+  String get todayExploreCta;
+
+  /// No description provided for @historyAnswerLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap'**
+  String get historyAnswerLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -58,6 +58,7 @@ class SupabaseMemoryRepository implements MemoryRepository {
 
   static const _columns =
       'id, title, body, happened_on, location_label, category, created_by, '
+      'edited_by, '
       'memory_media(id, storage_path, width, height, position)';
 
   /// Signed URLs stay valid this long; the UI caches them for less.

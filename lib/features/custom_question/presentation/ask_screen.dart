@@ -8,7 +8,9 @@ import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../play/presentation/play_format.dart';
 import '../../premium/data/entitlement_repository.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/custom_question_repository.dart';
 import '../domain/custom_question.dart';
@@ -29,7 +31,10 @@ class AskScreen extends ConsumerStatefulWidget {
 
 class _AskScreenState extends ConsumerState<AskScreen> {
   final _prompt = TextEditingController();
-  final _options = List.generate(4, (_) => TextEditingController());
+  final _options = List.generate(
+    AskFormat.rank.maxOptions,
+    (_) => TextEditingController(),
+  );
   AskFormat _format = AskFormat.text;
   int _optionCount = 2;
   bool _sending = false;
@@ -101,12 +106,17 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     final partnerName = session?.partner?.firstName.isNotEmpty == true
         ? session!.partner!.firstName
         : l10n.partnerFallbackName;
+    // The two of you as everywhere else: database photos, initials only
+    // when there is no photo.
+    final myImage = ref.watch(myAvatarImageProvider);
+    final partnerImage = ref.watch(partnerAvatarImageProvider);
 
     final Widget sheet;
     if (!connected) {
       sheet = _QuestionSheet(
         myName: myName,
         partnerName: null,
+        myImage: myImage,
         tilt: -0.012,
         child: _SheetMessage(
           sample: l10n.askLockedSample,
@@ -124,6 +134,8 @@ class _AskScreenState extends ConsumerState<AskScreen> {
       sheet = _QuestionSheet(
         myName: myName,
         partnerName: partnerName,
+        myImage: myImage,
+        partnerImage: partnerImage,
         tilt: -0.012,
         child: _SheetMessage(
           sample: l10n.askLockedSample,
@@ -132,14 +144,24 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         ),
       );
     } else {
-      final optionCount = switch (_format) {
-        AskFormat.text => 0,
-        AskFormat.binary => 2,
-        AskFormat.choice => _optionCount,
+      final optionCount = !_format.hasOptions
+          ? 0
+          : _format == AskFormat.binary
+          ? 2
+          : _optionCount;
+      final en = Localizations.localeOf(context).languageCode == 'en';
+      final hint = switch (_format) {
+        AskFormat.hearts => l10n.askHintHearts,
+        AskFormat.rank => l10n.askHintRank,
+        _ => l10n.askHintWith(
+          en ? partnerName : turkishCase(partnerName, TurkishCase.comitative),
+        ),
       };
       sheet = _QuestionSheet(
         myName: myName,
         partnerName: partnerName,
+        myImage: myImage,
+        partnerImage: partnerImage,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -147,6 +169,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
               controller: _prompt,
               enabled: !_sending,
               minLines: optionCount == 0 ? 3 : 2,
+              hint: hint,
               onChanged: (_) => _changed(),
             ),
             AnimatedSize(
@@ -159,14 +182,17 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                       controllers: _options.take(optionCount).toList(),
                       enabled: !_sending,
                       onChanged: _changed,
-                      onAdd: _format == AskFormat.choice && optionCount < 4
+                      onAdd:
+                          _format != AskFormat.binary &&
+                              optionCount < _format.maxOptions
                           ? () {
                               _optionCount++;
                               _changed();
                             }
                           : null,
                       onRemoveLast:
-                          _format == AskFormat.choice && optionCount > 2
+                          _format != AskFormat.binary &&
+                              optionCount > _format.minOptions
                           ? () {
                               _optionCount--;
                               _changed();
@@ -232,6 +258,10 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                 ? null
                 : (format) {
                     _format = format;
+                    _optionCount = _optionCount.clamp(
+                      format.minOptions,
+                      format.maxOptions,
+                    );
                     _changed();
                   },
           ),
@@ -293,6 +323,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                       _AskedRow(
                         prompt: row.item.prompt.resolve(locale),
                         askerName: row.askedByMe ? myName : partnerName,
+                        askerImage: row.askedByMe ? myImage : partnerImage,
                         askedByMe: row.askedByMe,
                         status: row.revealed
                             ? _AskStatus.revealed
@@ -322,10 +353,14 @@ class _QuestionSheet extends StatelessWidget {
     required this.partnerName,
     required this.child,
     this.tilt = 0,
+    this.myImage,
+    this.partnerImage,
   });
 
   final String myName;
   final String? partnerName;
+  final ImageProvider? myImage;
+  final ImageProvider? partnerImage;
   final Widget child;
   final double tilt;
 
@@ -351,7 +386,12 @@ class _QuestionSheet extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Avatar(initial: myName, size: AtchaSpace.x2l),
+                  Avatar(
+                    key: const ValueKey('ask-avatar-me'),
+                    initial: myName,
+                    image: myImage,
+                    size: AtchaSpace.x2l,
+                  ),
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AtchaSpace.xs,
@@ -363,7 +403,9 @@ class _QuestionSheet extends StatelessWidget {
                     ),
                   ),
                   Avatar(
+                    key: const ValueKey('ask-avatar-partner'),
                     initial: partnerName,
+                    image: partnerImage,
                     role: AvatarRole.partner,
                     waiting: partnerName == null,
                     size: AtchaSpace.x2l,
@@ -391,7 +433,11 @@ class _QuestionSheet extends StatelessWidget {
         const Positioned(
           right: AtchaSpace.lg,
           top: AtchaSpace.lg,
-          child: ObjectGlyph(AtchaObject.speechBalloon, size: 48),
+          child: SizedBox(
+            width: 48,
+            height: 48,
+            child: AtchaArt(AtchaArtwork.customQuestion, maxHeight: 48),
+          ),
         ),
       ],
     );
@@ -405,9 +451,11 @@ class _PromptField extends StatelessWidget {
     required this.controller,
     required this.enabled,
     required this.onChanged,
+    required this.hint,
     this.minLines = 3,
   });
 
+  final String hint;
   final TextEditingController controller;
   final bool enabled;
   final ValueChanged<String> onChanged;
@@ -435,7 +483,7 @@ class _PromptField extends StatelessWidget {
           cursorColor: colors.wine700,
           decoration: atchaBareInputDecoration(
             context,
-            hint: l10n.askHint,
+            hint: hint,
           ).copyWith(hintStyle: style.copyWith(color: colors.onPaperTertiary)),
           onChanged: onChanged,
         ),
@@ -519,47 +567,53 @@ class _SheetMessage extends StatelessWidget {
   }
 }
 
-/// Three ways to answer, as three small cards with their shape drawn in
-/// a glyph. The chosen one becomes paper.
+/// Three kinds of question as three small cards: a question of your own
+/// (written, options or one of two, picked as small chips below), a
+/// Kaç Kalp? statement, or a Sırala list. The chosen one becomes paper.
 class _FormatPicker extends StatelessWidget {
   const _FormatPicker({required this.selected, required this.onChanged});
 
   final AskFormat selected;
   final ValueChanged<AskFormat>? onChanged;
 
+  static bool _isQuestion(AskFormat f) =>
+      f == AskFormat.text || f == AskFormat.choice || f == AskFormat.binary;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    final question = _isQuestion(selected);
     final tiles = [
-      for (final format in AskFormat.values)
+      for (final (kind, label, icon) in [
+        (AskFormat.text, l10n.askKindQuestion, AtchaIcons.stepAnswer),
+        (AskFormat.hearts, l10n.askKindHearts, AtchaIcons.heart),
+        (AskFormat.rank, l10n.askKindRank, AtchaIcons.steps),
+      ])
         _FormatTile(
-          label: switch (format) {
-            AskFormat.text => l10n.askText,
-            AskFormat.choice => l10n.askChoice,
-            AskFormat.binary => l10n.askBinary,
-          },
-          icon: switch (format) {
-            AskFormat.text => AtchaIcons.stepAnswer,
-            AskFormat.choice => AtchaIcons.themes,
-            AskFormat.binary => AtchaIcons.thisOrThat,
-          },
-          selected: format == selected,
+          key: ValueKey('ask-kind-${kind.name}'),
+          label: label,
+          icon: icon,
+          selected: kind == AskFormat.text ? question : kind == selected,
           horizontal: stacked,
-          onPressed: onChanged == null ? null : () => onChanged!(format),
+          onPressed: onChanged == null
+              ? null
+              : () {
+                  if (kind == AskFormat.text && question) return;
+                  onChanged!(kind);
+                },
         ),
     ];
-    return stacked
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (i, tile) in tiles.indexed) ...[
-                if (i > 0) const SizedBox(height: AtchaSpace.sm),
-                tile,
-              ],
-            ],
-          )
-        : Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (stacked)
+          for (final (i, tile) in tiles.indexed) ...[
+            if (i > 0) const SizedBox(height: AtchaSpace.sm),
+            tile,
+          ]
+        else
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final (i, tile) in tiles.indexed) ...[
@@ -567,12 +621,96 @@ class _FormatPicker extends StatelessWidget {
                 Expanded(child: tile),
               ],
             ],
-          );
+          ),
+        AnimatedSize(
+          duration: context.motion.base,
+          curve: context.motion.curve,
+          alignment: Alignment.topCenter,
+          child: !question
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: AtchaSpace.md),
+                  child: Wrap(
+                    spacing: AtchaSpace.sm,
+                    runSpacing: AtchaSpace.sm,
+                    children: [
+                      for (final (format, label) in [
+                        (AskFormat.text, l10n.askText),
+                        (AskFormat.choice, l10n.askChoice),
+                        (AskFormat.binary, l10n.askBinary),
+                      ])
+                        _AnswerChip(
+                          key: ValueKey('ask-format-${format.name}'),
+                          label: label,
+                          selected: format == selected,
+                          onPressed: onChanged == null
+                              ? null
+                              : () => onChanged!(format),
+                        ),
+                    ],
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+/// How a question of your own is answered: a small pill.
+class _AnswerChip extends StatelessWidget {
+  const _AnswerChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onPressed,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return AtchaPressable(
+      onPressed: onPressed,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.fast,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.md,
+          vertical: AtchaSpace.sm + 4,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.pillAll,
+          color: selected
+              ? colors.rose.withValues(alpha: 0.22)
+              : colors.textPrimary.withValues(
+                  alpha: state.highlighted ? 0.1 : 0.05,
+                ),
+          border: Border.all(
+            color: selected ? colors.rose : colors.glassBorder,
+          ),
+        ),
+        child: Text(
+          label,
+          style: context.type.footnote.copyWith(
+            color: colors.textPrimary,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+          ),
+        ),
+      ),
+    );
   }
 }
 
 class _FormatTile extends StatelessWidget {
   const _FormatTile({
+    super.key,
     required this.label,
     required this.icon,
     required this.selected,
@@ -676,12 +814,14 @@ class _AskedRow extends StatelessWidget {
     required this.askerName,
     required this.askedByMe,
     required this.status,
+    this.askerImage,
     required this.last,
     required this.onPressed,
   });
 
   final String prompt;
   final String askerName;
+  final ImageProvider? askerImage;
   final bool askedByMe;
   final _AskStatus status;
   final bool last;
@@ -732,6 +872,7 @@ class _AskedRow extends StatelessWidget {
           children: [
             Avatar(
               initial: askerName,
+              image: askerImage,
               role: askedByMe ? AvatarRole.you : AvatarRole.partner,
               size: AtchaSpace.x2l,
             ),

@@ -355,6 +355,26 @@ void main() {
   });
 
   group('MemoryDetailScreen', () {
+    testWidgets('a partner edit keeps the creator and adds the editor', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      final m = kit.memories.memories['m-1']!;
+      kit.memories.memories['m-1'] = Memory(
+        id: m.id,
+        title: m.title,
+        body: m.body,
+        happenedOn: m.happenedOn,
+        locationLabel: m.locationLabel,
+        category: m.category,
+        createdBy: TestSessions.partnerId,
+        editedBy: TestSessions.me,
+        photos: m.photos,
+      );
+      await pumpSpace(tester, kit, const MemoryDetailScreen(memoryId: 'm-1'));
+      expect(find.text('Hilal ekledi · Selman düzenledi'), findsOneWidget);
+    });
+
     testWidgets('shows the memory and asks before deleting it', (tester) async {
       final kit = SpaceKit();
       await pumpSpace(tester, kit, const MemoryDetailScreen(memoryId: 'm-1'));

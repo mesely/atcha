@@ -5,9 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/router.dart';
+import '../../core/storage/preferences.dart';
 import '../../core/supabase/failure.dart';
+import '../../core/time/clock.dart';
 import '../../design/art/art.dart';
 import '../../design/design.dart';
+import '../play/presentation/hub/hub_cards.dart';
+import '../play/presentation/play_format.dart';
 import '../session/presentation/session_controller.dart';
 import 'duel_data.dart';
 
@@ -200,6 +204,18 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
                       ),
                     ),
                   ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    _t(
+                      context,
+                      '${m.options.length} seçenek',
+                      '${m.options.length} options',
+                    ),
+                    key: const ValueKey('duel-count'),
+                    style: context.type.subhead.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -227,42 +243,199 @@ class _Lobby extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
-    Widget seat(String who, bool inside) => Row(
+    final status = match.joinedMe && match.joinedPartner
+        ? _t(context, 'İkiniz de buradasınız', 'You are both here')
+        : match.joinedMe
+        ? _t(
+            context,
+            'Sen katıldın · $partner bekleniyor',
+            'You joined · waiting for $partner',
+          )
+        : match.joinedPartner
+        ? _t(
+            context,
+            '$partner katıldı · seni bekliyor',
+            '$partner joined · waiting for you',
+          )
+        : _t(context, 'İkiniz de bekleniyor', 'Waiting for you both');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Icon(
-          inside ? AtchaIcons.successFill : AtchaIcons.waiting,
-          size: 18,
-          color: inside ? colors.sage : colors.textTertiary,
+        GlassSurface(
+          key: const ValueKey('duel-lobby'),
+          padding: const EdgeInsets.all(AtchaSpace.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _t(
+                  context,
+                  'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.',
+                  'The duel starts when you are both here. Each round moves on when you both pick the same side.',
+                ),
+                style: type.subhead.copyWith(color: colors.textSecondary),
+              ),
+              const SizedBox(height: AtchaSpace.lg),
+              Row(
+                children: [
+                  Icon(
+                    match.joinedPartner
+                        ? AtchaIcons.successFill
+                        : AtchaIcons.waiting,
+                    size: 18,
+                    color: match.joinedPartner
+                        ? colors.sage
+                        : colors.textTertiary,
+                  ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  Expanded(
+                    child: Text(
+                      status,
+                      key: const ValueKey('duel-seats'),
+                      style: type.subhead.copyWith(color: colors.textPrimary),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-        const SizedBox(width: AtchaSpace.sm),
-        Text(
-          inside
-              ? _t(context, '$who katıldı', '$who joined')
-              : _t(context, '$who bekleniyor', 'Waiting for $who'),
-          style: type.subhead.copyWith(color: colors.textPrimary),
-        ),
+        if (!match.joinedPartner) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          DuelInviteButton(partner: partner),
+        ],
       ],
     );
-    return GlassSurface(
-      key: const ValueKey('duel-lobby'),
-      padding: const EdgeInsets.all(AtchaSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            _t(
-              context,
-              'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.',
-              'The duel starts when you are both here. Each round moves on when you both pick the same side.',
+  }
+}
+
+/// "Hilal'i davet et": one duel_invite notification through the usual
+/// pipeline, then the button rests for 10 minutes. The end of the rest is
+/// kept on the device (and enforced by the server), so leaving and coming
+/// back does not re-enable it early.
+class DuelInviteButton extends ConsumerStatefulWidget {
+  const DuelInviteButton({super.key, required this.partner});
+
+  final String partner;
+
+  @override
+  ConsumerState<DuelInviteButton> createState() => _DuelInviteButtonState();
+}
+
+class _DuelInviteButtonState extends ConsumerState<DuelInviteButton> {
+  bool _busy = false;
+  String? _error;
+  Timer? _wake;
+
+  String get _key =>
+      'duel_invite_until:${ref.read(sessionProvider).value?.couple?.id ?? ''}';
+
+  DateTime? _until() {
+    try {
+      final raw = ref.read(sharedPreferencesProvider).getString(_key);
+      return raw == null ? null : DateTime.tryParse(raw);
+    } on Object {
+      return null;
+    }
+  }
+
+  void _setUntil(DateTime? at) {
+    try {
+      final prefs = ref.read(sharedPreferencesProvider);
+      if (at == null) {
+        unawaited(prefs.remove(_key));
+      } else {
+        unawaited(prefs.setString(_key, at.toUtc().toIso8601String()));
+      }
+    } on Object {
+      // Memory only: the server still keeps the 10 minutes.
+    }
+    _schedule(at);
+  }
+
+  void _schedule(DateTime? at) {
+    _wake?.cancel();
+    if (at == null) return;
+    final left = at.difference(ref.read(clockProvider)());
+    if (left > Duration.zero) {
+      _wake = Timer(left, () {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule(_until());
+  }
+
+  @override
+  void dispose() {
+    _wake?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _invite() async {
+    if (_busy) return;
+    final now = ref.read(clockProvider)();
+    // Disabled at once; a failure gives the button back.
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    _setUntil(now.add(duelInviteCooldown));
+    unawaited(AtchaHaptics.light());
+    try {
+      final next = await ref.read(duelRepositoryProvider).invite();
+      _setUntil(next);
+    } on Object catch (e) {
+      _setUntil(null);
+      if (mounted) setState(() => _error = mapError(e).message(context.l10n));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final until = _until();
+    final cooling = until != null && until.isAfter(ref.read(clockProvider)());
+    final partner = widget.partner;
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    final label = cooling
+        ? (en
+              ? 'Notification sent to $partner'
+              : '${turkishCase(partner, TurkishCase.dative)} bildirim gönderildi')
+        : (en
+              ? 'Invite $partner'
+              : '${turkishCase(partner, TurkishCase.accusative)} davet et');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: AtchaButton.primary(
+              key: const ValueKey('duel-invite'),
+              label: label,
+              icon: cooling ? AtchaIcons.success : AtchaIcons.notifications,
+              loading: _busy && !cooling,
+              onPressed: cooling || _busy ? null : _invite,
             ),
-            style: type.subhead.copyWith(color: colors.textSecondary),
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          seat(context.l10n.you, match.joinedMe),
+        ),
+        if (_error case final error?) ...[
           const SizedBox(height: AtchaSpace.sm),
-          seat(partner, match.joinedPartner),
+          Text(
+            error,
+            textAlign: TextAlign.center,
+            style: context.type.footnote.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -392,6 +565,11 @@ class _Round extends StatelessWidget {
             ),
           ),
         ),
+
+        if (match.myPick != null && !match.partnerPicked) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          DuelInviteButton(partner: partner),
+        ],
       ],
     );
   }
@@ -525,8 +703,9 @@ class _Results extends StatelessWidget {
   }
 }
 
-/// The row at the top of Keşfet: this week's duel in a quiet glass frame,
-/// the size of a settings row, with its own art.
+/// The card at the top of Keşfet: the whole duel scene, its name and one
+/// sentence, in the same glass as the quiz and game tiles. Status, counts
+/// and who joined live on the duel page.
 class DuelEntry extends ConsumerWidget {
   const DuelEntry({super.key});
 
@@ -536,76 +715,82 @@ class DuelEntry extends ConsumerWidget {
     if (m == null) return const SizedBox.shrink();
     final colors = context.colors;
     final type = context.type;
-    final lang = Localizations.localeOf(context).languageCode;
-    final partner =
-        ref.watch(sessionProvider).value?.partner?.firstName ??
-        context.l10n.partnerFallbackName;
-    final p = m.state;
-    final status = m.finished && p != null
-        ? _t(
-            context,
-            'Şampiyonunuz: ${m.options[p.champion]}',
-            'Your champion: ${m.options[p.champion]}',
-          )
-        : m.started && p != null
-        ? _t(
-            context,
-            'Devam edin · ${p.picks}/${p.total}',
-            'Continue · ${p.picks}/${p.total}',
-          )
-        : m.joinedPartner && !m.joinedMe
-        ? _t(context, '$partner katıldı, seni bekliyor', '$partner is waiting')
-        : _t(context, '64 seçenek · ikiniz birlikte', '64 options · together');
+    final world = colors.family(AtchaFamily.thisOrThat);
+    final title = _t(context, 'Haftanın Düellosu', 'Duel of the week');
+    final line = _t(
+      context,
+      'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.',
+      'A new topic every week: narrow it down together and find your shared favourite.',
+    );
     return AtchaPressable(
       key: const ValueKey('duel-entry'),
-      semanticLabel:
-          '${_t(context, 'Haftanın Düellosu', 'Duel of the week')}: ${m.title.resolve(lang)}. $status',
+      semanticLabel: '$title. $line',
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
       onPressed: () => unawaited(context.push(Routes.duel)),
-      builder: (context, state) => GlassSurface(
-        tint: colors.rose.withValues(alpha: state.highlighted ? 0.1 : 0.05),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.md,
-          vertical: AtchaSpace.sm + 2,
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.fast,
+        clipBehavior: Clip.antiAlias,
+        decoration: exploreTileDecoration(
+          world,
+          highlighted: state.highlighted,
         ),
-        child: Row(
+        child: Stack(
           children: [
-            const DuelArt(size: 48),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
+            ExploreTileSheen(world: world),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AtchaSpace.lg,
+                AtchaSpace.md,
+                AtchaSpace.lg,
+                AtchaSpace.lg,
+              ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    '${_t(context, 'Haftanın Düellosu', 'Duel of the week')} · ${m.title.resolve(lang)}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.subhead.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  const SizedBox(
+                    key: ValueKey('duel-entry-art'),
+                    height: 104,
+                    child: _DuelScene(),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AtchaSpace.sm),
                   Text(
-                    status,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.caption.copyWith(color: colors.textSecondary),
+                    title,
+                    style: type.headline.copyWith(color: colors.textPrimary),
+                  ),
+                  const SizedBox(height: AtchaSpace.xs),
+                  Text(
+                    line,
+                    key: const ValueKey('duel-entry-line'),
+                    style: type.footnote.copyWith(color: colors.textSecondary),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Icon(
-              AtchaIcons.chevron,
-              size: AtchaIcons.scaled(context, 16),
-              color: colors.textTertiary,
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// The duel's full scene (both sides and the trophy), unframed.
+class _DuelScene extends StatelessWidget {
+  const _DuelScene();
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    AtchaArtwork.gameDuel.assetFor(context.colors.variant),
+    fit: BoxFit.contain,
+    gaplessPlayback: true,
+    excludeFromSemantics: true,
+    errorBuilder: (context, _, _) => Center(
+      child: ObjectGlyph(
+        AtchaObject.balanceScale,
+        size: 72,
+        color: context.colors.rose,
+      ),
+    ),
+  );
 }

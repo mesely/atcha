@@ -158,7 +158,7 @@ class _QuickStartButtonState extends State<_QuickStartButton> {
   );
 }
 
-/// "Kendi sorunu sor": glass, a speech balloon, and a quiet premium badge
+/// "Kendi sorunu sor": glass, its own art, and a quiet premium badge
 /// for free couples (the server decides on submit).
 class AskEntry extends StatelessWidget {
   const AskEntry({super.key, required this.locked, required this.onPressed});
@@ -193,12 +193,15 @@ class AskEntry extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(AtchaSpace.sm),
-              child: ObjectGlyph(
-                AtchaObject.speechBalloon,
-                size: 52,
-                color: locked ? colors.champagne : colors.rose,
+            // Its own art (two bubbles shaping one question), in the
+            // glyph's old place and size.
+            const Padding(
+              padding: EdgeInsets.all(AtchaSpace.sm),
+              child: SizedBox(
+                key: ValueKey('ask-entry-art'),
+                width: 52,
+                height: 52,
+                child: AtchaArt(AtchaArtwork.customQuestion, maxHeight: 52),
               ),
             ),
             const SizedBox(width: AtchaSpace.sm),

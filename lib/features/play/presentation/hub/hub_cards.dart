@@ -4,7 +4,6 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../guides/domain/guide.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
-import '../../../question/domain/activity_item.dart';
 import '../../domain/pack_catalog.dart';
 import '../../domain/play_catalog.dart';
 import '../play_format.dart';
@@ -223,8 +222,70 @@ class _PaperPill extends StatelessWidget {
   }
 }
 
-/// A game family tile: the family's world, its object, the title, the
-/// one-line promise and how many questions wait in it.
+/// The glass every Keşfet tile wears (quizzes, games, the weekly duel):
+/// the family's tinted gradient, a soft light from the top-left corner and
+/// a hairline that brightens on press. One level of transparency for all.
+BoxDecoration exploreTileDecoration(
+  AtchaFamilyWorld world, {
+  required bool highlighted,
+}) => BoxDecoration(
+  borderRadius: AtchaRadius.lgAll,
+  gradient: world.tileGradient,
+  border: Border.all(
+    color: world.ink.withValues(alpha: highlighted ? 0.42 : 0.2),
+  ),
+);
+
+/// The frosted sheen over a Keşfet tile (see [exploreTileDecoration]).
+class ExploreTileSheen extends StatelessWidget {
+  const ExploreTileSheen({super.key, required this.world});
+
+  final AtchaFamilyWorld world;
+
+  @override
+  Widget build(BuildContext context) => Positioned.fill(
+    child: IgnorePointer(
+      child: Stack(
+        children: [
+          Positioned(
+            right: -70,
+            top: -70,
+            child: Container(
+              width: 220,
+              height: 220,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    world.ink.withValues(alpha: 0.18),
+                    world.ink.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.center,
+                colors: [
+                  Colors.white.withValues(alpha: 0.07),
+                  Colors.white.withValues(alpha: 0),
+                ],
+              ),
+            ),
+            child: const SizedBox.expand(),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A game family tile: the family's world, its object, the title and the
+/// one-line promise. Nothing under it when it is open; the Atcha+ pill
+/// only when the couple does not have it.
 class FamilyTile extends StatelessWidget {
   const FamilyTile({
     super.key,
@@ -245,13 +306,6 @@ class FamilyTile extends StatelessWidget {
     final world = context.colors.family(AtchaFamily.thisOrThat);
     final title = localized(context, game.title);
     final promise = localized(context, game.subtitle);
-    // "Atcha+" only when the couple does not have it; with access the
-    // family simply shows as open.
-    final meta = locked
-        ? l10n.playLockedPremium
-        : game.playable
-        ? playToneLabel(l10n, Tone.light)
-        : '';
     final object = Transform.translate(
       offset: const Offset(-AtchaSpace.sm, 0),
       child: ObjectGlyph(
@@ -281,51 +335,27 @@ class FamilyTile extends StatelessWidget {
         style: type.footnote.copyWith(color: colors.textSecondary),
       ),
     ];
-    final metaRow = Row(
-      children: [
-        if (locked)
-          const AtchaPlusPill(dense: true)
-        else
-          Flexible(
-            child: Text(meta, style: type.caption.copyWith(color: world.ink)),
-          ),
-      ],
-    );
+    const metaRow = Row(children: [AtchaPlusPill(dense: true)]);
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: '$title. $promise. $meta',
+      semanticLabel: [
+        title,
+        promise,
+        if (locked) l10n.playLockedPremium,
+      ].join('. '),
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.fast,
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: world.tileGradient,
-          border: Border.all(
-            color: world.ink.withValues(alpha: state.highlighted ? 0.4 : 0.14),
-          ),
+        decoration: exploreTileDecoration(
+          world,
+          highlighted: state.highlighted,
         ),
         child: Stack(
           children: [
-            Positioned(
-              right: -70,
-              top: -70,
-              child: Container(
-                width: 220,
-                height: 220,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      world.ink.withValues(alpha: 0.18),
-                      world.ink.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            ExploreTileSheen(world: world),
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AtchaSpace.lg,
@@ -342,8 +372,10 @@ class FamilyTile extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               ...texts,
-                              const SizedBox(height: AtchaSpace.md),
-                              metaRow,
+                              if (locked) ...[
+                                const SizedBox(height: AtchaSpace.md),
+                                metaRow,
+                              ],
                             ],
                           ),
                         ),
@@ -353,6 +385,11 @@ class FamilyTile extends StatelessWidget {
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      // Open: art and words sit centred in the tile; locked:
+                      // the pill keeps the bottom edge.
+                      mainAxisAlignment: locked
+                          ? MainAxisAlignment.start
+                          : MainAxisAlignment.center,
                       children: [
                         // A fixed height: the tile grid measures rows by
                         // their intrinsic height, which the art's layout
@@ -360,9 +397,11 @@ class FamilyTile extends StatelessWidget {
                         SizedBox(height: 76, child: art(76)),
                         const SizedBox(height: AtchaSpace.xs),
                         ...texts,
-                        const Spacer(),
-                        const SizedBox(height: AtchaSpace.md),
-                        metaRow,
+                        if (locked) ...[
+                          const Spacer(),
+                          const SizedBox(height: AtchaSpace.md),
+                          metaRow,
+                        ],
                       ],
                     ),
             ),

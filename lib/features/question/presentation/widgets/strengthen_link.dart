@@ -85,17 +85,6 @@ class StrengthenSheet extends ConsumerWidget {
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
     final body = type.subhead.copyWith(color: colors.textSecondary);
-    Widget section(String title, Widget child) => Padding(
-      padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Eyebrow(title, color: colors.textTertiary),
-          const SizedBox(height: AtchaSpace.xs),
-          child,
-        ],
-      ),
-    );
     return ref
         .watch(setEvidenceProvider(itemId))
         .when(
@@ -106,41 +95,49 @@ class StrengthenSheet extends ConsumerWidget {
           error: (e, _) => Text(mapError(e).message(l10n), style: body),
           data: (e) {
             if (e == null) return Text(l10n.whyNoEvidence, style: body);
+            final url = e.url;
+            final citation = Text(
+              e.citation,
+              key: const ValueKey('strengthen-citation'),
+              style: type.footnote.copyWith(
+                color: colors.textTertiary,
+                fontStyle: FontStyle.italic,
+                decoration: url == null ? null : TextDecoration.underline,
+                decorationColor: colors.textTertiary.withValues(alpha: 0.5),
+              ),
+            );
+            // The explanation, how it helps, then the source as a quiet
+            // italic line (it opens the article), and one way out.
             return SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  section(
-                    l10n.strengthenBrief,
-                    Text(conciseEvidence(e.pick(e.summary, lang)), style: body),
+                  Text(
+                    conciseEvidence(e.pick(e.summary, lang)),
+                    style: type.body.copyWith(color: colors.textPrimary),
                   ),
-                  section(
-                    l10n.strengthenHelps,
-                    Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
-                  ),
-                  section(
-                    l10n.strengthenSource,
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          e.citation,
-                          style: type.footnote.copyWith(
-                            color: colors.textTertiary,
-                            fontStyle: FontStyle.italic,
-                          ),
+                  const SizedBox(height: AtchaSpace.md),
+                  Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
+                  const SizedBox(height: AtchaSpace.lg),
+                  if (url == null)
+                    citation
+                  else
+                    AtchaPressable(
+                      semanticLabel: e.citation,
+                      onPressed: () => unawaited(_openArticle(context, url)),
+                      builder: (context, _) => Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AtchaSpace.xs,
                         ),
-                        if (e.url != null) ...[
-                          const SizedBox(height: AtchaSpace.md),
-                          AtchaButton.secondary(
-                            label: l10n.strengthenOpen,
-                            onPressed: () =>
-                                unawaited(_openArticle(context, e.url!)),
-                          ),
-                        ],
-                      ],
+                        child: citation,
+                      ),
                     ),
+                  const SizedBox(height: AtchaSpace.xl),
+                  AtchaButton.primary(
+                    key: const ValueKey('strengthen-done'),
+                    label: l10n.strengthenDone,
+                    onPressed: () => Navigator.of(context).maybePop(),
                   ),
                 ],
               ),

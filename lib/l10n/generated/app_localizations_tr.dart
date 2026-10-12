@@ -2641,9 +2641,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get askPrompt => 'Sorun';
 
   @override
-  String get askHint => 'Birlikte neyi merak edelim?';
-
-  @override
   String get askText => 'Yazılı cevap';
 
   @override
@@ -5214,15 +5211,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?';
 
   @override
-  String get strengthenBrief => 'Kısaca';
-
-  @override
-  String get strengthenHelps => 'Nasıl yardım ediyor';
-
-  @override
-  String get strengthenSource => 'Makale / kaynak';
-
-  @override
   String get strengthenSays => 'Araştırma ne diyor';
 
   @override
@@ -5230,9 +5218,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get strengthenLimits => 'Sınırları';
-
-  @override
-  String get strengthenOpen => 'Makaleyi aç';
 
   @override
   String get strengthenNote =>
@@ -5263,4 +5248,45 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inboxWeeklyReport => 'Haftalık raporunuz hazır.';
+
+  @override
+  String memoryEditedBy(String name) {
+    return '$name düzenledi';
+  }
+
+  @override
+  String get strengthenDone => 'Anladım';
+
+  @override
+  String askHintWith(String nameWith) {
+    return '$nameWith birlikte cevaplamak istediğin soruyu yaz.';
+  }
+
+  @override
+  String get askHintHearts =>
+      'Bir cümle yaz, ikiniz de kaç kalp verdiğinizi seçin.';
+
+  @override
+  String get askHintRank =>
+      'Neyi sıralayalım? Soruyu yaz, maddeleri aşağıya ekle.';
+
+  @override
+  String get askKindQuestion => 'Soru';
+
+  @override
+  String get askKindHearts => 'Kaç Kalp?';
+
+  @override
+  String get askKindRank => 'Sırala';
+
+  @override
+  String inboxDuelInvite(String name) {
+    return '$name seni Haftanın Düellosu’na çağırdı';
+  }
+
+  @override
+  String get todayExploreCta => 'Daha fazla oyun için Keşfet’e göz atın';
+
+  @override
+  String get historyAnswerLabel => 'Cevap';
 }

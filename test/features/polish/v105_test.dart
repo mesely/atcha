@@ -112,6 +112,10 @@ class _FakeDuels implements DuelRepository {
     }
     return DuelMatch.fromJson(_json());
   }
+
+  @override
+  Future<DateTime> invite() async =>
+      DateTime.now().add(const Duration(minutes: 10));
 }
 
 void main() {
@@ -458,7 +462,8 @@ void main() {
         find.text('6 sorudan 4 tanesinde aynı, 2 tanesinde farklı düşündünüz.'),
         findsOneWidget,
       );
-      expect(find.text('Bora hakkında öğrendiğin'), findsOneWidget);
+      expect(find.text('Seni en çok ne güldürür?'), findsOneWidget);
+      expect(find.text('CEVAP'), findsOneWidget);
       expect(find.text('Kaç Kalp?'), findsOneWidget);
       await preview(tester, 'history-day-${theme.name}');
       expect(tester.takeException(), isNull);

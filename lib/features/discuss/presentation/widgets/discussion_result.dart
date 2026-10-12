@@ -18,7 +18,11 @@ class DiscussionResult extends StatelessWidget {
     required this.detail,
     required this.myName,
     required this.partnerName,
+    this.recap = false,
   });
+
+  /// Geçmiş's read-only record: no nudge, the art even for one question.
+  final bool recap;
 
   final DiscussionDetail detail;
   final String myName;
@@ -37,6 +41,17 @@ class DiscussionResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (recap && single) ...[
+          SizedBox(
+            height: 86,
+            child: AtchaArt(
+              AtchaArtwork.forGameType(s.gameTypeId) ??
+                  AtchaArtwork.conversation,
+              maxHeight: 86,
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (!single) ...[
           SizedBox(
             height: 86,
@@ -112,7 +127,7 @@ class DiscussionResult extends StatelessWidget {
           const SizedBox(height: AtchaSpace.lg),
           StrengthenLink(itemId: detail.items.first.item.id),
         ],
-        if (s.myAnswered > 0 && !s.partnerDone && !s.revealed)
+        if (!recap && s.myAnswered > 0 && !s.partnerDone && !s.revealed)
           ActivityNudge(activityId: s.id),
       ],
     );

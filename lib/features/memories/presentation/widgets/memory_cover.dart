@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/design.dart';
-import '../../data/stored_photo_image.dart';
 import '../memory_providers.dart';
 
 /// The Hero tag a stored photo flies under (gallery tile → detail →
@@ -33,13 +32,9 @@ class MemoryCoverImage extends ConsumerWidget {
     final photo = ref.watch(storedPhotoProvider(path));
     return LayoutBuilder(
       builder: (context, bounds) => Image(
-        image: ResizeImage(
-          photo,
-          width: photoDecodeWidth(
-            bounds.maxWidth.isFinite ? bounds.maxWidth : 400,
-            MediaQuery.devicePixelRatioOf(context),
-          ),
-          policy: ResizeImagePolicy.fit,
+        image: photo.sized(
+          bounds.maxWidth.isFinite ? bounds.maxWidth : 400,
+          MediaQuery.devicePixelRatioOf(context),
         ),
         fit: fit,
         alignment: alignment,

@@ -10,7 +10,6 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../dates/domain/important_date.dart';
 import '../../../insights/domain/insights_overview.dart';
 import '../../../insights/presentation/insights_providers.dart';
-import '../../../memories/data/stored_photo_image.dart';
 import '../../../memories/presentation/memory_providers.dart';
 import '../../../question/presentation/answer_text.dart';
 import '../../../saved/domain/saved_item.dart';
@@ -454,13 +453,9 @@ class _MemoryTile extends ConsumerWidget {
             fit: StackFit.expand,
             children: [
               Image(
-                image: ResizeImage(
-                  photo,
-                  width: photoDecodeWidth(
-                    width,
-                    MediaQuery.devicePixelRatioOf(context),
-                  ),
-                  policy: ResizeImagePolicy.fit,
+                image: photo.sized(
+                  width,
+                  MediaQuery.devicePixelRatioOf(context),
                 ),
                 fit: BoxFit.cover,
                 gaplessPlayback: true,

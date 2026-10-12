@@ -68,6 +68,7 @@ String pushRoute(PushTap tap) {
       'weekly_report' => '/us/week',
       'us' => '/us',
       'premium' => '/premium?source=push',
+      'duel' => '/play/duel',
       'today' || 'item' => '/today',
       _ => null,
     };
@@ -109,6 +110,7 @@ String pushRoute(PushTap tap) {
     'weekly_report' => '/us/week',
     'anniversary' || 'milestone' => '/us',
     'premium_shared' => '/premium?source=push',
+    'duel_invite' => '/play/duel',
     _ => '/today',
   };
 }

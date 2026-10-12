@@ -234,6 +234,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
     'guide_turn' => l10n.inboxGuideTurn(name),
     'guide_results' => l10n.inboxGuideResults,
     'game_nudge' || 'guide_nudge' || 'question_nudge' => l10n.inboxNudge(name),
+    'duel_invite' => l10n.inboxDuelInvite(name),
     'partner_joined' => l10n.inboxJoined(name),
     'premium_shared' => l10n.inboxPremium(name),
     'date_plan_reminder' => l10n.inboxPlan,
@@ -255,6 +256,7 @@ AtchaArtwork _artFor(InboxEntry e) => switch (e.kind) {
   'guide_results' ||
   'guide_nudge' => AtchaArtwork.guideSohbet,
   'question_nudge' => AtchaArtwork.waitingSealed,
+  'duel_invite' => AtchaArtwork.gameDuel,
   'partner_reacted' => AtchaArtwork.reveal,
   'date_plan_reminder' => AtchaArtwork.ideasHero,
   'important_date' || 'anniversary' || 'milestone' => AtchaArtwork.datesEmpty,

@@ -60,11 +60,15 @@ Future<void> settleImages(
 }) async {
   final elements = find.byType(Image).evaluate().toList();
   await tester.runAsync(() async {
-    // A stored photo resolves on the test's fake clock, not the real one:
-    // give up waiting for it here and let the pumps below settle it.
+    // A stored photo the fakes cannot sign fails like it would offline and
+    // shows its placeholder; that is the picture, not an error here.
     await Future.wait([
       for (final element in elements)
-        precacheImage((element.widget as Image).image, element),
+        precacheImage(
+          (element.widget as Image).image,
+          element,
+          onError: (_, _) {},
+        ),
     ]).timeout(const Duration(seconds: 3), onTimeout: () => const []);
   });
   await tester.pump();

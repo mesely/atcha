@@ -20,7 +20,6 @@ import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
-import '../domain/daily_insight.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -215,6 +214,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (mounted) _syncPolling(card?.stage);
     });
 
+    final allDone =
+        card != null &&
+        view != null &&
+        todayAllDone(_steps(view.payload, card));
     final offline = !online || (view?.offline ?? false);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
@@ -260,35 +263,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                   day: view?.payload.day,
                                   session: session,
                                 ),
-                                // On short phones (SE class) the line gives
-                                // its room to the three cards.
-                                if (MediaQuery.sizeOf(context).height >=
-                                    720) ...[
+                                // Both of you done with all three: the
+                                // line under the greeting points to Keşfet
+                                // (the footprint the day's line had).
+                                // Otherwise that height joins the gap below.
+                                if (allDone) ...[
                                   const TodayGap(min: 8, max: 14),
-                                  Text(
-                                    dailyInsight(
-                                      coupleId: session?.couple?.id ?? '',
-                                      day:
-                                          view?.payload.day ??
-                                          ref.read(clockProvider)(),
-                                      topic: item?.packId,
-                                      english:
-                                          Localizations.localeOf(context)
-                                              .languageCode ==
-                                          'en',
-                                    ),
-                                    style: context.type.moment.copyWith(
-                                      fontSize: 15,
-                                      height: 21 / 15,
-                                      letterSpacing: 0,
-                                      color: context.colors.textPrimary,
-                                    ),
-                                    textScaler: AtchaType.displayScaler(
-                                      context,
-                                    ),
-                                  ),
+                                  const _ExploreCta(),
                                 ],
-                                const TodayGap(min: 16, max: 36),
+                                TodayGap(min: 16, max: allDone ? 36 : 76),
                                 ..._content(
                                   context,
                                   today,
@@ -383,6 +366,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final hero = DailyQuestionInvitation(
       ordinal: (view.payload.access?.order.indexOf('question') ?? 0) + 1,
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
+      topic: item.packId,
       status: label,
       unreadCount: view.payload.discussion?.unreadCount ?? 0,
       waiting: card.stage == TodayStage.youAnswered,
@@ -411,17 +395,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
         : null;
 
-    final questionStep = !card.myAnswered
-        ? TodayStep.open
-        : card.partnerAnswered
-        ? TodayStep.both
-        : TodayStep.mine;
-    final rounds = view.payload.rounds;
-    final steps = [
-      questionStep,
-      _roundStep(rounds?.quiz),
-      _roundStep(rounds?.game),
-    ];
+    final steps = _steps(view.payload, card);
     // Before the partner joins: the user's own first answer, then a waiting
     // room with three things to do; no x/3 progress and no locked rounds.
     if (card.stage == TodayStage.partnerNotLinked) {
@@ -437,12 +411,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       // "Bu soruyu geç" shares the progress line instead of taking a row of
       // its own, so the three cards fit on one screen.
       if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) ...[
-        TodayProgressLabel(steps: steps),
+        TodayProgressLabel(steps: steps, partnerName: partnerName),
         if (skip != null) Align(alignment: Alignment.centerRight, child: skip),
       ] else
         Row(
           children: [
-            Expanded(child: TodayProgressLabel(steps: steps)),
+            Expanded(
+              child: TodayProgressLabel(steps: steps, partnerName: partnerName),
+            ),
             // Bounded, so a refusal notice under the link wraps.
             if (skip != null)
               Flexible(
@@ -467,6 +443,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
       PushPromptOnFirstReveal(revealed: revealed),
     ];
+  }
+
+  /// Where each of you is with the question, the quiz and the game, from
+  /// the server's progress for both sides.
+  static List<TodayStep> _steps(TodayPayload payload, TodayCardState card) {
+    final question = !card.myAnswered
+        ? TodayStep.open
+        : card.partnerAnswered
+        ? TodayStep.both
+        : TodayStep.mine;
+    final rounds = payload.rounds;
+    return [question, _roundStep(rounds?.quiz), _roundStep(rounds?.game)];
   }
 
   static TodayStep _roundStep(DailyRound? r) {
@@ -556,6 +544,55 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ],
     ];
+  }
+}
+
+/// "Daha fazla oyun için Keşfet'e göz atın": a quiet link to Keşfet once
+/// you have both finished the day.
+class _ExploreCta extends StatelessWidget {
+  const _ExploreCta();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final label = context.l10n.todayExploreCta;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: AtchaPressable(
+        key: const ValueKey('today-explore-cta'),
+        semanticLabel: label,
+        excludeChildSemantics: true,
+        onPressed: () => context.go(Routes.explore),
+        builder: (context, state) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xxs),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  style: context.type.moment.copyWith(
+                    fontSize: 15,
+                    height: 21 / 15,
+                    letterSpacing: 0,
+                    color: state.highlighted
+                        ? colors.textSecondary
+                        : colors.textPrimary,
+                  ),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.xs),
+              Icon(
+                AtchaIcons.forward,
+                size: AtchaIcons.scaled(context, 16),
+                color: colors.rose,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

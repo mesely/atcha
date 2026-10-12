@@ -1,3 +1,43 @@
+# Atcha HS 1.0.5 (23) — hedefli iyileştirme turu (12 Ekim 2026)
+
+- **Keşfet:** Haftanın Düellosu kartı yalnız başlık + tek cümle; tam sahne büyük, quiz/oyun kartlarıyla aynı
+  cam (ortak `exploreTileDecoration` + parlaklık). Kartlardaki soluk "Hafif" etiketi kalktı; Atcha+ yoksa kilit
+  rozeti duruyor, metin dikeyde ortalı. Kendi sorunu sor kartına kendi Gemini görseli (eski glif yeri/boyutu).
+- **Düello sayfası:** "Sen katıldın · Hilal bekleniyor", "64 seçenek", büyük "Hilal'i davet et" → mevcut bildirim
+  hattında yeni `duel_invite` türü (outbox → gelen kutusu + push-dispatch). 10 dk dinlenme sunucuda
+  (`duel_invites`) ve cihazda (SharedPreferences'ta yalnız zaman damgası). Türkçe ek: Hilal'i/Hilal'e/Hilal'le.
+- **Anılar foto kök neden:** `StoredPhotoCache.bytes` içindeki `whenComplete(() => _inFlight.remove(path))`
+  kaldırılan future'ın kendisini döndürüyordu → indirme kendini bekleyip hiç bitmiyordu. Ayrıca başarısız yükleme
+  ImageCache'te sonsuza dek "pending" kalıyordu: artık NetworkImage gibi kendini çıkarıyor; imza bir kez
+  yenileniyor. Boyutlandırma artık sağlayıcının anahtarında (ResizeImage yok).
+- **Ortak anı düzenleme:** `memories.edited_by` (+ foto ekle/sil de düzenleme sayılır); `created_by` değişmez.
+  Detayda "Selman ekledi · Hilal düzenledi". RLS zaten çift içi; çiftler arası erişim değişmedi.
+- **Kendi sorunu sor:** gerçek profil fotoğrafları (mevcut avatar sağlayıcıları), "Hilal'le birlikte cevaplamak
+  istediğin soruyu yaz.", tür: Soru (yazılı/seçenekli/ikisinden biri) · Kaç Kalp? · Sırala. Sunucu aynı motoru
+  kullanıyor: hearts → `scale` + `scale_labels.kind=hearts`, rank → `rank` (3–6 madde).
+- **Bugün:** "tamamladınız" yalnız ikiniz de üçünü bitirince; tek taraf bitince "Senin tarafın tamam, Hilal
+  bekleniyor." Motivasyon cümlesi kalktı; ikiniz de bitirince aynı yerde Keşfet bağlantısı. Kart görselleri konuya
+  göre: 10 kavramlık havuz (romantik, aile, anılar, gelecek, güven, ev, eğlence, sohbet, para, mesafe), 25 paket
+  eşlendi, havuz dışı konu eski görselini korur.
+- **Geçmiş:** öğrendiğin kartı tek kutu: tarih, soru, CEVAP, cevap. Geçmiş'ten açılan etkinlik salt okunur
+  özet (`?recap=1`): görsel, tarih, cevaplar, tepkiler, o günkü mesajlar; yazma alanı/yoklama/dürt yok. Konuş aynı.
+- **Kanıt sayfası:** başlıklar yok; açıklama → katkı → italik, tıklanabilir kaynak → "Anladım".
+- **Gemini (incelendi, BORDO→GÜNEŞ):** Kendi sorunu sor çifti + 2×5 kavram satırı; ikizler aynı kutudan kesildi.
+  Araç `tool/v105/build_refine_art.py`, orijinaller `assets_raw/v105r/` (commit dışı).
+- **Sunucu:** `3600_v105_memory_editor`, `3700_v105_duel_invite`, `3800_v105_ask_formats` dry-run sonrası üretime
+  uygulandı (sayımlar aynı: memories 3, memory_media 25, outbox 260, activities 98, answers 385);
+  push-dispatch yeniden dağıtıldı. PGlite doğrulaması (`tool/v105/verify.mjs`) yeni kontrollerle geçti.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.5.apk`, 1.0.5/23, 68 MB, arm/arm64, app.atcha.atcha, aynı sertifika
+  (aa81e6a0…6921), production Supabase. SHA-256 `31d2dc4ae96d7b8a…`. Önceki: `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.5-build22.apk`.
+- **iPhone:** Release (ios-usb.xcconfig, -jobs 1) imza geçti, mevcut uygulama üstüne kuruldu, cihaz kaydı 1.0.5/23,
+  açıldı ve çalışıyor. Disk doluydu: VS Code güncelleme önbelleği ve test önbelleği silindi (yeniden oluşur).
+- **Testler:** `v105_refine_test` 20/20; ilgili paketler (custom_question, discuss, inbox, notifications, today
+  ekran/menü, memories, v105) geçti; `flutter analyze` temiz. Bilerek güncellenen golden: memory_editor_edit
+  (yüklenemeyen foto artık "yüklenemedi" yer tutucusu). Legacy kırmızı (dokunulmadı): play/today golden'ları,
+  together_test "Birlikte devam edin", art registry 1–80.
+
+---
+
 # Atcha HS 1.0.5 (22) — düzeltme turu teslim edildi (12 Ekim 2026)
 
 - **Düzeltmeler:** anı yorumları (memory mesajlarında `activity_id` null → çökme) düzeldi; anı fotoğrafları

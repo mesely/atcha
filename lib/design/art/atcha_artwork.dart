@@ -81,7 +81,19 @@ enum AtchaArtwork {
   gameBizimQuiz(97, AtchaArtworkCategory.games, 'bizim_quiz'),
   gameKacKalp(99, AtchaArtworkCategory.games, 'kac_kalp'),
   gameSirala(101, AtchaArtworkCategory.games, 'sirala'),
-  gameDuel(103, AtchaArtworkCategory.games, 'duel');
+  gameDuel(103, AtchaArtworkCategory.games, 'duel'),
+  customQuestion(105, AtchaArtworkCategory.today, 'custom_question'),
+  // Today's topic pool: one glass object per mood of content (1.0.5 (23)).
+  topicRomance(107, AtchaArtworkCategory.today, 'topic_romance'),
+  topicFamily(109, AtchaArtworkCategory.today, 'topic_family'),
+  topicMemories(111, AtchaArtworkCategory.today, 'topic_memories'),
+  topicFuture(113, AtchaArtworkCategory.today, 'topic_future'),
+  topicTrust(115, AtchaArtworkCategory.today, 'topic_trust'),
+  topicHome(117, AtchaArtworkCategory.today, 'topic_home'),
+  topicFun(119, AtchaArtworkCategory.today, 'topic_fun'),
+  topicTalk(121, AtchaArtworkCategory.today, 'topic_talk'),
+  topicMoney(123, AtchaArtworkCategory.today, 'topic_money'),
+  topicDistance(125, AtchaArtworkCategory.today, 'topic_distance');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -131,6 +143,24 @@ enum AtchaArtwork {
     'map' || 'mountain' || 'train' || 'palette' => ideasHero,
     'home' || 'puzzle' || 'market' || 'videocall' || 'sparkles' => checkIn,
     _ => conversation,
+  };
+
+  /// The art for a content topic (pack id) on Today's cards: a small pool
+  /// of moods, so a question about family, jealousy or the future looks
+  /// like what it is while every card stays in one family. Null for a
+  /// topic outside the pool (the card keeps its own art).
+  static AtchaArtwork? forTopic(String? packId) => switch (packId) {
+    'romantik' || 'flortoz' || 'evlilik' || 'dugun_nisan' => topicRomance,
+    'aile' || 'kayin_aile' || 'gelenek_degerler' => topicFamily,
+    'anilar' => topicMemories,
+    'gelecek' || 'kariyer' => topicFuture,
+    'sinirlar' || 'kiskanclik' || 'onarim_baglanma' => topicTrust,
+    'gunluk' || 'bizim_evde' || 'birlikte_yasam' => topicHome,
+    'eglenceli' || 'sosyal_hayat' || 'iyi_haber' || 'takdir_minnet' => topicFun,
+    'iletisim' || 'derin' => topicTalk,
+    'para' || 'para_hayat' => topicMoney,
+    'uzak_mesafe' => topicDistance,
+    _ => null,
   };
 
   /// The game family's hero, by catalog key (`who_more`, `red_green`, …).

@@ -13,17 +13,33 @@ enum TodayStep {
   both,
 }
 
+/// Both of you finished all of Today's activities (server progress for
+/// each side; one finished phone is not enough).
+bool todayAllDone(List<TodayStep> steps) =>
+    steps.isNotEmpty && steps.every((s) => s == TodayStep.both);
+
 /// One natural sentence about the viewer's remaining activities, or null
 /// when all three are still open (the cards already say so).
-String? todaySummary(List<TodayStep> steps, {bool english = false}) {
+String? todaySummary(
+  List<TodayStep> steps, {
+  bool english = false,
+  String? partnerName,
+}) {
+  if (todayAllDone(steps)) {
+    return english
+        ? "You finished today's activities."
+        : 'Bugünün etkinliklerini tamamladınız.';
+  }
   final left = [
     for (var i = 0; i < steps.length; i++)
       if (steps[i] == TodayStep.open) i,
   ];
   if (left.isEmpty) {
+    // Your part is done; the day is complete only when theirs is too.
+    final name = partnerName ?? (english ? 'your partner' : 'Partnerin');
     return english
-        ? "You finished today's activities."
-        : 'Bugünün etkinliklerini tamamladınız.';
+        ? 'You finished your part. Waiting for $name.'
+        : 'Senin tarafın tamam, $name bekleniyor.';
   }
   if (english) {
     return switch (left.join(',')) {
@@ -48,17 +64,20 @@ String? todaySummary(List<TodayStep> steps, {bool english = false}) {
 }
 
 class TodayProgressLabel extends StatelessWidget {
-  const TodayProgressLabel({super.key, required this.steps});
+  const TodayProgressLabel({super.key, required this.steps, this.partnerName});
   final List<TodayStep> steps;
+  final String? partnerName;
   @override
   Widget build(BuildContext context) {
     final text = todaySummary(
       steps,
       english: Localizations.localeOf(context).languageCode == 'en',
+      partnerName: partnerName,
     );
     if (text == null) return const SizedBox.shrink();
     return Text(
       text,
+      key: const ValueKey('today-summary'),
       style: context.type.footnote.copyWith(
         color: context.colors.textSecondary,
       ),

@@ -30,9 +30,14 @@ class DiscussionScreen extends ConsumerStatefulWidget {
     super.key,
     required this.activityId,
     this.focusComposer = false,
+    this.recap = false,
   });
 
   final String activityId;
+
+  /// Opened from Geçmiş: the moment as it was saved (its result, its art,
+  /// the messages of the time), read-only. Konuş keeps the live thread.
+  final bool recap;
 
   /// Opens with the keyboard up (the "Konuş" button on a result).
   final bool focusComposer;
@@ -64,11 +69,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
       },
       onHide: () => _resumed = false,
     );
-    _poll = Timer.periodic(discussionPollInterval, (_) {
-      final visible = mounted && (ModalRoute.of(context)?.isCurrent ?? true);
-      if (_resumed && visible) unawaited(_controller.refresh());
-    });
-    if (widget.focusComposer) {
+    if (!widget.recap) {
+      _poll = Timer.periodic(discussionPollInterval, (_) {
+        final visible = mounted && (ModalRoute.of(context)?.isCurrent ?? true);
+        if (_resumed && visible) unawaited(_controller.refresh());
+      });
+    }
+    if (widget.focusComposer && !widget.recap) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _focus.requestFocus();
       });
@@ -212,6 +219,20 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
         : l10n.partnerFallbackName;
     final partnerId = session?.partner?.id;
     final summary = detail.summary;
+    if (widget.recap) {
+      return _Recap(
+        activityId: widget.activityId,
+        detail: detail,
+        myName: myName,
+        partnerName: partnerName,
+        loadingOlder: _loadingOlder,
+        hasOlder:
+            summary.messageCount > detail.messages.length &&
+            _controller.hasOlder,
+        onLoadOlder: _loadOlder,
+        scroll: _scroll,
+      );
+    }
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -317,6 +338,167 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                 hint: l10n.messageComposerHint,
                 onSend: () => unawaited(_send()),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Geçmiş's record of one thing you did: the art, the day, both answers,
+/// the reactions and what you wrote to each other then, quietly framed.
+/// Nothing here can be changed or added to.
+class _Recap extends ConsumerWidget {
+  const _Recap({
+    required this.activityId,
+    required this.detail,
+    required this.myName,
+    required this.partnerName,
+    required this.loadingOlder,
+    required this.hasOlder,
+    required this.onLoadOlder,
+    required this.scroll,
+  });
+
+  final String activityId;
+  final DiscussionDetail detail;
+  final String myName;
+  final String partnerName;
+  final bool loadingOlder;
+  final bool hasOlder;
+  final VoidCallback onLoadOlder;
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
+    final type = context.type;
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final summary = detail.summary;
+    final day = summary.day;
+    final reactions = [
+      for (final r in summary.reactions)
+        if (r.count > 0) r,
+    ];
+    return Scaffold(
+      key: const ValueKey('discussion-recap'),
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TopBar(summary: summary, activityId: activityId),
+            Expanded(
+              child: ListView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(
+                  AtchaSpace.gutter,
+                  AtchaSpace.sm,
+                  AtchaSpace.gutter,
+                  AtchaSpace.x3l,
+                ),
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AtchaSpace.readable,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (day != null) ...[
+                            Text(
+                              DateFormat.yMMMMEEEEd(locale).format(day),
+                              key: const ValueKey('recap-date'),
+                              style: type.footnote.copyWith(
+                                color: colors.textTertiary,
+                              ),
+                            ),
+                            const SizedBox(height: AtchaSpace.md),
+                          ],
+                          DiscussionResult(
+                            detail: detail,
+                            myName: myName,
+                            partnerName: partnerName,
+                            recap: true,
+                          ),
+                          if (reactions.isNotEmpty) ...[
+                            const SizedBox(height: AtchaSpace.md),
+                            Wrap(
+                              spacing: AtchaSpace.sm,
+                              children: [
+                                for (final r in reactions)
+                                  Text(
+                                    r.count > 1
+                                        ? '${r.emoji} ${r.count}'
+                                        : r.emoji,
+                                    style: type.title3,
+                                  ),
+                              ],
+                            ),
+                          ],
+                          if (detail.messages.isNotEmpty) ...[
+                            const SizedBox(height: AtchaSpace.x2l),
+                            GlassSurface(
+                              key: const ValueKey('recap-messages'),
+                              padding: const EdgeInsets.fromLTRB(
+                                AtchaSpace.md,
+                                AtchaSpace.lg,
+                                AtchaSpace.md,
+                                AtchaSpace.md,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        AtchaIcons.quote,
+                                        size: 18,
+                                        color: colors.rose,
+                                      ),
+                                      const SizedBox(width: AtchaSpace.sm),
+                                      Expanded(
+                                        child: Text(
+                                          en ? 'What you said to each other' : 'O gün birbirinize yazdıklarınız',
+                                          style: type.subhead.copyWith(
+                                            color: colors.textSecondary,
+                                            fontStyle: FontStyle.italic,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  if (hasOlder)
+                                    AtchaButton.tertiary(
+                                      label: context.l10n.discussOlderMessages,
+                                      onPressed: loadingOlder
+                                          ? null
+                                          : onLoadOlder,
+                                    ),
+                                  const SizedBox(height: AtchaSpace.sm),
+                                  MessageThread(
+                                    messages: detail.messages,
+                                    myName: myName,
+                                    partnerName: partnerName,
+                                    myImage: ref.watch(myAvatarImageProvider),
+                                    partnerImage: ref.watch(
+                                      partnerAvatarImageProvider,
+                                    ),
+                                    onRetry: (_) {},
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

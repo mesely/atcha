@@ -1,8 +1,10 @@
 import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/text/tr_case.dart';
+import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/question/data/question_trust_repository.dart';
+import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +17,70 @@ import '../../fakes/fake_today_repository.dart';
 
 void main() {
   const s = Fixtures.status;
+
+  Map<String, Object?> round(String slot, {required int partner}) => {
+    'slot': slot,
+    'activity_id': 'a-$slot',
+    'game_type_id': slot == 'quiz' ? 'who_more' : 'this_or_that',
+    'category': slot,
+    'title': {'tr': slot == 'quiz' ? 'Hangimiz Daha…?' : 'Bu mu, O mu?'},
+    'subtitle': {'tr': ''},
+    'pack': {
+      'id': 'aile',
+      'title': {'tr': 'Aile'},
+    },
+    'total': 5,
+    'my_completed': 5,
+    'partner_completed': partner,
+  };
+
+  Future<RitualEnv> doneDay({required bool partnerDone}) async {
+    final payload = Fixtures.todayPayload(
+      item: Fixtures.itemJson(
+        status: Fixtures.status(my: true, partner: true, revealed: true),
+      ),
+      answers: [Fixtures.myTextAnswerJson(), Fixtures.partnerTextAnswerJson()],
+    );
+    final raw = Map<String, Object?>.of(payload.raw);
+    raw['today'] = {
+      ...(raw['today']! as Map).cast<String, Object?>(),
+      'rounds': {
+        'quiz': round('quiz', partner: 5),
+        'game': round('game', partner: partnerDone ? 5 : 2),
+      },
+    };
+    final env = RitualEnv(
+      today: FakeTodayRepository(payload: TodayPayload.fromJson(raw)),
+      answers: FakeAnswerRepository(items: {'item-1': Fixtures.text()}),
+    );
+    await env.init();
+    return env;
+  }
+
+  testWidgets('done only on my side: no "tamamladınız", no Keşfet link', (
+    tester,
+  ) async {
+    await pumpRitualApp(tester, await doneDay(partnerDone: false));
+    expect(find.text('Bugünün etkinliklerini tamamladınız.'), findsNothing);
+    expect(find.text('Senin tarafın tamam, Hilal bekleniyor.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
+  });
+
+  testWidgets('both done: "tamamladınız" and a link that opens Keşfet', (
+    tester,
+  ) async {
+    await pumpRitualApp(tester, await doneDay(partnerDone: true));
+    expect(find.text('Bugünün etkinliklerini tamamladınız.'), findsOneWidget);
+    // The day's motivational line is gone; the link takes its place.
+    expect(find.textContaining('yakınlığa yer açabilir'), findsNothing);
+    final art = tester.widgetList<AtchaArt>(find.byType(AtchaArt)).toList();
+    // Family-topic rounds and the gunluk question draw from the topic pool.
+    expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicFamily));
+    expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicHome));
+    await tester.tap(find.byKey(const ValueKey('today-explore-cta')));
+    await tester.pumpAndSettle();
+    expect(find.text('play'), findsOneWidget);
+  });
 
   testWidgets('state 1: one action; tapping it opens the answer screen', (
     tester,

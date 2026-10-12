@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/storage/preferences.dart';
+import '../../../../core/text/tr_case.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
@@ -82,7 +83,9 @@ class HistoryDayCard extends StatelessWidget {
                   ? 'What you learned: ${learned.text}'
                   : 'Öğrendiğin: ${learned.text}',
               onPressed: () => unawaited(
-                context.push(Routes.discussion(learned.activityId)),
+                context.push(
+                  Routes.discussion(learned.activityId, recap: true),
+                ),
               ),
               builder: (context, state) => Container(
                 padding: const EdgeInsets.all(AtchaSpace.md),
@@ -93,14 +96,23 @@ class HistoryDayCard extends StatelessWidget {
                     left: BorderSide(color: colors.rose, width: 3),
                   ),
                 ),
+                // The question, then the answer under it, in one box.
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      en
-                          ? 'You learned about $partnerName'
-                          : '$partnerName hakkında öğrendiğin',
-                      style: type.caption.copyWith(color: colors.textTertiary),
+                      learned.prompt.resolve(lang),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: type.subhead.copyWith(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: AtchaSpace.sm),
+                    Text(
+                      trUpper(context.l10n.historyAnswerLabel),
+                      style: type.overline.copyWith(color: colors.rose),
                     ),
                     const SizedBox(height: AtchaSpace.xxs),
                     Text(
@@ -110,15 +122,6 @@ class HistoryDayCard extends StatelessWidget {
                       style: type.body.copyWith(
                         color: colors.textPrimary,
                         fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                    const SizedBox(height: AtchaSpace.xxs),
-                    Text(
-                      learned.prompt.resolve(lang),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: type.footnote.copyWith(
-                        color: colors.textSecondary,
                       ),
                     ),
                   ],
@@ -138,8 +141,9 @@ class HistoryDayCard extends StatelessWidget {
                   _Chip(
                     icon: AtchaIcons.today,
                     label: en ? 'Question of the day' : 'Günün sorusu',
-                    onPressed: () =>
-                        unawaited(context.push(Routes.discussion(id))),
+                    onPressed: () => unawaited(
+                      context.push(Routes.discussion(id, recap: true)),
+                    ),
                   ),
                 for (final a in day.activities)
                   _Chip(
@@ -149,8 +153,9 @@ class HistoryDayCard extends StatelessWidget {
                       _ => AtchaIcons.explore,
                     },
                     label: a.title.resolve(lang),
-                    onPressed: () =>
-                        unawaited(context.push(Routes.discussion(a.id))),
+                    onPressed: () => unawaited(
+                      context.push(Routes.discussion(a.id, recap: true)),
+                    ),
                   ),
                 for (final s in day.solo)
                   _Chip(
@@ -381,72 +386,80 @@ class LearnedTile extends StatelessWidget {
       excludeChildSemantics: true,
       borderRadius: radius,
       pressScale: context.motion.pressScaleSubtle,
-      onPressed: () =>
-          unawaited(context.push(Routes.discussion(learned.activityId))),
-      builder: (context, state) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AspectRatio(
-            aspectRatio: 0.82,
-            child: Container(
-              padding: const EdgeInsets.all(AtchaSpace.md),
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    colors.rose.withValues(alpha: 0.22),
-                    colors.rose.withValues(alpha: 0.06),
-                  ],
-                ),
-                border: Border.all(color: colors.rose.withValues(alpha: 0.35)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      onPressed: () => unawaited(
+        context.push(Routes.discussion(learned.activityId, recap: true)),
+      ),
+      // One card holds the whole moment: the day, the question, then the
+      // answer under a small "Cevap" label. Nothing hangs outside it.
+      builder: (context, state) => AspectRatio(
+        aspectRatio: 0.62,
+        child: Container(
+          padding: const EdgeInsets.all(AtchaSpace.md),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                colors.rose.withValues(alpha: 0.22),
+                colors.rose.withValues(alpha: 0.06),
+              ],
+            ),
+            border: Border.all(color: colors.rose.withValues(alpha: 0.35)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Icon(AtchaIcons.sparkleFill, size: 16, color: colors.rose),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    en
-                        ? 'You learned about $partnerName'
-                        : '$partnerName hakkında öğrendiğin',
-                    style: type.caption.copyWith(
-                      color: colors.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
+                  Icon(AtchaIcons.sparkleFill, size: 14, color: colors.rose),
+                  const SizedBox(width: AtchaSpace.xs),
                   Expanded(
                     child: Text(
-                      '“${learned.text}”',
-                      maxLines: long ? 7 : 5,
+                      DateFormat.MMMMd(locale).format(day),
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: (long ? type.subhead : type.headline).copyWith(
-                        color: colors.textPrimary,
-                        fontStyle: FontStyle.italic,
-                        height: 1.3,
+                      style: type.caption.copyWith(
+                        color: colors.textSecondary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: AtchaSpace.sm),
+              Text(
+                learned.prompt.resolve(lang),
+                key: const ValueKey('learned-question'),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: type.subhead.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: AtchaSpace.md),
+              Text(
+                trUpper(context.l10n.historyAnswerLabel),
+                style: type.overline.copyWith(color: colors.rose),
+              ),
+              const SizedBox(height: AtchaSpace.xxs),
+              Expanded(
+                child: Text(
+                  '“${learned.text}”',
+                  key: const ValueKey('learned-answer'),
+                  maxLines: long ? 6 : 5,
+                  overflow: TextOverflow.ellipsis,
+                  style: (long ? type.subhead : type.headline).copyWith(
+                    color: colors.textPrimary,
+                    fontStyle: FontStyle.italic,
+                    height: 1.3,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            DateFormat.MMMMd(locale).format(day),
-            maxLines: 1,
-            style: type.headline.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            learned.prompt.resolve(lang),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: type.footnote.copyWith(color: colors.textSecondary),
-          ),
-        ],
+        ),
       ),
     );
   }

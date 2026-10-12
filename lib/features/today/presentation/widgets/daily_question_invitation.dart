@@ -17,6 +17,7 @@ class DailyQuestionInvitation extends StatelessWidget {
     this.locked = false,
     this.ordinal = 1,
     this.unreadCount = 0,
+    this.topic,
   });
 
   final String prompt;
@@ -30,6 +31,9 @@ class DailyQuestionInvitation extends StatelessWidget {
   final bool locked;
   final int ordinal;
   final int unreadCount;
+
+  /// The question's topic (pack id): its art comes from Today's topic pool.
+  final String? topic;
 
   @override
   Widget build(BuildContext context) {
@@ -80,10 +84,14 @@ class DailyQuestionInvitation extends StatelessWidget {
                 children: [
                   Expanded(child: title),
                   const SizedBox(width: 14),
-                  const SizedBox(
+                  SizedBox(
                     width: 64,
                     height: 64,
-                    child: AtchaArt(AtchaArtwork.dailyQuestion, maxHeight: 64),
+                    child: AtchaArt(
+                      AtchaArtwork.forTopic(topic) ??
+                          AtchaArtwork.dailyQuestion,
+                      maxHeight: 64,
+                    ),
                   ),
                 ],
               ),

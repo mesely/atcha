@@ -195,6 +195,10 @@ abstract interface class DuelRepository {
   Future<DuelMatch> match();
   Future<DuelMatch> join();
   Future<DuelMatch> pick(int next, String side);
+
+  /// Invites the partner (a `duel_invite` notification). Returns when the
+  /// next invitation is allowed; the server keeps 10 minutes between two.
+  Future<DateTime> invite();
 }
 
 class SupabaseDuelRepository implements DuelRepository {
@@ -223,7 +227,26 @@ class SupabaseDuelRepository implements DuelRepository {
   @override
   Future<DuelMatch> pick(int next, String side) =>
       _call('duel_pick', {'p_next': next, 'p_side': side});
+
+  @override
+  Future<DateTime> invite() async {
+    try {
+      final json = await _ref
+          .read(supabaseClientProvider)
+          .rpc<Object?>('duel_invite')
+          .timeout(const Duration(seconds: 20));
+      final at = json is Map
+          ? DateTime.tryParse('${json['available_at']}')
+          : null;
+      return at ?? DateTime.now().add(duelInviteCooldown);
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
 }
+
+/// Time between two duel invitations (mirrors `duel_invite`).
+const duelInviteCooldown = Duration(minutes: 10);
 
 final duelRepositoryProvider = Provider<DuelRepository>(
   SupabaseDuelRepository.new,

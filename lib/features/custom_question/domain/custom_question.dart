@@ -10,9 +10,26 @@ enum AskFormat {
   choice,
 
   /// Exactly two options, shown as a split.
-  binary;
+  binary,
+
+  /// "Kaç Kalp?": a statement, each of you gives it 0–5 hearts.
+  hearts,
+
+  /// "Sırala": 3–5 things, each of you puts them in order.
+  rank;
 
   String get wire => name;
+
+  /// Answered with the options written under the question.
+  bool get hasOptions => this == choice || this == binary || this == rank;
+
+  int get minOptions => this == rank ? 3 : 2;
+
+  int get maxOptions => switch (this) {
+    binary => 2,
+    rank => 5,
+    _ => 4,
+  };
 }
 
 /// Why a draft can't be sent. Mirrors `ask_partner`, which answers every
@@ -72,10 +89,10 @@ class AskDraft {
     if (_chars(p) < askPromptMin) return AskProblem.promptTooShort;
     if (_chars(p) > askPromptMax) return AskProblem.promptTooLong;
     if (_markup.hasMatch(p)) return AskProblem.markup;
-    if (format == AskFormat.text) return null;
+    if (!format.hasOptions) return null;
     final opts = cleanedOptions;
-    const min = 2;
-    final max = format == AskFormat.binary ? 2 : 4;
+    final min = format.minOptions;
+    final max = format.maxOptions;
     if (opts.length < min) return AskProblem.tooFewOptions;
     if (opts.length > max) return AskProblem.tooManyOptions;
     for (final o in opts) {
@@ -95,7 +112,7 @@ class AskDraft {
   Map<String, Object?> toParams(String clientId) => {
     'p_prompt': cleanedPrompt,
     'p_format': format.wire,
-    'p_options': format == AskFormat.text ? null : cleanedOptions,
+    'p_options': format.hasOptions ? cleanedOptions : null,
     'p_client_id': clientId,
   };
 }

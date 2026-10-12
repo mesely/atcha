@@ -15,13 +15,25 @@ import 'package:path_provider/path_provider.dart';
 /// screens shows the photo at once instead of reloading it.
 @immutable
 class StoredPhotoImage extends ImageProvider<StoredPhotoImage> {
-  const StoredPhotoImage(this.path, {required this.sign});
+  const StoredPhotoImage(this.path, {required this.sign, this.width});
 
   /// `<couple>/<memory>/<file>.jpg` in the private bucket.
   final String path;
 
   /// Signs [path] when the bytes are not on disk yet (never part of the key).
   final Future<String> Function() sign;
+
+  /// Decode at most this many pixels wide (see [photoDecodeWidth]); null
+  /// decodes the full photo (the zoomable viewer).
+  final int? width;
+
+  /// The same photo, decoded for a [logicalWidth] wide slot.
+  StoredPhotoImage sized(double logicalWidth, double devicePixelRatio) =>
+      StoredPhotoImage(
+        path,
+        sign: sign,
+        width: photoDecodeWidth(logicalWidth, devicePixelRatio),
+      );
 
   @override
   Future<StoredPhotoImage> obtainKey(ImageConfiguration configuration) =>
@@ -32,25 +44,45 @@ class StoredPhotoImage extends ImageProvider<StoredPhotoImage> {
     StoredPhotoImage key,
     ImageDecoderCallback decode,
   ) => MultiFrameImageStreamCompleter(
-    codec: _load(decode),
+    codec: _load(key, decode),
     scale: 1,
     debugLabel: path,
   );
 
-  Future<ui.Codec> _load(ImageDecoderCallback decode) async {
-    final bytes = await StoredPhotoCache.instance.bytes(path, sign);
-    return decode(await ui.ImmutableBuffer.fromUint8List(bytes));
+  Future<ui.Codec> _load(
+    StoredPhotoImage key,
+    ImageDecoderCallback decode,
+  ) async {
+    try {
+      final bytes = await StoredPhotoCache.instance.bytes(path, sign);
+      final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+      final max = width;
+      if (max == null) return await decode(buffer);
+      return await decode(
+        buffer,
+        getTargetSize: (w, h) => w > max
+            ? ui.TargetImageSize(width: max)
+            : ui.TargetImageSize(width: w, height: h),
+      );
+    } catch (_) {
+      // The image cache keeps a failed load as pending forever (it only
+      // listens for images), so one network or signing hiccup would leave
+      // this photo blank until the app restarts. Like NetworkImage, drop the
+      // failed entry so the next build tries again.
+      scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(key));
+      rethrow;
+    }
   }
 
   @override
   bool operator ==(Object other) =>
-      other is StoredPhotoImage && other.path == path;
+      other is StoredPhotoImage && other.path == path && other.width == width;
 
   @override
-  int get hashCode => path.hashCode;
+  int get hashCode => Object.hash(path, width);
 
   @override
-  String toString() => 'StoredPhotoImage($path)';
+  String toString() => 'StoredPhotoImage($path, $width)';
 }
 
 /// The bytes of stored photos on disk, in the app's cache directory (the OS
@@ -85,11 +117,12 @@ class StoredPhotoCache {
   String _name(String path) =>
       '${path.replaceAll(RegExp('[^A-Za-z0-9._-]'), '_')}.bin';
 
+  /// One download per path at a time. (The cleanup must not return the
+  /// removed future: whenComplete would then wait for itself, forever.)
   Future<Uint8List> bytes(String path, Future<String> Function() sign) =>
-      _inFlight[path] ??= _bytes(
-        path,
-        sign,
-      ).whenComplete(() => _inFlight.remove(path));
+      _inFlight[path] ??= _bytes(path, sign).whenComplete(() {
+        _inFlight.remove(path);
+      });
 
   Future<Uint8List> _bytes(String path, Future<String> Function() sign) async {
     final dir = await _directory();
@@ -102,7 +135,12 @@ class StoredPhotoCache {
         // Unreadable: fetch again below.
       }
     }
-    final response = await http.get(Uri.parse(await sign()));
+    var response = await http.get(Uri.parse(await sign()));
+    if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
+      // A link signed a moment too early (token refresh on resume) or a
+      // dropped connection: sign once more before giving up.
+      response = await http.get(Uri.parse(await sign()));
+    }
     if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
       throw StateError('photo ${response.statusCode}');
     }
