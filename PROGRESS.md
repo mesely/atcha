@@ -1,3 +1,26 @@
+# Atcha HS 1.0.5 (22) — düzeltme turu teslim edildi (12 Ekim 2026)
+
+- **Düzeltmeler:** anı yorumları (memory mesajlarında `activity_id` null → çökme) düzeldi; anı fotoğrafları
+  depolama yoluna göre önbellekte (ImageCache + uygulama cache dizini, en fazla 400 dosya; SharedPreferences yok).
+  Tek Bizim Quizimiz girişi, Tahmin Et aktif arayüzden çıktı (geçmiş duruyor). Konular/Keşfet sırası, küçük
+  yolculuk kartları, öne çıkan 2 buluşma fikri, Atcha+ varken "Atcha+" etiketi yok, kapak fotoğrafı arayüzü
+  kaldırıldı (veri duruyor). Geçmişimiz: sayımlar kalktı, saatlik "Belki…" önerisi, "<partner> hakkında öğrendiğin"
+  kartları. Haftanın Düellosu birlikte: ikisi de katılır, aynı seçimde ilerler, farklı seçimde tekrar.
+  21:00 hatırlatması mevcut bildirim altyapısıyla.
+- **Görseller (Gemini, incelendi):** Düello, Bizim Quizimiz, Sırala (BORDO + GÜNEŞ, tema zemininde üretilip
+  kesildi), Kaç Kalp: tek kalpten programla 1/5…5/5 dolu kalpler (aynı geometri) → kart görseli + oyun içi
+  seçim kalpleri (`assets/hearts/`). Araçlar: `tool/v105/build_game_art.py`, `tool/v105/build_hearts.py`.
+- **Sunucu:** `20261013003500_v105_fixes.sql` üretime uygulandı (dry-run sonrası). guess pasif; duel_matches +
+  duel_join/pick/match var.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.5.apk`, 1.0.5/22, 67 MB, arm/arm64, aynı sertifika (aa81e6a0…),
+  production Supabase. SHA-256 `4697d1739ffb9863…`. Önceki: `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.5-build21.apk`.
+- **iPhone:** Release (-jobs 1) kuruldu, cihaz kaydı 1.0.5/22, açıldı ve çalışıyor.
+- **Testler:** v105_test 17/17, memory_comments, memories (golden'lar bilerek güncellendi) geçti; `flutter analyze`
+  temiz. Legacy kırmızı (dokunulmadı): art registry (1–80 ID sınırı, catalog dosyaları, 1.0.4 topic adları),
+  AtchaLottie testleri ve önceki teslimdeki golden listesi.
+
+---
+
 # Atcha HS 1.0.5 (21) — teslim edildi (12 Ekim 2026)
 
 - **Sunucu:** 4 migration (3100 rank format, 3200 core, 3300 içerik, 3400 düello) üretime uygulandı
