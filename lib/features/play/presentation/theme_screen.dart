@@ -164,7 +164,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         Center(
           child: ClipRRect(
             borderRadius: AtchaRadius.lgAll,
-            child: SizedBox(width: 220, height: 220, child: TopicArt(pack.id)),
+            child: SizedBox(width: 148, height: 132, child: TopicArt(pack.id)),
           ),
         ).atchaEntrance(),
         const SizedBox(height: AtchaSpace.lg),

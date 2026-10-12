@@ -3258,7 +3258,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once your partner joins, questions travel between the two of you.';
 
   @override
-  String get memoriesTitle => 'Your memories';
+  String get memoriesTitle => 'Your history';
 
   @override
   String memoriesCount(int count) {
@@ -4164,7 +4164,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDiscuss => 'Talk';
 
   @override
-  String get navTimeline => 'Memories';
+  String get navTimeline => 'History';
 
   @override
   String reactionChipSemantics(String emoji, int count, String who) {

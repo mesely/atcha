@@ -38,8 +38,9 @@ class ThemeCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          // The same visual weight as a quiz or game family's art.
           AspectRatio(
-            aspectRatio: 1.65,
+            aspectRatio: 1.3,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -56,12 +57,15 @@ class ThemeCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm + 2),
+          const SizedBox(height: AtchaSpace.sm),
           Text(
             title,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: type.headline.copyWith(color: colors.textPrimary),
+            style: type.subhead.copyWith(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),

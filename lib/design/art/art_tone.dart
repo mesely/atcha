@@ -19,59 +19,76 @@ double dateIdeaTone(DateIdea idea, AtchaThemeVariant variant) {
   return _tone(datePrimaryIdentity(visual) ?? 'visual:${visual.name}', variant);
 }
 
-/// Two tones closer than this read alike; the order is left as it is.
-const _alike = .15;
+double guideTone(String id, AtchaThemeVariant variant) =>
+    _tone('guide:$id', variant);
 
-/// Fills grid rows so a dark artwork sits beside a light one and the
-/// columns stay even, keeping the catalog order as far as it can: a row
-/// only borrows its partner from the next few items, and inside a row the
-/// heavier artwork goes to the column that is lightest so far.
-class ToneBalancer<T> {
-  ToneBalancer(this.tone, {this.columns = 2})
-    : _sums = List<double>.filled(columns, 0);
+/// Below this spread a list reads as one tone and keeps its order.
+const _alike = .08;
 
-  final double Function(T) tone;
-  final int columns;
-  final List<double> _sums;
-
-  /// Removes up to [count] items from the front of [rest] and returns them
-  /// in column order.
-  List<T> take(List<T> rest, [int? count]) {
-    final n = count ?? columns;
-    final row = <T>[rest.removeAt(0)];
-    while (row.length < n && rest.isNotEmpty) {
-      final mean = row.map(tone).reduce((a, b) => a + b) / row.length;
-      var pick = 0;
-      var gap = (tone(rest.first) - mean).abs();
-      for (var i = 1; i < rest.length && i < 3; i++) {
-        final g = (tone(rest[i]) - mean).abs();
-        if (g > gap + _alike) (pick, gap) = (i, g);
-      }
-      row.add(rest.removeAt(pick));
-    }
-    final free = [for (var c = 0; c < row.length; c++) c];
-    final placed = List<T?>.filled(row.length, null);
-    for (final item in [...row]..sort((a, b) => tone(b).compareTo(tone(a)))) {
-      free.sort((a, b) {
-        final d = _sums[a].compareTo(_sums[b]);
-        return d != 0 ? d : a.compareTo(b);
-      });
-      final c = free.removeAt(0);
-      placed[c] = item;
-      _sums[c] += tone(item);
-    }
-    return [for (final p in placed) p as T];
-  }
-}
-
-/// [items] reordered for a row-major grid of [columns] (see [ToneBalancer]).
+/// Arranges [items] for a row-major grid of [columns] so heavy (dark) and
+/// light artworks sit diagonally from each other, like a checkerboard, and
+/// whichever tone is rarer is spread evenly over the whole list instead of
+/// gathering at one end. Each tone keeps its catalog order. "Heavy" and
+/// "light" are relative to the list (the midpoint of its lightest and
+/// darkest art), so a theme whose art is all fairly light still balances
+/// its white backgrounds against its coloured ones. [heavyFirst] cells at
+/// the very start take heavy art while there is any (a page's first screen).
 List<T> balancedOrder<T>(
   List<T> items,
   double Function(T) tone, {
   int columns = 2,
+  int heavyFirst = 0,
 }) {
-  if (columns < 2) return items;
-  final rest = [...items];
-  final balancer = ToneBalancer<T>(tone, columns: columns);
-  return [for (; rest.isNotEmpty;) ...balancer.take(rest)];
+  if (items.length < 2) return items;
+  final tones = [for (final i in items) tone(i)];
+  final lo = tones.reduce((a, b) => a < b ? a : b);
+  final hi = tones.reduce((a, b) => a > b ? a : b);
+  if (hi - lo < _alike) return items;
+  final mid = (lo + hi) / 2;
+  final heavy = [
+    for (final i in items)
+      if (tone(i) > mid) i,
+  ];
+  final light = [
+    for (final i in items)
+      if (tone(i) <= mid) i,
+  ];
+  final n = items.length;
+  final cols = columns < 1 ? 1 : columns;
+  // Cells that prefer the rarer tone: the checkerboard's other colour
+  // (on one column, every other row).
+  bool odd(int k) => cols == 1 ? k.isOdd : ((k ~/ cols) + (k % cols)).isOdd;
+  final rareIsLight = light.length <= heavy.length;
+  final rare = rareIsLight ? light : heavy;
+  final common = rareIsLight ? heavy : light;
+  final preferred = [
+    for (var k = 0; k < n; k++)
+      if (odd(k) && (!rareIsLight || k >= heavyFirst)) k,
+  ];
+  final rareCells = <int>{};
+  if (rare.isNotEmpty && preferred.isNotEmpty) {
+    final step = preferred.length / rare.length;
+    for (var i = 0; i < rare.length && i < preferred.length; i++) {
+      rareCells.add(
+        preferred[(i * step + step / 2).floor().clamp(0, preferred.length - 1)],
+      );
+    }
+  }
+  // Any rare items left (more rare items than preferred cells) go after
+  // the heavy start, as late as possible.
+  for (var k = n - 1; rareCells.length < rare.length && k >= 0; k--) {
+    if (rareIsLight && k < heavyFirst) break;
+    rareCells.add(k);
+  }
+  final out = <T>[];
+  var r = 0, c = 0;
+  for (var k = 0; k < n; k++) {
+    final wantRare = rareCells.contains(k);
+    if ((wantRare && r < rare.length) || c >= common.length) {
+      out.add(rare[r++]);
+    } else {
+      out.add(common[c++]);
+    }
+  }
+  return out;
 }

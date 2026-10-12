@@ -1,0 +1,342 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../design/design.dart';
+import '../../domain/activity_item.dart';
+
+/// "Kaç Kalp?": zero to five hearts for a clear statement. "Hiç" is an
+/// explicit zero, so no hearts is an answer and not a forgotten one.
+class HeartsComposer extends StatelessWidget {
+  const HeartsComposer({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.minLabel = '',
+    this.maxLabel = '',
+    this.accent,
+    this.onPaper = false,
+  });
+
+  final int? value;
+  final ValueChanged<int> onChanged;
+  final String minLabel;
+  final String maxLabel;
+  final Color? accent;
+  final bool onPaper;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final ink = onPaper ? colors.onPaper : colors.textPrimary;
+    final soft = onPaper ? colors.onPaperSecondary : colors.textSecondary;
+    final heart = accent ?? colors.rose;
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    final v = value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            v == null
+                ? (en ? 'Tap the hearts' : 'Kalplere dokun')
+                : heartsLabel(context, v),
+            textAlign: TextAlign.center,
+            style: type.headline.copyWith(color: v == null ? soft : ink),
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.md),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _ZeroChip(
+                selected: v == 0,
+                color: heart,
+                ink: ink,
+                onPressed: () => onChanged(0),
+              ),
+              const SizedBox(width: AtchaSpace.xs),
+              for (var i = 1; i <= 5; i++)
+                AtchaPressable(
+                  key: ValueKey('heart-$i'),
+                  semanticLabel: en ? '$i hearts' : '$i kalp',
+                  selected: v != null && v >= i,
+                  haptic: AtchaHaptic.selection,
+                  borderRadius: AtchaRadius.pillAll,
+                  onPressed: () => onChanged(i),
+                  builder: (context, state) => SizedBox.square(
+                    dimension: 52,
+                    child: Center(
+                      child: AnimatedScale(
+                        duration: context.motion.fast,
+                        scale: v != null && v >= i ? 1.08 : 1,
+                        child: Icon(
+                          v != null && v >= i
+                              ? AtchaIcons.heartFill
+                              : AtchaIcons.heart,
+                          size: 34,
+                          color: v != null && v >= i
+                              ? heart
+                              : soft.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (minLabel.isNotEmpty || maxLabel.isNotEmpty) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  minLabel,
+                  style: type.caption.copyWith(color: soft),
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: Text(
+                  maxLabel,
+                  textAlign: TextAlign.end,
+                  style: type.caption.copyWith(color: soft),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ZeroChip extends StatelessWidget {
+  const _ZeroChip({
+    required this.selected,
+    required this.color,
+    required this.ink,
+    required this.onPressed,
+  });
+
+  final bool selected;
+  final Color color;
+  final Color ink;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    return AtchaPressable(
+      key: const ValueKey('heart-0'),
+      semanticLabel: en ? 'No hearts' : 'Hiç kalp yok',
+      selected: selected,
+      haptic: AtchaHaptic.selection,
+      borderRadius: AtchaRadius.pillAll,
+      onPressed: onPressed,
+      builder: (context, state) => SizedBox(
+        height: 52,
+        child: Center(
+          child: AnimatedContainer(
+            duration: context.motion.fast,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AtchaSpace.md,
+              vertical: AtchaSpace.xs + 2,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: AtchaRadius.pillAll,
+              color: selected ? color.withValues(alpha: 0.18) : null,
+              border: Border.all(
+                color: selected ? color : ink.withValues(alpha: 0.25),
+              ),
+            ),
+            child: Text(
+              en ? 'None' : 'Hiç',
+              style: context.type.footnote.copyWith(color: ink),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "3 kalp" / "Kalp yok".
+String heartsLabel(BuildContext context, int value) {
+  final en = Localizations.localeOf(context).languageCode == 'en';
+  if (value <= 0) return en ? 'No hearts' : 'Kalp yok';
+  return en ? '$value ${value == 1 ? 'heart' : 'hearts'}' : '$value kalp';
+}
+
+/// The answer as a row of hearts: "♥♥♥♡♡".
+String heartsGlyphs(int value) =>
+    '${'♥' * value.clamp(0, 5)}${'♡' * (5 - value.clamp(0, 5))}';
+
+/// "1. Deniz · 2. Yemek · 3. Huzur · 4. Gezmek".
+String rankText(ActivityItem item, List<String> order, String lang) => [
+  for (final (i, id) in order.indexed)
+    '${i + 1}. ${item.option(id)?.label.resolve(lang) ?? ''}',
+].join(' · ');
+
+/// "Sırala": drag the options (or use the arrows) into your own order,
+/// most important first. The starting order is already an answer, so the
+/// person can send as soon as it looks right.
+class RankComposer extends StatefulWidget {
+  const RankComposer({
+    super.key,
+    required this.item,
+    required this.value,
+    required this.onChanged,
+    this.accent,
+    this.onPaper = false,
+  });
+
+  final ActivityItem item;
+  final List<String>? value;
+  final ValueChanged<List<String>> onChanged;
+  final Color? accent;
+  final bool onPaper;
+
+  @override
+  State<RankComposer> createState() => _RankComposerState();
+}
+
+class _RankComposerState extends State<RankComposer> {
+  late List<String> _order =
+      widget.value ?? [for (final o in widget.item.options) o.id];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.value == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onChanged(List.of(_order));
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(RankComposer old) {
+    super.didUpdateWidget(old);
+    if (old.item.id != widget.item.id) {
+      _order = widget.value ?? [for (final o in widget.item.options) o.id];
+      if (widget.value == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) widget.onChanged(List.of(_order));
+        });
+      }
+    }
+  }
+
+  void _move(int from, int to) {
+    if (to < 0 || to >= _order.length || from == to) return;
+    setState(() {
+      final id = _order.removeAt(from);
+      _order.insert(to, id);
+    });
+    unawaited(HapticFeedback.selectionClick());
+    widget.onChanged(List.of(_order));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final lang = Localizations.localeOf(context).languageCode;
+    final en = lang == 'en';
+    final ink = widget.onPaper ? colors.onPaper : colors.textPrimary;
+    final soft = widget.onPaper
+        ? colors.onPaperSecondary
+        : colors.textSecondary;
+    final accent = widget.accent ?? colors.rose;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          en ? 'Most important at the top' : 'En önemlisi en üstte',
+          textAlign: TextAlign.center,
+          style: type.footnote.copyWith(color: soft),
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        ReorderableListView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          onReorderItem: _move,
+          children: [
+            for (final (i, id) in _order.indexed)
+              Padding(
+                key: ValueKey('rank-$id'),
+                padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+                child: ReorderableDelayedDragStartListener(
+                  index: i,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    padding: const EdgeInsets.only(left: AtchaSpace.md),
+                    decoration: BoxDecoration(
+                      borderRadius: AtchaRadius.mdAll,
+                      color: (widget.onPaper ? colors.onPaper : ink).withValues(
+                        alpha: 0.06,
+                      ),
+                      border: Border.all(
+                        color: i == 0
+                            ? accent.withValues(alpha: 0.7)
+                            : ink.withValues(alpha: 0.14),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: i == 0
+                                ? accent
+                                : ink.withValues(alpha: 0.12),
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: type.footnote.copyWith(
+                              color: i == 0 ? colors.onAction : ink,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AtchaSpace.md),
+                        Expanded(
+                          child: Text(
+                            widget.item.option(id)?.label.resolve(lang) ?? '',
+                            style: type.bodyStrong.copyWith(color: ink),
+                          ),
+                        ),
+                        AtchaIconButton(
+                          icon: AtchaIcons.chevronUp,
+                          semanticLabel: en ? 'Move up' : 'Yukarı taşı',
+                          onPressed: i == 0 ? null : () => _move(i, i - 1),
+                        ),
+                        AtchaIconButton(
+                          icon: AtchaIcons.chevronDown,
+                          semanticLabel: en ? 'Move down' : 'Aşağı taşı',
+                          onPressed: i == _order.length - 1
+                              ? null
+                              : () => _move(i, i + 1),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}

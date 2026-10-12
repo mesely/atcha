@@ -131,13 +131,13 @@ enum AtchaArtwork {
 
   /// The game family's hero, by catalog key (`who_more`, `red_green`, …).
   static AtchaArtwork? forGameType(String? key) => switch (key) {
-    'predict' => gamePredict,
+    'predict' || 'kac_kalp' => gamePredict,
     'who_more' => gameWhoMore,
     'would_you_rather' => gameWouldYouRather,
-    'this_or_that' => gameThisOrThat,
-    'what_would_you_do' => gameWhatWouldYouDo,
+    'this_or_that' || 'hizli_tur' => gameThisOrThat,
+    'what_would_you_do' || 'sirala' => gameWhatWouldYouDo,
     'red_green' => gameRedGreen,
-    'guess' => gameGuess,
+    'guess' || 'bizim_quiz' => gameGuess,
     _ => null,
   };
 }

@@ -5,6 +5,7 @@ import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/activity_item.dart';
 import '../domain/answer_rules.dart';
+import 'widgets/hearts_rank.dart';
 
 /// Register label for a tone: HAFİF / DERİN / FLÖRTÖZ (natural case here;
 /// `Eyebrow` uppercases with Turkish rules).
@@ -56,8 +57,12 @@ String answerText(
     TextAnswer(:final text) => text,
     ChoiceAnswer(:final optionId) =>
       item.option(optionId)?.label.resolve(lang) ?? '',
-    ScaleAnswer(value: final v) => _scaleText(l10n, item, v, lang),
+    ScaleAnswer(value: final v) =>
+      item.hearts
+          ? '${heartsGlyphs(v)}  ${heartsLabel(context, v)}'
+          : _scaleText(l10n, item, v, lang),
     WhoAnswer(:final pick) => pick == WhoPick.me ? answererName : otherName,
+    RankAnswer(:final order) => rankText(item, order, lang),
   };
 }
 

@@ -39,7 +39,18 @@ class RoundTurn {
   /// Quick-fire families send without a button; null when a button sends.
   final VoidCallback? onCommit;
 
-  String prompt(BuildContext context) => localized(context, item.prompt);
+  /// What this person reads: their own wording, or the guessing wording
+  /// with the partner's name when the item is about the partner.
+  String prompt(BuildContext context) => item.target == ItemTarget.partner
+      ? personalizePrompt(
+          localized(context, item.promptForMe),
+          partnerName,
+          Localizations.localeOf(context).languageCode,
+        )
+      : localized(context, item.promptForMe);
+
+  /// "Sen" or "Tahminin": who this card asks about.
+  bool get guessing => item.target == ItemTarget.partner;
 
   String? get choice => switch (value) {
     ChoiceAnswer(:final optionId) => optionId,
@@ -48,6 +59,11 @@ class RoundTurn {
 
   int? get scale => switch (value) {
     ScaleAnswer(value: final v) => v,
+    _ => null,
+  };
+
+  List<String>? get rank => switch (value) {
+    RankAnswer(:final order) => order,
     _ => null,
   };
 

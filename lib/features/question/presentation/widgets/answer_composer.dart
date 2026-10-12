@@ -5,6 +5,7 @@ import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../domain/activity_item.dart';
 import '../../domain/answer_rules.dart';
+import 'hearts_rank.dart';
 
 /// The input for one answer, chosen by the item's format.
 ///
@@ -90,6 +91,27 @@ class AnswerComposer extends StatelessWidget {
               ).atchaEntrance(index: i),
             ],
           ],
+        );
+      case AnswerFormat.scale when item.hearts:
+        return HeartsComposer(
+          value: switch (value) {
+            ScaleAnswer(value: final v) => v,
+            _ => null,
+          },
+          onChanged: (v) => onChanged(ScaleAnswer(v)),
+          minLabel: item.scaleMin?.resolve(lang) ?? '',
+          maxLabel: item.scaleMax?.resolve(lang) ?? '',
+          accent: tint,
+        );
+      case AnswerFormat.rank:
+        return RankComposer(
+          item: item,
+          value: switch (value) {
+            RankAnswer(:final order) => order,
+            _ => null,
+          },
+          onChanged: (order) => onChanged(RankAnswer(order)),
+          accent: tint,
         );
       case AnswerFormat.scale:
         return ScaleComposer(
@@ -796,7 +818,11 @@ class _WhoTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SessionAvatar(initial: avatarName, role: role, size: AtchaSpace.x4l),
+              SessionAvatar(
+                initial: avatarName,
+                role: role,
+                size: AtchaSpace.x4l,
+              ),
               const SizedBox(height: AtchaSpace.md),
               Text(
                 label,

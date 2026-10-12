@@ -14,14 +14,18 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../data/history_repository.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
+import 'widgets/history_widgets.dart';
 import 'widgets/memory_journal_entry.dart';
 import 'widgets/memory_mosaic.dart';
 
-/// Anılar: the couple's timeline of memories and photos, newest month
-/// first, laid out as a quilt under month dividers. A tab root: no back
+/// Geçmiş: the couple's story, newest month first: the memories you add
+/// and, without adding anything, each day's answers (how alike you were,
+/// what you learned about each other) and the rounds and journeys you
+/// finished. Memories still sit as a quilt under month dividers. A tab root: no back
 /// button, kept alive across tab switches, and lazy (only the rows on
 /// screen are built, so photos further down are neither signed nor
 /// decoded until they scroll in). "Anı ekle" sits in the header.
@@ -44,6 +48,11 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       }
     });
     final async = ref.watch(memoriesProvider);
+    final history = ref.watch(historyProvider);
+    final days = [
+      for (final d in history.value ?? const <HistoryDay>[])
+        if (!d.isEmpty) d,
+    ];
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
     final people = MemoryPeople(
@@ -64,6 +73,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     Future<void> refresh() async {
       ref
         ..invalidate(memoriesProvider)
+        ..invalidate(historyProvider)
         ..invalidate(memoryResurfacingProvider);
       await ref
           .read(memoriesProvider.future)
@@ -85,7 +95,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               : const _MosaicSkeleton(),
         ),
       ];
-    } else if (memories.isEmpty) {
+    } else if (memories.isEmpty && days.isEmpty) {
       slivers = [
         SliverToBoxAdapter(
           child: _Empty(people: people, onAdd: add),
@@ -97,18 +107,25 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
           child: _Header(people: people, memories: memories, onAdd: add),
         ),
         const SliverToBoxAdapter(child: MemoryResurfacing()),
+        const SliverToBoxAdapter(child: PastPlansPrompt()),
         const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
         _Gallery(
           memories: memories,
+          days: days,
+          partnerName: partnerName ?? l10n.partnerFallbackName,
           onOpen: (m) => context.push(Routes.memory(m.id)),
         ),
-        if (ref.read(memoriesProvider.notifier).hasMore)
+        if (ref.read(memoriesProvider.notifier).hasMore ||
+            ref.read(historyProvider.notifier).hasMore)
           SliverToBoxAdapter(
             child: AtchaButton.tertiary(
               label: l10n.memoriesOlder,
               onPressed: () async {
                 try {
-                  await ref.read(memoriesProvider.notifier).loadMore();
+                  await Future.wait([
+                    ref.read(memoriesProvider.notifier).loadMore(),
+                    ref.read(historyProvider.notifier).loadMore(),
+                  ]);
                 } catch (e) {
                   if (context.mounted) {
                     Toast.show(
@@ -153,32 +170,55 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
   }
 }
 
-/// The memories by month, two side by side, built lazily row by row.
+/// Memories and Geçmiş days by month, newest first, built lazily row by
+/// row: a day's summary card, then that day's memories two side by side.
 class _Gallery extends StatelessWidget {
-  const _Gallery({required this.memories, required this.onOpen});
+  const _Gallery({
+    required this.memories,
+    required this.days,
+    required this.partnerName,
+    required this.onOpen,
+  });
 
   final List<Memory> memories;
+  final List<HistoryDay> days;
+  final String partnerName;
   final void Function(Memory) onOpen;
 
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toLanguageTag();
-    // A month header, then that month's memories in pairs.
+    // Everything on one dated line: a day's card before its memories.
+    final entries =
+        <(DateTime, Object)>[
+          for (final d in days) (d.day, d),
+          for (final m in memories) (m.happenedOn, m),
+        ]..sort((a, b) {
+          final byDay = DateUtils.dateOnly(b.$1)
+              .compareTo(DateUtils.dateOnly(a.$1));
+          if (byDay != 0) return byDay;
+          return (a.$2 is HistoryDay ? 0 : 1).compareTo(
+            b.$2 is HistoryDay ? 0 : 1,
+          );
+        });
+    // A month header, then cards and memory pairs.
     final rows = <Object>[];
-    for (var i = 0; i < memories.length; i++) {
-      final m = memories[i];
-      final previous = i == 0 ? null : memories[i - 1];
-      final newMonth =
-          previous == null ||
-          previous.happenedOn.month != m.happenedOn.month ||
-          previous.happenedOn.year != m.happenedOn.year;
-      if (newMonth) {
-        rows.add(m.happenedOn);
-        rows.add(<Memory>[m]);
-      } else if (rows.last case final List<Memory> pair when pair.length < 2) {
-        pair.add(m);
-      } else {
-        rows.add(<Memory>[m]);
+    DateTime? month;
+    for (final (date, entry) in entries) {
+      if (month == null ||
+          month.month != date.month ||
+          month.year != date.year) {
+        month = date;
+        rows.add(date);
+      }
+      if (entry is HistoryDay) {
+        rows.add(entry);
+      } else if (entry is Memory) {
+        if (rows.last case final List<Memory> pair when pair.length < 2) {
+          pair.add(entry);
+        } else {
+          rows.add(<Memory>[entry]);
+        }
       }
     }
     final colors = context.colors;
@@ -200,6 +240,15 @@ class _Gallery extends StatelessWidget {
               style: type.subhead.copyWith(color: colors.textTertiary),
             ),
           ),
+        ),
+        final HistoryDay day => Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.xs,
+            0,
+            AtchaSpace.xs,
+            AtchaSpace.lg,
+          ),
+          child: HistoryDayCard(day: day, partnerName: partnerName),
         ),
         final List<Memory> pair => Padding(
           padding: const EdgeInsets.fromLTRB(

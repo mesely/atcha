@@ -20,8 +20,15 @@ abstract final class AnswerRules {
                 item.format == AnswerFormat.binary) &&
             item.option(optionId) != null,
       ScaleAnswer(value: final v) =>
-        item.format == AnswerFormat.scale && v >= 1 && v <= scaleSteps,
+        item.format == AnswerFormat.scale &&
+            v >= (item.hearts ? 0 : 1) &&
+            v <= scaleSteps,
       WhoAnswer() => item.format == AnswerFormat.who,
+      RankAnswer(:final order) =>
+        item.format == AnswerFormat.rank &&
+            order.length == item.options.length &&
+            order.toSet().length == order.length &&
+            order.every((id) => item.option(id) != null),
     };
   }
 

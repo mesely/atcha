@@ -101,8 +101,9 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
             icon: AtchaIcons.guides,
           ),
         AtchaGrid(
-          minTileWidth: 150,
-          runSpacing: AtchaSpace.xl,
+          minTileWidth: 96,
+          maxColumns: 5,
+          runSpacing: AtchaSpace.lg,
           tones: [
             for (final p in packs) topicTone(p.id, context.colors.variant),
           ],

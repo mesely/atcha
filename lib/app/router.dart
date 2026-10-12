@@ -84,6 +84,8 @@ abstract final class Routes {
   static const dateIdeas = '/play/ideas';
   static const importantDates = '/dates';
   static const newMemory = '/memories/new';
+  static String newMemoryFromPlan(String planId) =>
+      Uri(path: newMemory, queryParameters: {'plan': planId}).toString();
   static const memories = '/memories';
   static const themes = '/play/themes';
   static const guides = '/guides';
@@ -430,8 +432,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.newMemory,
-        pageBuilder: (context, state) =>
-            _page(state, const MemoryEditorScreen()),
+        pageBuilder: (context, state) => _page(
+          state,
+          MemoryEditorScreen(initialPlanId: state.uri.queryParameters['plan']),
+        ),
       ),
       GoRoute(
         path: '/memories/:memoryId/discussion',
@@ -554,6 +558,13 @@ class AppShell extends ConsumerWidget {
         onConnected: (_) => context.push(Routes.connected),
         child: _ArtPrecache(
           child: PinnedTopActions(
+            title: switch (tab) {
+              AppTab.today => l10n.navToday,
+              AppTab.explore => l10n.navExplore,
+              AppTab.discuss => l10n.navDiscuss,
+              AppTab.timeline => l10n.navTimeline,
+              AppTab.us => l10n.navUs,
+            },
             actions: TopActions(
               onBizTab: tab == AppTab.us,
               onBiz: () {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
+import '../../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../../session/presentation/avatar_providers.dart';
 import 'round_stage.dart';
 import 'round_turn.dart';
@@ -30,9 +31,14 @@ class PredictComposer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 RoundStepLabel(
-                  label: l10n.roundStepYou,
+                  label: turn.guessing
+                      ? guessLabel(context, turn.partnerName)
+                      : l10n.roundStepYou,
                   color: colors.onPaperSecondary,
-                  leading: SessionAvatar(initial: turn.myName, size: 22),
+                  leading: SessionAvatar(
+                    initial: turn.guessing ? turn.partnerName : turn.myName,
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(height: AtchaSpace.lg),
                 Padding(
@@ -59,6 +65,12 @@ class PredictComposer extends StatelessWidget {
   }
 }
 
+/// "Tahminin · Bora": the card asks what you think the partner said.
+String guessLabel(BuildContext context, String partnerName) {
+  final en = Localizations.localeOf(context).languageCode == 'en';
+  return en ? 'Your guess · $partnerName' : 'Tahminin · $partnerName';
+}
+
 /// The input of a self-answer item, by format: rows, the scale or text.
 class _PredictInput extends StatelessWidget {
   const _PredictInput({required this.turn});
@@ -70,6 +82,21 @@ class _PredictInput extends StatelessWidget {
     switch (turn.item.format) {
       case AnswerFormat.text:
         return RoundTextInput(turn: turn);
+      case AnswerFormat.scale when turn.item.hearts:
+        return HeartsComposer(
+          value: turn.scale,
+          onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
+          minLabel: turn.scaleLabel(context, max: false),
+          maxLabel: turn.scaleLabel(context, max: true),
+          onPaper: true,
+        );
+      case AnswerFormat.rank:
+        return RankComposer(
+          item: turn.item,
+          value: turn.rank,
+          onChanged: (order) => turn.onChanged(RankAnswer(order)),
+          onPaper: true,
+        );
       case AnswerFormat.scale:
         return ScalePicker(
           value: turn.scale,

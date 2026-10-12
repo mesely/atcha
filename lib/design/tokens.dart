@@ -440,13 +440,14 @@ enum AtchaFamily {
   /// Maps a catalog key (`who_more`, `red_green`, …) to its family; null
   /// for unknown keys.
   static AtchaFamily? fromKey(String? key) => switch (key) {
-    'predict' => predict,
+    // 1.0.5 families borrow the world of their nearest relative.
+    'predict' || 'kac_kalp' => predict,
     'who_more' => whoMore,
     'would_you_rather' => wouldYouRather,
-    'this_or_that' => thisOrThat,
-    'what_would_you_do' => whatWouldYouDo,
+    'this_or_that' || 'hizli_tur' => thisOrThat,
+    'what_would_you_do' || 'sirala' => whatWouldYouDo,
     'red_green' => redGreen,
-    'guess' => guess,
+    'guess' || 'bizim_quiz' => guess,
     'guides' || 'guide' => guides,
     _ => null,
   };

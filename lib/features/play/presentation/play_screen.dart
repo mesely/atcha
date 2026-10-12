@@ -486,14 +486,14 @@ class _TopicsShelf extends ConsumerWidget {
           ),
           const SizedBox(height: AtchaSpace.md),
           AtchaGrid(
-            minTileWidth: 150,
-            maxColumns: 4,
+            minTileWidth: 96,
+            maxColumns: 3,
             tones: [
-              for (final p in packs.take(4))
+              for (final p in packs.take(6))
                 topicTone(p.id, context.colors.variant),
             ],
             children: [
-              for (final p in packs.take(4))
+              for (final p in packs.take(6))
                 ThemeCard(
                   pack: p,
                   onPressed: () => context.push(

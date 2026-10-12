@@ -16,6 +16,7 @@ import '../../../design/design.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
+import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/answer_draft_store.dart';
@@ -531,6 +532,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           yourText: myValue == null ? '' : quote(myValue, mine: true),
           partnerAnswered: data.status.partnerAnswered,
           connected: connected,
+          activityId: data.item.activityId.isEmpty
+              ? null
+              : data.item.activityId,
           copy: !connected
               ? l10n.todaySoloAnsweredCopy
               : data.status.partnerAnswered
@@ -1011,9 +1015,14 @@ class _LockedBody extends StatelessWidget {
     required this.onRetry,
     required this.onEdit,
     required this.onDone,
+    this.activityId,
     this.onPlay,
     this.onMemory,
   });
+
+  /// Right after answering, Dürt is part of the flow while the partner
+  /// hasn't answered yet.
+  final String? activityId;
 
   final _FaceHeader header;
   final String partnerName;
@@ -1093,6 +1102,10 @@ class _LockedBody extends StatelessWidget {
         if (status != null) ...[
           const SizedBox(height: AtchaSpace.md),
           Center(child: status),
+        ],
+        if (connected && !partnerAnswered && activityId != null) ...[
+          const SizedBox(height: AtchaSpace.md),
+          ActivityNudge(activityId: activityId!),
         ],
         const SizedBox(height: AtchaSpace.x2l),
         AtchaCard(

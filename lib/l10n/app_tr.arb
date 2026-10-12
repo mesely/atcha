@@ -2128,7 +2128,7 @@
     }
   },
   "askSoloLead": "Partnerin katılınca sorular ikinizin arasında gidip gelir.",
-  "memoriesTitle": "Anılarınız",
+  "memoriesTitle": "Geçmişiniz",
   "memoriesCount": "{count, plural, other{{count} anı}}",
   "@memoriesCount": {
     "placeholders": {
@@ -2690,7 +2690,7 @@
   "premiumPrivateBeta": "Özel beta erişimi",
   "navExplore": "Keşfet",
   "navDiscuss": "Konuş",
-  "navTimeline": "Anılar",
+  "navTimeline": "Geçmiş",
   "reactionChipSemantics": "{emoji}, {count} tepki: {who}",
   "@reactionChipSemantics": {
     "placeholders": {

@@ -83,7 +83,12 @@ class GuidesScreen extends ConsumerWidget {
               spacing: AtchaSpace.xl,
               runSpacing: AtchaSpace.xs,
               children: [
-                for (final g in guides)
+                // White and coloured covers alternate down the list.
+                for (final g in balancedOrder(
+                  guides,
+                  (g) => guideTone(g.id, context.colors.variant),
+                  columns: 1,
+                ))
                   GuideRow(
                     guide: g,
                     onPressed: () => context.push(
@@ -187,7 +192,12 @@ class _FeaturedGuide extends StatelessWidget {
               const SizedBox(height: AtchaSpace.sm),
               ClipRRect(
                 borderRadius: AtchaRadius.lgAll,
-                child: GuideArt(guide.id, guide.category, guide.art),
+                child: GuideArt(
+                  guide.id,
+                  guide.category,
+                  guide.art,
+                  maxHeight: 176,
+                ),
               ),
               const SizedBox(height: AtchaSpace.md),
               Text(

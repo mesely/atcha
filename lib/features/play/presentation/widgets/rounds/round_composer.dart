@@ -18,6 +18,11 @@ class RoundComposer extends StatelessWidget {
     final format = turn.item.format;
     // A family's grammar needs the content it was made for; anything else
     // (a newer server, an odd item) falls back to rows on paper.
+    // Rankings and hearts are answered on paper, whatever the family.
+    if (format == AnswerFormat.rank ||
+        (format == AnswerFormat.scale && turn.item.hearts)) {
+      return PredictComposer(turn: turn);
+    }
     final grammar = switch (turn.look.grammar) {
       RoundGrammar.wouldYouRather || RoundGrammar.thisOrThat
           when turn.item.options.length != 2 =>

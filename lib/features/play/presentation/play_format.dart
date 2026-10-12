@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
+import '../../question/presentation/widgets/hearts_rank.dart';
 
 /// The register of play a family belongs to, for eyebrows.
 String playModeLabel(AppLocalizations l10n, CompareMode mode) => switch (mode) {
@@ -36,9 +37,57 @@ String roundAnswerText(
     TextAnswer(:final text) => text,
     ChoiceAnswer(:final optionId) =>
       item.option(optionId)?.label.resolve(lang) ?? '',
-    ScaleAnswer(value: final v) => _scaleText(l10n, item, v, lang),
+    ScaleAnswer(value: final v) =>
+      item.hearts
+          ? '${heartsGlyphs(v)}  ${heartsLabel(context, v)}'
+          : _scaleText(l10n, item, v, lang),
     WhoAnswer(:final pick) => pick == WhoPick.me ? answererName : otherName,
+    RankAnswer(:final order) => rankText(item, order, lang),
   };
+}
+
+/// The guessing wording with the partner's name in place of "partnerin",
+/// in the right Turkish case ("Bora'nın", "Ada'ya"…). Other languages and
+/// a missing name keep the wording as it is.
+String personalizePrompt(String text, String partnerName, String lang) {
+  final name = partnerName.trim();
+  if (lang != 'tr' || name.isEmpty) return text;
+  var out = text;
+  for (final (word, form) in [
+    ('artnerinin', turkishCase(name, TurkishCase.genitive)),
+    ('artnerine', turkishCase(name, TurkishCase.dative)),
+    ('artnerini', turkishCase(name, TurkishCase.accusative)),
+    ('artnerin', name),
+  ]) {
+    out = out.replaceAll('P$word', form).replaceAll('p$word', form);
+  }
+  return out;
+}
+
+enum TurkishCase { genitive, dative, accusative }
+
+/// A name with its case ending after an apostrophe, by vowel harmony.
+String turkishCase(String name, TurkishCase c) {
+  const vowels = 'aıoueiöüAIOUEİÖÜ';
+  final lower = name.toLowerCase();
+  String last = 'e';
+  for (var i = lower.length - 1; i >= 0; i--) {
+    if (vowels.contains(lower[i])) {
+      last = lower[i];
+      break;
+    }
+  }
+  final endsWithVowel = vowels.contains(lower[lower.length - 1]);
+  final back = 'aıou'.contains(last);
+  final round = 'ouöü'.contains(last);
+  final suffix = switch (c) {
+    TurkishCase.genitive =>
+      '${endsWithVowel ? 'n' : ''}${round ? (back ? 'u' : 'ü') : (back ? 'ı' : 'i')}n',
+    TurkishCase.dative => '${endsWithVowel ? 'y' : ''}${back ? 'a' : 'e'}',
+    TurkishCase.accusative =>
+      '${endsWithVowel ? 'y' : ''}${round ? (back ? 'u' : 'ü') : (back ? 'ı' : 'i')}',
+  };
+  return "$name'$suffix";
 }
 
 String _scaleText(

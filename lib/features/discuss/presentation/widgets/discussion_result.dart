@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
+import '../../../play/presentation/play_format.dart' show personalizePrompt;
 import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/widgets/strengthen_link.dart';
 import '../../domain/discussion.dart';
@@ -357,11 +358,17 @@ class _RoundRow extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                item.prompt.resolve(lang),
+                item.target == ItemTarget.partner
+                    ? personalizePrompt(
+                        item.promptForMe.resolve(lang),
+                        partnerName,
+                        lang,
+                      )
+                    : item.promptForMe.resolve(lang),
                 style: type.bodyStrong.copyWith(color: colors.textPrimary),
               ),
             ),
-            if (same != null) ...[
+            if (same != null && item.key == null) ...[
               const SizedBox(width: AtchaSpace.sm),
               Semantics(
                 label: same ? l10n.discussSame : l10n.discussDifferent,
@@ -395,9 +402,98 @@ class _RoundRow extends StatelessWidget {
             ],
           ),
         ),
+        if (resultInsight(context, entry, partnerName) case final note?) ...[
+          const SizedBox(height: AtchaSpace.xs),
+          Padding(
+            padding: const EdgeInsets.only(left: AtchaSpace.xl),
+            child: Text(
+              note,
+              key: ValueKey('insight-${item.id}'),
+              style: type.footnote.copyWith(color: colors.textSecondary),
+            ),
+          ),
+        ],
       ],
     );
   }
+}
+
+/// One line under a revealed 1.0.5 item, in plain words: who knew the
+/// right answer (Bizim Quizimiz), whether the guess was right (Tahmin Et),
+/// where two rankings part most (Sırala) or a heart gap worth talking about
+/// (Kaç Kalp?). Null for everything else.
+String? resultInsight(
+  BuildContext context,
+  DiscussionItem entry,
+  String partnerName,
+) {
+  final item = entry.item;
+  final mine = entry.mine;
+  final theirs = entry.partner;
+  if (mine == null || theirs == null) return null;
+  final en = Localizations.localeOf(context).languageCode == 'en';
+  final lang = Localizations.localeOf(context).languageCode;
+  final key = item.key;
+  if (key != null) {
+    final label = switch (key) {
+      ChoiceAnswer(:final optionId) =>
+        item.option(optionId)?.label.resolve(lang),
+      _ => null,
+    };
+    final me = mine == key;
+    final them = theirs == key;
+    final who = me && them
+        ? (en ? 'You both knew it' : 'İkiniz de bildiniz')
+        : me
+        ? (en ? 'You knew it' : 'Sen bildin')
+        : them
+        ? (en ? '$partnerName knew it' : '$partnerName bildi')
+        : (en ? 'Neither of you this time' : 'Bu sefer ikiniz de bilemediniz');
+    return label == null
+        ? who
+        : '$who · ${en ? 'Answer' : 'Doğru cevap'}: $label';
+  }
+  if (item.target != null) {
+    final right = mine == theirs;
+    return item.target == ItemTarget.partner
+        ? (right
+              ? (en ? 'You guessed right!' : 'Bildin!')
+              : (en ? 'Not this time' : 'Bu sefer olmadı'))
+        : (right
+              ? (en ? '$partnerName knows you' : '$partnerName seni bildi')
+              : (en
+                    ? '$partnerName guessed differently'
+                    : '$partnerName farklı tahmin etti'));
+  }
+  if (mine is RankAnswer && theirs is RankAnswer) {
+    String? apart;
+    var gap = 0;
+    for (final id in mine.order) {
+      final d = (mine.order.indexOf(id) - theirs.order.indexOf(id)).abs();
+      if (d > gap) {
+        gap = d;
+        apart = item.option(id)?.label.resolve(lang);
+      }
+    }
+    if (apart == null || gap == 0) {
+      return en ? 'Exactly the same order' : 'Sıralamanız birebir aynı';
+    }
+    return en
+        ? 'You differ most on “$apart”'
+        : 'En çok “$apart” konusunda ayrıştınız';
+  }
+  if (item.hearts && mine is ScaleAnswer && theirs is ScaleAnswer) {
+    final gap = (mine.value - theirs.value).abs();
+    if (gap >= 2) {
+      return en
+          ? '$gap hearts apart: worth talking about'
+          : '$gap kalp fark var: bunu konuşun';
+    }
+    return gap == 0
+        ? (en ? 'Same number of hearts' : 'Aynı sayıda kalp')
+        : (en ? 'Close' : 'Birbirinize çok yakın');
+  }
+  return null;
 }
 
 class _Pick extends StatelessWidget {

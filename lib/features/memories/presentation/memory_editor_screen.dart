@@ -25,10 +25,13 @@ export 'widgets/memory_category.dart' show memoryCategoryName;
 /// one, and any that fail stay here with a retry while the memory itself is
 /// already saved.
 class MemoryEditorScreen extends ConsumerStatefulWidget {
-  const MemoryEditorScreen({super.key, this.memoryId});
+  const MemoryEditorScreen({super.key, this.memoryId, this.initialPlanId});
 
   /// Null creates a new memory.
   final String? memoryId;
+
+  /// A past plan to fill the new memory from ("Nasıldı?" in Geçmiş).
+  final String? initialPlanId;
 
   @override
   ConsumerState<MemoryEditorScreen> createState() => _MemoryEditorScreenState();
@@ -125,6 +128,24 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
       ),
     );
     if (planId == null || !mounted) return;
+    await _applyPlan(planId);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final planId = widget.initialPlanId;
+    if (planId != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        // The editor's state loads first; then the plan fills it in.
+        await ref.read(memoryEditorProvider(widget.memoryId).future);
+        await ref.read(dateIdeasProvider.future);
+        if (mounted) await _applyPlan(planId);
+      });
+    }
+  }
+
+  Future<void> _applyPlan(String planId) async {
     final data = ref.read(dateIdeasProvider).value;
     final plan = data?.planById(planId);
     final idea = plan == null ? null : data?.idea(plan.ideaId);

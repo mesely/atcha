@@ -70,7 +70,8 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
         : (ref.watch(activityMinuteProvider).value ??
               ref.read(clockProvider)());
     final cooling = _availableAt?.isAfter(now) ?? false;
-    // One centered, glass pill: an intentional action, not a stray link.
+    // One centered, filled pill, the same everywhere (after answering, on
+    // the activity page, in the inbox).
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
       child: Column(
@@ -81,7 +82,6 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
               key: const ValueKey('activity-nudge'),
               label: tr ? 'Dürt' : 'Nudge',
               icon: AtchaIcons.notifications,
-              glass: true,
               onPressed: _busy || cooling || _unavailable ? null : _send,
             ),
           ),

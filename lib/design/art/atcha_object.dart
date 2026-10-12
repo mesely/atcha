@@ -273,6 +273,10 @@ const _games = <String, AtchaObject>{
   'what_would_you_do': AtchaObject.compass,
   'red_green': AtchaObject.redFlag,
   'guess': AtchaObject.magnifyingGlass,
+  'kac_kalp': AtchaObject.heartWithRibbon,
+  'hizli_tur': AtchaObject.highVoltage,
+  'sirala': AtchaObject.compass,
+  'bizim_quiz': AtchaObject.magnifyingGlass,
 };
 
 const _dateKinds = <String, AtchaObject>{

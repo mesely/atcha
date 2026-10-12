@@ -38,7 +38,10 @@ enum AnswerFormat {
   choice,
   binary,
   scale,
-  who;
+  who,
+
+  /// Put every option in your own order ("Sırala").
+  rank;
 
   static AnswerFormat parse(Object? v) =>
       values.firstWhere((f) => f.name == v, orElse: () => AnswerFormat.text);
@@ -227,10 +230,15 @@ class ActivityItem {
     this.position = 0,
     this.presentation,
     this.questionId,
+    this.hearts = false,
+    this.target,
+    this.promptOther,
+    this.key,
   });
 
   factory ActivityItem.fromJson(Map<String, Object?> json) {
     final labels = json['scale_labels'];
+    final other = json['prompt_other'];
     return ActivityItem(
       id: json['id']! as String,
       activityId: (json['activity_id'] as String?) ?? '',
@@ -256,6 +264,10 @@ class ActivityItem {
       position: (json['position'] as num?)?.toInt() ?? 0,
       presentation: DailyPresentation.parse(json['presentation']),
       questionId: json['question_id'] as String?,
+      hearts: labels is Map && labels['kind'] == 'hearts',
+      target: ItemTarget.parse(json['target']),
+      promptOther: other is Map ? LocalizedText.fromJson(other) : null,
+      key: AnswerValue.fromJson(json['key']),
       status: ItemStatus.fromJson(json),
     );
   }
@@ -283,6 +295,27 @@ class ActivityItem {
   /// written for the old question is not stored under the new one.
   final String? questionId;
 
+  /// A "Kaç Kalp?" statement: 0–5 hearts instead of a 1–5 scale.
+  final bool hearts;
+
+  /// Who the item is about (Tahmin Et, Bizim Quizimiz), relative to the
+  /// viewer; null when it is about both of you.
+  final ItemTarget? target;
+
+  /// The wording for the person the item is not about ("…partnerin ne
+  /// demişti?").
+  final LocalizedText? promptOther;
+
+  /// The right answer, sent only once both have answered (Bizim Quizimiz).
+  final AnswerValue? key;
+
+  /// The prompt this viewer should read: their own wording when the item is
+  /// about them or about both, the guessing wording otherwise.
+  LocalizedText get promptForMe =>
+      target == ItemTarget.partner && promptOther != null
+      ? promptOther!
+      : prompt;
+
   ItemOption? option(String id) {
     for (final o in options) {
       if (o.id == id) return o;
@@ -306,8 +339,24 @@ class ActivityItem {
     position: position,
     presentation: presentation,
     questionId: questionId,
+    hearts: hearts,
+    target: target,
+    promptOther: promptOther,
+    key: key,
     status: status,
   );
+}
+
+/// Who an item is about, seen from the viewer.
+enum ItemTarget {
+  me,
+  partner;
+
+  static ItemTarget? parse(Object? v) => switch (v) {
+    'me' => me,
+    'partner' => partner,
+    _ => null,
+  };
 }
 
 /// A single answer value, exactly as `submit_answer` expects it.
@@ -321,6 +370,12 @@ sealed class AnswerValue {
     if (json['choice'] is String) return ChoiceAnswer(json['choice'] as String);
     if (json['scale'] is num) {
       return ScaleAnswer((json['scale'] as num).toInt());
+    }
+    if (json['rank'] is List) {
+      return RankAnswer([
+        for (final id in json['rank'] as List)
+          if (id is String) id,
+      ]);
     }
     if (json['who'] == 'me') return const WhoAnswer(WhoPick.me);
     if (json['who'] == 'partner') return const WhoAnswer(WhoPick.partner);
@@ -362,7 +417,8 @@ final class ChoiceAnswer extends AnswerValue {
 }
 
 final class ScaleAnswer extends AnswerValue {
-  const ScaleAnswer(this.value) : assert(value >= 1 && value <= 5);
+  /// 1–5 on a classic scale; 0–5 hearts on "Kaç Kalp?".
+  const ScaleAnswer(this.value) : assert(value >= 0 && value <= 5);
 
   final int value;
 
@@ -375,6 +431,23 @@ final class ScaleAnswer extends AnswerValue {
 
   @override
   int get hashCode => value.hashCode;
+}
+
+/// Every option of an item once, in the person's order (first = most).
+final class RankAnswer extends AnswerValue {
+  const RankAnswer(this.order);
+
+  final List<String> order;
+
+  @override
+  Map<String, Object?> toJson() => {'rank': order};
+
+  @override
+  bool operator ==(Object other) =>
+      other is RankAnswer && listEquals(other.order, order);
+
+  @override
+  int get hashCode => Object.hashAll(order);
 }
 
 enum WhoPick { me, partner }

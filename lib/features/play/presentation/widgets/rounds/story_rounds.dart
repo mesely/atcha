@@ -6,6 +6,7 @@ import '../../../../../core/text/tr_case.dart';
 import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
+import '../../../../question/presentation/widgets/hearts_rank.dart';
 import '../../play_format.dart';
 import 'person_rounds.dart';
 import 'round_stage.dart';
@@ -519,7 +520,9 @@ class GuessComposer extends StatelessWidget {
             const SizedBox(width: AtchaSpace.sm),
             Expanded(
               child: RoundStepLabel(
-                label: l10n.roundStepYou,
+                label: turn.guessing
+                    ? guessLabel(context, turn.partnerName)
+                    : l10n.roundStepYou,
                 color: colors.textSecondary,
               ),
             ),
@@ -533,10 +536,19 @@ class GuessComposer extends StatelessWidget {
         ),
         const SizedBox(height: AtchaSpace.xl),
         switch (turn.item.format) {
+          AnswerFormat.scale when turn.item.hearts => HeartsComposer(
+            value: turn.scale,
+            onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
+          ),
           AnswerFormat.scale => GuessMeter(turn: turn),
           AnswerFormat.text => _IndexCard(turn: turn),
           AnswerFormat.choice || AnswerFormat.binary => _GuessGrid(turn: turn),
           AnswerFormat.who => WhoMoreComposer(turn: turn),
+          AnswerFormat.rank => RankComposer(
+            item: turn.item,
+            value: turn.rank,
+            onChanged: (order) => turn.onChanged(RankAnswer(order)),
+          ),
         },
       ],
     );

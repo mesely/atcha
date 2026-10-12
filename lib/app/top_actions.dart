@@ -129,10 +129,14 @@ class PinnedTopActions extends StatelessWidget {
     super.key,
     required this.child,
     required this.actions,
+    this.title,
   });
 
   final Widget child;
   final Widget actions;
+
+  /// The tab's name, centered and small between the actions.
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
@@ -169,6 +173,34 @@ class PinnedTopActions extends StatelessWidget {
             ),
           ),
         ),
+        if (title case final t?)
+          Positioned(
+            top: top + (topActionsBarHeight - 48) / 2,
+            height: 48,
+            // Clear of the bell and profile buttons on either side.
+            left: mq.padding.left + AtchaSpace.gutter + 64,
+            right: mq.padding.right + AtchaSpace.gutter + 64,
+            child: IgnorePointer(
+              child: Center(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    t,
+                    key: const ValueKey('top-actions-title'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    textScaler: MediaQuery.textScalerOf(
+                      context,
+                    ).clamp(maxScaleFactor: 1.3),
+                    style: context.type.headline.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         Positioned(
           top: top + (topActionsBarHeight - 48) / 2,
           left: mq.padding.left + AtchaSpace.gutter,

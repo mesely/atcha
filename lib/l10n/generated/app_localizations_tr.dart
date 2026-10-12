@@ -3228,7 +3228,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Partnerin katılınca sorular ikinizin arasında gidip gelir.';
 
   @override
-  String get memoriesTitle => 'Anılarınız';
+  String get memoriesTitle => 'Geçmişiniz';
 
   @override
   String memoriesCount(int count) {
@@ -4115,7 +4115,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navDiscuss => 'Konuş';
 
   @override
-  String get navTimeline => 'Anılar';
+  String get navTimeline => 'Geçmiş';
 
   @override
   String reactionChipSemantics(String emoji, int count, String who) {

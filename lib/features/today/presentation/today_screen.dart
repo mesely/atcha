@@ -14,7 +14,6 @@ import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/presentation/push_prompt.dart';
-import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
@@ -452,6 +451,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ],
         ),
       TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
+      // Nothing done yet today: one light way in.
+      if (steps.every((s) => s == TodayStep.open)) ...[
+        Text(
+          Localizations.localeOf(context).languageCode == 'en'
+              ? 'Got a minute? Start with the quiz.'
+              : 'Bir dakikan varsa quizle başla.',
+          key: const ValueKey('today-one-minute'),
+          style: context.type.footnote.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+        const TodayGap(min: 6, max: 10),
+      ],
       ..._rounds(context, view, session, steps: steps, question: hero),
       if (view.payload.access?.state == 'preview') ...[
         const TodayGap(min: 8, max: 14),
@@ -520,30 +532,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
-    Widget railed(int i, Widget child) {
-      final round = i == 1 ? rounds.quiz : rounds.game;
-      final eligible = i == 0
-          ? view.payload.item?.status.myAnswered == true &&
-                view.payload.item?.status.partnerAnswered == false
-          : round != null &&
-                round.meaningfullyParticipated &&
-                round.partnerAnswered < round.total &&
-                round.state != DailyRoundState.done;
-      final id = i == 0 ? view.payload.item?.activityId : round?.activityId;
-      final content = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          child,
-          if (eligible && id != null) ActivityNudge(activityId: id),
-        ],
-      );
-      return steps == null
-          ? content
-          : TodayRailRow(step: steps[i], child: content);
-    }
+    // Dürt lives in the flow right after answering, not on Bugün's cards.
+    Widget railed(int i, Widget child) =>
+        steps == null ? child : TodayRailRow(step: steps[i], child: child);
 
+    // Least effort first: quiz, game, then the question (server order).
     final order =
-        view.payload.access?.order ?? const ['question', 'quiz', 'game'];
+        view.payload.access?.order ?? const ['quiz', 'game', 'question'];
     final slots = [
       ...order.where(
         (s) =>

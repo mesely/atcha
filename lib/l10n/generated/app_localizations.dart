@@ -5255,7 +5255,7 @@ abstract class AppLocalizations {
   /// No description provided for @memoriesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Anılarınız'**
+  /// **'Geçmişiniz'**
   String get memoriesTitle;
 
   /// No description provided for @memoriesCount.
@@ -6581,7 +6581,7 @@ abstract class AppLocalizations {
   /// No description provided for @navTimeline.
   ///
   /// In tr, this message translates to:
-  /// **'Anılar'**
+  /// **'Geçmiş'**
   String get navTimeline;
 
   /// No description provided for @reactionChipSemantics.

@@ -192,13 +192,18 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         if (ideaMatches(idea, _filters)) idea,
     ];
 
-    Widget mosaic(List<DateIdea> ideas, {int lockedAt = -1}) => _IdeaMosaic(
+    Widget mosaic(
+      List<DateIdea> ideas, {
+      int lockedAt = -1,
+      int heavyFirst = 0,
+    }) => _IdeaMosaic(
       ideas: ideas,
       saved: data.saved,
       onToggle: _toggle,
       onOpen: _open,
       locked: lockedAt >= 0 ? locked : 0,
       lockedAt: lockedAt,
+      heavyFirst: heavyFirst,
     );
 
     if (_view == _View.saved && data.saved.isEmpty) {
@@ -245,13 +250,25 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
               ),
           ],
         ),
-        if (shown.isNotEmpty) mosaic(shown),
+        if (shown.isNotEmpty) mosaic(shown, heavyFirst: 4),
       ];
     }
 
     // The browsing view: a featured idea, your saved shelf, short ones,
     // then everything.
-    final featured = data.ideas.first;
+    // The featured idea opens the page: coloured art, never a white card.
+    final variant = context.colors.variant;
+    final tones = [for (final i in data.ideas) dateIdeaTone(i, variant)];
+    final mid =
+        (tones.reduce((a, b) => a < b ? a : b) +
+            tones.reduce((a, b) => a > b ? a : b)) /
+        2;
+    final featured =
+        [
+          for (final i in data.ideas)
+            if (dateIdeaTone(i, variant) >= mid) i,
+        ].firstOrNull ??
+        data.ideas.first;
     final rest = [
       for (final i in data.ideas)
         if (i.id != featured.id) i,
@@ -339,7 +356,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           const SizedBox(height: AtchaSpace.lg),
         ],
       ),
-      mosaic(rest, lockedAt: 4),
+      mosaic(rest, lockedAt: 4, heavyFirst: 4),
     ];
   }
 }
@@ -598,12 +615,10 @@ List<_MosaicRow<T>> _plan<T>(
   required int columns,
   required bool phone,
   required int lockedAt,
-  double Function(T)? tone,
 }) {
   final rows = <_MosaicRow<T>>[];
   final rest = [...items];
   final take = phone ? 2 : columns;
-  final balancer = tone == null ? null : ToneBalancer<T>(tone, columns: take);
   var placed = 0;
   var pattern = 0;
   var wide = 0;
@@ -624,9 +639,7 @@ List<_MosaicRow<T>> _plan<T>(
       if (!placedLocked && lockedAt > placed && lockedAt < placed + n) {
         n = lockedAt - placed;
       }
-      final row = balancer == null
-          ? [for (var k = 0; k < n; k++) rest.removeAt(0)]
-          : balancer.take(rest, n);
+      final row = [for (var k = 0; k < n; k++) rest.removeAt(0)];
       rows.add(_TilesRow<T>(row, take));
       placed += n;
     }
@@ -648,10 +661,14 @@ class _IdeaMosaic extends StatelessWidget {
     required this.onOpen,
     this.locked = 0,
     this.lockedAt = -1,
+    this.heavyFirst = 0,
   });
 
   final List<DateIdea> ideas;
   final Set<String> saved;
+
+  /// Leading cells that should show coloured (not white) art.
+  final int heavyFirst;
   final ValueChanged<String> onToggle;
   final ValueChanged<DateIdea> onOpen;
   final int locked;
@@ -669,12 +686,19 @@ class _IdeaMosaic extends StatelessWidget {
               )
             : 2;
         final variant = context.colors.variant;
+        // Dark and light art diagonal from each other, the rarer tone
+        // spread over the whole list; the first rows (the first screen)
+        // keep white-background art further down.
         final rows = _plan<DateIdea>(
-          ideas,
+          balancedOrder(
+            ideas,
+            (i) => dateIdeaTone(i, variant),
+            columns: wide ? columns : 2,
+            heavyFirst: heavyFirst,
+          ),
           columns: columns,
           phone: !wide,
           lockedAt: locked > 0 ? lockedAt : -1,
-          tone: (i) => dateIdeaTone(i, variant),
         );
         return SliverList.separated(
           itemCount: rows.length,
