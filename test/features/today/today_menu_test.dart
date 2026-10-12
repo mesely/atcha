@@ -119,14 +119,15 @@ void main() {
       final quiz = tester.getRect(cards.at(0));
       final game = tester.getRect(cards.at(1));
       final question = tester.getRect(find.byType(DailyQuestionInvitation));
-      final gapAbove = quiz.top - question.bottom;
-      final gapBetween = game.top - quiz.bottom;
+      // Bugün's order: quiz, game, then the question.
+      final gapAbove = game.top - quiz.bottom;
+      final gapBetween = question.top - game.bottom;
       expect(gapBetween, gapAbove, reason: 'one rhythm between the cards');
       expect(gapBetween, greaterThanOrEqualTo(10));
       expect(gapBetween, lessThanOrEqualTo(26));
-      // What the caps leave under the game card stays modest.
+      // What the caps leave under the last card (the question) stays modest.
       final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
-      final below = screen.height - game.bottom;
+      final below = screen.height - question.bottom;
       expect(below, lessThan(screen.height * 0.28), reason: 'no dead zone');
     });
   }

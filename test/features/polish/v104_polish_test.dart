@@ -1,4 +1,5 @@
 import 'package:atcha/app/top_actions.dart';
+import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/tokens.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
@@ -13,6 +14,7 @@ import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../fakes/fake_session_repository.dart';
 import '../../helpers/golden.dart';
@@ -85,10 +87,13 @@ void main() {
   testWidgets('size gore choices remain usable with large text', (
     tester,
   ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     await pumpScreen(
       tester,
       ProviderScope(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           relationshipPreferencesProvider.overrideWith(
             (ref) async => {
               'stage': 'building',

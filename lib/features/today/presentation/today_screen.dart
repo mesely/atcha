@@ -451,19 +451,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ],
         ),
       TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
-      // Nothing done yet today: one light way in.
-      if (steps.every((s) => s == TodayStep.open)) ...[
-        Text(
-          Localizations.localeOf(context).languageCode == 'en'
-              ? 'Got a minute? Start with the quiz.'
-              : 'Bir dakikan varsa quizle başla.',
-          key: const ValueKey('today-one-minute'),
-          style: context.type.footnote.copyWith(
-            color: context.colors.textSecondary,
-          ),
-        ),
-        const TodayGap(min: 6, max: 10),
-      ],
       ..._rounds(context, view, session, steps: steps, question: hero),
       if (view.payload.access?.state == 'preview') ...[
         const TodayGap(min: 8, max: 14),

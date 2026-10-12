@@ -126,6 +126,14 @@ class CatalogArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final red = context.colors.variant == AtchaThemeVariant.red;
+    // Theatre has only its own unique cell, never a scene-sheet row.
+    if (visual == CatalogVisual.theatre) {
+      return UniquePrimaryArt(
+        'date:theatre',
+        width: width,
+        maxHeight: maxHeight,
+      );
+    }
     return SizedBox(
       width: width,
       height: maxHeight,

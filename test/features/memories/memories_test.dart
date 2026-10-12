@@ -323,7 +323,7 @@ void main() {
         photos: const [],
       );
       await pumpSpace(tester, kit, const MemoriesScreen());
-      expect(find.text('Anılarınız'), findsOneWidget);
+      expect(find.text('Geçmişiniz'), findsOneWidget);
       expect(find.text('2 anı  ·  3 fotoğraf'), findsOneWidget);
       expect(find.text('Haziran 2024'), findsOneWidget);
       expect(find.text('İlk konserimiz'), findsOneWidget);

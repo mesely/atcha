@@ -105,7 +105,16 @@ void main() {
         ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
       await tester.pump();
-      await _scrollTo(tester, find.byType(IdeaTeaserCard).first, 300);
+      // The shelf sits below Düello and Bizim Quizimiz: scroll to build it.
+      for (
+        var i = 0;
+        i < 20 && find.byType(IdeaTeaserCard).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+        await tester.pump();
+      }
+      expect(find.byType(IdeaTeaserCard), findsWidgets);
     });
   });
 

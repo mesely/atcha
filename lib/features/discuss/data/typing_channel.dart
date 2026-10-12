@@ -73,6 +73,22 @@ class SupabaseTypingChannel implements TypingChannel {
   }
 }
 
-final typingChannelProvider = Provider<TypingChannel>(
-  (ref) => SupabaseTypingChannel(ref.watch(supabaseClientProvider)),
-);
+/// Nothing to send or hear (no backend, tests).
+class NoTypingChannel implements TypingChannel {
+  const NoTypingChannel();
+
+  @override
+  Stream<bool> partnerTyping(String conversation) => const Stream.empty();
+
+  @override
+  void ping(String conversation) {}
+}
+
+final typingChannelProvider = Provider<TypingChannel>((ref) {
+  try {
+    return SupabaseTypingChannel(ref.watch(supabaseClientProvider));
+  } on Object {
+    // A missing client must never break the conversation itself.
+    return const NoTypingChannel();
+  }
+});

@@ -128,7 +128,7 @@ void main() {
       );
       await _settle(tester);
       final art = tester.getRect(find.byKey(const ValueKey('discuss-art')));
-      final title = tester.getRect(find.text('Konuş'));
+      final title = tester.getRect(find.text('Konuşmalarınız'));
       expect(art.width, 88);
       expect(art.left, greaterThan(title.right));
       expect(find.text('Kaydedilenler'), findsOneWidget);
