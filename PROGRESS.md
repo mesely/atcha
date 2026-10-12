@@ -1,3 +1,33 @@
+# Atcha HS 1.0.6 (24) — teknik sağlamlaştırma ve performans (12 Ekim 2026)
+
+- **Konuşmalar (`discussion_history`):** üretimde en pahalı sorgu (~764 ms ort., 528 çağrı, ~403 sn). Eksik indeks
+  yok, sorgu şekli sorunu: (1) aday başına iki kez `activity_recency` → çiftin cevap+mesajları tek seferde toplanıyor;
+  (2) `partner_id()` olay/madde satırı başına çağrılıyordu → `(select public.partner_id())` InitPlan. Migration
+  `4000_v106_discussion_perf`. Ölçüm (en yoğun gerçek çift, 30 satır): ~500–535 ms → ~140–175 ms (deploy sonrası
+  EXPLAIN as authenticated ~180–205 ms). Geri alınan üretim işleminde 60/60 sonuç kümesi birebir (4 filtre, tam
+  liste, varsayılan sayfa, 7'lik imleç yürüyüşü, iki üye + çiftsiz kullanıcı); başka çift satırı yok; yetkiler aynı.
+  PGlite doğrulamasına ikinci çift ile yalıtım/sayfalama/filtre kontrolü eklendi (`tool/v105/verify.mjs`).
+- **Sırala:** açılış/yeniden çizim cevap üretmiyor; sıralama "Sıralamam bu" ile onaylanana kadar taslak.
+- **Kaç Kalp?:** 1/5–5/5; "Hiç" yalnız aylık yoklamada. Sunucu yeni 0'ı reddediyor (`3900_v106_hardening`),
+  eski 0'lar okunuyor (üretimde 0 kayıt yok, veri yeniden yazılmadı).
+- **Haftanın Düellosu:** seçen kişinin gerçek profil fotoğrafı seçtiği tarafta hemen görünüyor (partner tarafı
+  yalnız sunucudan); aynı seçimde iki foto aynı tarafta ~0,9 sn "Anlaştınız", sonra tur ilerliyor. Realtime
+  `BroadcastChannels` (isim başına tek kanal, sayılan dinleyici; yazıyor + düello ortak); 4 sn yoklama → 15 sn yedek.
+- **Diğer:** Yolculuklar tembel liste (açılışta 7 → 2/43 satır), açılışta paralel başlatma, kullanılmayan
+  Insights ekranı + 369 l10n anahtarı + `photoUrlProvider` kaldırıldı. `docs/ENGINEERING.md` (desenler, ölçümler,
+  HCI notları) eklendi.
+- **Sunucu:** `3900_v106_hardening` + `4000_v106_discussion_perf` dry-run → doğrulama → üretime uygulandı.
+- **Testler:** `v106_test` 6/6, ilgili paketler (v105, discuss, düello, kalpler) geçti; `flutter analyze` temiz.
+  Tam paket 858 geçti / 216 kırmızı — HEAD (1.0.5/23) aynı dosyalarda birebir aynı 216 kırmızıyı veriyor
+  (golden'lar, art registry, account vb. eski). 1.0.6 kaynaklı kırmızı yok.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.6.apk`, 1.0.6/24, 68 MB, arm/arm64 (aynı boyut stratejisi), app.atcha.atcha,
+  aynı sertifika (aa81e6a0…6921), production Supabase, debuggable değil. SHA-256 `1999035da5bc5839…`. Önceki:
+  `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.5-build23.apk`. Bağlı Android cihaz yoktu (adb boş) → telefona kurulmadı.
+- **iPhone:** Release (ios-usb.xcconfig, -jobs 1) imza geçti, mevcut uygulama üstüne kuruldu, cihaz kaydı 1.0.6/24,
+  açıldı ve 25 sn sonra çalışıyor.
+
+---
+
 # Atcha HS 1.0.5 (23) — hedefli iyileştirme turu (12 Ekim 2026)
 
 - **Keşfet:** Haftanın Düellosu kartı yalnız başlık + tek cümle; tam sahne büyük, quiz/oyun kartlarıyla aynı
