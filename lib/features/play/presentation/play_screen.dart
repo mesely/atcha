@@ -19,6 +19,7 @@ import 'hub/our_quiz_entry.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'play_providers.dart';
+import 'solo_round_screen.dart';
 
 /// Keşfet: optional depth, for when you want more than Today's three. What
 /// waits for you, then plain consumer categories: quizzes, games, topics,
@@ -120,6 +121,15 @@ class PlayScreen extends ConsumerWidget {
         if (!connected) ...[
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
+          const SizedBox(height: atchaSectionGap),
+          padded(
+            SoloGamesShelf(
+              games: [
+                for (final g in [...data.quizzes, ...data.rounds])
+                  if (soloFamilies.contains(g.id)) (g.id, g.title),
+              ],
+            ),
+          ),
         ] else ...[
           // Haftanın Düellosu: a framed row above everything else.
           padded(const DuelEntry()),

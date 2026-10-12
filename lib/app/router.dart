@@ -33,6 +33,7 @@ import '../features/personalization/personalization_screen.dart';
 import '../features/play/presentation/game_screen.dart';
 import '../features/play/presentation/play_screen.dart';
 import '../features/play/presentation/session_screen.dart';
+import '../features/play/presentation/solo_round_screen.dart';
 import '../features/play/presentation/theme_screen.dart';
 import '../features/play/presentation/themes_screen.dart';
 import '../features/premium/presentation/paywall_screen.dart';
@@ -90,7 +91,7 @@ abstract final class Routes {
   static const memories = '/memories';
   static const themes = '/play/themes';
   static const duel = '/play/duel';
-  static const solo = '/play/solo';
+  static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
   static const guides = '/guides';
   static const ask = '/ask';
   static const saved = '/saved';
@@ -360,6 +361,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.duel,
         pageBuilder: (context, state) => _page(state, const DuelScreen()),
+      ),
+      GoRoute(
+        path: '/play/solo/:game',
+        pageBuilder: (context, state) => _page(
+          state,
+          SoloRoundScreen(gameTypeId: state.pathParameters['game']!),
+        ),
       ),
       GoRoute(
         path: '/play/theme/:packId',

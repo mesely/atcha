@@ -1,0 +1,45 @@
+# iPhone: gerçek bildirim ve widget'ı açmak (ücretli Apple Developer hesabı)
+
+Atcha HS 1.0.5'te iPhone bildirimi ve ana ekran widget'ı **hazır**; ücretsiz
+(Personal Team) hesapla yapılan USB derlemesi bunları kapalı tutar. Hesap
+alındığında yalnızca aşağıdaki bağlama adımları kalır. Kod değişikliği yok.
+
+## Neler hazır
+
+- **Bildirim:** Uygulama iOS'ta FCM token'ı alır ve `push_tokens`'a `ios`
+  olarak yazar (`lib/features/notifications/data/push_service.dart`).
+  Sunucudaki `push-dispatch` iOS'a APNs alanlarıyla gönderir
+  (`supabase/functions/_shared/fcm.ts`: `apns-priority`, `thread-id`,
+  `apns-collapse-id`). En önemli bildirim "Partnerin cevapladı, sıra sende".
+- **Widget:** `ios/AtchaWidget/` (WidgetKit, küçük + orta). Android
+  widget'ıyla aynı kapalı veri: sıra kimde (Quiz → Oyun → Soru), gün sayısı,
+  bu haftanın sayıları; soru/cevap metni asla yok. iOS 17 SDK ile derlendi.
+- **Dart:** `IOS_WIDGET_ENABLED=true` derlemesinde uygulama veriyi App Group'a
+  (`group.app.atcha.atcha`) yazar ve widget'ı yeniler.
+
+## Bağlama adımları (bir kez)
+
+1. **Apple Developer** (developer.apple.com): App ID `app.atcha.atcha` için
+   *Push Notifications* ve *App Groups* yeteneklerini aç; App Group
+   `group.app.atcha.atcha` oluştur. Widget için `app.atcha.atcha.AtchaWidget`
+   App ID'sine de aynı App Group'u ekle.
+2. **APNs anahtarı:** Keys → yeni anahtar (*Apple Push Notifications service*).
+   `.p8` dosyasını Firebase Console → Project settings → Cloud Messaging →
+   *Apple app configuration* bölümüne yükle (Key ID + Team ID).
+3. **Xcode projesi:** `ruby tool/ios/add_widget_target.rb <TEAM_ID>`
+   (widget hedefini ekler, Runner'ı push + App Group yetkilerine geçirir).
+4. **Derleme ayarları:**
+   - `tool/.stack/ios-client-defines.json` içinde `"PUSH_ENABLED": "true"` ve
+     `"IOS_WIDGET_ENABLED": "true"`.
+   - USB xcconfig'teki boş `CODE_SIGN_ENTITLEMENTS` satırını kaldır (Runner
+     artık `Runner/RunnerPaid.entitlements` kullanır).
+5. `flutter build ios --config-only --release --dart-define-from-file=tool/.stack/ios-client-defines.json`
+   ve ardından her zamanki `xcodebuild` + `devicectl` kurulumu.
+
+## Doğrulama
+
+- Ayarlar → Bildirimler'de izin ver; partner bir soruyu cevaplayınca
+  "Partnerin cevapladı, sıra sende" gelmeli.
+- Ana ekranda widget ekle: "Atcha HS". Bugün'de bir şey cevaplayınca sıra
+  işaretleri değişmeli; Size göre → Ana ekran widget'ı'ndan "Gün sayımız"
+  seçince orta boy widget gün sayısını gösterir.

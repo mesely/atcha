@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 
+import '../../app/env.dart';
 import '../../app/router.dart';
 import '../../app/theme_choice.dart';
 import '../../core/storage/preferences.dart';
@@ -61,7 +62,19 @@ abstract interface class WidgetStore {
 class NativeWidgetStore implements WidgetStore {
   @override
   Future<void> write(AtchaWidgetSnapshot snapshot) async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb) return;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // Same closed snapshot for WidgetKit, through the shared App Group.
+      if (!Env.iosWidgetEnabled) return;
+      await HomeWidget.setAppGroupId('group.app.atcha.atcha');
+      await HomeWidget.saveWidgetData(
+        'snapshot',
+        jsonEncode(snapshot.toJson()),
+      );
+      await HomeWidget.updateWidget(iOSName: 'AtchaWidget');
+      return;
+    }
+    if (defaultTargetPlatform != TargetPlatform.android) return;
     final c = AtchaColors.forVariant(
       snapshot.theme == 'sun'
           ? AtchaThemeVariant.yellow

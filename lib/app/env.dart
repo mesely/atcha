@@ -29,6 +29,12 @@ abstract final class Env {
   /// docs/release-candidate.md.
   static const pushEnabled = bool.fromEnvironment('PUSH_ENABLED');
 
+  /// The iPhone home screen widget (WidgetKit, App Group
+  /// `group.app.atcha.atcha`). Needs the paid Apple Developer account:
+  /// `--dart-define=IOS_WIDGET_ENABLED=true` once tool/ios/add_widget_target.rb
+  /// ran (tool/ios/enable_paid_account.md).
+  static const iosWidgetEnabled = bool.fromEnvironment('IOS_WIDGET_ENABLED');
+
   /// The Firebase app of this platform's build (the app id differs per
   /// platform). All four set: push starts with these options and needs no
   /// config files.
