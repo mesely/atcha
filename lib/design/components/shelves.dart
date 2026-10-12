@@ -280,6 +280,7 @@ class AtchaGrid extends StatelessWidget {
     this.aspectRatio,
     this.fillLastRow = false,
     this.tones,
+    this.swaps = const [],
   }) : assert(tones == null || tones.length == children.length);
 
   final List<Widget> children;
@@ -288,6 +289,10 @@ class AtchaGrid extends StatelessWidget {
   /// Each child's artwork weight (0 light, 1 dark). When given, the tiles
   /// are arranged so dark and light art alternate and the columns balance.
   final List<double>? tones;
+
+  /// Pairs of child keys to exchange after balancing (a hand-set
+  /// arrangement on top of the automatic one).
+  final List<(Key, Key)> swaps;
 
   /// An incomplete last row shares the full width between its tiles (an odd
   /// third family spans both columns) instead of leaving a hole.
@@ -311,7 +316,7 @@ class AtchaGrid extends StatelessWidget {
           maxColumns: maxColumns,
         );
         final tones = this.tones;
-        final children = tones == null
+        var children = tones == null
             ? this.children
             : [
                 for (final i in balancedOrder(
@@ -321,6 +326,16 @@ class AtchaGrid extends StatelessWidget {
                 ))
                   this.children[i],
               ];
+        final arranged = [...children];
+        for (final (a, b) in swaps) {
+          final i = arranged.indexWhere((w) => w.key == a);
+          final j = arranged.indexWhere((w) => w.key == b);
+          if (i < 0 || j < 0) continue;
+          final t = arranged[i];
+          arranged[i] = arranged[j];
+          arranged[j] = t;
+        }
+        children = arranged;
         final rows = (children.length / columns).ceil();
         final lastCount = children.length - (rows - 1) * columns;
         Widget tile(int r, int i) {

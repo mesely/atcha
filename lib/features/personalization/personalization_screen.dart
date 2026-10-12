@@ -8,9 +8,6 @@ import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../guides/presentation/guide_providers.dart';
 import '../home_widget/widget_sync.dart';
-import '../memories/domain/memory.dart';
-import '../memories/presentation/memory_providers.dart';
-import '../memories/presentation/widgets/memory_cover.dart';
 import '../play/presentation/hub/theme_providers.dart';
 import '../session/presentation/session_controller.dart';
 import 'couple_context.dart';
@@ -227,9 +224,8 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
   }
 }
 
-/// "Bizim için": a nickname for the two of you and a cover photo picked
-/// from your memories, shown on Biz. Shared: both of you see and can change
-/// them.
+/// "Bizim için": a nickname for the two of you, shown on Biz. Shared: both
+/// of you see and can change it.
 class CoupleIdentitySection extends ConsumerStatefulWidget {
   const CoupleIdentitySection({super.key});
 
@@ -240,6 +236,8 @@ class CoupleIdentitySection extends ConsumerStatefulWidget {
 
 class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
   final _name = TextEditingController();
+  // The cover photo feature is gone (1.0.5); an earlier choice is kept
+  // as it was, never cleared by saving the name.
   String? _cover;
   bool _seeded = false;
   bool _busy = false;
@@ -282,10 +280,6 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
       _cover = ctx.coverMedia;
     }
     final en = Localizations.localeOf(context).languageCode == 'en';
-    final photos = [
-      for (final m in ref.watch(memoriesProvider).value ?? const <Memory>[])
-        ...m.photos,
-    ].take(12).toList();
     final colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -293,8 +287,8 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
         SectionHeader(
           title: en ? 'For the two of us' : 'Bizim için',
           subtitle: en
-              ? 'A name and a cover for Biz. You both see and can change them.'
-              : 'Biz ekranı için bir isim ve kapak. İkiniz de görür, değiştirebilirsiniz.',
+              ? 'A name for the two of you on Biz. You both see and can change it.'
+              : 'Biz ekranında ikinizin adı. İkiniz de görür, değiştirebilirsiniz.',
         ),
         const SizedBox(height: AtchaSpace.md),
         AtchaTextField(
@@ -303,50 +297,6 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
           hint: en ? 'e.g. The two of us' : 'Örn. Biz ikimiz',
           maxLength: 40,
         ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          en
-              ? 'Cover photo from your memories'
-              : 'Anılarınızdan kapak fotoğrafı',
-          style: context.type.subhead.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        if (photos.isEmpty)
-          Text(
-            en
-                ? 'Add a memory with a photo to choose a cover.'
-                : 'Kapak seçmek için fotoğraflı bir anı ekleyin.',
-            style: context.type.footnote.copyWith(color: colors.textTertiary),
-          )
-        else
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final p in photos)
-                AtchaPressable(
-                  semanticLabel: en ? 'Use as cover' : 'Kapak yap',
-                  selected: _cover == p.id,
-                  onPressed: () =>
-                      setState(() => _cover = _cover == p.id ? null : p.id),
-                  builder: (context, state) => Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      borderRadius: AtchaRadius.mdAll,
-                      border: Border.all(
-                        color: _cover == p.id
-                            ? colors.rose
-                            : colors.glassBorder,
-                        width: _cover == p.id ? 3 : 1,
-                      ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: MemoryCoverImage(path: p.storagePath),
-                  ),
-                ),
-            ],
-          ),
         const SizedBox(height: AtchaSpace.md),
         Align(
           alignment: Alignment.centerLeft,

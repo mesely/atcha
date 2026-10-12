@@ -81,6 +81,7 @@ class GuideCard extends StatelessWidget {
     required this.guide,
     required this.onPressed,
     this.expand = false,
+    this.compact = false,
   });
 
   final GuideSummary guide;
@@ -88,6 +89,10 @@ class GuideCard extends StatelessWidget {
 
   /// Fill the height the parent gives (shelves); otherwise wrap.
   final bool expand;
+
+  /// Keşfet's shelf: a wider, lower cover and fewer words, so journeys sit
+  /// under the main content instead of competing with it.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -105,12 +110,14 @@ class GuideCard extends StatelessWidget {
         steps,
         if (guide.locked) l10n.playLockedPremium,
       ].join(', '),
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.lg + 2,
-        AtchaSpace.lg + 2,
-        AtchaSpace.lg + 2,
-        AtchaSpace.lg,
-      ),
+      padding: compact
+          ? const EdgeInsets.all(AtchaSpace.md)
+          : const EdgeInsets.fromLTRB(
+              AtchaSpace.lg + 2,
+              AtchaSpace.lg + 2,
+              AtchaSpace.lg + 2,
+              AtchaSpace.lg,
+            ),
       child: Builder(
         builder: (context) {
           final type = context.type;
@@ -122,11 +129,11 @@ class GuideCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: AtchaRadius.smAll,
                 child: AspectRatio(
-                  aspectRatio: 1.5,
+                  aspectRatio: compact ? 2.2 : 1.5,
                   child: GuideArt(guide.id, guide.category, guide.art),
                 ),
               ),
-              const SizedBox(height: AtchaSpace.md),
+              SizedBox(height: compact ? AtchaSpace.sm : AtchaSpace.md),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -145,12 +152,14 @@ class GuideCard extends StatelessWidget {
                 title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: type.title3.copyWith(color: context.ink),
+                style: (compact ? type.headline : type.title3).copyWith(
+                  color: context.ink,
+                ),
               ),
               const SizedBox(height: AtchaSpace.xs),
               Text(
                 localized(context, guide.subtitle),
-                maxLines: 2,
+                maxLines: compact ? 1 : 2,
                 overflow: TextOverflow.ellipsis,
                 style: type.subhead.copyWith(color: context.inkSecondary),
               ),
@@ -236,9 +245,13 @@ class FamilyTile extends StatelessWidget {
     final world = context.colors.family(AtchaFamily.thisOrThat);
     final title = localized(context, game.title);
     final promise = localized(context, game.subtitle);
-    final meta = game.playable && !locked
+    // "Atcha+" only when the couple does not have it; with access the
+    // family simply shows as open.
+    final meta = locked
+        ? l10n.playLockedPremium
+        : game.playable
         ? playToneLabel(l10n, Tone.light)
-        : l10n.playLockedPremium;
+        : '';
     final object = Transform.translate(
       offset: const Offset(-AtchaSpace.sm, 0),
       child: ObjectGlyph(
@@ -270,14 +283,6 @@ class FamilyTile extends StatelessWidget {
     ];
     final metaRow = Row(
       children: [
-        if (!game.playable && !locked) ...[
-          Icon(
-            AtchaIcons.lockFill,
-            size: AtchaIcons.scaled(context, 13),
-            color: colors.champagne,
-          ),
-          const SizedBox(width: AtchaSpace.xs),
-        ],
         if (locked)
           const AtchaPlusPill(dense: true)
         else

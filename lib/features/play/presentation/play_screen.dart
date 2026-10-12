@@ -15,7 +15,6 @@ import '../../session/presentation/session_controller.dart';
 import '../domain/play_catalog.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
-import 'hub/our_quiz_entry.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'play_providers.dart';
@@ -160,8 +159,6 @@ class PlayScreen extends ConsumerWidget {
             locked: locked,
             padded: padded,
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          padded(OurQuizEntry(locked: locked)),
           ..._families(
             context,
             title: l10n.exploreGamesTitle,
@@ -307,8 +304,8 @@ class _GuidesShelf extends ConsumerWidget {
         const SizedBox(height: AtchaSpace.lg),
         ShelfOrGrid(
           side: side,
-          itemWidth: atchaShelfItemWidth(context, fraction: 0.78, max: 320),
-          minTileWidth: 300,
+          itemWidth: atchaShelfItemWidth(context, fraction: 0.62, max: 250),
+          minTileWidth: 240,
           maxGridItems: 6,
           // The cards' words set the shelf's height (2x text grows it).
           runSpacing: AtchaSpace.lg,
@@ -316,6 +313,7 @@ class _GuidesShelf extends ConsumerWidget {
             for (final g in ordered)
               GuideCard(
                 guide: g,
+                compact: true,
                 expand: !wide,
                 onPressed: () => context.push(
                   g.activeSessionId != null
@@ -379,6 +377,22 @@ class _IdeasShelf extends ConsumerWidget {
       );
     } else {
       final more = ideas.length - shown;
+      // Only this featured shelf: two picks swapped for ones that suit the
+      // first glance better (the full list keeps its own order).
+      const swap = {
+        'di_kacis_oyunu': 'di_gece_yuruyusu',
+        'di_matine_sohbeti': 'di_evde_bakim_gunu',
+      };
+      final featured = [
+        for (final i in ideas.take(shown))
+          switch (swap[i.id]) {
+            final to?
+                when ideas.take(shown).every((x) => x.id != to) &&
+                    ideas.any((x) => x.id == to) =>
+              ideas.firstWhere((x) => x.id == to),
+            _ => i,
+          },
+      ];
       body = ShelfOrGrid(
         side: side,
         itemWidth: 132,
@@ -386,7 +400,7 @@ class _IdeasShelf extends ConsumerWidget {
         maxGridItems: shown + 1,
         height: height,
         children: [
-          for (final i in ideas.take(shown))
+          for (final i in featured)
             IdeaTeaserCard(
               idea: i,
               onPressed: open,
@@ -490,8 +504,22 @@ class _TopicsShelf extends ConsumerWidget {
   final double side;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
-    if (packs.isEmpty) return const SizedBox.shrink();
+    final all = ref.watch(packCatalogProvider).value?.packs ?? const [];
+    if (all.isEmpty) return const SizedBox.shrink();
+    // The first six, hand-set (and already diagonal dark/light in BORDO):
+    // Günlük, Derin, Eğlenceli / Flörtöz, Romantik, İletişim.
+    const lead = [
+      'gunluk',
+      'derin',
+      'eglenceli',
+      'flortoz',
+      'romantik',
+      'iletisim',
+    ];
+    final packs = [
+      for (final id in lead) ...all.where((p) => p.id == id),
+      ...all.where((p) => !lead.contains(p.id)),
+    ];
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
       child: Column(
@@ -507,10 +535,6 @@ class _TopicsShelf extends ConsumerWidget {
           AtchaGrid(
             minTileWidth: 96,
             maxColumns: 3,
-            tones: [
-              for (final p in packs.take(6))
-                topicTone(p.id, context.colors.variant),
-            ],
             children: [
               for (final p in packs.take(6))
                 ThemeCard(

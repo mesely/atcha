@@ -13,6 +13,8 @@ import 'hub/theme_providers.dart';
 
 /// Image-led topics with centered content filters. Empty packs are omitted
 /// by the catalog; flirty visibility still follows mutual opt-in.
+const _quizFamilies = {'predict', 'who_more', 'kac_kalp', 'hizli_tur'};
+
 enum _TopicFilter { all, questions, quizzes, games }
 
 class ThemesScreen extends ConsumerStatefulWidget {
@@ -56,10 +58,10 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
               _TopicFilter.all => true,
               _TopicFilter.questions => p.questionCount > 0,
               _TopicFilter.quizzes => p.games.any(
-                (g) => const {'predict', 'who_more', 'guess'}.contains(g.id),
+                (g) => _quizFamilies.contains(g.id),
               ),
               _TopicFilter.games => p.games.any(
-                (g) => !const {'predict', 'who_more', 'guess'}.contains(g.id),
+                (g) => !_quizFamilies.contains(g.id) && g.id != 'guess',
               ),
             },
           )
@@ -107,9 +109,16 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
           tones: [
             for (final p in packs) topicTone(p.id, context.colors.variant),
           ],
+          // Selman's arrangement on top of the balance: Flörtöz ↔ Anılar,
+          // then Anılar ↔ Gelenekler & Değerler.
+          swaps: const [
+            (ValueKey('topic-flortoz'), ValueKey('topic-anilar')),
+            (ValueKey('topic-anilar'), ValueKey('topic-gelenek_degerler')),
+          ],
           children: [
             for (final p in packs)
               ThemeCard(
+                key: ValueKey('topic-${p.id}'),
                 pack: p,
                 onPressed: () => context.push(
                   p.locked

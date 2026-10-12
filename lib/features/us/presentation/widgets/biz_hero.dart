@@ -17,7 +17,6 @@ class BizTabHeader extends StatelessWidget {
     this.partnerImage,
     this.onAddMemory,
     this.nickname,
-    this.cover,
   });
 
   final String yourName;
@@ -30,9 +29,6 @@ class BizTabHeader extends StatelessWidget {
   /// The couple's own name for themselves ("Bizim için").
   final String? nickname;
 
-  /// Their chosen cover photo, already sized.
-  final Widget? cover;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -44,10 +40,6 @@ class BizTabHeader extends StatelessWidget {
         : l10n.navUs;
     return Row(
       children: [
-        if (cover case final c?) ...[
-          ClipOval(child: SizedBox.square(dimension: 44, child: c)),
-          const SizedBox(width: AtchaSpace.md),
-        ],
         Expanded(
           child: Semantics(
             header: true,

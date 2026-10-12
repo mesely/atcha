@@ -8,7 +8,6 @@ import '../../../app/router.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/domain/important_date.dart';
-import '../../memories/presentation/widgets/memory_cover.dart';
 import '../../personalization/couple_context.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
@@ -122,10 +121,6 @@ class _BizSpace extends ConsumerWidget {
                       children: [
                         BizTabHeader(
                           nickname: identity?.nickname,
-                          cover: switch (identity?.coverPath) {
-                            final path? => MemoryCoverImage(path: path),
-                            null => null,
-                          },
                           yourName: session.me.firstName,
                           partnerName: partnerName,
                           yourImage: yourImage,

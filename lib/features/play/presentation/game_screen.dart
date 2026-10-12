@@ -94,6 +94,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final session = ref.watch(sessionProvider).value;
     final data = catalog.value;
     final game = data?.game(widget.gameTypeId);
+    final ourQuiz = widget.gameTypeId == 'bizim_quiz';
 
     if (data == null) {
       return AtchaPage(
@@ -178,7 +179,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             )
           else ...[
             AtchaButton.primary(
-              label: chosen == null
+              label: ourQuiz
+                  ? (Localizations.localeOf(context).languageCode == 'en'
+                        ? 'Start our quiz'
+                        : 'Quizimizi başlat')
+                  : chosen == null
                   ? l10n.gameStartMixed
                   : l10n.gameStartWithTheme(localized(context, chosen.title)),
               loading: _starting,
@@ -247,58 +252,62 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           myName: me.isEmpty ? l10n.you : me,
           partnerName: partnerName,
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaListTile(
-          title: l10n.gameThemeOptional,
-          value: chosen == null
-              ? l10n.gamePackMixed
-              : localized(context, chosen.title),
-          onPressed: () => setState(() => _themesOpen = !_themesOpen),
-        ),
-        if (_themesOpen) ...[
-          const SizedBox(height: AtchaSpace.md),
-          LayoutBuilder(
-            builder: (context, c) {
-              final columns = c.maxWidth >= 520 ? 3 : 2;
-              final width =
-                  (c.maxWidth - AtchaSpace.md * (columns - 1)) / columns;
-              return Wrap(
-                spacing: AtchaSpace.md,
-                runSpacing: AtchaSpace.md,
-                children: [
-                  if (open.length > 1)
-                    SizedBox(
-                      width: width,
-                      child: _PackTile(
-                        title: l10n.gamePackMixed,
-                        detail: l10n.gamePackMixedShort,
-                        selected: selected == null,
-                        ink: world.ink,
-                        onPressed: () => setState(() => _pack = null),
-                      ),
-                    ),
-                  for (final pack in game.packs)
-                    SizedBox(
-                      width: width,
-                      child: _PackTile(
-                        title: localized(context, pack.title),
-                        detail: pack.locked ? l10n.gamePackLockedHint : '',
-                        topicId: pack.id,
-                        locked: pack.locked,
-                        ink: world.ink,
-                        selected:
-                            !pack.locked &&
-                            (selected == pack.id ||
-                                (open.length == 1 && selected == null)),
-                        onPressed: pack.locked
-                            ? () => context.push(Routes.premium(source: 'pack'))
-                            : () => setState(() => _pack = pack.id),
-                      ),
-                    ),
-                ],
-              );
-            },
+        // Bizim Quizimiz is made of the couple's own answers: no topic.
+        if (!ourQuiz) ...[
+          const SizedBox(height: AtchaSpace.xl),
+          AtchaListTile(
+            title: l10n.gameThemeOptional,
+            value: chosen == null
+                ? l10n.gamePackMixed
+                : localized(context, chosen.title),
+            onPressed: () => setState(() => _themesOpen = !_themesOpen),
           ),
+          if (_themesOpen) ...[
+            const SizedBox(height: AtchaSpace.md),
+            LayoutBuilder(
+              builder: (context, c) {
+                final columns = c.maxWidth >= 520 ? 3 : 2;
+                final width =
+                    (c.maxWidth - AtchaSpace.md * (columns - 1)) / columns;
+                return Wrap(
+                  spacing: AtchaSpace.md,
+                  runSpacing: AtchaSpace.md,
+                  children: [
+                    if (open.length > 1)
+                      SizedBox(
+                        width: width,
+                        child: _PackTile(
+                          title: l10n.gamePackMixed,
+                          detail: l10n.gamePackMixedShort,
+                          selected: selected == null,
+                          ink: world.ink,
+                          onPressed: () => setState(() => _pack = null),
+                        ),
+                      ),
+                    for (final pack in game.packs)
+                      SizedBox(
+                        width: width,
+                        child: _PackTile(
+                          title: localized(context, pack.title),
+                          detail: pack.locked ? l10n.gamePackLockedHint : '',
+                          topicId: pack.id,
+                          locked: pack.locked,
+                          ink: world.ink,
+                          selected:
+                              !pack.locked &&
+                              (selected == pack.id ||
+                                  (open.length == 1 && selected == null)),
+                          onPressed: pack.locked
+                              ? () =>
+                                    context.push(Routes.premium(source: 'pack'))
+                              : () => setState(() => _pack = pack.id),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
         ],
         if (!data.isPremium && connected) ...[
           const SizedBox(height: AtchaSpace.lg),

@@ -99,8 +99,9 @@ class GameFamily {
       if (!p.locked) p,
   ];
 
-  /// A family is playable when at least one of its packs is open.
-  bool get playable => openPacks.isNotEmpty;
+  /// A family is playable when at least one of its packs is open. Bizim
+  /// Quizimiz has no packs: it is built from the couple's own answers.
+  bool get playable => id == 'bizim_quiz' || openPacks.isNotEmpty;
 }
 
 /// What the Play tab can offer this couple.
@@ -147,13 +148,17 @@ class PlayCatalog {
     return null;
   }
 
+  /// Families no longer offered (Tahmin Et, 1.0.5): their past rounds stay
+  /// in history; they are never shown to start again.
+  static const retired = {'guess'};
+
   List<GameFamily> get quizzes => [
     for (final g in games)
-      if (g.isQuiz) g,
+      if (g.isQuiz && !retired.contains(g.id)) g,
   ];
 
   List<GameFamily> get rounds => [
     for (final g in games)
-      if (!g.isQuiz) g,
+      if (!g.isQuiz && !retired.contains(g.id)) g,
   ];
 }
