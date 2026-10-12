@@ -18,6 +18,7 @@ import '../features/dates/presentation/important_dates_screen.dart';
 import '../features/dates/presentation/plans/plan_screen.dart';
 import '../features/discuss/presentation/discuss_screen.dart';
 import '../features/discuss/presentation/discussion_screen.dart';
+import '../features/duel/duel_screen.dart';
 import '../features/guides/presentation/guide_screen.dart';
 import '../features/guides/presentation/guide_session_screen.dart';
 import '../features/guides/presentation/guides_screen.dart';
@@ -88,6 +89,8 @@ abstract final class Routes {
       Uri(path: newMemory, queryParameters: {'plan': planId}).toString();
   static const memories = '/memories';
   static const themes = '/play/themes';
+  static const duel = '/play/duel';
+  static const solo = '/play/solo';
   static const guides = '/guides';
   static const ask = '/ask';
   static const saved = '/saved';
@@ -349,13 +352,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           WeeklyScreen(reportId: state.pathParameters['reportId']!),
         ),
       ),
-      GoRoute(
-        path: Routes.insights,
-        redirect: (context, state) => '/us/week',
-      ),
+      GoRoute(path: Routes.insights, redirect: (context, state) => '/us/week'),
       GoRoute(
         path: Routes.themes,
         pageBuilder: (context, state) => _page(state, const ThemesScreen()),
+      ),
+      GoRoute(
+        path: Routes.duel,
+        pageBuilder: (context, state) => _page(state, const DuelScreen()),
       ),
       GoRoute(
         path: '/play/theme/:packId',

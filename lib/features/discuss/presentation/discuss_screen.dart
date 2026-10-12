@@ -95,8 +95,11 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                   Expanded(
                     child: Semantics(
                       header: true,
+                      // The pinned bar already says "Konuş".
                       child: Text(
-                        l10n.discussTitle,
+                        Localizations.localeOf(context).languageCode == 'en'
+                            ? 'Your conversations'
+                            : 'Konuşmalarınız',
                         style: type.title1.copyWith(color: colors.textPrimary),
                         textScaler: AtchaType.displayScaler(context),
                       ),

@@ -47,8 +47,15 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
             val games = if (fresh) week?.optInt("games",0) ?: 0 else 0
             val same = if (fresh) week?.optInt("same",0) ?: 0 else 0
             val different = if (fresh) week?.optInt("different",0) ?: 0 else 0
-            views.setTextViewText(R.id.widget_week, if (english) "Our week · $answers answers · $games rounds\n$same same · $different different"
-                else "Bu hafta · $answers cevap · $games tur\n$same aynı · $different farklı")
+            val days = json.optInt("days", 0)
+            val weekLine = if (english) "Our week · $answers answers · $games rounds\n$same same · $different different"
+                else "Bu hafta · $answers cevap · $games tur\n$same aynı · $different farklı"
+            // "Gün sayımız" leads with the days together, the week below it.
+            views.setTextViewText(R.id.widget_week,
+                if (active && json.optString("focus") == "days" && days > 0)
+                    (if (english) "$days days together\n" else "$days gündür birlikte\n") +
+                        (if (english) "This week · $answers answers" else "Bu hafta · $answers cevap")
+                else weekLine)
             views.setTextColor(R.id.widget_week, ink)
             val weekUri = Uri.Builder().scheme("atcha").authority("widget").appendQueryParameter("target_type","weekly_report").build()
             views.setOnClickPendingIntent(R.id.widget_week, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, weekUri))

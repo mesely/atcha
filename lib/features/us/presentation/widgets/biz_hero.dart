@@ -16,6 +16,8 @@ class BizTabHeader extends StatelessWidget {
     this.yourImage,
     this.partnerImage,
     this.onAddMemory,
+    this.nickname,
+    this.cover,
   });
 
   final String yourName;
@@ -25,16 +27,34 @@ class BizTabHeader extends StatelessWidget {
   final VoidCallback onAvatarsPressed;
   final VoidCallback? onAddMemory;
 
+  /// The couple's own name for themselves ("Bizim için").
+  final String? nickname;
+
+  /// Their chosen cover photo, already sized.
+  final Widget? cover;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // The pinned bar already says "Biz": this line is yours.
+    final name = nickname?.trim().isNotEmpty == true
+        ? nickname!.trim()
+        : partnerName?.isNotEmpty == true && yourName.isNotEmpty
+        ? '$yourName & $partnerName'
+        : l10n.navUs;
     return Row(
       children: [
+        if (cover case final c?) ...[
+          ClipOval(child: SizedBox.square(dimension: 44, child: c)),
+          const SizedBox(width: AtchaSpace.md),
+        ],
         Expanded(
           child: Semantics(
             header: true,
             child: Text(
-              l10n.navUs,
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.type.title1.copyWith(
                 color: context.colors.textPrimary,
               ),

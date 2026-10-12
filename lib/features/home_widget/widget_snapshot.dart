@@ -14,6 +14,8 @@ class AtchaWidgetSnapshot {
     this.targetId,
     this.eventAt,
     this.week = const {},
+    this.focus = 'week',
+    this.days = 0,
   });
   final String? coupleId;
   final String partnerName;
@@ -25,6 +27,13 @@ class AtchaWidgetSnapshot {
   final String? targetId;
   final DateTime? eventAt;
   final Map<String, Object?> week;
+
+  /// What the medium widget leads with: `week` (this week's numbers) or
+  /// `days` (how many days together). Chosen in Size göre.
+  final String focus;
+
+  /// Days together (0 when unknown).
+  final int days;
 
   static List<String> todayStates(TodayPayload? p) {
     String state(int mine, int partner, int total) => total <= 0
@@ -74,6 +83,8 @@ class AtchaWidgetSnapshot {
     'target_id': targetId,
     'event_at': eventAt?.toUtc().toIso8601String(),
     'week': safeWidgetWeek(week),
+    'focus': focus == 'days' ? 'days' : 'week',
+    'days': days,
   };
   factory AtchaWidgetSnapshot.fromJson(Map<String, Object?> json) =>
       AtchaWidgetSnapshot(
@@ -92,6 +103,8 @@ class AtchaWidgetSnapshot {
         targetType: json['target_type'] as String?,
         targetId: json['target_id'] as String?,
         eventAt: DateTime.tryParse('${json['event_at']}'),
+        focus: json['focus'] == 'days' ? 'days' : 'week',
+        days: (json['days'] as num?)?.toInt() ?? 0,
         week: safeWidgetWeek(
           json['week'] is Map
               ? (json['week'] as Map).cast<String, Object?>()

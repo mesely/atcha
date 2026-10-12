@@ -5057,13 +5057,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalizationOptional => 'Optional; change these anytime.';
 
   @override
-  String get stageDiscovering => 'Getting to know each other';
+  String get stageDiscovering => 'We just started';
 
   @override
   String get stageBuilding => 'Building a life together';
 
   @override
-  String get stageEstablished => 'An established partnership';
+  String get stageEstablished => 'Together for a long time';
+
+  @override
+  String get stageCommitted => 'Engaged / married';
+
+  @override
+  String get stageLongDistance => 'Long distance';
 
   @override
   String get stageTransition => 'A time of change';

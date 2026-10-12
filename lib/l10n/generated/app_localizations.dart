@@ -7949,7 +7949,7 @@ abstract class AppLocalizations {
   /// No description provided for @stageDiscovering.
   ///
   /// In tr, this message translates to:
-  /// **'Birbirimizi tanıyoruz'**
+  /// **'Yeni başladık'**
   String get stageDiscovering;
 
   /// No description provided for @stageBuilding.
@@ -7961,8 +7961,20 @@ abstract class AppLocalizations {
   /// No description provided for @stageEstablished.
   ///
   /// In tr, this message translates to:
-  /// **'Yerleşen bir birlikteliğimiz var'**
+  /// **'Uzun süredir birlikteyiz'**
   String get stageEstablished;
+
+  /// No description provided for @stageCommitted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nişanlıyız / evliyiz'**
+  String get stageCommitted;
+
+  /// No description provided for @stageLongDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzak mesafedeyiz'**
+  String get stageLongDistance;
 
   /// No description provided for @stageTransition.
   ///

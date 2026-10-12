@@ -4997,13 +4997,19 @@ class AppLocalizationsTr extends AppLocalizations {
       'İsteğe bağlı; istediğinde değiştirebilirsin.';
 
   @override
-  String get stageDiscovering => 'Birbirimizi tanıyoruz';
+  String get stageDiscovering => 'Yeni başladık';
 
   @override
   String get stageBuilding => 'Birlikte bir hayat kuruyoruz';
 
   @override
-  String get stageEstablished => 'Yerleşen bir birlikteliğimiz var';
+  String get stageEstablished => 'Uzun süredir birlikteyiz';
+
+  @override
+  String get stageCommitted => 'Nişanlıyız / evliyiz';
+
+  @override
+  String get stageLongDistance => 'Uzak mesafedeyiz';
 
   @override
   String get stageTransition => 'Bir değişim dönemindeyiz';

@@ -9,6 +9,7 @@ import '../../../design/design.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../insights/presentation/insights_providers.dart';
+import 'monthly_checkin.dart';
 import 'weekly_data.dart';
 import 'weekly_shared_insights.dart';
 
@@ -299,6 +300,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     void refresh() {
       ref.invalidate(weeklyOverviewProvider);
       ref.invalidate(insightsOverviewProvider);
+      ref.invalidate(checkinProvider);
       ref.invalidate(discussionHistoryProvider(DiscussionFilter.questions));
       if (reportId != null) {
         ref.invalidate(weeklyReportProvider(reportId!));
@@ -395,6 +397,11 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               if (week.topics.isEmpty) const _NoDetails(),
             ],
           ),
+          // Optional, once a month, under the week.
+          if (reportId == null) ...[
+            const SizedBox(height: 20),
+            const MonthlyCheckinCard(),
+          ],
         ],
         if (tab == _WeekTab.overview &&
             reportId == null &&

@@ -7,12 +7,15 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
+import '../../duel/duel_data.dart';
+import '../../duel/duel_screen.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/play_catalog.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
+import 'hub/our_quiz_entry.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'play_providers.dart';
@@ -80,7 +83,8 @@ class PlayScreen extends ConsumerWidget {
         ..invalidate(packCatalogProvider)
         ..invalidate(guideCatalogProvider)
         ..invalidate(guideSessionsProvider)
-        ..invalidate(dateIdeasProvider);
+        ..invalidate(dateIdeasProvider)
+        ..invalidate(duelProvider);
       await ref
           .read(playCatalogProvider.future)
           .catchError((Object _) => PlayCatalog.empty);
@@ -117,6 +121,9 @@ class PlayScreen extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
         ] else ...[
+          // Haftanın Düellosu: a framed row above everything else.
+          padded(const DuelEntry()),
+          const SizedBox(height: AtchaSpace.lg),
           if (locked)
             padded(
               PaperCard(
@@ -143,6 +150,8 @@ class PlayScreen extends ConsumerWidget {
             locked: locked,
             padded: padded,
           ),
+          const SizedBox(height: AtchaSpace.lg),
+          padded(OurQuizEntry(locked: locked)),
           ..._families(
             context,
             title: l10n.exploreGamesTitle,

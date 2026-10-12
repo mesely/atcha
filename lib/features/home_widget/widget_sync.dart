@@ -9,6 +9,7 @@ import '../../app/router.dart';
 import '../../app/theme_choice.dart';
 import '../../core/storage/preferences.dart';
 import '../../design/tokens.dart';
+import '../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../inbox/presentation/inbox_providers.dart';
 import '../session/presentation/session_controller.dart';
 import '../today/presentation/today_controller.dart';
@@ -28,6 +29,27 @@ class WidgetNamePreference extends Notifier<bool> {
     state = show;
     unawaited(
       ref.read(sharedPreferencesProvider).setBool(widgetShowNamesKey, show),
+    );
+  }
+}
+
+const widgetFocusKey = 'widget.focus';
+
+/// The medium widget's lead: this week (`week`) or days together (`days`).
+final widgetFocusProvider = NotifierProvider<WidgetFocusPreference, String>(
+  WidgetFocusPreference.new,
+);
+
+class WidgetFocusPreference extends Notifier<String> {
+  @override
+  String build() =>
+      ref.read(sharedPreferencesProvider).getString(widgetFocusKey) == 'days'
+      ? 'days'
+      : 'week';
+  void set(String focus) {
+    state = focus == 'days' ? 'days' : 'week';
+    unawaited(
+      ref.read(sharedPreferencesProvider).setString(widgetFocusKey, state),
     );
   }
 }
@@ -91,6 +113,12 @@ final widgetSyncProvider = Provider<void>((ref) {
             targetType: latest?.targetType,
             targetId: latest?.available == true ? latest?.targetId : null,
             eventAt: latest?.createdAt,
+            focus: ref.read(widgetFocusProvider),
+            days: switch (s.couple?.relationshipStart ??
+                s.couple?.connectedAt) {
+              final start? => daysTogether(start, DateTime.now()),
+              null => 0,
+            },
             week: week == null
                 ? const {}
                 : {
@@ -114,7 +142,8 @@ final widgetSyncProvider = Provider<void>((ref) {
     ..listen(inboxProvider, (_, _) => update())
     ..listen(themeChoiceProvider, (_, _) => update())
     ..listen(weeklyOverviewProvider, (_, _) => update())
-    ..listen(widgetShowNamesProvider, (_, _) => update());
+    ..listen(widgetShowNamesProvider, (_, _) => update())
+    ..listen(widgetFocusProvider, (_, _) => update());
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     Uri? pending;
     void open(Uri? uri) {
