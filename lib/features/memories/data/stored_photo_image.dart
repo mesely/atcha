@@ -69,6 +69,8 @@ class StoredPhotoCache {
 
   Future<Directory?> _directory() async {
     if (_dir != null) return _dir;
+    // Widget tests run on fake time: no plugin or disk round trips there.
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return null;
     try {
       final base = await getApplicationCacheDirectory();
       _dir = await Directory('${base.path}/atcha_photos')

@@ -60,10 +60,14 @@ Future<void> settleImages(
 }) async {
   final elements = find.byType(Image).evaluate().toList();
   await tester.runAsync(() async {
-    for (final element in elements) {
-      await precacheImage((element.widget as Image).image, element);
-    }
+    // A stored photo resolves on the test's fake clock, not the real one:
+    // give up waiting for it here and let the pumps below settle it.
+    await Future.wait([
+      for (final element in elements)
+        precacheImage((element.widget as Image).image, element),
+    ]).timeout(const Duration(seconds: 3), onTimeout: () => const []);
   });
+  await tester.pump();
   await tester.pump();
   // Final-frame captures can finish the decoded artwork's existing 120 ms
   // transition. Mid-animation goldens keep their explicitly chosen clock.
