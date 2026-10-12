@@ -15,7 +15,8 @@ from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'lib/design/art'
-CATALOG = ROOT / 'assets/atcha/catalog'
+# The accepted originals (the app ships same-size WebP copies of them).
+CATALOG = ROOT / 'art_sources/atcha/catalog'
 ASPECT = 1.6
 
 GROUPS = [

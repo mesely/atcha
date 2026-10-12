@@ -10,7 +10,8 @@ import 'unique_primary_data.g.dart';
 
 export 'unique_primary_data.g.dart' show uniquePrimaryCells;
 
-// Gemini originals are preserved. Full scene cells cover their viewport;
+// Gemini originals are preserved byte for byte in art_sources/; the app
+// ships same-size WebP copies (tool/assets/build_catalog_webp.py). Full scene cells cover their viewport;
 // no background keying or separate side-panel colors are applied.
 enum CatalogVisual {
   journal,
@@ -132,7 +133,7 @@ class CatalogArt extends StatelessWidget {
         borderRadius: AtchaRadius.mdAll,
         child: visual == CatalogVisual.conversation
             ? Image.asset(
-                'assets/atcha/catalog/conversation_${red ? 'red' : 'sun'}.jpeg',
+                'assets/atcha/catalog/conversation_${red ? 'red' : 'sun'}.webp',
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: double.infinity,
@@ -171,7 +172,7 @@ class CatalogArt extends StatelessWidget {
                           width: sourceWidth * scale,
                           height: sourceHeight * scale,
                           child: Image.asset(
-                            'assets/atcha/catalog/scenes_${group + 1}.jpeg',
+                            'assets/atcha/catalog/scenes_${group + 1}.webp',
                             fit: BoxFit.fill,
                             cacheWidth: 1280,
                             excludeFromSemantics: true,
@@ -354,7 +355,7 @@ class UniquePrimaryArt extends StatelessWidget {
                   width: source.$1 * scale,
                   height: source.$2 * scale,
                   child: Image.asset(
-                    'assets/atcha/catalog/unique/primary_${cell.$1.toString().padLeft(2, '0')}_$theme.jpeg',
+                    'assets/atcha/catalog/unique/primary_${cell.$1.toString().padLeft(2, '0')}_$theme.webp',
                     fit: BoxFit.fill,
                     cacheWidth: 1280,
                     excludeFromSemantics: true,

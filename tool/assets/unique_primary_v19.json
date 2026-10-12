@@ -293,7 +293,7 @@
   ],
   "accepted": {
     "01_red": {
-      "file": "assets/atcha/catalog/unique/primary_01_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_01_red.jpeg",
       "source_name": "Gemini_Generated_Image_kyq1k1kyq1k1kyq1.jpeg",
       "sha256": "67e1447b485477f1a617af8482adeacec3d4aa2584455f924d41c0dd3e30d54a",
       "size": [
@@ -305,7 +305,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "01_sun": {
-      "file": "assets/atcha/catalog/unique/primary_01_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_01_sun.jpeg",
       "source_name": "Gemini_Generated_Image_ypia1wypia1wypia.jpeg",
       "sha256": "816c37b39305bf72d688e3af15cb0f787450ba6abf5d603e41793a6d40b0fabd",
       "size": [
@@ -317,7 +317,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "02_red": {
-      "file": "assets/atcha/catalog/unique/primary_02_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_02_red.jpeg",
       "source_name": "Gemini_Generated_Image_esulncesulncesul.jpeg",
       "sha256": "10af02c599114123510d93c3d0455ab3be2b68b8a67b6a3b0c1f5b751e879508",
       "size": [
@@ -329,7 +329,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "02_sun": {
-      "file": "assets/atcha/catalog/unique/primary_02_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_02_sun.jpeg",
       "source_name": "Gemini_Generated_Image_gvl2mngvl2mngvl2.jpeg",
       "sha256": "9bf59e9b0af1c6d55bfda759a94df8709c7ee726a7a4387e847f8a1bfff25a5f",
       "size": [
@@ -341,7 +341,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "03_red": {
-      "file": "assets/atcha/catalog/unique/primary_03_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_03_red.jpeg",
       "source_name": "Gemini_Generated_Image_ms05ufms05ufms05.jpeg",
       "sha256": "23be852431fbedce39fd4b069410b3fbc845be0767e15d505e5e1bb52e6c127a",
       "size": [
@@ -353,7 +353,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "03_sun": {
-      "file": "assets/atcha/catalog/unique/primary_03_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_03_sun.jpeg",
       "source_name": "Gemini_Generated_Image_5d4wvt5d4wvt5d4w.jpeg",
       "sha256": "3ded69919878e8f93aab3468f3da094abd31d375bdee2efea7314a84d735810e",
       "size": [
@@ -365,7 +365,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "04_red": {
-      "file": "assets/atcha/catalog/unique/primary_04_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_04_red.jpeg",
       "source_name": "Gemini_Generated_Image_7jpq3g7jpq3g7jpq.jpeg",
       "sha256": "388ad9e7a9e3303f2ebc7d27c2f43f08e4fdd0fa0d15ec77282bace312687457",
       "size": [
@@ -377,7 +377,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "04_sun": {
-      "file": "assets/atcha/catalog/unique/primary_04_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_04_sun.jpeg",
       "source_name": "Gemini_Generated_Image_j2lt56j2lt56j2lt.jpeg",
       "sha256": "9dba0354c046df4100e782178be030dd3e1ca70f41e9299d77ab0c74d68fa363",
       "size": [
@@ -389,7 +389,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "05_red": {
-      "file": "assets/atcha/catalog/unique/primary_05_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_05_red.jpeg",
       "source_name": "Gemini_Generated_Image_o31dj8o31dj8o31d.jpeg",
       "sha256": "8bff9b386a358e3a1c71c4d97427d2af67b388fbc1eab8c9133d23a17d9d7e22",
       "size": [
@@ -401,7 +401,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "05_sun": {
-      "file": "assets/atcha/catalog/unique/primary_05_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_05_sun.jpeg",
       "source_name": "Gemini_Generated_Image_4eoemy4eoemy4eoe.jpeg",
       "sha256": "24181da16d569ddbaa74a78d9ae84ed7e05dd54ca8983e61aca29bce83888ec5",
       "size": [
@@ -413,7 +413,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "06_red": {
-      "file": "assets/atcha/catalog/unique/primary_06_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_06_red.jpeg",
       "source_name": "Gemini_Generated_Image_tz56kgtz56kgtz56.jpeg",
       "sha256": "4f7bdf353ad4317ccdcf42c1f7c20cc0ad0a640b4110e0189621eba68a7468a7",
       "size": [
@@ -425,7 +425,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "06_sun": {
-      "file": "assets/atcha/catalog/unique/primary_06_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_06_sun.jpeg",
       "source_name": "Gemini_Generated_Image_49j5vc49j5vc49j5.jpeg",
       "sha256": "ac9ed998f0eb15ccfb313a75bc81839bd45e23ff33d08e149c77354c405df379",
       "size": [
@@ -437,7 +437,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "07_red": {
-      "file": "assets/atcha/catalog/unique/primary_07_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_07_red.jpeg",
       "source_name": "Gemini_Generated_Image_o8bqewo8bqewo8bq.jpeg",
       "sha256": "c8961fe2b019d29c59841d9bf39df299eec44c89bda307185c87a12f1137528c",
       "size": [
@@ -449,7 +449,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "07_sun": {
-      "file": "assets/atcha/catalog/unique/primary_07_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_07_sun.jpeg",
       "source_name": "Gemini_Generated_Image_dp2nesdp2nesdp2n.jpeg",
       "sha256": "6a46fcdc33e544bef672af161d669459ee2cd32ec40b9c494bbab584ea94bb78",
       "size": [
@@ -461,7 +461,7 @@
       "source": "https://gemini.google.com/app/797eca02e3888ba3"
     },
     "08_red": {
-      "file": "assets/atcha/catalog/unique/primary_08_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_08_red.jpeg",
       "source_name": "Gemini_Generated_Image_f7gmypf7gmypf7gm.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "e1512dc5af62e60f8e1461ec272c2cfe13af189be393ad389f3bb7617f31f2f3",
@@ -473,7 +473,7 @@
       "grid_inset": 0.02
     },
     "08_sun": {
-      "file": "assets/atcha/catalog/unique/primary_08_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_08_sun.jpeg",
       "source_name": "Gemini_Generated_Image_47504e47504e4750.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "4ffbe7bf72aa74d1a514647500c51b644c01751bbd183146465afb10ac37cbb3",
@@ -485,7 +485,7 @@
       "grid_inset": 0.02
     },
     "09_red": {
-      "file": "assets/atcha/catalog/unique/primary_09_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_09_red.jpeg",
       "source_name": "Gemini_Generated_Image_ugcxn2ugcxn2ugcx.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "747d6b3f279e5e562a9a27b64f52aa8ea400e13fdd6bcccfbd9f791b08bcd01d",
@@ -497,7 +497,7 @@
       "grid_inset": 0.02
     },
     "09_sun": {
-      "file": "assets/atcha/catalog/unique/primary_09_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_09_sun.jpeg",
       "source_name": "Gemini_Generated_Image_ir5cpoir5cpoir5c.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "e927961412bc0d3bcc9a17a5c9b6e64d49a7bc1b3e3fbbe5b7f80bfaf8e7d1b3",
@@ -509,7 +509,7 @@
       "grid_inset": 0.02
     },
     "10_red": {
-      "file": "assets/atcha/catalog/unique/primary_10_red.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_10_red.jpeg",
       "source_name": "Gemini_Generated_Image_ppc2i2ppc2i2ppc2.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "fa2d49c281401d8a710b7e1923efc7864a437003f0e009350f7ee0a9333a346f",
@@ -521,7 +521,7 @@
       "grid_inset": 0.02
     },
     "10_sun": {
-      "file": "assets/atcha/catalog/unique/primary_10_sun.jpeg",
+      "file": "art_sources/atcha/catalog/unique/primary_10_sun.jpeg",
       "source_name": "Gemini_Generated_Image_31p35q31p35q31p3.jpeg",
       "source": "https://gemini.google.com/app/8892d8228911e1e6",
       "sha256": "de863ed88840a62877e85f2a00876cd426833558bdfa234a0d78f8dfdf58da61",

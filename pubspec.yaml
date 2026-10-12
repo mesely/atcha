@@ -72,15 +72,15 @@ flutter:
     - assets/atcha/saved/
     - assets/atcha/today/
     - assets/atcha/topics/
-    - assets/atcha/catalog/scenes_1.jpeg
-    - assets/atcha/catalog/scenes_2.jpeg
-    - assets/atcha/catalog/scenes_3.jpeg
-    - assets/atcha/catalog/scenes_4.jpeg
-    - assets/atcha/catalog/scenes_5.jpeg
-    - assets/atcha/catalog/scenes_6.jpeg
-    - assets/atcha/catalog/scenes_7.jpeg
-    - assets/atcha/catalog/conversation_red.jpeg
-    - assets/atcha/catalog/conversation_sun.jpeg
+    - assets/atcha/catalog/scenes_1.webp
+    - assets/atcha/catalog/scenes_2.webp
+    - assets/atcha/catalog/scenes_3.webp
+    - assets/atcha/catalog/scenes_4.webp
+    - assets/atcha/catalog/scenes_5.webp
+    - assets/atcha/catalog/scenes_6.webp
+    - assets/atcha/catalog/scenes_7.webp
+    - assets/atcha/catalog/conversation_red.webp
+    - assets/atcha/catalog/conversation_sun.webp
     - assets/atcha/catalog/unique/
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-Fraunces.txt

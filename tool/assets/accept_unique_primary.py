@@ -5,7 +5,7 @@ from PIL import Image
 root=Path(__file__).resolve().parents[2]
 sheet=int(sys.argv[1]);theme=sys.argv[2];source=Path(sys.argv[3])
 assert 1<=sheet<=10 and theme in ('red','sun')
-target=root/f'assets/atcha/catalog/unique/primary_{sheet:02}_{theme}.jpeg'
+target=root/f'art_sources/atcha/catalog/unique/primary_{sheet:02}_{theme}.jpeg'  # then build_catalog_webp.py
 p=root/'tool/assets/unique_primary_v19.json';data=json.loads(p.read_text())
 assert source.name not in {r['source_name'] for r in data.get('rejected',[])}, 'Rejected original cannot be accepted'
 digest=hashlib.sha256(source.read_bytes()).hexdigest()
