@@ -90,12 +90,13 @@ assert.equal(rounds.length, 2);
 for (const r of rounds) assert.equal(r.n, r.round_size, `${r.game_type_id} uses its family size`);
 
 step = 'Kaç Kalp?: 0 hearts is an answer; 6 is not';
-// ── Kaç Kalp?: 0 hearts is an answer; 6 is not ───────────────────────────────
+// ── Kaç Kalp?: 1–5 hearts (since 1.0.6 "Hiç"/0 is refused); 6 is not ────────
 const kk = await one(A, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]);
 let s = await session(A, kk);
 assert.equal(s.items.length, 5);
 assert.equal(s.items[0].scale_labels.kind, 'hearts');
-await answer(A, s.items[0].id, { scale: 0 });
+await assert.rejects(answer(A, s.items[0].id, { scale: 0 }), /invalid_answer/);
+await answer(A, s.items[0].id, { scale: 1 });
 await assert.rejects(answer(B, s.items[0].id, { scale: 6 }));
 await answer(B, s.items[0].id, { scale: 3 });
 
@@ -238,7 +239,7 @@ assert.equal(m.state.next, 1, 'one pick alone never advances');
 assert.equal(m.partner_pick, null);
 m = await one(B, 'select public.duel_match() d');
 assert.equal(m.partner_picked, true);
-assert.equal(m.partner_pick, null, 'sealed until both picked');
+assert.equal(m.partner_pick, 'leader', '1.0.6: the partner sees your side as soon as you pick');
 m = await one(B, 'select public.duel_pick(1, $1) d', ['challenger']);
 assert.equal(m.conflict, true);
 assert.equal(m.state.next, 1, 'different picks stay open');
@@ -310,7 +311,7 @@ let item = (await db.query('select format, scale_labels, options from activity_i
 assert.equal(item.format, 'scale');
 assert.equal(item.scale_labels.kind, 'hearts');
 assert.equal(item.options, null);
-await answer(B, askHearts.item_id, { scale: 0 });
+await answer(B, askHearts.item_id, { scale: 1 });
 const askRank = await one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3) r`,
   ['İdeal pazar için sırala', JSON.stringify(['Kahvaltı', 'Yürüyüş', 'Film']), cid()]);
 item = (await db.query('select format, options from activity_items where id = $1', [askRank.item_id])).rows[0];
@@ -322,8 +323,50 @@ await assert.rejects(one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3
 await assert.rejects(one(A, `select public.ask_partner($1, 'choice', $2::jsonb, $3) r`,
   ['Hangisi?', JSON.stringify(['A', 'B', 'C', 'D', 'E']), cid()]), /invalid_request/);
 
+step = '1.0.6 discussion_history (set-based)';
+// ── 1.0.6: Konuşmalar list — paging, filters, couple isolation ───────────────
+const D = '20000000-0000-0000-0000-00000000000d';
+const E = '20000000-0000-0000-0000-00000000000e';
+const couple2 = '10000000-0000-0000-0000-000000000002';
+await db.exec(`
+insert into auth.users (id, email) values ('${D}','d@x.test'),('${E}','e@x.test');
+insert into public.couples (id, status, connected_at) values ('${couple2}', 'active', now());
+insert into public.couple_members (couple_id, user_id) values ('${couple2}','${D}'),('${couple2}','${E}');`);
+const other = await one(D, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]);
+for (const it of (await session(D, other)).items) await answer(D, it.id, { scale: 2 });
+const history = (user, f = 'all', before = null, beforeId = null, limit = 100) =>
+  one(user, 'select public.discussion_history($1, $2, $3, $4) h', [f, before, beforeId, limit]);
+for (const user of [A, B, D]) {
+  const all = await history(user);
+  const mine = (await db.query('select couple_id from couple_members where user_id = $1 and left_at is null',
+    [user])).rows[0].couple_id;
+  const owners = (await db.query('select distinct couple_id from activities where id = any($1::uuid[])',
+    [all.map((r) => r.id)])).rows.map((r) => r.couple_id);
+  assert.ok(owners.every((c) => c === mine), 'only the caller\'s couple');
+  let paged = [], cur = [null, null];
+  for (let i = 0; i < 50; i++) {
+    const page = await history(user, 'all', cur[0], cur[1], 2);
+    if (page.length === 0) break;
+    paged = paged.concat(page);
+    cur = [page.at(-1).at, page.at(-1).id];
+  }
+  assert.deepEqual(paged.map((r) => r.id), all.map((r) => r.id), 'cursor pages walk the same list');
+  let filtered = 0;
+  for (const f of ['question', 'quiz', 'game']) {
+    const rows = await history(user, f);
+    assert.ok(rows.every((r) => r.category === f));
+    filtered += rows.length;
+  }
+  assert.equal(filtered, all.length, 'the three filters partition the list');
+}
+assert.ok((await history(A)).length > 0);
+assert.ok(!(await history(A)).some((r) => r.id === other), 'another couple never shows');
+assert.ok((await history(D)).some((r) => r.id === other));
+assert.deepEqual(await history(C), [], 'no couple, no history');
+await assert.rejects(history(A, 'bogus'), /invalid_request/);
+
 await db.close();
 await fs.rm(dataDir, { recursive: true, force: true });
-console.log('1.0.5 backend: daily order/rounds, hearts 0–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
-  'sealed duel, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons, locked covers,',
-  'shared memory editing, duel invites and custom Kaç Kalp?/Sırala passed.');
+console.log('1.0.5 backend: daily order/rounds, hearts 1–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
+  'duel picks shown live, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons, locked covers,',
+  'shared memory editing, duel invites, custom Kaç Kalp?/Sırala and 1.0.6 discussion_history passed.');
