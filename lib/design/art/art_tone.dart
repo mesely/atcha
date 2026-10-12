@@ -92,3 +92,27 @@ List<T> balancedOrder<T>(
   }
   return out;
 }
+
+/// GMT+3, Mediterranean climate: 0 when [idea] suits [day]'s season, 1 when
+/// it suits any season, 2 when it belongs to another one (never hidden,
+/// only later in the list).
+int dateSeasonRank(DateIdea idea, DateTime day) {
+  final m = day.month;
+  final season = switch (m) {
+    12 || 1 || 2 => 'kis',
+    3 || 4 || 5 => 'ilkbahar',
+    6 || 7 || 8 => 'yaz',
+    _ => 'sonbahar',
+  };
+  final fits = switch (dateVisual(idea)) {
+    CatalogVisual.beach => {'yaz'},
+    CatalogVisual.picnic => {'ilkbahar', 'yaz'},
+    CatalogVisual.bicycle ||
+    CatalogVisual.walk => {'ilkbahar', 'yaz', 'sonbahar'},
+    CatalogVisual.hiking => {'ilkbahar', 'sonbahar'},
+    CatalogVisual.evening || CatalogVisual.rest => {'sonbahar', 'kis'},
+    _ => null,
+  };
+  if (fits == null) return 1;
+  return fits.contains(season) ? 0 : 2;
+}

@@ -6,8 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../personalization/couple_context.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../../play/presentation/play_providers.dart';
@@ -180,8 +182,25 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
 
   /// The page below the filters, as slivers: the long catalog is built
   /// row by row as it scrolls in.
-  List<Widget> _content(BuildContext context, DateIdeasData data, int locked) {
+  List<Widget> _content(BuildContext context, DateIdeasData raw, int locked) {
     final l10n = context.l10n;
+    // In season first (GMT+3, Mediterranean); a long-distance couple sees
+    // their "at the same time" ideas first. Stable: otherwise catalog order.
+    final today = ref.read(clockProvider)();
+    final far = ref.watch(coupleContextProvider).value?.longDistance ?? false;
+    int rank(DateIdea i) =>
+        dateSeasonRank(i, today) * 2 +
+        (far && !i.tags.contains(IdeaTag.uzakMesafe) ? 1 : 0);
+    final sorted = [...raw.ideas.indexed]
+      ..sort((a, b) {
+        final r = rank(a.$2).compareTo(rank(b.$2));
+        return r != 0 ? r : a.$1.compareTo(b.$1);
+      });
+    final data = DateIdeasData(
+      ideas: [for (final (_, i) in sorted) i],
+      saved: raw.saved,
+      plans: raw.plans,
+    );
     final filtering = _filters.isNotEmpty;
     final pool = [
       for (final idea in data.ideas)
@@ -717,9 +736,17 @@ class _IdeaMosaic extends StatelessWidget {
   );
 
   Widget _row(BuildContext context, _MosaicRow<DateIdea> row) => switch (row) {
-    _LockedRow() => LockedIdeasCard(
-      count: locked,
-      onPressed: () => context.push(Routes.premium(source: 'ideas')),
+    _LockedRow() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LockedIdeasCard(
+          count: locked,
+          onPressed: () => context.push(Routes.premium(source: 'ideas')),
+        ),
+        LockedIdeasShelf(
+          onPressed: () => context.push(Routes.premium(source: 'ideas')),
+        ),
+      ],
     ),
     _WideRow(item: final idea, :final mirrored) => _WideIdea(
       idea: idea,

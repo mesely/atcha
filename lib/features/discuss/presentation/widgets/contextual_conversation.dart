@@ -8,6 +8,7 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
+import '../../data/typing_channel.dart';
 import '../discussion_providers.dart';
 
 import 'message_thread.dart';
@@ -32,6 +33,9 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   late final AppLifecycleListener _lifecycle;
   bool _resumed = true;
   bool _older = false;
+  StreamSubscription<bool>? _typingSub;
+  bool _partnerTyping = false;
+  DateTime _lastPing = DateTime.fromMillisecondsSinceEpoch(0);
 
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
@@ -48,6 +52,15 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
       },
       onHide: () => _resumed = false,
     );
+    _typingSub = ref
+        .read(typingChannelProvider)
+        .partnerTyping(widget.activityId)
+        .listen((typing) {
+          if (mounted && typing != _partnerTyping) {
+            setState(() => _partnerTyping = typing);
+          }
+        });
+    _input.addListener(_typing);
     _poll = Timer.periodic(const Duration(seconds: 10), (_) {
       if (mounted &&
           _resumed &&
@@ -56,6 +69,15 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
         unawaited(_controller.refresh());
       }
     });
+  }
+
+  /// At most one "typing" signal every two seconds, only with text.
+  void _typing() {
+    if (_input.text.trim().isEmpty) return;
+    final now = DateTime.now();
+    if (now.difference(_lastPing) < const Duration(seconds: 2)) return;
+    _lastPing = now;
+    ref.read(typingChannelProvider).ping(widget.activityId);
   }
 
   @override
@@ -81,6 +103,8 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _poll?.cancel();
+    unawaited(_typingSub?.cancel());
+    _input.removeListener(_typing);
     _lifecycle.dispose();
     _focus.removeListener(_revealInput);
     _focus.dispose();
@@ -207,6 +231,13 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           partnerImage: ref.watch(partnerAvatarImageProvider),
           onRetry: (id) => unawaited(_controller.retry(id)),
         ),
+        AnimatedSize(
+          duration: context.motion.fast,
+          alignment: Alignment.topLeft,
+          child: _partnerTyping
+              ? TypingBubble(name: partnerName)
+              : const SizedBox(width: double.infinity),
+        ),
         const SizedBox(height: 16),
         MessageComposer(
           controller: _input,
@@ -216,6 +247,102 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           onSend: () => unawaited(_send()),
         ),
       ],
+    );
+  }
+}
+
+/// The partner is writing: three soft dots in a bubble, on their side.
+class TypingBubble extends StatefulWidget {
+  const TypingBubble({super.key, required this.name});
+
+  final String name;
+
+  @override
+  State<TypingBubble> createState() => _TypingBubbleState();
+}
+
+class _TypingBubbleState extends State<TypingBubble>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _dots = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (context.reduceMotion) {
+      _dots.stop();
+    } else if (!_dots.isAnimating) {
+      unawaited(_dots.repeat());
+    }
+  }
+
+  @override
+  void dispose() {
+    _dots.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    return Semantics(
+      liveRegion: true,
+      label: en ? '${widget.name} is typing' : '${widget.name} yazıyor',
+      child: ExcludeSemantics(
+        child: Padding(
+          key: const ValueKey('typing-bubble'),
+          padding: const EdgeInsets.only(top: AtchaSpace.sm),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AtchaSpace.md,
+                vertical: AtchaSpace.sm + 2,
+              ),
+              decoration: BoxDecoration(
+                color: colors.glassBorder.withValues(alpha: 0.3),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(18),
+                  topRight: Radius.circular(18),
+                  bottomRight: Radius.circular(18),
+                  bottomLeft: Radius.circular(6),
+                ),
+              ),
+              child: AnimatedBuilder(
+                animation: _dots,
+                builder: (context, _) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      Padding(
+                        padding: EdgeInsets.only(left: i == 0 ? 0 : 4),
+                        child: Opacity(
+                          opacity:
+                              0.35 +
+                              0.65 *
+                                  (((_dots.value * 3 - i) % 3) < 1
+                                      ? 1 - ((_dots.value * 3 - i) % 3)
+                                      : 0),
+                          child: Container(
+                            width: 7,
+                            height: 7,
+                            decoration: BoxDecoration(
+                              color: colors.textSecondary,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

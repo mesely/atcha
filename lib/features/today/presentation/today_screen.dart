@@ -470,7 +470,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         Center(
           child: TextButton(
             onPressed: () => context.push(Routes.premium(source: 'preview')),
-            child: Text(l10n.previewTitle, style: context.type.footnote),
+            child: Text(switch (view.payload.access?.previewExpiresAt) {
+              final end? when end.isAfter(DateTime.now()) =>
+                '${l10n.previewTitle} · ${Localizations.localeOf(context).languageCode == 'en' ? '${end.difference(DateTime.now()).inHours} h left' : '${end.difference(DateTime.now()).inHours} saat kaldı'}',
+              _ => l10n.previewTitle,
+            }, style: context.type.footnote),
           ),
         ),
       ],

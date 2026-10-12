@@ -1,9 +1,15 @@
-import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
 
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/realtime/couple_pulse.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../play/presentation/hub/play_visuals.dart';
 import '../../../play/presentation/play_format.dart';
+import '../../../session/presentation/session_controller.dart';
 import '../../domain/date_idea.dart';
 import 'date_ideas_controller.dart';
 
@@ -313,6 +319,104 @@ class LockedIdeasCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Premium ideas a free couple can't open yet: their covers, blurred, with
+/// the title readable, so it is clear what Atcha+ adds. Never the body.
+final lockedIdeasProvider = FutureProvider<List<DateIdea>>((ref) async {
+  ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+  ref.watch(pulseProvider(PulseTopic.access));
+  final rows = await ref
+      .read(supabaseClientProvider)
+      .rpc<Object?>('locked_date_ideas')
+      .timeout(const Duration(seconds: 20));
+  return [
+    for (final r in (rows as List?) ?? const [])
+      if (r is Map)
+        DateIdea.fromJson({
+          ...r.cast<String, Object?>(),
+          'body': const {'tr': ''},
+        }),
+  ];
+}, retry: (_, _) => null);
+
+class LockedIdeasShelf extends ConsumerWidget {
+  const LockedIdeasShelf({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ideas = ref.watch(lockedIdeasProvider).value ?? const [];
+    if (ideas.isEmpty) return const SizedBox.shrink();
+    final colors = context.colors;
+    final type = context.type;
+    return SizedBox(
+      height: 150 + 40 * textGrowth(context),
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(top: AtchaSpace.md),
+        itemCount: ideas.length,
+        separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.md),
+        itemBuilder: (context, i) {
+          final idea = ideas[i];
+          final title = localized(context, idea.title);
+          return AtchaPressable(
+            key: ValueKey('locked-idea-${idea.id}'),
+            semanticLabel: '$title · ${context.l10n.playLockedPremium}',
+            excludeChildSemantics: true,
+            borderRadius: AtchaRadius.lgAll,
+            onPressed: onPressed,
+            builder: (context, state) => SizedBox(
+              width: 132,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: AtchaRadius.lgAll,
+                    child: Stack(
+                      children: [
+                        ImageFiltered(
+                          imageFilter: ui.ImageFilter.blur(
+                            sigmaX: 5,
+                            sigmaY: 5,
+                          ),
+                          child: DateIdeaArt(idea, width: 132, maxHeight: 92),
+                        ),
+                        Positioned.fill(
+                          child: ColoredBox(
+                            color: colors.backgroundPrimary.withValues(
+                              alpha: 0.18,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          top: AtchaSpace.xs,
+                          right: AtchaSpace.xs,
+                          child: Icon(
+                            AtchaIcons.lockFill,
+                            size: 16,
+                            color: colors.champagne,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AtchaSpace.xs),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.footnote.copyWith(color: colors.textSecondary),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
