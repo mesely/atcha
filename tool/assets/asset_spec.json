@@ -1367,6 +1367,118 @@
    ],
    "requirements": "Full frame, paired composition, no words or decorative emoji.",
    "output": "assets/atcha/ideas/date_dinlenmek_sun.webp"
+  },
+  {
+   "id": 97,
+   "twin": 98,
+   "key": "bizim_quiz",
+   "theme": "red",
+   "category": "games",
+   "name": "bizim_quiz",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/bizim_quiz_red.webp"
+  },
+  {
+   "id": 98,
+   "twin": 97,
+   "key": "bizim_quiz",
+   "theme": "sun",
+   "category": "games",
+   "name": "bizim_quiz",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/bizim_quiz_sun.webp"
+  },
+  {
+   "id": 99,
+   "twin": 100,
+   "key": "kac_kalp",
+   "theme": "red",
+   "category": "games",
+   "name": "kac_kalp",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/kac_kalp_red.webp"
+  },
+  {
+   "id": 100,
+   "twin": 99,
+   "key": "kac_kalp",
+   "theme": "sun",
+   "category": "games",
+   "name": "kac_kalp",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/kac_kalp_sun.webp"
+  },
+  {
+   "id": 101,
+   "twin": 102,
+   "key": "sirala",
+   "theme": "red",
+   "category": "games",
+   "name": "sirala",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/sirala_red.webp"
+  },
+  {
+   "id": 102,
+   "twin": 101,
+   "key": "sirala",
+   "theme": "sun",
+   "category": "games",
+   "name": "sirala",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/sirala_sun.webp"
+  },
+  {
+   "id": 103,
+   "twin": 104,
+   "key": "duel",
+   "theme": "red",
+   "category": "games",
+   "name": "duel",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_red.webp"
+  },
+  {
+   "id": 104,
+   "twin": 103,
+   "key": "duel",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_sun.webp"
   }
  ]
 }

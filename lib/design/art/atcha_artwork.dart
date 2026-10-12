@@ -77,7 +77,11 @@ enum AtchaArtwork {
   dateMuzik(89, AtchaArtworkCategory.ideas, 'date_muzik'),
   dateUretmek(91, AtchaArtworkCategory.ideas, 'date_uretmek'),
   dateKitap(93, AtchaArtworkCategory.ideas, 'date_kitap'),
-  dateDinlenmek(95, AtchaArtworkCategory.ideas, 'date_dinlenmek');
+  dateDinlenmek(95, AtchaArtworkCategory.ideas, 'date_dinlenmek'),
+  gameBizimQuiz(97, AtchaArtworkCategory.games, 'bizim_quiz'),
+  gameKacKalp(99, AtchaArtworkCategory.games, 'kac_kalp'),
+  gameSirala(101, AtchaArtworkCategory.games, 'sirala'),
+  gameDuel(103, AtchaArtworkCategory.games, 'duel');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -131,13 +135,17 @@ enum AtchaArtwork {
 
   /// The game family's hero, by catalog key (`who_more`, `red_green`, …).
   static AtchaArtwork? forGameType(String? key) => switch (key) {
-    'predict' || 'kac_kalp' => gamePredict,
+    'predict' => gamePredict,
+    'kac_kalp' => gameKacKalp,
     'who_more' => gameWhoMore,
     'would_you_rather' => gameWouldYouRather,
     'this_or_that' || 'hizli_tur' => gameThisOrThat,
-    'what_would_you_do' || 'sirala' => gameWhatWouldYouDo,
+    'what_would_you_do' => gameWhatWouldYouDo,
+    'sirala' => gameSirala,
     'red_green' => gameRedGreen,
-    'guess' || 'bizim_quiz' => gameGuess,
+    'guess' => gameGuess,
+    'bizim_quiz' => gameBizimQuiz,
+    'duel' => gameDuel,
     _ => null,
   };
 }

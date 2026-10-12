@@ -16,26 +16,51 @@ String _t(BuildContext c, String tr, String en) =>
 
 /// The duel's own art: two glass forms facing each other (BORDO / GÜNEŞ).
 class DuelArt extends StatelessWidget {
-  const DuelArt({super.key, this.size = 56});
+  const DuelArt({super.key, this.size = 56, this.wide = false});
 
   final double size;
 
+  /// The whole scene (two sides and the shared trophy) at [size] high,
+  /// in a soft glass frame; otherwise a square crop on the trophy.
+  final bool wide;
+
   @override
   Widget build(BuildContext context) {
-    final red = context.colors.variant == AtchaThemeVariant.red;
+    final variant = context.colors.variant;
+    final asset = AtchaArtwork.gameDuel.assetFor(variant);
+    Widget fallback(BuildContext context) => ObjectGlyph(
+      AtchaObject.balanceScale,
+      size: size,
+      color: context.colors.rose,
+    );
+    if (wide) {
+      return GlassSurface(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.md,
+          vertical: AtchaSpace.sm,
+        ),
+        child: SizedBox(
+          height: size,
+          child: Image.asset(
+            asset,
+            fit: BoxFit.contain,
+            gaplessPlayback: true,
+            excludeFromSemantics: true,
+            errorBuilder: (context, _, _) => Center(child: fallback(context)),
+          ),
+        ),
+      );
+    }
     return ClipRRect(
       borderRadius: AtchaRadius.mdAll,
       child: Image.asset(
-        'assets/atcha/games/duel_${red ? 'red' : 'sun'}.webp',
+        asset,
         width: size,
         height: size,
         fit: BoxFit.cover,
+        gaplessPlayback: true,
         excludeFromSemantics: true,
-        errorBuilder: (context, _, _) => ObjectGlyph(
-          AtchaObject.balanceScale,
-          size: size,
-          color: context.colors.rose,
-        ),
+        errorBuilder: (context, _, _) => fallback(context),
       ),
     );
   }
@@ -156,10 +181,10 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
     return AtchaPage(
       notice: _notice,
       children: [
+        const DuelArt(size: 112, wide: true),
+        const SizedBox(height: AtchaSpace.lg),
         Row(
           children: [
-            const DuelArt(size: 48),
-            const SizedBox(width: AtchaSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

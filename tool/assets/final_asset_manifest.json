@@ -1,8 +1,8 @@
 {
  "version": 1,
  "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
- "selected": 96,
- "total": 96,
+ "selected": 104,
+ "total": 104,
  "entries": [
   {
    "id": 1,
@@ -4887,6 +4887,230 @@
     "height": 1440,
     "bytes": 42494,
     "sha256": "37946ccb1e80d46ab5f1225bbc9152d0e759e2fc7f7c3b97ad079045fe46c864"
+   }
+  },
+  {
+   "id": 97,
+   "twin": 98,
+   "key": "bizim_quiz",
+   "theme": "red",
+   "category": "games",
+   "name": "bizim_quiz",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/bizim_quiz_red.webp",
+   "source": {
+    "file": "bizim_quiz_bordo.jpeg",
+    "sha256": "95f481fa246530f023acf0161d0bf54d8557619e01df0e87ae884fc1ece07768"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1409,
+    "height": 1440,
+    "bytes": 244256,
+    "sha256": "b3975116b8586647e883d72601fc9ce1cc070b271d6de06bf81f57aeae89b051"
+   }
+  },
+  {
+   "id": 98,
+   "twin": 97,
+   "key": "bizim_quiz",
+   "theme": "sun",
+   "category": "games",
+   "name": "bizim_quiz",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/bizim_quiz_sun.webp",
+   "source": {
+    "file": "bizim_quiz_gunes.jpeg",
+    "sha256": "70748d3b99b069087f57000acf52e0631362e2bd1ab2e68c3ab9311c8ed77faf"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1410,
+    "height": 1440,
+    "bytes": 201794,
+    "sha256": "2fabe0ec61ff227ee529d71557e7c4c5a24a881b6e4d4c8a991b91d6bf440ce9"
+   }
+  },
+  {
+   "id": 99,
+   "twin": 100,
+   "key": "kac_kalp",
+   "theme": "red",
+   "category": "games",
+   "name": "kac_kalp",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/kac_kalp_red.webp",
+   "source": {
+    "file": "heart_bordo.jpeg",
+    "sha256": "fffef2753f6a2b130356d1ebe1e5c83cc79296a7cf3d135982627930fddb1d67"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 304,
+    "bytes": 42942,
+    "sha256": "5c80317b95b5dbe73ba6067834cc945e8c4f8cb96824f1575cbfe3bf61f009f0"
+   }
+  },
+  {
+   "id": 100,
+   "twin": 99,
+   "key": "kac_kalp",
+   "theme": "sun",
+   "category": "games",
+   "name": "kac_kalp",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/kac_kalp_sun.webp",
+   "source": {
+    "file": "heart_bordo.jpeg",
+    "sha256": "34b8bf7315a647fa4c4e8d04258974f7b9664fa5f6495a26bc0cc729035a11e9"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 304,
+    "bytes": 46036,
+    "sha256": "04407c2727e630e1d34d826aecd7f7b696b4a17ea7a72c13a9575f636dbc242b"
+   }
+  },
+  {
+   "id": 101,
+   "twin": 102,
+   "key": "sirala",
+   "theme": "red",
+   "category": "games",
+   "name": "sirala",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/sirala_red.webp",
+   "source": {
+    "file": "sirala_bordo.jpeg",
+    "sha256": "bbd957fc9993b936beaff51184d23b261ea7eb47d8948568d1c46ebb343a0363"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1067,
+    "bytes": 118528,
+    "sha256": "f577f10a8f0049a343dcf7ac25855b5f9ebe6b6bd189757cd73018dd931b34fd"
+   }
+  },
+  {
+   "id": 102,
+   "twin": 101,
+   "key": "sirala",
+   "theme": "sun",
+   "category": "games",
+   "name": "sirala",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/sirala_sun.webp",
+   "source": {
+    "file": "sirala_gunes.jpeg",
+    "sha256": "0be49c89191003ffbb7fe19ca129c5439315a38c8901f1cfffeb1498a74d8443"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 1068,
+    "bytes": 179410,
+    "sha256": "7fa82c4c02909a8ffc36d2640dc0426b66d866542322eded50e955d00f58651f"
+   }
+  },
+  {
+   "id": 103,
+   "twin": 104,
+   "key": "duel",
+   "theme": "red",
+   "category": "games",
+   "name": "duel",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_red.webp",
+   "source": {
+    "file": "duel_bordo.jpeg",
+    "sha256": "a9bc7b7dd21dc5bd62e7d25d50a5795183bce0b41d821bde03f769ea0f2eacc0"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 517,
+    "bytes": 83958,
+    "sha256": "b45d69315b30da01c7970275e04f491b97498affba52857d8e3e7272b9976e08"
+   }
+  },
+  {
+   "id": 104,
+   "twin": 103,
+   "key": "duel",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel",
+   "purpose": "Atcha HS 1.0.5 game family hero generated through Gemini web.",
+   "integration_targets": [
+    "Play"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_sun.webp",
+   "source": {
+    "file": "duel_gunes.jpeg",
+    "sha256": "d184af0609d8387b7cdbf97bbebe38de02880531379c1715474c300a618ddacd"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 1440,
+    "height": 517,
+    "bytes": 84884,
+    "sha256": "2e4f1d3da011f284a4d9bf039f62abbae77e289166f063ccbfa1247ba70cfe78"
    }
   }
  ]

@@ -74,15 +74,24 @@ class HeartsComposer extends StatelessWidget {
                     child: Center(
                       child: AnimatedScale(
                         duration: context.motion.fast,
-                        scale: v != null && v >= i ? 1.08 : 1,
-                        child: Icon(
-                          v != null && v >= i
-                              ? AtchaIcons.heartFill
-                              : AtchaIcons.heart,
-                          size: 34,
-                          color: v != null && v >= i
-                              ? heart
-                              : soft.withValues(alpha: 0.6),
+                        scale: v == i ? 1.14 : 1,
+                        child: AnimatedOpacity(
+                          duration: context.motion.fast,
+                          // The chosen heart stands out; the rest of the
+                          // scale stays readable behind it.
+                          opacity: v == null || v == i ? 1 : 0.45,
+                          child: _GlassHeart(
+                            level: i,
+                            fallback: Icon(
+                              v != null && v >= i
+                                  ? AtchaIcons.heartFill
+                                  : AtchaIcons.heart,
+                              size: 34,
+                              color: v != null && v >= i
+                                  ? heart
+                                  : soft.withValues(alpha: 0.6),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -113,6 +122,31 @@ class HeartsComposer extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// One heart of the scale: a glass heart [level] fifths full, so each
+/// choice shows how much it means (1/5 … 5/5), in the theme's glass.
+class _GlassHeart extends StatelessWidget {
+  const _GlassHeart({required this.level, required this.fallback});
+
+  final int level;
+  final Widget fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.colors.variant == AtchaThemeVariant.red
+        ? 'red'
+        : 'sun';
+    return Image.asset(
+      'assets/hearts/heart_${level}_$theme.webp',
+      width: 44,
+      height: 42,
+      cacheWidth: 132,
+      gaplessPlayback: true,
+      excludeFromSemantics: true,
+      errorBuilder: (context, _, _) => fallback,
     );
   }
 }

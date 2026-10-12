@@ -101,4 +101,12 @@ const atchaArtworkSizes = <String, (int, int)>{
   'assets/atcha/ideas/date_kitap_sun.webp': (1440, 1440),
   'assets/atcha/ideas/date_dinlenmek_red.webp': (1440, 1440),
   'assets/atcha/ideas/date_dinlenmek_sun.webp': (1440, 1440),
+  'assets/atcha/games/kac_kalp_red.webp': (1440, 304),
+  'assets/atcha/games/kac_kalp_sun.webp': (1440, 304),
+  'assets/atcha/games/duel_red.webp': (1440, 517),
+  'assets/atcha/games/duel_sun.webp': (1440, 517),
+  'assets/atcha/games/bizim_quiz_red.webp': (1409, 1440),
+  'assets/atcha/games/bizim_quiz_sun.webp': (1410, 1440),
+  'assets/atcha/games/sirala_red.webp': (1440, 1067),
+  'assets/atcha/games/sirala_sun.webp': (1440, 1068),
 };
