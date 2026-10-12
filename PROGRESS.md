@@ -1,3 +1,204 @@
+# Atcha HS 1.0.5 — onaylı plan (UYGULAMA BAŞLADI, 12 Ekim 2026)
+
+Durum: Ürün planı. Kod değişmedi. Selman "1.0.5'i yap" dediğinde aşağıdaki maddeler bu sırayla
+ve bu kabul ölçütleriyle uygulanır. Taban: 1.0.4 (20), `134fb5f`. Sürüm hedefi: **1.0.5**.
+Kapsam dışı maddeler sondadır; Selman açıkça istemedikçe eklenmez.
+
+## Ürün ilkeleri (her maddede geçerli)
+
+1. **Hafif giriş, isteğe bağlı derinlik.** Paired'ın içerik derinliği + Agapé'nin tek dokunuşluk
+   sadeliği + Atcha'nın iki taraf cevaplayınca açılan cevapları. Önce kısa, merak uyandıran adım;
+   derinlik ("Konuşmak ister misiniz?", "Bu konuda bir oyun var") hep isteğe bağlı.
+2. **Bizim Hikâyemiz.** Between'in albüm/takvim gücü + açılmış cevaplar + buluşma planları:
+   fotoğrafın yanında o gün ne düşündüğünüz. Rakiplerde olmayan katman.
+3. **Anlam taşıyan widget.** Süs değil: sıra kimde, mühürlü zarf (içerik asla görünmez),
+   bu haftanın ortak cevap sayısı.
+4. **Skorsuz içgörü.** Yüzde ya da uyum skoru yok. Trend gösterilir ve "şu konuyu konuşabilirsiniz"
+   diye biter.
+5. **Bağlamdan doğan sohbet.** Tam bir mesajlaşma uygulaması değil; farklı cevaplardan doğan,
+   odaklı ve kayıtlı sohbetler.
+6. **Affedici ritim.** Kayıp korkusu ve "seri bozulacak" dili yok; "bu hafta 4 gün birlikteydiniz"
+   sevinci.
+7. **Sakin dokunuş.** Dürt ve benzeri etkileşimler sınırlı, spam değil.
+8. **Yerel ve mevsimsel.** Türk kültürü + mevsim. Konum istenmez ve takip edilmez. Varsayılan
+   bağlam **GMT+3 ve Akdeniz iklimi** (Türkiye ortalaması): mevsim, gün ışığı ve hava önerileri buna göre.
+9. Rakiplerin ekranları, metinleri, markası ve görselleri kopyalanmaz; fikir alınır, Atcha'ya özgü
+   katman eklenir. Tasarım dili BORDO/GÜNEŞ cam korunur.
+
+## Maddeler (uygulama sırası)
+
+### 1. Dürt — tek bileşen, akış içinde
+- Bugün ekranındaki kartlardan Dürt kalkar.
+- Kullanıcı bir soru/quiz/oyunu cevapladıktan hemen sonraki ekranda, akışın içinde **dolu (filled)**
+  bir düğme olarak çıkar (partner henüz cevaplamadıysa).
+- Gelen kutusu satırlarında kalır.
+- Uygulamanın her yerinde **aynı bileşen ve aynı tasarım** (tek `ActivityNudge` stili). Sunucudaki
+  bekleme süresi/günlük sınır kuralları değişmez.
+- Kabul: Bugün'de Dürt yok; cevap sonrası ve gelen kutusunda aynı görünüm; testler iki temada.
+
+### 2. Bugün sırası: Quiz → Oyun → Günün sorusu
+- Dikkat çekicilik sırası: önce Quiz, sonra Oyun, en son Günün sorusu (en az üşendiren önde).
+- İlk kart tek ve net bir ana eylemle açılır; günlük 3 hakkı ve kilit kuralları değişmez.
+- Kabul: sıra iki temada ve küçük ekranda doğru; mevcut tamamlanma/seri hesapları bozulmaz.
+
+### 3. Üst barda sayfa adı
+- Sabit üst barda (bildirim ve profil düğmelerinin olduğu bar) bulunulan sekmenin adı ortada:
+  Bugün / Keşfet / Konuş / Geçmiş / Biz. Küçük, sakin boyut (büyük sayfa başlığı değil).
+- Kabul: 2× yazıda taşma yok; düğmelerle çakışmaz.
+
+### 4. Görsel boyut ve denge
+- **Boyut:** Konu kapakları quiz ve oyun görselleriyle aynı boyuta iner (Konular sayfası, Keşfet
+  rafı, konu detayı). Yolculuk kapakları biraz daha büyük kalabilir ama mevcut halinden küçülür.
+- **Denge (bütün liste, çapraz):** 1.0.4 (20) algoritması yalnız 2 öğe ileriye bakıyordu; gerçek
+  katalogda koyu görseller başta, açık/beyaz arka planlılar sonda (bizim evde, söz/nişan, gelenekler,
+  para) yığılı kaldı. Yeni kural: liste baştan sona koyu/açık olarak ayrılır, satırlar sırayla
+  koyu-sol/açık-sağ, açık-sol/koyu-sağ dizilir (satranç tahtası). Biri bitince kalan tek tona
+  aralıklı dağıtılır. Ölçüm `art_tones.py` verisinden, tema bazlı.
+- Uygulandığı yerler: **Konular, Yolculuklar, Buluşma fikirleri** (liste + raflar).
+- **Buluşma fikirleri ilk ekran:** ilk kaydırmadan önce görünen alanda (öne çıkan kart + ilk satırlar)
+  beyaz arka planlı görsel olmaz; bunlar aşağıya, dengeli dağıtılır. Görseller değiştirilmez.
+- Kabul: iki temada gerçek katalog sırasıyla önizleme; hiçbir 2 satırlık blokta aynı ton yığılması yok.
+
+### 5. Anılar → **Geçmiş** sekmesi
+- Sekme adı "Geçmiş". "Anı ekle" düğmesi kalır.
+- Diğer yerlerden gelenler **otomatik** düşer: açılmış günün soruları, quizler, oyunlar, açık uçlu
+  cevaplar, kaydedilen cevaplar, tamamlanan buluşma planları, bitirilen yolculuklar, kilometre
+  taşları (ilk anı, 100. gün, yıldönümü).
+- **Gün özeti:** "O gün X sorudan Y'sinde aynı, Z'sinde farklı düşündünüz; birbiriniz hakkında
+  şunu öğrendiniz" (o günün açık uçlu cevabı). Ayrıntı için ilgili quiz/oyun/açık uçlu sonuca gider.
+- Planın tarihi geçince "Nasıldı?" sorulur, tek dokunuşla anı oluşturulur.
+- "Geçen ay bugün / geçen yıl bugün" yüzeye çıkarma.
+- Yalnız iki tarafın da açtığı cevaplar görünür; mühürlü cevap sızmaz; çift izolasyonu korunur.
+- Kabul: boş/yükleniyor/hata durumları; 100'lük sayfalama; iki tema; 2× yazı.
+
+### 6. Kişiselleştirme
+- **İlişki evresi:** yeni / uzun süreli / nişanlı-evli / uzak mesafe. Onboarding'de ve Ayarlar'da;
+  iki kişi de seçebilir.
+- **İlgi alanları** (mevcut konu tercihleriyle birleşik).
+- Bu seçimler günün soru havuzunu, buluşma fikirlerini ve yolculuk önerilerini **gerçekten** değiştirir
+  (uzak mesafe → "aynı anda" fikirleri önde vb.).
+- Ölçülü kozmetik: Biz ekranında ortak kapak fotoğrafı, çift takma adı, Android widget'ında içerik
+  seçimi. Evcil hayvan / jeton / mağaza yok.
+- Asset gerekirse: Chrome üzerinden Gemini ile üret, uygunsa indir; orijinaller korunur, iki tema
+  (BORDO/GÜNEŞ) çifti, `tool/assets` kayıt/hash kuralları.
+
+### 7. Mevsimsellik (GMT+3 / Akdeniz)
+- Buluşma fikirlerine mevsim etiketi (kış/bahar/yaz/sonbahar); tarih GMT+3'e göre. Konum sorulmaz.
+- Mevsime uygun fikirler önde; mevsim dışı olanlar gizlenmez, sadece geride.
+
+### 8. Konuş — "yazıyor" göstergesi
+- Karşı taraf yazarken sohbette "…" balonu (yazıyor efekti). Realtime broadcast/presence; veritabanına
+  yazılmaz; ~5 sn yazma olmazsa kaybolur. Mesaj içeriği hiçbir zaman önceden gönderilmez.
+
+### 9. Tek telefon modu (partner bağlı değilken)
+- Bağlantı yoksa iki kişi **aynı telefondan sırayla** oynayabilir. Cevaplar yine mühürlü kalır,
+  ikisi de bitirince birlikte açılır.
+- Partner sonradan bağlanınca bu cevaplar ortak Geçmiş'e aktarılır.
+- Hatırlatma kuralı: partnerin cevabının önemli olduğu yerlerde ("Ne kadar benziyoruz", "Hangimiz
+  daha", günün sorusu, quizler) partneri bağlamanın deneyimi iyileştireceği **sık** hatırlatılır.
+  Yüz yüze yapılan yolculuklarda, tek uygulamadan yapılabilenlerde, buluşma fikirlerine bakarken ve
+  "Bu mu, O mu" gibi yerlerde **gereksiz hatırlatma yapılmaz**.
+
+### 10. Atcha+ — 72 saat deneme ve akış içi anlatım
+- Yeni çiftte 72 saat sınırsız deneme.
+- Sonra premium, akışın içinde yaşanarak anlatılır: konu seçimi, günlük 3 hakkın ötesine devam,
+  buluşma fikirleri vb.
+- Premium olmayan modda kilitli buluşma fikirleri **kapağıyla ama bulanık** görünür (kapaktan
+  anlaşılır). Kilitli kart duvarı yok.
+- Mevcut satın alma/geri yükleme altyapısı kullanılır.
+
+### 11. iPhone bildirimi ve widget — "hesap varmış gibi"
+- Ücretli Apple Developer hesabı **şimdilik yok**. Her şey hesap varmış gibi uçtan uca hazırlanır;
+  hesap gelince yalnız bağlamak (Team ID, APNs anahtarı, entitlements/App Group) kalır.
+- APNs token kaydı + `push-dispatch` iOS hedefi; en önemli bildirim "Partnerin cevapladı, sıra sende".
+  Sakin dil, sayaç/suçluluk yok.
+- WidgetKit uzantısı: sıra kimde, gün sayısı, bu haftanın sayısı; mühürlü zarf, içerik asla görünmez.
+  Android widget snapshot verisiyle aynı kapalı şema.
+- Personal Team USB derlemesi bozulmaz: özellik bayrakla kapalı derlenir, yerel hatırlatıcılar sürer.
+- Kabul: Personal Team ile derleme/kurulum geçer; tek yapılandırma değişikliğiyle açılabilir olduğu
+  belgelenir (README).
+
+### 12. Paket boyutu (WebP)
+- Görseller Python ile WebP'ye dönüştürülür. Görünüm kaybının pahalı olduğu yerler (oyun, quiz,
+  kırmızı/yeşil bayrak vb.) olduğu gibi kalır; her dönüşüm görsel olarak kontrol edilir.
+- Pakette kullanılmayan atlaslar çıkarılır; Play Store için AAB. Hedef APK ~70–85 MB (şu an ~139 MB).
+- Orijinaller ve kabul/hash kayıtları korunur; denge (`art_tones.py`) yeniden üretilir.
+
+### 13. Yeni quiz/oyun formatları (onaylandı; ayrı kategori AÇILMAZ, mevcut quiz/oyunlara eklenir)
+- **Kaç Kalp?** Net ifadeler 0–5 kalple puanlanır ("Partnerim beni olduğu gibi kabul eder",
+  "Aramızdaki farklara saygı duyarız", "Ailelerin ilişkiye karışmasına tamamen karşıyım",
+  "Planları tamamen erkek yapmalıdır"…). Mevcut `scale` altyapısı; sonuç dili yargısız; 2+ kalp farkta
+  "Bunu konuşun" → o maddenin sohbeti.
+- **Bizim Quizimiz:** Sorular hem Geçmiş'ten (anılar, planlar, yolculuklar) hem birbirinizin daha önce
+  açılmış cevaplarından üretilir. Arayüz farklı ve özel hissettirir (yıldızlı, "bunu biliyor musun?");
+  doğru bilince "Beni tanıyorsun" anı.
+- **Sırala:** Oyunlara yeni tür; 4 maddeyi sürükleyip sırala, iki sıralama yan yana, en çok ayrışılan vurgulu.
+- **Hızlı Tur:** 8–10 refleks seçimi; Bugün UI'si buna göre düzenlenir (sıra Quiz → Oyun → Günün sorusu).
+- **Cümleyi tamamla:** Ayrı kategori değil; mevcut quiz/oyunlara soru olarak eklenir.
+- **Türk aile senaryoları:** bayram ziyareti, kayınvalide yemeği, düğün masrafı… mevcut
+  "Sen Olsan Ne Yapardın?" oyununa eklenir.
+- **Tahmin Et:** kodda kapalı (`guess`, is_active=false) oyun kaliteli içerikle yeniden açılır.
+- **Mevsim/özel gün quizleri:** GMT+3 takvimine göre otomatik öne çıkar (kış akşamı, Sevgililer Günü,
+  yılbaşı, bayram, yaz tatili).
+
+### 14. Haftanın Düellosu (64'lük, "lider devam eder")
+- 64 seçenek; kazanan kalır, sıradaki rakiple karşılaşır (63 seçim). "Bu mu, O mu" tasarımı.
+  Yarıda bırakıp devam etme zorunlu. Sonuçta ikinizin şampiyonu + ilk 5'iniz yan yana.
+- Keşfet'in **en üstünde**, Ayarlar düğmeleri boyutunda, yatay, **çerçeveli** giriş (farklı bir şey
+  olduğu belli). Metin tabanlı, görsel gerekmez.
+- İlk sürüm en sevilen 12–15 konuyla başlar, sonra her hafta yenisi.
+- Genel konular (futbol/forma/teknik direktör/spor performansı/Ali Koç hariç): her gün aynı yemek,
+  atıştırmalık, içecek, tatlı, araba, eski abur cubur, Osmanlı yemeği, dünyanın en iyi "şey"i,
+  yaşanması en keyifli evren, sebze yemeği, meze, kebap, Ege yemeği, kol saati, olmazsa olmaz,
+  gece yemeği, düğün yemeği, en abartılan yemek, sabrı en çok zorlayan an, hangi yemek için o ülkeye
+  gidersin, gece 3'te diyeti bozduran ikili.
+- İlişki/romantizm: en romantik jest, en iyi ilk buluşma, en güzel sürpriz, en iyi hediye, en tatlı
+  lakap, en iyi barışma yolu, ilişkide en çekici huy, en sinir bozucu ilişki alışkanlığı, en iyi pazar
+  sabahı, en iyi çift tatili, en romantik güncel Türkçe şarkı, en iyi güncel romantik dizi, düğünün
+  olmazsa olmazı.
+- Flörtöz (18+, iki taraf onayı, ölçülü dil): en çekici an, en iyi öpücük anı, en etkileyici ilk adım,
+  en iyi flört mesajı, en çekici kıyafet tarzı, yakınlaşmayı en çok artıran ortam.
+
+### 15. Kalplerle aylık yoklama
+- İsteğe bağlı, sıkmayan kart; "Bu hafta biz"in üstüne/altına. 5 başlık (yakınlık, destek, iletişim,
+  birlikte zaman, eğlence) 0–5 kalp; aydan aya trend, skor yok, "şu konuyu konuşabilirsiniz" ile biter.
+
+## Kapsam dışı (Selman kararı)
+- Ayrı içerik kalite turu (daha önce yapıldı).
+- Gerçek cihaz test matrisi (Selman ve partneri bir haftadır gerçek cihazlarda sorunsuz kullanıyor).
+- Partnersiz "kendini anlat" soruları (yerine tek telefon modu).
+- Diğer kısa fikir listesi (Cuma 3 fikir, uzak mesafe modu, asimetri dili, dokunuş şablonları vb.)
+  ayrı madde olarak yok; ilkeler bölümünde yön olarak duruyor.
+
+## 1.0.5 yapılmayacaklar
+Tam mesajlaşma/sesli/görüntülü arama; evcil hayvan/jeton ekonomisi; uyum yüzdesi/ilişki skoru;
+BERT/yapay zekâ metin analizini geri getirmek; konum paylaşımı/takibi; bütün ekranların yeni görsel
+turu; kalite kontrolsüz toplu soru ekleme; sosyal akış/arkadaşlar; cezalandırıcı seri; web/tablet.
+
+## Hedef benchmark (1.0.5 bitince, tahmini)
+
+| Kategori | 1.0.4 | 1.0.5 | Lider rakip |
+|---|---|---|---|
+| Görsel tasarım / cila | 7 | 7,5 | Paired 8 |
+| Günlük çift ritüeli | 6 | 8 (iOS bildirimi hesap bağlanınca) | Paired / Widgetable 8 |
+| Sorular / oyunlar / içerik | 7 | 7,5 | Paired 9 |
+| İlişki içgörüleri | 6 | 7 | Paired 6 |
+| Anılar / çift geçmişi | 6 | 7,5 | Between 9 |
+| Kişiselleştirme | 5 | 6,5 | Widgetable 9 |
+| Buluşma fikirleri | 8 | 8,5 | Paired 5 |
+| Konuşma / bağlamsal etkileşim | 6 | 7 ("yazıyor" ile) | Between 9 |
+| Genel UX tutarlılığı | 6 | 7,5 | Paired 8 |
+| Türkiye pazarına uygunluk | 9 | 9,5 (mevsim/GMT+3) | Widgetable 6 |
+| **Toplam** | **66** | **76,5** | Paired 63 |
+
+Madde 13–15 ile güncel hedef (Selman onayı, 12 Ekim 2026): Görsel 7,5 · Ritüel 8,5 · İçerik 8,5 ·
+İçgörü 7,5 · Anılar 8 · Kişiselleştirme 6,5 · Buluşma 8,5 · Konuşma 7 · UX 7,5 · Türkiye 9,5 →
+**79/100** (Türkiye hariç 69,5; Paired 60).
+
+Ek fikirler Selman onaylarsa yukarıdaki maddelere eklenir.
+
+---
+
 # Görsel denge ve etkinlik sayfası — 1.0.4+20 (11 Ekim 2026)
 
 Odaklı devam; tasarım dili (BORDO/GÜNEŞ) ve gezinme korunarak yalnız istenen yüzeyler değişti.
