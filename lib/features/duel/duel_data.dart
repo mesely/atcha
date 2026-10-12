@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/realtime/broadcast_channels.dart';
 import '../../core/realtime/couple_pulse.dart';
 import '../../core/supabase/failure.dart';
 import '../../core/supabase/supabase_providers.dart';
@@ -181,7 +181,8 @@ class DuelMatch {
   final String? myPick;
   final bool partnerPicked;
 
-  /// Shown only once both picked.
+  /// The partner's side for the open round, as soon as they picked (the
+  /// server is the source; never guessed on this phone).
   final String? partnerPick;
 
   /// Both picked, differently: pick again until you agree.
@@ -260,52 +261,28 @@ final duelProvider = FutureProvider<DuelMatch?>((ref) async {
 }, retry: (_, _) => null);
 
 /// "Something changed in our duel": a Realtime broadcast between the two
-/// phones, so the other one refetches at once (nothing stored, no content).
+/// phones, so the other one refetches the authoritative match at once
+/// (nothing stored, no content in the message). Also fires when the
+/// channel (re)connects, so a phone that was away catches up.
 abstract interface class DuelSignal {
   Stream<void> changes(String coupleId);
   void ping(String coupleId);
 }
 
+/// Over [BroadcastChannels]: one channel per couple, shared and counted.
 class SupabaseDuelSignal implements DuelSignal {
-  SupabaseDuelSignal(this._client);
+  SupabaseDuelSignal(this._channels);
 
-  final SupabaseClient _client;
-  final _channels = <String, RealtimeChannel>{};
+  final BroadcastChannels _channels;
 
-  @override
-  Stream<void> changes(String coupleId) {
-    late final StreamController<void> out;
-    out = StreamController<void>(
-      onListen: () {
-        final me = _client.auth.currentUser?.id;
-        _channels[coupleId] = _client.channel('duel:$coupleId')
-          ..onBroadcast(
-            event: 'changed',
-            callback: (payload) {
-              if (payload['user'] != me && !out.isClosed) out.add(null);
-            },
-          )
-          ..subscribe();
-      },
-      onCancel: () async {
-        final channel = _channels.remove(coupleId);
-        if (channel != null) await _client.removeChannel(channel);
-      },
-    );
-    return out.stream;
-  }
+  static String _name(String coupleId) => 'duel:$coupleId';
 
   @override
-  void ping(String coupleId) {
-    final channel = _channels[coupleId];
-    if (channel == null) return;
-    unawaited(
-      channel.sendBroadcastMessage(
-        event: 'changed',
-        payload: {'user': _client.auth.currentUser?.id},
-      ),
-    );
-  }
+  Stream<void> changes(String coupleId) =>
+      _channels.listen(_name(coupleId), 'changed', onSubscribed: true);
+
+  @override
+  void ping(String coupleId) => _channels.send(_name(coupleId), 'changed');
 }
 
 class NoDuelSignal implements DuelSignal {
@@ -318,7 +295,7 @@ class NoDuelSignal implements DuelSignal {
 
 final duelSignalProvider = Provider<DuelSignal>((ref) {
   try {
-    return SupabaseDuelSignal(ref.watch(supabaseClientProvider));
+    return SupabaseDuelSignal(ref.watch(broadcastChannelsProvider));
   } on Object {
     return const NoDuelSignal();
   }

@@ -146,6 +146,7 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
             HeartsComposer(
               key: ValueKey('checkin-$k'),
               value: _draft![k],
+              allowZero: true,
               onChanged: (v) => setState(() => _draft = {..._draft!, k: v}),
             ),
           );

@@ -21,7 +21,8 @@ abstract final class AnswerRules {
             item.option(optionId) != null,
       ScaleAnswer(value: final v) =>
         item.format == AnswerFormat.scale &&
-            v >= (item.hearts ? 0 : 1) &&
+            // Kaç Kalp? is 1–5 hearts too since 1.0.6 (no "Hiç").
+            v >= 1 &&
             v <= scaleSteps,
       WhoAnswer() => item.format == AnswerFormat.who,
       RankAnswer(:final order) =>

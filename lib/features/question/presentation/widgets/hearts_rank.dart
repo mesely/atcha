@@ -6,8 +6,8 @@ import 'package:flutter/services.dart';
 import '../../../../design/design.dart';
 import '../../domain/activity_item.dart';
 
-/// "Kaç Kalp?": zero to five hearts for a clear statement. "Hiç" is an
-/// explicit zero, so no hearts is an answer and not a forgotten one.
+/// One to five glass hearts (1/5 … 5/5). "Kaç Kalp?" starts at one heart;
+/// only the monthly check-in keeps an explicit "Hiç" ([allowZero]).
 class HeartsComposer extends StatelessWidget {
   const HeartsComposer({
     super.key,
@@ -17,10 +17,14 @@ class HeartsComposer extends StatelessWidget {
     this.maxLabel = '',
     this.accent,
     this.onPaper = false,
+    this.allowZero = false,
   });
 
   final int? value;
   final ValueChanged<int> onChanged;
+
+  /// Show the "Hiç" chip (0 hearts). Off for Kaç Kalp? answers.
+  final bool allowZero;
   final String minLabel;
   final String maxLabel;
   final Color? accent;
@@ -54,13 +58,15 @@ class HeartsComposer extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _ZeroChip(
-                selected: v == 0,
-                color: heart,
-                ink: ink,
-                onPressed: () => onChanged(0),
-              ),
-              const SizedBox(width: AtchaSpace.xs),
+              if (allowZero) ...[
+                _ZeroChip(
+                  selected: v == 0,
+                  color: heart,
+                  ink: ink,
+                  onPressed: () => onChanged(0),
+                ),
+                const SizedBox(width: AtchaSpace.xs),
+              ],
               for (var i = 1; i <= 5; i++)
                 AtchaPressable(
                   key: ValueKey('heart-$i'),
@@ -219,8 +225,10 @@ String rankText(ActivityItem item, List<String> order, String lang) => [
 ].join(' · ');
 
 /// "Sırala": drag the options (or use the arrows) into your own order,
-/// most important first. The starting order is already an answer, so the
-/// person can send as soon as it looks right.
+/// most important first, then confirm it. Nothing is an answer until the
+/// person says so: opening, rebuilding or a new item never emits one (the
+/// quick-fire rounds send a value the moment it changes). Once a ranking
+/// is confirmed ([value] set), each move updates it.
 class RankComposer extends StatefulWidget {
   const RankComposer({
     super.key,
@@ -242,30 +250,17 @@ class RankComposer extends StatefulWidget {
 }
 
 class _RankComposerState extends State<RankComposer> {
-  late List<String> _order =
-      widget.value ?? [for (final o in widget.item.options) o.id];
+  /// The order on screen: the confirmed answer, or a draft that starts in
+  /// the item's own order.
+  late List<String> _order = _initial();
 
-  @override
-  void initState() {
-    super.initState();
-    if (widget.value == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onChanged(List.of(_order));
-      });
-    }
-  }
+  List<String> _initial() =>
+      List.of(widget.value ?? [for (final o in widget.item.options) o.id]);
 
   @override
   void didUpdateWidget(RankComposer old) {
     super.didUpdateWidget(old);
-    if (old.item.id != widget.item.id) {
-      _order = widget.value ?? [for (final o in widget.item.options) o.id];
-      if (widget.value == null) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) widget.onChanged(List.of(_order));
-        });
-      }
-    }
+    if (old.item.id != widget.item.id) _order = _initial();
   }
 
   void _move(int from, int to) {
@@ -275,7 +270,8 @@ class _RankComposerState extends State<RankComposer> {
       _order.insert(to, id);
     });
     unawaited(HapticFeedback.selectionClick());
-    widget.onChanged(List.of(_order));
+    // A draft stays a draft until confirmed.
+    if (widget.value != null) widget.onChanged(List.of(_order));
   }
 
   @override
@@ -370,6 +366,15 @@ class _RankComposerState extends State<RankComposer> {
               ),
           ],
         ),
+        if (widget.value == null) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          AtchaButton.primary(
+            key: const ValueKey('rank-confirm'),
+            label: en ? 'This is my order' : 'Sıralamam bu',
+            icon: AtchaIcons.check,
+            onPressed: () => widget.onChanged(List.of(_order)),
+          ),
+        ],
       ],
     );
   }

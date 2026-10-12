@@ -228,7 +228,9 @@ void main() {
         },
       });
       expect(hearts.hearts, isTrue);
-      expect(AnswerRules.isValid(hearts, const ScaleAnswer(0)), isTrue);
+      // 1.0.6: Kaç Kalp? is 1–5; zero cannot be sent any more.
+      expect(AnswerRules.isValid(hearts, const ScaleAnswer(0)), isFalse);
+      expect(AnswerRules.isValid(hearts, const ScaleAnswer(1)), isTrue);
       final scale = _item({'format': 'scale', 'options': null});
       expect(AnswerRules.isValid(scale, const ScaleAnswer(0)), isFalse);
 
@@ -298,21 +300,16 @@ void main() {
         captureBoundary: true,
       );
       await tester.pump();
-      expect(order, [
-        'a',
-        'b',
-        'c',
-        'd',
-      ], reason: 'starting order is an answer');
+      expect(order, isNull, reason: 'opening Sırala answers nothing');
       await tester.tap(find.byKey(const ValueKey('heart-3')));
       await tester.pump();
       expect(hearts, 3);
       expect(find.text('3 kalp'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('heart-0')));
-      await tester.pump();
-      expect(hearts, 0);
-      expect(find.text('Kalp yok'), findsOneWidget);
+      expect(find.byKey(const ValueKey('heart-0')), findsNothing);
       await tester.tap(find.bySemanticsLabel('Aşağı taşı').first);
+      await tester.pump();
+      expect(order, isNull, reason: 'a move is a draft, not an answer');
+      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
       await tester.pump();
       expect(order, ['b', 'a', 'c', 'd']);
       await tester.tap(find.byKey(const ValueKey('heart-4')));
@@ -414,6 +411,10 @@ void main() {
         // Agreeing moves on.
         await tester.tap(find.byKey(const ValueKey('duel-challenger')));
         await tester.pump();
+        // 1.0.6: the agreed round stays a moment with both photos on it.
+        expect(find.text('Anlaştınız'), findsOneWidget);
+        expect(find.text('1 / 63'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 1));
         expect(find.text('2 / 63'), findsOneWidget);
         while (!repo.state.finished) {
           repo.state = repo.state.pick(leaderWins: true);

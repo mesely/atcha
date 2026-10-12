@@ -12,6 +12,7 @@ import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../play/presentation/hub/hub_cards.dart';
 import '../play/presentation/play_format.dart';
+import '../session/presentation/avatar_providers.dart';
 import '../session/presentation/session_controller.dart';
 import 'duel_data.dart';
 
@@ -89,11 +90,25 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
   StreamSubscription<void>? _signal;
   String? _couple;
 
+  /// Your own tap, shown at once while the server confirms it. The
+  /// partner's pick is never guessed: it comes only from the server.
+  String? _myPending;
+
+  /// The round you just agreed on, held for a moment with both of your
+  /// photos on the chosen side before the next round shows.
+  (DuelMatch, String)? _agreed;
+  Timer? _agreedTimer;
+
+  /// Realtime refetches at once; this slow refresh is only the fallback
+  /// for a dropped channel (it used to run every 4 s next to Realtime).
+  static const fallbackRefresh = Duration(seconds: 15);
+  static const agreedHold = Duration(milliseconds: 900);
+
   @override
   void initState() {
     super.initState();
     unawaited(_join());
-    _poll = Timer.periodic(const Duration(seconds: 4), (_) {
+    _poll = Timer.periodic(fallbackRefresh, (_) {
       final m = _match;
       if (mounted && (m == null || !m.finished)) unawaited(_refresh());
     });
@@ -102,14 +117,44 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
   @override
   void dispose() {
     _poll?.cancel();
+    _agreedTimer?.cancel();
     unawaited(_signal?.cancel());
     super.dispose();
   }
 
-  void _listen() {
-    final couple = ref.read(sessionProvider).value?.couple?.id;
+  /// Takes a match from the server. When it shows the open round has
+  /// moved on, the previous round stays on screen briefly with both of
+  /// your photos on the side you agreed on.
+  void _show(DuelMatch next) {
+    final prev = _match;
+    final before = prev?.state;
+    final after = next.state;
+    if (prev != null &&
+        before != null &&
+        after != null &&
+        prev.started &&
+        !prev.finished &&
+        after.next > before.next) {
+      final side = _myPending ?? prev.myPick ?? prev.partnerPick;
+      if (side != null) {
+        _agreedTimer?.cancel();
+        _agreed = (prev, side);
+        _agreedTimer = Timer(agreedHold, () {
+          if (mounted) setState(() => _agreed = null);
+        });
+      }
+    }
+    _match = next;
+    _myPending = null;
+  }
+
+  /// One Realtime subscription for this screen, for the couple in the
+  /// session. Called from build too: the session may still be loading when
+  /// the screen opens, and a new couple replaces the old subscription.
+  void _listen(String? couple) {
     if (couple == null || couple == _couple) return;
     _couple = couple;
+    unawaited(_signal?.cancel());
     _signal = ref.read(duelSignalProvider).changes(couple).listen((_) {
       if (mounted) unawaited(_refresh());
     });
@@ -121,10 +166,10 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
   }
 
   Future<void> _join() async {
-    _listen();
+    _listen(ref.read(sessionProvider).value?.couple?.id);
     try {
       final m = await ref.read(duelRepositoryProvider).join();
-      if (mounted) setState(() => _match = m);
+      if (mounted) setState(() => _show(m));
       _ping();
     } on Object catch (e) {
       if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
@@ -134,7 +179,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
   Future<void> _refresh() async {
     try {
       final m = await ref.read(duelRepositoryProvider).match();
-      if (mounted) setState(() => _match = m);
+      if (mounted) setState(() => _show(m));
     } on Object {
       // The next refresh or signal tries again.
     }
@@ -147,16 +192,22 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
     setState(() {
       _busy = true;
       _notice = null;
+      _myPending = side;
     });
     try {
       final next = await ref
           .read(duelRepositoryProvider)
           .pick(state.next, side);
-      if (mounted) setState(() => _match = next);
+      if (mounted) setState(() => _show(next));
       _ping();
       if (next.finished) ref.invalidate(duelProvider);
     } on Object catch (e) {
-      if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
+      if (mounted) {
+        setState(() {
+          _myPending = null;
+          _notice = mapError(e).message(context.l10n);
+        });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -166,10 +217,17 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
   Widget build(BuildContext context) {
     final m = _match;
     final session = ref.watch(sessionProvider).value;
+    _listen(session?.couple?.id);
     final partner = session?.partner?.firstName.isNotEmpty == true
         ? session!.partner!.firstName
         : context.l10n.partnerFallbackName;
     final lang = Localizations.localeOf(context).languageCode;
+    final people = (
+      me: session?.me.firstName ?? '',
+      myImage: ref.watch(myAvatarImageProvider),
+      partner: partner,
+      partnerImage: ref.watch(partnerAvatarImageProvider),
+    );
     if (m == null) {
       return AtchaPage(
         notice: _notice,
@@ -226,8 +284,27 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
           _Lobby(match: m, partner: partner)
         else if (m.finished)
           _Results(match: m)
+        else if (_agreed case (final agreedMatch, final side))
+          _Round(
+            match: agreedMatch,
+            partner: partner,
+            people: people,
+            mine: side,
+            theirs: side,
+            agreed: true,
+            busy: true,
+            onPick: _pick,
+          )
         else
-          _Round(match: m, partner: partner, busy: _busy, onPick: _pick),
+          _Round(
+            match: m,
+            partner: partner,
+            people: people,
+            mine: _myPending ?? m.myPick,
+            theirs: m.partnerPick,
+            busy: _busy,
+            onPick: _pick,
+          ),
       ],
     );
   }
@@ -440,16 +517,37 @@ class _DuelInviteButtonState extends ConsumerState<DuelInviteButton> {
   }
 }
 
+typedef _People = ({
+  String me,
+  ImageProvider? myImage,
+  String partner,
+  ImageProvider? partnerImage,
+});
+
 class _Round extends StatelessWidget {
   const _Round({
     required this.match,
     required this.partner,
+    required this.people,
+    required this.mine,
+    required this.theirs,
     required this.busy,
     required this.onPick,
+    this.agreed = false,
   });
 
   final DuelMatch match;
   final String partner;
+  final _People people;
+
+  /// Your side for the open round (your tap shows at once).
+  final String? mine;
+
+  /// Your partner's side, from the server only.
+  final String? theirs;
+
+  /// Both picked the same side; the next round follows in a moment.
+  final bool agreed;
   final bool busy;
   final ValueChanged<String> onPick;
 
@@ -461,13 +559,15 @@ class _Round extends StatelessWidget {
     final options = match.options;
     String label(String side) =>
         options[side == 'leader' ? p.champion : p.challenger!];
-    final status = match.conflict
+    final status = agreed
+        ? _t(context, 'Anlaştınız', 'You agree')
+        : match.conflict && mine == match.myPick
         ? _t(
             context,
             'Farklı seçtiniz: sen “${label(match.myPick!)}”, $partner “${label(match.partnerPick!)}”. Anlaşana kadar yeniden seçin.',
             'You differ: you “${label(match.myPick!)}”, $partner “${label(match.partnerPick!)}”. Pick again until you agree.',
           )
-        : match.myPick != null
+        : mine != null
         ? _t(context, '$partner seçiyor…', '$partner is choosing…')
         : match.partnerPicked
         ? _t(
@@ -517,7 +617,12 @@ class _Round extends StatelessWidget {
                 )
               : _t(context, 'Lider', 'Leader'),
           leading: true,
-          mine: match.myPick == 'leader',
+          mine: mine == 'leader',
+          pickers: [
+            if (mine == 'leader') _picker(people.me, people.myImage, me: true),
+            if (theirs == 'leader')
+              _picker(people.partner, people.partnerImage, me: false),
+          ],
           enabled: !busy,
           onPressed: () => onPick('leader'),
         ),
@@ -538,7 +643,13 @@ class _Round extends StatelessWidget {
           label: label('challenger'),
           badge: _t(context, 'Rakip', 'Challenger'),
           leading: false,
-          mine: match.myPick == 'challenger',
+          mine: mine == 'challenger',
+          pickers: [
+            if (mine == 'challenger')
+              _picker(people.me, people.myImage, me: true),
+            if (theirs == 'challenger')
+              _picker(people.partner, people.partnerImage, me: false),
+          ],
           enabled: !busy,
           onPressed: () => onPick('challenger'),
         ),
@@ -584,7 +695,11 @@ class _Side extends StatelessWidget {
     required this.mine,
     required this.enabled,
     required this.onPressed,
+    this.pickers = const [],
   });
+
+  /// The photos of whoever picked this side (yours, your partner's).
+  final List<Widget> pickers;
 
   final String label;
   final String badge;
@@ -628,6 +743,28 @@ class _Side extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Who picked this side, as small photos (both when you agree).
+            AnimatedSize(
+              duration: context.motion.fast,
+              child: pickers.isEmpty
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+                      child: Row(
+                        key: const ValueKey('duel-pickers'),
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (final (i, p) in pickers.indexed)
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: i == 0 ? 0 : AtchaSpace.xs,
+                              ),
+                              child: p,
+                            ),
+                        ],
+                      ),
+                    ),
+            ),
             Text(
               mine ? _t(context, 'Senin seçimin', 'Your pick') : badge,
               style: type.caption.copyWith(
@@ -648,6 +785,17 @@ class _Side extends StatelessWidget {
     );
   }
 }
+
+/// A picker's photo on a side: the real profile photo, the initial when
+/// there is none (the shared Avatar does that).
+Widget _picker(String name, ImageProvider? image, {required bool me}) => Avatar(
+  key: ValueKey(me ? 'duel-picker-me' : 'duel-picker-partner'),
+  initial: name,
+  image: image,
+  role: me ? AvatarRole.you : AvatarRole.partner,
+  size: 28,
+  semanticLabel: name,
+);
 
 class _Results extends StatelessWidget {
   const _Results({required this.match});

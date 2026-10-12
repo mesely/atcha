@@ -295,7 +295,7 @@ class ActivityItem {
   /// written for the old question is not stored under the new one.
   final String? questionId;
 
-  /// A "Kaç Kalp?" statement: 0–5 hearts instead of a 1–5 scale.
+  /// A "Kaç Kalp?" statement: 1–5 glass hearts instead of numbers.
   final bool hearts;
 
   /// Who the item is about (Tahmin Et, Bizim Quizimiz), relative to the
@@ -417,7 +417,8 @@ final class ChoiceAnswer extends AnswerValue {
 }
 
 final class ScaleAnswer extends AnswerValue {
-  /// 1–5 on a classic scale; 0–5 hearts on "Kaç Kalp?".
+  /// 1–5, classic scale and "Kaç Kalp?" hearts alike. 0 exists only in
+  /// answers given before 1.0.6 ("Hiç"); it still reads, never sends.
   const ScaleAnswer(this.value) : assert(value >= 0 && value <= 5);
 
   final int value;
