@@ -91,25 +91,6 @@ final storedPhotoProvider = Provider.family<StoredPhotoImage, String>(
   ),
 );
 
-/// A signed URL for one stored photo. Kept for 45 minutes (URLs live an
-/// hour), so scrolling back never re-signs and an open screen never shows
-/// an expired link.
-final photoUrlProvider = FutureProvider.autoDispose.family<String, String>((
-  ref,
-  path,
-) async {
-  ref.watch(
-    sessionProvider.select((s) => (s.value?.userId, s.value?.couple?.id)),
-  );
-  final link = ref.keepAlive();
-  final timer = Timer(const Duration(minutes: 45), () {
-    link.close();
-    ref.invalidateSelf();
-  });
-  ref.onDispose(timer.cancel);
-  return ref.watch(memoryRepositoryProvider).signedUrl(path);
-});
-
 enum PhotoUploadState { pending, uploading, failed }
 
 /// A photo in the editor: one already stored, or one picked on this device

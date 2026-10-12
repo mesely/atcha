@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +27,7 @@ class GuidesScreen extends ConsumerWidget {
     final data = async.value;
 
     final List<Widget> content;
+    var sections = <(GuideCategory, List<GuideSummary>)>[];
     if (data == null) {
       content = [
         const SizedBox(height: AtchaSpace.xl),
@@ -71,37 +75,20 @@ class GuidesScreen extends ConsumerWidget {
                 : Routes.guide(featured.id),
           ),
         ),
+      ];
+      sections = [
         for (final category in GuideCategory.values)
           if (_inCategory(data, category, featured) case final guides
-              when guides.isNotEmpty) ...[
-            const SizedBox(height: atchaSectionGap),
-            SectionHeader(title: guideCategoryLabel(l10n, category)),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaGrid(
-              minTileWidth: 340,
-              maxColumns: 2,
-              spacing: AtchaSpace.xl,
-              runSpacing: AtchaSpace.xs,
-              children: [
-                // White and coloured covers alternate down the list.
-                for (final g in balancedOrder(
-                  guides,
-                  (g) => guideTone(g.id, context.colors.variant),
-                  columns: 1,
-                ))
-                  GuideRow(
-                    guide: g,
-                    onPressed: () => context.push(
-                      g.activeSessionId != null
-                          ? Routes.guideSession(g.activeSessionId!)
-                          : g.locked
-                          ? Routes.premium(source: 'guides')
-                          : Routes.guide(g.id),
-                    ),
-                  ),
-              ],
+              when guides.isNotEmpty)
+            (
+              category,
+              // White and coloured covers alternate down the list.
+              balancedOrder(
+                guides,
+                (g) => guideTone(g.id, context.colors.variant),
+                columns: 1,
+              ),
             ),
-          ],
       ];
     }
 
@@ -114,12 +101,78 @@ class GuidesScreen extends ConsumerWidget {
             .read(guideCatalogProvider.future)
             .catchError((Object _) => GuideCatalog.empty);
       },
-      children: [
-        AtchaPageTitle(title: l10n.guidesTitle, lead: l10n.guidesLead),
-        ...content,
+      // The 40+ journeys are built as they near the screen (their covers
+      // decode only then), not all at once on open.
+      slivers: [
+        SliverList.list(
+          children: [
+            AtchaPageTitle(title: l10n.guidesTitle, lead: l10n.guidesLead),
+            ...content,
+          ],
+        ),
+        if (sections.isNotEmpty)
+          SliverLayoutBuilder(
+            builder: (context, constraints) {
+              final columns = AtchaLayout.columnsFor(
+                constraints.crossAxisExtent,
+                minTileWidth: 340,
+                spacing: AtchaSpace.xl,
+                maxColumns: 2,
+              );
+              final rows = <Object>[
+                for (final (category, guides) in sections) ...[
+                  category,
+                  for (var i = 0; i < guides.length; i += columns)
+                    guides.sublist(i, math.min(i + columns, guides.length)),
+                ],
+              ];
+              return SliverList.builder(
+                itemCount: rows.length,
+                itemBuilder: (context, i) => switch (rows[i]) {
+                  final GuideCategory c => Padding(
+                    padding: const EdgeInsets.only(
+                      top: atchaSectionGap,
+                      bottom: AtchaSpace.sm,
+                    ),
+                    child: SectionHeader(title: guideCategoryLabel(l10n, c)),
+                  ),
+                  final List<GuideSummary> row => Padding(
+                    padding: const EdgeInsets.only(bottom: AtchaSpace.xs),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var c = 0; c < columns; c++) ...[
+                          if (c > 0) const SizedBox(width: AtchaSpace.xl),
+                          Expanded(
+                            child: c < row.length
+                                ? GuideRow(
+                                    guide: row[c],
+                                    onPressed: () => _open(context, row[c]),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  _ => const SizedBox.shrink(),
+                },
+              );
+            },
+          ),
       ],
     );
   }
+
+  static void _open(BuildContext context, GuideSummary g) => unawaited(
+    context.push(
+      g.activeSessionId != null
+          ? Routes.guideSession(g.activeSessionId!)
+          : g.locked
+          ? Routes.premium(source: 'guides')
+          : Routes.guide(g.id),
+    ),
+  );
 
   /// The one you're in the middle of, else the first open one you haven't
   /// done, else the first.

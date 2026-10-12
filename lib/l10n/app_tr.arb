@@ -93,32 +93,15 @@
   "usSoloTitle": "Burası ikinizin.",
   "usSoloMessage": "Partnerin katıldığında hikâyeniz burada birikecek.",
   "usSoloAction": "Partnerini davet et",
-  "usNewCoupleMessage": "Birlikte cevapladığınız sorular, bitirdiğiniz oyunlar ve anılarınız burada gün gün birikecek.",
-  "usNewCoupleAction": "Bugünün sorusu",
-  "usOfflineNote": "Çevrimdışısın. En son kaydedilen hâli gösteriliyor.",
-  "usLoadErrorTitle": "Zaman çizginiz açılamadı",
-  "timelineLoadingOlder": "Daha eski",
   "timelineDailyQuestion": "Günün sorusu",
   "timelineToneLight": "Hafif",
   "timelineToneDeep": "Derin",
   "timelineToneFlirty": "Flörtöz",
-  "timelineBothAnswered": "İkiniz de cevapladınız",
-  "timelineOpenAnswersHint": "Cevapları açar",
   "timelineGame": "Oyun",
-  "timelineGameQuestions": "{count, plural, other{{count} soru}}",
-  "@timelineGameQuestions": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "timelineMemory": "Anı",
   "timelineMemoryTrip": "Seyahat",
   "timelineMemoryDate": "Buluşma",
   "timelineMemoryHome": "Ev",
   "timelineMemoryMilestone": "Dönüm noktası",
-  "timelineMemoryByMe": "Sen ekledin",
   "timelineMemoryByPartner": "{name} ekledi",
   "@timelineMemoryByPartner": {
     "placeholders": {
@@ -127,15 +110,6 @@
       }
     }
   },
-  "timelineMemoryPhoto": "Fotoğraf: {title}",
-  "@timelineMemoryPhoto": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "insightThisMonth": "Bu ay",
   "insightAnsweredTogether": "{count, plural, other{{count} soruyu birlikte cevapladınız.}}",
   "@insightAnsweredTogether": {
     "placeholders": {
@@ -233,20 +207,6 @@
     }
   },
   "milestoneOnThisDayLabel": "önce bugün",
-  "milestoneSemantics": "{numeral} {label}, {date}",
-  "@milestoneSemantics": {
-    "placeholders": {
-      "numeral": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "commonRetry": "Tekrar dene",
   "commonCancel": "Vazgeç",
   "commonClose": "Kapat",
@@ -254,7 +214,6 @@
   "commonDone": "Tamam",
   "commonLoading": "Yükleniyor",
   "commonSkipForNow": "Şimdilik geç",
-  "commonSelected": "Seçili",
   "navToday": "Bugün",
   "navPlay": "Oyna",
   "navUs": "Biz",
@@ -264,22 +223,7 @@
   "answerHidden": "Cevap gizli",
   "answerHiddenAnswered": "Cevaplandı, ikiniz de cevaplayınca açılacak",
   "revealCompleted": "Cevaplar açıldı",
-  "reactionHeart": "Sevdim",
   "reactionMeToo": "Ben de",
-  "reactionDidntKnow": "Bilmiyordum",
-  "reactionLetsTalk": "Konuşalım",
-  "reactionPartnerSaid": "{name} “{reaction}” dedi.",
-  "@reactionPartnerSaid": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reaction": {
-        "type": "String"
-      }
-    }
-  },
-  "reactionBarLabel": "Bir tepki bırak",
   "statusSending": "Gönderiliyor",
   "statusSent": "Gönderildi",
   "statusWaiting": "Bağlantı bekleniyor",
@@ -354,7 +298,6 @@
     }
   },
   "errorTitle": "Bir aksilik oldu",
-  "emptyGenericTitle": "Henüz burada bir şey yok",
   "failureOffline": "Bağlantı yok. İnternete bağlanınca tekrar dene.",
   "failureTimeout": "Yanıt gecikti. Birazdan tekrar dene.",
   "failureNotAuthenticated": "Oturumun sona ermiş. Lütfen yeniden giriş yap.",
@@ -385,7 +328,6 @@
   "welcomeTitle": "Her gün biraz daha yakın.",
   "welcomeStart": "Başla",
   "welcomeHaveCode": "Davet kodum var",
-  "welcomeSubtitle": "Günde tek bir soru, yalnızca ikiniz için. Cevaplar, ikiniz de yazınca birlikte açılır.",
   "authEmailTitle": "E-postanla başlayalım.",
   "authEmailBody": "Sana 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlaman gereken bir şey yok.",
   "authEmailLabel": "E-posta adresin",
@@ -570,24 +512,7 @@
   "answerToneDeep": "Derin",
   "answerToneFlirty": "Flörtöz",
   "todayAnswer": "Cevapla",
-  "todaySoloCopy": "Cevabın saklanacak. Partnerin katılınca birlikte açacaksınız.",
   "todaySoloAnsweredCopy": "Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.",
-  "todayNeitherCopy": "{name} cevaplayana kadar cevabın gizli kalır.",
-  "@todayNeitherCopy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayYouAnsweredCopy": "Cevabın hazır. {name} cevaplayınca ikisi birlikte açılacak.",
-  "@todayYouAnsweredCopy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "todayPartnerAnsweredCopy": "{name} cevapladı. Seninki de gelince ikisi birlikte açılır.",
   "@todayPartnerAnsweredCopy": {
     "placeholders": {
@@ -604,40 +529,12 @@
       }
     }
   },
-  "todayBothAnsweredCopy": "İkiniz de cevapladınız.",
   "todayReveal": "Cevapları aç",
-  "todayRevealedCopy": "Bir tepki bırak.",
   "todayReact": "Tepki bırak",
   "todayReactedCopy": "Bugünlük bu kadar. Yarın yeni bir soru gelecek.",
-  "todayOpenCount": "{count, plural, =1{1 açık soru} other{{count} açık soru}}",
-  "@todayOpenCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "todayInvite": "Partnerini davet et",
-  "todayPredictLine": "Beklerken: {name} ne yazdı, tahmin et.",
-  "@todayPredictLine": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayPredictLineChoice": "Beklerken: {name} ne seçti, tahmin et.",
-  "@todayPredictLineChoice": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayPlayMore": "Bir tur daha? Oyna",
   "todayEmptyTitle": "Bugünün sorusu yolda.",
   "todayEmptyBody": "Biraz sonra burada olacak.",
-  "answerSubmit": "Gönder",
   "answerPrivacy": "{name} cevaplayana kadar cevabın gizli kalır.",
   "@answerPrivacy": {
     "placeholders": {
@@ -651,11 +548,9 @@
   "answerWhoMe": "Ben",
   "answerEdit": "Düzenle",
   "answerSaveEdit": "Kaydet",
-  "answerEditingEyebrow": "Düzenleniyor",
   "answerDiscardTitle": "Değişiklikler silinsin mi?",
   "answerDiscardBody": "Düzenlediğin hâli kaydedilmeyecek; önceki cevabın aynen kalır.",
   "answerDiscardConfirm": "Değişiklikleri sil",
-  "answerYours": "Cevabın",
   "answerScale": "{value}/{steps}",
   "@answerScale": {
     "placeholders": {
@@ -689,81 +584,8 @@
       }
     }
   },
-  "predictionCtaChoice": "{name} ne seçti, tahmin et",
-  "@predictionCtaChoice": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionEyebrow": "Tahmin",
-  "predictionLead": "Sence {name} bu soruya ne cevap verdi?",
-  "@predictionLead": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionHint": "Tahminin…",
-  "predictionSave": "Tahmini kaydet",
-  "predictionPrivacy": "Tahminin, cevaplarla birlikte açılır.",
-  "predictionYours": "Tahminin",
-  "predictionSectionTitle": "Tahminler",
-  "predictionYourGuessAbout": "{name} için tahminin",
-  "@predictionYourGuessAbout": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionTheirGuess": "{name} senin için tahmin etti",
-  "@predictionTheirGuess": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionHit": "Bildin",
   "predictionClose": "Çok yakın",
-  "predictionMiss": "Sürpriz",
-  "predictionMissNote": "Yeni bir şey öğrendin.",
-  "predictionPartnerHit": "Bildi",
-  "predictionPartnerMissNote": "{name} yeni bir şey öğrendi.",
-  "@predictionPartnerMissNote": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionPendingJudge": "{name} değerlendirecek",
-  "@predictionPendingJudge": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "predictionJudgeQuestion": "Ne kadar yakın?",
-  "predictionJudgeExact": "Tam isabet",
-  "predictionJudgeClose": "Yakın",
-  "predictionJudgeMiss": "Değil",
-  "predictionSimilarityLabel": "Otomatik karşılaştırma · yaklaşık",
-  "predictionSimilarityHigh": "Benzer görünüyor",
-  "predictionSimilarityMid": "Kısmen benzer",
-  "predictionSimilarityLow": "Farklı görünüyor",
   "revealAddNote": "Not ekle",
-  "revealEditNote": "Notu düzenle",
-  "revealNoteTitle": "Bir not bırak",
-  "revealNoteHint": "Kısa bir not…",
-  "revealNoteSave": "Notu kaydet",
-  "revealNoteRemove": "Notu kaldır",
-  "revealNoteLabel": "Not",
-  "revealClosingPast": "Bu soru da tamam.",
   "openTitle": "Açık sorular",
   "openSubtitle": "Son 30 günden, henüz birlikte açmadığınız sorular.",
   "openStatusPartner": "{name} cevapladı",
@@ -790,12 +612,9 @@
       }
     }
   },
-  "playTitle": "Birlikte oynayın",
-  "playLead": "Kısa turlar, büyük keşifler. Önce ikiniz de oynarsınız, sonra cevaplar birlikte açılır.",
   "playSoloTitle": "Oyunlar ikiniz için.",
   "playSoloMessage": "Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.",
   "playSoloAction": "Partnerini davet et",
-  "playFeaturedEyebrow": "Öne çıkan oyun",
   "playStart": "Oyna",
   "playRoundSize": "{count, plural, other{{count} soru}}",
   "@playRoundSize": {
@@ -805,45 +624,7 @@
       }
     }
   },
-  "playOtherGames": "Diğer oyunlar",
-  "playInProgress": "Devam eden turlar",
-  "playYourTurn": "Sıra sende · {done}/{total}",
-  "@playYourTurn": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "playPartnerTurn": "{name} oynuyor · {done}/{total}",
-  "@playPartnerTurn": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "playResultsReady": "Sonuçlar hazır",
   "playLockedPremium": "Atcha+",
-  "playTogetherTitle": "Birlikte yapın",
-  "playDateIdeasRow": "Buluşma fikirleri",
-  "playDateIdeasCount": "{count, plural, other{{count} fikir}}",
-  "@playDateIdeasCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "playFreeNote": "Ücretsiz planda günde {count} tur oynayabilirsiniz.",
   "@playFreeNote": {
     "placeholders": {
@@ -856,29 +637,9 @@
   "playModePredict": "Tahmin",
   "playModeMatch": "Eşleşme",
   "playModeWho": "Hangimiz",
-  "gamePackTitle": "Konu",
   "gamePackMixed": "Karışık",
-  "gamePackMixedDetail": "Açık konuların hepsinden sorular.",
-  "gamePackQuestions": "{count, plural, other{{count} soru}}",
-  "@gamePackQuestions": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "gamePackLockedHint": "Atcha+ ile açılır",
   "gameStart": "Başla",
-  "gameHowPredict": "Her soruda önce kendin için cevapla, sonra {name} ne der, tahmin et. İkiniz de bitirince sonuçlar açılır.",
-  "@gameHowPredict": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "gameHowMatch": "İkiniz de seçin; ikiniz de bitirince aynı şeyi seçip seçmediğinizi görün.",
-  "gameHowWho": "Her soruda ikinizden birini seçin. Bakalım aynı kişiyi gösterecek misiniz?",
   "gameFreeLimitAction": "Atcha+'a bakın",
   "gameInviteAction": "Partnerini davet et",
   "gameNotFoundTitle": "Bu oyun artık yok.",
@@ -901,15 +662,6 @@
       },
       "total": {
         "type": "int"
-      }
-    }
-  },
-  "sessionYouStep": "Sen",
-  "sessionGuessStep": "Sence {name} ne der?",
-  "@sessionGuessStep": {
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -942,102 +694,6 @@
   "sessionBackToPlay": "Oyna'ya dön",
   "sessionSending": "Gönderiliyor",
   "sessionQueued": "Bağlantı gelince gönderilecek",
-  "sessionResultsEyebrow": "Sonuçlar",
-  "sessionTogether": "Birlikte {score}/{total}",
-  "@sessionTogether": {
-    "placeholders": {
-      "score": {
-        "type": "String"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionDiscoveries": "{count, plural, =0{Bu turda sürpriz yok.} =1{1 yeni şey öğrendiniz.} other{{count} yeni şey öğrendiniz.}}",
-  "@sessionDiscoveries": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionPartnerKnewYou": "{name} seni {score}/{total} bildi",
-  "@sessionPartnerKnewYou": {
-    "placeholders": {
-      "score": {
-        "type": "String"
-      },
-      "total": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sessionYouKnewPartner": "Sen onu {score}/{total} bildin",
-  "@sessionYouKnewPartner": {
-    "placeholders": {
-      "score": {
-        "type": "String"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionPendingJudge": "{count, plural, =1{1 tahmin değerlendirilmeyi bekliyor.} other{{count} tahmin değerlendirilmeyi bekliyor.}}",
-  "@sessionPendingJudge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionSameHeadline": "{total} sorunun {same} tanesinde aynı şeyi seçtiniz.",
-  "@sessionSameHeadline": {
-    "placeholders": {
-      "same": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionSameWhoHeadline": "{total} sorunun {same} tanesinde aynı kişiyi gösterdiniz.",
-  "@sessionSameWhoHeadline": {
-    "placeholders": {
-      "same": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionDifferentNote": "{count, plural, =0{Hepsinde aynı düşündünüz.} other{Farklı düşündüğünüz {count} soru konuşmaya değer.}}",
-  "@sessionDifferentNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "sessionItemSame": "Aynı",
-  "sessionItemDifferent": "Farklı",
-  "sessionYourGuess": "Senin tahminin",
-  "sessionTheirGuess": "{name} tahmin etti",
-  "@sessionTheirGuess": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sessionJudge": "Değerlendir",
-  "sessionOpenItemHint": "Cevapları ve tepkileri açar",
   "sessionPlayAgain": "Bir tur daha",
   "sessionNotFoundTitle": "Bu tur açılamıyor.",
   "sessionNotFoundBody": "Bağlantı eskimiş ya da hatalı olabilir.",
@@ -1055,14 +711,6 @@
   "ideasClearFilters": "Filtreleri temizle",
   "ideasSavedEmptyTitle": "Henüz kaydettiğiniz bir fikir yok.",
   "ideasSavedEmptyMessage": "Beğendiğiniz fikri kaydedin; ikiniz de burada ve Biz'de görürsünüz.",
-  "ideasLocked": "Atcha+ ile {count} fikir daha",
-  "@ideasLocked": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "ideasLoadErrorTitle": "Fikirler yüklenemedi.",
   "ideasTagEvde": "Evde",
   "ideasTagDisarida": "Dışarıda",
@@ -1076,7 +724,6 @@
   "ideasTagYemek": "Yemek",
   "ideasTagKultur": "Kültür",
   "ideasTagUzakMesafe": "Uzak mesafe",
-  "timelineIdea": "Fikir",
   "timelineIdeaSavedByMe": "Sen kaydettin",
   "timelineIdeaSavedByPartner": "{name} kaydetti",
   "@timelineIdeaSavedByPartner": {
@@ -1152,7 +799,6 @@
     }
   },
   "datesTitle": "Önemli günler",
-  "datesLead": "Yıldönümleri, doğum günleri ve sizin için anlamı olan her gün. Yaklaşanlar Biz'in başında görünür.",
   "datesAdd": "Gün ekle",
   "datesEmptyTitle": "Henüz bir gün eklemediniz.",
   "datesEmptyMessage": "Doğum günlerini ya da ilk buluşmanızı ekleyin; yaklaşınca sakin bir hatırlatma görürsünüz.",
@@ -1199,17 +845,6 @@
   "datesDeleteConfirm": "Günü sil",
   "datesLoadErrorTitle": "Günler yüklenemedi.",
   "usAddMemory": "Anı ekle",
-  "usHorizonImportant": "{title} · {distance}",
-  "@usHorizonImportant": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
   "usDatesLink": "Önemli günler",
   "datesStoryAnniversary": "Yıldönümünüz",
   "datesStorySince": "Başlangıç · {date}",
@@ -1223,10 +858,6 @@
   "premiumEyebrow": "Atcha+",
   "premiumTitle": "Birlikte daha fazlası.",
   "premiumLead": "Anılar ve Konuş hep ücretsiz. Atcha+ Bugün'ün üç deneyimini ve Keşfet'in tamamını ikinize birden açar.",
-  "premiumBenefitPacks": "Tüm konular: Para, Aile, Gelecek, Kıskançlık, Evlilik ve fazlası",
-  "premiumBenefitRounds": "Günde ikiden fazla oyun turu",
-  "premiumBenefitPhotos": "50 fotoğraf sınırı olmadan anılar",
-  "premiumBenefitIdeas": "Tüm buluşma fikirleri",
   "premiumPlansTitle": "Planını seç",
   "premiumMonthly": "Aylık",
   "premiumYearly": "Yıllık",
@@ -1269,14 +900,12 @@
   },
   "premiumManage": "Aboneliği yönet",
   "premiumWelcome": "Atcha+ ikiniz için açıldı.",
-  "settingsSectionYou": "Siz",
   "settingsName": "Adın",
   "settingsNameSheet": "Sana nasıl seslenelim?",
   "settingsStartDate": "Birlikte başladığınız gün",
   "settingsStartDateEmpty": "Eklenmedi",
   "settingsLongDistance": "Uzak mesafe",
   "settingsLongDistanceDetail": "Uzak mesafe soruları ve fikirleri öne çıkar.",
-  "settingsSectionPartner": "Partner",
   "settingsConnectedWith": "{name} ile bağlısınız",
   "@settingsConnectedWith": {
     "placeholders": {
@@ -1285,15 +914,6 @@
       }
     }
   },
-  "settingsConnectedSince": "{date} tarihinden beri",
-  "@settingsConnectedSince": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsInvite": "Partnerini davet et",
   "settingsUnlink": "Bağlantıyı kaldır",
   "settingsUnlinkTitle": "Bağlantıyı kaldırmak üzeresin",
   "settingsUnlinkBody": "Ortak alanınız ikiniz için de hemen kapanır: cevaplar, oyunlar, anılar ve fotoğraflar artık görünmez. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir; sonra kalıcı olarak silinir.",
@@ -1304,9 +924,6 @@
   "settingsUnlinked": "Bağlantı kaldırıldı.",
   "settingsSectionQuestions": "Sorular",
   "settingsFlirty": "Flörtöz sorular",
-  "settingsFlirtyOff": "Kapattın. Açarsan flörtöz sorular yeniden gelir.",
-  "settingsFlirtyMine": "Senin tarafın açık. Flörtöz sorular ikinizde de açıkken gelir.",
-  "settingsFlirtyMutual": "Açık. Arada bir flörtöz sorular gelir.",
   "settingsSectionNotifications": "Bildirimler",
   "settingsPushAllow": "Bildirimlere izin ver",
   "settingsPushAllowDetail": "Partnerin cevapladığında ve yazdığında haber veririz. Günde en fazla iki hatırlatma.",
@@ -1314,18 +931,11 @@
   "settingsPushDeniedDetail": "Telefonunun ayarlarından Atcha HS için açabilirsin.",
   "settingsPushUnavailable": "Bildirim bağlantısı kurulamadı",
   "settingsPushUnavailableDetail": "Bağlantını kontrol edip tekrar dene. Bildirim tercihlerin hesabında saklanır.",
-  "settingsNotifDaily": "Günün sorusu",
-  "settingsNotifPartner": "Partner cevapları",
-  "settingsNotifPartnerDetail": "Cevapladığında, cevaplar açılabildiğinde, oyun sırası geldiğinde.",
-  "settingsNotifMilestones": "Önemli günler",
   "settingsNotifReminder": "Günlük hatırlatmalar",
-  "settingsNotifReminderDetail": "Seçtiğin saatte bir kez; sabah ya da öğle seçersen akşam bir kez daha. Günde en fazla iki hatırlatma, cevaplayınca ya da partnerin cevaplayınca hiç.",
-  "settingsSectionPremium": "Atcha+",
   "settingsPremium": "Atcha+",
   "settingsPremiumOn": "Açık",
   "settingsSectionData": "Gizlilik ve veriler",
   "settingsExport": "Verilerimi indir",
-  "settingsExportDetail": "Cevaplar, anılar, önemli günler ve 7 gün geçerli fotoğraf bağlantıları (JSON).",
   "settingsExportReady": "Verilerin hazır.",
   "settingsSignOut": "Çıkış yap",
   "settingsSignOutTitle": "Çıkış yapılsın mı?",
@@ -1339,40 +949,20 @@
   "pushPromptBody": "Partnerin cevapladığında, yazdığında ve günün sorusu hazır olduğunda. Günde en fazla iki hatırlatma; Ayarlar'dan istediğin zaman değiştirebilirsin.",
   "pushPromptAllow": "Bildirimleri aç",
   "pushPromptLater": "Şimdi değil",
-  "sessionResultsJudging": "Tahminler açıldı.",
   "commonSeeAll": "Tümü",
   "faceQuestion": "Günün sorusu",
   "faceWouldYouRather": "Hangisi?",
   "faceCheckIn": "Nasılsın?",
-  "facePrediction": "Tahmin günü",
   "faceTinyChallenge": "Minik görev",
   "faceMemory": "Bir anı",
   "faceConversation": "Sohbet",
   "faceActionPick": "Seçimini yap",
   "faceActionCheckIn": "Yerini işaretle",
-  "faceActionPredict": "Başla",
   "faceActionChallenge": "Yaptım, yazayım",
   "faceActionMemory": "Anlat",
   "faceOr": "ya da",
   "faceChallengeThen": "Sonra yaz",
   "faceConversationHint": "Önce yazın, sonra yüz yüze konuşun.",
-  "faceStepYou": "Kendin için cevapla",
-  "faceStepPartner": "{name} ne seçer, tahmin et",
-  "@faceStepPartner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "faceStepPartnerText": "{name} ne yazar, tahmin et",
-  "@faceStepPartnerText": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "todayGreeting": "{greeting}, {name}",
   "@todayGreeting": {
     "placeholders": {
@@ -1423,24 +1013,6 @@
   "voicesDiffer": "Farklı seçtiniz",
   "revealSave": "Kaydet",
   "revealSaved": "Kaydedildi",
-  "talkTitle": "Bunu konuşun",
-  "talkHint": "Bu akşam, yazmadan: biriniz sorsun, diğeri anlatsın.",
-  "faceGuessText": "Tahmin et: {name} ne yazdı?",
-  "@faceGuessText": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "faceGuessChoice": "Tahmin et: {name} ne seçti?",
-  "@faceGuessChoice": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "roundOr": "ya da",
   "roundPartnerNotStarted": "{name} henüz başlamadı",
   "@roundPartnerNotStarted": {
@@ -1473,28 +1045,7 @@
     }
   },
   "roundStepYou": "Senin cevabın",
-  "roundStepYouShort": "Sen",
-  "roundStepGuess": "Sence {name} ne dedi?",
-  "@roundStepGuess": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "roundStepSemantics": "{total} adımdan {index}. adım",
-  "@roundStepSemantics": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "roundTotHint": "Dokun ya da kaydır; seçince sıradakine geçer",
-  "roundTotHintButton": "Birine dokun, sonra gönder",
   "roundWhoHint": "İkinizden birini seç",
   "roundFlagAsk": "Sence bu hangisi?",
   "roundScenarioEyebrow": "Senaryo {index}",
@@ -1506,24 +1057,6 @@
     }
   },
   "roundScenarioYou": "Sen ne yapardın?",
-  "roundScenarioGuess": "Peki {name} ne yapardı?",
-  "@roundScenarioGuess": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "roundYourPath": "Senin seçimin",
-  "roundGuessFirst": "Önce tahmin: {name} ne der?",
-  "@roundGuessFirst": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "roundGuessNowYou": "Şimdi sıra sende",
   "roundSealedCount": "{count, plural, =1{1 cevabın mühürlendi} other{{count} cevabın mühürlendi}}",
   "@roundSealedCount": {
     "placeholders": {
@@ -1533,162 +1066,18 @@
     }
   },
   "roundSealedNote": "İkiniz de bitirince birlikte açılacak.",
-  "deckCardOf": "Kart {index}/{total}",
-  "@deckCardOf": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "deckSealedHint": "İkiniz de cevapladınız. Açmak için dokun.",
   "deckOpen": "Kartı aç",
   "deckNext": "Sonraki kart",
   "deckToSummary": "Neler keşfettik?",
-  "deckPrevious": "Önceki kart",
-  "deckSame": "Aynı şeyi seçtiniz",
-  "deckDifferent": "Farklı seçtiniz",
-  "deckWhoSame": "Aynı kişi",
-  "deckWhoDifferent": "Farklı kişiler",
-  "deckYourVerdict": "Senin kararın",
-  "deckJudgeAsk": "{name} seni ne kadar bildi?",
-  "@deckJudgeAsk": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "deckJudgeHit": "Bildi",
   "deckJudgeClose": "Çok yakın",
-  "deckJudgeMiss": "Bilemedi",
-  "deckSaveFailed": "Kaydedilemedi. Bir daha dene.",
-  "deckLeaveNote": "Not bırak",
-  "deckSummaryEyebrow": "Bu turda",
-  "deckLearnedTitle": "Öğrendikleriniz",
-  "deckTalkTitle": "Konuşmaya değer",
-  "deckLearnedAbout": "{name} hakkında",
-  "@deckLearnedAbout": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "deckLearnedAboutYou": "{name} senin hakkında öğrendi",
-  "@deckLearnedAboutYou": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "deckTalkAbout": "Farklı düşündüğünüz yer",
-  "deckNothingNew": "Bu tur birbirinizi ezbere bildiniz.",
   "scalePickHint": "Kendine en yakın yeri seç",
   "scaleMiddle": "Tam ortada",
   "answerSeal": "Mühürle ve gönder",
   "answerNextGuess": "Devam: tahminin",
-  "answerSkipGuess": "Tahmin etmeden gönder",
-  "answerStepOf": "{step} / {total}",
-  "@answerStepOf": {
-    "placeholders": {
-      "step": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "guessTitleChoice": "Sence {name} ne seçti?",
-  "@guessTitleChoice": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "guessTitleText": "Sence {name} ne yazdı?",
-  "@guessTitleText": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "guessSeal": "Tahmini mühürle",
-  "guessPrivacy": "Tahminin de mühürlenir; cevaplar açılınca birlikte görürsünüz.",
   "lockedYourCopy": "Senin cevabın",
-  "lockedYourGuess": "Tahminin",
   "readyMoment": "İki zarf da hazır.",
   "readyLead": "İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.",
-  "reactionYouSaid": "Sen: {reaction}",
-  "@reactionYouSaid": {
-    "placeholders": {
-      "reaction": {
-        "type": "String"
-      }
-    }
-  },
-  "todaySeeAll": "Notlar ve tahminlerle birlikte aç",
-  "todayAlsoTitle": "Bugün ayrıca",
-  "todayModuleGame": "Yarım kalan tur",
-  "todayModuleGameWaiting": "{name} seni bekliyor",
-  "@todayModuleGameWaiting": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayModuleGameProgress": "{done}/{total}",
-  "@todayModuleGameProgress": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "todayModuleDate": "Yaklaşan gün",
-  "todayModuleDateToday": "Bugün",
-  "todayModuleDateTomorrow": "Yarın",
-  "todayModuleDateDays": "{days} gün kaldı",
-  "@todayModuleDateDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "todayModuleDateUnit": "gün",
-  "todayModuleMemory": "Son anınız",
-  "todayModuleGuide": "Birlikte deneyin",
-  "todayModuleGuideMinutes": "Yolculuk · {minutes} dk",
-  "@todayModuleGuideMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "todayModuleAsk": "Sizin sorunuz",
-  "todayModuleAskPremium": "Atcha+",
   "askTitle": "Kendi sorunu sor",
-  "todayModuleAskBody": "{name} için bir soru yaz; ikiniz de cevaplayınca açılır.",
-  "@todayModuleAskBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "introHowTitle": "Nasıl oynanır",
   "introWithPartner": "{name} ile birlikte",
   "@introWithPartner": {
@@ -1698,39 +1087,13 @@
       }
     }
   },
-  "introPredict1": "Her soruda önce kendi cevabını ver.",
-  "introPredict2": "Sonra {name} ne der, tahmin et.",
-  "@introPredict2": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "introGuess1": "Önce tahmin et: {name} ne der?",
-  "@introGuess1": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "introGuess2": "Sonra kendi cevabını ver.",
-  "introWyr1": "Her soruda iki seçenekten birini seç.",
   "introSecret": "Seçimin gizli kalır; sıra partnerine geçer.",
   "introTot1": "Hızlı tur: dokun ya da kaydır, sıradakine geçer.",
-  "introTot2": "Düşünme, içinden geleni seç.",
-  "introWho1": "Her soruda ikinizden birini göster.",
   "introWho2": "Bakalım aynı kişiyi gösterecek misiniz?",
-  "introFlags1": "Her durumu oku.",
   "introFlags2": "Kırmızı mı, yeşil mi? Bayrağını dik.",
-  "introReveal": "İkiniz de bitirince kartları birlikte açın.",
   "gamePackMixedShort": "Hepsinden biraz",
   "introStepYouAnswer": "Sen cevapla",
   "introStepYouPick": "Sen seç",
-  "introStepThenYou": "Sonra sen",
-  "introStepGuessThem": "Onu tahmin et",
-  "introStepGuessFirst": "Önce tahmin",
   "introStepThenPartner": "Sonra {name}",
   "@introStepThenPartner": {
     "placeholders": {
@@ -1741,7 +1104,6 @@
   },
   "introStepReveal": "Birlikte açın",
   "askLead": "Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.",
-  "askPrompt": "Sorun",
   "askText": "Yazılı cevap",
   "askChoice": "Seçenekler",
   "askBinary": "İkisinden biri",
@@ -1764,8 +1126,6 @@
   "savedEmptyBody": "Açtığınız bir cevaptaki yer imine dokun. İkinizin cevapları burada birlikte kalır.",
   "savedMore": "Daha fazlasını göster",
   "todayTogetherTitle": "Biraz daha biz",
-  "todayAskDetail": "Bu kez soru senden gelsin.",
-  "todaySavedDetail": "Dönüp okumak istediğiniz cevaplar.",
   "@askOption": {
     "placeholders": {
       "number": {
@@ -1773,22 +1133,6 @@
       }
     }
   },
-  "gameHowGuessFirst": "Önce {partner} ne der, tahmin et. Sonra kendi cevabını ver. İkiniz de bitirince cevaplar birlikte açılır.",
-  "@gameHowGuessFirst": {
-    "placeholders": {
-      "partner": {
-        "type": "String"
-      }
-    }
-  },
-  "playHubYourTurnTitle": "Sıra sende",
-  "playHubYourTurnSubtitle": "Seni bekleyen turlar ve yolculuklar",
-  "playHubKindRound": "Tur",
-  "playHubKindGuide": "Yolculuk",
-  "playHubGamesTitle": "Oyunlar",
-  "playHubGamesSubtitle": "Yedi ayrı oyun, aynı merak",
-  "playHubThemesTitle": "Konular",
-  "playHubThemesSubtitle": "İsteğe bağlı: bir konu seçin, istediğiniz oyunla oynayın",
   "playHubGuidesTitle": "Yolculuklar",
   "playHubGuidesSubtitle": "Acele etmeden, adım adım birlikte",
   "playHubIdeasSubtitle": "Birlikte yapacak küçük şeyler",
@@ -1803,25 +1147,6 @@
   "playHubAskTitle": "Kendi sorunu sor",
   "playHubAskBody": "Aklındaki soruyu yaz. İkiniz de cevaplayınca birlikte açılır.",
   "playHubSoloEyebrow": "Önce davet",
-  "playHubGameItems": "{count, plural, other{{count} soru}}",
-  "@playHubGameItems": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "playHubThemeMeta": "{tone} · {count} soru",
-  "@playHubThemeMeta": {
-    "placeholders": {
-      "tone": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "guideCategoryConversation": "Sohbet",
   "guideCategoryAppreciation": "Teşekkür",
   "guideCategoryCommunication": "İletişim",
@@ -1958,17 +1283,6 @@
   "themesTitle": "Konular",
   "themesLead": "Bir konu seçin; oyunlarla ve yolculuklarla biraz daha yakından bakın.",
   "themesLoadErrorTitle": "Konular yüklenemedi.",
-  "themeToneLightTitle": "Hafif ve eğlenceli",
-  "themeToneDeepTitle": "Derin sohbetler",
-  "themeToneFlirtyTitle": "Sadece ikiniz",
-  "themeQuestions": "{count, plural, other{{count} soru}}",
-  "@themeQuestions": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "themePlayAsTitle": "Bu konuyu şöyle oynayın",
   "themeFullRound": "Tam tur",
   "themeShortRound": "Kısa tur",
@@ -1976,43 +1290,6 @@
   "themeLockedTitle": "Bu konu Atcha+'ta.",
   "themeLockedBody": "Atcha+ ile tüm konular, oyunlar ve yolculuklar ikinize açılır.",
   "themeNotFoundTitle": "Bu konu artık yok.",
-  "gameHowTitle": "Nasıl oynanır",
-  "gameHowPredict1": "Her soruda önce kendin için cevapla.",
-  "gameHowPredict2": "Sonra {name} ne der, tahmin et.",
-  "@gameHowPredict2": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "gameHowPredict3": "İkiniz de bitirince tahminler birlikte açılır.",
-  "gameHowMatch1": "Her soruda seçimini yap.",
-  "gameHowMatch2": "Partnerin de kendi seçimini yapar, birbirinizi görmeden.",
-  "gameHowMatch3": "Bitince aynı şeyi seçip seçmediğinizi görün.",
-  "gameHowWho1": "Her soruda ikinizden birini seç.",
-  "gameHowWho2": "Partnerin de seçer, birbirinizi görmeden.",
-  "gameHowWho3": "Bitince aynı kişiyi gösterip göstermediğinizi görün.",
-  "gamePackPick": "Bir konu seçin",
-  "gameMeta": "{questions} soru · {packs} konu",
-  "@gameMeta": {
-    "placeholders": {
-      "questions": {
-        "type": "int"
-      },
-      "packs": {
-        "type": "int"
-      }
-    }
-  },
-  "gameFreeToday": "Oyunlar ve quizler Atcha+ ile açılır.",
-  "@gameFreeToday": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "gameLimitTitle": "Bugünlük bu kadar.",
   "ideasFeaturedEyebrow": "Bu hafta için",
   "ideasShortShelf": "Kısa ve keyifli",
@@ -2072,41 +1349,6 @@
     }
   },
   "ideasFiltersLabel": "Filtreler",
-  "ideasDetailTags": "Etiketler",
-  "gameHowGuess1": "Her soruda önce {name} ne der, tahmin et.",
-  "@gameHowGuess1": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "gameHowGuess2": "Sonra kendi cevabını ver.",
-  "todayModuleGuideContinue": "Yolculuk · kaldığınız yerden",
-  "todayModulePremium": "Atcha+",
-  "todayModuleYourTurn": "Sıra sende · {done}/{total}",
-  "@todayModuleYourTurn": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "deckSaid": "{name} “{pick}” dedi",
-  "@deckSaid": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "pick": {
-        "type": "String"
-      }
-    }
-  },
-  "todayModuleDateUnitLeft": "gün kaldı",
   "askFor": "{name} için",
   "@askFor": {
     "placeholders": {
@@ -2200,7 +1442,6 @@
       }
     }
   },
-  "usStoryStartsToday": "Hikâyeniz bugün başlıyor",
   "usUpcomingTitle": "Yaklaşan",
   "usDatesEmptyTitle": "Unutulmaması gereken günler",
   "usDatesEmptyBody": "Doğum günlerini, yıldönümünüzü ve size özel günleri ekleyin. Yaklaştıklarında burada belirsinler.",
@@ -2236,12 +1477,8 @@
       }
     }
   },
-  "usMemoriesTitle": "Anılar",
   "usMemoriesEmptyTitle": "İlk anınız burada duracak",
   "usMemoriesEmptyBody": "Bir fotoğraf, bir yer, bir cümle. Biriktirdikleriniz yalnızca ikinize görünür.",
-  "usMemoriesSoloBody": "Şimdiden başlayabilirsin. Partnerin katıldığında anıların ortak alanınıza taşınır.",
-  "usMemoryNoPhoto": "Fotoğrafsız anı",
-  "usInsightsTitle": "Sizden notlar",
   "usInsightsAnsweredLabel": "{count, plural, other{soruyu birlikte cevapladınız}}",
   "@usInsightsAnsweredLabel": {
     "placeholders": {
@@ -2251,90 +1488,8 @@
     }
   },
   "usInsightsEarly": "Birkaç soru daha cevapladığınızda burada sizi anlatan küçük notlar belirecek.",
-  "usSavedEmptyTitle": "Saklamak istediğiniz cevaplar",
-  "usSavedEmptyBody": "Açtığınız bir cevapta yer imine dokunun; ikinizin cevabı burada birlikte kalır.",
-  "usStoryTitle": "Hikâyemiz",
-  "usStorySubtitle": "Birlikte yaptığınız her şey, gün gün.",
   "timelineGuide": "Yolculuk",
-  "timelineGuideAnswers": "{count, plural, other{{count} cevap}}",
-  "@timelineGuideAnswers": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "timelineAsk": "Kendi sorunuz",
-  "timelineAskedByMe": "Sen sordun",
-  "timelineAskedByPartner": "{name} sordu",
-  "@timelineAskedByPartner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineSaved": "Kaydedildi",
-  "timelineSavedByMe": "Sen sakladın",
-  "timelineSavedByPartner": "{name} sakladı",
-  "@timelineSavedByPartner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "insightsTitle": "Sizden notlar",
-  "insightsLead": "Birlikte yaptıklarınızdan, olduğu gibi. Puan yok, yarış yok.",
-  "insightsTotalAnswered": "{count, plural, other{soruyu birlikte cevapladınız}}",
-  "@insightsTotalAnswered": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsTotalGames": "{count, plural, other{oyun bitirdiniz}}",
-  "@insightsTotalGames": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsTotalGuides": "{count, plural, other{yolculuk tamamladınız}}",
-  "@insightsTotalGuides": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsTotalMemories": "{count, plural, other{anı biriktirdiniz}}",
-  "@insightsTotalMemories": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsTotalPhotos": "{count, plural, other{fotoğraf eklediniz}}",
-  "@insightsTotalPhotos": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsTotalSaved": "{count, plural, other{cevap sakladınız}}",
-  "@insightsTotalSaved": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsMonthTitle": "Bu ay",
   "insightsMonthDays": "{count, plural, =0{Bu ayın ilk ortak cevabı sizi bekliyor.} other{Bu ay {count} gün ikiniz de cevap verdiniz.}}",
   "@insightsMonthDays": {
     "placeholders": {
@@ -2343,29 +1498,6 @@
       }
     }
   },
-  "insightsMonthDaySemantics": "{date}, ikiniz de cevapladınız",
-  "@insightsMonthDaySemantics": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "insightsMonthExtras": "{games} oyun · {guides} yolculuk · {memories} anı",
-  "@insightsMonthExtras": {
-    "placeholders": {
-      "games": {
-        "type": "int"
-      },
-      "guides": {
-        "type": "int"
-      },
-      "memories": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsThemesTitle": "En çok konuştuklarınız",
   "insightsThemesThisMonth": "Bu ay en çok {pack} hakkında konuştunuz.",
   "@insightsThemesThisMonth": {
     "placeholders": {
@@ -2374,56 +1506,6 @@
       }
     }
   },
-  "insightsThemeCount": "{count, plural, other{{count} soru}}",
-  "@insightsThemeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsAlikeTitle": "Benzer seçtikleriniz",
-  "insightsAlikeNote": "Seçmeli sorularda aynı cevabı verdiğiniz yerler. Farklı seçimler de sohbetin ta kendisi.",
-  "insightsAlikeLine": "{same}/{total} aynı seçim",
-  "@insightsAlikeLine": {
-    "placeholders": {
-      "same": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsAlikeSimilar": "Çoğunlukla aynı",
-  "insightsAlikeMixed": "Yarı yarıya",
-  "insightsAlikeSurprise": "Çoğu zaman farklı",
-  "insightsAlikeWaiting": "Benzer seçimler için birkaç seçmeli soru daha gerekiyor.",
-  "insightsLearnedTitle": "Birbirinizden öğrendikleriniz",
-  "insightsLearnedCount": "{count, plural, other{{count} yeni şey}}",
-  "@insightsLearnedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsLearnedNote": "Tutmayan tahminler ve “bunu bilmiyordum” dedikleriniz.",
-  "insightsLearnedFromPrediction": "Tahmin tutmadı",
-  "insightsLearnedFromReaction": "“Bunu bilmiyordum”",
-  "insightsLearnedEmpty": "Tahminler tutmadığında ya da “bunu bilmiyordum” dediğinizde burada birikecek.",
-  "insightsFirstTitle": "Her şeyin başladığı soru",
-  "insightsSparseTitle": "Notlarınız birikmeye başlıyor",
-  "insightsSparseBody": "{count, plural, =0{İlk sorunuzu birlikte cevapladığınızda burada sizi anlatan notlar belirmeye başlayacak.} other{Şimdiye kadar {count} soruyu birlikte cevapladınız. Birkaç tane daha cevapladığınızda burada sizi anlatan notlar belirecek.}}",
-  "@insightsSparseBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "insightsSparseAction": "Bugünün sorusuna git",
-  "insightsErrorTitle": "Notlarınız açılamadı",
   "insightsLearnedSentence": "{count, plural, other{Birbiriniz hakkında {count} yeni şey öğrendiniz.}}",
   "@insightsLearnedSentence": {
     "placeholders": {
@@ -2488,20 +1570,6 @@
   },
   "onboardingNamePreview": "Partnerin seni böyle görecek.",
   "onboardingDateEmpty": "Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.",
-  "onboardingDaysLabel": "Birlikte",
-  "connectCodeHint": "8 karakter. Kodlarda 0, O, 1 ve I yok.",
-  "connectCodeCount": "{count}/{total}",
-  "@connectCodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "connectWaitingFor": "Partnerini bekliyoruz",
   "lockedWaitEyebrow": "Beklerken",
   "lockedWaitPlayTitle": "Birlikte bir oyun",
   "lockedWaitPlayBody": "Kısa bir tur başlat; sırası gelince o da oynar.",
@@ -2518,18 +1586,8 @@
   },
   "premiumForBothSolo": "Partnerin bağlandığında onun için de açılır.",
   "premiumFeaturesTitle": "Atcha+ ile",
-  "premiumFeatThemes": "Tüm konular",
-  "premiumFeatThemesDetail": "Para, aile, gelecek ve fazlası",
-  "premiumFeatRounds": "Sınırsız tur",
-  "premiumFeatRoundsDetail": "Günde iki turla sınırlı değil",
-  "premiumFeatGuides": "Birlikte keşif yolculukları",
-  "premiumFeatGuidesDetail": "Önemli konular, adım adım",
-  "premiumFeatAsk": "Kendi sorularınız",
-  "premiumFeatAskDetail": "Birbirinize özel sorular sorun",
   "premiumFeatIdeas": "Tüm buluşma fikirleri",
   "premiumFeatIdeasDetail": "Evde, dışarıda ya da uzaktan",
-  "premiumFeatPhotos": "Sınırsız anı fotoğrafı",
-  "premiumFeatPhotosDetail": "50 fotoğraf sınırı kalkar",
   "premiumMonthlyDetail": "Her ay yenilenir",
   "premiumYearlyDetail": "Yılda bir kez yenilenir",
   "premiumPendingTitle": "Onay bekleniyor",
@@ -2545,15 +1603,6 @@
       }
     }
   },
-  "settingsHeaderDays": "{count, plural, =0{Hikâyeniz bugün başladı} other{{count} gündür birlikte}}",
-  "@settingsHeaderDays": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "settingsHeaderSolo": "Partnerin henüz bağlanmadı",
   "settingsHeaderEdit": "Profilini düzenle",
   "settingsCoupleNames": "{you} ve {partner}",
   "@settingsCoupleNames": {
@@ -2568,23 +1617,16 @@
   },
   "settingsSectionRelationship": "İlişkiniz",
   "settingsSectionAccount": "Hesap",
-  "settingsNotifSummaryOn": "Açık",
   "settingsNotifSummaryAsk": "İzin bekliyor",
-  "settingsNotifSummaryDenied": "Telefonda kapalı",
-  "settingsNotifSummaryUnavailable": "Yok",
   "settingsFlirtyExplain": "Seçimin gizli kalır. Biriniz kapatırsa flörtöz sorular ikiniz için de durur.",
   "settingsFlirtyYou": "Sen",
   "settingsFlirtyStateOn": "Açık",
   "settingsFlirtyStateOff": "Kapalı",
   "settingsFlirtyStateHidden": "Gizli",
-  "settingsFlirtyTogether": "Birlikte",
   "settingsLicenses": "Lisanslar ve teşekkürler",
   "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
   "settingsPremiumTeaser": "Bugün'ün üçü de, tüm oyunlar ve yolculuklar",
   "settingsPremiumActiveDetail": "İkiniz için açık",
-  "settingsPartnerLeftTitle": "Ortak alanınız kapandı",
-  "settingsPartnerLeftBody": "Bağlantı kaldırıldı. Aynı ikiniz 30 gün içinde yeniden bağlanırsanız her şey geri gelir.",
-  "settingsReconnect": "Yeniden bağlan",
   "profileTitle": "Profilin",
   "profileAddPhoto": "Fotoğraf ekle",
   "profileChangePhoto": "Fotoğrafı değiştir",
@@ -2614,7 +1656,6 @@
   "notifLead": "Yalnızca ikiniz için anlamlı olanlar. Gerisi sessiz kalır.",
   "notifGrantedTitle": "Bu telefonda açık",
   "notifGrantedDetail": "Hangilerinin geleceğini aşağıdan seç.",
-  "notifTypesTitle": "Neler gelsin",
   "notifDeniedNote": "Telefonda izin verene kadar bu seçimler beklemede kalır.",
   "pushPromptEyebrow": "Cevaplar açıldı",
   "connectedNextEyebrow": "Şimdi sizi bekleyenler",
@@ -2629,41 +1670,8 @@
   "settingsThemeNote": "Yalnızca bu cihazda değişir.",
   "legalPrivacy": "Gizlilik Politikası",
   "legalTerms": "Kullanım Koşulları",
-  "settingsLegalDetail": "atcha.app'te açılır",
   "connectedSharedSpace": "Artık aynı alandasınız.",
-  "settingsHeaderNoDate": "Başlangıç tarihinizi ekleyin",
   "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.",
-  "todayMenuTitle": "Bugün sizin için",
-  "todayMenuSubtitle": "Her oyundan bugüne tek soru. Yarın yenileri gelir.",
-  "todayMenuSoloSubtitle": "Partnerin katılınca her gün her oyundan bir soru burada olacak.",
-  "todayPickYourTurn": "Sıra sende",
-  "todayPickPartnerAnswered": "{name} cevapladı",
-  "@todayPickPartnerAnswered": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayPickWaiting": "{name} bekleniyor",
-  "@todayPickWaiting": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "todayPickRevealed": "Açıldı",
-  "todayPickNeedsPartner": "Partnerin katılınca",
-  "todayGuideTitle": "Bugünün yolculuğu",
-  "todayGuideOptional": "Canınız isterse · {minutes} dk",
-  "@todayGuideOptional": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "gameStartMixed": "Karışık başla",
   "gameStartWithTheme": "Başla · {theme}",
   "@gameStartWithTheme": {
@@ -2674,18 +1682,6 @@
     }
   },
   "gameThemeOptional": "Konu",
-  "gameThemeMixedNow": "Karışık: açık konuların hepsinden sorular.",
-  "gameThemeChosen": "Seçilen konu: {theme}",
-  "@gameThemeChosen": {
-    "placeholders": {
-      "theme": {
-        "type": "String"
-      }
-    }
-  },
-  "gameThemeChoose": "Konu seç",
-  "gameThemeHide": "Gizle",
-  "playQuickStart": "Hızlı başla",
   "premiumPrivateBeta": "Özel beta erişimi",
   "navExplore": "Keşfet",
   "navDiscuss": "Konuş",
@@ -2723,17 +1719,6 @@
   "discussKindGuide": "Yolculuk",
   "discussKindQuiz": "Quiz",
   "discussKindGame": "Oyun",
-  "discussSameCount": "Aynı cevap: {same}/{total}",
-  "@discussSameCount": {
-    "placeholders": {
-      "same": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "discussPartnerPending": "{name} henüz cevaplamadı",
   "@discussPartnerPending": {
     "placeholders": {
@@ -2753,7 +1738,6 @@
   "discussFailedRetry": "Gönderilemedi · Tekrar dene",
   "discussSending": "Gönderiliyor…",
   "discussSend": "Gönder",
-  "discussTitle": "Konuş",
   "discussSaved": "Kaydedilenler",
   "discussSubtitle": "Birlikte cevapladıklarınız ve üzerine konuştuklarınız.",
   "discussFilterAll": "Tümü",
@@ -2771,36 +1755,8 @@
       }
     }
   },
-  "todayTalk": "Konuşmaya başla",
-  "todayTalkWithCount": "Konuşma · {count}",
-  "@todayTalkWithCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "todayQuizLabel": "Bugünün Quiz'i",
   "todayGameLabel": "Bugünün Oyunu",
-  "todayRoundStart": "Başla · {total} soru",
-  "@todayRoundStart": {
-    "placeholders": {
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "todayRoundContinue": "Devam et · {done}/{total}",
-  "@todayRoundContinue": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "todayRoundWaiting": "{name} bekleniyor",
   "@todayRoundWaiting": {
     "placeholders": {
@@ -2810,39 +1766,16 @@
     }
   },
   "todayRoundDone": "Sonuçlar açık",
-  "todayRoundDoneTalk": "Sonuçlar açık · {count} mesaj",
-  "@todayRoundDoneTalk": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "todayRoundTopic": "Konu: {topic}",
-  "@todayRoundTopic": {
-    "placeholders": {
-      "topic": {
-        "type": "String"
-      }
-    }
-  },
   "todayRoundNeedsPartner": "Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.",
   "todayRoundNone": "Bugün için hazırlanamadı. Keşfet'te başka şeyler var.",
-  "todayRoundsSoloLabel": "Bugünün quiz'i ve oyunu",
   "introSideBySide": "İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.",
-  "exploreTitle": "Keşfet",
-  "exploreSubtitle": "Canınız ne isterse, birlikte keşfedin.",
   "exploreQuizzesTitle": "Quiz'ler",
   "exploreQuizzesSubtitle": "Her biri beş soru. Sonunda cevaplarınızı yan yana görün.",
   "exploreGamesTitle": "Oyunlar",
   "exploreGamesSubtitle": "Beş hızlı seçim. Bakalım aynı tarafta mısınız?",
-  "bizMemoriesTitle": "Anılarınız",
-  "bizMemoriesDetail": "Fotoğraflarınız ve anılarınız, zaman tünelinde.",
-  "bizInsightsDetail": "Birlikte neler biriktirdiniz, sakin bir bakış.",
   "bizPremiumTitle": "Atcha+",
   "bizPremiumActive": "İkiniz için açık.",
   "bizPremiumUpsell": "Bugün'ün üçü de, Keşfet'in tamamı.",
-  "bizSettingsDetail": "Profil, bildirimler, görünüm ve hesap.",
   "todayQuestionLabel": "Günün Sorusu",
   "roundPrevious": "Önceki",
   "roundSkip": "Atla",
@@ -2864,7 +1797,6 @@
   "discussOlderMessages": "Önceki mesajlar",
   "memoriesOlder": "Önceki anılar",
   "messageComposerHint": "Mesaj yaz…",
-  "todayIntimateGreeting": "Bugün birbirinize biraz zaman ayırın.",
   "todayQuizInvitation": "{topic} · Küçük keşifler",
   "@todayQuizInvitation": {
     "placeholders": {
@@ -2877,69 +1809,6 @@
   "@todayGameInvitation": {
     "placeholders": {
       "topic": {
-        "type": "String"
-      }
-    }
-  },
-  "todayQuizSteps": "{order} · {count} SORU",
-  "@todayQuizSteps": {
-    "placeholders": {
-      "order": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "todayGameSteps": "{order} · {count} SEÇİM",
-  "@todayGameSteps": {
-    "placeholders": {
-      "order": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "todayProgress": "{done}/{total} tamamlandı",
-  "@todayProgress": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "todayProgressTogether": "{count} tanesini birlikte bitirdiniz",
-  "@todayProgressTogether": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "todayProgressSemantics": "Bugün {total} etkinlikten {done} tanesini tamamladın; {together} tanesini birlikte bitirdiniz.",
-  "@todayProgressSemantics": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "together": {
-        "type": "int"
-      }
-    }
-  },
-  "memoriesSuggestion": "{key, select, s0{Belki sabaha kadar konuştuğunuz o gece?} s1{Belki ona âşık olduğunu ilk hissettiğin gün?} s2{Belki birlikte en çok güldüğünüz akşam?} s3{Belki birlikte çıktığınız ilk yolculuk?} s4{Belki yağmura yakalandığınız o gün?} s5{Belki birlikte pişirdiğiniz ilk yemek?} s6{Belki bir şarkının artık sizin olduğu an?} other{Belki yalnızca ikinizin bildiği bir yer?}}",
-  "@memoriesSuggestion": {
-    "placeholders": {
-      "key": {
         "type": "String"
       }
     }
@@ -2978,14 +1847,6 @@
   "failureNotToday": "Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.",
   "failureQuestionChanged": "Bugünün sorusu az önce değişti. Geri dönüp yeni soruya bakabilirsin.",
   "whyTitle": "Bu soru neden burada?",
-  "whyConstructTitle": "{construct, select, curiosity{Merak} self_disclosure{Kendini açmak} responsiveness{Anlaşıldığını hissetmek} capitalization{İyi haberi büyütmek} appreciation{Takdir} self_expansion{Birlikte yeni şeyler} empathic_accuracy{Birbirini okumak} repair{Onarım} shared_meaning{Ortak anlam} family_boundaries{Aile ve sınırlar} play{Oyun} sexual_communication{Yakınlık üzerine konuşmak} other{Merak}}",
-  "@whyConstructTitle": {
-    "placeholders": {
-      "construct": {
-        "type": "String"
-      }
-    }
-  },
   "whyConstructBody": "{construct, select, curiosity{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.} self_disclosure{Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.} responsiveness{Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.} capitalization{Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.} appreciation{Fark ettiğin küçük iyilikleri söze dökmek.} self_expansion{Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.} empathic_accuracy{Partnerinin ne diyeceğini tahmin edip sonra sormak. Amaç doğru bilmek değil, merak etmek.} repair{Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.} shared_meaning{Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.} family_boundaries{İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.} play{Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.} sexual_communication{Yakınlık hakkında rahat ve saygılı konuşabilmek.} other{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.}}",
   "@whyConstructBody": {
     "placeholders": {
@@ -2994,19 +1855,6 @@
       }
     }
   },
-  "whyNotClinical": "Bu soru klinik bir test değildir; puan ya da sonuç üretmez.",
-  "whyTeam": "Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.",
-  "whyReviewed": "İnceleyen: {name}",
-  "@whyReviewed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "whyEvidence": "Dayandığı araştırmalar",
-  "whyShows": "Ne gösteriyor",
-  "whyLimits": "Neyi göstermiyor",
   "whyNoEvidence": "Bu soruyu bir araştırmaya bağlamadık; amacı sohbet ve keyif.",
   "revealBridge": "{followup, select, capitalize{İyi haberi büyüt: en güzel kısmı neydi?} validate{Çözmeden önce: ne anladığını bir cümleyle söyle.} curiosity{Bunu neden seçtiğini merak ediyor musun?} action{Bunu bu hafta küçük bir adıma çevirmek ister misiniz?} other{}}",
   "@revealBridge": {
@@ -3022,7 +1870,6 @@
   "microFeelsGood": "İyi geldi",
   "microSent": "Sohbete gönderildi",
   "settingsSafety": "Destek ve güvenlik",
-  "settingsSafetyDetail": "Acil durum hatları ve Atcha'nın ne olmadığı",
   "safetyLead": "Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.",
   "safetyHelpTitle": "Kendini güvende hissetmiyorsan",
   "safetyHelpBody": "İlişkinde baskı, tehdit ya da şiddet yaşıyorsan yalnız değilsin. Bu ekranı açtığını partnerin görmez; hiçbir bildirim gitmez.",
@@ -3074,7 +1921,6 @@
   "planWhenThisWeek": "Bu hafta",
   "planWhenThisWeekend": "Bu hafta sonu",
   "planWhenNextWeek": "Gelecek hafta",
-  "planWhenOpen": "Henüz belli değil",
   "planDatePickerTitle": "Hangi gün?",
   "planPhotoLabel": "Fotoğraf",
   "planPhotoAdd": "Fotoğraf ekle",
@@ -3082,10 +1928,8 @@
   "planPhotoRemove": "Kaldır",
   "planPhotoSemantics": "Planınızın fotoğrafı",
   "planRemindLabel": "Bir gün önce hatırlat",
-  "planRemindNote": "İkinize de, bir gün önce sabah.",
   "planBroadNote": "Kesin günü seçtiğinizde bir gün önce hatırlatırız.",
   "planSave": "Planı kaydet",
-  "planSaved": "Planınız kaydedildi.",
   "planEyebrow": "Planınız",
   "planEdit": "Düzenle",
   "planNoDetails": "Henüz yalnızca kaydettiniz. İsterseniz bir gün, mekân ya da fotoğraf ekleyin.",
@@ -3097,7 +1941,6 @@
   "planForgetConfirmTitle": "Plan kaldırılsın mı?",
   "planForgetConfirmBody": "Fikir kaydedilenlerden çıkar; eklediğiniz mekân, tarih ve fotoğraf silinir.",
   "planShelfTitle": "Planlarınız",
-  "togetherTitle": "Birlikte devam edin",
   "togetherKindQuiz": "Quiz",
   "togetherKindGame": "Oyun",
   "togetherKindGuide": "Yolculuk",
@@ -3200,25 +2043,6 @@
       }
     }
   },
-  "discussLastMine": "Sen: {body}",
-  "@discussLastMine": {
-    "placeholders": {
-      "body": {
-        "type": "String"
-      }
-    }
-  },
-  "discussLastPartner": "{name}: {body}",
-  "@discussLastPartner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "body": {
-        "type": "String"
-      }
-    }
-  },
   "discussUnreadSemantics": "Yeni mesaj var",
   "premiumFeatToday": "Bugün'ün üç deneyimi",
   "premiumFeatTodayDetail": "Soru, quiz ve oyun; her gün üçü de",
@@ -3239,23 +2063,6 @@
   "todayFreeNote": "Bugün biri sizin için açık; üçü de Atcha+ ile.",
   "exploreLockedTitle": "Keşfet, Atcha+ ile açılıyor",
   "exploreLockedBody": "Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
-  "exploreLockedAction": "Atcha+'a bakın",
-  "lockedItemSemantics": "{title}, Atcha+ gerektirir",
-  "@lockedItemSemantics": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "previewIndicator": "{days, plural, =0{Atcha+ tanışma erişimi · bugün bitiyor} other{Atcha+ tanışma erişimi · {days} gün kaldı}}",
-  "@previewIndicator": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "previewPaywallNote": "Üç günlük tanışma erişiminiz {date} bitiyor. Ardından Bugün'den biri açık kalır; Atcha+ ile her şey açık kalır.",
   "@previewPaywallNote": {
     "placeholders": {
@@ -3270,11 +2077,9 @@
   "personalizationStage": "İlişkinizin şu anı",
   "personalizationOptional": "İsteğe bağlı; istediğinde değiştirebilirsin.",
   "stageDiscovering": "Yeni başladık",
-  "stageBuilding": "Birlikte bir hayat kuruyoruz",
   "stageEstablished": "Uzun süredir birlikteyiz",
   "stageCommitted": "Nişanlıyız / evliyiz",
   "stageLongDistance": "Uzak mesafedeyiz",
-  "stageTransition": "Bir değişim dönemindeyiz",
   "personalizationTopics": "Merak ettiğin konular",
   "personalizationTopicsNote": "En fazla altı konu. Tercihlerin partnerine tek tek gösterilmez.",
   "personalizationSaved": "Tercihlerin kaydedildi.",
@@ -3298,9 +2103,6 @@
   "legalAcceptanceContinue": "Onayla ve devam et",
   "inboxTitle": "Bildirimler",
   "inboxLead": "Partnerinin son hareketleri ve sırası sende olanlar.",
-  "inboxYourTurn": "Sıra sende",
-  "inboxMessages": "Mesajlar",
-  "inboxActivities": "Çift etkinlikleri",
   "inboxEmptyTitle": "Şu an bildirimin yok.",
   "inboxEmptyBody": "Partnerin bir şey yazdığında, cevapladığında ya da seni dürttüğünde burada göreceksin.",
   "inboxLoadError": "Bildirimler yüklenemedi.",
@@ -3437,10 +2239,6 @@
   "inboxDate": "Önemli bir gününüz yaklaşıyor",
   "inboxOther": "Yeni bir hareket var",
   "strengthenTitle": "Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?",
-  "strengthenSays": "Araştırma ne diyor",
-  "strengthenHere": "Bu sette nasıl kullanıyoruz",
-  "strengthenLimits": "Sınırları",
-  "strengthenNote": "Atcha bir terapi değildir; zorlandığınız konularda bir uzmandan destek almak iyi gelebilir.",
   "settingsTogetherDays": "{name} ile {days} gündür birliktesiniz.",
   "settingsSectionLegal": "Yasal",
   "settingsNotifEnabled": "Bildirimleri al",
@@ -3457,7 +2255,6 @@
       }
     }
   },
-  "settingsWidgetNames": "Widget’ta isim göster",
   "inboxWeeklyReport": "Haftalık raporunuz hazır.",
   "memoryEditedBy": "{name} düzenledi",
   "@memoryEditedBy": {

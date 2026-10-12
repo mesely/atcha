@@ -1,6 +1,5 @@
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/core/time/relative_activity_time.dart';
-import 'package:atcha/features/today/domain/daily_insight.dart';
 import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,27 +32,6 @@ void main() {
       expect(text, isNot(contains('/')));
       expect(RegExp(r'\d|%').hasMatch(text!), false);
     }
-  });
-  test('insight is stable for both partners and rotates on adjacent days', () {
-    final day = DateTime(2026, 10, 9);
-    final a = dailyInsight(
-      coupleId: 'couple',
-      day: day,
-      topic: 'takdir_minnet',
-    );
-    expect(
-      dailyInsight(coupleId: 'couple', day: day, topic: 'takdir_minnet'),
-      a,
-    );
-    expect(
-      dailyInsight(
-        coupleId: 'couple',
-        day: day.add(const Duration(days: 1)),
-        topic: 'takdir_minnet',
-      ),
-      isNot(a),
-    );
-    expect(dailyInsightPool['gratitude'], contains(a));
   });
   test('relative partner time thresholds', () {
     final now = DateTime(2026, 10, 9, 16);

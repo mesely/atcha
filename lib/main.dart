@@ -19,15 +19,18 @@ Future<void> main() async {
   // (the default 100 MB fills after a dozen large photos).
   PaintingBinding.instance.imageCache.maximumSizeBytes = 180 << 20;
   registerArtLicenses();
-  await _portraitOnPhones();
 
   if (!Env.isComplete) {
+    await _portraitOnPhones();
     runApp(const ConfigErrorApp());
     return;
   }
 
-  final (prefs, _) = await (
+  // Independent start-up work runs side by side; the first frame waits only
+  // for preferences and the restored Supabase session it needs.
+  final (prefs, _, _) = await (
     SharedPreferences.getInstance(),
+    _portraitOnPhones(),
     Supabase.initialize(
       url: Env.supabaseUrl,
       publishableKey: Env.supabaseAnonKey,
