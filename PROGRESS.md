@@ -1,3 +1,30 @@
+# Atcha HS 1.0.7 — sürüyor (12 Ekim 2026, kullanım limiti nedeniyle ara verildi)
+
+Yapıldı (commit'li):
+- **Test temeli:** 216 eski kırmızı tek tek ayıklandı (189 golden incelenip yenilendi, Biz harness'ine haftalık fake,
+  bayat kopya/akış testleri güncellendi, art registry 1.0.5 sanatını kaydediyor). Bildirim sayfasında çift izin
+  aksiyonu hatası düzeltildi. GitHub Actions CI (analyze, gen-l10n, Linux test, Deno, PGlite). Lottie kaldırıldı
+  (−792 KB), haftalık arka planlar 3,1 MB → 28 KB.
+- **Yerelleştirme mimarisi:** `lib/l10n/locale_registry.dart`, uygulama içi dil seçici (cihazda saklı, profile.locale'e
+  senkron, push cihazı yeniden kaydolur), ~190 satır içi tr/en dalı ARB'ye taşındı.
+- **Arayüz 7 dilde:** tr, en, es, pt-BR, de, fr, uk — 1.216 anahtarın tamamı; Ukraynaca one/few/many çoğulları,
+  cinsiyetsiz partner sözcükleri, İngilizce'deki Türkçe sekme adları düzeltildi.
+
+Hazır ama **üretime uygulanmadı:** `supabase/migrations/20261015004100_v107_locales.sql` (locales sütunları,
+couple_languages, seçim fonksiyonlarında kültür filtresi + dil önceliği). Geri alınan üretim işleminde gerçek çiftin
+71/71 seçimi birebir aynı; PGlite geçti.
+
+Kalan:
+- İçerik çevirisi: `tool/v107/export_content.py` → çekirdek 451 soru (6 dil), tam 949 soru (es/pt); yalnız
+  `tool/v107/content/core_00.json` (40 soru) yazıldı. Kalan 11 çekirdek + 16 tam paket, yolculuklar, buluşma
+  fikirleri, düello seçenekleri (options_i18n), TR'ye özgü içeriğe `locales={tr}` etiketi, içerik migration'ı.
+- Güvenlik ekranı: Türkiye'ye özgü yardım hatları (ALO 183, KADES) ülkeye göre gösterilmeli.
+- Push metinleri (push_copy.ts) ve Android widget metinleri 7 dile; Crashlytics (emülatörde doğrulama gerekli —
+  `atcha_api35` AVD kuruldu); Birlikte Ritim, anılar/konuşma eklemeleri, erişilebilirlik, mağaza metinleri,
+  ENGINEERING.md, sürüm 1.0.7, derleme ve kurulum.
+
+---
+
 # Atcha HS 1.0.6 (24) — teknik sağlamlaştırma ve performans (12 Ekim 2026)
 
 - **Konuşmalar (`discussion_history`):** üretimde en pahalı sorgu (~764 ms ort., 528 çağrı, ~403 sn). Eksik indeks
