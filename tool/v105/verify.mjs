@@ -1,0 +1,234 @@
+// Atcha HS 1.0.5 backend checks on PGlite: applies every migration (seed
+// before the 1.0.5 ones, as production has it) with small stand-ins for
+// Supabase's auth/storage/cron/net/vault, then exercises the new RPCs as two
+// partners and a third, unlinked person.
+//
+//   ATCHA_PGLITE=<path to node_modules/@electric-sql/pglite> node tool/v105/verify.mjs
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const base = process.env.ATCHA_PGLITE ?? '@electric-sql/pglite';
+const { PGlite } = await import(base.startsWith('@') ? base : path.join(base, 'dist/index.js'));
+const { pg_trgm } = await import(base.startsWith('@') ? `${base}/contrib/pg_trgm` : path.join(base, 'dist/contrib/pg_trgm.js'));
+const repo = path.resolve(new URL('../..', import.meta.url).pathname);
+// pg_trgm loads only with a data directory (not in memory).
+const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'atcha-v105-'));
+const db = new PGlite(dataDir, { extensions: { pg_trgm } });
+
+await db.exec(`
+create role anon; create role authenticated; create role service_role; create role authenticator;
+create schema auth; create schema storage; create schema extensions; create schema cron; create schema net; create schema vault;
+create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}', created_at timestamptz default now(),
+  deleted_at timestamptz, is_anonymous boolean default false, last_sign_in_at timestamptz, email_confirmed_at timestamptz,
+  phone text, raw_app_meta_data jsonb default '{}');
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create function auth.role() returns text language sql stable as $$select 'authenticated'::text$$;
+create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
+create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner uuid, created_at timestamptz default now(), metadata jsonb);
+alter table storage.objects enable row level security;
+create function storage.foldername(name text) returns text[] language sql immutable as $$select string_to_array(name,'/')$$;
+create function storage.filename(name text) returns text language sql immutable as $$select (string_to_array(name,'/'))[array_length(string_to_array(name,'/'),1)]$$;
+create table cron.job (jobid bigserial primary key, jobname text, schedule text, command text);
+create function cron.schedule(n text, s text, c text) returns bigint language sql as $$insert into cron.job(jobname,schedule,command) values(n,s,c) returning jobid$$;
+create function cron.unschedule(n text) returns boolean language sql as $$delete from cron.job where jobname=n returning true$$;
+create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}', timeout_milliseconds int default 1000) returns bigint language sql as $$select 1::bigint$$;
+create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique, secret text);
+create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
+create function vault.create_secret(s text, n text, d text default null) returns uuid language sql as $$insert into vault.secrets(name,secret) values(n,s) returning id$$;
+create function extensions.gen_random_bytes(n int) returns bytea language sql volatile as $$select decode(substr(md5(random()::text)||md5(random()::text)||md5(random()::text)||md5(random()::text),1,n*2),'hex')$$;
+create publication supabase_realtime;`);
+
+const dir = path.join(repo, 'supabase/migrations');
+let seeded = false;
+for (const f of (await fs.readdir(dir)).filter((f) => f.endsWith('.sql')).sort()) {
+  if (!seeded && f >= '20261012003100') {
+    await db.exec(await fs.readFile(path.join(repo, 'supabase/seed.sql'), 'utf8'));
+    seeded = true;
+  }
+  const sql = (await fs.readFile(path.join(dir, f), 'utf8'))
+    .replace(/create extension if not exists (pgcrypto|pg_net|pg_cron)( with schema extensions)?;/g, '');
+  await db.exec(sql);
+}
+
+const A = '20000000-0000-0000-0000-00000000000a';
+const B = '20000000-0000-0000-0000-00000000000b';
+const C = '20000000-0000-0000-0000-00000000000c';
+const couple = '10000000-0000-0000-0000-000000000001';
+await db.exec(`
+insert into auth.users (id, email) values ('${A}','a@x.test'),('${B}','b@x.test'),('${C}','c@x.test');
+update public.profiles set display_name = 'Ada' where id = '${A}';
+update public.profiles set display_name = 'Bora' where id = '${B}';
+insert into public.couples (id, status, connected_at) values ('${couple}', 'active', now());
+insert into public.couple_members (couple_id, user_id) values ('${couple}','${A}'),('${couple}','${B}');`);
+
+let n = 0;
+const cid = () => `40000000-0000-0000-0000-${String(++n).padStart(12, '0')}`;
+async function as(user, sql, params = []) {
+  await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub', '${user}', false);`);
+  try {
+    return (await db.query(sql, params)).rows;
+  } finally {
+    await db.exec('reset role');
+  }
+}
+const one = async (user, sql, params) => Object.values((await as(user, sql, params))[0])[0];
+const session = (user, id) => one(user, 'select public.get_session($1) s', [id]);
+const answer = (user, item, value) => one(user, 'select public.submit_answer($1, $2::jsonb, null, $3) r', [item, JSON.stringify(value), cid()]);
+
+let step = 'start';
+process.on('exit', (c) => { if (c) console.error('FAILED AT', step); });
+step = 'Bugün order and daily rounds';
+// ── Bugün order and daily rounds ──────────────────────────────────────────────
+assert.deepEqual((await db.query('select public.daily_order($1::uuid, current_date) o', [couple])).rows[0].o, ['quiz', 'game', 'question']);
+await db.exec(`select public.ensure_daily_rounds('${couple}')`);
+const rounds = (await db.query(`select a.daily_slot, a.game_type_id, g.round_size, (select count(*) from activity_items i where i.activity_id = a.id)::int n
+  from activities a join game_types g on g.id = a.game_type_id where a.couple_id = $1 and a.daily_pick_day is not null`, [couple])).rows;
+assert.equal(rounds.length, 2);
+for (const r of rounds) assert.equal(r.n, r.round_size, `${r.game_type_id} uses its family size`);
+
+step = 'Kaç Kalp?: 0 hearts is an answer; 6 is not';
+// ── Kaç Kalp?: 0 hearts is an answer; 6 is not ───────────────────────────────
+const kk = await one(A, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]);
+let s = await session(A, kk);
+assert.equal(s.items.length, 5);
+assert.equal(s.items[0].scale_labels.kind, 'hearts');
+await answer(A, s.items[0].id, { scale: 0 });
+await assert.rejects(answer(B, s.items[0].id, { scale: 6 }));
+await answer(B, s.items[0].id, { scale: 3 });
+
+step = 'Hızlı Tur: ten picks';
+// ── Hızlı Tur: ten picks ──────────────────────────────────────────────────────
+const ht = await one(A, 'select public.start_game($1, $2, $3) id', ['hizli_tur', 'eglenceli', cid()]);
+assert.equal((await session(A, ht)).items.length, 10);
+
+step = 'Sırala: every option exactly once';
+// ── Sırala: every option exactly once ────────────────────────────────────────
+const sr = await one(B, 'select public.start_game($1, $2, $3) id', ['sirala', 'romantik', cid()]);
+s = await session(B, sr);
+const rankItem = s.items[0];
+const ids = rankItem.options.map((o) => o.id);
+await assert.rejects(answer(B, rankItem.id, { rank: ids.slice(1) }));
+await assert.rejects(answer(B, rankItem.id, { rank: [ids[0], ...ids.slice(0, -1)] }));
+await answer(B, rankItem.id, { rank: [...ids].reverse() });
+await answer(A, rankItem.id, { rank: [...ids].reverse() });
+assert.equal((await session(A, sr)).items[0].revealed, true);
+
+step = 'Tahmin Et: alternating target, wording for the other person';
+// ── Tahmin Et: alternating target, wording for the other person ──────────────
+const te = await one(A, 'select public.start_game($1, $2, $3) id', ['guess', 'bizim_evde', cid()]);
+const ta = await session(A, te), tb = await session(B, te);
+assert.equal(ta.items[0].target, 'me');
+assert.equal(tb.items[0].target, 'partner');
+assert.equal(ta.items[1].target, 'partner');
+assert.ok(tb.items[0].prompt_other.tr.length > 5);
+
+step = 'Bizim Quizimiz: built from shared history; key sealed until both answer';
+// ── Bizim Quizimiz: built from shared history; key sealed until both answer ─
+await assert.rejects(one(A, 'select public.start_our_quiz($1) id', [cid()]), /no_content/);
+// History: reveal a few structured and one open answer, and a memory.
+for (const round of [ht]) {
+  const items = (await session(A, round)).items;
+  for (const it of items.slice(0, 6)) {
+    await answer(A, it.id, { choice: it.options[0].id });
+    await answer(B, it.id, { choice: it.options[1].id });
+  }
+}
+const daily = (await db.query(`insert into activities (couple_id, kind, day) values ($1, 'daily', current_date) returning id`, [couple])).rows[0].id;
+const textItem = (await db.query(`insert into activity_items (activity_id, couple_id, position, format, mode, prompt)
+  values ($1, $2, 0, 'text', 'match', '{"tr":"Seni en çok ne güldürür?"}') returning id`, [daily, couple])).rows[0].id;
+await answer(A, textItem, { text: 'Pazar sabahı birlikte kahvaltı' });
+await answer(B, textItem, { text: 'Kedinin bize bakışı her seferinde' });
+await db.exec(`insert into memories (couple_id, title, happened_on) values ('${couple}', 'Kapadokya', date '2026-05-03')`);
+const oq = await one(A, 'select public.start_our_quiz($1) id', [cid()]);
+let qa = await session(A, oq);
+assert.ok(qa.items.length >= 3 && qa.items.length <= 5);
+assert.ok(qa.items.every((i) => i.key === undefined), 'no key before the reveal');
+const memoryItem = qa.items.find((i) => i.prompt.tr.includes('Kapadokya'));
+assert.ok(memoryItem, 'a memory question');
+assert.equal(memoryItem.options.length, 4);
+await answer(A, memoryItem.id, { choice: '5' });
+assert.equal((await session(A, oq)).items.find((i) => i.id === memoryItem.id).key, undefined);
+await answer(B, memoryItem.id, { choice: memoryItem.options.find((o) => o.id !== '5').id });
+assert.deepEqual((await session(B, oq)).items.find((i) => i.id === memoryItem.id).key, { choice: '5' });
+const whose = qa.items.find((i) => i.prompt.tr.includes('kimin'));
+assert.ok(whose && whose.options.some((o) => o.label.tr === 'Ada'));
+await assert.rejects(as(A, 'select * from item_keys'));
+
+step = 'Haftanın Düellosu: sealed until both finish; a finished run is final';
+// ── Haftanın Düellosu: sealed until both finish; a finished run is final ──────
+let duel = await one(A, 'select public.duel_current() d');
+assert.equal(duel.topic.options.length, 64);
+assert.equal(duel.mine, null);
+await one(A, 'select public.duel_save($1, $2::jsonb, false) d', [duel.topic.id, JSON.stringify({ champion: 3, next: 10 })]);
+await one(A, 'select public.duel_save($1, $2::jsonb, true) d', [duel.topic.id, JSON.stringify({ champion: 7, next: 64, wins: { 7: 12 } })]);
+await assert.rejects(one(A, 'select public.duel_save($1, $2::jsonb, true) d', [duel.topic.id, JSON.stringify({ champion: 1 })]), /already_finished/);
+await assert.rejects(one(A, 'select public.duel_save($1, $2::jsonb, false) d', ['tatli_degil', '{}']), /invalid_request/);
+duel = await one(B, 'select public.duel_current() d');
+assert.equal(duel.partner_finished, true);
+assert.equal(duel.partner_progress, null, 'sealed');
+duel = await one(B, 'select public.duel_save($1, $2::jsonb, true) d', [duel.topic.id, JSON.stringify({ champion: 2, next: 64 })]);
+assert.equal(duel.partner_progress.champion, 7);
+await assert.rejects(one(C, 'select public.duel_current() d'), /partner_required/);
+
+step = 'Kalplerle aylık yoklama';
+// ── Kalplerle aylık yoklama ───────────────────────────────────────────────────
+const hearts = { yakinlik: 5, destek: 4, iletisim: 3, zaman: 2, eglence: 0 };
+let ck = await one(A, 'select public.checkin_save($1::jsonb) c', [JSON.stringify(hearts)]);
+assert.deepEqual(ck.mine, hearts);
+assert.equal(ck.history.length, 0, 'sealed until both');
+await assert.rejects(one(A, 'select public.checkin_save($1::jsonb) c', [JSON.stringify({ ...hearts, zaman: 6 })]));
+ck = await one(B, 'select public.checkin_save($1::jsonb) c', [JSON.stringify({ ...hearts, zaman: 5 })]);
+assert.equal(ck.history.length, 1);
+assert.equal(ck.history[0].partner.zaman, 2);
+
+step = 'Geçmiş';
+// ── Geçmiş ────────────────────────────────────────────────────────────────────
+const days = await one(A, 'select public.history_days(null, 14) h');
+assert.ok(days.length >= 1);
+const today = days[0];
+assert.ok(today.answered >= 7);
+assert.ok(today.same >= 1 && today.different >= 1);
+assert.equal(today.learned.text, 'Kedinin bize bakışı her seferinde', 'what A learned is B’s answer');
+assert.equal((await one(B, 'select public.history_days(null, 14) h'))[0].learned.text, 'Pazar sabahı birlikte kahvaltı');
+assert.deepEqual(await one(C, 'select public.history_days(null, 14) h'), []);
+
+step = 'Tek telefon modu';
+// ── Tek telefon modu ─────────────────────────────────────────────────────────
+const solo = await one(C, 'select public.solo_round($1) r', ['this_or_that']);
+assert.equal(solo.items.length, 5);
+await assert.rejects(one(C, 'select public.solo_round($1) r', ['bizim_quiz']));
+await one(C, 'select public.save_solo_session($1, $2::jsonb) id', ['this_or_that', JSON.stringify({ names: ['C', 'D'], same: 3, different: 2 })]);
+assert.equal((await one(C, 'select public.history_days(null, 14) h'))[0].solo.length, 1);
+
+step = 'Couple identity and stages';
+// ── Couple identity and stages ───────────────────────────────────────────────
+await one(A, `select public.save_relationship_preferences('long_distance', '{}') x`);
+await one(B, `select public.save_relationship_preferences('committed', '{}') x`);
+let ctx = await one(A, 'select public.set_couple_identity($1, null) c', ['  Biz İkimiz  ']);
+assert.equal(ctx.nickname, 'Biz İkimiz');
+assert.deepEqual([...ctx.stages].sort(), ['committed', 'long_distance']);
+await assert.rejects(one(A, 'select public.set_couple_identity(null, $1) c', [cid()]), /invalid_request/);
+await assert.rejects(one(A, `select public.save_relationship_preferences('married', '{}') x`));
+assert.ok(Number((await db.query(`select public.preference_affinity($1::uuid, 'uzak_mesafe', null, date '2026-10-13') a`, [couple])).rows[0].a) > 0);
+
+step = 'Seasons';
+// ── Seasons ──────────────────────────────────────────────────────────────────
+assert.equal((await db.query(`select public.season_rank(array['mevsim:kis'], date '2027-01-10') r`)).rows[0].r, 0);
+assert.equal((await db.query(`select public.season_rank(array['mevsim:yaz'], date '2027-01-10') r`)).rows[0].r, 2);
+assert.equal((await db.query(`select public.season_rank('{}', date '2027-01-10') r`)).rows[0].r, 1);
+assert.equal((await db.query(`select public.season_rank(array['ozel:bayram'], date '2027-03-10') r`)).rows[0].r, 0);
+
+step = 'Locked date ideas: covers for a free couple only';
+// ── Locked date ideas: covers for a free couple only ─────────────────────────
+assert.deepEqual(await one(A, 'select public.locked_date_ideas() l'), [], 'preview = Atcha+');
+await db.exec(`update couples set preview_expires_at = now() - interval '1 minute', preview_started_at = now() - interval '4 days' where id = '${couple}'`);
+const locked = await one(A, 'select public.locked_date_ideas() l');
+assert.ok(locked.length > 0 && locked.every((d) => d.body === undefined && d.title.tr));
+
+await db.close();
+await fs.rm(dataDir, { recursive: true, force: true });
+console.log('1.0.5 backend: daily order/rounds, hearts 0–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
+  'sealed duel, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons and locked covers passed.');
