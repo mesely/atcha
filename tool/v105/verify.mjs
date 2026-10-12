@@ -118,12 +118,8 @@ assert.equal((await session(A, sr)).items[0].revealed, true);
 
 step = 'Tahmin Et: alternating target, wording for the other person';
 // ── Tahmin Et: alternating target, wording for the other person ──────────────
-const te = await one(A, 'select public.start_game($1, $2, $3) id', ['guess', 'bizim_evde', cid()]);
-const ta = await session(A, te), tb = await session(B, te);
-assert.equal(ta.items[0].target, 'me');
-assert.equal(tb.items[0].target, 'partner');
-assert.equal(ta.items[1].target, 'partner');
-assert.ok(tb.items[0].prompt_other.tr.length > 5);
+// Retired in 1.0.5 final: it cannot be started any more (history stays).
+await assert.rejects(one(A, 'select public.start_game($1, $2, $3) id', ['guess', 'bizim_evde', cid()]), /not_found/);
 
 step = 'Bizim Quizimiz: built from shared history; key sealed until both answer';
 // ── Bizim Quizimiz: built from shared history; key sealed until both answer ─
@@ -227,6 +223,50 @@ assert.deepEqual(await one(A, 'select public.locked_date_ideas() l'), [], 'previ
 await db.exec(`update couples set preview_expires_at = now() - interval '1 minute', preview_started_at = now() - interval '4 days' where id = '${couple}'`);
 const locked = await one(A, 'select public.locked_date_ideas() l');
 assert.ok(locked.length > 0 && locked.every((d) => d.body === undefined && d.title.tr));
+
+
+step = 'together duel';
+// ── Haftanın Düellosu, together: both join; a round moves only on agreement ──
+await db.exec(`update couples set preview_expires_at = now() + interval '1 day' where id = '${couple}'`);
+let m = await one(A, 'select public.duel_join() d');
+assert.equal(m.joined_partner, false);
+await assert.rejects(one(A, 'select public.duel_pick(1, $1) d', ['leader']), /partner_required/);
+m = await one(B, 'select public.duel_join() d');
+assert.equal(m.joined_partner, true);
+m = await one(A, 'select public.duel_pick(1, $1) d', ['leader']);
+assert.equal(m.state.next, 1, 'one pick alone never advances');
+assert.equal(m.partner_pick, null);
+m = await one(B, 'select public.duel_match() d');
+assert.equal(m.partner_picked, true);
+assert.equal(m.partner_pick, null, 'sealed until both picked');
+m = await one(B, 'select public.duel_pick(1, $1) d', ['challenger']);
+assert.equal(m.conflict, true);
+assert.equal(m.state.next, 1, 'different picks stay open');
+assert.equal(m.partner_pick, 'leader');
+m = await one(B, 'select public.duel_pick(1, $1) d', ['leader']);
+assert.equal(m.state.next, 2, 'same pick advances');
+assert.equal(m.conflict, false);
+assert.equal(m.my_pick, null);
+// A stale tap from the previous round changes nothing.
+m = await one(A, 'select public.duel_pick(1, $1) d', ['challenger']);
+assert.equal(m.state.next, 2);
+for (let n = 2; n <= 63; n++) {
+  await one(A, 'select public.duel_pick($1, $2) d', [n, 'leader']);
+  m = await one(B, 'select public.duel_pick($1, $2) d', [n, 'leader']);
+}
+assert.equal(m.finished, true);
+assert.equal(m.state.next, 64);
+
+step = 'prime time';
+// ── 21:00: one reminder when none of today's three is answered ──
+await db.exec(`update couples set timezone = 'UTC' where id = '${couple}'`);
+const hour = Number((await db.query(`select extract(hour from now() at time zone 'UTC')::int h`)).rows[0].h);
+await db.exec(`insert into notification_prefs (user_id, reminder_hour) values ('${A}', ${(hour + 3) % 24 < 8 ? 12 : (hour + 3) % 24}) on conflict (user_id) do update set reminder_hour = excluded.reminder_hour`);
+const fn = (await db.query(`select prosrc from pg_proc where proname = 'enqueue_scheduled_notifications'`)).rows[0].prosrc;
+assert.ok(fn.includes("prime-time:"), 'prime-time slot present');
+assert.equal((await db.query(`select is_active from game_types where id = 'guess'`)).rows[0].is_active, false);
+assert.equal((await db.query(`select sort_order from game_types where id = 'bizim_quiz'`)).rows[0].sort_order, 99);
+assert.ok((await db.query(`select prompt->>'tr' t from questions where id = 'v105_kk_sinirlar_03'`)).rows[0].t.includes('sosyal medyada'));
 
 await db.close();
 await fs.rm(dataDir, { recursive: true, force: true });
