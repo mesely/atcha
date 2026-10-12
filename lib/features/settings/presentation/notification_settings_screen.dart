@@ -147,7 +147,7 @@ class _NotificationSettingsScreenState
           ),
         ),
         const SizedBox(height: AtchaSpace.x2l),
-        const NotificationPreferencesPanel(),
+        const NotificationPreferencesPanel(showPermission: false),
         if (p != null && off) ...[
           const SizedBox(height: AtchaSpace.md),
           Padding(

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
@@ -28,7 +29,22 @@ class _TolerantComparator extends LocalFileComparator {
   }
 }
 
+/// Goldens are rendered on macOS (the reference fonts and rasterizer). On
+/// other hosts (Linux CI) `ATCHA_GOLDENS=skip` keeps every test running —
+/// pumps, finders, interactions — and skips only the pixel comparison.
+class _SkippingComparator extends GoldenFileComparator {
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async => true;
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) async {}
+}
+
 void installTolerantGoldenComparator() {
+  if (Platform.environment['ATCHA_GOLDENS'] == 'skip') {
+    goldenFileComparator = _SkippingComparator();
+    return;
+  }
   final current = goldenFileComparator;
   if (current is LocalFileComparator) {
     goldenFileComparator = _TolerantComparator(

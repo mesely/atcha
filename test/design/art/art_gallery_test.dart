@@ -239,31 +239,4 @@ void main() {
       matchesGoldenFile('goldens/art_scenes.png'),
     );
   });
-
-  testWidgets('animated emoji render mid-animation', (tester) async {
-    await pumpGallery(
-      tester,
-      height: 140,
-      Padding(
-        padding: const EdgeInsets.all(12),
-        child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          runSpacing: 8,
-          children: [
-            for (final a in AtchaAnimation.values)
-              AtchaLottie(
-                a,
-                size: 44,
-                controller: const AlwaysStoppedAnimation(0.5),
-              ),
-          ],
-        ),
-      ),
-    );
-    expect(find.byType(Image), findsNothing);
-    await expectLater(
-      find.byType(ColoredBox).first,
-      matchesGoldenFile('goldens/art_lottie.png'),
-    );
-  });
 }

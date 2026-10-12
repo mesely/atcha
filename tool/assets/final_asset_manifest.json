@@ -1,8 +1,8 @@
 {
  "version": 1,
  "rule": "Odd IDs are BORDO (red), even IDs are GÜNEŞ (sun); each even ID is the twin of the odd ID before it.",
- "selected": 104,
- "total": 104,
+ "selected": 126,
+ "total": 126,
  "entries": [
   {
    "id": 1,
@@ -5111,6 +5111,644 @@
     "height": 517,
     "bytes": 84884,
     "sha256": "2e4f1d3da011f284a4d9bf039f62abbae77e289166f063ccbfa1247ba70cfe78"
+   }
+  },
+  {
+   "id": 105,
+   "twin": 106,
+   "key": "custom_question",
+   "theme": "red",
+   "category": "today",
+   "name": "custom_question",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/custom_question_red.webp",
+   "source": {
+    "file": "ask_bordo.jpeg",
+    "sha256": "3cc0a5bc4fa95fee05a59a40442d54f71c261b4ec3bc3832dd8331731ed623b1"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 960,
+    "height": 779,
+    "bytes": 62488,
+    "sha256": "2ec40810967c1db0042ee639e1aa04ccd4c7680f2eb3c20ce7bd94ed00c97575"
+   }
+  },
+  {
+   "id": 106,
+   "twin": 105,
+   "key": "custom_question",
+   "theme": "sun",
+   "category": "today",
+   "name": "custom_question",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/custom_question_sun.webp",
+   "source": {
+    "file": "ask_gunes.jpeg",
+    "sha256": "4ebcdeb0d95ec77713cf4e0dc7f7ea901f566e5a2af7756341b4a679a55aa3b3"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 960,
+    "height": 779,
+    "bytes": 59424,
+    "sha256": "e34f128d63ca6c89817ccebf6e6a07c269d66cba30e41f4e453121448df39aa8"
+   }
+  },
+  {
+   "id": 107,
+   "twin": 108,
+   "key": "topic_romance",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_romance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_romance_red.webp",
+   "source": {
+    "file": "topics1_bordo.jpeg",
+    "sha256": "813e7079efdb684006724128b1881505f1b28bd857f8969402e64e4a16dd7345"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 567,
+    "height": 720,
+    "bytes": 42708,
+    "sha256": "85a15b1ad721abd1233bd35580a9d68535999c079fe631cac52212d0710f3fce"
+   }
+  },
+  {
+   "id": 108,
+   "twin": 107,
+   "key": "topic_romance",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_romance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_romance_sun.webp",
+   "source": {
+    "file": "topics1_gunes.jpeg",
+    "sha256": "72b089ff302cd6f93f96072e304d2e9443e8fa6a82c07303446154fd7bb690c7"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 567,
+    "height": 720,
+    "bytes": 47460,
+    "sha256": "a58cc07c6f05e9fb97124aea0d67360f46e533d86a0cdd60b89d0a3c7e53dff2"
+   }
+  },
+  {
+   "id": 109,
+   "twin": 110,
+   "key": "topic_family",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_family",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_family_red.webp",
+   "source": {
+    "file": "topics1_bordo.jpeg",
+    "sha256": "4e3db5678595e569507ac20f9922bfd3e3e33ca370be0d368808247607950f27"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 656,
+    "height": 720,
+    "bytes": 32746,
+    "sha256": "a9fff1835225a99f7ae322cfffbedffb7ea8650a8683ff2299937268d5746a19"
+   }
+  },
+  {
+   "id": 110,
+   "twin": 109,
+   "key": "topic_family",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_family",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_family_sun.webp",
+   "source": {
+    "file": "topics1_gunes.jpeg",
+    "sha256": "700d6de7e6097c6f66bbf7f48520a6e4b18b374a919dbec6930ba5616be93286"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 656,
+    "height": 720,
+    "bytes": 48650,
+    "sha256": "c704bde9ec5e46b467f47dd20a1a23093dd06a96dcf001c30fb7119ae7b58ff9"
+   }
+  },
+  {
+   "id": 111,
+   "twin": 112,
+   "key": "topic_memories",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_memories",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_memories_red.webp",
+   "source": {
+    "file": "topics1_bordo.jpeg",
+    "sha256": "32da490d16720e04a455237321aa8652a6fd743e250e529e64b353e448f6767d"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 653,
+    "height": 720,
+    "bytes": 36656,
+    "sha256": "353a11ef24174188b7d3bfce1bf5c094afc13c2fd10e9c9dcf62609de9e9e129"
+   }
+  },
+  {
+   "id": 112,
+   "twin": 111,
+   "key": "topic_memories",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_memories",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_memories_sun.webp",
+   "source": {
+    "file": "topics1_gunes.jpeg",
+    "sha256": "f414299d9a258ef9fc64f528d03101a9c89b813b97d44cca21177f75fb82e30f"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 653,
+    "height": 720,
+    "bytes": 66626,
+    "sha256": "7add6ef7026c1bbc232d8a39f4fac53946ddb1e38a3f54e09b5355d7633d1959"
+   }
+  },
+  {
+   "id": 113,
+   "twin": 114,
+   "key": "topic_future",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_future",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_future_red.webp",
+   "source": {
+    "file": "topics1_bordo.jpeg",
+    "sha256": "7b568a9d33e051523cbf55b7e7cac63ec3c8209b60193347b62a7c1363d8084b"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 543,
+    "height": 720,
+    "bytes": 33196,
+    "sha256": "011c52e5ab6929b8c4c5530e90c181a72cc3cc60e4e698c32128d06789d36eac"
+   }
+  },
+  {
+   "id": 114,
+   "twin": 113,
+   "key": "topic_future",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_future",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_future_sun.webp",
+   "source": {
+    "file": "topics1_gunes.jpeg",
+    "sha256": "b50753296dd3476c7ec13e81f56d2003b55f33df4de8399414ad4fa81a700885"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 543,
+    "height": 720,
+    "bytes": 44678,
+    "sha256": "7ea170369163f4647bdfc8ecc3e2248f6859cfb8ca360ba0d3d39505ee53a868"
+   }
+  },
+  {
+   "id": 115,
+   "twin": 116,
+   "key": "topic_trust",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_trust",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_trust_red.webp",
+   "source": {
+    "file": "topics1_bordo.jpeg",
+    "sha256": "89ef6c3bc8126bd223460d6108d99f7632c2535fc2bc3ead404bd76d602b864b"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 541,
+    "height": 720,
+    "bytes": 33172,
+    "sha256": "24ab866d7dca4cf53ad5d6c19b20e3cf7d73b859b8dcc04f8a6fb138d3191ff7"
+   }
+  },
+  {
+   "id": 116,
+   "twin": 115,
+   "key": "topic_trust",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_trust",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_trust_sun.webp",
+   "source": {
+    "file": "topics1_gunes.jpeg",
+    "sha256": "124c6f32a8d8c816e0dfb056bc3d5a5d9aecc38f004c40566e8676bbbeafec16"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 541,
+    "height": 720,
+    "bytes": 41774,
+    "sha256": "6329695dcdde86552061a063a995d6a7e5d157ee1338aefeaacc717f2cd4491d"
+   }
+  },
+  {
+   "id": 117,
+   "twin": 118,
+   "key": "topic_home",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_home",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_home_red.webp",
+   "source": {
+    "file": "topics2_bordo.jpeg",
+    "sha256": "6261955143954d47296e161e6bf7b3f6339833a73732885db14284c86eccea6c"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 709,
+    "height": 720,
+    "bytes": 56118,
+    "sha256": "17053e5d2685793f7c4f0e9a9424347272179038a211b9f0f1bc264b55a5f183"
+   }
+  },
+  {
+   "id": 118,
+   "twin": 117,
+   "key": "topic_home",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_home",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_home_sun.webp",
+   "source": {
+    "file": "topics2_gunes.jpeg",
+    "sha256": "e9cf9d715b2a1ff25d2100cc02ce9097501b7e3df1f40866ca9d0374ee3aef5b"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 709,
+    "height": 720,
+    "bytes": 38186,
+    "sha256": "1f74f056bccb352ce0121ab4cb568b8e7ad52932ccfdfabe60d73c5e6c09aeb7"
+   }
+  },
+  {
+   "id": 119,
+   "twin": 120,
+   "key": "topic_fun",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_fun",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_fun_red.webp",
+   "source": {
+    "file": "topics2_bordo.jpeg",
+    "sha256": "fe658091092162b7d9558319d653a4a49d9f69adf1c62df56889cc5725c9f07a"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 533,
+    "height": 720,
+    "bytes": 44554,
+    "sha256": "5c8a888117dc2f38fb29b6a1281c6d5eec8fef4955adc2cbbc1a264c097400e6"
+   }
+  },
+  {
+   "id": 120,
+   "twin": 119,
+   "key": "topic_fun",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_fun",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_fun_sun.webp",
+   "source": {
+    "file": "topics2_gunes.jpeg",
+    "sha256": "0919ed24d4773532f69262cbc48d2d981fa53aefef47d8505582fe1ad81d6607"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 533,
+    "height": 720,
+    "bytes": 45814,
+    "sha256": "c3812aac3bfd349aa1a551f5b415f287780c0e66971a33a7c4b958405ec8d2fb"
+   }
+  },
+  {
+   "id": 121,
+   "twin": 122,
+   "key": "topic_talk",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_talk",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_talk_red.webp",
+   "source": {
+    "file": "topics2_bordo.jpeg",
+    "sha256": "344fb01fa8e500f4ca371b951a7f05004c99350b30d36bb8027160a1cfd73835"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 720,
+    "height": 321,
+    "bytes": 32102,
+    "sha256": "1da411963e9daa878eb6e257ba1eadf661f3d67626bee291c408c6859ae7b85a"
+   }
+  },
+  {
+   "id": 122,
+   "twin": 121,
+   "key": "topic_talk",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_talk",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_talk_sun.webp",
+   "source": {
+    "file": "topics2_gunes.jpeg",
+    "sha256": "e42dfd960dcda2718d01755f366205650bba7616e828ee10e1d4899b83d91af1"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 720,
+    "height": 321,
+    "bytes": 27638,
+    "sha256": "63946715d4305de90210ecb7ad1f7f787b5a57052c3ce35a42f3c4782a10062f"
+   }
+  },
+  {
+   "id": 123,
+   "twin": 124,
+   "key": "topic_money",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_money",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_money_red.webp",
+   "source": {
+    "file": "topics2_bordo.jpeg",
+    "sha256": "1492539fdf8c33463a28693c30be99c54652f4a692c37b15ac4e8a771dd08395"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 413,
+    "height": 720,
+    "bytes": 28710,
+    "sha256": "179a19d379787045e3775cc5d8ad93ccad7f44bb5f9d90916f517872f3d2d173"
+   }
+  },
+  {
+   "id": 124,
+   "twin": 123,
+   "key": "topic_money",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_money",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_money_sun.webp",
+   "source": {
+    "file": "topics2_gunes.jpeg",
+    "sha256": "c6657edb31ab9fae32a35626e30de0bda3c872f896f173d485a893edb1ccae34"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 413,
+    "height": 720,
+    "bytes": 31020,
+    "sha256": "136677f1777658a14f30afbd5b525113ee9eb91ce081f7f8d74d6aa6c6433170"
+   }
+  },
+  {
+   "id": 125,
+   "twin": 126,
+   "key": "topic_distance",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_distance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_distance_red.webp",
+   "source": {
+    "file": "topics2_bordo.jpeg",
+    "sha256": "8c1b3a0f2784147e20b2c05c8b083e4316d91311a2dafb210b81e90c865b382b"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 701,
+    "height": 720,
+    "bytes": 33760,
+    "sha256": "600fbe2b11e648997ca3fb080f834fe2a7ca3907dc3a0990efc761af541aa4ac"
+   }
+  },
+  {
+   "id": 126,
+   "twin": 125,
+   "key": "topic_distance",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_distance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_distance_sun.webp",
+   "source": {
+    "file": "topics2_gunes.jpeg",
+    "sha256": "fb84107054be8bfed6813efbf02d7c3bda891452d1c1c78818a0eb5beaefe408"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 701,
+    "height": 720,
+    "bytes": 39538,
+    "sha256": "5b9034309bf407757070ef9121e37bd746c0da6cf8bfa1a0d69040d89e8a96ee"
    }
   }
  ]

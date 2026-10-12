@@ -1,0 +1,80 @@
+name: CI
+
+# Every push and pull request: static analysis, the whole Flutter suite
+# (golden pixel checks are macOS-only, see the `goldens` job), the Deno edge
+# functions and the backend checks on PGlite (every migration + RPC
+# behaviour, couple isolation). No secrets are needed.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      goldens:
+        description: Also compare goldens on macOS
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generated localizations are up to date
+        run: |
+          flutter gen-l10n
+          git diff --exit-code lib/l10n/generated
+      - run: flutter analyze
+      - name: Tests (goldens compared on macOS only)
+        run: flutter test --exclude-tags e2e
+        env:
+          ATCHA_GOLDENS: skip
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Edge functions
+        working-directory: supabase/functions
+        run: |
+          deno task check
+          deno lint
+          deno task test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Migrations and RPCs on PGlite
+        run: |
+          mkdir -p "$RUNNER_TEMP/pg" && cd "$RUNNER_TEMP/pg"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @electric-sql/pglite@0.2.17
+          cd "$GITHUB_WORKSPACE"
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v105/verify.mjs
+
+  goldens:
+    if: github.event_name == 'workflow_dispatch' && inputs.goldens
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --tags golden

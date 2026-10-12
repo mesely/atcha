@@ -58,7 +58,7 @@ void main() {
     expect(find.textContaining('Toplam 5 dakika kadar.'), findsOneWidget);
     expect(
       find.text(
-        "İkinizin de cevapları açılınca rehber tamamlanır ve Konuş'ta kalır.",
+        "İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş'ta kalır.",
       ),
       findsOneWidget,
     );

@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lottie/lottie.dart';
 
 /// The art-key vocabulary shared with the backend (date ideas' `art`).
 const artKeys = [
@@ -71,25 +70,6 @@ void main() {
       final known = AtchaObject.values.map((o) => '${o.file}.png').toSet();
       expect(files, known);
       expect(AtchaObject.values.length, inInclusiveRange(70, 100));
-    });
-
-    test('every AtchaAnimation parses as a Lottie composition', () async {
-      for (final a in AtchaAnimation.values) {
-        final data = await rootBundle.load(a.assetPath);
-        final composition = await LottieComposition.fromBytes(
-          data.buffer.asUint8List(),
-        );
-        expect(
-          composition.duration,
-          greaterThan(Duration.zero),
-          reason: a.assetPath,
-        );
-      }
-      final files = Directory('assets/art/lottie')
-          .listSync()
-          .map((e) => e.uri.pathSegments.last)
-          .toSet();
-      expect(files, AtchaAnimation.values.map((a) => '${a.file}.json').toSet());
     });
 
     test(
@@ -239,30 +219,21 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('AtchaLottie shows the 3D object under reduced motion', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        host(
-          const AtchaLottie(AtchaAnimation.partyPopper, size: 40),
-          reduceMotion: true,
-        ),
-      );
-      final image = tester.widget<Image>(find.byType(Image));
-      expect(
-        (image.image as AssetImage).assetName,
-        AtchaObject.partyPopper.assetPath,
-      );
-      expect(find.byType(LottieBuilder), findsNothing);
-    });
-
-    testWidgets('AtchaLottie plays the animation otherwise', (tester) async {
-      await tester.pumpWidget(
-        host(const AtchaLottie(AtchaAnimation.heart, size: 40)),
-      );
-      expect(find.byType(LottieBuilder), findsOneWidget);
-      expect(tester.getSize(find.byType(AtchaLottie)), const Size(40, 40));
-    });
+    // 1.0.7: no Lottie any more; every moment is its static 3D object.
+    for (final reduceMotion in [true, false]) {
+      testWidgets('AtchaLottie draws its 3D object (reduced motion: '
+          '$reduceMotion)', (tester) async {
+        await tester.pumpWidget(
+          host(
+            const AtchaLottie(AtchaAnimation.partyPopper, size: 40),
+            reduceMotion: reduceMotion,
+          ),
+        );
+        final glyph = tester.widget<ObjectGlyph>(find.byType(ObjectGlyph));
+        expect(glyph.object, AtchaObject.partyPopper);
+        expect(tester.getSize(find.byType(AtchaLottie)), const Size(40, 40));
+      });
+    }
 
     testWidgets('AtchaScene keeps its aspect ratio before it loads', (
       tester,
@@ -293,12 +264,12 @@ void main() {
     final fluent = entries.where(
       (e) => e.packages.contains('Fluent Emoji (Microsoft)'),
     );
-    final noto = entries.where(
-      (e) => e.packages.contains('Noto Emoji Animation (Google)'),
-    );
     expect(fluent, hasLength(1));
-    expect(noto, hasLength(1));
     expect(fluentEmojiLicense, contains('MIT License'));
-    expect(notoEmojiAnimationAttribution, contains('CC BY 4.0'));
+    // No Lottie files ship since 1.0.7, so no Noto attribution either.
+    expect(
+      entries.where((e) => e.packages.contains('Noto Emoji Animation (Google)')),
+      isEmpty,
+    );
   });
 }

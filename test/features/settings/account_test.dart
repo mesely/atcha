@@ -390,10 +390,9 @@ void main() {
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        expect(
-          find.text('Kapattın. Açarsan flörtöz sorular yeniden gelir.'),
-          findsOneWidget,
-        );
+        // The partner's choice is never shown (the old explainer line went
+        // with the 1.0.5 settings simplification).
+        expect(find.textContaining('Partnerin'), findsNothing);
         await tester.ensureVisible(find.text('Flörtöz sorular'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Flörtöz sorular'));

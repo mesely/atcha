@@ -1,40 +1,31 @@
 import 'package:flutter/widgets.dart';
-import 'package:lottie/lottie.dart';
 
 import 'atcha_object.dart';
 import 'object_glyph.dart';
 
-/// Google Noto animated emoji (Lottie, CC BY 4.0) for reactions and
-/// celebration moments. Attribution: `docs/assets.md` and the in-app
-/// licenses page ([registerArtLicenses]).
+/// Reactions and celebration moments, drawn as their static Fluent 3D
+/// objects. (Until 1.0.4 these played Noto Lottie animations; the app moved
+/// to calm static objects and 1.0.7 dropped the unused Lottie files.)
 enum AtchaAnimation {
-  heart('heart', '2764_fe0f', AtchaObject.redHeart),
-  sparkles('sparkles', '2728', AtchaObject.sparkles),
-  partyPopper('party_popper', '1f389', AtchaObject.partyPopper),
-  smilingHearts('smiling_hearts', '1f970', AtchaObject.smilingFaceWithHearts),
-  openMouth('open_mouth', '1f62e', AtchaObject.faceWithOpenMouth),
-  thinking('thinking', '1f914', AtchaObject.thinkingFace),
-  speechBalloon('speech_balloon', '1f4ac', AtchaObject.speechBalloon),
-  clapping('clapping', '1f44f', AtchaObject.clappingHands),
-  fire('fire', '1f525', AtchaObject.fire),
-  hugging('hugging', '1f917', AtchaObject.huggingFace),
-  hourglass('hourglass', '23f3', AtchaObject.hourglass),
-  raisingHands('raising_hands', '1f64c', AtchaObject.raisingHands),
-  loveLetter('love_letter', '1f48c', AtchaObject.loveLetter),
-  glowingStar('glowing_star', '1f31f', AtchaObject.glowingStar);
+  heart(AtchaObject.redHeart),
+  sparkles(AtchaObject.sparkles),
+  partyPopper(AtchaObject.partyPopper),
+  smilingHearts(AtchaObject.smilingFaceWithHearts),
+  openMouth(AtchaObject.faceWithOpenMouth),
+  thinking(AtchaObject.thinkingFace),
+  speechBalloon(AtchaObject.speechBalloon),
+  clapping(AtchaObject.clappingHands),
+  fire(AtchaObject.fire),
+  hugging(AtchaObject.huggingFace),
+  hourglass(AtchaObject.hourglass),
+  raisingHands(AtchaObject.raisingHands),
+  loveLetter(AtchaObject.loveLetter),
+  glowingStar(AtchaObject.glowingStar);
 
-  const AtchaAnimation(this.file, this.codepoint, this.fallback);
+  const AtchaAnimation(this.fallback);
 
-  /// File stem in `assets/art/lottie/`.
-  final String file;
-
-  /// Unicode sequence the Noto source is published under.
-  final String codepoint;
-
-  /// The static 3D object shown when animations are disabled.
+  /// The static 3D object drawn for this moment.
   final AtchaObject fallback;
-
-  String get assetPath => 'assets/art/lottie/$file.json';
 
   /// Animation for a reaction kind (`heart`, `me_too`, `didnt_know`,
   /// `lets_talk`). Falls back to [heart].
@@ -47,31 +38,18 @@ enum AtchaAnimation {
       };
 }
 
-/// Plays an [AtchaAnimation].
-///
-/// Honors reduced motion: when `MediaQuery.disableAnimations` is set it
-/// shows the matching static 3D object instead. While the composition loads
-/// it keeps its size and stays empty, so layouts don't jump.
+/// Draws an [AtchaAnimation] as its static 3D object (same size with or
+/// without reduced motion).
 class AtchaLottie extends StatelessWidget {
   const AtchaLottie(
     this.animation, {
     super.key,
     this.size = 48,
-    this.repeat = true,
-    this.controller,
-    this.onLoaded,
     this.semanticLabel,
   });
 
   final AtchaAnimation animation;
   final double size;
-
-  /// Loops when true; plays once otherwise. Ignored with a [controller].
-  final bool repeat;
-
-  /// Drive the animation yourself (for example, play once on a reveal).
-  final Animation<double>? controller;
-  final void Function(LottieComposition)? onLoaded;
 
   /// Without a label the animation is decorative and excluded from
   /// semantics.

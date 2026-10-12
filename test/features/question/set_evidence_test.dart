@@ -76,12 +76,13 @@ void main() {
         find.text('Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'),
       );
       await tester.pumpAndSettle();
-      expect(find.text('KISACA'), findsOneWidget);
-      expect(find.text('NASIL YARDIM EDİYOR'), findsOneWidget);
-      await tester.ensureVisible(find.text('Makaleyi aç'));
+      // 1.0.5 (23): no section headers; the italic citation is the link.
+      expect(find.text('KISACA'), findsNothing);
+      expect(find.text('Anladım'), findsOneWidget);
+      final citation = find.byKey(const ValueKey('strengthen-citation'));
+      await tester.ensureVisible(citation);
       await tester.pumpAndSettle();
-      expect(find.text('Reis & Shaver (1988)'), findsOneWidget);
-      await tester.tap(find.text('Makaleyi aç'));
+      await tester.tap(citation);
       await tester.pumpAndSettle();
       expect(launches.single.method, 'launch');
       final arguments = (launches.single.arguments as Map)

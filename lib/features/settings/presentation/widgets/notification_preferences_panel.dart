@@ -12,7 +12,11 @@ import '../settings_providers.dart';
 /// The same account preferences in Settings and the permission detail page.
 /// Reading this panel never writes defaults over an existing opt-out.
 class NotificationPreferencesPanel extends ConsumerStatefulWidget {
-  const NotificationPreferencesPanel({super.key});
+  const NotificationPreferencesPanel({super.key, this.showPermission = true});
+
+  /// The permission row (allow / turned off). Off on the permission page,
+  /// which has its own permission card (it showed twice before 1.0.7).
+  final bool showPermission;
   @override
   ConsumerState<NotificationPreferencesPanel> createState() => _PanelState();
 }
@@ -61,14 +65,16 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (ref.watch(pushPermissionProvider).value ==
-            PushPermission.notDetermined)
+        if (widget.showPermission &&
+            ref.watch(pushPermissionProvider).value ==
+                PushPermission.notDetermined)
           AtchaButton.secondary(
             label: l10n.settingsPushAllow,
             loading: _authorizing,
             onPressed: _allow,
           ),
-        if (ref.watch(pushPermissionProvider).value == PushPermission.denied)
+        if (widget.showPermission &&
+            ref.watch(pushPermissionProvider).value == PushPermission.denied)
           AtchaListTile(
             title: l10n.settingsPushDenied,
             value: 'Ayarları aç',

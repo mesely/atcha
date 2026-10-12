@@ -14,9 +14,6 @@ void registerArtLicenses() {
     yield const LicenseEntryWithLineBreaks([
       'Fluent Emoji (Microsoft)',
     ], fluentEmojiLicense);
-    yield const LicenseEntryWithLineBreaks([
-      'Noto Emoji Animation (Google)',
-    ], notoEmojiAnimationAttribution);
   });
 }
 
@@ -48,14 +45,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE''';
 
-/// The animated emoji in `assets/art/lottie/`.
-const notoEmojiAnimationAttribution = '''
-Animated emoji: Noto Emoji Animation by Google
-(https://googlefonts.github.io/noto-emoji-animation/), licensed under
-Creative Commons Attribution 4.0 International (CC BY 4.0,
-https://creativecommons.org/licenses/by/4.0/). The animation files are used
-unmodified.
-
-Used: red heart, sparkles, party popper, smiling face with hearts, face with
-open mouth, thinking face, speech balloon, clapping hands, fire, hugging face,
-hourglass not done, raising hands, love letter, glowing star.''';

@@ -64,11 +64,11 @@ void main() {
     }
     expect(accepted.values.map((e) => e['sha256']).toSet().length, 20);
     expect(
-      File('assets/atcha/catalog/conversation_red.jpeg').existsSync(),
+      File('assets/atcha/catalog/conversation_red.webp').existsSync(),
       isTrue,
     );
     expect(
-      File('assets/atcha/catalog/conversation_sun.jpeg').existsSync(),
+      File('assets/atcha/catalog/conversation_sun.webp').existsSync(),
       isTrue,
     );
   });

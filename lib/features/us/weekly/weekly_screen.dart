@@ -26,7 +26,8 @@ String weekTitle(BuildContext c, Object? title, [String fallback = '']) {
   return '${title[Localizations.localeOf(c).languageCode] ?? title['tr'] ?? fallback}';
 }
 
-// Use the untouched masters: background keying erased parts of the glass forms.
+// The untouched masters (background keying erased parts of the glass forms),
+// re-encoded at 1080 px (1.0.7: 3.1 MB of 2048 px JPEG → ~0.1 MB).
 class _WeeklyArt extends StatelessWidget {
   const _WeeklyArt();
   @override
@@ -35,7 +36,7 @@ class _WeeklyArt extends StatelessWidget {
     child: AspectRatio(
       aspectRatio: 1.5,
       child: Image.asset(
-        'assets/atcha/connected/connected_moment_original_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.jpeg',
+        'assets/art/backdrops/weekly_moment_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp',
         width: double.infinity,
         fit: BoxFit.cover,
         cacheWidth: 720,

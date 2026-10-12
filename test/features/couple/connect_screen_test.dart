@@ -122,7 +122,7 @@ void main() {
     await settle(tester);
     expect(router.state.uri.path, Routes.connected);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(
       fakes.analytics.names.where((e) => e == AnalyticsEvent.partnerConnected),
       hasLength(1),

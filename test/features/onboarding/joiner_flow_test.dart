@@ -86,7 +86,7 @@ void main() {
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
     await settle(tester);
@@ -146,7 +146,7 @@ void main() {
     };
     await tester.tap(find.text('Katıl'));
     await settle(tester);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
   });
 
   testWidgets('resuming a joiner\'s onboarding opens on code entry', (

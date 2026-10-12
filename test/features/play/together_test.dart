@@ -2,6 +2,7 @@ import 'package:atcha/core/realtime/couple_pulse.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/inbox/data/inbox_repository.dart';
 import 'package:atcha/features/inbox/presentation/inbox_screen.dart';
+import 'package:atcha/features/inbox/presentation/widgets/together_row.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/domain/together.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,8 +92,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Birlikte devam edin'), findsOneWidget);
-      expect(find.text('Beni Ne Kadar Tanıyorsun?'), findsWidgets);
+      // The rows stand on their own (no "Birlikte devam edin" header since
+      // the 1.0.4 inbox).
+      expect(find.byType(TogetherRow), findsOneWidget);
       expect(find.textContaining('başlattı · Sıra sende'), findsOneWidget);
       // No database-style metadata.
       expect(find.textContaining('/5'), findsNothing);
@@ -113,7 +115,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Birlikte devam edin'), findsNothing);
+      expect(find.byType(TogetherRow), findsNothing);
 
       final container = ProviderScope.containerOf(
         tester.element(find.byType(InboxScreen)),
@@ -123,14 +125,14 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.text('Birlikte devam edin'), findsOneWidget);
+      expect(find.byType(TogetherRow), findsOneWidget);
 
       play.summaries = [_round('r2', mine: 5, partner: 5, done: true)];
       container.read(pulseVersionsProvider.notifier).bump(PulseTopic.sessions);
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.text('Birlikte devam edin'), findsNothing);
+      expect(find.byType(TogetherRow), findsNothing);
     });
   });
 }

@@ -10,6 +10,7 @@ import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/us/data/us_repository.dart';
 import 'package:atcha/features/us/presentation/us_screen.dart';
+import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -58,7 +59,39 @@ List<Override> usOverrides({
   savedItemsRepositoryProvider.overrideWithValue(
     saved ?? FakeSavedItemsRepository(items: BizFixtures.savedItems()),
   ),
+  weeklyRepositoryProvider.overrideWithValue(FakeWeeklyRepository()),
 ];
+
+/// A calm, ordinary week for the Biz weekly card.
+class FakeWeeklyRepository implements WeeklyRepository {
+  FakeWeeklyRepository({this.week = const {}});
+
+  final Map<String, Object?> week;
+
+  @override
+  Future<WeeklyOverview> overview() async => WeeklyOverview({
+    'current': {
+      'week_start': '2026-09-28',
+      'answered_together': 5,
+      'same': 3,
+      'different': 1,
+      'games': 2,
+      'journeys': 0,
+      'days': const [],
+      'formats': const [],
+      'topics': const [],
+      ...week,
+    },
+    'history': const [],
+  });
+
+  @override
+  Future<WeekSummary> report(String id) async =>
+      (await overview()).current;
+
+  @override
+  Future<void> consent(bool enabled) async {}
+}
 
 /// Pumps [UsScreen] (or [child]) with the given overrides.
 Future<void> pumpUs(

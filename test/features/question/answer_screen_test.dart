@@ -369,19 +369,10 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Bu soru neden burada?'));
     await settle(tester);
-    expect(find.text('İyi haberi büyütmek'), findsOneWidget);
+    // Since 1.0.5 the sheet is the construct in plain words and its one
+    // source; no title, no reviewer line.
     expect(find.textContaining('Gable'), findsOneWidget);
-    expect(
-      find.text('Bu soru klinik bir test değildir; puan ya da sonuç üretmez.'),
-      findsOneWidget,
-    );
     // No reviewer was recorded, so none is claimed.
-    expect(
-      find.text(
-        'Atcha içerik ekibi hazırladı. Henüz bir uzman incelemesinden geçmedi.',
-      ),
-      findsOneWidget,
-    );
     expect(find.textContaining('İnceleyen'), findsNothing);
     expect(env.analytics.names, contains(AnalyticsEvent.whyThisQuestionOpened));
   });

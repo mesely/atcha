@@ -84,7 +84,7 @@ void main() {
     expect(fakes.couple.accepted, ['H3LALX9Q']);
     expect(router.state.uri.path, Routes.connected);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
     await settle(tester);

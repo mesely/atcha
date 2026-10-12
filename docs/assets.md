@@ -11,7 +11,7 @@ sources:
 | Source | Where | License | Count |
 |---|---|---|---|
 | Microsoft Fluent Emoji, 3D style | `assets/art/objects/*.png` | MIT | 99 |
-| Google Noto Emoji Animation (Lottie) | `assets/art/lottie/*.json` | CC BY 4.0 | 14 |
+| ~~Google Noto Emoji Animation (Lottie)~~ | removed in 1.0.7 (unused; reactions draw the Fluent 3D objects) | — | 0 |
 | Original ATCHA illustrations (two-circle motif) | `assets/art/scenes/*.svg`, `assets/art/textures/grain.png` | Project-owned | 26 + 1 |
 
 Both third-party licenses are registered in the app's license registry by

@@ -86,7 +86,7 @@ void main() {
       await tester.pump(PartnerConnectedMoment.sequence);
       expect(haptics, 1, reason: 'only once');
       expect(find.text('Bağlandınız.'), findsOneWidget);
-      expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+      expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
       expect(find.text('1 EKİM 2026'), findsOneWidget);
       expect(find.bySemanticsLabel('Selman ve Hilal'), findsOneWidget);
     });

@@ -36,13 +36,15 @@ void main() {
   const variants = AtchaThemeVariant.values;
 
   group('semantic map', () {
-    test('IDs 1–80 each belong to exactly one concept and theme', () {
-      expect(byId.keys.toSet(), {for (var i = 1; i <= 80; i++) i});
+    // The library grows (80 in 1.0.4, 104 since 1.0.5); IDs stay contiguous.
+    final count = byId.length;
+    test('IDs 1–N each belong to exactly one concept and theme', () {
+      expect(byId.keys.toSet(), {for (var i = 1; i <= count; i++) i});
       final ids = [
         for (final a in AtchaArtwork.values) ...[a.redId, a.sunId],
       ];
-      expect(ids.length, 80);
-      expect(ids.toSet(), {for (var i = 1; i <= 80; i++) i});
+      expect(ids.length, count);
+      expect(ids.toSet(), {for (var i = 1; i <= count; i++) i});
       for (final a in AtchaArtwork.values) {
         expect(a.redId.isOdd, isTrue, reason: '$a: BORDO IDs are odd');
       }
@@ -98,7 +100,7 @@ void main() {
           ),
       });
       // ignore: avoid_print
-      print('art library: ${built.length}/80 built');
+      print('art library: ${built.length}/${byId.length} built');
     });
 
     test(
@@ -132,6 +134,8 @@ void main() {
                 .whereType<File>()
                 .map((f) => f.path.replaceAll(r'\', '/'))
                 .where((p) => !p.endsWith('/.gitkeep'))
+                // The scene catalog has its own manifests and tests.
+                .where((p) => !p.startsWith('assets/atcha/catalog/'))
                 .toSet()
           : <String>{};
       expect(onDisk, atchaArtworkSizes.keys.toSet());
@@ -191,7 +195,7 @@ void main() {
         if ((e['id'] as int) > 56) {
           expect(
             file,
-            matches(RegExp(r'^(date|guide)_[a-z_]+_(bordo|gunes)\.png$')),
+            matches(RegExp(r'^(date|guide|topic)_[a-z_]+_(bordo|gunes)\.png$|^[a-z0-9_]+_(bordo|gunes)\.jpeg$')),
           );
           continue;
         }

@@ -122,6 +122,7 @@ Deno.test('push-dispatch: renders localized copy from kind + first name; data is
     'targetId',
     'targetType',
     'token',
+    'weekStats',
   ]);
   assertEquals(repo.sent.sort(), [1, 2]);
 });

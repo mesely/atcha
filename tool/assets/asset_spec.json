@@ -1479,6 +1479,336 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/games/duel_sun.webp"
+  },
+  {
+   "id": 105,
+   "twin": 106,
+   "key": "custom_question",
+   "theme": "red",
+   "category": "today",
+   "name": "custom_question",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/custom_question_red.webp"
+  },
+  {
+   "id": 106,
+   "twin": 105,
+   "key": "custom_question",
+   "theme": "sun",
+   "category": "today",
+   "name": "custom_question",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/custom_question_sun.webp"
+  },
+  {
+   "id": 107,
+   "twin": 108,
+   "key": "topic_romance",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_romance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_romance_red.webp"
+  },
+  {
+   "id": 108,
+   "twin": 107,
+   "key": "topic_romance",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_romance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_romance_sun.webp"
+  },
+  {
+   "id": 109,
+   "twin": 110,
+   "key": "topic_family",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_family",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_family_red.webp"
+  },
+  {
+   "id": 110,
+   "twin": 109,
+   "key": "topic_family",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_family",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_family_sun.webp"
+  },
+  {
+   "id": 111,
+   "twin": 112,
+   "key": "topic_memories",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_memories",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_memories_red.webp"
+  },
+  {
+   "id": 112,
+   "twin": 111,
+   "key": "topic_memories",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_memories",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_memories_sun.webp"
+  },
+  {
+   "id": 113,
+   "twin": 114,
+   "key": "topic_future",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_future",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_future_red.webp"
+  },
+  {
+   "id": 114,
+   "twin": 113,
+   "key": "topic_future",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_future",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_future_sun.webp"
+  },
+  {
+   "id": 115,
+   "twin": 116,
+   "key": "topic_trust",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_trust",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_trust_red.webp"
+  },
+  {
+   "id": 116,
+   "twin": 115,
+   "key": "topic_trust",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_trust",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_trust_sun.webp"
+  },
+  {
+   "id": 117,
+   "twin": 118,
+   "key": "topic_home",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_home",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_home_red.webp"
+  },
+  {
+   "id": 118,
+   "twin": 117,
+   "key": "topic_home",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_home",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_home_sun.webp"
+  },
+  {
+   "id": 119,
+   "twin": 120,
+   "key": "topic_fun",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_fun",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_fun_red.webp"
+  },
+  {
+   "id": 120,
+   "twin": 119,
+   "key": "topic_fun",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_fun",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_fun_sun.webp"
+  },
+  {
+   "id": 121,
+   "twin": 122,
+   "key": "topic_talk",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_talk",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_talk_red.webp"
+  },
+  {
+   "id": 122,
+   "twin": 121,
+   "key": "topic_talk",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_talk",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_talk_sun.webp"
+  },
+  {
+   "id": 123,
+   "twin": 124,
+   "key": "topic_money",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_money",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_money_red.webp"
+  },
+  {
+   "id": 124,
+   "twin": 123,
+   "key": "topic_money",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_money",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_money_sun.webp"
+  },
+  {
+   "id": 125,
+   "twin": 126,
+   "key": "topic_distance",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_distance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_distance_red.webp"
+  },
+  {
+   "id": 126,
+   "twin": 125,
+   "key": "topic_distance",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_distance",
+   "purpose": "Atcha HS 1.0.5 (23) Today topic / custom question art, Gemini web.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_distance_sun.webp"
   }
  ]
 }

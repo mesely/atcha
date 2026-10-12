@@ -101,7 +101,8 @@ void main() {
     await tester.tap(find.text('Tamam'));
     await settle(tester);
     expect(find.text('1 Ekim 2025'), findsOneWidget);
-    expect(find.text('365 gün'), findsOneWidget);
+    // Inclusive since 1.0.4: the first day counts as day 1.
+    expect(find.text('366 gün'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
     await settle(tester);
@@ -155,7 +156,7 @@ void main() {
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
     final connected = fakes.analytics.events.where(
       (e) => e.$1 == AnalyticsEvent.partnerConnected,
@@ -198,7 +199,7 @@ void main() {
     await tester.pump(const Duration(seconds: 15));
     await settle(tester);
     expect(find.text('Bağlandınız.'), findsOneWidget);
-    expect(find.text('1.236 gündür birliktesiniz.'), findsOneWidget);
+    expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(
       fakes.analytics.events
           .where((e) => e.$1 == AnalyticsEvent.partnerConnected)
