@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../design/design.dart';
+import '../../l10n/locale_registry.dart';
 import 'clock.dart';
 
 /// Persisted event time only. One shared minute timer while labels are visible.
@@ -25,25 +26,23 @@ final activityMinuteProvider = StreamProvider.autoDispose<DateTime>((ref) {
   return stream.stream;
 });
 
+/// "Az önce", "3 dk önce", "Dün"… in [locale] (a registry tag), then the
+/// date itself after a week.
 String relativeActivityTime(DateTime at, DateTime now, {String locale = 'tr'}) {
+  final l10n = l10nForTag(locale);
   final elapsed = now.difference(at);
-  final tr = locale.startsWith('tr');
-  if (elapsed.inMinutes < 1) return tr ? 'Az önce' : 'Just now';
-  if (elapsed.inMinutes < 60) {
-    return tr ? '${elapsed.inMinutes} dk önce' : '${elapsed.inMinutes} min ago';
-  }
+  if (elapsed.inMinutes < 1) return l10n.timeJustNow;
+  if (elapsed.inMinutes < 60) return l10n.timeMinutesAgo(elapsed.inMinutes);
   final local = at.toLocal(), today = now.toLocal();
   final days = DateTime(
     today.year,
     today.month,
     today.day,
   ).difference(DateTime(local.year, local.month, local.day)).inDays;
-  if (days == 1) return tr ? 'Dün' : 'Yesterday';
-  if (elapsed.inHours < 24) {
-    return tr ? '${elapsed.inHours} saat önce' : '${elapsed.inHours} hr ago';
-  }
-  if (days < 7) return tr ? '$days gün önce' : '$days days ago';
-  return DateFormat.MMMd(locale).format(local);
+  if (days == 1) return l10n.timeYesterday;
+  if (elapsed.inHours < 24) return l10n.timeHoursAgo(elapsed.inHours);
+  if (days < 7) return l10n.timeDaysAgo(days);
+  return DateFormat.MMMd(l10n.localeName).format(local);
 }
 
 class RelativeActivityLabel extends ConsumerWidget {
@@ -60,7 +59,7 @@ class RelativeActivityLabel extends ConsumerWidget {
         relativeActivityTime(
           at,
           now,
-          locale: Localizations.localeOf(context).languageCode,
+          locale: Localizations.localeOf(context).toLanguageTag(),
         ),
       ].join(' · '),
       style: context.type.footnote.copyWith(

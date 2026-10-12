@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
+import '../../../../l10n/locale_registry.dart';
 
 /// Where the two of you are with one of Today's three things.
 enum TodayStep {
@@ -22,43 +23,28 @@ bool todayAllDone(List<TodayStep> steps) =>
 /// when all three are still open (the cards already say so).
 String? todaySummary(
   List<TodayStep> steps, {
-  bool english = false,
+  String language = 'tr',
   String? partnerName,
 }) {
-  if (todayAllDone(steps)) {
-    return english
-        ? "You finished today's activities."
-        : 'Bugünün etkinliklerini tamamladınız.';
-  }
+  final l10n = l10nForTag(language);
+  if (todayAllDone(steps)) return l10n.todaySummaryAllDone;
   final left = [
     for (var i = 0; i < steps.length; i++)
       if (steps[i] == TodayStep.open) i,
   ];
   if (left.isEmpty) {
     // Your part is done; the day is complete only when theirs is too.
-    final name = partnerName ?? (english ? 'your partner' : 'Partnerin');
-    return english
-        ? 'You finished your part. Waiting for $name.'
-        : 'Senin tarafın tamam, $name bekleniyor.';
-  }
-  if (english) {
-    return switch (left.join(',')) {
-      '0' => 'Today’s question is waiting for you.',
-      '1' => 'Today’s quiz is waiting for you.',
-      '2' => 'The game is waiting for you.',
-      '1,2' => 'Answer the quiz and play the game.',
-      '0,1' => 'Today’s question and quiz are waiting for you.',
-      '0,2' => 'Today’s question and game are waiting for you.',
-      _ => null,
-    };
+    return l10n.todaySummaryWaitingFor(
+      partnerName ?? l10n.todaySummaryPartnerFallback,
+    );
   }
   return switch (left.join(',')) {
-    '0' => 'Günün sorusu sizi bekliyor.',
-    '1' => 'Bugünün quiz’i sizi bekliyor.',
-    '2' => 'Oyun sizi bekliyor.',
-    '1,2' => 'Quiz ve oyunu cevaplayın.',
-    '0,1' => 'Günün sorusu ve quiz sizi bekliyor.',
-    '0,2' => 'Günün sorusu ve oyun sizi bekliyor.',
+    '0' => l10n.todaySummaryQuestion,
+    '1' => l10n.todaySummaryQuiz,
+    '2' => l10n.todaySummaryGame,
+    '1,2' => l10n.todaySummaryQuizAndGame,
+    '0,1' => l10n.todaySummaryQuestionAndQuiz,
+    '0,2' => l10n.todaySummaryQuestionAndGame,
     _ => null,
   };
 }
@@ -71,7 +57,7 @@ class TodayProgressLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = todaySummary(
       steps,
-      english: Localizations.localeOf(context).languageCode == 'en',
+      language: Localizations.localeOf(context).toLanguageTag(),
       partnerName: partnerName,
     );
     if (text == null) return const SizedBox.shrink();

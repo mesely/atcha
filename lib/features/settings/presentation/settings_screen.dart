@@ -23,6 +23,7 @@ import '../data/export_sharer.dart';
 import '../data/settings_repository.dart';
 import 'profile_screen.dart';
 import 'settings_providers.dart';
+import 'widgets/language_tile.dart';
 import 'widgets/notification_preferences_panel.dart';
 import 'widgets/settings_parts.dart';
 
@@ -250,15 +251,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         gap(),
         const ThemeChoice(),
+        const SizedBox(height: AtchaSpace.md),
+        const LanguageTile(),
         gap(),
         AtchaListGroup(
           title: l10n.settingsSectionQuestions,
           children: [
             AtchaListTile(
               leading: AtchaIcons.sparkle,
-              title: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Topics & preferences'
-                  : 'Konular ve tercihler',
+              title: context.l10n.settingsTopicsPreferences,
               onPressed: () => context.push(Routes.personalization),
             ),
             AtchaSwitchTile(
@@ -317,23 +318,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             AtchaListTile(
               leading: AtchaIcons.chat,
-              title: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Support'
-                  : 'Destek',
+              title: context.l10n.settingsSupport,
               onPressed: () => showAtchaBottomSheet<void>(
                 context,
-                title: 'Destek',
+                title: context.l10n.settingsSupport,
                 builder: (c) => Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.',
+                      c.l10n.settingsSupportReveal,
                       style: c.type.body.copyWith(color: c.inkSecondary),
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.',
+                      c.l10n.settingsSupportControls,
                       style: c.type.body.copyWith(color: c.inkSecondary),
                     ),
                   ],
@@ -378,14 +377,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             AtchaListTile(
               leading: AtchaIcons.heart,
-              title: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Thanks'
-                  : 'Teşekkür',
+              title: context.l10n.settingsThanks,
               onPressed: () => showAtchaBottomSheet<void>(
                 context,
-                title: 'Teşekkür',
+                title: context.l10n.settingsThanks,
                 builder: (c) => Text(
-                  'Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.',
+                  c.l10n.settingsThanksBody,
                   style: c.type.body.copyWith(color: c.ink),
                 ),
               ),

@@ -373,7 +373,6 @@ class _Recap extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final type = context.type;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final locale = Localizations.localeOf(context).toLanguageTag();
     final summary = detail.summary;
     final day = summary.day;
@@ -461,7 +460,7 @@ class _Recap extends ConsumerWidget {
                                       const SizedBox(width: AtchaSpace.sm),
                                       Expanded(
                                         child: Text(
-                                          en ? 'What you said to each other' : 'O gün birbirinize yazdıklarınız',
+                                          context.l10n.threadWhatSaidEachOther,
                                           style: type.subhead.copyWith(
                                             color: colors.textSecondary,
                                             fontStyle: FontStyle.italic,

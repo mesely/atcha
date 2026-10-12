@@ -5,8 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,7 +100,13 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('tr'),
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('pt'),
+    Locale('pt', 'BR'),
+    Locale('uk'),
   ];
 
   /// No description provided for @appName.
@@ -6223,6 +6234,1176 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevap'**
   String get historyAnswerLabel;
+
+  /// No description provided for @duelDuelWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Düellosu'**
+  String get duelDuelWeek;
+
+  /// No description provided for @duelDuelWeek2.
+  ///
+  /// In tr, this message translates to:
+  /// **'HAFTANIN DÜELLOSU'**
+  String get duelDuelWeek2;
+
+  /// No description provided for @duelOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} seçenek'**
+  String duelOptions(int count);
+
+  /// No description provided for @duelAreBothHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de buradasınız'**
+  String get duelAreBothHere;
+
+  /// No description provided for @duelJoinedWaitingFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen katıldın · {partner} bekleniyor'**
+  String duelJoinedWaitingFor(String partner);
+
+  /// No description provided for @duelJoinedWaitingFor2.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} katıldı · seni bekliyor'**
+  String duelJoinedWaitingFor2(String partner);
+
+  /// No description provided for @duelWaitingForBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bekleniyor'**
+  String get duelWaitingForBoth;
+
+  /// No description provided for @duelDuelStartsWhenAre.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.'**
+  String get duelDuelStartsWhenAre;
+
+  /// No description provided for @duelAgree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlaştınız'**
+  String get duelAgree;
+
+  /// No description provided for @duelDifferPickAgainUntil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı seçtiniz: sen “{value}”, {partner} “{value2}”. Anlaşana kadar yeniden seçin.'**
+  String duelDifferPickAgainUntil(String value, String partner, String value2);
+
+  /// No description provided for @duelChoosing.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} seçiyor…'**
+  String duelChoosing(String partner);
+
+  /// No description provided for @duelPickedTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} seçti, sıra sende'**
+  String duelPickedTurn(String partner);
+
+  /// No description provided for @duelBothPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de seçin'**
+  String get duelBothPick;
+
+  /// No description provided for @duelLeaderStays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lider devam eder'**
+  String get duelLeaderStays;
+
+  /// No description provided for @duelLeaderWins.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lider · {count} galibiyet'**
+  String duelLeaderWins(int count);
+
+  /// No description provided for @duelLeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lider'**
+  String get duelLeader;
+
+  /// No description provided for @duelOr.
+  ///
+  /// In tr, this message translates to:
+  /// **'ya da'**
+  String get duelOr;
+
+  /// No description provided for @duelChallenger.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rakip'**
+  String get duelChallenger;
+
+  /// No description provided for @duelPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin seçimin'**
+  String get duelPick;
+
+  /// No description provided for @duelSharedChampion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak şampiyonunuz'**
+  String get duelSharedChampion;
+
+  /// No description provided for @duelNewDuelArrivesOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni düello pazartesi geliyor.'**
+  String get duelNewDuelArrivesOn;
+
+  /// No description provided for @duelNewTopicEveryWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.'**
+  String get duelNewTopicEveryWeek;
+
+  /// No description provided for @duelNotificationSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerDative} bildirim gönderildi'**
+  String duelNotificationSent(String partner, String partnerDative);
+
+  /// No description provided for @duelInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerAccusative} davet et'**
+  String duelInvite(String partner, String partnerAccusative);
+
+  /// No description provided for @soloText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get soloText;
+
+  /// No description provided for @soloPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin'**
+  String get soloPartner;
+
+  /// No description provided for @soloNoQuestionsYet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdilik soru yok'**
+  String get soloNoQuestionsYet;
+
+  /// No description provided for @soloNothingLeftForThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.'**
+  String get soloNothingLeftForThis;
+
+  /// No description provided for @soloStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get soloStart;
+
+  /// No description provided for @soloOnOnePhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'TEK TELEFONDA'**
+  String get soloOnOnePhone;
+
+  /// No description provided for @soloOneAnswersThenHands.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.'**
+  String get soloOneAnswersThenHands;
+
+  /// No description provided for @soloFirstPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk oynayan'**
+  String get soloFirstPlayer;
+
+  /// No description provided for @soloSecondPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinci oynayan'**
+  String get soloSecondPlayer;
+
+  /// No description provided for @soloIAmReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ben {second}, hazırım'**
+  String soloIAmReady(String second);
+
+  /// No description provided for @soloHandPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu {secondDative} ver'**
+  String soloHandPhone(String second, String secondDative);
+
+  /// No description provided for @soloSAnswersStayClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{firstGenitive} cevapları kapalı; ikiniz de bitirince birlikte açılacak.'**
+  String soloSAnswersStayClosed(String first, String firstGenitive);
+
+  /// No description provided for @soloNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get soloNext;
+
+  /// No description provided for @soloFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get soloFinish;
+
+  /// No description provided for @soloSTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'SIRA {player}'**
+  String soloSTurn(String player);
+
+  /// No description provided for @soloDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get soloDone;
+
+  /// No description provided for @soloAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'İKİNİZİN CEVAPLARI'**
+  String get soloAnswers;
+
+  /// No description provided for @soloOncePartnerLinksFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin kendi telefonundan bağlanınca her gün yeni sorular, mühürlü cevaplar ve ortak Geçmiş açılır. Bu tur da Geçmiş\'inize geçer.'**
+  String get soloOncePartnerLinksFrom;
+
+  /// No description provided for @soloInvitePartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerini davet et'**
+  String get soloInvitePartner;
+
+  /// No description provided for @soloPlayOnOnePhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek telefonda oynayın'**
+  String get soloPlayOnOnePhone;
+
+  /// No description provided for @soloSideBySideTake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yan yanayken sırayla cevaplayın; sonda birlikte açılsın.'**
+  String get soloSideBySideTake;
+
+  /// No description provided for @checkinCloseness.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlık'**
+  String get checkinCloseness;
+
+  /// No description provided for @checkinSupport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Destek'**
+  String get checkinSupport;
+
+  /// No description provided for @checkinTalking.
+  ///
+  /// In tr, this message translates to:
+  /// **'İletişim'**
+  String get checkinTalking;
+
+  /// No description provided for @checkinTimeTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte zaman'**
+  String get checkinTimeTogether;
+
+  /// No description provided for @checkinFun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eğlence'**
+  String get checkinFun;
+
+  /// No description provided for @checkinSaveMyHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalplerimi kaydet'**
+  String get checkinSaveMyHearts;
+
+  /// No description provided for @checkinOptionalFiveThemesFew.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsteğe bağlı: beş başlık, birkaç kalp. Partnerin de doldurunca birbirinizinkini görürsünüz.'**
+  String get checkinOptionalFiveThemesFew;
+
+  /// No description provided for @checkinFillIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doldur'**
+  String get checkinFillIn;
+
+  /// No description provided for @checkinNotThisMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay değil'**
+  String get checkinNotThisMonth;
+
+  /// No description provided for @checkinBothDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de doldurdunuz.'**
+  String get checkinBothDone;
+
+  /// No description provided for @checkinHeartsAreSavedThey.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.'**
+  String get checkinHeartsAreSavedThey;
+
+  /// No description provided for @checkinChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get checkinChange;
+
+  /// No description provided for @checkinHowAreWe.
+  ///
+  /// In tr, this message translates to:
+  /// **'BU AY NASILIZ'**
+  String get checkinHowAreWe;
+
+  /// No description provided for @checkinLeftRightPartnerWorth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “{topic}”.'**
+  String checkinLeftRightPartnerWorth(String topic);
+
+  /// No description provided for @heartsTapHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalplere dokun'**
+  String get heartsTapHearts;
+
+  /// No description provided for @heartsHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kalp'**
+  String heartsHearts(int count);
+
+  /// No description provided for @heartsNoHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalp yok'**
+  String get heartsNoHearts;
+
+  /// No description provided for @heartsNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiç'**
+  String get heartsNone;
+
+  /// No description provided for @heartsText.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kalp'**
+  String heartsText(int count);
+
+  /// No description provided for @heartsMostImportantAtTop.
+  ///
+  /// In tr, this message translates to:
+  /// **'En önemlisi en üstte'**
+  String get heartsMostImportantAtTop;
+
+  /// No description provided for @heartsMoveUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yukarı taşı'**
+  String get heartsMoveUp;
+
+  /// No description provided for @heartsMoveDown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşağı taşı'**
+  String get heartsMoveDown;
+
+  /// No description provided for @heartsThisMyOrder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamam bu'**
+  String get heartsThisMyOrder;
+
+  /// No description provided for @resultAnswersSideBySide.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizin cevapları yan yana.'**
+  String get resultAnswersSideBySide;
+
+  /// No description provided for @resultAnswersAreReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevapların hazır.'**
+  String get resultAnswersAreReady;
+
+  /// No description provided for @resultFoundCommonGroundThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turda aynı yerlerde buluştunuz.'**
+  String get resultFoundCommonGroundThis;
+
+  /// No description provided for @resultDifferentPerspectivesCanOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı bakışlarınız yeni bir sohbet açabilir.'**
+  String get resultDifferentPerspectivesCanOpen;
+
+  /// No description provided for @resultSomeAnswersMatchedOthers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.'**
+  String get resultSomeAnswersMatchedOthers;
+
+  /// No description provided for @resultBothKnewIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bildiniz'**
+  String get resultBothKnewIt;
+
+  /// No description provided for @resultKnewIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen bildin'**
+  String get resultKnewIt;
+
+  /// No description provided for @resultKnewIt2.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerName} bildi'**
+  String resultKnewIt2(String partnerName);
+
+  /// No description provided for @resultNeitherThisTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sefer ikiniz de bilemediniz'**
+  String get resultNeitherThisTime;
+
+  /// No description provided for @resultAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap'**
+  String get resultAnswer;
+
+  /// No description provided for @resultGuessedRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildin!'**
+  String get resultGuessedRight;
+
+  /// No description provided for @resultNotThisTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sefer olmadı'**
+  String get resultNotThisTime;
+
+  /// No description provided for @resultKnows.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerName} seni bildi'**
+  String resultKnows(String partnerName);
+
+  /// No description provided for @resultGuessedDifferently.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerName} farklı tahmin etti'**
+  String resultGuessedDifferently(String partnerName);
+
+  /// No description provided for @resultExactlySameOrder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamanız birebir aynı'**
+  String get resultExactlySameOrder;
+
+  /// No description provided for @resultDifferMostOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok “{apart}” konusunda ayrıştınız'**
+  String resultDifferMostOn(String apart);
+
+  /// No description provided for @resultHeartsApartWorthTalking.
+  ///
+  /// In tr, this message translates to:
+  /// **'{gap} kalp fark var: bunu konuşun'**
+  String resultHeartsApartWorthTalking(int gap);
+
+  /// No description provided for @resultSameNumberHearts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı sayıda kalp'**
+  String get resultSameNumberHearts;
+
+  /// No description provided for @resultClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirinize çok yakın'**
+  String get resultClose;
+
+  /// No description provided for @personalSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi.'**
+  String get personalSaved;
+
+  /// No description provided for @personalForTwoUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim için'**
+  String get personalForTwoUs;
+
+  /// No description provided for @personalNameForTwoOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biz ekranında ikinizin adı. İkiniz de görür, değiştirebilirsiniz.'**
+  String get personalNameForTwoOn;
+
+  /// No description provided for @personalOurNickname.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takma adımız'**
+  String get personalOurNickname;
+
+  /// No description provided for @personalEGTwoUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Biz ikimiz'**
+  String get personalEGTwoUs;
+
+  /// No description provided for @personalSaveForTwoUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim için kaydet'**
+  String get personalSaveForTwoUs;
+
+  /// No description provided for @roundsGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin · {partnerName}'**
+  String roundsGuess(String partnerName);
+
+  /// No description provided for @convoTyping.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} yazıyor'**
+  String convoTyping(String name);
+
+  /// No description provided for @threadWhatSaidEachOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'O gün birbirinize yazdıklarınız'**
+  String get threadWhatSaidEachOther;
+
+  /// No description provided for @weeklySharedAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak cevap'**
+  String get weeklySharedAnswers;
+
+  /// No description provided for @weeklyGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun'**
+  String get weeklyGames;
+
+  /// No description provided for @weeklyJourneys.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk'**
+  String get weeklyJourneys;
+
+  /// No description provided for @weeklyColorsOurAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarımızın renkleri'**
+  String get weeklyColorsOurAnswers;
+
+  /// No description provided for @weeklySameDifferentOpenAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{same} aynı, {different} farklı, {openText} açık uçlu cevap'**
+  String weeklySameDifferentOpenAnswers(int same, int different, int openText);
+
+  /// No description provided for @weeklySame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı'**
+  String get weeklySame;
+
+  /// No description provided for @weeklyDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı'**
+  String get weeklyDifferent;
+
+  /// No description provided for @weeklyOpenAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık uçlu'**
+  String get weeklyOpenAnswers;
+
+  /// No description provided for @weeklyCanTryAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar deneyebilirsin.'**
+  String get weeklyCanTryAgain;
+
+  /// No description provided for @weeklyCouldNotLoadWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanız yüklenemedi.'**
+  String get weeklyCouldNotLoadWeek;
+
+  /// No description provided for @weeklyOurWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftamız'**
+  String get weeklyOurWeek;
+
+  /// No description provided for @weeklyTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konular'**
+  String get weeklyTopics;
+
+  /// No description provided for @weeklyDiscoveries.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrendiklerimiz'**
+  String get weeklyDiscoveries;
+
+  /// No description provided for @weeklyWeekTakesShapeHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleştiğinizde haftanız burada birlikte şekillenecek.'**
+  String get weeklyWeekTakesShapeHere;
+
+  /// No description provided for @weeklyByActivity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkinlik bazlı uyum'**
+  String get weeklyByActivity;
+
+  /// No description provided for @weeklyByTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu bazlı uyum'**
+  String get weeklyByTopic;
+
+  /// No description provided for @weeklyOurPastWeeks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş haftalarımız'**
+  String get weeklyOurPastWeeks;
+
+  /// No description provided for @weeklyWhenWeekEndsThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta bitince bu küçük özet geçmişinizde kalacak.'**
+  String get weeklyWhenWeekEndsThis;
+
+  /// No description provided for @weeklyTopicsFromThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta konuştuğunuz konular'**
+  String get weeklyTopicsFromThisWeek;
+
+  /// No description provided for @weeklyNoTopicAnsweredBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta ikinizin de cevapladığı bir konu henüz yok.'**
+  String get weeklyNoTopicAnsweredBy;
+
+  /// No description provided for @weeklyQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorularınız'**
+  String get weeklyQuestions;
+
+  /// No description provided for @weeklyRecentOpenEndedAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son açık uçlu paylaşımlarınız'**
+  String get weeklyRecentOpenEndedAnswers;
+
+  /// No description provided for @weeklyOpenQuestionsBothAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizin de cevapladığı açık uçlu sorular burada yer alacak.'**
+  String get weeklyOpenQuestionsBothAnswer;
+
+  /// No description provided for @usOurCalendar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimimiz'**
+  String get usOurCalendar;
+
+  /// No description provided for @calendarOurCalendar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimimiz'**
+  String get calendarOurCalendar;
+
+  /// No description provided for @calendarCouldNotLoadCalendar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim yüklenemedi'**
+  String get calendarCouldNotLoadCalendar;
+
+  /// No description provided for @calendarPleaseTryAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar deneyebilirsin.'**
+  String get calendarPleaseTryAgain;
+
+  /// No description provided for @calendarConnectWithPartnerSee.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim için partnerinle bağlan.'**
+  String get calendarConnectWithPartnerSee;
+
+  /// No description provided for @calendarDayStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritminiz: {streak} gün'**
+  String calendarDayStreak(int streak);
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki ay'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki ay'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarDailyQuestionsCompletedActivity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün soruları tamamlandı   · Etkinlik var'**
+  String get calendarDailyQuestionsCompletedActivity;
+
+  /// No description provided for @calendarNoActivitiesOnThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün henüz bir etkinlik yok.'**
+  String get calendarNoActivitiesOnThis;
+
+  /// No description provided for @calendarLoadMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazlası'**
+  String get calendarLoadMore;
+
+  /// No description provided for @calendarDailyQuestionsCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **', günün soruları tamamlandı'**
+  String get calendarDailyQuestionsCompleted;
+
+  /// No description provided for @calendarAnsweredTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte cevapladık'**
+  String get calendarAnsweredTogether;
+
+  /// No description provided for @calendarAddedMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı ekledik'**
+  String get calendarAddedMemory;
+
+  /// No description provided for @calendarJourneyCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk tamamlandı'**
+  String get calendarJourneyCompleted;
+
+  /// No description provided for @calendarGameCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun tamamlandı'**
+  String get calendarGameCompleted;
+
+  /// No description provided for @calendarRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get calendarRetry;
+
+  /// No description provided for @calendarTodayDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün soruları tamamlandı'**
+  String get calendarTodayDone;
+
+  /// No description provided for @calendarRhythmContinues.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritminiz sürüyor · bugün sırada'**
+  String get calendarRhythmContinues;
+
+  /// No description provided for @calendarRhythmStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün yeni bir ritim başlayabilir'**
+  String get calendarRhythmStart;
+
+  /// No description provided for @weeklyNoDistributionSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu eski haftada dağılım kaydedilmemiş.'**
+  String get weeklyNoDistributionSaved;
+
+  /// No description provided for @weeklyNoSharedAnswersYet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ortak cevap yok.'**
+  String get weeklyNoSharedAnswersYet;
+
+  /// No description provided for @weeklyTitleThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta biz'**
+  String get weeklyTitleThisWeek;
+
+  /// No description provided for @weeklyTitlePastWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte geçen haftamız'**
+  String get weeklyTitlePastWeek;
+
+  /// No description provided for @historyAnswersAlikeDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{structured} sorudan {same} tanesinde aynı, {different} tanesinde farklı düşündünüz.'**
+  String historyAnswersAlikeDifferent(int structured, int same, int different);
+
+  /// No description provided for @historyOpenedAnswersTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'{answered} cevabı birlikte açtınız.'**
+  String historyOpenedAnswersTogether(int answered);
+
+  /// No description provided for @historyWhatLearned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrendiğin: {text}'**
+  String historyWhatLearned(learned.text text);
+
+  /// No description provided for @historyQuestionDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu'**
+  String get historyQuestionDay;
+
+  /// No description provided for @historyOnePhoneAlike.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek telefondan · {same} aynı, {different} farklı'**
+  String historyOnePhoneAlike(int same, int different);
+
+  /// No description provided for @historyHowWas.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” nasıldı?'**
+  String historyHowWas(title title);
+
+  /// No description provided for @historyAddMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anı ekle'**
+  String get historyAddMemory;
+
+  /// No description provided for @historyNotNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get historyNotNow;
+
+  /// No description provided for @historyLearnedAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerName} hakkında öğrendiğin'**
+  String historyLearnedAbout(partnerName partnerName);
+
+  /// No description provided for @nudgeCouldNotSendRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an gönderilemedi.'**
+  String get nudgeCouldNotSendRight;
+
+  /// No description provided for @nudgeNudged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dürtüldü'**
+  String get nudgeNudged;
+
+  /// No description provided for @nudgePartnerSActivityNotifications.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerinin etkinlik bildirimleri kapalı.'**
+  String get nudgePartnerSActivityNotifications;
+
+  /// No description provided for @nudgeCanNudgeAgainTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük bu kadar. Yarın tekrar dürtebilirsin.'**
+  String get nudgeCanNudgeAgainTomorrow;
+
+  /// No description provided for @nudgeCanNudgeAgainLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz sonra tekrar dürtebilirsin.'**
+  String get nudgeCanNudgeAgainLater;
+
+  /// No description provided for @nudgeNudge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dürt'**
+  String get nudgeNudge;
+
+  /// No description provided for @themesAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get themesAll;
+
+  /// No description provided for @themesQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular'**
+  String get themesQuestions;
+
+  /// No description provided for @themesGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get themesGames;
+
+  /// No description provided for @themesNoTopicsInThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu filtrede konu yok.'**
+  String get themesNoTopicsInThis;
+
+  /// No description provided for @gameStartOurQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quizimizi başlat'**
+  String get gameStartOurQuiz;
+
+  /// No description provided for @discussConversations.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmalarınız'**
+  String get discussConversations;
+
+  /// No description provided for @todayHLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} saat kaldı'**
+  String todayHLeft(int hours);
+
+  /// No description provided for @settingsTopicsPreferences.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konular ve tercihler'**
+  String get settingsTopicsPreferences;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Destek'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsThanks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkür'**
+  String get settingsThanks;
+
+  /// No description provided for @settingsSupportReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.'**
+  String get settingsSupportReveal;
+
+  /// No description provided for @settingsSupportControls.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.'**
+  String get settingsSupportControls;
+
+  /// No description provided for @settingsThanksBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.'**
+  String get settingsThanksBody;
+
+  /// No description provided for @settingsOpenSystemSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları aç'**
+  String get settingsOpenSystemSettings;
+
+  /// No description provided for @personalHomeScreenWidget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana ekran widget’ı'**
+  String get personalHomeScreenWidget;
+
+  /// No description provided for @personalThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get personalThisWeek;
+
+  /// No description provided for @personalOurDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün sayımız'**
+  String get personalOurDays;
+
+  /// No description provided for @memoryEditorNoPlans.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kaydettiğiniz bir plan yok.'**
+  String get memoryEditorNoPlans;
+
+  /// No description provided for @memoryEditorPlanPhotoFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.'**
+  String get memoryEditorPlanPhotoFailed;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az önce'**
+  String get timeJustNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk önce'**
+  String timeMinutesAgo(int minutes);
+
+  /// No description provided for @timeYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get timeYesterday;
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} saat önce'**
+  String timeHoursAgo(int hours);
+
+  /// No description provided for @timeDaysAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün önce'**
+  String timeDaysAgo(int days);
+
+  /// No description provided for @todaySummaryAllDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün etkinliklerini tamamladınız.'**
+  String get todaySummaryAllDone;
+
+  /// No description provided for @todaySummaryWaitingFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın tamam, {name} bekleniyor.'**
+  String todaySummaryWaitingFor(String name);
+
+  /// No description provided for @todaySummaryPartnerFallback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partnerin'**
+  String get todaySummaryPartnerFallback;
+
+  /// No description provided for @todaySummaryQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu sizi bekliyor.'**
+  String get todaySummaryQuestion;
+
+  /// No description provided for @todaySummaryQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün quiz’i sizi bekliyor.'**
+  String get todaySummaryQuiz;
+
+  /// No description provided for @todaySummaryGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun sizi bekliyor.'**
+  String get todaySummaryGame;
+
+  /// No description provided for @todaySummaryQuizAndGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz ve oyunu cevaplayın.'**
+  String get todaySummaryQuizAndGame;
+
+  /// No description provided for @todaySummaryQuestionAndQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu ve quiz sizi bekliyor.'**
+  String get todaySummaryQuestionAndQuiz;
+
+  /// No description provided for @todaySummaryQuestionAndGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün sorusu ve oyun sizi bekliyor.'**
+  String get todaySummaryQuestionAndGame;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun dili'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSelected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçili'**
+  String get settingsLanguageSelected;
+
+  /// No description provided for @settingsLanguageCoreContent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temel içerik; yeni sorular ekleniyor'**
+  String get settingsLanguageCoreContent;
 }
 
 class _AppLocalizationsDelegate
@@ -6235,20 +7416,49 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'pt',
+    'tr',
+    'uk',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'BR':
+            return AppLocalizationsPtBr();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'tr':
       return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
   }
 
   throw FlutterError(

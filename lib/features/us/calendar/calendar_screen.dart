@@ -30,7 +30,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
     final data = async.value;
     final locale = Localizations.localeOf(c).languageCode;
     return Scaffold(
-      appBar: AppBar(title: Text(wt(c, 'Takvimimiz', 'Our calendar'))),
+      appBar: AppBar(title: Text(c.l10n.calendarOurCalendar)),
       body: SafeArea(
         top: false,
         child: RefreshIndicator(
@@ -51,16 +51,8 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
               if (data == null)
                 if (async.hasError)
                   ErrorState(
-                    title: wt(
-                      c,
-                      'Takvim yüklenemedi',
-                      'Could not load calendar',
-                    ),
-                    message: wt(
-                      c,
-                      'Tekrar deneyebilirsin.',
-                      'Please try again.',
-                    ),
+                    title: c.l10n.calendarCouldNotLoadCalendar,
+                    message: c.l10n.calendarPleaseTryAgain,
                     onRetry: () =>
                         ref.invalidate(coupleCalendarProvider(_request)),
                   )
@@ -68,11 +60,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                   const SkeletonBox(height: 360, radius: AtchaRadius.lgAll)
                 else
                   Text(
-                    wt(
-                      c,
-                      'Takvim için partnerinle bağlan.',
-                      'Connect with your partner to see your calendar.',
-                    ),
+                    c.l10n.calendarConnectWithPartnerSee,
                   )
               else ...[
                 PaperCard(
@@ -93,27 +81,15 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    wt(
-                                      c,
-                                      '${data.streak} günlük seri',
-                                      '${data.streak} day streak',
-                                    ),
+                                    c.l10n.calendarDayStreak(data.streak),
                                     style: c.type.title3.copyWith(color: c.ink),
                                   ),
                                   Text(
-                                    wt(
-                                      c,
-                                      data.todayComplete
-                                          ? 'Bugünün soruları tamamlandı'
-                                          : data.streak > 0
-                                          ? 'Seriniz sürüyor · bugün sırada'
-                                          : 'Yeni bir seri başlayabilir',
-                                      data.todayComplete
-                                          ? 'Today’s questions completed'
-                                          : data.streak > 0
-                                          ? 'Streak continues · today awaits'
-                                          : 'Start a new streak',
-                                    ),
+                                    data.todayComplete
+                                        ? c.l10n.calendarTodayDone
+                                        : data.streak > 0
+                                        ? c.l10n.calendarRhythmContinues
+                                        : c.l10n.calendarRhythmStart,
                                     style: c.type.caption.copyWith(
                                       color: c.inkSecondary,
                                     ),
@@ -131,7 +107,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                               disabledColor: c.inkSecondary.withValues(
                                 alpha: .35,
                               ),
-                              tooltip: wt(c, 'Önceki ay', 'Previous month'),
+                              tooltip: c.l10n.calendarPreviousMonth,
                               onPressed:
                                   data.month.year == 1940 &&
                                       data.month.month == 1
@@ -160,7 +136,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                               disabledColor: c.inkSecondary.withValues(
                                 alpha: .35,
                               ),
-                              tooltip: wt(c, 'Sonraki ay', 'Next month'),
+                              tooltip: c.l10n.calendarNextMonth,
                               onPressed:
                                   data.month.year == data.today.year &&
                                       data.month.month == data.today.month
@@ -189,11 +165,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                                 style: TextStyle(color: c.colors.roseDeep),
                               ),
                               TextSpan(
-                                text: wt(
-                                  c,
-                                  'Günün soruları tamamlandı   · Etkinlik var',
-                                  'Daily questions completed   · Activity',
-                                ),
+                                text: c.l10n.calendarDailyQuestionsCompletedActivity,
                               ),
                             ],
                           ),
@@ -214,11 +186,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Text(
-                      wt(
-                        c,
-                        'Bu gün henüz bir etkinlik yok.',
-                        'No activities on this day yet.',
-                      ),
+                      c.l10n.calendarNoActivitiesOnThis,
                       style: c.type.body.copyWith(
                         color: c.colors.textSecondary,
                       ),
@@ -238,7 +206,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                 if (_pages == 1 && data.hasMore)
                   TextButton(
                     onPressed: () => setState(() => _pages++),
-                    child: Text(wt(c, 'Daha fazlası', 'Load more')),
+                    child: Text(c.l10n.calendarLoadMore),
                   ),
               ],
               const SizedBox(height: 24),
@@ -260,10 +228,11 @@ class _MonthGrid extends StatelessWidget {
     final length = DateTime(data.month.year, data.month.month + 1, 0).day;
     final start = data.month.weekday - 1;
     final rows = ((start + length) / 7).ceil();
-    final en = Localizations.localeOf(c).languageCode == 'en';
-    final names = en
-        ? ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-        : ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'];
+    // Narrow weekday names in the app language, Monday first.
+    final weekday = DateFormat('EEEEE', Localizations.localeOf(c).toString());
+    final names = [
+      for (var i = 0; i < 7; i++) weekday.format(DateTime(2024, 1, 1 + i)),
+    ];
     return Column(
       children: [
         Row(
@@ -305,7 +274,7 @@ class _MonthGrid extends StatelessWidget {
                         onPressed: future ? null : () => onDay(day),
                         selected: selected,
                         semanticLabel:
-                            '${DateFormat.yMMMMd(en ? 'en' : 'tr').format(day)}${done ? wt(c, ', günün soruları tamamlandı', ', daily questions completed') : ''}',
+                            '${DateFormat.yMMMMd(Localizations.localeOf(c).toString()).format(day)}${done ? c.l10n.calendarDailyQuestionsCompleted : ''}',
                         builder: (c, state) => Container(
                           constraints: const BoxConstraints(minHeight: 48),
                           margin: const EdgeInsets.all(2),
@@ -383,10 +352,10 @@ class _Event extends StatelessWidget {
         ? '${data['title']}'
         : weekTitle(c, data['title']);
     final label = switch (type) {
-      'answer' => wt(c, 'Birlikte cevapladık', 'Answered together'),
-      'memory' => wt(c, 'Anı ekledik', 'Added a memory'),
-      'guide' => wt(c, 'Yolculuk tamamlandı', 'Journey completed'),
-      _ => wt(c, 'Oyun tamamlandı', 'Game completed'),
+      'answer' => c.l10n.calendarAnsweredTogether,
+      'memory' => c.l10n.calendarAddedMemory,
+      'guide' => c.l10n.calendarJourneyCompleted,
+      _ => c.l10n.calendarGameCompleted,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -462,14 +431,14 @@ class _CalendarPage extends ConsumerWidget {
           if (last && data?.hasMore == true)
             TextButton(
               onPressed: onMore,
-              child: Text(wt(c, 'Daha fazlası', 'Load more')),
+              child: Text(c.l10n.calendarLoadMore),
             ),
         ],
       ),
       loading: () => const SkeletonBox(height: 60, radius: AtchaRadius.mdAll),
       error: (_, _) => TextButton(
         onPressed: () => ref.invalidate(coupleCalendarProvider(request)),
-        child: Text(wt(c, 'Tekrar dene', 'Retry')),
+        child: Text(c.l10n.calendarRetry),
       ),
     );
   }

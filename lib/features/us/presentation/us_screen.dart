@@ -215,7 +215,7 @@ class _CalendarButton extends StatelessWidget {
     key: const ValueKey('biz-calendar'),
     child: AtchaPressable(
       onPressed: () => context.push('/us/calendar'),
-      semanticLabel: wt(context, 'Takvimimiz', 'Our calendar'),
+      semanticLabel: context.l10n.usOurCalendar,
       builder: (context, state) => Padding(
         padding: const EdgeInsets.all(10),
         child: Row(
@@ -224,7 +224,7 @@ class _CalendarButton extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                wt(context, 'Takvimimiz', 'Our calendar'),
+                context.l10n.usOurCalendar,
                 style: context.type.headline,
               ),
             ),

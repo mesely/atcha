@@ -32,17 +32,12 @@ class HistoryDayCard extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
-    final en = lang == 'en';
     final locale = Localizations.localeOf(context).toLanguageTag();
     final structured = day.same + day.different;
     final summary = structured > 0
-        ? (en
-              ? 'Of $structured answers, ${day.same} alike and ${day.different} different.'
-              : '$structured sorudan ${day.same} tanesinde aynı, ${day.different} tanesinde farklı düşündünüz.')
+        ? (context.l10n.historyAnswersAlikeDifferent(structured, day.same, day.different))
         : day.answered > 0
-        ? (en
-              ? 'You opened ${day.answered} answers together.'
-              : '${day.answered} cevabı birlikte açtınız.')
+        ? (context.l10n.historyOpenedAnswersTogether(day.answered))
         : null;
     final learned = day.learned;
     return GlassSurface(
@@ -79,9 +74,7 @@ class HistoryDayCard extends StatelessWidget {
           if (learned != null) ...[
             const SizedBox(height: AtchaSpace.md),
             AtchaPressable(
-              semanticLabel: en
-                  ? 'What you learned: ${learned.text}'
-                  : 'Öğrendiğin: ${learned.text}',
+              semanticLabel: context.l10n.historyWhatLearned(learned.text),
               onPressed: () => unawaited(
                 context.push(
                   Routes.discussion(learned.activityId, recap: true),
@@ -140,7 +133,7 @@ class HistoryDayCard extends StatelessWidget {
                 for (final id in day.questionActivities.take(1))
                   _Chip(
                     icon: AtchaIcons.today,
-                    label: en ? 'Question of the day' : 'Günün sorusu',
+                    label: context.l10n.historyQuestionDay,
                     onPressed: () => unawaited(
                       context.push(Routes.discussion(id, recap: true)),
                     ),
@@ -160,9 +153,7 @@ class HistoryDayCard extends StatelessWidget {
                 for (final s in day.solo)
                   _Chip(
                     icon: AtchaIcons.us,
-                    label: en
-                        ? 'One phone · ${s.same} alike'
-                        : 'Tek telefondan · ${s.same} aynı, ${s.different} farklı',
+                    label: context.l10n.historyOnePhoneAlike(s.same, s.different),
                   ),
               ],
             ),
@@ -300,7 +291,6 @@ class _PastPlansPromptState extends ConsumerState<PastPlansPrompt> {
     final colors = context.colors;
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
-    final en = lang == 'en';
     final title = idea.title.resolve(lang);
     return Padding(
       padding: const EdgeInsets.only(top: AtchaSpace.lg),
@@ -319,7 +309,7 @@ class _PastPlansPromptState extends ConsumerState<PastPlansPrompt> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    en ? 'How was “$title”?' : '“$title” nasıldı?',
+                    context.l10n.historyHowWas(title),
                     style: type.headline.copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: AtchaSpace.xs),
@@ -328,7 +318,7 @@ class _PastPlansPromptState extends ConsumerState<PastPlansPrompt> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       AtchaButton.secondary(
-                        label: en ? 'Add a memory' : 'Anı ekle',
+                        label: context.l10n.historyAddMemory,
                         compact: true,
                         onPressed: () async {
                           await _done(plan.planId);
@@ -340,7 +330,7 @@ class _PastPlansPromptState extends ConsumerState<PastPlansPrompt> {
                         },
                       ),
                       AtchaButton.tertiary(
-                        label: en ? 'Not now' : 'Şimdi değil',
+                        label: context.l10n.historyNotNow,
                         compact: true,
                         onPressed: () => unawaited(_done(plan.planId)),
                       ),
@@ -375,14 +365,13 @@ class LearnedTile extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
-    final en = lang == 'en';
     final locale = Localizations.localeOf(context).toLanguageTag();
     const radius = BorderRadius.all(Radius.circular(16));
     final long = learned.text.length > 90;
     return AtchaPressable(
       key: ValueKey('learned-${learned.activityId}'),
       semanticLabel:
-          '${en ? 'You learned about $partnerName' : '$partnerName hakkında öğrendiğin'}: ${learned.text}',
+          '${context.l10n.historyLearnedAbout(partnerName)}: ${learned.text}',
       excludeChildSemantics: true,
       borderRadius: radius,
       pressScale: context.motion.pressScaleSubtle,

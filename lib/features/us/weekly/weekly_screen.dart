@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../../l10n/locale_registry.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../insights/presentation/insights_providers.dart';
@@ -13,17 +14,21 @@ import 'monthly_checkin.dart';
 import 'weekly_data.dart';
 import 'weekly_shared_insights.dart';
 
-String wt(BuildContext c, String tr, String en) =>
-    Localizations.localeOf(c).languageCode == 'en' ? en : tr;
 String weekRange(BuildContext c, DateTime start) {
-  final locale = Localizations.localeOf(c).languageCode;
+  final locale = Localizations.localeOf(c).toString();
   final end = start.add(const Duration(days: 6));
   return '${DateFormat('d MMM', locale).format(start)} – ${DateFormat('d MMM', locale).format(end)}';
 }
 
 String weekTitle(BuildContext c, Object? title, [String fallback = '']) {
   if (title is! Map) return fallback;
-  return '${title[Localizations.localeOf(c).languageCode] ?? title['tr'] ?? fallback}';
+  final values = {
+    for (final e in title.entries)
+      if (e.value is String) '${e.key}': e.value as String,
+  };
+  return values.isEmpty
+      ? fallback
+      : resolveContent(values, Localizations.localeOf(c).languageCode);
 }
 
 // The untouched masters (background keying erased parts of the glass forms),
@@ -61,11 +66,11 @@ class _Moments extends StatelessWidget {
           for (final item in [
             (
               week.answers,
-              wt(c, 'Ortak cevap', 'Shared answers'),
+              c.l10n.weeklySharedAnswers,
               AtchaIcons.quote,
             ),
-            (week.games, wt(c, 'Oyun', 'Games'), AtchaIcons.play),
-            (week.journeys, wt(c, 'Yolculuk', 'Journeys'), AtchaIcons.forward),
+            (week.games, c.l10n.weeklyGames, AtchaIcons.play),
+            (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
           ])
             Container(
               width: width,
@@ -122,17 +127,13 @@ class WeeklyAlignment extends StatelessWidget {
       children: [
         if (!compact && total > 0) ...[
           Text(
-            wt(c, 'Cevaplarımızın renkleri', 'The colors of our answers'),
+            c.l10n.weeklyColorsOurAnswers,
             style: c.type.title3.copyWith(color: c.ink),
           ),
           const SizedBox(height: 14),
         ],
         Semantics(
-          label: wt(
-            c,
-            '$same aynı, $different farklı, $openText açık uçlu cevap',
-            '$same same, $different different, $openText open answers',
-          ),
+          label: c.l10n.weeklySameDifferentOpenAnswers(same, different, openText),
           child: ExcludeSemantics(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
@@ -167,15 +168,9 @@ class WeeklyAlignment extends StatelessWidget {
         const SizedBox(height: 10),
         if (unavailable || total == 0)
           Text(
-            wt(
-              c,
-              unavailable
-                  ? 'Bu eski haftada dağılım kaydedilmemiş.'
-                  : 'Henüz ortak cevap yok.',
-              unavailable
-                  ? 'This past week has no saved distribution.'
-                  : 'No shared answers yet.',
-            ),
+            unavailable
+                ? c.l10n.weeklyNoDistributionSaved
+                : c.l10n.weeklyNoSharedAnswersYet,
             style: c.type.caption.copyWith(color: c.inkSecondary),
           )
         else
@@ -184,12 +179,12 @@ class WeeklyAlignment extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final item in [
-                (same, wt(c, 'Aynı', 'Same'), green),
-                (different, wt(c, 'Farklı', 'Different'), red),
+                (same, c.l10n.weeklySame, green),
+                (different, c.l10n.weeklyDifferent, red),
                 if (openText > 0)
                   (
                     openText,
-                    wt(c, 'Açık uçlu', 'Open answers'),
+                    c.l10n.weeklyOpenAnswers,
                     c.inkSecondary,
                   ),
               ])
@@ -228,12 +223,8 @@ class WeeklyCard extends ConsumerWidget {
       if (async.hasValue) return const SizedBox.shrink();
       if (async.hasError) {
         return ErrorState(
-          message: wt(context, 'Tekrar deneyebilirsin.', 'You can try again.'),
-          title: wt(
-            context,
-            'Haftanız yüklenemedi.',
-            'Could not load your week.',
-          ),
+          message: context.l10n.weeklyCanTryAgain,
+          title: context.l10n.weeklyCouldNotLoadWeek,
           onRetry: () => ref.invalidate(weeklyOverviewProvider),
         );
       }
@@ -250,7 +241,7 @@ class WeeklyCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    wt(c, 'Bu hafta biz', 'Our week'),
+                    c.l10n.weeklyOurWeek,
                     style: c.type.title2.copyWith(color: c.ink),
                   ),
                 ),
@@ -312,11 +303,9 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
       onRefresh: () async => refresh(),
       children: [
         AtchaPageTitle(
-          title: wt(
-            c,
-            reportId == null ? 'Bu hafta biz' : 'Birlikte geçen haftamız',
-            reportId == null ? 'Our week' : 'Our week together',
-          ),
+          title: reportId == null
+              ? c.l10n.weeklyTitleThisWeek
+              : c.l10n.weeklyTitlePastWeek,
           lead: week == null ? null : weekRange(c, week.start),
         ),
         const SizedBox(height: 24),
@@ -325,15 +314,15 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             segments: [
               Segment(
                 value: _WeekTab.overview,
-                label: wt(c, 'Haftamız', 'Our week'),
+                label: c.l10n.weeklyOurWeek,
               ),
               Segment(
                 value: _WeekTab.topics,
-                label: wt(c, 'Konular', 'Topics'),
+                label: c.l10n.weeklyTopics,
               ),
               Segment(
                 value: _WeekTab.learned,
-                label: wt(c, 'Öğrendiklerimiz', 'Discoveries'),
+                label: c.l10n.weeklyDiscoveries,
               ),
             ],
             selected: tab,
@@ -351,11 +340,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             )
           else if (reportId == null && overview.hasValue)
             Text(
-              wt(
-                c,
-                'Eşleştiğinizde haftanız burada birlikte şekillenecek.',
-                'Your week takes shape here once you connect.',
-              ),
+              c.l10n.weeklyWeekTakesShapeHere,
               style: c.type.body.copyWith(color: c.ink),
             )
           else
@@ -383,7 +368,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           ),
           const SizedBox(height: 20),
           _QuietDisclosure(
-            title: wt(c, 'Etkinlik bazlı uyum', 'By activity'),
+            title: c.l10n.weeklyByActivity,
             children: [
               for (final row in week.formats)
                 _AlignmentDetail(row, activity: true),
@@ -392,7 +377,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           ),
           const SizedBox(height: 12),
           _QuietDisclosure(
-            title: wt(c, 'Konu bazlı uyum', 'By topic'),
+            title: c.l10n.weeklyByTopic,
             children: [
               for (final row in week.topics) _AlignmentDetail(row),
               if (week.topics.isEmpty) const _NoDetails(),
@@ -410,7 +395,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           const SizedBox(height: 20),
           if (overview.value!.history.isNotEmpty)
             _QuietDisclosure(
-              title: wt(c, 'Geçmiş haftalarımız', 'Our past weeks'),
+              title: c.l10n.weeklyOurPastWeeks,
               children: [
                 for (final report in overview.value!.history)
                   ListTile(
@@ -429,11 +414,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             )
           else
             Text(
-              wt(
-                c,
-                'Hafta bitince bu küçük özet geçmişinizde kalacak.',
-                'When the week ends, this little recap stays in your history.',
-              ),
+              c.l10n.weeklyWhenWeekEndsThis,
               style: c.type.caption.copyWith(color: c.inkSecondary),
             ),
         ],
@@ -458,7 +439,7 @@ class _WeekTopics extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          wt(c, 'Bu hafta konuştuğunuz konular', 'Topics from this week'),
+          c.l10n.weeklyTopicsFromThisWeek,
           style: c.type.title3.copyWith(color: c.ink),
         ),
         const SizedBox(height: 4),
@@ -469,11 +450,7 @@ class _WeekTopics extends StatelessWidget {
         const SizedBox(height: 16),
         if (rows.isEmpty)
           Text(
-            wt(
-              c,
-              'Bu hafta ikinizin de cevapladığı bir konu henüz yok.',
-              'No topic answered by you both this week yet.',
-            ),
+            c.l10n.weeklyNoTopicAnsweredBy,
             style: c.type.body.copyWith(color: c.inkSecondary),
           ),
         for (final (i, row) in rows.indexed) ...[
@@ -520,7 +497,7 @@ class _WeekTopicRow extends StatelessWidget {
                   weekTitle(
                     c,
                     row['title'],
-                    wt(c, 'Kendi sorularınız', 'Your questions'),
+                    c.l10n.weeklyQuestions,
                   ),
                   style: c.type.headline.copyWith(color: c.ink),
                 ),
@@ -567,7 +544,7 @@ class _AlignmentDetail extends StatelessWidget {
             weekTitle(
               c,
               row['title'],
-              wt(c, 'Kendi sorularınız', 'Your questions'),
+              c.l10n.weeklyQuestions,
             ),
             style: c.type.headline.copyWith(color: c.ink),
           ),

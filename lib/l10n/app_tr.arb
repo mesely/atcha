@@ -2287,5 +2287,485 @@
     }
   },
   "todayExploreCta": "Daha fazla oyun için Keşfet’e göz atın",
-  "historyAnswerLabel": "Cevap"
+  "historyAnswerLabel": "Cevap",
+  "duelDuelWeek": "Haftanın Düellosu",
+  "duelDuelWeek2": "HAFTANIN DÜELLOSU",
+  "duelOptions": "{count} seçenek",
+  "@duelOptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duelAreBothHere": "İkiniz de buradasınız",
+  "duelJoinedWaitingFor": "Sen katıldın · {partner} bekleniyor",
+  "@duelJoinedWaitingFor": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "duelJoinedWaitingFor2": "{partner} katıldı · seni bekliyor",
+  "@duelJoinedWaitingFor2": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "duelWaitingForBoth": "İkiniz de bekleniyor",
+  "duelDuelStartsWhenAre": "Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.",
+  "duelAgree": "Anlaştınız",
+  "duelDifferPickAgainUntil": "Farklı seçtiniz: sen “{value}”, {partner} “{value2}”. Anlaşana kadar yeniden seçin.",
+  "@duelDifferPickAgainUntil": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "duelChoosing": "{partner} seçiyor…",
+  "@duelChoosing": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "duelPickedTurn": "{partner} seçti, sıra sende",
+  "@duelPickedTurn": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "duelBothPick": "İkiniz de seçin",
+  "duelLeaderStays": "Lider devam eder",
+  "duelLeaderWins": "Lider · {count} galibiyet",
+  "@duelLeaderWins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duelLeader": "Lider",
+  "duelOr": "ya da",
+  "duelChallenger": "Rakip",
+  "duelPick": "Senin seçimin",
+  "duelSharedChampion": "Ortak şampiyonunuz",
+  "duelNewDuelArrivesOn": "Yeni düello pazartesi geliyor.",
+  "duelNewTopicEveryWeek": "Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.",
+  "duelNotificationSent": "{partnerDative} bildirim gönderildi",
+  "@duelNotificationSent": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      },
+      "partnerDative": {
+        "type": "String"
+      }
+    }
+  },
+  "duelInvite": "{partnerAccusative} davet et",
+  "@duelInvite": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      },
+      "partnerAccusative": {
+        "type": "String"
+      }
+    }
+  },
+  "soloText": "Sen",
+  "soloPartner": "Partnerin",
+  "soloNoQuestionsYet": "Şimdilik soru yok",
+  "soloNothingLeftForThis": "Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.",
+  "soloStart": "Başla",
+  "soloOnOnePhone": "TEK TELEFONDA",
+  "soloOneAnswersThenHands": "Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.",
+  "soloFirstPlayer": "İlk oynayan",
+  "soloSecondPlayer": "İkinci oynayan",
+  "soloIAmReady": "Ben {second}, hazırım",
+  "@soloIAmReady": {
+    "placeholders": {
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "soloHandPhone": "Telefonu {secondDative} ver",
+  "@soloHandPhone": {
+    "placeholders": {
+      "second": {
+        "type": "String"
+      },
+      "secondDative": {
+        "type": "String"
+      }
+    }
+  },
+  "soloSAnswersStayClosed": "{firstGenitive} cevapları kapalı; ikiniz de bitirince birlikte açılacak.",
+  "@soloSAnswersStayClosed": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "firstGenitive": {
+        "type": "String"
+      }
+    }
+  },
+  "soloNext": "Sonraki",
+  "soloFinish": "Bitir",
+  "soloSTurn": "SIRA {player}",
+  "@soloSTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "soloDone": "Bitti",
+  "soloAnswers": "İKİNİZİN CEVAPLARI",
+  "soloOncePartnerLinksFrom": "Partnerin kendi telefonundan bağlanınca her gün yeni sorular, mühürlü cevaplar ve ortak Geçmiş açılır. Bu tur da Geçmiş'inize geçer.",
+  "soloInvitePartner": "Partnerini davet et",
+  "soloPlayOnOnePhone": "Tek telefonda oynayın",
+  "soloSideBySideTake": "Yan yanayken sırayla cevaplayın; sonda birlikte açılsın.",
+  "checkinCloseness": "Yakınlık",
+  "checkinSupport": "Destek",
+  "checkinTalking": "İletişim",
+  "checkinTimeTogether": "Birlikte zaman",
+  "checkinFun": "Eğlence",
+  "checkinSaveMyHearts": "Kalplerimi kaydet",
+  "checkinOptionalFiveThemesFew": "İsteğe bağlı: beş başlık, birkaç kalp. Partnerin de doldurunca birbirinizinkini görürsünüz.",
+  "checkinFillIn": "Doldur",
+  "checkinNotThisMonth": "Bu ay değil",
+  "checkinBothDone": "İkiniz de doldurdunuz.",
+  "checkinHeartsAreSavedThey": "Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.",
+  "checkinChange": "Değiştir",
+  "checkinHowAreWe": "BU AY NASILIZ",
+  "checkinLeftRightPartnerWorth": "Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “{topic}”.",
+  "@checkinLeftRightPartnerWorth": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "heartsTapHearts": "Kalplere dokun",
+  "heartsHearts": "{count} kalp",
+  "@heartsHearts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "heartsNoHearts": "Kalp yok",
+  "heartsNone": "Hiç",
+  "heartsText": "{count} kalp",
+  "@heartsText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "heartsMostImportantAtTop": "En önemlisi en üstte",
+  "heartsMoveUp": "Yukarı taşı",
+  "heartsMoveDown": "Aşağı taşı",
+  "heartsThisMyOrder": "Sıralamam bu",
+  "resultAnswersSideBySide": "İkinizin cevapları yan yana.",
+  "resultAnswersAreReady": "Senin cevapların hazır.",
+  "resultFoundCommonGroundThis": "Bu turda aynı yerlerde buluştunuz.",
+  "resultDifferentPerspectivesCanOpen": "Farklı bakışlarınız yeni bir sohbet açabilir.",
+  "resultSomeAnswersMatchedOthers": "Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.",
+  "resultBothKnewIt": "İkiniz de bildiniz",
+  "resultKnewIt": "Sen bildin",
+  "resultKnewIt2": "{partnerName} bildi",
+  "@resultKnewIt2": {
+    "placeholders": {
+      "partnerName": {
+        "type": "String"
+      }
+    }
+  },
+  "resultNeitherThisTime": "Bu sefer ikiniz de bilemediniz",
+  "resultAnswer": "Doğru cevap",
+  "resultGuessedRight": "Bildin!",
+  "resultNotThisTime": "Bu sefer olmadı",
+  "resultKnows": "{partnerName} seni bildi",
+  "@resultKnows": {
+    "placeholders": {
+      "partnerName": {
+        "type": "String"
+      }
+    }
+  },
+  "resultGuessedDifferently": "{partnerName} farklı tahmin etti",
+  "@resultGuessedDifferently": {
+    "placeholders": {
+      "partnerName": {
+        "type": "String"
+      }
+    }
+  },
+  "resultExactlySameOrder": "Sıralamanız birebir aynı",
+  "resultDifferMostOn": "En çok “{apart}” konusunda ayrıştınız",
+  "@resultDifferMostOn": {
+    "placeholders": {
+      "apart": {
+        "type": "String"
+      }
+    }
+  },
+  "resultHeartsApartWorthTalking": "{gap} kalp fark var: bunu konuşun",
+  "@resultHeartsApartWorthTalking": {
+    "placeholders": {
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
+  "resultSameNumberHearts": "Aynı sayıda kalp",
+  "resultClose": "Birbirinize çok yakın",
+  "personalSaved": "Kaydedildi.",
+  "personalForTwoUs": "Bizim için",
+  "personalNameForTwoOn": "Biz ekranında ikinizin adı. İkiniz de görür, değiştirebilirsiniz.",
+  "personalOurNickname": "Takma adımız",
+  "personalEGTwoUs": "Örn. Biz ikimiz",
+  "personalSaveForTwoUs": "Bizim için kaydet",
+  "roundsGuess": "Tahminin · {partnerName}",
+  "@roundsGuess": {
+    "placeholders": {
+      "partnerName": {
+        "type": "String"
+      }
+    }
+  },
+  "convoTyping": "{name} yazıyor",
+  "@convoTyping": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "threadWhatSaidEachOther": "O gün birbirinize yazdıklarınız",
+  "weeklySharedAnswers": "Ortak cevap",
+  "weeklyGames": "Oyun",
+  "weeklyJourneys": "Yolculuk",
+  "weeklyColorsOurAnswers": "Cevaplarımızın renkleri",
+  "weeklySameDifferentOpenAnswers": "{same} aynı, {different} farklı, {openText} açık uçlu cevap",
+  "@weeklySameDifferentOpenAnswers": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "different": {
+        "type": "int"
+      },
+      "openText": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklySame": "Aynı",
+  "weeklyDifferent": "Farklı",
+  "weeklyOpenAnswers": "Açık uçlu",
+  "weeklyCanTryAgain": "Tekrar deneyebilirsin.",
+  "weeklyCouldNotLoadWeek": "Haftanız yüklenemedi.",
+  "weeklyOurWeek": "Haftamız",
+  "weeklyTopics": "Konular",
+  "weeklyDiscoveries": "Öğrendiklerimiz",
+  "weeklyWeekTakesShapeHere": "Eşleştiğinizde haftanız burada birlikte şekillenecek.",
+  "weeklyByActivity": "Etkinlik bazlı uyum",
+  "weeklyByTopic": "Konu bazlı uyum",
+  "weeklyOurPastWeeks": "Geçmiş haftalarımız",
+  "weeklyWhenWeekEndsThis": "Hafta bitince bu küçük özet geçmişinizde kalacak.",
+  "weeklyTopicsFromThisWeek": "Bu hafta konuştuğunuz konular",
+  "weeklyNoTopicAnsweredBy": "Bu hafta ikinizin de cevapladığı bir konu henüz yok.",
+  "weeklyQuestions": "Kendi sorularınız",
+  "weeklyRecentOpenEndedAnswers": "Son açık uçlu paylaşımlarınız",
+  "weeklyOpenQuestionsBothAnswer": "İkinizin de cevapladığı açık uçlu sorular burada yer alacak.",
+  "usOurCalendar": "Takvimimiz",
+  "calendarOurCalendar": "Takvimimiz",
+  "calendarCouldNotLoadCalendar": "Takvim yüklenemedi",
+  "calendarPleaseTryAgain": "Tekrar deneyebilirsin.",
+  "calendarConnectWithPartnerSee": "Takvim için partnerinle bağlan.",
+  "calendarDayStreak": "Ritminiz: {streak} gün",
+  "@calendarDayStreak": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarPreviousMonth": "Önceki ay",
+  "calendarNextMonth": "Sonraki ay",
+  "calendarDailyQuestionsCompletedActivity": "Günün soruları tamamlandı   · Etkinlik var",
+  "calendarNoActivitiesOnThis": "Bu gün henüz bir etkinlik yok.",
+  "calendarLoadMore": "Daha fazlası",
+  "calendarDailyQuestionsCompleted": ", günün soruları tamamlandı",
+  "calendarAnsweredTogether": "Birlikte cevapladık",
+  "calendarAddedMemory": "Anı ekledik",
+  "calendarJourneyCompleted": "Yolculuk tamamlandı",
+  "calendarGameCompleted": "Oyun tamamlandı",
+  "calendarRetry": "Tekrar dene",
+  "calendarTodayDone": "Bugünün soruları tamamlandı",
+  "calendarRhythmContinues": "Ritminiz sürüyor · bugün sırada",
+  "calendarRhythmStart": "Bugün yeni bir ritim başlayabilir",
+  "weeklyNoDistributionSaved": "Bu eski haftada dağılım kaydedilmemiş.",
+  "weeklyNoSharedAnswersYet": "Henüz ortak cevap yok.",
+  "weeklyTitleThisWeek": "Bu hafta biz",
+  "weeklyTitlePastWeek": "Birlikte geçen haftamız",
+  "historyAnswersAlikeDifferent": "{structured} sorudan {same} tanesinde aynı, {different} tanesinde farklı düşündünüz.",
+  "@historyAnswersAlikeDifferent": {
+    "placeholders": {
+      "structured": {
+        "type": "int"
+      },
+      "same": {
+        "type": "int"
+      },
+      "different": {
+        "type": "int"
+      }
+    }
+  },
+  "historyOpenedAnswersTogether": "{answered} cevabı birlikte açtınız.",
+  "@historyOpenedAnswersTogether": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      }
+    }
+  },
+  "historyWhatLearned": "Öğrendiğin: {text}",
+  "@historyWhatLearned": {
+    "placeholders": {
+      "text": {
+        "type": "learned.text"
+      }
+    }
+  },
+  "historyQuestionDay": "Günün sorusu",
+  "historyOnePhoneAlike": "Tek telefondan · {same} aynı, {different} farklı",
+  "@historyOnePhoneAlike": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      },
+      "different": {
+        "type": "int"
+      }
+    }
+  },
+  "historyHowWas": "“{title}” nasıldı?",
+  "@historyHowWas": {
+    "placeholders": {
+      "title": {
+        "type": "title"
+      }
+    }
+  },
+  "historyAddMemory": "Anı ekle",
+  "historyNotNow": "Şimdi değil",
+  "historyLearnedAbout": "{partnerName} hakkında öğrendiğin",
+  "@historyLearnedAbout": {
+    "placeholders": {
+      "partnerName": {
+        "type": "partnerName"
+      }
+    }
+  },
+  "nudgeCouldNotSendRight": "Şu an gönderilemedi.",
+  "nudgeNudged": "Dürtüldü",
+  "nudgePartnerSActivityNotifications": "Partnerinin etkinlik bildirimleri kapalı.",
+  "nudgeCanNudgeAgainTomorrow": "Bugünlük bu kadar. Yarın tekrar dürtebilirsin.",
+  "nudgeCanNudgeAgainLater": "Biraz sonra tekrar dürtebilirsin.",
+  "nudgeNudge": "Dürt",
+  "themesAll": "Tümü",
+  "themesQuestions": "Sorular",
+  "themesGames": "Oyunlar",
+  "themesNoTopicsInThis": "Bu filtrede konu yok.",
+  "gameStartOurQuiz": "Quizimizi başlat",
+  "discussConversations": "Konuşmalarınız",
+  "todayHLeft": "{hours} saat kaldı",
+  "@todayHLeft": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTopicsPreferences": "Konular ve tercihler",
+  "settingsSupport": "Destek",
+  "settingsThanks": "Teşekkür",
+  "settingsSupportReveal": "Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.",
+  "settingsSupportControls": "Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.",
+  "settingsThanksBody": "Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.",
+  "settingsOpenSystemSettings": "Ayarları aç",
+  "personalHomeScreenWidget": "Ana ekran widget’ı",
+  "personalThisWeek": "Bu hafta",
+  "personalOurDays": "Gün sayımız",
+  "memoryEditorNoPlans": "Henüz kaydettiğiniz bir plan yok.",
+  "memoryEditorPlanPhotoFailed": "Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.",
+  "timeJustNow": "Az önce",
+  "timeMinutesAgo": "{minutes} dk önce",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "Dün",
+  "timeHoursAgo": "{hours} saat önce",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{days} gün önce",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySummaryAllDone": "Bugünün etkinliklerini tamamladınız.",
+  "todaySummaryWaitingFor": "Senin tarafın tamam, {name} bekleniyor.",
+  "@todaySummaryWaitingFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySummaryPartnerFallback": "Partnerin",
+  "todaySummaryQuestion": "Günün sorusu sizi bekliyor.",
+  "todaySummaryQuiz": "Bugünün quiz’i sizi bekliyor.",
+  "todaySummaryGame": "Oyun sizi bekliyor.",
+  "todaySummaryQuizAndGame": "Quiz ve oyunu cevaplayın.",
+  "todaySummaryQuestionAndQuiz": "Günün sorusu ve quiz sizi bekliyor.",
+  "todaySummaryQuestionAndGame": "Günün sorusu ve oyun sizi bekliyor.",
+  "settingsLanguage": "Dil",
+  "settingsLanguageSystem": "Telefonun dili",
+  "settingsLanguageSelected": "Seçili",
+  "settingsLanguageCoreContent": "Temel içerik; yeni sorular ekleniyor"
 }

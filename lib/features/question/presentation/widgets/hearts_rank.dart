@@ -37,7 +37,6 @@ class HeartsComposer extends StatelessWidget {
     final ink = onPaper ? colors.onPaper : colors.textPrimary;
     final soft = onPaper ? colors.onPaperSecondary : colors.textSecondary;
     final heart = accent ?? colors.rose;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final v = value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -46,7 +45,7 @@ class HeartsComposer extends StatelessWidget {
           liveRegion: true,
           child: Text(
             v == null
-                ? (en ? 'Tap the hearts' : 'Kalplere dokun')
+                ? (context.l10n.heartsTapHearts)
                 : heartsLabel(context, v),
             textAlign: TextAlign.center,
             style: type.headline.copyWith(color: v == null ? soft : ink),
@@ -70,7 +69,7 @@ class HeartsComposer extends StatelessWidget {
               for (var i = 1; i <= 5; i++)
                 AtchaPressable(
                   key: ValueKey('heart-$i'),
-                  semanticLabel: en ? '$i hearts' : '$i kalp',
+                  semanticLabel: context.l10n.heartsHearts(i),
                   selected: v != null && v >= i,
                   haptic: AtchaHaptic.selection,
                   borderRadius: AtchaRadius.pillAll,
@@ -172,10 +171,9 @@ class _ZeroChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final en = Localizations.localeOf(context).languageCode == 'en';
     return AtchaPressable(
       key: const ValueKey('heart-0'),
-      semanticLabel: en ? 'No hearts' : 'Hiç kalp yok',
+      semanticLabel: context.l10n.heartsNoHearts,
       selected: selected,
       haptic: AtchaHaptic.selection,
       borderRadius: AtchaRadius.pillAll,
@@ -197,7 +195,7 @@ class _ZeroChip extends StatelessWidget {
               ),
             ),
             child: Text(
-              en ? 'None' : 'Hiç',
+              context.l10n.heartsNone,
               style: context.type.footnote.copyWith(color: ink),
             ),
           ),
@@ -209,9 +207,8 @@ class _ZeroChip extends StatelessWidget {
 
 /// "3 kalp" / "Kalp yok".
 String heartsLabel(BuildContext context, int value) {
-  final en = Localizations.localeOf(context).languageCode == 'en';
-  if (value <= 0) return en ? 'No hearts' : 'Kalp yok';
-  return en ? '$value ${value == 1 ? 'heart' : 'hearts'}' : '$value kalp';
+  if (value <= 0) return context.l10n.heartsNoHearts;
+  return context.l10n.heartsText(value);
 }
 
 /// The answer as a row of hearts: "♥♥♥♡♡".
@@ -279,7 +276,6 @@ class _RankComposerState extends State<RankComposer> {
     final colors = context.colors;
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
-    final en = lang == 'en';
     final ink = widget.onPaper ? colors.onPaper : colors.textPrimary;
     final soft = widget.onPaper
         ? colors.onPaperSecondary
@@ -289,7 +285,7 @@ class _RankComposerState extends State<RankComposer> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          en ? 'Most important at the top' : 'En önemlisi en üstte',
+          context.l10n.heartsMostImportantAtTop,
           textAlign: TextAlign.center,
           style: type.footnote.copyWith(color: soft),
         ),
@@ -349,12 +345,12 @@ class _RankComposerState extends State<RankComposer> {
                         ),
                         AtchaIconButton(
                           icon: AtchaIcons.chevronUp,
-                          semanticLabel: en ? 'Move up' : 'Yukarı taşı',
+                          semanticLabel: context.l10n.heartsMoveUp,
                           onPressed: i == 0 ? null : () => _move(i, i - 1),
                         ),
                         AtchaIconButton(
                           icon: AtchaIcons.chevronDown,
-                          semanticLabel: en ? 'Move down' : 'Aşağı taşı',
+                          semanticLabel: context.l10n.heartsMoveDown,
                           onPressed: i == _order.length - 1
                               ? null
                               : () => _move(i, i + 1),
@@ -370,7 +366,7 @@ class _RankComposerState extends State<RankComposer> {
           const SizedBox(height: AtchaSpace.sm),
           AtchaButton.primary(
             key: const ValueKey('rank-confirm'),
-            label: en ? 'This is my order' : 'Sıralamam bu',
+            label: context.l10n.heartsThisMyOrder,
             icon: AtchaIcons.check,
             onPressed: () => widget.onChanged(List.of(_order)),
           ),

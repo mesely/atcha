@@ -287,10 +287,9 @@ class _TypingBubbleState extends State<TypingBubble>
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     return Semantics(
       liveRegion: true,
-      label: en ? '${widget.name} is typing' : '${widget.name} yazıyor',
+      label: context.l10n.convoTyping(widget.name),
       child: ExcludeSemantics(
         child: Padding(
           key: const ValueKey('typing-bubble'),

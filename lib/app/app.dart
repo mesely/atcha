@@ -7,7 +7,10 @@ import '../design/design.dart';
 import '../features/home_widget/widget_sync.dart';
 import '../features/notifications/presentation/push_coordinator.dart';
 import '../features/premium/data/purchase_coordinator.dart';
+import '../features/session/data/profile_locale_sync.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../l10n/locale_registry.dart';
+import 'app_locale.dart';
 import 'env.dart';
 import 'router.dart';
 import 'theme_choice.dart';
@@ -30,10 +33,6 @@ void _prepareDesign() {
   registerAtchaFontLicenses();
 }
 
-/// Turkish first; English only when the device asks for it.
-Locale resolveAtchaLocale(Locale? device, Iterable<Locale> supported) =>
-    device?.languageCode == 'en' ? const Locale('en') : const Locale('tr');
-
 class AtchaApp extends ConsumerWidget {
   const AtchaApp({super.key});
 
@@ -50,6 +49,7 @@ class AtchaApp extends ConsumerWidget {
     // notification opens a pushed route before the tabs exist).
     ref.watch(pulseListenerProvider);
     ref.watch(widgetSyncProvider);
+    ref.watch(profileLocaleSyncProvider);
     final variant = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
@@ -58,7 +58,10 @@ class AtchaApp extends ConsumerWidget {
       // pair: both themes are a lit world with paper on it).
       theme: _themes[variant],
       color: AtchaColors.forVariant(variant).wine900,
-      supportedLocales: AppLocalizations.supportedLocales,
+      // The language chosen in Ayarlar, else the phone's (resolved against
+      // the registry, English when Atcha does not speak it).
+      locale: ref.watch(appLocaleProvider),
+      supportedLocales: supportedAtchaLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,
       routerConfig: ref.watch(routerProvider),
@@ -77,7 +80,7 @@ class ConfigErrorApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: _themes[AtchaThemeVariant.red],
       color: AtchaColors.red.wine900,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: supportedAtchaLocales,
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,
       home: Builder(

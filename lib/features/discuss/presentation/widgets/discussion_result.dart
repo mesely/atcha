@@ -36,7 +36,6 @@ class DiscussionResult extends StatelessWidget {
     final (:title, :subtitle) = discussionTitle(context, s);
     final same = s.same;
     final single = detail.items.length == 1;
-    final en = Localizations.localeOf(context).languageCode == 'en';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -64,10 +63,8 @@ class DiscussionResult extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             s.revealed
-                ? (en
-                      ? 'Your answers, side by side.'
-                      : 'İkinizin cevapları yan yana.')
-                : (en ? 'Your answers are ready.' : 'Senin cevapların hazır.'),
+                ? (context.l10n.resultAnswersSideBySide)
+                : (context.l10n.resultAnswersAreReady),
             style: type.title2.copyWith(color: colors.textPrimary),
           ),
           const SizedBox(height: 8),
@@ -91,16 +88,10 @@ class DiscussionResult extends StatelessWidget {
           const SizedBox(height: AtchaSpace.sm),
           Text(
             same.same == same.total
-                ? (en
-                      ? 'You found common ground this round.'
-                      : 'Bu turda aynı yerlerde buluştunuz.')
+                ? (context.l10n.resultFoundCommonGroundThis)
                 : same.same == 0
-                ? (en
-                      ? 'Different perspectives can open a new conversation.'
-                      : 'Farklı bakışlarınız yeni bir sohbet açabilir.')
-                : (en
-                      ? 'Some answers matched; others offer something new to discover.'
-                      : 'Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.'),
+                ? (context.l10n.resultDifferentPerspectivesCanOpen)
+                : (context.l10n.resultSomeAnswersMatchedOthers),
             style: type.footnote.copyWith(color: colors.textTertiary),
           ),
         ],
@@ -446,7 +437,6 @@ String? resultInsight(
   final mine = entry.mine;
   final theirs = entry.partner;
   if (mine == null || theirs == null) return null;
-  final en = Localizations.localeOf(context).languageCode == 'en';
   final lang = Localizations.localeOf(context).languageCode;
   final key = item.key;
   if (key != null) {
@@ -458,27 +448,25 @@ String? resultInsight(
     final me = mine == key;
     final them = theirs == key;
     final who = me && them
-        ? (en ? 'You both knew it' : 'İkiniz de bildiniz')
+        ? (context.l10n.resultBothKnewIt)
         : me
-        ? (en ? 'You knew it' : 'Sen bildin')
+        ? (context.l10n.resultKnewIt)
         : them
-        ? (en ? '$partnerName knew it' : '$partnerName bildi')
-        : (en ? 'Neither of you this time' : 'Bu sefer ikiniz de bilemediniz');
+        ? (context.l10n.resultKnewIt2(partnerName))
+        : (context.l10n.resultNeitherThisTime);
     return label == null
         ? who
-        : '$who · ${en ? 'Answer' : 'Doğru cevap'}: $label';
+        : '$who · ${context.l10n.resultAnswer}: $label';
   }
   if (item.target != null) {
     final right = mine == theirs;
     return item.target == ItemTarget.partner
         ? (right
-              ? (en ? 'You guessed right!' : 'Bildin!')
-              : (en ? 'Not this time' : 'Bu sefer olmadı'))
+              ? (context.l10n.resultGuessedRight)
+              : (context.l10n.resultNotThisTime))
         : (right
-              ? (en ? '$partnerName knows you' : '$partnerName seni bildi')
-              : (en
-                    ? '$partnerName guessed differently'
-                    : '$partnerName farklı tahmin etti'));
+              ? (context.l10n.resultKnows(partnerName))
+              : (context.l10n.resultGuessedDifferently(partnerName)));
   }
   if (mine is RankAnswer && theirs is RankAnswer) {
     String? apart;
@@ -491,22 +479,18 @@ String? resultInsight(
       }
     }
     if (apart == null || gap == 0) {
-      return en ? 'Exactly the same order' : 'Sıralamanız birebir aynı';
+      return context.l10n.resultExactlySameOrder;
     }
-    return en
-        ? 'You differ most on “$apart”'
-        : 'En çok “$apart” konusunda ayrıştınız';
+    return context.l10n.resultDifferMostOn(apart);
   }
   if (item.hearts && mine is ScaleAnswer && theirs is ScaleAnswer) {
     final gap = (mine.value - theirs.value).abs();
     if (gap >= 2) {
-      return en
-          ? '$gap hearts apart: worth talking about'
-          : '$gap kalp fark var: bunu konuşun';
+      return context.l10n.resultHeartsApartWorthTalking(gap);
     }
     return gap == 0
-        ? (en ? 'Same number of hearts' : 'Aynı sayıda kalp')
-        : (en ? 'Close' : 'Birbirinize çok yakın');
+        ? (context.l10n.resultSameNumberHearts)
+        : (context.l10n.resultClose);
   }
   return null;
 }

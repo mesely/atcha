@@ -67,8 +67,7 @@ class PredictComposer extends StatelessWidget {
 
 /// "Tahminin · Bora": the card asks what you think the partner said.
 String guessLabel(BuildContext context, String partnerName) {
-  final en = Localizations.localeOf(context).languageCode == 'en';
-  return en ? 'Your guess · $partnerName' : 'Tahminin · $partnerName';
+  return context.l10n.roundsGuess(partnerName);
 }
 
 /// The input of a self-answer item, by format: rows, the scale or text.

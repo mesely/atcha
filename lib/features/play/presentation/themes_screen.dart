@@ -74,22 +74,16 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
           segments: [
             Segment(
               value: _TopicFilter.all,
-              label: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'All'
-                  : 'Tümü',
+              label: context.l10n.themesAll,
             ),
             Segment(
               value: _TopicFilter.questions,
-              label: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Questions'
-                  : 'Sorular',
+              label: context.l10n.themesQuestions,
             ),
             const Segment(value: _TopicFilter.quizzes, label: 'Quiz'),
             Segment(
               value: _TopicFilter.games,
-              label: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Games'
-                  : 'Oyunlar',
+              label: context.l10n.themesGames,
             ),
           ],
         ),
@@ -97,9 +91,7 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
         if (packs.isEmpty)
           EmptyState(
             message: l10n.themesLead,
-            title: Localizations.localeOf(context).languageCode == 'en'
-                ? 'No topics in this filter.'
-                : 'Bu filtrede konu yok.',
+            title: context.l10n.themesNoTopicsInThis,
             icon: AtchaIcons.guides,
           ),
         AtchaGrid(

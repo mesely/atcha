@@ -100,6 +100,9 @@ abstract final class AtchaIcons {
   static const IconData image = FPhosphorIcons.image;
   static const IconData imageMissing = FPhosphorIcons.imageBroken;
   static const IconData check = FPhosphorIcons.check;
+
+  /// The app language row in Ayarlar.
+  static const IconData language = FPhosphorIcons.translate;
   static const IconData copy = FPhosphorIcons.copy;
 
   /// The platform-neutral "send out" glyph (box with an arrow).

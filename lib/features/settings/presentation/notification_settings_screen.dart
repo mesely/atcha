@@ -126,7 +126,7 @@ class _NotificationSettingsScreenState
                 title: l10n.settingsPushDenied,
                 body: l10n.settingsPushDeniedDetail,
                 action: AtchaButton.secondary(
-                  label: 'Ayarları aç',
+                  label: l10n.settingsOpenSystemSettings,
                   onPressed: () async {
                     final service = ref.read(pushServiceProvider);
                     if (service is IosLocalNotifications) {

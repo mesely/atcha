@@ -180,9 +180,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           else ...[
             AtchaButton.primary(
               label: ourQuiz
-                  ? (Localizations.localeOf(context).languageCode == 'en'
-                        ? 'Start our quiz'
-                        : 'Quizimizi başlat')
+                  ? (context.l10n.gameStartOurQuiz)
                   : chosen == null
                   ? l10n.gameStartMixed
                   : l10n.gameStartWithTheme(localized(context, chosen.title)),

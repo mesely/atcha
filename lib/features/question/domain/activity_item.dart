@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-/// Content stored as `{"tr": "…", "en": "…"}`. Falls back to Turkish, the
-/// source language, then to any available translation.
+import '../../../l10n/locale_registry.dart';
+
+/// Content stored as a map of language tags (`{"tr": "…", "en": "…",
+/// "pt-BR": "…"}`). Resolves with the registry's content fallback: the
+/// reader's language, then English, then Turkish ([resolveContent]).
 @immutable
 class LocalizedText {
   const LocalizedText(this.values);
@@ -18,10 +21,7 @@ class LocalizedText {
 
   final Map<String, String> values;
 
-  String resolve(String languageCode) =>
-      values[languageCode] ??
-      values['tr'] ??
-      (values.isEmpty ? '' : values.values.first);
+  String resolve(String languageCode) => resolveContent(values, languageCode);
 
   @override
   bool operator ==(Object other) =>

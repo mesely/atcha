@@ -16,9 +16,6 @@ import '../session/presentation/avatar_providers.dart';
 import '../session/presentation/session_controller.dart';
 import 'duel_data.dart';
 
-String _t(BuildContext c, String tr, String en) =>
-    Localizations.localeOf(c).languageCode == 'en' ? en : tr;
-
 /// The duel's own art: two glass forms facing each other (BORDO / GÜNEŞ).
 class DuelArt extends StatelessWidget {
   const DuelArt({super.key, this.size = 56, this.wide = false});
@@ -233,7 +230,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
         notice: _notice,
         children: [
           AtchaPageTitle(
-            title: _t(context, 'Haftanın Düellosu', 'Duel of the week'),
+            title: context.l10n.duelDuelWeek,
           ),
           const SizedBox(height: AtchaSpace.x2l),
           const SkeletonBox(height: 280, radius: AtchaRadius.lgAll),
@@ -251,7 +248,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Eyebrow(_t(context, 'HAFTANIN DÜELLOSU', 'DUEL OF THE WEEK')),
+                  Eyebrow(context.l10n.duelDuelWeek2),
                   const SizedBox(height: AtchaSpace.xxs),
                   Semantics(
                     header: true,
@@ -264,11 +261,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
                   ),
                   const SizedBox(height: AtchaSpace.xxs),
                   Text(
-                    _t(
-                      context,
-                      '${m.options.length} seçenek',
-                      '${m.options.length} options',
-                    ),
+                    context.l10n.duelOptions(m.options.length),
                     key: const ValueKey('duel-count'),
                     style: context.type.subhead.copyWith(
                       color: context.colors.textSecondary,
@@ -321,20 +314,12 @@ class _Lobby extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final status = match.joinedMe && match.joinedPartner
-        ? _t(context, 'İkiniz de buradasınız', 'You are both here')
+        ? context.l10n.duelAreBothHere
         : match.joinedMe
-        ? _t(
-            context,
-            'Sen katıldın · $partner bekleniyor',
-            'You joined · waiting for $partner',
-          )
+        ? context.l10n.duelJoinedWaitingFor(partner)
         : match.joinedPartner
-        ? _t(
-            context,
-            '$partner katıldı · seni bekliyor',
-            '$partner joined · waiting for you',
-          )
-        : _t(context, 'İkiniz de bekleniyor', 'Waiting for you both');
+        ? context.l10n.duelJoinedWaitingFor2(partner)
+        : context.l10n.duelWaitingForBoth;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -345,11 +330,7 @@ class _Lobby extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                _t(
-                  context,
-                  'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.',
-                  'The duel starts when you are both here. Each round moves on when you both pick the same side.',
-                ),
+                context.l10n.duelDuelStartsWhenAre,
                 style: type.subhead.copyWith(color: colors.textSecondary),
               ),
               const SizedBox(height: AtchaSpace.lg),
@@ -479,14 +460,9 @@ class _DuelInviteButtonState extends ConsumerState<DuelInviteButton> {
     final until = _until();
     final cooling = until != null && until.isAfter(ref.read(clockProvider)());
     final partner = widget.partner;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final label = cooling
-        ? (en
-              ? 'Notification sent to $partner'
-              : '${turkishCase(partner, TurkishCase.dative)} bildirim gönderildi')
-        : (en
-              ? 'Invite $partner'
-              : '${turkishCase(partner, TurkishCase.accusative)} davet et');
+        ? (context.l10n.duelNotificationSent(partner, turkishCase(partner, TurkishCase.dative)))
+        : (context.l10n.duelInvite(partner, turkishCase(partner, TurkishCase.accusative)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -560,22 +536,14 @@ class _Round extends StatelessWidget {
     String label(String side) =>
         options[side == 'leader' ? p.champion : p.challenger!];
     final status = agreed
-        ? _t(context, 'Anlaştınız', 'You agree')
+        ? context.l10n.duelAgree
         : match.conflict && mine == match.myPick
-        ? _t(
-            context,
-            'Farklı seçtiniz: sen “${label(match.myPick!)}”, $partner “${label(match.partnerPick!)}”. Anlaşana kadar yeniden seçin.',
-            'You differ: you “${label(match.myPick!)}”, $partner “${label(match.partnerPick!)}”. Pick again until you agree.',
-          )
+        ? context.l10n.duelDifferPickAgainUntil(label(match.myPick!), partner, label(match.partnerPick!))
         : mine != null
-        ? _t(context, '$partner seçiyor…', '$partner is choosing…')
+        ? context.l10n.duelChoosing(partner)
         : match.partnerPicked
-        ? _t(
-            context,
-            '$partner seçti, sıra sende',
-            '$partner picked, your turn',
-          )
-        : _t(context, 'İkiniz de seçin', 'Both of you pick');
+        ? context.l10n.duelPickedTurn(partner)
+        : context.l10n.duelBothPick;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -583,7 +551,7 @@ class _Round extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                _t(context, 'Lider devam eder', 'The leader stays'),
+                context.l10n.duelLeaderStays,
                 style: type.footnote.copyWith(color: colors.textSecondary),
               ),
             ),
@@ -610,12 +578,8 @@ class _Round extends StatelessWidget {
           key: const ValueKey('duel-leader'),
           label: label('leader'),
           badge: (p.wins[p.champion] ?? 0) > 0
-              ? _t(
-                  context,
-                  'Lider · ${p.wins[p.champion]} galibiyet',
-                  'Leader · ${p.wins[p.champion]} wins',
-                )
-              : _t(context, 'Lider', 'Leader'),
+              ? context.l10n.duelLeaderWins(p.wins[p.champion]!)
+              : context.l10n.duelLeader,
           leading: true,
           mine: mine == 'leader',
           pickers: [
@@ -630,7 +594,7 @@ class _Round extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
           child: Center(
             child: Text(
-              _t(context, 'ya da', 'or'),
+              context.l10n.duelOr,
               style: type.footnote.copyWith(
                 color: colors.textTertiary,
                 fontStyle: FontStyle.italic,
@@ -641,7 +605,7 @@ class _Round extends StatelessWidget {
         _Side(
           key: const ValueKey('duel-challenger'),
           label: label('challenger'),
-          badge: _t(context, 'Rakip', 'Challenger'),
+          badge: context.l10n.duelChallenger,
           leading: false,
           mine: mine == 'challenger',
           pickers: [
@@ -766,7 +730,7 @@ class _Side extends StatelessWidget {
                     ),
             ),
             Text(
-              mine ? _t(context, 'Senin seçimin', 'Your pick') : badge,
+              mine ? context.l10n.duelPick : badge,
               style: type.caption.copyWith(
                 color: mine || leading ? colors.rose : colors.textTertiary,
                 fontWeight: FontWeight.w600,
@@ -816,7 +780,7 @@ class _Results extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                _t(context, 'Ortak şampiyonunuz', 'Your shared champion'),
+                context.l10n.duelSharedChampion,
                 style: type.caption.copyWith(color: colors.textTertiary),
               ),
               const SizedBox(height: AtchaSpace.xs),
@@ -838,11 +802,7 @@ class _Results extends StatelessWidget {
         ),
         const SizedBox(height: AtchaSpace.lg),
         Text(
-          _t(
-            context,
-            'Yeni düello pazartesi geliyor.',
-            'A new duel arrives on Monday.',
-          ),
+          context.l10n.duelNewDuelArrivesOn,
           textAlign: TextAlign.center,
           style: type.caption.copyWith(color: colors.textTertiary),
         ),
@@ -864,12 +824,8 @@ class DuelEntry extends ConsumerWidget {
     final colors = context.colors;
     final type = context.type;
     final world = colors.family(AtchaFamily.thisOrThat);
-    final title = _t(context, 'Haftanın Düellosu', 'Duel of the week');
-    final line = _t(
-      context,
-      'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.',
-      'A new topic every week: narrow it down together and find your shared favourite.',
-    );
+    final title = context.l10n.duelDuelWeek;
+    final line = context.l10n.duelNewTopicEveryWeek;
     return AtchaPressable(
       key: const ValueKey('duel-entry'),
       semanticLabel: '$title. $line',

@@ -107,7 +107,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                   children: [
                     if (plans.isEmpty)
                       Text(
-                        'Henüz kaydettiğiniz bir plan yok.',
+                        c.l10n.memoryEditorNoPlans,
                         style: c.type.body.copyWith(color: c.inkSecondary),
                       ),
                     for (final p in plans)
@@ -177,7 +177,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     } on Object {
       if (mounted) {
         setState(
-          () => _notice = 'Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.',
+          () => _notice = context.l10n.memoryEditorPlanPhotoFailed,
         );
       }
     } finally {

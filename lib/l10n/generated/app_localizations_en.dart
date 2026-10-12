@@ -3809,7 +3809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get askHintHearts => 'Write a statement; you each give it 0–5 hearts.';
+  String get askHintHearts => 'Write a statement; you each give it 1–5 hearts.';
 
   @override
   String get askHintRank =>
@@ -3834,4 +3834,760 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyAnswerLabel => 'Answer';
+
+  @override
+  String get duelDuelWeek => 'Duel of the week';
+
+  @override
+  String get duelDuelWeek2 => 'DUEL OF THE WEEK';
+
+  @override
+  String duelOptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options',
+      one: '1 option',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duelAreBothHere => 'You are both here';
+
+  @override
+  String duelJoinedWaitingFor(String partner) {
+    return 'You joined · waiting for $partner';
+  }
+
+  @override
+  String duelJoinedWaitingFor2(String partner) {
+    return '$partner joined · waiting for you';
+  }
+
+  @override
+  String get duelWaitingForBoth => 'Waiting for you both';
+
+  @override
+  String get duelDuelStartsWhenAre =>
+      'The duel starts when you are both here. Each round moves on when you both pick the same side.';
+
+  @override
+  String get duelAgree => 'You agree';
+
+  @override
+  String duelDifferPickAgainUntil(String value, String partner, String value2) {
+    return 'You differ: you “$value”, $partner “$value2”. Pick again until you agree.';
+  }
+
+  @override
+  String duelChoosing(String partner) {
+    return '$partner is choosing…';
+  }
+
+  @override
+  String duelPickedTurn(String partner) {
+    return '$partner picked, your turn';
+  }
+
+  @override
+  String get duelBothPick => 'Both of you pick';
+
+  @override
+  String get duelLeaderStays => 'The leader stays';
+
+  @override
+  String duelLeaderWins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wins',
+      one: '1 win',
+    );
+    return 'Leader · $_temp0';
+  }
+
+  @override
+  String get duelLeader => 'Leader';
+
+  @override
+  String get duelOr => 'or';
+
+  @override
+  String get duelChallenger => 'Challenger';
+
+  @override
+  String get duelPick => 'Your pick';
+
+  @override
+  String get duelSharedChampion => 'Your shared champion';
+
+  @override
+  String get duelNewDuelArrivesOn => 'A new duel arrives on Monday.';
+
+  @override
+  String get duelNewTopicEveryWeek =>
+      'A new topic every week: narrow it down together and find your shared favourite.';
+
+  @override
+  String duelNotificationSent(String partner, String partnerDative) {
+    return 'Notification sent to $partner';
+  }
+
+  @override
+  String duelInvite(String partner, String partnerAccusative) {
+    return 'Invite $partner';
+  }
+
+  @override
+  String get soloText => 'You';
+
+  @override
+  String get soloPartner => 'Your partner';
+
+  @override
+  String get soloNoQuestionsYet => 'No questions yet';
+
+  @override
+  String get soloNothingLeftForThis =>
+      'Nothing left for this game on one phone. Try another one.';
+
+  @override
+  String get soloStart => 'Start';
+
+  @override
+  String get soloOnOnePhone => 'ON ONE PHONE';
+
+  @override
+  String get soloOneAnswersThenHands =>
+      'One of you answers, then hands over the phone; when you have both finished, your answers open together.';
+
+  @override
+  String get soloFirstPlayer => 'First player';
+
+  @override
+  String get soloSecondPlayer => 'Second player';
+
+  @override
+  String soloIAmReady(String second) {
+    return 'I\'m $second, ready';
+  }
+
+  @override
+  String soloHandPhone(String second, String secondDative) {
+    return 'Hand the phone to $second';
+  }
+
+  @override
+  String soloSAnswersStayClosed(String first, String firstGenitive) {
+    return '$first\'s answers stay closed until you have both finished.';
+  }
+
+  @override
+  String get soloNext => 'Next';
+
+  @override
+  String get soloFinish => 'Finish';
+
+  @override
+  String soloSTurn(String player) {
+    return '$player\'S TURN';
+  }
+
+  @override
+  String get soloDone => 'Done';
+
+  @override
+  String get soloAnswers => 'YOUR ANSWERS';
+
+  @override
+  String get soloOncePartnerLinksFrom =>
+      'Once your partner links from their own phone, daily questions, sealed answers and a shared Geçmiş open. This round moves there too.';
+
+  @override
+  String get soloInvitePartner => 'Invite your partner';
+
+  @override
+  String get soloPlayOnOnePhone => 'Play on one phone';
+
+  @override
+  String get soloSideBySideTake =>
+      'Side by side, take turns; open your answers together.';
+
+  @override
+  String get checkinCloseness => 'Closeness';
+
+  @override
+  String get checkinSupport => 'Support';
+
+  @override
+  String get checkinTalking => 'Talking';
+
+  @override
+  String get checkinTimeTogether => 'Time together';
+
+  @override
+  String get checkinFun => 'Fun';
+
+  @override
+  String get checkinSaveMyHearts => 'Save my hearts';
+
+  @override
+  String get checkinOptionalFiveThemesFew =>
+      'Optional: five themes, a few hearts each. Your partner sees yours once they fill theirs in.';
+
+  @override
+  String get checkinFillIn => 'Fill in';
+
+  @override
+  String get checkinNotThisMonth => 'Not this month';
+
+  @override
+  String get checkinBothDone => 'Both done.';
+
+  @override
+  String get checkinHeartsAreSavedThey =>
+      'Your hearts are saved. They open side by side once your partner fills theirs in.';
+
+  @override
+  String get checkinChange => 'Change';
+
+  @override
+  String get checkinHowAreWe => 'HOW ARE WE';
+
+  @override
+  String checkinLeftRightPartnerWorth(String topic) {
+    return 'Left: you, right: your partner. Worth talking about: “$topic”.';
+  }
+
+  @override
+  String get heartsTapHearts => 'Tap the hearts';
+
+  @override
+  String heartsHearts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hearts',
+      one: '1 heart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get heartsNoHearts => 'No hearts';
+
+  @override
+  String get heartsNone => 'None';
+
+  @override
+  String heartsText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hearts',
+      one: '1 heart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get heartsMostImportantAtTop => 'Most important at the top';
+
+  @override
+  String get heartsMoveUp => 'Move up';
+
+  @override
+  String get heartsMoveDown => 'Move down';
+
+  @override
+  String get heartsThisMyOrder => 'This is my order';
+
+  @override
+  String get resultAnswersSideBySide => 'Your answers, side by side.';
+
+  @override
+  String get resultAnswersAreReady => 'Your answers are ready.';
+
+  @override
+  String get resultFoundCommonGroundThis =>
+      'You found common ground this round.';
+
+  @override
+  String get resultDifferentPerspectivesCanOpen =>
+      'Different perspectives can open a new conversation.';
+
+  @override
+  String get resultSomeAnswersMatchedOthers =>
+      'Some answers matched; others offer something new to discover.';
+
+  @override
+  String get resultBothKnewIt => 'You both knew it';
+
+  @override
+  String get resultKnewIt => 'You knew it';
+
+  @override
+  String resultKnewIt2(String partnerName) {
+    return '$partnerName knew it';
+  }
+
+  @override
+  String get resultNeitherThisTime => 'Neither of you this time';
+
+  @override
+  String get resultAnswer => 'Answer';
+
+  @override
+  String get resultGuessedRight => 'You guessed right!';
+
+  @override
+  String get resultNotThisTime => 'Not this time';
+
+  @override
+  String resultKnows(String partnerName) {
+    return '$partnerName knows you';
+  }
+
+  @override
+  String resultGuessedDifferently(String partnerName) {
+    return '$partnerName guessed differently';
+  }
+
+  @override
+  String get resultExactlySameOrder => 'Exactly the same order';
+
+  @override
+  String resultDifferMostOn(String apart) {
+    return 'You differ most on “$apart”';
+  }
+
+  @override
+  String resultHeartsApartWorthTalking(int gap) {
+    String _temp0 = intl.Intl.pluralLogic(
+      gap,
+      locale: localeName,
+      other: '$gap hearts apart',
+      one: '1 heart apart',
+    );
+    return '$_temp0: worth talking about';
+  }
+
+  @override
+  String get resultSameNumberHearts => 'Same number of hearts';
+
+  @override
+  String get resultClose => 'Close';
+
+  @override
+  String get personalSaved => 'Saved.';
+
+  @override
+  String get personalForTwoUs => 'For the two of us';
+
+  @override
+  String get personalNameForTwoOn =>
+      'A name for the two of you on Biz. You both see and can change it.';
+
+  @override
+  String get personalOurNickname => 'Our nickname';
+
+  @override
+  String get personalEGTwoUs => 'e.g. The two of us';
+
+  @override
+  String get personalSaveForTwoUs => 'Save for the two of us';
+
+  @override
+  String roundsGuess(String partnerName) {
+    return 'Your guess · $partnerName';
+  }
+
+  @override
+  String convoTyping(String name) {
+    return '$name is typing';
+  }
+
+  @override
+  String get threadWhatSaidEachOther => 'What you said to each other';
+
+  @override
+  String get weeklySharedAnswers => 'Shared answers';
+
+  @override
+  String get weeklyGames => 'Games';
+
+  @override
+  String get weeklyJourneys => 'Journeys';
+
+  @override
+  String get weeklyColorsOurAnswers => 'The colors of our answers';
+
+  @override
+  String weeklySameDifferentOpenAnswers(int same, int different, int openText) {
+    return '$same same, $different different, $openText open answers';
+  }
+
+  @override
+  String get weeklySame => 'Same';
+
+  @override
+  String get weeklyDifferent => 'Different';
+
+  @override
+  String get weeklyOpenAnswers => 'Open answers';
+
+  @override
+  String get weeklyCanTryAgain => 'You can try again.';
+
+  @override
+  String get weeklyCouldNotLoadWeek => 'Could not load your week.';
+
+  @override
+  String get weeklyOurWeek => 'Our week';
+
+  @override
+  String get weeklyTopics => 'Topics';
+
+  @override
+  String get weeklyDiscoveries => 'Discoveries';
+
+  @override
+  String get weeklyWeekTakesShapeHere =>
+      'Your week takes shape here once you connect.';
+
+  @override
+  String get weeklyByActivity => 'By activity';
+
+  @override
+  String get weeklyByTopic => 'By topic';
+
+  @override
+  String get weeklyOurPastWeeks => 'Our past weeks';
+
+  @override
+  String get weeklyWhenWeekEndsThis =>
+      'When the week ends, this little recap stays in your history.';
+
+  @override
+  String get weeklyTopicsFromThisWeek => 'Topics from this week';
+
+  @override
+  String get weeklyNoTopicAnsweredBy =>
+      'No topic answered by you both this week yet.';
+
+  @override
+  String get weeklyQuestions => 'Your questions';
+
+  @override
+  String get weeklyRecentOpenEndedAnswers => 'Recent open-ended answers';
+
+  @override
+  String get weeklyOpenQuestionsBothAnswer =>
+      'Open questions you both answer will appear here.';
+
+  @override
+  String get usOurCalendar => 'Our calendar';
+
+  @override
+  String get calendarOurCalendar => 'Our calendar';
+
+  @override
+  String get calendarCouldNotLoadCalendar => 'Could not load calendar';
+
+  @override
+  String get calendarPleaseTryAgain => 'Please try again.';
+
+  @override
+  String get calendarConnectWithPartnerSee =>
+      'Connect with your partner to see your calendar.';
+
+  @override
+  String calendarDayStreak(int streak) {
+    String _temp0 = intl.Intl.pluralLogic(
+      streak,
+      locale: localeName,
+      other: '$streak days',
+      one: '1 day',
+    );
+    return 'Your rhythm: $_temp0';
+  }
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarDailyQuestionsCompletedActivity =>
+      'Daily questions completed   · Activity';
+
+  @override
+  String get calendarNoActivitiesOnThis => 'No activities on this day yet.';
+
+  @override
+  String get calendarLoadMore => 'Load more';
+
+  @override
+  String get calendarDailyQuestionsCompleted => ', daily questions completed';
+
+  @override
+  String get calendarAnsweredTogether => 'Answered together';
+
+  @override
+  String get calendarAddedMemory => 'Added a memory';
+
+  @override
+  String get calendarJourneyCompleted => 'Journey completed';
+
+  @override
+  String get calendarGameCompleted => 'Game completed';
+
+  @override
+  String get calendarRetry => 'Retry';
+
+  @override
+  String get calendarTodayDone => 'Today’s questions are done';
+
+  @override
+  String get calendarRhythmContinues => 'Your rhythm continues · today is next';
+
+  @override
+  String get calendarRhythmStart => 'Today can start a new rhythm';
+
+  @override
+  String get weeklyNoDistributionSaved =>
+      'This past week has no saved distribution.';
+
+  @override
+  String get weeklyNoSharedAnswersYet => 'No shared answers yet.';
+
+  @override
+  String get weeklyTitleThisWeek => 'Our week';
+
+  @override
+  String get weeklyTitlePastWeek => 'Our week together';
+
+  @override
+  String historyAnswersAlikeDifferent(int structured, int same, int different) {
+    String _temp0 = intl.Intl.pluralLogic(
+      structured,
+      locale: localeName,
+      other: 'Of $structured answers',
+      one: 'Of 1 answer',
+    );
+    return '$_temp0, $same alike and $different different.';
+  }
+
+  @override
+  String historyOpenedAnswersTogether(int answered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answered,
+      locale: localeName,
+      other: 'You opened $answered answers together.',
+      one: 'You opened 1 answer together.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyWhatLearned(learned.text text) {
+    return 'What you learned: $text';
+  }
+
+  @override
+  String get historyQuestionDay => 'Question of the day';
+
+  @override
+  String historyOnePhoneAlike(int same, int different) {
+    return 'One phone · $same alike, $different different';
+  }
+
+  @override
+  String historyHowWas(title title) {
+    return 'How was “$title”?';
+  }
+
+  @override
+  String get historyAddMemory => 'Add a memory';
+
+  @override
+  String get historyNotNow => 'Not now';
+
+  @override
+  String historyLearnedAbout(partnerName partnerName) {
+    return 'You learned about $partnerName';
+  }
+
+  @override
+  String get nudgeCouldNotSendRight => 'Could not send right now.';
+
+  @override
+  String get nudgeNudged => 'Nudged';
+
+  @override
+  String get nudgePartnerSActivityNotifications =>
+      'Your partner’s activity notifications are off.';
+
+  @override
+  String get nudgeCanNudgeAgainTomorrow => 'You can nudge again tomorrow.';
+
+  @override
+  String get nudgeCanNudgeAgainLater => 'You can nudge again later.';
+
+  @override
+  String get nudgeNudge => 'Nudge';
+
+  @override
+  String get themesAll => 'All';
+
+  @override
+  String get themesQuestions => 'Questions';
+
+  @override
+  String get themesGames => 'Games';
+
+  @override
+  String get themesNoTopicsInThis => 'No topics in this filter.';
+
+  @override
+  String get gameStartOurQuiz => 'Start our quiz';
+
+  @override
+  String get discussConversations => 'Your conversations';
+
+  @override
+  String todayHLeft(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours left',
+      one: '1 hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsTopicsPreferences => 'Topics & preferences';
+
+  @override
+  String get settingsSupport => 'Support';
+
+  @override
+  String get settingsThanks => 'Thanks';
+
+  @override
+  String get settingsSupportReveal =>
+      'Your answers open to each other once you have both answered. Opening an activity does not count as answering it.';
+
+  @override
+  String get settingsSupportControls =>
+      'Manage notification permission and reminder times in the notifications section of Settings. “Download my data” gives you a copy of what you have shared.';
+
+  @override
+  String get settingsThanksBody =>
+      'Thank you to the couples who grow Atcha with us, and to the open-source contributors.';
+
+  @override
+  String get settingsOpenSystemSettings => 'Open settings';
+
+  @override
+  String get personalHomeScreenWidget => 'Home screen widget';
+
+  @override
+  String get personalThisWeek => 'This week';
+
+  @override
+  String get personalOurDays => 'Our days';
+
+  @override
+  String get memoryEditorNoPlans => 'You have no saved plans yet.';
+
+  @override
+  String get memoryEditorPlanPhotoFailed =>
+      'The plan details came over, but the photo did not. Try again or pick a photo.';
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min ago',
+      one: '1 min ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeYesterday => 'Yesterday';
+
+  @override
+  String timeHoursAgo(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySummaryAllDone => 'You finished today\'s activities.';
+
+  @override
+  String todaySummaryWaitingFor(String name) {
+    return 'You finished your part. Waiting for $name.';
+  }
+
+  @override
+  String get todaySummaryPartnerFallback => 'your partner';
+
+  @override
+  String get todaySummaryQuestion => 'Today’s question is waiting for you.';
+
+  @override
+  String get todaySummaryQuiz => 'Today’s quiz is waiting for you.';
+
+  @override
+  String get todaySummaryGame => 'The game is waiting for you.';
+
+  @override
+  String get todaySummaryQuizAndGame => 'Answer the quiz and play the game.';
+
+  @override
+  String get todaySummaryQuestionAndQuiz =>
+      'Today’s question and quiz are waiting for you.';
+
+  @override
+  String get todaySummaryQuestionAndGame =>
+      'Today’s question and game are waiting for you.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Phone language';
+
+  @override
+  String get settingsLanguageSelected => 'Selected';
+
+  @override
+  String get settingsLanguageCoreContent =>
+      'Core content; more questions on the way';
 }

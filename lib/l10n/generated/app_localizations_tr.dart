@@ -3798,4 +3798,688 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get historyAnswerLabel => 'Cevap';
+
+  @override
+  String get duelDuelWeek => 'Haftanın Düellosu';
+
+  @override
+  String get duelDuelWeek2 => 'HAFTANIN DÜELLOSU';
+
+  @override
+  String duelOptions(int count) {
+    return '$count seçenek';
+  }
+
+  @override
+  String get duelAreBothHere => 'İkiniz de buradasınız';
+
+  @override
+  String duelJoinedWaitingFor(String partner) {
+    return 'Sen katıldın · $partner bekleniyor';
+  }
+
+  @override
+  String duelJoinedWaitingFor2(String partner) {
+    return '$partner katıldı · seni bekliyor';
+  }
+
+  @override
+  String get duelWaitingForBoth => 'İkiniz de bekleniyor';
+
+  @override
+  String get duelDuelStartsWhenAre =>
+      'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.';
+
+  @override
+  String get duelAgree => 'Anlaştınız';
+
+  @override
+  String duelDifferPickAgainUntil(String value, String partner, String value2) {
+    return 'Farklı seçtiniz: sen “$value”, $partner “$value2”. Anlaşana kadar yeniden seçin.';
+  }
+
+  @override
+  String duelChoosing(String partner) {
+    return '$partner seçiyor…';
+  }
+
+  @override
+  String duelPickedTurn(String partner) {
+    return '$partner seçti, sıra sende';
+  }
+
+  @override
+  String get duelBothPick => 'İkiniz de seçin';
+
+  @override
+  String get duelLeaderStays => 'Lider devam eder';
+
+  @override
+  String duelLeaderWins(int count) {
+    return 'Lider · $count galibiyet';
+  }
+
+  @override
+  String get duelLeader => 'Lider';
+
+  @override
+  String get duelOr => 'ya da';
+
+  @override
+  String get duelChallenger => 'Rakip';
+
+  @override
+  String get duelPick => 'Senin seçimin';
+
+  @override
+  String get duelSharedChampion => 'Ortak şampiyonunuz';
+
+  @override
+  String get duelNewDuelArrivesOn => 'Yeni düello pazartesi geliyor.';
+
+  @override
+  String get duelNewTopicEveryWeek =>
+      'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.';
+
+  @override
+  String duelNotificationSent(String partner, String partnerDative) {
+    return '$partnerDative bildirim gönderildi';
+  }
+
+  @override
+  String duelInvite(String partner, String partnerAccusative) {
+    return '$partnerAccusative davet et';
+  }
+
+  @override
+  String get soloText => 'Sen';
+
+  @override
+  String get soloPartner => 'Partnerin';
+
+  @override
+  String get soloNoQuestionsYet => 'Şimdilik soru yok';
+
+  @override
+  String get soloNothingLeftForThis =>
+      'Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.';
+
+  @override
+  String get soloStart => 'Başla';
+
+  @override
+  String get soloOnOnePhone => 'TEK TELEFONDA';
+
+  @override
+  String get soloOneAnswersThenHands =>
+      'Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.';
+
+  @override
+  String get soloFirstPlayer => 'İlk oynayan';
+
+  @override
+  String get soloSecondPlayer => 'İkinci oynayan';
+
+  @override
+  String soloIAmReady(String second) {
+    return 'Ben $second, hazırım';
+  }
+
+  @override
+  String soloHandPhone(String second, String secondDative) {
+    return 'Telefonu $secondDative ver';
+  }
+
+  @override
+  String soloSAnswersStayClosed(String first, String firstGenitive) {
+    return '$firstGenitive cevapları kapalı; ikiniz de bitirince birlikte açılacak.';
+  }
+
+  @override
+  String get soloNext => 'Sonraki';
+
+  @override
+  String get soloFinish => 'Bitir';
+
+  @override
+  String soloSTurn(String player) {
+    return 'SIRA $player';
+  }
+
+  @override
+  String get soloDone => 'Bitti';
+
+  @override
+  String get soloAnswers => 'İKİNİZİN CEVAPLARI';
+
+  @override
+  String get soloOncePartnerLinksFrom =>
+      'Partnerin kendi telefonundan bağlanınca her gün yeni sorular, mühürlü cevaplar ve ortak Geçmiş açılır. Bu tur da Geçmiş\'inize geçer.';
+
+  @override
+  String get soloInvitePartner => 'Partnerini davet et';
+
+  @override
+  String get soloPlayOnOnePhone => 'Tek telefonda oynayın';
+
+  @override
+  String get soloSideBySideTake =>
+      'Yan yanayken sırayla cevaplayın; sonda birlikte açılsın.';
+
+  @override
+  String get checkinCloseness => 'Yakınlık';
+
+  @override
+  String get checkinSupport => 'Destek';
+
+  @override
+  String get checkinTalking => 'İletişim';
+
+  @override
+  String get checkinTimeTogether => 'Birlikte zaman';
+
+  @override
+  String get checkinFun => 'Eğlence';
+
+  @override
+  String get checkinSaveMyHearts => 'Kalplerimi kaydet';
+
+  @override
+  String get checkinOptionalFiveThemesFew =>
+      'İsteğe bağlı: beş başlık, birkaç kalp. Partnerin de doldurunca birbirinizinkini görürsünüz.';
+
+  @override
+  String get checkinFillIn => 'Doldur';
+
+  @override
+  String get checkinNotThisMonth => 'Bu ay değil';
+
+  @override
+  String get checkinBothDone => 'İkiniz de doldurdunuz.';
+
+  @override
+  String get checkinHeartsAreSavedThey =>
+      'Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.';
+
+  @override
+  String get checkinChange => 'Değiştir';
+
+  @override
+  String get checkinHowAreWe => 'BU AY NASILIZ';
+
+  @override
+  String checkinLeftRightPartnerWorth(String topic) {
+    return 'Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “$topic”.';
+  }
+
+  @override
+  String get heartsTapHearts => 'Kalplere dokun';
+
+  @override
+  String heartsHearts(int count) {
+    return '$count kalp';
+  }
+
+  @override
+  String get heartsNoHearts => 'Kalp yok';
+
+  @override
+  String get heartsNone => 'Hiç';
+
+  @override
+  String heartsText(int count) {
+    return '$count kalp';
+  }
+
+  @override
+  String get heartsMostImportantAtTop => 'En önemlisi en üstte';
+
+  @override
+  String get heartsMoveUp => 'Yukarı taşı';
+
+  @override
+  String get heartsMoveDown => 'Aşağı taşı';
+
+  @override
+  String get heartsThisMyOrder => 'Sıralamam bu';
+
+  @override
+  String get resultAnswersSideBySide => 'İkinizin cevapları yan yana.';
+
+  @override
+  String get resultAnswersAreReady => 'Senin cevapların hazır.';
+
+  @override
+  String get resultFoundCommonGroundThis =>
+      'Bu turda aynı yerlerde buluştunuz.';
+
+  @override
+  String get resultDifferentPerspectivesCanOpen =>
+      'Farklı bakışlarınız yeni bir sohbet açabilir.';
+
+  @override
+  String get resultSomeAnswersMatchedOthers =>
+      'Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.';
+
+  @override
+  String get resultBothKnewIt => 'İkiniz de bildiniz';
+
+  @override
+  String get resultKnewIt => 'Sen bildin';
+
+  @override
+  String resultKnewIt2(String partnerName) {
+    return '$partnerName bildi';
+  }
+
+  @override
+  String get resultNeitherThisTime => 'Bu sefer ikiniz de bilemediniz';
+
+  @override
+  String get resultAnswer => 'Doğru cevap';
+
+  @override
+  String get resultGuessedRight => 'Bildin!';
+
+  @override
+  String get resultNotThisTime => 'Bu sefer olmadı';
+
+  @override
+  String resultKnows(String partnerName) {
+    return '$partnerName seni bildi';
+  }
+
+  @override
+  String resultGuessedDifferently(String partnerName) {
+    return '$partnerName farklı tahmin etti';
+  }
+
+  @override
+  String get resultExactlySameOrder => 'Sıralamanız birebir aynı';
+
+  @override
+  String resultDifferMostOn(String apart) {
+    return 'En çok “$apart” konusunda ayrıştınız';
+  }
+
+  @override
+  String resultHeartsApartWorthTalking(int gap) {
+    return '$gap kalp fark var: bunu konuşun';
+  }
+
+  @override
+  String get resultSameNumberHearts => 'Aynı sayıda kalp';
+
+  @override
+  String get resultClose => 'Birbirinize çok yakın';
+
+  @override
+  String get personalSaved => 'Kaydedildi.';
+
+  @override
+  String get personalForTwoUs => 'Bizim için';
+
+  @override
+  String get personalNameForTwoOn =>
+      'Biz ekranında ikinizin adı. İkiniz de görür, değiştirebilirsiniz.';
+
+  @override
+  String get personalOurNickname => 'Takma adımız';
+
+  @override
+  String get personalEGTwoUs => 'Örn. Biz ikimiz';
+
+  @override
+  String get personalSaveForTwoUs => 'Bizim için kaydet';
+
+  @override
+  String roundsGuess(String partnerName) {
+    return 'Tahminin · $partnerName';
+  }
+
+  @override
+  String convoTyping(String name) {
+    return '$name yazıyor';
+  }
+
+  @override
+  String get threadWhatSaidEachOther => 'O gün birbirinize yazdıklarınız';
+
+  @override
+  String get weeklySharedAnswers => 'Ortak cevap';
+
+  @override
+  String get weeklyGames => 'Oyun';
+
+  @override
+  String get weeklyJourneys => 'Yolculuk';
+
+  @override
+  String get weeklyColorsOurAnswers => 'Cevaplarımızın renkleri';
+
+  @override
+  String weeklySameDifferentOpenAnswers(int same, int different, int openText) {
+    return '$same aynı, $different farklı, $openText açık uçlu cevap';
+  }
+
+  @override
+  String get weeklySame => 'Aynı';
+
+  @override
+  String get weeklyDifferent => 'Farklı';
+
+  @override
+  String get weeklyOpenAnswers => 'Açık uçlu';
+
+  @override
+  String get weeklyCanTryAgain => 'Tekrar deneyebilirsin.';
+
+  @override
+  String get weeklyCouldNotLoadWeek => 'Haftanız yüklenemedi.';
+
+  @override
+  String get weeklyOurWeek => 'Haftamız';
+
+  @override
+  String get weeklyTopics => 'Konular';
+
+  @override
+  String get weeklyDiscoveries => 'Öğrendiklerimiz';
+
+  @override
+  String get weeklyWeekTakesShapeHere =>
+      'Eşleştiğinizde haftanız burada birlikte şekillenecek.';
+
+  @override
+  String get weeklyByActivity => 'Etkinlik bazlı uyum';
+
+  @override
+  String get weeklyByTopic => 'Konu bazlı uyum';
+
+  @override
+  String get weeklyOurPastWeeks => 'Geçmiş haftalarımız';
+
+  @override
+  String get weeklyWhenWeekEndsThis =>
+      'Hafta bitince bu küçük özet geçmişinizde kalacak.';
+
+  @override
+  String get weeklyTopicsFromThisWeek => 'Bu hafta konuştuğunuz konular';
+
+  @override
+  String get weeklyNoTopicAnsweredBy =>
+      'Bu hafta ikinizin de cevapladığı bir konu henüz yok.';
+
+  @override
+  String get weeklyQuestions => 'Kendi sorularınız';
+
+  @override
+  String get weeklyRecentOpenEndedAnswers => 'Son açık uçlu paylaşımlarınız';
+
+  @override
+  String get weeklyOpenQuestionsBothAnswer =>
+      'İkinizin de cevapladığı açık uçlu sorular burada yer alacak.';
+
+  @override
+  String get usOurCalendar => 'Takvimimiz';
+
+  @override
+  String get calendarOurCalendar => 'Takvimimiz';
+
+  @override
+  String get calendarCouldNotLoadCalendar => 'Takvim yüklenemedi';
+
+  @override
+  String get calendarPleaseTryAgain => 'Tekrar deneyebilirsin.';
+
+  @override
+  String get calendarConnectWithPartnerSee => 'Takvim için partnerinle bağlan.';
+
+  @override
+  String calendarDayStreak(int streak) {
+    return 'Ritminiz: $streak gün';
+  }
+
+  @override
+  String get calendarPreviousMonth => 'Önceki ay';
+
+  @override
+  String get calendarNextMonth => 'Sonraki ay';
+
+  @override
+  String get calendarDailyQuestionsCompletedActivity =>
+      'Günün soruları tamamlandı   · Etkinlik var';
+
+  @override
+  String get calendarNoActivitiesOnThis => 'Bu gün henüz bir etkinlik yok.';
+
+  @override
+  String get calendarLoadMore => 'Daha fazlası';
+
+  @override
+  String get calendarDailyQuestionsCompleted => ', günün soruları tamamlandı';
+
+  @override
+  String get calendarAnsweredTogether => 'Birlikte cevapladık';
+
+  @override
+  String get calendarAddedMemory => 'Anı ekledik';
+
+  @override
+  String get calendarJourneyCompleted => 'Yolculuk tamamlandı';
+
+  @override
+  String get calendarGameCompleted => 'Oyun tamamlandı';
+
+  @override
+  String get calendarRetry => 'Tekrar dene';
+
+  @override
+  String get calendarTodayDone => 'Bugünün soruları tamamlandı';
+
+  @override
+  String get calendarRhythmContinues => 'Ritminiz sürüyor · bugün sırada';
+
+  @override
+  String get calendarRhythmStart => 'Bugün yeni bir ritim başlayabilir';
+
+  @override
+  String get weeklyNoDistributionSaved =>
+      'Bu eski haftada dağılım kaydedilmemiş.';
+
+  @override
+  String get weeklyNoSharedAnswersYet => 'Henüz ortak cevap yok.';
+
+  @override
+  String get weeklyTitleThisWeek => 'Bu hafta biz';
+
+  @override
+  String get weeklyTitlePastWeek => 'Birlikte geçen haftamız';
+
+  @override
+  String historyAnswersAlikeDifferent(int structured, int same, int different) {
+    return '$structured sorudan $same tanesinde aynı, $different tanesinde farklı düşündünüz.';
+  }
+
+  @override
+  String historyOpenedAnswersTogether(int answered) {
+    return '$answered cevabı birlikte açtınız.';
+  }
+
+  @override
+  String historyWhatLearned(learned.text text) {
+    return 'Öğrendiğin: $text';
+  }
+
+  @override
+  String get historyQuestionDay => 'Günün sorusu';
+
+  @override
+  String historyOnePhoneAlike(int same, int different) {
+    return 'Tek telefondan · $same aynı, $different farklı';
+  }
+
+  @override
+  String historyHowWas(title title) {
+    return '“$title” nasıldı?';
+  }
+
+  @override
+  String get historyAddMemory => 'Anı ekle';
+
+  @override
+  String get historyNotNow => 'Şimdi değil';
+
+  @override
+  String historyLearnedAbout(partnerName partnerName) {
+    return '$partnerName hakkında öğrendiğin';
+  }
+
+  @override
+  String get nudgeCouldNotSendRight => 'Şu an gönderilemedi.';
+
+  @override
+  String get nudgeNudged => 'Dürtüldü';
+
+  @override
+  String get nudgePartnerSActivityNotifications =>
+      'Partnerinin etkinlik bildirimleri kapalı.';
+
+  @override
+  String get nudgeCanNudgeAgainTomorrow =>
+      'Bugünlük bu kadar. Yarın tekrar dürtebilirsin.';
+
+  @override
+  String get nudgeCanNudgeAgainLater => 'Biraz sonra tekrar dürtebilirsin.';
+
+  @override
+  String get nudgeNudge => 'Dürt';
+
+  @override
+  String get themesAll => 'Tümü';
+
+  @override
+  String get themesQuestions => 'Sorular';
+
+  @override
+  String get themesGames => 'Oyunlar';
+
+  @override
+  String get themesNoTopicsInThis => 'Bu filtrede konu yok.';
+
+  @override
+  String get gameStartOurQuiz => 'Quizimizi başlat';
+
+  @override
+  String get discussConversations => 'Konuşmalarınız';
+
+  @override
+  String todayHLeft(int hours) {
+    return '$hours saat kaldı';
+  }
+
+  @override
+  String get settingsTopicsPreferences => 'Konular ve tercihler';
+
+  @override
+  String get settingsSupport => 'Destek';
+
+  @override
+  String get settingsThanks => 'Teşekkür';
+
+  @override
+  String get settingsSupportReveal =>
+      'Cevaplarınız, ikiniz de cevapladıktan sonra birbirinize açılır. Bir etkinliği açmak cevaplamak anlamına gelmez.';
+
+  @override
+  String get settingsSupportControls =>
+      'Bildirim iznini ve hatırlatma saatini Ayarlar’daki bildirim alanından yönetebilirsin. Verilerimi indir ile paylaşımlarının bir kopyasını alabilirsin.';
+
+  @override
+  String get settingsThanksBody =>
+      'Atcha’yı birlikte büyüten çiftlere ve açık kaynak katkıcılarına teşekkür ederiz.';
+
+  @override
+  String get settingsOpenSystemSettings => 'Ayarları aç';
+
+  @override
+  String get personalHomeScreenWidget => 'Ana ekran widget’ı';
+
+  @override
+  String get personalThisWeek => 'Bu hafta';
+
+  @override
+  String get personalOurDays => 'Gün sayımız';
+
+  @override
+  String get memoryEditorNoPlans => 'Henüz kaydettiğiniz bir plan yok.';
+
+  @override
+  String get memoryEditorPlanPhotoFailed =>
+      'Plan bilgileri aktarıldı; fotoğraf aktarılamadı. Tekrar deneyebilir veya fotoğraf seçebilirsin.';
+
+  @override
+  String get timeJustNow => 'Az önce';
+
+  @override
+  String timeMinutesAgo(int minutes) {
+    return '$minutes dk önce';
+  }
+
+  @override
+  String get timeYesterday => 'Dün';
+
+  @override
+  String timeHoursAgo(int hours) {
+    return '$hours saat önce';
+  }
+
+  @override
+  String timeDaysAgo(int days) {
+    return '$days gün önce';
+  }
+
+  @override
+  String get todaySummaryAllDone => 'Bugünün etkinliklerini tamamladınız.';
+
+  @override
+  String todaySummaryWaitingFor(String name) {
+    return 'Senin tarafın tamam, $name bekleniyor.';
+  }
+
+  @override
+  String get todaySummaryPartnerFallback => 'Partnerin';
+
+  @override
+  String get todaySummaryQuestion => 'Günün sorusu sizi bekliyor.';
+
+  @override
+  String get todaySummaryQuiz => 'Bugünün quiz’i sizi bekliyor.';
+
+  @override
+  String get todaySummaryGame => 'Oyun sizi bekliyor.';
+
+  @override
+  String get todaySummaryQuizAndGame => 'Quiz ve oyunu cevaplayın.';
+
+  @override
+  String get todaySummaryQuestionAndQuiz =>
+      'Günün sorusu ve quiz sizi bekliyor.';
+
+  @override
+  String get todaySummaryQuestionAndGame =>
+      'Günün sorusu ve oyun sizi bekliyor.';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get settingsLanguageSystem => 'Telefonun dili';
+
+  @override
+  String get settingsLanguageSelected => 'Seçili';
+
+  @override
+  String get settingsLanguageCoreContent =>
+      'Temel içerik; yeni sorular ekleniyor';
 }

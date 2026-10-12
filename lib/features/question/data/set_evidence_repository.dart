@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
+import '../../../l10n/locale_registry.dart';
 
 /// The research behind a question set (`set_evidence`, migration
 /// 20261010002100): one verified article per pack / daily construct.
@@ -42,7 +43,7 @@ class SetEvidence {
   final Map<String, String> limits;
   final String? url;
 
-  String pick(Map<String, String> m, String lang) => m[lang] ?? m['tr'] ?? '';
+  String pick(Map<String, String> m, String lang) => resolveContent(m, lang);
 }
 
 abstract interface class SetEvidenceRepository {

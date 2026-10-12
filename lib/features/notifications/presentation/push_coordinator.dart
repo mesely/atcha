@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/app_locale.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/supabase_providers.dart';
@@ -27,9 +27,20 @@ class PushCoordinator {
       if (userId != null) {
         unawaited(registerIfAllowed().catchError((Object _) {}));
       } else if (push is IosLocalNotifications) {
-        unawaited(push.sync(null, language: 'tr').catchError((Object _) {}));
+        unawaited(
+          push
+              .sync(null, language: _ref.read(contentLanguageProvider))
+              .catchError((Object _) {}),
+        );
       }
     }, fireImmediately: true);
+    // A new app language re-registers the device, so pushes and iPhone
+    // reminders speak it from then on.
+    _ref.listen(contentLanguageProvider, (_, _) {
+      if (_ref.read(authUserIdProvider).value != null) {
+        unawaited(registerIfAllowed().catchError((Object _) {}));
+      }
+    });
     if (push is IosLocalNotifications) {
       _ref.listen(notificationPrefsProvider, (_, next) {
         if (next.hasValue && _ref.read(authUserIdProvider).value != null) {
@@ -37,7 +48,7 @@ class PushCoordinator {
             push
                 .sync(
                   next.value,
-                  language: PlatformDispatcher.instance.locale.languageCode,
+                  language: _ref.read(contentLanguageProvider),
                 )
                 .catchError((Object _) {}),
           );
@@ -60,7 +71,7 @@ class PushCoordinator {
       if (_ref.read(authUserIdProvider).value != userId) return;
       await push.sync(
         prefs,
-        language: PlatformDispatcher.instance.locale.languageCode,
+        language: _ref.read(contentLanguageProvider),
       );
     }
     final token = await push.token();
@@ -78,9 +89,7 @@ class PushCoordinator {
 
   Future<void> _register(String token) async {
     if (_ref.read(authUserIdProvider).value == null) return;
-    final locale = PlatformDispatcher.instance.locale.languageCode == 'en'
-        ? 'en'
-        : 'tr';
+    final locale = _ref.read(contentLanguageProvider);
     try {
       await _ref.read(rpcInvokerProvider)('register_device', {
         'p_token': token,
@@ -105,7 +114,9 @@ class PushCoordinator {
       }
     }
     if (push is FirebasePushService) await push.resetToken();
-    if (push is IosLocalNotifications) await push.sync(null, language: 'tr');
+    if (push is IosLocalNotifications) {
+      await push.sync(null, language: _ref.read(contentLanguageProvider));
+    }
   }
 
   /// A notification that launched the app. Until the session is known the

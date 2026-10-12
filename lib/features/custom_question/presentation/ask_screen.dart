@@ -149,12 +149,15 @@ class _AskScreenState extends ConsumerState<AskScreen> {
           : _format == AskFormat.binary
           ? 2
           : _optionCount;
-      final en = Localizations.localeOf(context).languageCode == 'en';
+      // Turkish inflects the name ("Hilal'le"); other languages take it as is.
+      final turkish = Localizations.localeOf(context).languageCode == 'tr';
       final hint = switch (_format) {
         AskFormat.hearts => l10n.askHintHearts,
         AskFormat.rank => l10n.askHintRank,
         _ => l10n.askHintWith(
-          en ? partnerName : turkishCase(partnerName, TurkishCase.comitative),
+          turkish
+              ? turkishCase(partnerName, TurkishCase.comitative)
+              : partnerName,
         ),
       };
       sheet = _QuestionSheet(

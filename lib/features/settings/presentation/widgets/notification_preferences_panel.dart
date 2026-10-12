@@ -77,7 +77,7 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
             ref.watch(pushPermissionProvider).value == PushPermission.denied)
           AtchaListTile(
             title: l10n.settingsPushDenied,
-            value: 'Ayarları aç',
+            value: l10n.settingsOpenSystemSettings,
             onPressed: () async {
               final service = ref.read(pushServiceProvider);
               if (service is IosLocalNotifications) {

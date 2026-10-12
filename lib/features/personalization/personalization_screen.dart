@@ -194,24 +194,18 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
             const SizedBox(height: AtchaSpace.xl),
             SectionHeader(
-              title: Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Home screen widget'
-                  : 'Ana ekran widget’ı',
+              title: context.l10n.personalHomeScreenWidget,
             ),
             const SizedBox(height: AtchaSpace.md),
             SegmentedControl<String>(
               segments: [
                 Segment(
                   value: 'week',
-                  label: Localizations.localeOf(context).languageCode == 'en'
-                      ? 'This week'
-                      : 'Bu hafta',
+                  label: context.l10n.personalThisWeek,
                 ),
                 Segment(
                   value: 'days',
-                  label: Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Our days'
-                      : 'Gün sayımız',
+                  label: context.l10n.personalOurDays,
                 ),
               ],
               selected: ref.watch(widgetFocusProvider),
@@ -254,7 +248,6 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
       _busy = true;
       _notice = null;
     });
-    final en = Localizations.localeOf(context).languageCode == 'en';
     try {
       await ref
           .read(supabaseClientProvider)
@@ -263,7 +256,7 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
             params: {'p_nickname': _name.text.trim(), 'p_cover': _cover},
           );
       ref.invalidate(coupleContextProvider);
-      if (mounted) setState(() => _notice = en ? 'Saved.' : 'Kaydedildi.');
+      if (mounted) setState(() => _notice = context.l10n.personalSaved);
     } catch (e) {
       if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
     } finally {
@@ -279,29 +272,26 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
       _name.text = ctx.nickname ?? '';
       _cover = ctx.coverMedia;
     }
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          title: en ? 'For the two of us' : 'Bizim için',
-          subtitle: en
-              ? 'A name for the two of you on Biz. You both see and can change it.'
-              : 'Biz ekranında ikinizin adı. İkiniz de görür, değiştirebilirsiniz.',
+          title: context.l10n.personalForTwoUs,
+          subtitle: context.l10n.personalNameForTwoOn,
         ),
         const SizedBox(height: AtchaSpace.md),
         AtchaTextField(
           controller: _name,
-          label: en ? 'Our nickname' : 'Takma adımız',
-          hint: en ? 'e.g. The two of us' : 'Örn. Biz ikimiz',
+          label: context.l10n.personalOurNickname,
+          hint: context.l10n.personalEGTwoUs,
           maxLength: 40,
         ),
         const SizedBox(height: AtchaSpace.md),
         Align(
           alignment: Alignment.centerLeft,
           child: AtchaButton.secondary(
-            label: en ? 'Save for the two of us' : 'Bizim için kaydet',
+            label: context.l10n.personalSaveForTwoUs,
             compact: true,
             loading: _busy,
             onPressed: _busy || ctx == null ? null : _save,

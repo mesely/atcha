@@ -14,13 +14,12 @@ import '../../session/presentation/session_controller.dart';
 const checkinThemes = ['yakinlik', 'destek', 'iletisim', 'zaman', 'eglence'];
 
 String checkinThemeLabel(BuildContext c, String key) {
-  final en = Localizations.localeOf(c).languageCode == 'en';
   return switch (key) {
-    'yakinlik' => en ? 'Closeness' : 'Yakınlık',
-    'destek' => en ? 'Support' : 'Destek',
-    'iletisim' => en ? 'Talking' : 'İletişim',
-    'zaman' => en ? 'Time together' : 'Birlikte zaman',
-    _ => en ? 'Fun' : 'Eğlence',
+    'yakinlik' => c.l10n.checkinCloseness,
+    'destek' => c.l10n.checkinSupport,
+    'iletisim' => c.l10n.checkinTalking,
+    'zaman' => c.l10n.checkinTimeTogether,
+    _ => c.l10n.checkinFun,
   };
 }
 
@@ -125,7 +124,6 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
     final prefs = ref.read(sharedPreferencesProvider);
     final colors = context.colors;
     final type = context.type;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final skipped = prefs.getBool(_skipKey(data.month)) ?? false;
     final editing = _draft != null;
     if (data.mine == null && skipped && !editing && data.history.isEmpty) {
@@ -155,7 +153,7 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         ..add(const SizedBox(height: AtchaSpace.lg))
         ..add(
           AtchaButton.primary(
-            label: en ? 'Save my hearts' : 'Kalplerimi kaydet',
+            label: context.l10n.checkinSaveMyHearts,
             loading: _saving,
             onPressed: _draft!.length == checkinThemes.length ? _save : null,
           ),
@@ -164,22 +162,20 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
       children.addAll([
         const SizedBox(height: AtchaSpace.xs),
         Text(
-          en
-              ? 'Optional: five themes, a few hearts each. Your partner sees yours once they fill theirs in.'
-              : 'İsteğe bağlı: beş başlık, birkaç kalp. Partnerin de doldurunca birbirinizinkini görürsünüz.',
+          context.l10n.checkinOptionalFiveThemesFew,
           style: type.footnote.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: AtchaSpace.md),
         Row(
           children: [
             AtchaButton.secondary(
-              label: en ? 'Fill in' : 'Doldur',
+              label: context.l10n.checkinFillIn,
               compact: true,
               onPressed: () => setState(() => _draft = {}),
             ),
             const SizedBox(width: AtchaSpace.sm),
             AtchaButton.tertiary(
-              label: en ? 'Not this month' : 'Bu ay değil',
+              label: context.l10n.checkinNotThisMonth,
               compact: true,
               onPressed: () async {
                 await prefs.setBool(_skipKey(data.month), true);
@@ -194,16 +190,14 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         const SizedBox(height: AtchaSpace.xs),
         Text(
           data.partnerDone
-              ? (en ? 'Both done.' : 'İkiniz de doldurdunuz.')
-              : (en
-                    ? 'Your hearts are saved. They open side by side once your partner fills theirs in.'
-                    : 'Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.'),
+              ? (context.l10n.checkinBothDone)
+              : (context.l10n.checkinHeartsAreSavedThey),
           style: type.footnote.copyWith(color: colors.textSecondary),
         ),
         Align(
           alignment: Alignment.centerLeft,
           child: AtchaButton.tertiary(
-            label: en ? 'Change' : 'Değiştir',
+            label: context.l10n.checkinChange,
             compact: true,
             onPressed: () => setState(() => _draft = {...data.mine!}),
           ),
@@ -221,7 +215,7 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Eyebrow(
-            '${en ? 'HOW ARE WE' : 'BU AY NASILIZ'} · ${DateFormat.MMMM(locale).format(data.month)}',
+            '${context.l10n.checkinHowAreWe} · ${DateFormat.MMMM(locale).format(data.month)}',
           ),
           ...children,
           if (_notice case final n?) ...[
@@ -236,7 +230,6 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
   List<Widget> _trend(BuildContext context, List<CheckinMonth> history) {
     final colors = context.colors;
     final type = context.type;
-    final en = Localizations.localeOf(context).languageCode == 'en';
     final latest = history.first;
     final previous = history.length > 1 ? history[1] : null;
     // The theme to talk about: the widest gap, else the lowest together.
@@ -291,9 +284,7 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         ),
       const SizedBox(height: AtchaSpace.sm),
       Text(
-        en
-            ? 'Left: you, right: your partner. Worth talking about: “${checkinThemeLabel(context, topic)}”.'
-            : 'Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “${checkinThemeLabel(context, topic)}”.',
+        context.l10n.checkinLeftRightPartnerWorth(checkinThemeLabel(context, topic)),
         style: type.footnote.copyWith(color: colors.textSecondary),
       ),
     ];

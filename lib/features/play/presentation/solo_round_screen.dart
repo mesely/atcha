@@ -18,9 +18,6 @@ import '../../question/presentation/widgets/answer_composer.dart';
 import '../../session/presentation/session_controller.dart';
 import 'play_format.dart';
 
-String _t(BuildContext c, String tr, String en) =>
-    Localizations.localeOf(c).languageCode == 'en' ? en : tr;
-
 /// Families that work on one phone: both answer for themselves.
 const soloFamilies = [
   'this_or_that',
@@ -97,10 +94,10 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
   }
 
   String get _first => _nameA.text.trim().isEmpty
-      ? _t(context, 'Sen', 'You')
+      ? context.l10n.soloText
       : _nameA.text.trim();
   String get _second => _nameB.text.trim().isEmpty
-      ? _t(context, 'Partnerin', 'Your partner')
+      ? context.l10n.soloPartner
       : _nameB.text.trim();
 
   void _next() {
@@ -183,12 +180,8 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       return AtchaPage(
         children: [
           EmptyState(
-            title: _t(context, 'Şimdilik soru yok', 'No questions yet'),
-            message: _t(
-              context,
-              'Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.',
-              'Nothing left for this game on one phone. Try another one.',
-            ),
+            title: context.l10n.soloNoQuestionsYet,
+            message: context.l10n.soloNothingLeftForThis,
             icon: AtchaIcons.explore,
           ),
         ],
@@ -207,11 +200,11 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     if (_nameA.text.isEmpty && me.isNotEmpty) _nameA.text = me;
     return AtchaPage(
       bottom: AtchaButton.primary(
-        label: _t(context, 'Başla', 'Start'),
+        label: context.l10n.soloStart,
         onPressed: () => setState(() => _step = _Step.first),
       ),
       children: [
-        Eyebrow(_t(context, 'TEK TELEFONDA', 'ON ONE PHONE')),
+        Eyebrow(context.l10n.soloOnOnePhone),
         const SizedBox(height: AtchaSpace.xs),
         Text(
           title ?? '',
@@ -221,11 +214,7 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
         ),
         const SizedBox(height: AtchaSpace.sm),
         Text(
-          _t(
-            context,
-            'Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.',
-            'One of you answers, then hands over the phone; when you have both finished, your answers open together.',
-          ),
+          context.l10n.soloOneAnswersThenHands,
           style: context.type.callout.copyWith(
             color: context.colors.textSecondary,
           ),
@@ -233,13 +222,13 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
         const SizedBox(height: AtchaSpace.xl),
         AtchaTextField(
           controller: _nameA,
-          label: _t(context, 'İlk oynayan', 'First player'),
+          label: context.l10n.soloFirstPlayer,
           maxLength: 24,
         ),
         const SizedBox(height: AtchaSpace.md),
         AtchaTextField(
           controller: _nameB,
-          label: _t(context, 'İkinci oynayan', 'Second player'),
+          label: context.l10n.soloSecondPlayer,
           maxLength: 24,
         ),
       ],
@@ -248,7 +237,7 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
 
   Widget _handoff(BuildContext context) => AtchaPage(
     bottom: AtchaButton.primary(
-      label: _t(context, 'Ben $_second, hazırım', 'I am $_second, ready'),
+      label: context.l10n.soloIAmReady(_second),
       onPressed: () => setState(() => _step = _Step.second),
     ),
     children: [
@@ -256,21 +245,13 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       const Center(child: ArtObject(AtchaObject.hourglass)),
       const SizedBox(height: AtchaSpace.xl),
       Text(
-        _t(
-          context,
-          'Telefonu ${turkishCase(_second, TurkishCase.dative)} ver',
-          'Hand the phone to $_second',
-        ),
+        context.l10n.soloHandPhone(_second, turkishCase(_second, TurkishCase.dative)),
         textAlign: TextAlign.center,
         style: context.type.title2.copyWith(color: context.colors.textPrimary),
       ),
       const SizedBox(height: AtchaSpace.sm),
       Text(
-        _t(
-          context,
-          '${turkishCase(_first, TurkishCase.genitive)} cevapları kapalı; ikiniz de bitirince birlikte açılacak.',
-          '$_first\'s answers stay closed until you have both finished.',
-        ),
+        context.l10n.soloSAnswersStayClosed(_first, turkishCase(_first, TurkishCase.genitive)),
         textAlign: TextAlign.center,
         style: context.type.callout.copyWith(
           color: context.colors.textSecondary,
@@ -289,15 +270,15 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     return AtchaPage(
       bottom: AtchaButton.primary(
         label: _index < items.length - 1
-            ? _t(context, 'Sonraki', 'Next')
-            : _t(context, 'Bitir', 'Finish'),
+            ? context.l10n.soloNext
+            : context.l10n.soloFinish,
         onPressed: valid ? _next : null,
       ),
       children: [
         Row(
           children: [
             Expanded(
-              child: Eyebrow(_t(context, 'SIRA $player', '$player\'S TURN')),
+              child: Eyebrow(context.l10n.soloSTurn(player)),
             ),
             Text(
               '${_index + 1} / ${items.length}',
@@ -338,11 +319,11 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     final type = context.type;
     return AtchaPage(
       bottom: AtchaButton.secondary(
-        label: _t(context, 'Bitti', 'Done'),
+        label: context.l10n.soloDone,
         onPressed: () => context.pop(),
       ),
       children: [
-        Eyebrow(_t(context, 'İKİNİZİN CEVAPLARI', 'YOUR ANSWERS')),
+        Eyebrow(context.l10n.soloAnswers),
         const SizedBox(height: AtchaSpace.xs),
         Text(
           title ?? '',
@@ -390,20 +371,12 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                _t(
-                  context,
-                  'Partnerin kendi telefonundan bağlanınca her gün yeni sorular, mühürlü cevaplar ve ortak Geçmiş açılır. Bu tur da Geçmiş\'inize geçer.',
-                  'Once your partner links from their own phone, daily questions, sealed answers and a shared Geçmiş open. This round moves there too.',
-                ),
+                context.l10n.soloOncePartnerLinksFrom,
                 style: type.subhead.copyWith(color: colors.textPrimary),
               ),
               const SizedBox(height: AtchaSpace.md),
               AtchaButton.secondary(
-                label: _t(
-                  context,
-                  'Partnerini davet et',
-                  'Invite your partner',
-                ),
+                label: context.l10n.soloInvitePartner,
                 onPressed: () => unawaited(context.push(Routes.connect)),
               ),
             ],
@@ -430,12 +403,8 @@ class SoloGamesShelf extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          title: _t(context, 'Tek telefonda oynayın', 'Play on one phone'),
-          subtitle: _t(
-            context,
-            'Yan yanayken sırayla cevaplayın; sonda birlikte açılsın.',
-            'Side by side, take turns; open your answers together.',
-          ),
+          title: context.l10n.soloPlayOnOnePhone,
+          subtitle: context.l10n.soloSideBySideTake,
         ),
         const SizedBox(height: AtchaSpace.md),
         Wrap(

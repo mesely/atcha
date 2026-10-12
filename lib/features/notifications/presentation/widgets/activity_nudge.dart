@@ -22,7 +22,6 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
   Future<void> _send() async {
     if (_busy) return;
     setState(() => _busy = true);
-    final tr = Localizations.localeOf(context).languageCode == 'tr';
     try {
       final raw = await ref
           .read(supabaseClientProvider)
@@ -30,31 +29,23 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
       if (!mounted) return;
       setState(() {
         if (raw is! Map) {
-          _notice = tr ? 'Şu an gönderilemedi.' : 'Could not send right now.';
+          _notice = context.l10n.nudgeCouldNotSendRight;
           return;
         }
         _availableAt = DateTime.tryParse('${raw['available_at'] ?? ''}');
         _unavailable = raw['disabled'] == true || raw['daily_limit'] == true;
         _notice = raw['sent'] == true
-            ? (tr ? 'Dürtüldü' : 'Nudged')
+            ? (context.l10n.nudgeNudged)
             : raw['disabled'] == true
-            ? (tr
-                  ? 'Partnerinin etkinlik bildirimleri kapalı.'
-                  : 'Your partner’s activity notifications are off.')
+            ? (context.l10n.nudgePartnerSActivityNotifications)
             : raw['daily_limit'] == true
-            ? (tr
-                  ? 'Bugünlük bu kadar. Yarın tekrar dürtebilirsin.'
-                  : 'You can nudge again tomorrow.')
-            : (tr
-                  ? 'Biraz sonra tekrar dürtebilirsin.'
-                  : 'You can nudge again later.');
+            ? (context.l10n.nudgeCanNudgeAgainTomorrow)
+            : (context.l10n.nudgeCanNudgeAgainLater);
       });
     } on Object {
       if (mounted) {
         setState(
-          () => _notice = tr
-              ? 'Şu an gönderilemedi.'
-              : 'Could not send right now.',
+          () => _notice = context.l10n.nudgeCouldNotSendRight,
         );
       }
     } finally {
@@ -64,7 +55,6 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
 
   @override
   Widget build(BuildContext context) {
-    final tr = Localizations.localeOf(context).languageCode == 'tr';
     final now = _availableAt == null
         ? ref.read(clockProvider)()
         : (ref.watch(activityMinuteProvider).value ??
@@ -80,7 +70,7 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
           Center(
             child: AtchaPillButton(
               key: const ValueKey('activity-nudge'),
-              label: tr ? 'Dürt' : 'Nudge',
+              label: context.l10n.nudgeNudge,
               icon: AtchaIcons.notifications,
               onPressed: _busy || cooling || _unavailable ? null : _send,
             ),

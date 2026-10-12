@@ -9,7 +9,6 @@ import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_labels.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../question/domain/activity_item.dart';
-import 'weekly_screen.dart';
 
 /// Recent open-ended answers you both gave, each opening its conversation.
 class WeeklySharedInsights extends ConsumerWidget {
@@ -42,17 +41,13 @@ class WeeklySharedInsights extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          wt(c, 'Son açık uçlu paylaşımlarınız', 'Recent open-ended answers'),
+          c.l10n.weeklyRecentOpenEndedAnswers,
           style: c.type.title3.copyWith(color: c.ink),
         ),
         const SizedBox(height: 12),
         if (rows.isEmpty)
           Text(
-            wt(
-              c,
-              'İkinizin de cevapladığı açık uçlu sorular burada yer alacak.',
-              'Open questions you both answer will appear here.',
-            ),
+            c.l10n.weeklyOpenQuestionsBothAnswer,
             style: c.type.body.copyWith(color: c.inkSecondary),
           ),
         for (final row in rows)
