@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/design.dart';
+import '../../data/stored_photo_image.dart';
 import '../memory_providers.dart';
 
 /// The Hero tag a stored photo flies under (gallery tile → detail →
@@ -29,30 +30,27 @@ class MemoryCoverImage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final url = ref.watch(photoUrlProvider(path));
-    final failed = url.hasError && !url.isLoading;
-    final placeholder = _Placeholder(icon: failed && placeholderIcon);
-    final value = url.value;
-    if (value == null) return placeholder;
+    final photo = ref.watch(storedPhotoProvider(path));
     return LayoutBuilder(
-      builder: (context, bounds) => Image.network(
-        value,
-        cacheWidth:
-            ((bounds.maxWidth.isFinite ? bounds.maxWidth : 400) *
-                    MediaQuery.devicePixelRatioOf(context))
-                .round()
-                .clamp(256, 1440),
+      builder: (context, bounds) => Image(
+        image: ResizeImage(
+          photo,
+          width: photoDecodeWidth(
+            bounds.maxWidth.isFinite ? bounds.maxWidth : 400,
+            MediaQuery.devicePixelRatioOf(context),
+          ),
+          policy: ResizeImagePolicy.fit,
+        ),
         fit: fit,
         alignment: alignment,
         width: double.infinity,
         height: double.infinity,
         excludeFromSemantics: true,
         gaplessPlayback: true,
-        // No fade-in: the decoded photo appears in the next frame (a fade
-        // would leave half-transparent frames in screenshots and Hero flights).
+        // Already in memory: no placeholder frame at all on the way back.
         frameBuilder: (context, child, frame, sync) =>
-            sync || frame != null ? child : placeholder,
-        errorBuilder: (context, _, _) => const _Placeholder(icon: true),
+            sync || frame != null ? child : const _Placeholder(icon: false),
+        errorBuilder: (context, _, _) => _Placeholder(icon: placeholderIcon),
       ),
     );
   }

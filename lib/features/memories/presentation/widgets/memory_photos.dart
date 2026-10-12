@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/design.dart';
+import '../../data/stored_photo_image.dart';
 import '../memory_providers.dart';
 
 /// A stored photo, shown through a short-lived signed URL. While the URL is
@@ -22,12 +23,14 @@ class StoredPhoto extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final url = ref.watch(photoUrlProvider(path));
     return MediaTile(
       semanticLabel: semanticLabel,
       aspectRatio: aspectRatio,
-      loading: url.isLoading && !url.hasValue,
-      image: url.value == null ? null : NetworkImage(url.value!),
+      image: ResizeImage(
+        ref.watch(storedPhotoProvider(path)),
+        width: photoDecodeWidth(400, MediaQuery.devicePixelRatioOf(context)),
+        policy: ResizeImagePolicy.fit,
+      ),
       onPressed: onPressed,
     );
   }

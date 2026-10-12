@@ -10,6 +10,7 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../dates/domain/important_date.dart';
 import '../../../insights/domain/insights_overview.dart';
 import '../../../insights/presentation/insights_providers.dart';
+import '../../../memories/data/stored_photo_image.dart';
 import '../../../memories/presentation/memory_providers.dart';
 import '../../../question/presentation/answer_text.dart';
 import '../../../saved/domain/saved_item.dart';
@@ -429,7 +430,7 @@ class _MemoryTile extends ConsumerWidget {
       );
     }
 
-    final url = ref.watch(photoUrlProvider(path)).value;
+    final photo = ref.watch(storedPhotoProvider(path));
     final placeholder = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -452,16 +453,21 @@ class _MemoryTile extends ConsumerWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (url == null)
-                placeholder
-              else
-                Image.network(
-                  url,
-                  fit: BoxFit.cover,
-                  frameBuilder: (context, child, frame, sync) =>
-                      frame == null && !sync ? placeholder : child,
-                  errorBuilder: (_, _, _) => placeholder,
+              Image(
+                image: ResizeImage(
+                  photo,
+                  width: photoDecodeWidth(
+                    width,
+                    MediaQuery.devicePixelRatioOf(context),
+                  ),
+                  policy: ResizeImagePolicy.fit,
                 ),
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                frameBuilder: (context, child, frame, sync) =>
+                    frame == null && !sync ? placeholder : child,
+                errorBuilder: (_, _, _) => placeholder,
+              ),
               // A shade only under the words, so the photo stays a photo.
               DecoratedBox(
                 decoration: BoxDecoration(

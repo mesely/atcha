@@ -11,6 +11,7 @@ import '../../session/presentation/session_controller.dart';
 import '../../us/presentation/us_providers.dart';
 import '../data/memory_repository.dart';
 import '../data/photo_processor.dart';
+import '../data/stored_photo_image.dart';
 import '../domain/memory.dart';
 
 /// The couple's memories for the gallery, the most recent day first.
@@ -79,6 +80,15 @@ class MemoriesController extends AsyncNotifier<List<Memory>> {
 final memoryProvider = FutureProvider.autoDispose.family<Memory, String>(
   (ref, id) => ref.watch(memoryRepositoryProvider).fetch(id),
   retry: (_, _) => null,
+);
+
+/// One stored photo as an image keyed by its path (memory and disk cache
+/// survive re-signing and navigation; see [StoredPhotoImage]).
+final storedPhotoProvider = Provider.family<StoredPhotoImage, String>(
+  (ref, path) => StoredPhotoImage(
+    path,
+    sign: () => ref.read(memoryRepositoryProvider).signedUrl(path),
+  ),
 );
 
 /// A signed URL for one stored photo. Kept for 45 minutes (URLs live an

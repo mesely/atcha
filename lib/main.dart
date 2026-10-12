@@ -15,6 +15,9 @@ import 'design/art/art_licenses.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Decoded photos and art stay in memory across ordinary navigation
+  // (the default 100 MB fills after a dozen large photos).
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 180 << 20;
   registerArtLicenses();
   await _portraitOnPhones();
 

@@ -135,7 +135,10 @@ class DiscussionMessage {
   factory DiscussionMessage.fromJson(Map<String, Object?> json) =>
       DiscussionMessage(
         id: json['id']! as String,
-        activityId: json['activity_id']! as String,
+        // A memory's comments have no activity: they belong to the memory.
+        activityId:
+            json['activity_id'] as String? ??
+            (json['memory_id'] is String ? 'memory:${json['memory_id']}' : ''),
         userId: json['user_id']! as String,
         body: json['body']! as String,
         clientId: json['client_id']! as String,

@@ -164,7 +164,7 @@ class _Page extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
-    final url = ref.watch(photoUrlProvider(photo.storagePath)).value;
+    final image = ref.watch(storedPhotoProvider(photo.storagePath));
     final placeholder = Center(
       child: AspectRatio(
         aspectRatio: photo.aspectRatio,
@@ -176,12 +176,11 @@ class _Page extends ConsumerWidget {
             : MemoryCoverImage(path: photo.storagePath),
       ),
     );
-    if (url == null) return placeholder;
     return Semantics(
       image: true,
       label: label,
       child: PhotoView(
-        imageProvider: NetworkImage(url),
+        imageProvider: image,
         backgroundDecoration: BoxDecoration(color: colors.photoScrim(1)),
         minScale: PhotoViewComputedScale.contained,
         maxScale: PhotoViewComputedScale.covered * 3,
