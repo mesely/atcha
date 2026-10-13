@@ -19,12 +19,14 @@ enum TodayStep {
 bool todayAllDone(List<TodayStep> steps) =>
     steps.isNotEmpty && steps.every((s) => s == TodayStep.both);
 
-/// One natural sentence about the viewer's remaining activities, or null
-/// when all three are still open (the cards already say so).
+/// One natural sentence about where the viewer is with the day: a warm
+/// invitation before anything is done, what is left, waiting for the
+/// partner, or done. Null only for an unexpected combination.
 String? todaySummary(
   List<TodayStep> steps, {
   String language = 'tr',
   String? partnerName,
+  bool complete = true,
 }) {
   final l10n = l10nForTag(language);
   if (todayAllDone(steps)) return l10n.todaySummaryAllDone;
@@ -32,6 +34,8 @@ String? todaySummary(
     for (var i = 0; i < steps.length; i++)
       if (steps[i] == TodayStep.open) i,
   ];
+  // The invitation counts three things, so only when all three are there.
+  if (left.length == 3) return complete ? l10n.todayInviteStart : null;
   if (left.isEmpty) {
     // Your part is done; the day is complete only when theirs is too.
     return l10n.todaySummaryWaitingFor(
@@ -50,15 +54,24 @@ String? todaySummary(
 }
 
 class TodayProgressLabel extends StatelessWidget {
-  const TodayProgressLabel({super.key, required this.steps, this.partnerName});
+  const TodayProgressLabel({
+    super.key,
+    required this.steps,
+    this.partnerName,
+    this.complete = true,
+  });
   final List<TodayStep> steps;
   final String? partnerName;
+
+  /// The question, the quiz and the game are all on Today.
+  final bool complete;
   @override
   Widget build(BuildContext context) {
     final text = todaySummary(
       steps,
       language: Localizations.localeOf(context).toLanguageTag(),
       partnerName: partnerName,
+      complete: complete,
     );
     if (text == null) return const SizedBox.shrink();
     return Text(

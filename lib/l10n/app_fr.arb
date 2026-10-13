@@ -1213,9 +1213,8 @@
   "todaySummaryQuestionAndQuiz": "La question et le quiz du jour vous attendent.",
   "todaySummaryQuestionAndGame": "La question du jour et le jeu vous attendent.",
   "settingsLanguage": "Langue",
-  "settingsLanguageSystem": "Langue du téléphone",
+  "settingsLanguageSystem": "Langue du système par défaut",
   "settingsLanguageSelected": "Sélectionnée",
-  "settingsLanguageCoreContent": "Contenu de base ; d’autres questions arrivent",
   "safetyEmergencyTitle": "{number} Urgences",
   "safetyPoliceTitle": "{number} Police",
   "safetyPoliceDetail": "Pour signaler des violences ou une menace",
@@ -1272,5 +1271,7 @@
   "discussCancelReply": "Annuler la réponse",
   "discussQuotedPhoto": "Photo",
   "discussQuoteSemantics": "En réponse à {name} : {text}",
-  "discussReplyHint": "Appuie longuement sur un message pour y répondre."
+  "discussReplyHint": "Appuie longuement sur un message pour y répondre.",
+  "todayUnreadMessages": "{count, plural, =1{1 nouveau message} other{{count} nouveaux messages}}",
+  "todayInviteStart": "Trois petites choses vous attendent aujourd’hui."
 }

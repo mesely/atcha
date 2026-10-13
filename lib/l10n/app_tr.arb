@@ -2765,9 +2765,8 @@
   "todaySummaryQuestionAndQuiz": "Günün sorusu ve quiz sizi bekliyor.",
   "todaySummaryQuestionAndGame": "Günün sorusu ve oyun sizi bekliyor.",
   "settingsLanguage": "Dil",
-  "settingsLanguageSystem": "Telefonun dili",
+  "settingsLanguageSystem": "Telefon Varsayılanı",
   "settingsLanguageSelected": "Seçili",
-  "settingsLanguageCoreContent": "Temel içerik; yeni sorular ekleniyor",
   "safetyEmergencyTitle": "{number} Acil Çağrı",
   "@safetyEmergencyTitle": {
     "placeholders": {
@@ -2965,5 +2964,14 @@
       }
     }
   },
-  "discussReplyHint": "Bir mesajı yanıtlamak için üzerine basılı tut."
+  "discussReplyHint": "Bir mesajı yanıtlamak için üzerine basılı tut.",
+  "todayUnreadMessages": "{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}",
+  "@todayUnreadMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayInviteStart": "Bugün sizi üç küçük şey bekliyor."
 }

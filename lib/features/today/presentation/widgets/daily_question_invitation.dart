@@ -17,7 +17,7 @@ class DailyQuestionInvitation extends StatelessWidget {
     this.locked = false,
     this.ordinal = 1,
     this.unreadCount = 0,
-    this.topic,
+    this.art,
   });
 
   final String prompt;
@@ -32,8 +32,9 @@ class DailyQuestionInvitation extends StatelessWidget {
   final int ordinal;
   final int unreadCount;
 
-  /// The question's topic (pack id): its art comes from Today's topic pool.
-  final String? topic;
+  /// The question's art: its topic's look for today
+  /// ([AtchaArtwork.forToday]); the daily question's own art without one.
+  final AtchaArtwork? art;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +52,13 @@ class DailyQuestionInvitation extends StatelessWidget {
           ? context.l10n.todayLockedSemantics(
               '${context.l10n.todayQuestionLabel}. $prompt',
             )
-          : '${context.l10n.todayQuestionLabel}. $prompt. $status. ${unreadCount > 0 ? '$unreadCount yeni mesaj' : ''}',
+          : [
+              context.l10n.todayQuestionLabel,
+              prompt,
+              status,
+              if (unreadCount > 0)
+                context.l10n.todayUnreadMessages(unreadCount),
+            ].join('. '),
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
       builder: (context, pressed) => Container(
@@ -88,8 +95,7 @@ class DailyQuestionInvitation extends StatelessWidget {
                     width: 64,
                     height: 64,
                     child: AtchaArt(
-                      AtchaArtwork.forTopic(topic) ??
-                          AtchaArtwork.dailyQuestion,
+                      art ?? AtchaArtwork.dailyQuestion,
                       maxHeight: 64,
                     ),
                   ),
@@ -98,7 +104,7 @@ class DailyQuestionInvitation extends StatelessWidget {
             if (unreadCount > 0) ...[
               const SizedBox(height: 6),
               Text(
-                '$unreadCount yeni mesaj',
+                context.l10n.todayUnreadMessages(unreadCount),
                 style: context.type.footnote.copyWith(
                   color: colors.todayQuestionAccent,
                 ),

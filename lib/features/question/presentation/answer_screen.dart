@@ -484,6 +484,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
       prompt: prompt,
       date: eyebrow.first,
       itemId: data.item.id,
+      // The topic's art, as on Today's card (the question takes its topic's
+      // first look there); the format's object only outside the pool.
+      artwork: AtchaArtwork.forTopic(data.item.packId),
     );
 
     String quote(AnswerValue v, {required bool mine}) => answerText(
@@ -757,10 +760,12 @@ class _FaceHeader extends StatelessWidget {
     required this.prompt,
     required this.date,
     this.itemId,
+    this.artwork,
     this.compact = false,
   });
 
   final DailyFace face;
+  final AtchaArtwork? artwork;
   final List<String> parts;
   final String prompt;
   final String date;
@@ -775,6 +780,7 @@ class _FaceHeader extends StatelessWidget {
     prompt: prompt,
     date: date,
     itemId: itemId,
+    artwork: artwork,
     compact: true,
   );
 
@@ -847,7 +853,18 @@ class _FaceHeader extends StatelessWidget {
         const SizedBox(width: AtchaSpace.sm),
         Transform.translate(
           offset: const Offset(AtchaSpace.sm, -AtchaSpace.md),
-          child: ArtObject(face.object, size: art, tilt: 8, glowColor: accent),
+          child: switch (artwork) {
+            final a? => SizedBox.square(
+              dimension: art,
+              child: AtchaArt(a, maxHeight: art),
+            ),
+            null => ArtObject(
+              face.object,
+              size: art,
+              tilt: 8,
+              glowColor: accent,
+            ),
+          },
         ),
       ],
     );

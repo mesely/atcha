@@ -21,8 +21,11 @@ void main() {
       todaySummary([TodayStep.both, TodayStep.both, TodayStep.both]),
       'Bugünün etkinliklerini tamamladınız.',
     );
-    // All three open: the cards say it; no redundant "hazır" sentence.
-    expect(todaySummary([TodayStep.open, TodayStep.open, TodayStep.open]), isNull);
+    // All three open: a warm invitation, not a list of what is left.
+    expect(
+      todaySummary([TodayStep.open, TodayStep.open, TodayStep.open]),
+      'Bugün sizi üç küçük şey bekliyor.',
+    );
     for (var bits = 1; bits < 8; bits++) {
       final text = todaySummary([
         for (var i = 0; i < 3; i++)

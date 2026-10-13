@@ -11,6 +11,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/presentation/discussion_screen.dart';
+import '../../question/data/answer_draft_store.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
 import '../../session/presentation/session_controller.dart';
@@ -47,14 +48,15 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   // starts with the last one's choice, even for a frame.
   final _values = <String, AnswerValue?>{};
   final _texts = <String, TextEditingController>{};
-  final _sending = <String>{};
+
+  /// Items whose pick changed on this screen (drafts to send at the end).
+  final _changed = <String>{};
 
   Timer? _poll;
   Timer? _advance;
   int? _position;
   bool _finished = false;
   bool _finishing = false;
-  final _skipped = <String>{};
   late final AppLifecycleListener _lifecycle;
 
   GameRoundController get _controller =>
@@ -96,55 +98,49 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   TextEditingController _text(String itemId) =>
       _texts.putIfAbsent(itemId, TextEditingController.new);
 
-  Future<void> _send(ActivityItem item) async {
-    final value = _values[item.id];
-    if (value == null || _sending.contains(item.id)) return;
-    setState(() => _sending.add(item.id));
-    try {
-      await _controller.submit(item, AnswerRules.normalize(value));
-      _skipped.remove(item.id);
-      unawaited(
-        ref
-            .read(analyticsProvider)
-            .track(
-              AnalyticsEvent.roundItemAnswered,
-              props: {AnalyticsProp.format: item.format.name},
-            ),
-      );
-      if (mounted) await _next();
-    } on Object catch (e) {
-      if (mounted) {
-        Toast.show(
-          context,
-          mapError(e).message(context.l10n),
-          kind: ToastKind.error,
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _sending.remove(item.id));
-    }
-  }
+  AnswerDraftStore get _drafts => ref.read(answerDraftStoreProvider);
 
-  void _pick(ActivityItem item, AnswerValue? value) {
-    if (_sending.contains(item.id) || item.status.revealed) return;
+  /// A pick is a draft until you finish the round: you can go back and
+  /// change any answer that has not opened yet. Drafts live on the phone
+  /// (a restart keeps them) and go out together at the end.
+  void _pick(GameRoundData data, ActivityItem item, AnswerValue? value) {
+    if (_finishing || item.status.revealed) return;
     _advance?.cancel();
-    setState(() => _values[item.id] = value);
-    if (item.format != AnswerFormat.text && value != null) {
+    setState(() {
+      _values[item.id] = value;
+      _changed.add(item.id);
+    });
+    unawaited(_drafts.write(data.userId, item.id, AnswerDraft(value: value)));
+    final last = _position == data.session.items.length - 1;
+    // Quick picks move on by themselves, except on the last card: that one
+    // waits for "Gönder", so the whole round can still be looked over.
+    if (item.format != AnswerFormat.text && value != null && !last) {
       _advance = Timer(const Duration(milliseconds: 230), () {
-        if (mounted) unawaited(_send(item));
+        if (mounted) unawaited(_next());
       });
     }
   }
+
+  bool _valid(ActivityItem item) {
+    final v = _values[item.id];
+    return AnswerRules.isValid(
+      item,
+      v == null ? null : AnswerRules.normalize(v),
+    );
+  }
+
+  /// Answered, as far as this screen knows: on the server, on its way, or
+  /// a draft that is ready to send.
+  bool _answered(GameRoundData data, ActivityItem item) =>
+      item.status.myAnswered || data.sent.contains(item.id) || _valid(item);
 
   Future<void> _next({bool skipped = false}) async {
     _advance?.cancel();
     final data = ref.read(gameRoundProvider(widget.activityId)).value;
     if (data == null || _finishing) return;
     final pos = _position ?? 0;
-    if (skipped &&
-        !data.session.items[pos].status.myAnswered &&
-        !data.sent.contains(data.session.items[pos].id)) {
-      _skipped.add(data.session.items[pos].id);
+    final current = data.session.items[pos];
+    if (skipped && !_answered(data, current)) {
       unawaited(
         ref.read(analyticsProvider).track(AnalyticsEvent.roundItemSkipped),
       );
@@ -153,10 +149,18 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       setState(() => _position = pos + 1);
       return;
     }
-    final unanswered = data.session.items
-        .where((i) => !i.status.myAnswered && !data.sent.contains(i.id))
-        .map((i) => i.id)
-        .toList();
+    await _finish(data);
+  }
+
+  /// The end of the round: every draft goes out through the outbox (the
+  /// server stays the judge of what is final), and what was left blank is
+  /// skipped after asking once.
+  Future<void> _finish(GameRoundData data) async {
+    final items = data.session.items;
+    final unanswered = [
+      for (final i in items)
+        if (!_answered(data, i)) i.id,
+    ];
     if (unanswered.isNotEmpty) {
       final yes = await showAtchaConfirm(
         context,
@@ -168,29 +172,45 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       if (!mounted) return;
       if (!yes) {
         setState(
-          () => _position = data.session.items.indexWhere(
-            (i) => unanswered.contains(i.id),
-          ),
+          () => _position = items.indexWhere((i) => unanswered.contains(i.id)),
         );
         return;
       }
-      setState(() => _finishing = true);
-      try {
+    }
+    setState(() => _finishing = true);
+    try {
+      for (final item in items) {
+        final value = _values[item.id];
+        if (value == null || item.status.revealed || !_valid(item)) continue;
+        final fresh = !item.status.myAnswered && !data.sent.contains(item.id);
+        if (!fresh && !_changed.contains(item.id)) continue;
+        await _controller.submit(item, AnswerRules.normalize(value));
+        unawaited(_drafts.clear(data.userId, item.id));
+        unawaited(
+          ref
+              .read(analyticsProvider)
+              .track(
+                AnalyticsEvent.roundItemAnswered,
+                props: {AnalyticsProp.format: item.format.name},
+              ),
+        );
+      }
+      if (unanswered.isNotEmpty) {
         await ref
             .read(playRepositoryProvider)
             .skipItems(widget.activityId, unanswered);
-      } catch (e) {
-        if (mounted) {
-          Toast.show(
-            context,
-            mapError(e).message(context.l10n),
-            kind: ToastKind.error,
-          );
-        }
-        return;
-      } finally {
-        if (mounted) setState(() => _finishing = false);
       }
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _finishing = false);
     }
     if (mounted) {
       unawaited(
@@ -269,7 +289,12 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final Widget body;
     if (!_finished && _position != null) {
       final item = data.session.items[_position!];
-      _values.putIfAbsent(item.id, () => data.mine(item.id)?.value);
+      _values.putIfAbsent(
+        item.id,
+        () =>
+            _drafts.read(data.userId, item.id)?.value ??
+            data.mine(item.id)?.value,
+      );
       final stored = _values[item.id];
       if (item.format == AnswerFormat.text &&
           _text(item.id).text.isEmpty &&
@@ -334,22 +359,20 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final colors = context.colors;
     final type = context.type;
     final total = data.session.items.length;
-    final answered = answeredByMe(data.session, data.sent);
-    final index = (_position ?? answered) + 1;
+    final answered = data.session.items.where((i) => _answered(data, i)).length;
+    final index = (_position ?? 0) + 1;
     final current = _values[item.id];
-    final valid = AnswerRules.isValid(
-      item,
-      current == null ? null : AnswerRules.normalize(current),
-    );
+    final valid = _valid(item);
     final last = index == total;
-    // Quick-fire sends by itself; with a screen reader a button sends.
-    final quick = item.format != AnswerFormat.text;
+    // Quick picks move on by themselves; text, and the last card, have a
+    // button.
+    final button = item.format == AnswerFormat.text || last;
 
     final turn = RoundTurn(
       look: look,
       item: item,
       value: current,
-      onChanged: (v) => _pick(item, v),
+      onChanged: (v) => _pick(data, item, v),
       textController: _text(item.id),
       myName: myName,
       partnerName: partnerName,
@@ -395,12 +418,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!quick) ...[
+          if (button) ...[
             AtchaButton.primary(
               label: last ? l10n.sessionSend : l10n.sessionNext,
-              onPressed: valid && !_sending.contains(item.id)
-                  ? () => _send(item)
-                  : null,
+              loading: last && _finishing,
+              onPressed: valid && !_finishing ? _next : null,
             ),
             const SizedBox(height: AtchaSpace.md),
           ],
@@ -409,7 +431,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             children: [
               AtchaButton.tertiary(
                 label: l10n.roundPrevious,
-                onPressed: index > 1 && _sending.isEmpty
+                onPressed: index > 1 && !_finishing
                     ? () {
                         _advance?.cancel();
                         setState(() => _position = index - 2);
@@ -418,10 +440,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               ),
               AtchaButton.tertiary(
                 label: last ? l10n.roundFinish : l10n.roundSkip,
-                loading: _finishing,
-                onPressed: _finishing || _sending.isNotEmpty
-                    ? null
-                    : () => _next(skipped: true),
+                loading: _finishing && !last,
+                onPressed: _finishing ? null : () => _next(skipped: true),
               ),
             ],
           ),

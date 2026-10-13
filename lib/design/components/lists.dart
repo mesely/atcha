@@ -196,9 +196,14 @@ class AtchaListTile extends StatelessWidget {
           ),
           if (value != null) ...[
             const SizedBox(width: AtchaSpace.md),
-            Text(
-              value!,
-              style: type.subhead.copyWith(color: context.inkTertiary),
+            // A long value ("Системна за замовчуванням") wraps under itself
+            // instead of pushing the row off the screen.
+            Flexible(
+              child: Text(
+                value!,
+                textAlign: TextAlign.end,
+                style: type.subhead.copyWith(color: context.inkTertiary),
+              ),
             ),
           ],
           if (trailing != null) ...[

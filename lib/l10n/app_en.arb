@@ -1255,9 +1255,8 @@
   "todaySummaryQuestionAndQuiz": "Today’s question and quiz are waiting for you.",
   "todaySummaryQuestionAndGame": "Today’s question and game are waiting for you.",
   "settingsLanguage": "Language",
-  "settingsLanguageSystem": "Phone language",
+  "settingsLanguageSystem": "System default",
   "settingsLanguageSelected": "Selected",
-  "settingsLanguageCoreContent": "Core content; more questions on the way",
   "safetyEmergencyTitle": "{number} Emergency",
   "safetyPoliceTitle": "{number} Police",
   "safetyPoliceDetail": "To report violence or a threat",
@@ -1314,5 +1313,7 @@
   "discussCancelReply": "Cancel reply",
   "discussQuotedPhoto": "Photo",
   "discussQuoteSemantics": "In reply to {name}: {text}",
-  "discussReplyHint": "Press and hold a message to reply to it."
+  "discussReplyHint": "Press and hold a message to reply to it.",
+  "todayUnreadMessages": "{count, plural, =1{1 new message} other{{count} new messages}}",
+  "todayInviteStart": "Three small things are waiting for you two today."
 }

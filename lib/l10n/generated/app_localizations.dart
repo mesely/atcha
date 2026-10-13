@@ -7390,7 +7390,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLanguageSystem.
   ///
   /// In tr, this message translates to:
-  /// **'Telefonun dili'**
+  /// **'Telefon Varsayılanı'**
   String get settingsLanguageSystem;
 
   /// No description provided for @settingsLanguageSelected.
@@ -7398,12 +7398,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Seçili'**
   String get settingsLanguageSelected;
-
-  /// No description provided for @settingsLanguageCoreContent.
-  ///
-  /// In tr, this message translates to:
-  /// **'Temel içerik; yeni sorular ekleniyor'**
-  String get settingsLanguageCoreContent;
 
   /// No description provided for @safetyEmergencyTitle.
   ///
@@ -7751,6 +7745,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bir mesajı yanıtlamak için üzerine basılı tut.'**
   String get discussReplyHint;
+
+  /// No description provided for @todayUnreadMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}'**
+  String todayUnreadMessages(int count);
+
+  /// No description provided for @todayInviteStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sizi üç küçük şey bekliyor.'**
+  String get todayInviteStart;
 }
 
 class _AppLocalizationsDelegate

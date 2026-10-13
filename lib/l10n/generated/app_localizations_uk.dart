@@ -4688,14 +4688,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsLanguage => 'Мова';
 
   @override
-  String get settingsLanguageSystem => 'Мова телефона';
+  String get settingsLanguageSystem => 'Системна за замовчуванням';
 
   @override
   String get settingsLanguageSelected => 'Вибрано';
-
-  @override
-  String get settingsLanguageCoreContent =>
-      'Базовий вміст; нові питання вже готуються';
 
   @override
   String safetyEmergencyTitle(String number) {
@@ -4920,4 +4916,20 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get discussReplyHint =>
       'Натисни й утримуй повідомлення, щоб відповісти на нього.';
+
+  @override
+  String todayUnreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count нового повідомлення',
+      many: '$count нових повідомлень',
+      few: '$count нові повідомлення',
+      one: '$count нове повідомлення',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInviteStart => 'Сьогодні на вас чекають три маленькі речі.';
 }

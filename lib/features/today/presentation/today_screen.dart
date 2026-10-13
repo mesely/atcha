@@ -341,7 +341,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             size: AtchaSpace.x5l * 1.5,
           ),
         ),
-        if (session != null) ..._rounds(context, view, session),
+        if (session != null)
+          ..._rounds(context, view, session, art: _art(view.payload)),
       ];
     }
 
@@ -363,10 +364,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         view.payload.locked('question') &&
         !card.myAnswered &&
         !card.partnerAnswered;
+    final art = _art(view.payload);
     final hero = DailyQuestionInvitation(
       ordinal: (view.payload.access?.order.indexOf('question') ?? 0) + 1,
       prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
-      topic: item.packId,
+      art: art[0],
       status: label,
       unreadCount: view.payload.discussion?.unreadCount ?? 0,
       waiting: card.stage == TodayStage.youAnswered,
@@ -396,6 +398,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         : null;
 
     final steps = _steps(view.payload, card);
+    final complete =
+        view.payload.rounds?.quiz != null && view.payload.rounds?.game != null;
     // Before the partner joins: the user's own first answer, then a waiting
     // room with three things to do; no x/3 progress and no locked rounds.
     if (card.stage == TodayStage.partnerNotLinked) {
@@ -411,13 +415,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       // "Bu soruyu geç" shares the progress line instead of taking a row of
       // its own, so the three cards fit on one screen.
       if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) ...[
-        TodayProgressLabel(steps: steps, partnerName: partnerName),
+        TodayProgressLabel(
+          steps: steps,
+          partnerName: partnerName,
+          complete: complete,
+        ),
         if (skip != null) Align(alignment: Alignment.centerRight, child: skip),
       ] else
         Row(
           children: [
             Expanded(
-              child: TodayProgressLabel(steps: steps, partnerName: partnerName),
+              child: TodayProgressLabel(
+                steps: steps,
+                partnerName: partnerName,
+                complete: complete,
+              ),
             ),
             // Bounded, so a refusal notice under the link wraps.
             if (skip != null)
@@ -427,7 +439,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ],
         ),
       TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
-      ..._rounds(context, view, session, steps: steps, question: hero),
+      ..._rounds(
+        context,
+        view,
+        session,
+        steps: steps,
+        question: hero,
+        art: art,
+      ),
       if (view.payload.access?.state == 'preview') ...[
         const TodayGap(min: 8, max: 14),
         Center(
@@ -443,6 +462,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
       PushPromptOnFirstReveal(revealed: revealed),
     ];
+  }
+
+  /// The art of the day's question, quiz and game: three different looks,
+  /// even when all three come from one topic.
+  static List<AtchaArtwork?> _art(TodayPayload payload) {
+    final rounds = payload.rounds;
+    return AtchaArtwork.forToday([
+      (packId: payload.item?.packId, fallback: AtchaArtwork.dailyQuestion),
+      for (final r in [rounds?.quiz, rounds?.game])
+        (packId: r?.packId, fallback: AtchaArtwork.forGameType(r?.gameTypeId)),
+    ]);
   }
 
   /// Where each of you is with the question, the quiz and the game, from
@@ -472,6 +502,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     SessionSnapshot session, {
     List<TodayStep>? steps,
     Widget? question,
+    List<AtchaArtwork?> art = const [null, null, null],
   }) {
     final l10n = context.l10n;
     final rounds =
@@ -481,7 +512,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final partnerName = partner == null || partner.isEmpty
         ? l10n.partnerFallbackName
         : partner;
-    Widget block(String label, DailyRound? round) {
+    Widget block(String label, DailyRound? round, AtchaArtwork? art) {
       if (round != null) {
         final locked =
             view.payload.locked(round.slot) &&
@@ -496,6 +527,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   (round.slot == 'quiz' ? 1 : 2)) +
               1,
           locked: locked,
+          art: art,
           onPressed: () => unawaited(
             locked
                 ? _openAtchaPlus(round.slot, () => _openRound(round))
@@ -529,8 +561,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (i > 0 || question == null) const TodayGap(min: 10, max: 26),
         switch (slot) {
           'question' => railed(0, question!),
-          'quiz' => railed(1, block(l10n.todayQuizLabel, rounds.quiz)),
-          _ => railed(2, block(l10n.todayGameLabel, rounds.game)),
+          'quiz' => railed(1, block(l10n.todayQuizLabel, rounds.quiz, art[1])),
+          _ => railed(2, block(l10n.todayGameLabel, rounds.game, art[2])),
         },
       ],
       if (view.payload.access?.freePlan ?? false) ...[

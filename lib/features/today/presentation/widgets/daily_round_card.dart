@@ -18,6 +18,7 @@ class DailyRoundCard extends StatelessWidget {
     required this.onPressed,
     this.locked = false,
     this.ordinal,
+    this.art,
   });
 
   /// "Bugünün Quiz'i" / "Bugünün Oyunu".
@@ -30,6 +31,10 @@ class DailyRoundCard extends StatelessWidget {
   /// marked Atcha+; a tap opens Atcha+.
   final bool locked;
   final int? ordinal;
+
+  /// The round's art for today ([AtchaArtwork.forToday]); the family's
+  /// object when there is none.
+  final AtchaArtwork? art;
 
   static const double artHeight = 64;
 
@@ -49,12 +54,10 @@ class DailyRoundCard extends StatelessWidget {
       DailyRoundState.waitingForPartner => l10n.todayRoundWaiting(partnerName),
       DailyRoundState.done => l10n.todayRoundDone,
     };
-    final art = SizedBox(
+    final artBox = SizedBox(
       width: 56,
       height: 48,
-      // The day's topic, when it is in the pool; else the family's own art.
-      child: switch (AtchaArtwork.forTopic(r.packId) ??
-          AtchaArtwork.forGameType(r.gameTypeId)) {
+      child: switch (art) {
         final a? => AtchaArt(a, maxHeight: 48),
         null => ArtObject(AtchaObject.forGameType(r.gameTypeId), size: 48),
       },
@@ -91,7 +94,7 @@ class DailyRoundCard extends StatelessWidget {
               family,
               ?topic,
               status,
-              if (r.unreadCount > 0) '${r.unreadCount} yeni mesaj',
+              if (r.unreadCount > 0) l10n.todayUnreadMessages(r.unreadCount),
             ].join('. '),
       excludeChildSemantics: true,
       borderRadius: const BorderRadius.all(Radius.circular(24)),
@@ -124,7 +127,7 @@ class DailyRoundCard extends StatelessWidget {
                 children: [
                   // Both rounds keep their art on the left; the daily
                   // question above carries its own on the right.
-                  art,
+                  artBox,
                   const SizedBox(width: 14),
                   Expanded(child: words),
                 ],
@@ -132,7 +135,7 @@ class DailyRoundCard extends StatelessWidget {
             if (r.unreadCount > 0) ...[
               const SizedBox(height: 6),
               Text(
-                '${r.unreadCount} yeni mesaj',
+                l10n.todayUnreadMessages(r.unreadCount),
                 style: type.footnote.copyWith(color: colors.textSecondary),
               ),
             ],

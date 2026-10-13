@@ -1213,9 +1213,8 @@
   "todaySummaryQuestionAndQuiz": "На вас чекають питання й квіз дня.",
   "todaySummaryQuestionAndGame": "На вас чекають питання дня й гра.",
   "settingsLanguage": "Мова",
-  "settingsLanguageSystem": "Мова телефона",
+  "settingsLanguageSystem": "Системна за замовчуванням",
   "settingsLanguageSelected": "Вибрано",
-  "settingsLanguageCoreContent": "Базовий вміст; нові питання вже готуються",
   "safetyEmergencyTitle": "{number} Екстрена допомога",
   "safetyPoliceTitle": "{number} Поліція",
   "safetyPoliceDetail": "Щоб повідомити про насильство чи погрозу",
@@ -1272,5 +1271,7 @@
   "discussCancelReply": "Скасувати відповідь",
   "discussQuotedPhoto": "Фото",
   "discussQuoteSemantics": "Відповідь на повідомлення · {name}: {text}",
-  "discussReplyHint": "Натисни й утримуй повідомлення, щоб відповісти на нього."
+  "discussReplyHint": "Натисни й утримуй повідомлення, щоб відповісти на нього.",
+  "todayUnreadMessages": "{count, plural, one{{count} нове повідомлення} few{{count} нові повідомлення} many{{count} нових повідомлень} other{{count} нового повідомлення}}",
+  "todayInviteStart": "Сьогодні на вас чекають три маленькі речі."
 }

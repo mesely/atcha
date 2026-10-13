@@ -4582,14 +4582,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsLanguageSystem => 'Phone language';
+  String get settingsLanguageSystem => 'System default';
 
   @override
   String get settingsLanguageSelected => 'Selected';
-
-  @override
-  String get settingsLanguageCoreContent =>
-      'Core content; more questions on the way';
 
   @override
   String safetyEmergencyTitle(String number) {
@@ -4832,4 +4828,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discussReplyHint => 'Press and hold a message to reply to it.';
+
+  @override
+  String todayUnreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInviteStart =>
+      'Three small things are waiting for you two today.';
 }

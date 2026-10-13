@@ -48,12 +48,11 @@ class _LanguageList extends ConsumerWidget {
       await ref.read(appLocaleProvider.notifier).set(locale);
     }
 
-    Widget row(String title, Locale? locale, {String? subtitle}) {
+    Widget row(String title, Locale? locale) {
       final selected = chosen == locale;
       return AtchaListTile(
         key: ValueKey('language-${locale?.toLanguageTag() ?? 'system'}'),
         title: title,
-        subtitle: subtitle,
         trailing: selected
             ? Icon(
                 AtchaIcons.check,
@@ -71,14 +70,9 @@ class _LanguageList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         row(l10n.settingsLanguageSystem, null),
-        for (final l in atchaLocales)
-          row(
-            pickerLanguageName(l),
-            l.locale,
-            subtitle: l.content == ContentDepth.core
-                ? l10n.settingsLanguageCoreContent
-                : null,
-          ),
+        // Every language is first-class here; a smaller catalog falls back
+        // quietly (resolveContent), it is never announced.
+        for (final l in atchaLocales) row(pickerLanguageName(l), l.locale),
       ],
     );
   }

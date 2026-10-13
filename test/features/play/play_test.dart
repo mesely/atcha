@@ -58,13 +58,18 @@ void main() {
       }
     }
 
+    List<(String, Map<String, Object?>)> submits(PlayKit kit) => [
+      for (final c in kit.server.calls)
+        if (c.$1 == 'submit_answer') c,
+    ];
+
     for (final family in [
       'predict',
       'guess',
       'this_or_that',
       'would_you_rather',
     ]) {
-      testWidgets('$family selects once and auto advances without prediction', (
+      testWidgets('$family: a pick moves on and stays a draft', (
         tester,
       ) async {
         final kit = PlayKit(
@@ -74,37 +79,46 @@ void main() {
         );
         await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
         await tester.tap(find.text('Evde film'));
-        await tester.pump(const Duration(milliseconds: 100));
-        expect(kit.server.calls, isEmpty);
         await settle(tester);
-        final submits = kit.server.calls
-            .where((c) => c.$1 == 'submit_answer')
-            .toList();
-        expect(submits, hasLength(1));
-        expect(submits.single.$2['p_prediction'], isNull);
         expect(find.text('2/5'), findsOneWidget);
+        expect(submits(kit), isEmpty, reason: 'nothing is final mid-round');
       });
     }
-    testWidgets('previous restores the selected answer and supports editing', (
-      tester,
-    ) async {
+    testWidgets('going back, a picked answer can still be changed — even '
+        'when your partner already answered it', (tester) async {
       final kit = PlayKit(
-        play: FakePlayRepository(sessions: {'act-1': PlayFixtures.round()}),
+        play: FakePlayRepository(
+          sessions: {'act-1': PlayFixtures.round(partnerAnswered: 5)},
+        ),
       );
       await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
       await tester.tap(find.text('Evde film'));
       await settle(tester);
+      expect(find.text('2/5'), findsOneWidget);
       await tester.tap(find.text('Önceki'));
       await settle(tester);
       expect(find.text('1/5'), findsOneWidget);
+      // Changed, and the round moves forward again with the new pick.
       await tester.tap(find.text('Uzun bir yürüyüş'));
       await settle(tester);
-      final submits = kit.server.calls
-          .where((c) => c.$1 == 'submit_answer')
-          .toList();
-      expect(submits, hasLength(2));
-      expect(submits.last.$2['p_item'], 'it-0');
-      expect(submits.last.$2['p_value'], {'choice': 'a'});
+      expect(find.text('2/5'), findsOneWidget);
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.text('Evde film'));
+        await settle(tester);
+      }
+      expect(find.text('5/5'), findsOneWidget);
+      // The last card waits for "Gönder", so the round can be looked over.
+      await tester.tap(find.text('Evde film'));
+      await settle(tester);
+      expect(find.text('5/5'), findsOneWidget);
+      expect(submits(kit), isEmpty);
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      final sent = submits(kit);
+      expect(sent, hasLength(5));
+      expect(sent.first.$2['p_item'], 'it-0');
+      expect(sent.first.$2['p_value'], {'choice': 'a'});
+      expect(sent.first.$2['p_prediction'], isNull);
     });
     testWidgets(
       'skip moves on without submitting and finish asks once for skipped items',
@@ -137,6 +151,8 @@ void main() {
         )..online = false;
         await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-1'));
         await tester.tap(find.text('Evde film'));
+        await settle(tester);
+        await tester.tap(find.text('Gönder'));
         await settle(tester);
         expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
         expect(find.text('Geri dön'), findsNothing);

@@ -167,18 +167,26 @@ void main() {
       expect(submits(), isEmpty);
       expect(find.text('1/3'), findsOneWidget);
 
-      // The person confirms: that exact order is sent, then the round moves.
+      // The person confirms: the round moves on; the order is a draft until
+      // the round is sent.
       await tester.tap(find.byKey(const ValueKey('rank-confirm')));
       await settle(tester);
-      expect(submits(), hasLength(1));
-      expect(submits().single['p_item'], 'r-0');
-      expect(submits().single['p_value'], {
-        'rank': ['b', 'a', 'c', 'd'],
-      });
       expect(find.text('2/3'), findsOneWidget);
       // The next item starts unanswered too.
       await settle(tester, frames: 20);
-      expect(submits(), hasLength(1));
+      expect(submits(), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
+      await settle(tester);
+      expect(find.text('3/3'), findsOneWidget);
+      await tester.tap(find.text('Gönder'));
+      await settle(tester);
+      expect(submits(), hasLength(3));
+      expect(submits().first['p_item'], 'r-0');
+      expect(submits().first['p_value'], {
+        'rank': ['b', 'a', 'c', 'd'],
+      });
       expect(tester.takeException(), isNull);
     });
   });

@@ -4618,14 +4618,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLanguage => 'Idioma';
 
   @override
-  String get settingsLanguageSystem => 'Idioma do celular';
+  String get settingsLanguageSystem => 'Padrão do sistema';
 
   @override
   String get settingsLanguageSelected => 'Selecionado';
-
-  @override
-  String get settingsLanguageCoreContent =>
-      'Conteúdo essencial; mais perguntas a caminho';
 
   @override
   String safetyEmergencyTitle(String number) {
@@ -4868,6 +4864,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get discussReplyHint => 'Toque e segure uma mensagem para responder.';
+
+  @override
+  String todayUnreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensagens novas',
+      one: '1 mensagem nova',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInviteStart => 'Hoje tem três coisinhas esperando por vocês.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

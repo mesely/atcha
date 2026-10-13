@@ -145,23 +145,59 @@ enum AtchaArtwork {
     _ => conversation,
   };
 
-  /// The art for a content topic (pack id) on Today's cards: a small pool
+  /// The art for a content topic (pack id): its mood's own object. Null for
+  /// a topic outside the pool (the card keeps its own art).
+  static AtchaArtwork? forTopic(String? packId) => topicVariants(packId)?.first;
+
+  /// A topic's three looks, its mood's own glass object first: a small pool
   /// of moods, so a question about family, jealousy or the future looks
-  /// like what it is while every card stays in one family. Null for a
-  /// topic outside the pool (the card keeps its own art).
-  static AtchaArtwork? forTopic(String? packId) => switch (packId) {
-    'romantik' || 'flortoz' || 'evlilik' || 'dugun_nisan' => topicRomance,
-    'aile' || 'kayin_aile' || 'gelenek_degerler' => topicFamily,
-    'anilar' => topicMemories,
-    'gelecek' || 'kariyer' => topicFuture,
-    'sinirlar' || 'kiskanclik' || 'onarim_baglanma' => topicTrust,
-    'gunluk' || 'bizim_evde' || 'birlikte_yasam' => topicHome,
-    'eglenceli' || 'sosyal_hayat' || 'iyi_haber' || 'takdir_minnet' => topicFun,
-    'iletisim' || 'derin' => topicTalk,
-    'para' || 'para_hayat' => topicMoney,
-    'uzak_mesafe' => topicDistance,
+  /// like what it is while every card stays in one family. Null for a topic
+  /// outside the pool.
+  static List<AtchaArtwork>? topicVariants(String? packId) => switch (packId) {
+    'romantik' ||
+    'flortoz' ||
+    'evlilik' ||
+    'dugun_nisan' => const [topicRomance, connectedMoment, premiumHero],
+    'aile' ||
+    'kayin_aile' ||
+    'gelenek_degerler' => const [topicFamily, sharedHistory, welcome],
+    'anilar' => const [topicMemories, memoriesHero, memoriesEmpty],
+    'gelecek' || 'kariyer' => const [topicFuture, invite, ideasHero],
+    'sinirlar' ||
+    'kiskanclik' ||
+    'onarim_baglanma' => const [topicTrust, answerSeparately, premiumSupport],
+    'gunluk' ||
+    'bizim_evde' ||
+    'birlikte_yasam' => const [topicHome, savedEmpty, dailyRitual],
+    'eglenceli' ||
+    'sosyal_hayat' ||
+    'iyi_haber' ||
+    'takdir_minnet' => const [topicFun, miniQuiz, gameThisOrThat],
+    'iletisim' || 'derin' => const [topicTalk, conversation, prediction],
+    'para' || 'para_hayat' => const [topicMoney, datesEmpty, premiumSupport],
+    'uzak_mesafe' => const [topicDistance, invite, welcome],
     _ => null,
   };
+
+  /// The art for Today's cards, asked in a fixed order (question, quiz,
+  /// game): each card takes its topic's first look that no earlier card
+  /// took, so three cards from one topic still show three different images.
+  /// Pure: the same day gives the same art on every rebuild. A card whose
+  /// topic is not in the pool gets its fallback (also never a repeat), else
+  /// null.
+  static List<AtchaArtwork?> forToday(List<TodayArtRequest> cards) {
+    final used = <AtchaArtwork>{};
+    final picks = <AtchaArtwork?>[];
+    for (final c in cards) {
+      final pick = [
+        ...?topicVariants(c.packId),
+        ?c.fallback,
+      ].where((a) => !used.contains(a)).firstOrNull;
+      if (pick != null) used.add(pick);
+      picks.add(pick);
+    }
+    return picks;
+  }
 
   /// The game family's hero, by catalog key (`who_more`, `red_green`, …).
   static AtchaArtwork? forGameType(String? key) => switch (key) {
@@ -179,6 +215,10 @@ enum AtchaArtwork {
     _ => null,
   };
 }
+
+/// One of Today's cards asking for art: its topic (pack id) and what it
+/// shows when the topic is not in the pool.
+typedef TodayArtRequest = ({String? packId, AtchaArtwork? fallback});
 
 /// Decode buckets (physical pixels): a few fixed widths so the same art at
 /// nearby sizes shares one decoded image instead of many.

@@ -4629,13 +4629,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguage => 'Sprache';
 
   @override
-  String get settingsLanguageSystem => 'Sprache des Handys';
+  String get settingsLanguageSystem => 'Systemstandard';
 
   @override
   String get settingsLanguageSelected => 'Ausgewählt';
-
-  @override
-  String get settingsLanguageCoreContent => 'Grundinhalte; mehr Fragen folgen';
 
   @override
   String safetyEmergencyTitle(String number) {
@@ -4881,4 +4878,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get discussReplyHint =>
       'Halte eine Nachricht gedrückt, um darauf zu antworten.';
+
+  @override
+  String todayUnreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neue Nachrichten',
+      one: '1 neue Nachricht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInviteStart => 'Heute warten drei kleine Dinge auf euch.';
 }

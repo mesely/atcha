@@ -4474,14 +4474,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLanguage => 'Dil';
 
   @override
-  String get settingsLanguageSystem => 'Telefonun dili';
+  String get settingsLanguageSystem => 'Telefon Varsayılanı';
 
   @override
   String get settingsLanguageSelected => 'Seçili';
-
-  @override
-  String get settingsLanguageCoreContent =>
-      'Temel içerik; yeni sorular ekleniyor';
 
   @override
   String safetyEmergencyTitle(String number) {
@@ -4705,4 +4701,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get discussReplyHint =>
       'Bir mesajı yanıtlamak için üzerine basılı tut.';
+
+  @override
+  String todayUnreadMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yeni mesaj',
+      one: '1 yeni mesaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayInviteStart => 'Bugün sizi üç küçük şey bekliyor.';
 }
