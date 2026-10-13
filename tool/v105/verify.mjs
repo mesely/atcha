@@ -365,8 +365,54 @@ assert.ok((await history(D)).some((r) => r.id === other));
 assert.deepEqual(await history(C), [], 'no couple, no history');
 await assert.rejects(history(A, 'bogus'), /invalid_request/);
 
+step = '1.0.7 languages and cultural fit';
+// ── 1.0.7: two partners, two languages, one activity; Turkey-bound content stays home ──
+const langs = async (c) => (await db.query('select public.couple_languages($1) l', [c])).rows[0].l;
+assert.deepEqual(await langs(couple), ['tr']);
+await db.exec(`update public.profiles set locale = 'en' where id = '${B}'`);
+assert.deepEqual(await langs(couple), ['en', 'tr']);
+const leaks = async (c) => (await db.query(`select count(*)::int n from questions q join content_packs p on p.id = q.pack_id
+  where q.is_active and (not public.content_fits(q.locales, public.couple_languages($1))
+    or not public.content_fits(p.locales, public.couple_languages($1)))`, [c])).rows[0].n;
+const trOnly = (await db.query(`select count(*)::int n from questions where locales = array['tr']`)).rows[0].n;
+assert.ok(trOnly > 0, 'Turkey-bound questions are tagged');
+assert.ok(await leaks(couple) >= trOnly, 'a tr+en couple cannot reach Turkey-bound content');
+for (let d = 0; d < 40; d++) {
+  const q = (await db.query(`select q.id, q.locales, p.locales pl from questions q join content_packs p on p.id = q.pack_id
+    where q.id = public.pick_daily_question($1, current_date + $2::int)`, [couple, d])).rows[0];
+  if (!q) continue;
+  assert.equal(q.locales, null, `day +${d}: ${q.id} is culture-bound`);
+  assert.equal(q.pl, null, `day +${d}: ${q.id} comes from a culture-bound pack`);
+}
+// Same daily question for both, each reads their own language from the one item.
+await db.exec(`delete from activities where couple_id = '${couple}' and kind = 'daily' and day = current_date`);
+const todayQ = (await db.query('select public.pick_daily_question($1) id', [couple])).rows[0].id;
+const sameA = (await db.query('select public.pick_daily_question($1) id', [couple])).rows[0].id;
+assert.equal(todayQ, sameA, 'selection is deterministic per couple and day, whoever asks');
+const qPrompt = (await db.query('select prompt from questions where id = $1', [todayQ])).rows[0].prompt;
+assert.ok(qPrompt.tr && qPrompt.en, `${todayQ} carries both partners' languages`);
+// New 1.0.7 rows: global ones in all seven languages, Turkey-bound ones only in Turkish couples.
+const v107 = (await db.query(`select id, locales, prompt from questions where id like 'v107_%'`)).rows;
+assert.equal(v107.length, 35);
+for (const r of v107) {
+  if (r.id.startsWith('v107_tr_')) assert.deepEqual(r.locales, ['tr'], r.id);
+  else {
+    assert.equal(r.locales, null, r.id);
+    for (const l of ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk']) assert.ok(r.prompt[l], `${r.id}/${l}`);
+  }
+}
+await db.exec(`update public.profiles set locale = 'tr' where id = '${B}'`);
+assert.equal(await leaks(couple), 0, 'a Turkish couple sees the whole catalogue');
+// A German couple is steered to questions written in German.
+await db.exec(`update public.profiles set locale = 'de' where id in ('${D}', '${E}')`);
+const deQ = (await db.query(`select q.prompt ? 'de' has_de from questions q where q.id = public.pick_daily_question($1)`, [couple2])).rows[0];
+assert.ok(deQ.has_de, 'a de couple gets a question written in German');
+// Couples stay isolated whatever language they read in: B cannot open D/E's round.
+await assert.rejects(session(B, other), 'couple isolation');
+await assert.rejects(as(B, `select count(*) from activities`), /permission denied/);
+
 await db.close();
 await fs.rm(dataDir, { recursive: true, force: true });
 console.log('1.0.5 backend: daily order/rounds, hearts 1–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
   'duel picks shown live, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons, locked covers,',
-  'shared memory editing, duel invites, custom Kaç Kalp?/Sırala and 1.0.6 discussion_history passed.');
+  'shared memory editing, duel invites, custom Kaç Kalp?/Sırala, 1.0.6 discussion_history and 1.0.7 languages passed.');

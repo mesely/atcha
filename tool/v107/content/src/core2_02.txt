@@ -1,0 +1,50 @@
+v105_ht_sosyal_hayat_01 | binary | hizli_tur | P: Kalabalık arkadaş grubu ya da Birkaç yakın dost? ‖ Big group of friends or a few close ones? | O: Kalabalık arkadaş grubu ‖ Big group of friends ¦ Birkaç yakın dost ‖ A few close friends
+v105_ht_sosyal_hayat_02 | binary | hizli_tur | P: Ev partisi ya da Dışarıda buluşma? ‖ House party or going out? | O: Ev partisi ‖ House party ¦ Dışarıda buluşma ‖ Going out
+v105_ht_sosyal_hayat_03 | binary | hizli_tur | P: Konser ya da Stand-up? ‖ Concert or stand-up? | O: Konser ‖ Concert ¦ Stand-up ‖ Stand-up
+v105_ht_sosyal_hayat_04 | binary | hizli_tur | P: Doğum günü sürprizi ya da Doğum günü planı? ‖ Birthday surprise or birthday plan? | O: Doğum günü sürprizi ‖ A surprise ¦ Doğum günü planı ‖ A plan
+v105_ht_sosyal_hayat_05 | binary | hizli_tur | P: Çift arkadaşlar ya da Ayrı arkadaşlar? ‖ Couple friends or separate friends? | O: Çift arkadaşlar ‖ Couple friends ¦ Ayrı arkadaşlar ‖ Separate friends
+v105_ht_sosyal_hayat_06 | binary | hizli_tur | P: Festival ya da Müze? ‖ Festival or museum? | O: Festival ‖ Festival ¦ Müze ‖ Museum
+v105_ht_sosyal_hayat_07 | binary | hizli_tur | P: Erken gitmek ya da Son kalan olmak? ‖ Leave early or be the last one out? | O: Erken gitmek ‖ Leave early ¦ Son kalan olmak ‖ Last one out
+v105_ht_sosyal_hayat_08 | binary | hizli_tur | P: Kutu oyunu akşamı ya da Mekân keşfi? ‖ Board-game night or discovering a new spot? | O: Kutu oyunu akşamı ‖ Board-game night ¦ Mekân keşfi ‖ A new spot
+v105_ht_sosyal_hayat_09 | binary | hizli_tur | P: Hafta içi buluşma ya da Hafta sonu buluşma? ‖ Weekday meet-up or weekend meet-up? | O: Hafta içi buluşma ‖ Weekday ¦ Hafta sonu buluşma ‖ Weekend
+v105_ht_sosyal_hayat_10 | binary | hizli_tur | P: Fotoğraf çekmek ya da Anı yaşamak? ‖ Take photos or live the moment? | O: Fotoğraf çekmek ‖ Take photos ¦ Anı yaşamak ‖ Live the moment
+v105_ht_uzak_mesafe_01 | binary | hizli_tur | P: Görüntülü arama ya da Sesli arama? ‖ Video call or voice call? | O: Görüntülü arama ‖ Video call ¦ Sesli arama ‖ Voice call
+v105_ht_uzak_mesafe_02 | binary | hizli_tur | P: Günaydın mesajı ya da İyi geceler mesajı? ‖ Good-morning text or good-night text? | O: Günaydın mesajı ‖ Good morning ¦ İyi geceler mesajı ‖ Good night
+v105_ht_uzak_mesafe_03 | binary | hizli_tur | P: Sürpriz kargo ya da Sürpriz ziyaret? ‖ Surprise parcel or surprise visit? | O: Sürpriz kargo ‖ Surprise parcel ¦ Sürpriz ziyaret ‖ Surprise visit
+v105_ht_uzak_mesafe_04 | binary | hizli_tur | P: Aynı anda film ya da Aynı anda yemek? ‖ Same film at the same time or same meal at the same time? | O: Aynı anda film ‖ A film together ¦ Aynı anda yemek ‖ A meal together
+v105_ht_uzak_mesafe_05 | binary | hizli_tur | P: Uzun mektup ya da Kısa ama sık mesaj? ‖ A long letter or short, frequent messages? | O: Uzun mektup ‖ A long letter ¦ Kısa ama sık mesaj ‖ Short, frequent messages
+v105_ht_uzak_mesafe_06 | binary | hizli_tur | P: Saat farkını sevmek ya da Saat farkından nefret etmek? ‖ Love the time difference or hate it? | O: Saat farkını sevmek ‖ Love it ¦ Saat farkından nefret etmek ‖ Hate it
+v105_ht_uzak_mesafe_07 | binary | hizli_tur | P: Havaalanı kavuşması ya da Otogar kavuşması? ‖ Reunion at the airport or at the train station? | O: Havaalanı kavuşması ‖ Airport ¦ Otogar kavuşması ‖ Train station
+v105_ht_uzak_mesafe_08 | binary | hizli_tur | P: Ortak çalma listesi ya da Ortak kitap? ‖ Shared playlist or shared book? | O: Ortak çalma listesi ‖ Shared playlist ¦ Ortak kitap ‖ Shared book
+v105_ht_uzak_mesafe_09 | binary | hizli_tur | P: Hafta sonu ziyareti ya da Uzun tatil? ‖ Weekend visit or a long holiday? | O: Hafta sonu ziyareti ‖ Weekend visit ¦ Uzun tatil ‖ Long holiday
+v105_ht_uzak_mesafe_10 | binary | hizli_tur | P: Fotoğraf göndermek ya da Video göndermek? ‖ Send photos or send videos? | O: Fotoğraf göndermek ‖ Photos ¦ Video göndermek ‖ Videos
+v105_kk_para_hayat_01 | scale | kac_kalp | P: Birlikte yaşayan çiftlerin ortak bir hesabı olmalı. ‖ Couples who live together should have a joint account. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_para_hayat_02 | scale | kac_kalp | P: Büyük bir harcamadan önce birbirimize danışırız. ‖ We check with each other before a big purchase. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_para_hayat_03 | scale | kac_kalp | P: Birikim yapmak bugünü yaşamaktan önemlidir. ‖ Saving matters more than living for today. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_para_hayat_04 | scale | kac_kalp | P: Kirayı gelire göre bölüşmek, yarı yarıya bölüşmekten daha adil. ‖ Splitting rent by income is fairer than half and half. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_para_hayat_05 | scale | kac_kalp | P: Para konuşmak bizim için rahattır. ‖ Talking about money is easy for us. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+gs_anilar_01 | text | predict | P: İlk buluşmamızda ne giymiştin? ‖ What were you wearing on our first date?
+gs_anilar_02 | choice | predict | P: İlk buluşmamıza ne kadar erken ya da geç gelmiştin? ‖ How early or late were you to our first date? | O: Erkenden oradaydım ‖ I was there early ¦ Tam vaktinde ‖ Right on time ¦ Biraz geç ‖ A little late ¦ Epey geç ‖ Pretty late
+gs_anilar_03 | text | predict | P: Bana attığın ilk mesajda ne yazıyordu? ‖ What did your first message to me say?
+gs_anilar_04 | scale | predict | P: Tanıştığımız ilk haftalarda beni ne kadar sık düşünüyordun? ‖ In our first weeks, how often were you thinking about me? | SL: Arada bir ‖ Now and then … Neredeyse her an ‖ Almost all the time
+gs_anilar_05 | choice | predict | P: Birlikte çekildiğimiz ilk fotoğrafta sen ne yapıyordun? ‖ In our first photo together, what were you doing? | O: Gülüyordum ‖ Laughing ¦ Ciddi ciddi poz veriyordum ‖ Posing very seriously ¦ Gözlerim kapalıydı ‖ My eyes were closed ¦ Hatırlamıyorum ‖ I can't remember
+gs_anilar_06 | text | predict | P: İlk zamanlarda mesajlarımı genelde nerede okurdun? ‖ Where did you read my messages early on?
+gs_anilar_07 | text | predict | P: Bana ilk anlattığın çocukluk hikâyesinde kim vardı? ‖ Who was in the first childhood story you told me?
+pr_anilar_01 | text | predict | P: İlk mesajlaşmalarımızı genelde hangi saatte yapardık? ‖ What time of day did we usually message each other early on?
+pr_anilar_02 | choice | predict | P: İlk buluşmamız hangi mevsimdeydi? ‖ What season was our first date in? | O: İlkbahar ‖ Spring ¦ Yaz ‖ Summer ¦ Sonbahar ‖ Autumn ¦ Kış ‖ Winter
+pr_anilar_03 | text | predict | P: Bana güvenebileceğini ilk ne zaman hissettin? ‖ When did you first feel you could trust me?
+pr_anilar_04 | choice | predict | P: İlişkimizin başında seni en çok ne heyecanlandırıyordu? ‖ What excited you most when we were just starting out? | O: Mesajlarımızı beklemek ‖ Waiting for our messages ¦ Buluşmalarımızı planlamak ‖ Planning our dates ¦ Birbirimizi keşfetmek ‖ Discovering each other ¦ Arkadaşlarıma anlatmak ‖ Telling my friends about it
+pr_anilar_05 | text | predict | P: Başımıza gelen ve şimdi düşününce güldüğün bir aksilik hangisi? ‖ Which mishap of ours makes you laugh when you think back on it now?
+pr_anilar_06 | scale | predict | P: Anıları ne kadar iyi hatırlarsın? ‖ How good is your memory for moments? | SL: Balık hafızası ‖ Goldfish memory … Tarihi, saati, kıyafetiyle ‖ Date, time and outfit included
+pr_anilar_07 | text | predict | P: İlk zamanlarda bana sormaya çekindiğin sıradan bir soru neydi? ‖ What ordinary question were you shy about asking me early on?
+pr_anilar_08 | choice | predict | P: İlk konuşmalarımız sırasında genelde neredeydin? ‖ Where were you usually during our early conversations? | O: Evde odama çekilirdim ‖ In my room at home ¦ Yolda olurdum ‖ On my way somewhere ¦ Bir molada olurdum ‖ On a break
+pr_anilar_09 | text | predict | P: Bana önerdiğin ilk dizi ya da film neydi? ‖ What was the first series or film you recommended to me?
+pr_anilar_10 | text | predict | P: Arkadaşlarınla ilk tanışmamda kim vardı? ‖ Who was there when I first met your friends?
+pr_anilar_11 | text | predict | P: Bana gönderdiğin ilk şarkı hangisiydi? ‖ What was the first song you sent me?
+gs_birlikte_yasam_01 | text | predict | P: Evdeki hangi eşyayı hep aynı yere koyarsın? ‖ What object do you always put in the same place at home?
+gs_birlikte_yasam_02 | text | predict | P: En son aldığın mutfak malzemesi neydi? ‖ What was the last kitchen item you bought?
+gs_birlikte_yasam_03 | choice | predict | P: Evde su içerken en çok ne kullanırsın? ‖ What do you most often drink water from at home? | O: Bardak ‖ Glass ¦ Şişe ‖ Bottle ¦ Kupa ‖ Mug
+gs_birlikte_yasam_04 | choice | predict | P: Evde bir şey ararken ilk nereye bakarsın? ‖ Where do you look first when searching at home? | O: Masaya ‖ The table ¦ Çantama ‖ My bag ¦ Girişe ‖ The entrance
+gs_birlikte_yasam_05 | choice | predict | P: Bulaşık yıkarken ne açarsın? ‖ What do you put on while washing dishes? | O: Müzik ‖ Music ¦ Bir sohbet kaydı ‖ A spoken recording ¦ Hiçbir şey ‖ Nothing | TAGS: ev_isi
+pr_birlikte_yasam_01 | choice | predict | P: Evde tek başınayken hangisi sana iyi gelir? ‖ Which feels good when you are home alone? | O: Müzik ‖ Music ¦ Sohbet kaydı ‖ A spoken recording ¦ Sessizlik ‖ Quiet
+pr_birlikte_yasam_02 | text | predict | P: Birlikte yaşasak kendi rafına ilk ne koyardın? ‖ If we lived together, what would you put on your own shelf first?
