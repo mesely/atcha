@@ -1,3 +1,4 @@
+import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
@@ -8,6 +9,10 @@ void main() {
   testWidgets(
     'support and safety: lines to call, what Atcha is not, a quick exit',
     (tester) async {
+      // A Turkish phone in Turkey (the test device itself reports en-US).
+      final region = SafetyScreen.region;
+      SafetyScreen.region = () => 'TR';
+      addTearDown(() => SafetyScreen.region = region);
       final env = RitualEnv(
         today: FakeTodayRepository(payload: Fixtures.todayPayload()),
       );

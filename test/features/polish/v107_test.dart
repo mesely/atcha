@@ -129,11 +129,11 @@ void main() {
     });
 
     test('the self-answer quiz family is titled in every language', () {
-      final f = GameFamily.fromJson({
+      final f = GameFamily.fromJson(const {
         'id': 'predict',
         'mode': 'predict',
         'title': {'tr': 'Tahmin Et'},
-        'packs': const [],
+        'packs': <Object?>[],
       });
       for (final lang in ['en', 'es', 'pt-BR', 'de', 'fr', 'uk']) {
         expect(looksTurkish(f.title.resolve(lang)), isFalse, reason: lang);
