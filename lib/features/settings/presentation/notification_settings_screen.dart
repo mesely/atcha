@@ -132,7 +132,10 @@ class _NotificationSettingsScreenState
                     if (service is IosLocalNotifications) {
                       await service.openSettings();
                     } else {
-                      Toast.show(context, context.l10n.settingsPushDeniedDetail);
+                      Toast.show(
+                        context,
+                        context.l10n.settingsPushDeniedDetail,
+                      );
                     }
                   },
                 ),

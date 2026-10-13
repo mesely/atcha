@@ -75,8 +75,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                           )
                         : InteractiveViewer(
-                            child: Image(image: image, fit: BoxFit.contain,
-                            errorBuilder: (c, error, stack) => Center(child: Avatar(initial: ref.watch(sessionProvider).value?.me.firstName, size: 180))),
+                            child: Image(
+                              image: image,
+                              fit: BoxFit.contain,
+                              errorBuilder: (c, error, stack) => Center(
+                                child: Avatar(
+                                  initial: ref
+                                      .watch(sessionProvider)
+                                      .value
+                                      ?.me
+                                      .firstName,
+                                  size: 180,
+                                ),
+                              ),
+                            ),
                           ),
                   ),
                 ),

@@ -68,10 +68,14 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
         if (widget.showPermission &&
             ref.watch(pushPermissionProvider).value ==
                 PushPermission.notDetermined)
-          AtchaButton.secondary(
-            label: l10n.settingsPushAllow,
-            loading: _authorizing,
-            onPressed: _allow,
+          Padding(
+            // Breathing room before the group heading below.
+            padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
+            child: AtchaButton.secondary(
+              label: l10n.settingsPushAllow,
+              loading: _authorizing,
+              onPressed: _allow,
+            ),
           ),
         if (widget.showPermission &&
             ref.watch(pushPermissionProvider).value == PushPermission.denied)

@@ -252,7 +252,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         gap(),
         const ThemeChoice(),
         const SizedBox(height: AtchaSpace.md),
-        const LanguageTile(),
+        // In a group like every other setting (it sat bare in 1.0.7 drafts).
+        const AtchaListGroup(children: [LanguageTile()]),
         gap(),
         AtchaListGroup(
           title: l10n.settingsSectionQuestions,
