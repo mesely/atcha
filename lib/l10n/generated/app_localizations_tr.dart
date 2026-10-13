@@ -4682,4 +4682,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rewindAction => 'Yılı geri sar';
+
+  @override
+  String get discussReply => 'Yanıtla';
+
+  @override
+  String discussReplyingTo(String name) {
+    return 'Yanıtlıyorsun · $name';
+  }
+
+  @override
+  String get discussCancelReply => 'Yanıtlamaktan vazgeç';
+
+  @override
+  String get discussQuotedPhoto => 'Fotoğraf';
+
+  @override
+  String discussQuoteSemantics(String name, String text) {
+    return 'Yanıtlanan · $name: $text';
+  }
+
+  @override
+  String get discussReplyHint =>
+      'Bir mesajı yanıtlamak için üzerine basılı tut.';
 }

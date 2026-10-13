@@ -1308,5 +1308,11 @@
   "albumOlderHint": "Load older memories below to see them here too.",
   "rewindTitle": "{years, plural, =1{Your anniversary: 1 year} other{Your anniversary: {years} years}}",
   "rewindBody": "{count, plural, =0{It's not too late to add this year's first memory.} =1{This year you kept 1 memory. Rewind it together.} other{This year you kept {count} memories. Rewind them together.}}",
-  "rewindAction": "Rewind the year"
+  "rewindAction": "Rewind the year",
+  "discussReply": "Reply",
+  "discussReplyingTo": "Replying to {name}",
+  "discussCancelReply": "Cancel reply",
+  "discussQuotedPhoto": "Photo",
+  "discussQuoteSemantics": "In reply to {name}: {text}",
+  "discussReplyHint": "Press and hold a message to reply to it."
 }

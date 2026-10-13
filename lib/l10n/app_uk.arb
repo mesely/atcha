@@ -1266,5 +1266,11 @@
   "albumOlderHint": "Завантаж старіші спогади внизу, щоб побачити їх і тут.",
   "rewindTitle": "Ваша річниця · років разом: {years}",
   "rewindBody": "{count, plural, =0{Ще не пізно додати перший спогад цього року.} other{Спогадів за цей рік: {count}. Перегляньте їх разом.}}",
-  "rewindAction": "Переглянути рік"
+  "rewindAction": "Переглянути рік",
+  "discussReply": "Відповісти",
+  "discussReplyingTo": "Відповідь для: {name}",
+  "discussCancelReply": "Скасувати відповідь",
+  "discussQuotedPhoto": "Фото",
+  "discussQuoteSemantics": "Відповідь на повідомлення · {name}: {text}",
+  "discussReplyHint": "Натисни й утримуй повідомлення, щоб відповісти на нього."
 }

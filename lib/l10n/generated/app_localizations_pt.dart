@@ -4846,6 +4846,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rewindAction => 'Rever o ano';
+
+  @override
+  String get discussReply => 'Responder';
+
+  @override
+  String discussReplyingTo(String name) {
+    return 'Respondendo a $name';
+  }
+
+  @override
+  String get discussCancelReply => 'Cancelar resposta';
+
+  @override
+  String get discussQuotedPhoto => 'Foto';
+
+  @override
+  String discussQuoteSemantics(String name, String text) {
+    return 'Em resposta a $name: $text';
+  }
+
+  @override
+  String get discussReplyHint => 'Toque e segure uma mensagem para responder.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

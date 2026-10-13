@@ -121,8 +121,9 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     }
   }
 
-  /// Sends [text]; the message shows at once as "sending".
-  Future<void> send(String text) async {
+  /// Sends [text]; the message shows at once as "sending". [replyTo] is the
+  /// message being answered.
+  Future<void> send(String text, {DiscussionMessage? replyTo}) async {
     final body = text.trim();
     final current = state.value;
     final userId = ref.read(sessionProvider).value?.userId;
@@ -136,6 +137,13 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
       createdAt: DateTime.now(),
       mine: true,
       status: MessageStatus.sending,
+      replyTo: replyTo == null
+          ? null
+          : MessageQuote(
+              id: replyTo.id,
+              userId: replyTo.userId,
+              body: replyTo.body,
+            ),
     );
     _put(message);
     await _deliver(message);
@@ -157,6 +165,7 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
         activityId,
         message.body,
         clientId: message.clientId,
+        replyTo: message.replyTo?.id,
       );
       if (!ref.mounted) return;
       _put(stored);

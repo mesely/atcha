@@ -1266,5 +1266,11 @@
   "albumOlderHint": "Carregue lembranças mais antigas abaixo para vê-las aqui também.",
   "rewindTitle": "{years, plural, =1{Aniversário de vocês: 1 ano} other{Aniversário de vocês: {years} anos}}",
   "rewindBody": "{count, plural, =0{Nunca é tarde para adicionar a primeira lembrança deste ano.} =1{Neste ano vocês guardaram 1 lembrança. Revejam juntos.} other{Neste ano vocês guardaram {count} lembranças. Revejam juntos.}}",
-  "rewindAction": "Rever o ano"
+  "rewindAction": "Rever o ano",
+  "discussReply": "Responder",
+  "discussReplyingTo": "Respondendo a {name}",
+  "discussCancelReply": "Cancelar resposta",
+  "discussQuotedPhoto": "Foto",
+  "discussQuoteSemantics": "Em resposta a {name}: {text}",
+  "discussReplyHint": "Toque e segure uma mensagem para responder."
 }

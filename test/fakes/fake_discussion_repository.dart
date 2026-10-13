@@ -76,10 +76,12 @@ class FakeDiscussionRepository implements DiscussionRepository {
     String id,
     String body, {
     required String clientId,
+    String? replyTo,
   }) async {
     if (failSend) throw StateError('offline');
     final existing = messages.where((m) => m.clientId == clientId).firstOrNull;
     if (existing != null) return existing;
+    final quoted = messages.where((m) => m.id == replyTo).firstOrNull;
     final m = DiscussionMessage(
       id: 'msg-${messages.length}',
       activityId: id,
@@ -88,6 +90,13 @@ class FakeDiscussionRepository implements DiscussionRepository {
       clientId: clientId,
       createdAt: DateTime.now(),
       mine: true,
+      replyTo: quoted == null
+          ? null
+          : MessageQuote(
+              id: quoted.id,
+              userId: quoted.userId,
+              body: quoted.body,
+            ),
     );
     messages.add(m);
     return m;

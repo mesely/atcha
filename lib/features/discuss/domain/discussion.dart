@@ -120,6 +120,32 @@ enum MessageStatus { sending, failed, sent }
 
 /// One line of a couple's conversation about an activity.
 @immutable
+/// The message a reply answers, as the server quotes it (first 140
+/// characters). Shown above the reply; the original stays where it was.
+@immutable
+class MessageQuote {
+  const MessageQuote({
+    required this.id,
+    required this.userId,
+    required this.body,
+    this.hasPhoto = false,
+  });
+
+  static MessageQuote? fromJson(Object? json) => json is Map
+      ? MessageQuote(
+          id: json['id']! as String,
+          userId: json['user_id'] as String? ?? '',
+          body: json['body'] as String? ?? '',
+          hasPhoto: json['has_photo'] == true,
+        )
+      : null;
+
+  final String id;
+  final String userId;
+  final String body;
+  final bool hasPhoto;
+}
+
 class DiscussionMessage {
   const DiscussionMessage({
     required this.id,
@@ -130,6 +156,7 @@ class DiscussionMessage {
     required this.createdAt,
     required this.mine,
     this.status = MessageStatus.sent,
+    this.replyTo,
   });
 
   factory DiscussionMessage.fromJson(Map<String, Object?> json) =>
@@ -146,6 +173,7 @@ class DiscussionMessage {
             DateTime.tryParse(json['created_at'] as String? ?? '') ??
             DateTime.now(),
         mine: json['mine'] == true,
+        replyTo: MessageQuote.fromJson(json['reply_to']),
       );
 
   final String id;
@@ -157,6 +185,9 @@ class DiscussionMessage {
   final bool mine;
   final MessageStatus status;
 
+  /// The message this one answers, if any.
+  final MessageQuote? replyTo;
+
   DiscussionMessage withStatus(MessageStatus status) => DiscussionMessage(
     id: id,
     activityId: activityId,
@@ -166,6 +197,7 @@ class DiscussionMessage {
     createdAt: createdAt,
     mine: mine,
     status: status,
+    replyTo: replyTo,
   );
 }
 

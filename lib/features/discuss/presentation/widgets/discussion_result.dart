@@ -454,9 +454,7 @@ String? resultInsight(
         : them
         ? (context.l10n.resultKnewIt2(partnerName))
         : (context.l10n.resultNeitherThisTime);
-    return label == null
-        ? who
-        : '$who · ${context.l10n.resultAnswer}: $label';
+    return label == null ? who : '$who · ${context.l10n.resultAnswer}: $label';
   }
   if (item.target != null) {
     final right = mine == theirs;

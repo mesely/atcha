@@ -2942,5 +2942,28 @@
       }
     }
   },
-  "rewindAction": "Yılı geri sar"
+  "rewindAction": "Yılı geri sar",
+  "discussReply": "Yanıtla",
+  "discussReplyingTo": "Yanıtlıyorsun · {name}",
+  "@discussReplyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discussCancelReply": "Yanıtlamaktan vazgeç",
+  "discussQuotedPhoto": "Fotoğraf",
+  "discussQuoteSemantics": "Yanıtlanan · {name}: {text}",
+  "@discussQuoteSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "discussReplyHint": "Bir mesajı yanıtlamak için üzerine basılı tut."
 }

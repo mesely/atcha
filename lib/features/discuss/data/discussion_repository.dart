@@ -26,11 +26,12 @@ abstract interface class DiscussionRepository {
   Future<void> markRead(String activityId);
 
   /// Sends a message; idempotent by [clientId] (a retry returns the stored
-  /// message).
+  /// message). [replyTo] quotes an earlier message of the same thread.
   Future<DiscussionMessage> send(
     String activityId,
     String body, {
     required String clientId,
+    String? replyTo,
   });
 
   Future<List<DiscussionMessage>> messagePage(
@@ -114,8 +115,28 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
     String activityId,
     String body, {
     required String clientId,
+    String? replyTo,
   }) async {
     try {
+      final memory = activityId.startsWith('memory:');
+      final id = activityId.replaceFirst('memory:', '');
+      // Replies go through the rich RPC (1.0.3); plain messages keep the
+      // original one.
+      if (replyTo != null) {
+        final json = await _client.rpc<Object?>(
+          'send_rich_message',
+          params: {
+            'p_activity': memory ? null : id,
+            'p_memory': memory ? id : null,
+            'p_body': body,
+            'p_client_id': clientId,
+            'p_reply_to': replyTo,
+          },
+        );
+        return DiscussionMessage.fromJson(
+          (json! as Map).cast<String, Object?>(),
+        );
+      }
       final json = await _client.rpc<Object?>(
         activityId.startsWith('memory:')
             ? 'send_memory_message'

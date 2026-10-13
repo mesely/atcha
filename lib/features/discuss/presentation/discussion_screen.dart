@@ -56,6 +56,14 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   int _seenMessages = -1;
   bool _loadingOlder = false;
 
+  /// The message being answered (press and hold on it), or null.
+  DiscussionMessage? _replyTo;
+
+  void _reply(DiscussionMessage message) {
+    setState(() => _replyTo = message);
+    _focus.requestFocus();
+  }
+
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
 
@@ -124,7 +132,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
     _input.clear();
     unawaited(AtchaHaptics.light());
     _seenMessages = -2; // always follow your own message down
-    await _controller.send(text);
+    final replyTo = _replyTo;
+    setState(() => _replyTo = null);
+    await _controller.send(text, replyTo: replyTo);
   }
 
   Future<void> _loadOlder() async {
@@ -311,6 +321,11 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                                   ),
                                 ),
                               MessageThread(
+                                onReply: _reply,
+                                myUserId: ref
+                                    .watch(sessionProvider)
+                                    .value
+                                    ?.userId,
                                 messages: detail.messages,
                                 myName: myName,
                                 partnerName: partnerName,
@@ -335,6 +350,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
               MessageComposer(
                 controller: _input,
                 focusNode: _focus,
+                replyingTo: _replyTo == null
+                    ? null
+                    : l10n.discussReplyingTo(
+                        _replyTo!.mine ? myName : partnerName,
+                      ),
+                replySnippet: _replyTo?.body,
+                onCancelReply: () => setState(() => _replyTo = null),
                 hint: l10n.messageComposerHint,
                 onSend: () => unawaited(_send()),
               ),

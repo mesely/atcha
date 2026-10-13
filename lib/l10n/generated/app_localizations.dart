@@ -7715,6 +7715,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yılı geri sar'**
   String get rewindAction;
+
+  /// No description provided for @discussReply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtla'**
+  String get discussReply;
+
+  /// No description provided for @discussReplyingTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtlıyorsun · {name}'**
+  String discussReplyingTo(String name);
+
+  /// No description provided for @discussCancelReply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtlamaktan vazgeç'**
+  String get discussCancelReply;
+
+  /// No description provided for @discussQuotedPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get discussQuotedPhoto;
+
+  /// No description provided for @discussQuoteSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtlanan · {name}: {text}'**
+  String discussQuoteSemantics(String name, String text);
+
+  /// No description provided for @discussReplyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir mesajı yanıtlamak için üzerine basılı tut.'**
+  String get discussReplyHint;
 }
 
 class _AppLocalizationsDelegate

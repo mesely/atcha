@@ -4858,4 +4858,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rewindAction => 'Das Jahr zurückspulen';
+
+  @override
+  String get discussReply => 'Antworten';
+
+  @override
+  String discussReplyingTo(String name) {
+    return 'Antwort an $name';
+  }
+
+  @override
+  String get discussCancelReply => 'Antwort abbrechen';
+
+  @override
+  String get discussQuotedPhoto => 'Foto';
+
+  @override
+  String discussQuoteSemantics(String name, String text) {
+    return 'Antwort auf $name: $text';
+  }
+
+  @override
+  String get discussReplyHint =>
+      'Halte eine Nachricht gedrückt, um darauf zu antworten.';
 }

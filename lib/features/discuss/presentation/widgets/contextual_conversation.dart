@@ -9,6 +9,7 @@ import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../data/typing_channel.dart';
+import '../../domain/discussion.dart';
 import '../discussion_providers.dart';
 
 import 'message_thread.dart';
@@ -35,6 +36,15 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   bool _older = false;
   StreamSubscription<bool>? _typingSub;
   bool _partnerTyping = false;
+
+  /// The message being answered (press and hold on it), or null.
+  DiscussionMessage? _replyTo;
+
+  void _reply(DiscussionMessage message) {
+    setState(() => _replyTo = message);
+    _focus.requestFocus();
+  }
+
   DateTime _lastPing = DateTime.fromMillisecondsSinceEpoch(0);
 
   DiscussionController get _controller =>
@@ -117,7 +127,9 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
     if (body.trim().isEmpty) return;
     _input.clear();
     unawaited(AtchaHaptics.light());
-    await _controller.send(body);
+    final replyTo = _replyTo;
+    setState(() => _replyTo = null);
+    await _controller.send(body, replyTo: replyTo);
     if (mounted) _revealInput();
   }
 
@@ -224,6 +236,8 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
             onPressed: _older ? null : _loadOlder,
           ),
         MessageThread(
+          onReply: _reply,
+          myUserId: ref.watch(sessionProvider).value?.userId,
           messages: detail.messages,
           myName: myName,
           partnerName: partnerName,
@@ -242,6 +256,11 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
         MessageComposer(
           controller: _input,
           focusNode: _focus,
+          replyingTo: _replyTo == null
+              ? null
+              : l10n.discussReplyingTo(_replyTo!.mine ? myName : partnerName),
+          replySnippet: _replyTo?.body,
+          onCancelReply: () => setState(() => _replyTo = null),
           hint: l10n.messageComposerHint,
           embedded: true,
           onSend: () => unawaited(_send()),

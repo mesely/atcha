@@ -4833,4 +4833,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rewindAction => 'Rebobinar el año';
+
+  @override
+  String get discussReply => 'Responder';
+
+  @override
+  String discussReplyingTo(String name) {
+    return 'Respondiendo a $name';
+  }
+
+  @override
+  String get discussCancelReply => 'Cancelar respuesta';
+
+  @override
+  String get discussQuotedPhoto => 'Foto';
+
+  @override
+  String discussQuoteSemantics(String name, String text) {
+    return 'En respuesta a $name: $text';
+  }
+
+  @override
+  String get discussReplyHint => 'Mantén pulsado un mensaje para responderlo.';
 }

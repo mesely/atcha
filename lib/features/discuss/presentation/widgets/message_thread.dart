@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../design/design.dart';
@@ -17,6 +20,8 @@ class MessageThread extends StatelessWidget {
     required this.onRetry,
     this.myImage,
     this.partnerImage,
+    this.onReply,
+    this.myUserId,
   });
 
   final List<DiscussionMessage> messages;
@@ -25,6 +30,13 @@ class MessageThread extends StatelessWidget {
   final ImageProvider? myImage;
   final ImageProvider? partnerImage;
   final ValueChanged<String> onRetry;
+
+  /// Press and hold a delivered message (or the screen reader's "Reply"
+  /// action) to answer it. Null: replies are not offered here.
+  final ValueChanged<DiscussionMessage>? onReply;
+
+  /// Names a quoted message's author ([myName] or [partnerName]).
+  final String? myUserId;
 
   /// Messages closer than this (same sender) form one run.
   static const runGap = Duration(minutes: 5);
@@ -90,6 +102,7 @@ class MessageThread extends StatelessWidget {
           next.createdAt.difference(m.createdAt) > runGap ||
           DateUtils.dateOnly(next.createdAt.toLocal()) !=
               DateUtils.dateOnly(local);
+      final quote = m.replyTo;
       children.add(
         _Bubble(
           key: ValueKey(m.clientId),
@@ -100,6 +113,25 @@ class MessageThread extends StatelessWidget {
           showTime: endsRun,
           time: DateFormat.Hm(locale).format(local),
           onRetry: () => onRetry(m.clientId),
+          quoteName: quote == null
+              ? null
+              : (quote.userId == myUserId ? myName : partnerName),
+          onReply: onReply == null || m.status != MessageStatus.sent
+              ? null
+              : () => onReply!(m),
+        ),
+      );
+    }
+    // Once your partner has written, say quietly how to answer one message.
+    if (onReply != null && messages.any((m) => !m.mine)) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(top: AtchaSpace.md),
+          child: Text(
+            l10n.discussReplyHint,
+            textAlign: TextAlign.center,
+            style: type.caption.copyWith(color: colors.textTertiary),
+          ),
         ),
       );
     }
@@ -144,6 +176,8 @@ class _Bubble extends StatelessWidget {
     required this.time,
     required this.onRetry,
     this.image,
+    this.quoteName,
+    this.onReply,
   });
 
   final DiscussionMessage message;
@@ -153,6 +187,8 @@ class _Bubble extends StatelessWidget {
   final bool showTime;
   final String time;
   final VoidCallback onRetry;
+  final String? quoteName;
+  final VoidCallback? onReply;
 
   @override
   Widget build(BuildContext context) {
@@ -184,11 +220,24 @@ class _Bubble extends StatelessWidget {
           bottomRight: Radius.circular(mine && showTime ? 6 : 18),
         ),
       ),
-      child: Text(
-        message.body,
-        style: type.body.copyWith(
-          color: colors.onPaper.withValues(alpha: sending ? 0.7 : 1),
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (message.replyTo case final quote?)
+            _Quote(
+              name: quoteName ?? '',
+              text: quote.body.isEmpty && quote.hasPhoto
+                  ? l10n.discussQuotedPhoto
+                  : quote.body,
+            ),
+          Text(
+            message.body,
+            style: type.body.copyWith(
+              color: colors.onPaper.withValues(alpha: sending ? 0.7 : 1),
+            ),
+          ),
+        ],
       ),
     );
 
@@ -229,50 +278,115 @@ class _Bubble extends StatelessWidget {
       padding: EdgeInsets.only(top: showName ? AtchaSpace.md : AtchaSpace.xs),
       child: Semantics(
         label: '$name, $time',
-        child: Row(
-          mainAxisAlignment: mine
-              ? MainAxisAlignment.end
-              : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            if (!mine) ...[
-              SizedBox(
-                width: avatarSize,
-                child: showTime
-                    ? AtchaAvatar(
-                        name: name,
-                        role: AvatarRole.partner,
-                        image: image,
-                        size: avatarSize,
-                      )
-                    : null,
-              ),
-              const SizedBox(width: AtchaSpace.sm),
-            ],
-            Flexible(
-              child: Column(
-                crossAxisAlignment: mine
-                    ? CrossAxisAlignment.end
-                    : CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showName)
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: AtchaSpace.xs,
-                        bottom: AtchaSpace.xs,
-                      ),
-                      child: Text(
-                        name,
-                        style: type.caption.copyWith(
-                          color: colors.textSecondary,
-                          fontWeight: FontWeight.w600,
+        customSemanticsActions: onReply == null
+            ? null
+            : {CustomSemanticsAction(label: l10n.discussReply): onReply!},
+        child: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onLongPress: onReply == null
+              ? null
+              : () {
+                  unawaited(AtchaHaptics.light());
+                  onReply!();
+                },
+          child: Row(
+            mainAxisAlignment: mine
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (!mine) ...[
+                SizedBox(
+                  width: avatarSize,
+                  child: showTime
+                      ? AtchaAvatar(
+                          name: name,
+                          role: AvatarRole.partner,
+                          image: image,
+                          size: avatarSize,
+                        )
+                      : null,
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+              ],
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: mine
+                      ? CrossAxisAlignment.end
+                      : CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (showName)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: AtchaSpace.xs,
+                          bottom: AtchaSpace.xs,
+                        ),
+                        child: Text(
+                          name,
+                          style: type.caption.copyWith(
+                            color: colors.textSecondary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                    ),
-                  bubble,
-                  if (showTime || failed || sending) meta,
-                ],
+                    bubble,
+                    if (showTime || failed || sending) meta,
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The quoted message inside a reply: a rose rule, who wrote it, two lines.
+class _Quote extends StatelessWidget {
+  const _Quote({required this.name, required this.text});
+  final String name;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return Semantics(
+      label: context.l10n.discussQuoteSemantics(name, text),
+      excludeSemantics: true,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: AtchaSpace.xs + 2),
+        padding: const EdgeInsets.fromLTRB(
+          AtchaSpace.sm,
+          AtchaSpace.xs,
+          AtchaSpace.sm,
+          AtchaSpace.xs,
+        ),
+        decoration: BoxDecoration(
+          color: colors.onPaper.withValues(alpha: 0.06),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          border: Border(left: BorderSide(color: colors.roseDeep, width: 3)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (name.isNotEmpty)
+              Text(
+                name,
+                style: type.caption.copyWith(
+                  color: colors.onPaper.withValues(alpha: 0.75),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: type.footnote.copyWith(
+                color: colors.onPaper.withValues(alpha: 0.75),
               ),
             ),
           ],
@@ -292,6 +406,9 @@ class MessageComposer extends StatefulWidget {
     required this.hint,
     this.focusNode,
     this.embedded = false,
+    this.replyingTo,
+    this.replySnippet,
+    this.onCancelReply,
   });
 
   final TextEditingController controller;
@@ -299,6 +416,12 @@ class MessageComposer extends StatefulWidget {
   final String hint;
   final FocusNode? focusNode;
   final bool embedded;
+
+  /// Set while answering a message: "Replying to Hilal" and its first line,
+  /// with a way back out.
+  final String? replyingTo;
+  final String? replySnippet;
+  final VoidCallback? onCancelReply;
 
   /// What the server accepts.
   static const maxLength = 1000;
@@ -340,64 +463,78 @@ class _MessageComposerState extends State<MessageComposer> {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 56),
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AtchaSpace.md,
-                    vertical: AtchaSpace.sm + 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.isLight
-                        ? colors.surfacePrimary
-                        : colors.todayQuiz,
-                    borderRadius: const BorderRadius.all(Radius.circular(24)),
-                  ),
-                  child: TextField(
-                    controller: widget.controller,
-                    focusNode: widget.focusNode,
-                    minLines: 1,
-                    maxLines: 5,
-                    maxLength: MessageComposer.maxLength,
-                    textCapitalization: TextCapitalization.sentences,
-                    keyboardType: TextInputType.multiline,
-                    style: type.body.copyWith(color: colors.textPrimary),
-                    cursorColor: colors.rose,
-                    // Collapsed and borderless in every state: the pill
-                    // around it is the field, not the theme's outline.
-                    decoration:
-                        InputDecoration.collapsed(
-                          hintText: widget.hint,
-                          hintStyle: type.body.copyWith(
-                            color: colors.textTertiary,
-                          ),
-                        ).copyWith(
-                          counterText: '',
-                          filled: false,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          disabledBorder: InputBorder.none,
-                          errorBorder: InputBorder.none,
-                          focusedErrorBorder: InputBorder.none,
+              if (widget.replyingTo case final replying?)
+                _ReplyBar(
+                  title: replying,
+                  snippet: widget.replySnippet ?? '',
+                  onCancel: widget.onCancelReply,
+                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 56),
+                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AtchaSpace.md,
+                        vertical: AtchaSpace.sm + 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.isLight
+                            ? colors.surfacePrimary
+                            : colors.todayQuiz,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(24),
                         ),
+                      ),
+                      child: TextField(
+                        controller: widget.controller,
+                        focusNode: widget.focusNode,
+                        minLines: 1,
+                        maxLines: 5,
+                        maxLength: MessageComposer.maxLength,
+                        textCapitalization: TextCapitalization.sentences,
+                        keyboardType: TextInputType.multiline,
+                        style: type.body.copyWith(color: colors.textPrimary),
+                        cursorColor: colors.rose,
+                        // Collapsed and borderless in every state: the pill
+                        // around it is the field, not the theme's outline.
+                        decoration:
+                            InputDecoration.collapsed(
+                              hintText: widget.hint,
+                              hintStyle: type.body.copyWith(
+                                color: colors.textTertiary,
+                              ),
+                            ).copyWith(
+                              counterText: '',
+                              filled: false,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              disabledBorder: InputBorder.none,
+                              errorBorder: InputBorder.none,
+                              focusedErrorBorder: InputBorder.none,
+                            ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.sm),
-              AnimatedOpacity(
-                duration: context.motion.fast,
-                opacity: ready ? 1 : 0.45,
-                child: AtchaIconButton(
-                  icon: AtchaIcons.send,
-                  size: 56,
-                  style: AtchaIconButtonStyle.filled,
-                  semanticLabel: l10n.discussSend,
-                  onPressed: ready ? widget.onSend : null,
-                ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  AnimatedOpacity(
+                    duration: context.motion.fast,
+                    opacity: ready ? 1 : 0.45,
+                    child: AtchaIconButton(
+                      icon: AtchaIcons.send,
+                      size: 56,
+                      style: AtchaIconButtonStyle.filled,
+                      semanticLabel: l10n.discussSend,
+                      onPressed: ready ? widget.onSend : null,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -405,5 +542,53 @@ class _MessageComposerState extends State<MessageComposer> {
       ),
     );
     return widget.embedded ? content : GlassBar(child: content);
+  }
+}
+
+class _ReplyBar extends StatelessWidget {
+  const _ReplyBar({required this.title, required this.snippet, this.onCancel});
+  final String title;
+  final String snippet;
+  final VoidCallback? onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+      child: Row(
+        children: [
+          Container(width: 3, height: 36, color: colors.rose),
+          const SizedBox(width: AtchaSpace.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: type.caption.copyWith(
+                    color: colors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  snippet,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.footnote.copyWith(color: colors.textTertiary),
+                ),
+              ],
+            ),
+          ),
+          AtchaIconButton(
+            icon: AtchaIcons.close,
+            semanticLabel: context.l10n.discussCancelReply,
+            onPressed: onCancel,
+          ),
+        ],
+      ),
+    );
   }
 }

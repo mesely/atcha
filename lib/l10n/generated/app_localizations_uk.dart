@@ -4897,4 +4897,27 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rewindAction => 'Переглянути рік';
+
+  @override
+  String get discussReply => 'Відповісти';
+
+  @override
+  String discussReplyingTo(String name) {
+    return 'Відповідь для: $name';
+  }
+
+  @override
+  String get discussCancelReply => 'Скасувати відповідь';
+
+  @override
+  String get discussQuotedPhoto => 'Фото';
+
+  @override
+  String discussQuoteSemantics(String name, String text) {
+    return 'Відповідь на повідомлення · $name: $text';
+  }
+
+  @override
+  String get discussReplyHint =>
+      'Натисни й утримуй повідомлення, щоб відповісти на нього.';
 }
