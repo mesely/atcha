@@ -65,11 +65,11 @@ class _WeeklyArt extends StatelessWidget {
 }
 
 /// The week's three counts as three equal tiles. A tile is the same size
-/// in every language: the label block is measured once for all three (two
-/// lines at least, more only when a label truly needs them), so "Ortak
-/// cevap" on one line and "Shared answers" on two leave the icons, the
-/// numbers and the first line of every label in the same place. At large
-/// text the tiles stack, each a full row.
+/// in every language: the label block is measured against the labels of
+/// all seven languages (two lines at least), so "Ortak cevap" on one line
+/// and "Gemeinsame Antworten" on two leave the icons, the numbers and the
+/// tiles in the same place on any phone. At large text the tiles stack,
+/// each a full row.
 class _Moments extends StatelessWidget {
   const _Moments(this.week);
   final WeekSummary week;
@@ -77,7 +77,7 @@ class _Moments extends StatelessWidget {
   static const double _gap = AtchaSpace.sm;
   static const EdgeInsets _padding = EdgeInsets.symmetric(
     horizontal: AtchaSpace.sm,
-    vertical: AtchaSpace.md,
+    vertical: AtchaSpace.sm + AtchaSpace.xxs,
   );
 
   @override
@@ -87,7 +87,7 @@ class _Moments extends StatelessWidget {
       (week.games, c.l10n.weeklyGames, AtchaIcons.play),
       (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
     ];
-    final number = c.type.tabular(c.type.title1).copyWith(color: c.ink);
+    final number = c.type.tabular(c.type.title2).copyWith(color: c.ink);
     final label = c.type.caption.copyWith(color: c.inkSecondary);
     return LayoutBuilder(
       builder: (c, bounds) {
@@ -97,7 +97,14 @@ class _Moments extends StatelessWidget {
             : (bounds.maxWidth - 2 * _gap) / 3;
         final labelHeight = ReservedText.sharedHeight(
           c,
-          [for (final i in items) i.$2],
+          [
+            for (final l in everyAtchaL10n) ...[
+              l.weeklySharedAnswers,
+              l.weeklyGames,
+              l.weeklyJourneys,
+            ],
+            for (final i in items) i.$2,
+          ],
           label,
           width: width - _padding.horizontal,
           minLines: stacked ? 1 : 2,
@@ -116,7 +123,7 @@ class _Moments extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ExcludeSemantics(
-                    child: Icon(item.$3, color: c.inkSecondary, size: 18),
+                    child: Icon(item.$3, color: c.inkSecondary, size: 16),
                   ),
                   const SizedBox(height: AtchaSpace.xs),
                   Text(
@@ -308,7 +315,7 @@ class WeeklyCard extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     c.l10n.weeklyOurWeek,
-                    style: c.type.title2.copyWith(color: c.ink),
+                    style: c.type.title3.copyWith(color: c.ink),
                   ),
                 ),
                 Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
@@ -323,11 +330,13 @@ class WeeklyCard extends ConsumerWidget {
             ),
 
             const SizedBox(height: 12),
-            const SizedBox(
-              key: ValueKey('weekly-card-art'),
+            // The art gives way on shorter phones so the calendar under
+            // the card stays on the first screen.
+            SizedBox(
+              key: const ValueKey('weekly-card-art'),
               width: double.infinity,
-              height: 160,
-              child: _WeeklyArt(),
+              height: (MediaQuery.sizeOf(c).height * 0.15).clamp(96.0, 136.0),
+              child: const _WeeklyArt(),
             ),
             const SizedBox(height: 12),
             _Moments(data.current),

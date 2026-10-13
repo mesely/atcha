@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../design/design.dart';
+import '../../../l10n/locale_registry.dart';
 import 'weekly_data.dart';
 
 /// Birlikte ritim: the days this week on which you both answered something.
@@ -59,28 +60,37 @@ class WeekRhythm extends StatelessWidget {
             ? Row(
                 children: [
                   for (final d in days) ...[
-                    _Dot(met: d.met, size: 12),
+                    _Dot(met: d.met, size: 10),
                     const SizedBox(width: 4),
                   ],
                   const SizedBox(width: 8),
-                  // Two lines are kept for the sentence in every language,
-                  // so a one-line "Bu hafta 4 gün…" and a two-line English
-                  // one leave the card the same height.
+                  // The sentence keeps the room its longest translation
+                  // needs here, so the card is one height in every
+                  // language on this phone.
                   Expanded(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: ReservedText.linesHeight(
-                          c,
-                          footnote,
-                          lines: 2,
+                    child: LayoutBuilder(
+                      builder: (c, bounds) => ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: ReservedText.sharedHeight(
+                            c,
+                            [
+                              for (final l in everyAtchaL10n)
+                                count == 0
+                                    ? l.rhythmFresh
+                                    : l.rhythmDays(count),
+                            ],
+                            footnote,
+                            width: bounds.maxWidth,
+                            minLines: 2,
+                          ),
                         ),
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Text(
-                          summary,
-                          style: footnote,
-                          strutStyle: ReservedText.strut(footnote),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            summary,
+                            style: footnote,
+                            strutStyle: ReservedText.strut(footnote),
+                          ),
                         ),
                       ),
                     ),

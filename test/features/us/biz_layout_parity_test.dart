@@ -85,10 +85,13 @@ Future<Map<String, Rect>> _measure(
 }
 
 void _expectSame(Rect a, Rect b, String what) {
+  // The count is set flush right: its block's width follows the label, its
+  // trailing edge does not.
+  final trailing = what.endsWith('count');
   for (final (name, x, y) in [
-    ('left', a.left, b.left),
+    if (trailing) ('right', a.right, b.right) else ('left', a.left, b.left),
     ('top', a.top, b.top),
-    ('width', a.width, b.width),
+    if (!trailing) ('width', a.width, b.width),
     ('height', a.height, b.height),
   ]) {
     expect(
@@ -107,7 +110,11 @@ void _expectTilesHold(WidgetTester tester, String what) {
       tester.getRect(find.byKey(ValueKey('week-stat-$i'))),
   ];
   for (final t in tiles.skip(1)) {
-    expect(t.height, tiles.first.height, reason: '$what tile heights');
+    expect(
+      t.height,
+      closeTo(tiles.first.height, 0.01),
+      reason: '$what tile heights',
+    );
   }
   for (var i = 0; i < 3; i++) {
     final block = find.byKey(ValueKey('week-stat-label-$i'));
@@ -162,34 +169,28 @@ void main() {
       }
     });
 
-    testWidgets('small phone: the card and its art start in one place; a '
-        'longer sentence only grows the card downward', (tester) async {
+    testWidgets('small phone: every language matches Turkish too', (
+      tester,
+    ) async {
       final tr = await _measure(
         tester,
         locale: const Locale('tr'),
         device: _small,
       );
-      final en = await _measure(
-        tester,
-        locale: const Locale('en'),
-        device: _small,
-      );
-      for (final part in _parts.keys) {
-        _expectSame(tr[part]!, en[part]!, 'small en $part');
-      }
-      for (final locale in _locales.skip(2)) {
+      for (final locale in _locales.skip(1)) {
         final other = await _measure(tester, locale: locale, device: _small);
         _expectTilesHold(tester, 'small $locale');
-        for (final part in ['art', 'tile0', 'tile1', 'tile2', 'count']) {
+        for (final part in _parts.keys) {
           _expectSame(tr[part]!, other[part]!, 'small $locale $part');
         }
-        expect(other['card']!.top, tr['card']!.top);
-        expect(
-          other['card']!.height - tr['card']!.height,
-          lessThanOrEqualTo(16),
-          reason: 'at most one more line of the rhythm sentence',
-        );
       }
+    });
+
+    testWidgets('the calendar ends well above the tab bar on the reference '
+        'iPhone', (tester) async {
+      final r = await _measure(tester, locale: const Locale('tr'));
+      final barTop = _reference.size.height - _reference.padding.bottom;
+      expect(barTop - r['calendar']!.bottom, greaterThanOrEqualTo(24));
     });
 
     for (final device in [_reference, _small]) {

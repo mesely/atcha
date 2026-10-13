@@ -112,6 +112,13 @@ Locale resolveAtchaLocale(Locale? device, [Iterable<Locale>? _]) =>
 String contentLanguage(Locale locale) =>
     (atchaLocaleFor(locale)?.locale ?? fallbackLocale).toLanguageTag();
 
+/// The interface strings of every language Atcha speaks. Layouts that keep
+/// room for words measure against all of them, so a screen has one
+/// geometry whatever language the reader picked.
+final List<AppLocalizations> everyAtchaL10n = [
+  for (final l in supportedAtchaLocales) lookupAppLocalizations(l),
+];
+
 /// Interface strings outside a widget tree (pure helpers, notifications).
 AppLocalizations l10nForTag(String? tag) =>
     lookupAppLocalizations(atchaLocaleForTag(tag)?.locale ?? fallbackLocale);

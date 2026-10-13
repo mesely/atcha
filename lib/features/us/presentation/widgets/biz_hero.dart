@@ -71,8 +71,12 @@ class BizTabHeader extends StatelessWidget {
 const double _heroAvatarSize = 64;
 
 /// Size of the faces in the connected (compact) row, set against the
-/// 64-pt serif count.
-const double _compactAvatarSize = 56;
+/// compact serif count.
+const double _compactAvatarSize = 48;
+
+/// The serif count in the connected row: a step under the hero's 64 so the
+/// week and the calendar keep the first screen.
+const double _compactNumeralSize = 52;
 
 /// How far the hero's glow reaches past its box.
 const double _glowBleed = 120;
@@ -123,7 +127,7 @@ class BizHero extends StatelessWidget {
       // on the trailing edge, both on one centre line. The names come back
       // beside the faces only when a couple name has taken the title.
       return Padding(
-        padding: const EdgeInsets.only(top: AtchaSpace.md),
+        padding: const EdgeInsets.only(top: AtchaSpace.sm),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -163,6 +167,7 @@ class BizHero extends StatelessWidget {
                           '$dayNumber',
                           style: type.heroNumeral.copyWith(
                             color: colors.textPrimary,
+                            fontSize: _compactNumeralSize,
                           ),
                           textScaler: AtchaType.heroNumeralScaler(context),
                         ),

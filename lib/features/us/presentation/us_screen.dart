@@ -19,6 +19,10 @@ import 'us_providers.dart';
 import 'widgets/biz_hero.dart';
 import 'widgets/biz_sections.dart';
 
+/// Space between the calendar, the last thing on Biz's first screen, and
+/// the tab bar.
+const double _foldGap = AtchaSpace.x2l;
+
 /// The widest Biz gets: a journal column, centered on wide screens.
 const double bizMaxWidth = 720;
 
@@ -99,7 +103,9 @@ class _BizSpace extends ConsumerWidget {
           child: SafeArea(
             bottom: false,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(side, 16, side, 12),
+              // The bottom keeps a clear band between the calendar and the
+              // tab bar; the next section still starts below the fold.
+              padding: EdgeInsets.fromLTRB(side, 16, side, _foldGap),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
                   minHeight: connected
@@ -107,7 +113,8 @@ class _BizSpace extends ConsumerWidget {
                           0,
                           bounds.viewportMainAxisExtent -
                               MediaQuery.paddingOf(context).vertical -
-                              28,
+                              16 -
+                              _foldGap,
                         )
                       : 0,
                 ),
