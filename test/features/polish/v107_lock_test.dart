@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/duel/duel_data.dart';
+import 'package:atcha/features/duel/duel_screen.dart';
 import 'package:atcha/features/memories/data/history_repository.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/presentation/widgets/hearts_rank.dart';
@@ -470,6 +472,74 @@ void main() {
     });
   });
 
+  group('Haftanın Düellosu result', () {
+    Future<void> pumpResult(
+      WidgetTester tester, {
+      Locale locale = const Locale('tr'),
+      double textScale = 1,
+      AtchaDevice device = AtchaDevice.standard,
+    }) async {
+      await pumpScreen(
+        tester,
+        ProviderScope(
+          overrides: [
+            ...await PlayKit().overrides(),
+            duelRepositoryProvider.overrideWithValue(_FinishedDuel()),
+            duelSignalProvider.overrideWithValue(const NoDuelSignal()),
+          ],
+          child: const DuelScreen(),
+        ),
+        locale: locale,
+        textScale: textScale,
+        device: device,
+      );
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('the shared champion with both photos, how long it held, '
+        'then the four closest', (tester) async {
+      final duel = _FinishedDuel();
+      await pumpResult(tester);
+      final card = find.byKey(const ValueKey('duel-results'));
+      expect(card, findsOneWidget);
+      final champion = duel.state.champion;
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('duel-champion'))).data,
+        'Tatlı ${champion + 1}',
+      );
+      expect(find.text(trUpper('Ortak şampiyonunuz')), findsOneWidget);
+      expect(
+        find.descendant(of: card, matching: find.byType(Avatar)),
+        findsNWidgets(2),
+      );
+      expect(
+        find.textContaining('İkiniz de bunu seçtiniz · 61 tur'),
+        findsOneWidget,
+      );
+      for (final (i, o) in duel.state.top(5).skip(1).indexed) {
+        expect(find.text('${i + 2}'), findsOneWidget);
+        expect(find.text('Tatlı ${o + 1}'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    for (final locale in const [Locale('de'), Locale('uk')]) {
+      testWidgets('${locale.toLanguageTag()} 2x on a small phone: the result '
+          'wraps instead of running off', (tester) async {
+        await pumpResult(
+          tester,
+          locale: locale,
+          textScale: 2,
+          device: AtchaDevice.small,
+        );
+        expect(find.byKey(const ValueKey('duel-results')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
   group('game screen in long languages', () {
     for (final locale in const [
       Locale('de'),
@@ -500,4 +570,44 @@ void main() {
       });
     }
   });
+}
+
+/// A finished week: the challenger took the lead three times, then the third
+/// one held for the remaining 61 rounds.
+class _FinishedDuel implements DuelRepository {
+  _FinishedDuel() {
+    var p = DuelProgress.start(64, 'tatli');
+    for (var i = 0; i < 63; i++) {
+      p = p.pick(leaderWins: i >= 3);
+    }
+    state = p;
+  }
+
+  late final DuelProgress state;
+
+  Map<String, Object?> _json() => {
+    'week': '2026-10-12',
+    'topic': {
+      'id': 'tatli',
+      'title': {'tr': 'En iyi tatlı?'},
+      'tone': 'light',
+      'options': [for (var i = 0; i < 64; i++) 'Tatlı ${i + 1}'],
+    },
+    'state': state.toJson(),
+    'joined_me': true,
+    'joined_partner': true,
+    'partner_picked': false,
+    'conflict': false,
+    'finished': true,
+  };
+
+  @override
+  Future<DuelMatch> match() async => DuelMatch.fromJson(_json());
+  @override
+  Future<DuelMatch> join() async => DuelMatch.fromJson(_json());
+  @override
+  Future<DuelMatch> pick(int next, String side) async =>
+      DuelMatch.fromJson(_json());
+  @override
+  Future<DateTime> invite() async => DateTime(2026);
 }

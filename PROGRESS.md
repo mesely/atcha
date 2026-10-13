@@ -32,9 +32,11 @@
 - **Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 67,25 MB (25: 67,06 MB; +0,19 MB Kiril font), `.aab` 67,55 MB;
   1.0.7/26, app.atcha.atcha, aynı sertifika aa81e6a0…6921, debuggable değil, dev işareti yok, production ref gömülü.
   Önceki 25 → `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.7-build25.{apk,aab}`. Android telefon bağlı değildi.
-- **iPhone:** Release 1.0.7 (26) derlendi, imza geçti (ios-usb.xcconfig, -jobs 1). Kurulum: cihaz o an "unavailable"
-  (kilitli/uykuda ya da bağlı değil) → kurulmadı. Kilit açılınca:
-  `xcrun devicectl device install app --device 00008101-001115563E3A001E <DerivedData>/Release-iphoneos/Runner.app`.
+- **iPhone:** Release 1.0.7 (26) derlendi, imza geçti (ios-usb.xcconfig, -jobs 1); ilk denemede cihaz kilitliydi,
+  ikinci oturumda mevcut uygulamanın üstüne kuruldu, cihaz kaydı 1.0.7/26, açıldı ve çalışmaya devam ediyor.
+- **Devralma kontrolü:** 28 maddenin hepsi kodda doğrulandı; eksik tek şey Düello sonucu testiydi → `v107_lock_test`
+  33/33 (şampiyon, iki fotoğraf, "61 tur", ardından gelen dört; de/uk 2x küçük telefon). Yalnız test eklendi, `lib/`
+  değişmedi → build 26 geçerli, 27 açılmadı.
 
 ---
 
