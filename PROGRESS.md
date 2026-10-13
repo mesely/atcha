@@ -1,3 +1,25 @@
+# Atcha HS 1.0.7 (30) — widget boyutları, Anılar widget'ı, temalı splash, hızlı açılış (13 Ekim 2026)
+
+- **Yavaşlık:** 29'da widget resimleri uygulama açılırken ve her veri değişiminde ana iş parçacığında çiziliyordu.
+  Artık: açılıştan 8 sn önce hiç çizim yok; yalnız ana ekranda olan widget türleri; yalnız gösterdiği şey değiştiyse
+  (tür başına imza tercihlerde saklı) — normal açılış hiçbir şey çizmez. Anılar yalnız Anılar widget'ı varsa yüklenir.
+  Paylaşılan metin yükseklikleri önbellekte. Emülatörde soğuk açılış 28 ile aynı aralıkta (3,3–5,5 sn).
+- **Bu hafta biz:** 4x2, 2x2, 4x1, 2x1, 1x2 yüzleri; Android hücreye göre seçiyor (1x1'e kadar küçülür). Kart görselin
+  tonunda (bordo: koyu şarap, güneş: krem), geçiş yumuşak. Uygulamadaki Biz kartı değişmedi (kâğıt).
+- **Bugün:** kapanış kartında "Daha fazla oyun için Keşfet'e göz atın" tam; görseli ikinizi anlatan connectedMoment.
+- **Anılar widget'ı:** 1x1/2x2 fotoğraf; 4x2 fotoğraf + başlık + yer + gün; 5 dakikada bir sıradaki (gün içinde karışık,
+  tekrarsız); dokununca o anı açılır; son 6 fotoğraflı anı. Seçici adı/açıklaması 7 dilde.
+- **Splash temayı izliyor:** Android 13+ sonraki açılışın splash'ini BORDO/GÜNEŞ'e ayarlıyor; tüm sürümlerde ilk
+  Flutter karesine kadar zemin tema renginde. (Tema değişince bir sonraki açılışta görünür.)
+- **iOS hazır:** `ios/AtchaWidget` tek paket, üç widget (Bugün, Bu hafta biz, Anılar), aynı resimleri App Group'tan
+  okur; iOS 17 SDK'da tip denetimi geçti. Hesap gelince yalnız `tool/ios/enable_paid_account.md` adımları.
+- **Test:** widget galerisi golden (iki tema, tüm yüzler), gerçek ekran dışı render testi; 283 geçti; analyze temiz.
+  Emülatörde (API 35) kuruldu, iki kez açıldı, çökme yok.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 1.0.7/30, aynı sertifika, debuggable değil, dev işareti yok, production
+  ref var. 29 → `Atcha-eski-apklar/…-build29.apk`. AAB alınmadı.
+
+---
+
 # Atcha HS 1.0.7 (29) — Android widget'ları uygulamanın kendi tasarımıyla (13 Ekim 2026)
 
 - **Bu hafta biz widget'ı (4x2):** Biz'deki kartın birebir aynısı (`WeeklyCardFace`); sağ üstte iki fotoğraf + gün
