@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget: picker name/description and the text shown before the app first fills it. -->
+<resources>
+    <string name="widget_question">Pregunta</string>
+    <string name="widget_quiz">Quiz</string>
+    <string name="widget_game">Juego</string>
+    <string name="widget_open">Abrir</string>
+    <string name="widget_waiting">Su espacio compartido los espera</string>
+    <string name="widget_name_small">Atcha HS · Hoy</string>
+    <string name="widget_name_medium">Atcha HS · Pareja</string>
+    <string name="widget_description_small">A quién le toca hoy. Sus respuestas nunca aparecen aquí.</string>
+    <string name="widget_description_medium">A quién le toca, el último paso de tu pareja y su semana. Sus respuestas nunca aparecen aquí.</string>
+</resources>

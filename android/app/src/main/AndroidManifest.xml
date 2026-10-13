@@ -50,11 +50,11 @@
                 <data android:scheme="atcha" android:host="auth"/>
             </intent-filter>
         </activity>
-        <receiver android:name=".AtchaSmallWidgetProvider" android:exported="false" android:label="Atcha HS · Small">
+        <receiver android:name=".AtchaSmallWidgetProvider" android:exported="false" android:label="@string/widget_name_small">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/atcha_widget_small_info"/>
         </receiver>
-        <receiver android:name=".AtchaMediumWidgetProvider" android:exported="false" android:label="Atcha HS · Medium">
+        <receiver android:name=".AtchaMediumWidgetProvider" android:exported="false" android:label="@string/widget_name_medium">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/atcha_widget_medium_info"/>
         </receiver>

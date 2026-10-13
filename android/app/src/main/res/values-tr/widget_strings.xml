@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget: picker name/description and the text shown before the app first fills it. -->
+<resources>
+    <string name="widget_question">Soru</string>
+    <string name="widget_quiz">Quiz</string>
+    <string name="widget_game">Oyun</string>
+    <string name="widget_open">Aç</string>
+    <string name="widget_waiting">Ortak alanınız sizi bekliyor</string>
+    <string name="widget_name_small">Atcha HS · Bugün</string>
+    <string name="widget_name_medium">Atcha HS · Biz</string>
+    <string name="widget_description_small">Bugün sıranın kimde olduğu. Cevaplarınız burada asla görünmez.</string>
+    <string name="widget_description_medium">Sıra kimde, partnerinin son adımı ve haftanız. Cevaplarınız burada asla görünmez.</string>
+</resources>

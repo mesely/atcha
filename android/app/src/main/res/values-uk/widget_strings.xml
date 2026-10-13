@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget: picker name/description and the text shown before the app first fills it. -->
+<resources>
+    <string name="widget_question">Питання</string>
+    <string name="widget_quiz">Квіз</string>
+    <string name="widget_game">Гра</string>
+    <string name="widget_open">Відкрити</string>
+    <string name="widget_waiting">Ваш спільний простір чекає</string>
+    <string name="widget_name_small">Atcha HS · Сьогодні</string>
+    <string name="widget_name_medium">Atcha HS · Ми</string>
+    <string name="widget_description_small">Чия черга сьогодні. Ваші відповіді тут ніколи не з\'являються.</string>
+    <string name="widget_description_medium">Чия черга, останній крок партнера й ваш тиждень. Ваші відповіді тут ніколи не з\'являються.</string>
+</resources>

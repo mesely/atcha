@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:atcha/features/home_widget/widget_snapshot.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/l10n/locale_registry.dart';
@@ -54,5 +56,28 @@ void main() {
       for (final l in atchaLocales) l10nForTag(l.code).localReminderBody,
     };
     expect(bodies.length, atchaLocales.length);
+  });
+
+  // What Android shows before the app first fills the widget, and in the
+  // widget picker: string resources, one folder per app language.
+  test('Android widget resources exist in all seven languages', () {
+    const res = 'android/app/src/main/res';
+    final names = RegExp(r'<string name="([a-z_]+)">');
+    Set<String> keys(String dir) => names
+        .allMatches(File('$res/$dir/widget_strings.xml').readAsStringSync())
+        .map((m) => m[1]!)
+        .toSet();
+    final base = keys('values');
+    expect(base, contains('widget_description_medium'));
+    for (final dir in ['tr', 'es', 'pt-rBR', 'pt', 'de', 'fr', 'uk']) {
+      expect(keys('values-$dir'), base, reason: dir);
+    }
+    for (final layout in ['atcha_widget_small', 'atcha_widget_medium']) {
+      final xml = File('$res/layout/$layout.xml').readAsStringSync();
+      final texts = RegExp(r'android:text="([^"]*)"').allMatches(xml);
+      for (final t in texts) {
+        expect(t[1], anyOf('Atcha HS', startsWith('@string/')), reason: layout);
+      }
+    }
   });
 }
