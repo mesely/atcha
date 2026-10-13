@@ -1,3 +1,43 @@
+# Atcha HS 1.0.7 (26) — KİLİT (13 Ekim 2026)
+
+1.0.7 burada kilitlendi; görsel sistem bundan sonra donmuş kabul edilir. Sonraki iş 1.0.8.
+
+- **Bugün:** başlamadan önce ilerleme satırı "Bugün sizi üç küçük şey bekliyor." (yalnız üçü de varken); arada
+  kalanları, bitince "Bugün üçünü de birlikte bitirdiniz." + Keşfet bağlantısı. Okunmamış mesaj sayısı 7 dilde
+  (Türkçe sabitti). Görseller: 10 ruh hâli × 3 görünüm (`AtchaArtwork.topicVariants`); soru → quiz → oyun sırayla
+  konusunun ilk boş görünümünü alır (`forToday`), aynı konu üç kez aynı resmi göstermez; saf fonksiyon.
+  Günün sorusu ekranı jenerik 3B baloncuk yerine konu görselini gösterir.
+  Not: üç görünümün 2. ve 3.'sü mevcut kütüphaneden (cam nesneler). Yeni özel nesneler için Figma/Weave görsel
+  üretimi ücretli kredi ve onay ister; bu oturumda kullanılmadı.
+- **Oyun turları:** seçimler son karttaki "Gönder"e kadar taslak (`AnswerDraftStore`); geri dönüp değiştirmek
+  partner cevapladıktan sonra bile mümkün. Son kartta otomatik ilerleme yok. Zurück/Überspringen sığmayınca alt
+  alta (OverflowBar); başlık/durum 2 satır.
+- **Kaç Kalp?:** sonuç ve açılış ekranında cam kalpler (`HeartsAnswer`), ekranda "3 kalp" yok, ekran okuyucuda var;
+  eski 0 güvenli.
+- **Düello sonucu:** ortak şampiyon + iki fotoğraf + "kaç tur yerini korudu" + ardından gelen dört; tek cam kart.
+- **Dil:** "Telefon Varsayılanı" / System default… ; "Temel içerik; yeni sorular ekleniyor" kaldırıldı.
+  Ukraynaca artık Inter'le (Kiril yedek fontları, ~27 KB × 6); büyük harfler okurun diline göre (`localUpper`).
+- **Doğal dil:** ritim "Bu hafta N gün birlikte cevapladınız" (ölçü: ikinizin de cevapladığı günler; seri değil),
+  quiz+oyun, bitiş ve tur satırları 7 dilde yeniden.
+- **Bu hafta biz:** görsel bant ekran yüksekliğine göre, kart ilk ekrana sığıyor; "Etkinlik/Konu bazlı uyum" kalktı
+  (Konular, Öğrendiklerimiz duruyor). **Bu ay nasılız?** her durumda gerçek eylem (Doldur / Yine de doldur /
+  Değiştir), aynı RPC'ler.
+- **Keşfet yolculuklar:** uzun hücreler geniş kartta kırpılmıyor, tamamı ortalı, yanlar zemine eriyor.
+- **Geçmiş:** konuşma yalnız biriniz Kaydet'e bastıysa görünür.
+- **Konuşma:** sağa kaydır → yanıtla; basılı tut → Kopyala / Yanıtla (partner) / Düzenle + Sil (kendi, onaylı).
+  Sunucu: `20261017004800_v107_message_edit_delete` (edited_at, edit_message, delete_message, yalnız kendi
+  mesajın; değişince pulse; cascade güvenli) → PGlite + dry-run → **üretime uygulandı**; anon çağrısı reddediliyor.
+- **Testler:** tam paket 1.202 geçti + 2 (haftalık golden testi kaldırılan bölüme dokunuyordu, düzeltildi ve geçti);
+  `flutter analyze` temiz; `v107_lock_test` 30/30; PGlite zinciri geçti.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 67,25 MB (25: 67,06 MB; +0,19 MB Kiril font), `.aab` 67,55 MB;
+  1.0.7/26, app.atcha.atcha, aynı sertifika aa81e6a0…6921, debuggable değil, dev işareti yok, production ref gömülü.
+  Önceki 25 → `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.7-build25.{apk,aab}`. Android telefon bağlı değildi.
+- **iPhone:** Release 1.0.7 (26) derlendi, imza geçti (ios-usb.xcconfig, -jobs 1). Kurulum: cihaz o an "unavailable"
+  (kilitli/uykuda ya da bağlı değil) → kurulmadı. Kilit açılınca:
+  `xcrun devicectl device install app --device 00008101-001115563E3A001E <DerivedData>/Release-iphoneos/Runner.app`.
+
+---
+
 # Atcha HS 1.0.7 (25) — teslim edildi (13 Ekim 2026)
 
 **Oturum 3 (devralma) — yapılanlar:**
