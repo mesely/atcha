@@ -291,10 +291,10 @@ redesigned for 1.0.6.
 - **Selection prefers what the couple can read:** `pick_daily_question` and
   `ensure_daily_rounds` sort content written in every language the couple
   uses first (`prompt ?& langs`), then fall back.
-- **Coverage (production, 1.0.7):** 1,762 active questions; 1,429 global.
-  es and pt-BR carry the whole global catalogue; de, fr and uk a core of
-  879 (250 daily, all game packs a normal week needs). 366 questions are
-  Turkey-bound. Game names, 22 global packs, 9 global duels (64 options
+- **Coverage (production, 1.0.7):** 1,760 active questions (in active
+  packs); 1,424 global, 336 Turkey-bound. en 1,742 (the rest are
+  Turkey-bound), es and pt-BR all 1,424 global; de, fr and uk a core of 879
+  (274 daily, the game packs a normal week rotates through). Game names, 22 global packs, 9 global duels (64 options
   each), 44 guides, 100 date ideas and the evidence behind every ⓘ exist in
   all seven languages.
 - **Pipeline:** sources in `tool/v107/content/`, builders
