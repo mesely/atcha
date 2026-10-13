@@ -338,8 +338,8 @@ machine translation, no server rewriting, nothing sent to a third party.
 |---|---|---|---|
 | Remote push (partner answered, messages…) | FCM, working | not available | ready: `IOS_REMOTE_PUSH=true` + APNs key (`tool/ios/enable_paid_account.md`) |
 | Daily reminder | server push | local notification, 7 languages | remote or local |
-| Home-screen widget | working, 7 languages, no private text | not available (App Groups) | WidgetKit target ready (`ios/AtchaWidget`), same labels |
-| Crash reporting | Crashlytics (release, type + stack only) | Crashlytics (no entitlement needed) | same |
+| Home-screen widget | working, 7 languages (live text from ARB; picker name, description and first frame from `res/values-*`), no private text | not available (App Groups) | WidgetKit target ready (`ios/AtchaWidget`), same labels |
+| Crash reporting | Crashlytics (release, type + stack only) | started in release with the iOS Firebase app id (no entitlement needed); no report seen in the console yet | same |
 | Everything else | same app | same app | same app |
 
 Nothing in this table claims more than was run: Android widget/push were
