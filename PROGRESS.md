@@ -1,4 +1,64 @@
-# Atcha HS 1.0.7 — sürüyor (13 Ekim 2026)
+# Atcha HS 1.0.7 (25) — teslim edildi (13 Ekim 2026)
+
+**Oturum 3 (devralma) — yapılanlar:**
+- Durum kurtarıldı: dalga 2 (de/fr/uk 398 soru, `core2_00…07`, 398/398 de+fr+uk dolu), widget/Crashlytics/ritim/
+  albüm/yanıtla/a11y/terimler/mağaza metinleri/ENGINEERING zaten commit'liydi. Üretim migration listesi yerel ile
+  birebir (4100–4700 dahil uygulanmış) → yeni migration gerekmedi, hiçbir şey yeniden dağıtılmadı.
+- Ayarlar: Dil satırı grup içinde, izin düğmesi altı boşluk (fe4d1eb, golden'lar bununla).
+- **Android widget:** seçici adı, açıklaması ve ilk kare metni 7 dilde `res/values-*/widget_strings.xml` (778dab4);
+  önceden yerleşimde Türkçe yer tutucu, alıcıda İngilizce ad vardı. Test: klasörler aynı anahtarlar, yerleşimde düz metin yok.
+- **İki dilli çift testi:** PGlite'ta tr+en çift aynı turu açar, aynı seçenek id'si iki tarafta "same"; Dart'ta tek satır
+  iki dilde, yazılı cevap aynen (7f04041).
+- **iOS:** Crashlytics pod'ları ilk kez kuruldu; FirebaseSessions iOS 15 ↔ PromisesSwift 16 → tüm pod'lar 16.0 (e47edca).
+- Sürüm 1.0.7+25 (17f1956). ES/PT-BR tarama: PT-PT/İspanya'ya özgü kelime yok (tek "Móvil", migration'a değmez).
+
+**Test/CI:** tam paket 1.166 geçti / 0 kırmızı; `flutter analyze` temiz; v107 20/20; PGlite zinciri geçti; CI (17f1956)
+flutter + backend yeşil.
+
+**Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 67,1 MB (SHA-256 `24efb8dad9646ea5…`), `~/Desktop/son/Atcha-HS-1.0.7.aab`
+67,4 MB (`28d4b33f7259c236…`). app.atcha.atcha, 1.0.7/25, aynı sertifika aa81e6a0…6921 (APK + AAB), debuggable
+değil, dev işaretleri yok, production Supabase ref gömülü. arm/arm64. Eski APK →
+`~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.6-build24.apk`. Telefon bağlı değildi → emülatör (API 35 arm64): kuruldu,
+açıldı, karşılama ekranı en/tr/uk/de/pt-BR/es/fr doğru. Giriş gerektiren ekranlar üretim hesabı gerektirdiği için
+emülatörde gezilmedi; widget ana ekrana eklenmedi (kaynaklar aapt ile doğrulandı).
+**iPhone:** Release (ios-usb.xcconfig, -jobs 1) imza geçti, mevcut uygulama üstüne kuruldu, cihaz kaydı 1.0.7/25,
+açıldı, 25 sn sonra çalışıyor.
+
+**Bilinen:** Fraunces başlık fontu Kiril içermiyor → Ukraynaca başlıklar sistem sans'ına düşüyor (okunur; font eklemek
+boyut ister). iOS uzaktan push/widget ücretli hesap bekliyor (`tool/ios/enable_paid_account.md`). Crashlytics iOS'ta
+kodda açık, konsolda henüz rapor görülmedi.
+
+**Rekabet kıyası (1.0.7, sıkı, 14 kategori × 10; rakipler mağaza/kamu kaynaklı masa başı tahmini, cihaz testi değil;
+ücretli-iOS yetenekleri sayılmadı, widget/push Android'e göre):**
+
+| Kategori | Atcha | Paired | Agapé | Between | Widgetable |
+|---|---|---|---|---|---|
+| Görsel cila | 7,5 | 8 | 7 | 6,5 | 7 |
+| Günlük ritüel | 8 | 8 | 8 | 5 | 7 |
+| İçerik derinliği | 8 | 9 | 7 | 3 | 4 |
+| İçgörü | 7 | 6 | 5 | 3 | 3 |
+| Anılar | 7,5 | 4 | 3 | 9 | 5 |
+| Kişiselleştirme | 6,5 | 6 | 5 | 6 | 9 |
+| Ortak etkinlik / buluşma | 8,5 | 6 | 4 | 4 | 7 |
+| Bağlamsal etkileşim | 7 | 6 | 4 | 9 | 6 |
+| UX tutarlılığı | 7,5 | 8 | 8 | 7 | 6 |
+| Uluslararası hazırlık | 7,5 | 8 | 6 | 8 | 8 |
+| Kültürel yerelleştirme | 8 | 6 | 4 | 6 | 5 |
+| Performans | 7 | 8 | 8 | 7 | 6 |
+| Teknik güvenilirlik | 7 | 8 | 7 | 8 | 6 |
+| Türkiye uyumu | 9,5 | 5 | 3 | 5 | 6 |
+| **Toplam /140** | **106,5** | 96 | 79 | 86,5 | 85 |
+| **/100** | **76** | 69 | 56 | 62 | 61 |
+
+Türkiye hariç: Atcha 97/130 (75), Paired 91/130 (70). Atcha'nın açıkları: görsel cila ve UX'te Paired/Agapé'nin
+gerisinde, de/fr/uk içeriği çekirdek (879), iOS push/widget yok, cihazda 1.0.7 performansı ölçülmedi.
+
+**Sonraki iş (öneri):** Kiril destekli başlık fontu (alt küme), Android cihazda giriş sonrası 7 dil turu + widget
+ekleme, Play Console'a AAB yükleme (dışa yayın — Selman yapar), ücretli Apple hesabı gelince `enable_paid_account.md`.
+
+---
+
+# Atcha HS 1.0.7 — oturum 1–2 kaydı (13 Ekim 2026)
 
 Yapıldı (commit'li):
 - **Test temeli:** 216 eski kırmızı tek tek ayıklandı (189 golden incelenip yenilendi, Biz harness'ine haftalık fake,
