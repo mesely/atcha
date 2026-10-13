@@ -26,6 +26,16 @@ Kalan:
 - Push metinleri (push_copy.ts) ve Android widget metinleri 7 dile; Crashlytics; Birlikte Ritim, anılar/konuşma
   eklemeleri, erişilebilirlik, mağaza metinleri, ENGINEERING.md, sürüm 1.0.7 (25), derleme ve kurulum.
 
+- **13 Ekim devam (oturum 2):** Ukraynaca isim satırları yalın halde (feb2bd1). Tam test: 1.086 geçti, 2 kırmızı
+  (Ayarlar golden'ı, dil satırı eklendiği için) → yenilendi. **İçerik dalga 2** (5ffc9da, `4400_v107_content_wave2`,
+  üretimde): de/fr/uk çekirdek 451 → 879 soru; 35 yeni soru (geç cevap, DM, eski sevgili, hibrit çalışma, zihinsel yük,
+  yaşlanan anne-baba, çocuk, inanç, onarım…; 5'i yalnız TR). Üretim kuru çalıştırma: TR/EN metin, seçenek id, geçmiş
+  sayıları aynı, bugünün seçimi 5/5 aynı, 30 günde 0 sızıntı. PGlite zincirine 1.0.7 kontrolleri eklendi.
+  **Widget + iOS hatırlatma 7 dilde** (0b0eb27, metinler ARB'den `labels` ile). **Crashlytics** (5527d2f, Android
+  release, yalnız tip+stack). **Birlikte ritim** (11cbb6f, Biz kartı + haftalık ekran).
+  Devam noktası: kişiselleştirme → anılar (albüm/yıldönümü/geri sayım) → konuşmada yanıtla → tasarım/erişilebilirlik
+  → terim tutarlılığı → performans → mağaza metinleri → ENGINEERING.md → 1.0.7 (25) derleme/kurulum → kıyas.
+
 ---
 
 # Atcha HS 1.0.6 (24) — teknik sağlamlaştırma ve performans (12 Ekim 2026)
