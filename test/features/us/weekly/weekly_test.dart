@@ -192,19 +192,13 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/weekly_${variant.name}.png'),
       );
-      await tester.tap(find.text('Konu bazlı uyum'));
-      await tester.pumpAndSettle(const Duration(milliseconds: 50));
-      await tester.ensureVisible(find.text('Günlük'));
-      await tester.pumpAndSettle(const Duration(milliseconds: 50));
-      expect(find.text('10 Aynı'), findsOneWidget);
+      // 1.0.7: the two compatibility breakdowns are gone, the tabs stay.
+      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.text('Konu bazlı uyum'), findsNothing);
+      expect(find.text('Etkinlik bazlı uyum'), findsNothing);
+      expect(find.text('Konular'), findsOneWidget);
+      expect(find.text('Öğrendiklerimiz'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      expect(find.text('Romantik'), findsOneWidget);
-      expect(find.byType(ExpansionTile), findsNWidgets(2));
-      await tester.ensureVisible(find.text('Etkinlik bazlı uyum'));
-      await tester.tap(find.text('Etkinlik bazlı uyum'));
-      await tester.pumpAndSettle();
-      expect(find.text('Kim daha?'), findsOneWidget);
-      expect(find.text('4 Aynı'), findsWidgets);
       debugDisableShadows = true;
     });
   }

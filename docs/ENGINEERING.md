@@ -273,6 +273,18 @@ redesigned for 1.0.6.
   Hilal'le, Hilal'i). Every other language places the name in the
   nominative ("Name: …", "… · Name"); Ukrainian cases are never generated.
 - **Terms:** `docs/terminology.md` (one word per concept per language).
+- **Scripts:** the bundled Inter/Fraunces are Latin subsets. Six
+  Cyrillic-only Inter instances (`InterCyrillic`, `InterCyrillicDisplay`,
+  ~27 KB each, `tool/design/make_fonts.py <dir> assets/fonts cyrillic`) are
+  the `fontFamilyFallback` of every type style, so Latin renders exactly as
+  before and Ukrainian is set in Inter instead of the phone's font. Fraunces
+  has no Cyrillic: Ukrainian headlines use Inter Display. A new script
+  (Arabic, Persian, CJK) needs its own fallback family the same way.
+- **Capitals:** `localUpper(context, text)` applies Turkish dotted/dotless i
+  for Turkish readers only (`DEINE`, not `DEİNE`); a name's initial keeps
+  `trUpper`.
+- **No partial-language copy:** a smaller catalog falls back quietly
+  (`resolveContent`); no language is labelled "core" or "coming soon".
 
 ### Content: one identity, many renderings
 - **Stable identity:** a question, pack, game, guide, date idea or duel has
@@ -332,7 +344,34 @@ machine translation, no server rewriting, nothing sent to a third party.
   < 0.1 ms, `discussion_history` 139–171 ms (1.0.6: 140–205 ms — no
   regression). First call on a cold connection: 165–255 ms (plan caching).
 
-## 5. Platforms: what works where (1.0.7)
+## 5. 1.0.7 lock: patterns added in the final pass
+
+- **Today's art (`AtchaArtwork.forToday`):** each topic mood has three looks
+  (`topicVariants`). The question, quiz and game ask in that fixed order and
+  each takes its topic's first look no earlier card took, falling back to
+  the family art. Pure function of the day's pack ids: same art on every
+  rebuild, no state, no flicker; only the three chosen images are decoded
+  (64 px buckets). The question's own screen uses the same first look.
+- **Round drafts:** in a game round a pick is a draft (`AnswerDraftStore`,
+  per user and item, survives a restart) until "Gönder" on the last card;
+  then every new or changed answer goes through the outbox. Going back can
+  change any answer that has not opened; `submit_answer` stays the judge
+  (it refuses once an item is revealed). Quick picks still move on by
+  themselves except on the last card.
+- **Messages:** swipe right to reply (row-local drag state, implicit spring
+  back, no controller per message), long press for Copy / Reply / Edit /
+  Delete. Edit and delete are your own messages only (`edit_message`,
+  `delete_message`, migration 4800): delete is for both of you, replies keep
+  their place without the quote, a change pulses the open thread on the
+  existing channel; the pulse trigger never blocks a cascade.
+- **Geçmiş:** a conversation appears only when one of you saved it
+  (`savedConversationDays`); the day's finished activities stay as history.
+- **Results:** Kaç Kalp? answers are the five glass hearts (`HeartsAnswer`),
+  the number in semantics only; the duel result is the shared champion with
+  both photos; "Bu ay nasılız?" is actionable in every state on the same
+  `checkin_*` RPCs.
+
+## 6. Platforms: what works where (1.0.7)
 
 | Capability | Android | iPhone (free account, today) | iPhone (paid account) |
 |---|---|---|---|
