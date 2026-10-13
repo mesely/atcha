@@ -1599,7 +1599,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String settingsConnectedWith(String name) {
-    return 'З’єднано з $name';
+    return 'З’єднано: $name';
   }
 
   @override
@@ -2723,7 +2723,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String premiumForBothDetail(String name) {
-    return 'Доплачувати за $name не потрібно.';
+    return 'Платити окремо не потрібно: $name теж має доступ.';
   }
 
   @override
@@ -3863,7 +3863,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String settingsTogetherDays(String name, int days) {
-    return 'Разом із $name — днів: $days.';
+    return '$name і ти разом — днів: $days.';
   }
 
   @override
@@ -3894,7 +3894,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String askHintWith(String nameWith) {
-    return 'Напиши питання, на яке хочеш відповісти разом із $nameWith.';
+    return 'Напиши питання для вас обох: ти і $nameWith відповісте разом.';
   }
 
   @override
