@@ -1,3 +1,51 @@
+# Atcha HS 1.0.7 (27) — Biz: her dilde aynı geometri (13 Ekim 2026)
+
+**Kök nedenler (kodda doğrulandı, ölçüldü):**
+- Haftalık 3 kutucuk `Wrap` içinde, yükseklik metinden geliyordu: "Shared answers" 2 satır, "Ortak cevap" 1 satır →
+  İngilizce kutucuk ve kart 14 pt uzun, kutucuklar eşit değil.
+- Üst blok `minHeight` + `spaceBetween`: kart ilk ekranın altına yaslı; kart uzayınca **üstü** (başlık, tarih, görsel)
+  yukarı kayıyordu. Referans iPhone: TR kart 336→734 (398), EN 322→734 (412).
+- Ritim cümlesi noktaların yanında, satır sayısı dile göre değişiyordu (rezerv yoktu).
+- "Selman & Hilal" iki kez: sayfa başlığı + avatar satırı.
+
+**Yapılan:**
+- `ReservedText` (design system, `lib/design/text_metrics.dart`): satırlar zorunlu strut'la, kardeşler için ölçülen ortak
+  yükseklik. Kutucuklar eşit genişlikte `Row`; etiket bloğu üçü için bir kez ölçülür (en az 2 satır, gerçekten gerekirse
+  daha fazla — üçü birlikte büyür). Rakamlar tabular. 2x yazıda kutucuklar alt alta tam satır.
+- Ritim cümlesi her dilde 2 satırlık yer tutar.
+- Başlık: isimler yalnız sayfa başlığında; 56 pt yüzler solda, serif sayı sağ kenara yaslı. Çift adı (nickname) başlığı
+  aldıysa isimler yüzlerin yanında geri gelir. Sayı ekran okuyucuda okunuyor.
+- Ölçüm (393×852, uygulama içi alt boşluk 98): 7 dilin hepsi **aynı** — kart 262→670 (408), görsel 336→496,
+  kutucuklar 102/102/102, takvim 678. Küçük telefon (360): TR/EN/UK/FR/ES aynı; DE ve PT-BR'de ritim cümlesi 3 satır →
+  kart yalnız aşağı doğru +16 pt (üstü ve görseli aynı yerde).
+- Test: `test/features/us/biz_layout_parity_test.dart` (7 dil × referans, küçük telefon, 2x yazı, yapay 3 satırlık
+  etiket, isim tekrarı yok). Biz ve haftalık golden'ları yenilendi ve göz ile kontrol edildi.
+
+**Doğrulama:** `flutter analyze` temiz; tam paket **1.214 geçti / 0 kırmızı**.
+**Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 67,27 MB (26'ya göre +16 KB), `.aab` 67,57 MB; app.atcha.atcha 1.0.7/27,
+arm/arm64, sertifika aa81e6a0…6921, debuggable değil, dev işareti yok, production ref gömülü, Kiril Inter içinde.
+26 → `~/Desktop/Atcha-eski-apklar/Atcha-HS-1.0.7-build26.{apk,aab}`. Android telefon bağlı değildi.
+**iPhone:** Release 1.0.7 (27) derlendi (ios-usb.xcconfig, -jobs 1), imza geçti, production ref var, dev işareti yok;
+mevcut uygulamanın üstüne kuruldu, cihaz kaydı 1.0.7/27, açıldı ve çalışmaya devam ediyor.
+
+## Sonraki sürümler için havuz (sıra/sürüm kararı yok — buradan seçilir, eklenir, çıkarılır)
+
+- Küçük telefonda DE/PT-BR ritim cümlesi 3 satır: daha kısa doğal bir varyant ya da dar ekranda cümle noktaların altına.
+- `ReservedText` ile aynı "her dilde aynı geometri" testi Bugün, Keşfet ve oyun sonuç ekranlarına.
+- Biz başlığında "… tarihinden beri" ikinci satırı (bilgi değeri var; şu an yalnız tek telefon modunda).
+- Bugün: tur hazırlanamadığında üstteki davet satırı boş kalıyor; genel bir "Bugünün etkinliklerine göz atın" yedeği.
+- Fransızca "Langue du système par défaut" → daha doğal "Langue du système"; Ukraynaca karşılığı da gözden geçirilebilir.
+- Bugün görsellerinin 2. ve 3. görünümü için özel 3B nesneler (şu an mevcut cam nesne kütüphanesinden).
+- Ukraynaca için Kiril içeren serif başlık fontu (alt küme, boyut bütçesiyle).
+- Android cihazda giriş sonrası 7 dil turu + widget'ın ana ekrana eklenmesi.
+- Cihazda 1.0.7 performans ölçümü (discussion_history ≈ 139–171 ms referansı, Bugün ve konuşma kaydırma).
+- Play Console'a AAB yükleme (dışa yayın; Selman yapar).
+- Ücretli Apple hesabı gelince iOS push + widget (`tool/ios/enable_paid_account.md`); Crashlytics iOS konsol doğrulaması.
+- Bu ay nasılız? geçmiş ayların yan yana karşılaştırması.
+- BERT / metin analizi rafta; yeniden açmak ayrı ürün kararı + izin çalışması ister.
+
+---
+
 # Atcha HS 1.0.7 (26) — KİLİT (13 Ekim 2026)
 
 1.0.7 burada kilitlendi; görsel sistem bundan sonra donmuş kabul edilir. Sonraki iş 1.0.8.
