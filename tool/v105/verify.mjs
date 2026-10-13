@@ -391,6 +391,19 @@ const sameA = (await db.query('select public.pick_daily_question($1) id', [coupl
 assert.equal(todayQ, sameA, 'selection is deterministic per couple and day, whoever asks');
 const qPrompt = (await db.query('select prompt from questions where id = $1', [todayQ])).rows[0].prompt;
 assert.ok(qPrompt.tr && qPrompt.en, `${todayQ} carries both partners' languages`);
+// One round, two languages: A (tr) and B (en) open the same items, pick the
+// same option id and the server calls it "same"; a written answer comes back
+// word for word, never translated.
+const mixed = await one(B, 'select public.start_game($1, null, $2) id', ['hizli_tur', cid()]);
+const [mixA, mixB] = [await session(A, mixed), await session(B, mixed)];
+assert.deepEqual(mixA.items.map((i) => i.id), mixB.items.map((i) => i.id), 'same items for both');
+const mi = mixA.items[0];
+assert.ok(mi.prompt.tr && mi.prompt.en, `${mi.id} renders in both languages from one row`);
+assert.ok(mi.options.every((o) => o.label.tr && o.label.en), 'options carry both labels');
+await answer(A, mi.id, { choice: mi.options[0].id });
+await answer(B, mi.id, { choice: mi.options[0].id });
+assert.equal((await one(A, 'select public.item_outcome($1) o', [mi.id])).same, true, 'tr + en pick → same');
+assert.equal((await one(B, 'select public.item_outcome($1) o', [mi.id])).same, true);
 // New 1.0.7 rows: global ones in all seven languages, Turkey-bound ones only in Turkish couples.
 const v107 = (await db.query(`select id, locales, prompt from questions where id like 'v107_%'`)).rows;
 assert.equal(v107.length, 35);

@@ -76,6 +76,57 @@ void main() {
     });
   });
 
+  group('two partners, two languages, one activity', () {
+    // The row get_session returns to both phones of a tr + en couple.
+    final row = <String, Object?>{
+      'id': 'item-1',
+      'activity_id': 'act-1',
+      'format': 'choice',
+      'mode': 'match',
+      'question_id': 'q_hafta_sonu',
+      'prompt': {
+        'tr': 'Hafta sonu için ideal sabah?',
+        'en': 'The ideal weekend morning?',
+      },
+      'options': [
+        {'id': 'o1', 'label': {'tr': 'Uzun kahvaltı', 'en': 'A long breakfast'}},
+        {'id': 'o2', 'label': {'tr': 'Erken yürüyüş', 'en': 'An early walk'}},
+      ],
+    };
+
+    test('both read the same item in their own language', () {
+      final a = ActivityItem.fromJson(row);
+      final b = ActivityItem.fromJson(Map.of(row));
+      expect(a.id, b.id);
+      expect(a.activityId, b.activityId);
+      expect(a.questionId, b.questionId);
+      expect(a.prompt.resolve('tr'), 'Hafta sonu için ideal sabah?');
+      expect(b.prompt.resolve('en'), 'The ideal weekend morning?');
+      // A Ukrainian third reader without a uk text gets English, not Turkish.
+      expect(a.prompt.resolve('uk'), 'The ideal weekend morning?');
+      expect(a.options.map((o) => o.id), b.options.map((o) => o.id));
+    });
+
+    test('answers are option ids, so a Turkish and an English pick compare', () {
+      final a = ActivityItem.fromJson(row);
+      final picks = [
+        AnswerValue.fromJson({'choice': a.options[0].id}),
+        AnswerValue.fromJson({'choice': 'o1'}),
+      ];
+      expect(picks[0], picks[1]);
+      expect(picks[0]!.toJson(), {'choice': 'o1'});
+      expect(a.option('o1')!.label.resolve('tr'), 'Uzun kahvaltı');
+      expect(a.option('o1')!.label.resolve('en'), 'A long breakfast');
+    });
+
+    test('written answers stay exactly as written', () {
+      const typed = 'Pazar sabahı simit + çay ☕️ — no translation';
+      final v = AnswerValue.fromJson({'text': typed})! as TextAnswer;
+      expect(v.text, typed);
+      expect(v.toJson(), {'text': typed});
+    });
+  });
+
   group('language picker', () {
     test('only Ukrainian carries a flag, and only in the picker', () {
       for (final l in atchaLocales) {
