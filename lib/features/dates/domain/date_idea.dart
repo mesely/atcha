@@ -177,5 +177,9 @@ LocalizedText dateIdeaDisplayTitle(String id, LocalizedText original) {
     ),
   };
   final t = titles[id];
-  return t == null ? original : LocalizedText({'tr': t.$1, 'en': t.$2});
+  // Only Turkish and English are overridden; other languages keep the
+  // catalog's own translation of the same idea.
+  return t == null
+      ? original
+      : LocalizedText({...original.values, 'tr': t.$1, 'en': t.$2});
 }

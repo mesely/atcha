@@ -73,7 +73,7 @@ class _LanguageList extends ConsumerWidget {
         row(l10n.settingsLanguageSystem, null),
         for (final l in atchaLocales)
           row(
-            l.nativeName,
+            pickerLanguageName(l),
             l.locale,
             subtitle: l.content == ContentDepth.core
                 ? l10n.settingsLanguageCoreContent
@@ -83,3 +83,9 @@ class _LanguageList extends ConsumerWidget {
     );
   }
 }
+
+/// A language's name in this picker only. Ukrainian carries its flag here, as
+/// asked for the language choice; settings summaries and the rest of the app
+/// show the plain name, and no other language gets a flag.
+String pickerLanguageName(AtchaLocale l) =>
+    l.locale.languageCode == 'uk' ? '🇺🇦 ${l.nativeName}' : l.nativeName;

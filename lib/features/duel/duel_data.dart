@@ -137,6 +137,7 @@ class DuelMatch {
     required this.partnerPicked,
     required this.conflict,
     required this.finished,
+    this.optionsI18n = const {},
     this.state,
     this.myPick,
     this.partnerPick,
@@ -148,12 +149,19 @@ class DuelMatch {
       for (final o in (topic['options'] as List?) ?? const [])
         if (o is String) o,
     ];
+    final i18n = topic['options_i18n'];
     final state = json['state'];
     return DuelMatch(
       week: DateTime.parse(json['week']! as String),
       topicId: topic['id']! as String,
       title: LocalizedText.fromJson(topic['title']),
       options: options,
+      optionsI18n: {
+        if (i18n is Map)
+          for (final e in i18n.entries)
+            if (e.value is List && (e.value as List).length == options.length)
+              '${e.key}': [for (final o in e.value as List) '$o'],
+      },
       state: state is Map
           ? DuelProgress.fromJson(state.cast<String, Object?>(), options.length)
           : null,
@@ -171,6 +179,21 @@ class DuelMatch {
   final String topicId;
   final LocalizedText title;
   final List<String> options;
+
+  /// The same options per language, in the same order (picks are indices,
+  /// so both partners play one bracket whatever language each reads).
+  final Map<String, List<String>> optionsI18n;
+
+  /// [options] in [language], with the content fallback (language → English
+  /// → the Turkish source).
+  List<String> optionsIn(String language) {
+    final base = language.split(RegExp('[-_]')).first;
+    return optionsI18n[language] ??
+        optionsI18n[base] ??
+        (base == 'pt' ? optionsI18n['pt-BR'] : null) ??
+        (base == 'tr' ? null : optionsI18n['en']) ??
+        options;
+  }
 
   /// The shared bracket; null until someone joined.
   final DuelProgress? state;

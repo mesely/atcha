@@ -49,9 +49,83 @@ const memorySuggestionsEn = [
   'Maybe a small moment you thought “glad it’s you”?',
 ];
 
-/// The suggestion for this hour.
+const memorySuggestionsEs = [
+  '¿Quizá el día que los agarró la lluvia?',
+  '¿Quizá la noche que hablaron hasta la mañana?',
+  '¿Quizá la tarde en que más se rieron?',
+  '¿Quizá el día que se subieron al autobús equivocado y se perdieron?',
+  '¿Quizá su primera foto juntos?',
+  '¿Quizá una escapada que nunca planearon?',
+  '¿Quizá el momento en que una canción pasó a ser suya?',
+  '¿Quizá la primera comida que cocinaron, y quemaron, juntos?',
+  '¿Quizá un martes cualquiera que, por alguna razón, nunca olvidaste?',
+  '¿Quizá un momentito en que pensaste «qué suerte que sea esta persona»?',
+];
+
+const memorySuggestionsPt = [
+  'Quem sabe o dia em que a chuva pegou vocês?',
+  'Quem sabe a noite em que conversaram até amanhecer?',
+  'Quem sabe a noite em que mais riram juntos?',
+  'Quem sabe o dia em que pegaram o ônibus errado e se perderam?',
+  'Quem sabe a primeira foto de vocês juntos?',
+  'Quem sabe uma escapada que nunca planejaram?',
+  'Quem sabe o momento em que uma música virou de vocês?',
+  'Quem sabe a primeira comida que cozinharam, e queimaram, juntos?',
+  'Quem sabe uma terça comum que você nunca esqueceu?',
+  'Quem sabe um momentinho em que você pensou “que bom que é essa pessoa”?',
+];
+
+const memorySuggestionsDe = [
+  'Vielleicht der Tag, an dem euch der Regen erwischt hat?',
+  'Vielleicht die Nacht, in der ihr bis zum Morgen geredet habt?',
+  'Vielleicht der Abend, an dem ihr am meisten gelacht habt?',
+  'Vielleicht der Tag, an dem ihr in den falschen Bus gestiegen seid?',
+  'Vielleicht euer erstes gemeinsames Foto?',
+  'Vielleicht ein Kurztrip, den ihr nie geplant hattet?',
+  'Vielleicht der Moment, in dem ein Lied zu eurem Lied wurde?',
+  'Vielleicht das erste Essen, das ihr zusammen gekocht – und angebrannt – habt?',
+  'Vielleicht ein ganz normaler Dienstag, den du nie vergessen hast?',
+  'Vielleicht ein kleiner Moment, in dem du dachtest: „Schön, dass du es bist“?',
+];
+
+const memorySuggestionsFr = [
+  'Peut-être le jour où la pluie vous a surpris ?',
+  'Peut-être la nuit où vous avez parlé jusqu’au matin ?',
+  'Peut-être la soirée où vous avez le plus ri ?',
+  'Peut-être le jour où vous avez pris le mauvais bus ?',
+  'Peut-être votre première photo ensemble ?',
+  'Peut-être une petite escapade jamais prévue ?',
+  'Peut-être le moment où une chanson est devenue la vôtre ?',
+  'Peut-être le premier plat cuisiné – et brûlé – ensemble ?',
+  'Peut-être un mardi ordinaire que tu n’as jamais oublié ?',
+  'Peut-être un petit instant où tu t’es dit « heureusement que c’est toi » ?',
+];
+
+const memorySuggestionsUk = [
+  'Може, той день, коли вас застав дощ?',
+  'Може, ніч, коли ви проговорили до ранку?',
+  'Може, вечір, коли ви сміялися найбільше?',
+  'Може, день, коли ви сіли не в той автобус і заблукали?',
+  'Може, ваше перше спільне фото?',
+  'Може, коротка втеча, яку ви не планували?',
+  'Може, мить, коли пісня стала вашою?',
+  'Може, перша страва, яку ви разом приготували — і підпалили?',
+  'Може, звичайний вівторок, який чомусь запам’ятався назавжди?',
+  'Може, маленька мить, коли ти подумав(-ла): «Як добре, що це ти»?',
+];
+
+/// The suggestion for this hour, in the reader's language (English for a
+/// language without its own pool).
 String memorySuggestion(String lang, DateTime now) {
-  final pool = lang == 'en' ? memorySuggestionsEn : memorySuggestionsTr;
+  final pool = switch (lang.split(RegExp('[-_]')).first) {
+    'tr' => memorySuggestionsTr,
+    'es' => memorySuggestionsEs,
+    'pt' => memorySuggestionsPt,
+    'de' => memorySuggestionsDe,
+    'fr' => memorySuggestionsFr,
+    'uk' => memorySuggestionsUk,
+    _ => memorySuggestionsEn,
+  };
   final hours = now.millisecondsSinceEpoch ~/ Duration.millisecondsPerHour;
   return pool[hours % pool.length];
 }

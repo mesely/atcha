@@ -532,7 +532,9 @@ class _Round extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final p = match.state!;
-    final options = match.options;
+    final options = match.optionsIn(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
     String label(String side) =>
         options[side == 'leader' ? p.champion : p.challenger!];
     final status = agreed
@@ -771,6 +773,9 @@ class _Results extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final p = match.state!;
+    final options = match.optionsIn(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -785,7 +790,7 @@ class _Results extends StatelessWidget {
               ),
               const SizedBox(height: AtchaSpace.xs),
               Text(
-                match.options[p.champion],
+                options[p.champion],
                 style: type.title1.copyWith(color: colors.textPrimary),
               ),
               const SizedBox(height: AtchaSpace.md),
@@ -793,7 +798,7 @@ class _Results extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: AtchaSpace.xxs),
                   child: Text(
-                    '${i + 2}. ${match.options[o]}',
+                    '${i + 2}. ${options[o]}',
                     style: type.subhead.copyWith(color: colors.textSecondary),
                   ),
                 ),

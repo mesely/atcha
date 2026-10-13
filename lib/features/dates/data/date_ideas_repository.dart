@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../app/app_locale.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../memories/data/memory_repository.dart' show coupleMediaBucket;
@@ -33,9 +34,14 @@ abstract interface class DateIdeasRepository {
 }
 
 class SupabaseDateIdeasRepository implements DateIdeasRepository {
-  SupabaseDateIdeasRepository(this._client);
+  SupabaseDateIdeasRepository(this._client, {String Function()? language})
+    : _language = language ?? (() => 'tr');
 
   final SupabaseClient _client;
+
+  /// The reader's content language: culture-bound ideas (`locales`) show
+  /// only to readers of those languages; the rest are for everyone.
+  final String Function() _language;
 
   @override
   Future<DateIdeasData> fetch() async {
@@ -43,7 +49,7 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
       final (ideas, saved) = await (
         _client
             .from('date_ideas')
-            .select('id, title, body, tags, budget, art, minutes')
+            .select('id, title, body, tags, budget, art, minutes, locales')
             .order('sort_order'),
         _client.from('saved_date_ideas').select(DatePlan.columns),
       ).wait;
@@ -51,8 +57,9 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
       return DateIdeasData(
         ideas: [
           for (final r in ideas)
-            if (!retiredDateIdeas.contains(r['id']) ||
-                plans.any((p) => p.ideaId == r['id']))
+            if (plans.any((p) => p.ideaId == r['id']) ||
+                (!retiredDateIdeas.contains(r['id']) &&
+                    dateIdeaFits(r['locales'], _language())))
               DateIdea.fromJson(r),
         ],
         saved: {for (final p in plans) p.ideaId},
@@ -118,5 +125,16 @@ class SupabaseDateIdeasRepository implements DateIdeasRepository {
 }
 
 final dateIdeasRepositoryProvider = Provider<DateIdeasRepository>(
-  (ref) => SupabaseDateIdeasRepository(ref.watch(supabaseClientProvider)),
+  (ref) => SupabaseDateIdeasRepository(
+    ref.watch(supabaseClientProvider),
+    language: () => ref.read(contentLanguageProvider),
+  ),
 );
+
+/// Whether a date idea with [locales] (null: everyone) suits a reader of
+/// [language]. A saved plan always stays visible.
+bool dateIdeaFits(Object? locales, String language) {
+  if (locales is! List || locales.isEmpty) return true;
+  final base = language.split(RegExp('[-_]')).first;
+  return locales.any((l) => l == language || '$l'.split(RegExp('[-_]')).first == base);
+}
