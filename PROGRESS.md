@@ -1,4 +1,4 @@
-# Atcha HS 1.0.7 — sürüyor (12 Ekim 2026, kullanım limiti nedeniyle ara verildi)
+# Atcha HS 1.0.7 — sürüyor (13 Ekim 2026)
 
 Yapıldı (commit'li):
 - **Test temeli:** 216 eski kırmızı tek tek ayıklandı (189 golden incelenip yenilendi, Biz harness'ine haftalık fake,
@@ -10,18 +10,21 @@ Yapıldı (commit'li):
 - **Arayüz 7 dilde:** tr, en, es, pt-BR, de, fr, uk — 1.216 anahtarın tamamı; Ukraynaca one/few/many çoğulları,
   cinsiyetsiz partner sözcükleri, İngilizce'deki Türkçe sekme adları düzeltildi.
 
-Hazır ama **üretime uygulanmadı:** `supabase/migrations/20261015004100_v107_locales.sql` (locales sütunları,
-couple_languages, seçim fonksiyonlarında kültür filtresi + dil önceliği). Geri alınan üretim işleminde gerçek çiftin
-71/71 seçimi birebir aynı; PGlite geçti.
+- **İçerik (13 Ekim, üretimde):** 1.400 küresel soru — çekirdek 451 soru 6 dilde, tam katalog es/pt-BR; eksik/şablon
+  İngilizce dolduruldu (guess, hızlı tur, Sırala seçenekleri). 9 evrensel düello (64 seçenek × 6 dil, `options_i18n`;
+  seçimler indeks), 100 buluşma fikri ve 44 yolculuk 5 dilde. TR'ye özgü: 331 soru (paket/etiket + düğün takısı,
+  Hıdrellez, bayram), 6 yemek düellosu. Kaynak: `tool/v107/content/`, üreticiler `build_content_migration.py`,
+  `build_catalog_migration.py`. Migration'lar `4100_v107_locales`, `4200_v107_question_content`,
+  `4300_v107_catalog_content`: PGlite + geri alınan üretim işlemi (geçmiş 407 satır aynı, TR metin/seçenek id
+  değişmedi, TR çiftlerin seçimi 71/71 aynı) → **üretime uygulandı**.
+- **Düzeltmeler:** 3 ARB placeholder tipi derlemeyi bozuyordu (23c1c10) → düzeltildi; Biz kartı "Bu hafta biz"
+  geri geldi; tam test: 1.067 geçti, 4 kırmızı (bayat takvim testi) → düzeltildi.
 
 Kalan:
-- İçerik çevirisi: `tool/v107/export_content.py` → çekirdek 451 soru (6 dil), tam 949 soru (es/pt); yalnız
-  `tool/v107/content/core_00.json` (40 soru) yazıldı. Kalan 11 çekirdek + 16 tam paket, yolculuklar, buluşma
-  fikirleri, düello seçenekleri (options_i18n), TR'ye özgü içeriğe `locales={tr}` etiketi, içerik migration'ı.
-- Güvenlik ekranı: Türkiye'ye özgü yardım hatları (ALO 183, KADES) ülkeye göre gösterilmeli.
-- Push metinleri (push_copy.ts) ve Android widget metinleri 7 dile; Crashlytics (emülatörde doğrulama gerekli —
-  `atcha_api35` AVD kuruldu); Birlikte Ritim, anılar/konuşma eklemeleri, erişilebilirlik, mağaza metinleri,
-  ENGINEERING.md, sürüm 1.0.7, derleme ve kurulum.
+- İstemci: düello seçeneklerini `options_i18n`'den göster, buluşma fikirlerini dile göre süz, play_catalog/date idea
+  başlık override'ları, memory_suggestions; dil seçicide 🇺🇦; güvenlik ekranı ülkeye göre.
+- Push metinleri (push_copy.ts) ve Android widget metinleri 7 dile; Crashlytics; Birlikte Ritim, anılar/konuşma
+  eklemeleri, erişilebilirlik, mağaza metinleri, ENGINEERING.md, sürüm 1.0.7 (25), derleme ve kurulum.
 
 ---
 
