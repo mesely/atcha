@@ -1,5 +1,12 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1';
-import { firstName, normalizeLocale, PUSH_KINDS, pushTemplates, renderPushCopy } from './push_copy.ts';
+import {
+  firstName,
+  normalizeLocale,
+  PUSH_KINDS,
+  PUSH_LOCALES,
+  pushTemplates,
+  renderPushCopy,
+} from './push_copy.ts';
 
 Deno.test('push copy: exact Turkish strings', () => {
   const tr = (k: Parameters<typeof renderPushCopy>[0]) => renderPushCopy(k, 'Hilal', 'tr');
@@ -126,6 +133,44 @@ Deno.test('push copy: name sanitising and fallbacks', () => {
   assertEquals(firstName('Abcdefghijklmnopqrstuvwxyz0123'), 'Abcdefghijklmnopqrstuvwx');
   assertEquals(normalizeLocale('en'), 'en');
   assertEquals(normalizeLocale('en-GB'), 'en');
-  assertEquals(normalizeLocale('de'), 'tr');
+  assertEquals(normalizeLocale('de'), 'de');
   assertEquals(normalizeLocale(undefined), 'tr');
+});
+
+Deno.test('every language has every kind, names the partner, and leaks no Turkish', () => {
+  const templates = pushTemplates();
+  for (const locale of PUSH_LOCALES) {
+    for (const k of PUSH_KINDS) {
+      const t = templates[locale][k];
+      assert(t && t.length > 5, `${locale}/${k}`);
+      // A template may only ever carry the first name.
+      assertEquals(t.replace('{name}', '').includes('{'), false, `${locale}/${k}`);
+      if (locale !== 'tr') assertEquals(/[ıİğĞşŞ]/.test(t), false, `${locale}/${k}: ${t}`);
+      // Same kinds name the partner in every language.
+      assertEquals(t.includes('{name}'), templates.tr[k].includes('{name}'), `${locale}/${k}`);
+    }
+  }
+});
+
+Deno.test('the app language picks the push language; unknown reads English', () => {
+  assertEquals(normalizeLocale('pt-BR'), 'pt-BR');
+  assertEquals(normalizeLocale('pt'), 'pt-BR');
+  assertEquals(normalizeLocale('pt_BR'), 'pt-BR');
+  assertEquals(normalizeLocale('es'), 'es');
+  assertEquals(normalizeLocale('fr-FR'), 'fr');
+  assertEquals(normalizeLocale('uk'), 'uk');
+  assertEquals(normalizeLocale('tr'), 'tr');
+  assertEquals(normalizeLocale('ja'), 'en');
+  assertEquals(normalizeLocale(''), 'tr');
+  assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk'), 'Олена надсилає тобі повідомлення.');
+  assertEquals(renderPushCopy('partner_answered', null, 'es').startsWith('Tu pareja'), true);
+});
+
+Deno.test('bundled messages count in every language, Ukrainian plurals included', () => {
+  assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 3), 'Олена: 3 нові повідомлення.');
+  assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 5), 'Олена: 5 нових повідомлень.');
+  assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 12), 'Олена: 12 нових повідомлень.');
+  assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 22), 'Олена: 22 нові повідомлення.');
+  assertEquals(renderPushCopy('memory_message', 'Ana', 'pt-BR', 4), 'Ana te mandou 4 mensagens novas.');
+  assertEquals(renderPushCopy('discussion_message', 'Lukas', 'de', 120), 'Lukas hat dir 99 neue Nachrichten geschrieben.');
 });

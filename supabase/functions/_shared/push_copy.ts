@@ -5,7 +5,10 @@
 // pass answer text, memory text or anything else a partner wrote.
 //
 // Tone (Turkish is the primary locale): neutral and warm. Never guilt, never
-// "bekliyor", no sad emoji, no exclamation pressure.
+// "bekliyor", no sad emoji, no exclamation pressure. Seven languages, the
+// app's registry; Ukrainian copy avoids gendered past tenses (the partner's
+// gender is never known) and declined names: the name stays nominative
+// (present tense or "{name}: …").
 
 export const PUSH_KINDS = [
   'game_nudge',
@@ -40,7 +43,8 @@ export const PUSH_KINDS = [
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
-export type PushLocale = 'tr' | 'en';
+export const PUSH_LOCALES = ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk'] as const;
+export type PushLocale = typeof PUSH_LOCALES[number];
 
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
@@ -105,16 +109,200 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     date_plan_reminder: 'You have a plan together tomorrow.',
     important_date: "There's a special day on your calendar today.",
   },
+  es: {
+    weekly_report: 'Su resumen semanal está listo. Repasen juntos la semana.',
+    game_nudge: '{name} te da un toque: te toca en el juego.',
+    guide_nudge: '{name} te da un toque: te toca en el recorrido.',
+    question_nudge: '{name} te da un toque: te toca responder.',
+    duel_invite: '{name} te invita al Duelo de la semana.',
+    daily_urgent: 'La pregunta de hoy sigue abierta. Con un minuto alcanza.',
+    discussion_message: '{name} te escribió un mensaje.',
+    memory_added: '{name} agregó un recuerdo nuevo.',
+    memory_message: '{name} comentó su recuerdo.',
+    daily_ready: 'La pregunta de hoy está lista.',
+    partner_answered: '{name} ya respondió. Cuando respondas tú, se abren las dos respuestas juntas.',
+    reveal_ready: 'Los dos respondieron. Vean dónde coincidieron.',
+    partner_reacted: '{name} reaccionó a tu respuesta.',
+    game_started: '{name} empezó a responder el juego.',
+    game_turn: '{name} terminó su turno. Te toca.',
+    game_results: 'Los resultados del juego están listos.',
+    guide_started: '{name} empezó un recorrido para los dos.',
+    guide_turn: '{name} completó sus respuestas del recorrido.',
+    guide_results: 'Las respuestas del recorrido están listas.',
+    question_asked: '{name} te hizo una pregunta.',
+    question_answered: '{name} respondió la pregunta que le hiciste.',
+    partner_joined: '{name} se unió. Ya están los dos aquí.',
+    partner_left: 'Su espacio compartido se cerró.',
+    anniversary: 'Hoy es un día especial para ustedes.',
+    milestone: 'Un nuevo hito.',
+    gentle_reminder: 'La pregunta de hoy está lista. ¿Tienes unos minutos?',
+    premium_shared: '{name} activó Atcha+ para los dos.',
+    date_plan_reminder: 'Mañana tienen un plan juntos.',
+    important_date: 'Hoy hay un día especial en su calendario.',
+  },
+  'pt-BR': {
+    weekly_report: 'O resumo da semana está pronto. Revejam juntos a semana de vocês.',
+    game_nudge: '{name} te cutucou: é sua vez no jogo.',
+    guide_nudge: '{name} te cutucou: é sua vez na jornada.',
+    question_nudge: '{name} te cutucou: é sua vez de responder.',
+    duel_invite: '{name} te chamou pro Duelo da semana.',
+    daily_urgent: 'A pergunta de hoje ainda está aberta. Um minutinho basta.',
+    discussion_message: '{name} te mandou uma mensagem.',
+    memory_added: '{name} adicionou uma nova lembrança.',
+    memory_message: '{name} comentou a lembrança de vocês.',
+    daily_ready: 'A pergunta de hoje está pronta.',
+    partner_answered: '{name} já respondeu. Quando você responder, as duas respostas abrem juntas.',
+    reveal_ready: 'Vocês dois responderam. Vejam onde se encontraram.',
+    partner_reacted: '{name} reagiu à sua resposta.',
+    game_started: '{name} começou a responder o jogo.',
+    game_turn: '{name} terminou a vez. Agora é você.',
+    game_results: 'Os resultados do jogo estão prontos.',
+    guide_started: '{name} começou uma jornada pra vocês dois.',
+    guide_turn: '{name} completou as respostas da jornada.',
+    guide_results: 'As respostas da jornada estão prontas.',
+    question_asked: '{name} te fez uma pergunta.',
+    question_answered: '{name} respondeu a pergunta que você fez.',
+    partner_joined: '{name} entrou. Agora vocês dois estão aqui.',
+    partner_left: 'O espaço de vocês foi encerrado.',
+    anniversary: 'Hoje é um dia especial pra vocês.',
+    milestone: 'Um novo marco.',
+    gentle_reminder: 'A pergunta de hoje está pronta. Tem uns minutinhos?',
+    premium_shared: '{name} liberou o Atcha+ pra vocês dois.',
+    date_plan_reminder: 'Amanhã vocês têm um plano juntos.',
+    important_date: 'Hoje tem um dia especial na agenda de vocês.',
+  },
+  de: {
+    weekly_report: 'Euer Wochenrückblick ist da. Schaut gemeinsam auf eure Woche.',
+    game_nudge: '{name} stupst dich an: Du bist im Spiel dran.',
+    guide_nudge: '{name} stupst dich an: Du bist im Weg dran.',
+    question_nudge: '{name} stupst dich an: Du bist mit Antworten dran.',
+    duel_invite: '{name} lädt dich zum Duell der Woche ein.',
+    daily_urgent: 'Die Frage von heute ist noch offen. Eine Minute reicht.',
+    discussion_message: '{name} hat dir eine Nachricht geschrieben.',
+    memory_added: '{name} hat eine neue Erinnerung hinzugefügt.',
+    memory_message: '{name} hat eure Erinnerung kommentiert.',
+    daily_ready: 'Die Frage von heute ist da.',
+    partner_answered: '{name} hat geantwortet. Sobald du antwortest, öffnen sich beide Antworten zusammen.',
+    reveal_ready: 'Ihr habt beide geantwortet. Schaut, wo ihr euch trefft.',
+    partner_reacted: '{name} hat auf deine Antwort reagiert.',
+    game_started: '{name} hat mit dem Spiel angefangen.',
+    game_turn: '{name} ist mit der eigenen Runde fertig. Du bist dran.',
+    game_results: 'Die Ergebnisse des Spiels sind bereit.',
+    guide_started: '{name} hat einen Weg für euch beide begonnen.',
+    guide_turn: '{name} hat die Antworten im Weg abgeschlossen.',
+    guide_results: 'Die Antworten im Weg sind bereit.',
+    question_asked: '{name} hat dir eine Frage gestellt.',
+    question_answered: '{name} hat deine Frage beantwortet.',
+    partner_joined: '{name} ist dabei. Jetzt seid ihr beide hier.',
+    partner_left: 'Euer gemeinsamer Bereich wurde geschlossen.',
+    anniversary: 'Heute ist ein besonderer Tag für euch.',
+    milestone: 'Ein neuer Meilenstein.',
+    gentle_reminder: 'Die Frage von heute ist da. Hast du ein paar Minuten?',
+    premium_shared: '{name} hat Atcha+ für euch beide freigeschaltet.',
+    date_plan_reminder: 'Morgen habt ihr etwas zusammen vor.',
+    important_date: 'Heute steht ein besonderer Tag in eurem Kalender.',
+  },
+  fr: {
+    weekly_report: 'Votre bilan de la semaine est prêt. Regardez votre semaine ensemble.',
+    game_nudge: '{name} te fait signe : c’est ton tour dans le jeu.',
+    guide_nudge: '{name} te fait signe : c’est ton tour dans le parcours.',
+    question_nudge: '{name} te fait signe : c’est à toi de répondre.',
+    duel_invite: '{name} t’invite au Duel de la semaine.',
+    daily_urgent: 'La question du jour est encore ouverte. Une minute suffit.',
+    discussion_message: '{name} t’a écrit un message.',
+    memory_added: '{name} a ajouté un nouveau souvenir.',
+    memory_message: '{name} a commenté votre souvenir.',
+    daily_ready: 'La question du jour est prête.',
+    partner_answered: '{name} a répondu. Dès que tu réponds, vos deux réponses s’ouvrent ensemble.',
+    reveal_ready: 'Vous avez répondu tous les deux. Voyez où vous vous rejoignez.',
+    partner_reacted: '{name} a réagi à ta réponse.',
+    game_started: '{name} a commencé le jeu.',
+    game_turn: '{name} a terminé son tour. À toi.',
+    game_results: 'Les résultats du jeu sont prêts.',
+    guide_started: '{name} a commencé un parcours pour vous deux.',
+    guide_turn: '{name} a terminé ses réponses du parcours.',
+    guide_results: 'Les réponses du parcours sont prêtes.',
+    question_asked: '{name} t’a posé une question.',
+    question_answered: '{name} a répondu à ta question.',
+    partner_joined: '{name} vous a rejoint. Vous êtes maintenant tous les deux là.',
+    partner_left: 'Votre espace commun a été fermé.',
+    anniversary: 'Aujourd’hui est un jour spécial pour vous deux.',
+    milestone: 'Une nouvelle étape.',
+    gentle_reminder: 'La question du jour est prête. Tu as quelques minutes ?',
+    premium_shared: '{name} a activé Atcha+ pour vous deux.',
+    date_plan_reminder: 'Demain, vous avez un projet ensemble.',
+    important_date: 'Il y a un jour spécial dans votre calendrier aujourd’hui.',
+  },
+  uk: {
+    weekly_report: 'Ваш тижневий підсумок готовий. Погляньте на свій тиждень разом.',
+    game_nudge: '{name} нагадує: у грі твоя черга.',
+    guide_nudge: '{name} нагадує: у мандрівці твоя черга.',
+    question_nudge: '{name} нагадує: твоя черга відповідати.',
+    duel_invite: '{name} кличе тебе на Дуель тижня.',
+    daily_urgent: 'Сьогоднішнє питання ще відкрите. Вистачить хвилинки.',
+    discussion_message: '{name} надсилає тобі повідомлення.',
+    memory_added: '{name} додає новий спогад.',
+    memory_message: '{name} коментує ваш спогад.',
+    daily_ready: 'Сьогоднішнє питання готове.',
+    partner_answered: '{name}: відповідь уже є. Щойно відповіси й ти, обидві відкриються разом.',
+    reveal_ready: 'Ви обоє відповіли. Подивіться, де ваші думки зустрілися.',
+    partner_reacted: '{name} реагує на твою відповідь.',
+    game_started: '{name} починає гру.',
+    game_turn: '{name} завершує свій хід. Твоя черга.',
+    game_results: 'Результати гри готові.',
+    guide_started: '{name} починає мандрівку для вас обох.',
+    guide_turn: '{name}: відповіді в мандрівці готові.',
+    guide_results: 'Відповіді в мандрівці готові.',
+    question_asked: '{name} ставить тобі питання.',
+    question_answered: '{name}: відповідь на твоє питання готова.',
+    partner_joined: '{name} тепер тут. Ви обоє на місці.',
+    partner_left: 'Ваш спільний простір закрито.',
+    anniversary: 'Сьогодні особливий день для вас.',
+    milestone: 'Нова важлива віха.',
+    gentle_reminder: 'Сьогоднішнє питання готове. Маєш кілька хвилин?',
+    premium_shared: '{name} відкриває Atcha+ для вас обох.',
+    date_plan_reminder: 'Завтра у вас спільний план.',
+    important_date: 'Сьогодні у вашому календарі особливий день.',
+  },
 };
 
-const FALLBACK_NAME: Record<PushLocale, string> = { tr: 'Partnerin', en: 'Your partner' };
+
+const FALLBACK_NAME: Record<PushLocale, string> = {
+  tr: 'Partnerin',
+  en: 'Your partner',
+  es: 'Tu pareja',
+  'pt-BR': 'Seu par',
+  de: 'Dein Herzensmensch',
+  fr: 'Ta moitié',
+  uk: 'Твоя половинка',
+};
 
 export function isPushKind(v: unknown): v is PushKind {
   return typeof v === 'string' && (PUSH_KINDS as readonly string[]).includes(v);
 }
 
+/**
+ * The device's app language (`device_tokens.locale`, a registry tag) →
+ * push language. A device registered before 1.0.7 has no locale and was a
+ * Turkish install; an unknown language reads English, like the app.
+ */
 export function normalizeLocale(v: unknown): PushLocale {
-  return typeof v === 'string' && v.toLowerCase().startsWith('en') ? 'en' : 'tr';
+  if (typeof v !== 'string' || v.trim() === '') return 'tr';
+  const tag = v.trim().replace('_', '-').toLowerCase();
+  const base = tag.split('-')[0];
+  switch (base) {
+    case 'tr':
+    case 'en':
+    case 'es':
+    case 'de':
+    case 'fr':
+    case 'uk':
+      return base;
+    case 'pt':
+      return 'pt-BR';
+    default:
+      return 'en';
+  }
 }
 
 /** First word of a display name, stripped of control/format characters, capped at 24 chars. */
@@ -133,7 +321,20 @@ export function firstName(displayName: string | null | undefined): string | null
 const BUNDLE: Record<PushLocale, string> = {
   tr: '{name} sana {count} yeni mesaj yazdı.',
   en: '{name} sent you {count} new messages.',
+  es: '{name} te escribió {count} mensajes nuevos.',
+  'pt-BR': '{name} te mandou {count} mensagens novas.',
+  de: '{name} hat dir {count} neue Nachrichten geschrieben.',
+  fr: '{name} t’a écrit {count} nouveaux messages.',
+  uk: '{name}: {count} {messages}.',
 };
+
+/** Ukrainian plural of "new message(s)" for 2…99. */
+function ukMessages(n: number): string {
+  const d = n % 10;
+  const dd = n % 100;
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return 'нові повідомлення';
+  return 'нових повідомлень';
+}
 
 /**
  * Renders the notification body. Accepts ONLY kind, the partner's display
@@ -147,8 +348,9 @@ export function renderPushCopy(
   count = 1,
 ): string {
   const bundled = count > 1 && (kind === 'discussion_message' || kind === 'memory_message');
+  const shown = Math.min(count, 99);
   const template = bundled
-    ? BUNDLE[locale].replace('{count}', String(Math.min(count, 99)))
+    ? BUNDLE[locale].replace('{count}', String(shown)).replace('{messages}', ukMessages(shown))
     : COPY[locale][kind];
   return template.replace('{name}', firstName(partnerName) ?? FALLBACK_NAME[locale]);
 }
