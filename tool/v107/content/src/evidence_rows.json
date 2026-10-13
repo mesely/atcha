@@ -1,0 +1,877 @@
+{
+ "sets": [
+  {
+   "applies": {
+    "en": "Helps you find rituals that suit you both around family visits, holidays and meals.",
+    "tr": "Aile ziyaretleri, bayramlar ve birlikte yemek gibi alışkanlıklarınızı konuşarak ikinize uyan ritüelleri bulmanıza yardım ediyor."
+   },
+   "evidence_id": "fiese_2002",
+   "set_id": "aile",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Brings back shared memories so you tell the same story from two sides.",
+    "tr": "Ortak anılarınızı birlikte hatırlatıyor; aynı hikâyeyi iki ayrı yerden anlatıyorsunuz."
+   },
+   "evidence_id": "alea_2007",
+   "set_id": "anilar",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Makes room to talk about chores, order and space without blame.",
+    "tr": "Ev işi, düzen ve kişisel alan gibi gündelik paylaşımları suçlamadan konuşmanıza alan açıyor."
+   },
+   "evidence_id": "carlson_2016",
+   "set_id": "birlikte_yasam",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you notice and own your small home rituals.",
+    "tr": "Evdeki küçük ritüellerinizi (kahvaltı, akşam çayı) fark edip sahiplenmenize yardım ediyor."
+   },
+   "evidence_id": "crespo_2008",
+   "set_id": "bizim_evde",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Questions deepen step by step; closeness can grow as you take turns opening up.",
+    "tr": "Sorular kademeli olarak derinleşiyor; sırayla açıldıkça yakınlık hissi büyüyebiliyor."
+   },
+   "evidence_id": "aron_1997",
+   "set_id": "derin",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you talk about big steps early and decide them deliberately.",
+    "tr": "Büyük adımlarla ilgili beklentileri önceden ve bilinçli kararlarla konuşmanızı kolaylaştırıyor."
+   },
+   "evidence_id": "stanley_2006",
+   "set_id": "dugun_nisan",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Light, playful questions make room to laugh and enjoy each other.",
+    "tr": "Hafif ve oyunbaz sorularla birlikte gülmeye ve keyif almaya yer açıyor."
+   },
+   "evidence_id": "aune_2002",
+   "set_id": "eglenceli",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Lets you discuss stress, expectations and adaptation calmly.",
+    "tr": "Uzun soluklu bir birlikteliği etkileyen stres, beklenti ve uyum konularını sakin bir anda konuşmanızı sağlıyor."
+   },
+   "evidence_id": "karney_1995",
+   "set_id": "evlilik",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "In a topic you both opted into, helps you talk about wishes and limits.",
+    "tr": "Yalnızca ikinizin de açtığı bu konuda istekleri ve sınırları rahatça konuşabilmenize yardım ediyor."
+   },
+   "evidence_id": "montesi_2011",
+   "set_id": "flortoz",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you hear each other’s hopes and support who the other wants to become.",
+    "tr": "Birbirinizin hayallerini ve olmak istediği kişiyi duymanızı, ona destek olmanızı kolaylaştırıyor."
+   },
+   "evidence_id": "rusbult_2009",
+   "set_id": "gelecek",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Shows where your values meet and differ, without judgment.",
+    "tr": "Benzediğiniz ve ayrıştığınız değerleri yargılamadan görmenizi sağlıyor."
+   },
+   "evidence_id": "gaunt_2006",
+   "set_id": "gelenek_degerler",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Being met when you share small daily details is everyday intimacy.",
+    "tr": "Günün küçük ayrıntılarını paylaşırken karşılık görmek, yakınlığın gündelik yolu."
+   },
+   "evidence_id": "laurenceau_1998",
+   "set_id": "gunluk",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Focuses on noticing and turning toward each other’s small bids.",
+    "tr": "Birbirinizin küçük ilgi çağrılarını fark etmeye ve onlara dönmeye odaklanıyor."
+   },
+   "evidence_id": "driver_2004",
+   "set_id": "iletisim",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Practices responding to each other’s good news with interest and joy.",
+    "tr": "Birbirinizin güzel haberlerine ilgiyle ve sevinçle karşılık vermeyi pratik ettiriyor."
+   },
+   "evidence_id": "gable_2004",
+   "set_id": "iyi_haber",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you be a secure base for each other’s work and study goals.",
+    "tr": "İş ve okul hedeflerinizde birbirinize güvenli bir üs olmanın yollarını konuşmanızı sağlıyor."
+   },
+   "evidence_id": "feeney_2004",
+   "set_id": "kariyer",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you agree on expectations and boundaries with each other’s families.",
+    "tr": "Birbirinizin aileleriyle ilgili beklenti ve sınırları ortak bir dille konuşmanıza yardım ediyor."
+   },
+   "evidence_id": "bryant_2001",
+   "set_id": "kayin_aile",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Makes room to say what you need in jealous moments, without blame.",
+    "tr": "Kıskançlık anlarında neye ihtiyaç duyduğunuzu suçlamadan anlatmanıza alan açıyor."
+   },
+   "evidence_id": "dandurand_2014",
+   "set_id": "kiskanclik",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Makes a soft start and a repair attempt easier after tension.",
+    "tr": "Gergin anlardan sonra yumuşak bir başlangıç ve onarım girişimi yapmayı kolaylaştırıyor."
+   },
+   "evidence_id": "gottman_1998",
+   "set_id": "onarim_baglanma",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Lets you talk about money habits early, without numbers.",
+    "tr": "Para alışkanlıklarınızı erken ve rakam vermeden konuşmanızı sağlıyor."
+   },
+   "evidence_id": "dew_2012",
+   "set_id": "para",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you handle spending and saving decisions before they become fights.",
+    "tr": "Harcama ve birikim kararlarını tartışmaya dönüşmeden ele almanıza yardım ediyor."
+   },
+   "evidence_id": "papp_2009",
+   "set_id": "para_hayat",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Reminds you of small gestures that keep romance alive over time.",
+    "tr": "Uzun süre sonra da romantizmi besleyen küçük jestleri hatırlatıyor."
+   },
+   "evidence_id": "acevedo_2009",
+   "set_id": "romantik",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you talk about balancing time for yourself and for the relationship.",
+    "tr": "Kendinize ve ilişkiye ayırdığınız alanın dengesini konuşmanızı kolaylaştırıyor."
+   },
+   "evidence_id": "kumashiro_2008",
+   "set_id": "sinirlar",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you plan your social life and friendships together.",
+    "tr": "Arkadaşlar ve sosyal çevreyle ilgili tercihlerinizi birlikte planlamanıza yardım ediyor."
+   },
+   "evidence_id": "slatcher_2010",
+   "set_id": "sosyal_hayat",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Focuses on putting the effort you notice into words.",
+    "tr": "Birbirinizde fark ettiğiniz emeği söze dökerek bağınızı güçlendirmeye odaklanıyor."
+   },
+   "evidence_id": "algoe_2012",
+   "set_id": "takdir_minnet",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Helps you keep opening up and knowing each other across distance.",
+    "tr": "Mesafeye rağmen açılmayı ve birbirinizi yakından tanımayı sürdürmenize yardım ediyor."
+   },
+   "evidence_id": "jiang_2013",
+   "set_id": "uzak_mesafe",
+   "set_type": "pack"
+  },
+  {
+   "applies": {
+    "en": "Today’s question invites you to say what you value in each other.",
+    "tr": "Bugünün sorusu, birbirinizde değer verdiğiniz şeyi söylemeye davet ediyor."
+   },
+   "evidence_id": "gordon_2012",
+   "set_id": "appreciation",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question makes room to share something good and enjoy it together.",
+    "tr": "Bugünün sorusu, iyi giden bir şeyi paylaşıp birlikte sevinmenize alan açıyor."
+   },
+   "evidence_id": "reis_2010",
+   "set_id": "capitalization",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question asks you to look at your partner’s world with curiosity.",
+    "tr": "Bugünün sorusu, partnerinizin dünyasına merakla bakmanızı istiyor."
+   },
+   "evidence_id": "kashdan_2004",
+   "set_id": "curiosity",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question lets you guess what your partner thinks, then compare.",
+    "tr": "Bugünün sorusu, partnerinizin ne düşündüğünü tahmin edip sonra gerçeğiyle karşılaştırmanızı sağlıyor."
+   },
+   "evidence_id": "simpson_2003",
+   "set_id": "empathic_accuracy",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question helps you talk about family expectations at a calm moment.",
+    "tr": "Bugünün sorusu, aileyle ilgili beklentilerinizi sakin bir anda konuşmanıza yardım ediyor."
+   },
+   "evidence_id": "bryant_2001",
+   "set_id": "family_boundaries",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question invites you to laugh and be playful together.",
+    "tr": "Bugünün sorusu, birlikte gülmeye ve oyunbaz olmaya davet ediyor."
+   },
+   "evidence_id": "proyer_2019",
+   "set_id": "play",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question lets you talk about how you reconnect after tension.",
+    "tr": "Bugünün sorusu, gerginlikten sonra nasıl yeniden yakınlaştığınızı konuşmanızı sağlıyor."
+   },
+   "evidence_id": "fincham_2004",
+   "set_id": "repair",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question clarifies how you want to be supported.",
+    "tr": "Bugünün sorusu, birbirinize nasıl destek olmak istediğinizi netleştiriyor."
+   },
+   "evidence_id": "maisel_2009",
+   "set_id": "responsiveness",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question invites you to share a piece of yourself.",
+    "tr": "Bugünün sorusu, kendinizden bir parçayı paylaşmaya davet ediyor."
+   },
+   "evidence_id": "sprecher_2004",
+   "set_id": "self_disclosure",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question gets you thinking about new things to try together.",
+    "tr": "Bugünün sorusu, birlikte deneyebileceğiniz yeni şeyleri düşündürüyor."
+   },
+   "evidence_id": "aron_2000",
+   "set_id": "self_expansion",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question helps you talk about intimacy comfortably.",
+    "tr": "Bugünün sorusu, yakınlık hakkında rahatça konuşabilmenize yardım ediyor."
+   },
+   "evidence_id": "byers_2005",
+   "set_id": "sexual_communication",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "Today’s question lets you talk about the shared story you call \"us\".",
+    "tr": "Bugünün sorusu, \"biz\" dediğiniz ortak hikâyeyi konuşmanızı sağlıyor."
+   },
+   "evidence_id": "agnew_1998",
+   "set_id": "shared_meaning",
+   "set_type": "daily_construct"
+  },
+  {
+   "applies": {
+    "en": "This guide makes each other’s effort visible step by step.",
+    "tr": "Bu rehber, birbirinize gösterdiğiniz emeği görünür kılmak için adım adım ilerliyor."
+   },
+   "evidence_id": "gordon_2012",
+   "set_id": "appreciation",
+   "set_type": "guide_category"
+  },
+  {
+   "applies": {
+    "en": "This guide practices noticing and answering bids for attention.",
+    "tr": "Bu rehber, birbirinizin ilgi çağrılarını fark edip karşılık vermeyi pratik ettiriyor."
+   },
+   "evidence_id": "driver_2004",
+   "set_id": "communication",
+   "set_type": "guide_category"
+  },
+  {
+   "applies": {
+    "en": "The questions in this guide deepen in turns, step by step.",
+    "tr": "Bu rehberdeki sorular sırayla ve kademeli olarak derinleşiyor."
+   },
+   "evidence_id": "aron_1997",
+   "set_id": "conversation",
+   "set_type": "guide_category"
+  },
+  {
+   "applies": {
+    "en": "This guide helps you restart softly after calming down.",
+    "tr": "Bu rehber, sakinleştikten sonra yumuşak bir başlangıçla yeniden konuşmanıza yardım ediyor."
+   },
+   "evidence_id": "gottman_1998",
+   "set_id": "repair",
+   "set_type": "guide_category"
+  },
+  {
+   "applies": {
+    "en": "This guide helps you build a small ritual of your own.",
+    "tr": "Bu rehber, ikinize özel küçük bir ritüel kurmanıza yardım ediyor."
+   },
+   "evidence_id": "crespo_2008",
+   "set_id": "ritual",
+   "set_type": "guide_category"
+  },
+  {
+   "applies": {
+    "en": "This guide explores small ways to be a safe haven for each other.",
+    "tr": "Bu rehber, birbirinize güvenli bir liman olmanın küçük yollarını konuşturuyor."
+   },
+   "evidence_id": "hazan_1987",
+   "set_id": "trust",
+   "set_type": "guide_category"
+  }
+ ],
+ "sources": [
+  {
+   "id": "acevedo_2009",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "A review showing intense romantic love (without obsession) can last in long relationships and goes with satisfaction.",
+    "tr": "Uzun ilişkilerde de yoğun romantik sevginin (takıntılı kısmı olmadan) sürebildiğini ve bunun doyumla ilişkili olduğunu gösteren derleme."
+   }
+  },
+  {
+   "id": "agnew_1998",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "More committed partners think and speak in terms of \"we\"; a shared \"we\" grows with commitment.",
+    "tr": "Bağlılığı yüksek kişiler kendilerinden daha sık \"biz\" diye söz ediyor; ortak bir \"biz\" algısı bağlılıkla birlikte gelişiyor."
+   }
+  },
+  {
+   "id": "alea_2007",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Remembering and sharing relationship memories was linked to warmth and closeness toward the partner.",
+    "tr": "Ortak anıları hatırlamak ve paylaşmak, partnere duyulan sıcaklık ve yakınlık hissiyle ilişkiliydi."
+   }
+  },
+  {
+   "id": "algoe_2010",
+   "limits": {
+    "en": "A daily study of cohabiting couples; generalisability is limited.",
+    "tr": "Birlikte yaşayan çiftlerle günlük çalışma; genellenebilirlik sınırlı."
+   },
+   "shows": {
+    "en": "Gratitude for a partner's thoughtful act feeds the relationship in the following days.",
+    "tr": "Partnerin düşünceli bir davranışına duyulan minnet, sonraki günlerde ilişkiyi besliyor."
+   }
+  },
+  {
+   "id": "algoe_2012",
+   "limits": {
+    "en": "A theory and review paper, not a single experiment.",
+    "tr": "Bir kuram ve derleme makalesi; tek bir deneyin sonucu değil."
+   },
+   "shows": {
+    "en": "This theory paper describes gratitude as an emotion that helps us notice a good partner, remember their value and strengthen the bond.",
+    "tr": "Bu kuramsal makaleye göre minnet; iyi bir partneri fark etmeye, ona değer verdiğimizi hatırlamaya ve bağı güçlendirmeye yardım eden bir duygu."
+   }
+  },
+  {
+   "id": "aron_1997",
+   "limits": {
+    "en": "A short experiment with strangers; it does not show lasting effects in long relationships.",
+    "tr": "Yabancılarla yapılmış kısa bir deney; uzun ilişkilerde kalıcı etki göstermiyor."
+   },
+   "shows": {
+    "en": "Gradually more personal, mutual questions can raise closeness in a short time.",
+    "tr": "Giderek kişiselleşen, karşılıklı sorular kısa sürede yakınlık hissini artırabiliyor."
+   }
+  },
+  {
+   "id": "aron_2000",
+   "limits": {
+    "en": "Experimental effects were short-term.",
+    "tr": "Deneylerde etkiler kısa süreli görüldü."
+   },
+   "shows": {
+    "en": "Doing new and exciting things together is linked to relationship quality.",
+    "tr": "Birlikte yeni ve heyecanlı şeyler yapmak ilişki kalitesiyle bağlantılı."
+   }
+  },
+  {
+   "id": "aune_2002",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Playfulness and having fun together were linked to positive emotion and relationship satisfaction.",
+    "tr": "Romantik ilişkide oyunbazlık ve birlikte eğlenmek, olumlu duygular ve ilişki memnuniyetiyle ilişkiliydi."
+   }
+  },
+  {
+   "id": "bryant_2001",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Relationships with in-laws and tension from family were linked to changes in marital success.",
+    "tr": "Eşlerin birbirlerinin aileleriyle ilişkisi ve aileden gelen gerginlik, evlilik doyumundaki değişimle ilişkili bulundu."
+   }
+  },
+  {
+   "id": "byers_2005",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "In long-term relationships, relationship and sexual satisfaction changed together; communication quality related to both.",
+    "tr": "Uzun süreli ilişkilerde ilişki doyumu ve cinsel doyum birlikte değişti; iletişim kalitesi ikisiyle de ilişkiliydi."
+   }
+  },
+  {
+   "id": "carlson_2016",
+   "limits": {
+    "en": "US different-sex couples; generalize with care.",
+    "tr": "ABD’de kadın-erkek çiftlerle yapıldı; farklı ilişki türlerine genellemek dikkat ister."
+   },
+   "shows": {
+    "en": "Couples who shared housework fairly reported more relationship and sexual satisfaction.",
+    "tr": "Ev işlerini adil paylaşan çiftler ilişkilerinden ve cinsel yaşamlarından daha memnun olduğunu bildirdi."
+   }
+  },
+  {
+   "id": "collins_miller_1994",
+   "limits": {
+    "en": "It does not guarantee satisfaction on its own; causality is limited.",
+    "tr": "İlişki doyumunu tek başına garanti etmez; nedensellik sınırlı."
+   },
+   "shows": {
+    "en": "Self-disclosure and liking are consistently related.",
+    "tr": "Kendini açmak ile sevilmek arasında tutarlı bir ilişki var."
+   }
+  },
+  {
+   "id": "crespo_2008",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "The meaning couples gave their own rituals was linked to relationship quality and closeness.",
+    "tr": "Çiftlerin kendi ritüellerine verdikleri anlam, ilişki kalitesi ve yakınlıkla ilişkiliydi."
+   }
+  },
+  {
+   "id": "dandurand_2014",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "How jealousy is experienced relates to attachment anxiety and affects satisfaction in different ways.",
+    "tr": "Kıskançlığın nasıl yaşandığı bağlanma kaygısıyla ilişkili ve ilişki doyumunu farklı biçimlerde etkiliyor."
+   }
+  },
+  {
+   "id": "dew_2012",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Money disagreements predicted divorce more strongly than other disagreements.",
+    "tr": "Para konusundaki anlaşmazlıklar, diğer anlaşmazlık türlerine göre ayrılığı daha güçlü öngördü; parayı erken ve açık konuşmak önemli."
+   }
+  },
+  {
+   "id": "doss_2016",
+   "limits": {
+    "en": "An eight-hour programme; not the same as short daily questions.",
+    "tr": "Sekiz saatlik bir program; kısa günlük sorularla aynı şey değil."
+   },
+   "shows": {
+    "en": "A step-by-step online couple programme helped struggling couples.",
+    "tr": "Adım adım çevrimiçi bir çift programı zorlanan çiftlerde iyileşme sağladı."
+   }
+  },
+  {
+   "id": "driver_2004",
+   "limits": {
+    "en": "A small newlywed sample; generalize with care.",
+    "tr": "Küçük bir yeni evli örneklemi; farklı ilişki türlerine genellemek dikkat ister."
+   },
+   "shows": {
+    "en": "How often newlyweds turned toward each other’s small bids for attention was linked to more humor and warmth during conflict.",
+    "tr": "Yeni evli çiftlerin gündelik küçük ilgi çağrılarına karşılık verme sıklığı, tartışma sırasında da daha fazla mizah ve sıcaklık gösterebilmeleriyle ilişkiliydi."
+   }
+  },
+  {
+   "id": "feeney_2004",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Supporting a partner’s goals without interfering (being a \"secure base\") supported their goal pursuit and relationship satisfaction.",
+    "tr": "Partnerinin hedeflerini engellemeden, istekle desteklemek (\"güvenli üs\" olmak), kişinin hedeflerine yönelmesini ve ilişki doyumunu destekledi."
+   }
+  },
+  {
+   "id": "fiese_2002",
+   "limits": {
+    "en": "A review; most studies concern families with children.",
+    "tr": "Derleme; çoğu çalışma aileler ve çocuklar üzerine."
+   },
+   "shows": {
+    "en": "A review spanning half a century of research linking family routines and rituals to belonging and well-being.",
+    "tr": "Aile rutinleri ve ritüellerinin (birlikte yemek, kutlamalar) aidiyet ve iyi oluşla ilişkili olduğunu gösteren, yarım yüzyıllık araştırmayı toplayan bir derleme."
+   }
+  },
+  {
+   "id": "fincham_2004",
+   "limits": {
+    "en": "Forgiveness is not always appropriate; safety comes first where there is harm.",
+    "tr": "Affetmek her durumda uygun değildir; zarar veren davranışlarda güvenlik önce gelir."
+   },
+   "shows": {
+    "en": "A tendency to forgive was linked to resolving conflicts more constructively.",
+    "tr": "Partnerini affedebilme eğilimi, çatışmaları daha yapıcı çözebilmekle ilişkili bulundu; affetmek kırgınlığın konuşulabilmesine alan açıyor."
+   }
+  },
+  {
+   "id": "gable_2004",
+   "limits": {
+    "en": "Associative and short-term experimental findings.",
+    "tr": "İlişkilendirici ve kısa süreli deneysel bulgular."
+   },
+   "shows": {
+    "en": "Sharing good news and getting an eager response is good for the person and the relationship.",
+    "tr": "İyi bir haberi paylaşıp hevesli bir karşılık almak hem kişiye hem ilişkiye iyi geliyor."
+   }
+  },
+  {
+   "id": "gaunt_2006",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Examines how similarity in personality and values relates to marital satisfaction; personality similarity mattered more.",
+    "tr": "Kişilik ve değerlerdeki benzerliğin evlilik doyumuyla nasıl ilişkili olduğunu inceleyen çalışma; kişilik benzerliği daha belirleyiciydi."
+   }
+  },
+  {
+   "id": "gordon_2012",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "People who felt appreciated by their partner appreciated them more in return and were more committed; appreciation can become a mutual cycle.",
+    "tr": "Partnerinden takdir gördüğünü hisseden kişiler partnerine daha çok değer verdi ve ilişkiyi sürdürmeye daha istekliydi; takdir karşılıklı bir döngü kurabiliyor."
+   }
+  },
+  {
+   "id": "gottman_1998",
+   "limits": {
+    "en": "Couples from one time and country; not a prediction for any single couple.",
+    "tr": "Belirli bir dönem ve ülkedeki çiftlerle; tek tek çiftler için kehanet değildir."
+   },
+   "shows": {
+    "en": "How conflicts started, and whether attempts to soften tension were accepted, helped predict later marital outcomes.",
+    "tr": "Tartışmaların nasıl başladığı ve gerginliği yumuşatma girişimlerinin kabul edilmesi, evliliğin sonraki yıllarını öngörmede önemli bulundu."
+   }
+  },
+  {
+   "id": "hazan_1987",
+   "limits": {
+    "en": "An early survey study; attachment styles are not fixed categories.",
+    "tr": "Erken dönem bir anket çalışması; bağlanma stilleri sabit değildir."
+   },
+   "shows": {
+    "en": "A pioneering study proposing that adult romantic love can follow secure or anxious/avoidant attachment patterns.",
+    "tr": "Yetişkin romantik ilişkilerinin de bağlanma örüntülerine benzer biçimde güvenli ya da kaygılı/kaçınan yaşanabildiğini öne süren öncü çalışma."
+   }
+  },
+  {
+   "id": "jiang_2013",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Long-distance couples reported more disclosure and more positive views of each other, which supported intimacy.",
+    "tr": "Uzak mesafe çiftleri birbirlerine daha çok açıldıklarını ve partnerlerini daha olumlu gördüklerini bildirdi; bu da yakınlığı destekledi."
+   }
+  },
+  {
+   "id": "karney_1995",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "A review of how personal traits, stressful events and adaptation shape marital quality over time.",
+    "tr": "Evlilik kalitesini zaman içinde etkileyen kişisel özellikler, stresli olaylar ve uyum süreçlerini birlikte ele alan derleme."
+   }
+  },
+  {
+   "id": "kashdan_2004",
+   "limits": {
+    "en": "Short conversations between new acquaintances; apply to long relationships with care.",
+    "tr": "Tanışan kişilerle kısa sohbetler; uzun ilişkilere aktarım dikkat ister."
+   },
+   "shows": {
+    "en": "Conversations with more curious people produced more closeness; curious questions help connection.",
+    "tr": "Merak düzeyi yüksek kişilerle yapılan tanışma sohbetlerinde yakınlık hissi daha fazlaydı; meraklı sorular bağ kurmaya yardım ediyor."
+   }
+  },
+  {
+   "id": "kernova_2025",
+   "limits": {
+    "en": "Programmes differ widely and studies carry bias risk; not measured for Atcha.",
+    "tr": "Programlar çok farklı ve çalışmalarda yanlılık riski var; Atcha için ayrıca ölçülmedi."
+   },
+   "shows": {
+    "en": "Structured digital couple programmes are linked to a small-to-moderate rise in satisfaction.",
+    "tr": "Yapılandırılmış dijital çift programları ilişki doyumunda orta-küçük bir artışla ilişkili."
+   }
+  },
+  {
+   "id": "kumashiro_2008",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Balancing personal and relationship needs supports well-being; neglecting one prompts a search for balance.",
+    "tr": "Kişisel ihtiyaçlarla ilişki ihtiyaçları arasında denge kurmak iyi oluşu destekliyor; biri uzun süre ihmal edildiğinde denge arayışı başlıyor."
+   }
+  },
+  {
+   "id": "laurenceau_1998",
+   "limits": {
+    "en": "A daily-diary study; it does not measure an app's effect.",
+    "tr": "Günlük kayıt çalışması; bir uygulamanın etkisini ölçmüyor."
+   },
+   "shows": {
+    "en": "Closeness depends as much on feeling understood as on sharing.",
+    "tr": "Yakınlık, paylaşmak kadar karşı tarafın anlayışla karşılık verdiğini hissetmekle de ilgili."
+   }
+  },
+  {
+   "id": "maisel_2009",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Support helped when it was perceived as responsive; the same help perceived as unresponsive helped less.",
+    "tr": "Destek, ancak karşı taraf onu anlayışlı ve duyarlı bulduğunda iyi geldi; duyarsız algılanan yardımın faydası azaldı."
+   }
+  },
+  {
+   "id": "mallory_2022",
+   "limits": {
+    "en": "A correlational meta-analysis; it does not show causality.",
+    "tr": "Korelasyonel meta-analiz; nedensellik göstermez."
+   },
+   "shows": {
+    "en": "The quality of talking about intimacy matters more than how often.",
+    "tr": "Yakınlık hakkında konuşmanın niteliği, sıklığından daha önemli."
+   }
+  },
+  {
+   "id": "montesi_2011",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Talking openly about sex was linked to sexual and overall satisfaction beyond general communication.",
+    "tr": "Cinsellik hakkında açık konuşabilmek, genel iletişimden bağımsız olarak hem cinsel hem genel ilişki doyumuyla ilişkiliydi."
+   }
+  },
+  {
+   "id": "oselemis_2024",
+   "limits": {
+    "en": "Cross-sectional; it shows no cause and does not say what Turkish families are like.",
+    "tr": "Kesitsel çalışma; neden-sonuç göstermez ve 'Türk aileleri böyledir' demez."
+   },
+   "shows": {
+    "en": "In Turkish engaged and newly married people, family-of-origin functioning was linked to satisfaction.",
+    "tr": "Türkiye'de nişanlı ve yeni evli çiftlerde kök aile ilişkisi, ilişki doyumuyla bağlantılı bulundu."
+   }
+  },
+  {
+   "id": "papp_2009",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Money conflicts at home lasted longer, recurred more and were more tense than other topics.",
+    "tr": "Evdeki para tartışmaları diğer konulara göre daha uzun, tekrarlayan ve daha gergin seyretti."
+   }
+  },
+  {
+   "id": "proyer_2019",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Playful people and their partners reported higher relationship satisfaction.",
+    "tr": "Oyunbaz kişiler ve partnerleri daha yüksek ilişki doyumu bildirdi."
+   }
+  },
+  {
+   "id": "reis_2010",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Telling someone about a good event, and having them respond with interest, increased the event’s value and trust in the listener.",
+    "tr": "Güzel bir olayı anlatmak ve karşı tarafın ilgiyle karşılaması, olayın değerini ve karşıdakine duyulan güveni artırdı."
+   }
+  },
+  {
+   "id": "rusbult_2009",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Partners who support each other toward their ideal selves foster both personal growth and the relationship.",
+    "tr": "Partnerlerin birbirini olmak istediği kişiye doğru desteklemesi, hem kişisel gelişimi hem ilişkiyi destekliyor."
+   }
+  },
+  {
+   "id": "sened_2017",
+   "limits": {
+    "en": "So guessing games are not a relationship test; they are there for curiosity.",
+    "tr": "Bu yüzden tahmin oyunları bir ilişki testi değil, merak için var."
+   },
+   "shows": {
+    "en": "The link between reading your partner accurately and satisfaction is small.",
+    "tr": "Partnerini doğru tahmin etmek ile ilişki doyumu arasındaki bağ küçük."
+   }
+  },
+  {
+   "id": "simpson_2003",
+   "limits": {
+    "en": "A controlled interaction study; it does not generalise to every context.",
+    "tr": "Kontrollü etkileşim çalışması; her bağlama genellenemez."
+   },
+   "shows": {
+    "en": "On some topics, knowing every thought of your partner can lower closeness.",
+    "tr": "Bazı konularda partnerin her düşüncesini doğru bilmek yakınlığı azaltabiliyor."
+   }
+  },
+  {
+   "id": "slatcher_2010",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Couples who had a gradually deepening conversation with another couple felt closer to them and to each other.",
+    "tr": "Başka bir çiftle karşılıklı, giderek derinleşen sohbetler yapan çiftler hem o çifte hem de birbirlerine daha yakın hissetti."
+   }
+  },
+  {
+   "id": "sprecher_2004",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Self-disclosure and partner disclosure went together with satisfaction and love over time.",
+    "tr": "Kendini açmak ve partnerin açılması, zaman içinde ilişki doyumu ve sevgiyle birlikte seyretti."
+   }
+  },
+  {
+   "id": "stanley_2006",
+   "limits": {
+    "en": "Findings describe general tendencies; they do not promise the same result for every couple.",
+    "tr": "Bulgular genel eğilimleri gösterir; her çift için aynı sonucu vaat etmez."
+   },
+   "shows": {
+    "en": "Highlights the importance of deciding, rather than sliding, into big relationship steps.",
+    "tr": "Büyük adımlara kendiliğinden kayarak değil, bilinçli karar vererek geçmenin önemine dikkat çeken çalışma."
+   }
+  }
+ ]
+}

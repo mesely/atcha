@@ -401,6 +401,14 @@ for (const r of v107) {
     for (const l of ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk']) assert.ok(r.prompt[l], `${r.id}/${l}`);
   }
 }
+// Catalog names speak every language (game names, global packs, global duels).
+const untranslated = (await db.query(`
+  select 'game:' || id k from game_types where is_active and not title ?& array['es','pt-BR','de','fr','uk']
+  union all select 'pack:' || id from content_packs where is_active and locales is null
+    and not (title ?& array['es','pt-BR','de','fr','uk'] and description ?& array['es','pt-BR','de','fr','uk'])
+  union all select 'duel:' || id from duel_topics where is_active and locales is null
+    and not title ?& array['es','pt-BR','de','fr','uk']`)).rows.map((r) => r.k);
+assert.deepEqual(untranslated, [], 'catalog names in all languages');
 await db.exec(`update public.profiles set locale = 'tr' where id = '${B}'`);
 assert.equal(await leaks(couple), 0, 'a Turkish couple sees the whole catalogue');
 // A German couple is steered to questions written in German.
