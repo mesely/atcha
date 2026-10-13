@@ -61,7 +61,7 @@ void main() {
     tester,
   ) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: false));
-    expect(find.text('Bugünün etkinliklerini tamamladınız.'), findsNothing);
+    expect(find.text('Bugün üçünü de birlikte bitirdiniz.'), findsNothing);
     expect(find.text('Senin tarafın tamam, Hilal bekleniyor.'), findsOneWidget);
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
   });
@@ -70,7 +70,7 @@ void main() {
     tester,
   ) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: true));
-    expect(find.text('Bugünün etkinliklerini tamamladınız.'), findsOneWidget);
+    expect(find.text('Bugün üçünü de birlikte bitirdiniz.'), findsOneWidget);
     // The day's motivational line is gone; the link takes its place.
     expect(find.textContaining('yakınlığa yer açabilir'), findsNothing);
     final art = tester.widgetList<AtchaArt>(find.byType(AtchaArt)).toList();

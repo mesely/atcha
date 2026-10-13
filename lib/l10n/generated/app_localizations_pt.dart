@@ -4084,9 +4084,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get checkinChange => 'Mudar';
 
   @override
-  String get checkinHowAreWe => 'COMO A GENTE ESTÁ';
-
-  @override
   String checkinLeftRightPartnerWorth(String topic) {
     return 'À esquerda você, à direita seu par. Vale conversar sobre: “$topic”.';
   }
@@ -4142,7 +4139,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resultFoundCommonGroundThis =>
-      'Nesta rodada vocês se encontraram.';
+      'Nesta rodada vocês pensaram igual em tudo.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
@@ -4287,12 +4284,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get weeklyWeekTakesShapeHere =>
       'A semana de vocês ganha forma aqui quando vocês se conectarem.';
-
-  @override
-  String get weeklyByActivity => 'Por atividade';
-
-  @override
-  String get weeklyByTopic => 'Por tema';
 
   @override
   String get weeklyOurPastWeeks => 'Nossas semanas passadas';
@@ -4584,7 +4575,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get todaySummaryAllDone => 'Vocês concluíram as atividades de hoje.';
+  String get todaySummaryAllDone => 'Hoje vocês fizeram as três coisas juntos.';
 
   @override
   String todaySummaryWaitingFor(String name) {
@@ -4604,7 +4595,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get todaySummaryGame => 'O jogo está esperando vocês.';
 
   @override
-  String get todaySummaryQuizAndGame => 'Respondam o quiz e joguem o jogo.';
+  String get todaySummaryQuizAndGame =>
+      'O quiz e o jogo estão esperando por vocês.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
@@ -4756,8 +4748,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Vocês se conectaram em $count dias esta semana',
-      one: 'Vocês se conectaram em 1 dia esta semana',
+      other: 'Esta semana vocês responderam juntos em $count dias',
+      one: 'Esta semana vocês responderam juntos em 1 dia',
     );
     return '$_temp0';
   }
@@ -4767,7 +4759,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String rhythmDayMet(String day) {
-    return '$day: se conectaram';
+    return '$day: responderam juntos';
   }
 
   @override
@@ -4863,7 +4855,8 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get discussReplyHint => 'Toque e segure uma mensagem para responder.';
+  String get discussReplyHint =>
+      'Deslize uma mensagem para a direita para responder; toque e segure para mais.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4878,6 +4871,68 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get todayInviteStart => 'Hoje tem três coisinhas esperando por vocês.';
+
+  @override
+  String get duelBothChose => 'Vocês dois escolheram isto';
+
+  @override
+  String duelChampionRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Manteve o lugar por $count rodadas',
+      one: 'Manteve o lugar por 1 rodada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duelRunnersUp => 'Logo atrás';
+
+  @override
+  String get checkinTitle => 'Como estamos este mês?';
+
+  @override
+  String get checkinSkipped => 'Você pulou este mês. Ainda dá para preencher.';
+
+  @override
+  String get checkinFillAnyway => 'Preencher mesmo assim';
+
+  @override
+  String checkinPartnerDoneYourTurn(String partner) {
+    return '$partner já preencheu. Com o seu, os dois abrem lado a lado.';
+  }
+
+  @override
+  String get discussCopy => 'Copiar';
+
+  @override
+  String get discussCopied => 'Copiado';
+
+  @override
+  String get discussEdit => 'Editar';
+
+  @override
+  String get discussDelete => 'Apagar';
+
+  @override
+  String get discussDeleteTitle => 'Apagar esta mensagem?';
+
+  @override
+  String get discussDeleteBody =>
+      'Ela é apagada para vocês dois. Não dá para desfazer.';
+
+  @override
+  String get discussEditing => 'Editando sua mensagem';
+
+  @override
+  String get discussCancelEdit => 'Parar de editar';
+
+  @override
+  String get discussEdited => 'editada';
+
+  @override
+  String get discussMessageActions => 'Mensagem';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

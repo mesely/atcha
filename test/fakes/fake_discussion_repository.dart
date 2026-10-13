@@ -52,6 +52,28 @@ class FakeDiscussionRepository implements DiscussionRepository {
     DiscussionCursor? cursor,
     int limit = 30,
   }) async => rows;
+
+  /// Edits and deletes as the server sees them: your own messages only.
+  final edits = <(String, String)>[];
+  final deletes = <String>[];
+  bool failEdit = false;
+
+  @override
+  Future<DiscussionMessage> edit(String messageId, String body) async {
+    final at = messages.indexWhere((m) => m.id == messageId);
+    if (failEdit || at < 0 || !messages[at].mine) throw StateError('not_found');
+    edits.add((messageId, body));
+    return messages[at] = messages[at].edited(body);
+  }
+
+  @override
+  Future<void> delete(String messageId) async {
+    final at = messages.indexWhere((m) => m.id == messageId);
+    if (at < 0 || !messages[at].mine) throw StateError('not_found');
+    deletes.add(messageId);
+    messages.removeAt(at);
+  }
+
   @override
   Future<List<DiscussionMessage>> messagePage(
     String id, {

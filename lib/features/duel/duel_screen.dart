@@ -229,9 +229,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
       return AtchaPage(
         notice: _notice,
         children: [
-          AtchaPageTitle(
-            title: context.l10n.duelDuelWeek,
-          ),
+          AtchaPageTitle(title: context.l10n.duelDuelWeek),
           const SizedBox(height: AtchaSpace.x2l),
           const SkeletonBox(height: 280, radius: AtchaRadius.lgAll),
         ],
@@ -276,7 +274,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
         if (!m.started)
           _Lobby(match: m, partner: partner)
         else if (m.finished)
-          _Results(match: m)
+          _Results(match: m, people: people)
         else if (_agreed case (final agreedMatch, final side))
           _Round(
             match: agreedMatch,
@@ -461,8 +459,14 @@ class _DuelInviteButtonState extends ConsumerState<DuelInviteButton> {
     final cooling = until != null && until.isAfter(ref.read(clockProvider)());
     final partner = widget.partner;
     final label = cooling
-        ? (context.l10n.duelNotificationSent(partner, turkishCase(partner, TurkishCase.dative)))
-        : (context.l10n.duelInvite(partner, turkishCase(partner, TurkishCase.accusative)));
+        ? (context.l10n.duelNotificationSent(
+            partner,
+            turkishCase(partner, TurkishCase.dative),
+          ))
+        : (context.l10n.duelInvite(
+            partner,
+            turkishCase(partner, TurkishCase.accusative),
+          ));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -540,7 +544,11 @@ class _Round extends StatelessWidget {
     final status = agreed
         ? context.l10n.duelAgree
         : match.conflict && mine == match.myPick
-        ? context.l10n.duelDifferPickAgainUntil(label(match.myPick!), partner, label(match.partnerPick!))
+        ? context.l10n.duelDifferPickAgainUntil(
+            label(match.myPick!),
+            partner,
+            label(match.partnerPick!),
+          )
         : mine != null
         ? context.l10n.duelChoosing(partner)
         : match.partnerPicked
@@ -763,51 +771,127 @@ Widget _picker(String name, ImageProvider? image, {required bool me}) => Avatar(
   semanticLabel: name,
 );
 
+/// The week's result: the one option you both kept choosing, with both of
+/// your photos on it (the bracket only moves when you agree, so the winner
+/// is always a shared pick), how long it held its place, and the four that
+/// came closest. One glass card; no confetti, no score.
 class _Results extends StatelessWidget {
-  const _Results({required this.match});
+  const _Results({required this.match, required this.people});
 
   final DuelMatch match;
+  final _People people;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
+    final l10n = context.l10n;
     final p = match.state!;
     final options = match.optionsIn(
       Localizations.localeOf(context).toLanguageTag(),
     );
+    final held = p.wins[p.champion] ?? 0;
+    final runnersUp = p.top(5).skip(1).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GlassSurface(
-          padding: const EdgeInsets.all(AtchaSpace.lg),
+          key: const ValueKey('duel-results'),
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.lg,
+            AtchaSpace.xl,
+            AtchaSpace.lg,
+            AtchaSpace.lg,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                context.l10n.duelSharedChampion,
-                style: type.caption.copyWith(color: colors.textTertiary),
-              ),
-              const SizedBox(height: AtchaSpace.xs),
-              Text(
-                options[p.champion],
-                style: type.title1.copyWith(color: colors.textPrimary),
+              Eyebrow(l10n.duelSharedChampion, color: colors.rose),
+              const SizedBox(height: AtchaSpace.md),
+              Semantics(
+                header: true,
+                child: Text(
+                  options[p.champion],
+                  key: const ValueKey('duel-champion'),
+                  style: type.title1.copyWith(color: colors.textPrimary),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
               ),
               const SizedBox(height: AtchaSpace.md),
-              for (final (i, o) in p.top(5).skip(1).indexed)
-                Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.xxs),
-                  child: Text(
-                    '${i + 2}. ${options[o]}',
-                    style: type.subhead.copyWith(color: colors.textSecondary),
+              // Both photos on the winner: the pick was yours together.
+              Row(
+                children: [
+                  SizedBox(
+                    width: 28 + 20,
+                    height: 28,
+                    child: Stack(
+                      children: [
+                        _picker(people.me, people.myImage, me: true),
+                        Positioned(
+                          left: 20,
+                          child: _picker(
+                            people.partner,
+                            people.partnerImage,
+                            me: false,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  Expanded(
+                    child: Text(
+                      held > 0
+                          ? '${l10n.duelBothChose} · ${l10n.duelChampionRounds(held)}'
+                          : l10n.duelBothChose,
+                      style: type.footnote.copyWith(
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (runnersUp.isNotEmpty) ...[
+                const SizedBox(height: AtchaSpace.xl),
+                Divider(height: 1, color: context.veil(0.08)),
+                const SizedBox(height: AtchaSpace.lg),
+                Eyebrow(l10n.duelRunnersUp),
+                const SizedBox(height: AtchaSpace.sm),
+                for (final (i, o) in runnersUp.indexed)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AtchaSpace.xs,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: AtchaSpace.xl,
+                          child: Text(
+                            '${i + 2}',
+                            style: type
+                                .tabular(type.subhead)
+                                .copyWith(color: colors.textTertiary),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            options[o],
+                            style: type.subhead.copyWith(
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             ],
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
         Text(
-          context.l10n.duelNewDuelArrivesOn,
+          l10n.duelNewDuelArrivesOn,
           textAlign: TextAlign.center,
           style: type.caption.copyWith(color: colors.textTertiary),
         ),

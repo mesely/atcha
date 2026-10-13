@@ -4005,9 +4005,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get checkinChange => 'Değiştir';
 
   @override
-  String get checkinHowAreWe => 'BU AY NASILIZ';
-
-  @override
   String checkinLeftRightPartnerWorth(String topic) {
     return 'Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “$topic”.';
   }
@@ -4050,8 +4047,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultAnswersAreReady => 'Senin cevapların hazır.';
 
   @override
-  String get resultFoundCommonGroundThis =>
-      'Bu turda aynı yerlerde buluştunuz.';
+  String get resultFoundCommonGroundThis => 'Bu turda hep aynı yerdeydiniz.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
@@ -4189,12 +4185,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get weeklyWeekTakesShapeHere =>
       'Eşleştiğinizde haftanız burada birlikte şekillenecek.';
-
-  @override
-  String get weeklyByActivity => 'Etkinlik bazlı uyum';
-
-  @override
-  String get weeklyByTopic => 'Konu bazlı uyum';
 
   @override
   String get weeklyOurPastWeeks => 'Geçmiş haftalarımız';
@@ -4440,7 +4430,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get todaySummaryAllDone => 'Bugünün etkinliklerini tamamladınız.';
+  String get todaySummaryAllDone => 'Bugün üçünü de birlikte bitirdiniz.';
 
   @override
   String todaySummaryWaitingFor(String name) {
@@ -4460,7 +4450,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todaySummaryGame => 'Oyun sizi bekliyor.';
 
   @override
-  String get todaySummaryQuizAndGame => 'Quiz ve oyunu cevaplayın.';
+  String get todaySummaryQuizAndGame => 'Quiz ve oyun sizi bekliyor.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
@@ -4603,7 +4593,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String rhythmDays(int count) {
-    return 'Bu hafta $count gün buluştunuz';
+    return 'Bu hafta $count gün birlikte cevapladınız';
   }
 
   @override
@@ -4611,7 +4601,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String rhythmDayMet(String day) {
-    return '$day: buluştunuz';
+    return '$day: birlikte cevapladınız';
   }
 
   @override
@@ -4700,7 +4690,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussReplyHint =>
-      'Bir mesajı yanıtlamak için üzerine basılı tut.';
+      'Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4715,4 +4705,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayInviteStart => 'Bugün sizi üç küçük şey bekliyor.';
+
+  @override
+  String get duelBothChose => 'İkiniz de bunu seçtiniz';
+
+  @override
+  String duelChampionRounds(int count) {
+    return '$count tur boyunca yerini korudu';
+  }
+
+  @override
+  String get duelRunnersUp => 'Hemen ardından';
+
+  @override
+  String get checkinTitle => 'Bu ay nasılız?';
+
+  @override
+  String get checkinSkipped => 'Bu ayı geçtin. İstersen yine doldurabilirsin.';
+
+  @override
+  String get checkinFillAnyway => 'Yine de doldur';
+
+  @override
+  String checkinPartnerDoneYourTurn(String partner) {
+    return '$partner doldurdu. Seninki de gelince yan yana açılır.';
+  }
+
+  @override
+  String get discussCopy => 'Kopyala';
+
+  @override
+  String get discussCopied => 'Kopyalandı';
+
+  @override
+  String get discussEdit => 'Düzenle';
+
+  @override
+  String get discussDelete => 'Sil';
+
+  @override
+  String get discussDeleteTitle => 'Bu mesaj silinsin mi?';
+
+  @override
+  String get discussDeleteBody => 'İkiniz için de silinir. Geri alınamaz.';
+
+  @override
+  String get discussEditing => 'Mesajını düzenliyorsun';
+
+  @override
+  String get discussCancelEdit => 'Düzenlemeyi bırak';
+
+  @override
+  String get discussEdited => 'düzenlendi';
+
+  @override
+  String get discussMessageActions => 'Mesaj';
 }

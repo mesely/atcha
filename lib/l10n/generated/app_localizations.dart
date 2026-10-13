@@ -6577,12 +6577,6 @@ abstract class AppLocalizations {
   /// **'Değiştir'**
   String get checkinChange;
 
-  /// No description provided for @checkinHowAreWe.
-  ///
-  /// In tr, this message translates to:
-  /// **'BU AY NASILIZ'**
-  String get checkinHowAreWe;
-
   /// No description provided for @checkinLeftRightPartnerWorth.
   ///
   /// In tr, this message translates to:
@@ -6658,7 +6652,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultFoundCommonGroundThis.
   ///
   /// In tr, this message translates to:
-  /// **'Bu turda aynı yerlerde buluştunuz.'**
+  /// **'Bu turda hep aynı yerdeydiniz.'**
   String get resultFoundCommonGroundThis;
 
   /// No description provided for @resultDifferentPerspectivesCanOpen.
@@ -6894,18 +6888,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Eşleştiğinizde haftanız burada birlikte şekillenecek.'**
   String get weeklyWeekTakesShapeHere;
-
-  /// No description provided for @weeklyByActivity.
-  ///
-  /// In tr, this message translates to:
-  /// **'Etkinlik bazlı uyum'**
-  String get weeklyByActivity;
-
-  /// No description provided for @weeklyByTopic.
-  ///
-  /// In tr, this message translates to:
-  /// **'Konu bazlı uyum'**
-  String get weeklyByTopic;
 
   /// No description provided for @weeklyOurPastWeeks.
   ///
@@ -7330,7 +7312,7 @@ abstract class AppLocalizations {
   /// No description provided for @todaySummaryAllDone.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün etkinliklerini tamamladınız.'**
+  /// **'Bugün üçünü de birlikte bitirdiniz.'**
   String get todaySummaryAllDone;
 
   /// No description provided for @todaySummaryWaitingFor.
@@ -7366,7 +7348,7 @@ abstract class AppLocalizations {
   /// No description provided for @todaySummaryQuizAndGame.
   ///
   /// In tr, this message translates to:
-  /// **'Quiz ve oyunu cevaplayın.'**
+  /// **'Quiz ve oyun sizi bekliyor.'**
   String get todaySummaryQuizAndGame;
 
   /// No description provided for @todaySummaryQuestionAndQuiz.
@@ -7599,7 +7581,7 @@ abstract class AppLocalizations {
   /// No description provided for @rhythmDays.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hafta {count} gün buluştunuz'**
+  /// **'Bu hafta {count} gün birlikte cevapladınız'**
   String rhythmDays(int count);
 
   /// No description provided for @rhythmFresh.
@@ -7611,7 +7593,7 @@ abstract class AppLocalizations {
   /// No description provided for @rhythmDayMet.
   ///
   /// In tr, this message translates to:
-  /// **'{day}: buluştunuz'**
+  /// **'{day}: birlikte cevapladınız'**
   String rhythmDayMet(String day);
 
   /// No description provided for @rhythmDayQuiet.
@@ -7743,7 +7725,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussReplyHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bir mesajı yanıtlamak için üzerine basılı tut.'**
+  /// **'Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.'**
   String get discussReplyHint;
 
   /// No description provided for @todayUnreadMessages.
@@ -7757,6 +7739,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugün sizi üç küçük şey bekliyor.'**
   String get todayInviteStart;
+
+  /// No description provided for @duelBothChose.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de bunu seçtiniz'**
+  String get duelBothChose;
+
+  /// No description provided for @duelChampionRounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tur boyunca yerini korudu'**
+  String duelChampionRounds(int count);
+
+  /// No description provided for @duelRunnersUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hemen ardından'**
+  String get duelRunnersUp;
+
+  /// No description provided for @checkinTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay nasılız?'**
+  String get checkinTitle;
+
+  /// No description provided for @checkinSkipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayı geçtin. İstersen yine doldurabilirsin.'**
+  String get checkinSkipped;
+
+  /// No description provided for @checkinFillAnyway.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yine de doldur'**
+  String get checkinFillAnyway;
+
+  /// No description provided for @checkinPartnerDoneYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} doldurdu. Seninki de gelince yan yana açılır.'**
+  String checkinPartnerDoneYourTurn(String partner);
+
+  /// No description provided for @discussCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get discussCopy;
+
+  /// No description provided for @discussCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyalandı'**
+  String get discussCopied;
+
+  /// No description provided for @discussEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get discussEdit;
+
+  /// No description provided for @discussDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get discussDelete;
+
+  /// No description provided for @discussDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu mesaj silinsin mi?'**
+  String get discussDeleteTitle;
+
+  /// No description provided for @discussDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için de silinir. Geri alınamaz.'**
+  String get discussDeleteBody;
+
+  /// No description provided for @discussEditing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajını düzenliyorsun'**
+  String get discussEditing;
+
+  /// No description provided for @discussCancelEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlemeyi bırak'**
+  String get discussCancelEdit;
+
+  /// No description provided for @discussEdited.
+  ///
+  /// In tr, this message translates to:
+  /// **'düzenlendi'**
+  String get discussEdited;
+
+  /// No description provided for @discussMessageActions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj'**
+  String get discussMessageActions;
 }
 
 class _AppLocalizationsDelegate

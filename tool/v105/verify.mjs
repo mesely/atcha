@@ -432,8 +432,39 @@ assert.ok(deQ.has_de, 'a de couple gets a question written in German');
 await assert.rejects(session(B, other), 'couple isolation');
 await assert.rejects(as(B, `select count(*) from activities`), /permission denied/);
 
+step = '1.0.7 lock: edit and delete your own message';
+// ── Your own message only; a reply keeps its place; cascades still work ──
+await db.exec(`update public.profiles set locale = 'tr' where id in ('${D}', '${E}')`);
+// A thread opens once you have answered the round: both finish `mixed`.
+for (const it of (await session(A, mixed)).items.slice(1)) {
+  await answer(A, it.id, { choice: it.options[0].id });
+  await answer(B, it.id, { choice: it.options[1].id });
+}
+const talk = mixed;
+const say = (u, body, reply = null) =>
+  one(u, 'select public.send_rich_message($1, null, $2, $3, $4) m', [talk, body, cid(), reply]);
+const m1 = await say(A, 'İlk mesaj');
+const m2 = await say(B, 'Cevap', m1.id);
+const edited = await one(A, 'select public.edit_message($1, $2) m', [m1.id, ' İlk mesaj, düzeltildi ']);
+assert.equal(edited.body, 'İlk mesaj, düzeltildi');
+assert.ok(edited.edited_at, 'an edit is marked');
+assert.equal(edited.mine, true);
+await assert.rejects(one(B, 'select public.edit_message($1, $2) m', [m1.id, 'x']), /not_found/, 'never your partner\'s');
+await assert.rejects(one(B, 'select public.delete_message($1) m', [m1.id]), /not_found/);
+await assert.rejects(one(D, 'select public.delete_message($1) m', [m1.id]), /not_found/, 'never another couple\'s');
+await assert.rejects(one(A, 'select public.edit_message($1, $2) m', [m1.id, '   ']), /invalid_request/);
+await assert.rejects(as(A, `update discussion_messages set body = 'x' where id = $1`, [m1.id]), /permission denied/);
+assert.equal(await one(A, 'select public.delete_message($1) m', [m1.id]), true);
+const after = (await db.query('select reply_to, body from discussion_messages where id = $1', [m2.id])).rows[0];
+assert.equal(after.reply_to, null, 'a reply loses its quote, keeps its place');
+assert.equal(after.body, 'Cevap');
+assert.equal((await db.query('select count(*)::int n from discussion_messages where id = $1', [m1.id])).rows[0].n, 0);
+// Messages go with their activity, the change trigger never blocks that.
+await db.exec(`delete from activities where id = '${talk}'`);
+assert.equal((await db.query('select count(*)::int n from discussion_messages where id = $1', [m2.id])).rows[0].n, 0);
+
 await db.close();
 await fs.rm(dataDir, { recursive: true, force: true });
 console.log('1.0.5 backend: daily order/rounds, hearts 1–5, ranking, Tahmin Et targets, Bizim Quizimiz keys,',
   'duel picks shown live, monthly hearts, Geçmiş, one-phone rounds, identity/stages, seasons, locked covers,',
-  'shared memory editing, duel invites, custom Kaç Kalp?/Sırala, 1.0.6 discussion_history and 1.0.7 languages passed.');
+  'shared memory editing, duel invites, custom Kaç Kalp?/Sırala, 1.0.6 discussion_history, 1.0.7 languages and message edit/delete passed.');

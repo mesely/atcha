@@ -4147,9 +4147,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get checkinChange => 'Змінити';
 
   @override
-  String get checkinHowAreWe => 'ЯК МИ';
-
-  @override
   String checkinLeftRightPartnerWorth(String topic) {
     return 'Ліворуч ти, праворуч твоя половинка. Варто поговорити про: «$topic».';
   }
@@ -4208,7 +4205,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resultAnswersAreReady => 'Твої відповіді готові.';
 
   @override
-  String get resultFoundCommonGroundThis => 'У цьому раунді ви зійшлися.';
+  String get resultFoundCommonGroundThis =>
+      'У цьому раунді ви думали однаково.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
@@ -4354,12 +4352,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get weeklyWeekTakesShapeHere =>
       'Ваш тиждень набуде форми тут, щойно ви з’єднаєтеся.';
-
-  @override
-  String get weeklyByActivity => 'За активністю';
-
-  @override
-  String get weeklyByTopic => 'За темою';
 
   @override
   String get weeklyOurPastWeeks => 'Наші минулі тижні';
@@ -4654,7 +4646,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get todaySummaryAllDone => 'Ви завершили сьогоднішні активності.';
+  String get todaySummaryAllDone => 'Сьогодні ви разом зробили всі три.';
 
   @override
   String todaySummaryWaitingFor(String name) {
@@ -4674,8 +4666,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get todaySummaryGame => 'Гра чекає на вас.';
 
   @override
-  String get todaySummaryQuizAndGame =>
-      'Відповідайте на квіз і зіграйте в гру.';
+  String get todaySummaryQuizAndGame => 'На вас чекають квіз і гра.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
@@ -4817,7 +4808,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String rhythmDays(int count) {
-    return 'Днів разом цього тижня: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Цього тижня ви відповідали разом $count дня',
+      many: 'Цього тижня ви відповідали разом $count днів',
+      few: 'Цього тижня ви відповідали разом $count дні',
+      one: 'Цього тижня ви відповідали разом $count день',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4825,7 +4824,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String rhythmDayMet(String day) {
-    return '$day: разом';
+    return '$day: відповідали разом';
   }
 
   @override
@@ -4915,7 +4914,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discussReplyHint =>
-      'Натисни й утримуй повідомлення, щоб відповісти на нього.';
+      'Проведи повідомлення праворуч, щоб відповісти; утримуй для інших дій.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4932,4 +4931,69 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get todayInviteStart => 'Сьогодні на вас чекають три маленькі речі.';
+
+  @override
+  String get duelBothChose => 'Ви обоє обрали це';
+
+  @override
+  String duelChampionRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Тримав першість $count раунду',
+      many: 'Тримав першість $count раундів',
+      few: 'Тримав першість $count раунди',
+      one: 'Тримав першість $count раунд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duelRunnersUp => 'Слідом';
+
+  @override
+  String get checkinTitle => 'Як ми цього місяця?';
+
+  @override
+  String get checkinSkipped =>
+      'Ти пропустив(-ла) цей місяць. Ще можна заповнити.';
+
+  @override
+  String get checkinFillAnyway => 'Усе ж заповнити';
+
+  @override
+  String checkinPartnerDoneYourTurn(String partner) {
+    return '$partner: заповнено. Щойно заповниш ти, відповіді відкриються поруч.';
+  }
+
+  @override
+  String get discussCopy => 'Копіювати';
+
+  @override
+  String get discussCopied => 'Скопійовано';
+
+  @override
+  String get discussEdit => 'Редагувати';
+
+  @override
+  String get discussDelete => 'Видалити';
+
+  @override
+  String get discussDeleteTitle => 'Видалити це повідомлення?';
+
+  @override
+  String get discussDeleteBody =>
+      'Його буде видалено для вас обох. Це не можна скасувати.';
+
+  @override
+  String get discussEditing => 'Редагування повідомлення';
+
+  @override
+  String get discussCancelEdit => 'Скасувати редагування';
+
+  @override
+  String get discussEdited => 'змінено';
+
+  @override
+  String get discussMessageActions => 'Повідомлення';
 }

@@ -150,7 +150,7 @@ void main() {
     );
     const all = [TodayStep.both, TodayStep.both, TodayStep.both];
     expect(todayAllDone(all), isTrue);
-    expect(todaySummary(all), 'Bugünün etkinliklerini tamamladınız.');
+    expect(todaySummary(all), 'Bugün üçünü de birlikte bitirdiniz.');
   });
 
   test('Today art follows the topic, inside one pool', () {

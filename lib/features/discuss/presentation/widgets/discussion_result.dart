@@ -5,6 +5,7 @@ import '../../../../design/design.dart';
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/presentation/play_format.dart' show personalizePrompt;
 import '../../../question/domain/activity_item.dart';
+import '../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../question/presentation/widgets/strengthen_link.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
@@ -143,6 +144,7 @@ class _SingleResult extends StatelessWidget {
     final mine = _AnswerCard(
       name: context.l10n.you,
       partner: false,
+      hearts: _hearts(item, entry.mine),
       text: entry.mine == null
           ? null
           : discussionAnswerText(
@@ -158,6 +160,7 @@ class _SingleResult extends StatelessWidget {
     final theirs = _AnswerCard(
       name: partnerName,
       partner: true,
+      hearts: _hearts(item, entry.partner),
       text: entry.partner == null
           ? null
           : discussionAnswerText(
@@ -211,6 +214,7 @@ class _AnswerCard extends StatelessWidget {
     required this.text,
     required this.short,
     this.waitingLabel,
+    this.hearts,
   });
 
   final String name;
@@ -218,6 +222,9 @@ class _AnswerCard extends StatelessWidget {
   final String? text;
   final bool short;
   final String? waitingLabel;
+
+  /// A Kaç Kalp? answer: shown as the hearts, not as words.
+  final int? hearts;
 
   @override
   Widget build(BuildContext context) {
@@ -272,6 +279,11 @@ class _AnswerCard extends StatelessWidget {
                   ),
                 ),
               ],
+            )
+          else if (hearts != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.xxs),
+              child: HeartsAnswer(value: hearts!, size: 26),
             )
           else
             Text(
@@ -397,11 +409,13 @@ class _RoundRow extends StatelessWidget {
               _Pick(
                 name: l10n.you,
                 text: say(entry.mine, mine: true),
+                hearts: _hearts(item, entry.mine),
                 partner: false,
               ),
               _Pick(
                 name: partnerName,
                 text: say(entry.partner, mine: false),
+                hearts: _hearts(item, entry.partner),
                 partner: true,
                 pending: l10n.discussPartnerPendingShort,
               ),
@@ -499,12 +513,14 @@ class _Pick extends StatelessWidget {
     required this.text,
     required this.partner,
     this.pending,
+    this.hearts,
   });
 
   final String name;
   final String? text;
   final bool partner;
   final String? pending;
+  final int? hearts;
 
   @override
   Widget build(BuildContext context) {
@@ -524,29 +540,50 @@ class _Pick extends StatelessWidget {
             ? colors.blush
             : colors.paperHighlight,
       ),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(
-              text: '$name  ',
-              style: type.caption.copyWith(
-                fontWeight: FontWeight.w600,
-                color: waiting
-                    ? colors.textTertiary
-                    : partner
-                    ? colors.partnerOnPaper
-                    : colors.onPaperSecondary,
+      child: hearts != null && !waiting
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  name,
+                  style: type.caption.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: partner
+                        ? colors.partnerOnPaper
+                        : colors.onPaperSecondary,
+                  ),
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                HeartsAnswer(value: hearts!, size: 18),
+              ],
+            )
+          : Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$name  ',
+                    style: type.caption.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: waiting
+                          ? colors.textTertiary
+                          : partner
+                          ? colors.partnerOnPaper
+                          : colors.onPaperSecondary,
+                    ),
+                  ),
+                  TextSpan(
+                    text: text ?? pending ?? '',
+                    style: type.subhead.copyWith(
+                      color: waiting ? colors.textSecondary : colors.onPaper,
+                    ),
+                  ),
+                ],
               ),
             ),
-            TextSpan(
-              text: text ?? pending ?? '',
-              style: type.subhead.copyWith(
-                color: waiting ? colors.textSecondary : colors.onPaper,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
+
+/// The hearts of a Kaç Kalp? answer, or null for any other answer.
+int? _hearts(ActivityItem item, AnswerValue? value) =>
+    item.hearts && value is ScaleAnswer ? value.value : null;

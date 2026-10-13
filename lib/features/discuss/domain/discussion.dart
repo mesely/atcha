@@ -157,6 +157,7 @@ class DiscussionMessage {
     required this.mine,
     this.status = MessageStatus.sent,
     this.replyTo,
+    this.editedAt,
   });
 
   factory DiscussionMessage.fromJson(Map<String, Object?> json) =>
@@ -174,6 +175,7 @@ class DiscussionMessage {
             DateTime.now(),
         mine: json['mine'] == true,
         replyTo: MessageQuote.fromJson(json['reply_to']),
+        editedAt: DateTime.tryParse(json['edited_at'] as String? ?? ''),
       );
 
   final String id;
@@ -188,16 +190,34 @@ class DiscussionMessage {
   /// The message this one answers, if any.
   final MessageQuote? replyTo;
 
-  DiscussionMessage withStatus(MessageStatus status) => DiscussionMessage(
+  /// When its author last changed the text; null if never.
+  final DateTime? editedAt;
+
+  DiscussionMessage withStatus(MessageStatus status) => _copy(status: status);
+
+  /// The same message with new text, marked edited.
+  DiscussionMessage edited(String body, {DateTime? at}) =>
+      _copy(body: body, editedAt: at ?? DateTime.now());
+
+  /// Without its quote (the quoted message was deleted).
+  DiscussionMessage withoutQuote() => _copy(dropQuote: true);
+
+  DiscussionMessage _copy({
+    MessageStatus? status,
+    String? body,
+    DateTime? editedAt,
+    bool dropQuote = false,
+  }) => DiscussionMessage(
     id: id,
     activityId: activityId,
     userId: userId,
-    body: body,
+    body: body ?? this.body,
     clientId: clientId,
     createdAt: createdAt,
     mine: mine,
-    status: status,
-    replyTo: replyTo,
+    status: status ?? this.status,
+    replyTo: dropQuote ? null : replyTo,
+    editedAt: editedAt ?? this.editedAt,
   );
 }
 

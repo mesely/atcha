@@ -9,8 +9,8 @@ import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../data/typing_channel.dart';
-import '../../domain/discussion.dart';
 import '../discussion_providers.dart';
+import '../thread_actions.dart';
 
 import 'message_thread.dart';
 
@@ -27,7 +27,7 @@ class ContextualConversation extends ConsumerStatefulWidget {
 }
 
 class _ContextualConversationState extends ConsumerState<ContextualConversation>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, ThreadActions<ContextualConversation> {
   final _input = TextEditingController();
   final _focus = FocusNode();
   Timer? _poll;
@@ -37,13 +37,12 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   StreamSubscription<bool>? _typingSub;
   bool _partnerTyping = false;
 
-  /// The message being answered (press and hold on it), or null.
-  DiscussionMessage? _replyTo;
-
-  void _reply(DiscussionMessage message) {
-    setState(() => _replyTo = message);
-    _focus.requestFocus();
-  }
+  @override
+  TextEditingController get threadInput => _input;
+  @override
+  FocusNode get threadFocus => _focus;
+  @override
+  DiscussionController get threadController => _controller;
 
   DateTime _lastPing = DateTime.fromMillisecondsSinceEpoch(0);
 
@@ -123,14 +122,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   }
 
   Future<void> _send() async {
-    final body = _input.text;
-    if (body.trim().isEmpty) return;
-    _input.clear();
-    unawaited(AtchaHaptics.light());
-    final replyTo = _replyTo;
-    setState(() => _replyTo = null);
-    await _controller.send(body, replyTo: replyTo);
-    if (mounted) _revealInput();
+    if (await submitCompose() && mounted) _revealInput();
   }
 
   Future<void> _toggle(String emoji, bool on) async {
@@ -236,7 +228,9 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
             onPressed: _older ? null : _loadOlder,
           ),
         MessageThread(
-          onReply: _reply,
+          onReply: reply,
+          onEdit: edit,
+          onDelete: (m) => unawaited(delete(m)),
           myUserId: ref.watch(sessionProvider).value?.userId,
           messages: detail.messages,
           myName: myName,
@@ -256,11 +250,10 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
         MessageComposer(
           controller: _input,
           focusNode: _focus,
-          replyingTo: _replyTo == null
-              ? null
-              : l10n.discussReplyingTo(_replyTo!.mine ? myName : partnerName),
-          replySnippet: _replyTo?.body,
-          onCancelReply: () => setState(() => _replyTo = null),
+          replyingTo: composeTitle(myName, partnerName),
+          replySnippet: composeSnippet,
+          editing: editing != null,
+          onCancelReply: cancelCompose,
           hint: l10n.messageComposerHint,
           embedded: true,
           onSend: () => unawaited(_send()),

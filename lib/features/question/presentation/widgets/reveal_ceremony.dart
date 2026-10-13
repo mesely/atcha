@@ -193,12 +193,17 @@ class VoiceCard extends StatelessWidget {
     required this.role,
     required this.text,
     this.short = false,
+    this.visual,
   });
 
   final String name;
   final String label;
   final AvatarRole role;
   final String text;
+
+  /// Shown instead of [text] when the answer is a picture (Kaç Kalp?'s
+  /// hearts); it carries its own semantics.
+  final Widget? visual;
 
   /// A pick (option, scale, person): set large; text reads as a quote.
   final bool short;
@@ -238,7 +243,11 @@ class VoiceCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  SessionAvatar(initial: name, role: role, size: AtchaSpace.x2l),
+                  SessionAvatar(
+                    initial: name,
+                    role: role,
+                    size: AtchaSpace.x2l,
+                  ),
                   const SizedBox(width: AtchaSpace.sm),
                   Expanded(
                     child: Text(
@@ -253,12 +262,13 @@ class VoiceCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: short ? AtchaSpace.lg : AtchaSpace.md),
-              Text(
-                text,
-                style: (short ? type.title3 : type.quote).copyWith(
-                  color: colors.onPaper,
-                ),
-              ),
+              visual ??
+                  Text(
+                    text,
+                    style: (short ? type.title3 : type.quote).copyWith(
+                      color: colors.onPaper,
+                    ),
+                  ),
             ],
           ),
         ),

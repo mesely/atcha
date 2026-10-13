@@ -11,7 +11,7 @@ void main() {
   test('one natural summary for every remaining combination', () {
     expect(
       todaySummary([TodayStep.both, TodayStep.open, TodayStep.open]),
-      'Quiz ve oyunu cevaplayın.',
+      'Quiz ve oyun sizi bekliyor.',
     );
     expect(
       todaySummary([TodayStep.mine, TodayStep.both, TodayStep.open]),
@@ -19,7 +19,7 @@ void main() {
     );
     expect(
       todaySummary([TodayStep.both, TodayStep.both, TodayStep.both]),
-      'Bugünün etkinliklerini tamamladınız.',
+      'Bugün üçünü de birlikte bitirdiniz.',
     );
     // All three open: a warm invitation, not a list of what is left.
     expect(

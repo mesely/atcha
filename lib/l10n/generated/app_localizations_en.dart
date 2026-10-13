@@ -4053,9 +4053,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkinChange => 'Change';
 
   @override
-  String get checkinHowAreWe => 'HOW ARE WE';
-
-  @override
   String checkinLeftRightPartnerWorth(String topic) {
     return 'Left: you, right: your partner. Worth talking about: “$topic”.';
   }
@@ -4111,7 +4108,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultFoundCommonGroundThis =>
-      'You found common ground this round.';
+      'You were on the same page all round.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
@@ -4255,12 +4252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weeklyWeekTakesShapeHere =>
       'Your week takes shape here once you connect.';
-
-  @override
-  String get weeklyByActivity => 'By activity';
-
-  @override
-  String get weeklyByTopic => 'By topic';
 
   @override
   String get weeklyOurPastWeeks => 'Our past weeks';
@@ -4548,7 +4539,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todaySummaryAllDone => 'You finished today\'s activities.';
+  String get todaySummaryAllDone => 'You did all three together today.';
 
   @override
   String todaySummaryWaitingFor(String name) {
@@ -4568,7 +4559,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todaySummaryGame => 'The game is waiting for you.';
 
   @override
-  String get todaySummaryQuizAndGame => 'Answer the quiz and play the game.';
+  String get todaySummaryQuizAndGame =>
+      'The quiz and the game are waiting for you.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
@@ -4720,8 +4712,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You connected on $count days this week',
-      one: 'You connected on 1 day this week',
+      other: 'You answered together on $count days this week',
+      one: 'You answered together on 1 day this week',
     );
     return '$_temp0';
   }
@@ -4731,7 +4723,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rhythmDayMet(String day) {
-    return '$day: connected';
+    return '$day: answered together';
   }
 
   @override
@@ -4827,7 +4819,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get discussReplyHint => 'Press and hold a message to reply to it.';
+  String get discussReplyHint =>
+      'Swipe a message right to reply; press and hold for more.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4843,4 +4836,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get todayInviteStart =>
       'Three small things are waiting for you two today.';
+
+  @override
+  String get duelBothChose => 'You both chose this';
+
+  @override
+  String duelChampionRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Held its place for $count rounds',
+      one: 'Held its place for 1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duelRunnersUp => 'Close behind';
+
+  @override
+  String get checkinTitle => 'How are we this month?';
+
+  @override
+  String get checkinSkipped =>
+      'You skipped this month. You can still fill it in.';
+
+  @override
+  String get checkinFillAnyway => 'Fill in anyway';
+
+  @override
+  String checkinPartnerDoneYourTurn(String partner) {
+    return '$partner filled it in. Yours opens them side by side.';
+  }
+
+  @override
+  String get discussCopy => 'Copy';
+
+  @override
+  String get discussCopied => 'Copied';
+
+  @override
+  String get discussEdit => 'Edit';
+
+  @override
+  String get discussDelete => 'Delete';
+
+  @override
+  String get discussDeleteTitle => 'Delete this message?';
+
+  @override
+  String get discussDeleteBody =>
+      'It\'s deleted for both of you. This can\'t be undone.';
+
+  @override
+  String get discussEditing => 'Editing your message';
+
+  @override
+  String get discussCancelEdit => 'Stop editing';
+
+  @override
+  String get discussEdited => 'edited';
+
+  @override
+  String get discussMessageActions => 'Message';
 }

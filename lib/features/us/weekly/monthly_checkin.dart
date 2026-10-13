@@ -122,13 +122,24 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
     final data = ref.watch(checkinProvider).value;
     if (data == null) return const SizedBox.shrink();
     final prefs = ref.read(sharedPreferencesProvider);
+    final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
+    final partner = ref.watch(
+      sessionProvider.select((s) => s.value?.partner?.firstName),
+    );
+    final partnerName = partner == null || partner.isEmpty
+        ? l10n.partnerFallbackName
+        : partner;
     final skipped = prefs.getBool(_skipKey(data.month)) ?? false;
     final editing = _draft != null;
-    if (data.mine == null && skipped && !editing && data.history.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    // This month is open both ways once both of you have filled it in.
+    final bothThisMonth =
+        data.history.isNotEmpty && data.history.first.month == data.month;
+    Widget note(String text) =>
+        Text(text, style: type.footnote.copyWith(color: colors.textSecondary));
+    void fill([Map<String, int>? from]) => setState(() => _draft = {...?from});
+
     final children = <Widget>[];
     if (editing) {
       for (final k in checkinThemes) {
@@ -153,7 +164,8 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         ..add(const SizedBox(height: AtchaSpace.lg))
         ..add(
           AtchaButton.primary(
-            label: context.l10n.checkinSaveMyHearts,
+            key: const ValueKey('checkin-save'),
+            label: l10n.checkinSaveMyHearts,
             loading: _saving,
             onPressed: _draft!.length == checkinThemes.length ? _save : null,
           ),
@@ -161,45 +173,44 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
     } else if (data.mine == null) {
       children.addAll([
         const SizedBox(height: AtchaSpace.xs),
-        Text(
-          context.l10n.checkinOptionalFiveThemesFew,
-          style: type.footnote.copyWith(color: colors.textSecondary),
+        note(
+          skipped
+              ? l10n.checkinSkipped
+              : data.partnerDone
+              ? l10n.checkinPartnerDoneYourTurn(partnerName)
+              : l10n.checkinOptionalFiveThemesFew,
         ),
         const SizedBox(height: AtchaSpace.md),
-        Row(
-          children: [
-            AtchaButton.secondary(
-              label: context.l10n.checkinFillIn,
-              compact: true,
-              onPressed: () => setState(() => _draft = {}),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            AtchaButton.tertiary(
-              label: context.l10n.checkinNotThisMonth,
-              compact: true,
+        AtchaButton.primary(
+          key: const ValueKey('checkin-fill'),
+          label: skipped ? l10n.checkinFillAnyway : l10n.checkinFillIn,
+          onPressed: fill,
+        ),
+        if (!skipped && !data.partnerDone)
+          Center(
+            child: AtchaButton.tertiary(
+              label: l10n.checkinNotThisMonth,
               onPressed: () async {
                 await prefs.setBool(_skipKey(data.month), true);
                 if (mounted) setState(() {});
               },
             ),
-          ],
-        ),
+          ),
       ]);
-    } else if (data.history.isEmpty || data.history.first.month != data.month) {
+    } else if (!bothThisMonth) {
       children.addAll([
         const SizedBox(height: AtchaSpace.xs),
-        Text(
+        note(
           data.partnerDone
-              ? (context.l10n.checkinBothDone)
-              : (context.l10n.checkinHeartsAreSavedThey),
-          style: type.footnote.copyWith(color: colors.textSecondary),
+              ? l10n.checkinBothDone
+              : l10n.checkinHeartsAreSavedThey,
         ),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: AtchaButton.tertiary(
-            label: context.l10n.checkinChange,
-            compact: true,
-            onPressed: () => setState(() => _draft = {...data.mine!}),
+            key: const ValueKey('checkin-change'),
+            label: l10n.checkinChange,
+            onPressed: () => fill(data.mine),
           ),
         ),
       ]);
@@ -214,8 +225,14 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Eyebrow(
-            '${context.l10n.checkinHowAreWe} · ${DateFormat.MMMM(locale).format(data.month)}',
+          Eyebrow(DateFormat.MMMM(locale).format(data.month)),
+          const SizedBox(height: AtchaSpace.xxs),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.checkinTitle,
+              style: type.title3.copyWith(color: colors.textPrimary),
+            ),
           ),
           ...children,
           if (_notice case final n?) ...[
@@ -257,10 +274,11 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
                   style: type.footnote.copyWith(color: colors.textPrimary),
                 ),
               ),
-              Text(
-                '${heartsGlyphs(latest.me[k] ?? 0)}  ${heartsGlyphs(latest.partner[k] ?? 0)}',
-                style: type.footnote.copyWith(color: colors.rose),
-              ),
+              // You on the left, your partner on the right, in the same
+              // glass hearts as Kaç Kalp?.
+              HeartsAnswer(value: latest.me[k] ?? 0, size: 14),
+              const SizedBox(width: AtchaSpace.md),
+              HeartsAnswer(value: latest.partner[k] ?? 0, size: 14),
               SizedBox(
                 width: 24,
                 child: previous == null

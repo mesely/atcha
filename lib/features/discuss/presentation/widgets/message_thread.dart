@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../design/design.dart';
@@ -21,6 +22,8 @@ class MessageThread extends StatelessWidget {
     this.myImage,
     this.partnerImage,
     this.onReply,
+    this.onEdit,
+    this.onDelete,
     this.myUserId,
   });
 
@@ -31,9 +34,14 @@ class MessageThread extends StatelessWidget {
   final ImageProvider? partnerImage;
   final ValueChanged<String> onRetry;
 
-  /// Press and hold a delivered message (or the screen reader's "Reply"
-  /// action) to answer it. Null: replies are not offered here.
+  /// Swipe a delivered message to the right (or pick "Reply" in its menu,
+  /// or the screen reader's action) to answer it. Null: no replies here.
   final ValueChanged<DiscussionMessage>? onReply;
+
+  /// Your own delivered messages: change the text, or delete it for both
+  /// of you (the screen confirms). Null: not offered here.
+  final ValueChanged<DiscussionMessage>? onEdit;
+  final ValueChanged<DiscussionMessage>? onDelete;
 
   /// Names a quoted message's author ([myName] or [partnerName]).
   final String? myUserId;
@@ -119,6 +127,17 @@ class MessageThread extends StatelessWidget {
           onReply: onReply == null || m.status != MessageStatus.sent
               ? null
               : () => onReply!(m),
+          onEdit:
+              onEdit == null ||
+                  !m.mine ||
+                  m.status != MessageStatus.sent ||
+                  m.body.isEmpty
+              ? null
+              : () => onEdit!(m),
+          onDelete:
+              onDelete == null || !m.mine || m.status != MessageStatus.sent
+              ? null
+              : () => onDelete!(m),
         ),
       );
     }
@@ -166,7 +185,13 @@ class _DayLine extends StatelessWidget {
   }
 }
 
-class _Bubble extends StatelessWidget {
+/// One message. Swipe it right to answer it (a reply arrow fades in, a
+/// light tick at the point where letting go replies); press and hold for
+/// Copy, and Reply on your partner's or Edit and Delete on your own.
+/// The drag lives in this row's state only: dragging never rebuilds the
+/// thread, and the spring back is an implicit animation (no controller per
+/// message).
+class _Bubble extends StatefulWidget {
   const _Bubble({
     super.key,
     required this.message,
@@ -178,6 +203,8 @@ class _Bubble extends StatelessWidget {
     this.image,
     this.quoteName,
     this.onReply,
+    this.onEdit,
+    this.onDelete,
   });
 
   final DiscussionMessage message;
@@ -189,15 +216,103 @@ class _Bubble extends StatelessWidget {
   final VoidCallback onRetry;
   final String? quoteName;
   final VoidCallback? onReply;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
+  /// How far right a message must be pulled to reply, and how far it goes.
+  static const swipeToReply = 56.0;
+  static const swipeMax = 80.0;
+
+  @override
+  State<_Bubble> createState() => _BubbleState();
+}
+
+class _BubbleState extends State<_Bubble> {
+  double _dx = 0;
+  bool _dragging = false;
+
+  bool get _armed => _dx >= _Bubble.swipeToReply;
+
+  void _drag(DragUpdateDetails d) {
+    final wasArmed = _armed;
+    setState(() {
+      _dragging = true;
+      _dx = (_dx + d.delta.dx).clamp(0.0, _Bubble.swipeMax);
+    });
+    if (_armed && !wasArmed) unawaited(AtchaHaptics.light());
+  }
+
+  void _release([Object? _]) {
+    final reply = _armed;
+    setState(() {
+      _dragging = false;
+      _dx = 0;
+    });
+    if (reply) widget.onReply?.call();
+  }
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.message.body));
+    if (mounted) Toast.show(context, context.l10n.discussCopied);
+  }
+
+  Future<void> _actions() async {
+    final l10n = context.l10n;
+    final m = widget.message;
+    unawaited(AtchaHaptics.light());
+    final picked = await showAtchaBottomSheet<VoidCallback>(
+      context,
+      title: l10n.discussMessageActions,
+      builder: (sheet) {
+        Widget row(
+          String title,
+          IconData icon,
+          VoidCallback action, {
+          bool destructive = false,
+        }) => AtchaListTile(
+          title: title,
+          leading: icon,
+          destructive: destructive,
+          onPressed: () => Navigator.of(sheet).pop(action),
+        );
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.onReply case final reply? when !m.mine)
+              row(l10n.discussReply, AtchaIcons.reply, reply),
+            if (m.body.isNotEmpty)
+              row(l10n.discussCopy, AtchaIcons.copy, () => unawaited(_copy())),
+            if (widget.onEdit case final edit?)
+              row(l10n.discussEdit, AtchaIcons.edit, edit),
+            if (widget.onDelete case final delete?)
+              row(
+                l10n.discussDelete,
+                AtchaIcons.delete,
+                delete,
+                destructive: true,
+              ),
+          ],
+        );
+      },
+    );
+    picked?.call();
+  }
+
+  bool get _hasActions =>
+      widget.message.body.isNotEmpty ||
+      widget.onReply != null ||
+      widget.onEdit != null ||
+      widget.onDelete != null;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
     final l10n = context.l10n;
-    final mine = message.mine;
-    final failed = message.status == MessageStatus.failed;
-    final sending = message.status == MessageStatus.sending;
+    final mine = widget.message.mine;
+    final failed = widget.message.status == MessageStatus.failed;
+    final sending = widget.message.status == MessageStatus.sending;
     const avatarSize = 28.0;
     final maxWidth = MediaQuery.sizeOf(context).width * 0.74;
 
@@ -216,23 +331,23 @@ class _Bubble extends StatelessWidget {
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(18),
           topRight: const Radius.circular(18),
-          bottomLeft: Radius.circular(mine || !showTime ? 18 : 6),
-          bottomRight: Radius.circular(mine && showTime ? 6 : 18),
+          bottomLeft: Radius.circular(mine || !widget.showTime ? 18 : 6),
+          bottomRight: Radius.circular(mine && widget.showTime ? 6 : 18),
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (message.replyTo case final quote?)
+          if (widget.message.replyTo case final quote?)
             _Quote(
-              name: quoteName ?? '',
+              name: widget.quoteName ?? '',
               text: quote.body.isEmpty && quote.hasPhoto
                   ? l10n.discussQuotedPhoto
                   : quote.body,
             ),
           Text(
-            message.body,
+            widget.message.body,
             style: type.body.copyWith(
               color: colors.onPaper.withValues(alpha: sending ? 0.7 : 1),
             ),
@@ -245,7 +360,7 @@ class _Bubble extends StatelessWidget {
       padding: const EdgeInsets.only(top: AtchaSpace.xs),
       child: failed
           ? AtchaPressable(
-              onPressed: onRetry,
+              onPressed: widget.onRetry,
               semanticLabel: l10n.discussRetry,
               excludeChildSemantics: true,
               borderRadius: AtchaRadius.pillAll,
@@ -269,71 +384,101 @@ class _Bubble extends StatelessWidget {
               ),
             )
           : Text(
-              sending ? l10n.discussSending : time,
+              sending
+                  ? l10n.discussSending
+                  : widget.message.editedAt == null
+                  ? widget.time
+                  : '${widget.time} · ${l10n.discussEdited}',
               style: type.caption.copyWith(color: colors.textTertiary),
             ),
     );
 
+    final reply = widget.onReply;
+    final content = Row(
+      mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        if (!mine) ...[
+          SizedBox(
+            width: avatarSize,
+            child: widget.showTime
+                ? AtchaAvatar(
+                    name: widget.name,
+                    role: AvatarRole.partner,
+                    image: widget.image,
+                    size: avatarSize,
+                  )
+                : null,
+          ),
+          const SizedBox(width: AtchaSpace.sm),
+        ],
+        Flexible(
+          child: Column(
+            crossAxisAlignment: mine
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.showName)
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: AtchaSpace.xs,
+                    bottom: AtchaSpace.xs,
+                  ),
+                  child: Text(
+                    widget.name,
+                    style: type.caption.copyWith(
+                      color: colors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              bubble,
+              if (widget.showTime || failed || sending) meta,
+            ],
+          ),
+        ),
+      ],
+    );
     return Padding(
-      padding: EdgeInsets.only(top: showName ? AtchaSpace.md : AtchaSpace.xs),
+      padding: EdgeInsets.only(
+        top: widget.showName ? AtchaSpace.md : AtchaSpace.xs,
+      ),
       child: Semantics(
-        label: '$name, $time',
-        customSemanticsActions: onReply == null
-            ? null
-            : {CustomSemanticsAction(label: l10n.discussReply): onReply!},
+        label: '${widget.name}, ${widget.time}',
+        customSemanticsActions: {
+          CustomSemanticsAction(label: l10n.discussReply): ?reply,
+          if (widget.message.body.isNotEmpty)
+            CustomSemanticsAction(label: l10n.discussCopy): () =>
+                unawaited(_copy()),
+          CustomSemanticsAction(label: l10n.discussEdit): ?widget.onEdit,
+          CustomSemanticsAction(label: l10n.discussDelete): ?widget.onDelete,
+        },
         child: GestureDetector(
           behavior: HitTestBehavior.translucent,
-          onLongPress: onReply == null
-              ? null
-              : () {
-                  unawaited(AtchaHaptics.light());
-                  onReply!();
-                },
-          child: Row(
-            mainAxisAlignment: mine
-                ? MainAxisAlignment.end
-                : MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.end,
+          onLongPress: _hasActions ? () => unawaited(_actions()) : null,
+          // Only rightwards, only with replies: a vertical scroll is never
+          // taken.
+          onHorizontalDragUpdate: reply == null ? null : _drag,
+          onHorizontalDragEnd: reply == null ? null : _release,
+          onHorizontalDragCancel: reply == null ? null : _release,
+          child: Stack(
+            alignment: AlignmentDirectional.centerStart,
             children: [
-              if (!mine) ...[
-                SizedBox(
-                  width: avatarSize,
-                  child: showTime
-                      ? AtchaAvatar(
-                          name: name,
-                          role: AvatarRole.partner,
-                          image: image,
-                          size: avatarSize,
-                        )
-                      : null,
+              if (_dx > 0)
+                Opacity(
+                  opacity: (_dx / _Bubble.swipeToReply).clamp(0.0, 1.0),
+                  child: Icon(
+                    AtchaIcons.reply,
+                    size: AtchaIcons.scaled(context, 20),
+                    color: _armed ? colors.rose : colors.textTertiary,
+                  ),
                 ),
-                const SizedBox(width: AtchaSpace.sm),
-              ],
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: mine
-                      ? CrossAxisAlignment.end
-                      : CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (showName)
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: AtchaSpace.xs,
-                          bottom: AtchaSpace.xs,
-                        ),
-                        child: Text(
-                          name,
-                          style: type.caption.copyWith(
-                            color: colors.textSecondary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    bubble,
-                    if (showTime || failed || sending) meta,
-                  ],
-                ),
+              AnimatedContainer(
+                duration: _dragging ? Duration.zero : context.motion.fast,
+                curve: Curves.easeOutCubic,
+                transform: Matrix4.translationValues(_dx, 0, 0),
+                child: content,
               ),
             ],
           ),
@@ -409,6 +554,7 @@ class MessageComposer extends StatefulWidget {
     this.replyingTo,
     this.replySnippet,
     this.onCancelReply,
+    this.editing = false,
   });
 
   final TextEditingController controller;
@@ -422,6 +568,9 @@ class MessageComposer extends StatefulWidget {
   final String? replyingTo;
   final String? replySnippet;
   final VoidCallback? onCancelReply;
+
+  /// The bar above is an edit, not a reply (its close button says so).
+  final bool editing;
 
   /// What the server accepts.
   static const maxLength = 1000;
@@ -472,6 +621,9 @@ class _MessageComposerState extends State<MessageComposer> {
                   title: replying,
                   snippet: widget.replySnippet ?? '',
                   onCancel: widget.onCancelReply,
+                  cancelLabel: widget.editing
+                      ? l10n.discussCancelEdit
+                      : l10n.discussCancelReply,
                 ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -546,9 +698,15 @@ class _MessageComposerState extends State<MessageComposer> {
 }
 
 class _ReplyBar extends StatelessWidget {
-  const _ReplyBar({required this.title, required this.snippet, this.onCancel});
+  const _ReplyBar({
+    required this.title,
+    required this.snippet,
+    required this.cancelLabel,
+    this.onCancel,
+  });
   final String title;
   final String snippet;
+  final String cancelLabel;
   final VoidCallback? onCancel;
 
   @override
@@ -584,7 +742,7 @@ class _ReplyBar extends StatelessWidget {
           ),
           AtchaIconButton(
             icon: AtchaIcons.close,
-            semanticLabel: context.l10n.discussCancelReply,
+            semanticLabel: cancelLabel,
             onPressed: onCancel,
           ),
         ],

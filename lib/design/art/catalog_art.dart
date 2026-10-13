@@ -350,30 +350,109 @@ class UniquePrimaryArt extends StatelessWidget {
                 ? bounds.maxWidth
                 : maxHeight * 1.5;
             final h = bounds.maxHeight;
-            final scale = math.max(w / (cw * .96), h / (ch * .96));
-            return Stack(
-              children: [
-                Positioned(
-                  left: w / 2 - (cell.$2 % 2 + .5) * cw * scale,
-                  top:
-                      h / 2 -
-                      (cell.$2 ~/ 2 + (identity == 'topic:derin' ? .48 : .5)) *
-                          ch *
-                          scale,
-                  width: source.$1 * scale,
-                  height: source.$2 * scale,
-                  child: Image.asset(
-                    'assets/atcha/catalog/unique/primary_${cell.$1.toString().padLeft(2, '0')}_$theme.webp',
-                    fit: BoxFit.fill,
-                    cacheWidth: 1280,
-                    excludeFromSemantics: true,
+            final cover = math.max(w / (cw * .96), h / (ch * .96));
+            final fit = h / (ch * .96);
+            // A tall cell in a wide box (Keşfet's journey shelf): covering
+            // would cut the object's top and bottom. Show the whole cell
+            // height instead, centred, its sides fading into the sheets'
+            // own backdrop (measured, near-uniform per theme).
+            if (cover > fit * 1.2) {
+              final cellWidth = cw * .96 * fit;
+              return ColoredBox(
+                color: theme == 'red'
+                    ? const Color(0xFFE8DCCF)
+                    : const Color(0xFFEBDBC7),
+                child: Center(
+                  child: ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (r) => const LinearGradient(
+                      colors: [
+                        Color(0x00000000),
+                        Color(0xFF000000),
+                        Color(0xFF000000),
+                        Color(0x00000000),
+                      ],
+                      stops: [0, .14, .86, 1],
+                    ).createShader(r),
+                    child: ClipRect(
+                      child: SizedBox(
+                        width: cellWidth,
+                        height: h,
+                        child: _SheetCell(
+                          cell: cell,
+                          theme: theme,
+                          source: source,
+                          scale: fit,
+                          width: cellWidth,
+                          height: h,
+                          raise: identity == 'topic:derin',
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ],
+              );
+            }
+            return _SheetCell(
+              cell: cell,
+              theme: theme,
+              source: source,
+              scale: cover,
+              width: w,
+              height: h,
+              raise: identity == 'topic:derin',
             );
           },
         ),
       ),
+    );
+  }
+}
+
+/// One cell of a 2 × 3 art sheet, centred in a [width] × [height] window at
+/// [scale].
+class _SheetCell extends StatelessWidget {
+  const _SheetCell({
+    required this.cell,
+    required this.theme,
+    required this.source,
+    required this.scale,
+    required this.width,
+    required this.height,
+    this.raise = false,
+  });
+
+  final (int, int) cell;
+  final String theme;
+  final (double, double) source;
+  final double scale;
+  final double width;
+  final double height;
+
+  /// Sits a little higher in its cell (topic:derin's accepted framing).
+  final bool raise;
+
+  @override
+  Widget build(BuildContext context) {
+    final cw = source.$1 / 2;
+    final ch = source.$2 / 3;
+    final w = width;
+    final h = height;
+    return Stack(
+      children: [
+        Positioned(
+          left: w / 2 - (cell.$2 % 2 + .5) * cw * scale,
+          top: h / 2 - (cell.$2 ~/ 2 + (raise ? .48 : .5)) * ch * scale,
+          width: source.$1 * scale,
+          height: source.$2 * scale,
+          child: Image.asset(
+            'assets/atcha/catalog/unique/primary_${cell.$1.toString().padLeft(2, '0')}_$theme.webp',
+            fit: BoxFit.fill,
+            cacheWidth: 1280,
+            excludeFromSemantics: true,
+          ),
+        ),
+      ],
     );
   }
 }

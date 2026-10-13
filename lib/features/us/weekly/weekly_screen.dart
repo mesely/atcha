@@ -35,21 +35,33 @@ String weekTitle(BuildContext c, Object? title, [String fallback = '']) {
 // The untouched masters (background keying erased parts of the glass forms),
 // re-encoded at 1080 px (1.0.7: 3.1 MB of 2048 px JPEG → ~0.1 MB).
 class _WeeklyArt extends StatelessWidget {
-  const _WeeklyArt();
+  const _WeeklyArt({this.band = false});
+
+  /// A band sized by the screen's height (the week's page), so the card
+  /// with the week's numbers fits the first screen of a normal phone; else
+  /// the art's own 3:2.
+  final bool band;
+
   @override
-  Widget build(BuildContext c) => ClipRRect(
-    borderRadius: AtchaRadius.mdAll,
-    child: AspectRatio(
-      aspectRatio: 1.5,
-      child: Image.asset(
-        'assets/art/backdrops/weekly_moment_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp',
-        width: double.infinity,
-        fit: BoxFit.cover,
-        cacheWidth: 720,
-        excludeFromSemantics: true,
-      ),
-    ),
-  );
+  Widget build(BuildContext c) {
+    final image = Image.asset(
+      'assets/art/backdrops/weekly_moment_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp',
+      width: double.infinity,
+      fit: BoxFit.cover,
+      cacheWidth: 720,
+      excludeFromSemantics: true,
+    );
+    return ClipRRect(
+      borderRadius: AtchaRadius.mdAll,
+      child: band
+          ? SizedBox(
+              width: double.infinity,
+              height: (MediaQuery.sizeOf(c).height * 0.16).clamp(96.0, 180.0),
+              child: image,
+            )
+          : AspectRatio(aspectRatio: 1.5, child: image),
+    );
+  }
 }
 
 class _Moments extends StatelessWidget {
@@ -343,12 +355,12 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               builder: (p) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const _WeeklyArt(),
-                  const SizedBox(height: 18),
+                  const _WeeklyArt(band: true),
+                  const SizedBox(height: AtchaSpace.lg),
                   _Moments(week),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AtchaSpace.lg),
                   WeekRhythm(week),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AtchaSpace.xl),
                   WeeklyAlignment(
                     same: week.same,
                     different: week.different,
@@ -357,23 +369,6 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          _QuietDisclosure(
-            title: c.l10n.weeklyByActivity,
-            children: [
-              for (final row in week.formats)
-                _AlignmentDetail(row, activity: true),
-              if (week.formats.isEmpty) const _NoDetails(),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _QuietDisclosure(
-            title: c.l10n.weeklyByTopic,
-            children: [
-              for (final row in week.topics) _AlignmentDetail(row),
-              if (week.topics.isEmpty) const _NoDetails(),
-            ],
           ),
           // Optional, once a month, under the week.
           if (reportId == null) ...[
@@ -498,47 +493,6 @@ class _WeekTopicRow extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NoDetails extends StatelessWidget {
-  const _NoDetails();
-  @override
-  Widget build(BuildContext c) =>
-      const WeeklyAlignment(same: 0, different: 0, openText: 0, compact: true);
-}
-
-class _AlignmentDetail extends StatelessWidget {
-  const _AlignmentDetail(this.row, {this.activity = false});
-  final Map<String, dynamic> row;
-  final bool activity;
-  @override
-  Widget build(BuildContext c) {
-    final same = weekInt(row, 'same'), different = weekInt(row, 'different');
-    final count = weekInt(row, activity ? 'answers' : 'count');
-    final open = row.containsKey('open_text')
-        ? weekInt(row, 'open_text')
-        : (count - same - different).clamp(0, count);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            weekTitle(c, row['title'], c.l10n.weeklyQuestions),
-            style: c.type.headline.copyWith(color: c.ink),
-          ),
-          const SizedBox(height: 10),
-          WeeklyAlignment(
-            same: same,
-            different: different,
-            openText: open,
-            compact: true,
-            unavailable: activity && !row.containsKey('answers'),
           ),
         ],
       ),

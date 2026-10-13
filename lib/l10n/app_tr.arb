@@ -2454,7 +2454,6 @@
   "checkinBothDone": "İkiniz de doldurdunuz.",
   "checkinHeartsAreSavedThey": "Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.",
   "checkinChange": "Değiştir",
-  "checkinHowAreWe": "BU AY NASILIZ",
   "checkinLeftRightPartnerWorth": "Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “{topic}”.",
   "@checkinLeftRightPartnerWorth": {
     "placeholders": {
@@ -2488,7 +2487,7 @@
   "heartsThisMyOrder": "Sıralamam bu",
   "resultAnswersSideBySide": "İkinizin cevapları yan yana.",
   "resultAnswersAreReady": "Senin cevapların hazır.",
-  "resultFoundCommonGroundThis": "Bu turda aynı yerlerde buluştunuz.",
+  "resultFoundCommonGroundThis": "Bu turda hep aynı yerdeydiniz.",
   "resultDifferentPerspectivesCanOpen": "Farklı bakışlarınız yeni bir sohbet açabilir.",
   "resultSomeAnswersMatchedOthers": "Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.",
   "resultBothKnewIt": "İkiniz de bildiniz",
@@ -2590,8 +2589,6 @@
   "weeklyTopics": "Konular",
   "weeklyDiscoveries": "Öğrendiklerimiz",
   "weeklyWeekTakesShapeHere": "Eşleştiğinizde haftanız burada birlikte şekillenecek.",
-  "weeklyByActivity": "Etkinlik bazlı uyum",
-  "weeklyByTopic": "Konu bazlı uyum",
   "weeklyOurPastWeeks": "Geçmiş haftalarımız",
   "weeklyWhenWeekEndsThis": "Hafta bitince bu küçük özet geçmişinizde kalacak.",
   "weeklyTopicsFromThisWeek": "Bu hafta konuştuğunuz konular",
@@ -2748,7 +2745,7 @@
       }
     }
   },
-  "todaySummaryAllDone": "Bugünün etkinliklerini tamamladınız.",
+  "todaySummaryAllDone": "Bugün üçünü de birlikte bitirdiniz.",
   "todaySummaryWaitingFor": "Senin tarafın tamam, {name} bekleniyor.",
   "@todaySummaryWaitingFor": {
     "placeholders": {
@@ -2761,7 +2758,7 @@
   "todaySummaryQuestion": "Günün sorusu sizi bekliyor.",
   "todaySummaryQuiz": "Bugünün quiz’i sizi bekliyor.",
   "todaySummaryGame": "Oyun sizi bekliyor.",
-  "todaySummaryQuizAndGame": "Quiz ve oyunu cevaplayın.",
+  "todaySummaryQuizAndGame": "Quiz ve oyun sizi bekliyor.",
   "todaySummaryQuestionAndQuiz": "Günün sorusu ve quiz sizi bekliyor.",
   "todaySummaryQuestionAndGame": "Günün sorusu ve oyun sizi bekliyor.",
   "settingsLanguage": "Dil",
@@ -2874,7 +2871,7 @@
     }
   },
   "rhythmTitle": "Birlikte ritim",
-  "rhythmDays": "Bu hafta {count} gün buluştunuz",
+  "rhythmDays": "Bu hafta {count} gün birlikte cevapladınız",
   "@rhythmDays": {
     "placeholders": {
       "count": {
@@ -2883,7 +2880,7 @@
     }
   },
   "rhythmFresh": "Haftanız yeni başlıyor.",
-  "rhythmDayMet": "{day}: buluştunuz",
+  "rhythmDayMet": "{day}: birlikte cevapladınız",
   "@rhythmDayMet": {
     "placeholders": {
       "day": {
@@ -2964,7 +2961,7 @@
       }
     }
   },
-  "discussReplyHint": "Bir mesajı yanıtlamak için üzerine basılı tut.",
+  "discussReplyHint": "Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.",
   "todayUnreadMessages": "{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}",
   "@todayUnreadMessages": {
     "placeholders": {
@@ -2973,5 +2970,36 @@
       }
     }
   },
-  "todayInviteStart": "Bugün sizi üç küçük şey bekliyor."
+  "todayInviteStart": "Bugün sizi üç küçük şey bekliyor.",
+  "duelBothChose": "İkiniz de bunu seçtiniz",
+  "duelChampionRounds": "{count} tur boyunca yerini korudu",
+  "@duelChampionRounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duelRunnersUp": "Hemen ardından",
+  "checkinTitle": "Bu ay nasılız?",
+  "checkinSkipped": "Bu ayı geçtin. İstersen yine doldurabilirsin.",
+  "checkinFillAnyway": "Yine de doldur",
+  "checkinPartnerDoneYourTurn": "{partner} doldurdu. Seninki de gelince yan yana açılır.",
+  "@checkinPartnerDoneYourTurn": {
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "discussCopy": "Kopyala",
+  "discussCopied": "Kopyalandı",
+  "discussEdit": "Düzenle",
+  "discussDelete": "Sil",
+  "discussDeleteTitle": "Bu mesaj silinsin mi?",
+  "discussDeleteBody": "İkiniz için de silinir. Geri alınamaz.",
+  "discussEditing": "Mesajını düzenliyorsun",
+  "discussCancelEdit": "Düzenlemeyi bırak",
+  "discussEdited": "düzenlendi",
+  "discussMessageActions": "Mesaj"
 }

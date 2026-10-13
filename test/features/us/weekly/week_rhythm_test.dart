@@ -34,7 +34,7 @@ void main() {
   ) async {
     await pump(t, week([3, 0, 2, 0, 0, 0, 0]), const Locale('tr'));
     expect(find.text('Birlikte ritim'), findsOneWidget);
-    expect(find.text('Bu hafta 2 gün buluştunuz'), findsOneWidget);
+    expect(find.text('Bu hafta 2 gün birlikte cevapladınız'), findsOneWidget);
     final all = t
         .widgetList<Text>(find.byType(Text))
         .map((w) => w.data)
@@ -53,19 +53,19 @@ void main() {
     final handle = t.ensureSemantics();
     await pump(t, week([1, 0, 0, 0, 0, 0, 0]), const Locale('en'));
     final label = t.getSemantics(find.byType(WeekRhythm)).label;
-    expect(label, contains('You connected on 1 day this week'));
-    expect(label, contains('Monday: connected'));
+    expect(label, contains('You answered together on 1 day this week'));
+    expect(label, contains('Monday: answered together'));
     expect(label, contains('Tuesday: quiet'));
     handle.dispose();
   });
 
   testWidgets('Ukrainian and German render without overflow', (t) async {
     await pump(t, week([1, 1, 1, 0, 0, 0, 0]), const Locale('uk'));
-    expect(find.text('Днів разом цього тижня: 3'), findsOneWidget);
+    expect(find.text('Цього тижня ви відповідали разом 3 дні'), findsOneWidget);
     expect(t.takeException(), isNull);
     await pump(t, week([1, 1, 1, 1, 1, 0, 0]), const Locale('de'));
     expect(
-      find.text('Diese Woche habt ihr euch an 5 Tagen ausgetauscht'),
+      find.text('Diese Woche habt ihr an 5 Tagen gemeinsam geantwortet'),
       findsOneWidget,
     );
     expect(t.takeException(), isNull);

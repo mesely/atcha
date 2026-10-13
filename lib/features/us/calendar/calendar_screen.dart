@@ -59,9 +59,7 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                 else if (async.isLoading)
                   const SkeletonBox(height: 360, radius: AtchaRadius.lgAll)
                 else
-                  Text(
-                    c.l10n.calendarConnectWithPartnerSee,
-                  )
+                  Text(c.l10n.calendarConnectWithPartnerSee)
               else ...[
                 PaperCard(
                   child: Builder(
@@ -165,7 +163,9 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                                 style: TextStyle(color: c.colors.roseDeep),
                               ),
                               TextSpan(
-                                text: c.l10n.calendarDailyQuestionsCompletedActivity,
+                                text: c
+                                    .l10n
+                                    .calendarDailyQuestionsCompletedActivity,
                               ),
                             ],
                           ),
@@ -429,10 +429,7 @@ class _CalendarPage extends ConsumerWidget {
           for (final entry in data?.entries ?? <Map<String, dynamic>>[])
             _Event(entry),
           if (last && data?.hasMore == true)
-            TextButton(
-              onPressed: onMore,
-              child: Text(c.l10n.calendarLoadMore),
-            ),
+            TextButton(onPressed: onMore, child: Text(c.l10n.calendarLoadMore)),
         ],
       ),
       loading: () => const SkeletonBox(height: 60, radius: AtchaRadius.mdAll),

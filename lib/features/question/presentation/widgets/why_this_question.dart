@@ -72,7 +72,10 @@ class WhyThisQuestionSheet extends ConsumerWidget {
             const SizedBox(height: AtchaSpace.md),
             if (evidence.isEmpty) Text(l10n.whyNoEvidence, style: body),
             for (final e in evidence.take(1))
-              Text(e.citation, style: type.footnote.copyWith(color: colors.textTertiary)),
+              Text(
+                e.citation,
+                style: type.footnote.copyWith(color: colors.textTertiary),
+              ),
             const SizedBox(height: AtchaSpace.lg),
           ],
         );

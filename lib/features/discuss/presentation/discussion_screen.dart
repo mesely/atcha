@@ -16,6 +16,7 @@ import '../../session/presentation/session_controller.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
+import 'thread_actions.dart';
 import 'widgets/discussion_result.dart';
 import 'widgets/message_thread.dart';
 
@@ -46,7 +47,8 @@ class DiscussionScreen extends ConsumerStatefulWidget {
   ConsumerState<DiscussionScreen> createState() => _DiscussionScreenState();
 }
 
-class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
+class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
+    with ThreadActions<DiscussionScreen> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
   final _focus = FocusNode();
@@ -56,13 +58,12 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   int _seenMessages = -1;
   bool _loadingOlder = false;
 
-  /// The message being answered (press and hold on it), or null.
-  DiscussionMessage? _replyTo;
-
-  void _reply(DiscussionMessage message) {
-    setState(() => _replyTo = message);
-    _focus.requestFocus();
-  }
+  @override
+  TextEditingController get threadInput => _input;
+  @override
+  FocusNode get threadFocus => _focus;
+  @override
+  DiscussionController get threadController => _controller;
 
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
@@ -127,14 +128,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   }
 
   Future<void> _send() async {
-    final text = _input.text;
-    if (text.trim().isEmpty) return;
-    _input.clear();
-    unawaited(AtchaHaptics.light());
-    _seenMessages = -2; // always follow your own message down
-    final replyTo = _replyTo;
-    setState(() => _replyTo = null);
-    await _controller.send(text, replyTo: replyTo);
+    if (_input.text.trim().isEmpty) return;
+    // Always follow your own new message down (an edit stays in place).
+    if (editing == null) _seenMessages = -2;
+    await submitCompose();
   }
 
   Future<void> _loadOlder() async {
@@ -321,7 +318,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                                   ),
                                 ),
                               MessageThread(
-                                onReply: _reply,
+                                onReply: reply,
+                                onEdit: edit,
+                                onDelete: (m) => unawaited(delete(m)),
                                 myUserId: ref
                                     .watch(sessionProvider)
                                     .value
@@ -350,13 +349,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
               MessageComposer(
                 controller: _input,
                 focusNode: _focus,
-                replyingTo: _replyTo == null
-                    ? null
-                    : l10n.discussReplyingTo(
-                        _replyTo!.mine ? myName : partnerName,
-                      ),
-                replySnippet: _replyTo?.body,
-                onCancelReply: () => setState(() => _replyTo = null),
+                replyingTo: composeTitle(myName, partnerName),
+                replySnippet: composeSnippet,
+                editing: editing != null,
+                onCancelReply: cancelCompose,
                 hint: l10n.messageComposerHint,
                 onSend: () => unawaited(_send()),
               ),

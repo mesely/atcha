@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -192,6 +193,46 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
     } on Object {
       if (!ref.mounted) return;
       _put(message.withStatus(MessageStatus.failed));
+    }
+  }
+
+  /// Changes the text of your own [message]; shown at once, put back (and
+  /// rethrown) if the server refuses.
+  Future<void> edit(DiscussionMessage message, String text) async {
+    final body = text.trim();
+    if (!message.mine || body.isEmpty || body == message.body) return;
+    _put(message.edited(body));
+    try {
+      final stored = await _repo.edit(message.id, body);
+      if (ref.mounted) _put(stored);
+    } on Object {
+      if (ref.mounted) _put(message);
+      rethrow;
+    }
+  }
+
+  /// Deletes your own [message] for both of you; replies to it keep their
+  /// place without the quote. Put back (and rethrown) if the server refuses.
+  Future<void> delete(DiscussionMessage message) async {
+    final before = state.value;
+    if (!message.mine || before == null) return;
+    state = AsyncData(
+      before.copyWith(
+        messages: [
+          for (final m in before.messages)
+            if (m.clientId != message.clientId)
+              m.replyTo?.id == message.id ? m.withoutQuote() : m,
+        ],
+        summary: before.summary.copyWith(
+          messageCount: math.max(0, before.summary.messageCount - 1),
+        ),
+      ),
+    );
+    try {
+      await _repo.delete(message.id);
+    } on Object {
+      if (ref.mounted) state = AsyncData(before);
+      rethrow;
     }
   }
 

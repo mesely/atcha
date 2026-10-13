@@ -33,6 +33,7 @@ import 'format_identity.dart';
 import 'saved_reveals.dart';
 import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
+import 'widgets/hearts_rank.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
 import 'widgets/why_this_question.dart';
@@ -577,6 +578,8 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           partnerId: session?.partner?.id ?? theirs?.userId,
           yourText: mine == null ? '' : quote(mine.value, mine: true),
           partnerText: theirs == null ? '' : quote(theirs.value, mine: false),
+          yourHearts: _hearts(data.item, mine?.value),
+          partnerHearts: _hearts(data.item, theirs?.value),
           short: data.item.format != AnswerFormat.text,
           same: _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
@@ -586,6 +589,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         );
     }
   }
+
+  /// A Kaç Kalp? answer's hearts, or null for any other answer.
+  static int? _hearts(ActivityItem item, AnswerValue? v) =>
+      item.hearts && v is ScaleAnswer ? v.value : null;
 
   /// Both landed on the same thing (structured formats only).
   static bool? _same(ActivityItem item, AnswerValue? a, AnswerValue? b) {
@@ -1288,6 +1295,8 @@ class _RevealedBody extends ConsumerWidget {
     required this.partnerId,
     required this.yourText,
     required this.partnerText,
+    this.yourHearts,
+    this.partnerHearts,
     required this.short,
     required this.same,
     required this.animate,
@@ -1303,6 +1312,8 @@ class _RevealedBody extends ConsumerWidget {
   final String? partnerId;
   final String yourText;
   final String partnerText;
+  final int? yourHearts;
+  final int? partnerHearts;
 
   /// Picks (options, scale, people) rather than written answers.
   final bool short;
@@ -1361,6 +1372,9 @@ class _RevealedBody extends ConsumerWidget {
             role: AvatarRole.you,
             text: yourText,
             short: short,
+            visual: yourHearts == null
+                ? null
+                : HeartsAnswer(value: yourHearts!, size: 30),
           ),
           theirs: VoiceCard(
             name: partnerName,
@@ -1368,6 +1382,9 @@ class _RevealedBody extends ConsumerWidget {
             role: AvatarRole.partner,
             text: partnerText,
             short: short,
+            visual: partnerHearts == null
+                ? null
+                : HeartsAnswer(value: partnerHearts!, size: 30),
           ),
           after: after,
         ),

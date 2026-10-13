@@ -131,24 +131,77 @@ class HeartsComposer extends StatelessWidget {
   }
 }
 
+/// A Kaç Kalp? answer as the scale it was given on: the five glass hearts,
+/// the chosen one clear and the rest faint behind it, no "3 kalp" on
+/// screen. Screen readers hear the number ([heartsLabel]). An old 0
+/// (before 1.0.6) shows every heart faint.
+class HeartsAnswer extends StatelessWidget {
+  const HeartsAnswer({super.key, required this.value, this.size = 20});
+
+  final int value;
+
+  /// Width of one heart.
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final soft = context.colors.textTertiary;
+    return Semantics(
+      label: heartsLabel(context, value),
+      excludeSemantics: true,
+      // Narrow columns (two cards side by side) shrink the row, never clip it.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 1; i <= 5; i++)
+              Opacity(
+                opacity: i == value ? 1 : 0.28,
+                child: _GlassHeart(
+                  level: i,
+                  width: size,
+                  fallback: Icon(
+                    i == value ? AtchaIcons.heartFill : AtchaIcons.heart,
+                    size: size * 0.8,
+                    color: i == value ? context.colors.rose : soft,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// One heart of the scale: a glass heart [level] fifths full, so each
 /// choice shows how much it means (1/5 … 5/5), in the theme's glass.
 class _GlassHeart extends StatelessWidget {
-  const _GlassHeart({required this.level, required this.fallback});
+  const _GlassHeart({
+    required this.level,
+    required this.fallback,
+    this.width = 44,
+  });
 
   final int level;
   final Widget fallback;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.colors.variant == AtchaThemeVariant.red
         ? 'red'
         : 'sun';
+    final dpr = MediaQuery.devicePixelRatioOf(context);
     return Image.asset(
       'assets/hearts/heart_${level}_$theme.webp',
-      width: 44,
-      height: 42,
-      cacheWidth: 132,
+      width: width,
+      // The asset's own proportion (240 × 228).
+      height: width * 228 / 240,
+      // Decoded at the drawn size (the composer's 44 → 132 at 3×).
+      cacheWidth: (width * dpr).ceil().clamp(32, 240),
       gaplessPlayback: true,
       excludeFromSemantics: true,
       errorBuilder: (context, _, _) => fallback,

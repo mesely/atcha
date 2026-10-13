@@ -420,7 +420,19 @@ void main() {
           repo.state = repo.state.pick(leaderWins: true);
         }
         await pump();
-        expect(find.text('Ortak şampiyonunuz'), findsOneWidget);
+        // An eyebrow now (set in capitals, Turkish İ).
+        expect(find.text('ORTAK ŞAMPİYONUNUZ'), findsOneWidget);
+        // 1.0.7 result: the winner carries both photos (a shared pick), how
+        // long it held, and the four closest behind it.
+        expect(find.byKey(const ValueKey('duel-champion')), findsOneWidget);
+        expect(find.byKey(const ValueKey('duel-picker-me')), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('duel-picker-partner')),
+          findsOneWidget,
+        );
+        expect(find.textContaining('İkiniz de bunu seçtiniz'), findsOneWidget);
+        expect(find.text('HEMEN ARDINDAN'), findsOneWidget);
+        await preview(tester, 'duel-result-${theme.name}');
         expect(tester.takeException(), isNull);
       },
     );

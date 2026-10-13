@@ -55,6 +55,18 @@ class HistoryLearned {
   final String activityId;
 }
 
+/// The days Geçmiş shows with a conversation: only those whose
+/// conversation one of you saved ([savedActivities]: activity ids from
+/// Kaydedilenler). A conversation never appears because it happened, was
+/// revealed, got a reaction or is old.
+List<HistoryDay> savedConversationDays(
+  Iterable<HistoryDay> days,
+  Set<String> savedActivities,
+) => [
+  for (final d in days)
+    if (d.learned case final l? when savedActivities.contains(l.activityId)) d,
+];
+
 /// A round the two of you played on one phone before linking.
 @immutable
 class HistorySolo {

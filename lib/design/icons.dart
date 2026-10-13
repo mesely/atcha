@@ -105,6 +105,9 @@ abstract final class AtchaIcons {
   static const IconData language = FPhosphorIcons.translate;
   static const IconData copy = FPhosphorIcons.copy;
 
+  /// Answer one message (the swipe's cue and the menu row).
+  static const IconData reply = FPhosphorIcons.arrowBendUpLeft;
+
   /// The platform-neutral "send out" glyph (box with an arrow).
   static const IconData share = FPhosphorIcons.export;
   static const IconData link = FPhosphorIcons.link;

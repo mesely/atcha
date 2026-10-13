@@ -232,11 +232,11 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Henüz ortak cevap yok.'), findsOneWidget);
     expect(find.text('0'), findsNWidgets(3));
-    await tester.ensureVisible(find.text('Konu bazlı uyum'));
-    await tester.tap(find.text('Konu bazlı uyum'));
-    await tester.pumpAndSettle();
-    expect(find.text('Henüz keşfetmedik'), findsOneWidget);
-    expect(find.text('Henüz ortak cevap yok.'), findsNWidgets(2));
+    // The two compatibility breakdowns are gone; the tabs stay.
+    expect(find.text('Etkinlik bazlı uyum'), findsNothing);
+    expect(find.text('Konu bazlı uyum'), findsNothing);
+    expect(find.text('Konular'), findsOneWidget);
+    expect(find.text('Öğrendiklerimiz'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

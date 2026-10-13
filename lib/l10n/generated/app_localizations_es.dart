@@ -4074,9 +4074,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get checkinChange => 'Cambiar';
 
   @override
-  String get checkinHowAreWe => '¿CÓMO ESTAMOS?';
-
-  @override
   String checkinLeftRightPartnerWorth(String topic) {
     return 'A la izquierda tú, a la derecha tu pareja. Vale la pena hablar de: “$topic”.';
   }
@@ -4131,7 +4128,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resultAnswersAreReady => 'Tus respuestas están listas.';
 
   @override
-  String get resultFoundCommonGroundThis => 'En esta ronda coincidieron.';
+  String get resultFoundCommonGroundThis =>
+      'En esta ronda pensaron igual en todo.';
 
   @override
   String get resultDifferentPerspectivesCanOpen =>
@@ -4275,12 +4273,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get weeklyWeekTakesShapeHere =>
       'Su semana tomará forma aquí cuando se conecten.';
-
-  @override
-  String get weeklyByActivity => 'Por actividad';
-
-  @override
-  String get weeklyByTopic => 'Por tema';
 
   @override
   String get weeklyOurPastWeeks => 'Nuestras semanas pasadas';
@@ -4571,7 +4563,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get todaySummaryAllDone => 'Terminaron las actividades de hoy.';
+  String get todaySummaryAllDone => 'Hoy hicieron las tres cosas juntos.';
 
   @override
   String todaySummaryWaitingFor(String name) {
@@ -4591,7 +4583,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get todaySummaryGame => 'El juego los espera.';
 
   @override
-  String get todaySummaryQuizAndGame => 'Respondan el quiz y jueguen el juego.';
+  String get todaySummaryQuizAndGame => 'El quiz y el juego los esperan.';
 
   @override
   String get todaySummaryQuestionAndQuiz =>
@@ -4743,8 +4735,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Esta semana conectaron $count días',
-      one: 'Esta semana conectaron 1 día',
+      other: 'Esta semana respondieron juntos $count días',
+      one: 'Esta semana respondieron juntos 1 día',
     );
     return '$_temp0';
   }
@@ -4754,7 +4746,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String rhythmDayMet(String day) {
-    return '$day: conectaron';
+    return '$day: respondieron juntos';
   }
 
   @override
@@ -4850,7 +4842,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get discussReplyHint => 'Mantén pulsado un mensaje para responderlo.';
+  String get discussReplyHint =>
+      'Desliza un mensaje a la derecha para responder; mantenlo pulsado para más.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4865,4 +4858,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get todayInviteStart => 'Hoy los esperan tres cositas.';
+
+  @override
+  String get duelBothChose => 'Los dos eligieron esto';
+
+  @override
+  String duelChampionRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mantuvo su lugar $count rondas',
+      one: 'Mantuvo su lugar 1 ronda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duelRunnersUp => 'Muy cerca';
+
+  @override
+  String get checkinTitle => '¿Cómo estamos este mes?';
+
+  @override
+  String get checkinSkipped => 'Saltaste este mes. Todavía puedes completarlo.';
+
+  @override
+  String get checkinFillAnyway => 'Completar igualmente';
+
+  @override
+  String checkinPartnerDoneYourTurn(String partner) {
+    return '$partner ya lo completó. Con el tuyo se abren lado a lado.';
+  }
+
+  @override
+  String get discussCopy => 'Copiar';
+
+  @override
+  String get discussCopied => 'Copiado';
+
+  @override
+  String get discussEdit => 'Editar';
+
+  @override
+  String get discussDelete => 'Eliminar';
+
+  @override
+  String get discussDeleteTitle => '¿Eliminar este mensaje?';
+
+  @override
+  String get discussDeleteBody =>
+      'Se elimina para los dos. No se puede deshacer.';
+
+  @override
+  String get discussEditing => 'Editando tu mensaje';
+
+  @override
+  String get discussCancelEdit => 'Dejar de editar';
+
+  @override
+  String get discussEdited => 'editado';
+
+  @override
+  String get discussMessageActions => 'Mensaje';
 }

@@ -34,6 +34,13 @@ abstract interface class DiscussionRepository {
     String? replyTo,
   });
 
+  /// Changes the text of your own message (the server refuses anyone
+  /// else's).
+  Future<DiscussionMessage> edit(String messageId, String body);
+
+  /// Deletes your own message for both of you.
+  Future<void> delete(String messageId);
+
   Future<List<DiscussionMessage>> messagePage(
     String activityId, {
     DateTime? before,
@@ -149,6 +156,31 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
         },
       );
       return DiscussionMessage.fromJson((json! as Map).cast<String, Object?>());
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<DiscussionMessage> edit(String messageId, String body) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'edit_message',
+        params: {'p_message': messageId, 'p_body': body},
+      );
+      return DiscussionMessage.fromJson((json! as Map).cast<String, Object?>());
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<void> delete(String messageId) async {
+    try {
+      await _client.rpc<Object?>(
+        'delete_message',
+        params: {'p_message': messageId},
+      );
     } catch (e) {
       throw mapError(e);
     }

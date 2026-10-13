@@ -13,6 +13,8 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../saved/domain/saved_item.dart';
+import '../../saved/presentation/saved_providers.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/history_repository.dart';
@@ -56,10 +58,17 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     });
     final async = ref.watch(memoriesProvider);
     final history = ref.watch(historyProvider);
-    final days = [
-      for (final d in history.value ?? const <HistoryDay>[])
-        if (d.learned != null) d,
-    ];
+    // A conversation joins Geçmiş only when one of you pressed Save on it:
+    // never because it happened, was revealed or got a reaction.
+    final saved = {
+      for (final s
+          in ref.watch(savedItemsProvider).value?.items ?? const <SavedItem>[])
+        s.item.activityId,
+    };
+    final days = savedConversationDays(
+      history.value ?? const <HistoryDay>[],
+      saved,
+    );
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
     final people = MemoryPeople(
@@ -81,6 +90,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       ref
         ..invalidate(memoriesProvider)
         ..invalidate(historyProvider)
+        ..invalidate(savedItemsProvider)
         ..invalidate(memoryResurfacingProvider);
       await ref
           .read(memoriesProvider.future)
