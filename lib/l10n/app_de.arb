@@ -1246,5 +1246,10 @@
   "widgetMinutesAgo": "vor {n} Min.",
   "widgetHoursAgo": "vor {n} Std.",
   "widgetYesterday": "Gestern",
-  "widgetDaysAgo": "vor {n} T."
+  "widgetDaysAgo": "vor {n} T.",
+  "rhythmTitle": "Unser Rhythmus",
+  "rhythmDays": "{count, plural, =1{Diese Woche habt ihr euch an 1 Tag ausgetauscht} other{Diese Woche habt ihr euch an {count} Tagen ausgetauscht}}",
+  "rhythmFresh": "Eure Woche fängt gerade erst an.",
+  "rhythmDayMet": "{day}: ausgetauscht",
+  "rhythmDayQuiet": "{day}: ruhig"
 }

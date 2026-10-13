@@ -1288,5 +1288,10 @@
   "widgetMinutesAgo": "{n} min ago",
   "widgetHoursAgo": "{n} h ago",
   "widgetYesterday": "Yesterday",
-  "widgetDaysAgo": "{n} d ago"
+  "widgetDaysAgo": "{n} d ago",
+  "rhythmTitle": "Our rhythm",
+  "rhythmDays": "{count, plural, =1{You connected on 1 day this week} other{You connected on {count} days this week}}",
+  "rhythmFresh": "Your week is just beginning.",
+  "rhythmDayMet": "{day}: connected",
+  "rhythmDayQuiet": "{day}: quiet"
 }

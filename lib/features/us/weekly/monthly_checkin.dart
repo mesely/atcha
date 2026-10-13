@@ -284,7 +284,9 @@ class _MonthlyCheckinCardState extends ConsumerState<MonthlyCheckinCard> {
         ),
       const SizedBox(height: AtchaSpace.sm),
       Text(
-        context.l10n.checkinLeftRightPartnerWorth(checkinThemeLabel(context, topic)),
+        context.l10n.checkinLeftRightPartnerWorth(
+          checkinThemeLabel(context, topic),
+        ),
         style: type.footnote.copyWith(color: colors.textSecondary),
       ),
     ];

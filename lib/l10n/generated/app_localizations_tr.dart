@@ -4601,4 +4601,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String widgetDaysAgo(String n) {
     return '$n gün önce';
   }
+
+  @override
+  String get rhythmTitle => 'Birlikte ritim';
+
+  @override
+  String rhythmDays(int count) {
+    return 'Bu hafta $count gün buluştunuz';
+  }
+
+  @override
+  String get rhythmFresh => 'Haftanız yeni başlıyor.';
+
+  @override
+  String rhythmDayMet(String day) {
+    return '$day: buluştunuz';
+  }
+
+  @override
+  String rhythmDayQuiet(String day) {
+    return '$day: sessiz';
+  }
 }

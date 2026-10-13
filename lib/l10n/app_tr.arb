@@ -2873,5 +2873,31 @@
         "type": "String"
       }
     }
+  },
+  "rhythmTitle": "Birlikte ritim",
+  "rhythmDays": "Bu hafta {count} gün buluştunuz",
+  "@rhythmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmFresh": "Haftanız yeni başlıyor.",
+  "rhythmDayMet": "{day}: buluştunuz",
+  "@rhythmDayMet": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmDayQuiet": "{day}: sessiz",
+  "@rhythmDayQuiet": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

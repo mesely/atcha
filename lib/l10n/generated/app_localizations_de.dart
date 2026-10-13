@@ -4762,4 +4762,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String widgetDaysAgo(String n) {
     return 'vor $n T.';
   }
+
+  @override
+  String get rhythmTitle => 'Unser Rhythmus';
+
+  @override
+  String rhythmDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diese Woche habt ihr euch an $count Tagen ausgetauscht',
+      one: 'Diese Woche habt ihr euch an 1 Tag ausgetauscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rhythmFresh => 'Eure Woche fängt gerade erst an.';
+
+  @override
+  String rhythmDayMet(String day) {
+    return '$day: ausgetauscht';
+  }
+
+  @override
+  String rhythmDayQuiet(String day) {
+    return '$day: ruhig';
+  }
 }

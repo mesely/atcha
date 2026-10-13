@@ -1246,5 +1246,10 @@
   "widgetMinutesAgo": "{n} хв тому",
   "widgetHoursAgo": "{n} год тому",
   "widgetYesterday": "Учора",
-  "widgetDaysAgo": "{n} дн. тому"
+  "widgetDaysAgo": "{n} дн. тому",
+  "rhythmTitle": "Наш ритм",
+  "rhythmDays": "Днів разом цього тижня: {count}",
+  "rhythmFresh": "Ваш тиждень лише починається.",
+  "rhythmDayMet": "{day}: разом",
+  "rhythmDayQuiet": "{day}: тихо"
 }

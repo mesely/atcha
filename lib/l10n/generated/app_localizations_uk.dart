@@ -4815,4 +4815,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String widgetDaysAgo(String n) {
     return '$n дн. тому';
   }
+
+  @override
+  String get rhythmTitle => 'Наш ритм';
+
+  @override
+  String rhythmDays(int count) {
+    return 'Днів разом цього тижня: $count';
+  }
+
+  @override
+  String get rhythmFresh => 'Ваш тиждень лише починається.';
+
+  @override
+  String rhythmDayMet(String day) {
+    return '$day: разом';
+  }
+
+  @override
+  String rhythmDayQuiet(String day) {
+    return '$day: тихо';
+  }
 }

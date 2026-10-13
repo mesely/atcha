@@ -1246,5 +1246,10 @@
   "widgetMinutesAgo": "il y a {n} min",
   "widgetHoursAgo": "il y a {n} h",
   "widgetYesterday": "Hier",
-  "widgetDaysAgo": "il y a {n} j"
+  "widgetDaysAgo": "il y a {n} j",
+  "rhythmTitle": "Notre rythme",
+  "rhythmDays": "{count, plural, =1{1 jour partagé cette semaine} other{{count} jours partagés cette semaine}}",
+  "rhythmFresh": "Votre semaine commence à peine.",
+  "rhythmDayMet": "{day} : partagé",
+  "rhythmDayQuiet": "{day} : calme"
 }

@@ -4751,6 +4751,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String widgetDaysAgo(String n) {
     return 'há $n d';
   }
+
+  @override
+  String get rhythmTitle => 'Nosso ritmo';
+
+  @override
+  String rhythmDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vocês se conectaram em $count dias esta semana',
+      one: 'Vocês se conectaram em 1 dia esta semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rhythmFresh => 'A semana de vocês está só começando.';
+
+  @override
+  String rhythmDayMet(String day) {
+    return '$day: se conectaram';
+  }
+
+  @override
+  String rhythmDayQuiet(String day) {
+    return '$day: tranquilo';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

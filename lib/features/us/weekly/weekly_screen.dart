@@ -11,6 +11,7 @@ import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../insights/presentation/insights_providers.dart';
 import 'monthly_checkin.dart';
+import 'week_rhythm.dart';
 import 'weekly_data.dart';
 import 'weekly_shared_insights.dart';
 
@@ -64,11 +65,7 @@ class _Moments extends StatelessWidget {
         runSpacing: 8,
         children: [
           for (final item in [
-            (
-              week.answers,
-              c.l10n.weeklySharedAnswers,
-              AtchaIcons.quote,
-            ),
+            (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
             (week.games, c.l10n.weeklyGames, AtchaIcons.play),
             (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
           ])
@@ -133,7 +130,11 @@ class WeeklyAlignment extends StatelessWidget {
           const SizedBox(height: 14),
         ],
         Semantics(
-          label: c.l10n.weeklySameDifferentOpenAnswers(same, different, openText),
+          label: c.l10n.weeklySameDifferentOpenAnswers(
+            same,
+            different,
+            openText,
+          ),
           child: ExcludeSemantics(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
@@ -182,11 +183,7 @@ class WeeklyAlignment extends StatelessWidget {
                 (same, c.l10n.weeklySame, green),
                 (different, c.l10n.weeklyDifferent, red),
                 if (openText > 0)
-                  (
-                    openText,
-                    c.l10n.weeklyOpenAnswers,
-                    c.inkSecondary,
-                  ),
+                  (openText, c.l10n.weeklyOpenAnswers, c.inkSecondary),
               ])
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -262,6 +259,8 @@ class WeeklyCard extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             _Moments(data.current),
+            const SizedBox(height: 12),
+            WeekRhythm(data.current, compact: true),
           ],
         ),
       ),
@@ -312,18 +311,9 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
         if (reportId == null) ...[
           SegmentedControl<_WeekTab>(
             segments: [
-              Segment(
-                value: _WeekTab.overview,
-                label: c.l10n.weeklyOurWeek,
-              ),
-              Segment(
-                value: _WeekTab.topics,
-                label: c.l10n.weeklyTopics,
-              ),
-              Segment(
-                value: _WeekTab.learned,
-                label: c.l10n.weeklyDiscoveries,
-              ),
+              Segment(value: _WeekTab.overview, label: c.l10n.weeklyOurWeek),
+              Segment(value: _WeekTab.topics, label: c.l10n.weeklyTopics),
+              Segment(value: _WeekTab.learned, label: c.l10n.weeklyDiscoveries),
             ],
             selected: tab,
             onChanged: (v) => setState(() => tab = v),
@@ -356,6 +346,8 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
                   const _WeeklyArt(),
                   const SizedBox(height: 18),
                   _Moments(week),
+                  const SizedBox(height: 20),
+                  WeekRhythm(week),
                   const SizedBox(height: 24),
                   WeeklyAlignment(
                     same: week.same,
@@ -494,11 +486,7 @@ class _WeekTopicRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  weekTitle(
-                    c,
-                    row['title'],
-                    c.l10n.weeklyQuestions,
-                  ),
+                  weekTitle(c, row['title'], c.l10n.weeklyQuestions),
                   style: c.type.headline.copyWith(color: c.ink),
                 ),
                 const SizedBox(height: 8),
@@ -541,11 +529,7 @@ class _AlignmentDetail extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            weekTitle(
-              c,
-              row['title'],
-              c.l10n.weeklyQuestions,
-            ),
+            weekTitle(c, row['title'], c.l10n.weeklyQuestions),
             style: c.type.headline.copyWith(color: c.ink),
           ),
           const SizedBox(height: 10),

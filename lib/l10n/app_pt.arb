@@ -1246,5 +1246,10 @@
   "widgetMinutesAgo": "há {n} min",
   "widgetHoursAgo": "há {n} h",
   "widgetYesterday": "Ontem",
-  "widgetDaysAgo": "há {n} d"
+  "widgetDaysAgo": "há {n} d",
+  "rhythmTitle": "Nosso ritmo",
+  "rhythmDays": "{count, plural, =1{Vocês se conectaram em 1 dia esta semana} other{Vocês se conectaram em {count} dias esta semana}}",
+  "rhythmFresh": "A semana de vocês está só começando.",
+  "rhythmDayMet": "{day}: se conectaram",
+  "rhythmDayQuiet": "{day}: tranquilo"
 }

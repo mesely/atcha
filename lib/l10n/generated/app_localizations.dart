@@ -7595,6 +7595,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{n} gün önce'**
   String widgetDaysAgo(String n);
+
+  /// No description provided for @rhythmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte ritim'**
+  String get rhythmTitle;
+
+  /// No description provided for @rhythmDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {count} gün buluştunuz'**
+  String rhythmDays(int count);
+
+  /// No description provided for @rhythmFresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanız yeni başlıyor.'**
+  String get rhythmFresh;
+
+  /// No description provided for @rhythmDayMet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day}: buluştunuz'**
+  String rhythmDayMet(String day);
+
+  /// No description provided for @rhythmDayQuiet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day}: sessiz'**
+  String rhythmDayQuiet(String day);
 }
 
 class _AppLocalizationsDelegate
