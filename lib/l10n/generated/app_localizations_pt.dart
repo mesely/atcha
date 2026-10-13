@@ -4778,6 +4778,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String rhythmDayQuiet(String day) {
     return '$day: tranquilo';
   }
+
+  @override
+  String get personalizationEffect =>
+      'Essas escolhas influenciam um pouco a pergunta do dia, as rodadas de quiz e jogo de Hoje e a ordem dos temas em Explorar. As escolhas de vocês dois contam igual, e alguns dias ficam iguais para todo mundo. Sem IA, sem rastreamento.';
+
+  @override
+  String personalizationTopicCount(int count) {
+    return '$count/6 escolhidos';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

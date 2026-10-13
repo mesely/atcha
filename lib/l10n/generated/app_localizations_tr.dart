@@ -4622,4 +4622,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String rhythmDayQuiet(String day) {
     return '$day: sessiz';
   }
+
+  @override
+  String get personalizationEffect =>
+      'Bu seçimler günün sorusunu, Bugün\'deki quiz ve oyun turlarını ve Keşfet\'teki konu sırasını biraz etkiler. İkinizin seçimleri eşit sayılır; bazı günler herkes için aynı kalır. Yapay zekâ yok, takip yok.';
+
+  @override
+  String personalizationTopicCount(int count) {
+    return '$count/6 seçildi';
+  }
 }

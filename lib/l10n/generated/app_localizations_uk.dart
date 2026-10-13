@@ -4836,4 +4836,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String rhythmDayQuiet(String day) {
     return '$day: тихо';
   }
+
+  @override
+  String get personalizationEffect =>
+      'Ці вибори трохи впливають на питання дня, раунди квізів та ігор у розділі «Сьогодні» й порядок тем у розділі «Відкривати». Вибір кожного з вас важить однаково, а деякі дні лишаються однаковими для всіх. Без ШІ й без стеження.';
+
+  @override
+  String personalizationTopicCount(int count) {
+    return 'Обрано: $count/6';
+  }
 }

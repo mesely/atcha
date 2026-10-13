@@ -4742,4 +4742,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String rhythmDayQuiet(String day) {
     return '$day: quiet';
   }
+
+  @override
+  String get personalizationEffect =>
+      'These choices gently shape the daily question, Today\'s quiz and game rounds, and the topic order in Explore. Both of your choices count equally, and some days stay the same for everyone. No AI, no tracking.';
+
+  @override
+  String personalizationTopicCount(int count) {
+    return '$count/6 chosen';
+  }
 }

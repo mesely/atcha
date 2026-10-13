@@ -4765,4 +4765,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String rhythmDayQuiet(String day) {
     return '$day: tranquilo';
   }
+
+  @override
+  String get personalizationEffect =>
+      'Estas elecciones influyen un poco en la pregunta del día, en las rondas de quiz y juego de Hoy y en el orden de los temas en Explorar. Las elecciones de los dos cuentan igual y algunos días son iguales para todos. Sin IA y sin rastreo.';
+
+  @override
+  String personalizationTopicCount(int count) {
+    return '$count/6 elegidos';
+  }
 }

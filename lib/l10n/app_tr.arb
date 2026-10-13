@@ -2899,5 +2899,14 @@
         "type": "String"
       }
     }
+  },
+  "personalizationEffect": "Bu seçimler günün sorusunu, Bugün'deki quiz ve oyun turlarını ve Keşfet'teki konu sırasını biraz etkiler. İkinizin seçimleri eşit sayılır; bazı günler herkes için aynı kalır. Yapay zekâ yok, takip yok.",
+  "personalizationTopicCount": "{count}/6 seçildi",
+  "@personalizationTopicCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

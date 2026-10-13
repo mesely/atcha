@@ -1293,5 +1293,7 @@
   "rhythmDays": "{count, plural, =1{You connected on 1 day this week} other{You connected on {count} days this week}}",
   "rhythmFresh": "Your week is just beginning.",
   "rhythmDayMet": "{day}: connected",
-  "rhythmDayQuiet": "{day}: quiet"
+  "rhythmDayQuiet": "{day}: quiet",
+  "personalizationEffect": "These choices gently shape the daily question, Today's quiz and game rounds, and the topic order in Explore. Both of your choices count equally, and some days stay the same for everyone. No AI, no tracking.",
+  "personalizationTopicCount": "{count}/6 chosen"
 }

@@ -1251,5 +1251,7 @@
   "rhythmDays": "{count, plural, =1{Vocês se conectaram em 1 dia esta semana} other{Vocês se conectaram em {count} dias esta semana}}",
   "rhythmFresh": "A semana de vocês está só começando.",
   "rhythmDayMet": "{day}: se conectaram",
-  "rhythmDayQuiet": "{day}: tranquilo"
+  "rhythmDayQuiet": "{day}: tranquilo",
+  "personalizationEffect": "Essas escolhas influenciam um pouco a pergunta do dia, as rodadas de quiz e jogo de Hoje e a ordem dos temas em Explorar. As escolhas de vocês dois contam igual, e alguns dias ficam iguais para todo mundo. Sem IA, sem rastreamento.",
+  "personalizationTopicCount": "{count}/6 escolhidos"
 }

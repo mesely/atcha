@@ -140,7 +140,9 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           const SizedBox(height: AtchaSpace.xl),
           SectionHeader(
             title: l.personalizationTopics,
-            subtitle: l.personalizationTopicsNote,
+            subtitle:
+                '${l.personalizationTopicsNote} '
+                '${l.personalizationTopicCount(_interests.length)}',
           ),
           const SizedBox(height: AtchaSpace.md),
           if (packs.hasError)
@@ -187,26 +189,24 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
                   ),
               ],
             ),
+          const SizedBox(height: AtchaSpace.lg),
+          // Say plainly what these choices do (and do not do).
+          Text(
+            l.personalizationEffect,
+            style: context.type.footnote.copyWith(color: context.inkSecondary),
+          ),
           if (ref.watch(sessionProvider).value?.isConnected ?? false) ...[
             const SizedBox(height: AtchaSpace.xl),
             const CoupleIdentitySection(),
           ],
           if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
             const SizedBox(height: AtchaSpace.xl),
-            SectionHeader(
-              title: context.l10n.personalHomeScreenWidget,
-            ),
+            SectionHeader(title: context.l10n.personalHomeScreenWidget),
             const SizedBox(height: AtchaSpace.md),
             SegmentedControl<String>(
               segments: [
-                Segment(
-                  value: 'week',
-                  label: context.l10n.personalThisWeek,
-                ),
-                Segment(
-                  value: 'days',
-                  label: context.l10n.personalOurDays,
-                ),
+                Segment(value: 'week', label: context.l10n.personalThisWeek),
+                Segment(value: 'days', label: context.l10n.personalOurDays),
               ],
               selected: ref.watch(widgetFocusProvider),
               onChanged: ref.read(widgetFocusProvider.notifier).set,

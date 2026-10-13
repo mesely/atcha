@@ -7625,6 +7625,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{day}: sessiz'**
   String rhythmDayQuiet(String day);
+
+  /// No description provided for @personalizationEffect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seçimler günün sorusunu, Bugün\'deki quiz ve oyun turlarını ve Keşfet\'teki konu sırasını biraz etkiler. İkinizin seçimleri eşit sayılır; bazı günler herkes için aynı kalır. Yapay zekâ yok, takip yok.'**
+  String get personalizationEffect;
+
+  /// No description provided for @personalizationTopicCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}/6 seçildi'**
+  String personalizationTopicCount(int count);
 }
 
 class _AppLocalizationsDelegate
