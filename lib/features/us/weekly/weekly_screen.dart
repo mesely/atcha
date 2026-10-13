@@ -64,50 +64,107 @@ class _WeeklyArt extends StatelessWidget {
   }
 }
 
+/// The week's three counts as three equal tiles. A tile is the same size
+/// in every language: the label block is measured once for all three (two
+/// lines at least, more only when a label truly needs them), so "Ortak
+/// cevap" on one line and "Shared answers" on two leave the icons, the
+/// numbers and the first line of every label in the same place. At large
+/// text the tiles stack, each a full row.
 class _Moments extends StatelessWidget {
   const _Moments(this.week);
   final WeekSummary week;
+
+  static const double _gap = AtchaSpace.sm;
+  static const EdgeInsets _padding = EdgeInsets.symmetric(
+    horizontal: AtchaSpace.sm,
+    vertical: AtchaSpace.md,
+  );
+
   @override
-  Widget build(BuildContext c) => LayoutBuilder(
-    builder: (c, bounds) {
-      final wide = MediaQuery.textScalerOf(c).scale(14) > 21;
-      final width = wide ? bounds.maxWidth : (bounds.maxWidth - 16) / 3;
-      return Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final item in [
-            (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
-            (week.games, c.l10n.weeklyGames, AtchaIcons.play),
-            (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
-          ])
-            Container(
-              width: width,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-              decoration: BoxDecoration(
-                color: c.ink.withValues(alpha: .045),
-                borderRadius: AtchaRadius.mdAll,
-              ),
+  Widget build(BuildContext c) {
+    final items = [
+      (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
+      (week.games, c.l10n.weeklyGames, AtchaIcons.play),
+      (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
+    ];
+    final number = c.type.tabular(c.type.title1).copyWith(color: c.ink);
+    final label = c.type.caption.copyWith(color: c.inkSecondary);
+    return LayoutBuilder(
+      builder: (c, bounds) {
+        final stacked = MediaQuery.textScalerOf(c).scale(14) > 21;
+        final width = stacked
+            ? bounds.maxWidth
+            : (bounds.maxWidth - 2 * _gap) / 3;
+        final labelHeight = ReservedText.sharedHeight(
+          c,
+          [for (final i in items) i.$2],
+          label,
+          width: width - _padding.horizontal,
+          minLines: stacked ? 1 : 2,
+          textAlign: TextAlign.center,
+        );
+        Widget tile(int index, (int, String, IconData) item) => MergeSemantics(
+          key: ValueKey('week-stat-$index'),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.ink.withValues(alpha: .045),
+              borderRadius: AtchaRadius.mdAll,
+            ),
+            child: Padding(
+              padding: _padding,
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(item.$3, color: c.inkSecondary, size: 18),
-                  const SizedBox(height: 6),
+                  ExcludeSemantics(
+                    child: Icon(item.$3, color: c.inkSecondary, size: 18),
+                  ),
+                  const SizedBox(height: AtchaSpace.xs),
                   Text(
                     '${item.$1}',
-                    style: c.type.title1.copyWith(color: c.ink),
-                  ),
-                  Text(
-                    item.$2,
+                    maxLines: 1,
                     textAlign: TextAlign.center,
-                    style: c.type.caption.copyWith(color: c.inkSecondary),
+                    style: number,
+                    strutStyle: ReservedText.strut(number),
+                  ),
+                  SizedBox(
+                    key: ValueKey('week-stat-label-$index'),
+                    width: double.infinity,
+                    height: labelHeight,
+                    child: Text(
+                      item.$2,
+                      textAlign: TextAlign.center,
+                      style: label,
+                      strutStyle: ReservedText.strut(label),
+                    ),
                   ),
                 ],
               ),
             ),
-        ],
-      );
-    },
-  );
+          ),
+        );
+        if (stacked) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, item) in items.indexed) ...[
+                if (i > 0) const SizedBox(height: _gap),
+                tile(i, item),
+              ],
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, item) in items.indexed) ...[
+              if (i > 0) const SizedBox(width: _gap),
+              Expanded(child: tile(i, item)),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }
 
 /// A count-based distribution, including unassessed open answers. No relationship score.
@@ -257,14 +314,17 @@ class WeeklyCard extends ConsumerWidget {
                 Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: AtchaSpace.xs),
             Text(
               weekRange(c, data.current.start),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: c.type.footnote.copyWith(color: c.inkSecondary),
             ),
 
             const SizedBox(height: 12),
             const SizedBox(
+              key: ValueKey('weekly-card-art'),
               width: double.infinity,
               height: 160,
               child: _WeeklyArt(),

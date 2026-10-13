@@ -43,6 +43,7 @@ List<Override> usOverrides({
   List<ImportantDate> dates = const [],
   FakeInsightsRepository? insights,
   FakeSavedItemsRepository? saved,
+  FakeWeeklyRepository? weekly,
 }) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
   sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
@@ -59,7 +60,7 @@ List<Override> usOverrides({
   savedItemsRepositoryProvider.overrideWithValue(
     saved ?? FakeSavedItemsRepository(items: BizFixtures.savedItems()),
   ),
-  weeklyRepositoryProvider.overrideWithValue(FakeWeeklyRepository()),
+  weeklyRepositoryProvider.overrideWithValue(weekly ?? FakeWeeklyRepository()),
 ];
 
 /// A calm, ordinary week for the Biz weekly card.
@@ -86,8 +87,7 @@ class FakeWeeklyRepository implements WeeklyRepository {
   });
 
   @override
-  Future<WeekSummary> report(String id) async =>
-      (await overview()).current;
+  Future<WeekSummary> report(String id) async => (await overview()).current;
 
   @override
   Future<void> consent(bool enabled) async {}

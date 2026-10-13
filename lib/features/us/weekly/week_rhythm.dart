@@ -50,6 +50,7 @@ class WeekRhythm extends StatelessWidget {
             ? c.l10n.rhythmDayMet(dayName.format(d.date))
             : c.l10n.rhythmDayQuiet(dayName.format(d.date)),
     ];
+    final footnote = c.type.footnote.copyWith(color: c.ink);
     return Semantics(
       container: true,
       label: '${c.l10n.rhythmTitle}. $summary. ${spoken.join(', ')}',
@@ -62,10 +63,26 @@ class WeekRhythm extends StatelessWidget {
                     const SizedBox(width: 4),
                   ],
                   const SizedBox(width: 8),
+                  // Two lines are kept for the sentence in every language,
+                  // so a one-line "Bu hafta 4 gün…" and a two-line English
+                  // one leave the card the same height.
                   Expanded(
-                    child: Text(
-                      summary,
-                      style: c.type.footnote.copyWith(color: c.ink),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: ReservedText.linesHeight(
+                          c,
+                          footnote,
+                          lines: 2,
+                        ),
+                      ),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          summary,
+                          style: footnote,
+                          strutStyle: ReservedText.strut(footnote),
+                        ),
+                      ),
                     ),
                   ),
                 ],

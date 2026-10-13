@@ -129,6 +129,8 @@ class _BizSpace extends ConsumerWidget {
                         ),
                         BizHero(
                           compact: connected,
+                          namedAbove:
+                              identity?.nickname?.trim().isNotEmpty != true,
                           yourName: session.me.firstName,
                           partnerName: partnerName,
                           yourImage: yourImage,

@@ -28,6 +28,7 @@ export 'icons.dart';
 export 'licenses.dart';
 export 'motion.dart';
 export 'responsive.dart';
+export 'text_metrics.dart';
 export 'textures.dart';
 export 'theme.dart';
 export 'tokens.dart';

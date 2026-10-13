@@ -70,6 +70,10 @@ class BizTabHeader extends StatelessWidget {
 /// Size of the hero's faces.
 const double _heroAvatarSize = 64;
 
+/// Size of the faces in the connected (compact) row, set against the
+/// 64-pt serif count.
+const double _compactAvatarSize = 56;
+
 /// How far the hero's glow reaches past its box.
 const double _glowBleed = 120;
 
@@ -85,9 +89,14 @@ class BizHero extends StatelessWidget {
     this.yourImage,
     this.partnerImage,
     this.compact = false,
+    this.namedAbove = true,
   });
 
   final bool compact;
+
+  /// The page title above already shows your two names (no couple name
+  /// replaces them), so the compact row does not repeat them.
+  final bool namedAbove;
   final String yourName;
   final String? partnerName;
   final ImageProvider? yourImage;
@@ -109,32 +118,44 @@ class BizHero extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
 
     if (compact) {
+      // The page title above already says who you are, so this row is the
+      // faces and the count: faces on the leading edge, the serif numeral
+      // on the trailing edge, both on one centre line. The names come back
+      // beside the faces only when a couple name has taken the title.
       return Padding(
         padding: const EdgeInsets.only(top: AtchaSpace.md),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             PairedAvatars(
               yourName: yourName,
               partnerName: partner,
               yourImage: yourImage,
               partnerImage: partnerImage,
-              size: 48,
+              size: _compactAvatarSize,
               onPressed: onAvatarsPressed,
             ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Text(
-                names,
-                style: type.headline.copyWith(color: colors.textPrimary),
+            if (!namedAbove) ...[
+              const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: Text(
+                  names,
+                  style: type.subhead.copyWith(color: colors.textSecondary),
+                ),
               ),
-            ),
+            ],
             if (dayNumber != null) ...[
-              const SizedBox(width: 12),
+              const SizedBox(width: AtchaSpace.md),
+              // Loose, so the count keeps its natural width on the
+              // trailing edge and still yields room before it could
+              // overflow at large text.
               Flexible(
+                key: const ValueKey('biz-day-count'),
                 child: Semantics(
                   label: l10n.usDaysTogetherSemantics(dayNumber),
                   excludeSemantics: true,
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
@@ -149,7 +170,7 @@ class BizHero extends StatelessWidget {
                       Text(
                         l10n.usDaysTogetherLabel(dayNumber),
                         textAlign: TextAlign.center,
-                        style: type.caption.copyWith(
+                        style: type.footnote.copyWith(
                           color: colors.textSecondary,
                         ),
                       ),
