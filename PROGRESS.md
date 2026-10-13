@@ -1,3 +1,19 @@
+# Atcha HS 1.0.7 (28) — Biz ilk ekran: takvim net görünür, her telefonda tek geometri (13 Ekim 2026)
+
+- Takvim kartı ile alt menü arasında 32 pt boşluk; "Yaklaşan" hâlâ ilk ekranın altında.
+- Orantılı küçültme: yüzler 48, gün sayısı 52, kart başlığı title3, görsel ekran yüksekliğinin %15'i (96–136),
+  kutucuk rakamları title2, ikonlar 16.
+- Global çözüm: ayrılan metin alanları 7 dilin en uzun çevirisine göre ölçülüyor (`everyAtchaL10n`) → küçük telefonda
+  DE/PT-BR farkı kalktı; referans (393×852) ve küçük (360×690) telefonda 7 dil birebir aynı.
+- Ölçüm: referans kart 284→650, takvim 658→722, alt menü 754. Küçük: takvim 527→591, menü 610.
+- Test: `biz_layout_parity_test` (küçük telefonda da 7 dil eşit + takvim–menü boşluğu ≥ 24), Biz/Bugün 186 geçti,
+  analyze temiz.
+- Android `~/Desktop/son/Atcha-HS-1.0.7.{apk,aab}` 1.0.7/28 (67,27 / 67,57 MB), aynı sertifika, debuggable değil, dev
+  işareti yok, production ref var; 27 → `Atcha-eski-apklar/…-build27`. iPhone: 1.0.7 (28) kuruldu, açıldı, çalışıyor.
+- Havuza ek: kart ile başlık arasındaki boşluk büyük telefonlarda geniş; isteğe göre görsel orada büyüyebilir.
+
+---
+
 # Atcha HS 1.0.7 (27) — Biz: her dilde aynı geometri (13 Ekim 2026)
 
 **Kök nedenler (kodda doğrulandı, ölçüldü):**
