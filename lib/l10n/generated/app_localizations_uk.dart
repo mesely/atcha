@@ -4845,4 +4845,56 @@ class AppLocalizationsUk extends AppLocalizations {
   String personalizationTopicCount(int count) {
     return 'Обрано: $count/6';
   }
+
+  @override
+  String get albumsTitle => 'Альбоми';
+
+  @override
+  String get albumAll => 'Усе';
+
+  @override
+  String get albumFirstYear => 'Наш перший рік';
+
+  @override
+  String albumYear(int year) {
+    return 'Рік $year разом';
+  }
+
+  @override
+  String get albumTrips => 'Подорожі';
+
+  @override
+  String get albumDates => 'Побачення';
+
+  @override
+  String get albumHome => 'Наш дім';
+
+  @override
+  String get albumMilestones => 'Важливі події';
+
+  @override
+  String get albumEveryday => 'Щоденне';
+
+  @override
+  String get albumOlderHint =>
+      'Завантаж старіші спогади внизу, щоб побачити їх і тут.';
+
+  @override
+  String rewindTitle(int years) {
+    return 'Ваша річниця · років разом: $years';
+  }
+
+  @override
+  String rewindBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Спогадів за цей рік: $count. Перегляньте їх разом.',
+      zero: 'Ще не пізно додати перший спогад цього року.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewindAction => 'Переглянути рік';
 }

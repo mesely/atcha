@@ -7637,6 +7637,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count}/6 seçildi'**
   String personalizationTopicCount(int count);
+
+  /// No description provided for @albumsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Albümler'**
+  String get albumsTitle;
+
+  /// No description provided for @albumAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi'**
+  String get albumAll;
+
+  /// No description provided for @albumFirstYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk yılımız'**
+  String get albumFirstYear;
+
+  /// No description provided for @albumYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'{year}. yılımız'**
+  String albumYear(int year);
+
+  /// No description provided for @albumTrips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gezilerimiz'**
+  String get albumTrips;
+
+  /// No description provided for @albumDates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşmalarımız'**
+  String get albumDates;
+
+  /// No description provided for @albumHome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evimiz'**
+  String get albumHome;
+
+  /// No description provided for @albumMilestones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüm noktaları'**
+  String get albumMilestones;
+
+  /// No description provided for @albumEveryday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük anılar'**
+  String get albumEveryday;
+
+  /// No description provided for @albumOlderHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eski anıları da görmek için aşağıdan yükle.'**
+  String get albumOlderHint;
+
+  /// No description provided for @rewindTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümünüz: {years}. yıl'**
+  String rewindTitle(int years);
+
+  /// No description provided for @rewindBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Bu yılın ilk anısını eklemek için hiç geç değil.} other{Bu yıl {count} anı biriktirdiniz. Birlikte geri sarın.}}'**
+  String rewindBody(int count);
+
+  /// No description provided for @rewindAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılı geri sar'**
+  String get rewindAction;
 }
 
 class _AppLocalizationsDelegate

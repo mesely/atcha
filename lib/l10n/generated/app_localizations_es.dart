@@ -4774,4 +4774,63 @@ class AppLocalizationsEs extends AppLocalizations {
   String personalizationTopicCount(int count) {
     return '$count/6 elegidos';
   }
+
+  @override
+  String get albumsTitle => 'Álbumes';
+
+  @override
+  String get albumAll => 'Todo';
+
+  @override
+  String get albumFirstYear => 'Nuestro primer año';
+
+  @override
+  String albumYear(int year) {
+    return 'Año $year juntos';
+  }
+
+  @override
+  String get albumTrips => 'Viajes';
+
+  @override
+  String get albumDates => 'Citas';
+
+  @override
+  String get albumHome => 'Nuestro hogar';
+
+  @override
+  String get albumMilestones => 'Momentos clave';
+
+  @override
+  String get albumEveryday => 'Día a día';
+
+  @override
+  String get albumOlderHint =>
+      'Carga recuerdos más antiguos abajo para verlos aquí también.';
+
+  @override
+  String rewindTitle(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Su aniversario: $years años',
+      one: 'Su aniversario: 1 año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rewindBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Este año guardaron $count recuerdos. Rebobínenlos juntos.',
+      one: 'Este año guardaron 1 recuerdo. Rebobínenlo juntos.',
+      zero: 'Nunca es tarde para añadir el primer recuerdo de este año.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewindAction => 'Rebobinar el año';
 }

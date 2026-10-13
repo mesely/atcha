@@ -10,16 +10,19 @@ import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/history_repository.dart';
 import '../domain/memory.dart';
+import '../domain/memory_albums.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
 import 'memory_suggestions.dart';
 import 'widgets/history_widgets.dart';
+import 'widgets/memory_albums_shelf.dart';
 import 'widgets/memory_journal_entry.dart';
 import 'widgets/memory_mosaic.dart';
 
@@ -38,6 +41,9 @@ class MemoriesScreen extends ConsumerStatefulWidget {
 }
 
 class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
+  /// The album being browsed, or null for the whole archive.
+  MemoryAlbum? _album;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -103,19 +109,71 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         ),
       ];
     } else {
+      final start = session?.couple?.relationshipStart;
+      final albums = albumsFor(memories, start);
+      final album = albums.contains(_album) ? _album : null;
+      final rewind = rewindYears(start, ref.read(clockProvider)());
+      final rewindAlbum = rewind == null ? null : MemoryAlbum.year(rewind);
       slivers = [
         SliverToBoxAdapter(
           child: _Header(people: people, memories: memories, onAdd: add),
         ),
+        if (rewindAlbum != null)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.xl),
+              child: AnniversaryRewindCard(
+                years: rewind!,
+                count: memories
+                    .where((m) => rewindAlbum.contains(m, start))
+                    .length,
+                onRewind: () => setState(() => _album = rewindAlbum),
+                onAdd: add,
+              ),
+            ),
+          ),
         const SliverToBoxAdapter(child: MemoryResurfacing()),
         const SliverToBoxAdapter(child: PastPlansPrompt()),
+        if (albums.isNotEmpty) ...[
+          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
+          SliverToBoxAdapter(
+            child: MemoryAlbumsShelf(
+              albums: albums,
+              counts: {
+                for (final a in albums)
+                  a: memories.where((m) => a.contains(m, start)).length,
+              },
+              selected: album,
+              onSelect: (a) => setState(() => _album = a),
+            ),
+          ),
+        ],
         const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
         _Gallery(
-          memories: memories,
-          days: days,
+          // An album shows its memories only (no learned-day cards).
+          memories: album == null
+              ? memories
+              : [
+                  for (final m in memories)
+                    if (album.contains(m, start)) m,
+                ],
+          days: album == null ? days : const [],
           partnerName: partnerName ?? l10n.partnerFallbackName,
           onOpen: (m) => context.push(Routes.memory(m.id)),
         ),
+        if (album != null && ref.read(memoriesProvider.notifier).hasMore)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+              child: Text(
+                l10n.albumOlderHint,
+                textAlign: TextAlign.center,
+                style: context.type.footnote.copyWith(
+                  color: context.inkSecondary,
+                ),
+              ),
+            ),
+          ),
         if (ref.read(memoriesProvider.notifier).hasMore ||
             ref.read(historyProvider.notifier).hasMore)
           SliverToBoxAdapter(

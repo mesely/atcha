@@ -2908,5 +2908,39 @@
         "type": "int"
       }
     }
-  }
+  },
+  "albumsTitle": "Albümler",
+  "albumAll": "Hepsi",
+  "albumFirstYear": "İlk yılımız",
+  "albumYear": "{year}. yılımız",
+  "@albumYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "albumTrips": "Gezilerimiz",
+  "albumDates": "Buluşmalarımız",
+  "albumHome": "Evimiz",
+  "albumMilestones": "Dönüm noktaları",
+  "albumEveryday": "Günlük anılar",
+  "albumOlderHint": "Eski anıları da görmek için aşağıdan yükle.",
+  "rewindTitle": "Yıldönümünüz: {years}. yıl",
+  "@rewindTitle": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "rewindBody": "{count, plural, =0{Bu yılın ilk anısını eklemek için hiç geç değil.} other{Bu yıl {count} anı biriktirdiniz. Birlikte geri sarın.}}",
+  "@rewindBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rewindAction": "Yılı geri sar"
 }

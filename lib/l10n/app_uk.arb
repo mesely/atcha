@@ -1253,5 +1253,18 @@
   "rhythmDayMet": "{day}: разом",
   "rhythmDayQuiet": "{day}: тихо",
   "personalizationEffect": "Ці вибори трохи впливають на питання дня, раунди квізів та ігор у розділі «Сьогодні» й порядок тем у розділі «Відкривати». Вибір кожного з вас важить однаково, а деякі дні лишаються однаковими для всіх. Без ШІ й без стеження.",
-  "personalizationTopicCount": "Обрано: {count}/6"
+  "personalizationTopicCount": "Обрано: {count}/6",
+  "albumsTitle": "Альбоми",
+  "albumAll": "Усе",
+  "albumFirstYear": "Наш перший рік",
+  "albumYear": "Рік {year} разом",
+  "albumTrips": "Подорожі",
+  "albumDates": "Побачення",
+  "albumHome": "Наш дім",
+  "albumMilestones": "Важливі події",
+  "albumEveryday": "Щоденне",
+  "albumOlderHint": "Завантаж старіші спогади внизу, щоб побачити їх і тут.",
+  "rewindTitle": "Ваша річниця · років разом: {years}",
+  "rewindBody": "{count, plural, =0{Ще не пізно додати перший спогад цього року.} other{Спогадів за цей рік: {count}. Перегляньте їх разом.}}",
+  "rewindAction": "Переглянути рік"
 }

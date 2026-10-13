@@ -4631,4 +4631,55 @@ class AppLocalizationsTr extends AppLocalizations {
   String personalizationTopicCount(int count) {
     return '$count/6 seçildi';
   }
+
+  @override
+  String get albumsTitle => 'Albümler';
+
+  @override
+  String get albumAll => 'Hepsi';
+
+  @override
+  String get albumFirstYear => 'İlk yılımız';
+
+  @override
+  String albumYear(int year) {
+    return '$year. yılımız';
+  }
+
+  @override
+  String get albumTrips => 'Gezilerimiz';
+
+  @override
+  String get albumDates => 'Buluşmalarımız';
+
+  @override
+  String get albumHome => 'Evimiz';
+
+  @override
+  String get albumMilestones => 'Dönüm noktaları';
+
+  @override
+  String get albumEveryday => 'Günlük anılar';
+
+  @override
+  String get albumOlderHint => 'Eski anıları da görmek için aşağıdan yükle.';
+
+  @override
+  String rewindTitle(int years) {
+    return 'Yıldönümünüz: $years. yıl';
+  }
+
+  @override
+  String rewindBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu yıl $count anı biriktirdiniz. Birlikte geri sarın.',
+      zero: 'Bu yılın ilk anısını eklemek için hiç geç değil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewindAction => 'Yılı geri sar';
 }

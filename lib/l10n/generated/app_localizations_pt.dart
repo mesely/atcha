@@ -4787,6 +4787,65 @@ class AppLocalizationsPt extends AppLocalizations {
   String personalizationTopicCount(int count) {
     return '$count/6 escolhidos';
   }
+
+  @override
+  String get albumsTitle => 'Álbuns';
+
+  @override
+  String get albumAll => 'Tudo';
+
+  @override
+  String get albumFirstYear => 'Nosso primeiro ano';
+
+  @override
+  String albumYear(int year) {
+    return 'Ano $year juntos';
+  }
+
+  @override
+  String get albumTrips => 'Viagens';
+
+  @override
+  String get albumDates => 'Encontros';
+
+  @override
+  String get albumHome => 'Nosso lar';
+
+  @override
+  String get albumMilestones => 'Marcos';
+
+  @override
+  String get albumEveryday => 'Dia a dia';
+
+  @override
+  String get albumOlderHint =>
+      'Carregue lembranças mais antigas abaixo para vê-las aqui também.';
+
+  @override
+  String rewindTitle(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Aniversário de vocês: $years anos',
+      one: 'Aniversário de vocês: 1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rewindBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Neste ano vocês guardaram $count lembranças. Revejam juntos.',
+      one: 'Neste ano vocês guardaram 1 lembrança. Revejam juntos.',
+      zero: 'Nunca é tarde para adicionar a primeira lembrança deste ano.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewindAction => 'Rever o ano';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

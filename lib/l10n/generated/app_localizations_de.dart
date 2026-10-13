@@ -4798,4 +4798,64 @@ class AppLocalizationsDe extends AppLocalizations {
   String personalizationTopicCount(int count) {
     return '$count/6 gewählt';
   }
+
+  @override
+  String get albumsTitle => 'Alben';
+
+  @override
+  String get albumAll => 'Alle';
+
+  @override
+  String get albumFirstYear => 'Unser erstes Jahr';
+
+  @override
+  String albumYear(int year) {
+    return 'Unser Jahr $year';
+  }
+
+  @override
+  String get albumTrips => 'Reisen';
+
+  @override
+  String get albumDates => 'Dates';
+
+  @override
+  String get albumHome => 'Zuhause';
+
+  @override
+  String get albumMilestones => 'Meilensteine';
+
+  @override
+  String get albumEveryday => 'Alltag';
+
+  @override
+  String get albumOlderHint =>
+      'Lade unten ältere Erinnerungen, um sie auch hier zu sehen.';
+
+  @override
+  String rewindTitle(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Euer Jahrestag: $years Jahre',
+      one: 'Euer Jahrestag: 1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rewindBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dieses Jahr habt ihr $count Erinnerungen gesammelt. Spult gemeinsam zurück.',
+      one: 'Dieses Jahr habt ihr 1 Erinnerung gesammelt. Spult gemeinsam zurück.',
+      zero: 'Es ist nicht zu spät für die erste Erinnerung dieses Jahres.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewindAction => 'Das Jahr zurückspulen';
 }

@@ -1253,5 +1253,18 @@
   "rhythmDayMet": "{day}: conectaron",
   "rhythmDayQuiet": "{day}: tranquilo",
   "personalizationEffect": "Estas elecciones influyen un poco en la pregunta del día, en las rondas de quiz y juego de Hoy y en el orden de los temas en Explorar. Las elecciones de los dos cuentan igual y algunos días son iguales para todos. Sin IA y sin rastreo.",
-  "personalizationTopicCount": "{count}/6 elegidos"
+  "personalizationTopicCount": "{count}/6 elegidos",
+  "albumsTitle": "Álbumes",
+  "albumAll": "Todo",
+  "albumFirstYear": "Nuestro primer año",
+  "albumYear": "Año {year} juntos",
+  "albumTrips": "Viajes",
+  "albumDates": "Citas",
+  "albumHome": "Nuestro hogar",
+  "albumMilestones": "Momentos clave",
+  "albumEveryday": "Día a día",
+  "albumOlderHint": "Carga recuerdos más antiguos abajo para verlos aquí también.",
+  "rewindTitle": "{years, plural, =1{Su aniversario: 1 año} other{Su aniversario: {years} años}}",
+  "rewindBody": "{count, plural, =0{Nunca es tarde para añadir el primer recuerdo de este año.} =1{Este año guardaron 1 recuerdo. Rebobínenlo juntos.} other{Este año guardaron {count} recuerdos. Rebobínenlos juntos.}}",
+  "rewindAction": "Rebobinar el año"
 }

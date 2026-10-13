@@ -176,9 +176,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
       if (mounted) _controller.addPhotos([photo]);
     } on Object {
       if (mounted) {
-        setState(
-          () => _notice = context.l10n.memoryEditorPlanPhotoFailed,
-        );
+        setState(() => _notice = context.l10n.memoryEditorPlanPhotoFailed);
       }
     } finally {
       if (mounted) setState(() => _picking = false);

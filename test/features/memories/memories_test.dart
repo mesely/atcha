@@ -324,12 +324,59 @@ void main() {
       );
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(find.text('Geçmişiniz'), findsOneWidget);
-      expect(find.text('2 anı  ·  3 fotoğraf'), findsNothing, reason: 'no counts');
+      expect(
+        find.text('2 anı  ·  3 fotoğraf'),
+        findsNothing,
+        reason: 'no counts',
+      );
       expect(find.text('Haziran 2024'), findsOneWidget);
       expect(find.text('İlk konserimiz'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Balkonda çay'), 200);
+      // The albums row scrolls sideways; the archive scrolls down.
+      await tester.scrollUntilVisible(
+        find.text('Balkonda çay'),
+        200,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+      );
       expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
+      // Albums: everyday moments and dates, plus the relationship years.
+      expect(find.text('Albümler'), findsOneWidget);
+      expect(find.bySemanticsLabel('Buluşmalarımız, 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('Günlük anılar, 1'), findsOneWidget);
       expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
+    });
+
+    testWidgets('an album narrows the archive; Hepsi brings it back', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      kit.memories.memories['m-2'] = Memory(
+        id: 'm-2',
+        title: 'Balkonda çay',
+        happenedOn: DateTime(2024, 6, 2),
+        category: MemoryCategory.moment,
+        createdBy: TestSessions.me,
+        photos: const [],
+      );
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      final before = find.text('Balkonda çay').evaluate().length;
+      expect(before, greaterThan(0));
+      await tester.tap(find.bySemanticsLabel('Buluşmalarımız, 1'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('İlk konserimiz'), findsWidgets);
+      expect(
+        find.text('Balkonda çay').evaluate().length,
+        lessThan(before),
+        reason: 'the everyday memory leaves the Dates album',
+      );
+      await tester.tap(find.bySemanticsLabel('Hepsi'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Balkonda çay').evaluate().length, before);
+      // Both memories fall in the second year together (from 14 May 2023).
+      expect(find.bySemanticsLabel('2. yılımız, 2'), findsOneWidget);
     });
 
     testWidgets('no memories: the invitation to add the first one', (

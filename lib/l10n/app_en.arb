@@ -1295,5 +1295,18 @@
   "rhythmDayMet": "{day}: connected",
   "rhythmDayQuiet": "{day}: quiet",
   "personalizationEffect": "These choices gently shape the daily question, Today's quiz and game rounds, and the topic order in Explore. Both of your choices count equally, and some days stay the same for everyone. No AI, no tracking.",
-  "personalizationTopicCount": "{count}/6 chosen"
+  "personalizationTopicCount": "{count}/6 chosen",
+  "albumsTitle": "Albums",
+  "albumAll": "All",
+  "albumFirstYear": "Our first year",
+  "albumYear": "Year {year} together",
+  "albumTrips": "Trips",
+  "albumDates": "Dates",
+  "albumHome": "Home",
+  "albumMilestones": "Milestones",
+  "albumEveryday": "Everyday moments",
+  "albumOlderHint": "Load older memories below to see them here too.",
+  "rewindTitle": "{years, plural, =1{Your anniversary: 1 year} other{Your anniversary: {years} years}}",
+  "rewindBody": "{count, plural, =0{It's not too late to add this year's first memory.} =1{This year you kept 1 memory. Rewind it together.} other{This year you kept {count} memories. Rewind them together.}}",
+  "rewindAction": "Rewind the year"
 }

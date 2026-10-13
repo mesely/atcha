@@ -35,7 +35,11 @@ class HistoryDayCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final structured = day.same + day.different;
     final summary = structured > 0
-        ? (context.l10n.historyAnswersAlikeDifferent(structured, day.same, day.different))
+        ? (context.l10n.historyAnswersAlikeDifferent(
+            structured,
+            day.same,
+            day.different,
+          ))
         : day.answered > 0
         ? (context.l10n.historyOpenedAnswersTogether(day.answered))
         : null;
@@ -153,7 +157,10 @@ class HistoryDayCard extends StatelessWidget {
                 for (final s in day.solo)
                   _Chip(
                     icon: AtchaIcons.us,
-                    label: context.l10n.historyOnePhoneAlike(s.same, s.different),
+                    label: context.l10n.historyOnePhoneAlike(
+                      s.same,
+                      s.different,
+                    ),
                   ),
               ],
             ),
