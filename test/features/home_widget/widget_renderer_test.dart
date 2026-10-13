@@ -8,13 +8,18 @@ import 'package:atcha/features/home_widget/widget_renderer.dart';
 import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/fonts.dart';
 
 /// The off-screen renderer waits for the art to decode, so the picture the
 /// widget gets carries the art, never the placeholder.
 void main() {
-  setUpAll(loadAtchaFonts);
+  setUpAll(() async {
+    await loadAtchaFonts();
+    // In the app the localizations load the reader's date symbols.
+    await initializeDateFormatting('tr');
+  });
 
   testWidgets('week and today faces render with their art', (tester) async {
     final week = WeekSummary({

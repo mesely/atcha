@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:intl/date_symbol_data_local.dart';
 
 import '../../design/design.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -28,8 +27,8 @@ Future<Uint8List?> renderWidgetFace(
 }) async {
   final view = ui.PlatformDispatcher.instance.implicitView;
   if (view == null) return null;
-  // The week's dates are written in the reader's language.
-  await initializeDateFormatting(locale.toString());
+  // Dates use the reader's language, whose symbols the app's own
+  // localizations have already loaded.
 
   final held = <(ImageStream, ImageStreamListener)>[];
   try {
