@@ -1,0 +1,40 @@
+rg_romantik_05 | binary | red_green | P: Herkesin önünde sürpriz bir şarkı söylemek. ‖ Singing a surprise song in front of everyone. | O: Kırmızı bayrak ‖ Red flag ¦ Yeşil bayrak ‖ Green flag
+rg_romantik_06 | binary | red_green | P: Buluşma yerini her seferinde sırayla seçmek. ‖ Taking turns choosing the date location each time. | O: Kırmızı bayrak ‖ Red flag ¦ Yeşil bayrak ‖ Green flag
+rg_romantik_07 | binary | red_green | P: Çiçek yerine sevdiği meyveden bir paket götürmek. ‖ Bringing their favorite fruit instead of flowers. | O: Kırmızı bayrak ‖ Red flag ¦ Yeşil bayrak ‖ Green flag
+rg_romantik_08 | binary | red_green | P: Romantik bir akşam için özel bir gün beklememek. ‖ Not tying a romantic evening to a special occasion. | O: Kırmızı bayrak ‖ Red flag ¦ Yeşil bayrak ‖ Green flag
+v105_sr_derin_01 | rank | sirala | P: Bir ilişkide en önemlisi? ‖ Most important in a relationship? | O: Güven ¦ Saygı ¦ Tutku ¦ Eğlence
+v105_sr_derin_02 | rank | sirala | P: Zor bir günde en çok neye ihtiyacın var? ‖ What do you need most on a hard day? | O: Dinlenmek ¦ Konuşmak ¦ Sarılmak ¦ Yalnız kalmak
+v105_sr_derin_03 | rank | sirala | P: Hayatta öncelikler. ‖ Priorities in life. | O: Aile ¦ Kariyer ¦ Sağlık ¦ Özgürlük
+v105_sr_derin_04 | rank | sirala | P: Bir kavgada seni en çok yaralayan? ‖ What hurts most in a fight? | O: Ses yükseltmek ¦ Susmak ¦ Alay ¦ Geçmişi açmak
+v105_sr_derin_05 | rank | sirala | P: Mutluluğun kaynağı. ‖ Where happiness comes from. | O: İnsanlar ¦ Başarı ¦ Huzur ¦ Yeni deneyimler
+v105_sr_derin_06 | rank | sirala | P: Gelecekte seni en çok heyecanlandıran? ‖ What excites you most about the future? | O: Yeni bir şehir ¦ Çocuklar ¦ Bir hayali gerçekleştirmek ¦ Sakin bir hayat
+v105_sr_eglenceli_01 | rank | sirala | P: Tatilde en önemlisi? ‖ On holiday, what matters most? | O: Deniz ¦ Yemek ¦ Huzur ¦ Gezmek
+v105_sr_eglenceli_02 | rank | sirala | P: Cumartesi akşamı için sıralayın. ‖ Rank these for a Saturday night. | O: Film gecesi ¦ Dışarıda yemek ¦ Arkadaşlarla buluşma ¦ Kutu oyunu
+v105_sr_eglenceli_03 | rank | sirala | P: Bir sürpriz partide en çok hangisi? ‖ At a surprise party, which matters most? | O: Pasta ¦ Müzik ¦ Misafirler ¦ Süsleme
+v105_sr_eglenceli_04 | rank | sirala | P: Bir festivalde ilk nereye? ‖ At a festival, where first? | O: Sahne önü ¦ Yemek standları ¦ Atölyeler ¦ Gölgede çimen
+v105_sr_eglenceli_05 | rank | sirala | P: Bir yol tripinde olmazsa olmazlar. ‖ Road trip must-haves. | O: Çalma listesi ¦ Atıştırmalık ¦ Manzara molası ¦ Plan yapmamak
+v105_sr_eglenceli_06 | rank | sirala | P: Mutlu bir pazar günü için sıralayın. ‖ Rank these for a happy Sunday. | O: Uzun kahvaltı ¦ Yürüyüş ¦ Uyku ¦ Aile ziyareti
+v105_sr_romantik_01 | rank | sirala | P: Bir randevuda en çok etkileyen? ‖ What impresses most on a date? | O: Mekân ¦ Sohbet ¦ Kıyafet ¦ Sürpriz
+v105_sr_romantik_02 | rank | sirala | P: Sevgi dilleri: senin için sırala. ‖ Love languages: your order. | O: Dokunmak ¦ Söz ¦ Hediye ¦ Birlikte zaman ¦ Yardım
+v105_sr_romantik_03 | rank | sirala | P: Yıldönümü için sıralayın. ‖ Rank these for an anniversary. | O: Kaçamak tatil ¦ Özel akşam yemeği ¦ Anlamlı hediye ¦ Ev keyfi
+v105_sr_romantik_04 | rank | sirala | P: Seni en çok mutlu eden jest? ‖ The gesture that makes you happiest? | O: Not bırakmak ¦ Kahve getirmek ¦ Sarılmak ¦ Plan yapmak
+v105_sr_romantik_05 | rank | sirala | P: Romantik bir akşamın sırrı? ‖ The secret of a romantic evening? | O: Işık ¦ Müzik ¦ Yemek ¦ Sohbet
+v105_sr_romantik_06 | rank | sirala | P: Bir aşk filminde en sevdiğin an? ‖ Your favourite moment in a love film? | O: İlk karşılaşma ¦ İlk öpücük ¦ Ayrılık ¦ Kavuşma
+tot_derin_01 | binary | this_or_that | P: Bir fikri anlatırken: örnek mi, benzetme mi? ‖ Explaining an idea: an example or an analogy? | O: Örnek ‖ Example ¦ Benzetme ‖ Analogy
+tot_derin_02 | binary | this_or_that | P: Geçmiş mi, gelecek mi? ‖ Past or future? | O: Geçmiş ‖ Past ¦ Gelecek ‖ Future
+tot_derin_03 | binary | this_or_that | P: Karar verirken: liste mi, içinden gelen mi? ‖ Making a decision: a list or your gut feeling? | O: Liste ‖ A list ¦ İçimden gelen ‖ My gut feeling
+tot_derin_04 | binary | this_or_that | P: Huzur mu, heyecan mı? ‖ Peace or excitement? | O: Huzur ‖ Peace ¦ Heyecan ‖ Excitement
+tot_derin_05 | binary | this_or_that | P: Yalnızlık mı, kalabalık mı? ‖ Solitude or company? | O: Yalnızlık ‖ Solitude ¦ Kalabalık ‖ Company
+tot_derin_06 | binary | this_or_that | P: Rutin mi, sürpriz mi? ‖ Routine or surprise? | O: Rutin ‖ Routine ¦ Sürpriz ‖ Surprise
+tot_derin_07 | binary | this_or_that | P: Bir hata sonrası: konuşmak mı, yazmak mı? ‖ After a mistake: talking or writing? | O: Konuşmak ‖ Talking ¦ Yazmak ‖ Writing
+tot_derin_08 | binary | this_or_that | P: Bilmek mi, merak etmek mi? ‖ Knowing or wondering? | O: Bilmek ‖ Knowing ¦ Merak etmek ‖ Wondering
+tot_derin_09 | binary | this_or_that | P: Yeni bir yerde: düzen kurmak mı, gezmek mi? ‖ In a new place: settling in or exploring? | O: Düzen kurmak ‖ Settling in ¦ Gezmek ‖ Exploring
+wyr_derin_01 | binary | this_or_that | P: Zamanda yolculuk yapabilsen hangisi? ‖ If you could time travel, which one? | O: Geçmişe gidip bir şeyi değiştirmek ‖ Going back to change something ¦ Geleceğe gidip nasıl olacağını görmek ‖ Going forward to see how it turns out
+wyr_derin_02 | binary | this_or_that | P: Yoğun bir haftada hangisine zaman ayırırsın? ‖ What would you make time for in a busy week? | O: Yarım kalan kendi projem ‖ My unfinished personal project ¦ Uzun zamandır görmediğim dostum ‖ A friend I have not seen in ages
+wyr_derin_03 | binary | this_or_that | P: Yeni bir yerde hangisi sana daha cazip gelir? ‖ Which appeals more in a new place? | O: Her gün yeni biriyle tanışmak ‖ Meet someone new each day ¦ Bir kişiyle sağlam bir arkadaşlık ‖ Build one close friendship
+wyr_derin_04 | binary | this_or_that | P: Hayatında hangisi daha ağır basar? ‖ Which weighs more in your life? | O: Güvende hissetmek ‖ Feeling secure ¦ Özgür hissetmek ‖ Feeling free
+wyr_derin_05 | binary | this_or_that | P: Hangisini bilmek isterdin? ‖ Which would you rather know? | O: Başkalarının seni nasıl gördüğünü ‖ How others see you ¦ On yıl sonra nerede olacağını ‖ Where you'll be in ten years
+wyr_derin_06 | binary | this_or_that | P: Zor bir dönemde hangisi? ‖ In a hard time, which do you need? | O: Her şeyi anlatabileceğin biri ‖ Someone you can tell everything to ¦ Hiçbir şey sormadan yanında olan biri ‖ Someone who's there without asking anything
+wyr_derin_07 | binary | this_or_that | P: Bir hafta kendine ayırsan hangisi? ‖ If you took a week for yourself, which? | O: Bilmediğim bir yeri keşfetmek ‖ Explore somewhere new ¦ Bildiğim bir yerde dinlenmek ‖ Rest somewhere familiar
+wyr_derin_08 | binary | this_or_that | P: Bir karar öncesi hangisi? ‖ Before a decision, which? | O: Tek kişiyle derin sohbet ‖ A deep talk with one person ¦ Birkaç farklı görüş ‖ Several different views
+tot_eglenceli_01 | binary | this_or_that | P: Çay mı, kahve mi? ‖ Tea or coffee? | O: Çay ‖ Tea ¦ Kahve ‖ Coffee | TAGS: cay_kahve

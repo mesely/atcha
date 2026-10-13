@@ -1,0 +1,40 @@
+k_sn_d_03 | text | daily | P: Gece dışarıdan dönünce 'Eve geldim' mesajı atmak senin için ne anlama geliyor? ‖ What does texting "I'm home" after a night out mean to you? | TAGS: gece_disari,haberlesme
+d_030 | text | daily | P: Yoğun bir günde kısa cevaplar verirsem, meşgul olduğumu sana nasıl haber vereyim? ‖ If I send short replies on a busy day, how would you like me to let you know? | FU: Sen böyle günlerde nasıl haber verirsin? ‖ How do you let me know on days like that?
+d_031 | text | daily | P: Sana beni hatırlatan bir koku, bir yer ya da bir şarkı var mı? ‖ Is there a smell, a place or a song that reminds you of me?
+d_032 | scale | daily | P: Bu hafta enerjin nasıldı? ‖ How was your energy this week? | SL: Pil bitti ‖ Battery's dead … Tam şarj ‖ Fully charged
+k_ph_d_03 | text | daily | P: Hayatında “iyi ki biriktirmişim” dediğin bir an oldu mu? ‖ Has there been a moment in your life when you thought, “I'm so glad I saved”? | TAGS: para,birikim
+d_033 | text | daily | P: Seni büyütenlerden öğrendiğin hangi alışkanlığı hâlâ sürdürüyorsun? ‖ Which habit from the people who raised you do you still keep? | FU: Bunu bizim hayatımıza da taşımak ister miydin? ‖ Would you like to bring it into our life too? | TAGS: kok_aile
+k_ka_d_04 | text | daily | P: Ailemle ilk tanıştığında aklında kalan ilk ayrıntı neydi? ‖ When you first met my family, what was the first detail that stuck with you? | TAGS: kok_aile,tanisma
+d_034 | text | daily | P: Hiç yemediğin ama bir gün mutlaka denemek istediğin bir yemek var mı? ‖ Is there a dish you've never had but definitely want to try someday?
+d_035 | text | daily | P: Sana söylediğim ya da yazdığım şeylerden hangisi aklında kaldı? ‖ What's something I said or wrote to you that stayed with you?
+k_sn_d_04 | text | daily | P: Arkadaş ortamında yanında en rahat hissettiğim an sence hangisiydi? ‖ When do you think I felt most at ease beside you around friends? | TAGS: arkadas_ortami
+d_036 | choice | daily | P: Bir süper gücün olsa hangisini seçerdin? ‖ If you had a superpower, which would you pick? | O: Işınlanmak ‖ Teleporting ¦ Zamanı durdurmak ‖ Stopping time ¦ Uçmak ‖ Flying ¦ Akıl okumak ‖ Reading minds
+d_037 | text | daily | P: Seni korkutan ama yine de denemek istediğin bir şey ne? ‖ What's something that scares you but you'd still like to try? | FU: Bunu birlikte denesek, ilk adım ne olurdu? ‖ If we tried it together, what would the first step be?
+d_038 | text | daily | P: Bu yıl kendin için verdiğin en iyi karar neydi? ‖ What's the best decision you made for yourself this year?
+d_039 | text | daily | P: Bir tartışmadan sonra yeniden yakınlaşmanı en çok ne kolaylaştırır? ‖ After an argument, what makes it easiest for you to feel close again? | FU: Bunu bir dahaki sefere birbirimize nasıl hatırlatabiliriz? ‖ How could we remind each other of this next time?
+k_ka_d_05 | text | daily | P: Ailemden biriyle baş başa kalsan onunla neyi konuşmak isterdin? ‖ If you were left alone with someone from my family, what would you want to talk about? | TAGS: kok_aile,kayin
+d_040 | text | daily | P: Birlikte yaptığımız ve tekrar yapmak istediğin bir şey ne? ‖ What's something we did together that you'd love to do again?
+d_041 | text | daily | P: Beni en çekici bulduğun hâlim hangisi? ‖ When do you find me most attractive?
+k_sn_d_05 | text | daily | P: Çiftlerin sosyal medyada paylaştığı şeylerden hangisi seni gülümsetir? ‖ Which kind of couple post on social media makes you smile? | TAGS: sosyal_medya
+d_042 | text | daily | P: Çocukken en çok hangi oyunu oynardın? ‖ What game did you play most as a kid?
+d_043 | text | daily | P: Hayatında "iyi ki" dediğin bir dönemeç var mı? ‖ Is there a turning point in your life you're truly glad about? | FU: O dönemeçte seni kim ya da ne cesaretlendirdi? ‖ Who or what gave you courage at that turning point?
+d_044 | scale | daily | P: Kalabalık bir ortamda ne kadar rahat edersin? ‖ How comfortable are you in a crowded setting? | SL: Pek rahat değilim ‖ Not very comfortable … Çok rahatım ‖ Very comfortable
+k_ph_d_05 | text | daily | P: Bu aralar en çok neye para vermekten keyif alıyorsun? ‖ What do you enjoy spending money on most these days? | TAGS: para
+k_ka_d_06 | text | daily | P: Ailen bizi birlikte görünce en çok neye seviniyor sence? ‖ What do you think makes your family happiest when they see us together? | TAGS: kok_aile
+d_045 | text | daily | P: Benim yanımda kendini en rahat hangi hâlinle hissediyorsun? ‖ Which side of yourself feels most at ease around me?
+d_047 | text | daily | P: Bu aralar benimle paylaşmak istediğin küçük bir derdin var mı? ‖ Is there a small worry you would like to share with me lately? | FU: Sadece dinleyeyim mi, birlikte düşünelim mi? ‖ Would you like me to listen or think it through with you?
+k_sn_d_06 | text | daily | P: Bir sınırını bana söylediğinde nasıl karşılanmak istersin? ‖ When you tell me about a boundary, how would you like me to respond? | TAGS: sinir
+d_048 | text | daily | P: Mesajla söylemesi kolay ama yüz yüze zor gelen bir şey var mı? ‖ Is there something that's easy to say over text but hard to say face to face? | FU: Yüz yüze söylemeyi kolaylaştıracak bir şey var mı? ‖ Is there anything that would make saying it face to face easier?
+d_049 | text | daily | P: Bu hafta seni sevindiren küçük bir şey neydi? ‖ What small thing made you happy this week?
+d_050 | choice | daily | P: Aramızda gerginlik olduğunda hangisisin? ‖ When things are tense between us, which one are you? | O: Hemen konuşup çözelim ‖ Let's talk it through right now ¦ Önce biraz sakinleşeyim ‖ I need to cool off first ¦ Yazarak anlatmak daha kolay ‖ It's easier to explain in writing ¦ Yürürken konuşalım ‖ Let's talk while walking
+k_ph_d_06 | text | daily | P: Eskiden üç kuruşa aldığın, şimdi fiyatını duyunca acı acı güldüğün şey ne? ‖ What did you once buy for pennies that now makes you laugh bitterly when you hear the price? | TAGS: para,hayat_pahaliligi
+d_051 | text | daily | P: Fotoğrafını hiç çekmediğimiz ama unutmadığın bir an var mı? ‖ Is there a moment we never photographed that you've never forgotten?
+k_ka_d_07 | text | daily | P: Seni büyütenlerin birbirine davranışından bizim ilişkimize taşımak istediğin bir şey var mı? ‖ Is there something in how the people who raised you treated each other that you'd like to carry into our relationship? | TAGS: kok_aile,gelenek
+d_052 | text | daily | P: Yakın birinden duyduğun ve hiç unutmadığın bir tavsiye hangisi? ‖ What's a piece of advice from someone close that you've never forgotten? | FU: Bu tavsiyeyi bir gün sen kime vermek isterdin? ‖ Who would you like to pass this advice on to someday?
+d_053 | text | daily | P: Hangi sıkıcı iş, benimle yapınca eğlenceli hâle geliyor? ‖ Which boring chore becomes fun when we do it together?
+k_sn_d_07 | text | daily | P: Birbirimize güvenimizin büyüdüğü bir anı düşün. Ne olmuştu, sende ne değişti? ‖ Think of a moment our trust grew. What happened, and what changed for you? | TAGS: guven
+d_054 | text | daily | P: Aramızdaki çekimi ilk ne zaman fark ettin? ‖ When did you first notice the spark between us?
+d_055 | text | daily | P: Beş yıl sonra nasıl bir evde yaşamak isterdin? ‖ Five years from now, what kind of home would you like to live in?
+d_056 | scale | daily | P: Duygularını söze dökmek senin için ne kadar kolay? ‖ How easy is it for you to put feelings into words? | SL: Epey zor ‖ Pretty hard … Çok kolay ‖ Very easy
+k_ph_d_07 | text | daily | P: Büyürken evde para konusunda neler gördün? Bizim evde neyi aynen sürdürmek, neyi değiştirmek isterdin? ‖ What did you see about money at home growing up? What would you keep the same in our home, and what would you change? | TAGS: para,kok_aile
+k_ka_d_08 | text | daily | P: Sence ailen ilişkimizi nasıl görüyor, sana bunu en çok ne hissettiriyor? ‖ How do you think your family sees our relationship, and what makes you feel that most? | TAGS: kok_aile

@@ -1,0 +1,40 @@
+d_001 | text | daily | P: Beni üç kelimeyle anlatsan ne derdin? ‖ How would you describe me in three words?
+d_003 | choice | daily | P: Birlikte bir hafta sonu kaçamağı yapsak, hangisi olsun? ‖ If we took a weekend getaway together, which would it be? | O: Deniz kenarında küçük bir kasaba ‖ A small seaside town ¦ Ormanın içinde bir dağ evi ‖ A cabin in the woods ¦ Hiç gitmediğimiz kalabalık bir şehir ‖ A busy city we've never been to ¦ Telefonlar kapalı, evde iki gün ‖ Two days at home, phones off
+d_071 | binary | daily | P: Ömür boyu yalnızca biri olsa: kahvaltı mı, akşam yemeği mi? ‖ If you could only ever have one: breakfast or dinner? | O: Kahvaltı ‖ Breakfast ¦ Akşam yemeği ‖ Dinner
+d_002 | text | daily | P: Beni ilk gördüğünde aklından ne geçmişti? ‖ What went through your mind the first time you saw me?
+d_005 | text | daily | P: Şu sıralar hayatında seni en çok heyecanlandıran şey ne? ‖ What's exciting you most in your life right now?
+d_082 | scale | daily | P: Bugün keyfin nasıl? ‖ How is your mood today? | SL: Keyifsizim ‖ Feeling low … Keyfim yerinde ‖ Feeling good
+d_009 | choice | daily | P: Uzun bir günün sonunda en çok hangisi iyi gelir? ‖ At the end of a long day, what helps the most? | O: Sarılmak ‖ A hug ¦ Uzun uzun sohbet etmek ‖ A long talk ¦ Yan yana sessizce bir şey izlemek ‖ Quietly watching something side by side ¦ Biraz yalnız kalmak ‖ A little time alone
+d_091 | choice | daily | P: Bir kafede menüye bakmadan ne söylersin? ‖ At a café, what do you order without looking at the menu? | O: Türk kahvesi ‖ Turkish coffee ¦ Çay ‖ Tea ¦ Filtre kahve ya da latte ‖ Filter coffee or a latte ¦ Soğuk bir şey ‖ Something cold | TAGS: cay_kahve
+d_004 | text | daily | P: Bende fark ettiğin ama bana hiç söylemediğin küçük bir alışkanlık var mı? ‖ Is there a little habit of mine you've noticed but never mentioned?
+d_008 | text | daily | P: Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun? ‖ What detail do you like about me that someone else might miss?
+d_072 | binary | daily | P: Bir hafta sonu için hangisi: hiç plansız mı, dakika dakika planlı mı? ‖ For one weekend: no plan at all, or planned to the minute? | O: Tamamen plansız ‖ No plan at all ¦ Dakika dakika planlı ‖ Planned to the minute
+d_011 | text | daily | P: Son zamanlarda seni en çok ne güldürdü? ‖ What's made you laugh the hardest lately?
+d_013 | text | daily | P: Bizim bir şarkımız olsa hangisi olurdu? ‖ If we had a song, which one would it be?
+d_014 | text | daily | P: Bir yıl sonra bugün birlikte ne yapıyor olmak isterdin? ‖ A year from today, what would you like us to be doing together?
+d_006 | scale | daily | P: Sürprizlerle aran nasıl? ‖ How do you feel about surprises? | SL: Önceden bilmeyi tercih ederim ‖ I'd rather know ahead … Bayılırım, şaşırt beni ‖ Love them, surprise me
+d_015 | text | daily | P: Kimseye hesap vermeden geçireceğin bomboş bir günün olsa ne yapardın? ‖ If you had a completely free day and owed no one an explanation, what would you do?
+k_ka_d_01 | text | daily | P: Ailenden gelen hangi geleneği bizim evimizde de yaşatmak isterdin? ‖ Which tradition from your family would you like us to keep alive in our home too? | TAGS: kok_aile,gelenek
+d_016 | text | daily | P: Birlikte en çok güldüğümüz an hangisiydi? ‖ Which moment did we laugh the hardest together?
+d_007 | text | daily | P: Çocukluğundan kalan, hâlâ vazgeçemediğin bir lezzet hangisi? ‖ What's a taste from your childhood you still can't give up?
+d_017 | text | daily | P: Çocukken olmak istediğin kişiyle bugünkü hâlin arasındaki en büyük fark ne? ‖ What's the biggest difference between who you wanted to be as a kid and who you are now? | FU: O çocuktan bugün hâlâ yanında taşıdığın bir şey var mı? ‖ Is there something of that kid you still carry with you today?
+d_010 | text | daily | P: Çoğu kişinin bilmediği tuhaf bir yeteneğin var mı? ‖ Do you have an odd talent most people don't know about?
+k_sn_d_01 | text | daily | P: Sadece sana ait bir akşamın olsa onu nasıl geçirirdin? ‖ If you had an evening all to yourself, how would you spend it? | TAGS: kendi_alan
+d_012 | text | daily | P: Birlikte öğrenmek istediğin bir şey var mı? Bir dil, bir dans, bir tarif… ‖ Is there something you'd like us to learn together? A language, a dance, a recipe…
+d_018 | choice | daily | P: Sabahları hangisisin? ‖ Which one are you in the morning? | O: Alarmdan önce uyanırım ‖ I wake up before the alarm ¦ Erteleme tuşunun ustasıyım ‖ Master of the snooze button ¦ İlk kahveden önce konuşmam ‖ No talking before the first coffee ¦ Gözümü açar açmaz enerjiğim ‖ Full of energy the moment I wake up
+d_019 | text | daily | P: Seni önemsediğimi hangi küçük hareketimden anlarsın? ‖ What small thing I do tells you I make room for you?
+d_020 | text | daily | P: Hep ertelediğin ama aslında çok yapmak istediğin bir şey var mı? ‖ Is there something you keep putting off but really want to do?
+k_ph_d_01 | text | daily | P: İlk kazandığın parayla ne yapmıştın? ‖ What did you do with the first money you ever earned? | TAGS: para,cocukluk
+d_021 | text | daily | P: Bir konuda sana katılmadığımda, bunu nasıl söylememi istersin? ‖ When I disagree with you, how would you like me to say it? | FU: En son ne zaman bunu iyi başardık? ‖ When did we last get this right?
+k_ka_d_02 | text | daily | P: Çocukken aile yemeklerinde sofrada en çok kim konuşurdu? ‖ When you were a kid, who talked the most at family dinners? | TAGS: kok_aile,sofra
+d_022 | scale | daily | P: Bir tatili ne kadar önceden planlarsın? ‖ How far ahead do you plan a vacation? | SL: Son dakikacıyım ‖ Last-minute person … Aylar önceden ‖ Months ahead
+d_023 | text | daily | P: İlk buluşmamızdan aklında kalan bir ayrıntı ne? ‖ What's one detail you remember from our first date?
+k_sn_d_02 | text | daily | P: Sana kendini güvende hissettiren, benim yaptığım küçük bir şey ne? ‖ What's a small thing I do that makes you feel safe with me? | TAGS: guven
+d_024 | text | daily | P: Kendinle en son ne zaman gurur duydun? ‖ When were you last proud of yourself? | FU: Bunu o an birine anlattın mı? Anlatsan kime anlatırdın? ‖ Did you tell anyone at the time? Who would you tell?
+d_025 | text | daily | P: Hayatının bir film müziği olsa, şu anki sahnede hangi şarkı çalardı? ‖ If your life had a soundtrack, what song would be playing in this scene?
+d_026 | choice | daily | P: İkimiz için ideal akşam yemeği hangisi? ‖ What's the ideal dinner for the two of us? | O: Evde birlikte yemek yapmak ‖ Cooking together at home ¦ Sokak lezzetlerinin peşinde yürümek ‖ Wandering around for street food ¦ Güzel bir restoranda uzun bir akşam ‖ A long evening at a nice restaurant ¦ Eve yemek söyleyip kanepede yemek ‖ Ordering in and eating on the couch
+k_ph_d_02 | text | daily | P: Bugüne kadar aldığın en iyi ikinci el şey ne? ‖ What's the best secondhand thing you've ever bought? | TAGS: para,maas
+k_ka_d_03 | text | daily | P: Kardeşinle ya da bir kuzeninle çocukluktan kalma en komik anın ne? ‖ What's the funniest childhood moment you share with a sibling or cousin? | TAGS: kok_aile,kardes
+d_027 | text | daily | P: Bizim için başlatmak istediğin küçük bir gelenek ne olurdu? ‖ What small tradition would you like to start for us?
+d_028 | text | daily | P: Yıllar içinde hangi konuda fikrin tamamen değişti? ‖ What's something you completely changed your mind about over the years? | FU: Fikrini değiştiren bir insan mıydı, yoksa bir olay mı? ‖ Was it a person or an event that changed your mind?
+d_029 | text | daily | P: Sence ben hangi konuda gizli bir uzmanım? ‖ What do you think I'm secretly an expert at?

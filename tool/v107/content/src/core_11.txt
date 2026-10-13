@@ -1,0 +1,11 @@
+who_iletisim_06 | who | who_more | P: Hangimiz özür dilemekte daha hızlı? ‖ Which of us is quicker to apologize?
+who_iletisim_07 | who | who_more | P: Hangimiz sesli mesajı göndermeden önce yeniden dinler? ‖ Which of us listens again before sending a voice message?
+who_iletisim_08 | who | who_more | P: Hangimiz konu değişince eski soruya geri döner? ‖ Which of us returns to the original question after the topic changes?
+who_romantik_01 | who | who_more | P: Hangimiz dönüş yolunu uzatıp biraz daha beraber kalmak ister? ‖ Which of us wants to take the long way back to stay together a bit longer?
+who_romantik_02 | who | who_more | P: Hangimiz özel günleri daha iyi hatırlar? ‖ Which of us remembers special dates better?
+who_romantik_03 | who | who_more | P: Hangimiz daha çok sarılmak ister? ‖ Which of us wants more hugs?
+who_romantik_04 | who | who_more | P: Hangimiz daha iyi sürpriz yapar? ‖ Which of us is better at surprises?
+who_romantik_05 | who | who_more | P: Hangimiz daha sık "Seni özledim" der? ‖ Which of us says "I miss you" more often?
+who_romantik_06 | who | who_more | P: Hangimiz romantik filmlere daha düşkün? ‖ Which of us is more into romantic movies?
+who_romantik_07 | who | who_more | P: Hangimiz buluşmadan sonra ilk güzel mesajı yollar? ‖ Which of us sends the first sweet message after a date?
+who_romantik_08 | who | who_more | P: Hangimiz güzel bir haberi önce öbürüne söylemek için bekler? ‖ Which of us waits to tell the other good news first?

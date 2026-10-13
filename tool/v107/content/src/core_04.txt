@@ -1,0 +1,40 @@
+v105_ht_eglenceli_11 | binary | hizli_tur | P: Sesli mesaj ya da Yazılı mesaj? ‖ Sesli mesaj or Yazılı mesaj? | O: Sesli mesaj ¦ Yazılı mesaj
+v105_ht_eglenceli_12 | binary | hizli_tur | P: Erken yatmak ya da Geç kalkmak? ‖ Erken yatmak or Geç kalkmak? | O: Erken yatmak ¦ Geç kalkmak
+v105_ht_eglenceli_13 | binary | hizli_tur | P: Ayran ya da Kola? ‖ Ayran or Kola? | O: Ayran ¦ Kola
+v105_ht_eglenceli_14 | binary | hizli_tur | P: Kalabalık parti ya da İki kişilik akşam? ‖ Kalabalık parti or İki kişilik akşam? | O: Kalabalık parti ¦ İki kişilik akşam
+v105_ht_eglenceli_15 | binary | hizli_tur | P: Simit ya da Poğaça? ‖ Simit or Poğaça? | O: Simit ¦ Poğaça
+v105_ht_eglenceli_16 | binary | hizli_tur | P: Karaoke ya da Dans? ‖ Karaoke or Dans? | O: Karaoke ¦ Dans
+v105_ht_eglenceli_17 | binary | hizli_tur | P: Kayak ya da Sörf? ‖ Kayak or Sörf? | O: Kayak ¦ Sörf
+v105_ht_eglenceli_18 | binary | hizli_tur | P: Sahlep ya da Sıcak çikolata? ‖ Sahlep or Sıcak çikolata? | O: Sahlep ¦ Sıcak çikolata | TAGS: mevsim:kis
+v105_ht_eglenceli_19 | binary | hizli_tur | P: Kestane ya da Mısır? ‖ Kestane or Mısır? | O: Kestane ¦ Mısır | TAGS: mevsim:kis,mevsim:sonbahar
+v105_ht_eglenceli_20 | binary | hizli_tur | P: Karpuz ya da Kavun? ‖ Karpuz or Kavun? | O: Karpuz ¦ Kavun | TAGS: mevsim:yaz
+v105_ht_eglenceli_21 | binary | hizli_tur | P: Dondurma ya da Buzlu kahve? ‖ Dondurma or Buzlu kahve? | O: Dondurma ¦ Buzlu kahve | TAGS: mevsim:yaz
+v105_ht_romantik_01 | binary | hizli_tur | P: Mum ışığı ya da Yıldızlar? ‖ Mum ışığı or Yıldızlar? | O: Mum ışığı ¦ Yıldızlar
+v105_ht_romantik_02 | binary | hizli_tur | P: El ele yürümek ya da Sarılıp oturmak? ‖ El ele yürümek or Sarılıp oturmak? | O: El ele yürümek ¦ Sarılıp oturmak
+v105_ht_romantik_03 | binary | hizli_tur | P: Mektup ya da Sesli mesaj? ‖ Mektup or Sesli mesaj? | O: Mektup ¦ Sesli mesaj
+v105_ht_romantik_04 | binary | hizli_tur | P: Çiçek ya da Çikolata? ‖ Çiçek or Çikolata? | O: Çiçek ¦ Çikolata
+v105_ht_romantik_05 | binary | hizli_tur | P: Gün doğumu ya da Gün batımı? ‖ Gün doğumu or Gün batımı? | O: Gün doğumu ¦ Gün batımı
+v105_ht_romantik_06 | binary | hizli_tur | P: Slow dans ya da Hareketli dans? ‖ Slow dans or Hareketli dans? | O: Slow dans ¦ Hareketli dans
+v105_ht_romantik_07 | binary | hizli_tur | P: Sürpriz hediye ya da Birlikte seçilen hediye? ‖ Sürpriz hediye or Birlikte seçilen hediye? | O: Sürpriz hediye ¦ Birlikte seçilen hediye
+v105_ht_romantik_08 | binary | hizli_tur | P: Evde akşam yemeği ya da Restoran? ‖ Evde akşam yemeği or Restoran? | O: Evde akşam yemeği ¦ Restoran
+v105_ht_romantik_09 | binary | hizli_tur | P: Tatlı lakap ya da Gerçek isim? ‖ Tatlı lakap or Gerçek isim? | O: Tatlı lakap ¦ Gerçek isim
+v105_ht_romantik_10 | binary | hizli_tur | P: Alın öpücüğü ya da Burun sürtmek? ‖ Alın öpücüğü or Burun sürtmek? | O: Alın öpücüğü ¦ Burun sürtmek
+v105_ht_romantik_11 | binary | hizli_tur | P: Ortak şarkı ya da Ortak film? ‖ Ortak şarkı or Ortak film? | O: Ortak şarkı ¦ Ortak film
+v105_ht_romantik_12 | binary | hizli_tur | P: Yılbaşı evde ya da Yılbaşı dışarıda? ‖ Yılbaşı evde or Yılbaşı dışarıda? | O: Yılbaşı evde ¦ Yılbaşı dışarıda | TAGS: ozel:yilbasi
+v105_ht_romantik_13 | binary | hizli_tur | P: Sevgililer Günü kutlamak ya da Her gün kutlamak? ‖ Sevgililer Günü kutlamak or Her gün kutlamak? | O: Sevgililer Günü kutlamak ¦ Her gün kutlamak | TAGS: ozel:sevgililer
+v105_ht_romantik_14 | binary | hizli_tur | P: Kar tatili ya da Termal otel? ‖ Kar tatili or Termal otel? | O: Kar tatili ¦ Termal otel | TAGS: mevsim:kis
+v105_ht_romantik_15 | binary | hizli_tur | P: Sahilde akşam ya da Teras sefası? ‖ Sahilde akşam or Teras sefası? | O: Sahilde akşam ¦ Teras sefası | TAGS: mevsim:yaz
+v105_kk_derin_01 | scale | kac_kalp | P: Partnerim beni olduğu gibi kabul eder. ‖ My partner accepts me as I am. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_derin_02 | scale | kac_kalp | P: Aramızdaki farklara saygı duyarız. ‖ We respect our differences. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_derin_03 | scale | kac_kalp | P: En kırılgan hâlimi partnerime rahatça gösterebilirim. ‖ I can show my partner my most fragile side. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_derin_04 | scale | kac_kalp | P: Hayattan beklentilerimiz büyük ölçüde örtüşür. ‖ What we want from life mostly overlaps. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_derin_05 | scale | kac_kalp | P: Kırgınlıklarımızı uzun süre içimizde tutmayız. ‖ We do not hold on to hurt for long. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_derin_06 | scale | kac_kalp | P: Bu ilişkide daha iyi bir insan oluyorum. ‖ I am becoming a better person in this relationship. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_eglenceli_01 | scale | kac_kalp | P: Aynı esprilere gülmek ilişkinin yarısıdır. ‖ Laughing at the same jokes is half the relationship. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_eglenceli_02 | scale | kac_kalp | P: Plansız bir hafta sonu en güzel hafta sonudur. ‖ An unplanned weekend is the best weekend. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_eglenceli_03 | scale | kac_kalp | P: Birbirimize takılmak sevgimizin bir parçasıdır. ‖ Teasing each other is part of our love. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_eglenceli_04 | scale | kac_kalp | P: Kutu oyunlarında kaybetmeyi hiç sevmem. ‖ I really hate losing at board games. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_eglenceli_05 | scale | kac_kalp | P: Birlikte saçmalayabildiğimiz için şanslıyız. ‖ We are lucky we can be silly together. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_iletisim_01 | scale | kac_kalp | P: Bir şey canımı sıktığında bunu hemen söylerim. ‖ When something bothers me, I say it right away. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_iletisim_02 | scale | kac_kalp | P: Tartışırken birbirimizin sözünü kesmeyiz. ‖ We do not interrupt each other when we argue. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely
+v105_kk_iletisim_03 | scale | kac_kalp | P: Kavgadan sonra ilk adımı atmak benim için zor değildir. ‖ Taking the first step after a fight is not hard for me. | SL: Hiç katılmıyorum ‖ Not at all … Tamamen katılıyorum ‖ Completely

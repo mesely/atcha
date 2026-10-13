@@ -1,0 +1,60 @@
+d_157 | binary | daily | P: Evdeki bir akşamımızdan geriye hangisi kalsın? ‖ Keep a record of an evening at home. Which? | O: Bir fotoğraf ‖ One photo ¦ Bir ses kaydı ‖ One audio recording
+d_158 | binary | daily | P: Bir yolculukta hangisi olsun? ‖ What would you choose on a journey? | O: Pencere kenarı, sessizlik ‖ Window seat and quiet ¦ Yan yana sohbet ‖ Chatting side by side
+d_159 | binary | daily | P: Birlikte bir şey biriktirsek hangisi? ‖ If we collected something together, which? | O: Küçük çizimler ‖ Little drawings ¦ Komik cümlelerimiz ‖ Our funny phrases
+d_160 | binary | daily | P: Bir buluşmayı hangisi uzatsın? ‖ What should extend a date? | O: Tatlı molası ‖ A dessert break ¦ Yeni bir yürüyüş rotası ‖ A new walking route
+d_161 | binary | daily | P: Akşamı erken bitirmek gerekse hangisi kalsın? ‖ If the evening had to end early, what stays? | O: Yemek ‖ Dinner ¦ Uzun sohbet ‖ A long chat
+d_162 | binary | daily | P: Birbirimize küçük bir şey öğretsek hangisi? ‖ What should we teach each other? | O: Sevdiğimiz bir oyun ‖ A game we like ¦ Bildiğimiz bir tarif ‖ A recipe we know
+d_163 | binary | daily | P: Bir pazar sabahını hangisine ayırırsın? ‖ How would you spend a Sunday morning? | O: Semt pazarını gezmek ‖ Browse a neighborhood market ¦ Sahaf raflarını karıştırmak ‖ Browse secondhand books | TAGS: semt_pazari
+d_164 | binary | daily | P: Buluşma öncesi hangisini merak edersin? ‖ What would you rather know before a date? | O: Nereye gideceğimizi ‖ Where we are going ¦ Ne yiyeceğimizi ‖ What we will eat
+d_165 | binary | daily | P: Bir akşam aynı şeyi uzaktan yapacağız. Hangisi? ‖ We will do the same thing from afar one evening. Which? | O: Aynı filmi izlemek ‖ Watch the same film ¦ Aynı oyunu oynamak ‖ Play the same game
+d_166 | binary | daily | P: Tek bir anıyı saklayabilsen hangisi olurdu? ‖ You can keep one kind of memory. Which? | O: Birlikte duyduğumuz bir ses ‖ A sound we heard together ¦ Birlikte gördüğümüz bir manzara ‖ A view we saw together
+d_167 | binary | daily | P: Bugün ikimize ne iyi gelir? ‖ What would feel good for us today? | O: Kısa bir keşif ‖ A little exploration ¦ Bildiğimiz yerde mola ‖ A break somewhere familiar
+d_168 | binary | daily | P: Bir hafta sonu planında hangisini üstlenirsin? ‖ What would you handle for a weekend plan? | O: Ulaşımı ‖ Transport ¦ Yemek duraklarını ‖ Food stops
+d_169 | binary | daily | P: Bu akşam tek bir ekran açık olacak. Ne yapalım? ‖ One screen activity tonight. Which? | O: Birlikte oyun oynamak ‖ A game together ¦ Birlikte fotoğraflara bakmak ‖ Looking at photos together
+d_170 | binary | daily | P: Küçük bir sürpriz seçeceksin. Hangisi? ‖ You are choosing a little surprise. Which? | O: Evde saklanmış bir not ‖ A note hidden at home ¦ Gün ortasında bir sesli mesaj ‖ A midday voice message
+d_171 | scale | daily | P: Bugün yeni bir plan yapmaya ne kadar hâlin var? ‖ How much energy do you have for a new plan today? | SL: Hiç hâlim yok ‖ No energy for it … Hazırım ‖ Ready for it
+d_172 | scale | daily | P: Bugün telefonundan biraz uzaklaşmak sana nasıl gelir? ‖ How does some time away from your phone sound today? | SL: Şimdilik gerek yok ‖ No need right now … İyi gelir ‖ Would feel good
+d_173 | scale | daily | P: Bu hafta kendine ayırdığın zaman ne kadar bölündü? ‖ How interrupted was your own time this week? | SL: Pek bölünmedi ‖ Hardly at all … Sürekli bölündü ‖ Constantly
+d_174 | scale | daily | P: Bugün nasıl bir tempoda olmak istiyorsun? ‖ What pace does your body want today? | SL: Yavaş yavaş ‖ Very slowly … Hareket edelim ‖ Let us get moving
+d_175 | scale | daily | P: Bugün karar vermek sana nasıl geliyor? ‖ How does making decisions feel today? | SL: Kolay geliyor ‖ Feels easy … Bir başkası seçsin ‖ Someone else can choose
+d_176 | scale | daily | P: Bugün gürültüye ne kadar tahammülün var? ‖ How much noise can you handle today? | SL: Sessizlik arıyorum ‖ Looking for quiet … Kalabalık da olur ‖ A crowd is fine
+d_177 | scale | daily | P: Bu aralar günlerin ne kadar birbirine benziyor? ‖ How similar do your days feel lately? | SL: Her gün başka ‖ Different each day … Hep aynı gibi ‖ Feels much the same
+d_178 | scale | daily | P: Bugün akşam planın ne kadar belli? ‖ How settled are your evening plans today? | SL: Hiç belli değil ‖ Not settled at all … Her şey belli ‖ All settled
+d_179 | scale | daily | P: Bu hafta aklında ne kadar yarım iş kaldı? ‖ How many unfinished tasks are on your mind this week? | SL: Pek bir şey yok ‖ Not much … Liste uzuyor ‖ The list keeps growing
+d_180 | scale | daily | P: Bugün evden çıkmak sana nasıl geliyor? ‖ How does going out feel today? | SL: Ev iyi geliyor ‖ Home feels good … Dışarı çıkasım var ‖ Feel like going out
+d_181 | scale | daily | P: Bu aralar sabahları kendine gelmen ne kadar sürüyor? ‖ How long does it take you to get going in the morning lately? | SL: Hemen açılıyorum ‖ Get going right away … Biraz zaman lazım ‖ Need some time
+d_182 | scale | daily | P: Bugün beklemek sana ne kadar zor geliyor? ‖ How hard does waiting feel today? | SL: Acelem yok ‖ No rush … Sabırsızım ‖ Feeling impatient
+d_183 | scale | daily | P: Bugün ufak bir sürprize ne kadar açıksın? ‖ How open are you to a little surprise today? | SL: Bildiklerimle kalayım ‖ Prefer what I know … Şaşırt beni ‖ Surprise me
+d_184 | scale | daily | P: Bu hafta programın ne kadar değişti? ‖ How much did your schedule change this week? | SL: Olduğu gibi kaldı ‖ Stayed as planned … Sürekli değişti ‖ Kept changing
+d_185 | scale | daily | P: Bugün komik bir şey izlemeye ne kadar ihtiyacın var? ‖ How much do you need something funny to watch today? | SL: Şimdilik yok ‖ Not right now … Gülmek iyi gelir ‖ A laugh would help
+d_186 | scale | daily | P: Bugün bir şeye odaklanmak ne kadar kolay? ‖ How easy is it to focus on something today? | SL: Aklım dağılıyor ‖ My mind wanders … Rahatça odaklanıyorum ‖ Can focus easily
+d_187 | scale | daily | P: Bu aralar boş zamanını ne kadar önceden bilebiliyorsun? ‖ How predictable is your free time lately? | SL: Son anda belli oluyor ‖ Only know last minute … Önceden biliyorum ‖ Know ahead of time
+d_188 | scale | daily | P: Bugün kalabalıktan uzak bir yere gitmek nasıl gelir? ‖ How does going somewhere away from crowds sound today? | SL: İhtiyacım yok ‖ Do not need it … Tam aradığım şey ‖ Just what I want
+d_189 | scale | daily | P: Bu hafta yol ve ulaşım seni ne kadar yordu? ‖ How tiring has transport been this week? | SL: Pek yormadı ‖ Not very tiring … Epey yordu ‖ Very tiring
+d_190 | scale | daily | P: Bugün yeni bir şey öğrenmeye ne kadar merakın var? ‖ How curious are you to learn something new today? | SL: Bildiğim şeyler yeter ‖ Familiar things are enough … Bir şey keşfedelim ‖ Let us discover something
+d_191 | choice | daily | P: Bir mesaj geldiğinde genelde nasıl cevap verirsin? ‖ How do you usually reply when a message arrives? | O: Hemen cevaplarım ‖ Reply right away ¦ Sonuna kadar okuyup cevaplarım ‖ Read it all before replying ¦ Biraz düşünüp cevaplarım ‖ Think a little before replying
+d_192 | choice | daily | P: Buluşmadan önce en çok hangisini kontrol edersin? ‖ What do you check most before a date? | O: Saati ‖ The time ¦ Kıyafetimi ‖ My outfit ¦ Gideceğim yolu ‖ My route
+d_193 | choice | daily | P: Market listeni nasıl tutarsın? ‖ How do you keep a grocery list? | O: Telefona yazarım ‖ On my phone ¦ Aklımda tutarım ‖ In my head ¦ Kâğıda yazarım ‖ On paper
+d_194 | choice | daily | P: Bir oyunun kurallarını nasıl öğrenirsin? ‖ How do you learn game rules? | O: Okuyarak ‖ By reading ¦ İzleyerek ‖ By watching ¦ Oynarken ‖ While playing
+d_195 | choice | daily | P: Otobüste yer buldun. Ne yaparsın? ‖ You found a seat on the bus. What do you do? | O: Müzik açarım ‖ Put on music ¦ Dışarı bakarım ‖ Look outside ¦ Mesajlara dönerim ‖ Reply to messages
+d_196 | choice | daily | P: Bir tarifin malzemesi eksik. İlk ne yaparsın? ‖ A recipe ingredient is missing. What do you do first? | O: Yerine başka şey koyarım ‖ Substitute something ¦ Almaya çıkarım ‖ Go buy it ¦ Başka tarif seçerim ‖ Choose another recipe
+d_197 | choice | daily | P: Çantanda hangisi olmadan çıkmak istemezsin? ‖ What would you not want to leave without? | O: Su ‖ Water ¦ Kulaklık ‖ Earphones ¦ Şarj aleti ‖ A charger
+d_198 | choice | daily | P: Güzel bir manzara görünce ilk ne yaparsın? ‖ What do you do first when you see a lovely view? | O: Fotoğraf çekerim ‖ Take a photo ¦ Biraz durup bakarım ‖ Stop and look ¦ Birine gösteririm ‖ Show someone
+d_199 | choice | daily | P: Birinden hoşlandığında en çok neyi fark edersin? ‖ What do you notice most when you like someone? | O: Sesini ‖ Their voice ¦ Gülüşünü ‖ Their smile ¦ Konuşma tarzını ‖ How they talk
+d_200 | choice | daily | P: Boş bir akşamda ilk neyi açarsın? ‖ What do you open first on a free evening? | O: Bir kitap ‖ A book ¦ Bir dizi ‖ A series ¦ Bir oyun ‖ A game
+d_201 | choice | daily | P: Paket siparişinde en çok neye bakarsın? ‖ What matters most when ordering food? | O: Teslim süresi ‖ Delivery time ¦ Canımın istediği ‖ What I am craving ¦ Fiyat ‖ Price
+d_202 | choice | daily | P: Bir şarkıyı çok sevince ne yaparsın? ‖ What do you do when you love a song? | O: Tekrar tekrar dinlerim ‖ Play it on repeat ¦ Birine yollarım ‖ Send it to someone ¦ Sözlerini araştırırım ‖ Look up the lyrics
+d_203 | choice | daily | P: Uykun kaçınca ilk ne denersin? ‖ What do you try first when you cannot sleep? | O: Bir şey okurum ‖ Read something ¦ Müzik açarım ‖ Put on music ¦ Işığı kapatıp beklerim ‖ Wait with the lights off
+d_204 | choice | daily | P: Telefonundaki fotoğrafları nasıl saklarsın? ‖ How do you keep photos on your phone? | O: Albüm yaparım ‖ Make albums ¦ Olduğu gibi bırakırım ‖ Leave them as they are ¦ Ara sıra ayıklarım ‖ Sort them occasionally
+d_205 | choice | daily | P: Yeni bir kafede önce ne seçersin? ‖ What do you choose first in a new cafe? | O: Oturacağım köşe ‖ A place to sit ¦ İçecek ‖ A drink ¦ Tatlı ‖ Dessert
+d_206 | choice | daily | P: Bir film seçerken hangisine bakarsın? ‖ What do you look at when choosing a film? | O: Süresine ‖ Length ¦ Konusuna ‖ Plot ¦ Oyuncularına ‖ Cast
+d_207 | choice | daily | P: Sabah bir işin iptal oldu. Ne yaparsın? ‖ A morning task was canceled. What do you do? | O: Biraz daha uyurum ‖ Sleep some more ¦ Uzun kahvaltı yaparım ‖ Have a long breakfast ¦ Başka işi bitiririm ‖ Finish another task
+d_208 | choice | daily | P: Bana komik bir video gönderdin. En çok neyi beklersin? ‖ You sent me a funny video. What do you most hope for? | O: Hemen gülmemi ‖ That I laugh right away ¦ Sonra konuşmamızı ‖ That we talk about it later ¦ Benim de bir şey göndermemi ‖ That I send something back
+d_209 | choice | daily | P: Bir yolculukta açlık bastırınca ilk tercihin ne? ‖ What is your first choice when hungry on a journey? | O: Yanımdaki atıştırmalık ‖ A snack I packed ¦ İlk uygun yerde mola ‖ A stop at the first suitable place ¦ Varınca yemek ‖ Eat on arrival
+d_210 | choice | daily | P: Yeni bir semte gidince ilk ne ararsın? ‖ What do you look for first in a new neighborhood? | O: Fırın ‖ A bakery ¦ Sakin bir sokak ‖ A quiet street ¦ Oturacak bir yer ‖ A place to sit
+d_211 | text | daily | P: İlk konuşmalarımızda seni güldüren bir yanlış anlaşılma neydi? ‖ What misunderstanding made you laugh in our early conversations?
+d_212 | text | daily | P: Senden bir şey öğrenirken en çok güldüğüm anı hatırlıyor musun? ‖ Do you remember when I laughed most while learning something from you?
+d_213 | text | daily | P: Bana gönderdiğin ilk fotoğraflardan birinin hikâyesi neydi? ‖ What was the story behind one of the first photos you sent me?
+d_214 | text | daily | P: Birlikte beklediğimiz bir sırada ne konuşmuştuk? ‖ What did we talk about while waiting in a line together?
+d_215 | text | daily | P: Bana kendi zevkini ilk hangi yemek ya da şarkıyla göstermiştin? ‖ Which food or song first showed me your taste?
+d_216 | text | daily | P: Bir konuşmamız bittiğinde yüzünde gülümseme kalan bir an neydi? ‖ When did one of our conversations end with a smile on your face?

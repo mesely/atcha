@@ -1,0 +1,49 @@
+k_ka_who_06 | who | who_more | P: Hangimiz güzel bir haberi ailesine ağzından kaçırıverir? ‖ Which of us lets good news slip to their family first? | TAGS: kok_aile,haber_verme
+k_ka_who_07 | who | who_more | P: Hangimiz ailelerin tanışma gününde daha çok heyecanlanır? ‖ Which of us gets more nervous on the day our families meet? | TAGS: kok_aile,tanisma
+k_ka_who_08 | who | who_more | P: Hangimiz ailesiyle telefonda daha uzun konuşur? ‖ Which of us talks longer on the phone with their family? | TAGS: kok_aile
+k_ka_who_09 | who | who_more | P: Hangimiz aile evinden dönerken bagajı erzakla doldurur? ‖ Which of us fills the trunk with food supplies when leaving the family home? | TAGS: kok_aile,ziyaret
+k_ka_who_10 | who | who_more | P: Hangimiz akrabalarda kimin kimin nesi olduğunu daha iyi bilir? ‖ Which of us knows better who's related to whom in the family? | TAGS: kok_aile,akraba
+who_kiskanclik_01 | who | who_more | P: Hangimiz tanımadığı bir ismi görünce hikâyesini merak eder? ‖ Which of us wonders about the story behind an unfamiliar name?
+who_kiskanclik_02 | who | who_more | P: Hangimiz eski bir fotoğrafın arka planındaki kişiyi hatırlar? ‖ Which of us remembers the person in the background of an old photo?
+who_kiskanclik_03 | who | who_more | P: Hangimiz bir arkadaş grubunun iç şakasını daha hızlı çözer? ‖ Which of us figures out a friend group’s inside joke faster?
+who_kiskanclik_04 | who | who_more | P: Hangimiz merak ettiği şeyi doğrudan sorup rahatlar? ‖ Which of us feels better asking directly about something they wonder?
+who_kiskanclik_05 | who | who_more | P: Hangimiz aynı isimli iki kişiyi daha kolay karıştırır? ‖ Which of us more easily mixes up two people with the same name?
+who_para_01 | who | who_more | P: Hangimiz bir alışverişi ertesi güne bırakıp yeniden düşünür? ‖ Which of us sleeps on a purchase before deciding?
+who_para_02 | who | who_more | P: Hangimiz indirim görünce dayanamaz? ‖ Which of us can't resist a sale?
+who_para_03 | who | who_more | P: Hangimiz hesabı ödemek için daha çok atılır? ‖ Which of us reaches for the bill more often? | TAGS: para
+who_para_04 | who | who_more | P: Hangimiz ay bitmeden harcama notlarına dönüp bakar? ‖ Which of us checks their spending notes before the month ends?
+who_para_05 | who | who_more | P: Hangimiz bir şey almadan önce daha çok fiyat karşılaştırır? ‖ Which of us compares prices more before buying?
+who_para_06 | who | who_more | P: Hangimiz hediye alırken paketini de uzun uzun seçer? ‖ Which of us spends ages choosing gift wrapping too?
+who_para_07 | who | who_more | P: Hangimiz kargo ücretsiz olsun diye sepeti yeniden düzenler? ‖ Which of us rearranges the basket to qualify for free delivery?
+who_para_08 | who | who_more | P: Hangimiz kullanmadığı aboneliği daha erken fark eder? ‖ Which of us notices an unused subscription sooner?
+k_ph_who_01 | who | who_more | P: Hangimiz maaş günü banka bildirimini daha heyecanla bekler? ‖ Which of us waits more eagerly for the bank notification on payday? | TAGS: para,maas
+k_ph_who_02 | who | who_more | P: Hangimiz kart ekstresini görünce “bunu ben mi almışım?” der? ‖ Which of us looks at the card statement and says, “Did I really buy that?” | TAGS: para,kredi_karti
+k_ph_who_03 | who | who_more | P: Hangimiz bir fiyatı duyunca “eskiden bunun yarısıydı” diye anlatmaya başlar? ‖ Which of us hears a price and starts saying, “This used to be half that”? | TAGS: para,hayat_pahaliligi
+k_ph_who_05 | who | who_more | P: Hangimiz altın fiyatlarını haber bülteni gibi takip eder? ‖ Which of us follows gold prices like the evening news? | TAGS: para,altin
+k_ph_who_06 | who | who_more | P: Hangimiz para üstünü saymadan cebine koyar? ‖ Which of us pockets the change without counting it? | TAGS: ev_isi,para
+k_ph_who_07 | who | who_more | P: Hangimiz piyango çıksa ne yapacağını en ince ayrıntısına kadar planlamıştır? ‖ Which of us has planned down to the last detail what to do if we won the lottery? | TAGS: para,gelecek
+k_ph_who_08 | who | who_more | P: Hangimiz emlak ilanlarına sırf bakmak için girer? ‖ Which of us browses real estate listings just for fun? | TAGS: ev,gelecek
+k_ph_who_09 | who | who_more | P: Hangimiz “bundan iş çıkar” diye daha sık yeni bir fikirle gelir? ‖ Which of us more often shows up with a new “this could be a business” idea? | TAGS: para,yan_gelir
+k_ph_who_10 | who | who_more | P: Hangimiz tatil kumbarasına daha düzenli para atar? ‖ Which of us puts money in the vacation jar more regularly? | TAGS: tatil,birikim
+k_sn_who_01 | who | who_more | P: Hangimiz telefonu sessizde unutup “Aramışsın, duymadım” der? ‖ Which of us leaves their phone on silent and then says, “Oh, you called? Didn't hear it”? | TAGS: telefon
+k_sn_who_02 | who | who_more | P: Hangimiz story'yi kimlerin gördüğüne bakmadan duramaz? ‖ Which of us can't resist checking who viewed their story? | TAGS: sosyal_medya
+k_sn_who_03 | who | who_more | P: Hangimiz gece dışarıdan dönünce 'Geldim' mesajını atmayı unutur? ‖ Which of us forgets to text "I'm home" after a night out? | TAGS: gece_disari,haberlesme
+k_sn_who_04 | who | who_more | P: Hangimiz 'Ne giyeyim?' diye sorup sonunda yine kendi seçtiğini giyer? ‖ Which of us asks "What should I wear?" and then wears their own pick anyway? | TAGS: kiyafet
+k_sn_who_05 | who | who_more | P: Hangimiz yalnız kalmak istediğini kulaklığı takarak belli eder? ‖ Which of us signals they want alone time by putting on headphones? | TAGS: kendi_alan
+k_sn_who_06 | who | who_more | P: Hangimiz arkadaş ortamında 'Kalkalım mı?' bakışını ilk atar? ‖ Which of us is first to give the "Shall we go?" look around friends? | TAGS: arkadas_ortami
+k_sn_who_07 | who | who_more | P: Hangimiz ortak fotoğrafımızı paylaşmadan önce on kere filtre değiştirir? ‖ Which of us switches filters ten times before posting a photo of us? | TAGS: sosyal_medya
+k_sn_who_08 | who | who_more | P: Hangimiz yeni bir arkadaşını anlatırken 'Tanısan çok seversin' der? ‖ Which of us says "You'd love them if you met them" when talking about a new friend? | TAGS: arkadas_ortami
+k_sn_who_09 | who | who_more | P: Hangimiz 'Neredesin?' mesajına yazmak yerine fotoğraf atar? ‖ Which of us answers "Where are you?" with a photo instead of words? | TAGS: haberlesme
+k_sn_who_10 | who | who_more | P: Hangimiz biraz kıskanınca bunu şakaya vurur? ‖ Which of us turns a little jealousy into a joke? | TAGS: kiskanclik
+who_sosyal_hayat_01 | who | who_more | P: Hangimiz bir davette daha geç saate kadar kalır? ‖ Which of us stays later at a party? | TAGS: misafir
+who_sosyal_hayat_02 | who | who_more | P: Hangimiz yeni insanlarla daha kolay kaynaşır? ‖ Which of us warms up to new people faster?
+who_sosyal_hayat_03 | who | who_more | P: Hangimiz sosyal medyada daha çok vakit geçirir? ‖ Which of us spends more time on social media?
+who_sosyal_hayat_04 | who | who_more | P: Hangimiz plan iptal olunca gizliden sevinir? ‖ Which of us is secretly happy when plans get canceled?
+who_sosyal_hayat_05 | who | who_more | P: Hangimiz arkadaş buluşmalarını ayarlayan taraf? ‖ Which of us is the one who sets up plans with friends?
+who_sosyal_hayat_06 | who | who_more | P: Hangimiz arkadaş grubunda mekânın kapanış saatini sorar? ‖ Which of us asks about closing time in a group outing?
+who_sosyal_hayat_07 | who | who_more | P: Hangimiz buluşma fotoğrafını göndermeden önce herkese gösterir? ‖ Which of us shows everyone the gathering photo before sending it?
+who_uzak_mesafe_01 | who | who_more | P: Hangimiz aramanın ortasında bir şey göstermek için odadan çıkar? ‖ Which of us leaves the room to find something to show on a call?
+who_uzak_mesafe_02 | who | who_more | P: Hangimiz ziyaret çantasını günler öncesinden hazırlar? ‖ Which of us packs for a visit days early?
+who_uzak_mesafe_03 | who | who_more | P: Hangimiz arama biter bitmez aklına geleni hemen yazar? ‖ Which of us messages the thing they remembered right after a call?
+who_uzak_mesafe_04 | who | who_more | P: Hangimiz ziyaret günündeki hava durumuna daha sık bakar? ‖ Which of us checks visit-day weather more often?
+who_uzak_mesafe_05 | who | who_more | P: Hangimiz paket açarken önce notu okur? ‖ Which of us reads the note first when opening a parcel?

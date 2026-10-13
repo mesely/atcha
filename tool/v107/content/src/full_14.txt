@@ -1,0 +1,60 @@
+wwyd_uzak_mesafe_02 | choice | what_would_you_do | P: Saat farkı yüzünden konuşmak zorlaştı. Ne yaparsın? ‖ The time difference makes talking hard. What do you do? | O: Alarm kurup erken kalkarım ‖ Set an alarm and get up early ¦ Sesli mesajlarla idare ederiz ‖ We get by with voice messages ¦ İkimize de uyan sabit bir saat belirleriz ‖ We pick a set time that works for both ¦ Uzun konuşmaları hafta sonuna saklarız ‖ We save long talks for the weekend
+wwyd_uzak_mesafe_03 | choice | what_would_you_do | P: Partnerin uzaktayken çok kötü bir gün geçirdi. Ne yaparsın? ‖ Your partner had an awful day while you're far apart. What do you do? | O: Hemen ararım ‖ Call right away ¦ Kapısına sevdiği bir yemek gönderirim ‖ Send their favorite food to the door ¦ Uzun bir sesli mesaj bırakırım ‖ Leave a long voice message ¦ Yanına gitmenin bir yolunu ararım ‖ Look for a way to get there
+wwyd_uzak_mesafe_04 | choice | what_would_you_do | P: Bir sonraki buluşmanıza üç hafta var. Ne yaparsın? ‖ It's three weeks until you see each other. What do you do? | O: Günleri sayarım ‖ Count the days ¦ Kendimi işe veririm ‖ Throw myself into work ¦ Her güne küçük bir sürpriz koyarım ‖ Plan a little surprise for each day ¦ Buluşmayı adım adım planlarım ‖ Plan the visit step by step
+wwyd_uzak_mesafe_05 | choice | what_would_you_do | P: Arkadaşların sürekli "Bu iş nasıl yürüyor?" diye soruyor. Ne yaparsın? ‖ Your friends keep asking "How does that even work?" What do you do? | O: Gülüp geçerim ‖ Laugh it off ¦ Uzun uzun anlatırım ‖ Explain at length ¦ Konuyu değiştiririm ‖ Change the subject ¦ "Gayet iyi" deyip bir fotoğrafımızı gösteririm ‖ Say "really well" and show them a photo of us
+wwyd_uzak_mesafe_06 | choice | what_would_you_do | P: Arama saatiniz geldi ama ikinizin de enerjisi düşük. Ne yaparsın? ‖ It is call time, but both of you have little energy. What do you do? | O: Kısa bir sesli mesaj öneririm ‖ Suggest short voice messages ¦ Yarın için bir saat seçerim ‖ Choose a time tomorrow ¦ Kısa ve sakin bir arama yaparım ‖ Open a short quiet call
+wwyd_uzak_mesafe_07 | choice | what_would_you_do | P: Ziyaret biletleri beklediğinizden pahalı. Ne yaparsın? ‖ Visit tickets cost more than expected. What do you do? | O: Tarihi değiştiririm ‖ Change the date ¦ Yolu ve süreyi karşılaştırırım ‖ Compare route and duration ¦ Birlikte biraz para biriktirmeyi öneririm ‖ Save together for a while | TAGS: para
+wwyd_uzak_mesafe_08 | choice | what_would_you_do | P: Aynı dizide farklı bölümlere gelmişsiniz. Ne yaparsın? ‖ You are on different episodes of the same series. What do you do? | O: Geri dönüp birlikte izlerim ‖ Go back and watch together ¦ Diğerinin yetişmesini beklerim ‖ Wait for the other to catch up ¦ Başka bir film seçerim ‖ Choose another film
+who_aile_01 | who | who_more | P: Hangimiz aile ziyaretinde eski fotoğraf albümünü açtırır? ‖ Which of us asks to see old photo albums on a family visit? | TAGS: kok_aile
+who_aile_02 | who | who_more | P: Hangimiz aile sofrasından bir tarif öğrenerek döner? ‖ Which of us comes home from a family meal with a new recipe? | TAGS: kok_aile
+who_aile_03 | who | who_more | P: Hangimiz aile ziyaretine giderken kapıda unutulan şeyi hatırlar? ‖ Which of us remembers the thing left at the door on a family visit? | TAGS: kok_aile
+who_aile_04 | who | who_more | P: Hangimiz aile sohbetindeki eski bir hikâyenin sonunu bilir? ‖ Which of us knows the ending of an old family story? | TAGS: kok_aile
+who_aile_05 | who | who_more | P: Hangimiz ziyaretten çıkarken vedalaşmayı uzatır? ‖ Which of us takes longer saying goodbye after a visit? | TAGS: kok_aile,misafir
+who_anilar_01 | who | who_more | P: Hangimiz tanıştığımız günü daha iyi hatırlıyor? ‖ Which of us remembers the day we met better?
+who_anilar_02 | who | who_more | P: Hangimiz eski fotoğraflarımıza daha sık bakar? ‖ Which of us looks at our old photos more often?
+who_anilar_03 | who | who_more | P: Hangimiz ilk mesajı yazıp göndermeden önce daha çok düşünmüştür? ‖ Which of us probably thought more before sending their first message?
+who_anilar_04 | who | who_more | P: Hangimiz ilk zamanlarda daha heyecanlıydı? ‖ Which of us was more nervous in the early days?
+who_anilar_05 | who | who_more | P: Hangimiz anı biriktirmeyi daha çok sever? Bilet, not, kartpostal… ‖ Which of us loves keeping mementos more? Tickets, notes, postcards…
+who_anilar_06 | who | who_more | P: Hangimiz hikâyemizi başkalarına anlatmayı daha çok sever? ‖ Which of us loves telling our story to others more?
+who_anilar_07 | who | who_more | P: Hangimiz eski bir konuşmayı ararken bütün akşamı kaybeder? ‖ Which of us loses an evening searching for an old chat?
+who_anilar_08 | who | who_more | P: Hangimiz bir fotoğrafın hangi gün çekildiğini hemen bilir? ‖ Which of us instantly knows when a photo was taken?
+who_birlikte_yasam_01 | who | who_more | P: Hangimiz evde daha düzenli? ‖ Which of us is tidier at home? | TAGS: ev_isi
+who_birlikte_yasam_02 | who | who_more | P: Hangimiz buzdolabının önünde daha uzun dikilir? ‖ Which of us stands in front of the fridge longer?
+who_birlikte_yasam_03 | who | who_more | P: Hangimiz koltukta otururken battaniyeyi kendine çeker? ‖ Which of us pulls the blanket toward themselves on the couch?
+who_birlikte_yasam_04 | who | who_more | P: Hangimiz biten şeyleri fark edip yenisini alır? ‖ Which of us notices when we've run out of something and buys more?
+who_birlikte_yasam_05 | who | who_more | P: Hangimiz kumandayı daha sık kaybeder? ‖ Which of us loses the remote more often?
+who_birlikte_yasam_06 | who | who_more | P: Hangimiz evde müziği daha yüksek açar? ‖ Which of us plays music louder at home?
+who_birlikte_yasam_07 | who | who_more | P: Hangimiz sandalyeyi gardıroba çevirir? ‖ Which of us turns a chair into a clothing shelf?
+who_birlikte_yasam_08 | who | who_more | P: Hangimiz mutfağa girip neden geldiğini unutur? ‖ Which of us walks into the kitchen and forgets why?
+who_derin_01 | who | who_more | P: Hangimiz duygularını daha kolay gösterir? ‖ Which of us shows feelings more easily?
+who_derin_02 | who | who_more | P: Hangimiz bir şeyi daha uzun süre kafasında kurar? ‖ Which of us overthinks things longer?
+who_derin_03 | who | who_more | P: Hangimiz değişime daha kolay uyum sağlar? ‖ Which of us adapts to change more easily?
+who_derin_04 | who | who_more | P: Hangimiz zor zamanlarda daha sakin kalır? ‖ Which of us stays calmer in hard times?
+who_derin_05 | who | who_more | P: Hangimiz yardım istemekte daha çok zorlanır? ‖ Which of us finds it harder to ask for help?
+who_derin_06 | who | who_more | P: Hangimiz geçmişi daha sık düşünür? ‖ Which of us thinks about the past more often?
+who_derin_07 | who | who_more | P: Hangimiz yeni bir fikri önce tek başına düşünmek ister? ‖ Which of us likes thinking about a new idea alone first?
+who_derin_08 | who | who_more | P: Hangimiz bir kitabın cümlesini günlerce düşünür? ‖ Which of us thinks about a line from a book for days?
+who_evlilik_01 | who | who_more | P: Bir düğün planlasak hangimiz çalma listesini önce hazırlar? ‖ If we planned a wedding, which of us would make the playlist first? | TAGS: dugun
+who_evlilik_03 | who | who_more | P: Bir kutlama yapsak hangimiz masaların yerini önce çizer? ‖ If we held a celebration, which of us would sketch the table layout first?
+who_evlilik_05 | who | who_more | P: Bir düğünde hangimiz son şarkıya kadar dans eder? ‖ If we planned a wedding, which of us would dance to the last song? | TAGS: dugun
+who_flortoz_01 | who | who_more | P: Hangimiz öbürüne daha çok kur yapar? ‖ Which of us flirts with the other more?
+who_flortoz_02 | who | who_more | P: Hangimiz bakışlarıyla daha çok şey anlatır? ‖ Which of us says more with a look?
+who_flortoz_03 | who | who_more | P: Hangimiz daha cesur iltifatlar eder? ‖ Which of us gives bolder compliments?
+who_flortoz_04 | who | who_more | P: Hangimiz daha kolay utanır? ‖ Which of us blushes more easily?
+who_flortoz_05 | who | who_more | P: Hangimiz hazırlanırken aynaya daha çok bakar? ‖ Which of us checks the mirror more while getting ready?
+who_flortoz_06 | who | who_more | P: Hangimiz bir bakışla öbürünü güldürür? ‖ Which of us makes the other laugh with a look?
+who_flortoz_07 | who | who_more | P: Hangimiz iltifat ederken kendisi de kızarır? ‖ Which of us blushes while giving a compliment?
+who_gelecek_01 | who | who_more | P: Hangimiz taşınma hayalinde önce mutfağı tasarlar? ‖ Which of us designs the kitchen first when imagining a move?
+who_gelecek_02 | who | who_more | P: Hangimiz daha bir geziden dönmeden yenisini planlar? ‖ Which of us adds another trip before taking the first one?
+who_gelecek_03 | who | who_more | P: Hangimiz gelecekteki evine şimdiden bir eşya seçmiştir? ‖ Which of us has already picked an object for a future home?
+who_gelecek_04 | who | who_more | P: Hangimiz bir hayali anlatırken küçük ayrıntıya dalar? ‖ Which of us gets lost in little details when describing a dream?
+who_gelecek_05 | who | who_more | P: Hangimiz yapılacaklar listesine eğlenceli işleri de yazar? ‖ Which of us puts fun things on the to-do list too?
+who_kariyer_01 | who | who_more | P: Hangimiz molada bile işten bahseder? ‖ Which of us talks about work ideas even during a break?
+who_kariyer_02 | who | who_more | P: Hangimiz yeni defter alınca düzenli çalışma planı yapar? ‖ Which of us makes a study schedule after buying a new notebook?
+who_kariyer_03 | who | who_more | P: Hangimiz bir teslimden sonra masayı hemen toplar? ‖ Which of us tidies the desk right after a deadline?
+who_kariyer_04 | who | who_more | P: Hangimiz çalışma molasını bir şarkıya göre ayarlar? ‖ Which of us times a study break by a song?
+who_kariyer_05 | who | who_more | P: Hangimiz ders notuna küçük çizimler ekler? ‖ Which of us adds little drawings to study notes?
+k_ka_who_01 | who | who_more | P: Hangimiz aile grubundaki günaydın görsellerine daha çok kalp atar? ‖ Which of us hearts more of the good-morning images in the family group? | TAGS: kok_aile,whatsapp
+k_ka_who_02 | who | who_more | P: Hangimiz aile ziyaretinden daha tok döner? ‖ Which of us comes back from family visits more stuffed? | TAGS: kok_aile,sofra
+k_ka_who_03 | who | who_more | P: Hangimiz yeğenlerle oyunda daha çabuk yorulur? ‖ Which of us gets tired faster playing with the nieces and nephews? | TAGS: kok_aile,yegen
+k_ka_who_05 | who | who_more | P: Hangimiz aile sofrasından ilk kalkıp bulaşığa yönelir? ‖ Which of us is first to leave the family table and head for the dishes? | TAGS: kok_aile,sofra,ev_isi

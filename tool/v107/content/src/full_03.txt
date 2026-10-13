@@ -1,0 +1,60 @@
+v105_ct_gunluk_09 | text | daily | P: Evimizin en sevdiğim köşesi ___ ‖ My favourite corner of our home is ___
+v105_ct_gunluk_10 | text | daily | P: Bu yıl birlikte öğrendiğimiz şey ___ ‖ This year we learned ___
+v105_ct_gunluk_11 | text | daily | P: Sana en çok teşekkür etmek istediğim şey ___ ‖ What I most want to thank you for is ___
+v105_ct_gunluk_12 | text | daily | P: Seni ilk gördüğümde aklımdan geçen ___ ‖ When I first saw you, I thought ___
+v103_onarim_baglanma_01 | text | daily | P: Küçük bir anlaşmazlıktan sonra yeniden konuşmaya hazır olduğunu nasıl belli edersin? ‖ How do you show you are ready to talk again after a small disagreement?
+v103_onarim_baglanma_02 | text | daily | P: Sesimiz yükselmeye başlayınca ne dersem biraz sakinleşirsin? ‖ When our voices start rising, what could I say that would help you calm down a little?
+v103_onarim_baglanma_03 | text | daily | P: Konuşmaya biraz ara vermem gerekse, bunu sana nasıl söyleyeyim? ‖ How would you like me to tell you I need a short break from a conversation?
+v103_onarim_baglanma_04 | text | daily | P: Son zamanlarda yanlış anladığımız bir mesajı düşün. Aslında ne demek istemiştin? ‖ Think of a recent message we misunderstood. What did you actually mean?
+v103_onarim_baglanma_05 | text | daily | P: Tartıştıktan sonra yeniden konuşurken önce neyi anlatmak istersin? ‖ What would you want to explain first when we talk again after an argument?
+v103_onarim_baglanma_06 | text | daily | P: Özür dilediğimde ne yaparsam seni gerçekten anladığımı hissedersin? ‖ When I apologize, what could I do that makes you feel I really understood you?
+v103_takdir_minnet_01 | text | daily | P: Bu hafta yaptığım hangi küçük şey gününü kolaylaştırdı? ‖ What small thing I did this week made your day easier?
+v103_takdir_minnet_02 | text | daily | P: Son günlerde yaptığın ama fark etmediğimi düşündüğün bir şey var mı? ‖ Is there something you did recently that you think I did not notice?
+v103_takdir_minnet_03 | text | daily | P: Sıradan bir günümüzde en çok hangi davranışımı seviyorsun? ‖ Which thing I do do you most appreciate on an ordinary day?
+v103_takdir_minnet_04 | text | daily | P: Bir kahve, bir mesaj, biraz zaman… Senin için yaptığım küçük bir şey en son ne zaman hoşuna gitti? ‖ A coffee, a message, a little time… When did something small I did for you last make you happy?
+v103_takdir_minnet_05 | text | daily | P: Sadece “sağ ol” demek yerine hangi ayrıntıyı duymak hoşuna gider? ‖ Which detail would you enjoy hearing instead of just “thanks”?
+v103_takdir_minnet_06 | text | daily | P: Birlikte hallettiğimiz son küçük iş neydi? O işte benim yaptığım neyi beğendin? ‖ What was the last small task we handled together? What did you like about my part in it?
+v103_iyi_haber_01 | text | daily | P: Son günlerde yüzünü güldüren küçük bir haber neydi? ‖ What small piece of news made you smile recently?
+v103_iyi_haber_02 | text | daily | P: Sana güzel bir haber verdiğimde ilk tepkin genelde ne olur? ‖ What is usually your first reaction when I share good news?
+v103_iyi_haber_03 | text | daily | P: Yakın zamanda başardığın ama henüz kutlamadığımız küçük bir şey var mı? ‖ Is there a small recent achievement we have not celebrated yet?
+v103_iyi_haber_04 | text | daily | P: Güzel bir haberini anlatırken hangi kısmını tekrar tekrar anlatmak istersin? ‖ Which part of a good-news story would you love to tell again?
+v103_iyi_haber_05 | text | daily | P: İşlerin rast gittiği bir günü nasıl kutlayalım: kahve, yürüyüş ya da sevdiğin bir yemek? ‖ How should we celebrate a day that went well: coffee, a walk or a meal you love?
+v103_iyi_haber_06 | text | daily | P: İşte ya da okulda iyi geçen bir gününü anlatırken sana ne sormamı istersin? ‖ What would you like me to ask when you tell me about a good day at work or school?
+d_252 | text | daily | P: Farklı gelirlerimiz olsa ortak bir planın bütçesini nasıl seçmek isterdin? ‖ If our incomes differed, how would you want to choose a shared plan’s budget? | FU: Hangi masrafı önceden konuşmak seni rahatlatır? ‖ What cost would you feel better discussing in advance? | TAGS: para
+d_262 | text | daily | P: Birbirimizin ailesiyle görüşme sıklığını neye göre ayarlayalım? ‖ What should guide how often we see each other’s families? | FU: Bu sıklık hayat yoğunlaşınca nasıl değişsin? ‖ How should that change when life gets busy? | TAGS: kok_aile
+d_125 | text | daily | P: Çocuk isteyip istemediğini düşünürken hangi sorular aklına geliyor? ‖ What questions come to mind when you think about whether you want children? | FU: Bu konuda konuşurken neyi varsaymamamı istersin? ‖ What would you like me not to assume when we talk about this?
+v105_te_eglenceli_01 | choice | guess | P: Bir partide genelde ne yaparsın? | O: Dans ¦ Mutfakta takılmak ¦ Yeni insanlarla tanışmak ¦ Erkenden kaçmak | PO: Partnerin bir partide genelde ne yapar?
+v105_te_eglenceli_02 | choice | guess | P: Piyangodan para çıksa ilk ne alırsın? | O: Ev ¦ Araba ¦ Tatil ¦ Hiçbir şey, biriktirmek | PO: Partnerine piyangodan para çıksa ilk ne alır?
+v105_te_eglenceli_03 | choice | guess | P: Bir dizide en çok hangi karakteri sen olursun? | O: Esprili olan ¦ Akıllı olan ¦ Dramatik olan ¦ Sessiz olan | PO: Partnerin bir dizide hangi karakter olur?
+v105_te_eglenceli_04 | choice | guess | P: Süper gücün olsa hangisi olurdu? | O: Görünmezlik ¦ Işınlanma ¦ Zihin okuma ¦ Zamanı durdurmak | PO: Partnerin hangi süper gücü seçer?
+v105_te_eglenceli_05 | choice | guess | P: Karaokede hangi tür şarkıyı söylersin? | O: Arabesk ¦ Pop ¦ Rock ¦ Asla söylemez | PO: Partnerin karaokede hangi tür şarkıyı söyler?
+v105_te_eglenceli_06 | choice | guess | P: Kutu oyununda nasıl birisin? | O: Hırslı ¦ Hileci ¦ Kural bekçisi ¦ Sadece eğlenen | PO: Partnerin kutu oyununda nasıldır?
+v105_te_eglenceli_07 | choice | guess | P: Bir gün hayvan olsan hangisi? | O: Kedi ¦ Köpek ¦ Kuş ¦ Yunus | PO: Partnerin bir gün hayvan olsa hangisi olur?
+v105_te_eglenceli_08 | choice | guess | P: Sabah alarm çalınca ne yaparsın? | O: Hemen kalkmak ¦ Ertelemeye basmak ¦ Kapatıp uyumak ¦ Alarmdan önce uyanmak | PO: Partnerin sabah alarm çalınca ne yapar?
+v105_te_eglenceli_09 | choice | guess | P: Kışın en sevdiğin keyif? | O: Battaniye ve dizi ¦ Kar yürüyüşü ¦ Sıcak içecek ¦ Kayak | PO: Partnerinin kışın en sevdiği keyif? | TAGS: mevsim:kis
+v105_te_eglenceli_10 | choice | guess | P: Yazın vazgeçemediğin şey? | O: Deniz ¦ Dondurma ¦ Akşam yürüyüşü ¦ Klima | PO: Partnerinin yazın vazgeçemediği şey? | TAGS: mevsim:yaz
+v105_te_eglenceli_11 | choice | guess | P: Yılbaşı gecesi seni nerede buluruz? | O: Evde ¦ Partide ¦ Ailede ¦ Erkenden yatakta | PO: Yılbaşı gecesi partnerini nerede buluruz? | TAGS: ozel:yilbasi
+v105_te_eglenceli_12 | choice | guess | P: Bayramda en sevdiğin an? | O: Kahvaltı ¦ Ziyaretler ¦ Şeker/tatlı ¦ Tatil | PO: Partnerinin bayramda en sevdiği an? | TAGS: ozel:bayram
+v105_te_romantik_01 | choice | guess | P: Seni en çok hangi jest mutlu eder? | O: Sarılmak ¦ Küçük hediye ¦ Övgü ¦ Birlikte vakit | PO: Partnerini en çok hangi jest mutlu eder?
+v105_te_romantik_02 | choice | guess | P: İlk buluşmamızda en çok ne hissettin? | O: Çok heyecanlanmak ¦ Hemen rahatlamak ¦ Ne giysem derdi ¦ “Bu iş olur” demek | PO: Partnerin ilk buluşmamızda en çok ne hissetti?
+v105_te_romantik_03 | choice | guess | P: Sevgini en çok nasıl gösterirsin? | O: Söz ¦ Dokunmak ¦ Yardım etmek ¦ Hediye | PO: Partnerin sevgisini en çok nasıl gösterir?
+v105_te_romantik_04 | choice | guess | P: Bir kavgadan sonra nasıl barışırsın? | O: Hemen konuşmak ¦ Biraz beklemek ¦ Espri yapmak ¦ Sarılmak | PO: Partnerin bir kavgadan sonra nasıl barışır?
+v105_te_romantik_05 | choice | guess | P: Romantik bir akşam için ilk tercihin? | O: Evde yemek ¦ Şık restoran ¦ Sahil yürüyüşü ¦ Sinema | PO: Partnerinin romantik bir akşam için ilk tercihi?
+v105_te_romantik_06 | choice | guess | P: Sana en çok yakışan lakap? | O: Bebeğim ¦ Aşkım ¦ Canım ¦ Komik bir lakap | PO: Partnerine en çok yakışan lakap?
+v105_te_romantik_07 | choice | guess | P: Hediye alırken nasılsın? | O: Aylar önce düşünmek ¦ Son dakika ¦ Fikir sormak ¦ El yapımı | PO: Partnerin hediye alırken nasıldır?
+v105_te_romantik_08 | choice | guess | P: Seni en çok ne güldürür? | O: Saçma şakalar ¦ Taklitler ¦ Komik videolar ¦ Günlük sakarlıklar | PO: Partnerini en çok ne güldürür?
+v105_te_romantik_09 | choice | guess | P: Sevgililer Günü için ne istersin? | O: Sürpriz ¦ Basit bir akşam ¦ Hediye ¦ Kutlamaya gerek yok | PO: Partnerin Sevgililer Günü için ne ister? | TAGS: ozel:sevgililer
+v105_te_romantik_10 | choice | guess | P: Kış akşamı romantizmi senin için? | O: Şömine ¦ Kar yürüyüşü ¦ Sıcak şarap ¦ Film | PO: Partnerine göre kış akşamı romantizmi? | TAGS: mevsim:kis
+v105_te_romantik_11 | choice | guess | P: Yaz aşkı senin için? | O: Gün batımı ¦ Kumsal ¦ Festival ¦ Yol tripi | PO: Partnerine göre yaz aşkı? | TAGS: mevsim:yaz
+v105_ht_sosyal_hayat_01 | binary | hizli_tur | P: Kalabalık arkadaş grubu ya da Birkaç yakın dost? ‖ Kalabalık arkadaş grubu or Birkaç yakın dost? | O: Kalabalık arkadaş grubu ¦ Birkaç yakın dost
+v105_ht_sosyal_hayat_02 | binary | hizli_tur | P: Ev partisi ya da Dışarıda buluşma? ‖ Ev partisi or Dışarıda buluşma? | O: Ev partisi ¦ Dışarıda buluşma
+v105_ht_sosyal_hayat_03 | binary | hizli_tur | P: Konser ya da Stand-up? ‖ Konser or Stand-up? | O: Konser ¦ Stand-up
+v105_ht_sosyal_hayat_04 | binary | hizli_tur | P: Doğum günü sürprizi ya da Doğum günü planı? ‖ Doğum günü sürprizi or Doğum günü planı? | O: Doğum günü sürprizi ¦ Doğum günü planı
+v105_ht_sosyal_hayat_05 | binary | hizli_tur | P: Çift arkadaşlar ya da Ayrı arkadaşlar? ‖ Çift arkadaşlar or Ayrı arkadaşlar? | O: Çift arkadaşlar ¦ Ayrı arkadaşlar
+v105_ht_sosyal_hayat_06 | binary | hizli_tur | P: Festival ya da Müze? ‖ Festival or Müze? | O: Festival ¦ Müze
+v105_ht_sosyal_hayat_07 | binary | hizli_tur | P: Erken gitmek ya da Son kalan olmak? ‖ Erken gitmek or Son kalan olmak? | O: Erken gitmek ¦ Son kalan olmak
+v105_ht_sosyal_hayat_08 | binary | hizli_tur | P: Kutu oyunu akşamı ya da Mekân keşfi? ‖ Kutu oyunu akşamı or Mekân keşfi? | O: Kutu oyunu akşamı ¦ Mekân keşfi
+v105_ht_sosyal_hayat_09 | binary | hizli_tur | P: Hafta içi buluşma ya da Hafta sonu buluşma? ‖ Hafta içi buluşma or Hafta sonu buluşma? | O: Hafta içi buluşma ¦ Hafta sonu buluşma
+v105_ht_sosyal_hayat_10 | binary | hizli_tur | P: Fotoğraf çekmek ya da Anı yaşamak? ‖ Fotoğraf çekmek or Anı yaşamak? | O: Fotoğraf çekmek ¦ Anı yaşamak
+v105_ht_uzak_mesafe_01 | binary | hizli_tur | P: Görüntülü arama ya da Sesli arama? ‖ Görüntülü arama or Sesli arama? | O: Görüntülü arama ¦ Sesli arama
+v105_ht_uzak_mesafe_02 | binary | hizli_tur | P: Günaydın mesajı ya da İyi geceler mesajı? ‖ Günaydın mesajı or İyi geceler mesajı? | O: Günaydın mesajı ¦ İyi geceler mesajı
