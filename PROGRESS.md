@@ -1,3 +1,19 @@
+# Atcha HS 1.0.7 (31) — widget'lar telefonda çizilmiyordu: düzeltildi (14 Ekim 2026)
+
+- **Kök neden (emülatörde gerçek senkronla yeniden üretildi):** çizim "son değişiklikten 2 sn sonra" kuruluydu;
+  hata veren bir sağlayıcı (ör. erişilemeyen gelen kutusu) Riverpod'un otomatik yeniden denemesiyle sık sık durum
+  değiştirince zamanlayıcı sürekli sıfırlanıyor, resimler hiç çizilmiyordu → widget'lar metin yedeğinde kalıyordu.
+  Şimdi bekleyen çizim iptal edilmiyor (en geç birkaç saniyede bir çizim, son veriyle).
+- **Tarih:** renderer Material yerelleştirmesini kendisi yüklüyor (hafta kartındaki tarih hatası; ek boyut yok).
+- **Hata izolasyonu:** her widget türü ayrı korunuyor.
+- **Doğrulama:** emülatörde (API 35) uygulamanın gerçek widget senkronu sahte verilerle çalıştı: 8. sn'de çizim başladı,
+  hafta widget'ının 5 boyutu yazıldı; native widget yazılan resmi ana ekranda gösterdi (ayrı yoklama).
+- **Not:** yerel Docker stack `v105_content` migration'ında (content_packs sırası) açılmıyor — havuza.
+  Mac diski çok doluydu (~0,8 GB boş); yeniden üretilebilir derleme/test önbellekleri silindi.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 1.0.7/31; 30 → `Atcha-eski-apklar/…-build30.apk`.
+
+---
+
 # Atcha HS 1.0.7 (30) — widget boyutları, Anılar widget'ı, temalı splash, hızlı açılış (13 Ekim 2026)
 
 - **Yavaşlık:** 29'da widget resimleri uygulama açılırken ve her veri değişiminde ana iş parçacığında çiziliyordu.

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../../design/design.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -27,8 +28,9 @@ Future<Uint8List?> renderWidgetFace(
 }) async {
   final view = ui.PlatformDispatcher.instance.implicitView;
   if (view == null) return null;
-  // Dates use the reader's language, whose symbols the app's own
-  // localizations have already loaded.
+  // The reader's date symbols, as the app's MaterialApp loads them (no
+  // extra data: flutter_localizations already carries them).
+  await GlobalMaterialLocalizations.delegate.load(locale);
 
   final held = <(ImageStream, ImageStreamListener)>[];
   try {
@@ -108,7 +110,7 @@ Widget _scope(
     delegates: const [
       AppLocalizations.delegate,
       DefaultWidgetsLocalizations.delegate,
-      DefaultMaterialLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
     ],
     child: Theme(
       data: buildAtchaTheme(variant),

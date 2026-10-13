@@ -188,13 +188,15 @@ final widgetSyncProvider = Provider<void>((ref) {
         .then((_) => store.write(snapshot, labels: labels))
         .catchError((Object _) {});
     // The pictures follow a moment later, once a burst of changes settles.
-    renderTimer?.cancel();
-    // Never while the app is starting: the first pictures wait until it has
-    // settled, later ones until a burst of changes is over.
+    // Never while the app is starting; after that, at most one drawing every
+    // few seconds. A drawing already waiting is kept (not pushed back), so
+    // a provider that changes often cannot starve the widgets; it reads the
+    // latest state when it runs.
+    if (renderTimer?.isActive ?? false) return;
     final sinceStart = DateTime.now().difference(startedAt);
     final wait = sinceStart < _startupQuiet
         ? _startupQuiet - sinceStart
-        : const Duration(seconds: 2);
+        : const Duration(seconds: 3);
     renderTimer = Timer(wait, () {
       if (!ref.mounted) return;
       final faces = ref.read(widgetFacesProvider);
@@ -320,17 +322,23 @@ class NativeWidgetFaces implements WidgetFaces {
       if (prefs.getString(prefKey) == sig && (faces.isEmpty || present)) {
         return false;
       }
-      for (final (key, face, size) in faces) {
-        // A breath between faces keeps the app's own frames smooth.
-        await Future<void>.delayed(const Duration(milliseconds: 60));
-        final png = await renderWidgetFace(
-          face,
-          size: size,
-          variant: variant,
-          locale: locale,
-        );
-        if (png == null) return false;
-        await HomeWidget.saveFile(key, png, extension: 'png');
+      try {
+        for (final (key, face, size) in faces) {
+          // A breath between faces keeps the app's own frames smooth.
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+          final png = await renderWidgetFace(
+            face,
+            size: size,
+            variant: variant,
+            locale: locale,
+          );
+          if (png == null) return false;
+          await HomeWidget.saveFile(key, png, extension: 'png');
+        }
+      } on Object catch (e, s) {
+        // One kind failing leaves the others (and the text layout) in place.
+        debugPrint('widget faces ($kind): $e\n$s');
+        return false;
       }
       await prefs.setString(prefKey, sig);
       return true;
