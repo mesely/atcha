@@ -18,9 +18,9 @@ void main() {
 
   test('albums: years with memories first, then categories with memories', () {
     final memories = [
-      m('a', DateTime(2023, 7, 1), MemoryCategory.trip),
-      m('b', DateTime(2025, 1, 1), MemoryCategory.date),
-      m('c', DateTime(2025, 6, 1)),
+      m('a', DateTime(2023, 7), MemoryCategory.trip),
+      m('b', DateTime(2025), MemoryCategory.date),
+      m('c', DateTime(2025, 6)),
     ];
     final albums = albumsFor(memories, start);
     expect(albums.map((a) => a.key), [
@@ -46,10 +46,10 @@ void main() {
   });
 
   test('albums are views: the memory itself is untouched', () {
-    final memory = m('a', DateTime(2023, 7, 1), MemoryCategory.trip);
+    final memory = m('a', DateTime(2023, 7), MemoryCategory.trip);
     albumsFor([memory], start);
     expect(memory.category, MemoryCategory.trip);
-    expect(memory.happenedOn, DateTime(2023, 7, 1));
+    expect(memory.happenedOn, DateTime(2023, 7));
   });
 
   test('anniversary rewind lasts the anniversary week, then rests', () {

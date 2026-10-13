@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../art/atcha_state_motif.dart';
@@ -200,7 +202,11 @@ class AtchaButton extends StatelessWidget {
       excludeChildSemantics: true,
       haptic: haptic,
       focusRingColor: onPaper ? colors.onPaper : null,
-      minSize: Size(expand ? double.infinity : AtchaSpace.minTarget, height),
+      // A compact pill looks 44 dp tall but is touched in a 48 dp box.
+      minSize: Size(
+        expand ? double.infinity : AtchaSpace.minTarget,
+        math.max(height, AtchaSpace.minTarget),
+      ),
       builder: (context, state) {
         final live = enabled || loading;
         final fg = live ? skin.foreground : skin.disabledForeground;
@@ -209,43 +215,47 @@ class AtchaButton extends StatelessWidget {
             : (state.hovered
                   ? skin.pressTint.withValues(alpha: skin.pressTint.a / 2)
                   : null);
-        return AnimatedContainer(
-          duration: motion.fast,
-          curve: motion.fastCurve,
-          constraints: BoxConstraints(minHeight: height),
-          padding: EdgeInsets.symmetric(
-            horizontal: variant == AtchaButtonVariant.tertiary
-                ? AtchaSpace.md
-                : (compact ? AtchaSpace.lg : AtchaSpace.xl),
-            vertical: AtchaSpace.sm,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: AtchaRadius.pillAll,
-            color: live ? skin.fill : skin.disabledFill,
-            gradient: live ? skin.gradient : null,
-            border: switch (live ? skin.border : skin.disabledBorder) {
-              final color? => Border.all(color: color),
-              null => null,
-            },
-            boxShadow: live && !compact ? skin.shadow : null,
-          ),
-          foregroundDecoration: overlay == null
-              ? null
-              : BoxDecoration(
-                  borderRadius: AtchaRadius.pillAll,
-                  color: overlay,
-                ),
-          // heightFactor 1: centred within the minimum height, but never
-          // taller than its label in a loose parent (Center, Expanded).
-          child: Align(
-            widthFactor: expand ? null : 1,
-            heightFactor: 1,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Visibility.maintain(visible: !loading, child: content(fg)),
-                if (loading) AtchaSpinner(color: skin.foreground),
-              ],
+        return Align(
+          widthFactor: expand ? null : 1,
+          heightFactor: 1,
+          child: AnimatedContainer(
+            duration: motion.fast,
+            curve: motion.fastCurve,
+            constraints: BoxConstraints(minHeight: height),
+            padding: EdgeInsets.symmetric(
+              horizontal: variant == AtchaButtonVariant.tertiary
+                  ? AtchaSpace.md
+                  : (compact ? AtchaSpace.lg : AtchaSpace.xl),
+              vertical: AtchaSpace.sm,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: AtchaRadius.pillAll,
+              color: live ? skin.fill : skin.disabledFill,
+              gradient: live ? skin.gradient : null,
+              border: switch (live ? skin.border : skin.disabledBorder) {
+                final color? => Border.all(color: color),
+                null => null,
+              },
+              boxShadow: live && !compact ? skin.shadow : null,
+            ),
+            foregroundDecoration: overlay == null
+                ? null
+                : BoxDecoration(
+                    borderRadius: AtchaRadius.pillAll,
+                    color: overlay,
+                  ),
+            // heightFactor 1: centred within the minimum height, but never
+            // taller than its label in a loose parent (Center, Expanded).
+            child: Align(
+              widthFactor: expand ? null : 1,
+              heightFactor: 1,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Visibility.maintain(visible: !loading, child: content(fg)),
+                  if (loading) AtchaSpinner(color: skin.foreground),
+                ],
+              ),
             ),
           ),
         );
