@@ -32,10 +32,18 @@ String weekTitle(BuildContext c, Object? title, [String fallback = '']) {
       : resolveContent(values, Localizations.localeOf(c).languageCode);
 }
 
-// The untouched masters (background keying erased parts of the glass forms),
-// re-encoded at 1080 px (1.0.7: 3.1 MB of 2048 px JPEG → ~0.1 MB).
+// "Bu hafta biz": the two of you as glass spheres, the week's seven days as
+// beads in front (some lit), one per world. A wide 1024 × 434 band whose
+// subject sits in the middle, so it crops cleanly from the Biz card to the
+// 4:1 home-screen widget. Sources: art_sources/weekly_us.
 class _WeeklyArt extends StatelessWidget {
-  const _WeeklyArt({this.band = false});
+  const _WeeklyArt({this.band = false, this.fill = false});
+
+  /// Fills the box it is given (the Biz card sizes it).
+  final bool fill;
+
+  /// The art's own width over height (1024 × 434).
+  static const double _artAspect = 1024 / 434;
 
   /// A band sized by the screen's height (the week's page), so the card
   /// with the week's numbers fits the first screen of a normal phone; else
@@ -45,15 +53,28 @@ class _WeeklyArt extends StatelessWidget {
   @override
   Widget build(BuildContext c) {
     final image = Image.asset(
-      'assets/art/backdrops/weekly_moment_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp',
+      'assets/art/backdrops/weekly_us_${c.colors.variant == AtchaThemeVariant.red ? 'red' : 'sun'}.webp',
       width: double.infinity,
       fit: BoxFit.cover,
-      cacheWidth: 720,
       excludeFromSemantics: true,
     );
     return ClipRRect(
       borderRadius: AtchaRadius.mdAll,
-      child: band
+      child: fill
+          // In a band much wider than the art (the 4:1 widget), the art
+          // leans in on its centre so the two of you stay the subject.
+          ? LayoutBuilder(
+              builder: (c, box) {
+                final aspect = box.maxWidth / box.maxHeight;
+                final lean = aspect > _artAspect * 1.2
+                    ? (aspect / _artAspect * 0.8).clamp(1.0, 1.6)
+                    : 1.0;
+                return SizedBox.expand(
+                  child: Transform.scale(scale: lean, child: image),
+                );
+              },
+            )
+          : band
           ? SizedBox(
               width: double.infinity,
               height: (MediaQuery.sizeOf(c).height * 0.16).clamp(96.0, 180.0),
@@ -303,47 +324,95 @@ class WeeklyCard extends ConsumerWidget {
       }
       return const SkeletonBox(height: 220, radius: AtchaRadius.lgAll);
     }
+    return WeeklyCardFace(
+      week: data.current,
+      onPressed: () => context.push('/us/week'),
+    );
+  }
+}
+
+/// The face of "Bu hafta biz": title and dates, the week's art, the three
+/// counts and the rhythm. Biz shows it as a card; the home-screen widget
+/// draws this same face (with [trailing] in place of the arrow and the art
+/// [expandArt] to fill the widget's height), so both read as one design.
+class WeeklyCardFace extends StatelessWidget {
+  const WeeklyCardFace({
+    super.key,
+    required this.week,
+    this.onPressed,
+    this.trailing,
+    this.expandArt = false,
+  });
+
+  final WeekSummary week;
+  final VoidCallback? onPressed;
+
+  /// Beside the title instead of the arrow (the widget's faces and count).
+  final Widget? trailing;
+
+  /// The art takes whatever height the face is given (a fixed-size
+  /// widget); otherwise it is sized by the screen.
+  final bool expandArt;
+
+  @override
+  Widget build(BuildContext context) {
     return PaperCard(
       padding: const EdgeInsets.all(16),
-      onPressed: () => context.push('/us/week'),
+      onPressed: onPressed,
       child: Builder(
-        builder: (c) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    c.l10n.weeklyOurWeek,
-                    style: c.type.title3.copyWith(color: c.ink),
-                  ),
-                ),
-                Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
-              ],
-            ),
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              weekRange(c, data.current.start),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: c.type.footnote.copyWith(color: c.inkSecondary),
-            ),
-
-            const SizedBox(height: 12),
-            // The art gives way on shorter phones so the calendar under
-            // the card stays on the first screen.
-            SizedBox(
-              key: const ValueKey('weekly-card-art'),
+        builder: (c) {
+          final art = ClipRRect(
+            key: const ValueKey('weekly-card-art'),
+            borderRadius: AtchaRadius.mdAll,
+            child: SizedBox(
               width: double.infinity,
-              height: (MediaQuery.sizeOf(c).height * 0.15).clamp(96.0, 136.0),
-              child: const _WeeklyArt(),
+              // The art gives way on shorter phones so the calendar under
+              // the card stays on the first screen.
+              height: expandArt
+                  ? double.infinity
+                  : (MediaQuery.sizeOf(c).height * 0.15).clamp(96.0, 136.0),
+              child: const _WeeklyArt(fill: true),
             ),
-            const SizedBox(height: 12),
-            _Moments(data.current),
-            const SizedBox(height: 12),
-            WeekRhythm(data.current, compact: true),
-          ],
-        ),
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          c.l10n.weeklyOurWeek,
+                          style: c.type.title3.copyWith(color: c.ink),
+                        ),
+                        const SizedBox(height: AtchaSpace.xs),
+                        Text(
+                          weekRange(c, week.start),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: c.type.footnote.copyWith(
+                            color: c.inkSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  trailing ??
+                      Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (expandArt) Expanded(child: art) else art,
+              const SizedBox(height: 12),
+              _Moments(week),
+              const SizedBox(height: 12),
+              WeekRhythm(week, compact: true),
+            ],
+          );
+        },
       ),
     );
   }

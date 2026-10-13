@@ -22,7 +22,7 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
         val bg = data.getLong("background", 0xFF3F0F24L).toInt()
         val accent = data.getLong("accent", 0xFFEAA6B8L).toInt()
         val views = RemoteViews(context.packageName, if (medium) R.layout.atcha_widget_medium else R.layout.atcha_widget_small)
-        views.setInt(R.id.widget_root, "setBackgroundColor", bg)
+        views.setInt(R.id.widget_fallback, "setBackgroundColor", bg)
         // Words come from the app, in the language chosen there; English until the app first writes them.
         val labels = try { JSONObject(data.getString("labels", "{}") ?: "{}") } catch (_: Exception) { JSONObject() }
         fun t(key: String) = labels.optString(key).ifEmpty { FALLBACK[key] ?: "" }
@@ -77,12 +77,78 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
             .appendQueryParameter("target_type", if (active && medium) json.optString("target_type", "today") else "today")
             .appendQueryParameter("target_id", if (active && medium) json.optString("target_id", "") else "").build()
         views.setOnClickPendingIntent(R.id.widget_root, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, uri))
+        // The app draws the faces with its own components (week card; one
+        // card per open thing of Today). The text layout stays underneath
+        // until the first picture exists.
+        val turn = if (medium) -1 else todayIndex(data)
+        val face = if (medium) data.getString("week_face", null)
+            else if (turn >= 0) data.getString("today_$turn", null) else null
+        val bitmap = face?.let { path ->
+            try { if (java.io.File(path).exists()) android.graphics.BitmapFactory.decodeFile(path) else null } catch (_: Exception) { null }
+        }
+        if (active && bitmap != null) {
+            views.setImageViewBitmap(R.id.widget_image, bitmap)
+            views.setViewVisibility(R.id.widget_image, android.view.View.VISIBLE)
+            views.setViewVisibility(R.id.widget_fallback, android.view.View.GONE)
+            views.setContentDescription(R.id.widget_image,
+                if (medium) t("week").replace("{a}", "${json.optJSONObject("week")?.optInt("answers", 0) ?: 0}")
+                    .replace("{g}", "${json.optJSONObject("week")?.optInt("games", 0) ?: 0}")
+                    .replace("{s}", "${json.optJSONObject("week")?.optInt("same", 0) ?: 0}")
+                    .replace("{d}", "${json.optJSONObject("week")?.optInt("different", 0) ?: 0}")
+                else data.getString("today_desc_$turn", "") ?: "")
+        } else {
+            views.setViewVisibility(R.id.widget_image, android.view.View.GONE)
+            views.setViewVisibility(R.id.widget_fallback, android.view.View.VISIBLE)
+        }
+        if (!medium) scheduleTurns(context)
         for (id in ids) manager.updateAppWidget(id, views)
         // Android 15+ picker preview follows the active app theme and privacy choice.
         if (Build.VERSION.SDK_INT >= 35) {
             manager.setWidgetPreview(ComponentName(context, javaClass), android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN, views)
         }
     }
+    /** Today's open things, turned every 20 minutes in an order shuffled
+     *  per day, so the widget never shows the same card twice in a row
+     *  before it has shown them all. */
+    private fun todayIndex(data: SharedPreferences): Int {
+        val count = readInt(data, "today_count")
+        if (count <= 0) return -1
+        val day = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)
+        val order = (0 until count).shuffled(java.util.Random(day.toLong()))
+        val slot = (System.currentTimeMillis() / TURN_MILLIS).toInt()
+        return order[Math.floorMod(slot, count)]
+    }
+
+    private fun readInt(data: SharedPreferences, key: String): Int =
+        try { data.getInt(key, 0) } catch (_: ClassCastException) {
+            try { data.getLong(key, 0L).toInt() } catch (_: ClassCastException) { 0 }
+        }
+
+    /** An inexact alarm every 20 minutes redraws the Today widget with its
+     *  next card; it stops when the last Today widget is removed. */
+    private fun scheduleTurns(context: Context) {
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager ?: return
+        alarms.setInexactRepeating(android.app.AlarmManager.RTC,
+            System.currentTimeMillis() + TURN_MILLIS, TURN_MILLIS, turnIntent(context))
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        if (!medium) {
+            (context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager)
+                ?.cancel(turnIntent(context))
+        }
+    }
+
+    private fun turnIntent(context: Context): android.app.PendingIntent {
+        val intent = android.content.Intent(context, AtchaSmallWidgetProvider::class.java)
+            .setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,
+                AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, AtchaSmallWidgetProvider::class.java)))
+        return android.app.PendingIntent.getBroadcast(context, 20, intent,
+            android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
+    }
+
     private fun initialRing(context: Context, name: String, accent: Int, ink: Int): android.graphics.Bitmap {
         val size = (32 * context.resources.displayMetrics.density).toInt().coerceAtLeast(32)
         val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
@@ -121,6 +187,8 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
             else -> t("days_ago").replace("{n}", "${minutes / 1440}") }
     }
     companion object {
+        private const val TURN_MILLIS = 20L * 60L * 1000L
+
         /** Used only before the app has written its labels once. */
         private val FALLBACK = mapOf(
             "question" to "Question", "quiz" to "Quiz", "game" to "Game",
