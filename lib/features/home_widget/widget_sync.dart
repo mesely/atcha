@@ -197,6 +197,10 @@ final widgetSyncProvider = Provider<void>((ref) {
     ..listen(myAvatarImageProvider, (_, _) => update())
     ..listen(partnerAvatarImageProvider, (_, _) => update());
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    // A widget added while the app was in the background gets its pictures
+    // the next time the app comes forward.
+    final lifecycle = AppLifecycleListener(onResume: update);
+    ref.onDispose(lifecycle.dispose);
     Uri? pending;
     void open(Uri? uri) {
       if (!ref.mounted) return;

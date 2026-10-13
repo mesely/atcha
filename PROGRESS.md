@@ -1,3 +1,24 @@
+# Atcha HS 1.0.7 (29) — Android widget'ları uygulamanın kendi tasarımıyla (13 Ekim 2026)
+
+- **Bu hafta biz widget'ı (4x2):** Biz'deki kartın birebir aynısı (`WeeklyCardFace`); sağ üstte iki fotoğraf + gün
+  sayısı. Veriler Biz ile aynı kaynaktan: `usCoupleClockProvider`, avatar provider'ları, haftalık özet.
+- **Bugün widget'ı (4x2):** cevaplamadığın soru/quiz/oyun için birer kart, Bugün'deki renk ve konu görseliyle;
+  Android 20 dakikada bir, gün içinde karışık ama tekrarsız sırayla değiştiriyor (inexact alarm, son widget kalkınca
+  duruyor). Hepsi bitince kapanış kartı. Bordo/güneş uygulamanın temasını izliyor.
+- **Nasıl çiziliyor:** Flutter ekran dışında çiziyor (önce görseller önbellekte ısıtılıyor, sonra temiz ağaç tek
+  karede yakalanıyor), PNG native widget'ta gösteriliyor. Yalnız ana ekranda widget varken; uygulama öne gelince de.
+  İlk resimden önce eski metin düzeni yedek. Ekran okuyucu metni ayrıca yazılıyor.
+- **Yeni "Bu hafta biz" görseli (Gemini):** iki cam küre + haftanın yedi boncuğu, bordo ve güneş, 1024×434
+  (12 + 9,5 KB WebP); Biz kartı, hafta sayfası ve widget'ta. Kaynaklar `art_sources/weekly_us`. Eski weekly_moment silindi.
+- **Test:** widget yüzleri golden (iki tema) + gerçek ekran dışı render testi (görseller dahil); Biz/Bugün/ayarlar
+  248 geçti; analyze temiz.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.7.apk` 1.0.7/29, 67,39 MB, aynı sertifika, debuggable değil, dev işareti
+  yok, production ref var. AAB bu sürümde alınmadı (mağaza öncesi). 28 → `Atcha-eski-apklar/…-build28.{apk,aab}`.
+- **Bilinen:** widget'ı ekledikten sonra uygulamayı bir kez açmak gerekir (resimleri uygulama çiziyor). iOS widget
+  ücretli Apple hesabı bekliyor; iPhone bu build'e güncellenmedi.
+
+---
+
 # Atcha HS 1.0.7 (28) — Biz ilk ekran: takvim net görünür, her telefonda tek geometri (13 Ekim 2026)
 
 - Takvim kartı ile alt menü arasında 32 pt boşluk; "Yaklaşan" hâlâ ilk ekranın altında.
