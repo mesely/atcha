@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crashlytics reports Dart errors (readable stacks, no obfuscation) and
+         Java crashes; Atcha does not use the Crashlytics Gradle plugin, which
+         would inject a build id for native symbol upload. Without this flag
+         the SDK refuses to start when that id is missing. -->
+    <bool name="com.crashlytics.RequireBuildId">false</bool>
+</resources>

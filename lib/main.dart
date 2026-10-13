@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -9,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
 import 'app/env.dart';
+import 'core/crash/crash_reporter.dart';
 import 'core/storage/preferences.dart';
 import 'core/supabase/secure_session_storage.dart';
 import 'design/art/art_licenses.dart';
@@ -50,6 +52,10 @@ Future<void> main() async {
       ],
       child: const AtchaApp(),
     ),
+  );
+  // Crash reporting starts once the first frame is up (release, Android).
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => unawaited(CrashReporter.start()),
   );
 }
 
