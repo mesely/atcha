@@ -1,3 +1,4 @@
+import '../../l10n/generated/app_localizations.dart';
 import '../notifications/domain/push_route.dart';
 import '../today/domain/today_payload.dart';
 
@@ -138,3 +139,36 @@ Map<String, Object?> safeWidgetWeek(Map<String, Object?> raw) {
       k: (raw[k] is num ? (raw[k] as num).toInt() : 0).clamp(0, 1000000),
   };
 }
+
+/// The widget's words, in the app's language. Written beside the snapshot so
+/// the native widget never carries its own copy. `{a}`-style tokens are
+/// filled natively, where the numbers can change without the app (a push).
+/// Counts use "label: n" wording, which stays grammatical in every language.
+Map<String, String> widgetLabels(AppLocalizations l, {required int days}) => {
+  'question': l.askKindQuestion,
+  'quiz': l.discussKindQuiz,
+  'game': l.discussKindGame,
+  'both': l.widgetStateBoth,
+  'mine': l.widgetStateMine,
+  'partner': l.widgetStatePartner,
+  'open': l.widgetStateOpen,
+  'open_button': l.widgetOpen,
+  'open_space': l.widgetOpenSpace,
+  'week': l.widgetWeekLine('{a}', '{g}', '{s}', '{d}'),
+  'week_short': l.widgetWeekShort('{a}'),
+  'days': days > 0 ? l.widgetDaysTogether(days) : '',
+  'action_line': l.widgetActionLine('{name}', '{action}'),
+  'action_message': l.widgetActionMessage,
+  'action_answered': l.widgetActionAnswered,
+  'action_game': l.widgetActionGame,
+  'action_journey': l.widgetActionJourney,
+  'action_memory': l.widgetActionMemory,
+  'action_nudge': l.widgetActionNudge,
+  'action_reveal': l.widgetActionReveal,
+  'action_default': l.widgetActionDefault,
+  'just_now': l.widgetJustNow,
+  'minutes_ago': l.widgetMinutesAgo('{n}'),
+  'hours_ago': l.widgetHoursAgo('{n}'),
+  'yesterday': l.widgetYesterday,
+  'days_ago': l.widgetDaysAgo('{n}'),
+};

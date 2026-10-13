@@ -37,9 +37,15 @@ class _Today extends TodayController {
 
 class _Store implements WidgetStore {
   final snapshots = <AtchaWidgetSnapshot>[];
+  final labels = <Map<String, String>?>[];
   @override
-  Future<void> write(AtchaWidgetSnapshot snapshot) async =>
-      snapshots.add(snapshot);
+  Future<void> write(
+    AtchaWidgetSnapshot snapshot, {
+    Map<String, String>? labels,
+  }) async {
+    snapshots.add(snapshot);
+    this.labels.add(labels);
+  }
 }
 
 void main() {

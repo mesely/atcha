@@ -4618,4 +4618,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get safetyRegionNote =>
       'Lines are shown for the region your phone is set to. Numbers and hours can change; check locally if you are unsure.';
+
+  @override
+  String get localReminderBody => 'A little moment for today\'s questions?';
+
+  @override
+  String get widgetStateBoth => 'Both answered';
+
+  @override
+  String get widgetStateMine => 'You answered';
+
+  @override
+  String get widgetStatePartner => 'Your turn';
+
+  @override
+  String get widgetStateOpen => 'Waiting for you';
+
+  @override
+  String get widgetOpen => 'Open';
+
+  @override
+  String get widgetOpenSpace => 'Open your private space';
+
+  @override
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  ) {
+    return 'This week · answers: $answers · rounds: $games\nsame: $same · different: $different';
+  }
+
+  @override
+  String widgetWeekShort(String answers) {
+    return 'This week · answers: $answers';
+  }
+
+  @override
+  String widgetDaysTogether(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days together',
+      one: '1 day together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String widgetActionLine(String name, String action) {
+    return '$name · $action';
+  }
+
+  @override
+  String get widgetActionMessage => 'New message';
+
+  @override
+  String get widgetActionAnswered => 'Answered a question';
+
+  @override
+  String get widgetActionGame => 'Played a round';
+
+  @override
+  String get widgetActionJourney => 'Moved on in a journey';
+
+  @override
+  String get widgetActionMemory => 'Added a memory';
+
+  @override
+  String get widgetActionNudge => 'Nudged you';
+
+  @override
+  String get widgetActionReveal => 'Your answers are ready';
+
+  @override
+  String get widgetActionDefault => 'Your shared space is waiting';
+
+  @override
+  String get widgetJustNow => 'Just now';
+
+  @override
+  String widgetMinutesAgo(String n) {
+    return '$n min ago';
+  }
+
+  @override
+  String widgetHoursAgo(String n) {
+    return '$n h ago';
+  }
+
+  @override
+  String get widgetYesterday => 'Yesterday';
+
+  @override
+  String widgetDaysAgo(String n) {
+    return '$n d ago';
+  }
 }

@@ -4664,4 +4664,102 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get safetyRegionNote =>
       'Die Angebote richten sich nach der Region deines Handys. Nummern und Zeiten können sich ändern; prüfe sie im Zweifel vor Ort.';
+
+  @override
+  String get localReminderBody =>
+      'Ein kleiner Moment für die Fragen von heute?';
+
+  @override
+  String get widgetStateBoth => 'Beide haben geantwortet';
+
+  @override
+  String get widgetStateMine => 'Du hast geantwortet';
+
+  @override
+  String get widgetStatePartner => 'Du bist dran';
+
+  @override
+  String get widgetStateOpen => 'Wartet auf euch';
+
+  @override
+  String get widgetOpen => 'Öffnen';
+
+  @override
+  String get widgetOpenSpace => 'Öffnet euren privaten Raum';
+
+  @override
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  ) {
+    return 'Diese Woche · Antworten: $answers · Runden: $games\ngleich: $same · verschieden: $different';
+  }
+
+  @override
+  String widgetWeekShort(String answers) {
+    return 'Diese Woche · Antworten: $answers';
+  }
+
+  @override
+  String widgetDaysTogether(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage zusammen',
+      one: '1 Tag zusammen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String widgetActionLine(String name, String action) {
+    return '$name · $action';
+  }
+
+  @override
+  String get widgetActionMessage => 'Neue Nachricht';
+
+  @override
+  String get widgetActionAnswered => 'Frage beantwortet';
+
+  @override
+  String get widgetActionGame => 'Runde gespielt';
+
+  @override
+  String get widgetActionJourney => 'Reise fortgesetzt';
+
+  @override
+  String get widgetActionMemory => 'Erinnerung hinzugefügt';
+
+  @override
+  String get widgetActionNudge => 'Hat dich angestupst';
+
+  @override
+  String get widgetActionReveal => 'Eure Antworten sind da';
+
+  @override
+  String get widgetActionDefault => 'Euer gemeinsamer Raum wartet';
+
+  @override
+  String get widgetJustNow => 'Gerade eben';
+
+  @override
+  String widgetMinutesAgo(String n) {
+    return 'vor $n Min.';
+  }
+
+  @override
+  String widgetHoursAgo(String n) {
+    return 'vor $n Std.';
+  }
+
+  @override
+  String get widgetYesterday => 'Gestern';
+
+  @override
+  String widgetDaysAgo(String n) {
+    return 'vor $n T.';
+  }
 }

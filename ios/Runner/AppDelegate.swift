@@ -59,10 +59,10 @@ import UserNotifications
           guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else {
             DispatchQueue.main.async { result(nil) }; return
           }
-          let english = args["language"] as? String == "en"
+          // The copy comes from the app (its ARB files, in the language chosen there).
           let content = UNMutableNotificationContent()
           content.title = "Atcha HS"
-          content.body = english ? "A little moment for today's questions?" : "Günün soruları için küçük bir zaman?"
+          content.body = args["body"] as? String ?? "A little moment for today's questions?"
           content.sound = .default
           content.userInfo = ["kind": "daily_question", "target_type": "today"]
           var date = DateComponents()

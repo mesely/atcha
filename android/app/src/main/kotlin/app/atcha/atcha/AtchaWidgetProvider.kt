@@ -23,20 +23,22 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
         val accent = data.getLong("accent", 0xFFEAA6B8L).toInt()
         val views = RemoteViews(context.packageName, if (medium) R.layout.atcha_widget_medium else R.layout.atcha_widget_small)
         views.setInt(R.id.widget_root, "setBackgroundColor", bg)
-        val english = context.resources.configuration.locales[0].language == "en"
+        // Words come from the app, in the language chosen there; English until the app first writes them.
+        val labels = try { JSONObject(data.getString("labels", "{}") ?: "{}") } catch (_: Exception) { JSONObject() }
+        fun t(key: String) = labels.optString(key).ifEmpty { FALLBACK[key] ?: "" }
         val name = if (active && json.optBoolean("show_names", true)) json.optString("partner_name", "") else ""
         views.setTextViewText(R.id.widget_partner, if (name.isEmpty()) "Atcha HS" else name)
         views.setTextColor(R.id.widget_partner, ink)
         views.setImageViewBitmap(R.id.widget_ring, initialRing(context, name, accent, ink))
         val states = json.optJSONArray("states")
         for ((index, id) in listOf(R.id.widget_question, R.id.widget_quiz, R.id.widget_game).withIndex()) {
-            val label = if (english) listOf("Question", "Quiz", "Game")[index] else listOf("Soru", "Quiz", "Oyun")[index]
+            val label = t(listOf("question", "quiz", "game")[index])
             val state = if (active) states?.optString(index, "open") ?: "open" else "open"
             val mark = if (state == "both") "●●" else if (state == "mine") "●○" else if (state == "partner") "○●" else "○○"
-            val words = if (english) when (state) { "both" -> "Both answered"; "mine" -> "You answered"; "partner" -> "Your turn"; else -> "Waiting" }
-                else when (state) { "both" -> "İkiniz de cevapladınız"; "mine" -> "Sen cevapladın"; "partner" -> "Sıra sende"; else -> "Sizi bekliyor" }
+            val words = t(if (state in setOf("both", "mine", "partner")) state else "open")
             views.setTextViewText(id, "$mark  $label")
             views.setTextColor(id, if (state == "both" || state == "mine") accent else secondary)
+            // The dots are visual only; screen readers hear the state in words.
             views.setContentDescription(id, "$label · $words")
         }
         if (medium) {
@@ -47,27 +49,28 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
             val games = if (fresh) week?.optInt("games",0) ?: 0 else 0
             val same = if (fresh) week?.optInt("same",0) ?: 0 else 0
             val different = if (fresh) week?.optInt("different",0) ?: 0 else 0
-            val days = json.optInt("days", 0)
-            val weekLine = if (english) "Our week · $answers answers · $games rounds\n$same same · $different different"
-                else "Bu hafta · $answers cevap · $games tur\n$same aynı · $different farklı"
+            val weekLine = t("week").replace("{a}", "$answers").replace("{g}", "$games")
+                .replace("{s}", "$same").replace("{d}", "$different")
+            val daysLine = t("days")
             // "Gün sayımız" leads with the days together, the week below it.
             views.setTextViewText(R.id.widget_week,
-                if (active && json.optString("focus") == "days" && days > 0)
-                    (if (english) "$days days together\n" else "$days gündür birlikte\n") +
-                        (if (english) "This week · $answers answers" else "Bu hafta · $answers cevap")
+                if (active && json.optString("focus") == "days" && daysLine.isNotEmpty())
+                    daysLine + "\n" + t("week_short").replace("{a}", "$answers")
                 else weekLine)
             views.setTextColor(R.id.widget_week, ink)
             val weekUri = Uri.Builder().scheme("atcha").authority("widget").appendQueryParameter("target_type","weekly_report").build()
             views.setOnClickPendingIntent(R.id.widget_week, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, weekUri))
 
-            val action = if (active) action(json.optString("kind"), english) else if (english) "Open your private space" else "Özel alanınızı açın"
-            val time = if (active) relativeTime(json.optString("event_at"), english) else ""
-            views.setTextViewText(R.id.widget_activity, listOfNotNull(name.takeIf { it.isNotEmpty() }, action).joinToString(" "))
+            val action = if (active) t(actionKey(json.optString("kind"))) else t("open_space")
+            val time = if (active) relativeTime(json.optString("event_at"), ::t) else ""
+            views.setTextViewText(R.id.widget_activity,
+                if (name.isEmpty()) action.replaceFirstChar { it.uppercase() }
+                else t("action_line").replace("{name}", name).replace("{action}", action))
             views.setTextColor(R.id.widget_activity, ink)
             views.setTextViewText(R.id.widget_time, time)
             views.setTextColor(R.id.widget_time, secondary)
         }
-        views.setTextViewText(R.id.widget_open, if (english) "Open" else "Aç")
+        views.setTextViewText(R.id.widget_open, t("open_button"))
         views.setTextColor(R.id.widget_open, accent)
         val uri = Uri.Builder().scheme("atcha").authority("widget")
             .appendQueryParameter("kind", if (active && medium) json.optString("kind") else "")
@@ -94,37 +97,42 @@ abstract class AtchaWidgetProvider : HomeWidgetProvider() {
         }
         return bitmap
     }
-    private fun action(kind: String, en: Boolean): String = if (en) when(kind) {
-        "discussion_message", "memory_message" -> "wrote to you"
-        "partner_answered", "question_answered" -> "answered a question"
-        "game_started", "game_turn" -> "answered in a game"
-        "guide_started", "guide_turn" -> "continued a journey"
-        "memory_added" -> "added a memory"
-        "game_nudge", "guide_nudge", "question_nudge" -> "nudged you"
-        "reveal_ready", "game_results", "guide_results" -> "Your answers are ready"
-        else -> "Your shared space is waiting"
-    } else when(kind) {
-        "discussion_message", "memory_message" -> "sana yazdı"
-        "partner_answered", "question_answered" -> "soruyu cevapladı"
-        "game_started", "game_turn" -> "oyunda cevapladı"
-        "guide_started", "guide_turn" -> "yolculukta ilerledi"
-        "memory_added" -> "bir anı ekledi"
-        "game_nudge", "guide_nudge", "question_nudge" -> "seni dürttü"
-        "reveal_ready", "game_results", "guide_results" -> "Cevaplarınız açıldı"
-        else -> "Ortak alanınız sizi bekliyor"
+    private fun actionKey(kind: String): String = when(kind) {
+        "discussion_message", "memory_message" -> "action_message"
+        "partner_answered", "question_answered" -> "action_answered"
+        "game_started", "game_turn" -> "action_game"
+        "guide_started", "guide_turn" -> "action_journey"
+        "memory_added" -> "action_memory"
+        "game_nudge", "guide_nudge", "question_nudge" -> "action_nudge"
+        "reveal_ready", "game_results", "guide_results" -> "action_reveal"
+        else -> "action_default"
     }
-    private fun relativeTime(raw: String, en: Boolean): String {
+    private fun relativeTime(raw: String, t: (String) -> String): String {
         val at = try {
             val format = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
             format.timeZone = java.util.TimeZone.getTimeZone("UTC")
             format.parse(raw.take(19))?.time ?: return ""
         } catch (_: Exception) { return "" }
         val minutes = ((System.currentTimeMillis() - at).coerceAtLeast(0) / 60000)
-        return when { minutes < 1 -> if (en) "Just now" else "Az önce"
-            minutes < 60 -> if (en) "$minutes min ago" else "$minutes dk önce"
-            minutes < 1440 -> if (en) "${minutes / 60} hours ago" else "${minutes / 60} saat önce"
-            minutes < 2880 -> if (en) "Yesterday" else "Dün"
-            else -> if (en) "${minutes / 1440} days ago" else "${minutes / 1440} gün önce" }
+        return when { minutes < 1 -> t("just_now")
+            minutes < 60 -> t("minutes_ago").replace("{n}", "$minutes")
+            minutes < 1440 -> t("hours_ago").replace("{n}", "${minutes / 60}")
+            minutes < 2880 -> t("yesterday")
+            else -> t("days_ago").replace("{n}", "${minutes / 1440}") }
+    }
+    companion object {
+        /** Used only before the app has written its labels once. */
+        private val FALLBACK = mapOf(
+            "question" to "Question", "quiz" to "Quiz", "game" to "Game",
+            "both" to "Both answered", "mine" to "You answered", "partner" to "Your turn", "open" to "Waiting for you",
+            "open_button" to "Open", "open_space" to "Open your private space",
+            "week" to "This week · answers: {a} · rounds: {g}\nsame: {s} · different: {d}",
+            "week_short" to "This week · answers: {a}", "action_line" to "{name} · {action}",
+            "action_message" to "New message", "action_answered" to "Answered a question", "action_game" to "Played a round",
+            "action_journey" to "Moved on in a journey", "action_memory" to "Added a memory", "action_nudge" to "Nudged you",
+            "action_reveal" to "Your answers are ready", "action_default" to "Your shared space is waiting",
+            "just_now" to "Just now", "minutes_ago" to "{n} min ago", "hours_ago" to "{n} h ago",
+            "yesterday" to "Yesterday", "days_ago" to "{n} d ago")
     }
 }
 class AtchaSmallWidgetProvider : AtchaWidgetProvider() { override val medium = false }

@@ -7446,6 +7446,155 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et.'**
   String get safetyRegionNote;
+
+  /// No description provided for @localReminderBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün soruları için küçük bir zaman?'**
+  String get localReminderBody;
+
+  /// No description provided for @widgetStateBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız'**
+  String get widgetStateBoth;
+
+  /// No description provided for @widgetStateMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen cevapladın'**
+  String get widgetStateMine;
+
+  /// No description provided for @widgetStatePartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get widgetStatePartner;
+
+  /// No description provided for @widgetStateOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizi bekliyor'**
+  String get widgetStateOpen;
+
+  /// No description provided for @widgetOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aç'**
+  String get widgetOpen;
+
+  /// No description provided for @widgetOpenSpace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel alanınızı açın'**
+  String get widgetOpenSpace;
+
+  /// No description provided for @widgetWeekLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta · {answers} cevap · {games} tur\n{same} aynı · {different} farklı'**
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  );
+
+  /// No description provided for @widgetWeekShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta · {answers} cevap'**
+  String widgetWeekShort(String answers);
+
+  /// No description provided for @widgetDaysTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gündür birlikte'**
+  String widgetDaysTogether(int days);
+
+  /// No description provided for @widgetActionLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} {action}'**
+  String widgetActionLine(String name, String action);
+
+  /// No description provided for @widgetActionMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'sana yazdı'**
+  String get widgetActionMessage;
+
+  /// No description provided for @widgetActionAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'soruyu cevapladı'**
+  String get widgetActionAnswered;
+
+  /// No description provided for @widgetActionGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'oyunda cevapladı'**
+  String get widgetActionGame;
+
+  /// No description provided for @widgetActionJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'yolculukta ilerledi'**
+  String get widgetActionJourney;
+
+  /// No description provided for @widgetActionMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'bir anı ekledi'**
+  String get widgetActionMemory;
+
+  /// No description provided for @widgetActionNudge.
+  ///
+  /// In tr, this message translates to:
+  /// **'seni dürttü'**
+  String get widgetActionNudge;
+
+  /// No description provided for @widgetActionReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız açıldı'**
+  String get widgetActionReveal;
+
+  /// No description provided for @widgetActionDefault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak alanınız sizi bekliyor'**
+  String get widgetActionDefault;
+
+  /// No description provided for @widgetJustNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az önce'**
+  String get widgetJustNow;
+
+  /// No description provided for @widgetMinutesAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} dk önce'**
+  String widgetMinutesAgo(String n);
+
+  /// No description provided for @widgetHoursAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} sa önce'**
+  String widgetHoursAgo(String n);
+
+  /// No description provided for @widgetYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get widgetYesterday;
+
+  /// No description provided for @widgetDaysAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün önce'**
+  String widgetDaysAgo(String n);
 }
 
 class _AppLocalizationsDelegate

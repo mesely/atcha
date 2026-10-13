@@ -4654,6 +4654,103 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get safetyRegionNote =>
       'As linhas aparecem de acordo com a região configurada no seu celular. Números e horários podem mudar; na dúvida, confirme na sua região.';
+
+  @override
+  String get localReminderBody => 'Um tempinho para as perguntas de hoje?';
+
+  @override
+  String get widgetStateBoth => 'Os dois responderam';
+
+  @override
+  String get widgetStateMine => 'Você respondeu';
+
+  @override
+  String get widgetStatePartner => 'Sua vez';
+
+  @override
+  String get widgetStateOpen => 'Esperando vocês';
+
+  @override
+  String get widgetOpen => 'Abrir';
+
+  @override
+  String get widgetOpenSpace => 'Abram o espaço de vocês';
+
+  @override
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  ) {
+    return 'Esta semana · respostas: $answers · rodadas: $games\niguais: $same · diferentes: $different';
+  }
+
+  @override
+  String widgetWeekShort(String answers) {
+    return 'Esta semana · respostas: $answers';
+  }
+
+  @override
+  String widgetDaysTogether(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dias juntos',
+      one: '1 dia juntos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String widgetActionLine(String name, String action) {
+    return '$name · $action';
+  }
+
+  @override
+  String get widgetActionMessage => 'Nova mensagem';
+
+  @override
+  String get widgetActionAnswered => 'Respondeu uma pergunta';
+
+  @override
+  String get widgetActionGame => 'Jogou uma rodada';
+
+  @override
+  String get widgetActionJourney => 'Avançou numa jornada';
+
+  @override
+  String get widgetActionMemory => 'Adicionou uma lembrança';
+
+  @override
+  String get widgetActionNudge => 'Te cutucou';
+
+  @override
+  String get widgetActionReveal => 'As respostas de vocês estão prontas';
+
+  @override
+  String get widgetActionDefault => 'O espaço de vocês está esperando';
+
+  @override
+  String get widgetJustNow => 'Agora há pouco';
+
+  @override
+  String widgetMinutesAgo(String n) {
+    return 'há $n min';
+  }
+
+  @override
+  String widgetHoursAgo(String n) {
+    return 'há $n h';
+  }
+
+  @override
+  String get widgetYesterday => 'Ontem';
+
+  @override
+  String widgetDaysAgo(String n) {
+    return 'há $n d';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

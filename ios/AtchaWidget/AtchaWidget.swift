@@ -17,6 +17,7 @@ struct AtchaSnapshot {
   var partner = ""
   var states = ["open", "open", "open"]
   var answers = 0
+  var games = 0
   var same = 0
   var different = 0
   var days = 0
@@ -41,6 +42,7 @@ struct AtchaSnapshot {
       s.weekFresh = (end ?? .distantPast) > Date()
       if s.weekFresh {
         s.answers = week["answers"] as? Int ?? 0
+        s.games = week["games"] as? Int ?? 0
         s.same = week["same"] as? Int ?? 0
         s.different = week["different"] as? Int ?? 0
       }
@@ -74,15 +76,28 @@ private let wine = Color(red: 0.25, green: 0.06, blue: 0.14)
 private let rose = Color(red: 0.92, green: 0.65, blue: 0.72)
 private let ink = Color(red: 0.97, green: 0.91, blue: 0.89)
 
-private func turkish() -> Bool { Locale.preferredLanguages.first?.hasPrefix("tr") ?? true }
+/// The widget's words, written by the app in the language chosen there
+/// (`labels`, see widget_snapshot.dart); English until the app writes them.
+struct AtchaLabels {
+  private let map: [String: String]
+  static let fallback: [String: String] = [
+    "question": "Question", "quiz": "Quiz", "game": "Game",
+    "both": "Both answered", "mine": "You answered", "partner": "Your turn", "open": "Waiting for you",
+    "week": "This week · answers: {a} · rounds: {g}\nsame: {s} · different: {d}",
+  ]
 
-private func stateWords(_ state: String) -> String {
-  let tr = turkish()
-  switch state {
-  case "both": return tr ? "İkiniz de" : "Both"
-  case "mine": return tr ? "Sen cevapladın" : "You answered"
-  case "partner": return tr ? "Sıra sende" : "Your turn"
-  default: return tr ? "Sizi bekliyor" : "Waiting"
+  static func load() -> AtchaLabels {
+    guard
+      let raw = UserDefaults(suiteName: atchaAppGroup)?.string(forKey: "labels"),
+      let data = raw.data(using: .utf8),
+      let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: String]
+    else { return AtchaLabels(map: [:]) }
+    return AtchaLabels(map: json)
+  }
+
+  subscript(_ key: String) -> String {
+    let value = map[key] ?? ""
+    return value.isEmpty ? (AtchaLabels.fallback[key] ?? "") : value
   }
 }
 
@@ -92,8 +107,8 @@ struct AtchaWidgetView: View {
 
   var body: some View {
     let s = entry.snapshot
-    let tr = turkish()
-    let labels = tr ? ["Quiz", "Oyun", "Soru"] : ["Quiz", "Game", "Question"]
+    let l = AtchaLabels.load()
+    let labels = [l["quiz"], l["game"], l["question"]]
     // Bugün order: quiz, game, question (the snapshot keeps question first).
     let order = [1, 2, 0]
     VStack(alignment: .leading, spacing: 6) {
@@ -107,18 +122,19 @@ struct AtchaWidgetView: View {
         HStack(spacing: 6) {
           Text(st == "both" ? "●●" : st == "mine" ? "●○" : st == "partner" ? "○●" : "○○")
             .font(.caption).foregroundColor(rose)
-          Text(family == .systemSmall ? labels[i] : "\(labels[i]) · \(stateWords(st))")
+          Text(family == .systemSmall ? labels[i] : "\(labels[i]) · \(l[st])")
             .font(.caption).foregroundColor(ink).lineLimit(1)
         }
       }
       if family != .systemSmall {
         Spacer(minLength: 2)
-        if s.active && s.focusDays && s.days > 0 {
-          Text(tr ? "\(s.days) gündür birlikte" : "\(s.days) days together")
-            .font(.subheadline).foregroundColor(ink)
+        if s.active && s.focusDays && !l["days"].isEmpty {
+          Text(l["days"]).font(.subheadline).foregroundColor(ink)
         } else if s.active {
-          Text(tr ? "Bu hafta · \(s.answers) cevap · \(s.same) aynı · \(s.different) farklı"
-                  : "This week · \(s.answers) answers · \(s.same) same · \(s.different) different")
+          Text(l["week"].replacingOccurrences(of: "{a}", with: "\(s.answers)")
+                 .replacingOccurrences(of: "{g}", with: "\(s.games)")
+                 .replacingOccurrences(of: "{s}", with: "\(s.same)")
+                 .replacingOccurrences(of: "{d}", with: "\(s.different)"))
             .font(.caption2).foregroundColor(ink.opacity(0.85)).lineLimit(2)
         }
       }
@@ -137,7 +153,7 @@ struct AtchaWidget: Widget {
       AtchaWidgetView(entry: entry)
     }
     .configurationDisplayName("Atcha HS")
-    .description(turkish() ? "Bugün sıra kimde, haftanız ve günleriniz." : "Whose turn today, your week and your days.")
+    .description("Whose turn today, your week and your days.")
     .supportedFamilies([.systemSmall, .systemMedium])
   }
 }

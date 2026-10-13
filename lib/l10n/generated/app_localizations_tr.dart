@@ -4510,4 +4510,95 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get safetyRegionNote =>
       'Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et.';
+
+  @override
+  String get localReminderBody => 'Günün soruları için küçük bir zaman?';
+
+  @override
+  String get widgetStateBoth => 'İkiniz de cevapladınız';
+
+  @override
+  String get widgetStateMine => 'Sen cevapladın';
+
+  @override
+  String get widgetStatePartner => 'Sıra sende';
+
+  @override
+  String get widgetStateOpen => 'Sizi bekliyor';
+
+  @override
+  String get widgetOpen => 'Aç';
+
+  @override
+  String get widgetOpenSpace => 'Özel alanınızı açın';
+
+  @override
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  ) {
+    return 'Bu hafta · $answers cevap · $games tur\n$same aynı · $different farklı';
+  }
+
+  @override
+  String widgetWeekShort(String answers) {
+    return 'Bu hafta · $answers cevap';
+  }
+
+  @override
+  String widgetDaysTogether(int days) {
+    return '$days gündür birlikte';
+  }
+
+  @override
+  String widgetActionLine(String name, String action) {
+    return '$name $action';
+  }
+
+  @override
+  String get widgetActionMessage => 'sana yazdı';
+
+  @override
+  String get widgetActionAnswered => 'soruyu cevapladı';
+
+  @override
+  String get widgetActionGame => 'oyunda cevapladı';
+
+  @override
+  String get widgetActionJourney => 'yolculukta ilerledi';
+
+  @override
+  String get widgetActionMemory => 'bir anı ekledi';
+
+  @override
+  String get widgetActionNudge => 'seni dürttü';
+
+  @override
+  String get widgetActionReveal => 'Cevaplarınız açıldı';
+
+  @override
+  String get widgetActionDefault => 'Ortak alanınız sizi bekliyor';
+
+  @override
+  String get widgetJustNow => 'Az önce';
+
+  @override
+  String widgetMinutesAgo(String n) {
+    return '$n dk önce';
+  }
+
+  @override
+  String widgetHoursAgo(String n) {
+    return '$n sa önce';
+  }
+
+  @override
+  String get widgetYesterday => 'Dün';
+
+  @override
+  String widgetDaysAgo(String n) {
+    return '$n gün önce';
+  }
 }

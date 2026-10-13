@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import '../../../l10n/locale_registry.dart';
 import '../../settings/domain/notification_prefs.dart';
 import '../domain/push_route.dart';
 import 'push_service.dart';
@@ -54,6 +55,8 @@ class IosLocalNotifications implements PushService {
           prefs.gentleReminder,
       'hour': prefs?.reminderHour ?? NotificationPrefs.defaultReminderHour,
       'language': language,
+      // The reminder speaks the app's language; the copy lives in the ARB files.
+      'body': l10nForTag(language).localReminderBody,
     };
     // A pending native add must complete before a later opt-out cancels it.
     _reminderQueue = _reminderQueue

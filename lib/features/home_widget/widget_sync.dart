@@ -5,11 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 
+import '../../app/app_locale.dart';
 import '../../app/env.dart';
 import '../../app/router.dart';
 import '../../app/theme_choice.dart';
 import '../../core/storage/preferences.dart';
 import '../../design/tokens.dart';
+import '../../l10n/locale_registry.dart';
 import '../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../inbox/presentation/inbox_providers.dart';
 import '../session/presentation/session_controller.dart';
@@ -56,12 +58,20 @@ class WidgetFocusPreference extends Notifier<String> {
 }
 
 abstract interface class WidgetStore {
-  Future<void> write(AtchaWidgetSnapshot snapshot);
+  /// [labels] (from [widgetLabels]) are written when given; a background
+  /// push update leaves the last ones in place.
+  Future<void> write(
+    AtchaWidgetSnapshot snapshot, {
+    Map<String, String>? labels,
+  });
 }
 
 class NativeWidgetStore implements WidgetStore {
   @override
-  Future<void> write(AtchaWidgetSnapshot snapshot) async {
+  Future<void> write(
+    AtchaWidgetSnapshot snapshot, {
+    Map<String, String>? labels,
+  }) async {
     if (kIsWeb) return;
     if (defaultTargetPlatform == TargetPlatform.iOS) {
       // Same closed snapshot for WidgetKit, through the shared App Group.
@@ -71,6 +81,9 @@ class NativeWidgetStore implements WidgetStore {
         'snapshot',
         jsonEncode(snapshot.toJson()),
       );
+      if (labels != null) {
+        await HomeWidget.saveWidgetData('labels', jsonEncode(labels));
+      }
       await HomeWidget.updateWidget(iOSName: 'AtchaWidget');
       return;
     }
@@ -81,6 +94,9 @@ class NativeWidgetStore implements WidgetStore {
           : AtchaThemeVariant.red,
     );
     await HomeWidget.saveWidgetData('snapshot', jsonEncode(snapshot.toJson()));
+    if (labels != null) {
+      await HomeWidget.saveWidgetData('labels', jsonEncode(labels));
+    }
     await HomeWidget.saveWidgetData(
       'background',
       c.backgroundPrimary.toARGB32(),
@@ -143,9 +159,13 @@ final widgetSyncProvider = Provider<void>((ref) {
                     'different': week.different,
                   },
           );
+    final labels = widgetLabels(
+      l10nForTag(ref.read(contentLanguageProvider)),
+      days: snapshot.days,
+    );
     final store = ref.read(widgetStoreProvider);
     serial = serial
-        .then((_) => store.write(snapshot))
+        .then((_) => store.write(snapshot, labels: labels))
         .catchError((Object _) {});
   }
 
@@ -156,7 +176,8 @@ final widgetSyncProvider = Provider<void>((ref) {
     ..listen(themeChoiceProvider, (_, _) => update())
     ..listen(weeklyOverviewProvider, (_, _) => update())
     ..listen(widgetShowNamesProvider, (_, _) => update())
-    ..listen(widgetFocusProvider, (_, _) => update());
+    ..listen(widgetFocusProvider, (_, _) => update())
+    ..listen(contentLanguageProvider, (_, _) => update());
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     Uri? pending;
     void open(Uri? uri) {
@@ -205,6 +226,8 @@ Future<void> updateWidgetFromPush(Map<String, Object?> data) async {
       targetType: data['target_type'] as String?,
       targetId: data['target_id'] as String?,
       eventAt: at,
+      focus: before.focus,
+      days: before.days,
       week: parsePushWeek(data['week_stats']) ?? before.week,
     ),
   );

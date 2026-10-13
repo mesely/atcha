@@ -4724,4 +4724,95 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get safetyRegionNote =>
       'Лінії показано відповідно до регіону, встановленого в телефоні. Номери й години роботи можуть змінюватися; якщо не впевнений(-а), перевір на місці.';
+
+  @override
+  String get localReminderBody => 'Знайдеш хвилинку для сьогоднішніх питань?';
+
+  @override
+  String get widgetStateBoth => 'Ви обоє відповіли';
+
+  @override
+  String get widgetStateMine => 'Ти відповів(-ла)';
+
+  @override
+  String get widgetStatePartner => 'Твоя черга';
+
+  @override
+  String get widgetStateOpen => 'Чекає на вас';
+
+  @override
+  String get widgetOpen => 'Відкрити';
+
+  @override
+  String get widgetOpenSpace => 'Відкрийте свій приватний простір';
+
+  @override
+  String widgetWeekLine(
+    String answers,
+    String games,
+    String same,
+    String different,
+  ) {
+    return 'Цього тижня · відповідей: $answers · раундів: $games\nоднакових: $same · різних: $different';
+  }
+
+  @override
+  String widgetWeekShort(String answers) {
+    return 'Цього тижня · відповідей: $answers';
+  }
+
+  @override
+  String widgetDaysTogether(int days) {
+    return 'Разом — днів: $days';
+  }
+
+  @override
+  String widgetActionLine(String name, String action) {
+    return '$name · $action';
+  }
+
+  @override
+  String get widgetActionMessage => 'Нове повідомлення';
+
+  @override
+  String get widgetActionAnswered => 'Є відповідь на питання';
+
+  @override
+  String get widgetActionGame => 'Хід у грі зроблено';
+
+  @override
+  String get widgetActionJourney => 'Крок у мандрівці';
+
+  @override
+  String get widgetActionMemory => 'Новий спогад';
+
+  @override
+  String get widgetActionNudge => 'Штовхає тебе';
+
+  @override
+  String get widgetActionReveal => 'Ваші відповіді відкрито';
+
+  @override
+  String get widgetActionDefault => 'Ваш спільний простір чекає';
+
+  @override
+  String get widgetJustNow => 'Щойно';
+
+  @override
+  String widgetMinutesAgo(String n) {
+    return '$n хв тому';
+  }
+
+  @override
+  String widgetHoursAgo(String n) {
+    return '$n год тому';
+  }
+
+  @override
+  String get widgetYesterday => 'Учора';
+
+  @override
+  String widgetDaysAgo(String n) {
+    return '$n дн. тому';
+  }
 }
