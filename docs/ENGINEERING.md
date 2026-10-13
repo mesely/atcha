@@ -245,3 +245,102 @@ redesigned for 1.0.6.
   Content surfaces are opaque paper, which keeps blur off scrolling lists.
 - **Gestalt (proximity / common region):** a partner's photo sits *inside*
   the side they picked, so the pairing reads as one unit.
+
+---
+
+## 4. Languages and content (1.0.7)
+
+### Interface: one registry, ARB, ICU
+- **Registry:** `lib/l10n/locale_registry.dart` (`atchaLocales`) is the
+  only list of languages: tr, en, es, pt-BR, de, fr, uk, each with a
+  native name and a content depth (`full`: tr/en/es/pt-BR, `core`:
+  de/fr/uk). MaterialApp, the picker, content selection and push copy read it.
+- **Strings:** `lib/l10n/app_<lang>.arb` (template `app_tr.arb`), compiled by
+  `flutter gen-l10n` into `lib/l10n/generated/`. Plurals and selects are ICU
+  (`{count, plural, =1{…} other{…}}`; Ukrainian one/few/many where a form
+  must agree). `tool/v107/arb_add.py` adds a key to all seven files and
+  checks placeholders.
+- **Choice and persistence:** Ayarlar → Dil. `appLocaleProvider` keeps an
+  explicit choice on the device (`app.locale`, survives sign-out) and syncs
+  it to `profiles.locale`; null follows the phone. The picker shows
+  `🇺🇦 Українська` — the only flag in the app.
+- **Fallback:** the phone's language when Atcha speaks it, else English.
+  Content resolves reader's language → English → Turkish (`resolveContent`),
+  never a mix within one text and never a raw key.
+- **Outside widgets:** `l10nForTag(tag)` gives strings for notifications,
+  the Android/iOS widget labels (`widgetLabels`) and the iOS local reminder.
+- **Names:** only Turkish inflects a partner's name (`turkishCase`:
+  Hilal'le, Hilal'i). Every other language places the name in the
+  nominative ("Name: …", "… · Name"); Ukrainian cases are never generated.
+- **Terms:** `docs/terminology.md` (one word per concept per language).
+
+### Content: one identity, many renderings
+- **Stable identity:** a question, pack, game, guide, date idea or duel has
+  one id. Languages live *inside* its jsonb maps (`prompt`, `options[].label`,
+  `scale_labels`, `follow_up`, `title`, `description` …), so adding a
+  language never creates a new item or touches history.
+- **Three levels:**
+  - *Global* (`locales is null`): any couple; shown in the reader's
+    language with the fallback above.
+  - *Culturally adapted:* same id and concept, the language's text adapts
+    its example (Turkish coffee → café / cafezinho / Filterkaffee) where that
+    is natural; ids and option ids stay, so answers stay comparable.
+  - *Locale-bound* (`locales = {tr}`): bayram, kız isteme, takı, kayın
+    scenarios, food duels… only reach couples whose languages are all in the
+    list (`content_fits(locales, couple_languages(couple))`).
+- **Selection prefers what the couple can read:** `pick_daily_question` and
+  `ensure_daily_rounds` sort content written in every language the couple
+  uses first (`prompt ?& langs`), then fall back.
+- **Coverage (production, 1.0.7):** 1,762 active questions; 1,429 global.
+  es and pt-BR carry the whole global catalogue; de, fr and uk a core of
+  879 (250 daily, all game packs a normal week needs). 366 questions are
+  Turkey-bound. Game names, 22 global packs, 9 global duels (64 options
+  each), 44 guides, 100 date ideas and the evidence behind every ⓘ exist in
+  all seven languages.
+- **Pipeline:** sources in `tool/v107/content/`, builders
+  `build_content_migration.py` (`--wave 2/3`), `build_catalog_migration.py`,
+  `build_catalog_wave2.py` (`--evidence`). Every migration is additive
+  (`||` into maps, `insert … on conflict do nothing`).
+- **Verification:** `tool/v105/verify.mjs` (PGlite, whole migration chain)
+  asserts a tr+en couple shares one daily pick, can never reach Turkey-bound
+  content, a German couple is steered to German content, catalog names
+  exist in every language, couples stay isolated. Each production deploy
+  ran first in an aborted transaction comparing Turkish/English text,
+  option ids, metadata and history counts before/after.
+
+### Two partners, two languages
+Selection is per couple, never per person: both partners get the same
+question id, the same round and the same duel. Each phone renders the item
+in its own language from the same row; answers attach to the same
+`activity_items` row, options are compared by id (and duel picks by
+index), so "same" / "different" is language-independent. A couple's
+languages (`couple_languages`) steer selection toward content written in
+both.
+
+### What is never translated
+Memories, messages, custom questions, written answers and comments are the
+couple's own words. They are stored and shown exactly as written: no
+machine translation, no server rewriting, nothing sent to a third party.
+
+### Performance of the language layer
+- Generated localizations are compiled code; only the active locale's class
+  is instantiated. No catalogue is fetched at start-up.
+- Content rows carry their language maps (a few hundred bytes per item);
+  the client never loads "all languages" separately.
+- Production timings (busiest couple, 100 activities, warm):
+  `pick_daily_question` ≈ 3 ms, `pack_catalog` ≈ 19 ms, `couple_languages`
+  < 0.1 ms, `discussion_history` 139–171 ms (1.0.6: 140–205 ms — no
+  regression). First call on a cold connection: 165–255 ms (plan caching).
+
+## 5. Platforms: what works where (1.0.7)
+
+| Capability | Android | iPhone (free account, today) | iPhone (paid account) |
+|---|---|---|---|
+| Remote push (partner answered, messages…) | FCM, working | not available | ready: `IOS_REMOTE_PUSH=true` + APNs key (`tool/ios/enable_paid_account.md`) |
+| Daily reminder | server push | local notification, 7 languages | remote or local |
+| Home-screen widget | working, 7 languages, no private text | not available (App Groups) | WidgetKit target ready (`ios/AtchaWidget`), same labels |
+| Crash reporting | Crashlytics (release, type + stack only) | Crashlytics (no entitlement needed) | same |
+| Everything else | same app | same app | same app |
+
+Nothing in this table claims more than was run: Android widget/push were
+built and checked on Android; WidgetKit and APNs have not run on a device.

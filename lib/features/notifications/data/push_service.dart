@@ -183,7 +183,7 @@ FirebaseOptions? firebaseOptionsFrom({
 }
 
 final pushServiceProvider = Provider<PushService>((ref) {
-  if (!kIsWeb && Platform.isIOS) {
+  if (!kIsWeb && Platform.isIOS && !(Env.iosRemotePush && Env.pushEnabled)) {
     final local = IosLocalNotifications();
     ref.onDispose(local.dispose);
     return local;

@@ -1,12 +1,17 @@
 # iPhone: gerçek bildirim ve widget'ı açmak (ücretli Apple Developer hesabı)
 
-Atcha HS 1.0.5'te iPhone bildirimi ve ana ekran widget'ı **hazır**; ücretsiz
-(Personal Team) hesapla yapılan USB derlemesi bunları kapalı tutar. Hesap
-alındığında yalnızca aşağıdaki bağlama adımları kalır. Kod değişikliği yok.
+iPhone uzaktan bildirimi ve ana ekran widget'ı kodda **hazır**; ücretsiz
+(Personal Team) hesapla yapılan USB derlemesi bunları kapalı tutar (yalnız
+yerel günlük hatırlatma çalışır). Hesap alındığında aşağıdaki bağlama
+adımları ve iki derleme bayrağı kalır; uygulama kodu değişmez.
+
+1.0.7 notları: widget'ın metinleri uygulamanın seçili dilinde `labels`
+anahtarıyla App Group'a yazılır (7 dil, `widgetLabels`); Crashlytics iPhone'da
+ücretli hesap gerektirmez ve iOS Firebase uygulamasıyla zaten çalışır.
 
 ## Neler hazır
 
-- **Bildirim:** Uygulama iOS'ta FCM token'ı alır ve `push_tokens`'a `ios`
+- **Bildirim:** `IOS_REMOTE_PUSH=true` derlemesinde uygulama iOS'ta FCM token'ı alır ve `push_tokens`'a `ios`
   olarak yazar (`lib/features/notifications/data/push_service.dart`).
   Sunucudaki `push-dispatch` iOS'a APNs alanlarıyla gönderir
   (`supabase/functions/_shared/fcm.ts`: `apns-priority`, `thread-id`,
@@ -29,8 +34,9 @@ alındığında yalnızca aşağıdaki bağlama adımları kalır. Kod değişik
 3. **Xcode projesi:** `ruby tool/ios/add_widget_target.rb <TEAM_ID>`
    (widget hedefini ekler, Runner'ı push + App Group yetkilerine geçirir).
 4. **Derleme ayarları:**
-   - `tool/.stack/ios-client-defines.json` içinde `"PUSH_ENABLED": "true"` ve
-     `"IOS_WIDGET_ENABLED": "true"`.
+   - `tool/.stack/ios-client-defines.json` içinde `"PUSH_ENABLED": "true"`,
+     `"IOS_REMOTE_PUSH": "true"` (FCM/APNs'e geçer; yoksa yalnız yerel
+     hatırlatma) ve `"IOS_WIDGET_ENABLED": "true"`.
    - USB xcconfig'teki boş `CODE_SIGN_ENTITLEMENTS` satırını kaldır (Runner
      artık `Runner/RunnerPaid.entitlements` kullanır).
 5. `flutter build ios --config-only --release --dart-define-from-file=tool/.stack/ios-client-defines.json`

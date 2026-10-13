@@ -29,11 +29,12 @@ class ScrubbedError implements Exception {
   String toString() => type;
 }
 
-/// Crash reporting (Firebase Crashlytics) for release builds on Android.
+/// Crash reporting (Firebase Crashlytics) for release builds on Android and
+/// iPhone (each with its own Firebase app id; Crashlytics needs no paid
+/// Apple entitlement).
 ///
-/// Off in debug and profile builds, on the web, on iOS (the iOS Firebase app
-/// is not registered for the free Apple account build, see
-/// tool/ios/enable_paid_account.md) and in builds without Firebase defines.
+/// Off in debug and profile builds, on the web and in builds without
+/// Firebase defines.
 /// No user id, no custom keys, no breadcrumbs: only the scrubbed error, its
 /// stack and what Crashlytics adds itself (device model, OS, app version).
 abstract final class CrashReporter {
@@ -42,7 +43,7 @@ abstract final class CrashReporter {
   static bool get supported =>
       kReleaseMode &&
       !kIsWeb &&
-      Platform.isAndroid &&
+      (Platform.isAndroid || Platform.isIOS) &&
       Env.pushEnabled &&
       firebaseOptions != null;
 

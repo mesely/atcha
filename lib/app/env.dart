@@ -35,6 +35,12 @@ abstract final class Env {
   /// ran (tool/ios/enable_paid_account.md).
   static const iosWidgetEnabled = bool.fromEnvironment('IOS_WIDGET_ENABLED');
 
+  /// Remote push on iPhone through FCM/APNs (`--dart-define=IOS_REMOTE_PUSH=true`).
+  /// Needs the paid Apple Developer account (Push Notifications entitlement
+  /// and an APNs key in Firebase, tool/ios/enable_paid_account.md). Without
+  /// it, iPhone uses local reminders only, as the free-account build must.
+  static const iosRemotePush = bool.fromEnvironment('IOS_REMOTE_PUSH');
+
   /// The Firebase app of this platform's build (the app id differs per
   /// platform). All four set: push starts with these options and needs no
   /// config files.
