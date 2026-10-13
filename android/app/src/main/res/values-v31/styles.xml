@@ -6,6 +6,10 @@
         <item name="android:windowSplashScreenBackground">@color/atcha_world</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
     </style>
+    <style name="LaunchTheme.Sun" parent="LaunchTheme">
+        <item name="android:windowBackground">@drawable/launch_background_sun</item>
+        <item name="android:windowSplashScreenBackground">@color/atcha_world_sun</item>
+    </style>
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>

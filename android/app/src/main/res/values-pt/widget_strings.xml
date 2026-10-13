@@ -10,4 +10,7 @@
     <string name="widget_name_medium">Atcha HS · Casal</string>
     <string name="widget_description_small">De quem é a vez hoje. As respostas de vocês nunca aparecem aqui.</string>
     <string name="widget_description_medium">De quem é a vez, o último passo do seu par e a semana de vocês. As respostas nunca aparecem aqui.</string>
+    <string name="widget_name_memory">Atcha HS · Memórias</string>
+    <string name="widget_description_memory">Fotos das memórias de vocês, uma nova a cada poucos minutos. Grande, com título, lugar e dia.</string>
+    <string name="widget_memory_empty">As memórias de vocês com fotos aparecem aqui</string>
 </resources>

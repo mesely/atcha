@@ -8,6 +8,7 @@
 // Not part of the Personal Team (free account) build: App Groups need a paid
 // Apple Developer account. Enable it with tool/ios/enable_paid_account.md.
 import SwiftUI
+import UIKit
 import WidgetKit
 
 let atchaAppGroup = "group.app.atcha.atcha"
@@ -146,14 +147,183 @@ struct AtchaWidgetView: View {
   }
 }
 
-@main
-struct AtchaWidget: Widget {
+// MARK: - Faces drawn by the app
+
+/// The app draws each widget's face with its own components and saves it in
+/// the App Group (lib/features/home_widget/widget_faces.dart); the path is
+/// stored under the face's key. Same keys as Android.
+func atchaFace(_ key: String) -> UIImage? {
+  guard let path = UserDefaults(suiteName: atchaAppGroup)?.string(forKey: key) else { return nil }
+  return UIImage(contentsOfFile: path)
+}
+
+private func atchaInt(_ key: String) -> Int {
+  UserDefaults(suiteName: atchaAppGroup)?.integer(forKey: key) ?? 0
+}
+
+/// Which of `count` pictures shows at `date`: they turn every `minutes` in
+/// an order shuffled per day, never repeating before all have shown.
+func atchaTurn(count: Int, minutes: Int, at date: Date) -> Int {
+  guard count > 0 else { return -1 }
+  let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
+  var seed = UInt64(day) &* 6364136223846793005 &+ 1442695040888963407
+  var order = Array(0..<count)
+  for i in stride(from: count - 1, to: 0, by: -1) {
+    seed = seed &* 6364136223846793005 &+ 1442695040888963407
+    order.swapAt(i, Int((seed >> 33) % UInt64(i + 1)))
+  }
+  let slot = Int(date.timeIntervalSince1970) / (minutes * 60)
+  return order[((slot % count) + count) % count]
+}
+
+private var atchaWorld: Color {
+  AtchaSnapshot.theme == "sun" ? Color(red: 1, green: 0.973, blue: 0.922) : wine
+}
+
+extension AtchaSnapshot {
+  static var theme: String {
+    guard
+      let raw = UserDefaults(suiteName: atchaAppGroup)?.string(forKey: "snapshot"),
+      let data = raw.data(using: .utf8),
+      let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+    else { return "red" }
+    return json["theme"] as? String ?? "red"
+  }
+}
+
+struct FaceEntry: TimelineEntry {
+  let date: Date
+  let turn: Int
+  let snapshot: AtchaSnapshot
+}
+
+/// A timeline that turns through `countKey` pictures every `minutes`.
+struct TurningProvider: TimelineProvider {
+  let countKey: String
+  let minutes: Int
+  let entries: Int
+
+  func placeholder(in context: Context) -> FaceEntry {
+    FaceEntry(date: Date(), turn: 0, snapshot: AtchaSnapshot())
+  }
+
+  func getSnapshot(in context: Context, completion: @escaping (FaceEntry) -> Void) {
+    let now = Date()
+    completion(FaceEntry(date: now, turn: atchaTurn(count: atchaInt(countKey), minutes: minutes, at: now),
+                         snapshot: .load()))
+  }
+
+  func getTimeline(in context: Context, completion: @escaping (Timeline<FaceEntry>) -> Void) {
+    let now = Date()
+    let count = atchaInt(countKey)
+    let snapshot = AtchaSnapshot.load()
+    let list = (0..<max(entries, 1)).map { i -> FaceEntry in
+      let at = now.addingTimeInterval(Double(i * minutes * 60))
+      return FaceEntry(date: at, turn: atchaTurn(count: count, minutes: minutes, at: at), snapshot: snapshot)
+    }
+    completion(Timeline(entries: list, policy: .atEnd))
+  }
+}
+
+/// A drawn face filling the widget, or the text layout before the first one.
+struct FaceView<Fallback: View>: View {
+  let image: UIImage?
+  let url: String
+  @ViewBuilder let fallback: () -> Fallback
+
+  var body: some View {
+    Group {
+      if let image {
+        Image(uiImage: image).resizable().scaledToFit()
+      } else {
+        fallback()
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .widgetURL(URL(string: url))
+    .containerBackground(atchaWorld, for: .widget)
+  }
+}
+
+struct AtchaTodayWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "AtchaWidget", provider: AtchaProvider()) { entry in
-      AtchaWidgetView(entry: entry)
+    StaticConfiguration(kind: "AtchaTodayWidget",
+                        provider: TurningProvider(countKey: "today_count", minutes: 20, entries: 18)) { entry in
+      FaceView(image: entry.snapshot.active && entry.turn >= 0 ? atchaFace("today_\(entry.turn)") : nil,
+               url: "atcha://widget?target_type=today") {
+        AtchaWidgetView(entry: AtchaEntry(date: entry.date, snapshot: entry.snapshot))
+      }
     }
     .configurationDisplayName("Atcha HS")
-    .description("Whose turn today, your week and your days.")
+    .description("Today's question, quiz and game.")
+    .supportedFamilies([.systemMedium])
+    .contentMarginsDisabled()
+  }
+}
+
+struct AtchaWeekWidgetView: View {
+  @Environment(\.widgetFamily) var family
+  let entry: FaceEntry
+
+  var body: some View {
+    let key: String = switch family {
+      case .systemSmall: "week_square"
+      case .systemMedium: "week_strip"
+      default: "week_face"
+    }
+    FaceView(image: entry.snapshot.active ? atchaFace(key) ?? atchaFace("week_face") : nil,
+             url: "atcha://widget?target_type=weekly_report") {
+      AtchaWidgetView(entry: AtchaEntry(date: entry.date, snapshot: entry.snapshot))
+    }
+  }
+}
+
+struct AtchaWeekWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: "AtchaWeekWidget",
+                        provider: TurningProvider(countKey: "week", minutes: 30, entries: 1)) { entry in
+      AtchaWeekWidgetView(entry: entry)
+    }
+    .configurationDisplayName("Atcha HS")
+    .description("Your week and your days together.")
+    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    .contentMarginsDisabled()
+  }
+}
+
+struct AtchaMemoryWidgetView: View {
+  @Environment(\.widgetFamily) var family
+  let entry: FaceEntry
+
+  var body: some View {
+    let wide = family != .systemSmall
+    let id = UserDefaults(suiteName: atchaAppGroup)?.string(forKey: "memory_id_\(entry.turn)") ?? ""
+    FaceView(image: entry.snapshot.active && entry.turn >= 0
+               ? atchaFace(wide ? "memory_wide_\(entry.turn)" : "memory_sq_\(entry.turn)") : nil,
+             url: "atcha://widget?target_type=memory&target_id=\(id)") {
+      Image(systemName: "photo.on.rectangle").font(.largeTitle).foregroundColor(rose)
+    }
+  }
+}
+
+struct AtchaMemoryWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: "AtchaMemoryWidget",
+                        provider: TurningProvider(countKey: "memory_count", minutes: 5, entries: 24)) { entry in
+      AtchaMemoryWidgetView(entry: entry)
+    }
+    .configurationDisplayName("Atcha HS")
+    .description("Photos from your memories.")
     .supportedFamilies([.systemSmall, .systemMedium])
+    .contentMarginsDisabled()
+  }
+}
+
+@main
+struct AtchaWidgets: WidgetBundle {
+  var body: some Widget {
+    AtchaTodayWidget()
+    AtchaWeekWidget()
+    AtchaMemoryWidget()
   }
 }

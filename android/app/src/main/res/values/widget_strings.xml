@@ -10,4 +10,7 @@
     <string name="widget_name_medium">Atcha HS · Couple</string>
     <string name="widget_description_small">Whose turn it is today. Your answers never appear here.</string>
     <string name="widget_description_medium">Whose turn it is, your partner\'s latest step and your week. Your answers never appear here.</string>
+    <string name="widget_name_memory">Atcha HS · Memories</string>
+    <string name="widget_description_memory">Photos from your memories, a new one every few minutes. Wide, with its title, place and day.</string>
+    <string name="widget_memory_empty">Your memories with photos will appear here</string>
 </resources>

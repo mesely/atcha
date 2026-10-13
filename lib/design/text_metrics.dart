@@ -36,13 +36,28 @@ abstract final class ReservedText {
     int minLines = 1,
     TextAlign textAlign = TextAlign.start,
   }) {
+    // The same row measures the same words on every rebuild: remember it.
+    final key = Object.hash(
+      Object.hashAll(texts),
+      style,
+      width,
+      MediaQuery.textScalerOf(context).scale(100),
+      minLines,
+      textAlign,
+      Localizations.maybeLocaleOf(context),
+    );
+    final known = _shared[key];
+    if (known != null) return known;
     var height = linesHeight(context, style, lines: minLines);
     for (final t in texts) {
       final h = _height(context, t, style, width, textAlign);
       if (h > height) height = h;
     }
-    return height;
+    if (_shared.length > 64) _shared.clear();
+    return _shared[key] = height;
   }
+
+  static final Map<int, double> _shared = {};
 
   static double _height(
     BuildContext context,

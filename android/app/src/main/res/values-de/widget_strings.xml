@@ -10,4 +10,7 @@
     <string name="widget_name_medium">Atcha HS · Wir</string>
     <string name="widget_description_small">Wer heute dran ist. Eure Antworten erscheinen hier nie.</string>
     <string name="widget_description_medium">Wer dran ist, der letzte Schritt deines Gegenübers und eure Woche. Eure Antworten erscheinen hier nie.</string>
+    <string name="widget_name_memory">Atcha HS · Erinnerungen</string>
+    <string name="widget_description_memory">Fotos aus euren Erinnerungen, alle paar Minuten ein neues. Breit mit Titel, Ort und Tag.</string>
+    <string name="widget_memory_empty">Eure Erinnerungen mit Fotos erscheinen hier</string>
 </resources>

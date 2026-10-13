@@ -36,6 +36,14 @@ String weekTitle(BuildContext c, Object? title, [String fallback = '']) {
 // beads in front (some lit), one per world. A wide 1024 × 434 band whose
 // subject sits in the middle, so it crops cleanly from the Biz card to the
 // 4:1 home-screen widget. Sources: art_sources/weekly_us.
+/// The week's art filling the box it is given (the widget's small faces).
+class WeeklyArt extends StatelessWidget {
+  const WeeklyArt({super.key});
+
+  @override
+  Widget build(BuildContext context) => const _WeeklyArt(fill: true);
+}
+
 class _WeeklyArt extends StatelessWidget {
   const _WeeklyArt({this.band = false, this.fill = false});
 
@@ -342,6 +350,7 @@ class WeeklyCardFace extends StatelessWidget {
     this.onPressed,
     this.trailing,
     this.expandArt = false,
+    this.world = false,
   });
 
   final WeekSummary week;
@@ -354,66 +363,91 @@ class WeeklyCardFace extends StatelessWidget {
   /// widget); otherwise it is sized by the screen.
   final bool expandArt;
 
+  /// Set on the world's own tone (deep wine, or cream in the sun) instead
+  /// of paper, so the art flows into the card: the home-screen widget,
+  /// where the card stands alone.
+  final bool world;
+
   @override
   Widget build(BuildContext context) {
+    if (world) {
+      final tones = context.colors.tones;
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.lgAll,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [tones.worldTop, tones.worldBottom],
+          ),
+          border: Border.all(color: context.colors.glassBorder),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: HeroScope(inverse: false, child: _content()),
+        ),
+      );
+    }
     return PaperCard(
       padding: const EdgeInsets.all(16),
       onPressed: onPressed,
-      child: Builder(
-        builder: (c) {
-          final art = ClipRRect(
-            key: const ValueKey('weekly-card-art'),
-            borderRadius: AtchaRadius.mdAll,
-            child: SizedBox(
-              width: double.infinity,
-              // The art gives way on shorter phones so the calendar under
-              // the card stays on the first screen.
-              height: expandArt
-                  ? double.infinity
-                  : (MediaQuery.sizeOf(c).height * 0.15).clamp(96.0, 136.0),
-              child: const _WeeklyArt(fill: true),
-            ),
-          );
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          c.l10n.weeklyOurWeek,
-                          style: c.type.title3.copyWith(color: c.ink),
-                        ),
-                        const SizedBox(height: AtchaSpace.xs),
-                        Text(
-                          weekRange(c, week.start),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: c.type.footnote.copyWith(
-                            color: c.inkSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
+      child: _content(),
+    );
+  }
+
+  Widget _content() {
+    return Builder(
+      builder: (c) {
+        final art = ClipRRect(
+          key: const ValueKey('weekly-card-art'),
+          borderRadius: AtchaRadius.mdAll,
+          child: SizedBox(
+            width: double.infinity,
+            // The art gives way on shorter phones so the calendar under
+            // the card stays on the first screen.
+            height: expandArt
+                ? double.infinity
+                : (MediaQuery.sizeOf(c).height * 0.15).clamp(96.0, 136.0),
+            child: const _WeeklyArt(fill: true),
+          ),
+        );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        c.l10n.weeklyOurWeek,
+                        style: c.type.title3.copyWith(color: c.ink),
+                      ),
+                      const SizedBox(height: AtchaSpace.xs),
+                      Text(
+                        weekRange(c, week.start),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: c.type.footnote.copyWith(color: c.inkSecondary),
+                      ),
+                    ],
                   ),
-                  trailing ??
-                      Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
-                ],
-              ),
-              const SizedBox(height: 12),
-              if (expandArt) Expanded(child: art) else art,
-              const SizedBox(height: 12),
-              _Moments(week),
-              const SizedBox(height: 12),
-              WeekRhythm(week, compact: true),
-            ],
-          );
-        },
-      ),
+                ),
+                trailing ??
+                    Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (expandArt) Expanded(child: art) else art,
+            const SizedBox(height: 12),
+            _Moments(week),
+            const SizedBox(height: 12),
+            WeekRhythm(week, compact: true),
+          ],
+        );
+      },
     );
   }
 }

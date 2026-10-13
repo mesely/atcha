@@ -36,10 +36,12 @@ void main() {
         (
           'week',
           WeekWidgetFace(
-            week: week,
-            days: 136,
-            yourName: 'Selman',
-            partnerName: 'Hilal',
+            WeekFaceData(
+              week: week,
+              days: 136,
+              yourName: 'Selman',
+              partnerName: 'Hilal',
+            ),
           ) as Widget,
           weekWidgetSize,
         ),

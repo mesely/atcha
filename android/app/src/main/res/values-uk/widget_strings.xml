@@ -10,4 +10,7 @@
     <string name="widget_name_medium">Atcha HS · Ми</string>
     <string name="widget_description_small">Чия черга сьогодні. Ваші відповіді тут ніколи не з\'являються.</string>
     <string name="widget_description_medium">Чия черга, останній крок партнера й ваш тиждень. Ваші відповіді тут ніколи не з\'являються.</string>
+    <string name="widget_name_memory">Atcha HS · Спогади</string>
+    <string name="widget_description_memory">Фото з ваших спогадів, нове кожні кілька хвилин. У широкому — з назвою, місцем і днем.</string>
+    <string name="widget_memory_empty">Тут з’являться ваші спогади з фото</string>
 </resources>

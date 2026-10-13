@@ -16,9 +16,13 @@ anahtarıyla App Group'a yazılır (7 dil, `widgetLabels`); Crashlytics iPhone'd
   Sunucudaki `push-dispatch` iOS'a APNs alanlarıyla gönderir
   (`supabase/functions/_shared/fcm.ts`: `apns-priority`, `thread-id`,
   `apns-collapse-id`). En önemli bildirim "Partnerin cevapladı, sıra sende".
-- **Widget:** `ios/AtchaWidget/` (WidgetKit, küçük + orta). Android
-  widget'ıyla aynı kapalı veri: sıra kimde (Quiz → Oyun → Soru), gün sayısı,
-  bu haftanın sayıları; soru/cevap metni asla yok. iOS 17 SDK ile derlendi.
+- **Widget (1.0.7, 29+):** `ios/AtchaWidget/` tek paket, üç widget; Android'le
+  aynı yüzler (uygulama çizer, App Group'a PNG yazar, aynı anahtarlar):
+  *Bugün* (orta; cevaplanmamış soru/quiz/oyun, 20 dakikada bir sıradaki),
+  *Bu hafta biz* (küçük `week_square`, orta `week_strip`, büyük `week_face`),
+  *Anılar* (küçük fotoğraf, orta fotoğraf + başlık + yer + gün; 5 dakikada bir).
+  Resim yoksa metin görünümü. `swiftc -parse-as-library -typecheck` ile iOS 17
+  SDK'da denetlendi; hedef eklenince ayrıca kod değişikliği gerekmez.
 - **Dart:** `IOS_WIDGET_ENABLED=true` derlemesinde uygulama veriyi App Group'a
   (`group.app.atcha.atcha`) yazar ve widget'ı yeniler.
 
