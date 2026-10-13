@@ -1,0 +1,1185 @@
+{
+"rg_uzak_mesafe_03": {
+"es": {
+"p": "Tener la cámara apagada algunos días en las llamadas a distancia.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Deixar a câmera desligada em algumas ligações à distância.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_uzak_mesafe_04": {
+"es": {
+"p": "No planear ninguna actividad para la primera noche de una visita.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Não planejar nenhum programa pra primeira noite de uma visita.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_uzak_mesafe_05": {
+"es": {
+"p": "Pagar juntos el viaje de la próxima visita.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Dividir o custo da viagem da próxima visita.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"v105_sr_gelecek_01": {
+"en": {
+"p": "Which first within five years?",
+"o": [
+"Buying a home",
+"A world trip",
+"Getting married",
+"A career step"
+]
+},
+"es": {
+"p": "¿Qué va primero en los próximos cinco años?",
+"o": [
+"Comprar una casa",
+"Una vuelta al mundo",
+"Casarnos",
+"Un paso en la carrera"
+]
+},
+"pt-BR": {
+"p": "O que vem primeiro nos próximos cinco anos?",
+"o": [
+"Comprar uma casa",
+"Volta ao mundo",
+"Casar",
+"Um passo na carreira"
+]
+}
+},
+"v105_sr_gelecek_02": {
+"en": {
+"p": "Where is your dream home?",
+"o": [
+"City centre",
+"A seaside town",
+"A house in the countryside",
+"Abroad"
+]
+},
+"es": {
+"p": "¿Dónde está la casa de tus sueños?",
+"o": [
+"En el centro",
+"En un pueblo costero",
+"En el campo",
+"En otro país"
+]
+},
+"pt-BR": {
+"p": "Onde fica a casa dos seus sonhos?",
+"o": [
+"No centro",
+"Numa cidade litorânea",
+"No interior",
+"No exterior"
+]
+}
+},
+"v105_sr_gelecek_03": {
+"en": {
+"p": "In retirement, what do you want most?",
+"o": [
+"Travel",
+"A garden",
+"Grandchildren",
+"A hobby"
+]
+},
+"es": {
+"p": "Ya jubilado, ¿qué es lo que más quieres?",
+"o": [
+"Viajar",
+"Un jardín",
+"Los nietos",
+"Un hobby"
+]
+},
+"pt-BR": {
+"p": "Na aposentadoria, o que você mais quer?",
+"o": [
+"Viajar",
+"Um jardim",
+"Os netos",
+"Um hobby"
+]
+}
+},
+"v105_sr_gelecek_04": {
+"en": {
+"p": "Something to learn together.",
+"o": [
+"A language",
+"An instrument",
+"Dancing",
+"Cooking"
+]
+},
+"es": {
+"p": "Algo para aprender juntos.",
+"o": [
+"Un idioma",
+"Un instrumento",
+"Baile",
+"Cocina"
+]
+},
+"pt-BR": {
+"p": "Algo pra aprender juntos.",
+"o": [
+"Um idioma",
+"Um instrumento",
+"Dança",
+"Culinária"
+]
+}
+},
+"v105_sr_gelecek_05": {
+"en": {
+"p": "Priority in future plans.",
+"o": [
+"Security",
+"Adventure",
+"Comfort",
+"Family"
+]
+},
+"es": {
+"p": "Prioridad en los planes de futuro.",
+"o": [
+"Seguridad",
+"Aventura",
+"Comodidad",
+"Familia"
+]
+},
+"pt-BR": {
+"p": "Prioridade nos planos pro futuro.",
+"o": [
+"Segurança",
+"Aventura",
+"Conforto",
+"Família"
+]
+}
+},
+"v105_sr_sosyal_hayat_01": {
+"en": {
+"p": "An ideal birthday.",
+"o": [
+"A surprise party",
+"Dinner for two",
+"A getaway",
+"Celebrating with family"
+]
+},
+"es": {
+"p": "Un cumpleaños ideal.",
+"o": [
+"Fiesta sorpresa",
+"Cena para dos",
+"Una escapada",
+"Festejo en familia"
+]
+},
+"pt-BR": {
+"p": "Um aniversário ideal.",
+"o": [
+"Festa surpresa",
+"Jantar a dois",
+"Uma escapada",
+"Comemoração em família"
+]
+}
+},
+"v105_sr_sosyal_hayat_02": {
+"en": {
+"p": "Hardest part of a party?",
+"o": [
+"People I don't know",
+"Getting up early",
+"What to wear",
+"Starting conversations"
+]
+},
+"es": {
+"p": "¿Lo más difícil de una fiesta?",
+"o": [
+"Gente que no conozco",
+"Madrugar",
+"Qué ponerme",
+"Arrancar una charla"
+]
+},
+"pt-BR": {
+"p": "A parte mais difícil de uma festa?",
+"o": [
+"Gente que não conheço",
+"Acordar cedo",
+"Que roupa usar",
+"Puxar conversa"
+]
+}
+},
+"v105_sr_sosyal_hayat_03": {
+"en": {
+"p": "Best activity with friends.",
+"o": [
+"Game night",
+"A concert",
+"A picnic",
+"A meal"
+]
+},
+"es": {
+"p": "La mejor actividad con amigos.",
+"o": [
+"Noche de juegos",
+"Un recital",
+"Un picnic",
+"Una comida"
+]
+},
+"pt-BR": {
+"p": "A melhor atividade com amigos.",
+"o": [
+"Noite de jogos",
+"Um show",
+"Um piquenique",
+"Uma refeição"
+]
+}
+},
+"v105_sr_sosyal_hayat_04": {
+"en": {
+"p": "What do you share most online?",
+"o": [
+"Food",
+"Views",
+"Us",
+"Nothing"
+]
+},
+"es": {
+"p": "¿Qué compartes más en redes?",
+"o": [
+"Comida",
+"Paisajes",
+"Nosotros",
+"Nada"
+]
+},
+"pt-BR": {
+"p": "O que você mais posta nas redes?",
+"o": [
+"Comida",
+"Paisagens",
+"A gente",
+"Nada"
+]
+}
+},
+"v105_sr_sosyal_hayat_05": {
+"en": {
+"p": "A weeknight plan.",
+"o": [
+"Exercise",
+"Seeing friends",
+"A cosy night in",
+"A class"
+]
+},
+"es": {
+"p": "Un plan para una noche entre semana.",
+"o": [
+"Deporte",
+"Ver amigos",
+"Quedarse en casa",
+"Un curso"
+]
+},
+"pt-BR": {
+"p": "Um programa pra noite durante a semana.",
+"o": [
+"Exercício",
+"Ver amigos",
+"Ficar em casa",
+"Um curso"
+]
+}
+},
+"tot_aile_01": {
+"en": {
+"p": "Keeping in touch with family: a short call or a long message?",
+"o": [
+"A short call",
+"A long message"
+]
+},
+"es": {
+"p": "Para hablar con tu familia: ¿una llamada corta o un mensaje largo?",
+"o": [
+"Una llamada corta",
+"Un mensaje largo"
+]
+},
+"pt-BR": {
+"p": "Pra falar com a família: uma ligação curta ou uma mensagem longa?",
+"o": [
+"Ligação curta",
+"Mensagem longa"
+]
+}
+},
+"tot_aile_02": {
+"en": {
+"p": "Seeing family: at home or out somewhere?",
+"o": [
+"At home",
+"Out somewhere"
+]
+},
+"es": {
+"p": "Para ver a la familia: ¿en casa o afuera?",
+"o": [
+"En casa",
+"Afuera"
+]
+},
+"pt-BR": {
+"p": "Pra ver a família: em casa ou fora?",
+"o": [
+"Em casa",
+"Fora"
+]
+}
+},
+"tot_aile_04": {
+"en": {
+"p": "On a visit: learn a recipe or look through old photos?",
+"o": [
+"Learn a recipe",
+"Look at old photos"
+]
+},
+"es": {
+"p": "En una visita: ¿aprender una receta o mirar fotos viejas?",
+"o": [
+"Aprender una receta",
+"Mirar fotos viejas"
+]
+},
+"pt-BR": {
+"p": "Numa visita: aprender uma receita ou ver fotos antigas?",
+"o": [
+"Aprender receita",
+"Ver fotos antigas"
+]
+}
+},
+"tot_aile_05": {
+"en": {
+"p": "Family get-togethers: the usual table or somewhere new?",
+"o": [
+"The usual table",
+"Somewhere new"
+]
+},
+"es": {
+"p": "Reunión familiar: ¿la mesa de siempre o un lugar nuevo?",
+"o": [
+"La mesa de siempre",
+"Un lugar nuevo"
+]
+},
+"pt-BR": {
+"p": "Encontro de família: a mesa de sempre ou um lugar novo?",
+"o": [
+"A mesa de sempre",
+"Um lugar novo"
+]
+}
+},
+"tot_aile_06": {
+"en": {
+"p": "Time with family: a meal together or a walk together?",
+"o": [
+"A meal together",
+"A walk together"
+]
+},
+"es": {
+"p": "Tiempo en familia: ¿comer juntos o caminar juntos?",
+"o": [
+"Comer juntos",
+"Caminar juntos"
+]
+},
+"pt-BR": {
+"p": "Tempo em família: comer juntos ou caminhar juntos?",
+"o": [
+"Comer juntos",
+"Caminhar juntos"
+]
+}
+},
+"tot_aile_07": {
+"en": {
+"p": "For a visit: set the time ahead or sort it out on the day?",
+"o": [
+"Set it ahead",
+"Sort it out on the day"
+]
+},
+"es": {
+"p": "Para una visita: ¿fijar la hora antes o arreglarlo ese día?",
+"o": [
+"Fijarla antes",
+"Arreglarlo ese día"
+]
+},
+"pt-BR": {
+"p": "Pra uma visita: marcar o horário antes ou combinar no dia?",
+"o": [
+"Marcar antes",
+"Combinar no dia"
+]
+}
+},
+"tot_aile_08": {
+"en": {
+"p": "An evening with family: listen to stories or play games?",
+"o": [
+"Listen to stories",
+"Play games"
+]
+},
+"es": {
+"p": "Una noche en familia: ¿escuchar historias o jugar?",
+"o": [
+"Escuchar historias",
+"Jugar"
+]
+},
+"pt-BR": {
+"p": "Uma noite em família: ouvir histórias ou jogar?",
+"o": [
+"Ouvir histórias",
+"Jogar"
+]
+}
+},
+"wyr_aile_01": {
+"es": {
+"p": "En unas vacaciones largas, ¿cómo visitamos a la familia?",
+"o": [
+"Una visita larga",
+"Varias visitas cortas"
+],
+"fu": "¿Cómo te haces tiempo para ti entre visitas?"
+},
+"pt-BR": {
+"p": "Num feriadão, como visitar a família?",
+"o": [
+"Uma visita longa",
+"Várias visitas curtas"
+],
+"fu": "Como você arranja tempo pra si entre as visitas?"
+}
+},
+"wyr_aile_02": {
+"es": {
+"p": "¿En qué ambiente te gustaría conocer a la familia?",
+"o": [
+"Una comida tranquila en casa",
+"Un café corto afuera"
+]
+},
+"pt-BR": {
+"p": "Em que ambiente você gostaria de conhecer a família?",
+"o": [
+"Uma refeição tranquila em casa",
+"Um café rápido fora"
+]
+}
+},
+"wyr_aile_03": {
+"es": {
+"p": "¿Qué llevamos a una comida familiar?",
+"o": [
+"Algo que cocinamos juntos",
+"Un postre que elegimos"
+]
+},
+"pt-BR": {
+"p": "O que a gente leva pro almoço de família?",
+"o": [
+"Algo que cozinhamos juntos",
+"Uma sobremesa que escolhemos"
+]
+}
+},
+"wyr_aile_04": {
+"es": {
+"p": "En una charla familiar larga, ¿qué prefieres?",
+"o": [
+"Historias viejas",
+"Planes nuevos"
+]
+},
+"pt-BR": {
+"p": "Numa conversa longa de família, o que você prefere?",
+"o": [
+"Histórias antigas",
+"Planos novos"
+]
+}
+},
+"wyr_aile_05": {
+"es": {
+"p": "¿Cuándo conocemos a la familia?",
+"o": [
+"Un fin de semana cualquiera",
+"En un festejo especial"
+]
+},
+"pt-BR": {
+"p": "Quando a gente conhece a família?",
+"o": [
+"Num fim de semana comum",
+"Numa comemoração especial"
+]
+}
+},
+"tot_anilar_01": {
+"es": {
+"p": "¿Qué es más inolvidable: el primer mensaje o la primera cita?",
+"o": [
+"El primer mensaje",
+"La primera cita"
+]
+},
+"pt-BR": {
+"p": "O que é mais inesquecível: a primeira mensagem ou o primeiro encontro?",
+"o": [
+"A primeira mensagem",
+"O primeiro encontro"
+]
+}
+},
+"tot_anilar_02": {
+"es": {
+"p": "¿Fotos o videos?",
+"o": [
+"Fotos",
+"Videos"
+]
+},
+"pt-BR": {
+"p": "Fotos ou vídeos?",
+"o": [
+"Fotos",
+"Vídeos"
+]
+}
+},
+"tot_anilar_03": {
+"es": {
+"p": "¿Canciones viejas o nuevas?",
+"o": [
+"Viejas",
+"Nuevas"
+]
+},
+"pt-BR": {
+"p": "Músicas antigas ou novas?",
+"o": [
+"Antigas",
+"Novas"
+]
+}
+},
+"tot_anilar_04": {
+"es": {
+"p": "¿Un diario o un álbum de fotos?",
+"o": [
+"Un diario",
+"Un álbum de fotos"
+]
+},
+"pt-BR": {
+"p": "Um diário ou um álbum de fotos?",
+"o": [
+"Um diário",
+"Um álbum de fotos"
+]
+}
+},
+"tot_anilar_05": {
+"es": {
+"p": "¿Nostalgia o recuerdos nuevos?",
+"o": [
+"Nostalgia",
+"Recuerdos nuevos"
+]
+},
+"pt-BR": {
+"p": "Nostalgia ou novas memórias?",
+"o": [
+"Nostalgia",
+"Novas memórias"
+]
+}
+},
+"tot_anilar_06": {
+"es": {
+"p": "¿Qué extrañas más: la infancia o la adolescencia?",
+"o": [
+"La infancia",
+"La adolescencia"
+]
+},
+"pt-BR": {
+"p": "Do que sente mais falta: da infância ou da adolescência?",
+"o": [
+"Da infância",
+"Da adolescência"
+]
+}
+},
+"tot_anilar_08": {
+"es": {
+"p": "¿Recuerdos de vacaciones de verano o de noches de invierno?",
+"o": [
+"Vacaciones de verano",
+"Noches de invierno"
+]
+},
+"pt-BR": {
+"p": "Lembranças das férias de verão ou das noites de inverno?",
+"o": [
+"Férias de verão",
+"Noites de inverno"
+]
+}
+},
+"wyr_anilar_01": {
+"es": {
+"p": "¿Qué te gustaría volver a vivir?",
+"o": [
+"El día que nos conocimos",
+"El día que nos abrimos de verdad por primera vez"
+]
+},
+"pt-BR": {
+"p": "O que você gostaria de viver de novo?",
+"o": [
+"O dia em que nos conhecemos",
+"O dia em que nos abrimos de verdade pela primeira vez"
+]
+}
+},
+"wyr_anilar_02": {
+"es": {
+"p": "¿Qué recuerdo te gustaría guardar de un viaje?",
+"o": [
+"Una selección de nuestras fotos",
+"Notas cortas que escribimos ese día"
+]
+},
+"pt-BR": {
+"p": "Que lembrança você gostaria de guardar de uma viagem?",
+"o": [
+"Uma seleção das nossas fotos",
+"Anotações curtas daquele dia"
+]
+}
+},
+"wyr_anilar_03": {
+"es": {
+"p": "¿Qué es más valioso?",
+"o": [
+"Un álbum de fotos compartido",
+"Los mensajes viejos que nos escribimos"
+]
+},
+"pt-BR": {
+"p": "O que é mais valioso?",
+"o": [
+"Um álbum de fotos em comum",
+"As mensagens antigas que trocamos"
+]
+}
+},
+"wyr_anilar_04": {
+"es": {
+"p": "¿Dónde preferirías guardar un recuerdo?",
+"o": [
+"En una canción",
+"En un aroma"
+]
+},
+"pt-BR": {
+"p": "Onde você preferiria guardar uma lembrança?",
+"o": [
+"Numa música",
+"Num cheiro"
+]
+}
+},
+"wyr_anilar_05": {
+"es": {
+"p": "Mirando atrás dentro de muchos años, ¿qué preferirías recordar?",
+"o": [
+"Nuestras grandes aventuras",
+"Nuestros días comunes"
+]
+},
+"pt-BR": {
+"p": "Olhando pra trás daqui a muitos anos, o que preferiria lembrar?",
+"o": [
+"Nossas grandes aventuras",
+"Nossos dias comuns"
+]
+}
+},
+"wyr_anilar_06": {
+"es": {
+"p": "¿Cómo revivimos un recuerdo viejo?",
+"o": [
+"Poniendo la música de ese día",
+"Cocinando la comida de ese día"
+]
+},
+"pt-BR": {
+"p": "Como a gente revive uma lembrança antiga?",
+"o": [
+"Colocando a música daquele dia",
+"Fazendo a comida daquele dia"
+]
+}
+},
+"wyr_anilar_07": {
+"es": {
+"p": "¿Cómo guardamos la historia de cómo nos conocimos?",
+"o": [
+"Dos relatos por separado",
+"Una grabación juntos"
+]
+},
+"pt-BR": {
+"p": "Como a gente guarda a história de como nos conhecemos?",
+"o": [
+"Dois relatos separados",
+"Uma gravação juntos"
+]
+}
+},
+"tot_birlikte_yasam_01": {
+"es": {
+"p": "¿De qué te encargarías: platos o ropa?",
+"o": [
+"Los platos",
+"La ropa"
+]
+},
+"pt-BR": {
+"p": "Do que você cuidaria: louça ou roupa?",
+"o": [
+"Louça",
+"Roupa"
+]
+}
+},
+"tot_birlikte_yasam_02": {
+"es": {
+"p": "¿Ducha a la mañana o a la noche?",
+"o": [
+"A la mañana",
+"A la noche"
+]
+},
+"pt-BR": {
+"p": "Banho de manhã ou à noite?",
+"o": [
+"De manhã",
+"À noite"
+]
+}
+},
+"tot_birlikte_yasam_03": {
+"es": {
+"p": "¿Dormir con la ventana abierta o cerrada?",
+"o": [
+"Abierta",
+"Cerrada"
+]
+},
+"pt-BR": {
+"p": "Dormir com a janela aberta ou fechada?",
+"o": [
+"Aberta",
+"Fechada"
+]
+}
+},
+"tot_birlikte_yasam_04": {
+"es": {
+"p": "¿Una casa minimalista o llena de cosas?",
+"o": [
+"Minimalista",
+"Llena y acogedora"
+]
+},
+"pt-BR": {
+"p": "Uma casa minimalista ou cheia de coisas?",
+"o": [
+"Minimalista",
+"Cheia e aconchegante"
+]
+}
+},
+"tot_birlikte_yasam_05": {
+"es": {
+"p": "¿Casa fresca o calentita?",
+"o": [
+"Fresca",
+"Calentita"
+]
+},
+"pt-BR": {
+"p": "Casa fresquinha ou quentinha?",
+"o": [
+"Fresquinha",
+"Quentinha"
+]
+}
+},
+"tot_birlikte_yasam_06": {
+"es": {
+"p": "¿Lado derecho o izquierdo de la cama?",
+"o": [
+"Derecho",
+"Izquierdo"
+]
+},
+"pt-BR": {
+"p": "Lado direito ou esquerdo da cama?",
+"o": [
+"Direito",
+"Esquerdo"
+]
+}
+},
+"tot_birlikte_yasam_07": {
+"es": {
+"p": "Limpieza: ¿un poco cada día o todo junto el fin de semana?",
+"o": [
+"Un poco cada día",
+"Todo el fin de semana"
+]
+},
+"pt-BR": {
+"p": "Faxina: um pouco todo dia ou tudo no fim de semana?",
+"o": [
+"Um pouco todo dia",
+"Tudo no fim de semana"
+]
+}
+},
+"tot_birlikte_yasam_08": {
+"es": {
+"p": "En casa, ¿pantuflas o medias?",
+"o": [
+"Pantuflas",
+"Medias"
+]
+},
+"pt-BR": {
+"p": "Em casa, chinelo ou meia?",
+"o": [
+"Chinelo",
+"Meia"
+]
+}
+},
+"tot_birlikte_yasam_09": {
+"es": {
+"p": "¿Cocinar o lavar los platos?",
+"o": [
+"Cocinar",
+"Lavar los platos"
+]
+},
+"pt-BR": {
+"p": "Cozinhar ou lavar a louça?",
+"o": [
+"Cozinhar",
+"Lavar a louça"
+]
+}
+},
+"wyr_birlikte_yasam_01": {
+"es": {
+"p": "Si viviéramos juntos, ¿qué rutina de mañana?",
+"o": [
+"Desayunar juntos",
+"Cada uno a su hora"
+]
+},
+"pt-BR": {
+"p": "Se a gente morasse junto, que rotina de manhã?",
+"o": [
+"Café da manhã juntos",
+"Cada um no seu horário"
+]
+}
+},
+"wyr_birlikte_yasam_02": {
+"es": {
+"p": "Para una casa compartida, ¿qué eliges?",
+"o": [
+"Casa más chica, viaje más corto",
+"Casa más grande, viaje más largo"
+]
+},
+"pt-BR": {
+"p": "Pra uma casa em comum, qual?",
+"o": [
+"Casa menor, trajeto mais curto",
+"Casa maior, trajeto mais longo"
+]
+}
+},
+"wyr_birlikte_yasam_03": {
+"es": {
+"p": "Si viviéramos juntos, ¿cómo con las visitas?",
+"o": [
+"Reuniones cortas y seguidas",
+"Noches largas de vez en cuando"
+]
+},
+"pt-BR": {
+"p": "Se a gente morasse junto, como seria com visitas?",
+"o": [
+"Encontros curtos e frequentes",
+"Noites longas de vez em quando"
+]
+}
+},
+"wyr_birlikte_yasam_04": {
+"es": {
+"p": "¿Cómo organizamos la casa compartida?",
+"o": [
+"Rincones de trabajo separados",
+"Una mesa grande compartida"
+]
+},
+"pt-BR": {
+"p": "Como organizar a casa em comum?",
+"o": [
+"Cantos de trabalho separados",
+"Uma mesa grande em comum"
+]
+}
+},
+"wyr_birlikte_yasam_05": {
+"es": {
+"p": "Para las comidas en casa, ¿qué prefieres?",
+"o": [
+"Una compra grande por semana",
+"Compras chicas cada día"
+]
+},
+"pt-BR": {
+"p": "Pras refeições em casa, o que prefere?",
+"o": [
+"Uma compra grande por semana",
+"Comprinhas todo dia"
+]
+}
+},
+"tot_evlilik_02": {
+"en": {
+"p": "For a celebration we imagine: digital or paper invitations?",
+"o": [
+"Digital",
+"Paper"
+]
+},
+"es": {
+"p": "Para un festejo imaginado: ¿invitaciones digitales o en papel?",
+"o": [
+"Digitales",
+"En papel"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração imaginada: convite digital ou de papel?",
+"o": [
+"Digital",
+"De papel"
+]
+}
+},
+"tot_evlilik_03": {
+"en": {
+"p": "For a celebration we imagine: a small cake or a dessert to share?",
+"o": [
+"A small cake",
+"A dessert to share"
+]
+},
+"es": {
+"p": "Para un festejo imaginado: ¿una torta chica o un postre para compartir?",
+"o": [
+"Una torta chica",
+"Un postre para compartir"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração imaginada: um bolo pequeno ou uma sobremesa pra dividir?",
+"o": [
+"Bolo pequeno",
+"Sobremesa pra dividir"
+]
+}
+},
+"tot_evlilik_04": {
+"en": {
+"p": "For a celebration we imagine: live music or our own playlist?",
+"o": [
+"Live music",
+"Our playlist"
+]
+},
+"es": {
+"p": "Para un festejo imaginado: ¿música en vivo o nuestra playlist?",
+"o": [
+"Música en vivo",
+"Nuestra playlist"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração imaginada: música ao vivo ou nossa playlist?",
+"o": [
+"Ao vivo",
+"Nossa playlist"
+]
+}
+},
+"tot_evlilik_05": {
+"en": {
+"p": "For a celebration we imagine: posed photos or candid ones?",
+"o": [
+"Posed photos",
+"Candid photos"
+]
+},
+"es": {
+"p": "Para un festejo imaginado: ¿fotos posadas o espontáneas?",
+"o": [
+"Posadas",
+"Espontáneas"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração imaginada: fotos posadas ou espontâneas?",
+"o": [
+"Posadas",
+"Espontâneas"
+]
+}
+},
+"tot_evlilik_06": {
+"en": {
+"p": "If you spoke at a celebration: a short speech or a long thank-you?",
+"o": [
+"A short speech",
+"A long thank-you"
+]
+},
+"es": {
+"p": "Si hablaras en un festejo: ¿un discurso corto o un agradecimiento largo?",
+"o": [
+"Discurso corto",
+"Agradecimiento largo"
+]
+},
+"pt-BR": {
+"p": "Se fosse falar numa comemoração: um discurso curto ou um agradecimento longo?",
+"o": [
+"Discurso curto",
+"Agradecimento longo"
+]
+}
+},
+"tot_evlilik_08": {
+"en": {
+"p": "For a celebration we imagine: in a garden or indoors?",
+"o": [
+"In a garden",
+"Indoors"
+]
+},
+"es": {
+"p": "Para un festejo imaginado: ¿en un jardín o adentro?",
+"o": [
+"En un jardín",
+"Adentro"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração imaginada: num jardim ou num salão?",
+"o": [
+"Num jardim",
+"Num salão"
+]
+}
+},
+"wyr_evlilik_01": {
+"es": {
+"p": "Con un presupuesto de casamiento en la mano, ¿qué elegirías?",
+"o": [
+"Una fiesta grande",
+"Un viaje largo con esa plata"
+]
+},
+"pt-BR": {
+"p": "Com o orçamento do casamento na mão, o que escolheria?",
+"o": [
+"Uma festa grande",
+"Uma viagem longa com esse dinheiro"
+]
+}
+}
+}

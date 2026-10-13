@@ -4413,7 +4413,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String historyWhatLearned(learned.text text) {
+  String historyWhatLearned(String text) {
     return 'Lo que aprendiste: $text';
   }
 
@@ -4426,7 +4426,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String historyHowWas(title title) {
+  String historyHowWas(String title) {
     return '¿Qué tal estuvo “$title”?';
   }
 
@@ -4437,7 +4437,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get historyNotNow => 'Ahora no';
 
   @override
-  String historyLearnedAbout(partnerName partnerName) {
+  String historyLearnedAbout(String partnerName) {
     return 'Lo que aprendiste sobre $partnerName';
   }
 

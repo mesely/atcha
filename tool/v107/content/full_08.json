@@ -1,0 +1,962 @@
+{
+"rg_birlikte_yasam_06": {
+"es": {
+"p": "Si vivieran juntos, acostarse a horas distintas entre semana.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Se morassem juntos, dormir em horários diferentes durante a semana.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_birlikte_yasam_07": {
+"es": {
+"p": "Anotar en el calendario con tiempo los días en que se queda alguien a dormir.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Marcar antes na agenda os dias em que alguém vai dormir em casa.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_birlikte_yasam_08": {
+"es": {
+"p": "Que cada uno tenga su propio estante de comida en la casa compartida.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Cada um ter sua prateleira de comida na casa compartilhada.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_birlikte_yasam_09": {
+"es": {
+"p": "Dejar los recordatorios de las tareas en una lista compartida del teléfono.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Deixar os lembretes das tarefas numa lista compartilhada no celular.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_birlikte_yasam_10": {
+"es": {
+"p": "Si vivieran juntos, pasar algunas noches en cuartos separados.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Se morassem juntos, passar algumas noites em cômodos separados.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_01": {
+"es": {
+"p": "Contar una novedad de la relación en el grupo familiar sin preguntarle a tu pareja.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Contar uma novidade do relacionamento no grupo da família sem perguntar pro seu par.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_02": {
+"es": {
+"p": "Contarle a su familia con detalle una discusión entre ustedes.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Contar em detalhes pra família uma discussão entre vocês.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_03": {
+"es": {
+"p": "Pedirle opinión a su familia antes de cada decisión grande.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Pedir a opinião da família antes de toda decisão grande.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_04": {
+"es": {
+"p": "Pedirte permiso antes de agregarte al grupo familiar.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Pedir sua permissão antes de te adicionar no grupo da família.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_05": {
+"es": {
+"p": "Decir «en mi casa se hace así» en cada desacuerdo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Dizer “lá em casa é assim” em todo desentendimento.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_07": {
+"es": {
+"p": "No incluirte nunca en la charla cuando están con su familia.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Nunca te incluir na conversa quando estão com a família dele.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ka_rg_08": {
+"es": {
+"p": "Intentar resolver con su familia un problema entre tú y ellos, sin hablarlo antes contigo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Tentar resolver com a família um problema entre você e eles, sem falar com você antes.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_01": {
+"es": {
+"p": "Seguir siendo amigo de un ex.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Continuar amigo de um ex.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_02": {
+"es": {
+"p": "Pasarse el teléfono mientras miran fotos juntos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Passar o celular de mão em mão vendo fotos juntos.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_04": {
+"es": {
+"p": "Admitir medio en broma que te dan un poco de celos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Admitir meio brincando que está com um pouco de ciúme.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_05": {
+"es": {
+"p": "Salir a cenar a solas con un amigo cercano.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Sair pra jantar a sós com um amigo próximo.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_06": {
+"es": {
+"p": "Escuchar un recuerdo de una relación pasada que tu pareja elige contar.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Ouvir uma lembrança de um relacionamento antigo que seu par escolhe contar.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_07": {
+"es": {
+"p": "Seguir a un ex en redes sin tener ningún contacto.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Seguir um ex nas redes sem ter nenhum contato.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_08": {
+"es": {
+"p": "Limitar la lista de mejores amigos a un grupo de amigos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Limitar a lista de melhores amigos a uma turma.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_09": {
+"es": {
+"p": "Guardar en un archivo aparte las fotos de una relación anterior.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Guardar num arquivo separado as fotos de um relacionamento anterior.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_10": {
+"es": {
+"p": "Marcar un mensaje para responder después cuando estás ocupado.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Marcar uma mensagem pra responder depois quando está ocupado.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_kiskanclik_11": {
+"es": {
+"p": "Compartir la ubicación solo hasta terminar un viaje, porque los dos quieren.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Compartilhar a localização só até o fim de uma viagem, por escolha dos dois.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_01": {
+"es": {
+"p": "Ofrecer dividir la cuenta en la primera cita.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Oferecer dividir a conta no primeiro encontro.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_02": {
+"es": {
+"p": "Anotar cada gasto en una app.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Anotar cada gasto num app.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_03": {
+"es": {
+"p": "Hacer una compra grande sin consultarlo con tu pareja.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Fazer uma compra grande sem falar com seu par.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_04": {
+"es": {
+"p": "No querer hablar de tu sueldo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Não gostar de falar sobre o seu salário.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_05": {
+"es": {
+"p": "Poner juntos un presupuesto para los regalos de cumpleaños.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Definir juntos um orçamento pros presentes de aniversário.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_06": {
+"es": {
+"p": "Aportar montos distintos al presupuesto de vacaciones según los ingresos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Contribuir com valores diferentes pras férias de acordo com a renda.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_07": {
+"es": {
+"p": "Planear un día juntos en lugar de comprar un regalo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Planejar um dia juntos em vez de comprar um presente.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_08": {
+"es": {
+"p": "Dividir la cuenta más o menos, no al centavo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Dividir a conta mais ou menos, sem contar centavo.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_09": {
+"es": {
+"p": "Tener aparte el presupuesto para tu hobby.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Manter separado o orçamento do seu hobby.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_para_10": {
+"es": {
+"p": "Turnarse para pagar una suscripción compartida.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Revezar o pagamento de uma assinatura em comum.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_01": {
+"es": {
+"p": "Ocultarle a su pareja la ayuda económica regular que le da a su familia.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Esconder do par a ajuda financeira regular que dá à família.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_02": {
+"es": {
+"p": "Hablar abiertamente con su pareja de lo que su familia espera en lo económico.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Conversar abertamente com o par sobre as expectativas financeiras da família.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_03": {
+"es": {
+"p": "Preguntar el precio de todo lo que compra su pareja.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Perguntar o preço de tudo o que o par compra.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_04": {
+"es": {
+"p": "Contarle a su pareja recién después que le prestó plata a un amigo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Contar pro par só depois que emprestou dinheiro a um amigo.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_05": {
+"es": {
+"p": "Esperar que pague siempre la misma persona cuando salen.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Esperar que a mesma pessoa pague toda vez que saem.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_06": {
+"es": {
+"p": "Al comprar una casa, pedirle opinión a su familia antes que a su pareja.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Na compra de uma casa, pedir a opinião da família antes da do par.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_07": {
+"es": {
+"p": "Trabajar todas las noches y fines de semana por un ingreso extra.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Trabalhar todas as noites e fins de semana por uma renda extra.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_ph_rg_08": {
+"es": {
+"p": "Postergar el ahorro para el futuro porque «todavía somos jóvenes».",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Adiar guardar dinheiro pro futuro porque “ainda somos jovens”.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_01": {
+"es": {
+"p": "Decidir por tu pareja qué se pone.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Decidir pelo seu par o que ele vai vestir.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_02": {
+"es": {
+"p": "Contar tus celos con calma, sin culpar.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Falar do seu ciúme com calma, sem acusar.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_03": {
+"es": {
+"p": "Revisar uno por uno quién vio las historias de tu pareja.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Conferir um por um quem viu os stories do seu par.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_04": {
+"es": {
+"p": "Saber la clave del teléfono pero nunca abrirlo sin preguntar.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Saber a senha do celular, mas nunca abrir sem perguntar.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_05": {
+"es": {
+"p": "Escribir «¿dónde estás?» cada hora mientras tu pareja está con amigos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Mandar “cadê você?” de hora em hora enquanto seu par está com os amigos.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_06": {
+"es": {
+"p": "Pedirle a tu pareja que deje de ver a un amigo porque te da celos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Pedir pro seu par parar de ver um amigo porque você tem ciúme.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_07": {
+"es": {
+"p": "Decir abiertamente que quieres una noche para ti.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Dizer abertamente que quer uma noite só pra você.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"k_sn_rg_08": {
+"es": {
+"p": "Presentarle a tu pareja a tu amigo cercano del trabajo.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Apresentar seu amigo próximo do trabalho pro seu par.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_01": {
+"es": {
+"p": "No publicar nunca la relación en redes.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Nunca postar o relacionamento nas redes.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_02": {
+"es": {
+"p": "Elegir una foto que les guste a los dos antes de publicarla.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Escolher uma foto que os dois gostem antes de postar.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_03": {
+"es": {
+"p": "Juntarse con el grupo de amigos todos los fines de semana.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Encontrar a turma todo fim de semana.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_04": {
+"es": {
+"p": "No haber borrado todavía las fotos con un ex.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Ainda não ter apagado as fotos com um ex.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_05": {
+"es": {
+"p": "En una fiesta, dejar solo a tu pareja para estar con tus amigos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Numa festa, deixar seu par sozinho pra ficar com seus amigos.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_06": {
+"es": {
+"p": "Mandar una foto a los amigos cercanos en lugar de subir una historia.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Mandar uma foto pros amigos próximos em vez de postar um story.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_07": {
+"es": {
+"p": "Ir a veces solo a las juntadas con amigos.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Às vezes ir sozinho aos encontros com amigos.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_08": {
+"es": {
+"p": "Esperar una fecha especial para publicar sobre la relación.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Esperar uma data especial pra postar sobre o relacionamento.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_09": {
+"es": {
+"p": "No etiquetarse en una foto de pareja publicada.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Não marcar um ao outro numa foto de casal postada.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_sosyal_hayat_10": {
+"es": {
+"p": "Dar una hora aproximada de vuelta antes de salir de noche.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Dar um horário aproximado de volta antes de sair à noite.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_uzak_mesafe_01": {
+"es": {
+"p": "Planear dos llamadas largas por semana en vez de llamar todos los días.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Planejar duas ligações longas por semana em vez de ligar todo dia.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+},
+"rg_uzak_mesafe_02": {
+"es": {
+"p": "Hacer de vez en cuando cosas propias durante una videollamada.",
+"o": [
+"Bandera roja",
+"Bandera verde"
+]
+},
+"pt-BR": {
+"p": "Às vezes fazer suas coisas durante uma chamada de vídeo.",
+"o": [
+"Red flag",
+"Green flag"
+]
+}
+}
+}

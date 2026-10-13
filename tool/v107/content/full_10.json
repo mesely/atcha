@@ -1,0 +1,1104 @@
+{
+"wyr_evlilik_02": {
+"es": {
+"p": "En una vida compartida, ¿qué elegirías?",
+"o": [
+"Una sola cuenta en común",
+"Cuentas separadas más un fondo común"
+]
+},
+"pt-BR": {
+"p": "Numa vida a dois, qual?",
+"o": [
+"Uma conta conjunta só",
+"Contas separadas mais um caixinha em comum"
+]
+}
+},
+"wyr_evlilik_03": {
+"es": {
+"p": "Si imaginaras una propuesta, ¿qué ambiente elegirías?",
+"o": [
+"Solos, en un lugar conocido",
+"Con los nuestros, en un festejo chico"
+]
+},
+"pt-BR": {
+"p": "Se imaginasse um pedido, que ambiente escolheria?",
+"o": [
+"Só nós dois, num lugar conhecido",
+"Com os mais próximos, numa pequena comemoração"
+]
+}
+},
+"wyr_evlilik_04": {
+"es": {
+"p": "Si armáramos una casa juntos, ¿dónde te gustaría?",
+"o": [
+"Cerca de nuestras familias",
+"Un poco lejos de nuestras familias"
+]
+},
+"pt-BR": {
+"p": "Se a gente montasse uma casa, onde você gostaria?",
+"o": [
+"Perto das nossas famílias",
+"Um pouco longe das nossas famílias"
+]
+}
+},
+"wyr_evlilik_07": {
+"es": {
+"p": "En un festejo de casamiento, ¿qué prefieres?",
+"o": [
+"Una mesa llena en casa",
+"Una comida chica afuera"
+]
+},
+"pt-BR": {
+"p": "Numa comemoração de casamento, qual?",
+"o": [
+"Mesa cheia em casa",
+"Um jantar pequeno fora"
+]
+}
+},
+"tot_flortoz_01": {
+"es": {
+"p": "¿Contacto visual o una sonrisa?",
+"o": [
+"Contacto visual",
+"Una sonrisa"
+]
+},
+"pt-BR": {
+"p": "Olho no olho ou um sorriso?",
+"o": [
+"Olho no olho",
+"Um sorriso"
+]
+}
+},
+"tot_flortoz_02": {
+"es": {
+"p": "¿Un susurro o una carcajada?",
+"o": [
+"Un susurro",
+"Una carcajada"
+]
+},
+"pt-BR": {
+"p": "Um sussurro ou uma gargalhada?",
+"o": [
+"Um sussurro",
+"Uma gargalhada"
+]
+}
+},
+"tot_flortoz_03": {
+"es": {
+"p": "¿Perfume o pelo recién lavado?",
+"o": [
+"Perfume",
+"Pelo recién lavado"
+]
+},
+"pt-BR": {
+"p": "Perfume ou cabelo recém-lavado?",
+"o": [
+"Perfume",
+"Cabelo recém-lavado"
+]
+}
+},
+"tot_flortoz_04": {
+"es": {
+"p": "¿Una mirada secreta o un halago abierto?",
+"o": [
+"Mirada secreta",
+"Halago abierto"
+]
+},
+"pt-BR": {
+"p": "Um olhar secreto ou um elogio aberto?",
+"o": [
+"Olhar secreto",
+"Elogio aberto"
+]
+}
+},
+"tot_flortoz_05": {
+"es": {
+"p": "Para una cita: ¿arreglado o cómodo?",
+"o": [
+"Arreglado",
+"Cómodo"
+]
+},
+"pt-BR": {
+"p": "Pra um encontro: arrumado ou confortável?",
+"o": [
+"Arrumado",
+"Confortável"
+]
+}
+},
+"tot_flortoz_06": {
+"es": {
+"p": "¿Bailar o una caminata larga?",
+"o": [
+"Bailar",
+"Caminata larga"
+]
+},
+"pt-BR": {
+"p": "Dançar ou uma caminhada longa?",
+"o": [
+"Dançar",
+"Caminhada longa"
+]
+}
+},
+"tot_flortoz_07": {
+"es": {
+"p": "¿Coquetear por mensaje o cara a cara?",
+"o": [
+"Por mensaje",
+"Cara a cara"
+]
+},
+"pt-BR": {
+"p": "Flertar por mensagem ou pessoalmente?",
+"o": [
+"Por mensagem",
+"Pessoalmente"
+]
+}
+},
+"tot_flortoz_08": {
+"es": {
+"p": "¿Beso de buenos días o de buenas noches?",
+"o": [
+"De buenos días",
+"De buenas noches"
+]
+},
+"pt-BR": {
+"p": "Beijo de bom dia ou de boa noite?",
+"o": [
+"De bom dia",
+"De boa noite"
+]
+}
+},
+"wyr_flortoz_01": {
+"en": {
+"p": "When we meet, which is more attractive?",
+"o": [
+"A confident look",
+"A shy smile"
+]
+},
+"es": {
+"p": "Cuando nos vemos, ¿qué te atrae más?",
+"o": [
+"Una mirada segura",
+"Una sonrisa tímida"
+]
+},
+"pt-BR": {
+"p": "Quando a gente se encontra, o que é mais atraente?",
+"o": [
+"Um olhar confiante",
+"Um sorriso tímido"
+]
+}
+},
+"wyr_flortoz_02": {
+"en": {
+"p": "On a date, what feels more natural?",
+"o": [
+"Staying a little mysterious",
+"Making your intentions clear"
+]
+},
+"es": {
+"p": "En una cita, ¿qué te sale más natural?",
+"o": [
+"Quedarme un poco misterioso",
+"Dejar claras mis intenciones"
+]
+},
+"pt-BR": {
+"p": "Num encontro, o que é mais natural pra você?",
+"o": [
+"Ficar um pouco misterioso",
+"Deixar claras as intenções"
+]
+}
+},
+"wyr_flortoz_03": {
+"es": {
+"p": "¿Qué te da más mariposas en la panza?",
+"o": [
+"Palabras susurradas al oído",
+"Una mano tomada a escondidas entre la gente"
+]
+},
+"pt-BR": {
+"p": "O que te dá mais frio na barriga?",
+"o": [
+"Palavras sussurradas no ouvido",
+"Uma mão segurada escondido na multidão"
+]
+}
+},
+"wyr_flortoz_04": {
+"es": {
+"p": "¿Cómo debería terminar una noche romántica?",
+"o": [
+"Un baile lento y largo",
+"Una escapada sin plan a medianoche"
+]
+},
+"pt-BR": {
+"p": "Como uma noite romântica deveria terminar?",
+"o": [
+"Uma dança lenta e longa",
+"Uma escapada sem plano à meia-noite"
+]
+}
+},
+"wyr_flortoz_05": {
+"en": {
+"p": "Who would you like to make the first move?",
+"o": [
+"Me",
+"I'd rather wait for it"
+]
+},
+"es": {
+"p": "¿Quién quieres que dé el primer paso?",
+"o": [
+"Yo",
+"Prefiero esperarlo"
+]
+},
+"pt-BR": {
+"p": "Quem você quer que dê o primeiro passo?",
+"o": [
+"Eu",
+"Prefiro esperar"
+]
+}
+},
+"wyr_flortoz_06": {
+"es": {
+"p": "Preparándote para una cita, ¿qué prefieres?",
+"o": [
+"Que mi ropa sea sorpresa",
+"Dar una pista antes"
+]
+},
+"pt-BR": {
+"p": "Se arrumando pra um encontro, qual?",
+"o": [
+"Minha roupa é surpresa",
+"Dou uma dica antes"
+]
+}
+},
+"wyr_flortoz_07": {
+"es": {
+"p": "¿Qué te emocionaría más?",
+"o": [
+"Un mensaje dulce antes de la cita",
+"Un halago inesperado durante la cita"
+]
+},
+"pt-BR": {
+"p": "O que te deixaria mais animado?",
+"o": [
+"Uma mensagem fofa antes do encontro",
+"Um elogio inesperado durante"
+]
+}
+},
+"tot_gelecek_01": {
+"en": {
+"p": "Where you'll live: near the city or near nature?",
+"o": [
+"Near the city",
+"Near nature"
+]
+},
+"es": {
+"p": "Donde vayas a vivir: ¿cerca de la ciudad o de la naturaleza?",
+"o": [
+"Cerca de la ciudad",
+"Cerca de la naturaleza"
+]
+},
+"pt-BR": {
+"p": "Onde for morar: perto da cidade ou da natureza?",
+"o": [
+"Perto da cidade",
+"Perto da natureza"
+]
+}
+},
+"tot_gelecek_02": {
+"en": {
+"p": "A new skill: a new language or a craft?",
+"o": [
+"A new language",
+"A craft"
+]
+},
+"es": {
+"p": "Una habilidad nueva: ¿un idioma o una artesanía?",
+"o": [
+"Un idioma",
+"Una artesanía"
+]
+},
+"pt-BR": {
+"p": "Uma habilidade nova: um idioma ou um artesanato?",
+"o": [
+"Um idioma",
+"Um artesanato"
+]
+}
+},
+"tot_gelecek_03": {
+"en": {
+"p": "If we had to move: a one-year trial or a permanent move?",
+"o": [
+"A one-year trial",
+"A permanent move"
+]
+},
+"es": {
+"p": "Si tuviéramos que mudarnos: ¿un año de prueba o para siempre?",
+"o": [
+"Un año de prueba",
+"Para siempre"
+]
+},
+"pt-BR": {
+"p": "Se precisasse mudar: um ano de teste ou mudança definitiva?",
+"o": [
+"Um ano de teste",
+"Definitiva"
+]
+}
+},
+"tot_gelecek_04": {
+"en": {
+"p": "Your dream home: a small garden or a big balcony?",
+"o": [
+"A small garden",
+"A big balcony"
+]
+},
+"es": {
+"p": "La casa de tus sueños: ¿un jardín chico o un balcón grande?",
+"o": [
+"Jardín chico",
+"Balcón grande"
+]
+},
+"pt-BR": {
+"p": "A casa dos sonhos: um quintalzinho ou uma varanda grande?",
+"o": [
+"Quintalzinho",
+"Varanda grande"
+]
+}
+},
+"tot_gelecek_05": {
+"en": {
+"p": "Travel: one long trip or several short ones?",
+"o": [
+"One long trip",
+"Several short trips"
+]
+},
+"es": {
+"p": "Viajes: ¿uno largo o varios cortos?",
+"o": [
+"Uno largo",
+"Varios cortos"
+]
+},
+"pt-BR": {
+"p": "Viagens: uma longa ou várias curtas?",
+"o": [
+"Uma longa",
+"Várias curtas"
+]
+}
+},
+"tot_gelecek_06": {
+"en": {
+"p": "Something new to do: a joint project or separate interests?",
+"o": [
+"A joint project",
+"Separate interests"
+]
+},
+"es": {
+"p": "Algo nuevo: ¿un proyecto juntos o intereses por separado?",
+"o": [
+"Proyecto juntos",
+"Intereses separados"
+]
+},
+"pt-BR": {
+"p": "Algo novo: um projeto juntos ou interesses separados?",
+"o": [
+"Projeto juntos",
+"Interesses separados"
+]
+}
+},
+"tot_gelecek_07": {
+"en": {
+"p": "Where you live: walk everywhere or good public transport?",
+"o": [
+"Walk everywhere",
+"Good public transport"
+]
+},
+"es": {
+"p": "Donde vivas: ¿ir caminando a todos lados o buen transporte público?",
+"o": [
+"Caminando a todos lados",
+"Buen transporte público"
+]
+},
+"pt-BR": {
+"p": "Onde morar: ir a pé pra tudo ou bom transporte público?",
+"o": [
+"A pé pra tudo",
+"Bom transporte público"
+]
+}
+},
+"tot_gelecek_08": {
+"en": {
+"p": "Daily life: a flexible schedule or a fixed routine?",
+"o": [
+"Flexible schedule",
+"Fixed routine"
+]
+},
+"es": {
+"p": "El día a día: ¿horario flexible o rutina fija?",
+"o": [
+"Horario flexible",
+"Rutina fija"
+]
+},
+"pt-BR": {
+"p": "O dia a dia: agenda flexível ou rotina fixa?",
+"o": [
+"Agenda flexível",
+"Rotina fixa"
+]
+}
+},
+"wyr_gelecek_01": {
+"es": {
+"p": "¿Dónde preferirías vivir en el futuro?",
+"o": [
+"En una ciudad grande y movida",
+"En un pueblo tranquilo"
+]
+},
+"pt-BR": {
+"p": "Onde você preferiria morar no futuro?",
+"o": [
+"Numa cidade grande e agitada",
+"Numa cidade pequena e tranquila"
+]
+}
+},
+"wyr_gelecek_02": {
+"es": {
+"p": "Para la jubilación, ¿qué elegirías?",
+"o": [
+"Jubilarme temprano, con una vida modesta",
+"Jubilarme tarde, con una vida cómoda"
+]
+},
+"pt-BR": {
+"p": "Pra aposentadoria, o que escolheria?",
+"o": [
+"Me aposentar cedo, vida modesta",
+"Me aposentar tarde, vida confortável"
+]
+}
+},
+"wyr_gelecek_03": {
+"es": {
+"p": "Algún día, ¿qué preferirías?",
+"o": [
+"Construir nuestra propia casa",
+"Recorrer el mundo"
+]
+},
+"pt-BR": {
+"p": "Um dia, o que preferiria?",
+"o": [
+"Construir nossa própria casa",
+"Rodar o mundo"
+]
+}
+},
+"wyr_gelecek_04": {
+"es": {
+"p": "Con el futuro, ¿qué va más contigo?",
+"o": [
+"Planear todo de antemano",
+"Dejar que la vida nos sorprenda"
+]
+},
+"pt-BR": {
+"p": "Sobre o futuro, o que é mais você?",
+"o": [
+"Planejar tudo antes",
+"Deixar a vida surpreender"
+]
+}
+},
+"wyr_gelecek_05": {
+"es": {
+"p": "Para los próximos cinco años, ¿qué eliges?",
+"o": [
+"Empezar de cero en una ciudad nueva",
+"Echar raíces donde estamos"
+]
+},
+"pt-BR": {
+"p": "Pros próximos cinco anos, qual?",
+"o": [
+"Recomeçar numa cidade nova",
+"Criar raízes onde estamos"
+]
+}
+},
+"wyr_gelecek_06": {
+"es": {
+"p": "Si probaras una rutina nueva por un año, ¿cuál?",
+"o": [
+"Misma ciudad, una actividad nueva",
+"Ciudad nueva, el trabajo que conozco"
+],
+"fu": "¿Qué te gustaría saber al final de esa prueba?"
+},
+"pt-BR": {
+"p": "Se testasse uma rotina nova por um ano, qual?",
+"o": [
+"Mesma cidade, uma atividade nova",
+"Cidade nova, o trabalho que conheço"
+],
+"fu": "O que você gostaria de saber no fim desse teste?"
+}
+},
+"wyr_gelecek_07": {
+"es": {
+"p": "Para moverte en el futuro, ¿qué prefieres?",
+"o": [
+"Poder ir caminando a todos lados",
+"Poder viajar lejos fácilmente"
+]
+},
+"pt-BR": {
+"p": "Pra se locomover no futuro, qual?",
+"o": [
+"Ir a pé pra tudo",
+"Viajar longe com facilidade"
+]
+}
+},
+"tot_iletisim_01": {
+"es": {
+"p": "¿Escribir o hablar?",
+"o": [
+"Escribir",
+"Hablar"
+]
+},
+"pt-BR": {
+"p": "Escrever ou falar?",
+"o": [
+"Escrever",
+"Falar"
+]
+}
+},
+"tot_iletisim_02": {
+"es": {
+"p": "Cuando algo anda mal: ¿enseguida o al día siguiente?",
+"o": [
+"Enseguida",
+"Al día siguiente"
+]
+},
+"pt-BR": {
+"p": "Quando algo está errado: na hora ou no dia seguinte?",
+"o": [
+"Na hora",
+"No dia seguinte"
+]
+}
+},
+"tot_iletisim_03": {
+"es": {
+"p": "¿Escuchar o contar?",
+"o": [
+"Escuchar",
+"Contar"
+]
+},
+"pt-BR": {
+"p": "Ouvir ou contar?",
+"o": [
+"Ouvir",
+"Contar"
+]
+}
+},
+"tot_iletisim_04": {
+"es": {
+"p": "Al contar algo que te preocupa: ¿con un ejemplo o directo al punto?",
+"o": [
+"Con un ejemplo",
+"Directo al punto"
+]
+},
+"pt-BR": {
+"p": "Contando uma preocupação: com um exemplo ou direto ao ponto?",
+"o": [
+"Com um exemplo",
+"Direto ao ponto"
+]
+}
+},
+"tot_iletisim_05": {
+"es": {
+"p": "Después de una discusión: ¿un abrazo o una charla?",
+"o": [
+"Un abrazo",
+"Una charla"
+]
+},
+"pt-BR": {
+"p": "Depois de uma discussão: um abraço ou uma conversa?",
+"o": [
+"Um abraço",
+"Uma conversa"
+]
+}
+},
+"tot_iletisim_06": {
+"es": {
+"p": "¿Por teléfono o cara a cara?",
+"o": [
+"Por teléfono",
+"Cara a cara"
+]
+},
+"pt-BR": {
+"p": "Por telefone ou pessoalmente?",
+"o": [
+"Telefone",
+"Pessoalmente"
+]
+}
+},
+"tot_iletisim_07": {
+"es": {
+"p": "¿Mensajes largos o cortos?",
+"o": [
+"Largos",
+"Cortos"
+]
+},
+"pt-BR": {
+"p": "Mensagens longas ou curtas?",
+"o": [
+"Longas",
+"Curtas"
+]
+}
+},
+"tot_iletisim_08": {
+"es": {
+"p": "En momentos tensos: ¿humor o seriedad?",
+"o": [
+"Humor",
+"Seriedad"
+]
+},
+"pt-BR": {
+"p": "Em momentos tensos: humor ou seriedade?",
+"o": [
+"Humor",
+"Seriedade"
+]
+}
+},
+"tot_iletisim_09": {
+"es": {
+"p": "Después de una disculpa: ¿una charla o un pequeño gesto?",
+"o": [
+"Una charla",
+"Un pequeño gesto"
+]
+},
+"pt-BR": {
+"p": "Depois de um pedido de desculpas: uma conversa ou um pequeno gesto?",
+"o": [
+"Uma conversa",
+"Um pequeno gesto"
+]
+}
+},
+"wyr_iletisim_01": {
+"es": {
+"p": "Cuando algo anda mal entre nosotros, ¿qué prefieres?",
+"o": [
+"Hablemos enseguida",
+"Démosle un poco de tiempo"
+]
+},
+"pt-BR": {
+"p": "Quando algo está errado entre nós, qual?",
+"o": [
+"Vamos conversar na hora",
+"Vamos dar um tempo antes"
+]
+}
+},
+"wyr_iletisim_02": {
+"en": {
+"p": "When you ask me a hard question, what would you rather hear?",
+"o": [
+"My first thought",
+"An answer after some thought"
+]
+},
+"es": {
+"p": "Cuando me haces una pregunta difícil, ¿qué preferirías escuchar?",
+"o": [
+"Lo primero que se me ocurre",
+"Una respuesta pensada"
+]
+},
+"pt-BR": {
+"p": "Quando você me faz uma pergunta difícil, o que prefere ouvir?",
+"o": [
+"O que me vem primeiro",
+"Uma resposta pensada"
+]
+}
+},
+"wyr_iletisim_03": {
+"es": {
+"p": "¿Cómo preferirías escuchar algo importante?",
+"o": [
+"Cara a cara",
+"Primero por escrito, después cara a cara"
+]
+},
+"pt-BR": {
+"p": "Como você preferiria ouvir algo importante?",
+"o": [
+"Pessoalmente",
+"Primeiro por escrito, depois pessoalmente"
+]
+}
+},
+"wyr_iletisim_04": {
+"es": {
+"p": "En una discusión, ¿qué importa más?",
+"o": [
+"Lo que se dice",
+"Cómo se dice"
+]
+},
+"pt-BR": {
+"p": "Numa discussão, o que importa mais?",
+"o": [
+"O que é dito",
+"Como é dito"
+]
+}
+},
+"wyr_iletisim_05": {
+"es": {
+"p": "Al final del día, ¿qué prefieres?",
+"o": [
+"Contar mi día con todos los detalles",
+"Un resumen corto y después un poco de silencio"
+]
+},
+"pt-BR": {
+"p": "No fim do dia, qual?",
+"o": [
+"Contar meu dia em todos os detalhes",
+"Um resumo curto e depois um pouco de silêncio"
+]
+}
+},
+"wyr_iletisim_06": {
+"es": {
+"p": "¿Dónde tenemos una charla importante?",
+"o": [
+"Caminando",
+"Sentados tomando algo"
+]
+},
+"pt-BR": {
+"p": "Onde a gente tem uma conversa importante?",
+"o": [
+"Caminhando",
+"Sentados tomando um café"
+]
+}
+},
+"wyr_iletisim_07": {
+"es": {
+"p": "Para no olvidar el tema, ¿qué hacemos?",
+"o": [
+"Dejar una nota corta",
+"Fijar una hora para hablar"
+]
+},
+"pt-BR": {
+"p": "Pra não esquecer o assunto, qual?",
+"o": [
+"Deixar uma anotação curta",
+"Marcar uma hora pra conversar"
+]
+}
+},
+"tot_kariyer_01": {
+"en": {
+"p": "When you work or study: quiet or music?",
+"o": [
+"Quiet",
+"Music"
+]
+},
+"es": {
+"p": "Al trabajar o estudiar: ¿silencio o música?",
+"o": [
+"Silencio",
+"Música"
+]
+},
+"pt-BR": {
+"p": "Trabalhando ou estudando: silêncio ou música?",
+"o": [
+"Silêncio",
+"Música"
+]
+}
+},
+"tot_kariyer_02": {
+"en": {
+"p": "Learning something new: morning or evening?",
+"o": [
+"Morning",
+"Evening"
+]
+},
+"es": {
+"p": "Para aprender algo nuevo: ¿mañana o noche?",
+"o": [
+"Mañana",
+"Noche"
+]
+},
+"pt-BR": {
+"p": "Pra aprender algo novo: manhã ou noite?",
+"o": [
+"Manhã",
+"Noite"
+]
+}
+},
+"tot_kariyer_03": {
+"en": {
+"p": "Taking notes: paper or phone?",
+"o": [
+"Paper",
+"Phone"
+]
+},
+"es": {
+"p": "Para tomar notas: ¿papel o teléfono?",
+"o": [
+"Papel",
+"Teléfono"
+]
+},
+"pt-BR": {
+"p": "Pra anotar: papel ou celular?",
+"o": [
+"Papel",
+"Celular"
+]
+}
+},
+"tot_kariyer_04": {
+"en": {
+"p": "Breaks: one long break or several short ones?",
+"o": [
+"One long break",
+"Several short breaks"
+]
+},
+"es": {
+"p": "Descansos: ¿uno largo o varios cortos?",
+"o": [
+"Uno largo",
+"Varios cortos"
+]
+},
+"pt-BR": {
+"p": "Pausas: uma longa ou várias curtas?",
+"o": [
+"Uma longa",
+"Várias curtas"
+]
+}
+},
+"tot_kariyer_05": {
+"en": {
+"p": "Studying: at home or at a library?",
+"o": [
+"At home",
+"At a library"
+]
+},
+"es": {
+"p": "Para estudiar: ¿en casa o en una biblioteca?",
+"o": [
+"En casa",
+"En una biblioteca"
+]
+},
+"pt-BR": {
+"p": "Pra estudar: em casa ou na biblioteca?",
+"o": [
+"Em casa",
+"Na biblioteca"
+]
+}
+},
+"tot_kariyer_06": {
+"en": {
+"p": "Starting work: the easy task first or the hard one?",
+"o": [
+"Easy task first",
+"Hard task first"
+]
+},
+"es": {
+"p": "Al empezar: ¿primero lo fácil o lo difícil?",
+"o": [
+"Primero lo fácil",
+"Primero lo difícil"
+]
+},
+"pt-BR": {
+"p": "Ao começar: primeiro o fácil ou o difícil?",
+"o": [
+"Primeiro o fácil",
+"Primeiro o difícil"
+]
+}
+},
+"tot_kariyer_07": {
+"en": {
+"p": "Developing an idea: by writing or by talking?",
+"o": [
+"By writing",
+"By talking"
+]
+},
+"es": {
+"p": "Para desarrollar una idea: ¿escribiendo o hablando?",
+"o": [
+"Escribiendo",
+"Hablando"
+]
+},
+"pt-BR": {
+"p": "Pra desenvolver uma ideia: escrevendo ou falando?",
+"o": [
+"Escrevendo",
+"Falando"
+]
+}
+},
+"tot_kariyer_08": {
+"en": {
+"p": "Learning: with a small group or on your own?",
+"o": [
+"With a small group",
+"On my own"
+]
+},
+"es": {
+"p": "Para aprender: ¿en grupo chico o por tu cuenta?",
+"o": [
+"En grupo chico",
+"Por mi cuenta"
+]
+},
+"pt-BR": {
+"p": "Pra aprender: em grupo pequeno ou sozinho?",
+"o": [
+"Em grupo pequeno",
+"Sozinho"
+]
+}
+},
+"wyr_kariyer_01": {
+"es": {
+"p": "En tu vida laboral, ¿qué elegirías?",
+"o": [
+"Un trabajo que amas pero paga poco",
+"Un trabajo que no te encanta pero paga bien"
+]
+},
+"pt-BR": {
+"p": "Na vida profissional, o que escolheria?",
+"o": [
+"Um trabalho que você ama mas paga pouco",
+"Um trabalho que não ama mas paga bem"
+]
+}
+},
+"wyr_kariyer_02": {
+"es": {
+"p": "Como forma de trabajo, ¿qué prefieres?",
+"o": [
+"Trabajar desde casa",
+"Trabajar en la oficina, con gente"
+]
+},
+"pt-BR": {
+"p": "Como jeito de trabalhar, qual?",
+"o": [
+"Home office",
+"No escritório, com gente"
+]
+}
+}
+}

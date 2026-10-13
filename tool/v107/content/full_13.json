@@ -1,0 +1,1186 @@
+{
+"wwyd_kariyer_05": {
+"es": {
+"p": "Un compañero presentó tu idea como si fuera suya. ¿Qué haces?",
+"o": [
+"Lo corrijo ahí mismo en la reunión",
+"Hablo con él a solas después",
+"Se lo cuento a mi jefe",
+"Esta vez lo dejo pasar, pero tomo nota"
+]
+},
+"pt-BR": {
+"p": "Um colega apresentou sua ideia como se fosse dele. O que faz?",
+"o": [
+"Corrijo na hora, na reunião",
+"Converso a sós com ele depois",
+"Conto pro meu gestor",
+"Deixo passar dessa vez, mas anoto"
+]
+}
+},
+"wwyd_kariyer_06": {
+"en": {
+"p": "Your partner has a deadline to meet, and your evening is free. What do you do?",
+"o": [
+"Message to suggest a short break",
+"Make my own plans",
+"Take care of dinner"
+]
+},
+"es": {
+"p": "Tu pareja tiene una entrega y tú tienes la noche libre. ¿Qué haces?",
+"o": [
+"Le escribo para proponer una pausa corta",
+"Me armo mi propio plan",
+"Me encargo de la cena"
+]
+},
+"pt-BR": {
+"p": "Seu par tem um prazo pra cumprir e sua noite está livre. O que faz?",
+"o": [
+"Mando mensagem propondo uma pausa curta",
+"Faço meus próprios planos",
+"Cuido do jantar"
+]
+}
+},
+"wwyd_kariyer_07": {
+"es": {
+"p": "Tu semana de exámenes coincide con un viaje que pensaban hacer. ¿Qué haces?",
+"o": [
+"Propongo un recorrido más corto",
+"Lo planeo para después de los exámenes",
+"Defino bien mis horarios de estudio"
+]
+},
+"pt-BR": {
+"p": "Sua semana de provas bate com uma viagem que vocês planejavam. O que faz?",
+"o": [
+"Sugiro um roteiro mais curto",
+"Planejo pra depois das provas",
+"Defino bem meus horários de estudo"
+]
+}
+},
+"wwyd_kariyer_08": {
+"es": {
+"p": "Saliste temprano del trabajo pero tu pareja está ocupada. ¿Qué haces?",
+"o": [
+"Le dedico tiempo a algo mío",
+"Propongo un plan corto para más tarde",
+"Me veo con un amigo"
+]
+},
+"pt-BR": {
+"p": "Você saiu cedo do trabalho, mas seu par está ocupado. O que faz?",
+"o": [
+"Dedico tempo a algo meu",
+"Sugiro um programa curto mais tarde",
+"Encontro um amigo"
+]
+}
+},
+"k_ka_wwyd_01": {
+"es": {
+"p": "Si la familia de tu pareja no te aceptara, ¿qué harías?",
+"o": [
+"Le doy tiempo y tengo paciencia",
+"Primero lo hablo con mi pareja",
+"Intento hablar abiertamente con ellos",
+"Mantengo distancia"
+]
+},
+"pt-BR": {
+"p": "Se a família do seu par não te aceitasse, o que faria?",
+"o": [
+"Dou tempo e tenho paciência",
+"Converso primeiro com meu par",
+"Tento conversar abertamente com eles",
+"Mantenho distância"
+]
+}
+},
+"k_ka_wwyd_02": {
+"es": {
+"p": "Si la familia de tu pareja te pidiera cambiar tu estilo de vida, ¿qué harías?",
+"o": [
+"Intento entender a qué se refieren",
+"Digo mi límite con amabilidad pero claro",
+"Primero pregunto qué piensa mi pareja",
+"Cedo en lo chico, no en lo importante"
+]
+},
+"pt-BR": {
+"p": "Se a família do seu par pedisse pra você mudar seu estilo de vida, o que faria?",
+"o": [
+"Tento entender o que querem dizer",
+"Digo meu limite com gentileza, mas claro",
+"Pergunto antes o que meu par pensa",
+"Cedo no pequeno, não no importante"
+]
+}
+},
+"k_ka_wwyd_04": {
+"es": {
+"p": "Publicaron una foto de ustedes en el grupo familiar y llueven los comentarios. ¿Qué haces?",
+"o": [
+"Lo esquivo con un emoji riéndose",
+"Agradezco y me sumo a la charla",
+"Consulto con mi pareja y pido que la borren",
+"No escribo nada"
+]
+},
+"pt-BR": {
+"p": "Postaram uma foto de vocês no grupo da família e choveram comentários. O que faz?",
+"o": [
+"Desvio com um emoji rindo",
+"Agradeço e entro na conversa",
+"Falo com meu par e peço pra apagar",
+"Não escrevo nada"
+]
+}
+},
+"k_ka_wwyd_05": {
+"es": {
+"p": "Alguien de la familia de tu pareja usó la llave de repuesto, vino sin avisar y ordenó su casa. ¿Qué haces?",
+"o": [
+"Agradezco y no hago drama",
+"Primero hablo con mi pareja",
+"Pido con amabilidad que avisen antes",
+"Saco el tema de la llave"
+]
+},
+"pt-BR": {
+"p": "Alguém da família do seu par usou a chave reserva, veio sem avisar e arrumou a casa de vocês. O que faz?",
+"o": [
+"Agradeço e não faço caso",
+"Converso com meu par primeiro",
+"Peço com gentileza que avisem antes",
+"Levanto a questão da chave"
+]
+}
+},
+"k_ka_wwyd_06": {
+"es": {
+"p": "Tu familia los espera todos los domingos; tu pareja cree que con unas veces al mes alcanza. ¿Qué haces?",
+"o": [
+"Propongo algo intermedio",
+"Le explico yo la situación a mi familia",
+"Algunos domingos voy solo",
+"Intento convencer a mi pareja"
+]
+},
+"pt-BR": {
+"p": "Sua família espera vocês todo domingo; seu par acha que algumas vezes por mês basta. O que faz?",
+"o": [
+"Proponho um meio-termo",
+"Eu mesmo explico pra minha família",
+"Alguns domingos vou sozinho",
+"Tento convencer meu par"
+]
+}
+},
+"k_ka_wwyd_07": {
+"en": {
+"p": "At the dinner where your families meet, things get tense over a topic. What do you do?",
+"o": [
+"Change the subject right away",
+"Move on to coffee and dessert",
+"Lighten the mood with a joke",
+"Stay out of it and let them sort it out"
+]
+},
+"es": {
+"p": "En la cena donde se conocen las familias, un tema tensa el ambiente. ¿Qué haces?",
+"o": [
+"Cambio de tema enseguida",
+"Paso al café y al postre",
+"Aflojo el clima con un chiste",
+"No me meto, que lo resuelvan ellos"
+]
+},
+"pt-BR": {
+"p": "No jantar em que as famílias se conhecem, um assunto deixa o clima tenso. O que faz?",
+"o": [
+"Mudo de assunto na hora",
+"Passo pro cafezinho e a sobremesa",
+"Alivio o clima com uma piada",
+"Não me meto, eles que resolvam"
+]
+}
+},
+"k_ka_wwyd_08": {
+"es": {
+"p": "En cada comida familiar alguien pregunta «¿Y para cuándo?»: compromiso, casamiento, hijos… ¿Qué haces?",
+"o": [
+"Me río y cambio de tema",
+"Digo «cuando llegue el momento» y sigo",
+"Digo que es una decisión nuestra",
+"Acuerdo una respuesta con mi pareja"
+]
+},
+"pt-BR": {
+"p": "Em todo almoço de família alguém pergunta “E aí, pra quando?”: noivado, casamento, filhos… O que faz?",
+"o": [
+"Dou risada e mudo de assunto",
+"Digo “quando chegar a hora” e sigo",
+"Digo que a decisão é nossa",
+"Combino uma resposta com meu par"
+]
+}
+},
+"k_ka_wwyd_09": {
+"es": {
+"p": "El hermano de tu pareja quiere quedarse unas semanas en su casa. ¿Qué haces?",
+"o": [
+"Digo que sí con gusto",
+"Aclaro desde el principio por cuánto tiempo",
+"Primero lo hablo a solas con mi pareja",
+"Acepto por un tiempo más corto"
+]
+},
+"pt-BR": {
+"p": "O irmão do seu par quer ficar algumas semanas na casa de vocês. O que faz?",
+"o": [
+"Aceito com prazer",
+"Combino o prazo desde o início",
+"Converso a sós com meu par antes",
+"Aceito por menos tempo"
+]
+}
+},
+"k_ka_wwyd_10": {
+"es": {
+"p": "En la familia de tu pareja nadie come hasta que estén todos sentados, y tú ya diste un bocado. ¿Qué haces?",
+"o": [
+"Me río y pido disculpas",
+"Espero como si nada",
+"Bromeo con que en mi casa era así",
+"Después le pregunto a mi pareja por otras reglas"
+]
+},
+"pt-BR": {
+"p": "Na família do seu par ninguém come até todos sentarem, e você já deu uma garfada. O que faz?",
+"o": [
+"Dou risada e peço desculpa",
+"Espero como se nada tivesse acontecido",
+"Brinco que lá em casa era assim",
+"Depois pergunto pro meu par sobre outras regras"
+]
+}
+},
+"k_ka_wwyd_12": {
+"es": {
+"p": "Una familia se enteró primero de su buena noticia y la otra se ofendió. ¿Qué haces?",
+"o": [
+"Llamo y arreglo las cosas",
+"Explico que no fue a propósito",
+"Digo que la próxima avisamos a las dos a la vez",
+"No lo agrando, ya pasará"
+]
+},
+"pt-BR": {
+"p": "Uma família soube da boa notícia primeiro e a outra ficou chateada. O que faz?",
+"o": [
+"Ligo e faço as pazes",
+"Explico que não foi de propósito",
+"Digo que da próxima contamos pras duas juntas",
+"Não faço caso, vai passar"
+]
+}
+},
+"k_ka_wwyd_13": {
+"es": {
+"p": "El papá de tu pareja casi no te habla y siempre responde corto. ¿Qué haces?",
+"o": [
+"Busco un interés en común",
+"No fuerzo, le doy tiempo",
+"Le pregunto a mi pareja cómo es él",
+"Yo también mantengo distancia"
+]
+},
+"pt-BR": {
+"p": "O pai do seu par quase não fala com você e sempre responde curto. O que faz?",
+"o": [
+"Procuro um interesse em comum",
+"Não forço, deixo o tempo agir",
+"Pergunto pro meu par como ele é",
+"Também mantenho distância"
+]
+}
+},
+"k_ka_wwyd_14": {
+"es": {
+"p": "Tu pareja cree que una tradición de tu familia que amas es «innecesaria». ¿Qué haces?",
+"o": [
+"Le explico por qué me importa",
+"Le pido que la pruebe conmigo una vez",
+"La sigo haciendo por mi cuenta",
+"Busco un punto medio"
+]
+},
+"pt-BR": {
+"p": "Seu par acha “desnecessária” uma tradição da sua família que você ama. O que faz?",
+"o": [
+"Explico por que importa pra mim",
+"Peço pra experimentar comigo uma vez",
+"Continuo sozinho",
+"Procuro um meio-termo"
+]
+}
+},
+"v105_sy_kayin_aile_01": {
+"_tr": true
+},
+"v105_sy_kayin_aile_02": {
+"en": {
+"p": "At dinner with your partner's mum, a dish you don't like is served. What do you do?",
+"o": [
+"Taste it and compliment it",
+"Politely take a small portion",
+"Slip it to my partner",
+"Say so openly"
+]
+},
+"es": {
+"p": "En una comida con tu suegra sirven algo que no te gusta. ¿Qué haces?",
+"o": [
+"Lo pruebo y lo elogio",
+"Me sirvo poquito con amabilidad",
+"Se lo paso a escondidas a mi pareja",
+"Lo digo abiertamente"
+]
+},
+"pt-BR": {
+"p": "Num almoço com a sogra, servem algo que você não gosta. O que faz?",
+"o": [
+"Provo e elogio",
+"Pego pouquinho com educação",
+"Passo escondido pro meu par",
+"Falo abertamente"
+]
+}
+},
+"v105_sy_kayin_aile_03": {
+"en": {
+"p": "Your family wants to add 80 people you don't know to the wedding list. What do you do?",
+"o": [
+"Show the budget and talk it through",
+"Agree, it only happens once",
+"Set a shared limit with my partner",
+"Insist on a small wedding"
+]
+},
+"es": {
+"p": "Tu familia quiere sumar a la lista de casamiento 80 personas que no conoces. ¿Qué haces?",
+"o": [
+"Muestro el presupuesto y lo hablamos",
+"Acepto, es una sola vez",
+"Ponemos un límite junto con mi pareja",
+"Insisto en una fiesta chica"
+]
+},
+"pt-BR": {
+"p": "Sua família quer incluir na lista do casamento 80 pessoas que você não conhece. O que faz?",
+"o": [
+"Mostro o orçamento e conversamos",
+"Aceito, é uma vez só",
+"Definimos um limite junto com meu par",
+"Insisto num casamento pequeno"
+]
+}
+},
+"v105_sy_kayin_aile_04": {
+"en": {
+"p": "Your partner's family drops by unannounced and the place is a mess. What do you do?",
+"o": [
+"Laugh and let them in",
+"Ask for five minutes",
+"Let my partner handle it",
+"Suggest meeting outside"
+]
+},
+"es": {
+"p": "La familia de tu pareja cae sin avisar y la casa está desordenada. ¿Qué haces?",
+"o": [
+"Los hago pasar riéndome",
+"Pido cinco minutos",
+"Dejo que mi pareja lo resuelva",
+"Propongo vernos afuera"
+]
+},
+"pt-BR": {
+"p": "A família do seu par aparece sem avisar e a casa está bagunçada. O que faz?",
+"o": [
+"Recebo rindo",
+"Peço cinco minutos",
+"Deixo meu par resolver",
+"Sugiro a gente se encontrar fora"
+]
+}
+},
+"v105_sy_kayin_aile_05": {
+"en": {
+"p": "Your family keeps asking about your weekend plans in the family group. What do you do?",
+"o": [
+"Reply short and sweet in the group",
+"Agree on a shared answer with my partner",
+"Sometimes don't share plans at all",
+"Keep one weekend entirely for us"
+]
+},
+"es": {
+"p": "Tu familia pregunta todo el tiempo por sus planes del finde en el grupo. ¿Qué haces?",
+"o": [
+"Respondo corto y simpático en el grupo",
+"Acordamos una respuesta con mi pareja",
+"A veces no comparto ningún plan",
+"Reservamos un fin de semana entero para nosotros"
+]
+},
+"pt-BR": {
+"p": "Sua família vive perguntando dos planos do fim de semana no grupo. O que faz?",
+"o": [
+"Respondo curto e simpático no grupo",
+"Combinamos uma resposta com meu par",
+"Às vezes não conto plano nenhum",
+"Reservamos um fim de semana inteiro pra nós"
+]
+}
+},
+"v105_sy_kayin_aile_06": {
+"en": {
+"p": "Your partner's dad keeps giving you advice about your career. What do you do?",
+"o": [
+"Listen, then do it my way",
+"Thank him and change the subject",
+"Ask his opinion; he'll like that",
+"Ask my partner for support"
+]
+},
+"es": {
+"p": "Tu suegro te da consejos todo el tiempo sobre tu trabajo. ¿Qué haces?",
+"o": [
+"Escucho y hago lo que creo",
+"Agradezco y cambio de tema",
+"Le pido su opinión, le va a gustar",
+"Le pido apoyo a mi pareja"
+]
+},
+"pt-BR": {
+"p": "Seu sogro vive dando conselhos sobre sua carreira. O que faz?",
+"o": [
+"Escuto e faço do meu jeito",
+"Agradeço e mudo de assunto",
+"Peço a opinião dele, ele vai gostar",
+"Peço apoio pro meu par"
+]
+}
+},
+"wwyd_kiskanclik_01": {
+"es": {
+"p": "El ex de tu pareja le escribió. ¿Qué haces?",
+"o": [
+"Me da curiosidad y pregunto",
+"Escucho si me lo cuenta",
+"No me importa nada",
+"Me pica un poco, pero no lo muestro"
+]
+},
+"pt-BR": {
+"p": "O ex do seu par mandou mensagem. O que faz?",
+"o": [
+"Fico curioso e pergunto",
+"Escuto se ele contar",
+"Não ligo nem um pouco",
+"Dá uma pontada, mas não demonstro"
+]
+}
+},
+"wwyd_kiskanclik_02": {
+"es": {
+"p": "En una fiesta, alguien lleva un rato largo charlando con tu pareja. ¿Qué haces?",
+"o": [
+"Me acerco y me sumo a la charla",
+"Sigo con mi propia charla",
+"Cuando nos miramos, sonrío",
+"Lo cargo en el camino de vuelta"
+]
+},
+"pt-BR": {
+"p": "Numa festa, alguém está há tempos conversando com seu par. O que faz?",
+"o": [
+"Chego junto e entro na conversa",
+"Continuo na minha conversa",
+"Quando a gente se olha, sorrio",
+"Zoo ele no caminho de volta"
+]
+}
+},
+"wwyd_kiskanclik_03": {
+"es": {
+"p": "El teléfono de tu pareja no para de vibrar y no dice quién es. ¿Qué haces?",
+"o": [
+"Pregunto quién es",
+"Me da curiosidad pero no pregunto",
+"Sigo con lo mío",
+"Pregunto si es un día cargado"
+]
+},
+"pt-BR": {
+"p": "O celular do seu par não para de vibrar e ele não diz quem é. O que faz?",
+"o": [
+"Pergunto quem é",
+"Fico curioso mas não pergunto",
+"Continuo no que estou fazendo",
+"Pergunto se o dia está corrido"
+]
+}
+},
+"wwyd_kiskanclik_04": {
+"es": {
+"p": "Te das cuenta de que sientes celos. ¿Qué haces?",
+"o": [
+"Lo digo enseguida",
+"Primero me calmo solo",
+"Lo saco medio en broma",
+"Espero que se pase"
+]
+},
+"pt-BR": {
+"p": "Você percebe que está com ciúme. O que faz?",
+"o": [
+"Falo na hora",
+"Primeiro me acalmo sozinho",
+"Falo meio brincando",
+"Espero passar"
+]
+}
+},
+"wwyd_kiskanclik_05": {
+"es": {
+"p": "Tu pareja hizo un amigo muy cercano en su nuevo trabajo. ¿Qué haces?",
+"o": [
+"Pido conocerlo",
+"Me alegro, ¡qué bueno!",
+"Hago algunas preguntas",
+"Yo también me hago amigos nuevos"
+]
+},
+"pt-BR": {
+"p": "Seu par fez um amigo muito próximo no trabalho novo. O que faz?",
+"o": [
+"Peço pra conhecer",
+"Fico feliz, que bom!",
+"Faço algumas perguntas",
+"Também vou fazer amigos novos"
+]
+}
+},
+"wwyd_kiskanclik_06": {
+"es": {
+"p": "Una foto vieja tuya volvió a aparecer en redes. ¿Qué haces?",
+"o": [
+"La dejo como está",
+"La archivo",
+"Le cuento a mi pareja la historia"
+]
+},
+"pt-BR": {
+"p": "Uma foto antiga sua reapareceu nas redes. O que faz?",
+"o": [
+"Deixo como está",
+"Arquivo",
+"Conto a história pro meu par"
+]
+}
+},
+"wwyd_kiskanclik_07": {
+"es": {
+"p": "No entendiste un chiste interno del grupo de amigos de tu pareja. ¿Qué haces?",
+"o": [
+"Pregunto la historia",
+"Después le pregunto a mi pareja",
+"Vuelvo a mi charla"
+]
+},
+"pt-BR": {
+"p": "Você não entendeu uma piada interna da turma do seu par. O que faz?",
+"o": [
+"Pergunto a história",
+"Pergunto pro meu par depois",
+"Volto pra minha conversa"
+]
+}
+},
+"wwyd_kiskanclik_08": {
+"es": {
+"p": "Tu mensaje no tuvo respuesta, pero tu pareja te mandó un video. ¿Qué haces?",
+"o": [
+"Le recuerdo mi mensaje, cortito",
+"Respondo al video",
+"Espero a hablarlo a la noche"
+],
+"fu": "¿Qué parte del mensaje original te importaba?"
+},
+"pt-BR": {
+"p": "Sua mensagem ficou sem resposta, mas seu par mandou um vídeo. O que faz?",
+"o": [
+"Lembro rapidinho da minha mensagem",
+"Respondo o vídeo",
+"Espero pra conversar à noite"
+],
+"fu": "Que parte da mensagem original importava pra você?"
+}
+},
+"wwyd_para_01": {
+"es": {
+"p": "La actividad que eligieron se pasa de tu presupuesto. ¿Qué haces?",
+"o": [
+"Busco una opción más barata",
+"Pregunto si podemos postergarla",
+"Este mes recorto otro gasto"
+],
+"fu": "Al buscar un plan más barato, ¿qué te gustaría conservar?"
+},
+"pt-BR": {
+"p": "O programa que vocês escolheram estoura seu orçamento. O que faz?",
+"o": [
+"Procuro uma opção mais em conta",
+"Pergunto se dá pra adiar",
+"Corto outro gasto este mês"
+],
+"fu": "Procurando um plano mais barato, o que você gostaria de manter?"
+}
+},
+"wwyd_para_02": {
+"en": {
+"p": "On holiday you each prioritize different expenses. What do you do?",
+"o": [
+"Compare two different plans",
+"Go over the budget again",
+"Suggest taking turns choosing"
+],
+"fu": "What experience shaped that priority?"
+},
+"es": {
+"p": "En vacaciones cada uno prioriza gastos distintos. ¿Qué haces?",
+"o": [
+"Comparo dos planes distintos",
+"Volvemos a hablar el presupuesto",
+"Propongo elegir por turnos"
+],
+"fu": "¿Qué experiencia formó esa prioridad?"
+},
+"pt-BR": {
+"p": "Nas férias cada um prioriza gastos diferentes. O que faz?",
+"o": [
+"Comparo dois planos diferentes",
+"Revemos o orçamento",
+"Proponho escolher por turnos"
+],
+"fu": "Que experiência formou essa prioridade?"
+}
+},
+"wwyd_para_03": {
+"es": {
+"p": "Aumentó una suscripción que comparten. ¿Qué haces?",
+"o": [
+"Miro cuánto la usamos",
+"Busco alternativas",
+"Propongo pausarla un mes"
+]
+},
+"pt-BR": {
+"p": "Uma assinatura que vocês dividem aumentou. O que faz?",
+"o": [
+"Vejo quanto a gente usa",
+"Procuro alternativas",
+"Proponho pausar um mês"
+]
+}
+},
+"wwyd_para_04": {
+"es": {
+"p": "Sobró algo del presupuesto para comer juntos. ¿Qué haces?",
+"o": [
+"Lo guardo para el próximo plan",
+"Propongo un postre",
+"Lo uso para el transporte"
+]
+},
+"pt-BR": {
+"p": "Sobrou um pouco do orçamento das refeições juntos. O que faz?",
+"o": [
+"Guardo pro próximo programa",
+"Sugiro uma sobremesa",
+"Uso no transporte"
+]
+}
+},
+"wwyd_para_05": {
+"es": {
+"p": "Encontraste una idea de regalo, pero el envío es caro. ¿Qué haces?",
+"o": [
+"Busco algo parecido cerca",
+"Elijo un envío más barato",
+"Busco otra idea chiquita"
+]
+},
+"pt-BR": {
+"p": "Você achou uma ideia de presente, mas o frete é caro. O que faz?",
+"o": [
+"Procuro algo parecido por perto",
+"Escolho uma entrega mais barata",
+"Penso em outra ideia pequena"
+]
+}
+},
+"k_ph_wwyd_01": {
+"es": {
+"p": "Un amigo cercano te pidió prestada una suma grande, sin fecha clara de devolución. ¿Qué haces?",
+"o": [
+"Le doy lo que puedo",
+"Primero lo hablo con mi pareja",
+"Digo que no con amabilidad",
+"Le pido un plan de pago"
+]
+},
+"pt-BR": {
+"p": "Um amigo próximo pediu emprestado um valor alto, sem data certa pra devolver. O que faz?",
+"o": [
+"Empresto o que posso",
+"Converso com meu par antes",
+"Digo não com gentileza",
+"Peço um plano de pagamento"
+]
+}
+},
+"k_ph_wwyd_02": {
+"es": {
+"p": "Un familiar va a sacar un crédito y te pide que seas garante. ¿Qué haces?",
+"o": [
+"No salgo de garante, pero ayudo de otra forma",
+"Primero lo hablo con mi pareja",
+"Averiguo los detalles y decido",
+"Salgo de garante, es familia"
+]
+},
+"pt-BR": {
+"p": "Um parente vai fazer um empréstimo e pede que você seja fiador. O que faz?",
+"o": [
+"Não sou fiador, mas ajudo de outro jeito",
+"Converso com meu par antes",
+"Vejo os detalhes e decido",
+"Sou fiador, é família"
+]
+}
+},
+"k_ph_wwyd_03": {
+"_tr": true
+},
+"k_ph_wwyd_04": {
+"es": {
+"p": "Quieres mandarle plata a tu familia, pero este mes el presupuesto está ajustado. ¿Qué haces?",
+"o": [
+"Recorto mis propios gastos",
+"Lo hablo con mi pareja y decidimos",
+"Este mes mando menos y después completo",
+"Le explico la situación a mi familia"
+]
+},
+"pt-BR": {
+"p": "Você quer mandar dinheiro pra família, mas o orçamento está apertado este mês. O que faz?",
+"o": [
+"Corto meus próprios gastos",
+"Converso com meu par e decidimos",
+"Mando menos agora e completo depois",
+"Explico a situação pra família"
+]
+}
+},
+"k_ph_wwyd_05": {
+"es": {
+"p": "Las dos familias salieron a cenar juntas y, al llegar la cuenta, las dos se apuraron a pagar. ¿Qué haces?",
+"o": [
+"Digo «esta va por nosotros» y pago",
+"Propongo que las familias dividan",
+"Esta vez paga una y la próxima la otra",
+"No me meto, que lo resuelvan los mayores"
+]
+},
+"pt-BR": {
+"p": "As duas famílias saíram pra jantar e, quando chegou a conta, as duas correram pra pagar. O que faz?",
+"o": [
+"Digo “essa é por nossa conta” e pago",
+"Proponho que as famílias dividam",
+"Dessa vez paga uma, da próxima a outra",
+"Não me meto, os mais velhos resolvem"
+]
+}
+},
+"k_ph_wwyd_06": {
+"es": {
+"p": "Tu pareja quiere armar su propio negocio y haría falta parte de los ahorros en común. ¿Qué haces?",
+"o": [
+"Escucho el plan en detalle",
+"Propongo probarlo primero como algo paralelo",
+"Pongo un límite y lo apoyo",
+"Digo que prefiero no tocar los ahorros"
+]
+},
+"pt-BR": {
+"p": "Seu par quer abrir o próprio negócio e precisaria de parte da reserva em comum. O que faz?",
+"o": [
+"Escuto o plano em detalhes",
+"Sugiro testar primeiro em paralelo",
+"Coloco um limite e apoio",
+"Digo que prefiro não mexer na reserva"
+]
+}
+},
+"k_ph_wwyd_07": {
+"es": {
+"p": "El dueño subió el alquiler mucho más de lo que esperabas. ¿Qué haces?",
+"o": [
+"Intento negociar",
+"Empiezo a buscar algo más barato",
+"Recorto en otro lado y me quedo",
+"Empiezo a hacer cuentas para comprar"
+]
+},
+"pt-BR": {
+"p": "O proprietário aumentou o aluguel muito mais do que você esperava. O que faz?",
+"o": [
+"Tento negociar",
+"Começo a procurar algo mais barato",
+"Corto em outra coisa e fico",
+"Começo a fazer as contas pra comprar"
+]
+}
+},
+"k_ph_wwyd_08": {
+"es": {
+"p": "Tu pareja compró algo caro en cuotas y te lo contó después. ¿Qué haces?",
+"o": [
+"Le pregunto con curiosidad por qué lo quería",
+"Propongo avisarnos en las compras grandes",
+"Miramos juntos cómo afecta el presupuesto",
+"Es su plata, no me meto"
+]
+},
+"pt-BR": {
+"p": "Seu par comprou algo caro parcelado e te contou depois. O que faz?",
+"o": [
+"Pergunto com curiosidade por que ele quis",
+"Proponho a gente se avisar nas compras grandes",
+"Vemos juntos o impacto no orçamento",
+"O dinheiro é dele, não me meto"
+]
+}
+},
+"k_ph_wwyd_09": {
+"es": {
+"p": "Abren una cuenta en común para la casa, pero sus sueldos son distintos. ¿Qué haces?",
+"o": [
+"Propongo aportar según los ingresos",
+"Propongo poner mitad y mitad",
+"Pongo solo lo de los gastos compartidos",
+"Pongo todo mi sueldo en la cuenta común"
+]
+},
+"pt-BR": {
+"p": "Vocês vão abrir uma conta conjunta pra casa, mas os salários são diferentes. O que faz?",
+"o": [
+"Proponho contribuir proporcional à renda",
+"Proponho meio a meio",
+"Coloco só o dos gastos em comum",
+"Coloco meu salário inteiro na conta conjunta"
+]
+}
+},
+"k_ph_wwyd_10": {
+"es": {
+"p": "La plata de las vacaciones de este año se fue en un gasto inesperado. ¿Qué haces?",
+"o": [
+"Propongo un lugar más cerca y barato",
+"Postergo las vacaciones al año que viene",
+"Propongo ir igual, aunque sea en cuotas",
+"Armo un clima de vacaciones en casa"
+]
+},
+"pt-BR": {
+"p": "O dinheiro das férias deste ano foi pra um gasto inesperado. O que faz?",
+"o": [
+"Sugiro um lugar mais perto e barato",
+"Adio as férias pro ano que vem",
+"Sugiro ir mesmo assim, nem que seja parcelado",
+"Crio um clima de férias em casa"
+]
+}
+},
+"k_ph_wwyd_11": {
+"es": {
+"p": "Quieres contratar a alguien para limpiar, pero tu pareja cree que no vale la plata. ¿Qué haces?",
+"o": [
+"Propongo probar una vez al mes",
+"Lo pago de mi parte",
+"Propongo repartir de nuevo las tareas",
+"Por ahora lo dejo"
+]
+},
+"pt-BR": {
+"p": "Você quer contratar uma diarista, mas seu par acha que não vale o dinheiro. O que faz?",
+"o": [
+"Sugiro testar uma vez por mês",
+"Pago da minha parte",
+"Proponho redividir as tarefas",
+"Deixo pra lá por enquanto"
+]
+}
+},
+"k_ph_wwyd_12": {
+"_tr": true
+},
+"k_ph_wwyd_13": {
+"es": {
+"p": "La familia de tu pareja les ofreció ayuda económica para comprar una casa. ¿Qué haces?",
+"o": [
+"Agradezco y lo rechazo con amabilidad",
+"Lo acepto como préstamo",
+"Primero lo hablo a solas con mi pareja",
+"Si no hay condiciones, lo acepto agradecido"
+]
+},
+"pt-BR": {
+"p": "A família do seu par ofereceu ajuda financeira pra comprar a casa. O que faz?",
+"o": [
+"Agradeço e recuso com educação",
+"Aceito como empréstimo",
+"Converso a sós com meu par antes",
+"Se não tiver condições, aceito agradecido"
+]
+}
+},
+"k_ph_wwyd_14": {
+"es": {
+"p": "Faltan diez días para fin de mes y queda menos plata de la que esperabas. ¿Qué haces?",
+"o": [
+"Reviso mis gastos para encontrar el agujero",
+"Me arreglo con la tarjeta",
+"Le cuento a mi pareja",
+"Me ajusto el cinturón hasta cobrar"
+]
+},
+"pt-BR": {
+"p": "Faltam dez dias pro fim do mês e tem menos dinheiro do que você esperava. O que faz?",
+"o": [
+"Reviso meus gastos pra achar o furo",
+"Vou no cartão de crédito",
+"Conto pro meu par",
+"Aperto o cinto até o pagamento"
+]
+}
+},
+"wwyd_romantik_01": {
+"es": {
+"p": "Empieza a llover en una cita al aire libre. ¿Qué haces?",
+"o": [
+"Vamos a un café cerca",
+"Seguimos con una caminata corta",
+"Propongo un plan en casa"
+]
+},
+"pt-BR": {
+"p": "Começa a chover num encontro ao ar livre. O que faz?",
+"o": [
+"Vamos pra um café perto",
+"Seguimos com uma caminhada curta",
+"Proponho um programa em casa"
+]
+}
+},
+"wwyd_romantik_02": {
+"es": {
+"p": "La sorpresita que compraste resulta que tu pareja ya la tenía. ¿Qué haces?",
+"o": [
+"Propongo cambiarla juntos por otra cosa",
+"Busco cómo usarla juntos",
+"Le cuento la historia de la sorpresa"
+]
+},
+"pt-BR": {
+"p": "A surpresinha que você comprou, seu par já tinha. O que faz?",
+"o": [
+"Proponho trocar juntos por outra coisa",
+"Acho um jeito de usarmos juntos",
+"Conto a história da surpresa"
+]
+}
+},
+"wwyd_romantik_03": {
+"es": {
+"p": "Escribiste una notita para la cita pero la olvidaste en casa. ¿Qué haces?",
+"o": [
+"Le cuento qué decía",
+"Después le mando una foto",
+"Escribo una nota nueva enseguida"
+]
+},
+"pt-BR": {
+"p": "Você escreveu um bilhetinho pro encontro, mas esqueceu em casa. O que faz?",
+"o": [
+"Conto o que dizia",
+"Mando uma foto depois",
+"Escrevo um novo na hora"
+]
+}
+},
+"wwyd_romantik_04": {
+"es": {
+"p": "Tienes una buena noticia, pero tu pareja está ocupada. ¿Qué haces?",
+"o": [
+"Pregunto cuándo puedo llamar",
+"Mando un mensaje corto con la novedad",
+"Espero para contarlo a la noche"
+]
+},
+"pt-BR": {
+"p": "Você tem uma boa notícia, mas seu par está ocupado. O que faz?",
+"o": [
+"Pergunto quando posso ligar",
+"Mando uma mensagem curta com a novidade",
+"Espero pra contar à noite"
+]
+}
+},
+"wwyd_romantik_05": {
+"es": {
+"p": "Su aniversario cae un día de semana cargado. ¿Qué haces?",
+"o": [
+"Hago una pausa corta ese día",
+"Planeo algo para el fin de semana",
+"Festejo el día con una notita"
+]
+},
+"pt-BR": {
+"p": "O aniversário de vocês cai num dia corrido da semana. O que faz?",
+"o": [
+"Faço uma pausa curta nesse dia",
+"Planejo algo pro fim de semana",
+"Marco o dia com um bilhetinho"
+]
+}
+},
+"wwyd_sosyal_hayat_01": {
+"es": {
+"p": "Tienen planes a la noche, pero tus amigos proponen juntarse a la misma hora. ¿Qué haces?",
+"o": [
+"Mantengo nuestro plan",
+"Pregunto si se puede mover la hora",
+"Propongo otro día"
+]
+},
+"pt-BR": {
+"p": "Vocês têm planos à noite, mas os amigos propõem um encontro na mesma hora. O que faz?",
+"o": [
+"Mantenho nosso plano",
+"Pergunto se dá pra mudar o horário",
+"Sugiro outro dia"
+]
+}
+},
+"wwyd_sosyal_hayat_02": {
+"es": {
+"p": "Te cansaste temprano en una juntada, pero tu pareja quiere quedarse. ¿Qué haces?",
+"o": [
+"Hablamos de volver por separado",
+"Me quedo un rato más",
+"Hago una pausa corta"
+]
+},
+"pt-BR": {
+"p": "Você se cansou cedo num encontro, mas seu par quer ficar. O que faz?",
+"o": [
+"Conversamos sobre voltar separados",
+"Fico mais um pouco",
+"Faço uma pausa curta"
+]
+}
+},
+"wwyd_sosyal_hayat_03": {
+"es": {
+"p": "Quieres publicar una foto de pareja, pero a cada uno le gusta otra. ¿Qué haces?",
+"o": [
+"Propongo sacar una nueva",
+"Publico las dos",
+"Lo dejo para más adelante"
+]
+},
+"pt-BR": {
+"p": "Você quer postar uma foto de casal, mas cada um gosta de uma. O que faz?",
+"o": [
+"Proponho tirar uma nova",
+"Posto as duas",
+"Deixo pra depois"
+]
+}
+},
+"wwyd_sosyal_hayat_04": {
+"es": {
+"p": "Tus amigos quieren invitar a otra persona a la juntada. ¿Qué haces?",
+"o": [
+"Me sumo a lo que diga el grupo",
+"Primero pregunto quién es",
+"Propongo algo más chico"
+]
+},
+"pt-BR": {
+"p": "Seus amigos querem chamar mais uma pessoa pro encontro. O que faz?",
+"o": [
+"Vou com a turma",
+"Pergunto antes quem é",
+"Sugiro algo menor"
+]
+}
+},
+"wwyd_sosyal_hayat_05": {
+"es": {
+"p": "Después de un recital todos quieren seguir, pero tú te levantas temprano. ¿Qué haces?",
+"o": [
+"Me despido y vuelvo",
+"Me quedo un ratito",
+"Propongo un plan para otro día"
+]
+},
+"pt-BR": {
+"p": "Depois de um show todo mundo quer esticar, mas você acorda cedo. O que faz?",
+"o": [
+"Me despeço e volto",
+"Fico um pouquinho",
+"Sugiro um programa em outro dia"
+]
+}
+},
+"wwyd_uzak_mesafe_01": {
+"es": {
+"p": "La visita que planearon se canceló a último momento. ¿Qué haces?",
+"o": [
+"Busco enseguida una nueva fecha",
+"Me bajoneo un rato y después me recupero",
+"Esa misma noche tenemos una cita por video",
+"Mando un paquete sorpresa"
+]
+},
+"pt-BR": {
+"p": "A visita que vocês planejaram foi cancelada em cima da hora. O que faz?",
+"o": [
+"Procuro uma nova data na hora",
+"Fico triste um pouco e depois me recupero",
+"Na mesma noite fazemos um encontro por vídeo",
+"Mando uma encomenda surpresa"
+]
+}
+}
+}

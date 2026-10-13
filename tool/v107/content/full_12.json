@@ -1,0 +1,1113 @@
+{
+"k_sn_tot_13": {
+"es": {
+"p": "La confianza: ¿se gana con el tiempo o se da desde el principio?",
+"o": [
+"Se gana con el tiempo",
+"Se da desde el principio"
+]
+},
+"pt-BR": {
+"p": "Confiança: se conquista com o tempo ou se dá desde o começo?",
+"o": [
+"Se conquista com o tempo",
+"Se dá desde o começo"
+]
+}
+},
+"k_sn_tot_14": {
+"es": {
+"p": "Festejos del trabajo: ¿ir con tu pareja o ir solo?",
+"o": [
+"Con mi pareja",
+"Solo"
+]
+},
+"pt-BR": {
+"p": "Festas do trabalho: ir com seu par ou sozinho?",
+"o": [
+"Com meu par",
+"Sozinho"
+]
+}
+},
+"tot_sosyal_hayat_01": {
+"en": {
+"p": "To a concert: early, or right on time?",
+"o": [
+"Early",
+"Right on time"
+]
+},
+"es": {
+"p": "A un recital: ¿temprano o justo a la hora?",
+"o": [
+"Temprano",
+"Justo a la hora"
+]
+},
+"pt-BR": {
+"p": "Num show: chegar cedo ou na hora certa?",
+"o": [
+"Cedo",
+"Na hora"
+]
+}
+},
+"tot_sosyal_hayat_02": {
+"en": {
+"p": "With friends: game night or dinner?",
+"o": [
+"Game night",
+"Dinner"
+]
+},
+"es": {
+"p": "Con amigos: ¿noche de juegos o comida?",
+"o": [
+"Noche de juegos",
+"Comida"
+]
+},
+"pt-BR": {
+"p": "Com os amigos: noite de jogos ou jantar?",
+"o": [
+"Noite de jogos",
+"Jantar"
+]
+}
+},
+"tot_sosyal_hayat_03": {
+"en": {
+"p": "Sharing photos: post a story or send them to the group?",
+"o": [
+"Post a story",
+"Send to the group"
+]
+},
+"es": {
+"p": "Al compartir fotos: ¿subir una historia o mandarlas al grupo?",
+"o": [
+"Subir una historia",
+"Mandarlas al grupo"
+]
+},
+"pt-BR": {
+"p": "Compartilhando fotos: postar um story ou mandar no grupo?",
+"o": [
+"Postar story",
+"Mandar no grupo"
+]
+}
+},
+"tot_sosyal_hayat_04": {
+"en": {
+"p": "Seeing friends: host at home or meet out?",
+"o": [
+"Host at home",
+"Meet out"
+]
+},
+"es": {
+"p": "Juntada con amigos: ¿recibir en casa o verse afuera?",
+"o": [
+"Recibir en casa",
+"Vernos afuera"
+]
+},
+"pt-BR": {
+"p": "Encontro com amigos: receber em casa ou sair?",
+"o": [
+"Receber em casa",
+"Sair"
+]
+}
+},
+"tot_sosyal_hayat_05": {
+"en": {
+"p": "Plans with friends: a few people or a big group?",
+"o": [
+"A few people",
+"A big group"
+]
+},
+"es": {
+"p": "Planes con amigos: ¿pocos o muchos?",
+"o": [
+"Pocos",
+"Muchos"
+]
+},
+"pt-BR": {
+"p": "Programa com amigos: pouca gente ou muita?",
+"o": [
+"Pouca gente",
+"Muita gente"
+]
+}
+},
+"tot_sosyal_hayat_06": {
+"en": {
+"p": "Getting together: a long meal or a quick coffee?",
+"o": [
+"A long meal",
+"A quick coffee"
+]
+},
+"es": {
+"p": "Al juntarse: ¿una comida larga o un café corto?",
+"o": [
+"Una comida larga",
+"Un café corto"
+]
+},
+"pt-BR": {
+"p": "Pra se reunir: uma refeição longa ou um café rápido?",
+"o": [
+"Refeição longa",
+"Café rápido"
+]
+}
+},
+"tot_sosyal_hayat_07": {
+"en": {
+"p": "Meeting up: new friends or old friends?",
+"o": [
+"New friends",
+"Old friends"
+]
+},
+"es": {
+"p": "Para juntarse: ¿amigos nuevos o de siempre?",
+"o": [
+"Amigos nuevos",
+"Amigos de siempre"
+]
+},
+"pt-BR": {
+"p": "Pra encontrar: amigos novos ou antigos?",
+"o": [
+"Novos",
+"Antigos"
+]
+}
+},
+"tot_sosyal_hayat_08": {
+"en": {
+"p": "Spending time together: an activity or just talking?",
+"o": [
+"An activity",
+"Just talking"
+]
+},
+"es": {
+"p": "Pasando tiempo juntos: ¿una actividad o solo charlar?",
+"o": [
+"Una actividad",
+"Solo charlar"
+]
+},
+"pt-BR": {
+"p": "Passando tempo juntos: uma atividade ou só conversar?",
+"o": [
+"Uma atividade",
+"Só conversar"
+]
+}
+},
+"wyr_sosyal_hayat_01": {
+"es": {
+"p": "Un sábado a la noche, ¿qué prefieres?",
+"o": [
+"Una cena grande con amigos",
+"Solo nosotros dos"
+]
+},
+"pt-BR": {
+"p": "Sábado à noite, qual?",
+"o": [
+"Um jantar cheio de amigos",
+"Só nós dois"
+]
+}
+},
+"wyr_sosyal_hayat_02": {
+"es": {
+"p": "En una fiesta, ¿qué preferirías?",
+"o": [
+"Conocer a todos uno por uno",
+"Charlar toda la noche con dos personas que conozco"
+]
+},
+"pt-BR": {
+"p": "Numa festa, o que preferiria?",
+"o": [
+"Conhecer todo mundo um por um",
+"Conversar a noite toda com duas pessoas que conheço"
+]
+}
+},
+"wyr_sosyal_hayat_03": {
+"es": {
+"p": "En redes, ¿qué prefieres?",
+"o": [
+"Compartamos nuestras fotos juntos",
+"Que la relación quede entre nosotros"
+]
+},
+"pt-BR": {
+"p": "Nas redes, qual?",
+"o": [
+"Vamos postar nossas fotos juntos",
+"Nossa relação fica entre nós"
+]
+}
+},
+"wyr_sosyal_hayat_04": {
+"es": {
+"p": "¿Qué es mejor?",
+"o": [
+"Tener un grupo de amigos en común",
+"Que cada uno tenga su círculo"
+]
+},
+"pt-BR": {
+"p": "O que é melhor?",
+"o": [
+"Ter uma turma em comum",
+"Cada um ter seu círculo"
+]
+}
+},
+"wyr_sosyal_hayat_05": {
+"es": {
+"p": "Para tu cumpleaños, ¿qué prefieres?",
+"o": [
+"Un festejo grande",
+"Una noche tranquila con tus seres queridos"
+]
+},
+"pt-BR": {
+"p": "No seu aniversário, qual?",
+"o": [
+"Uma festa grande",
+"Uma noite tranquila com quem você ama"
+]
+}
+},
+"wyr_sosyal_hayat_06": {
+"es": {
+"p": "¿Cómo juntarías a dos grupos de amigos?",
+"o": [
+"Una noche de juegos en casa",
+"Una actividad corta afuera"
+]
+},
+"pt-BR": {
+"p": "Como você juntaria duas turmas de amigos?",
+"o": [
+"Noite de jogos em casa",
+"Uma atividade curta fora"
+]
+}
+},
+"wyr_sosyal_hayat_07": {
+"es": {
+"p": "¿Qué plan de festejo?",
+"o": [
+"Pocos, una noche larga",
+"Muchos, un encuentro corto"
+]
+},
+"pt-BR": {
+"p": "Que plano de comemoração?",
+"o": [
+"Pouca gente, noite longa",
+"Muita gente, encontro curto"
+]
+}
+},
+"tot_uzak_mesafe_01": {
+"es": {
+"p": "¿Videollamada o llamada de voz?",
+"o": [
+"Video",
+"Voz"
+]
+},
+"pt-BR": {
+"p": "Chamada de vídeo ou de voz?",
+"o": [
+"Vídeo",
+"Voz"
+]
+}
+},
+"tot_uzak_mesafe_02": {
+"es": {
+"p": "¿Mensaje de buenos días o de buenas noches?",
+"o": [
+"Buenos días",
+"Buenas noches"
+]
+},
+"pt-BR": {
+"p": "Mensagem de bom dia ou de boa noite?",
+"o": [
+"Bom dia",
+"Boa noite"
+]
+}
+},
+"tot_uzak_mesafe_03": {
+"es": {
+"p": "Visitas: ¿ir o recibir?",
+"o": [
+"Ir",
+"Recibir"
+]
+},
+"pt-BR": {
+"p": "Visitas: ir ou receber?",
+"o": [
+"Ir",
+"Receber"
+]
+}
+},
+"tot_uzak_mesafe_04": {
+"en": {
+"p": "For a visit: fix a date ahead or wait for free days?",
+"o": [
+"Fix a date ahead",
+"Wait for free days"
+]
+},
+"es": {
+"p": "Para una visita: ¿fijar la fecha antes o esperar días libres?",
+"o": [
+"Fijar la fecha antes",
+"Esperar días libres"
+]
+},
+"pt-BR": {
+"p": "Pra uma visita: marcar a data antes ou esperar dias livres?",
+"o": [
+"Marcar antes",
+"Esperar dias livres"
+]
+}
+},
+"tot_uzak_mesafe_05": {
+"es": {
+"p": "¿Llamadas largas o mensajes cortos todo el día?",
+"o": [
+"Llamadas largas",
+"Mensajes todo el día"
+]
+},
+"pt-BR": {
+"p": "Ligações longas ou mensagens curtas o dia todo?",
+"o": [
+"Ligações longas",
+"Mensagens o dia todo"
+]
+}
+},
+"tot_uzak_mesafe_06": {
+"es": {
+"p": "¿Una serie en común o un juego en común?",
+"o": [
+"Una serie",
+"Un juego"
+]
+},
+"pt-BR": {
+"p": "Uma série em comum ou um jogo em comum?",
+"o": [
+"Uma série",
+"Um jogo"
+]
+}
+},
+"tot_uzak_mesafe_07": {
+"es": {
+"p": "El reencuentro: ¿en el aeropuerto o en la puerta?",
+"o": [
+"En el aeropuerto",
+"En la puerta"
+]
+},
+"pt-BR": {
+"p": "O reencontro: no aeroporto ou na porta?",
+"o": [
+"No aeroporto",
+"Na porta"
+]
+}
+},
+"tot_uzak_mesafe_08": {
+"es": {
+"p": "¿Contar los días o no contarlos?",
+"o": [
+"Contarlos",
+"No contarlos"
+]
+},
+"pt-BR": {
+"p": "Contar os dias ou não contar?",
+"o": [
+"Contar",
+"Não contar"
+]
+}
+},
+"wyr_uzak_mesafe_01": {
+"es": {
+"p": "Con la misma cantidad de días juntos al mes, ¿qué elegirías?",
+"o": [
+"Visitas cortas y seguidas",
+"Visitas largas y espaciadas"
+]
+},
+"pt-BR": {
+"p": "Com o mesmo total de dias juntos por mês, o que escolheria?",
+"o": [
+"Visitas curtas e frequentes",
+"Visitas longas e espaçadas"
+]
+}
+},
+"wyr_uzak_mesafe_02": {
+"es": {
+"p": "¿Qué hacemos en una llamada?",
+"o": [
+"Jugar al mismo juego",
+"Charlar mientras cada uno hace lo suyo"
+]
+},
+"pt-BR": {
+"p": "O que a gente faz numa ligação?",
+"o": [
+"Jogar o mesmo jogo",
+"Conversar enquanto cada um faz suas coisas"
+]
+}
+},
+"wyr_uzak_mesafe_03": {
+"es": {
+"p": "El primer día de una visita, ¿qué prefieres?",
+"o": [
+"Descansar primero",
+"Un paseo corto por la ciudad"
+]
+},
+"pt-BR": {
+"p": "No primeiro dia de uma visita, qual?",
+"o": [
+"Descansar primeiro",
+"Um passeio curto pela cidade"
+]
+}
+},
+"wyr_uzak_mesafe_04": {
+"es": {
+"p": "Cocinando lo mismo a distancia, ¿qué prefieres?",
+"o": [
+"Cocinar paso a paso en llamada",
+"Cocinar por separado y comer juntos en llamada"
+]
+},
+"pt-BR": {
+"p": "Cozinhando a mesma coisa à distância, qual?",
+"o": [
+"Cozinhar passo a passo na ligação",
+"Cozinhar separado e comer juntos na ligação"
+]
+}
+},
+"wyr_uzak_mesafe_05": {
+"es": {
+"p": "Para una semana de estar en contacto, ¿qué prefieres?",
+"o": [
+"Una foto por día",
+"Un resumen largo el fin de semana"
+]
+},
+"pt-BR": {
+"p": "Pra uma semana de contato, qual?",
+"o": [
+"Uma foto por dia",
+"Um resumão no fim de semana"
+]
+}
+},
+"wwyd_aile_02": {
+"es": {
+"p": "Vas a conocer a la familia de tu pareja por primera vez. ¿Qué haces?",
+"o": [
+"Me preparo durante días",
+"Soy yo mismo, natural",
+"Llego con un lindo regalo",
+"Le hago a mi pareja cien preguntas sobre ellos"
+]
+},
+"pt-BR": {
+"p": "Você vai conhecer a família do seu par pela primeira vez. O que faz?",
+"o": [
+"Me preparo por dias",
+"Sou eu mesmo, natural",
+"Chego com um presente bonito",
+"Faço cem perguntas sobre eles pro meu par"
+]
+}
+},
+"wwyd_aile_03": {
+"es": {
+"p": "Un familiar mayor opina sobre su relación sin que nadie le pregunte. ¿Qué haces?",
+"o": [
+"Sonrío y cambio de tema",
+"Respondo con respeto pero claro",
+"Me callo y después lo hablo con mi pareja",
+"Si es mi familia hablo yo; si no, mi pareja"
+]
+},
+"pt-BR": {
+"p": "Um parente mais velho comenta sobre a relação sem ninguém pedir. O que faz?",
+"o": [
+"Sorrio e mudo de assunto",
+"Respondo com respeito, mas claro",
+"Fico quieto e depois converso com meu par",
+"Se é minha família eu falo; se não, meu par"
+]
+}
+},
+"wwyd_aile_04": {
+"es": {
+"p": "Tu familia aparece en la puerta sin avisar. ¿Qué haces?",
+"o": [
+"Los hago pasar con gusto",
+"Los hago pasar, pero pido que la próxima avisen",
+"Si tenemos planes, lo digo con amabilidad"
+]
+},
+"pt-BR": {
+"p": "Sua família aparece na porta sem avisar. O que faz?",
+"o": [
+"Recebo com prazer",
+"Recebo, mas peço que avisem da próxima vez",
+"Se temos planos, digo com gentileza"
+]
+}
+},
+"wwyd_aile_05": {
+"es": {
+"p": "Tu familia no está de acuerdo con una decisión que tomaron juntos. ¿Qué haces?",
+"o": [
+"Intento convencerlos",
+"Sostengo nuestra decisión",
+"Le doy tiempo",
+"Los escucho y lo vuelvo a pensar"
+]
+},
+"pt-BR": {
+"p": "Sua família discorda de uma decisão que vocês tomaram. O que faz?",
+"o": [
+"Tento convencer",
+"Mantenho nossa decisão",
+"Dou tempo ao tempo",
+"Escuto e penso de novo"
+]
+}
+},
+"wwyd_aile_06": {
+"es": {
+"p": "Los invitan a una comida familiar el día que querían descansar. ¿Qué haces?",
+"o": [
+"Propongo una visita corta",
+"Propongo ir otro día",
+"Esta vez vamos"
+],
+"fu": "¿Cómo te gustaría explicar que necesitas descansar?"
+},
+"pt-BR": {
+"p": "Chamaram vocês pra um almoço de família no dia de descanso. O que faz?",
+"o": [
+"Proponho uma visita curta",
+"Proponho outro dia",
+"Dessa vez a gente vai"
+],
+"fu": "Como você gostaria de explicar que precisa descansar?"
+}
+},
+"wwyd_aile_07": {
+"es": {
+"p": "Un familiar pregunta la fecha del casamiento, pero no tienen ese plan. ¿Qué haces?",
+"o": [
+"Digo que por ahora no hay plan",
+"Cambio de tema con una broma",
+"Hablo de mis propios planes"
+],
+"fu": "¿Qué no querrías sentirte obligado a explicar en esa respuesta?"
+},
+"pt-BR": {
+"p": "Um parente pergunta a data do casamento, mas vocês não têm esse plano. O que faz?",
+"o": [
+"Digo que por enquanto não tem plano",
+"Mudo de assunto com uma piada",
+"Falo dos meus próprios planos"
+],
+"fu": "O que você não ia querer se sentir obrigado a explicar nessa resposta?"
+}
+},
+"wwyd_aile_08": {
+"es": {
+"p": "En una visita familiar se habla de algo que tu pareja no conoce. ¿Qué haces?",
+"o": [
+"Le explico el contexto rápido",
+"Cambio de tema",
+"Se lo cuento después a solas"
+]
+},
+"pt-BR": {
+"p": "Numa visita à família, falam de algo que seu par não conhece. O que faz?",
+"o": [
+"Explico o contexto rapidinho",
+"Mudo de assunto",
+"Explico depois a sós"
+]
+}
+},
+"wwyd_birlikte_yasam_01": {
+"es": {
+"p": "Imagina que viven juntos y se acuestan a horas distintas. ¿Qué haces?",
+"o": [
+"Fijo horas de silencio",
+"Me armo un rincón aparte",
+"Pruebo una rutina para entre semana"
+]
+},
+"pt-BR": {
+"p": "Imagine que moram juntos e dormem em horários diferentes. O que faz?",
+"o": [
+"Combino horários de silêncio",
+"Monto um canto separado",
+"Testo uma rotina pra semana"
+]
+}
+},
+"wwyd_birlikte_yasam_02": {
+"es": {
+"p": "Imagina que viven juntos. Alguien se va a quedar en casa durante tu semana de exámenes. ¿Qué haces?",
+"o": [
+"Pregunto si se puede mover la visita",
+"Me reservo un lugar tranquilo",
+"Propongo que se quede menos"
+]
+},
+"pt-BR": {
+"p": "Imagine que moram juntos. Uma visita vai ficar em casa na sua semana de provas. O que faz?",
+"o": [
+"Pergunto se dá pra mudar a visita",
+"Separo um cantinho silencioso",
+"Sugiro uma estadia mais curta"
+]
+}
+},
+"wwyd_birlikte_yasam_03": {
+"es": {
+"p": "Cocinan juntos pero cada uno quiere otra versión de la receta. ¿Qué haces?",
+"o": [
+"Hago dos porciones chicas",
+"Hoy elijo una",
+"Sirvo los ingredientes por separado"
+]
+},
+"pt-BR": {
+"p": "Vocês cozinham juntos, mas cada um quer uma versão da receita. O que faz?",
+"o": [
+"Faço duas porções pequenas",
+"Hoje escolho uma",
+"Sirvo os ingredientes separados"
+]
+}
+},
+"wwyd_birlikte_yasam_04": {
+"es": {
+"p": "Imagina que viven juntos y los dos tienen reunión a la misma hora. ¿Qué haces?",
+"o": [
+"Propongo cuartos separados",
+"Pregunto si se puede mover una reunión",
+"Me pongo auriculares y voy a otro rincón"
+]
+},
+"pt-BR": {
+"p": "Imagine que moram juntos e os dois têm reunião na mesma hora. O que faz?",
+"o": [
+"Proponho cômodos separados",
+"Pergunto se dá pra mudar uma reunião",
+"Coloco fone e vou pra outro canto"
+]
+}
+},
+"wwyd_birlikte_yasam_05": {
+"es": {
+"p": "Imagina que viven juntos. Falta un objeto chico y cada uno recuerda haberlo dejado en otro lugar. ¿Qué haces?",
+"o": [
+"Reviso los dos lugares por turno",
+"Pienso quién lo usó último",
+"Dejo de buscar un rato"
+]
+},
+"pt-BR": {
+"p": "Imagine que moram juntos. Sumiu um objeto pequeno e cada um lembra de ter deixado num lugar. O que faz?",
+"o": [
+"Olho nos dois lugares",
+"Penso em quem usou por último",
+"Paro de procurar um pouco"
+]
+}
+},
+"wwyd_derin_01": {
+"es": {
+"p": "Descubres que un amigo te ocultó un gran secreto. ¿Qué haces?",
+"o": [
+"Hablo enseguida",
+"Lo pienso un tiempo solo",
+"Supongo que tuvo un motivo y espero",
+"Pongo un poco de distancia"
+]
+},
+"pt-BR": {
+"p": "Você descobre que um amigo escondeu um grande segredo. O que faz?",
+"o": [
+"Converso na hora",
+"Penso sozinho um tempo",
+"Imagino que teve um motivo e espero",
+"Tomo um pouco de distância"
+]
+}
+},
+"wwyd_derin_02": {
+"es": {
+"p": "Una oportunidad que quieres mucho va a entristecer a alguien que amas. ¿Qué haces?",
+"o": [
+"Voy por ella, pero lo hablo abiertamente",
+"La dejo pasar",
+"Busco un punto medio para los dos"
+]
+},
+"pt-BR": {
+"p": "Uma oportunidade que você quer muito vai chatear alguém que você ama. O que faz?",
+"o": [
+"Vou atrás, mas converso abertamente",
+"Deixo passar",
+"Procuro um meio-termo bom pros dois"
+]
+}
+},
+"wwyd_derin_03": {
+"es": {
+"p": "Sientes que fuiste injusto contigo en una charla. ¿Qué haces?",
+"o": [
+"Lo objeto en el momento",
+"Lo digo cuando me calmo",
+"Espero que pase",
+"Primero consulto a alguien de confianza"
+]
+},
+"pt-BR": {
+"p": "Você sente que foi tratado injustamente numa conversa. O que faz?",
+"o": [
+"Contesto na hora",
+"Falo quando me acalmar",
+"Espero passar",
+"Consulto alguém de confiança antes"
+]
+}
+},
+"wwyd_derin_04": {
+"es": {
+"p": "Te ofrecen un año de trabajo remoto desde la ciudad que quieras. ¿Qué haces?",
+"o": [
+"Me voy a un país que no conozco",
+"Vuelvo a donde crecí",
+"Me quedo donde estoy",
+"Vivo cada mes en una ciudad distinta"
+]
+},
+"pt-BR": {
+"p": "Você ganha um ano de trabalho remoto de qualquer cidade. O que faz?",
+"o": [
+"Vou pra um país que não conheço",
+"Volto pra onde cresci",
+"Fico onde estou",
+"Moro cada mês numa cidade"
+]
+}
+},
+"wwyd_derin_05": {
+"es": {
+"p": "Te llama un viejo amigo con quien no hablas hace mucho. ¿Qué haces?",
+"o": [
+"Le propongo vernos enseguida",
+"Hablamos horas por teléfono",
+"Me siento raro, pero contento",
+"Lo hago corto"
+]
+},
+"pt-BR": {
+"p": "Um velho amigo que você não vê há tempos te liga. O que faz?",
+"o": [
+"Proponho a gente se ver logo",
+"Falamos horas no telefone",
+"Fico meio estranho, mas feliz",
+"Faço rápido"
+]
+}
+},
+"wwyd_evlilik_01": {
+"es": {
+"p": "Imaginan un festejo, pero la lista de invitados no para de crecer. ¿Qué haces?",
+"o": [
+"Propongo dos reuniones chicas",
+"Volvemos a hablar la lista",
+"Busco otro lugar"
+]
+},
+"pt-BR": {
+"p": "Vocês imaginam uma comemoração, mas a lista de convidados só cresce. O que faz?",
+"o": [
+"Proponho dois encontros pequenos",
+"Revemos a lista",
+"Procuro outro espaço"
+]
+}
+},
+"wwyd_evlilik_03": {
+"es": {
+"p": "Para un festejo, sus canciones favoritas son muy distintas. ¿Qué haces?",
+"o": [
+"Elegimos canciones por turno",
+"Hacemos dos partes",
+"Buscamos algunas que nos gusten a los dos"
+]
+},
+"pt-BR": {
+"p": "Pra uma comemoração, as músicas favoritas de vocês são muito diferentes. O que faz?",
+"o": [
+"Escolhemos por turnos",
+"Fazemos duas partes",
+"Procuramos algumas que os dois curtem"
+]
+}
+},
+"wwyd_evlilik_04": {
+"es": {
+"p": "Imaginan un casamiento, pero sus seres queridos viven en ciudades muy lejanas. ¿Qué haces?",
+"o": [
+"Aviso la fecha con mucha anticipación",
+"Pienso un festejo chico aparte",
+"Busco una opción para participar online"
+]
+},
+"pt-BR": {
+"p": "Vocês imaginam um casamento, mas os queridos moram em cidades distantes. O que faz?",
+"o": [
+"Aviso a data bem antes",
+"Penso numa comemoração pequena à parte",
+"Procuro uma opção online"
+]
+}
+},
+"wwyd_evlilik_05": {
+"es": {
+"p": "La lista de tareas para un festejo no para de crecer. ¿Qué haces?",
+"o": [
+"Simplifico la lista",
+"Repartimos tareas",
+"Elijo a quién pedirle ayuda"
+]
+},
+"pt-BR": {
+"p": "A lista de tarefas de uma comemoração só cresce. O que faz?",
+"o": [
+"Simplifico a lista",
+"Dividimos as tarefas",
+"Escolho quem chamar pra ajudar"
+]
+}
+},
+"wwyd_gelecek_01": {
+"es": {
+"p": "Cada uno se imagina viviendo en una ciudad distinta. ¿Qué haces?",
+"o": [
+"Propongo visitar las dos por turno",
+"Comparo la vida diaria",
+"Lo dejo pensar un tiempo"
+]
+},
+"pt-BR": {
+"p": "Cada um se imagina morando numa cidade diferente. O que faz?",
+"o": [
+"Proponho conhecer as duas",
+"Comparo o dia a dia",
+"Deixo pra pensar um tempo"
+]
+}
+},
+"wwyd_gelecek_02": {
+"es": {
+"p": "A los dos les interesa un curso, pero les sirven horarios distintos. ¿Qué haces?",
+"o": [
+"Vamos en horarios separados",
+"Busco otro curso",
+"Lo probamos por turnos este cuatrimestre"
+],
+"fu": "¿Qué te gustaría aprender en ese curso?"
+},
+"pt-BR": {
+"p": "Um curso interessa aos dois, mas os horários que servem são diferentes. O que faz?",
+"o": [
+"Vamos em horários separados",
+"Procuro outro curso",
+"Testamos por turnos neste semestre"
+],
+"fu": "O que você gostaria de aprender nesse curso?"
+}
+},
+"wwyd_gelecek_03": {
+"es": {
+"p": "Planearon algo para el mes que viene, pero tu agenda cambió. ¿Qué haces?",
+"o": [
+"Busco otra fecha",
+"Divido el plan en dos",
+"Propongo una versión más corta"
+]
+},
+"pt-BR": {
+"p": "Vocês planejaram algo pro mês que vem, mas sua agenda mudou. O que faz?",
+"o": [
+"Acho outra data",
+"Divido o plano em duas partes",
+"Sugiro uma versão mais curta"
+]
+}
+},
+"wwyd_gelecek_04": {
+"es": {
+"p": "Piensan mudarse a otra ciudad, pero a cada uno le gusta un barrio distinto. ¿Qué haces?",
+"o": [
+"Planeo recorrer los dos",
+"Comparo los viajes al trabajo",
+"Busco una tercera opción"
+],
+"fu": "¿Cómo influiría tu viaje diario en la decisión?"
+},
+"pt-BR": {
+"p": "Vocês pensam em mudar de cidade, mas cada um gosta de um bairro. O que faz?",
+"o": [
+"Planejo conhecer os dois",
+"Comparo o trajeto pro trabalho",
+"Procuro uma terceira opção"
+],
+"fu": "Como o seu trajeto diário influenciaria a decisão?"
+}
+},
+"wwyd_gelecek_05": {
+"es": {
+"p": "Quieren empezar un hobby juntos, pero los materiales se pasan del presupuesto. ¿Qué haces?",
+"o": [
+"Busco algo para pedir prestado",
+"Empiezo con una prueba chica",
+"Ahorro un tiempo"
+]
+},
+"pt-BR": {
+"p": "Vocês querem começar um hobby juntos, mas o material estoura o orçamento. O que faz?",
+"o": [
+"Procuro algo emprestado",
+"Começo com um teste pequeno",
+"Junto dinheiro por um tempo"
+]
+}
+},
+"wwyd_kariyer_01": {
+"es": {
+"p": "Un viernes a la noche aparece un trabajo urgente, pero tienen planes. ¿Qué haces?",
+"o": [
+"Termino el trabajo, el plan puede esperar",
+"Mantengo el plan, el trabajo queda para el lunes",
+"Salgo y termino el trabajo a la noche",
+"Primero le pregunto a mi pareja"
+]
+},
+"pt-BR": {
+"p": "Na sexta à noite chega um trabalho urgente, mas vocês têm planos. O que faz?",
+"o": [
+"Resolvo o trabalho, o plano espera",
+"Mantenho o plano, o trabalho fica pra segunda",
+"Saio e termino o trabalho de madrugada",
+"Pergunto pro meu par antes"
+]
+}
+},
+"wwyd_kariyer_02": {
+"es": {
+"p": "Te ofrecen un gran ascenso, pero tendrías menos tiempo libre. ¿Qué haces?",
+"o": [
+"Acepto enseguida",
+"Primero lo hablamos",
+"Negocio",
+"Lo rechazo"
+]
+},
+"pt-BR": {
+"p": "Você recebe uma grande promoção, mas teria menos tempo livre. O que faz?",
+"o": [
+"Aceito na hora",
+"Conversamos antes",
+"Negocio",
+"Recuso"
+]
+}
+},
+"wwyd_kariyer_03": {
+"es": {
+"p": "Vuelves agotado del trabajo y hay un plan para la noche. ¿Qué haces?",
+"o": [
+"Voy igual",
+"Pido con honestidad postergarlo",
+"Hago una pausa corta y me recompongo"
+]
+},
+"pt-BR": {
+"p": "Você chega exausto do trabalho e tem um programa à noite. O que faz?",
+"o": [
+"Vou mesmo assim",
+"Peço com sinceridade pra adiar",
+"Faço uma pausa curta e me recomponho"
+]
+}
+},
+"wwyd_kariyer_04": {
+"es": {
+"p": "Te interesa otro rubro, pero el cambio llevará tiempo. ¿Qué haces?",
+"o": [
+"Busco un curso corto",
+"Hablo con alguien del rubro",
+"Primero me pongo una meta de ahorro",
+"Empiezo probando un proyecto chico"
+]
+},
+"pt-BR": {
+"p": "Outra área te interessa, mas a mudança vai levar tempo. O que faz?",
+"o": [
+"Procuro um curso curto",
+"Converso com alguém da área",
+"Primeiro defino uma meta de poupança",
+"Começo testando um projeto pequeno"
+]
+}
+}
+}

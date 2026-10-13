@@ -2656,7 +2656,7 @@
   "@historyWhatLearned": {
     "placeholders": {
       "text": {
-        "type": "learned.text"
+        "type": "String"
       }
     }
   },
@@ -2676,7 +2676,7 @@
   "@historyHowWas": {
     "placeholders": {
       "title": {
-        "type": "title"
+        "type": "String"
       }
     }
   },
@@ -2686,7 +2686,7 @@
   "@historyLearnedAbout": {
     "placeholders": {
       "partnerName": {
-        "type": "partnerName"
+        "type": "String"
       }
     }
   },

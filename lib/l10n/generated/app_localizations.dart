@@ -7109,7 +7109,7 @@ abstract class AppLocalizations {
   ///
   /// In tr, this message translates to:
   /// **'Öğrendiğin: {text}'**
-  String historyWhatLearned(learned.text text);
+  String historyWhatLearned(String text);
 
   /// No description provided for @historyQuestionDay.
   ///
@@ -7127,7 +7127,7 @@ abstract class AppLocalizations {
   ///
   /// In tr, this message translates to:
   /// **'“{title}” nasıldı?'**
-  String historyHowWas(title title);
+  String historyHowWas(String title);
 
   /// No description provided for @historyAddMemory.
   ///
@@ -7145,7 +7145,7 @@ abstract class AppLocalizations {
   ///
   /// In tr, this message translates to:
   /// **'{partnerName} hakkında öğrendiğin'**
-  String historyLearnedAbout(partnerName partnerName);
+  String historyLearnedAbout(String partnerName);
 
   /// No description provided for @nudgeCouldNotSendRight.
   ///

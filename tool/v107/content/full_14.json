@@ -1,0 +1,560 @@
+{
+"who_aile_01": {
+"es": {
+"p": "¿Quién de los dos pide ver los álbumes de fotos viejos en una visita familiar?"
+},
+"pt-BR": {
+"p": "Quem de nós pede pra ver os álbuns de fotos antigos numa visita à família?"
+}
+},
+"who_aile_02": {
+"es": {
+"p": "¿Quién de los dos vuelve de una comida familiar con una receta nueva?"
+},
+"pt-BR": {
+"p": "Quem de nós volta do almoço de família com uma receita nova?"
+}
+},
+"who_aile_03": {
+"es": {
+"p": "¿Quién de los dos se acuerda de lo que quedó olvidado en la puerta al ir de visita a la familia?"
+},
+"pt-BR": {
+"p": "Quem de nós lembra do que ficou esquecido na porta ao visitar a família?"
+}
+},
+"who_aile_04": {
+"es": {
+"p": "¿Quién de los dos sabe el final de una vieja historia familiar?"
+},
+"pt-BR": {
+"p": "Quem de nós sabe o final de uma velha história de família?"
+}
+},
+"who_aile_05": {
+"es": {
+"p": "¿Quién de los dos alarga más la despedida al irse de una visita?"
+},
+"pt-BR": {
+"p": "Quem de nós estica mais a despedida ao sair de uma visita?"
+}
+},
+"who_anilar_01": {
+"es": {
+"p": "¿Quién de los dos recuerda mejor el día que nos conocimos?"
+},
+"pt-BR": {
+"p": "Quem de nós lembra melhor do dia em que nos conhecemos?"
+}
+},
+"who_anilar_02": {
+"es": {
+"p": "¿Quién de los dos mira nuestras fotos viejas más seguido?"
+},
+"pt-BR": {
+"p": "Quem de nós olha nossas fotos antigas com mais frequência?"
+}
+},
+"who_anilar_03": {
+"es": {
+"p": "¿Quién de los dos seguramente pensó más antes de mandar su primer mensaje?"
+},
+"pt-BR": {
+"p": "Quem de nós provavelmente pensou mais antes de mandar a primeira mensagem?"
+}
+},
+"who_anilar_04": {
+"es": {
+"p": "¿Quién de los dos estaba más nervioso al principio?"
+},
+"pt-BR": {
+"p": "Quem de nós estava mais nervoso no começo?"
+}
+},
+"who_anilar_05": {
+"es": {
+"p": "¿Quién de los dos disfruta más guardando recuerdos? Entradas, notas, postales…"
+},
+"pt-BR": {
+"p": "Quem de nós gosta mais de guardar lembranças? Ingressos, bilhetes, cartões-postais…"
+}
+},
+"who_anilar_06": {
+"es": {
+"p": "¿Quién de los dos disfruta más contándoles nuestra historia a otros?"
+},
+"pt-BR": {
+"p": "Quem de nós gosta mais de contar nossa história pros outros?"
+}
+},
+"who_anilar_07": {
+"es": {
+"p": "¿Quién de los dos pierde una noche entera buscando una charla vieja?"
+},
+"pt-BR": {
+"p": "Quem de nós perde a noite inteira procurando uma conversa antiga?"
+}
+},
+"who_anilar_08": {
+"es": {
+"p": "¿Quién de los dos sabe al instante qué día se sacó una foto?"
+},
+"pt-BR": {
+"p": "Quem de nós sabe na hora em que dia uma foto foi tirada?"
+}
+},
+"who_birlikte_yasam_01": {
+"es": {
+"p": "¿Quién de los dos es más ordenado en casa?"
+},
+"pt-BR": {
+"p": "Quem de nós é mais organizado em casa?"
+}
+},
+"who_birlikte_yasam_02": {
+"es": {
+"p": "¿Quién de los dos se queda más tiempo parado frente a la heladera?"
+},
+"pt-BR": {
+"p": "Quem de nós fica mais tempo parado na frente da geladeira?"
+}
+},
+"who_birlikte_yasam_03": {
+"es": {
+"p": "¿Quién de los dos se tira la manta para su lado en el sillón?"
+},
+"pt-BR": {
+"p": "Quem de nós puxa a coberta pro seu lado no sofá?"
+}
+},
+"who_birlikte_yasam_04": {
+"es": {
+"p": "¿Quién de los dos se da cuenta cuando algo se terminó y compra más?"
+},
+"pt-BR": {
+"p": "Quem de nós percebe quando algo acabou e compra mais?"
+}
+},
+"who_birlikte_yasam_05": {
+"es": {
+"p": "¿Quién de los dos pierde el control remoto más seguido?"
+},
+"pt-BR": {
+"p": "Quem de nós perde o controle remoto com mais frequência?"
+}
+},
+"who_birlikte_yasam_06": {
+"es": {
+"p": "¿Quién de los dos pone la música más fuerte en casa?"
+},
+"pt-BR": {
+"p": "Quem de nós coloca música mais alto em casa?"
+}
+},
+"who_birlikte_yasam_07": {
+"es": {
+"p": "¿Quién de los dos convierte una silla en ropero?"
+},
+"pt-BR": {
+"p": "Quem de nós transforma a cadeira em guarda-roupa?"
+}
+},
+"who_birlikte_yasam_08": {
+"es": {
+"p": "¿Quién de los dos entra a la cocina y se olvida a qué fue?"
+},
+"pt-BR": {
+"p": "Quem de nós entra na cozinha e esquece o que foi fazer?"
+}
+},
+"who_derin_01": {
+"es": {
+"p": "¿Quién de los dos muestra sus sentimientos con más facilidad?"
+},
+"pt-BR": {
+"p": "Quem de nós mostra os sentimentos com mais facilidade?"
+}
+},
+"who_derin_02": {
+"es": {
+"p": "¿Quién de los dos le da más vueltas a las cosas?"
+},
+"pt-BR": {
+"p": "Quem de nós fica mais tempo remoendo as coisas?"
+}
+},
+"who_derin_03": {
+"es": {
+"p": "¿Quién de los dos se adapta más fácil a los cambios?"
+},
+"pt-BR": {
+"p": "Quem de nós se adapta mais fácil às mudanças?"
+}
+},
+"who_derin_04": {
+"es": {
+"p": "¿Quién de los dos mantiene más la calma en los momentos difíciles?"
+},
+"pt-BR": {
+"p": "Quem de nós fica mais calmo nos momentos difíceis?"
+}
+},
+"who_derin_05": {
+"es": {
+"p": "¿Quién de los dos tiene más dificultad para pedir ayuda?"
+},
+"pt-BR": {
+"p": "Quem de nós tem mais dificuldade de pedir ajuda?"
+}
+},
+"who_derin_06": {
+"es": {
+"p": "¿Quién de los dos piensa en el pasado más seguido?"
+},
+"pt-BR": {
+"p": "Quem de nós pensa no passado com mais frequência?"
+}
+},
+"who_derin_07": {
+"es": {
+"p": "¿Quién de los dos prefiere pensar primero a solas una idea nueva?"
+},
+"pt-BR": {
+"p": "Quem de nós prefere pensar sozinho primeiro numa ideia nova?"
+}
+},
+"who_derin_08": {
+"es": {
+"p": "¿Quién de los dos se queda días pensando en una frase de un libro?"
+},
+"pt-BR": {
+"p": "Quem de nós fica dias pensando numa frase de um livro?"
+}
+},
+"who_evlilik_01": {
+"es": {
+"p": "¿Quién de los dos armaría primero la playlist si planeáramos un casamiento?"
+},
+"pt-BR": {
+"p": "Quem de nós faria a playlist primeiro se a gente planejasse um casamento?"
+}
+},
+"who_evlilik_03": {
+"es": {
+"p": "¿Quién de los dos dibujaría primero dónde van las mesas si hiciéramos un festejo?"
+},
+"pt-BR": {
+"p": "Quem de nós desenharia primeiro a posição das mesas se a gente fizesse uma comemoração?"
+}
+},
+"who_evlilik_05": {
+"es": {
+"p": "¿Quién de los dos bailaría hasta la última canción en un casamiento?"
+},
+"pt-BR": {
+"p": "Quem de nós dançaria até a última música num casamento?"
+}
+},
+"who_flortoz_01": {
+"es": {
+"p": "¿Quién de los dos le coquetea más al otro?"
+},
+"pt-BR": {
+"p": "Quem de nós flerta mais com o outro?"
+}
+},
+"who_flortoz_02": {
+"es": {
+"p": "¿Quién de los dos dice más cosas con la mirada?"
+},
+"pt-BR": {
+"p": "Quem de nós diz mais coisas com o olhar?"
+}
+},
+"who_flortoz_03": {
+"es": {
+"p": "¿Quién de los dos hace halagos más atrevidos?"
+},
+"pt-BR": {
+"p": "Quem de nós faz elogios mais ousados?"
+}
+},
+"who_flortoz_04": {
+"es": {
+"p": "¿Quién de los dos se pone colorado más fácil?"
+},
+"pt-BR": {
+"p": "Quem de nós fica vermelho com mais facilidade?"
+}
+},
+"who_flortoz_05": {
+"es": {
+"p": "¿Quién de los dos se mira más al espejo al prepararse?"
+},
+"pt-BR": {
+"p": "Quem de nós se olha mais no espelho se arrumando?"
+}
+},
+"who_flortoz_06": {
+"es": {
+"p": "¿Quién de los dos hace reír al otro con una mirada?"
+},
+"pt-BR": {
+"p": "Quem de nós faz o outro rir com um olhar?"
+}
+},
+"who_flortoz_07": {
+"es": {
+"p": "¿Quién de los dos se pone colorado mientras hace un halago?"
+},
+"pt-BR": {
+"p": "Quem de nós fica vermelho fazendo um elogio?"
+}
+},
+"who_gelecek_01": {
+"es": {
+"p": "¿Quién de los dos diseña primero la cocina cuando imagina una mudanza?"
+},
+"pt-BR": {
+"p": "Quem de nós desenha a cozinha primeiro quando imagina uma mudança?"
+}
+},
+"who_gelecek_02": {
+"es": {
+"p": "¿Quién de los dos planea el próximo viaje antes de volver del actual?"
+},
+"pt-BR": {
+"p": "Quem de nós planeja a próxima viagem antes de voltar da atual?"
+}
+},
+"who_gelecek_03": {
+"es": {
+"p": "¿Quién de los dos ya eligió algún objeto para una casa futura?"
+},
+"pt-BR": {
+"p": "Quem de nós já escolheu algum objeto pra uma casa futura?"
+}
+},
+"who_gelecek_04": {
+"es": {
+"p": "¿Quién de los dos se pierde en detalles chiquitos al contar un sueño?"
+},
+"pt-BR": {
+"p": "Quem de nós se perde nos detalhes ao contar um sonho?"
+}
+},
+"who_gelecek_05": {
+"es": {
+"p": "¿Quién de los dos anota también cosas divertidas en la lista de pendientes?"
+},
+"pt-BR": {
+"p": "Quem de nós coloca coisas divertidas na lista de tarefas também?"
+}
+},
+"who_kariyer_01": {
+"es": {
+"p": "¿Quién de los dos habla de trabajo incluso en el descanso?"
+},
+"pt-BR": {
+"p": "Quem de nós fala de trabalho até no intervalo?"
+}
+},
+"who_kariyer_02": {
+"es": {
+"p": "¿Quién de los dos arma un plan de estudio ordenado al comprar un cuaderno nuevo?"
+},
+"pt-BR": {
+"p": "Quem de nós faz um cronograma de estudos ao comprar um caderno novo?"
+}
+},
+"who_kariyer_03": {
+"es": {
+"p": "¿Quién de los dos ordena el escritorio apenas termina una entrega?"
+},
+"pt-BR": {
+"p": "Quem de nós arruma a mesa logo depois de uma entrega?"
+}
+},
+"who_kariyer_04": {
+"es": {
+"p": "¿Quién de los dos mide el descanso de estudio con una canción?"
+},
+"pt-BR": {
+"p": "Quem de nós marca a pausa dos estudos pelo tempo de uma música?"
+}
+},
+"who_kariyer_05": {
+"es": {
+"p": "¿Quién de los dos agrega dibujitos a los apuntes?"
+},
+"pt-BR": {
+"p": "Quem de nós faz desenhinhos nas anotações?"
+}
+},
+"k_ka_who_01": {
+"es": {
+"p": "¿Quién de los dos le pone más corazones a las imágenes de buenos días del grupo familiar?"
+},
+"pt-BR": {
+"p": "Quem de nós curte mais as imagens de bom dia do grupo da família?"
+}
+},
+"k_ka_who_02": {
+"es": {
+"p": "¿Quién de los dos vuelve más lleno de las visitas familiares?"
+},
+"pt-BR": {
+"p": "Quem de nós volta mais empanturrado das visitas à família?"
+}
+},
+"k_ka_who_03": {
+"es": {
+"p": "¿Quién de los dos se cansa más rápido jugando con los sobrinos?"
+},
+"pt-BR": {
+"p": "Quem de nós cansa mais rápido brincando com os sobrinhos?"
+}
+},
+"k_ka_who_05": {
+"es": {
+"p": "¿Quién de los dos se levanta primero de la mesa familiar para lavar los platos?"
+},
+"pt-BR": {
+"p": "Quem de nós levanta primeiro da mesa da família pra lavar a louça?"
+}
+},
+"wwyd_uzak_mesafe_02": {
+"es": {
+"p": "La diferencia horaria complica hablar. ¿Qué haces?",
+"o": [
+"Pongo alarma y me levanto temprano",
+"Nos arreglamos con audios",
+"Fijamos una hora que nos sirva a los dos",
+"Dejamos las charlas largas para el fin de semana"
+]
+},
+"pt-BR": {
+"p": "O fuso horário dificulta conversar. O que faz?",
+"o": [
+"Coloco alarme e acordo cedo",
+"A gente se vira com áudios",
+"Combinamos um horário bom pros dois",
+"Deixamos as conversas longas pro fim de semana"
+]
+}
+},
+"wwyd_uzak_mesafe_03": {
+"es": {
+"p": "Tu pareja tuvo un día horrible y están lejos. ¿Qué haces?",
+"o": [
+"Llamo enseguida",
+"Le mando su comida favorita a la puerta",
+"Le dejo un audio largo",
+"Busco la forma de ir"
+]
+},
+"pt-BR": {
+"p": "Seu par teve um dia horrível e vocês estão longe. O que faz?",
+"o": [
+"Ligo na hora",
+"Mando a comida favorita dele na porta",
+"Deixo um áudio longo",
+"Procuro um jeito de ir até lá"
+]
+}
+},
+"wwyd_uzak_mesafe_04": {
+"es": {
+"p": "Faltan tres semanas para verse. ¿Qué haces?",
+"o": [
+"Cuento los días",
+"Me meto de lleno en el trabajo",
+"Preparo una sorpresita para cada día",
+"Planeo la visita paso a paso"
+]
+},
+"pt-BR": {
+"p": "Faltam três semanas pra vocês se verem. O que faz?",
+"o": [
+"Conto os dias",
+"Me jogo no trabalho",
+"Preparo uma surpresinha pra cada dia",
+"Planejo a visita passo a passo"
+]
+}
+},
+"wwyd_uzak_mesafe_05": {
+"es": {
+"p": "Tus amigos te preguntan todo el tiempo «¿Y cómo funciona eso?». ¿Qué haces?",
+"o": [
+"Me río y sigo",
+"Lo explico largo y tendido",
+"Cambio de tema",
+"Digo «muy bien» y les muestro una foto nuestra"
+]
+},
+"pt-BR": {
+"p": "Seus amigos vivem perguntando “Mas como isso funciona?”. O que faz?",
+"o": [
+"Dou risada",
+"Explico com calma e detalhes",
+"Mudo de assunto",
+"Digo “muito bem” e mostro uma foto nossa"
+]
+}
+},
+"wwyd_uzak_mesafe_06": {
+"es": {
+"p": "Llegó la hora de la llamada, pero los dos tienen poca energía. ¿Qué haces?",
+"o": [
+"Propongo audios cortos",
+"Elijo una hora para mañana",
+"Hacemos una llamada corta y tranquila"
+]
+},
+"pt-BR": {
+"p": "Chegou a hora da ligação, mas os dois estão sem energia. O que faz?",
+"o": [
+"Sugiro áudios curtos",
+"Escolho um horário amanhã",
+"Fazemos uma ligação curta e tranquila"
+]
+}
+},
+"wwyd_uzak_mesafe_07": {
+"es": {
+"p": "Los pasajes para la visita están más caros de lo que esperaban. ¿Qué haces?",
+"o": [
+"Cambio la fecha",
+"Comparo rutas y duración",
+"Propongo ahorrar juntos un tiempo"
+]
+},
+"pt-BR": {
+"p": "As passagens da visita estão mais caras do que o esperado. O que faz?",
+"o": [
+"Mudo a data",
+"Comparo rota e duração",
+"Proponho juntarmos dinheiro por um tempo"
+]
+}
+},
+"wwyd_uzak_mesafe_08": {
+"es": {
+"p": "Van por capítulos distintos de la misma serie. ¿Qué haces?",
+"o": [
+"Vuelvo atrás y la vemos juntos",
+"Espero que el otro me alcance",
+"Elijo otra película"
+]
+},
+"pt-BR": {
+"p": "Vocês estão em episódios diferentes da mesma série. O que faz?",
+"o": [
+"Volto e assistimos juntos",
+"Espero o outro alcançar",
+"Escolho outro filme"
+]
+}
+}
+}

@@ -1,0 +1,1023 @@
+{
+"wyr_kariyer_03": {
+"es": {
+"p": "¿Qué camino profesional va más contigo?",
+"o": [
+"Armar mi propio negocio",
+"Crecer en una empresa estable"
+]
+},
+"pt-BR": {
+"p": "Que caminho profissional é mais você?",
+"o": [
+"Abrir meu próprio negócio",
+"Crescer numa empresa estável"
+]
+}
+},
+"wyr_kariyer_04": {
+"es": {
+"p": "En una oferta de trabajo, ¿qué tienta más?",
+"o": [
+"Vacaciones más largas",
+"Un sueldo más alto"
+]
+},
+"pt-BR": {
+"p": "Numa proposta de emprego, o que atrai mais?",
+"o": [
+"Férias mais longas",
+"Salário maior"
+]
+}
+},
+"wyr_kariyer_05": {
+"es": {
+"p": "Ante una oportunidad, ¿qué elegirías?",
+"o": [
+"Un trabajo genial en el exterior",
+"Un buen trabajo acá, cerca de los tuyos"
+]
+},
+"pt-BR": {
+"p": "Diante de uma oportunidade, qual?",
+"o": [
+"Um emprego incrível no exterior",
+"Um bom emprego aqui, perto de quem você ama"
+]
+}
+},
+"wyr_kariyer_06": {
+"es": {
+"p": "Para vernos en una semana cargada, ¿qué prefieres?",
+"o": [
+"Un ratito al mediodía",
+"Una cita más larga el fin de semana"
+]
+},
+"pt-BR": {
+"p": "Pra se ver numa semana corrida, qual?",
+"o": [
+"Uma pausa curta no almoço",
+"Um encontro mais longo no fim de semana"
+]
+}
+},
+"wyr_kariyer_07": {
+"es": {
+"p": "¿Cómo aprenderías una habilidad nueva?",
+"o": [
+"Clases cortas y regulares",
+"Un fin de semana intensivo"
+]
+},
+"pt-BR": {
+"p": "Como você aprenderia uma habilidade nova?",
+"o": [
+"Aulas curtas e regulares",
+"Um fim de semana intensivo"
+]
+}
+},
+"k_ka_tot_02": {
+"es": {
+"p": "En la mesa familiar: ¿que la sobremesa se alargue o levantarse después del postre?",
+"o": [
+"Que se alargue",
+"Levantarnos después del postre"
+]
+},
+"pt-BR": {
+"p": "Na mesa da família: esticar a conversa ou levantar depois da sobremesa?",
+"o": [
+"Esticar a conversa",
+"Levantar depois da sobremesa"
+]
+}
+},
+"k_ka_tot_03": {
+"en": {
+"p": "Holiday greetings in the family group: write your own, or send a ready-made image?",
+"o": [
+"Write my own",
+"Send a ready-made image"
+]
+},
+"es": {
+"p": "Saludo de fiestas en el grupo familiar: ¿escribirlo tú o mandar una imagen hecha?",
+"o": [
+"Escribirlo yo",
+"Mandar una imagen hecha"
+]
+},
+"pt-BR": {
+"p": "Mensagem de boas festas no grupo da família: escrever a sua ou mandar uma imagem pronta?",
+"o": [
+"Escrever a minha",
+"Mandar imagem pronta"
+]
+}
+},
+"k_ka_tot_04": {
+"es": {
+"p": "Primer viaje con la familia de tu pareja: ¿mismo hotel o misma ciudad pero lugares separados?",
+"o": [
+"Mismo hotel",
+"Lugares separados"
+]
+},
+"pt-BR": {
+"p": "Primeira viagem com a família do seu par: mesmo hotel ou mesma cidade em lugares separados?",
+"o": [
+"Mesmo hotel",
+"Lugares separados"
+]
+}
+},
+"k_ka_tot_05": {
+"es": {
+"p": "En una visita familiar: ¿sentarse en el living o ayudar en la cocina?",
+"o": [
+"En el living",
+"Ayudar en la cocina"
+]
+},
+"pt-BR": {
+"p": "Numa visita à família: ficar na sala ou ajudar na cozinha?",
+"o": [
+"Ficar na sala",
+"Ajudar na cozinha"
+]
+}
+},
+"k_ka_tot_06": {
+"es": {
+"p": "Viviendo lejos de la familia: ¿una visita corta cada mes o dos estadías largas al año?",
+"o": [
+"Visita corta cada mes",
+"Dos estadías largas al año"
+]
+},
+"pt-BR": {
+"p": "Morando longe da família: uma visita curta por mês ou duas longas por ano?",
+"o": [
+"Visita curta por mês",
+"Duas longas por ano"
+]
+}
+},
+"k_ka_tot_07": {
+"es": {
+"p": "Un día con los sobrinos: ¿parque de diversiones o juegos en casa?",
+"o": [
+"Parque de diversiones",
+"Juegos en casa"
+]
+},
+"pt-BR": {
+"p": "Um dia com os sobrinhos: parque de diversões ou brincadeiras em casa?",
+"o": [
+"Parque de diversões",
+"Brincadeiras em casa"
+]
+}
+},
+"k_ka_tot_08": {
+"en": {
+"p": "After a family dinner: the dishes, or serving tea and coffee?",
+"o": [
+"The dishes",
+"Serving tea and coffee"
+]
+},
+"es": {
+"p": "Después de una comida familiar: ¿lavar los platos o servir el café?",
+"o": [
+"Lavar los platos",
+"Servir el café"
+]
+},
+"pt-BR": {
+"p": "Depois do almoço de família: lavar a louça ou servir o cafezinho?",
+"o": [
+"Lavar a louça",
+"Servir o cafezinho"
+]
+}
+},
+"k_ka_tot_09": {
+"_tr": true
+},
+"k_ka_tot_10": {
+"es": {
+"p": "Una buena noticia para nuestras familias: ¿a la vez o primero a una y después a la otra?",
+"o": [
+"A la vez",
+"Primero una, después la otra"
+]
+},
+"pt-BR": {
+"p": "Uma boa notícia pras famílias: ao mesmo tempo ou primeiro uma, depois a outra?",
+"o": [
+"Ao mesmo tempo",
+"Uma depois da outra"
+]
+}
+},
+"k_ka_tot_11": {
+"es": {
+"p": "Invitación de fin de semana: ¿desayuno con mi familia o cena con la tuya?",
+"o": [
+"Desayuno con mi familia",
+"Cena con la tuya"
+]
+},
+"pt-BR": {
+"p": "Convite de fim de semana: café da manhã com a minha família ou jantar com a sua?",
+"o": [
+"Café com a minha família",
+"Jantar com a sua"
+]
+}
+},
+"k_ka_tot_12": {
+"es": {
+"p": "Juntada con hermanos: ¿una mesa llena o un café a solas?",
+"o": [
+"Una mesa llena",
+"Un café a solas"
+]
+},
+"pt-BR": {
+"p": "Encontro com os irmãos: mesa cheia ou um café a dois?",
+"o": [
+"Mesa cheia",
+"Café a dois"
+]
+}
+},
+"k_ka_tot_13": {
+"es": {
+"p": "Visitando a la familia: ¿quedarse a dormir o volver a la noche?",
+"o": [
+"Quedarme a dormir",
+"Volver a la noche"
+]
+},
+"pt-BR": {
+"p": "Visitando a família: dormir lá ou voltar à noite?",
+"o": [
+"Dormir lá",
+"Voltar à noite"
+]
+}
+},
+"wyr_kiskanclik_01": {
+"es": {
+"p": "¿Cómo te gustaría conocer a mis amigos nuevos?",
+"o": [
+"En una juntada grande",
+"Con pocos, en un lugar tranquilo"
+],
+"fu": "Al conocerlos, ¿qué te gustaría saber más?"
+},
+"pt-BR": {
+"p": "Como você gostaria de conhecer meus amigos novos?",
+"o": [
+"Num encontro com a turma",
+"Com poucos, num lugar tranquilo"
+],
+"fu": "Ao conhecer, o que você mais gostaria de saber?"
+}
+},
+"wyr_kiskanclik_02": {
+"es": {
+"p": "¿Cómo te gustaría hablar de un «me gusta» que te quedó dando vueltas?",
+"o": [
+"Brevemente ese mismo día",
+"Largo, en un momento tranquilo"
+]
+},
+"pt-BR": {
+"p": "Como você gostaria de conversar sobre uma curtida que ficou na cabeça?",
+"o": [
+"Rapidinho no mesmo dia",
+"Com calma, num momento tranquilo"
+]
+}
+},
+"wyr_kiskanclik_03": {
+"es": {
+"p": "¿Cómo guardarías una foto vieja?",
+"o": [
+"En un álbum privado aparte",
+"Junto con otros recuerdos"
+]
+},
+"pt-BR": {
+"p": "Como você guardaria uma foto antiga?",
+"o": [
+"Num álbum privado separado",
+"Junto com outras lembranças"
+]
+}
+},
+"wyr_kiskanclik_04": {
+"es": {
+"p": "Al conocer a un amigo mío, ¿qué prefieres?",
+"o": [
+"Que yo también esté",
+"Tener su propia charla"
+]
+},
+"pt-BR": {
+"p": "Conhecendo um amigo meu, qual?",
+"o": [
+"Eu estar junto",
+"Vocês terem a conversa de vocês"
+]
+}
+},
+"wyr_kiskanclik_05": {
+"es": {
+"p": "Al explicar un límite, ¿qué usas?",
+"o": [
+"Un ejemplo del pasado",
+"Una situación posible"
+]
+},
+"pt-BR": {
+"p": "Explicando um limite, o que usa?",
+"o": [
+"Um exemplo do passado",
+"Uma situação possível"
+]
+}
+},
+"tot_para_01": {
+"en": {
+"p": "Grocery shopping: with a list or browsing the shelves?",
+"o": [
+"With a list",
+"Browsing the shelves"
+]
+},
+"es": {
+"p": "En el súper: ¿con lista o mirando las góndolas?",
+"o": [
+"Con lista",
+"Mirando las góndolas"
+]
+},
+"pt-BR": {
+"p": "No mercado: com lista ou olhando as prateleiras?",
+"o": [
+"Com lista",
+"Olhando as prateleiras"
+]
+}
+},
+"tot_para_02": {
+"en": {
+"p": "Gifts: one big gift or several small ones?",
+"o": [
+"One big gift",
+"Several small gifts"
+]
+},
+"es": {
+"p": "Regalos: ¿uno grande o varios chicos?",
+"o": [
+"Uno grande",
+"Varios chicos"
+]
+},
+"pt-BR": {
+"p": "Presentes: um grande ou vários pequenos?",
+"o": [
+"Um grande",
+"Vários pequenos"
+]
+}
+},
+"tot_para_03": {
+"en": {
+"p": "Tracking spending: daily notes or a month-end summary?",
+"o": [
+"Daily notes",
+"A month-end summary"
+]
+},
+"es": {
+"p": "Para controlar gastos: ¿anotar cada día o un resumen a fin de mes?",
+"o": [
+"Anotar cada día",
+"Resumen a fin de mes"
+]
+},
+"pt-BR": {
+"p": "Pra controlar gastos: anotar todo dia ou um resumo no fim do mês?",
+"o": [
+"Anotar todo dia",
+"Resumo no fim do mês"
+]
+}
+},
+"tot_para_04": {
+"en": {
+"p": "Buying something: wait for delivery or go and pick it up?",
+"o": [
+"Wait for delivery",
+"Pick it up"
+]
+},
+"es": {
+"p": "Al comprar algo: ¿esperar el envío o ir a buscarlo?",
+"o": [
+"Esperar el envío",
+"Ir a buscarlo"
+]
+},
+"pt-BR": {
+"p": "Comprando algo: esperar a entrega ou ir buscar?",
+"o": [
+"Esperar a entrega",
+"Ir buscar"
+]
+}
+},
+"tot_para_05": {
+"en": {
+"p": "When something breaks: get it repaired or buy secondhand?",
+"o": [
+"Repair it",
+"Buy secondhand"
+]
+},
+"es": {
+"p": "Cuando algo se rompe: ¿arreglarlo o comprar usado?",
+"o": [
+"Arreglarlo",
+"Comprar usado"
+]
+},
+"pt-BR": {
+"p": "Quando algo quebra: consertar ou comprar usado?",
+"o": [
+"Consertar",
+"Comprar usado"
+]
+}
+},
+"tot_para_06": {
+"en": {
+"p": "Saving up: for a trip or for a hobby?",
+"o": [
+"For a trip",
+"For a hobby"
+]
+},
+"es": {
+"p": "Ahorrar: ¿para un viaje o para un hobby?",
+"o": [
+"Para un viaje",
+"Para un hobby"
+]
+},
+"pt-BR": {
+"p": "Guardar dinheiro: pra uma viagem ou pra um hobby?",
+"o": [
+"Pra uma viagem",
+"Pra um hobby"
+]
+}
+},
+"tot_para_07": {
+"en": {
+"p": "Budget: weekly or monthly?",
+"o": [
+"Weekly",
+"Monthly"
+]
+},
+"es": {
+"p": "Presupuesto: ¿semanal o mensual?",
+"o": [
+"Semanal",
+"Mensual"
+]
+},
+"pt-BR": {
+"p": "Orçamento: semanal ou mensal?",
+"o": [
+"Semanal",
+"Mensal"
+]
+}
+},
+"tot_para_08": {
+"en": {
+"p": "When the bill comes: take turns paying or split it there and then?",
+"o": [
+"Take turns",
+"Split it then"
+]
+},
+"es": {
+"p": "Cuando llega la cuenta: ¿pagar por turnos o dividir en el momento?",
+"o": [
+"Por turnos",
+"Dividir en el momento"
+]
+},
+"pt-BR": {
+"p": "Quando chega a conta: revezar ou dividir na hora?",
+"o": [
+"Revezar",
+"Dividir na hora"
+]
+}
+},
+"wyr_para_01": {
+"es": {
+"p": "En un presupuesto de vacaciones, ¿a qué le haces lugar?",
+"o": [
+"Alojamiento cómodo, destino cercano",
+"Alojamiento simple, destino lejano"
+],
+"fu": "¿Qué detalle del alojamiento te importa de verdad?"
+},
+"pt-BR": {
+"p": "No orçamento das férias, o que priorizaria?",
+"o": [
+"Hospedagem confortável, destino perto",
+"Hospedagem simples, destino longe"
+],
+"fu": "Que detalhe da hospedagem realmente importa pra você?"
+}
+},
+"wyr_para_02": {
+"es": {
+"p": "Para los gastos compartidos, ¿qué te sirve más?",
+"o": [
+"Aportar un poco cada mes",
+"Hablarlo y decidir cuando haga falta"
+]
+},
+"pt-BR": {
+"p": "Pros gastos em comum, o que funciona pra você?",
+"o": [
+"Uma contribuição pequena todo mês",
+"Conversar e decidir quando precisar"
+]
+}
+},
+"wyr_para_03": {
+"es": {
+"p": "Al elegir algo para comprar, ¿qué prefieres?",
+"o": [
+"Usado pero en buen estado",
+"Simple pero nuevo"
+]
+},
+"pt-BR": {
+"p": "Escolhendo algo pra comprar, qual?",
+"o": [
+"Usado mas inteiro",
+"Simples mas novo"
+]
+}
+},
+"wyr_para_04": {
+"es": {
+"p": "Para los pequeños gustos, ¿qué prefieres?",
+"o": [
+"Una escapadita cada semana",
+"Un día especial al mes"
+]
+},
+"pt-BR": {
+"p": "Pros pequenos mimos, qual?",
+"o": [
+"Um programinha toda semana",
+"Um dia especial por mês"
+]
+}
+},
+"wyr_para_05": {
+"es": {
+"p": "Al comprar un regalo, ¿qué haces?",
+"o": [
+"Ahorro con tiempo",
+"Separo un presupuesto ese mes"
+]
+},
+"pt-BR": {
+"p": "Comprando um presente, qual?",
+"o": [
+"Junto antes",
+"Separo um orçamento naquele mês"
+]
+}
+},
+"k_ph_tot_01": {
+"es": {
+"p": "De compras: ¿regatear o pagar el precio de la etiqueta?",
+"o": [
+"Regatear",
+"Pagar el precio de la etiqueta"
+]
+},
+"pt-BR": {
+"p": "Nas compras: pechinchar ou pagar o preço da etiqueta?",
+"o": [
+"Pechinchar",
+"Pagar o preço da etiqueta"
+]
+}
+},
+"k_ph_tot_02": {
+"es": {
+"p": "Al elegir casa: ¿chica y céntrica o grande y más lejos?",
+"o": [
+"Chica y céntrica",
+"Grande y más lejos"
+]
+},
+"pt-BR": {
+"p": "Escolhendo casa: pequena e central ou grande e mais longe?",
+"o": [
+"Pequena e central",
+"Grande e mais longe"
+]
+}
+},
+"k_ph_tot_03": {
+"es": {
+"p": "Ahorro: ¿un poco cada mes o todo junto cuando surge la oportunidad?",
+"o": [
+"Un poco cada mes",
+"Todo junto cuando se puede"
+]
+},
+"pt-BR": {
+"p": "Guardar dinheiro: um pouco todo mês ou uma bolada quando der?",
+"o": [
+"Um pouco todo mês",
+"Uma bolada quando der"
+]
+}
+},
+"k_ph_tot_04": {
+"es": {
+"p": "Primera compra grande: ¿un auto o el anticipo de una casa?",
+"o": [
+"Un auto",
+"El anticipo de una casa"
+]
+},
+"pt-BR": {
+"p": "Primeira compra grande: um carro ou a entrada de uma casa?",
+"o": [
+"Um carro",
+"A entrada de uma casa"
+]
+}
+},
+"k_ph_tot_05": {
+"es": {
+"p": "La plata que sobra a fin de mes: ¿al ahorro o a un gustito?",
+"o": [
+"Al ahorro",
+"A un gustito"
+]
+},
+"pt-BR": {
+"p": "O que sobra no fim do mês: pra reserva ou pra um mimo?",
+"o": [
+"Pra reserva",
+"Pra um mimo"
+]
+}
+},
+"k_ph_tot_06": {
+"es": {
+"p": "Un teléfono nuevo: ¿al contado con descuento o en doce cuotas?",
+"o": [
+"Al contado con descuento",
+"En doce cuotas"
+]
+},
+"pt-BR": {
+"p": "Um celular novo: à vista com desconto ou em doze parcelas?",
+"o": [
+"À vista com desconto",
+"Em doze vezes"
+]
+}
+},
+"k_ph_tot_07": {
+"es": {
+"p": "Vacaciones: ¿todo incluido o con desayuno?",
+"o": [
+"Todo incluido",
+"Con desayuno"
+]
+},
+"pt-BR": {
+"p": "Férias: all inclusive ou só com café da manhã?",
+"o": [
+"All inclusive",
+"Só café da manhã"
+]
+}
+},
+"k_ph_tot_08": {
+"es": {
+"p": "Hablar de plata: ¿sentarse a fin de mes o cuando surja?",
+"o": [
+"A fin de mes",
+"Cuando surja"
+]
+},
+"pt-BR": {
+"p": "Falar de dinheiro: sentar no fim do mês ou quando surgir?",
+"o": [
+"No fim do mês",
+"Quando surgir"
+]
+}
+},
+"k_ph_tot_10": {
+"es": {
+"p": "Una oferta de trabajo: ¿sueldo medio en nuestra ciudad o sueldo alto en otra?",
+"o": [
+"Sueldo medio acá",
+"Sueldo alto en otra ciudad"
+]
+},
+"pt-BR": {
+"p": "Uma proposta de emprego: salário médio na nossa cidade ou salário alto em outra?",
+"o": [
+"Salário médio aqui",
+"Salário alto em outra cidade"
+]
+}
+},
+"k_ph_tot_11": {
+"es": {
+"p": "Las facturas: ¿débito automático o a mano el último día?",
+"o": [
+"Débito automático",
+"A mano el último día"
+]
+},
+"pt-BR": {
+"p": "As contas: débito automático ou na mão no último dia?",
+"o": [
+"Débito automático",
+"Na mão no último dia"
+]
+}
+},
+"k_ph_tot_12": {
+"es": {
+"p": "Sueño de jubilación: ¿una casa entre viñedos o una posada chica frente al mar?",
+"o": [
+"Casa entre viñedos",
+"Posada frente al mar"
+]
+},
+"pt-BR": {
+"p": "Sonho de aposentadoria: uma casa no campo ou uma pousadinha na praia?",
+"o": [
+"Casa no campo",
+"Pousadinha na praia"
+]
+}
+},
+"k_ph_tot_13": {
+"es": {
+"p": "Ayudar a nuestras familias: ¿todos los meses o cuando haga falta?",
+"o": [
+"Todos los meses",
+"Cuando haga falta"
+]
+},
+"pt-BR": {
+"p": "Ajudar nossas famílias: todo mês ou quando precisar?",
+"o": [
+"Todo mês",
+"Quando precisar"
+]
+}
+},
+"k_ph_tot_14": {
+"es": {
+"p": "Cuando la plata no alcanza, primer recorte: ¿comer afuera o comprar ropa?",
+"o": [
+"Comer afuera",
+"Comprar ropa"
+]
+},
+"pt-BR": {
+"p": "Quando o dinheiro aperta, primeiro corte: comer fora ou comprar roupa?",
+"o": [
+"Comer fora",
+"Comprar roupa"
+]
+}
+},
+"k_sn_tot_01": {
+"es": {
+"p": "Si vas a llegar tarde a casa: ¿llamar o mandar un mensaje?",
+"o": [
+"Llamar",
+"Mandar mensaje"
+]
+},
+"pt-BR": {
+"p": "Atrasando pra chegar em casa: ligar ou mandar mensagem?",
+"o": [
+"Ligar",
+"Mandar mensagem"
+]
+}
+},
+"k_sn_tot_02": {
+"es": {
+"p": "Al final de un día difícil: ¿contarlo enseguida o un rato a solas primero?",
+"o": [
+"Contarlo enseguida",
+"Un rato a solas primero"
+]
+},
+"pt-BR": {
+"p": "No fim de um dia difícil: contar na hora ou ficar um pouco sozinho antes?",
+"o": [
+"Contar na hora",
+"Ficar sozinho antes"
+]
+}
+},
+"k_sn_tot_03": {
+"es": {
+"p": "En la plataforma de series: ¿un perfil compartido o perfiles separados?",
+"o": [
+"Perfil compartido",
+"Perfiles separados"
+]
+},
+"pt-BR": {
+"p": "No streaming: um perfil em comum ou perfis separados?",
+"o": [
+"Perfil em comum",
+"Perfis separados"
+]
+}
+},
+"k_sn_tot_04": {
+"es": {
+"p": "Cuando sientes celos: ¿decirlo enseguida o procesarlo primero?",
+"o": [
+"Decirlo enseguida",
+"Procesarlo primero"
+]
+},
+"pt-BR": {
+"p": "Quando sente ciúme: falar na hora ou digerir antes?",
+"o": [
+"Falar na hora",
+"Digerir antes"
+]
+}
+},
+"k_sn_tot_05": {
+"es": {
+"p": "Con amigos: ¿siempre uno al lado del otro o cada uno en su charla?",
+"o": [
+"Siempre juntos",
+"Cada uno en su charla"
+]
+},
+"pt-BR": {
+"p": "Com os amigos: sempre lado a lado ou cada um na sua conversa?",
+"o": [
+"Sempre lado a lado",
+"Cada um na sua"
+]
+}
+},
+"k_sn_tot_06": {
+"es": {
+"p": "Al salir de noche: ¿hora fija de vuelta o dejarlo fluir?",
+"o": [
+"Hora fija de vuelta",
+"Dejarlo fluir"
+]
+},
+"pt-BR": {
+"p": "Saindo à noite: horário certo pra voltar ou deixar rolar?",
+"o": [
+"Horário certo",
+"Deixar rolar"
+]
+}
+},
+"k_sn_tot_07": {
+"es": {
+"p": "Tiempo para ti: ¿un día por semana o un poco cada día?",
+"o": [
+"Un día por semana",
+"Un poco cada día"
+]
+},
+"pt-BR": {
+"p": "Tempo pra você: um dia por semana ou um pouco todo dia?",
+"o": [
+"Um dia por semana",
+"Um pouco todo dia"
+]
+}
+},
+"k_sn_tot_08": {
+"es": {
+"p": "Compartir la ubicación: ¿solo en viajes o no hace falta?",
+"o": [
+"Solo en viajes",
+"No hace falta"
+]
+},
+"pt-BR": {
+"p": "Compartilhar localização: só em viagens ou não precisa?",
+"o": [
+"Só em viagens",
+"Não precisa"
+]
+}
+},
+"k_sn_tot_09": {
+"es": {
+"p": "Círculo de amigos: ¿siempre en común o un poco separados?",
+"o": [
+"Siempre en común",
+"Un poco separados"
+]
+},
+"pt-BR": {
+"p": "Círculo de amigos: sempre em comum ou um pouco separado?",
+"o": [
+"Sempre em comum",
+"Um pouco separado"
+]
+}
+},
+"k_sn_tot_10": {
+"es": {
+"p": "Si te escribe un ex: ¿mostrarlo enseguida o contarlo a la noche?",
+"o": [
+"Mostrarlo enseguida",
+"Contarlo a la noche"
+]
+},
+"pt-BR": {
+"p": "Se um ex mandar mensagem: mostrar na hora ou contar à noite?",
+"o": [
+"Mostrar na hora",
+"Contar à noite"
+]
+}
+},
+"k_sn_tot_11": {
+"es": {
+"p": "Al publicar una foto nuestra: ¿preguntar antes o publicarla directo?",
+"o": [
+"Preguntar antes",
+"Publicarla directo"
+]
+},
+"pt-BR": {
+"p": "Postando uma foto nossa: perguntar antes ou postar direto?",
+"o": [
+"Perguntar antes",
+"Postar direto"
+]
+}
+},
+"k_sn_tot_12": {
+"es": {
+"p": "En un momento de celos: ¿un abrazo o una charla sincera?",
+"o": [
+"Un abrazo",
+"Una charla sincera"
+]
+},
+"pt-BR": {
+"p": "Num momento de ciúme: um abraço ou uma conversa sincera?",
+"o": [
+"Um abraço",
+"Uma conversa sincera"
+]
+}
+}
+}
