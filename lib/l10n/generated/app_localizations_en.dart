@@ -4590,4 +4590,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsLanguageCoreContent =>
       'Core content; more questions on the way';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Emergency';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Police';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'To report violence or a threat';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Free, confidential support for domestic violence';
+
+  @override
+  String get safetyNoLocalTitle => 'Your local emergency number';
+
+  @override
+  String get safetyNoLocalBody =>
+      'If life is at risk, call your local emergency number. A doctor, someone you trust or a local support service can help you find the right line where you live.';
+
+  @override
+  String get safetyRegionNote =>
+      'Lines are shown for the region your phone is set to. Numbers and hours can change; check locally if you are unsure.';
 }

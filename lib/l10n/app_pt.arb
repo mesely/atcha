@@ -1215,5 +1215,12 @@
   "settingsLanguage": "Idioma",
   "settingsLanguageSystem": "Idioma do celular",
   "settingsLanguageSelected": "Selecionado",
-  "settingsLanguageCoreContent": "Conteúdo essencial; mais perguntas a caminho"
+  "settingsLanguageCoreContent": "Conteúdo essencial; mais perguntas a caminho",
+  "safetyEmergencyTitle": "{number} Emergência",
+  "safetyPoliceTitle": "{number} Polícia",
+  "safetyPoliceDetail": "Para denunciar violência ou ameaça",
+  "safetyDomesticDetail": "Apoio gratuito e sigiloso em casos de violência doméstica",
+  "safetyNoLocalTitle": "O número de emergência da sua região",
+  "safetyNoLocalBody": "Se houver risco de vida, ligue para o número de emergência da sua região. Um médico, alguém de confiança ou um serviço de apoio local podem ajudar você a encontrar a linha certa onde mora.",
+  "safetyRegionNote": "As linhas aparecem de acordo com a região configurada no seu celular. Números e horários podem mudar; na dúvida, confirme na sua região."
 }

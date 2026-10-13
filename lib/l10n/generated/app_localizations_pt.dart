@@ -4626,6 +4626,34 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsLanguageCoreContent =>
       'Conteúdo essencial; mais perguntas a caminho';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Emergência';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Polícia';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'Para denunciar violência ou ameaça';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Apoio gratuito e sigiloso em casos de violência doméstica';
+
+  @override
+  String get safetyNoLocalTitle => 'O número de emergência da sua região';
+
+  @override
+  String get safetyNoLocalBody =>
+      'Se houver risco de vida, ligue para o número de emergência da sua região. Um médico, alguém de confiança ou um serviço de apoio local podem ajudar você a encontrar a linha certa onde mora.';
+
+  @override
+  String get safetyRegionNote =>
+      'As linhas aparecem de acordo com a região configurada no seu celular. Números e horários podem mudar; na dúvida, confirme na sua região.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

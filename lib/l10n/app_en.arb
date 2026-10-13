@@ -1257,5 +1257,12 @@
   "settingsLanguage": "Language",
   "settingsLanguageSystem": "Phone language",
   "settingsLanguageSelected": "Selected",
-  "settingsLanguageCoreContent": "Core content; more questions on the way"
+  "settingsLanguageCoreContent": "Core content; more questions on the way",
+  "safetyEmergencyTitle": "{number} Emergency",
+  "safetyPoliceTitle": "{number} Police",
+  "safetyPoliceDetail": "To report violence or a threat",
+  "safetyDomesticDetail": "Free, confidential support for domestic violence",
+  "safetyNoLocalTitle": "Your local emergency number",
+  "safetyNoLocalBody": "If life is at risk, call your local emergency number. A doctor, someone you trust or a local support service can help you find the right line where you live.",
+  "safetyRegionNote": "Lines are shown for the region your phone is set to. Numbers and hours can change; check locally if you are unsure."
 }

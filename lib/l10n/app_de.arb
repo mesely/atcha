@@ -1215,5 +1215,12 @@
   "settingsLanguage": "Sprache",
   "settingsLanguageSystem": "Sprache des Handys",
   "settingsLanguageSelected": "Ausgewählt",
-  "settingsLanguageCoreContent": "Grundinhalte; mehr Fragen folgen"
+  "settingsLanguageCoreContent": "Grundinhalte; mehr Fragen folgen",
+  "safetyEmergencyTitle": "{number} Notruf",
+  "safetyPoliceTitle": "{number} Polizei",
+  "safetyPoliceDetail": "Um Gewalt oder eine Bedrohung zu melden",
+  "safetyDomesticDetail": "Kostenlose, vertrauliche Unterstützung bei häuslicher Gewalt",
+  "safetyNoLocalTitle": "Die Notrufnummer vor Ort",
+  "safetyNoLocalBody": "Wenn Leben in Gefahr ist, ruf die Notrufnummer vor Ort an. Eine Ärztin oder ein Arzt, eine Vertrauensperson oder eine Beratungsstelle in deiner Nähe kann dir helfen, das passende Angebot zu finden.",
+  "safetyRegionNote": "Die Angebote richten sich nach der Region deines Handys. Nummern und Zeiten können sich ändern; prüfe sie im Zweifel vor Ort."
 }

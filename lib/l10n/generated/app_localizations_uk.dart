@@ -4696,4 +4696,32 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsLanguageCoreContent =>
       'Базовий вміст; нові питання вже готуються';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Екстрена допомога';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Поліція';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'Щоб повідомити про насильство чи погрозу';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Безкоштовна конфіденційна допомога у випадках домашнього насильства';
+
+  @override
+  String get safetyNoLocalTitle => 'Місцевий номер екстреної допомоги';
+
+  @override
+  String get safetyNoLocalBody =>
+      'Якщо є загроза життю, телефонуй на місцевий номер екстреної допомоги. Лікар, людина, якій ти довіряєш, або місцева служба підтримки допоможуть знайти потрібну лінію там, де ти живеш.';
+
+  @override
+  String get safetyRegionNote =>
+      'Лінії показано відповідно до регіону, встановленого в телефоні. Номери й години роботи можуть змінюватися; якщо не впевнений(-а), перевір на місці.';
 }

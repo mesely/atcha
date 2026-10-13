@@ -7404,6 +7404,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Temel içerik; yeni sorular ekleniyor'**
   String get settingsLanguageCoreContent;
+
+  /// No description provided for @safetyEmergencyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number} Acil Çağrı'**
+  String safetyEmergencyTitle(String number);
+
+  /// No description provided for @safetyPoliceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number} Polis'**
+  String safetyPoliceTitle(String number);
+
+  /// No description provided for @safetyPoliceDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şiddeti ya da tehdidi bildirmek için'**
+  String get safetyPoliceDetail;
+
+  /// No description provided for @safetyDomesticDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile içi şiddet için ücretsiz, gizli destek'**
+  String get safetyDomesticDetail;
+
+  /// No description provided for @safetyNoLocalTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulunduğun yerin acil numarası'**
+  String get safetyNoLocalTitle;
+
+  /// No description provided for @safetyNoLocalBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayati bir tehlike varsa bulunduğun yerin acil numarasını ara. Bir doktor, güvendiğin biri ya da yerel bir destek hizmeti, yaşadığın yerdeki doğru hattı bulmana yardım edebilir.'**
+  String get safetyNoLocalBody;
+
+  /// No description provided for @safetyRegionNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et.'**
+  String get safetyRegionNote;
 }
 
 class _AppLocalizationsDelegate

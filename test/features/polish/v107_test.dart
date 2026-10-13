@@ -4,9 +4,16 @@ import 'package:atcha/features/duel/duel_data.dart';
 import 'package:atcha/features/memories/presentation/memory_suggestions.dart';
 import 'package:atcha/features/play/domain/play_catalog.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:atcha/features/settings/domain/helplines.dart';
+import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:atcha/features/settings/presentation/widgets/language_tile.dart';
 import 'package:atcha/l10n/locale_registry.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump.dart';
+import '../settings/account_test.dart' show AccountKit;
 
 Map<String, Object?> _match({Map<String, Object?>? i18n}) => {
   'week': '2026-10-12',
@@ -132,6 +139,80 @@ void main() {
         expect(looksTurkish(f.title.resolve(lang)), isFalse, reason: lang);
         expect(looksTurkish(f.subtitle.resolve(lang)), isFalse, reason: lang);
       }
+    });
+  });
+
+  group('safety lines follow the phone region', () {
+    test('Turkey keeps 112, ALO 183 and KADES', () {
+      final tr = helplinesFor('TR', 'tr');
+      expect(tr.map((l) => l.name), ['112', 'ALO 183', 'KADES']);
+      // A Turkish phone without a region is taken to be in Turkey, as before.
+      expect(helplinesFor(null, 'tr'), same(tr));
+    });
+
+    test('no one outside Turkey is shown Turkish lines', () {
+      for (final c in helplinesByCountry.keys.where((c) => c != 'TR')) {
+        for (final lang in ['tr', 'en', 'de', 'uk']) {
+          final names = helplinesFor(c, lang).map((l) => l.name);
+          expect(names, isNot(contains('ALO 183')), reason: c);
+          expect(names, isNot(contains('KADES')), reason: c);
+        }
+      }
+      // A Turkish speaker living in Germany sees German lines.
+      expect(helplinesFor('DE', 'tr').map((l) => l.number), ['112', '110', '116016']);
+    });
+
+    test('an unknown region gets guidance, never a guessed number', () {
+      expect(helplinesFor('JP', 'en'), isEmpty);
+      expect(helplinesFor(null, 'en'), isEmpty);
+      expect(helplinesFor(null, 'uk'), isEmpty);
+    });
+
+    test('every listed number is digits only', () {
+      for (final lines in helplinesByCountry.values) {
+        for (final l in lines) {
+          if (l.number != null) expect(l.number, matches(RegExp(r'^\d{2,12}$')));
+        }
+      }
+    });
+
+    Future<void> pumpSafety(WidgetTester tester, String? region, Locale locale) async {
+      final previous = SafetyScreen.region;
+      SafetyScreen.region = () => region;
+      addTearDown(() => SafetyScreen.region = previous);
+      final kit = AccountKit();
+      await pumpScreen(
+        tester,
+        ProviderScope(overrides: await kit.overrides(), child: const SafetyScreen()),
+        device: AtchaDevice.standard.withHeight(2000),
+        locale: locale,
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    testWidgets('a Ukrainian phone in Ukraine sees Ukrainian lines', (tester) async {
+      await pumpSafety(tester, 'UA', const Locale('uk'));
+      expect(find.text('112 Екстрена допомога'), findsOneWidget);
+      expect(find.text('102 Поліція'), findsOneWidget);
+      expect(find.text('Національна гаряча лінія'), findsOneWidget);
+      expect(find.textContaining('KADES'), findsNothing);
+      expect(find.textContaining('183'), findsNothing);
+    });
+
+    testWidgets('an English phone with an unknown region gets general guidance', (tester) async {
+      await pumpSafety(tester, 'JP', const Locale('en'));
+      expect(find.text('Your local emergency number'), findsOneWidget);
+      expect(find.textContaining('KADES'), findsNothing);
+      expect(find.byKey(const ValueKey('helpline-112')), findsNothing);
+    });
+
+    testWidgets('a Turkish phone in Turkey is unchanged', (tester) async {
+      await pumpSafety(tester, 'TR', const Locale('tr'));
+      expect(find.text('112 Acil Çağrı'), findsOneWidget);
+      expect(find.text('ALO 183'), findsOneWidget);
+      expect(find.text('KADES'), findsOneWidget);
     });
   });
 }

@@ -4631,4 +4631,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsLanguageCoreContent =>
       'Contenu de base ; d’autres questions arrivent';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Urgences';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Police';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'Pour signaler des violences ou une menace';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Écoute gratuite et confidentielle face aux violences conjugales';
+
+  @override
+  String get safetyNoLocalTitle => 'Le numéro d’urgence de ton pays';
+
+  @override
+  String get safetyNoLocalBody =>
+      'Si une vie est en danger, appelle le numéro d’urgence de ton pays. Un médecin, une personne de confiance ou un service d’aide local peut t’aider à trouver la bonne ligne là où tu vis.';
+
+  @override
+  String get safetyRegionNote =>
+      'Les lignes affichées dépendent de la région de ton téléphone. Les numéros et horaires peuvent changer ; vérifie localement en cas de doute.';
 }

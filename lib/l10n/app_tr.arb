@@ -2767,5 +2767,26 @@
   "settingsLanguage": "Dil",
   "settingsLanguageSystem": "Telefonun dili",
   "settingsLanguageSelected": "Seçili",
-  "settingsLanguageCoreContent": "Temel içerik; yeni sorular ekleniyor"
+  "settingsLanguageCoreContent": "Temel içerik; yeni sorular ekleniyor",
+  "safetyEmergencyTitle": "{number} Acil Çağrı",
+  "@safetyEmergencyTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyPoliceTitle": "{number} Polis",
+  "@safetyPoliceTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyPoliceDetail": "Şiddeti ya da tehdidi bildirmek için",
+  "safetyDomesticDetail": "Aile içi şiddet için ücretsiz, gizli destek",
+  "safetyNoLocalTitle": "Bulunduğun yerin acil numarası",
+  "safetyNoLocalBody": "Hayati bir tehlike varsa bulunduğun yerin acil numarasını ara. Bir doktor, güvendiğin biri ya da yerel bir destek hizmeti, yaşadığın yerdeki doğru hattı bulmana yardım edebilir.",
+  "safetyRegionNote": "Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et."
 }

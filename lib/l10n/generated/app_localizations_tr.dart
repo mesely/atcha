@@ -4482,4 +4482,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsLanguageCoreContent =>
       'Temel içerik; yeni sorular ekleniyor';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Acil Çağrı';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Polis';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'Şiddeti ya da tehdidi bildirmek için';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Aile içi şiddet için ücretsiz, gizli destek';
+
+  @override
+  String get safetyNoLocalTitle => 'Bulunduğun yerin acil numarası';
+
+  @override
+  String get safetyNoLocalBody =>
+      'Hayati bir tehlike varsa bulunduğun yerin acil numarasını ara. Bir doktor, güvendiğin biri ya da yerel bir destek hizmeti, yaşadığın yerdeki doğru hattı bulmana yardım edebilir.';
+
+  @override
+  String get safetyRegionNote =>
+      'Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et.';
 }

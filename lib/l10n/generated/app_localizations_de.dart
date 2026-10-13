@@ -4636,4 +4636,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsLanguageCoreContent => 'Grundinhalte; mehr Fragen folgen';
+
+  @override
+  String safetyEmergencyTitle(String number) {
+    return '$number Notruf';
+  }
+
+  @override
+  String safetyPoliceTitle(String number) {
+    return '$number Polizei';
+  }
+
+  @override
+  String get safetyPoliceDetail => 'Um Gewalt oder eine Bedrohung zu melden';
+
+  @override
+  String get safetyDomesticDetail =>
+      'Kostenlose, vertrauliche Unterstützung bei häuslicher Gewalt';
+
+  @override
+  String get safetyNoLocalTitle => 'Die Notrufnummer vor Ort';
+
+  @override
+  String get safetyNoLocalBody =>
+      'Wenn Leben in Gefahr ist, ruf die Notrufnummer vor Ort an. Eine Ärztin oder ein Arzt, eine Vertrauensperson oder eine Beratungsstelle in deiner Nähe kann dir helfen, das passende Angebot zu finden.';
+
+  @override
+  String get safetyRegionNote =>
+      'Die Angebote richten sich nach der Region deines Handys. Nummern und Zeiten können sich ändern; prüfe sie im Zweifel vor Ort.';
 }
