@@ -3,6 +3,12 @@
 Inter[opsz,wght] -> Inter (opsz 14) 400/500/600/700, Inter Display (opsz 32)
 500/600, Inter Italic (opsz 14) 400/500. Subset to Latin + Latin Extended
 (Turkish needs Latin Extended-A) keeping every OpenType layout feature.
+
+Mode `cyrillic` (1.0.7): the same instances holding Cyrillic only
+(InterCyrillic*, ~27 KB each). They are the fallback families of the type
+styles, so Latin text renders exactly as before and Ukrainian gets Inter
+instead of the phone's font. Fraunces has no Cyrillic; Ukrainian headlines
+fall back to Inter Display.
 """
 import os
 import sys
@@ -33,7 +39,10 @@ UNICODES = (
 )
 
 
-def make(src, out_name, coords, family=None):
+CYRILLIC = list(range(0x0400, 0x0530)) + [0x2116]  # + Cyrillic Supplement, №
+
+
+def make(src, out_name, coords, family=None, unicodes=None):
     font = TTFont(os.path.join(SRC, src))
     static = instancer.instantiateVariableFont(font, coords, updateFontNames=False)
     opts = subset.Options()
@@ -44,7 +53,7 @@ def make(src, out_name, coords, family=None):
     opts.glyph_names = False
     opts.hinting = True
     sub = subset.Subsetter(opts)
-    sub.populate(unicodes=UNICODES)
+    sub.populate(unicodes=unicodes or UNICODES)
     sub.subset(static)
     path = os.path.join(OUT, out_name)
     static.save(path)
@@ -59,6 +68,11 @@ if mode == 'inter':
         make('Inter.ttf', f'InterDisplay-{n}.ttf', {'opsz': 32, 'wght': w})
     for w, n in [(400, 'Italic'), (500, 'MediumItalic')]:
         make('Inter-Italic.ttf', f'Inter-{n}.ttf', {'opsz': 14, 'wght': w})
+elif mode == 'cyrillic':
+    for w, n in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')]:
+        make('Inter.ttf', f'InterCyrillic-{n}.ttf', {'opsz': 14, 'wght': w}, unicodes=CYRILLIC)
+    for w, n in [(500, 'Medium'), (600, 'SemiBold')]:
+        make('Inter.ttf', f'InterCyrillicDisplay-{n}.ttf', {'opsz': 32, 'wght': w}, unicodes=CYRILLIC)
 elif mode == 'moment':
     make('Fraunces.ttf', 'Fraunces-Light.ttf', {'opsz': 72, 'wght': 300, 'SOFT': 100, 'WONK': 0})
     make('Fraunces-Italic.ttf', 'Fraunces-LightItalic.ttf', {'opsz': 72, 'wght': 300, 'SOFT': 100, 'WONK': 0})

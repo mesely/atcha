@@ -29,7 +29,7 @@ class DateGutter extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final under = trUpper(
+    final under = localUpper(context, 
       (showWeekday ? DateFormat.E(locale) : DateFormat.MMM(locale)).format(
         date,
       ),

@@ -24,6 +24,11 @@ class AtchaType {
   /// Inter at the text optical size (400/500/600/700, italic 400).
   static const String sansFamily = 'Inter';
 
+  /// Cyrillic (Ukrainian) in Inter: the bundled Latin fonts stay as they
+  /// are and only the glyphs they lack come from these.
+  static const List<String> sansFallback = ['InterCyrillic'];
+  static const List<String> displayFallback = ['InterCyrillicDisplay'];
+
   /// Inter Display: the large optical size (500/600), for 20 pt and up.
   static const String displayFamily = 'InterDisplay';
 
@@ -86,6 +91,7 @@ class AtchaType {
     List<FontFeature> features = _textFeatures,
   }) => TextStyle(
     fontFamily: display ? displayFamily : sansFamily,
+    fontFamilyFallback: display ? displayFallback : sansFallback,
     fontSize: size,
     height: line / size,
     letterSpacing: tracking,
@@ -101,6 +107,8 @@ class AtchaType {
     bool numeral = false,
   }) => TextStyle(
     fontFamily: numeral ? momentDisplayFamily : momentFamily,
+    // Fraunces has no Cyrillic: Ukrainian headlines in Inter Display.
+    fontFamilyFallback: displayFallback,
     fontSize: size,
     height: line / size,
     letterSpacing: tracking,

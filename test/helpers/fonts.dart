@@ -37,6 +37,17 @@ Future<void> loadAtchaFonts() async {
       'assets/fonts/Fraunces-LightItalic.ttf',
     ],
     AtchaType.momentDisplayFamily: ['assets/fonts/FrauncesDisplay-Light.ttf'],
+    // Ukrainian: the Cyrillic fallbacks (Latin glyphs never come from these).
+    'InterCyrillic': [
+      'assets/fonts/InterCyrillic-Regular.ttf',
+      'assets/fonts/InterCyrillic-Medium.ttf',
+      'assets/fonts/InterCyrillic-SemiBold.ttf',
+      'assets/fonts/InterCyrillic-Bold.ttf',
+    ],
+    'InterCyrillicDisplay': [
+      'assets/fonts/InterCyrillicDisplay-Medium.ttf',
+      'assets/fonts/InterCyrillicDisplay-SemiBold.ttf',
+    ],
     for (final MapEntry(key: family, value: asset) in _phosphor.entries)
       family: [asset],
   };

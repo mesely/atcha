@@ -506,7 +506,7 @@ class _NoteTile extends StatelessWidget {
                 Padding(
                   padding: EdgeInsetsDirectional.only(end: objectSize * 0.55),
                   child: Text(
-                    trUpper(memoryCategoryName(l10n, memory.category)),
+                    localUpper(context, memoryCategoryName(l10n, memory.category)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: type.overline.copyWith(

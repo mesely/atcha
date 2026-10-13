@@ -3,8 +3,11 @@
 /// Dart's [String.toUpperCase] / [String.toLowerCase] are locale-agnostic:
 /// they turn `i` into `I` and `I` into `i`, which is wrong in Turkish
 /// (`i` ↔ `İ`, `ı` ↔ `I`). Every uppercase label in the UI (eyebrows, month
-/// abbreviations) goes through [trUpper].
+/// abbreviations) goes through [localUpper], which applies these rules for
+/// Turkish readers only.
 library;
+
+import 'package:flutter/widgets.dart';
 
 /// Uppercases [input] using Turkish rules: `i` → `İ`, `ı` → `I`.
 String trUpper(String input) {
@@ -39,3 +42,13 @@ String trLower(String input) {
   }
   return buffer.toString();
 }
+
+/// Upper case in the reader's language: Turkish (and Azerbaijani) dotted
+/// and dotless i, the standard rules everywhere else ("DEINE ANTWORT", never
+/// "DEİNE ANTWORT"). Eyebrows and labels set in capitals use this; a name's
+/// initial keeps [trUpper].
+String localUpper(BuildContext context, String input) =>
+    switch (Localizations.maybeLocaleOf(context)?.languageCode) {
+      'tr' || 'az' || null => trUpper(input),
+      _ => input.toUpperCase(),
+    };

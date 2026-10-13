@@ -426,8 +426,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             ),
             const SizedBox(height: AtchaSpace.md),
           ],
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Side by side while both fit; stacked (long words, large text)
+          // instead of running off the screen.
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.center,
             children: [
               AtchaButton.tertiary(
                 label: l10n.roundPrevious,

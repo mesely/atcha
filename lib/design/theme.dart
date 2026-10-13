@@ -102,6 +102,7 @@ ThemeData buildAtchaTheme([AtchaThemeVariant variant = AtchaThemeVariant.red]) {
     brightness: c.brightness,
     colorScheme: scheme,
     fontFamily: AtchaType.sansFamily,
+    fontFamilyFallback: AtchaType.sansFallback,
     textTheme: textTheme,
     primaryTextTheme: textTheme,
     // Transparent: every route paints an AtchaBackdrop beneath its page

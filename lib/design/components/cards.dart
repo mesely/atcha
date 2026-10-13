@@ -35,7 +35,7 @@ class Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final label = Text(
-      trUpper(text),
+      localUpper(context, text),
       style: context.type.overline.copyWith(
         color: color ?? context.inkTertiary,
       ),

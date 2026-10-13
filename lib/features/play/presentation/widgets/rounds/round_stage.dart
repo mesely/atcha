@@ -88,8 +88,10 @@ class RoundStage extends StatelessWidget {
                                 Semantics(
                                   header: true,
                                   child: Text(
-                                    trUpper(title),
-                                    maxLines: 1,
+                                    localUpper(context, title),
+                                    // Long names (German, large text) take
+                                    // a second line rather than an ellipsis.
+                                    maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.center,
                                     style: context.type.overline.copyWith(
@@ -250,7 +252,7 @@ class PartnerPresence extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: context.type.caption.copyWith(
                 color: finished ? colors.rose : colors.textSecondary,
@@ -336,7 +338,7 @@ class RoundStepLabel extends StatelessWidget {
         ],
         Flexible(
           child: Text(
-            trUpper(label),
+            localUpper(context, label),
             style: context.type.overline.copyWith(
               color: color ?? context.inkSecondary,
             ),

@@ -107,6 +107,23 @@ flutter:
           weight: 500
         - asset: assets/fonts/InterDisplay-SemiBold.ttf
           weight: 600
+    # Cyrillic only (Ukrainian): the fallback of every Inter/Fraunces style.
+    - family: InterCyrillic
+      fonts:
+        - asset: assets/fonts/InterCyrillic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/InterCyrillic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/InterCyrillic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/InterCyrillic-Bold.ttf
+          weight: 700
+    - family: InterCyrillicDisplay
+      fonts:
+        - asset: assets/fonts/InterCyrillicDisplay-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/InterCyrillicDisplay-SemiBold.ttf
+          weight: 600
     - family: Fraunces
       fonts:
         - asset: assets/fonts/Fraunces-Light.ttf

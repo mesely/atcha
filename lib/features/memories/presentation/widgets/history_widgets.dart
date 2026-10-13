@@ -108,7 +108,7 @@ class HistoryDayCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AtchaSpace.sm),
                     Text(
-                      trUpper(context.l10n.historyAnswerLabel),
+                      localUpper(context, context.l10n.historyAnswerLabel),
                       style: type.overline.copyWith(color: colors.rose),
                     ),
                     const SizedBox(height: AtchaSpace.xxs),
@@ -436,7 +436,7 @@ class LearnedTile extends StatelessWidget {
               ),
               const SizedBox(height: AtchaSpace.md),
               Text(
-                trUpper(context.l10n.historyAnswerLabel),
+                localUpper(context, context.l10n.historyAnswerLabel),
                 style: type.overline.copyWith(color: colors.rose),
               ),
               const SizedBox(height: AtchaSpace.xxs),

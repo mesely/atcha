@@ -326,7 +326,7 @@ class _StoryPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        trUpper(eyebrow),
+                        localUpper(context, eyebrow),
                         style: type.overline.copyWith(
                           color: colors.onPaperTertiary,
                         ),

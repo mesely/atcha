@@ -3,9 +3,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/memories/data/history_repository.dart';
+import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/presentation/widgets/hearts_rank.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
@@ -18,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_play_repository.dart';
 import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 
@@ -427,6 +430,72 @@ void main() {
           ),
           findsOneWidget,
         );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
+  group('script and case', () {
+    testWidgets('capitals follow the reader: DEINE in German, İ in Turkish', (
+      tester,
+    ) async {
+      String? de, tr;
+      await pumpScreen(
+        tester,
+        Builder(
+          builder: (c) {
+            de = localUpper(c, 'deine antwort');
+            return const SizedBox();
+          },
+        ),
+        locale: const Locale('de'),
+      );
+      await pumpScreen(
+        tester,
+        Builder(
+          builder: (c) {
+            tr = localUpper(c, 'günün sorusu');
+            return const SizedBox();
+          },
+        ),
+      );
+      expect(de, 'DEINE ANTWORT');
+      expect(tr, 'GÜNÜN SORUSU');
+      expect(trUpper('iç'), 'İÇ');
+    });
+
+    test('Ukrainian text has Inter, not the phone font', () {
+      expect(AtchaType.sansFallback, ['InterCyrillic']);
+      expect(AtchaType.displayFallback, ['InterCyrillicDisplay']);
+    });
+  });
+
+  group('game screen in long languages', () {
+    for (final locale in const [
+      Locale('de'),
+      Locale('uk'),
+      Locale('pt', 'BR'),
+    ]) {
+      testWidgets('${locale.toLanguageTag()} 2x on a small phone: nothing runs '
+          'off the screen', (tester) async {
+        final kit = PlayKit(
+          play: FakePlayRepository(
+            sessions: {'a': PlayFixtures.round(myAnswered: 1)},
+          ),
+        );
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            overrides: await kit.overrides(),
+            child: const SessionScreen(activityId: 'a'),
+          ),
+          device: AtchaDevice.small,
+          textScale: 2,
+          locale: locale,
+        );
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
         expect(tester.takeException(), isNull);
       });
     }
