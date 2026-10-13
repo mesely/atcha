@@ -1,42 +1,1326 @@
 {
-"gs_eglenceli_01":{"es":{"p":"¿Cuánto te entra el pánico cuando la batería baja del 20 %?","sl":["Nada, llego al 1 %","Busco cargador al instante"]},"pt-BR":{"p":"O quanto você entra em pânico quando a bateria cai abaixo de 20%?","sl":["Nada, vou até 1%","Saio caçando carregador"]},"de":{"p":"Wie sehr gerätst du in Panik, wenn der Akku unter 20 % fällt?","sl":["Gar nicht, ich fahre bis 1 %","Ich suche sofort ein Ladekabel"]},"fr":{"p":"À quel point paniques-tu quand ta batterie passe sous les 20 % ?","sl":["Pas du tout, je tiens jusqu’à 1 %","Je cherche un chargeur immédiatement"]},"uk":{"p":"Наскільки ти панікуєш, коли заряд падає нижче 20 %?","sl":["Зовсім ні, тягну до 1 %","Одразу шукаю зарядку"]}},
-"gs_eglenceli_02":{"es":{"p":"¿Cuántas tazas de café o té tomas al día?","o":["Ninguna","Una o dos","Tres o cuatro","Cinco o más"]},"pt-BR":{"p":"Quantas xícaras de café ou chá você toma por dia?","o":["Nenhuma","Uma ou duas","Três ou quatro","Cinco ou mais"]},"de":{"p":"Wie viele Tassen Kaffee oder Tee trinkst du am Tag?","o":["Keine","Eine oder zwei","Drei oder vier","Fünf oder mehr"]},"fr":{"p":"Combien de tasses de café ou de thé bois-tu par jour ?","o":["Aucune","Une ou deux","Trois ou quatre","Cinq ou plus"]},"uk":{"p":"Скільки чашок кави чи чаю ти випиваєш за день?","o":["Жодної","Одну-дві","Три-чотири","П’ять і більше"]}},
-"gs_eglenceli_03":{"es":{"p":"¿Cuál fue la última canción que escuchaste?"},"pt-BR":{"p":"Qual foi a última música que você ouviu?"},"de":{"p":"Welches Lied hast du zuletzt gehört?"},"fr":{"p":"Quelle est la dernière chanson que tu as écoutée ?"},"uk":{"p":"Яку пісню ти слухав(-ла) останньою?"}},
-"gs_eglenceli_04":{"es":{"p":"Cuando abres la heladera, ¿qué agarras primero?","o":["Queso","Fruta","Lo que sobró de ayer","Algo dulce"]},"pt-BR":{"p":"Quando abre a geladeira, no que você pega primeiro?","o":["Queijo","Fruta","Resto de ontem","Algo doce"]},"de":{"p":"Wonach greifst du als Erstes, wenn du den Kühlschrank öffnest?","o":["Käse","Obst","Reste von gestern","Etwas Süßes"]},"fr":{"p":"Quand tu ouvres le frigo, tu prends quoi en premier ?","o":["Du fromage","Un fruit","Les restes de la veille","Quelque chose de sucré"]},"uk":{"p":"Що ти береш першим, коли відчиняєш холодильник?","o":["Сир","Фрукти","Вчорашні залишки","Щось солодке"]}},
-"gs_eglenceli_05":{"es":{"p":"¿Qué tan fiel eres a una receta?","sl":["A ojo","Al gramo"]},"pt-BR":{"p":"O quanto você segue uma receita à risca?","sl":["No olho","No grama"]},"de":{"p":"Wie genau hältst du dich an ein Rezept?","sl":["Nach Gefühl","Aufs Gramm genau"]},"fr":{"p":"À quel point suis-tu une recette ?","sl":["Au pif","Au gramme près"]},"uk":{"p":"Наскільки точно ти дотримуєшся рецепта?","sl":["На око","До грама"]}},
-"gs_eglenceli_06":{"es":{"p":"¿Qué fue lo último que buscaste en el teléfono?"},"pt-BR":{"p":"Qual foi a última coisa que você pesquisou no celular?"},"de":{"p":"Wonach hast du zuletzt auf dem Handy gesucht?"},"fr":{"p":"Quelle est la dernière chose que tu as cherchée sur ton téléphone ?"},"uk":{"p":"Що ти востаннє шукав(-ла) в телефоні?"}},
-"gs_eglenceli_07":{"es":{"p":"¿Qué cosa graciosa e innecesaria llevas en la mochila o la cartera?"},"pt-BR":{"p":"Que coisa engraçada e inútil você carrega na bolsa?"},"de":{"p":"Welches lustige, völlig unnötige Ding trägst du in deiner Tasche herum?"},"fr":{"p":"Quel objet drôle et inutile traînes-tu dans ton sac ?"},"uk":{"p":"Яку кумедну непотрібну річ ти носиш у сумці?"}},
-"pr_eglenceli_01":{"en":{"p":"If you could eat only one dish for a week, which would it be?","o":["Dumplings","Pizza","Shakshuka","Meatballs with rice"]},"es":{"p":"Si pudieras comer un solo plato durante una semana, ¿cuál sería?","o":["Empanadas","Pizza","Tortilla de papas","Albóndigas con arroz"]},"pt-BR":{"p":"Se pudesse comer um prato só por uma semana, qual seria?","o":["Lasanha","Pizza","Feijoada","Arroz, feijão e bife"]},"de":{"p":"Wenn du eine Woche lang nur ein Gericht essen dürftest – welches?","o":["Maultaschen","Pizza","Rührei","Frikadellen mit Kartoffeln"]},"fr":{"p":"Si tu ne pouvais manger qu’un seul plat pendant une semaine, ce serait lequel ?","o":["Des raviolis","Une pizza","Une omelette","Des boulettes et du riz"]},"uk":{"p":"Якби тиждень можна було їсти лише одну страву, яку б ти обрав(-ла)?","o":["Вареники","Піца","Яєчня","Котлети з пюре"]}},
-"pr_eglenceli_02":{"es":{"p":"¿Qué probabilidad hay de que llores con una película?","sl":["Casi ninguna","Muchísima"]},"pt-BR":{"p":"Qual a chance de você chorar num filme?","sl":["Quase nenhuma","Enorme"]},"de":{"p":"Wie wahrscheinlich ist es, dass du bei einem Film weinst?","sl":["Sehr unwahrscheinlich","Sehr wahrscheinlich"]},"fr":{"p":"Quelle est la probabilité que tu pleures devant un film ?","sl":["Très faible","Très forte"]},"uk":{"p":"Наскільки ймовірно, що ти заплачеш під час фільму?","sl":["Малоймовірно","Дуже ймовірно"]}},
-"pr_eglenceli_03":{"es":{"p":"Si organizáramos una reunión en casa, ¿qué tarea tomarías?","o":["Elegir la música","Preparar los snacks","Arrancar el juego","Recibir a los invitados"]},"pt-BR":{"p":"Se a gente fizesse um encontro em casa, que função você pegaria?","o":["Escolher a música","Preparar os petiscos","Puxar a brincadeira","Receber quem chega"]},"de":{"p":"Wenn wir bei uns zu Hause ein Treffen machen – welche Aufgabe übernimmst du?","o":["Die Musik aussuchen","Snacks vorbereiten","Das Spiel starten","Die Gäste begrüßen"]},"fr":{"p":"Si on organisait une soirée à la maison, quel rôle prendrais-tu ?","o":["Choisir la musique","Préparer l’apéro","Lancer le jeu","Accueillir les invités"]},"uk":{"p":"Якби ми влаштували вечірку вдома, що б ти взяв(-ла) на себе?","o":["Обрати музику","Приготувати закуски","Почати гру","Зустрічати гостей"]}},
-"pr_eglenceli_04":{"es":{"p":"¿Qué película o serie podrías volver a ver mil veces sin aburrirte?"},"pt-BR":{"p":"Que filme ou série você veria mil vezes sem enjoar?"},"de":{"p":"Welchen Film oder welche Serie könntest du endlos schauen, ohne dass dir langweilig wird?"},"fr":{"p":"Quel film ou série pourrais-tu revoir à l’infini sans t’ennuyer ?"},"uk":{"p":"Який фільм чи серіал ти міг(-ла) б передивлятися безкінечно?"}},
-"pr_eglenceli_05":{"es":{"p":"Al comprar una entrada para un evento, ¿qué miras primero?","o":["La hora de inicio","Cómo llegar","El precio","Con quién voy"]},"pt-BR":{"p":"Ao comprar ingresso pra um evento, o que você olha primeiro?","o":["O horário","Como chegar","O preço","Com quem vou"]},"de":{"p":"Worauf achtest du zuerst, wenn du ein Ticket für ein Event kaufst?","o":["Die Uhrzeit","Die Anfahrt","Den Preis","Mit wem ich hingehe"]},"fr":{"p":"Quand tu achètes un billet pour un événement, tu regardes quoi en premier ?","o":["L’heure","Comment y aller","Le prix","Avec qui j’y vais"]},"uk":{"p":"На що ти дивишся насамперед, купуючи квиток на подію?","o":["Час початку","Як дістатися","Ціна","З ким піду"]}},
-"pr_eglenceli_06":{"es":{"p":"Cuando te pierdes, ¿qué tan dispuesto estás a preguntar?","sl":["Intento encontrarlo solo","Pregunto enseguida"]},"pt-BR":{"p":"Quando se perde, o quanto você topa pedir informação?","sl":["Tento achar sozinho","Pergunto na hora"]},"de":{"p":"Wenn du dich verlaufen hast – wie bereit bist du, nach dem Weg zu fragen?","sl":["Ich finde es lieber selbst","Ich frage sofort"]},"fr":{"p":"Quand tu es perdu·e, es-tu prêt·e à demander ton chemin ?","sl":["Je cherche moi-même","Je demande tout de suite"]},"uk":{"p":"Коли заблукаєш, наскільки ти готовий(-а) спитати дорогу?","sl":["Шукаю сам(-а)","Одразу питаю"]}},
-"pr_eglenceli_07":{"es":{"p":"Si fueras un animal, ¿cuál serías?","o":["Un gato","Un cachorro","Un búho","Un panda"]},"pt-BR":{"p":"Se você fosse um bicho, qual seria?","o":["Um gato","Um filhote de cachorro","Uma coruja","Um panda"]},"de":{"p":"Wenn du ein Tier wärst – welches?","o":["Eine Katze","Ein Welpe","Eine Eule","Ein Panda"]},"fr":{"p":"Si tu étais un animal, lequel serais-tu ?","o":["Un chat","Un chiot","Un hibou","Un panda"]},"uk":{"p":"Якби ти був(-ла) твариною, то якою?","o":["Кіт","Цуценя","Сова","Панда"]}},
-"pr_eglenceli_08":{"es":{"p":"Cuando un video te da risa, ¿a quién se lo mandas primero?"},"pt-BR":{"p":"Quando acha um vídeo engraçado, pra quem você manda primeiro?"},"de":{"p":"Wem schickst du ein lustiges Video als Erstes?"},"fr":{"p":"Quand une vidéo te fait rire, à qui l’envoies-tu en premier ?"},"uk":{"p":"Кому ти першим надсилаєш смішне відео?"}},
-"pr_eglenceli_09":{"es":{"p":"Si pudieras vivir con un personaje de serie, ¿a quién elegirías?"},"pt-BR":{"p":"Se fosse morar com um personagem de série, quem você escolheria?"},"de":{"p":"Mit welcher Serienfigur würdest du gern zusammenwohnen?"},"fr":{"p":"Avec quel personnage de série aimerais-tu vivre en colocation ?"},"uk":{"p":"З яким персонажем серіалу ти б жив(-ла) під одним дахом?"}},
-"pr_eglenceli_10":{"es":{"p":"¿Qué letra de canción descubriste después que cantabas mal?"},"pt-BR":{"p":"Que letra de música você descobriu depois que cantava errado?"},"de":{"p":"Bei welchem Songtext hast du später gemerkt, dass du ihn falsch gesungen hast?"},"fr":{"p":"Quelles paroles de chanson as-tu découvert que tu chantais de travers ?"},"uk":{"p":"Які слова пісні ти, як з’ясувалося, співав(-ла) неправильно?"}},
-"pr_eglenceli_11":{"es":{"p":"¿Cómo se llama el juego que más abres en el teléfono?"},"pt-BR":{"p":"Qual é o jogo que você mais abre no celular?"},"de":{"p":"Welches Spiel öffnest du auf dem Handy am häufigsten?"},"fr":{"p":"Quel est le jeu que tu ouvres le plus sur ton téléphone ?"},"uk":{"p":"Яку гру на телефоні ти відкриваєш найчастіше?"}},
-"pr_eglenceli_12":{"es":{"p":"¿Sobre qué era alguna regla graciosa que te tomabas en serio de chico?","o":["Sobre gatos","Sobre comida","Sobre juegos"],"fu":"¿Cuál era la regla?"},"pt-BR":{"p":"Sobre o que era uma regra engraçada que você levava a sério quando criança?","o":["Sobre gatos","Sobre comida","Sobre brincadeiras"],"fu":"Qual era a regra?"},"de":{"p":"Worum ging es bei einer lustigen Regel, die du als Kind ernst genommen hast?","o":["Um Katzen","Ums Essen","Um Spiele"],"fu":"Wie lautete die Regel?"},"fr":{"p":"Sur quoi portait une règle drôle que tu prenais au sérieux enfant ?","o":["Les chats","La nourriture","Les jeux"],"fu":"Quelle était cette règle ?"},"uk":{"p":"Чого стосувалося кумедне правило, яке ти в дитинстві сприймав(-ла) всерйоз?","o":["Котів","Їжі","Ігор"],"fu":"Яким було це правило?"}},
-"v105_ct_eglenceli_01":{"es":{"p":"Si mi vida fuera una película, se llamaría ___"},"pt-BR":{"p":"Se a minha vida fosse um filme, ia se chamar ___"},"de":{"p":"Wenn mein Leben ein Film wäre, hieße er ___"},"fr":{"p":"Si ma vie était un film, il s’appellerait ___"},"uk":{"p":"Якби моє життя було фільмом, він називався б ___"}},
-"v105_ct_eglenceli_02":{"es":{"p":"Mi miedo más absurdo es ___"},"pt-BR":{"p":"Meu medo mais bobo é ___"},"de":{"p":"Meine albernste Angst ist ___"},"fr":{"p":"Ma peur la plus absurde, c’est ___"},"uk":{"p":"Мій найбезглуздіший страх — ___"}},
-"v105_ct_eglenceli_03":{"es":{"p":"Si tuviera un día a solas, lo primero que haría es ___"},"pt-BR":{"p":"Se eu tivesse um dia sozinho, a primeira coisa que faria é ___"},"de":{"p":"Wenn ich einen Tag ganz für mich hätte, würde ich als Erstes ___"},"fr":{"p":"Si j’avais une journée seul·e, je commencerais par ___"},"uk":{"p":"Якби в мене був день наодинці, я спершу ___"}},
-"gs_iletisim_01":{"es":{"p":"¿Con qué palabra me llamaste la última vez para decirme algo?"},"pt-BR":{"p":"Qual foi a última palavra que você usou pra me chamar e contar algo?"},"de":{"p":"Wie hast du mich zuletzt angesprochen, um mir etwas zu sagen?"},"fr":{"p":"Comment m’as-tu interpellé·e la dernière fois pour me dire quelque chose ?"},"uk":{"p":"Як ти востаннє до мене звертався(-лася), щоб щось сказати?"}},
-"gs_iletisim_02":{"es":{"p":"¿Sobre qué me pediste opinión la última vez?"},"pt-BR":{"p":"Sobre o que você pediu minha opinião da última vez?"},"de":{"p":"Wozu hast du mich zuletzt nach meiner Meinung gefragt?"},"fr":{"p":"À propos de quoi m’as-tu demandé mon avis la dernière fois ?"},"uk":{"p":"Щодо чого ти востаннє питав(-ла) моєї думки?"}},
-"gs_iletisim_03":{"es":{"p":"¿Qué signo usas más en los mensajes?","o":["Puntos suspensivos","Signo de exclamación","Punto"]},"pt-BR":{"p":"Que sinal você mais usa nas mensagens?","o":["Reticências","Ponto de exclamação","Ponto final"]},"de":{"p":"Welches Satzzeichen nutzt du in Nachrichten am häufigsten?","o":["Drei Punkte","Ausrufezeichen","Punkt"]},"fr":{"p":"Quel signe utilises-tu le plus dans tes messages ?","o":["Points de suspension","Point d’exclamation","Point"]},"uk":{"p":"Який розділовий знак ти найчастіше ставиш у повідомленнях?","o":["Три крапки","Знак оклику","Крапку"]}},
-"gs_iletisim_04":{"es":{"p":"Cuando cuentas algo que te preocupa, ¿cómo sueles empezar?","o":["Lo pienso un poco","Tomo notas","Hablo enseguida"]},"pt-BR":{"p":"Quando vai contar uma preocupação, como costuma começar?","o":["Penso um pouco","Anoto","Falo na hora"]},"de":{"p":"Wie beginnst du meistens, wenn du eine Sorge ansprichst?","o":["Ich denke kurz nach","Ich mache mir Notizen","Ich rede sofort los"]},"fr":{"p":"Quand tu partages un souci, comment commences-tu en général ?","o":["Je réfléchis un peu","Je prends des notes","Je parle tout de suite"]},"uk":{"p":"Як ти зазвичай починаєш розповідати про те, що турбує?","o":["Трохи думаю","Роблю нотатки","Одразу говорю"]}},
-"gs_iletisim_05":{"es":{"p":"¿Dónde prefieres estar para una llamada larga?","o":["Caminando","Sentado en casa","En un rincón tranquilo"]},"pt-BR":{"p":"Onde você prefere estar numa ligação longa?","o":["Caminhando","Sentado em casa","Num cantinho tranquilo"]},"de":{"p":"Wo bist du am liebsten bei einem langen Telefonat?","o":["Beim Spazierengehen","Zu Hause auf dem Sofa","In einer ruhigen Ecke"]},"fr":{"p":"Où préfères-tu être pour un long appel ?","o":["En marchant","Assis·e à la maison","Dans un coin tranquille"]},"uk":{"p":"Де тобі найзручніше для довгої розмови телефоном?","o":["На прогулянці","Сидячи вдома","У тихому куточку"]}},
-"pr_iletisim_01":{"es":{"p":"Cuando algo te duele, ¿cómo lo demuestras?","o":["Lo digo enseguida","Me quedo callado","Lo digo medio en broma","Lo explico después, ya más tranquilo"]},"pt-BR":{"p":"Quando se magoa, como você costuma mostrar?","o":["Falo na hora","Fico calado","Falo meio brincando","Explico depois, mais calmo"]},"de":{"p":"Wenn du gekränkt bist – wie zeigst du es meistens?","o":["Ich sage es sofort","Ich werde still","Ich sage es halb im Scherz","Ich erkläre es später, wenn ich ruhiger bin"]},"fr":{"p":"Quand tu es blessé·e, comment le montres-tu le plus souvent ?","o":["Je le dis tout de suite","Je me tais","Je le dis à moitié en plaisantant","Je l’explique plus tard, une fois calmé·e"]},"uk":{"p":"Як ти зазвичай показуєш, що тебе образили?","o":["Кажу одразу","Замовкаю","Кажу напівжартома","Пояснюю пізніше, коли заспокоюся"]}},
-"pr_iletisim_02":{"es":{"p":"¿Qué tan importante es para ti resolver una discusión el mismo día?","sl":["Nada importante","No duermo sin resolverlo"]},"pt-BR":{"p":"O quanto é importante pra você resolver uma briga no mesmo dia?","sl":["Nada importante","Não durmo sem resolver"]},"de":{"p":"Wie wichtig ist es dir, einen Streit am selben Tag beizulegen?","sl":["Nicht wichtig","Ich kann sonst nicht schlafen"]},"fr":{"p":"Est-ce important pour toi de régler une dispute le jour même ?","sl":["Pas important","Je ne dors pas tant que ce n’est pas réglé"]},"uk":{"p":"Наскільки для тебе важливо розв’язати суперечку того ж дня?","sl":["Неважливо","Не засну, доки не розв’яжемо"]}},
-"pr_iletisim_03":{"es":{"p":"Cuando cuentas algo que te pesa, ¿qué esperas primero del otro?","o":["Que solo escuche","Que proponga una solución","Que me dé la razón","Que me haga reír y me distraiga"]},"pt-BR":{"p":"Quando conta algo que te incomoda, o que espera primeiro do outro?","o":["Que só escute","Que sugira uma solução","Que me dê razão","Que me faça rir e me distraia"]},"de":{"p":"Wenn du etwas erzählst, das dich belastet – was wünschst du dir zuerst?","o":["Nur Zuhören","Einen Lösungsvorschlag","Dass man mir recht gibt","Dass man mich zum Lachen bringt"]},"fr":{"p":"Quand tu confies un souci, qu’attends-tu d’abord de l’autre ?","o":["Juste qu’il écoute","Qu’il propose une solution","Qu’il me donne raison","Qu’il me fasse rire et penser à autre chose"]},"uk":{"p":"Коли ти ділишся тим, що тебе гнітить, чого очікуєш насамперед?","o":["Щоб просто вислухали","Щоб запропонували рішення","Щоб стали на мій бік","Щоб розсмішили й відволікли"]}},
-"pr_iletisim_04":{"es":{"p":"Si necesito cambiar un plan, ¿cómo te gustaría que te lo dijera?"},"pt-BR":{"p":"Se eu precisar mudar um plano, como você gostaria que eu falasse?"},"de":{"p":"Wenn ich einen Plan ändern muss – wie soll ich es dir am besten sagen?"},"fr":{"p":"Si je dois changer un plan, comment aimerais-tu que je te le dise ?"},"uk":{"p":"Якщо мені треба змінити план, як мені краще тобі про це сказати?"}},
-"pr_iletisim_05":{"es":{"p":"¿Cuál es el mejor momento para hablar de algo importante?","o":["Enseguida, apenas surge","De noche, a una hora tranquila","Caminando, uno al lado del otro","Primero por escrito, después cara a cara"]},"pt-BR":{"p":"Qual é a melhor hora pra falar de algo importante?","o":["Na hora, assim que surge","À noite, num horário tranquilo","Caminhando, lado a lado","Primeiro por escrito, depois pessoalmente"]},"de":{"p":"Wann ist die beste Zeit, über etwas Wichtiges zu reden?","o":["Sofort, sobald es aufkommt","Abends, wenn es ruhig ist","Beim Spazierengehen, nebeneinander","Erst schreiben, dann persönlich"]},"fr":{"p":"Quel est le meilleur moment pour parler de quelque chose d’important ?","o":["Tout de suite, dès que ça vient","Le soir, à une heure calme","En marchant, côte à côte","D’abord par écrit, puis en face"]},"uk":{"p":"Коли найкраще говорити про щось важливе?","o":["Одразу, щойно спаде на думку","Увечері, коли спокійно","На прогулянці, поруч","Спершу письмово, потім наживо"]}},
-"pr_iletisim_06":{"es":{"p":"Cuando estás mal, ¿cuánto tardas en empezar a hablar?","sl":["Lo cuento enseguida","Primero lo pienso yo"]},"pt-BR":{"p":"Quando está chateado, quanto tempo leva pra começar a falar?","sl":["Conto na hora","Primeiro penso sozinho"]},"de":{"p":"Wie lange dauert es, bis du redest, wenn dich etwas bedrückt?","sl":["Ich erzähle es sofort","Ich denke erst selbst nach"]},"fr":{"p":"Quand ça ne va pas, combien de temps mets-tu à en parler ?","sl":["Je raconte tout de suite","J’y réfléchis d’abord seul·e"]},"uk":{"p":"Скільки часу тобі треба, щоб заговорити, коли тобі зле?","sl":["Кажу одразу","Спершу думаю сам(-а)"]}},
-"pr_iletisim_07":{"es":{"p":"Cuando mandas un audio largo, ¿lo planeas o improvisas?","o":["Lo planeo antes","Improviso","Lo mando en partes cortas"],"fu":"¿En qué temas cambia para ti escribir y hablar?"},"pt-BR":{"p":"Quando manda um áudio longo, você planeja ou improvisa?","o":["Planejo antes","Improviso","Mando em partes curtas"],"fu":"Em que assuntos escrever e falar mudam pra você?"},"de":{"p":"Planst du eine lange Sprachnachricht vorher oder improvisierst du?","o":["Ich plane vorher","Ich improvisiere","Ich schicke sie in kurzen Teilen"],"fu":"Bei welchen Themen ist Schreiben für dich anders als Sprechen?"},"fr":{"p":"Pour un long vocal, tu prépares ou tu improvises ?","o":["Je prépare","J’improvise","Je l’envoie en petits morceaux"],"fu":"Sur quels sujets écrire et parler sont-ils différents pour toi ?"},"uk":{"p":"Довге голосове ти плануєш чи імпровізуєш?","o":["Спершу планую","Імпровізую","Надсилаю короткими частинами"],"fu":"У яких темах писати й говорити для тебе — різні речі?"}},
-"pr_iletisim_08":{"es":{"p":"Cuando alguien te interrumpe, ¿cómo vuelves a lo que decías?","o":["Retomo donde estaba","Sigo más tarde","Hago un resumen corto"],"fu":"¿Qué señal te ayuda a retomar la frase?"},"pt-BR":{"p":"Quando alguém te interrompe, como você volta pro que estava dizendo?","o":["Volto de onde parei","Continuo depois","Faço um resuminho"],"fu":"Que sinal te ajuda a retomar a frase?"},"de":{"p":"Wie findest du zu deinem Satz zurück, wenn dich jemand unterbricht?","o":["Ich mache da weiter, wo ich war","Ich rede später weiter","Ich fasse kurz zusammen"],"fu":"Was hilft dir, wieder anzuknüpfen?"},"fr":{"p":"Quand quelqu’un te coupe, comment reprends-tu ta phrase ?","o":["Je reprends là où j’en étais","Je continue plus tard","Je fais un petit résumé"],"fu":"Quel signal t’aide à reprendre ta phrase ?"},"uk":{"p":"Як ти повертаєшся до думки, коли тебе перебили?","o":["Продовжую з того ж місця","Продовжу пізніше","Коротко підсумовую"],"fu":"Що допомагає тобі повернутися до думки?"}},
-"pr_iletisim_09":{"es":{"p":"Cuando quieres una opinión sobre algo, ¿a quién le escribes primero?"},"pt-BR":{"p":"Quando quer uma opinião sobre algo, pra quem você escreve primeiro?"},"de":{"p":"Wem schreibst du zuerst, wenn du eine Meinung zu etwas brauchst?"},"fr":{"p":"Quand tu veux un avis sur quelque chose, à qui écris-tu en premier ?"},"uk":{"p":"Кому ти пишеш першим, коли потрібна думка щодо чогось?"}},
-"pr_iletisim_10":{"es":{"p":"¿Dónde te gusta hablar para aclarar un malentendido?","o":["Caminando","En una mesa tranquila","En una llamada corta"],"fu":"¿Qué hace que hablar ahí sea más fácil?"},"pt-BR":{"p":"Onde você gosta de conversar pra resolver um mal-entendido?","o":["Caminhando","Numa mesa tranquila","Numa ligação rápida"],"fu":"O que deixa a conversa mais fácil nesse lugar?"},"de":{"p":"Wo redest du am liebsten, um ein Missverständnis zu klären?","o":["Beim Spazierengehen","An einem ruhigen Tisch","In einem kurzen Anruf"],"fu":"Was macht das Reden dort leichter?"},"fr":{"p":"Où aimes-tu parler pour dissiper un malentendu ?","o":["En marchant","À une table tranquille","Lors d’un court appel"],"fu":"Qu’est-ce qui facilite la discussion dans ce cadre ?"},"uk":{"p":"Де тобі найкраще говорити, щоб розібратися з непорозумінням?","o":["На прогулянці","За тихим столиком","У короткій розмові телефоном"],"fu":"Що там полегшує розмову?"}},
-"pr_iletisim_11":{"es":{"p":"Si quieres seguir una conversación más tarde, ¿cómo lo dices?","o":["Elijo una hora","Dejo una nota corta","Escribo cuando estoy libre"],"fu":"¿Cuánta pausa te alcanza?"},"pt-BR":{"p":"Se quer continuar uma conversa depois, como você avisa?","o":["Escolho um horário","Deixo um bilhetinho","Escrevo quando estiver livre"],"fu":"Quanto tempo de pausa te basta?"},"de":{"p":"Wie sagst du, dass du ein Gespräch später fortsetzen möchtest?","o":["Ich schlage eine Uhrzeit vor","Ich hinterlasse eine kurze Notiz","Ich schreibe, wenn ich Zeit habe"],"fu":"Wie lange Pause reicht dir?"},"fr":{"p":"Si tu veux reprendre une discussion plus tard, comment le dis-tu ?","o":["Je propose une heure","Je laisse un petit mot","J’écris quand je suis libre"],"fu":"Combien de temps de pause te suffit ?"},"uk":{"p":"Як ти кажеш, що хочеш продовжити розмову пізніше?","o":["Обираю час","Лишаю коротку записку","Напишу, коли звільнюся"],"fu":"Якої паузи тобі достатньо?"}},
-"gs_romantik_01":{"es":{"p":"¿Qué tan nervioso estabas antes de nuestra primera cita?","sl":["Muy tranquilo","Me temblaban las manos"]},"pt-BR":{"p":"O quanto você estava nervoso antes do nosso primeiro encontro?","sl":["Supertranquilo","Minhas mãos tremiam"]},"de":{"p":"Wie aufgeregt warst du vor unserem ersten Date?","sl":["Total ruhig","Meine Hände haben gezittert"]},"fr":{"p":"À quel point étais-tu nerveux·se avant notre premier rendez-vous ?","sl":["Parfaitement calme","Mes mains tremblaient"]},"uk":{"p":"Наскільки ти хвилювався(-лася) перед нашим першим побаченням?","sl":["Був(-ла) спокійний(-а)","Руки тремтіли"]}},
-"gs_romantik_02":{"es":{"p":"¿Qué emoji te recuerda más a mí?"},"pt-BR":{"p":"Qual emoji mais te lembra de mim?"},"de":{"p":"Welches Emoji erinnert dich am meisten an mich?"},"fr":{"p":"Quel emoji te fait le plus penser à moi ?"},"uk":{"p":"Який емодзі найбільше нагадує тобі про мене?"}}
+"gs_eglenceli_01": {
+"es": {
+"p": "¿Cuánto te entra el pánico cuando la batería baja del 20 %?",
+"sl": [
+"Nada, llego al 1 %",
+"Busco cargador al instante"
+]
+},
+"pt-BR": {
+"p": "O quanto você entra em pânico quando a bateria cai abaixo de 20%?",
+"sl": [
+"Nada, vou até 1%",
+"Saio caçando carregador"
+]
+},
+"de": {
+"p": "Wie sehr gerätst du in Panik, wenn der Akku unter 20 % fällt?",
+"sl": [
+"Gar nicht, ich fahre bis 1 %",
+"Ich suche sofort ein Ladekabel"
+]
+},
+"fr": {
+"p": "À quel point paniques-tu quand ta batterie passe sous les 20 % ?",
+"sl": [
+"Pas du tout, je tiens jusqu’à 1 %",
+"Je cherche un chargeur immédiatement"
+]
+},
+"uk": {
+"p": "Наскільки ти панікуєш, коли заряд падає нижче 20 %?",
+"sl": [
+"Зовсім ні, тягну до 1 %",
+"Одразу шукаю зарядку"
+]
+}
+},
+"gs_eglenceli_02": {
+"es": {
+"p": "¿Cuántas tazas de café o té tomas al día?",
+"o": [
+"Ninguna",
+"Una o dos",
+"Tres o cuatro",
+"Cinco o más"
+]
+},
+"pt-BR": {
+"p": "Quantas xícaras de café ou chá você toma por dia?",
+"o": [
+"Nenhuma",
+"Uma ou duas",
+"Três ou quatro",
+"Cinco ou mais"
+]
+},
+"de": {
+"p": "Wie viele Tassen Kaffee oder Tee trinkst du am Tag?",
+"o": [
+"Keine",
+"Eine oder zwei",
+"Drei oder vier",
+"Fünf oder mehr"
+]
+},
+"fr": {
+"p": "Combien de tasses de café ou de thé bois-tu par jour ?",
+"o": [
+"Aucune",
+"Une ou deux",
+"Trois ou quatre",
+"Cinq ou plus"
+]
+},
+"uk": {
+"p": "Скільки чашок кави чи чаю ти випиваєш за день?",
+"o": [
+"Жодної",
+"Одну-дві",
+"Три-чотири",
+"П’ять і більше"
+]
+}
+},
+"gs_eglenceli_03": {
+"es": {
+"p": "¿Cuál fue la última canción que escuchaste?"
+},
+"pt-BR": {
+"p": "Qual foi a última música que você ouviu?"
+},
+"de": {
+"p": "Welches Lied hast du zuletzt gehört?"
+},
+"fr": {
+"p": "Quelle est la dernière chanson que tu as écoutée ?"
+},
+"uk": {
+"p": "Яку пісню ти слухав(-ла) останньою?"
+}
+},
+"gs_eglenceli_04": {
+"es": {
+"p": "Cuando abres el refrigerador, ¿qué agarras primero?",
+"o": [
+"Queso",
+"Fruta",
+"Lo que sobró de ayer",
+"Algo dulce"
+]
+},
+"pt-BR": {
+"p": "Quando abre a geladeira, no que você pega primeiro?",
+"o": [
+"Queijo",
+"Fruta",
+"Resto de ontem",
+"Algo doce"
+]
+},
+"de": {
+"p": "Wonach greifst du als Erstes, wenn du den Kühlschrank öffnest?",
+"o": [
+"Käse",
+"Obst",
+"Reste von gestern",
+"Etwas Süßes"
+]
+},
+"fr": {
+"p": "Quand tu ouvres le frigo, tu prends quoi en premier ?",
+"o": [
+"Du fromage",
+"Un fruit",
+"Les restes de la veille",
+"Quelque chose de sucré"
+]
+},
+"uk": {
+"p": "Що ти береш першим, коли відчиняєш холодильник?",
+"o": [
+"Сир",
+"Фрукти",
+"Вчорашні залишки",
+"Щось солодке"
+]
+}
+},
+"gs_eglenceli_05": {
+"es": {
+"p": "¿Qué tan fiel eres a una receta?",
+"sl": [
+"A ojo",
+"Al gramo"
+]
+},
+"pt-BR": {
+"p": "O quanto você segue uma receita à risca?",
+"sl": [
+"No olho",
+"No grama"
+]
+},
+"de": {
+"p": "Wie genau hältst du dich an ein Rezept?",
+"sl": [
+"Nach Gefühl",
+"Aufs Gramm genau"
+]
+},
+"fr": {
+"p": "À quel point suis-tu une recette ?",
+"sl": [
+"Au pif",
+"Au gramme près"
+]
+},
+"uk": {
+"p": "Наскільки точно ти дотримуєшся рецепта?",
+"sl": [
+"На око",
+"До грама"
+]
+}
+},
+"gs_eglenceli_06": {
+"es": {
+"p": "¿Qué fue lo último que buscaste en el teléfono?"
+},
+"pt-BR": {
+"p": "Qual foi a última coisa que você pesquisou no celular?"
+},
+"de": {
+"p": "Wonach hast du zuletzt auf dem Handy gesucht?"
+},
+"fr": {
+"p": "Quelle est la dernière chose que tu as cherchée sur ton téléphone ?"
+},
+"uk": {
+"p": "Що ти востаннє шукав(-ла) в телефоні?"
+}
+},
+"gs_eglenceli_07": {
+"es": {
+"p": "¿Qué cosa graciosa e innecesaria llevas en la mochila o la cartera?"
+},
+"pt-BR": {
+"p": "Que coisa engraçada e inútil você carrega na bolsa?"
+},
+"de": {
+"p": "Welches lustige, völlig unnötige Ding trägst du in deiner Tasche herum?"
+},
+"fr": {
+"p": "Quel objet drôle et inutile traînes-tu dans ton sac ?"
+},
+"uk": {
+"p": "Яку кумедну непотрібну річ ти носиш у сумці?"
+}
+},
+"pr_eglenceli_01": {
+"en": {
+"p": "If you could eat only one dish for a week, which would it be?",
+"o": [
+"Dumplings",
+"Pizza",
+"Shakshuka",
+"Meatballs with rice"
+]
+},
+"es": {
+"p": "Si pudieras comer un solo plato durante una semana, ¿cuál sería?",
+"o": [
+"Empanadas",
+"Pizza",
+"Tortilla de papas",
+"Albóndigas con arroz"
+]
+},
+"pt-BR": {
+"p": "Se pudesse comer um prato só por uma semana, qual seria?",
+"o": [
+"Lasanha",
+"Pizza",
+"Feijoada",
+"Arroz, feijão e bife"
+]
+},
+"de": {
+"p": "Wenn du eine Woche lang nur ein Gericht essen dürftest – welches?",
+"o": [
+"Maultaschen",
+"Pizza",
+"Rührei",
+"Frikadellen mit Kartoffeln"
+]
+},
+"fr": {
+"p": "Si tu ne pouvais manger qu’un seul plat pendant une semaine, ce serait lequel ?",
+"o": [
+"Des raviolis",
+"Une pizza",
+"Une omelette",
+"Des boulettes et du riz"
+]
+},
+"uk": {
+"p": "Якби тиждень можна було їсти лише одну страву, яку б ти обрав(-ла)?",
+"o": [
+"Вареники",
+"Піца",
+"Яєчня",
+"Котлети з пюре"
+]
+}
+},
+"pr_eglenceli_02": {
+"es": {
+"p": "¿Qué probabilidad hay de que llores con una película?",
+"sl": [
+"Casi ninguna",
+"Muchísima"
+]
+},
+"pt-BR": {
+"p": "Qual a chance de você chorar num filme?",
+"sl": [
+"Quase nenhuma",
+"Enorme"
+]
+},
+"de": {
+"p": "Wie wahrscheinlich ist es, dass du bei einem Film weinst?",
+"sl": [
+"Sehr unwahrscheinlich",
+"Sehr wahrscheinlich"
+]
+},
+"fr": {
+"p": "Quelle est la probabilité que tu pleures devant un film ?",
+"sl": [
+"Très faible",
+"Très forte"
+]
+},
+"uk": {
+"p": "Наскільки ймовірно, що ти заплачеш під час фільму?",
+"sl": [
+"Малоймовірно",
+"Дуже ймовірно"
+]
+}
+},
+"pr_eglenceli_03": {
+"es": {
+"p": "Si organizáramos una reunión en casa, ¿qué tarea tomarías?",
+"o": [
+"Elegir la música",
+"Preparar los snacks",
+"Arrancar el juego",
+"Recibir a los invitados"
+]
+},
+"pt-BR": {
+"p": "Se a gente fizesse um encontro em casa, que função você pegaria?",
+"o": [
+"Escolher a música",
+"Preparar os petiscos",
+"Puxar a brincadeira",
+"Receber quem chega"
+]
+},
+"de": {
+"p": "Wenn wir bei uns zu Hause ein Treffen machen – welche Aufgabe übernimmst du?",
+"o": [
+"Die Musik aussuchen",
+"Snacks vorbereiten",
+"Das Spiel starten",
+"Die Gäste begrüßen"
+]
+},
+"fr": {
+"p": "Si on organisait une soirée à la maison, quel rôle prendrais-tu ?",
+"o": [
+"Choisir la musique",
+"Préparer l’apéro",
+"Lancer le jeu",
+"Accueillir les invités"
+]
+},
+"uk": {
+"p": "Якби ми влаштували вечірку вдома, що б ти взяв(-ла) на себе?",
+"o": [
+"Обрати музику",
+"Приготувати закуски",
+"Почати гру",
+"Зустрічати гостей"
+]
+}
+},
+"pr_eglenceli_04": {
+"es": {
+"p": "¿Qué película o serie podrías volver a ver mil veces sin aburrirte?"
+},
+"pt-BR": {
+"p": "Que filme ou série você veria mil vezes sem enjoar?"
+},
+"de": {
+"p": "Welchen Film oder welche Serie könntest du endlos schauen, ohne dass dir langweilig wird?"
+},
+"fr": {
+"p": "Quel film ou série pourrais-tu revoir à l’infini sans t’ennuyer ?"
+},
+"uk": {
+"p": "Який фільм чи серіал ти міг(-ла) б передивлятися безкінечно?"
+}
+},
+"pr_eglenceli_05": {
+"es": {
+"p": "Al comprar una entrada para un evento, ¿qué miras primero?",
+"o": [
+"La hora de inicio",
+"Cómo llegar",
+"El precio",
+"Con quién voy"
+]
+},
+"pt-BR": {
+"p": "Ao comprar ingresso pra um evento, o que você olha primeiro?",
+"o": [
+"O horário",
+"Como chegar",
+"O preço",
+"Com quem vou"
+]
+},
+"de": {
+"p": "Worauf achtest du zuerst, wenn du ein Ticket für ein Event kaufst?",
+"o": [
+"Die Uhrzeit",
+"Die Anfahrt",
+"Den Preis",
+"Mit wem ich hingehe"
+]
+},
+"fr": {
+"p": "Quand tu achètes un billet pour un événement, tu regardes quoi en premier ?",
+"o": [
+"L’heure",
+"Comment y aller",
+"Le prix",
+"Avec qui j’y vais"
+]
+},
+"uk": {
+"p": "На що ти дивишся насамперед, купуючи квиток на подію?",
+"o": [
+"Час початку",
+"Як дістатися",
+"Ціна",
+"З ким піду"
+]
+}
+},
+"pr_eglenceli_06": {
+"es": {
+"p": "Cuando te pierdes, ¿qué tan dispuesto estás a preguntar?",
+"sl": [
+"Intento encontrarlo solo",
+"Pregunto enseguida"
+]
+},
+"pt-BR": {
+"p": "Quando se perde, o quanto você topa pedir informação?",
+"sl": [
+"Tento achar sozinho",
+"Pergunto na hora"
+]
+},
+"de": {
+"p": "Wenn du dich verlaufen hast – wie bereit bist du, nach dem Weg zu fragen?",
+"sl": [
+"Ich finde es lieber selbst",
+"Ich frage sofort"
+]
+},
+"fr": {
+"p": "Quand tu es perdu·e, es-tu prêt·e à demander ton chemin ?",
+"sl": [
+"Je cherche moi-même",
+"Je demande tout de suite"
+]
+},
+"uk": {
+"p": "Коли заблукаєш, наскільки ти готовий(-а) спитати дорогу?",
+"sl": [
+"Шукаю сам(-а)",
+"Одразу питаю"
+]
+}
+},
+"pr_eglenceli_07": {
+"es": {
+"p": "Si fueras un animal, ¿cuál serías?",
+"o": [
+"Un gato",
+"Un cachorro",
+"Un búho",
+"Un panda"
+]
+},
+"pt-BR": {
+"p": "Se você fosse um bicho, qual seria?",
+"o": [
+"Um gato",
+"Um filhote de cachorro",
+"Uma coruja",
+"Um panda"
+]
+},
+"de": {
+"p": "Wenn du ein Tier wärst – welches?",
+"o": [
+"Eine Katze",
+"Ein Welpe",
+"Eine Eule",
+"Ein Panda"
+]
+},
+"fr": {
+"p": "Si tu étais un animal, lequel serais-tu ?",
+"o": [
+"Un chat",
+"Un chiot",
+"Un hibou",
+"Un panda"
+]
+},
+"uk": {
+"p": "Якби ти був(-ла) твариною, то якою?",
+"o": [
+"Кіт",
+"Цуценя",
+"Сова",
+"Панда"
+]
+}
+},
+"pr_eglenceli_08": {
+"es": {
+"p": "Cuando un video te da risa, ¿a quién se lo mandas primero?"
+},
+"pt-BR": {
+"p": "Quando acha um vídeo engraçado, pra quem você manda primeiro?"
+},
+"de": {
+"p": "Wem schickst du ein lustiges Video als Erstes?"
+},
+"fr": {
+"p": "Quand une vidéo te fait rire, à qui l’envoies-tu en premier ?"
+},
+"uk": {
+"p": "Кому ти першим надсилаєш смішне відео?"
+}
+},
+"pr_eglenceli_09": {
+"es": {
+"p": "Si pudieras vivir con un personaje de serie, ¿a quién elegirías?"
+},
+"pt-BR": {
+"p": "Se fosse morar com um personagem de série, quem você escolheria?"
+},
+"de": {
+"p": "Mit welcher Serienfigur würdest du gern zusammenwohnen?"
+},
+"fr": {
+"p": "Avec quel personnage de série aimerais-tu vivre en colocation ?"
+},
+"uk": {
+"p": "З яким персонажем серіалу ти б жив(-ла) під одним дахом?"
+}
+},
+"pr_eglenceli_10": {
+"es": {
+"p": "¿Qué letra de canción descubriste después que cantabas mal?"
+},
+"pt-BR": {
+"p": "Que letra de música você descobriu depois que cantava errado?"
+},
+"de": {
+"p": "Bei welchem Songtext hast du später gemerkt, dass du ihn falsch gesungen hast?"
+},
+"fr": {
+"p": "Quelles paroles de chanson as-tu découvert que tu chantais de travers ?"
+},
+"uk": {
+"p": "Які слова пісні ти, як з’ясувалося, співав(-ла) неправильно?"
+}
+},
+"pr_eglenceli_11": {
+"es": {
+"p": "¿Cómo se llama el juego que más abres en el teléfono?"
+},
+"pt-BR": {
+"p": "Qual é o jogo que você mais abre no celular?"
+},
+"de": {
+"p": "Welches Spiel öffnest du auf dem Handy am häufigsten?"
+},
+"fr": {
+"p": "Quel est le jeu que tu ouvres le plus sur ton téléphone ?"
+},
+"uk": {
+"p": "Яку гру на телефоні ти відкриваєш найчастіше?"
+}
+},
+"pr_eglenceli_12": {
+"es": {
+"p": "¿Sobre qué era alguna regla graciosa que te tomabas en serio de chico?",
+"o": [
+"Sobre gatos",
+"Sobre comida",
+"Sobre juegos"
+],
+"fu": "¿Cuál era la regla?"
+},
+"pt-BR": {
+"p": "Sobre o que era uma regra engraçada que você levava a sério quando criança?",
+"o": [
+"Sobre gatos",
+"Sobre comida",
+"Sobre brincadeiras"
+],
+"fu": "Qual era a regra?"
+},
+"de": {
+"p": "Worum ging es bei einer lustigen Regel, die du als Kind ernst genommen hast?",
+"o": [
+"Um Katzen",
+"Ums Essen",
+"Um Spiele"
+],
+"fu": "Wie lautete die Regel?"
+},
+"fr": {
+"p": "Sur quoi portait une règle drôle que tu prenais au sérieux enfant ?",
+"o": [
+"Les chats",
+"La nourriture",
+"Les jeux"
+],
+"fu": "Quelle était cette règle ?"
+},
+"uk": {
+"p": "Чого стосувалося кумедне правило, яке ти в дитинстві сприймав(-ла) всерйоз?",
+"o": [
+"Котів",
+"Їжі",
+"Ігор"
+],
+"fu": "Яким було це правило?"
+}
+},
+"v105_ct_eglenceli_01": {
+"es": {
+"p": "Si mi vida fuera una película, se llamaría ___"
+},
+"pt-BR": {
+"p": "Se a minha vida fosse um filme, ia se chamar ___"
+},
+"de": {
+"p": "Wenn mein Leben ein Film wäre, hieße er ___"
+},
+"fr": {
+"p": "Si ma vie était un film, il s’appellerait ___"
+},
+"uk": {
+"p": "Якби моє життя було фільмом, він називався б ___"
+}
+},
+"v105_ct_eglenceli_02": {
+"es": {
+"p": "Mi miedo más absurdo es ___"
+},
+"pt-BR": {
+"p": "Meu medo mais bobo é ___"
+},
+"de": {
+"p": "Meine albernste Angst ist ___"
+},
+"fr": {
+"p": "Ma peur la plus absurde, c’est ___"
+},
+"uk": {
+"p": "Мій найбезглуздіший страх — ___"
+}
+},
+"v105_ct_eglenceli_03": {
+"es": {
+"p": "Si tuviera un día a solas, lo primero que haría es ___"
+},
+"pt-BR": {
+"p": "Se eu tivesse um dia sozinho, a primeira coisa que faria é ___"
+},
+"de": {
+"p": "Wenn ich einen Tag ganz für mich hätte, würde ich als Erstes ___"
+},
+"fr": {
+"p": "Si j’avais une journée seul·e, je commencerais par ___"
+},
+"uk": {
+"p": "Якби в мене був день наодинці, я спершу ___"
+}
+},
+"gs_iletisim_01": {
+"es": {
+"p": "¿Con qué palabra me llamaste la última vez para decirme algo?"
+},
+"pt-BR": {
+"p": "Qual foi a última palavra que você usou pra me chamar e contar algo?"
+},
+"de": {
+"p": "Wie hast du mich zuletzt angesprochen, um mir etwas zu sagen?"
+},
+"fr": {
+"p": "Comment m’as-tu interpellé·e la dernière fois pour me dire quelque chose ?"
+},
+"uk": {
+"p": "Як ти востаннє до мене звертався(-лася), щоб щось сказати?"
+}
+},
+"gs_iletisim_02": {
+"es": {
+"p": "¿Sobre qué me pediste opinión la última vez?"
+},
+"pt-BR": {
+"p": "Sobre o que você pediu minha opinião da última vez?"
+},
+"de": {
+"p": "Wozu hast du mich zuletzt nach meiner Meinung gefragt?"
+},
+"fr": {
+"p": "À propos de quoi m’as-tu demandé mon avis la dernière fois ?"
+},
+"uk": {
+"p": "Щодо чого ти востаннє питав(-ла) моєї думки?"
+}
+},
+"gs_iletisim_03": {
+"es": {
+"p": "¿Qué signo usas más en los mensajes?",
+"o": [
+"Puntos suspensivos",
+"Signo de exclamación",
+"Punto"
+]
+},
+"pt-BR": {
+"p": "Que sinal você mais usa nas mensagens?",
+"o": [
+"Reticências",
+"Ponto de exclamação",
+"Ponto final"
+]
+},
+"de": {
+"p": "Welches Satzzeichen nutzt du in Nachrichten am häufigsten?",
+"o": [
+"Drei Punkte",
+"Ausrufezeichen",
+"Punkt"
+]
+},
+"fr": {
+"p": "Quel signe utilises-tu le plus dans tes messages ?",
+"o": [
+"Points de suspension",
+"Point d’exclamation",
+"Point"
+]
+},
+"uk": {
+"p": "Який розділовий знак ти найчастіше ставиш у повідомленнях?",
+"o": [
+"Три крапки",
+"Знак оклику",
+"Крапку"
+]
+}
+},
+"gs_iletisim_04": {
+"es": {
+"p": "Cuando cuentas algo que te preocupa, ¿cómo sueles empezar?",
+"o": [
+"Lo pienso un poco",
+"Tomo notas",
+"Hablo enseguida"
+]
+},
+"pt-BR": {
+"p": "Quando vai contar uma preocupação, como costuma começar?",
+"o": [
+"Penso um pouco",
+"Anoto",
+"Falo na hora"
+]
+},
+"de": {
+"p": "Wie beginnst du meistens, wenn du eine Sorge ansprichst?",
+"o": [
+"Ich denke kurz nach",
+"Ich mache mir Notizen",
+"Ich rede sofort los"
+]
+},
+"fr": {
+"p": "Quand tu partages un souci, comment commences-tu en général ?",
+"o": [
+"Je réfléchis un peu",
+"Je prends des notes",
+"Je parle tout de suite"
+]
+},
+"uk": {
+"p": "Як ти зазвичай починаєш розповідати про те, що турбує?",
+"o": [
+"Трохи думаю",
+"Роблю нотатки",
+"Одразу говорю"
+]
+}
+},
+"gs_iletisim_05": {
+"es": {
+"p": "¿Dónde prefieres estar para una llamada larga?",
+"o": [
+"Caminando",
+"Sentado en casa",
+"En un rincón tranquilo"
+]
+},
+"pt-BR": {
+"p": "Onde você prefere estar numa ligação longa?",
+"o": [
+"Caminhando",
+"Sentado em casa",
+"Num cantinho tranquilo"
+]
+},
+"de": {
+"p": "Wo bist du am liebsten bei einem langen Telefonat?",
+"o": [
+"Beim Spazierengehen",
+"Zu Hause auf dem Sofa",
+"In einer ruhigen Ecke"
+]
+},
+"fr": {
+"p": "Où préfères-tu être pour un long appel ?",
+"o": [
+"En marchant",
+"Assis·e à la maison",
+"Dans un coin tranquille"
+]
+},
+"uk": {
+"p": "Де тобі найзручніше для довгої розмови телефоном?",
+"o": [
+"На прогулянці",
+"Сидячи вдома",
+"У тихому куточку"
+]
+}
+},
+"pr_iletisim_01": {
+"es": {
+"p": "Cuando algo te duele, ¿cómo lo demuestras?",
+"o": [
+"Lo digo enseguida",
+"Me quedo callado",
+"Lo digo medio en broma",
+"Lo explico después, ya más tranquilo"
+]
+},
+"pt-BR": {
+"p": "Quando se magoa, como você costuma mostrar?",
+"o": [
+"Falo na hora",
+"Fico calado",
+"Falo meio brincando",
+"Explico depois, mais calmo"
+]
+},
+"de": {
+"p": "Wenn du gekränkt bist – wie zeigst du es meistens?",
+"o": [
+"Ich sage es sofort",
+"Ich werde still",
+"Ich sage es halb im Scherz",
+"Ich erkläre es später, wenn ich ruhiger bin"
+]
+},
+"fr": {
+"p": "Quand tu es blessé·e, comment le montres-tu le plus souvent ?",
+"o": [
+"Je le dis tout de suite",
+"Je me tais",
+"Je le dis à moitié en plaisantant",
+"Je l’explique plus tard, une fois calmé·e"
+]
+},
+"uk": {
+"p": "Як ти зазвичай показуєш, що тебе образили?",
+"o": [
+"Кажу одразу",
+"Замовкаю",
+"Кажу напівжартома",
+"Пояснюю пізніше, коли заспокоюся"
+]
+}
+},
+"pr_iletisim_02": {
+"es": {
+"p": "¿Qué tan importante es para ti resolver una discusión el mismo día?",
+"sl": [
+"Nada importante",
+"No duermo sin resolverlo"
+]
+},
+"pt-BR": {
+"p": "O quanto é importante pra você resolver uma briga no mesmo dia?",
+"sl": [
+"Nada importante",
+"Não durmo sem resolver"
+]
+},
+"de": {
+"p": "Wie wichtig ist es dir, einen Streit am selben Tag beizulegen?",
+"sl": [
+"Nicht wichtig",
+"Ich kann sonst nicht schlafen"
+]
+},
+"fr": {
+"p": "Est-ce important pour toi de régler une dispute le jour même ?",
+"sl": [
+"Pas important",
+"Je ne dors pas tant que ce n’est pas réglé"
+]
+},
+"uk": {
+"p": "Наскільки для тебе важливо розв’язати суперечку того ж дня?",
+"sl": [
+"Неважливо",
+"Не засну, доки не розв’яжемо"
+]
+}
+},
+"pr_iletisim_03": {
+"es": {
+"p": "Cuando cuentas algo que te pesa, ¿qué esperas primero del otro?",
+"o": [
+"Que solo escuche",
+"Que proponga una solución",
+"Que me dé la razón",
+"Que me haga reír y me distraiga"
+]
+},
+"pt-BR": {
+"p": "Quando conta algo que te incomoda, o que espera primeiro do outro?",
+"o": [
+"Que só escute",
+"Que sugira uma solução",
+"Que me dê razão",
+"Que me faça rir e me distraia"
+]
+},
+"de": {
+"p": "Wenn du etwas erzählst, das dich belastet – was wünschst du dir zuerst?",
+"o": [
+"Nur Zuhören",
+"Einen Lösungsvorschlag",
+"Dass man mir recht gibt",
+"Dass man mich zum Lachen bringt"
+]
+},
+"fr": {
+"p": "Quand tu confies un souci, qu’attends-tu d’abord de l’autre ?",
+"o": [
+"Juste qu’il écoute",
+"Qu’il propose une solution",
+"Qu’il me donne raison",
+"Qu’il me fasse rire et penser à autre chose"
+]
+},
+"uk": {
+"p": "Коли ти ділишся тим, що тебе гнітить, чого очікуєш насамперед?",
+"o": [
+"Щоб просто вислухали",
+"Щоб запропонували рішення",
+"Щоб стали на мій бік",
+"Щоб розсмішили й відволікли"
+]
+}
+},
+"pr_iletisim_04": {
+"es": {
+"p": "Si necesito cambiar un plan, ¿cómo te gustaría que te lo dijera?"
+},
+"pt-BR": {
+"p": "Se eu precisar mudar um plano, como você gostaria que eu falasse?"
+},
+"de": {
+"p": "Wenn ich einen Plan ändern muss – wie soll ich es dir am besten sagen?"
+},
+"fr": {
+"p": "Si je dois changer un plan, comment aimerais-tu que je te le dise ?"
+},
+"uk": {
+"p": "Якщо мені треба змінити план, як мені краще тобі про це сказати?"
+}
+},
+"pr_iletisim_05": {
+"es": {
+"p": "¿Cuál es el mejor momento para hablar de algo importante?",
+"o": [
+"Enseguida, apenas surge",
+"De noche, a una hora tranquila",
+"Caminando, uno al lado del otro",
+"Primero por escrito, después cara a cara"
+]
+},
+"pt-BR": {
+"p": "Qual é a melhor hora pra falar de algo importante?",
+"o": [
+"Na hora, assim que surge",
+"À noite, num horário tranquilo",
+"Caminhando, lado a lado",
+"Primeiro por escrito, depois pessoalmente"
+]
+},
+"de": {
+"p": "Wann ist die beste Zeit, über etwas Wichtiges zu reden?",
+"o": [
+"Sofort, sobald es aufkommt",
+"Abends, wenn es ruhig ist",
+"Beim Spazierengehen, nebeneinander",
+"Erst schreiben, dann persönlich"
+]
+},
+"fr": {
+"p": "Quel est le meilleur moment pour parler de quelque chose d’important ?",
+"o": [
+"Tout de suite, dès que ça vient",
+"Le soir, à une heure calme",
+"En marchant, côte à côte",
+"D’abord par écrit, puis en face"
+]
+},
+"uk": {
+"p": "Коли найкраще говорити про щось важливе?",
+"o": [
+"Одразу, щойно спаде на думку",
+"Увечері, коли спокійно",
+"На прогулянці, поруч",
+"Спершу письмово, потім наживо"
+]
+}
+},
+"pr_iletisim_06": {
+"es": {
+"p": "Cuando estás mal, ¿cuánto tardas en empezar a hablar?",
+"sl": [
+"Lo cuento enseguida",
+"Primero lo pienso yo"
+]
+},
+"pt-BR": {
+"p": "Quando está chateado, quanto tempo leva pra começar a falar?",
+"sl": [
+"Conto na hora",
+"Primeiro penso sozinho"
+]
+},
+"de": {
+"p": "Wie lange dauert es, bis du redest, wenn dich etwas bedrückt?",
+"sl": [
+"Ich erzähle es sofort",
+"Ich denke erst selbst nach"
+]
+},
+"fr": {
+"p": "Quand ça ne va pas, combien de temps mets-tu à en parler ?",
+"sl": [
+"Je raconte tout de suite",
+"J’y réfléchis d’abord seul·e"
+]
+},
+"uk": {
+"p": "Скільки часу тобі треба, щоб заговорити, коли тобі зле?",
+"sl": [
+"Кажу одразу",
+"Спершу думаю сам(-а)"
+]
+}
+},
+"pr_iletisim_07": {
+"es": {
+"p": "Cuando mandas un audio largo, ¿lo planeas o improvisas?",
+"o": [
+"Lo planeo antes",
+"Improviso",
+"Lo mando en partes cortas"
+],
+"fu": "¿En qué temas cambia para ti escribir y hablar?"
+},
+"pt-BR": {
+"p": "Quando manda um áudio longo, você planeja ou improvisa?",
+"o": [
+"Planejo antes",
+"Improviso",
+"Mando em partes curtas"
+],
+"fu": "Em que assuntos escrever e falar mudam pra você?"
+},
+"de": {
+"p": "Planst du eine lange Sprachnachricht vorher oder improvisierst du?",
+"o": [
+"Ich plane vorher",
+"Ich improvisiere",
+"Ich schicke sie in kurzen Teilen"
+],
+"fu": "Bei welchen Themen ist Schreiben für dich anders als Sprechen?"
+},
+"fr": {
+"p": "Pour un long vocal, tu prépares ou tu improvises ?",
+"o": [
+"Je prépare",
+"J’improvise",
+"Je l’envoie en petits morceaux"
+],
+"fu": "Sur quels sujets écrire et parler sont-ils différents pour toi ?"
+},
+"uk": {
+"p": "Довге голосове ти плануєш чи імпровізуєш?",
+"o": [
+"Спершу планую",
+"Імпровізую",
+"Надсилаю короткими частинами"
+],
+"fu": "У яких темах писати й говорити для тебе — різні речі?"
+}
+},
+"pr_iletisim_08": {
+"es": {
+"p": "Cuando alguien te interrumpe, ¿cómo vuelves a lo que decías?",
+"o": [
+"Retomo donde estaba",
+"Sigo más tarde",
+"Hago un resumen corto"
+],
+"fu": "¿Qué señal te ayuda a retomar la frase?"
+},
+"pt-BR": {
+"p": "Quando alguém te interrompe, como você volta pro que estava dizendo?",
+"o": [
+"Volto de onde parei",
+"Continuo depois",
+"Faço um resuminho"
+],
+"fu": "Que sinal te ajuda a retomar a frase?"
+},
+"de": {
+"p": "Wie findest du zu deinem Satz zurück, wenn dich jemand unterbricht?",
+"o": [
+"Ich mache da weiter, wo ich war",
+"Ich rede später weiter",
+"Ich fasse kurz zusammen"
+],
+"fu": "Was hilft dir, wieder anzuknüpfen?"
+},
+"fr": {
+"p": "Quand quelqu’un te coupe, comment reprends-tu ta phrase ?",
+"o": [
+"Je reprends là où j’en étais",
+"Je continue plus tard",
+"Je fais un petit résumé"
+],
+"fu": "Quel signal t’aide à reprendre ta phrase ?"
+},
+"uk": {
+"p": "Як ти повертаєшся до думки, коли тебе перебили?",
+"o": [
+"Продовжую з того ж місця",
+"Продовжу пізніше",
+"Коротко підсумовую"
+],
+"fu": "Що допомагає тобі повернутися до думки?"
+}
+},
+"pr_iletisim_09": {
+"es": {
+"p": "Cuando quieres una opinión sobre algo, ¿a quién le escribes primero?"
+},
+"pt-BR": {
+"p": "Quando quer uma opinião sobre algo, pra quem você escreve primeiro?"
+},
+"de": {
+"p": "Wem schreibst du zuerst, wenn du eine Meinung zu etwas brauchst?"
+},
+"fr": {
+"p": "Quand tu veux un avis sur quelque chose, à qui écris-tu en premier ?"
+},
+"uk": {
+"p": "Кому ти пишеш першим, коли потрібна думка щодо чогось?"
+}
+},
+"pr_iletisim_10": {
+"es": {
+"p": "¿Dónde te gusta hablar para aclarar un malentendido?",
+"o": [
+"Caminando",
+"En una mesa tranquila",
+"En una llamada corta"
+],
+"fu": "¿Qué hace que hablar ahí sea más fácil?"
+},
+"pt-BR": {
+"p": "Onde você gosta de conversar pra resolver um mal-entendido?",
+"o": [
+"Caminhando",
+"Numa mesa tranquila",
+"Numa ligação rápida"
+],
+"fu": "O que deixa a conversa mais fácil nesse lugar?"
+},
+"de": {
+"p": "Wo redest du am liebsten, um ein Missverständnis zu klären?",
+"o": [
+"Beim Spazierengehen",
+"An einem ruhigen Tisch",
+"In einem kurzen Anruf"
+],
+"fu": "Was macht das Reden dort leichter?"
+},
+"fr": {
+"p": "Où aimes-tu parler pour dissiper un malentendu ?",
+"o": [
+"En marchant",
+"À une table tranquille",
+"Lors d’un court appel"
+],
+"fu": "Qu’est-ce qui facilite la discussion dans ce cadre ?"
+},
+"uk": {
+"p": "Де тобі найкраще говорити, щоб розібратися з непорозумінням?",
+"o": [
+"На прогулянці",
+"За тихим столиком",
+"У короткій розмові телефоном"
+],
+"fu": "Що там полегшує розмову?"
+}
+},
+"pr_iletisim_11": {
+"es": {
+"p": "Si quieres seguir una conversación más tarde, ¿cómo lo dices?",
+"o": [
+"Elijo una hora",
+"Dejo una nota corta",
+"Escribo cuando estoy libre"
+],
+"fu": "¿Cuánta pausa te alcanza?"
+},
+"pt-BR": {
+"p": "Se quer continuar uma conversa depois, como você avisa?",
+"o": [
+"Escolho um horário",
+"Deixo um bilhetinho",
+"Escrevo quando estiver livre"
+],
+"fu": "Quanto tempo de pausa te basta?"
+},
+"de": {
+"p": "Wie sagst du, dass du ein Gespräch später fortsetzen möchtest?",
+"o": [
+"Ich schlage eine Uhrzeit vor",
+"Ich hinterlasse eine kurze Notiz",
+"Ich schreibe, wenn ich Zeit habe"
+],
+"fu": "Wie lange Pause reicht dir?"
+},
+"fr": {
+"p": "Si tu veux reprendre une discussion plus tard, comment le dis-tu ?",
+"o": [
+"Je propose une heure",
+"Je laisse un petit mot",
+"J’écris quand je suis libre"
+],
+"fu": "Combien de temps de pause te suffit ?"
+},
+"uk": {
+"p": "Як ти кажеш, що хочеш продовжити розмову пізніше?",
+"o": [
+"Обираю час",
+"Лишаю коротку записку",
+"Напишу, коли звільнюся"
+],
+"fu": "Якої паузи тобі достатньо?"
+}
+},
+"gs_romantik_01": {
+"es": {
+"p": "¿Qué tan nervioso estabas antes de nuestra primera cita?",
+"sl": [
+"Muy tranquilo",
+"Me temblaban las manos"
+]
+},
+"pt-BR": {
+"p": "O quanto você estava nervoso antes do nosso primeiro encontro?",
+"sl": [
+"Supertranquilo",
+"Minhas mãos tremiam"
+]
+},
+"de": {
+"p": "Wie aufgeregt warst du vor unserem ersten Date?",
+"sl": [
+"Total ruhig",
+"Meine Hände haben gezittert"
+]
+},
+"fr": {
+"p": "À quel point étais-tu nerveux·se avant notre premier rendez-vous ?",
+"sl": [
+"Parfaitement calme",
+"Mes mains tremblaient"
+]
+},
+"uk": {
+"p": "Наскільки ти хвилювався(-лася) перед нашим першим побаченням?",
+"sl": [
+"Був(-ла) спокійний(-а)",
+"Руки тремтіли"
+]
+}
+},
+"gs_romantik_02": {
+"es": {
+"p": "¿Qué emoji te recuerda más a mí?"
+},
+"pt-BR": {
+"p": "Qual emoji mais te lembra de mim?"
+},
+"de": {
+"p": "Welches Emoji erinnert dich am meisten an mich?"
+},
+"fr": {
+"p": "Quel emoji te fait le plus penser à moi ?"
+},
+"uk": {
+"p": "Який емодзі найбільше нагадує тобі про мене?"
+}
+}
 }

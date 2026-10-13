@@ -1,62 +1,989 @@
 {
-"d_157":{"en":{"p":"What should we keep from an evening at home?","o":["A photo","A voice recording"]},"es":{"p":"¿Qué guardamos de una noche en casa?","o":["Una foto","Una grabación de audio"]},"pt-BR":{"p":"O que fica de lembrança de uma noite nossa em casa?","o":["Uma foto","Uma gravação de áudio"]}},
-"d_158":{"es":{"p":"En un viaje, ¿qué prefieres?","o":["Ventanilla y silencio","Charlar uno al lado del otro"]},"pt-BR":{"p":"Numa viagem, o que você prefere?","o":["Janela e silêncio","Conversar lado a lado"]}},
-"d_159":{"es":{"p":"Si coleccionáramos algo juntos, ¿qué sería?","o":["Dibujitos","Nuestras frases graciosas"]},"pt-BR":{"p":"Se a gente colecionasse algo juntos, o que seria?","o":["Desenhinhos","Nossas frases engraçadas"]}},
-"d_160":{"en":{"p":"What should make a date last longer?","o":["A dessert stop","A new walking route"]},"es":{"p":"¿Qué debería alargar una cita?","o":["Una parada para el postre","Una ruta nueva para caminar"]},"pt-BR":{"p":"O que deveria esticar um encontro?","o":["Uma parada pra sobremesa","Um caminho novo pra andar"]}},
-"d_161":{"es":{"p":"Si la noche tuviera que terminar temprano, ¿qué se queda?","o":["La cena","Una charla larga"]},"pt-BR":{"p":"Se a noite tivesse que acabar cedo, o que fica?","o":["O jantar","Uma conversa longa"]}},
-"d_162":{"es":{"p":"¿Qué deberíamos enseñarnos?","o":["Un juego que nos guste","Una receta que sepamos"]},"pt-BR":{"p":"O que a gente deveria ensinar um pro outro?","o":["Um jogo que a gente curte","Uma receita que a gente sabe"]}},
-"d_163":{"es":{"p":"¿Cómo pasarías un domingo a la mañana?","o":["Recorriendo una feria del barrio","Revolviendo libros usados"]},"pt-BR":{"p":"Como você passaria uma manhã de domingo?","o":["Passeando pela feira do bairro","Garimpando livros num sebo"]}},
-"d_164":{"es":{"p":"¿Qué preferirías saber antes de una cita?","o":["A dónde vamos","Qué vamos a comer"]},"pt-BR":{"p":"O que você preferiria saber antes de um encontro?","o":["Pra onde vamos","O que vamos comer"]}},
-"d_165":{"es":{"p":"Una noche vamos a hacer lo mismo a distancia. ¿Qué?","o":["Ver la misma película","Jugar al mismo juego"]},"pt-BR":{"p":"Numa noite vamos fazer a mesma coisa à distância. O quê?","o":["Ver o mesmo filme","Jogar o mesmo jogo"]}},
-"d_166":{"en":{"p":"If you could keep only one kind of memory, which would it be?","o":["A sound we heard together","A view we saw together"]},"es":{"p":"Si pudieras guardar un solo tipo de recuerdo, ¿cuál sería?","o":["Un sonido que escuchamos juntos","Un paisaje que vimos juntos"]},"pt-BR":{"p":"Se pudesse guardar um só tipo de lembrança, qual seria?","o":["Um som que ouvimos juntos","Uma paisagem que vimos juntos"]}},
-"d_167":{"es":{"p":"¿Qué nos haría bien hoy?","o":["Una pequeña exploración","Una pausa en un lugar conocido"]},"pt-BR":{"p":"O que faria bem pra nós hoje?","o":["Uma pequena exploração","Uma pausa num lugar conhecido"]}},
-"d_168":{"es":{"p":"En un plan de fin de semana, ¿de qué te encargas?","o":["Del transporte","De las paradas para comer"]},"pt-BR":{"p":"Num plano de fim de semana, do que você cuida?","o":["Do transporte","Das paradas pra comer"]}},
-"d_169":{"en":{"p":"Only one screen is on tonight. What do we do?","o":["Play a game together","Look through photos together"]},"es":{"p":"Esta noche hay una sola pantalla prendida. ¿Qué hacemos?","o":["Jugar juntos","Mirar fotos juntos"]},"pt-BR":{"p":"Hoje só uma tela fica ligada. O que fazemos?","o":["Jogar juntos","Ver fotos juntos"]}},
-"d_170":{"es":{"p":"Vas a elegir una pequeña sorpresa. ¿Cuál?","o":["Una nota escondida en casa","Un audio al mediodía"]},"pt-BR":{"p":"Você vai escolher uma surpresinha. Qual?","o":["Um bilhete escondido em casa","Um áudio no meio do dia"]}},
-"d_171":{"es":{"p":"¿Cuántas ganas tienes hoy de armar un plan nuevo?","sl":["Ninguna","Listo para eso"]},"pt-BR":{"p":"Quanta disposição você tem hoje pra um plano novo?","sl":["Nenhuma","Tô pronto"]}},
-"d_172":{"es":{"p":"¿Qué te parece alejarte un poco del teléfono hoy?","sl":["No hace falta por ahora","Me haría bien"]},"pt-BR":{"p":"Que tal ficar um pouco longe do celular hoje?","sl":["Não precisa agora","Faria bem"]}},
-"d_173":{"es":{"p":"¿Cuánto se interrumpió tu tiempo propio esta semana?","sl":["Casi nada","Todo el tiempo"]},"pt-BR":{"p":"O quanto seu tempo pra você foi interrompido esta semana?","sl":["Quase nada","O tempo todo"]}},
-"d_174":{"en":{"p":"What pace do you want today?","sl":["Nice and slow","Let's get moving"]},"es":{"p":"¿A qué ritmo quieres ir hoy?","sl":["Despacito","A moverse"]},"pt-BR":{"p":"Em que ritmo você quer ir hoje?","sl":["Devagarinho","Bora se mexer"]}},
-"d_175":{"es":{"p":"¿Cómo te sientes hoy para tomar decisiones?","sl":["Me resulta fácil","Que elija otro"]},"pt-BR":{"p":"Como está pra tomar decisões hoje?","sl":["Tá fácil","Alguém escolhe por mim"]}},
-"d_176":{"es":{"p":"¿Cuánto ruido aguantas hoy?","sl":["Busco silencio","Hasta multitudes"]},"pt-BR":{"p":"Quanto barulho você aguenta hoje?","sl":["Quero silêncio","Pode ter multidão"]}},
-"d_177":{"es":{"p":"Últimamente, ¿qué tan parecidos se sienten tus días?","sl":["Cada día es distinto","Todos iguales"]},"pt-BR":{"p":"Ultimamente, o quanto seus dias parecem iguais?","sl":["Cada dia é diferente","Tudo igual"]}},
-"d_178":{"es":{"p":"¿Qué tan definidos están tus planes para esta noche?","sl":["Nada definidos","Todo definido"]},"pt-BR":{"p":"O quanto seus planos pra hoje à noite estão definidos?","sl":["Nada definido","Tudo definido"]}},
-"d_179":{"es":{"p":"¿Cuántas cosas pendientes te dan vueltas esta semana?","sl":["No muchas","La lista no para de crecer"]},"pt-BR":{"p":"Quantas pendências estão na sua cabeça esta semana?","sl":["Não muitas","A lista só cresce"]}},
-"d_180":{"es":{"p":"¿Qué ganas tienes de salir hoy?","sl":["Mejor en casa","Con ganas de salir"]},"pt-BR":{"p":"Que vontade você tem de sair hoje?","sl":["Casa tá ótima","Quero sair"]}},
-"d_181":{"es":{"p":"Últimamente, ¿cuánto te cuesta arrancar a la mañana?","sl":["Arranco enseguida","Necesito un rato"]},"pt-BR":{"p":"Ultimamente, quanto tempo você leva pra pegar no tranco de manhã?","sl":["Acordo ligado","Preciso de um tempo"]}},
-"d_182":{"es":{"p":"¿Cuánto te cuesta esperar hoy?","sl":["Sin apuro","Impaciente"]},"pt-BR":{"p":"O quanto esperar está difícil hoje?","sl":["Sem pressa","Impaciente"]}},
-"d_183":{"es":{"p":"¿Qué tan abierto estás hoy a una pequeña sorpresa?","sl":["Prefiero lo conocido","Sorpréndeme"]},"pt-BR":{"p":"O quanto você está aberto a uma surpresinha hoje?","sl":["Prefiro o que conheço","Me surpreenda"]}},
-"d_184":{"es":{"p":"¿Cuánto cambió tu agenda esta semana?","sl":["Quedó como estaba","Cambió todo el tiempo"]},"pt-BR":{"p":"O quanto sua agenda mudou esta semana?","sl":["Ficou como estava","Mudou o tempo todo"]}},
-"d_185":{"es":{"p":"¿Cuánto necesitas ver algo gracioso hoy?","sl":["Ahora no","Reírme me vendría bien"]},"pt-BR":{"p":"O quanto você precisa ver algo engraçado hoje?","sl":["Agora não","Rir faria bem"]}},
-"d_186":{"es":{"p":"¿Qué tan fácil es concentrarte hoy?","sl":["La cabeza se me va","Me concentro fácil"]},"pt-BR":{"p":"O quanto está fácil se concentrar hoje?","sl":["A cabeça voa","Foco tranquilo"]}},
-"d_187":{"es":{"p":"Últimamente, ¿con cuánta anticipación sabes cuándo tendrás tiempo libre?","sl":["Me entero a último momento","Lo sé con tiempo"]},"pt-BR":{"p":"Ultimamente, com quanta antecedência você sabe do seu tempo livre?","sl":["Só na última hora","Sei com antecedência"]}},
-"d_188":{"es":{"p":"¿Qué te parece ir hoy a algún lugar lejos de la gente?","sl":["No lo necesito","Justo lo que quiero"]},"pt-BR":{"p":"Que tal ir hoje pra um lugar longe da multidão?","sl":["Não preciso","Exatamente o que eu quero"]}},
-"d_189":{"es":{"p":"¿Cuánto te cansaron los viajes y el transporte esta semana?","sl":["No mucho","Muchísimo"]},"pt-BR":{"p":"O quanto o trânsito e o transporte te cansaram esta semana?","sl":["Não muito","Demais"]}},
-"d_190":{"es":{"p":"¿Qué tanta curiosidad tienes hoy por aprender algo nuevo?","sl":["Me alcanza con lo conocido","Descubramos algo"]},"pt-BR":{"p":"Quanta curiosidade você tem hoje de aprender algo novo?","sl":["O conhecido já basta","Vamos descobrir algo"]}},
-"d_191":{"es":{"p":"Cuando llega un mensaje, ¿cómo sueles responder?","o":["Respondo enseguida","Lo leo entero antes de responder","Lo pienso un poco antes"]},"pt-BR":{"p":"Quando chega uma mensagem, como você costuma responder?","o":["Respondo na hora","Leio tudo antes de responder","Penso um pouco antes"]}},
-"d_192":{"es":{"p":"¿Qué es lo que más revisas antes de una cita?","o":["La hora","Mi ropa","El camino"]},"pt-BR":{"p":"O que você mais confere antes de um encontro?","o":["O horário","Minha roupa","O caminho"]}},
-"d_193":{"es":{"p":"¿Cómo llevas la lista del súper?","o":["En el teléfono","En la cabeza","En papel"]},"pt-BR":{"p":"Como você faz a lista do mercado?","o":["No celular","De cabeça","No papel"]}},
-"d_194":{"es":{"p":"¿Cómo aprendes las reglas de un juego?","o":["Leyendo","Mirando","Jugando"]},"pt-BR":{"p":"Como você aprende as regras de um jogo?","o":["Lendo","Assistindo","Jogando"]}},
-"d_195":{"es":{"p":"Conseguiste asiento en el colectivo. ¿Qué haces?","o":["Pongo música","Miro por la ventana","Respondo mensajes"]},"pt-BR":{"p":"Você achou lugar no ônibus. O que faz?","o":["Coloco música","Olho pela janela","Respondo mensagens"]}},
-"d_196":{"es":{"p":"Falta un ingrediente de la receta. ¿Qué haces primero?","o":["Lo reemplazo por otra cosa","Salgo a comprarlo","Elijo otra receta"]},"pt-BR":{"p":"Falta um ingrediente da receita. O que faz primeiro?","o":["Substituo por outra coisa","Saio pra comprar","Escolho outra receita"]}},
-"d_197":{"es":{"p":"¿Sin qué no querrías salir?","o":["Agua","Auriculares","Cargador"]},"pt-BR":{"p":"Sem o que você não sai de casa?","o":["Água","Fone de ouvido","Carregador"]}},
-"d_198":{"es":{"p":"¿Qué haces primero al ver un paisaje lindo?","o":["Saco una foto","Me quedo mirando","Se lo muestro a alguien"]},"pt-BR":{"p":"O que você faz primeiro ao ver uma paisagem bonita?","o":["Tiro uma foto","Paro e observo","Mostro pra alguém"]}},
-"d_199":{"es":{"p":"Cuando alguien te gusta, ¿qué es lo que más notas?","o":["Su voz","Su sonrisa","Su forma de hablar"]},"pt-BR":{"p":"Quando você gosta de alguém, o que mais repara?","o":["A voz","O sorriso","O jeito de falar"]}},
-"d_200":{"es":{"p":"En una noche libre, ¿qué abres primero?","o":["Un libro","Una serie","Un juego"]},"pt-BR":{"p":"Numa noite livre, o que você abre primeiro?","o":["Um livro","Uma série","Um jogo"]}},
-"d_201":{"es":{"p":"Al pedir delivery, ¿qué importa más?","o":["El tiempo de entrega","Lo que tengo ganas de comer","El precio"]},"pt-BR":{"p":"Ao pedir delivery, o que importa mais?","o":["O tempo de entrega","O que estou com vontade","O preço"]}},
-"d_202":{"es":{"p":"¿Qué haces cuando te encanta una canción?","o":["La escucho en loop","Se la mando a alguien","Busco la letra"]},"pt-BR":{"p":"O que você faz quando ama uma música?","o":["Escuto no repeat","Mando pra alguém","Procuro a letra"]}},
-"d_203":{"es":{"p":"Cuando no te puedes dormir, ¿qué pruebas primero?","o":["Leo algo","Pongo música","Apago la luz y espero"]},"pt-BR":{"p":"Quando perde o sono, o que tenta primeiro?","o":["Leio algo","Coloco música","Apago a luz e espero"]}},
-"d_204":{"es":{"p":"¿Cómo guardas las fotos del teléfono?","o":["Armo álbumes","Las dejo como están","Las ordeno de vez en cuando"]},"pt-BR":{"p":"Como você guarda as fotos do celular?","o":["Faço álbuns","Deixo do jeito que estão","Organizo de vez em quando"]}},
-"d_205":{"es":{"p":"En un café nuevo, ¿qué eliges primero?","o":["Dónde sentarme","La bebida","El postre"]},"pt-BR":{"p":"Num café novo, o que escolhe primeiro?","o":["Onde sentar","A bebida","O doce"]}},
-"d_206":{"es":{"p":"Al elegir una película, ¿en qué te fijas?","o":["La duración","La historia","El elenco"]},"pt-BR":{"p":"Ao escolher um filme, no que você repara?","o":["Na duração","Na história","No elenco"]}},
-"d_207":{"es":{"p":"Se canceló algo que tenías a la mañana. ¿Qué haces?","o":["Duermo un poco más","Desayuno largo","Termino otra tarea"]},"pt-BR":{"p":"Um compromisso da manhã foi cancelado. O que faz?","o":["Durmo mais um pouco","Tomo um café da manhã demorado","Termino outra tarefa"]}},
-"d_208":{"es":{"p":"Me mandaste un video gracioso. ¿Qué esperas más?","o":["Que me ría enseguida","Que lo comentemos después","Que te mande algo yo también"]},"pt-BR":{"p":"Você me mandou um vídeo engraçado. O que mais espera?","o":["Que eu ria na hora","Que a gente comente depois","Que eu mande algo de volta"]}},
-"d_209":{"es":{"p":"Si te agarra hambre en un viaje, ¿qué eliges primero?","o":["El snack que llevé","Parar en el primer lugar que sirva","Comer al llegar"]},"pt-BR":{"p":"Bateu fome na viagem: qual a primeira opção?","o":["O lanche que eu trouxe","Parar no primeiro lugar que der","Comer quando chegar"]}},
-"d_210":{"es":{"p":"En un barrio nuevo, ¿qué buscas primero?","o":["Una panadería","Una calle tranquila","Un lugar para sentarme"]},"pt-BR":{"p":"Num bairro novo, o que procura primeiro?","o":["Uma padaria","Uma rua tranquila","Um lugar pra sentar"]}},
-"d_211":{"es":{"p":"¿Qué malentendido te hizo reír en nuestras primeras charlas?"},"pt-BR":{"p":"Que mal-entendido te fez rir nas nossas primeiras conversas?"}},
-"d_212":{"es":{"p":"¿Te acuerdas de cuándo me reí más aprendiendo algo de ti?"},"pt-BR":{"p":"Você lembra quando eu mais ri aprendendo algo com você?"}},
-"d_213":{"es":{"p":"¿Cuál es la historia detrás de una de las primeras fotos que me mandaste?"},"pt-BR":{"p":"Qual é a história por trás de uma das primeiras fotos que você me mandou?"}},
-"d_214":{"es":{"p":"¿De qué hablamos mientras esperábamos juntos en una fila?"},"pt-BR":{"p":"Sobre o que a gente conversou esperando juntos numa fila?"}},
-"d_215":{"es":{"p":"¿Con qué comida o canción me mostraste tu gusto por primera vez?"},"pt-BR":{"p":"Com que comida ou música você me mostrou seu gosto pela primeira vez?"}},
-"d_216":{"es":{"p":"¿Cuándo terminó una de nuestras charlas dejándote una sonrisa?"},"pt-BR":{"p":"Quando uma conversa nossa terminou com você sorrindo?"}}
+"d_157": {
+"en": {
+"p": "What should we keep from an evening at home?",
+"o": [
+"A photo",
+"A voice recording"
+]
+},
+"es": {
+"p": "¿Qué guardamos de una noche en casa?",
+"o": [
+"Una foto",
+"Una grabación de audio"
+]
+},
+"pt-BR": {
+"p": "O que fica de lembrança de uma noite nossa em casa?",
+"o": [
+"Uma foto",
+"Uma gravação de áudio"
+]
+}
+},
+"d_158": {
+"es": {
+"p": "En un viaje, ¿qué prefieres?",
+"o": [
+"Ventanilla y silencio",
+"Charlar uno al lado del otro"
+]
+},
+"pt-BR": {
+"p": "Numa viagem, o que você prefere?",
+"o": [
+"Janela e silêncio",
+"Conversar lado a lado"
+]
+}
+},
+"d_159": {
+"es": {
+"p": "Si coleccionáramos algo juntos, ¿qué sería?",
+"o": [
+"Dibujitos",
+"Nuestras frases graciosas"
+]
+},
+"pt-BR": {
+"p": "Se a gente colecionasse algo juntos, o que seria?",
+"o": [
+"Desenhinhos",
+"Nossas frases engraçadas"
+]
+}
+},
+"d_160": {
+"en": {
+"p": "What should make a date last longer?",
+"o": [
+"A dessert stop",
+"A new walking route"
+]
+},
+"es": {
+"p": "¿Qué debería alargar una cita?",
+"o": [
+"Una parada para el postre",
+"Una ruta nueva para caminar"
+]
+},
+"pt-BR": {
+"p": "O que deveria esticar um encontro?",
+"o": [
+"Uma parada pra sobremesa",
+"Um caminho novo pra andar"
+]
+}
+},
+"d_161": {
+"es": {
+"p": "Si la noche tuviera que terminar temprano, ¿qué se queda?",
+"o": [
+"La cena",
+"Una charla larga"
+]
+},
+"pt-BR": {
+"p": "Se a noite tivesse que acabar cedo, o que fica?",
+"o": [
+"O jantar",
+"Uma conversa longa"
+]
+}
+},
+"d_162": {
+"es": {
+"p": "¿Qué deberíamos enseñarnos?",
+"o": [
+"Un juego que nos guste",
+"Una receta que sepamos"
+]
+},
+"pt-BR": {
+"p": "O que a gente deveria ensinar um pro outro?",
+"o": [
+"Um jogo que a gente curte",
+"Uma receita que a gente sabe"
+]
+}
+},
+"d_163": {
+"es": {
+"p": "¿Cómo pasarías un domingo a la mañana?",
+"o": [
+"Recorriendo una feria del barrio",
+"Revolviendo libros usados"
+]
+},
+"pt-BR": {
+"p": "Como você passaria uma manhã de domingo?",
+"o": [
+"Passeando pela feira do bairro",
+"Garimpando livros num sebo"
+]
+}
+},
+"d_164": {
+"es": {
+"p": "¿Qué preferirías saber antes de una cita?",
+"o": [
+"A dónde vamos",
+"Qué vamos a comer"
+]
+},
+"pt-BR": {
+"p": "O que você preferiria saber antes de um encontro?",
+"o": [
+"Pra onde vamos",
+"O que vamos comer"
+]
+}
+},
+"d_165": {
+"es": {
+"p": "Una noche vamos a hacer lo mismo a distancia. ¿Qué?",
+"o": [
+"Ver la misma película",
+"Jugar al mismo juego"
+]
+},
+"pt-BR": {
+"p": "Numa noite vamos fazer a mesma coisa à distância. O quê?",
+"o": [
+"Ver o mesmo filme",
+"Jogar o mesmo jogo"
+]
+}
+},
+"d_166": {
+"en": {
+"p": "If you could keep only one kind of memory, which would it be?",
+"o": [
+"A sound we heard together",
+"A view we saw together"
+]
+},
+"es": {
+"p": "Si pudieras guardar un solo tipo de recuerdo, ¿cuál sería?",
+"o": [
+"Un sonido que escuchamos juntos",
+"Un paisaje que vimos juntos"
+]
+},
+"pt-BR": {
+"p": "Se pudesse guardar um só tipo de lembrança, qual seria?",
+"o": [
+"Um som que ouvimos juntos",
+"Uma paisagem que vimos juntos"
+]
+}
+},
+"d_167": {
+"es": {
+"p": "¿Qué nos haría bien hoy?",
+"o": [
+"Una pequeña exploración",
+"Una pausa en un lugar conocido"
+]
+},
+"pt-BR": {
+"p": "O que faria bem pra nós hoje?",
+"o": [
+"Uma pequena exploração",
+"Uma pausa num lugar conhecido"
+]
+}
+},
+"d_168": {
+"es": {
+"p": "En un plan de fin de semana, ¿de qué te encargas?",
+"o": [
+"Del transporte",
+"De las paradas para comer"
+]
+},
+"pt-BR": {
+"p": "Num plano de fim de semana, do que você cuida?",
+"o": [
+"Do transporte",
+"Das paradas pra comer"
+]
+}
+},
+"d_169": {
+"en": {
+"p": "Only one screen is on tonight. What do we do?",
+"o": [
+"Play a game together",
+"Look through photos together"
+]
+},
+"es": {
+"p": "Esta noche hay una sola pantalla prendida. ¿Qué hacemos?",
+"o": [
+"Jugar juntos",
+"Mirar fotos juntos"
+]
+},
+"pt-BR": {
+"p": "Hoje só uma tela fica ligada. O que fazemos?",
+"o": [
+"Jogar juntos",
+"Ver fotos juntos"
+]
+}
+},
+"d_170": {
+"es": {
+"p": "Vas a elegir una pequeña sorpresa. ¿Cuál?",
+"o": [
+"Una nota escondida en casa",
+"Un audio al mediodía"
+]
+},
+"pt-BR": {
+"p": "Você vai escolher uma surpresinha. Qual?",
+"o": [
+"Um bilhete escondido em casa",
+"Um áudio no meio do dia"
+]
+}
+},
+"d_171": {
+"es": {
+"p": "¿Cuántas ganas tienes hoy de armar un plan nuevo?",
+"sl": [
+"Ninguna",
+"Listo para eso"
+]
+},
+"pt-BR": {
+"p": "Quanta disposição você tem hoje pra um plano novo?",
+"sl": [
+"Nenhuma",
+"Tô pronto"
+]
+}
+},
+"d_172": {
+"es": {
+"p": "¿Qué te parece alejarte un poco del teléfono hoy?",
+"sl": [
+"No hace falta por ahora",
+"Me haría bien"
+]
+},
+"pt-BR": {
+"p": "Que tal ficar um pouco longe do celular hoje?",
+"sl": [
+"Não precisa agora",
+"Faria bem"
+]
+}
+},
+"d_173": {
+"es": {
+"p": "¿Cuánto se interrumpió tu tiempo propio esta semana?",
+"sl": [
+"Casi nada",
+"Todo el tiempo"
+]
+},
+"pt-BR": {
+"p": "O quanto seu tempo pra você foi interrompido esta semana?",
+"sl": [
+"Quase nada",
+"O tempo todo"
+]
+}
+},
+"d_174": {
+"en": {
+"p": "What pace do you want today?",
+"sl": [
+"Nice and slow",
+"Let's get moving"
+]
+},
+"es": {
+"p": "¿A qué ritmo quieres ir hoy?",
+"sl": [
+"Despacito",
+"A moverse"
+]
+},
+"pt-BR": {
+"p": "Em que ritmo você quer ir hoje?",
+"sl": [
+"Devagarinho",
+"Bora se mexer"
+]
+}
+},
+"d_175": {
+"es": {
+"p": "¿Cómo te sientes hoy para tomar decisiones?",
+"sl": [
+"Me resulta fácil",
+"Que elija otro"
+]
+},
+"pt-BR": {
+"p": "Como está pra tomar decisões hoje?",
+"sl": [
+"Tá fácil",
+"Alguém escolhe por mim"
+]
+}
+},
+"d_176": {
+"es": {
+"p": "¿Cuánto ruido aguantas hoy?",
+"sl": [
+"Busco silencio",
+"Hasta multitudes"
+]
+},
+"pt-BR": {
+"p": "Quanto barulho você aguenta hoje?",
+"sl": [
+"Quero silêncio",
+"Pode ter multidão"
+]
+}
+},
+"d_177": {
+"es": {
+"p": "Últimamente, ¿qué tan parecidos se sienten tus días?",
+"sl": [
+"Cada día es distinto",
+"Todos iguales"
+]
+},
+"pt-BR": {
+"p": "Ultimamente, o quanto seus dias parecem iguais?",
+"sl": [
+"Cada dia é diferente",
+"Tudo igual"
+]
+}
+},
+"d_178": {
+"es": {
+"p": "¿Qué tan definidos están tus planes para esta noche?",
+"sl": [
+"Nada definidos",
+"Todo definido"
+]
+},
+"pt-BR": {
+"p": "O quanto seus planos pra hoje à noite estão definidos?",
+"sl": [
+"Nada definido",
+"Tudo definido"
+]
+}
+},
+"d_179": {
+"es": {
+"p": "¿Cuántas cosas pendientes te dan vueltas esta semana?",
+"sl": [
+"No muchas",
+"La lista no para de crecer"
+]
+},
+"pt-BR": {
+"p": "Quantas pendências estão na sua cabeça esta semana?",
+"sl": [
+"Não muitas",
+"A lista só cresce"
+]
+}
+},
+"d_180": {
+"es": {
+"p": "¿Qué ganas tienes de salir hoy?",
+"sl": [
+"Mejor en casa",
+"Con ganas de salir"
+]
+},
+"pt-BR": {
+"p": "Que vontade você tem de sair hoje?",
+"sl": [
+"Casa tá ótima",
+"Quero sair"
+]
+}
+},
+"d_181": {
+"es": {
+"p": "Últimamente, ¿cuánto te cuesta arrancar a la mañana?",
+"sl": [
+"Arranco enseguida",
+"Necesito un rato"
+]
+},
+"pt-BR": {
+"p": "Ultimamente, quanto tempo você leva pra pegar no tranco de manhã?",
+"sl": [
+"Acordo ligado",
+"Preciso de um tempo"
+]
+}
+},
+"d_182": {
+"es": {
+"p": "¿Cuánto te cuesta esperar hoy?",
+"sl": [
+"Sin apuro",
+"Impaciente"
+]
+},
+"pt-BR": {
+"p": "O quanto esperar está difícil hoje?",
+"sl": [
+"Sem pressa",
+"Impaciente"
+]
+}
+},
+"d_183": {
+"es": {
+"p": "¿Qué tan abierto estás hoy a una pequeña sorpresa?",
+"sl": [
+"Prefiero lo conocido",
+"Sorpréndeme"
+]
+},
+"pt-BR": {
+"p": "O quanto você está aberto a uma surpresinha hoje?",
+"sl": [
+"Prefiro o que conheço",
+"Me surpreenda"
+]
+}
+},
+"d_184": {
+"es": {
+"p": "¿Cuánto cambió tu agenda esta semana?",
+"sl": [
+"Quedó como estaba",
+"Cambió todo el tiempo"
+]
+},
+"pt-BR": {
+"p": "O quanto sua agenda mudou esta semana?",
+"sl": [
+"Ficou como estava",
+"Mudou o tempo todo"
+]
+}
+},
+"d_185": {
+"es": {
+"p": "¿Cuánto necesitas ver algo gracioso hoy?",
+"sl": [
+"Ahora no",
+"Reírme me vendría bien"
+]
+},
+"pt-BR": {
+"p": "O quanto você precisa ver algo engraçado hoje?",
+"sl": [
+"Agora não",
+"Rir faria bem"
+]
+}
+},
+"d_186": {
+"es": {
+"p": "¿Qué tan fácil es concentrarte hoy?",
+"sl": [
+"La cabeza se me va",
+"Me concentro fácil"
+]
+},
+"pt-BR": {
+"p": "O quanto está fácil se concentrar hoje?",
+"sl": [
+"A cabeça voa",
+"Foco tranquilo"
+]
+}
+},
+"d_187": {
+"es": {
+"p": "Últimamente, ¿con cuánta anticipación sabes cuándo tendrás tiempo libre?",
+"sl": [
+"Me entero a último momento",
+"Lo sé con tiempo"
+]
+},
+"pt-BR": {
+"p": "Ultimamente, com quanta antecedência você sabe do seu tempo livre?",
+"sl": [
+"Só na última hora",
+"Sei com antecedência"
+]
+}
+},
+"d_188": {
+"es": {
+"p": "¿Qué te parece ir hoy a algún lugar lejos de la gente?",
+"sl": [
+"No lo necesito",
+"Justo lo que quiero"
+]
+},
+"pt-BR": {
+"p": "Que tal ir hoje pra um lugar longe da multidão?",
+"sl": [
+"Não preciso",
+"Exatamente o que eu quero"
+]
+}
+},
+"d_189": {
+"es": {
+"p": "¿Cuánto te cansaron los viajes y el transporte esta semana?",
+"sl": [
+"No mucho",
+"Muchísimo"
+]
+},
+"pt-BR": {
+"p": "O quanto o trânsito e o transporte te cansaram esta semana?",
+"sl": [
+"Não muito",
+"Demais"
+]
+}
+},
+"d_190": {
+"es": {
+"p": "¿Qué tanta curiosidad tienes hoy por aprender algo nuevo?",
+"sl": [
+"Me alcanza con lo conocido",
+"Descubramos algo"
+]
+},
+"pt-BR": {
+"p": "Quanta curiosidade você tem hoje de aprender algo novo?",
+"sl": [
+"O conhecido já basta",
+"Vamos descobrir algo"
+]
+}
+},
+"d_191": {
+"es": {
+"p": "Cuando llega un mensaje, ¿cómo sueles responder?",
+"o": [
+"Respondo enseguida",
+"Lo leo entero antes de responder",
+"Lo pienso un poco antes"
+]
+},
+"pt-BR": {
+"p": "Quando chega uma mensagem, como você costuma responder?",
+"o": [
+"Respondo na hora",
+"Leio tudo antes de responder",
+"Penso um pouco antes"
+]
+}
+},
+"d_192": {
+"es": {
+"p": "¿Qué es lo que más revisas antes de una cita?",
+"o": [
+"La hora",
+"Mi ropa",
+"El camino"
+]
+},
+"pt-BR": {
+"p": "O que você mais confere antes de um encontro?",
+"o": [
+"O horário",
+"Minha roupa",
+"O caminho"
+]
+}
+},
+"d_193": {
+"es": {
+"p": "¿Cómo llevas la lista del súper?",
+"o": [
+"En el teléfono",
+"En la cabeza",
+"En papel"
+]
+},
+"pt-BR": {
+"p": "Como você faz a lista do mercado?",
+"o": [
+"No celular",
+"De cabeça",
+"No papel"
+]
+}
+},
+"d_194": {
+"es": {
+"p": "¿Cómo aprendes las reglas de un juego?",
+"o": [
+"Leyendo",
+"Mirando",
+"Jugando"
+]
+},
+"pt-BR": {
+"p": "Como você aprende as regras de um jogo?",
+"o": [
+"Lendo",
+"Assistindo",
+"Jogando"
+]
+}
+},
+"d_195": {
+"es": {
+"p": "Conseguiste asiento en el autobús. ¿Qué haces?",
+"o": [
+"Pongo música",
+"Miro por la ventana",
+"Respondo mensajes"
+]
+},
+"pt-BR": {
+"p": "Você achou lugar no ônibus. O que faz?",
+"o": [
+"Coloco música",
+"Olho pela janela",
+"Respondo mensagens"
+]
+}
+},
+"d_196": {
+"es": {
+"p": "Falta un ingrediente de la receta. ¿Qué haces primero?",
+"o": [
+"Lo reemplazo por otra cosa",
+"Salgo a comprarlo",
+"Elijo otra receta"
+]
+},
+"pt-BR": {
+"p": "Falta um ingrediente da receita. O que faz primeiro?",
+"o": [
+"Substituo por outra coisa",
+"Saio pra comprar",
+"Escolho outra receita"
+]
+}
+},
+"d_197": {
+"es": {
+"p": "¿Sin qué no querrías salir?",
+"o": [
+"Agua",
+"Auriculares",
+"Cargador"
+]
+},
+"pt-BR": {
+"p": "Sem o que você não sai de casa?",
+"o": [
+"Água",
+"Fone de ouvido",
+"Carregador"
+]
+}
+},
+"d_198": {
+"es": {
+"p": "¿Qué haces primero al ver un paisaje lindo?",
+"o": [
+"Saco una foto",
+"Me quedo mirando",
+"Se lo muestro a alguien"
+]
+},
+"pt-BR": {
+"p": "O que você faz primeiro ao ver uma paisagem bonita?",
+"o": [
+"Tiro uma foto",
+"Paro e observo",
+"Mostro pra alguém"
+]
+}
+},
+"d_199": {
+"es": {
+"p": "Cuando alguien te gusta, ¿qué es lo que más notas?",
+"o": [
+"Su voz",
+"Su sonrisa",
+"Su forma de hablar"
+]
+},
+"pt-BR": {
+"p": "Quando você gosta de alguém, o que mais repara?",
+"o": [
+"A voz",
+"O sorriso",
+"O jeito de falar"
+]
+}
+},
+"d_200": {
+"es": {
+"p": "En una noche libre, ¿qué abres primero?",
+"o": [
+"Un libro",
+"Una serie",
+"Un juego"
+]
+},
+"pt-BR": {
+"p": "Numa noite livre, o que você abre primeiro?",
+"o": [
+"Um livro",
+"Uma série",
+"Um jogo"
+]
+}
+},
+"d_201": {
+"es": {
+"p": "Al pedir delivery, ¿qué importa más?",
+"o": [
+"El tiempo de entrega",
+"Lo que tengo ganas de comer",
+"El precio"
+]
+},
+"pt-BR": {
+"p": "Ao pedir delivery, o que importa mais?",
+"o": [
+"O tempo de entrega",
+"O que estou com vontade",
+"O preço"
+]
+}
+},
+"d_202": {
+"es": {
+"p": "¿Qué haces cuando te encanta una canción?",
+"o": [
+"La escucho en loop",
+"Se la mando a alguien",
+"Busco la letra"
+]
+},
+"pt-BR": {
+"p": "O que você faz quando ama uma música?",
+"o": [
+"Escuto no repeat",
+"Mando pra alguém",
+"Procuro a letra"
+]
+}
+},
+"d_203": {
+"es": {
+"p": "Cuando no te puedes dormir, ¿qué pruebas primero?",
+"o": [
+"Leo algo",
+"Pongo música",
+"Apago la luz y espero"
+]
+},
+"pt-BR": {
+"p": "Quando perde o sono, o que tenta primeiro?",
+"o": [
+"Leio algo",
+"Coloco música",
+"Apago a luz e espero"
+]
+}
+},
+"d_204": {
+"es": {
+"p": "¿Cómo guardas las fotos del teléfono?",
+"o": [
+"Armo álbumes",
+"Las dejo como están",
+"Las ordeno de vez en cuando"
+]
+},
+"pt-BR": {
+"p": "Como você guarda as fotos do celular?",
+"o": [
+"Faço álbuns",
+"Deixo do jeito que estão",
+"Organizo de vez em quando"
+]
+}
+},
+"d_205": {
+"es": {
+"p": "En un café nuevo, ¿qué eliges primero?",
+"o": [
+"Dónde sentarme",
+"La bebida",
+"El postre"
+]
+},
+"pt-BR": {
+"p": "Num café novo, o que escolhe primeiro?",
+"o": [
+"Onde sentar",
+"A bebida",
+"O doce"
+]
+}
+},
+"d_206": {
+"es": {
+"p": "Al elegir una película, ¿en qué te fijas?",
+"o": [
+"La duración",
+"La historia",
+"El elenco"
+]
+},
+"pt-BR": {
+"p": "Ao escolher um filme, no que você repara?",
+"o": [
+"Na duração",
+"Na história",
+"No elenco"
+]
+}
+},
+"d_207": {
+"es": {
+"p": "Se canceló algo que tenías a la mañana. ¿Qué haces?",
+"o": [
+"Duermo un poco más",
+"Desayuno largo",
+"Termino otra tarea"
+]
+},
+"pt-BR": {
+"p": "Um compromisso da manhã foi cancelado. O que faz?",
+"o": [
+"Durmo mais um pouco",
+"Tomo um café da manhã demorado",
+"Termino outra tarefa"
+]
+}
+},
+"d_208": {
+"es": {
+"p": "Me mandaste un video gracioso. ¿Qué esperas más?",
+"o": [
+"Que me ría enseguida",
+"Que lo comentemos después",
+"Que te mande algo yo también"
+]
+},
+"pt-BR": {
+"p": "Você me mandou um vídeo engraçado. O que mais espera?",
+"o": [
+"Que eu ria na hora",
+"Que a gente comente depois",
+"Que eu mande algo de volta"
+]
+}
+},
+"d_209": {
+"es": {
+"p": "Si te agarra hambre en un viaje, ¿qué eliges primero?",
+"o": [
+"El snack que llevé",
+"Parar en el primer lugar que sirva",
+"Comer al llegar"
+]
+},
+"pt-BR": {
+"p": "Bateu fome na viagem: qual a primeira opção?",
+"o": [
+"O lanche que eu trouxe",
+"Parar no primeiro lugar que der",
+"Comer quando chegar"
+]
+}
+},
+"d_210": {
+"es": {
+"p": "En un barrio nuevo, ¿qué buscas primero?",
+"o": [
+"Una panadería",
+"Una calle tranquila",
+"Un lugar para sentarme"
+]
+},
+"pt-BR": {
+"p": "Num bairro novo, o que procura primeiro?",
+"o": [
+"Uma padaria",
+"Uma rua tranquila",
+"Um lugar pra sentar"
+]
+}
+},
+"d_211": {
+"es": {
+"p": "¿Qué malentendido te hizo reír en nuestras primeras charlas?"
+},
+"pt-BR": {
+"p": "Que mal-entendido te fez rir nas nossas primeiras conversas?"
+}
+},
+"d_212": {
+"es": {
+"p": "¿Te acuerdas de cuándo me reí más aprendiendo algo de ti?"
+},
+"pt-BR": {
+"p": "Você lembra quando eu mais ri aprendendo algo com você?"
+}
+},
+"d_213": {
+"es": {
+"p": "¿Cuál es la historia detrás de una de las primeras fotos que me mandaste?"
+},
+"pt-BR": {
+"p": "Qual é a história por trás de uma das primeiras fotos que você me mandou?"
+}
+},
+"d_214": {
+"es": {
+"p": "¿De qué hablamos mientras esperábamos juntos en una fila?"
+},
+"pt-BR": {
+"p": "Sobre o que a gente conversou esperando juntos numa fila?"
+}
+},
+"d_215": {
+"es": {
+"p": "¿Con qué comida o canción me mostraste tu gusto por primera vez?"
+},
+"pt-BR": {
+"p": "Com que comida ou música você me mostrou seu gosto pela primeira vez?"
+}
+},
+"d_216": {
+"es": {
+"p": "¿Cuándo terminó una de nuestras charlas dejándote una sonrisa?"
+},
+"pt-BR": {
+"p": "Quando uma conversa nossa terminou com você sorrindo?"
+}
+}
 }

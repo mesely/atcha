@@ -84,7 +84,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Pazar yürüyüşümüz'), findsOneWidget);
-        expect(find.text('3 günlük seri'), findsOneWidget);
+        expect(find.text('Ritminiz: 3 gün'), findsOneWidget);
         expect(
           find.byKey(const ValueKey('completed-2026-10-11')),
           findsOneWidget,

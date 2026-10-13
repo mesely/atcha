@@ -1,62 +1,829 @@
 {
-"k_ka_pr_02":{"es":{"p":"¿Con quién de mi familia te llevas mejor?"},"pt-BR":{"p":"Com quem da minha família você se dá melhor?"}},
-"k_ka_pr_03":{"es":{"p":"¿Cuál es el plato que nunca puede faltar en una comida familiar?"},"pt-BR":{"p":"Qual o prato que nunca pode faltar num almoço de família?"}},
-"k_ka_pr_04":{"es":{"p":"¿Qué regla de la casa donde creciste nunca se discutía?"},"pt-BR":{"p":"Que regra da casa onde você cresceu nunca era discutida?"}},
-"k_ka_pr_05":{"es":{"p":"¿A quién de tu familia le cuentas primero una decisión importante?"},"pt-BR":{"p":"Pra quem da sua família você conta primeiro uma decisão importante?"}},
-"k_ka_pr_06":{"es":{"p":"¿Qué es lo que más pregunta tu familia sobre nuestra relación?","o":["El próximo paso (casamiento, hijos…)","Cómo nos tratamos","De qué trabajamos y cómo nos arreglamos","No preguntan mucho"]},"pt-BR":{"p":"O que sua família mais pergunta sobre a nossa relação?","o":["O próximo passo (casamento, filhos…)","Como a gente se trata","O que fazemos e como nos viramos","Não perguntam muito"]}},
-"k_ka_pr_08":{"es":{"p":"Si tu familia opinara sobre cómo llevamos nuestra casa, ¿cuál sería tu primera reacción?","o":["Me río y lo dejo pasar","Pregunto qué quieren decir","Digo que es nuestra casa","Después me desahogo contigo"]},"pt-BR":{"p":"Se sua família comentasse sobre como cuidamos da nossa casa, qual seria sua primeira reação?","o":["Dou risada e deixo pra lá","Pergunto o que querem dizer","Digo que a casa é nossa","Desabafo com você depois"]}},
-"k_ka_pr_09":{"es":{"p":"Nuestras familias se conocen por primera vez: ¿qué es lo que más te preocupa?","o":["Los silencios incómodos","Que alguien haga un chiste fuera de lugar","Que la comida no guste","Nada, estoy tranquilo"]},"pt-BR":{"p":"Nossas famílias vão se conhecer: o que mais te preocupa?","o":["Os silêncios constrangedores","Alguém fazer a piada errada","A comida não agradar","Nada, tô tranquilo"]}},
-"k_ka_pr_11":{"es":{"p":"¿Qué tema en las comidas familiares te agobia más?","o":["Preguntas sobre trabajo y sueldo","Preguntas sobre casamiento e hijos","Comentarios sobre el peso y el aspecto","Viejos temas familiares"]},"pt-BR":{"p":"Que assunto nos almoços de família mais te cansa?","o":["Perguntas sobre trabalho e salário","Perguntas sobre casamento e filhos","Comentários sobre peso e aparência","Velhas questões de família"]}},
-"k_ka_pr_12":{"es":{"p":"¿Qué tan activo eres en el grupo de WhatsApp de la familia?","sl":["Nunca escribo","Soy el alma del grupo"]},"pt-BR":{"p":"O quanto você é ativo no grupo da família no WhatsApp?","sl":["Nunca escrevo","Sou a alegria do grupo"]}},
-"k_ka_pr_13":{"es":{"p":"¿Cuánto se mete tu familia en tus decisiones?","sl":["Nada","En todo"]},"pt-BR":{"p":"O quanto sua família se mete nas suas decisões?","sl":["Nada","Em tudo"]}},
-"k_ka_pr_14":{"es":{"p":"«Aunque mi familia no aprobara nuestra relación, no daría marcha atrás.» ¿Cuánto estás de acuerdo?","sl":["Nada de acuerdo","Totalmente de acuerdo"]},"pt-BR":{"p":"“Mesmo que minha família não aprovasse nossa relação, eu não voltaria atrás.” O quanto você concorda?","sl":["Discordo totalmente","Concordo totalmente"]}},
-"gs_kiskanclik_01":{"es":{"p":"¿Qué notificación de redes sociales desactivaste último?"},"pt-BR":{"p":"Que notificação de rede social você desativou por último?"}},
-"gs_kiskanclik_02":{"es":{"p":"¿Cómo ordenaste por última vez las fotos del teléfono?"},"pt-BR":{"p":"Como você organizou as fotos do celular da última vez?"}},
-"gs_kiskanclik_03":{"es":{"p":"¿Qué guía tu lista de amigos cercanos?","o":["Con quienes hablo a diario","Mis amigos de siempre","El tema que voy a compartir"]},"pt-BR":{"p":"O que define sua lista de melhores amigos?","o":["Quem eu falo todo dia","Amigos antigos","O assunto que vou postar"]}},
-"gs_kiskanclik_04":{"es":{"p":"¿Cómo sueles guardar los mensajes viejos?","o":["Los archivo","Los dejo como están","Los ordeno de vez en cuando"]},"pt-BR":{"p":"Como você costuma guardar mensagens antigas?","o":["Arquivo","Deixo como estão","Organizo de vez em quando"]}},
-"gs_kiskanclik_05":{"es":{"p":"Al presentarme a un amigo nuevo, ¿qué dices primero?","o":["Cómo nos conocimos","Su nombre","Qué tenemos en común"]},"pt-BR":{"p":"Apresentando um amigo novo, o que você diz primeiro?","o":["Como a gente se conheceu","O nome dele","O que temos em comum"]}},
-"pr_kiskanclik_01":{"es":{"p":"Cuando un «me gusta» te queda dando vueltas, ¿cuánto lo piensas?","sl":["Se me pasa enseguida","Lo pienso un rato"]},"pt-BR":{"p":"Quando uma curtida fica na sua cabeça, quanto tempo você pensa nisso?","sl":["Passa rapidinho","Penso um tempo"]}},
-"pr_kiskanclik_02":{"es":{"p":"¿Cuál de estas cosas te inquietaría aunque sea un poco?","o":["Que siga en contacto con un ex","Que tarde en responder","Un nuevo amigo cercano que no conozco","Ninguna, estoy tranquilo"]},"pt-BR":{"p":"Qual dessas coisas te deixaria nem que fosse um pouco inquieto?","o":["Manter contato com um ex","Demorar pra responder","Um novo amigo próximo que eu não conheço","Nenhuma, tô tranquilo"]}},
-"pr_kiskanclik_03":{"es":{"p":"Cuando sientes celos, ¿qué frase te ayudaría?"},"pt-BR":{"p":"Quando você sente ciúme, que frase te ajudaria?"}},
-"pr_kiskanclik_04":{"es":{"p":"¿Qué piensas de que la pareja tenga los teléfonos abiertos entre sí?","o":["Compartirlos para mostrarnos algo","Preguntarnos antes","Mi teléfono es privado","Hablarlo según el caso"]},"pt-BR":{"p":"O que você acha de o casal ter o celular aberto um pro outro?","o":["Compartilhar pra mostrar algo","Perguntar antes","Meu celular é privado","Conversar caso a caso"]}},
-"pr_kiskanclik_05":{"es":{"p":"Si tu pareja tuviera un amigo muy cercano que apenas conoces, ¿cuánto te daría vueltas?","sl":["Nada","Bastante"]},"pt-BR":{"p":"Se seu par tivesse um amigo muito próximo que você mal conhece, o quanto isso ficaria na sua cabeça?","sl":["Nada","Bastante"]}},
-"pr_kiskanclik_06":{"es":{"p":"Cuando te escribe un desconocido en redes, ¿qué miras primero?","o":["Quién es","Qué dice","Si tenemos contactos en común"],"fu":"¿Cómo son los mensajes que eliges no responder?"},"pt-BR":{"p":"Quando um desconhecido te manda mensagem na rede, o que você olha primeiro?","o":["Quem é","O que escreveu","Se temos amigos em comum"],"fu":"Como são as mensagens que você escolhe não responder?"}},
-"pr_kiskanclik_07":{"es":{"p":"¿Qué sueles hacer cuando te aparece una foto vieja?","o":["La miro un rato","Sigo de largo","La archivo"],"fu":"¿En qué se diferencia para ti guardar un recuerdo de compartirlo?"},"pt-BR":{"p":"O que você costuma fazer quando aparece uma foto antiga?","o":["Fico olhando um pouco","Passo direto","Arquivo"],"fu":"Pra você, qual a diferença entre guardar uma lembrança e compartilhar?"}},
-"pr_kiskanclik_08":{"es":{"p":"Si quisieras preguntar por un «me gusta», ¿con qué frase empezarías?"},"pt-BR":{"p":"Se quisesse perguntar sobre uma curtida, com que frase começaria?"}},
-"pr_kiskanclik_09":{"es":{"p":"¿Cómo dices que quieres que algo de tu teléfono siga siendo privado?"},"pt-BR":{"p":"Como você diz que quer que algo do seu celular continue privado?"}},
-"pr_kiskanclik_10":{"es":{"p":"Si quisieras conocer a un amigo mío, ¿qué tipo de encuentro elegirías?"},"pt-BR":{"p":"Se quisesse conhecer um amigo meu, que tipo de encontro escolheria?"}},
-"v103_onarim_baglanma_07":{"es":{"p":"Cuando pasa la tensión, ¿cómo prefieres volver a acercarte?"},"pt-BR":{"p":"Quando a tensão passa, como você prefere se reaproximar?"}},
-"v103_onarim_baglanma_08":{"es":{"p":"¿Te resulta más fácil hablar de un tema difícil cara a cara, caminando o por teléfono?"},"pt-BR":{"p":"É mais fácil pra você falar de um assunto difícil cara a cara, caminhando ou por telefone?"}},
-"v103_onarim_baglanma_09":{"es":{"p":"Cuando te entiendo mal, ¿qué detalle te gustaría que volviera a preguntar?"},"pt-BR":{"p":"Quando eu te entendo errado, que detalhe você gostaria que eu perguntasse de novo?"}},
-"v103_onarim_baglanma_10":{"es":{"p":"Después de una discusión, ¿hablas enseguida de lo que te quedó o un poco después?"},"pt-BR":{"p":"Depois de uma discussão, você fala na hora do que ficou na cabeça ou um pouco depois?"}},
-"v103_onarim_baglanma_11":{"es":{"p":"Cuando hacemos una pausa en una charla, ¿cómo acordamos cuándo retomarla?"},"pt-BR":{"p":"Quando a gente dá uma pausa na conversa, como combinamos quando retomar?"}},
-"v103_onarim_baglanma_12":{"es":{"p":"Cuando hay tensión entre nosotros, ¿te ayuda que prepare un té, que te mande un mensaje o que me siente a tu lado? Puede ser otra cosa también."},"pt-BR":{"p":"Quando o clima está tenso entre nós, ajuda eu fazer um chá, mandar uma mensagem ou sentar do seu lado? Pode ser outra coisa também."}},
-"gs_para_01":{"es":{"p":"¿Qué fue lo último que no compraste después de ver el precio?"},"pt-BR":{"p":"Qual foi a última coisa que você desistiu de comprar depois de ver o preço?"}},
-"gs_para_02":{"es":{"p":"¿Qué es lo más útil y chiquito que compraste este mes?"},"pt-BR":{"p":"Qual a coisinha mais útil que você comprou este mês?"}},
-"gs_para_03":{"es":{"p":"¿Qué sueles hacer con el ticket de compra?","o":["Lo guardo","Le saco una foto","Lo reviso y lo tiro"]},"pt-BR":{"p":"O que você costuma fazer com a nota fiscal?","o":["Guardo","Tiro foto","Confiro e jogo fora"]}},
-"gs_para_04":{"es":{"p":"En una compra grande, ¿qué dato miras más?","o":["La vida útil","El precio","Las reseñas"]},"pt-BR":{"p":"Numa compra grande, que informação você mais olha?","o":["A durabilidade","O preço","As avaliações"]}},
-"gs_para_05":{"es":{"p":"¿Cómo te acuerdas de una fecha de pago?","o":["Calendario","Recordatorio automático","De memoria"]},"pt-BR":{"p":"Como você lembra de uma data de pagamento?","o":["Agenda","Lembrete automático","De cabeça"]}},
-"pr_para_01":{"es":{"p":"Si te entrara plata inesperada, ¿qué harías?","o":["La guardo enseguida","Me compro algo lindo","La gasto en una experiencia","Primero pago deudas"]},"pt-BR":{"p":"Se entrasse um dinheiro inesperado, o que você faria?","o":["Guardo na hora","Compro algo legal pra mim","Gasto numa experiência","Pago as dívidas primeiro"]}},
-"pr_para_02":{"es":{"p":"Al hacer compras, ¿cuánto te ajustas al plan?","sl":["¿Lista? ¿Qué lista?","Si no está en la lista, no lo compro"]},"pt-BR":{"p":"Nas compras, o quanto você segue o plano?","sl":["Lista? Que lista?","Se não tá na lista, não compro"]}},
-"pr_para_03":{"es":{"p":"Cuando llega la cuenta en la cena, ¿qué piensas primero?","o":["Quiero pagar yo","Dividamos a la mitad","Paguemos por turnos","Paga quien invitó"]},"pt-BR":{"p":"Quando chega a conta no jantar, qual seu primeiro pensamento?","o":["Quero pagar","Dividir meio a meio","Revezar quem paga","Quem convidou paga"]}},
-"pr_para_04":{"es":{"p":"¿Hay algo que quieres mucho pero no te animas a gastar en eso?"},"pt-BR":{"p":"Tem algo que você quer muito mas não tem coragem de gastar?"}},
-"pr_para_05":{"es":{"p":"¿Qué tan cómodo te sientes hablando de plata?","sl":["Nada cómodo","Totalmente cómodo"]},"pt-BR":{"p":"O quanto você fica à vontade falando de dinheiro?","sl":["Nada","Totalmente"]}},
-"pr_para_06":{"es":{"p":"Si ahorráramos juntos, ¿qué debería ir primero?","o":["Una casa","Un viaje largo","Un fondo de emergencia","Que cada uno ahorre lo suyo"]},"pt-BR":{"p":"Se a gente juntasse dinheiro, o que viria primeiro?","o":["Uma casa","Uma viagem longa","Uma reserva de emergência","Cada um guarda o seu"]}},
-"pr_para_07":{"es":{"p":"Para decidir si algo es caro, ¿con qué lo comparas?","o":["Con su precio anterior","Con cuánto lo voy a usar","Con productos parecidos"],"fu":"¿Qué compraste último usando esa comparación?"},"pt-BR":{"p":"Pra decidir se algo é caro, com o que você compara?","o":["Com o preço anterior","Com quanto vou usar","Com produtos parecidos"],"fu":"Qual foi a última coisa que você comprou usando essa comparação?"}},
-"pr_para_08":{"es":{"p":"Al poner presupuesto para un regalo, ¿qué consideras primero?","o":["Los otros gastos del mes","El costo del envío","El plan del festejo"],"fu":"¿Qué te parece hablar antes del costo de un regalo?"},"pt-BR":{"p":"Definindo o orçamento de um presente, o que você considera primeiro?","o":["Os outros gastos do mês","O frete","O plano da comemoração"],"fu":"Como é pra você conversar antes sobre o valor de um presente?"}},
-"pr_para_09":{"es":{"p":"¿Qué suscripción mantienes porque es la que más usas?"},"pt-BR":{"p":"Que assinatura você mantém porque é a que mais usa?"}},
-"pr_para_10":{"es":{"p":"¿Qué producto del súper nunca buscas en versión más barata?"},"pt-BR":{"p":"Que item do mercado você nunca procura uma versão mais barata?"}},
-"pr_para_11":{"es":{"p":"Ahorrando para unas vacaciones, ¿qué gasto chico te resulta más fácil recortar?","o":["El delivery","Las compritas","Las salidas pagas"],"fu":"¿Qué pequeño gusto no querrías recortar?"},"pt-BR":{"p":"Guardando dinheiro pra viajar, que gasto pequeno é mais fácil cortar?","o":["Delivery","Comprinhas","Programas pagos"],"fu":"Que pequeno prazer você não queria cortar?"}},
-"k_ph_pr_01":{"es":{"p":"¿Qué fue lo último que compraste en cuotas?"},"pt-BR":{"p":"Qual foi a última coisa que você comprou parcelado?"}},
-"k_ph_pr_02":{"es":{"p":"¿Cuál fue la mejor decisión de plata que tomaste en tu vida?"},"pt-BR":{"p":"Qual foi a melhor decisão financeira da sua vida?"}},
-"k_ph_pr_03":{"es":{"p":"¿Hay algo que te gustaría hacer algún día por tu familia en lo económico?"},"pt-BR":{"p":"Tem algo que você gostaria muito de fazer financeiramente pela sua família um dia?"}},
-"k_ph_pr_04":{"es":{"p":"¿Alguna vez prestaste plata y no te la devolvieron? Mirándolo hoy, ¿qué sientes?"},"pt-BR":{"p":"Você já emprestou dinheiro e não recebeu de volta? Olhando hoje, o que sente?"}},
-"k_ph_pr_05":{"es":{"p":"¿En qué tipo de compra te convences más fácil de que «me lo merezco»?"},"pt-BR":{"p":"Em que tipo de compra você se convence mais fácil de que “eu mereço”?"}},
-"k_ph_pr_06":{"es":{"p":"¿Cómo crees que una pareja que convive debería organizar sus cuentas bancarias?","o":["Todo en una cuenta en común","Gastos compartidos en común, el resto aparte","Cada uno su cuenta","Todavía no lo pensé"]},"pt-BR":{"p":"Como você acha que um casal que mora junto deveria organizar as contas no banco?","o":["Tudo numa conta conjunta","Gastos em comum juntos, o resto separado","Cada um com a sua","Ainda não pensei nisso"]}},
-"k_ph_pr_07":{"_tr":true},
-"k_ph_pr_08":{"es":{"p":"Si tu familia necesitara ayuda económica regular, ¿cómo te gustaría manejarlo?","o":["Lo pago de mi parte","Del presupuesto común, decidiendo juntos","Lo divido con mis hermanos","Primero lo hablamos y vemos qué podemos"]},"pt-BR":{"p":"Se sua família precisasse de ajuda financeira regular, como você gostaria de lidar?","o":["Pago da minha parte","Do orçamento comum, decidindo juntos","Divido com meus irmãos","Conversamos primeiro e vemos o que dá"]}},
-"k_ph_pr_09":{"es":{"p":"¿Qué plan de vivienda te queda más cerca?","o":["Alquilar y vivir tranquilo","Comprar con crédito lo antes posible","Ahorrar y comprar al contado","Comprar con ayuda de la familia"]},"pt-BR":{"p":"Que plano de moradia mais combina com você?","o":["Morar de aluguel com tranquilidade","Financiar uma casa o quanto antes","Juntar e comprar à vista","Comprar com ajuda da família"]}},
-"k_ph_pr_10":{"es":{"p":"¿Qué es para ti, sobre todo, la tarjeta de crédito?","o":["Solo para emergencias","Cuotas y puntos","Todo con tarjeta, pago a fin de mes","Mejor que me la saquen"]},"pt-BR":{"p":"O que é o cartão de crédito pra você, principalmente?","o":["Só pra emergências","Parcelamento e pontos","Tudo no cartão, pago a fatura toda","Melhor tirarem de mim"]}},
-"k_ph_pr_11":{"es":{"p":"Si apareciera la chance de un ingreso extra, ¿qué probarías?","o":["Vender cosas por internet","Dar clases o asesorías","Convertir mi hobby en negocio","No lo haría, cuido mi tiempo libre"]},"pt-BR":{"p":"Se surgisse a chance de uma renda extra, o que você tentaria?","o":["Vender coisas pela internet","Dar aula ou consultoria","Transformar meu hobby em negócio","Não tentaria, protejo meu tempo livre"]}},
-"k_ph_pr_12":{"es":{"p":"«Una pareja que convive debería compartir toda su plata.» ¿Cuánto estás de acuerdo?","sl":["Nada de acuerdo","Totalmente de acuerdo"]},"pt-BR":{"p":"“Um casal que mora junto deveria juntar todo o dinheiro.” O quanto você concorda?","sl":["Discordo totalmente","Concordo totalmente"]}}
+"k_ka_pr_02": {
+"es": {
+"p": "¿Con quién de mi familia te llevas mejor?"
+},
+"pt-BR": {
+"p": "Com quem da minha família você se dá melhor?"
+}
+},
+"k_ka_pr_03": {
+"es": {
+"p": "¿Cuál es el plato que nunca puede faltar en una comida familiar?"
+},
+"pt-BR": {
+"p": "Qual o prato que nunca pode faltar num almoço de família?"
+}
+},
+"k_ka_pr_04": {
+"es": {
+"p": "¿Qué regla de la casa donde creciste nunca se discutía?"
+},
+"pt-BR": {
+"p": "Que regra da casa onde você cresceu nunca era discutida?"
+}
+},
+"k_ka_pr_05": {
+"es": {
+"p": "¿A quién de tu familia le cuentas primero una decisión importante?"
+},
+"pt-BR": {
+"p": "Pra quem da sua família você conta primeiro uma decisão importante?"
+}
+},
+"k_ka_pr_06": {
+"es": {
+"p": "¿Qué es lo que más pregunta tu familia sobre nuestra relación?",
+"o": [
+"El próximo paso (casamiento, hijos…)",
+"Cómo nos tratamos",
+"De qué trabajamos y cómo nos arreglamos",
+"No preguntan mucho"
+]
+},
+"pt-BR": {
+"p": "O que sua família mais pergunta sobre a nossa relação?",
+"o": [
+"O próximo passo (casamento, filhos…)",
+"Como a gente se trata",
+"O que fazemos e como nos viramos",
+"Não perguntam muito"
+]
+}
+},
+"k_ka_pr_08": {
+"es": {
+"p": "Si tu familia opinara sobre cómo llevamos nuestra casa, ¿cuál sería tu primera reacción?",
+"o": [
+"Me río y lo dejo pasar",
+"Pregunto qué quieren decir",
+"Digo que es nuestra casa",
+"Después me desahogo contigo"
+]
+},
+"pt-BR": {
+"p": "Se sua família comentasse sobre como cuidamos da nossa casa, qual seria sua primeira reação?",
+"o": [
+"Dou risada e deixo pra lá",
+"Pergunto o que querem dizer",
+"Digo que a casa é nossa",
+"Desabafo com você depois"
+]
+}
+},
+"k_ka_pr_09": {
+"es": {
+"p": "Nuestras familias se conocen por primera vez: ¿qué es lo que más te preocupa?",
+"o": [
+"Los silencios incómodos",
+"Que alguien haga un chiste fuera de lugar",
+"Que la comida no guste",
+"Nada, estoy tranquilo"
+]
+},
+"pt-BR": {
+"p": "Nossas famílias vão se conhecer: o que mais te preocupa?",
+"o": [
+"Os silêncios constrangedores",
+"Alguém fazer a piada errada",
+"A comida não agradar",
+"Nada, tô tranquilo"
+]
+}
+},
+"k_ka_pr_11": {
+"es": {
+"p": "¿Qué tema en las comidas familiares te agobia más?",
+"o": [
+"Preguntas sobre trabajo y sueldo",
+"Preguntas sobre casamiento e hijos",
+"Comentarios sobre el peso y el aspecto",
+"Viejos temas familiares"
+]
+},
+"pt-BR": {
+"p": "Que assunto nos almoços de família mais te cansa?",
+"o": [
+"Perguntas sobre trabalho e salário",
+"Perguntas sobre casamento e filhos",
+"Comentários sobre peso e aparência",
+"Velhas questões de família"
+]
+}
+},
+"k_ka_pr_12": {
+"es": {
+"p": "¿Qué tan activo eres en el grupo de WhatsApp de la familia?",
+"sl": [
+"Nunca escribo",
+"Soy el alma del grupo"
+]
+},
+"pt-BR": {
+"p": "O quanto você é ativo no grupo da família no WhatsApp?",
+"sl": [
+"Nunca escrevo",
+"Sou a alegria do grupo"
+]
+}
+},
+"k_ka_pr_13": {
+"es": {
+"p": "¿Cuánto se mete tu familia en tus decisiones?",
+"sl": [
+"Nada",
+"En todo"
+]
+},
+"pt-BR": {
+"p": "O quanto sua família se mete nas suas decisões?",
+"sl": [
+"Nada",
+"Em tudo"
+]
+}
+},
+"k_ka_pr_14": {
+"es": {
+"p": "«Aunque mi familia no aprobara nuestra relación, no daría marcha atrás.» ¿Cuánto estás de acuerdo?",
+"sl": [
+"Nada de acuerdo",
+"Totalmente de acuerdo"
+]
+},
+"pt-BR": {
+"p": "“Mesmo que minha família não aprovasse nossa relação, eu não voltaria atrás.” O quanto você concorda?",
+"sl": [
+"Discordo totalmente",
+"Concordo totalmente"
+]
+}
+},
+"gs_kiskanclik_01": {
+"es": {
+"p": "¿Qué notificación de redes sociales desactivaste último?"
+},
+"pt-BR": {
+"p": "Que notificação de rede social você desativou por último?"
+}
+},
+"gs_kiskanclik_02": {
+"es": {
+"p": "¿Cómo ordenaste por última vez las fotos del teléfono?"
+},
+"pt-BR": {
+"p": "Como você organizou as fotos do celular da última vez?"
+}
+},
+"gs_kiskanclik_03": {
+"es": {
+"p": "¿Qué guía tu lista de amigos cercanos?",
+"o": [
+"Con quienes hablo a diario",
+"Mis amigos de siempre",
+"El tema que voy a compartir"
+]
+},
+"pt-BR": {
+"p": "O que define sua lista de melhores amigos?",
+"o": [
+"Quem eu falo todo dia",
+"Amigos antigos",
+"O assunto que vou postar"
+]
+}
+},
+"gs_kiskanclik_04": {
+"es": {
+"p": "¿Cómo sueles guardar los mensajes viejos?",
+"o": [
+"Los archivo",
+"Los dejo como están",
+"Los ordeno de vez en cuando"
+]
+},
+"pt-BR": {
+"p": "Como você costuma guardar mensagens antigas?",
+"o": [
+"Arquivo",
+"Deixo como estão",
+"Organizo de vez em quando"
+]
+}
+},
+"gs_kiskanclik_05": {
+"es": {
+"p": "Al presentarme a un amigo nuevo, ¿qué dices primero?",
+"o": [
+"Cómo nos conocimos",
+"Su nombre",
+"Qué tenemos en común"
+]
+},
+"pt-BR": {
+"p": "Apresentando um amigo novo, o que você diz primeiro?",
+"o": [
+"Como a gente se conheceu",
+"O nome dele",
+"O que temos em comum"
+]
+}
+},
+"pr_kiskanclik_01": {
+"es": {
+"p": "Cuando un «me gusta» te queda dando vueltas, ¿cuánto lo piensas?",
+"sl": [
+"Se me pasa enseguida",
+"Lo pienso un rato"
+]
+},
+"pt-BR": {
+"p": "Quando uma curtida fica na sua cabeça, quanto tempo você pensa nisso?",
+"sl": [
+"Passa rapidinho",
+"Penso um tempo"
+]
+}
+},
+"pr_kiskanclik_02": {
+"es": {
+"p": "¿Cuál de estas cosas te inquietaría aunque sea un poco?",
+"o": [
+"Que siga en contacto con un ex",
+"Que tarde en responder",
+"Un nuevo amigo cercano que no conozco",
+"Ninguna, estoy tranquilo"
+]
+},
+"pt-BR": {
+"p": "Qual dessas coisas te deixaria nem que fosse um pouco inquieto?",
+"o": [
+"Manter contato com um ex",
+"Demorar pra responder",
+"Um novo amigo próximo que eu não conheço",
+"Nenhuma, tô tranquilo"
+]
+}
+},
+"pr_kiskanclik_03": {
+"es": {
+"p": "Cuando sientes celos, ¿qué frase te ayudaría?"
+},
+"pt-BR": {
+"p": "Quando você sente ciúme, que frase te ajudaria?"
+}
+},
+"pr_kiskanclik_04": {
+"es": {
+"p": "¿Qué piensas de que la pareja tenga los teléfonos abiertos entre sí?",
+"o": [
+"Compartirlos para mostrarnos algo",
+"Preguntarnos antes",
+"Mi teléfono es privado",
+"Hablarlo según el caso"
+]
+},
+"pt-BR": {
+"p": "O que você acha de o casal ter o celular aberto um pro outro?",
+"o": [
+"Compartilhar pra mostrar algo",
+"Perguntar antes",
+"Meu celular é privado",
+"Conversar caso a caso"
+]
+}
+},
+"pr_kiskanclik_05": {
+"es": {
+"p": "Si tu pareja tuviera un amigo muy cercano que apenas conoces, ¿cuánto te daría vueltas?",
+"sl": [
+"Nada",
+"Bastante"
+]
+},
+"pt-BR": {
+"p": "Se seu par tivesse um amigo muito próximo que você mal conhece, o quanto isso ficaria na sua cabeça?",
+"sl": [
+"Nada",
+"Bastante"
+]
+}
+},
+"pr_kiskanclik_06": {
+"es": {
+"p": "Cuando te escribe un desconocido en redes, ¿qué miras primero?",
+"o": [
+"Quién es",
+"Qué dice",
+"Si tenemos contactos en común"
+],
+"fu": "¿Cómo son los mensajes que eliges no responder?"
+},
+"pt-BR": {
+"p": "Quando um desconhecido te manda mensagem na rede, o que você olha primeiro?",
+"o": [
+"Quem é",
+"O que escreveu",
+"Se temos amigos em comum"
+],
+"fu": "Como são as mensagens que você escolhe não responder?"
+}
+},
+"pr_kiskanclik_07": {
+"es": {
+"p": "¿Qué sueles hacer cuando te aparece una foto vieja?",
+"o": [
+"La miro un rato",
+"Sigo de largo",
+"La archivo"
+],
+"fu": "¿En qué se diferencia para ti guardar un recuerdo de compartirlo?"
+},
+"pt-BR": {
+"p": "O que você costuma fazer quando aparece uma foto antiga?",
+"o": [
+"Fico olhando um pouco",
+"Passo direto",
+"Arquivo"
+],
+"fu": "Pra você, qual a diferença entre guardar uma lembrança e compartilhar?"
+}
+},
+"pr_kiskanclik_08": {
+"es": {
+"p": "Si quisieras preguntar por un «me gusta», ¿con qué frase empezarías?"
+},
+"pt-BR": {
+"p": "Se quisesse perguntar sobre uma curtida, com que frase começaria?"
+}
+},
+"pr_kiskanclik_09": {
+"es": {
+"p": "¿Cómo dices que quieres que algo de tu teléfono siga siendo privado?"
+},
+"pt-BR": {
+"p": "Como você diz que quer que algo do seu celular continue privado?"
+}
+},
+"pr_kiskanclik_10": {
+"es": {
+"p": "Si quisieras conocer a un amigo mío, ¿qué tipo de encuentro elegirías?"
+},
+"pt-BR": {
+"p": "Se quisesse conhecer um amigo meu, que tipo de encontro escolheria?"
+}
+},
+"v103_onarim_baglanma_07": {
+"es": {
+"p": "Cuando pasa la tensión, ¿cómo prefieres volver a acercarte?"
+},
+"pt-BR": {
+"p": "Quando a tensão passa, como você prefere se reaproximar?"
+}
+},
+"v103_onarim_baglanma_08": {
+"es": {
+"p": "¿Te resulta más fácil hablar de un tema difícil cara a cara, caminando o por teléfono?"
+},
+"pt-BR": {
+"p": "É mais fácil pra você falar de um assunto difícil cara a cara, caminhando ou por telefone?"
+}
+},
+"v103_onarim_baglanma_09": {
+"es": {
+"p": "Cuando te entiendo mal, ¿qué detalle te gustaría que volviera a preguntar?"
+},
+"pt-BR": {
+"p": "Quando eu te entendo errado, que detalhe você gostaria que eu perguntasse de novo?"
+}
+},
+"v103_onarim_baglanma_10": {
+"es": {
+"p": "Después de una discusión, ¿hablas enseguida de lo que te quedó o un poco después?"
+},
+"pt-BR": {
+"p": "Depois de uma discussão, você fala na hora do que ficou na cabeça ou um pouco depois?"
+}
+},
+"v103_onarim_baglanma_11": {
+"es": {
+"p": "Cuando hacemos una pausa en una charla, ¿cómo acordamos cuándo retomarla?"
+},
+"pt-BR": {
+"p": "Quando a gente dá uma pausa na conversa, como combinamos quando retomar?"
+}
+},
+"v103_onarim_baglanma_12": {
+"es": {
+"p": "Cuando hay tensión entre nosotros, ¿te ayuda que prepare un té, que te mande un mensaje o que me siente a tu lado? Puede ser otra cosa también."
+},
+"pt-BR": {
+"p": "Quando o clima está tenso entre nós, ajuda eu fazer um chá, mandar uma mensagem ou sentar do seu lado? Pode ser outra coisa também."
+}
+},
+"gs_para_01": {
+"es": {
+"p": "¿Qué fue lo último que no compraste después de ver el precio?"
+},
+"pt-BR": {
+"p": "Qual foi a última coisa que você desistiu de comprar depois de ver o preço?"
+}
+},
+"gs_para_02": {
+"es": {
+"p": "¿Qué es lo más útil y chiquito que compraste este mes?"
+},
+"pt-BR": {
+"p": "Qual a coisinha mais útil que você comprou este mês?"
+}
+},
+"gs_para_03": {
+"es": {
+"p": "¿Qué sueles hacer con el ticket de compra?",
+"o": [
+"Lo guardo",
+"Le saco una foto",
+"Lo reviso y lo tiro"
+]
+},
+"pt-BR": {
+"p": "O que você costuma fazer com a nota fiscal?",
+"o": [
+"Guardo",
+"Tiro foto",
+"Confiro e jogo fora"
+]
+}
+},
+"gs_para_04": {
+"es": {
+"p": "En una compra grande, ¿qué dato miras más?",
+"o": [
+"La vida útil",
+"El precio",
+"Las reseñas"
+]
+},
+"pt-BR": {
+"p": "Numa compra grande, que informação você mais olha?",
+"o": [
+"A durabilidade",
+"O preço",
+"As avaliações"
+]
+}
+},
+"gs_para_05": {
+"es": {
+"p": "¿Cómo te acuerdas de una fecha de pago?",
+"o": [
+"Calendario",
+"Recordatorio automático",
+"De memoria"
+]
+},
+"pt-BR": {
+"p": "Como você lembra de uma data de pagamento?",
+"o": [
+"Agenda",
+"Lembrete automático",
+"De cabeça"
+]
+}
+},
+"pr_para_01": {
+"es": {
+"p": "Si te entrara dinero inesperada, ¿qué harías?",
+"o": [
+"La guardo enseguida",
+"Me compro algo lindo",
+"La gasto en una experiencia",
+"Primero pago deudas"
+]
+},
+"pt-BR": {
+"p": "Se entrasse um dinheiro inesperado, o que você faria?",
+"o": [
+"Guardo na hora",
+"Compro algo legal pra mim",
+"Gasto numa experiência",
+"Pago as dívidas primeiro"
+]
+}
+},
+"pr_para_02": {
+"es": {
+"p": "Al hacer compras, ¿cuánto te ajustas al plan?",
+"sl": [
+"¿Lista? ¿Qué lista?",
+"Si no está en la lista, no lo compro"
+]
+},
+"pt-BR": {
+"p": "Nas compras, o quanto você segue o plano?",
+"sl": [
+"Lista? Que lista?",
+"Se não tá na lista, não compro"
+]
+}
+},
+"pr_para_03": {
+"es": {
+"p": "Cuando llega la cuenta en la cena, ¿qué piensas primero?",
+"o": [
+"Quiero pagar yo",
+"Dividamos a la mitad",
+"Paguemos por turnos",
+"Paga quien invitó"
+]
+},
+"pt-BR": {
+"p": "Quando chega a conta no jantar, qual seu primeiro pensamento?",
+"o": [
+"Quero pagar",
+"Dividir meio a meio",
+"Revezar quem paga",
+"Quem convidou paga"
+]
+}
+},
+"pr_para_04": {
+"es": {
+"p": "¿Hay algo que quieres mucho pero no te animas a gastar en eso?"
+},
+"pt-BR": {
+"p": "Tem algo que você quer muito mas não tem coragem de gastar?"
+}
+},
+"pr_para_05": {
+"es": {
+"p": "¿Qué tan cómodo te sientes hablando de dinero?",
+"sl": [
+"Nada cómodo",
+"Totalmente cómodo"
+]
+},
+"pt-BR": {
+"p": "O quanto você fica à vontade falando de dinheiro?",
+"sl": [
+"Nada",
+"Totalmente"
+]
+}
+},
+"pr_para_06": {
+"es": {
+"p": "Si ahorráramos juntos, ¿qué debería ir primero?",
+"o": [
+"Una casa",
+"Un viaje largo",
+"Un fondo de emergencia",
+"Que cada uno ahorre lo suyo"
+]
+},
+"pt-BR": {
+"p": "Se a gente juntasse dinheiro, o que viria primeiro?",
+"o": [
+"Uma casa",
+"Uma viagem longa",
+"Uma reserva de emergência",
+"Cada um guarda o seu"
+]
+}
+},
+"pr_para_07": {
+"es": {
+"p": "Para decidir si algo es caro, ¿con qué lo comparas?",
+"o": [
+"Con su precio anterior",
+"Con cuánto lo voy a usar",
+"Con productos parecidos"
+],
+"fu": "¿Qué compraste último usando esa comparación?"
+},
+"pt-BR": {
+"p": "Pra decidir se algo é caro, com o que você compara?",
+"o": [
+"Com o preço anterior",
+"Com quanto vou usar",
+"Com produtos parecidos"
+],
+"fu": "Qual foi a última coisa que você comprou usando essa comparação?"
+}
+},
+"pr_para_08": {
+"es": {
+"p": "Al poner presupuesto para un regalo, ¿qué consideras primero?",
+"o": [
+"Los otros gastos del mes",
+"El costo del envío",
+"El plan del festejo"
+],
+"fu": "¿Qué te parece hablar antes del costo de un regalo?"
+},
+"pt-BR": {
+"p": "Definindo o orçamento de um presente, o que você considera primeiro?",
+"o": [
+"Os outros gastos do mês",
+"O frete",
+"O plano da comemoração"
+],
+"fu": "Como é pra você conversar antes sobre o valor de um presente?"
+}
+},
+"pr_para_09": {
+"es": {
+"p": "¿Qué suscripción mantienes porque es la que más usas?"
+},
+"pt-BR": {
+"p": "Que assinatura você mantém porque é a que mais usa?"
+}
+},
+"pr_para_10": {
+"es": {
+"p": "¿Qué producto del súper nunca buscas en versión más barata?"
+},
+"pt-BR": {
+"p": "Que item do mercado você nunca procura uma versão mais barata?"
+}
+},
+"pr_para_11": {
+"es": {
+"p": "Ahorrando para unas vacaciones, ¿qué gasto chico te resulta más fácil recortar?",
+"o": [
+"El delivery",
+"Las compritas",
+"Las salidas pagas"
+],
+"fu": "¿Qué pequeño gusto no querrías recortar?"
+},
+"pt-BR": {
+"p": "Guardando dinheiro pra viajar, que gasto pequeno é mais fácil cortar?",
+"o": [
+"Delivery",
+"Comprinhas",
+"Programas pagos"
+],
+"fu": "Que pequeno prazer você não queria cortar?"
+}
+},
+"k_ph_pr_01": {
+"es": {
+"p": "¿Qué fue lo último que compraste en cuotas?"
+},
+"pt-BR": {
+"p": "Qual foi a última coisa que você comprou parcelado?"
+}
+},
+"k_ph_pr_02": {
+"es": {
+"p": "¿Cuál fue la mejor decisión de dinero que tomaste en tu vida?"
+},
+"pt-BR": {
+"p": "Qual foi a melhor decisão financeira da sua vida?"
+}
+},
+"k_ph_pr_03": {
+"es": {
+"p": "¿Hay algo que te gustaría hacer algún día por tu familia en lo económico?"
+},
+"pt-BR": {
+"p": "Tem algo que você gostaria muito de fazer financeiramente pela sua família um dia?"
+}
+},
+"k_ph_pr_04": {
+"es": {
+"p": "¿Alguna vez prestaste dinero y no te la devolvieron? Mirándolo hoy, ¿qué sientes?"
+},
+"pt-BR": {
+"p": "Você já emprestou dinheiro e não recebeu de volta? Olhando hoje, o que sente?"
+}
+},
+"k_ph_pr_05": {
+"es": {
+"p": "¿En qué tipo de compra te convences más fácil de que «me lo merezco»?"
+},
+"pt-BR": {
+"p": "Em que tipo de compra você se convence mais fácil de que “eu mereço”?"
+}
+},
+"k_ph_pr_06": {
+"es": {
+"p": "¿Cómo crees que una pareja que convive debería organizar sus cuentas bancarias?",
+"o": [
+"Todo en una cuenta en común",
+"Gastos compartidos en común, el resto aparte",
+"Cada uno su cuenta",
+"Todavía no lo pensé"
+]
+},
+"pt-BR": {
+"p": "Como você acha que um casal que mora junto deveria organizar as contas no banco?",
+"o": [
+"Tudo numa conta conjunta",
+"Gastos em comum juntos, o resto separado",
+"Cada um com a sua",
+"Ainda não pensei nisso"
+]
+}
+},
+"k_ph_pr_07": {
+"_tr": true
+},
+"k_ph_pr_08": {
+"es": {
+"p": "Si tu familia necesitara ayuda económica regular, ¿cómo te gustaría manejarlo?",
+"o": [
+"Lo pago de mi parte",
+"Del presupuesto común, decidiendo juntos",
+"Lo divido con mis hermanos",
+"Primero lo hablamos y vemos qué podemos"
+]
+},
+"pt-BR": {
+"p": "Se sua família precisasse de ajuda financeira regular, como você gostaria de lidar?",
+"o": [
+"Pago da minha parte",
+"Do orçamento comum, decidindo juntos",
+"Divido com meus irmãos",
+"Conversamos primeiro e vemos o que dá"
+]
+}
+},
+"k_ph_pr_09": {
+"es": {
+"p": "¿Qué plan de vivienda te queda más cerca?",
+"o": [
+"Alquilar y vivir tranquilo",
+"Comprar con crédito lo antes posible",
+"Ahorrar y comprar al contado",
+"Comprar con ayuda de la familia"
+]
+},
+"pt-BR": {
+"p": "Que plano de moradia mais combina com você?",
+"o": [
+"Morar de aluguel com tranquilidade",
+"Financiar uma casa o quanto antes",
+"Juntar e comprar à vista",
+"Comprar com ajuda da família"
+]
+}
+},
+"k_ph_pr_10": {
+"es": {
+"p": "¿Qué es para ti, sobre todo, la tarjeta de crédito?",
+"o": [
+"Solo para emergencias",
+"Cuotas y puntos",
+"Todo con tarjeta, pago a fin de mes",
+"Mejor que me la saquen"
+]
+},
+"pt-BR": {
+"p": "O que é o cartão de crédito pra você, principalmente?",
+"o": [
+"Só pra emergências",
+"Parcelamento e pontos",
+"Tudo no cartão, pago a fatura toda",
+"Melhor tirarem de mim"
+]
+}
+},
+"k_ph_pr_11": {
+"es": {
+"p": "Si apareciera la chance de un ingreso extra, ¿qué probarías?",
+"o": [
+"Vender cosas por internet",
+"Dar clases o asesorías",
+"Convertir mi hobby en negocio",
+"No lo haría, cuido mi tiempo libre"
+]
+},
+"pt-BR": {
+"p": "Se surgisse a chance de uma renda extra, o que você tentaria?",
+"o": [
+"Vender coisas pela internet",
+"Dar aula ou consultoria",
+"Transformar meu hobby em negócio",
+"Não tentaria, protejo meu tempo livre"
+]
+}
+},
+"k_ph_pr_12": {
+"es": {
+"p": "«Una pareja que convive debería compartir toda su dinero.» ¿Cuánto estás de acuerdo?",
+"sl": [
+"Nada de acuerdo",
+"Totalmente de acuerdo"
+]
+},
+"pt-BR": {
+"p": "“Um casal que mora junto deveria juntar todo o dinheiro.” O quanto você concorda?",
+"sl": [
+"Discordo totalmente",
+"Concordo totalmente"
+]
+}
+}
 }

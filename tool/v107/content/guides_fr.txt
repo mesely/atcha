@@ -1,0 +1,357 @@
+## g_v103_yeniden_basla
+T: Reprendre la conversation
+S: Repartir après un petit désaccord, quand vous êtes prêts tous les deux.
+I: Choisissez un moment où vous vous sentez tous deux calmes et en sécurité. Si la conversation devient trop lourde, arrêtez-vous ; vous n'êtes pas obligés de continuer.
+  0 body=Avez-vous tous les deux envie de parler ? Si l'un n'est pas prêt, arrêtez et convenez d'un moment pour y revenir. En cas de pression ou de peur, vous n'avez pas à faire d'exercice ensemble.
+  1 body=L'un décrit un seul petit moment : « Quand ceci s'est passé, j'ai ressenti cela. » L'autre reformule avec ses mots ce qu'il a entendu. Puis inversez.
+  2 prompt=Quel petit pas pourrais-tu faire aujourd'hui pour continuer plus calmement ?
+  3 body=Lisez vos réponses. Demandez-vous une seule action concrète et possible. Essayez-la si elle convient à vous deux ; ne forcez pas l'accord.
+## g_v103_tesekkur
+T: Je voulais te dire merci
+S: Rappelez-vous une petite attention de ces derniers jours et dites-vous pourquoi elle a compté.
+I: Choisissez un geste petit et concret d'aujourd'hui ou de cette semaine. Dites pourquoi il vous a marqué ; pas besoin de grand geste.
+  0 body=Choisis quelque chose de petit et concret que ton/ta partenaire a fait ces derniers jours. Il ne s'agit pas de dette ni d'attendre un retour.
+  1 prompt=Pour quel geste veux-tu dire merci, et qu'est-ce qu'il t'a facilité ?
+  2 body=Ouvrez vos réponses. Remerciez-vous à tour de rôle avec vos mots. Celui qui écoute peut ajouter une phrase qui commence par « Entendre ça… » s'il le souhaite.
+## g_v103_iyi_haber
+T: La bonne nouvelle du jour
+S: L'un partage ce qui l'a rendu heureux ; l'autre pose une question sur un détail.
+I: Une bonne nouvelle peut être petite. L'un partage le moment ; l'autre questionne avec curiosité et laisse de la place à la joie.
+  0 body=L'un choisit une petite chose positive récente. L'autre lui accorde quelques minutes d'attention. Pas besoin d'un grand succès.
+  1 prompt=Quelle bonne nouvelle aimerais-tu partager, et quel en a été le meilleur moment pour toi ?
+  2 body=Lisez vos réponses. À tour de rôle, écoutez et posez une question comme « Qu'est-ce qui t'a le plus réjoui à ce moment-là ? ». Restez dans sa joie avant de conseiller ou de passer à vos propres nouvelles.
+## g_v103_once_anla
+T: Comprendre avant de résoudre
+S: Reformule ce que tu as entendu avant de demander si des solutions aideraient.
+I: Celui qui écoute reformule d'abord avec ses mots ce qu'il a entendu. Puis il demande si l'autre veut être écouté ou réfléchir à des idées ensemble.
+  0 body=Choisissez un sujet ordinaire de votre journée et essayez d'abord de vous comprendre. Vous n'avez pas à partager ce que vous préférez garder pour vous.
+  1 body=L'un parle deux minutes. L'autre résume avec ses mots en commençant par « Si je t'ai bien compris… ». Celui qui a parlé peut corriger ce qui manque. Puis inversez.
+  2 prompt=Dans un moment pareil, voudrais-tu être écouté·e ou réfléchir ensemble ?
+  3 body=Ouvrez vos réponses. Vos préférences peuvent différer. Avant la prochaine discussion, essayez de demander : « Comment puis-je être là pour toi maintenant ? »
+## g_uc_guzel_sey
+T: Trois jolies choses
+S: À tour de rôle, citez trois petites attentions remarquées chez l'autre cette semaine.
+I: Pas besoin d'une grande raison pour dire merci. Ce guide sert à attraper les petites attentions qui filent pendant la semaine.
+  0 title=Comment ça marche | body=Pense à trois petites choses que tu as remarquées chez ton/ta partenaire cette semaine : resservir ton thé, un message, un regard. Pas de grands gestes. Ensuite, vous vous les direz à tour de rôle.
+  1 title=Le premier merci | body=L'un cite la première petite chose et dit pourquoi elle mérite un merci. L'autre écoute simplement, puis c'est son tour. Un appel ou des vocaux marchent aussi.
+  2 title=Encore deux mercis | body=Continuez pareil avec deux de plus chacun. Pour le dernier, allez un peu plus loin : quelque chose qui vous a vraiment facilité la semaine.
+  3 prompt=Lequel des mercis entendus aujourd'hui t'a le plus surpris·e ?
+## g_gunun_sonunda
+T: En fin de journée
+S: Asseyez-vous cinq minutes ce soir et racontez à tour de rôle un bon moment, un moment difficile et demain.
+I: Dans la course de la journée, on demande vite « ça a été ? » avant de passer à autre chose. Ce petit rituel laisse de la place pour une vraie réponse.
+  0 body=Installez-vous quelque part, côte à côte ou en visio. Coupez les notifications quelques minutes.
+  1 title=Trois moments de la journée | body=À tour de rôle, partagez un bon moment, un moment difficile et une chose que vous attendez demain. Un appel ou des vocaux marchent aussi.
+  2 prompt=Comment était ton énergie aujourd'hui ? | sl=Vidé·e / Plein·e d'énergie
+  3 prompt=Comment pourrais-tu soutenir ton/ta partenaire dans ce qu'il/elle attend de demain ?
+## g_ilk_zamanlar
+T: Nos débuts
+S: Répondez seuls à des questions sur vos débuts, puis mettez les deux versions côte à côte.
+I: Vous avez vécu le même début, mais vous ne vous en souvenez sans doute pas pareil. Ce guide pose les deux histoires côte à côte.
+  0 prompt=De quel détail de notre première conversation te souviens-tu ?
+  1 prompt=Comment te sentais-tu avant notre premier rendez-vous ? | opts=Tellement excité·e que je ne tenais pas en place / Calme, juste curieux·se / Un peu nerveux·se / J'ai compris après coup que c'était un rendez-vous
+  2 title=Complétez l'histoire | body=Une fois les réponses ouvertes, racontez chacun une scène de vos débuts. Si vos souvenirs diffèrent, écoutez ; vous n'avez pas à être d'accord.
+  3 prompt=Y a-t-il quelque chose de ces débuts que tu aimerais ramener dans notre présent ?
+## g_kesintisiz_dinleme
+T: Deux minutes sans interruption
+S: Parlez deux minutes chacun ; celui qui écoute n'interrompt pas, puis résume ce qu'il a entendu.
+I: Offrez-vous deux minutes ce soir. L'un parle, l'autre écoute sans interrompre, puis vous inversez. Essayez ensemble ou au téléphone.
+  0 body=Choisissez un sujet : pas un gros problème, juste quelque chose qui vous a trotté dans la tête cette semaine. Le travail, un ami, un projet.
+  1 title=L'un parle | body=L'un parle deux minutes. L'autre ne pose pas de questions et ne conseille pas : il écoute. À la fin, il résume avec ses mots : « Ce que j'entends, c'est… »
+  2 title=Inversez | body=Faites pareil dans l'autre sens. Si le résumé oublie quelque chose, celui qui a parlé complète doucement.
+  3 prompt=Qu'as-tu ressenti en étant écouté·e sans interruption ?
+  4 prompt=À quel point était-ce difficile pour toi de seulement écouter ? | sl=Très facile / Vraiment difficile
+## g_kucuk_sozler
+T: Petites promesses
+S: Faites-vous une petite promesse tenable pour la semaine prochaine.
+I: Des choses petites et faisables plutôt que de grandes promesses. À la fin de ce guide, chacun aura une petite promesse pour la semaine.
+  0 body=Pense à une petite chose que tu peux vraiment faire cette semaine : un appel, prendre en charge une tâche ou une pause ensemble. Elle doit tenir dans vos deux emplois du temps.
+  1 prompt=Quelle petite chose vas-tu faire pour ton/ta partenaire cette semaine ?
+  2 prompt=Si tu pouvais demander une petite chose à ton/ta partenaire cette semaine, ce serait quoi ?
+  3 title=Accordez vos promesses | body=Une fois les réponses ouvertes, regardez les souhaits de l'autre. Si vous voulez ajuster votre promesse à ce souhait, c'est le moment.
+## g_bir_gun_mutlaka
+T: Un jour, c'est sûr
+S: Notez ce que vous voulez faire ensemble un jour et commencez une liste d'envies commune.
+I: Parler de ce que vous aimeriez faire ensemble, c'est le premier pas pour le faire. Ici on ne planifie pas, il n'y a que « un jour ».
+  0 prompt=Un endroit où tu aimerais qu'on aille ensemble un jour ?
+  1 prompt=Quelque chose que tu aimerais qu'on apprenne ensemble ?
+  2 prompt=De quoi aimerais-tu avoir plus cette année ? | opts=Des voyages / Des soirées tranquilles à la maison / Des rencontres et des expériences / Du temps pour nous
+  3 title=Écrivez la liste | body=Regardez vos réponses et écrivez une liste commune, sur papier ou sur le téléphone. Tout en haut, ce qui vous enthousiasme le plus tous les deux.
+## g_tartismadan_sonra
+T: Après une dispute
+S: Une fois calmés, racontez le moment, reformulez ce que vous avez entendu et choisissez une petite chose pour la prochaine fois.
+I: Tous les couples se disputent. Ce qui compte, c'est comment vous vous retrouvez. Ouvrez ce guide non pas juste après une dispute, mais quand vous êtes tous deux apaisés.
+  0 title=D'abord une règle | body=Commencez si vous êtes tous les deux calmes. À tour de rôle, décrivez le moment de votre point de vue. Si vous n'êtes pas prêts à parler, choisissez un autre moment.
+  1 prompt=Qu'as-tu ressenti le plus au milieu de la dispute ?
+  2 prompt=De quoi avais-tu besoin de la part de ton/ta partenaire à ce moment-là ?
+  3 title=Dites ce que vous avez entendu | body=Une fois les réponses ouvertes, reformulez une chose entendue avec vos mots. Demandez si vous avez oublié quelque chose. Ça marche aussi au téléphone.
+  4 prompt=Une petite chose que tu aimerais faire autrement la prochaine fois ?
+  5 title=Pour conclure | body=Avant de finir, remerciez-vous pour une chose, ne serait-ce que de vous être assis pour parler.
+## g_guvenebilirsin
+T: Tu peux compter sur moi
+S: Parlez des petits moments et habitudes qui font grandir la confiance entre vous.
+I: La confiance se construit rarement dans de grandes épreuves, plutôt dans de petits moments : être là quand on l'a dit, garder un secret, appeler un jour difficile.
+  0 prompt=Quand as-tu senti que tu me faisais le plus confiance ?
+  1 prompt=À quoi vois-tu que je te fais confiance ?
+  2 title=Petites habitudes | body=À tour de rôle, citez trois petites habitudes qui créent de la confiance entre vous, comme « Je préviens si je suis en retard ». Repérez celles que vous partagez.
+  3 prompt=Que me demanderais-tu pour que ta confiance grandisse encore ?
+## g_sevildigini_hissetmek
+T: Ne pas rater les petites choses
+S: Rappelez-vous et racontez-vous les petites choses que vous avez faites l'un pour l'autre récemment.
+I: Parfois, alléger une tâche ou envoyer un message au bon moment reste en mémoire. Parlez ce soir de ces petits gestes récents.
+  0 prompt=Quelle petite chose que j'ai faite récemment t'a plu ?
+  1 prompt=Quelle est la dernière chose que tu as faite parce que tu pensais à moi ?
+  2 title=Comparez | body=Lisez les réponses et racontez l'histoire de ces moments. Ce que l'un croyait minuscule a peut-être illuminé la journée de l'autre.
+  3 prompt=Quelle petite chose aimerais-tu faire pour moi cette semaine ?
+## g_para_rahatca
+T: Parler d'argent sereinement
+S: Sans chiffres, partagez vos habitudes avec l'argent et choisissez un petit objectif commun.
+I: L'argent fait partie des sujets auxquels les couples pensent le plus et dont ils parlent le moins. Ici, pas de chiffres : seulement des habitudes et des ressentis.
+  0 body=Ce n'est pas une réunion budgétaire. Le but est de comprendre d'où chacun vient avec l'argent et ce qui compte pour lui.
+  1 prompt=Comment parlait-on d'argent chez toi quand tu étais petit·e ?
+  2 prompt=Es-tu plus heureux·se en dépensant ou en épargnant ? | sl=En dépensant / En épargnant
+  3 prompt=Quand on mange dehors ensemble, qu'est-ce qui te met le plus à l'aise pour l'addition ? | opts=Chacun son tour / Partager / Celui qui en a envie / Avec l'argent mis de côté ensemble
+  4 title=Un objectif commun | body=Une fois les réponses ouvertes, trouvez un petit objectif qui vous enthousiasme tous les deux : un voyage, un achat, une expérience. Plus il est petit, mieux c'est.
+## g_aileler_ve_biz
+T: Nos familles et nous
+S: Partagez ce que vous aimez et ce qui est difficile dans vos familles, et cherchez un rythme de visites qui vous convient à tous les deux.
+I: La proximité avec la famille est différente pour chacun. Prenez dix minutes pour parler des visites, de ce qui reste privé et de vos propres projets.
+  0 prompt=Qu'est-ce que tu aimes le plus dans ta famille ?
+  1 prompt=Y a-t-il quelque chose dans nos familles qui te pèse parfois ?
+  2 title=La question des fêtes | body=Pensez à des fêtes ou à une visite familiale. Dites chacun combien de temps vous aimeriez y consacrer. Vous pouvez aussi dire si vous ne voulez pas voir votre famille. Cherchez un plan qui vous convient à tous les deux.
+  3 prompt=Une petite limite ou habitude que tu aimerais qu'on fixe ensemble avec nos familles ?
+## g_kiskanclik_acik
+T: La jalousie, en toute franchise
+S: Dites ce qui vous travaille sans juger, et proposez chacun une habitude qui vous rassure tous les deux.
+I: Vieilles photos, likes, nouveaux amis : qu'est-ce qui vous dérange, et qu'est-ce qui ne vous dérange pas ? Parlez de vos limites à un moment calme.
+  0 body=Les réponses ne sont pas une compétition. Si une chose qui te dérange ne dérange pas ton/ta partenaire, il/elle ne t'aime pas moins ; vous êtes simplement différents.
+  1 prompt=À quel point cela te dérangerait-il que ton/ta partenaire reste en contact avec un·e ex ? | sl=Pas du tout / Beaucoup
+  2 prompt=À quel point un like ou un commentaire sur les réseaux te fait-il cogiter ? | sl=Pas du tout / Beaucoup
+  3 prompt=Quand tu es jaloux·se, qu'est-ce qui t'aide le plus ?
+  4 title=Une habitude chacun | body=Une fois les réponses ouvertes, proposez chacun une petite habitude qui vous rassure tous les deux, comme « Je te préviens quand je vois des amis ».
+## g_aradaki_kilometreler
+T: Les kilomètres entre nous
+S: En visio, montrez et racontez chacun quelque chose autour de vous, puis parlez de vos prochaines retrouvailles.
+I: La distance rend tout un peu plus organisé. Ce guide ajoute un petit rituel chaleureux à vos appels vidéo.
+  0 body=Lancez un appel vidéo et prenez chacun quelque chose à boire. Encore mieux si c'est la même chose.
+  1 title=Fais-moi visiter | body=À tour de rôle, montrez quelque chose de là où vous êtes et racontez son histoire : une tasse, un livre, la vue de la fenêtre.
+  2 prompt=Si tu étais là maintenant, qu'est-ce qu'on ferait ensemble ?
+  3 prompt=La seule chose que tu veux absolument faire à nos prochaines retrouvailles ?
+## g_ortak_ev
+T: Les petits riens d'un foyer partagé
+S: Parlez des tâches ménagères et de l'espace à soi, et essayez de partager une tâche pendant une semaine.
+I: Que vous viviez ensemble ou peut-être un jour : dans un foyer partagé, on parle surtout des plus petites choses.
+  0 prompt=Quelle tâche ménagère aimes-tu le moins ? | opts=La vaisselle / Le linge / Nettoyer la salle de bain / Les courses
+  1 prompt=De combien d'espace à toi as-tu besoin ? | sl=Presque pas / Beaucoup
+  2 prompt=Côté chauffage, tu es plutôt… ? | opts=J'aime quand il fait chaud / J'aime quand il fait frais / Je mets un pull et je ne m'en mêle pas
+  3 title=Une semaine d'échange | body=Si vous vivez ensemble, partagez une tâche cette semaine. Sinon, discutez de la façon dont vous la répartiriez plus tard. Incluez qui pense à la faire.
+## g_bes_yil_sonra
+T: Nous, dans cinq ans
+S: Écrivez séparément vos envies à cinq ans et choisissez un petit pas à faire ce mois-ci.
+I: Parler d'avenir ne veut pas dire avoir tout prévu. Ce guide sert à découvrir avec curiosité si vous regardez dans la même direction.
+  0 body=Dans cette discussion, dites « j'aimerais » plutôt que « il faut ». Il est normal que les réponses évoluent avec le temps.
+  1 prompt=Dans cinq ans, à quoi ressemble un soir de semaine ordinaire pour nous ?
+  2 prompt=Où aimerais-tu vivre d'ici cinq ans ? | opts=Dans la ville où je vis maintenant / Dans une autre ville / Dans un autre pays / Je ne sais pas encore
+  3 prompt=Y a-t-il quelque chose dans l'avenir qui t'inquiète un peu ?
+  4 title=Un premier pas | body=Regardez vos réponses et choisissez un petit pas à faire ce mois-ci vers l'un de vos rêves.
+## g_yavas_bir_aksam
+T: Une soirée tout en douceur
+S: Ralentissez, regardez-vous, répondez à quelques questions romantiques et terminez la soirée par une phrase.
+I: Parfois, le plus romantique, c'est de ralentir. Ce guide sert à baisser la lumière et à se regarder d'un peu plus près.
+  0 body=Choisissez ensemble un endroit confortable, ou lancez un appel si vous êtes loin. Coupez les notifications. Faites les étapes que vous voulez tous les deux, sautez les autres.
+  1 prompt=Quelque chose chez moi qui te donne encore des papillons ?
+  2 title=Une minute | body=Si vous voulez, regardez-vous dans les yeux pendant une minute ; ça marche aussi en visio. Riez ou raccourcissez si vous préférez.
+  3 prompt=Quelque chose de romantique que tu aimerais qu'on essaie ensemble ?
+  4 title=Pour conclure | body=Terminez la soirée en vous disant, en une seule phrase, pourquoi vous vous aimez.
+## g_telefon_molasi
+T: Une petite pause sans écran
+S: Posez vos téléphones cinq minutes, parlez d'un seul sujet et choisissez quand recommencer.
+I: Coupez les autres notifications cinq minutes ce soir et tournez-vous l'un vers l'autre.
+  0 body=Choisissez un moment où personne n'attend quelque chose d'urgent. Commencez ensemble ou au téléphone.
+  1 prompt=À quel moment prends-tu le plus ton téléphone quand on est ensemble ?
+  2 prompt=Qu'aimerais-tu faire en cinq minutes sans téléphone ?
+  3 body=Posez vos téléphones ensemble ; à distance, gardez seulement l'appel ouvert. Parlez d'un sujet pendant cinq minutes, puis choisissez un moment où ce serait facile de recommencer.
+## g_hafta_plani
+T: Une place pour nous dans l'agenda
+S: Comparez votre temps libre de la semaine et notez un petit projet à deux dans l'agenda.
+I: Ajoutez un petit projet que vous pouvez faire tous les deux cette semaine.
+  0 body=Ouvrez vos agendas. Trouvez d'abord les créneaux libres ; l'activité viendra après.
+  1 prompt=Quand es-tu vraiment libre cette semaine ?
+  2 prompt=Qu'aimerais-tu qu'on fasse à ce moment-là ?
+  3 body=Choisissez un créneau commun à partir de vos réponses. Un rendez-vous ou un court appel : l'essentiel est de l'inscrire dans l'agenda.
+## g_yogun_hafta
+T: Qu'est-ce qui t'attend cette semaine ?
+S: Racontez-vous votre journée la plus chargée de la semaine et choisissez un moyen de l'alléger.
+I: Découvrez l'emploi du temps de l'autre en dix minutes au début d'une semaine chargée.
+  0 body=Gardez votre emploi du temps de la semaine sous la main. Travail, études et autres responsabilités comptent tous.
+  1 prompt=Quelle est ta journée la plus chargée cette semaine, et pourquoi ?
+  2 prompt=Quelle petite aide me demanderais-tu ce jour-là ?
+  3 body=Choisissez une petite façon d'aider l'autre pendant sa journée chargée. Études, travail ou aidance ; un appel compte aussi.
+## g_uygun_butce
+T: Un budget qui nous va à tous les deux
+S: Parlez de la façon dont vous diriez qu'un projet vous semble cher, et choisissez-en un qui vous convient.
+I: Trouvez une façon confortable de dire quand un projet paraît trop cher.
+  0 body=Pensez à une petite sortie. Si vous ne voulez pas donner de chiffres, commencez par des mots comme abordable ou un peu cher.
+  1 prompt=Comment aimerais-je te dire qu'un projet dépasse mon budget ?
+  2 prompt=Quelle sortie abordable nous ferait du bien ce mois-ci ?
+  3 body=Choisissez un projet avec lequel vous êtes tous deux à l'aise. Personne n'a à révéler ses revenus. Si l'un préfère ne pas participer, trouvez une option plus simple.
+## g_yeniden_mesaj
+T: Relisons le message
+S: Choisissez un message mal compris et dites à tour de rôle ce que vous vouliez dire et ce que vous avez compris.
+I: Si un message a été mal compris, entamez une courte discussion quand vous êtes tous deux calmes.
+  0 body=Attendez si l'un n'est pas prêt. Sinon, choisissez une seule phrase mal comprise ; inutile de tout reprendre.
+  1 prompt=Que voulais-tu vraiment dire dans ce message ?
+  2 prompt=Quel détail as-tu peut-être manqué en lisant la réponse ?
+  3 body=Dites à tour de rôle, en une phrase, ce que vous avez compris. Si vous ne voulez pas encore en parler, choisissez un autre moment ; un court appel marche aussi.
+## g_arama_enerjisi
+T: Tous les appels n'ont pas à être longs
+S: Choisissez une façon de rester en contact les jours chargés et les jours calmes qui ne fatigue personne.
+I: Trouvez une façon de rester en contact à distance qui ne vous épuise pas.
+  0 body=Pensez à un jour chargé et à un jour calme. Les appels n'ont pas besoin de durer autant les deux jours.
+  1 prompt=Quelle façon de rester en contact te semble facile quand tu es fatigué·e ?
+  2 prompt=Quel est le meilleur moment pour toi pour une plus longue discussion ?
+  3 body=Choisissez une option pour les jours chargés et une pour les jours libres. Sauter un appel peut aussi être une option ; refaites le point la semaine prochaine.
+## g_aile_daveti
+T: Une invitation est arrivée : quel est notre plan ?
+S: Avant de répondre à une invitation familiale, parlez de la durée de votre visite et rédigez votre réponse ensemble.
+I: Regardez ensemble vos agendas avant d'accepter une invitation familiale.
+  0 body=Choisissez une invitation réelle ou possible. Si vous ne voulez pas voir votre famille, pensez à l'invitation d'un autre proche.
+  1 prompt=Combien de temps te sentirais-tu à l'aise de rester pour cette visite ?
+  2 prompt=Comment aimerais-tu dire s'il y avait un jour où tu ne voulais pas y aller ?
+  3 body=Si vous voulez les voir, prévoyez une visite. Choisissez d'accepter, une courte visite ou un autre jour, et rédigez la réponse.
+## g_paylasmadan_once
+T: Avant de publier la photo
+S: Parlez de avec qui et comment vous voulez partager vos photos à deux.
+I: Parlez de ce que vous voulez vous demander avant de partager une photo à deux.
+  0 body=Vous pouvez ouvrir une photo, mais la publier est facultatif. Chacun explique ce qui le met à l'aise.
+  1 prompt=Quel détail ne voudrais-tu peut-être pas voir partagé sur une photo ?
+  2 prompt=Pour qui aimerais-tu qu'une photo de nous soit visible ?
+  3 body=Pas besoin de choisir une photo. Parlez de la façon de dire quand l'un ne veut pas publier ; ensemble ou au téléphone.
+## g_isin_takibi
+T: Qui pense à la tâche ?
+S: Choisissez une tâche ménagère et parlez de la façon de la partager, d'y penser jusqu'à la terminer.
+I: Penser à une tâche ménagère prend aussi du temps. Passez une tâche en revue du début à la fin.
+  0 body=Choisissez une tâche que vous auriez en vivant ensemble : les courses, le linge ou les factures. Qui remarque chaque étape du début à la fin ?
+  1 prompt=Si on vivait ensemble, à quelle tâche finirais-je toujours par penser ?
+  2 prompt=Y penser, trouver ce qu'il faut ou la terminer : qu'est-ce qui te semble le plus facile ?
+  3 body=Si vous vivez ensemble, partagez pendant une semaine le suivi d'une tâche. Sinon, discutez de la façon dont vous répartiriez des courses types.
+## g_tatil_ilk_adim
+T: Les dix premières minutes des vacances
+S: Avant de regarder les billets, décrivez la pause dont vous rêvez et notez deux itinéraires possibles.
+I: Avant de chercher des billets, découvrez quel genre de pause chacun veut.
+  0 body=Imaginez un voyage proche ou lointain. Aucune réservation aujourd'hui ; découvrez juste ce que chacun en attend.
+  1 prompt=De quoi as-tu le plus envie d'avoir moins en vacances ?
+  2 prompt=Qu'est-ce qui vaudrait le plus son prix dans un budget vacances pour toi ?
+  3 body=Notez deux itinéraires qui vous enthousiasment tous les deux. Si les dates ou le budget ne collent pas, choisissez une petite sortie d'un jour près de chez vous.
+## g_sinav_destegi
+T: Laisse-moi être là avant l'échéance
+S: Dites-vous quel soutien aide vraiment un jour chargé et choisissez-en un pour la prochaine fois.
+I: Choisissez un petit soutien qui aide en semaine d'examens ou de rendu.
+  0 body=Choisissez une échéance ou un examen à venir, s'il y en a un. Sinon, rappelez-vous une journée chargée.
+  1 prompt=Quelle petite chose t'aide quand tu es débordé·e ?
+  2 prompt=Que serait-il utile que je demande quand je veux te soutenir ?
+  3 body=Choisissez une aide pour la prochaine journée chargée : un repas, un court appel ou un moment calme. Assez petite pour vous convenir à tous les deux.
+## g_ortak_rutin
+T: Une habitude qui nous ressemble
+S: Choisissez une petite habitude qui vous fait du bien à tous les deux et essayez-la une semaine.
+I: Trouvez une petite routine agréable sans qu'elle soit obligatoire chaque jour.
+  0 body=Cherchez un plaisir que vous n'avez pas à répéter tous les jours. Une semaine d'essai suffit.
+  1 prompt=Quel petit plaisir aimerais-tu répéter ensemble ?
+  2 prompt=À quelle fréquence serais-tu à l'aise ?
+  3 body=Essayez une semaine : une chanson, un court appel autour d'un café ou une balade. Sauter un jour ne crée aucune dette pour le lendemain.
+## g_ayin_detaylari
+T: Ne pas laisser filer ce mois
+S: Racontez à tour de rôle un petit bon moment de ces dernières semaines.
+I: Souvenez-vous des petits bons moments de ces dernières semaines plutôt que des grands événements.
+  0 body=Choisissez un moment depuis votre première conversation. Pas besoin d'être ensemble depuis un mois.
+  1 prompt=Quel petit moment entre nous t'est resté ce mois-ci ?
+  2 prompt=Quel joli détail ne m'as-tu pas raconté sur le moment ?
+  3 body=Racontez chacun un moment ; si vous venez de vous rencontrer, les premières conversations comptent. Gardez-le, si vous voulez, avec une photo ou un petit mot.
+## g_arkadas_zamani
+T: Du temps pour les amis aussi
+S: Parlez du temps pour vos propres amis et de la façon dont vos agendas s'accordent.
+I: Parlez de la place à faire dans vos agendas pour vos propres amis.
+  0 body=Pensez à une soirée entre amis. Y aller ensemble ou séparément : les deux sont possibles.
+  1 prompt=Quel·le ami·e aimerais-tu voir ces temps-ci ?
+  2 prompt=Qu'est-ce qui distingue les soirées où tu veux que je vienne de celles où tu irais seul·e ?
+  3 body=Pensez chacun à une soirée cette semaine. Dites comment vos emplois du temps s'accordent, sans en faire une demande de permission.
+## g_uyku_duzeni
+T: Nuits différentes, matins différents
+S: Pour une nuit ensemble, fixez chacun une préférence sur la lumière, le bruit et les réveils.
+I: Si vous passiez une nuit ensemble, comment concilieriez-vous des heures de coucher différentes ?
+  0 body=Imaginez passer une nuit ensemble. Pas besoin d'avoir un logement commun.
+  1 prompt=Qu'aimerais-tu qui reste silencieux pendant que tu te prépares à dormir ?
+  2 prompt=Comment continuerais-tu ta soirée sans déranger celui qui se couche tôt ?
+  3 body=Si vous ne vivez pas ensemble, imaginez une visite avec une nuit sur place. Choisissez de petites préférences de lumière, de bruit et de réveil ; vous pouvez le prévoir au téléphone.
+## g_hediye_sohbeti
+T: On peut parler du budget cadeau
+S: Pour une fête à venir, parlez d'un budget cadeau et d'idées qui ne coûtent rien.
+I: Parlez budget et petites choses qui vous font plaisir avant une fête.
+  0 body=Pensez à une fête à venir ou à un geste du quotidien. Acheter un cadeau est facultatif.
+  1 prompt=Que voudrais-tu garder en mémoire de cette fête, au-delà d'un cadeau ?
+  2 prompt=Que ressentirais-tu à parler du budget à l'avance ?
+  3 body=Proposez chacun aussi une idée non matérielle. Trouvez un niveau confortable pour vous deux ; inutile de dévoiler toute la surprise.
+## g_plan_degisti
+T: Le plan a changé ; gardons le meilleur
+S: Racontez la partie d'un plan annulé que vous attendiez le plus et replanifiez-en un petit morceau.
+I: Trouvez une autre option après un plan annulé, quand vous êtes prêts tous les deux.
+  0 body=Ouvrez ceci quand vous êtes prêts tous les deux. Choisissez le dernier petit plan annulé et expliquez d'abord ce qui vous a manqué.
+  1 prompt=Quelle partie de ce plan attendais-tu le plus ?
+  2 prompt=Comment pourrait-on en faire un petit bout aujourd'hui ?
+  3 body=Écoutez ce que chacun attendait. Choisir un autre jour ou un court appel suffit ; pas besoin de rattraper le soir même.
+## g_kendime_zaman
+T: Un peu de temps pour moi
+S: Parlez du temps que vous voulez pour vous et de la façon dont vous aimeriez le demander.
+I: Parlez du besoin de temps seul comme d'un besoin personnel.
+  0 body=Imaginez une heure rien qu'à vous. Décrivez-la comme une préférence du quotidien, pas comme un renoncement au temps à deux.
+  1 prompt=Que ferais-tu le plus volontiers d'une heure rien qu'à toi ?
+  2 prompt=Comment aimerais-tu me dire que tu veux ce temps ?
+  3 body=Pensez au temps individuel de chacun. Partagez-le ensemble ou au téléphone, puis choisissez une petite chose que vous aimeriez aussi faire à deux.
+## g_ziyaret_yolu
+T: Le trajet fait partie du plan
+S: Planifiez ensemble le trajet, le coût et la première heure de votre prochaine visite.
+I: Réfléchissez ensemble au trajet, au coût et au repos pour une visite.
+  0 body=Pensez à un trajet possible pour la prochaine visite. S'il n'y a pas de date, un week-end type suffit.
+  1 prompt=Qu'est-ce qui te fatigue le plus dans le trajet pour une visite ?
+  2 prompt=Quel rythme aimerais-tu pour notre première heure ensemble ?
+  3 body=Parlez du trajet et de la première heure de votre prochaine visite. Sans date, imaginez un week-end possible ; pas besoin d'acheter de billets maintenant.
+## g_kutlama_bizim
+T: Une fête à l'image de qui ?
+S: Dites ce qui compte pour vous dans une fête imaginée et écrivez un plan en trois lignes.
+I: Si vous imaginez un mariage ou une grande fête, quels choix aimeriez-vous garder pour vous ?
+  0 body=Imaginez une cérémonie si vous voulez vous marier, ou une autre étape sinon. Rien à décider aujourd'hui.
+  1 prompt=Quelle attente pourrait peser lors d'une fête pareille ?
+  2 prompt=Quel détail voudrais-tu absolument, même tout petit ?
+  3 body=Écrivez un plan en trois lignes pour une fête imaginée. Si vous ne voulez pas vous marier, choisissez une autre étape ; utilisez vos propres idées.
+## g_begeniler
+T: L'histoire derrière un like
+S: Parlez avec curiosité, sans reproche, d'un like ou d'un commentaire qui vous travaille.
+I: Parlez d'une habitude numérique qui vous dérange sans lui coller d'étiquette.
+  0 body=Discutez d'un like ou d'un commentaire fictif quand vous êtes tous deux calmes. Inutile d'ouvrir de vrais comptes.
+  1 prompt=Quel détail d'un like ou d'un commentaire te fait cogiter ?
+  2 prompt=Avec quelle phrase te sentirais-tu à l'aise pour poser la question ?
+  3 body=Parlez d'une situation fictive sans regarder vos téléphones. Chacun explique ce qu'il aimerait savoir, puis choisissez un moment calme pour clore le sujet.
+## g_ilk_adim_yeni
+T: Un premier essai à deux
+S: Choisissez une petite activité nouvelle pour vous deux et essayez-la dix minutes ensemble.
+I: Choisissez une nouvelle activité de dix minutes ; vous n'avez pas besoin d'être doués.
+  0 body=Prenez du papier et un crayon ou un jeu de cartes. À distance, choisissez quelque chose de simple à montrer à la caméra.
+  1 prompt=Quelle petite compétence choisirais-tu de m'apprendre ?
+  2 prompt=Qu'est-ce qui nous ferait le plus rire au premier essai ?
+  3 body=Essayez le pliage, le dessin ou un jeu de mots, ensemble ou en visio. À la fin, dites si vous aimeriez réessayer.
+## g_bulusma_ipucu
+T: Un petit indice pour ce soir
+S: Envoyez-vous un indice tendre pour votre prochain rendez-vous.
+I: Ajoutez à votre prochain rendez-vous un petit détail qui vous plaît à tous les deux.
+  0 body=Commencez si vous en avez envie tous les deux. Un compliment ou un détail de tenue suffit ; sautez toute étape qui vous met mal à l'aise.
+  1 prompt=Quel détail remarques-tu le plus quand tu me vois en rendez-vous ?
+  2 prompt=Quel indice tendre me donnerais-tu avant ?
+  3 body=Si vous le souhaitez, envoyez-vous chacun un indice par message. Expliquez-le pendant le rendez-vous ou en visio ; sautez toute étape que vous ne voulez pas.
+## g_gelecek_degisebilir
+T: Les projets peuvent changer
+S: Partagez un rêve qui a changé, écoutez sans vouloir le régler tout de suite et choisissez une question à explorer.
+I: Parlez calmement si un ancien rêve vous semble différent aujourd'hui.
+  0 body=Pensez à un petit projet que vous avez eu un jour. Inutile de régler tout votre avenir en une discussion.
+  1 prompt=Quel projet as-tu eu un jour qui ne te correspond plus ?
+  2 prompt=Que voudrais-tu entendre en premier quand tu me racontes ta nouvelle idée ?
+  3 body=Écoutez sans transformer chaque idée en solution tout de suite. Choisissez ensuite une question à explorer, ensemble ou au téléphone.

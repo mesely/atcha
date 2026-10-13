@@ -23,7 +23,7 @@ TR_TAGS = ('bayram', 'kiz_isteme', 'memleket', 'nikah')
 
 rows = {r['id']: r for r in json.loads(SRC.read_text())}
 content = {}
-for f in sorted(glob.glob(str(ROOT / 'tool/v107/content/*.json'))):
+for f in sorted(glob.glob(str(ROOT / 'tool/v107/content/core_*.json')) + glob.glob(str(ROOT / 'tool/v107/content/full_*.json'))):
     for qid, v in json.loads(Path(f).read_text()).items():
         if qid in content:
             print(f'duplicate {qid} in {f}')

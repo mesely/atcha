@@ -6874,7 +6874,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyOurWeek.
   ///
   /// In tr, this message translates to:
-  /// **'Haftamız'**
+  /// **'Bu hafta biz'**
   String get weeklyOurWeek;
 
   /// No description provided for @weeklyTopics.

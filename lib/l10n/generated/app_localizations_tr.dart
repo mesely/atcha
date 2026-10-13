@@ -4178,7 +4178,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weeklyCouldNotLoadWeek => 'Haftanız yüklenemedi.';
 
   @override
-  String get weeklyOurWeek => 'Haftamız';
+  String get weeklyOurWeek => 'Bu hafta biz';
 
   @override
   String get weeklyTopics => 'Konular';

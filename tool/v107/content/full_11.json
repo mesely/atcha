@@ -242,7 +242,7 @@
 },
 "k_ka_tot_12": {
 "es": {
-"p": "Juntada con hermanos: ¿una mesa llena o un café a solas?",
+"p": "Reunión con hermanos: ¿una mesa llena o un café a solas?",
 "o": [
 "Una mesa llena",
 "Un café a solas"
@@ -276,7 +276,7 @@
 "es": {
 "p": "¿Cómo te gustaría conocer a mis amigos nuevos?",
 "o": [
-"En una juntada grande",
+"En una reunión grande",
 "Con pocos, en un lugar tranquilo"
 ],
 "fu": "Al conocerlos, ¿qué te gustaría saber más?"
@@ -686,7 +686,7 @@
 },
 "k_ph_tot_05": {
 "es": {
-"p": "La plata que sobra a fin de mes: ¿al ahorro o a un gustito?",
+"p": "El dinero que sobra a fin de mes: ¿al ahorro o a un gustito?",
 "o": [
 "Al ahorro",
 "A un gustito"
@@ -734,7 +734,7 @@
 },
 "k_ph_tot_08": {
 "es": {
-"p": "Hablar de plata: ¿sentarse a fin de mes o cuando surja?",
+"p": "Hablar de dinero: ¿sentarse a fin de mes o cuando surja?",
 "o": [
 "A fin de mes",
 "Cuando surja"
@@ -814,7 +814,7 @@
 },
 "k_ph_tot_14": {
 "es": {
-"p": "Cuando la plata no alcanza, primer recorte: ¿comer afuera o comprar ropa?",
+"p": "Cuando el dinero no alcanza, primer recorte: ¿comer afuera o comprar ropa?",
 "o": [
 "Comer afuera",
 "Comprar ropa"

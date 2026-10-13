@@ -782,7 +782,7 @@
 },
 "k_ph_wwyd_04": {
 "es": {
-"p": "Quieres mandarle plata a tu familia, pero este mes el presupuesto está ajustado. ¿Qué haces?",
+"p": "Quieres mandarle dinero a tu familia, pero este mes el presupuesto está ajustado. ¿Qué haces?",
 "o": [
 "Recorto mis propios gastos",
 "Lo hablo con mi pareja y decidimos",
@@ -867,7 +867,7 @@
 "Le pregunto con curiosidad por qué lo quería",
 "Propongo avisarnos en las compras grandes",
 "Miramos juntos cómo afecta el presupuesto",
-"Es su plata, no me meto"
+"Es su dinero, no me meto"
 ]
 },
 "pt-BR": {
@@ -902,7 +902,7 @@
 },
 "k_ph_wwyd_10": {
 "es": {
-"p": "La plata de las vacaciones de este año se fue en un gasto inesperado. ¿Qué haces?",
+"p": "El dinero de las vacaciones de este año se fue en un gasto inesperado. ¿Qué haces?",
 "o": [
 "Propongo un lugar más cerca y barato",
 "Postergo las vacaciones al año que viene",
@@ -922,7 +922,7 @@
 },
 "k_ph_wwyd_11": {
 "es": {
-"p": "Quieres contratar a alguien para limpiar, pero tu pareja cree que no vale la plata. ¿Qué haces?",
+"p": "Quieres contratar a alguien para limpiar, pero tu pareja cree que no vale el dinero. ¿Qué haces?",
 "o": [
 "Propongo probar una vez al mes",
 "Lo pago de mi parte",
@@ -965,7 +965,7 @@
 },
 "k_ph_wwyd_14": {
 "es": {
-"p": "Faltan diez días para fin de mes y queda menos plata de la que esperabas. ¿Qué haces?",
+"p": "Faltan diez días para fin de mes y queda menos dinero de la que esperabas. ¿Qué haces?",
 "o": [
 "Reviso mis gastos para encontrar el agujero",
 "Me arreglo con la tarjeta",
@@ -1093,7 +1093,7 @@
 },
 "wwyd_sosyal_hayat_02": {
 "es": {
-"p": "Te cansaste temprano en una juntada, pero tu pareja quiere quedarse. ¿Qué haces?",
+"p": "Te cansaste temprano en una reunión, pero tu pareja quiere quedarse. ¿Qué haces?",
 "o": [
 "Hablamos de volver por separado",
 "Me quedo un rato más",
@@ -1129,7 +1129,7 @@
 },
 "wwyd_sosyal_hayat_04": {
 "es": {
-"p": "Tus amigos quieren invitar a otra persona a la juntada. ¿Qué haces?",
+"p": "Tus amigos quieren invitar a otra persona a la reunión. ¿Qué haces?",
 "o": [
 "Me sumo a lo que diga el grupo",
 "Primero pregunto quién es",

@@ -1,0 +1,2214 @@
+{
+"di_balkon_kahvaltisi": {
+"es": {
+"t": "Un desayuno largo",
+"b": "Un sábado o domingo a la mañana, dejen los teléfonos en otro cuarto y desayunen sin apuro en el balcón o junto a la ventana. Cada uno trae algo sorpresa a la mesa."
+},
+"pt-BR": {
+"t": "Um café da manhã demorado",
+"b": "Numa manhã de fim de semana, deixem os celulares em outro cômodo e tomem café sem pressa na varanda ou perto da janela. Cada um traz uma surpresa pra mesa."
+},
+"de": {
+"t": "Ein langes Frühstück",
+"b": "Legt am Wochenendmorgen die Handys in ein anderes Zimmer und frühstückt ohne Eile auf dem Balkon oder am Fenster. Jeder bringt eine kleine Überraschung mit an den Tisch."
+},
+"fr": {
+"t": "Un long petit-déjeuner",
+"b": "Un matin de week-end, laissez vos téléphones dans une autre pièce et prenez votre temps au balcon ou près de la fenêtre. Chacun apporte une petite surprise à table."
+},
+"uk": {
+"t": "Довгий сніданок",
+"b": "Уранці у вихідний залиште телефони в іншій кімнаті й неспішно поснідайте на балконі чи біля вікна. Кожен приносить на стіл щось несподіване."
+}
+},
+"di_gun_batimi_yuruyusu": {
+"es": {
+"t": "Caminata al atardecer",
+"b": "Caminen hasta el lugar desde donde mejor se ve el atardecer. Al llegar, cuéntense algo que los haya sorprendido esta semana."
+},
+"pt-BR": {
+"t": "Caminhada ao pôr do sol",
+"b": "Caminhem até o lugar de onde o pôr do sol fica mais bonito. Chegando lá, contem um pro outro algo que surpreendeu vocês esta semana."
+},
+"de": {
+"t": "Spaziergang zum Sonnenuntergang",
+"b": "Geht zu dem Ort, an dem ihr den schönsten Sonnenuntergang seht. Erzählt euch dort, was euch diese Woche überrascht hat."
+},
+"fr": {
+"t": "Balade au coucher du soleil",
+"b": "Marchez jusqu'à l'endroit où le coucher de soleil est le plus beau. Une fois là-bas, racontez-vous une chose qui vous a surpris cette semaine."
+},
+"uk": {
+"t": "Прогулянка на заході сонця",
+"b": "Дійдіть до місця, звідки найкраще видно захід сонця. Там розкажіть одне одному, що вас здивувало цього тижня."
+}
+},
+"di_evde_sinema": {
+"es": {
+"t": "Noche de cine en casa",
+"b": "Propongan una película cada uno entre las que ya tienen a mano y tiren una moneda. Bajen las luces y saquen lo que haya para picar."
+},
+"pt-BR": {
+"t": "Cinema em casa",
+"b": "Cada um sugere um filme entre os que já têm disponíveis e decidam no cara ou coroa. Diminuam as luzes e tirem os petiscos do armário."
+},
+"de": {
+"t": "Kinoabend zu Hause",
+"b": "Schlagt jeweils einen Film vor, auf den ihr schon Zugriff habt, und werft eine Münze. Licht dimmen, Snacks raus."
+},
+"fr": {
+"t": "Soirée ciné à la maison",
+"b": "Proposez chacun un film parmi ceux que vous avez déjà et tirez à pile ou face. Baissez la lumière et sortez ce qu'il y a à grignoter."
+},
+"uk": {
+"t": "Кіновечір удома",
+"b": "Кожен пропонує фільм із тих, що вже є під рукою, — а далі кидаєте монетку. Приглушіть світло й дістаньте снеки, які є вдома."
+}
+},
+"di_yeni_tarif": {
+"es": {
+"t": "Una receta que nunca probaron",
+"b": "Elijan un plato que ninguno de los dos haya hecho y cocínenlo juntos. Salga como salga, pongan la mesa con cariño."
+},
+"pt-BR": {
+"t": "Uma receita inédita",
+"b": "Escolham um prato que nenhum dos dois fez antes e cozinhem juntos. Dê no que der, arrumem a mesa com carinho."
+},
+"de": {
+"t": "Ein neues Rezept",
+"b": "Sucht euch ein Gericht aus, das noch keiner von euch gekocht hat, und kocht es zusammen. Egal, wie es wird: Deckt den Tisch mit Liebe."
+},
+"fr": {
+"t": "Une recette jamais tentée",
+"b": "Choisissez un plat qu'aucun de vous n'a jamais cuisiné et préparez-le ensemble. Quel que soit le résultat, dressez une jolie table."
+},
+"uk": {
+"t": "Рецепт, який ви ще не пробували",
+"b": "Оберіть страву, яку ніхто з вас ще не готував, і приготуйте її разом. Хай там як вийде — накрийте стіл із любов'ю."
+}
+},
+"di_cocukluk_fotograflari": {
+"es": {
+"t": "Fotos de la infancia",
+"b": "Saquen sus fotos viejas y cuenten la historia detrás de cada una. Elijan la más graciosa y cuélguenla en algún lado."
+},
+"pt-BR": {
+"t": "Fotos de infância",
+"b": "Peguem as fotos antigas e contem a história de cada uma. Escolham a mais engraçada e pendurem em algum lugar."
+},
+"de": {
+"t": "Kinderfotos",
+"b": "Holt eure alten Fotos hervor und erzählt zu jedem die Geschichte. Sucht das lustigste aus und hängt es irgendwo auf."
+},
+"fr": {
+"t": "Photos d'enfance",
+"b": "Ressortez vos vieilles photos et racontez l'histoire de chacune. Choisissez la plus drôle et affichez-la quelque part."
+},
+"uk": {
+"t": "Дитячі фото",
+"b": "Дістаньте старі фотографії й розкажіть історію кожної. Найкумеднішу повісьте на видне місце."
+}
+},
+"di_bir_yil_sonra_mektup": {
+"es": {
+"t": "Una carta para dentro de un año",
+"b": "Escríbanse cartas a ustedes mismos dentro de un año. Guárdenlas en papel o en archivos separados y elijan juntos el día para abrirlas."
+},
+"pt-BR": {
+"t": "Uma carta pra daqui a um ano",
+"b": "Escrevam cartas pra vocês mesmos daqui a um ano. Guardem no papel ou em arquivos separados e escolham juntos o dia de abrir."
+},
+"de": {
+"t": "Ein Brief für nächstes Jahr",
+"b": "Schreibt Briefe an euch selbst in einem Jahr. Bewahrt sie auf Papier oder in getrennten Dateien auf und legt gemeinsam den Öffnungstag fest."
+},
+"fr": {
+"t": "Une lettre pour l'an prochain",
+"b": "Écrivez chacun une lettre à vous-même dans un an. Gardez-les sur papier ou dans des fichiers séparés et choisissez ensemble le jour de l'ouverture."
+},
+"uk": {
+"t": "Лист на наступний рік",
+"b": "Напишіть листи собі через рік. Збережіть їх на папері чи в окремих файлах і разом оберіть день, коли відкриєте."
+}
+},
+"di_yeni_semt": {
+"es": {
+"t": "Un barrio que no conocen",
+"b": "Vayan a una parte de la ciudad donde nunca estuvieron y doblen por calles al azar. Compren algo en la primera panadería que vean y compártanlo."
+},
+"pt-BR": {
+"t": "Um bairro desconhecido",
+"b": "Vão a uma parte da cidade onde nunca estiveram e virem em ruas aleatórias. Comprem algo na primeira padaria que encontrarem e dividam."
+},
+"de": {
+"t": "Ein unbekanntes Viertel",
+"b": "Fahrt in einen Teil der Stadt, in dem ihr noch nie wart, und biegt zufällig ab. Kauft beim ersten Bäcker etwas und teilt es."
+},
+"fr": {
+"t": "Un quartier inconnu",
+"b": "Allez dans un coin de la ville où vous n'êtes jamais allés et tournez au hasard. Achetez quelque chose dans la première boulangerie et partagez-le."
+},
+"uk": {
+"t": "Незнайомий район",
+"b": "Поїдьте в частину міста, де ще не бували, і звертайте на випадкові вулиці. Купіть щось у першій пекарні й поділіться."
+}
+},
+"di_park_piknigi": {
+"es": {
+"t": "Picnic en la plaza",
+"b": "Preparen algunos snacks simples y vayan a un parque cercano. No se olviden de un mazo de cartas."
+},
+"pt-BR": {
+"t": "Piquenique no parque",
+"b": "Preparem uns petiscos simples e vão a um parque perto. Não esqueçam um baralho."
+},
+"de": {
+"t": "Picknick im Park",
+"b": "Packt ein paar einfache Snacks ein und geht in einen Park in der Nähe. Ein Kartenspiel nicht vergessen."
+},
+"fr": {
+"t": "Pique-nique au parc",
+"b": "Préparez quelques en-cas simples et filez dans un parc voisin. N'oubliez pas un jeu de cartes."
+},
+"uk": {
+"t": "Пікнік у парку",
+"b": "Приготуйте кілька простих перекусів і йдіть до найближчого парку. Не забудьте колоду карт."
+}
+},
+"di_yildiz_izleme": {
+"es": {
+"t": "Mirar las estrellas",
+"b": "Aléjense un poco de las luces de la ciudad o busquen el rincón más oscuro posible. Una manta, algo caliente para tomar y el cielo alcanzan."
+},
+"pt-BR": {
+"t": "Olhar as estrelas",
+"b": "Afastem-se um pouco das luzes da cidade ou achem o canto mais escuro possível. Uma coberta, uma bebida quente e o céu bastam."
+},
+"de": {
+"t": "Sterne gucken",
+"b": "Fahrt ein Stück aus den Lichtern der Stadt hinaus oder sucht die dunkelste Ecke. Eine Decke, ein warmes Getränk und der Himmel reichen."
+},
+"fr": {
+"t": "Observer les étoiles",
+"b": "Éloignez-vous un peu des lumières de la ville ou trouvez le coin le plus sombre possible. Un plaid, une boisson chaude et le ciel suffisent."
+},
+"uk": {
+"t": "Дивитися на зорі",
+"b": "Від'їдьте трохи від міських вогнів або знайдіть найтемніший куточок. Плед, теплий напій і небо — більше нічого не треба."
+}
+},
+"di_muze_ya_da_sergi": {
+"es": {
+"t": "Un museo o una muestra",
+"b": "Busquen un museo o una exposición con entrada gratuita. Al salir, cada uno elige su obra favorita y explica por qué."
+},
+"pt-BR": {
+"t": "Um museu ou exposição",
+"b": "Procurem um museu ou exposição com entrada gratuita. Na saída, cada um escolhe a obra favorita e explica por quê."
+},
+"de": {
+"t": "Museum oder Ausstellung",
+"b": "Sucht ein Museum oder eine Ausstellung mit freiem Eintritt. Beim Rausgehen wählt jeder sein Lieblingswerk und erklärt, warum."
+},
+"fr": {
+"t": "Un musée ou une expo",
+"b": "Trouvez un musée ou une exposition gratuite. À la sortie, choisissez chacun votre œuvre préférée et dites pourquoi."
+},
+"uk": {
+"t": "Музей або виставка",
+"b": "Знайдіть музей чи виставку з безкоштовним входом. На виході кожен обирає улюблений твір і пояснює чому."
+}
+},
+"di_ortak_calma_listesi": {
+"es": {
+"t": "Una playlist de recuerdos",
+"b": "Armen una playlist compartida en la que cada canción sea un recuerdo. Escúchenla por turnos y cuenten las historias."
+},
+"pt-BR": {
+"t": "Uma playlist de lembranças",
+"b": "Montem uma playlist em que cada música seja uma lembrança. Ouçam se revezando e contem as histórias."
+},
+"de": {
+"t": "Eine Playlist voller Erinnerungen",
+"b": "Stellt eine gemeinsame Playlist zusammen, in der jeder Song zu einer Erinnerung gehört. Hört abwechselnd und erzählt die Geschichten dazu."
+},
+"fr": {
+"t": "Une playlist de souvenirs",
+"b": "Créez une playlist commune où chaque chanson est liée à un souvenir. Écoutez-la à tour de rôle en racontant les histoires."
+},
+"uk": {
+"t": "Плейлист спогадів",
+"b": "Складіть спільний плейлист, де кожна пісня — це спогад. Слухайте по черзі й розповідайте історії."
+}
+},
+"di_sorulu_yuruyus": {
+"es": {
+"t": "Caminata de preguntas",
+"b": "Salgan a caminar un rato. Por turnos, pregunten algo que les dé curiosidad. Las respuestas cortas valen; si la charla crece, alarguen el recorrido."
+},
+"pt-BR": {
+"t": "Caminhada de perguntas",
+"b": "Saiam pra uma caminhada curta. Revezem perguntando algo que dá curiosidade. Resposta curta vale; se a conversa render, estiquem o caminho."
+},
+"de": {
+"t": "Fragen-Spaziergang",
+"b": "Macht einen kurzen Spaziergang und stellt abwechselnd eine Frage, die euch interessiert. Kurze Antworten sind okay; wird das Gespräch länger, wird der Weg länger."
+},
+"fr": {
+"t": "Balade à questions",
+"b": "Partez pour une courte balade. Chacun à son tour pose une question qui l'intrigue. Les réponses courtes sont permises ; si la discussion s'étire, rallongez le trajet."
+},
+"uk": {
+"t": "Прогулянка із запитаннями",
+"b": "Вийдіть на коротку прогулянку. По черзі питайте те, що вам цікаво. Короткі відповіді — теж добре; якщо розмова затягнеться, подовжте маршрут."
+}
+},
+"di_mutfakta_dans": {
+"es": {
+"t": "Baile en la cocina",
+"b": "Pongan una canción que les guste mientras cocinan. Si hay lugar, bailen dos minutos en la cocina; no hace falta saber los pasos."
+},
+"pt-BR": {
+"t": "Dança na cozinha",
+"b": "Coloquem uma música que vocês gostam enquanto cozinham. Se tiver espaço, dancem dois minutinhos na cozinha; não precisa saber os passos."
+},
+"de": {
+"t": "Küchentanz",
+"b": "Macht beim Kochen ein Lied an, das ihr mögt. Wenn Platz ist, tanzt zwei Minuten in der Küche – Schritte kennen muss niemand."
+},
+"fr": {
+"t": "Danse en cuisine",
+"b": "Mettez une chanson que vous aimez en préparant à manger. S'il y a de la place, dansez deux minutes dans la cuisine ; pas besoin de connaître les pas."
+},
+"uk": {
+"t": "Танець на кухні",
+"b": "Увімкніть улюблену пісню, поки готуєте. Якщо є місце, потанцюйте дві хвилини просто на кухні — знати кроки не обов'язково."
+}
+},
+"di_kutu_oyunu_turnuvasi": {
+"es": {
+"t": "Torneo de juegos de mesa",
+"b": "Saquen los juegos que tengan y hagan un torneo de tres rondas. El que pierde elige el próximo juego."
+},
+"pt-BR": {
+"t": "Campeonato de jogos de tabuleiro",
+"b": "Tirem os jogos que vocês têm e façam um campeonato de três rodadas. Quem perder escolhe o próximo jogo."
+},
+"de": {
+"t": "Brettspielturnier",
+"b": "Holt eure Spiele raus und spielt ein Turnier über drei Runden. Wer verliert, sucht das nächste Spiel aus."
+},
+"fr": {
+"t": "Tournoi de jeux de société",
+"b": "Sortez vos jeux pour un tournoi en trois manches. Le perdant choisit le jeu suivant."
+},
+"uk": {
+"t": "Турнір настільних ігор",
+"b": "Дістаньте ігри, які є вдома, і влаштуйте турнір у три раунди. Хто програв — обирає наступну гру."
+}
+},
+"di_bisiklet_turu": {
+"es": {
+"t": "Paseo en bici",
+"b": "Con sus bicis o unas alquiladas, den una vuelta por la orilla o un parque. No se salten la parada para tomar algo."
+},
+"pt-BR": {
+"t": "Passeio de bike",
+"b": "Com suas bicicletas ou alugadas, deem uma volta pela orla ou por um parque. Não pulem a parada pra beber alguma coisa."
+},
+"de": {
+"t": "Radtour",
+"b": "Schnappt euch eure Räder oder leiht welche und fahrt am Wasser entlang oder durch einen Park. Die Getränkepause gehört dazu."
+},
+"fr": {
+"t": "Balade à vélo",
+"b": "Avec vos vélos ou en location, faites un tour le long de l'eau ou dans un parc. Ne zappez pas la pause boisson."
+},
+"uk": {
+"t": "Велопрогулянка",
+"b": "На своїх або орендованих велосипедах проїдьтеся набережною чи парком. Не пропускайте зупинку, щоб щось випити."
+}
+},
+"di_semt_pazari": {
+"es": {
+"t": "Una cena de feria",
+"b": "Vayan juntos a la feria del barrio el fin de semana y armen una cena solo con productos de estación."
+},
+"pt-BR": {
+"t": "Jantar da feira",
+"b": "Vão juntos à feira do bairro no fim de semana e façam um jantar só com produtos da estação."
+},
+"de": {
+"t": "Abendessen vom Wochenmarkt",
+"b": "Geht am Wochenende zusammen auf den Wochenmarkt und kocht ein Abendessen nur aus Saisonware."
+},
+"fr": {
+"t": "Un dîner du marché",
+"b": "Allez ensemble au marché du week-end et préparez un dîner uniquement avec des produits de saison."
+},
+"uk": {
+"t": "Вечеря з ринку",
+"b": "Сходіть разом на ринок у вихідні й приготуйте вечерю лише з сезонних продуктів."
+}
+},
+"di_uzaktan_ayni_yemek": {
+"es": {
+"t": "La misma cena, a distancia",
+"b": "Elijan la misma receta, cocínenla al mismo tiempo en videollamada y coman juntos."
+},
+"pt-BR": {
+"t": "O mesmo jantar, à distância",
+"b": "Escolham a mesma receita, cozinhem ao mesmo tempo numa chamada de vídeo e comam juntos."
+},
+"de": {
+"t": "Gleiches Abendessen, getrennt",
+"b": "Wählt dasselbe Rezept, kocht es gleichzeitig im Videocall und esst zusammen."
+},
+"fr": {
+"t": "Le même dîner, à distance",
+"b": "Choisissez la même recette, cuisinez-la en même temps en visio et mangez ensemble."
+},
+"uk": {
+"t": "Однакова вечеря на відстані",
+"b": "Оберіть один рецепт, готуйте одночасно по відеозв'язку й вечеряйте разом."
+}
+},
+"di_uzaktan_film": {
+"es": {
+"t": "Película sincronizada",
+"b": "Pongan la misma película en el mismo segundo y dejen abierta una llamada. Los comentarios están permitidos."
+},
+"pt-BR": {
+"t": "Filme sincronizado",
+"b": "Deem play no mesmo filme no mesmo segundo e deixem uma ligação aberta. Comentários liberados."
+},
+"de": {
+"t": "Synchroner Filmabend",
+"b": "Startet denselben Film in derselben Sekunde und lasst einen Anruf offen. Kommentare erwünscht."
+},
+"fr": {
+"t": "Film synchronisé",
+"b": "Lancez le même film à la même seconde et gardez un appel ouvert. Les commentaires sont les bienvenus."
+},
+"uk": {
+"t": "Синхронний кіновечір",
+"b": "Увімкніть один фільм в одну й ту саму секунду й не вимикайте дзвінок. Коментарі вітаються."
+}
+},
+"di_portre": {
+"es": {
+"t": "Retratos del otro",
+"b": "Busquen papel, lápices y diez minutos. Dibújense y muestren los retratos. Importa más qué detalle captaron que el parecido."
+},
+"pt-BR": {
+"t": "Retratos um do outro",
+"b": "Separem papel, lápis e dez minutos. Desenhem um ao outro e mostrem. O que importa é o detalhe que captaram, não a semelhança."
+},
+"de": {
+"t": "Portraits voneinander",
+"b": "Nehmt Papier, Stifte und zehn Minuten. Zeichnet euch gegenseitig und zeigt die Bilder. Wichtiger als die Ähnlichkeit ist das Detail, das ihr eingefangen habt."
+},
+"fr": {
+"t": "Portraits croisés",
+"b": "Prenez du papier, des crayons et dix minutes. Dessinez-vous mutuellement et montrez vos portraits. Parlez du détail saisi plutôt que de la ressemblance."
+},
+"uk": {
+"t": "Портрети одне одного",
+"b": "Візьміть папір, олівці й десять хвилин. Намалюйте одне одного й покажіть портрети. Головне — не схожість, а деталь, яку ви вловили."
+}
+},
+"di_ilk_otobus": {
+"es": {
+"t": "El primer autobús que pase",
+"b": "Elijan una línea de transporte y bájense en una parada que no conozcan. Revisen antes cómo volver y den una vuelta corta por ahí."
+},
+"pt-BR": {
+"t": "O primeiro ônibus que passar",
+"b": "Escolham uma linha de transporte e desçam num ponto que não conhecem. Vejam antes como voltar e deem uma voltinha por ali."
+},
+"de": {
+"t": "Der erste Bus, der kommt",
+"b": "Nehmt eine Linie und steigt an einer Haltestelle aus, an der ihr noch nie wart. Prüft vorher den Rückweg und dreht eine kleine Runde."
+},
+"fr": {
+"t": "Le premier bus qui passe",
+"b": "Choisissez une ligne et descendez à un arrêt inconnu. Vérifiez d'abord le retour, puis faites un petit tour dans le coin."
+},
+"uk": {
+"t": "Перший автобус, що приїде",
+"b": "Оберіть маршрут і вийдіть на зупинці, де ще не бували. Спершу перевірте дорогу назад, а потім коротко прогуляйтеся околицями."
+}
+},
+"di_gun_dogumu": {
+"es": {
+"t": "Café al amanecer",
+"b": "Pongan la alarma temprano, llenen un termo con mate, té o café y vayan a un lugar donde se vea salir el sol."
+},
+"pt-BR": {
+"t": "Café ao nascer do sol",
+"b": "Coloquem o despertador cedo, encham uma garrafa térmica com café ou chá e vão a um lugar de onde dá pra ver o sol nascer."
+},
+"de": {
+"t": "Kaffee zum Sonnenaufgang",
+"b": "Stellt den Wecker früh, füllt eine Thermoskanne mit Tee oder Kaffee und geht an einen Ort, von dem ihr den Sonnenaufgang seht."
+},
+"fr": {
+"t": "Café au lever du soleil",
+"b": "Réglez le réveil tôt, remplissez un thermos de thé ou de café et allez voir le soleil se lever."
+},
+"uk": {
+"t": "Кава на світанку",
+"b": "Поставте будильник раніше, налийте в термос чай чи каву й вирушайте туди, звідки видно схід сонця."
+}
+},
+"di_eski_mesajlar": {
+"es": {
+"t": "Nuestros mensajes viejos",
+"b": "Vuelvan hasta sus primeros mensajes y lean en voz alta sus charlas favoritas. Ponerse colorado está permitido."
+},
+"pt-BR": {
+"t": "Nossas mensagens antigas",
+"b": "Voltem até as primeiras mensagens e leiam em voz alta as conversas favoritas. Ficar vermelho é permitido."
+},
+"de": {
+"t": "Unsere alten Nachrichten",
+"b": "Scrollt zurück bis zu euren ersten Nachrichten und lest eure Lieblingsgespräche laut vor. Rot werden erlaubt."
+},
+"fr": {
+"t": "Nos vieux messages",
+"b": "Remontez jusqu'à vos premiers échanges et lisez à voix haute vos conversations préférées. Rougir est autorisé."
+},
+"uk": {
+"t": "Наші старі повідомлення",
+"b": "Прогорніть до перших повідомлень і прочитайте вголос улюблені розмови. Червоніти дозволено."
+}
+},
+"di_kitap_secimi": {
+"es": {
+"t": "Elijan un libro para el otro",
+"b": "Vayan a una librería de usados o común y, en quince minutos, elijan un libro para el otro. Léanse la primera página ahí mismo."
+},
+"pt-BR": {
+"t": "Escolham um livro um pro outro",
+"b": "Vão a um sebo ou livraria e, em quinze minutos, escolham um livro um pro outro. Leiam a primeira página ali mesmo."
+},
+"de": {
+"t": "Ein Buch füreinander",
+"b": "Geht in ein Antiquariat oder eine Buchhandlung und sucht in fünfzehn Minuten ein Buch füreinander aus. Lest euch gleich dort die erste Seite vor."
+},
+"fr": {
+"t": "Un livre l'un pour l'autre",
+"b": "Allez chez un bouquiniste ou en librairie et choisissez en quinze minutes un livre pour l'autre. Lisez-vous la première page sur place."
+},
+"uk": {
+"t": "Книжка одне для одного",
+"b": "Зайдіть у букіністичну чи звичайну книгарню й за п'ятнадцять хвилин оберіть одне одному по книжці. Прочитайте першу сторінку просто там."
+}
+},
+"di_salonda_kamp": {
+"es": {
+"t": "Campamento en el living",
+"b": "Armen una carpa con almohadas y mantas en el living, apaguen las luces y cuenten historias con una linterna."
+},
+"pt-BR": {
+"t": "Acampamento na sala",
+"b": "Montem uma cabana com almofadas e cobertas na sala, apaguem as luzes e contem histórias com uma lanterna."
+},
+"de": {
+"t": "Camping im Wohnzimmer",
+"b": "Baut aus Kissen und Decken ein Zelt im Wohnzimmer, macht das Licht aus und erzählt euch Geschichten mit der Taschenlampe."
+},
+"fr": {
+"t": "Camping au salon",
+"b": "Construisez une tente avec des coussins et des plaids dans le salon, éteignez la lumière et racontez des histoires à la lampe torche."
+},
+"uk": {
+"t": "Кемпінг у вітальні",
+"b": "Зробіть намет із подушок і пледів, вимкніть світло й розповідайте історії з ліхтариком."
+}
+},
+"di_sokak_hayvanlari": {
+"es": {
+"t": "Un día para los animales de la calle",
+"b": "Preparen comida y agua para los gatos y perros del barrio y repártanlas juntos."
+},
+"pt-BR": {
+"t": "Um dia pros bichinhos de rua",
+"b": "Preparem ração e potes de água pros gatos e cachorros do bairro e distribuam juntos."
+},
+"de": {
+"t": "Ein Tag für Straßentiere",
+"b": "Bereitet Futter- und Wassernäpfe für die Katzen und Hunde in eurer Nachbarschaft vor und verteilt sie zusammen."
+},
+"fr": {
+"t": "Une journée pour les animaux des rues",
+"b": "Préparez de la nourriture et de l'eau pour les chats et chiens du quartier et distribuez-les ensemble."
+},
+"uk": {
+"t": "День для вуличних тварин",
+"b": "Приготуйте корм і воду для котів і собак вашого району й рознесіть їх разом."
+}
+},
+"di_sokak_lezzetleri": {
+"es": {
+"t": "Tour de comida callejera",
+"b": "Dediquen una noche a la comida callejera: cada uno elige una parada, tres como máximo."
+},
+"pt-BR": {
+"t": "Rolê de comida de rua",
+"b": "Dediquem uma noite à comida de rua: cada um escolhe uma parada, no máximo três."
+},
+"de": {
+"t": "Streetfood-Tour",
+"b": "Widmet einen Abend dem Streetfood: Jeder sucht einen Stopp aus, höchstens drei."
+},
+"fr": {
+"t": "Tournée street food",
+"b": "Consacrez une soirée à la street food : chacun choisit une étape, trois au maximum."
+},
+"uk": {
+"t": "Тур вуличною їжею",
+"b": "Присвятіть вечір вуличній їжі: кожен обирає одну зупинку, максимум три."
+}
+},
+"di_tadim_sofrasi": {
+"es": {
+"t": "Noche de degustación en casa",
+"b": "Compren cinco quesos, aceitunas o chocolates distintos. Pruébenlos con los ojos vendados y adivinen."
+},
+"pt-BR": {
+"t": "Degustação em casa",
+"b": "Comprem cinco queijos, azeitonas ou chocolates diferentes. Provem de olhos vendados e façam o outro adivinhar."
+},
+"de": {
+"t": "Verkostung zu Hause",
+"b": "Besorgt fünf verschiedene Käse, Oliven oder Schokoladen. Probiert mit verbundenen Augen und lasst den anderen raten."
+},
+"fr": {
+"t": "Dégustation à la maison",
+"b": "Prenez cinq fromages, olives ou chocolats différents. Goûtez les yeux bandés et faites deviner l'autre."
+},
+"uk": {
+"t": "Дегустація вдома",
+"b": "Купіть п'ять різних сирів, оливок чи шоколадок. Куштуйте із зав'язаними очима й вгадуйте."
+}
+},
+"di_seramik_atolyesi": {
+"es": {
+"t": "Taller de cerámica",
+"b": "Anótense juntos en un taller de cerámica y hagan una taza para el otro."
+},
+"pt-BR": {
+"t": "Oficina de cerâmica",
+"b": "Participem juntos de uma oficina de cerâmica e façam uma xícara um pro outro."
+},
+"de": {
+"t": "Töpferkurs",
+"b": "Besucht zusammen einen Töpferkurs und macht füreinander je eine Tasse."
+},
+"fr": {
+"t": "Atelier poterie",
+"b": "Inscrivez-vous ensemble à un atelier de céramique et façonnez une tasse l'un pour l'autre."
+},
+"uk": {
+"t": "Майстерка з кераміки",
+"b": "Сходіть разом на майстер-клас із кераміки й зробіть одне одному по чашці."
+}
+},
+"di_dans_dersi": {
+"es": {
+"t": "Una clase de baile de prueba",
+"b": "Vayan a una clase de prueba de un baile que no conozcan: salsa, tango o folclore."
+},
+"pt-BR": {
+"t": "Uma aula experimental de dança",
+"b": "Vão a uma aula experimental de uma dança que não conhecem: forró, samba de gafieira ou tango."
+},
+"de": {
+"t": "Eine Probestunde Tanzen",
+"b": "Geht zu einer Probestunde in einem Tanz, den ihr noch nicht könnt: Salsa, Tango oder Swing."
+},
+"fr": {
+"t": "Un cours de danse d'essai",
+"b": "Essayez un cours d'une danse que vous ne connaissez pas : salsa, tango ou rock."
+},
+"uk": {
+"t": "Пробний урок танців",
+"b": "Сходіть на пробне заняття танцю, якого не знаєте: сальса, танго чи свінг."
+},
+"en": {
+"t": "A trial dance class",
+"b": "Go to a trial class for a dance you've never tried: salsa, tango or swing."
+}
+},
+"di_kucuk_konser": {
+"es": {
+"t": "Un recital chico",
+"b": "Vayan a ver a una banda que no conocen en un lugar chico. Vuelvan a casa con una canción que descubrieron juntos."
+},
+"pt-BR": {
+"t": "Um show pequeno",
+"b": "Vão ver uma banda desconhecida numa casa pequena. Voltem com uma música que descobriram juntos."
+},
+"de": {
+"t": "Ein kleines Konzert",
+"b": "Seht euch in einem kleinen Club eine Band an, die ihr nicht kennt. Kommt mit einem Song nach Hause, den ihr zusammen entdeckt habt."
+},
+"fr": {
+"t": "Un petit concert",
+"b": "Allez voir un groupe inconnu dans une petite salle. Rentrez avec une chanson découverte ensemble."
+},
+"uk": {
+"t": "Невеликий концерт",
+"b": "Сходіть у маленький клуб на гурт, якого не знаєте. Поверніться додому з піснею, яку відкрили разом."
+}
+},
+"di_yemek_atolyesi": {
+"es": {
+"t": "Clase de cocina",
+"b": "Hagan una clase de cocina de un día y, una semana después, repitan la receta en casa, solos los dos."
+},
+"pt-BR": {
+"t": "Aula de culinária",
+"b": "Façam uma aula de culinária de um dia e, uma semana depois, refaçam a receita em casa, só vocês dois."
+},
+"de": {
+"t": "Kochkurs",
+"b": "Macht einen eintägigen Kochkurs und kocht das Rezept eine Woche später zu zweit zu Hause nach."
+},
+"fr": {
+"t": "Cours de cuisine",
+"b": "Suivez un cours de cuisine d'une journée, puis refaites la recette à la maison en tête-à-tête une semaine plus tard."
+},
+"uk": {
+"t": "Кулінарний майстер-клас",
+"b": "Сходіть на одноденний кулінарний курс, а за тиждень повторіть рецепт удома вдвох."
+}
+},
+"di_gunubirlik_kacamak": {
+"es": {
+"t": "Una escapada de un día",
+"b": "Vayan a un pueblo a una o dos horas. Sin plan: un desayuno local, una caminata corta y mucha charla a la vuelta."
+},
+"pt-BR": {
+"t": "Bate-volta",
+"b": "Vão a uma cidadezinha a uma ou duas horas. Sem plano: um café da manhã local, uma caminhada curta e muita conversa na volta."
+},
+"de": {
+"t": "Ein Tagesausflug",
+"b": "Fahrt in einen Ort ein, zwei Stunden entfernt. Ohne Plan: ein regionales Frühstück, ein kurzer Spaziergang und viel Gespräch auf der Rückfahrt."
+},
+"fr": {
+"t": "Une escapade d'un jour",
+"b": "Partez dans une petite ville à une ou deux heures. Sans plan : un petit-déjeuner local, une courte balade et beaucoup de discussion au retour."
+},
+"uk": {
+"t": "Одноденна втеча",
+"b": "Поїдьте в містечко за годину-дві. Без плану: місцевий сніданок, коротка прогулянка й багато розмов дорогою назад."
+}
+},
+"di_tiyatro": {
+"es": {
+"t": "Noche de teatro",
+"b": "Saquen entradas para una obra de la que no sepan nada. Al salir, discutan su frase favorita."
+},
+"pt-BR": {
+"t": "Noite de teatro",
+"b": "Comprem ingressos pra uma peça de que não sabem nada. Na saída, debatam a fala favorita."
+},
+"de": {
+"t": "Theaterabend",
+"b": "Kauft Karten für ein Stück, über das ihr nichts wisst. Diskutiert danach euren Lieblingssatz."
+},
+"fr": {
+"t": "Soirée théâtre",
+"b": "Prenez des places pour une pièce dont vous ne savez rien. En sortant, débattez de votre réplique préférée."
+},
+"uk": {
+"t": "Вечір у театрі",
+"b": "Купіть квитки на виставу, про яку нічого не знаєте. Після неї обговоріть улюблену репліку."
+}
+},
+"di_sahilde_kahvalti": {
+"es": {
+"t": "Desayuno junto al agua",
+"b": "Un termo, medialunas, queso y tomate: bajen temprano a la orilla y desayunen mirando el paisaje."
+},
+"pt-BR": {
+"t": "Café da manhã perto da água",
+"b": "Garrafa térmica, pão de queijo e frutas: desçam cedo pra beira da água e tomem café de frente pra paisagem."
+},
+"de": {
+"t": "Frühstück am Wasser",
+"b": "Thermoskanne, Brezeln, Käse und Tomaten: Geht früh ans Wasser und frühstückt mit Blick."
+},
+"fr": {
+"t": "Petit-déjeuner au bord de l'eau",
+"b": "Un thermos, des croissants, du fromage et des tomates : descendez tôt au bord de l'eau et petit-déjeunez face à la vue."
+},
+"uk": {
+"t": "Сніданок біля води",
+"b": "Термос, бублики, сир і помідори: вийдіть рано до води й поснідайте з краєвидом."
+},
+"en": {
+"t": "Breakfast by the water",
+"b": "A thermos, some bagels or pastries, cheese and tomatoes: head to the water early and have breakfast facing the view."
+}
+},
+"di_tanistiginiz_yer": {
+"es": {
+"t": "Volver adonde se conocieron",
+"b": "Si pueden, vuelvan al lugar donde se conocieron y cuenten la historia. Si están lejos, ábranlo en un mapa o charlen sobre una foto de ese día."
+},
+"pt-BR": {
+"t": "De volta ao lugar onde se conheceram",
+"b": "Se der, voltem ao lugar onde se conheceram e contem a história. Se estiverem longe, abram no mapa ou conversem sobre uma foto daquele dia."
+},
+"de": {
+"t": "Zurück an den Ort des Kennenlernens",
+"b": "Geht, wenn möglich, dorthin zurück, wo ihr euch kennengelernt habt, und erzählt die Geschichte. Getrennt? Öffnet den Ort auf einer Karte oder sprecht über ein Foto von damals."
+},
+"fr": {
+"t": "Retour au lieu de la rencontre",
+"b": "Si possible, retournez là où vous vous êtes rencontrés et racontez l'histoire. À distance, ouvrez l'endroit sur une carte ou parlez autour d'une photo de ce jour-là."
+},
+"uk": {
+"t": "Там, де ви познайомилися",
+"b": "Якщо можете, поверніться туди, де познайомилися, і розкажіть історію. Якщо ви далеко — відкрийте місце на мапі або поговоріть над фото з того дня."
+}
+},
+"di_zaman_kapsulu": {
+"es": {
+"t": "Cápsula del tiempo",
+"b": "Llenen una caja con cositas de este año, entradas y notas para el otro. Guárdenla para abrirla dentro de cinco años."
+},
+"pt-BR": {
+"t": "Cápsula do tempo",
+"b": "Encham uma caixa com coisinhas deste ano, ingressos e bilhetes um pro outro. Guardem pra abrir daqui a cinco anos."
+},
+"de": {
+"t": "Zeitkapsel",
+"b": "Füllt eine Kiste mit Kleinigkeiten aus diesem Jahr, Eintrittskarten und Zetteln füreinander. Öffnet sie in fünf Jahren."
+},
+"fr": {
+"t": "Capsule temporelle",
+"b": "Remplissez une boîte de petites choses de cette année, de billets et de mots l'un pour l'autre. Rangez-la pour l'ouvrir dans cinq ans."
+},
+"uk": {
+"t": "Капсула часу",
+"b": "Складіть у коробку дрібнички цього року, квитки й записки одне одному. Сховайте її й відкрийте через п'ять років."
+}
+},
+"di_uzaktan_surpriz_kutu": {
+"es": {
+"t": "Una caja sorpresa a distancia",
+"b": "Primero acuerden un buen día de entrega. Preparen un paquetito: un snack favorito y una nota alcanzan. Llámense mientras lo abren o compartan una foto."
+},
+"pt-BR": {
+"t": "Uma caixa surpresa à distância",
+"b": "Combinem antes um bom dia de entrega. Preparem um pacotinho: um petisco favorito e um bilhete bastam. Liguem enquanto abrem ou mandem uma foto."
+},
+"de": {
+"t": "Überraschungspaket aus der Ferne",
+"b": "Vereinbart zuerst einen passenden Liefertag. Packt ein kleines Paket: ein Lieblingssnack und ein Zettel reichen. Telefoniert beim Auspacken oder schickt ein Foto."
+},
+"fr": {
+"t": "Une boîte surprise à distance",
+"b": "Convenez d'abord d'un jour de livraison. Préparez un petit colis : un en-cas préféré et un mot suffisent. Appelez-vous à l'ouverture ou partagez une photo."
+},
+"uk": {
+"t": "Коробка-сюрприз здалеку",
+"b": "Спершу домовтеся про зручний день доставки. Зберіть невелику посилку: улюблений снек і записка — досить. Подзвоніть, коли відкриватимете, або поділіться фото."
+}
+},
+"di_sanal_sehir_turu": {
+"es": {
+"t": "Tour virtual por la ciudad",
+"b": "Usen la vista de calle de un mapa para mostrarse sus ciudades: sus rincones favoritos, las calles donde crecieron."
+},
+"pt-BR": {
+"t": "Tour virtual pela cidade",
+"b": "Usem o modo rua de um mapa pra mostrar as cidades de vocês: os cantinhos favoritos, as ruas onde cresceram."
+},
+"de": {
+"t": "Virtuelle Stadtführung",
+"b": "Zeigt euch mit der Street-View-Ansicht einer Karte eure Städte: Lieblingsecken, die Straßen eurer Kindheit."
+},
+"fr": {
+"t": "Visite virtuelle",
+"b": "Avec la vue de rue d'une carte, faites-vous visiter vos villes : vos coins préférés, les rues où vous avez grandi."
+},
+"uk": {
+"t": "Віртуальна екскурсія містом",
+"b": "За допомогою панорам вулиць на мапі покажіть одне одному свої міста: улюблені куточки, вулиці дитинства."
+}
+},
+"di_bir_gece_kamp": {
+"es": {
+"t": "Una noche de campamento",
+"b": "Si tienen equipo, planeen una noche en un camping cercano. Revisen transporte y costos y, tomando algo, compartan el momento más gracioso del día."
+},
+"pt-BR": {
+"t": "Uma noite de camping",
+"b": "Se tiverem equipamento, planejem uma noite num camping perto. Vejam transporte e custos e, com uma bebida, contem o momento mais engraçado do dia."
+},
+"de": {
+"t": "Eine Nacht Camping",
+"b": "Wenn ihr Ausrüstung habt, plant eine Nacht auf einem Campingplatz in der Nähe. Klärt Anfahrt und Kosten und erzählt euch bei einem Getränk den lustigsten Moment des Tages."
+},
+"fr": {
+"t": "Une nuit en camping",
+"b": "Si vous avez le matériel, prévoyez une nuit dans un camping proche. Vérifiez le trajet et les tarifs, puis partagez autour d'un verre le moment le plus drôle de la journée."
+},
+"uk": {
+"t": "Ніч у наметі",
+"b": "Якщо є спорядження, сплануйте ніч у кемпінгу поблизу. Перевірте дорогу й вартість, а ввечері за напоєм поділіться найкумеднішим моментом дня."
+}
+},
+"di_fotograf_avi": {
+"es": {
+"t": "Caza de fotos",
+"b": "Dense cinco cosas para encontrar: una puerta roja, un cartel viejo, un gato dormido… El que termine primero elige la cena."
+},
+"pt-BR": {
+"t": "Caça às fotos",
+"b": "Deem um pro outro cinco coisas pra achar: uma porta vermelha, uma placa antiga, um gato dormindo… Quem terminar primeiro escolhe o jantar."
+},
+"de": {
+"t": "Fotojagd",
+"b": "Gebt euch gegenseitig fünf Dinge zum Finden: eine rote Tür, ein altes Schild, eine schlafende Katze… Wer zuerst fertig ist, sucht das Abendessen aus."
+},
+"fr": {
+"t": "Chasse aux photos",
+"b": "Donnez-vous cinq choses à trouver : une porte rouge, une vieille enseigne, un chat endormi… Le premier qui a fini choisit le dîner."
+},
+"uk": {
+"t": "Фотополювання",
+"b": "Задайте одне одному п'ять речей для пошуку: червоні двері, стара вивіска, сплячий кіт… Хто впорається першим, обирає вечерю."
+}
+},
+"di_evde_bakim_gunu": {
+"es": {
+"t": "Noche de mimos en casa",
+"b": "Mascarillas, baño de pies y una playlist tranquila: conviertan la casa en un lugar para relajarse por una noche."
+},
+"pt-BR": {
+"t": "Noite de autocuidado em casa",
+"b": "Máscara facial, escalda-pés e uma playlist calma: transformem a casa num spa por uma noite."
+},
+"de": {
+"t": "Wohlfühlabend zu Hause",
+"b": "Gesichtsmasken, Fußbad und eine ruhige Playlist: Macht eure Wohnung für einen Abend zum Ort der Entspannung."
+},
+"fr": {
+"t": "Soirée cocooning",
+"b": "Masques, bain de pieds et playlist douce : transformez la maison en lieu de détente le temps d'une soirée."
+},
+"uk": {
+"t": "Вечір турботи вдома",
+"b": "Маски для обличчя, ванночка для ніг і спокійний плейлист — перетворіть дім на місце відпочинку на один вечір."
+}
+},
+"di_bitki_buyutun": {
+"es": {
+"t": "Cultiven una planta juntos",
+"b": "Consigan una maceta, tierra y semillas; plántenlas juntos y pónganle nombre. Anoten los turnos de riego en una tablita."
+},
+"pt-BR": {
+"t": "Cultivem uma planta juntos",
+"b": "Arranjem um vaso, terra e sementes; plantem juntos e deem um nome. Anotem os turnos de rega numa tabelinha."
+},
+"de": {
+"t": "Gemeinsam eine Pflanze ziehen",
+"b": "Besorgt einen Topf, Erde und Samen, pflanzt sie zusammen und gebt ihr einen Namen. Tragt die Gießtage in eine kleine Liste ein."
+},
+"fr": {
+"t": "Faire pousser une plante",
+"b": "Prenez un pot, du terreau et des graines ; plantez-les ensemble et donnez-lui un nom. Notez les tours d'arrosage sur un petit tableau."
+},
+"uk": {
+"t": "Виростіть рослину разом",
+"b": "Візьміть горщик, землю й насіння, посадіть разом і дайте рослині ім'я. Розпишіть черговість поливу в маленькій табличці."
+}
+},
+"di_ev_yapimi_pizza": {
+"es": {
+"t": "Noche de pizza casera",
+"b": "Amasen juntos y que cada uno arme su mitad como quiera. Cuando salga del horno, intercambien mitades."
+},
+"pt-BR": {
+"t": "Noite de pizza caseira",
+"b": "Sovem a massa juntos e cada um monta sua metade do jeito que quiser. Quando sair do forno, troquem as metades."
+},
+"de": {
+"t": "Pizza selbst gemacht",
+"b": "Knetet den Teig zusammen und belegt jeder seine Hälfte nach Lust und Laune. Wenn sie fertig ist, tauscht die Hälften."
+},
+"fr": {
+"t": "Soirée pizza maison",
+"b": "Pétrissez la pâte ensemble, puis garnissez chacun votre moitié à votre façon. Une fois cuite, échangez les moitiés."
+},
+"uk": {
+"t": "Вечір домашньої піци",
+"b": "Замісіть тісто разом, а начинку кожен викладає на свою половину як хоче. Коли спечеться — поміняйтеся половинками."
+}
+},
+"di_yapboz_aksami": {
+"es": {
+"t": "Noche de rompecabezas",
+"b": "Abran un rompecabezas de mil piezas y preparen un té. Si no lo terminan, déjenlo en la mesa y sigan otra noche."
+},
+"pt-BR": {
+"t": "Noite de quebra-cabeça",
+"b": "Abram um quebra-cabeça de mil peças e façam um chá. Se não terminarem, deixem na mesa e continuem outra noite."
+},
+"de": {
+"t": "Puzzleabend",
+"b": "Öffnet ein Tausend-Teile-Puzzle und kocht Tee. Wenn es nicht fertig wird, bleibt es liegen und ihr macht an einem anderen Abend weiter."
+},
+"fr": {
+"t": "Soirée puzzle",
+"b": "Ouvrez un puzzle de mille pièces et préparez du thé. S'il n'est pas fini, laissez-le sur la table et continuez un autre soir."
+},
+"uk": {
+"t": "Вечір пазлів",
+"b": "Відкрийте пазл на тисячу деталей і заваріть чай. Не встигли — залиште на столі й продовжте іншим вечором."
+}
+},
+"di_soru_kavanozu": {
+"es": {
+"t": "Un frasco de preguntas",
+"b": "Cada uno pone diez preguntas en su frasco. En la cena o en una llamada, saquen una por turno y pregúntense."
+},
+"pt-BR": {
+"t": "Um pote de perguntas",
+"b": "Cada um coloca dez perguntas no seu pote. No jantar ou numa ligação, tirem uma de cada vez e perguntem um pro outro."
+},
+"de": {
+"t": "Ein Glas voller Fragen",
+"b": "Jeder steckt zehn Fragen in sein Glas. Beim Essen oder am Telefon zieht ihr abwechselnd eine und stellt sie euch."
+},
+"fr": {
+"t": "Un bocal à questions",
+"b": "Glissez chacun dix questions dans votre bocal. Au dîner ou au téléphone, tirez-en une à tour de rôle et posez-la."
+},
+"uk": {
+"t": "Баночка з питаннями",
+"b": "Кожен кладе в свою баночку десять запитань. За вечерею чи під час дзвінка по черзі витягайте по одному й питайте."
+}
+},
+"di_tatli_yarismasi": {
+"es": {
+"t": "Concurso de postres",
+"b": "Con los mismos ingredientes, cada uno hace un postre distinto. No se juzguen ustedes: que prueben un amigo o un vecino."
+},
+"pt-BR": {
+"t": "Competição de sobremesa",
+"b": "Com os mesmos ingredientes, cada um faz uma sobremesa diferente. Não julguem vocês: deixem um amigo ou vizinho provar."
+},
+"de": {
+"t": "Dessert-Wettbewerb",
+"b": "Mit denselben Zutaten macht jeder ein anderes Dessert. Bewertet nicht selbst: Lasst eine Freundin oder einen Nachbarn probieren."
+},
+"fr": {
+"t": "Concours de desserts",
+"b": "Avec les mêmes ingrédients, préparez chacun un dessert différent. Ne jugez pas vous-mêmes : faites goûter un ami ou un voisin."
+},
+"uk": {
+"t": "Конкурс десертів",
+"b": "З однакових продуктів кожен готує свій десерт. Не судіть самі — дайте покуштувати другові чи сусідові."
+}
+},
+"di_gece_yuruyusu": {
+"es": {
+"t": "Caminata nocturna",
+"b": "Después de cenar, cuando la ciudad se calma, salgan a caminar un rato. En el camino, invéntense las vidas detrás de las ventanas iluminadas."
+},
+"pt-BR": {
+"t": "Caminhada noturna",
+"b": "Depois do jantar, quando a cidade acalma, saiam pra uma caminhada curta. No caminho, inventem as vidas por trás das janelas acesas."
+},
+"de": {
+"t": "Nachtspaziergang",
+"b": "Wenn die Stadt nach dem Abendessen ruhiger wird, macht einen kurzen Spaziergang. Erfindet unterwegs die Leben hinter den erleuchteten Fenstern."
+},
+"fr": {
+"t": "Balade nocturne",
+"b": "Après le dîner, quand la ville s'apaise, faites une courte balade. En chemin, inventez les vies derrière les fenêtres allumées."
+},
+"uk": {
+"t": "Нічна прогулянка",
+"b": "Після вечері, коли місто затихає, вийдіть ненадовго пройтися. Дорогою вигадуйте життя за освітленими вікнами."
+}
+},
+"di_ayni_kitap": {
+"es": {
+"t": "Leer el mismo libro",
+"b": "Elijan un libro corto que los dos tengan o puedan pedir prestado. Compartan una frase después de cada capítulo; no hace falta leer al mismo ritmo."
+},
+"pt-BR": {
+"t": "Ler o mesmo livro",
+"b": "Escolham um livro curto que os dois tenham ou possam pegar emprestado. Compartilhem uma frase depois de cada capítulo; não precisam ler no mesmo ritmo."
+},
+"de": {
+"t": "Dasselbe Buch lesen",
+"b": "Wählt ein kurzes Buch, das ihr beide habt oder ausleihen könnt. Teilt nach jedem Kapitel einen Satz; ihr müsst nicht gleich schnell lesen."
+},
+"fr": {
+"t": "Lire le même livre",
+"b": "Choisissez un livre court que vous avez tous les deux ou que vous pouvez emprunter. Partagez une phrase après chaque chapitre ; pas besoin de lire au même rythme."
+},
+"uk": {
+"t": "Читати ту саму книжку",
+"b": "Оберіть коротку книжку, яка є в обох або яку можна позичити. Після кожного розділу діліться однією цитатою; читати в одному темпі не обов'язково."
+}
+},
+"di_birlikte_antrenman": {
+"es": {
+"t": "Entrenar juntos",
+"b": "Hagan veinte minutos de ejercicio: uno elige los movimientos y el otro controla el tiempo. A mitad, cambien."
+},
+"pt-BR": {
+"t": "Treinar juntos",
+"b": "Façam vinte minutos de treino: um escolhe os exercícios e o outro marca o tempo. Na metade, invertam."
+},
+"de": {
+"t": "Zusammen trainieren",
+"b": "Macht zwanzig Minuten Workout: Einer wählt die Übungen, der andere stoppt die Zeit. Zur Halbzeit wechseln."
+},
+"fr": {
+"t": "S'entraîner ensemble",
+"b": "Faites vingt minutes de sport : l'un choisit les mouvements, l'autre gère le chrono. À mi-parcours, échangez."
+},
+"uk": {
+"t": "Тренування вдвох",
+"b": "Зробіть двадцятихвилинне тренування: один обирає вправи, другий стежить за часом. На половині поміняйтеся."
+}
+},
+"di_kagit_mektup": {
+"es": {
+"t": "Una carta por correo",
+"b": "Aunque vivan en la misma ciudad, mándense una carta corta por correo. Metan una pequeña sorpresa en el sobre."
+},
+"pt-BR": {
+"t": "Uma carta pelo correio",
+"b": "Mesmo morando na mesma cidade, mandem uma cartinha um pro outro pelo correio. Coloquem uma pequena surpresa no envelope."
+},
+"de": {
+"t": "Ein Brief per Post",
+"b": "Auch wenn ihr in derselben Stadt wohnt, schickt euch einen kurzen Brief per Post. Steckt eine kleine Überraschung in den Umschlag."
+},
+"fr": {
+"t": "Une lettre par la poste",
+"b": "Même si vous habitez la même ville, envoyez-vous une courte lettre par la poste. Glissez une petite surprise dans l'enveloppe."
+},
+"uk": {
+"t": "Лист поштою",
+"b": "Навіть якщо живете в одному місті, надішліть одне одному короткий лист поштою. Покладіть у конверт маленький сюрприз."
+}
+},
+"di_doga_yuruyusu": {
+"es": {
+"t": "Una caminata por la naturaleza",
+"b": "Hagan una caminata de medio día por un sendero cerca de la ciudad. Lleven sándwiches, agua y un termo, y paren en algún lugar con vista."
+},
+"pt-BR": {
+"t": "Uma trilha",
+"b": "Façam uma trilha de meio dia perto da cidade. Levem sanduíches, água e uma garrafa térmica, e parem num lugar com vista."
+},
+"de": {
+"t": "Eine Wanderung",
+"b": "Macht eine halbtägige Wanderung auf einem Weg nahe der Stadt. Nehmt Brote, Wasser und eine Thermoskanne Tee mit und pausiert an einem Aussichtspunkt."
+},
+"fr": {
+"t": "Une randonnée",
+"b": "Faites une randonnée d'une demi-journée près de la ville. Emportez des sandwichs, de l'eau et un thermos de thé, et arrêtez-vous avec vue."
+},
+"uk": {
+"t": "Похід на природу",
+"b": "Пройдіть стежкою біля міста за пів дня. Візьміть канапки, воду й термос із чаєм і зупиніться там, де гарний краєвид."
+}
+},
+"di_evde_karaoke": {
+"es": {
+"t": "Karaoke en casa",
+"b": "Pongan las letras en una pantalla y canten por turnos las canciones que más vergüenza les dan. Sin puntajes, con muchos aplausos."
+},
+"pt-BR": {
+"t": "Karaokê em casa",
+"b": "Coloquem as letras numa tela e cantem, revezando, as músicas que mais dão vergonha. Sem nota, com muito aplauso."
+},
+"de": {
+"t": "Karaoke zu Hause",
+"b": "Holt die Songtexte auf einen Bildschirm und singt abwechselnd die Lieder, die euch am peinlichsten sind. Keine Punkte, viel Applaus."
+},
+"fr": {
+"t": "Karaoké à la maison",
+"b": "Affichez les paroles sur un écran et chantez à tour de rôle les chansons qui vous font le plus honte. Pas de notes, beaucoup d'applaudissements."
+},
+"uk": {
+"t": "Караоке вдома",
+"b": "Виведіть тексти на екран і по черзі співайте пісні, яких найбільше соромитеся. Без балів, зате з оплесками."
+}
+},
+"di_uzaktan_sabah_kahvesi": {
+"es": {
+"t": "Café de la mañana, a distancia",
+"b": "Llámense a una hora de la mañana que les sirva a los dos. Hablen de sus planes tomando algo en casa; con cinco minutos alcanza."
+},
+"pt-BR": {
+"t": "Café da manhã à distância",
+"b": "Liguem num horário de manhã bom pros dois. Conversem sobre os planos tomando um café em casa; cinco minutos bastam."
+},
+"de": {
+"t": "Morgenkaffee aus der Ferne",
+"b": "Telefoniert zu einer Morgenzeit, die für beide passt. Sprecht bei Tee oder Kaffee zu Hause über eure Pläne – fünf Minuten genügen."
+},
+"fr": {
+"t": "Café du matin à distance",
+"b": "Appelez-vous à une heure du matin qui convient aux deux. Parlez de vos plans devant un thé ou un café ; cinq minutes suffisent."
+},
+"uk": {
+"t": "Ранкова кава на відстані",
+"b": "Зідзвоніться вранці в зручний для обох час. Поговоріть про плани за чаєм чи кавою вдома — п'яти хвилин досить."
+}
+},
+"di_su_kenari": {
+"es": {
+"t": "Una caminata junto al agua",
+"b": "Den un paseo corto junto al agua. Cada uno elige un sonido: olas, viento, pájaros. A la vuelta, hablen de cuál les quedó."
+},
+"pt-BR": {
+"t": "Uma caminhada à beira d'água",
+"b": "Façam uma caminhada curta perto da água. Cada um escolhe um som: ondas, vento, pássaros. Na volta, conversem sobre qual ficou."
+},
+"de": {
+"t": "Spaziergang am Wasser",
+"b": "Macht einen kurzen Spaziergang am Wasser. Jeder wählt ein Geräusch: Wellen, Wind, Vögel. Sprecht auf dem Rückweg darüber, welches hängen geblieben ist."
+},
+"fr": {
+"t": "Balade au bord de l'eau",
+"b": "Faites une courte balade au bord de l'eau. Choisissez chacun un son : les vagues, le vent, les oiseaux. Au retour, dites lequel vous est resté."
+},
+"uk": {
+"t": "Прогулянка біля води",
+"b": "Пройдіться недовго вздовж води. Кожен обирає звук: хвилі, вітер, птахи. Дорогою назад поговоріть, який запам'ятався."
+}
+},
+"di_yeni_kart_oyunu": {
+"es": {
+"t": "Un juego de cartas nuevo",
+"b": "Aprendan un juego que ninguno conozca con las cartas que ya tienen. La primera mano es de práctica; las reglas enredadas son parte de la historia."
+},
+"pt-BR": {
+"t": "Um jogo de cartas novo",
+"b": "Aprendam um jogo que nenhum dos dois conhece com o baralho que já têm. A primeira rodada é treino; regras confusas fazem parte da história."
+},
+"de": {
+"t": "Ein neues Kartenspiel",
+"b": "Lernt mit euren Karten ein Spiel, das keiner kennt. Die erste Runde ist Übung; wirre Regeln gehören zur Geschichte."
+},
+"fr": {
+"t": "Un nouveau jeu de cartes",
+"b": "Apprenez un jeu que ni l'un ni l'autre ne connaît avec les cartes que vous avez. La première partie compte pour du beurre ; les règles floues font partie de l'histoire."
+},
+"uk": {
+"t": "Нова карткова гра",
+"b": "Вивчіть гру, якої ніхто з вас не знає, з картами, що вже є. Перший раунд — тренувальний; заплутані правила теж стануть історією."
+}
+},
+"di_tren_yolculugu": {
+"es": {
+"t": "Un viaje corto en tren",
+"b": "Tomen un tren a un pueblo cercano o al otro lado de la ciudad. En el camino, invéntense una historia con lo que ven por la ventana."
+},
+"pt-BR": {
+"t": "Uma viagem curta de trem",
+"b": "Peguem um trem pra uma cidade vizinha ou pro outro lado da cidade. No caminho, inventem uma história com o que veem pela janela."
+},
+"de": {
+"t": "Eine kurze Zugfahrt",
+"b": "Fahrt mit dem Zug in einen Nachbarort oder ans andere Ende der Stadt. Erfindet unterwegs eine Geschichte aus dem, was ihr aus dem Fenster seht."
+},
+"fr": {
+"t": "Un petit trajet en train",
+"b": "Prenez un train pour une ville voisine ou l'autre bout de la ville. En route, inventez une histoire avec ce que vous voyez par la fenêtre."
+},
+"uk": {
+"t": "Коротка подорож потягом",
+"b": "Сядьте на потяг до сусіднього містечка чи на інший кінець міста. Дорогою вигадайте історію з того, що бачите у вікні."
+}
+},
+"di_uzaktan_oyun_gecesi": {
+"es": {
+"t": "Noche de juegos a distancia",
+"b": "Elijan un juego gratis de palabras o cartas en el teléfono. Dejen una llamada abierta durante tres rondas y elijan el siguiente juego por turnos."
+},
+"pt-BR": {
+"t": "Noite de jogos à distância",
+"b": "Escolham um jogo grátis de palavras ou cartas no celular. Deixem uma ligação aberta por três rodadas e revezem a escolha do próximo."
+},
+"de": {
+"t": "Spieleabend aus der Ferne",
+"b": "Sucht euch ein kostenloses Wort- oder Kartenspiel fürs Handy aus. Lasst für drei Runden einen Anruf offen und wählt abwechselnd das nächste Spiel."
+},
+"fr": {
+"t": "Soirée jeux à distance",
+"b": "Choisissez un jeu gratuit de mots ou de cartes sur téléphone. Gardez un appel ouvert pendant trois manches et choisissez à tour de rôle le jeu suivant."
+},
+"uk": {
+"t": "Вечір ігор на відстані",
+"b": "Оберіть безкоштовну гру в слова чи карти на телефоні. Тримайте дзвінок увімкненим три раунди й по черзі обирайте наступну гру."
+}
+},
+"di_tek_cicek": {
+"es": {
+"t": "Una flor cada uno",
+"b": "Vayan a una florería o a la feria, elijan una flor para el otro y digan por qué la eligieron."
+},
+"pt-BR": {
+"t": "Uma flor pra cada um",
+"b": "Vão a uma floricultura ou feira, escolham uma flor um pro outro e digam por que escolheram."
+},
+"de": {
+"t": "Eine Blume für jeden",
+"b": "Geht zu einem Blumenladen oder auf den Markt, sucht füreinander eine Blume aus und sagt, warum."
+},
+"fr": {
+"t": "Une fleur chacun",
+"b": "Allez chez un fleuriste ou au marché, choisissez une fleur pour l'autre et dites pourquoi."
+},
+"uk": {
+"t": "По квітці одне одному",
+"b": "Зайдіть до квіткової крамниці чи на ринок, оберіть одне одному по квітці й скажіть, чому саме ця."
+}
+},
+"di_ortak_album": {
+"es": {
+"t": "Un álbum de fotos compartido",
+"b": "Elijan sus veinte fotos favoritas de los dos e imprímanlas. Escriban una línea debajo de cada una."
+},
+"pt-BR": {
+"t": "Um álbum de fotos a dois",
+"b": "Escolham as vinte fotos favoritas de vocês dois e mandem imprimir. Escrevam uma linha embaixo de cada uma."
+},
+"de": {
+"t": "Ein gemeinsames Fotoalbum",
+"b": "Sucht eure zwanzig Lieblingsfotos von euch beiden aus und lasst sie drucken. Schreibt unter jedes eine Zeile."
+},
+"fr": {
+"t": "Un album photo à deux",
+"b": "Choisissez vos vingt photos préférées de vous deux et faites-les imprimer. Écrivez une ligne sous chacune."
+},
+"uk": {
+"t": "Спільний фотоальбом",
+"b": "Оберіть двадцять улюблених спільних фото й надрукуйте їх. Під кожним напишіть один рядок."
+}
+},
+"di_evde_festival": {
+"es": {
+"t": "Un minifestival de cine en casa",
+"b": "Elijan un tema (un director, un país o una década) y vean tres películas en un fin de semana. Después de cada una, escriban una reseña de una línea."
+},
+"pt-BR": {
+"t": "Um minifestival de cinema em casa",
+"b": "Escolham um tema (um diretor, um país ou uma década) e vejam três filmes num fim de semana. Depois de cada um, escrevam uma crítica de uma linha."
+},
+"de": {
+"t": "Ein Mini-Filmfestival zu Hause",
+"b": "Wählt ein Thema – eine Regisseurin, ein Land oder ein Jahrzehnt – und schaut an einem Wochenende drei Filme. Schreibt nach jedem eine Ein-Satz-Kritik."
+},
+"fr": {
+"t": "Un mini-festival de cinéma à la maison",
+"b": "Choisissez un thème (un réalisateur, un pays ou une décennie) et regardez trois films en un week-end. Après chacun, écrivez une critique d'une ligne."
+},
+"uk": {
+"t": "Міні-кінофестиваль удома",
+"b": "Оберіть тему — режисера, країну чи десятиліття — і подивіться три фільми за вихідні. Після кожного напишіть рецензію в один рядок."
+}
+},
+"di_mum_isigi": {
+"es": {
+"t": "Cena a la luz de las velas",
+"b": "Hagan especial una noche común: saquen los platos más lindos, prendan una vela y pongan música. El menú puede ser simple; la mesa, preciosa."
+},
+"pt-BR": {
+"t": "Jantar à luz de velas",
+"b": "Transformem uma noite comum em especial: tirem os pratos mais bonitos, acendam uma vela e coloquem música. O cardápio pode ser simples; a mesa, linda."
+},
+"de": {
+"t": "Abendessen bei Kerzenlicht",
+"b": "Macht einen normalen Wochentag besonders: das schönste Geschirr, eine Kerze, etwas Musik. Das Essen darf einfach sein, der Tisch soll schön sein."
+},
+"fr": {
+"t": "Dîner aux chandelles",
+"b": "Rendez spécial un soir de semaine : sortez vos plus belles assiettes, allumez une bougie, mettez de la musique. Le menu peut être simple ; la table doit être belle."
+},
+"uk": {
+"t": "Вечеря при свічках",
+"b": "Зробіть звичайний будній вечір особливим: дістаньте найгарніший посуд, запаліть свічку, увімкніть музику. Меню може бути простим, а стіл — гарним."
+}
+},
+"di_mahalle_harfleri": {
+"es": {
+"t": "Las letras del barrio",
+"b": "Elijan una letra y, en una caminata corta, encuentren tres cosas que empiecen con ella. Muestren el hallazgo más sorprendente."
+},
+"pt-BR": {
+"t": "As letras do bairro",
+"b": "Escolham uma letra e, numa caminhada curta, achem três coisas que comecem com ela. Mostrem o achado mais surpreendente."
+},
+"de": {
+"t": "Buchstaben im Viertel",
+"b": "Wählt einen Buchstaben und findet auf einem kurzen Spaziergang drei Dinge, die damit anfangen. Zeigt euch den überraschendsten Fund."
+},
+"fr": {
+"t": "Les lettres du quartier",
+"b": "Choisissez une lettre et trouvez trois choses qui commencent par elle lors d'une courte balade. Montrez votre trouvaille la plus surprenante."
+},
+"uk": {
+"t": "Літери району",
+"b": "Оберіть літеру й під час короткої прогулянки знайдіть три речі, що з неї починаються. Покажіть найнесподіванішу знахідку."
+}
+},
+"di_pencere_manzarasi": {
+"es": {
+"t": "Dos ventanas, dos vistas",
+"b": "Descríbanse un detalle de lo que ven por sus ventanas. En lugar de mandar una foto, que el otro lo dibuje."
+},
+"pt-BR": {
+"t": "Duas janelas, duas vistas",
+"b": "Descrevam um detalhe do que veem das janelas. Em vez de mandar foto, deixem o outro desenhar."
+},
+"de": {
+"t": "Zwei Fenster, zwei Aussichten",
+"b": "Beschreibt euch ein Detail aus eurem Fenster. Statt ein Foto zu schicken, zeichnet der andere es."
+},
+"fr": {
+"t": "Deux fenêtres, deux vues",
+"b": "Décrivez-vous un détail de ce que vous voyez par la fenêtre. Au lieu d'envoyer une photo, laissez l'autre le dessiner."
+},
+"uk": {
+"t": "Два вікна, два краєвиди",
+"b": "Опишіть одне одному деталь, яку бачите з вікна. Замість фото — нехай інший її намалює."
+}
+},
+"di_ucretsiz_etkinlik": {
+"es": {
+"t": "La agenda gratuita del barrio",
+"b": "Busquen una charla o un evento gratuito al aire libre cerca. Revisen fecha, acceso y vuelta, y vayan juntos."
+},
+"pt-BR": {
+"t": "A agenda gratuita do bairro",
+"b": "Procurem uma palestra ou evento gratuito ao ar livre por perto. Vejam data, acesso e volta, e vão juntos."
+},
+"de": {
+"t": "Der Veranstaltungskalender im Viertel",
+"b": "Sucht einen kostenlosen Vortrag oder eine Veranstaltung im Freien in der Nähe. Prüft Datum, Anfahrt und Rückweg und geht zusammen hin."
+},
+"fr": {
+"t": "L'agenda gratuit du quartier",
+"b": "Cherchez une conférence ou un événement gratuit en plein air près de chez vous. Vérifiez la date, l'accès et le retour, puis allez-y ensemble."
+},
+"uk": {
+"t": "Безкоштовна афіша району",
+"b": "Знайдіть поблизу безкоштовну лекцію чи подію просто неба. Перевірте дату, як дістатися й повернутися — і сходіть разом."
+}
+},
+"di_raf_hikayesi": {
+"es": {
+"t": "La historia del estante",
+"b": "Elijan tres objetos de un estante de la casa y cuenten su historia. Si están lejos, muéstrenlos en una llamada; dejen afuera lo privado."
+},
+"pt-BR": {
+"t": "A história da prateleira",
+"b": "Escolham três objetos de uma prateleira de casa e contem a história deles. Se estiverem longe, mostrem numa ligação; deixem de fora o que for privado."
+},
+"de": {
+"t": "Geschichten aus dem Regal",
+"b": "Wählt drei Gegenstände aus einem Regal und erzählt ihre Geschichte. Getrennt? Zeigt sie im Videocall – Privates bleibt außen vor."
+},
+"fr": {
+"t": "L'histoire de l'étagère",
+"b": "Choisissez trois objets d'une étagère et racontez leur histoire. À distance, montrez-les en appel ; laissez de côté ce qui est privé."
+},
+"uk": {
+"t": "Історія полиці",
+"b": "Оберіть три предмети з полиці вдома й розкажіть їхні історії. Якщо ви далеко — покажіть у відеодзвінку; приватне залиште поза кадром."
+}
+},
+"di_ses_haritasi": {
+"es": {
+"t": "Un mapa de sonidos",
+"b": "Den una caminata corta cerca y anoten tres sonidos. En casa, imítenlos por turnos y que el otro adivine."
+},
+"pt-BR": {
+"t": "Um mapa de sons",
+"b": "Façam uma caminhada curta por perto e anotem três sons. Em casa, imitem os sons revezando e deixem o outro adivinhar."
+},
+"de": {
+"t": "Eine Geräuschkarte",
+"b": "Macht einen kurzen Spaziergang in der Nähe und notiert drei Geräusche. Zu Hause ahmt ihr sie abwechselnd nach, und der andere rät."
+},
+"fr": {
+"t": "Une carte sonore",
+"b": "Faites une courte balade et notez trois sons. De retour, imitez-les à tour de rôle et faites deviner l'autre."
+},
+"uk": {
+"t": "Звукова мапа",
+"b": "Прогуляйтеся поблизу й запишіть три звуки. Удома по черзі імітуйте їх, а інший вгадує."
+}
+},
+"di_dolap_menusu": {
+"es": {
+"t": "El menú de la alacena",
+"b": "Elijan tres ingredientes que ya tengan y armen una comida. Si están lejos, comparen sus menús en una llamada."
+},
+"pt-BR": {
+"t": "O cardápio do armário",
+"b": "Escolham três ingredientes que já têm e façam uma refeição. Se estiverem longe, comparem os cardápios numa ligação."
+},
+"de": {
+"t": "Das Vorratsschrank-Menü",
+"b": "Wählt drei Zutaten, die ihr schon habt, und kocht daraus ein Essen. Getrennt? Vergleicht eure Menüs am Telefon."
+},
+"fr": {
+"t": "Le menu du placard",
+"b": "Choisissez trois ingrédients que vous avez déjà et préparez un repas. À distance, comparez vos menus en appel."
+},
+"uk": {
+"t": "Меню з шафки",
+"b": "Оберіть три продукти, які вже є вдома, і приготуйте страву. Якщо ви далеко — порівняйте свої меню під час дзвінка."
+}
+},
+"di_iki_masalci": {
+"es": {
+"t": "Un cuento para dos",
+"b": "Uno empieza con una frase y el otro sigue. Después de diez frases, pónganle nombre juntos al cuento; funciona también por llamada."
+},
+"pt-BR": {
+"t": "Uma história a dois",
+"b": "Um começa com uma frase e o outro continua. Depois de dez frases, deem um nome juntos à história; funciona numa ligação também."
+},
+"de": {
+"t": "Eine Geschichte zu zweit",
+"b": "Einer beginnt mit einem Satz, der andere setzt fort. Nach zehn Sätzen gebt ihr der Geschichte gemeinsam einen Titel – klappt auch am Telefon."
+},
+"fr": {
+"t": "Une histoire à deux voix",
+"b": "L'un commence par une phrase, l'autre continue. Après dix phrases, donnez ensemble un titre à l'histoire ; ça marche aussi au téléphone."
+},
+"uk": {
+"t": "Казка на двох",
+"b": "Один починає реченням, інший продовжує. Після десяти речень разом придумайте назву — можна й телефоном."
+}
+},
+"di_bes_kare_gun": {
+"es": {
+"t": "El día en cinco fotos",
+"b": "Elijan cinco fotos comunes de su día y explíquenlas en una llamada a la noche. Muestren sus detalles sin compartir caras ajenas ni datos privados."
+},
+"pt-BR": {
+"t": "O dia em cinco fotos",
+"b": "Escolham cinco fotos comuns do dia e expliquem numa ligação à noite. Mostrem seus detalhes sem compartilhar rosto de outras pessoas nem informações privadas."
+},
+"de": {
+"t": "Der Tag in fünf Bildern",
+"b": "Wählt fünf alltägliche Fotos von eurem Tag und erklärt sie abends am Telefon. Zeigt eure Details, aber keine fremden Gesichter oder privaten Infos."
+},
+"fr": {
+"t": "La journée en cinq images",
+"b": "Choisissez cinq photos ordinaires de votre journée et commentez-les lors d'un appel le soir. Montrez vos détails sans partager le visage d'autrui ni d'infos privées."
+},
+"uk": {
+"t": "День у п'яти кадрах",
+"b": "Оберіть п'ять звичайних фото зі свого дня й поясніть їх увечері під час дзвінка. Показуйте свої деталі, але не чужі обличчя чи приватну інформацію."
+}
+},
+"di_haritada_hayal": {
+"es": {
+"t": "Un día en el mapa",
+"b": "Abran en un mapa un lugar que les gustaría visitar. Elijan un recorrido a pie y una parada para descansar, y guárdenlos para un día futuro."
+},
+"pt-BR": {
+"t": "Um dia no mapa",
+"b": "Abram no mapa um lugar que gostariam de visitar. Escolham um roteiro a pé e uma parada pra descansar e salvem pra um dia futuro."
+},
+"de": {
+"t": "Ein Tag auf der Karte",
+"b": "Öffnet auf einer Karte einen Ort, den ihr gern besuchen würdet. Wählt eine Fußroute und einen Rastplatz und speichert sie für später."
+},
+"fr": {
+"t": "Une journée sur la carte",
+"b": "Ouvrez sur une carte un endroit que vous aimeriez visiter. Choisissez un itinéraire à pied et une pause, et gardez-les pour un jour futur."
+},
+"uk": {
+"t": "День на мапі",
+"b": "Відкрийте на мапі місце, куди хочете поїхати. Оберіть пішохідний маршрут і місце для перепочинку й збережіть їх на майбутнє."
+}
+},
+"di_ters_playlist": {
+"es": {
+"t": "Elige por mí, yo elijo por ti",
+"b": "Cada uno elige tres canciones que cree que al otro le van a gustar. Escúchenlas por separado y comenten a la noche la elección más sorprendente."
+},
+"pt-BR": {
+"t": "Escolhe pra mim, eu escolho pra você",
+"b": "Cada um escolhe três músicas que acha que o outro vai gostar. Ouçam separados e conversem à noite sobre a escolha mais surpreendente."
+},
+"de": {
+"t": "Du wählst für mich, ich für dich",
+"b": "Jeder wählt drei Songs, die dem anderen gefallen könnten. Hört sie getrennt und sprecht abends über die überraschendste Wahl."
+},
+"fr": {
+"t": "Tu choisis pour moi, je choisis pour toi",
+"b": "Choisissez chacun trois chansons que l'autre devrait aimer. Écoutez-les séparément et parlez le soir du choix le plus surprenant."
+},
+"uk": {
+"t": "Обери за мене, а я — за тебе",
+"b": "Кожен обирає три пісні, які, на його думку, сподобаються іншому. Послухайте окремо, а ввечері обговоріть найнесподіваніший вибір."
+}
+},
+"di_kelime_defteri": {
+"es": {
+"t": "Nuestro pequeño diccionario",
+"b": "Escriban cinco frases o chistes que solo ustedes entienden. Intenten recordar dónde empezó cada uno; por mensaje también vale."
+},
+"pt-BR": {
+"t": "Nosso pequeno dicionário",
+"b": "Escrevam cinco expressões ou piadas que só vocês entendem. Tentem lembrar onde cada uma começou; por mensagem também vale."
+},
+"de": {
+"t": "Unser kleines Wörterbuch",
+"b": "Schreibt fünf Ausdrücke oder Insider auf, die nur ihr versteht. Versucht euch zu erinnern, wo jeder angefangen hat – auch per Nachricht möglich."
+},
+"fr": {
+"t": "Notre petit dictionnaire",
+"b": "Écrivez cinq expressions ou blagues que vous seuls comprenez. Essayez de retrouver l'origine de chacune ; ça marche aussi par message."
+},
+"uk": {
+"t": "Наш маленький словник",
+"b": "Запишіть п'ять фраз чи жартів, які розумієте лише ви. Спробуйте згадати, звідки взявся кожен; можна й у повідомленнях."
+}
+},
+"di_esya_silueti": {
+"es": {
+"t": "Adivinar el objeto por su sombra",
+"b": "Pongan un objeto chico frente a una luz y muestren solo la sombra. Que el otro adivine; túrnense por video."
+},
+"pt-BR": {
+"t": "Adivinhe o objeto pela sombra",
+"b": "Coloquem um objeto pequeno na frente de uma luz e mostrem só a sombra. Deixem o outro adivinhar; revezem por vídeo."
+},
+"de": {
+"t": "Gegenstand am Schatten erraten",
+"b": "Haltet einen kleinen Gegenstand vor eine Lampe und zeigt nur den Schatten. Der andere rät; wechselt euch im Videocall ab."
+},
+"fr": {
+"t": "Deviner l'objet par son ombre",
+"b": "Placez un petit objet devant une lumière et ne montrez que l'ombre. L'autre devine ; alternez en visio."
+},
+"uk": {
+"t": "Вгадай предмет за тінню",
+"b": "Поставте невеличкий предмет перед лампою й покажіть лише тінь. Нехай інший вгадує; міняйтеся по відеозв'язку."
+}
+},
+"di_semt_renkleri": {
+"es": {
+"t": "El mismo color, calles distintas",
+"b": "Elijan un color y encuentren tres detalles de ese color a su alrededor. Muestren las fotos después en una llamada; sin apuro ni competencia."
+},
+"pt-BR": {
+"t": "A mesma cor, ruas diferentes",
+"b": "Escolham uma cor e achem três detalhes dela ao redor. Mostrem as fotos depois numa ligação; sem pressa nem competição."
+},
+"de": {
+"t": "Gleiche Farbe, andere Straßen",
+"b": "Wählt eine Farbe und findet drei Details in dieser Farbe um euch herum. Zeigt die Fotos später im Anruf – ohne Eile, ohne Wettbewerb."
+},
+"fr": {
+"t": "Même couleur, rues différentes",
+"b": "Choisissez une couleur et trouvez trois détails de cette couleur autour de vous. Montrez les photos ensuite en appel ; sans hâte ni compétition."
+},
+"uk": {
+"t": "Один колір, різні вулиці",
+"b": "Оберіть колір і знайдіть довкола три деталі цього кольору. Потім покажіть фото під час дзвінка — без поспіху й змагань."
+}
+},
+"di_on_dakika_cizim": {
+"es": {
+"t": "Dibujos de una sola línea",
+"b": "Dibujen una taza, una llave o una planta sin levantar el lápiz. Muestren sus dibujos y digan a qué se parecen."
+},
+"pt-BR": {
+"t": "Desenhos de uma linha só",
+"b": "Desenhem uma caneca, uma chave ou uma planta sem tirar o lápis do papel. Mostrem e conversem sobre com o que se parecem."
+},
+"de": {
+"t": "Zeichnungen in einer Linie",
+"b": "Zeichnet eine Tasse, einen Schlüssel oder eine Pflanze, ohne den Stift abzusetzen. Zeigt sie euch und sprecht darüber, woran sie erinnern."
+},
+"fr": {
+"t": "Dessins d'un seul trait",
+"b": "Dessinez une tasse, une clé ou une plante sans lever le crayon. Montrez vos dessins et dites à quoi ils ressemblent."
+},
+"uk": {
+"t": "Малюнки однією лінією",
+"b": "Намалюйте чашку, ключ чи рослину, не відриваючи олівця. Покажіть малюнки й поговоріть, на що вони схожі."
+}
+},
+"di_sanal_sergi": {
+"es": {
+"t": "Dos miradas sobre la misma obra",
+"b": "Abran juntos una exposición online gratuita. Elijan una obra y describan el primer detalle que nota cada uno desde su pantalla."
+},
+"pt-BR": {
+"t": "Dois olhares sobre a mesma obra",
+"b": "Abram juntos uma exposição online gratuita. Escolham uma obra e descrevam o primeiro detalhe que cada um nota da sua tela."
+},
+"de": {
+"t": "Zwei Blicke auf dasselbe Kunstwerk",
+"b": "Öffnet gemeinsam eine kostenlose Online-Ausstellung. Wählt ein Werk und beschreibt das erste Detail, das jeder auf seinem Bildschirm bemerkt."
+},
+"fr": {
+"t": "Deux regards sur la même œuvre",
+"b": "Ouvrez ensemble une exposition gratuite en ligne. Choisissez une œuvre et décrivez le premier détail que chacun remarque sur son écran."
+},
+"uk": {
+"t": "Два погляди на один твір",
+"b": "Відкрийте разом безкоштовну онлайн-виставку. Оберіть один твір і опишіть першу деталь, яку кожен помітив на своєму екрані."
+}
+},
+"di_tersten_rota": {
+"es": {
+"t": "Un recorrido conocido, al revés",
+"b": "Hagan su caminata corta de siempre en el sentido contrario. Muéstrense un detalle que nunca habían notado."
+},
+"pt-BR": {
+"t": "Um caminho conhecido ao contrário",
+"b": "Façam a caminhada curta de sempre no sentido oposto. Mostrem um ao outro um detalhe que nunca tinham notado."
+},
+"de": {
+"t": "Eine bekannte Route rückwärts",
+"b": "Lauft eure übliche kurze Runde in die entgegengesetzte Richtung. Zeigt euch ein Detail, das euch nie aufgefallen ist."
+},
+"fr": {
+"t": "Un trajet connu à l'envers",
+"b": "Faites votre courte balade habituelle dans le sens inverse. Montrez-vous un détail jamais remarqué."
+},
+"uk": {
+"t": "Знайомий маршрут навпаки",
+"b": "Пройдіть звичний короткий маршрут у зворотному напрямку. Покажіть одне одному деталь, якої раніше не помічали."
+}
+},
+"di_kutuphanede_secim": {
+"es": {
+"t": "Elegir libros para pedir prestados",
+"b": "Si hay una biblioteca pública gratuita cerca, elijan un libro para el otro. Revisen antes las condiciones de socio y préstamo."
+},
+"pt-BR": {
+"t": "Escolher livros pra pegar emprestado",
+"b": "Se houver uma biblioteca pública perto, escolham um livro um pro outro. Vejam antes as regras de cadastro e empréstimo."
+},
+"de": {
+"t": "Bücher zum Ausleihen wählen",
+"b": "Wenn es eine öffentliche Bibliothek in der Nähe gibt, sucht euch gegenseitig ein Buch aus. Klärt vorher Ausweis und Ausleihbedingungen."
+},
+"fr": {
+"t": "Choisir des livres à emprunter",
+"b": "S'il y a une bibliothèque publique près de chez vous, choisissez un livre l'un pour l'autre. Vérifiez avant les conditions d'inscription et de prêt."
+},
+"uk": {
+"t": "Книжки з бібліотеки",
+"b": "Якщо поруч є публічна бібліотека, оберіть одне одному по книжці. Заздалегідь дізнайтеся про умови запису й видачі."
+}
+},
+"di_eski_tarif_notu": {
+"es": {
+"t": "La nota al lado de la receta",
+"b": "Escriban una receta que ya hagan. Agreguen su truquito personal; si están lejos, comparen las notas."
+},
+"pt-BR": {
+"t": "A anotação ao lado da receita",
+"b": "Escrevam uma receita que vocês já fazem. Acrescentem seu truque pessoal; se estiverem longe, comparem as anotações."
+},
+"de": {
+"t": "Die Notiz neben dem Rezept",
+"b": "Schreibt ein Rezept auf, das ihr schon kocht. Ergänzt euren persönlichen kleinen Trick; getrennt vergleicht ihr die Notizen."
+},
+"fr": {
+"t": "La note à côté de la recette",
+"b": "Écrivez une recette que vous faites déjà. Ajoutez votre petite astuce perso ; à distance, comparez vos notes."
+},
+"uk": {
+"t": "Нотатка біля рецепта",
+"b": "Запишіть рецепт, який уже готуєте. Додайте свою маленьку хитрість; якщо ви далеко — порівняйте нотатки."
+}
+},
+"di_bir_tatli_iki_kasik": {
+"es": {
+"t": "Un postre, dos opiniones",
+"b": "Pongan antes un presupuesto chico. Compartan un postre que les dé curiosidad a los dos y digan a qué les recuerda el primer bocado."
+},
+"pt-BR": {
+"t": "Uma sobremesa, duas opiniões",
+"b": "Definam antes um orçamento pequeno. Dividam uma sobremesa que deixa os dois curiosos e digam o que a primeira colherada lembra."
+},
+"de": {
+"t": "Ein Dessert, zwei Meinungen",
+"b": "Legt vorher ein kleines Budget fest. Teilt ein Dessert, auf das ihr beide neugierig seid, und beschreibt, woran euch der erste Bissen erinnert."
+},
+"fr": {
+"t": "Un dessert, deux avis",
+"b": "Fixez d'abord un petit budget. Partagez un dessert qui vous intrigue tous les deux et dites à quoi la première bouchée vous fait penser."
+},
+"uk": {
+"t": "Один десерт — дві думки",
+"b": "Спершу визначте невеликий бюджет. Розділіть десерт, який цікаво спробувати обом, і розкажіть, що нагадує перший шматочок."
+}
+},
+"di_sahaf_kapaklari": {
+"es": {
+"t": "El juego de las tapas",
+"b": "En una librería de usados, adivinen el argumento de tres libros por la tapa y después lean la contratapa. Si van a comprar, pongan antes un límite."
+},
+"pt-BR": {
+"t": "O jogo das capas",
+"b": "Num sebo, adivinhem a história de três livros pela capa e depois leiam a contracapa. Se forem comprar, definam um limite antes."
+},
+"de": {
+"t": "Das Buchcover-Spiel",
+"b": "Erratet im Antiquariat die Handlung von drei Büchern anhand des Covers und lest dann den Klappentext. Wenn ihr kauft, legt vorher ein kleines Limit fest."
+},
+"fr": {
+"t": "Le jeu des couvertures",
+"b": "Chez un bouquiniste, devinez l'intrigue de trois livres à partir de leur couverture, puis lisez la quatrième. Si vous achetez, fixez d'abord une petite limite."
+},
+"uk": {
+"t": "Гра в обкладинки",
+"b": "У букіністичній книгарні вгадайте сюжет трьох книжок за обкладинкою, а потім прочитайте анотацію. Якщо купуватимете — спершу встановіть невеликий ліміт."
+}
+},
+"di_feribot_molasi": {
+"es": {
+"t": "Un respiro sobre el agua",
+"b": "Si hay un barco o ferry de pasajeros cerca, elijan un recorrido corto. Revisen pasajes y horarios de vuelta y disfruten juntos la vista."
+},
+"pt-BR": {
+"t": "Uma pausa sobre a água",
+"b": "Se houver barca ou balsa de passageiros perto, escolham um trajeto curto. Vejam tarifas e horários de volta e curtam a vista juntos."
+},
+"de": {
+"t": "Eine Pause auf dem Wasser",
+"b": "Wenn es eine Personenfähre in der Nähe gibt, nehmt eine kurze Strecke. Prüft Rückfahrpreise und Zeiten und genießt zusammen die Aussicht."
+},
+"fr": {
+"t": "Une pause sur l'eau",
+"b": "S'il y a un bateau ou un ferry près de chez vous, choisissez un court trajet. Vérifiez tarifs et horaires du retour, puis profitez ensemble de la vue."
+},
+"uk": {
+"t": "Перепочинок на воді",
+"b": "Якщо поблизу ходить пасажирський пором чи катер, оберіть короткий маршрут. Перевірте ціну й розклад назад і насолоджуйтеся краєвидом разом."
+}
+},
+"di_firin_secimi": {
+"es": {
+"t": "Dos descubrimientos de panadería",
+"b": "Elijan una cosita cada uno en una panadería del barrio. Compartan una conocida y una nueva, y digan cuál volverían a comprar."
+},
+"pt-BR": {
+"t": "Duas descobertas na padaria",
+"b": "Escolham uma coisinha cada um numa padaria do bairro. Dividam uma conhecida e uma nova, e digam qual comprariam de novo."
+},
+"de": {
+"t": "Zwei kleine Bäcker-Entdeckungen",
+"b": "Sucht euch beim Bäcker um die Ecke jeweils eine Kleinigkeit aus. Teilt etwas Bekanntes und etwas Neues und sagt, was ihr wieder kaufen würdet."
+},
+"fr": {
+"t": "Deux petites découvertes à la boulangerie",
+"b": "Choisissez chacun une petite chose dans une boulangerie du quartier. Partagez-en une connue et une nouvelle, puis dites laquelle vous reprendriez."
+},
+"uk": {
+"t": "Два відкриття в пекарні",
+"b": "У пекарні по сусідству оберіть кожен по смаколику. Поділіться знайомим і новим і скажіть, що купили б ще раз."
+}
+},
+"di_kartpostal_yazisi": {
+"es": {
+"t": "Una postal para nosotros",
+"b": "Elijan una postal barata o una tarjeta en blanco. Escriban unas líneas sobre hoy; si están lejos, mándenselas por correo."
+},
+"pt-BR": {
+"t": "Um cartão-postal pra nós",
+"b": "Escolham um postal baratinho ou um cartão em branco. Escrevam umas linhas sobre hoje; se estiverem longe, mandem pelo correio."
+},
+"de": {
+"t": "Eine Postkarte an uns",
+"b": "Sucht eine günstige Postkarte oder eine leere Karte aus. Schreibt ein paar Zeilen über heute; getrennt schickt ihr sie euch per Post."
+},
+"fr": {
+"t": "Une carte postale pour nous",
+"b": "Choisissez une carte postale bon marché ou une carte vierge. Écrivez quelques lignes sur aujourd'hui ; à distance, envoyez-la par la poste."
+},
+"uk": {
+"t": "Листівка для нас",
+"b": "Оберіть недорогу листівку чи чисту картку. Напишіть кілька рядків про сьогодні; якщо ви далеко — надішліть одне одному поштою."
+}
+},
+"di_cay_tadimi": {
+"es": {
+"t": "Dos tés, dos tazas",
+"b": "Elijan dos tés en paquetes chicos. Prepárenlos y describan aroma y sabor; si están lejos, usen los mismos tés en una llamada."
+},
+"pt-BR": {
+"t": "Dois chás, duas xícaras",
+"b": "Escolham dois chás em embalagens pequenas. Preparem e descrevam o aroma e o sabor; se estiverem longe, usem os mesmos chás numa ligação."
+},
+"de": {
+"t": "Zwei Tees, zwei Tassen",
+"b": "Wählt zwei Teesorten in kleinen Packungen. Brüht sie auf und beschreibt Duft und Geschmack; getrennt nehmt ihr dieselben Tees beim Anruf."
+},
+"fr": {
+"t": "Deux thés, deux tasses",
+"b": "Choisissez deux thés en petits sachets. Faites-les infuser et décrivez arôme et goût ; à distance, prenez les mêmes thés pendant un appel."
+},
+"uk": {
+"t": "Два чаї, дві чашки",
+"b": "Оберіть два чаї в невеликих пачках. Заваріть і опишіть аромат і смак; якщо ви далеко — пийте однакові чаї під час дзвінка."
+}
+},
+"di_pazar_tek_urun": {
+"es": {
+"t": "Un ingrediente de la feria",
+"b": "Elijan un solo ingrediente de estación en la feria. Prepárenlo de dos maneras en casa; acuerden antes cuánto comprar."
+},
+"pt-BR": {
+"t": "Um ingrediente da feira",
+"b": "Escolham um ingrediente da estação na feira. Preparem de dois jeitos em casa; combinem antes quanto comprar."
+},
+"de": {
+"t": "Eine Zutat vom Markt",
+"b": "Sucht euch auf dem Markt eine Saisonzutat aus. Bereitet sie zu Hause auf zwei Arten zu; klärt vorher, wie viel ihr kauft."
+},
+"fr": {
+"t": "Un ingrédient du marché",
+"b": "Choisissez un seul ingrédient de saison au marché. Préparez-le de deux façons à la maison ; mettez-vous d'accord d'abord sur la quantité."
+},
+"uk": {
+"t": "Один продукт із ринку",
+"b": "Оберіть на ринку один сезонний продукт. Приготуйте його вдома двома способами; заздалегідь домовтеся, скільки купити."
+}
+},
+"di_minik_foto_baski": {
+"es": {
+"t": "Un señalador con una foto",
+"b": "Impriman una foto chiquita que les guste a los dos. Con papel de casa, armen dos señaladores; si están lejos, usen la misma foto cada uno."
+},
+"pt-BR": {
+"t": "Um marcador de página com foto",
+"b": "Imprimam uma fotinho que os dois gostam. Com papel de casa, façam dois marcadores; se estiverem longe, usem a mesma foto separados."
+},
+"de": {
+"t": "Ein Lesezeichen aus einem Foto",
+"b": "Druckt ein kleines Foto aus, das ihr beide mögt. Bastelt mit Papier von zu Hause zwei Lesezeichen; getrennt nehmt ihr dasselbe Foto."
+},
+"fr": {
+"t": "Un marque-page photo",
+"b": "Imprimez une petite photo que vous aimez tous les deux. Avec du papier de la maison, faites deux marque-pages ; à distance, utilisez la même photo chacun de votre côté."
+},
+"uk": {
+"t": "Закладка з фото",
+"b": "Надрукуйте маленьке фото, яке подобається обом. З паперу, що є вдома, зробіть дві закладки; якщо ви далеко — кожен використає те саме фото."
+}
+},
+"di_kucuk_surpriz_teslim": {
+"es": {
+"t": "Un gustito al mismo tiempo",
+"b": "Si los dos quieren, pongan un presupuesto chico y pidan el mismo tipo de postre a sus casas. Si las entregas no coinciden, comparen sabores después en una llamada."
+},
+"pt-BR": {
+"t": "Um docinho ao mesmo tempo",
+"b": "Se os dois quiserem, definam um orçamento pequeno e peçam o mesmo tipo de sobremesa pras suas casas. Se as entregas não baterem, comparem os sabores depois numa ligação."
+},
+"de": {
+"t": "Ein kleiner Genuss zur gleichen Zeit",
+"b": "Wenn ihr beide mögt, legt ein kleines Budget fest und bestellt dieselbe Art Dessert zu euch nach Hause. Kommen die Lieferungen zu unterschiedlichen Zeiten, vergleicht ihr später am Telefon."
+},
+"fr": {
+"t": "Une petite douceur en même temps",
+"b": "Si vous en avez envie tous les deux, fixez un petit budget et commandez le même genre de dessert chacun chez soi. Si les livraisons ne coïncident pas, comparez plus tard en appel."
+},
+"uk": {
+"t": "Маленька смакота одночасно",
+"b": "Якщо обидва хочете, встановіть невеликий бюджет і замовте однаковий десерт кожен собі додому. Якщо доставки не збігаються — порівняйте смак пізніше під час дзвінка."
+}
+},
+"di_iki_kisilik_simit": {
+"en": {
+"t": "A breakfast break on the way",
+"b": "Buy a bagel or a small pastry and head to a nearby place to sit. Bring tea or coffee from home for a short morning break."
+},
+"es": {
+"t": "Un desayuno al paso",
+"b": "Compren unas medialunas o algo de panadería y vayan a un lugar cercano para sentarse. Lleven mate o café de casa para un recreo corto a la mañana."
+},
+"pt-BR": {
+"t": "Um café da manhã no caminho",
+"b": "Comprem pão de queijo ou um salgadinho e vão a um lugar perto pra sentar. Levem café de casa pra uma pausa curta de manhã."
+},
+"de": {
+"t": "Frühstückspause unterwegs",
+"b": "Kauft eine Brezel oder ein kleines Gebäck und sucht euch in der Nähe einen Platz zum Sitzen. Nehmt Tee oder Kaffee von zu Hause mit."
+},
+"fr": {
+"t": "Une pause petit-déjeuner en chemin",
+"b": "Achetez un croissant ou une petite viennoiserie et posez-vous dans un endroit proche. Apportez du thé ou du café de la maison pour une courte pause matinale."
+},
+"uk": {
+"t": "Сніданок дорогою",
+"b": "Купіть бублик чи невелику випічку й знайдіть поблизу місце, де можна сісти. Візьміть із дому чай або каву для короткої ранкової перерви."
+}
+},
+"di_kucuk_tohum_takas": {
+"es": {
+"t": "Dos macetitas",
+"b": "Elijan una planta chica para el otro. En ciudades distintas, compren la misma y compartan una foto de cómo va una semana después."
+},
+"pt-BR": {
+"t": "Dois vasinhos",
+"b": "Escolham uma plantinha um pro outro. Em cidades diferentes, comprem a mesma e mandem uma foto de como está uma semana depois."
+},
+"de": {
+"t": "Zwei kleine Töpfe",
+"b": "Sucht füreinander eine kleine Pflanze aus. In verschiedenen Städten kauft ihr dieselbe Sorte und teilt nach einer Woche ein Foto."
+},
+"fr": {
+"t": "Deux petits pots",
+"b": "Choisissez une petite plante l'un pour l'autre. Dans des villes différentes, prenez la même et partagez une photo de sa progression une semaine plus tard."
+},
+"uk": {
+"t": "Два маленькі вазони",
+"b": "Оберіть одне одному невелику рослинку. Якщо ви в різних містах, купіть однакові й через тиждень поділіться фото."
+}
+},
+"di_muze_kucuk_rota": {
+"es": {
+"t": "Tres paradas en el museo",
+"b": "Busquen un museo accesible y elijan solo tres obras. Revisen horarios y entradas, y después armen su ranking."
+},
+"pt-BR": {
+"t": "Três paradas no museu",
+"b": "Achem um museu em conta e escolham só três obras. Vejam horários e ingressos, e depois façam o ranking de favoritas."
+},
+"de": {
+"t": "Drei Stationen im Museum",
+"b": "Sucht ein günstiges Museum und wählt nur drei Exponate. Prüft Öffnungszeiten und Eintritt und erstellt danach eure Rangliste."
+},
+"fr": {
+"t": "Trois arrêts au musée",
+"b": "Trouvez un musée abordable et choisissez seulement trois œuvres. Vérifiez horaires et billets, puis classez vos préférées."
+},
+"uk": {
+"t": "Три зупинки в музеї",
+"b": "Знайдіть недорогий музей і оберіть лише три експонати. Перевірте розклад і квитки, а потім складіть рейтинг улюблених."
+}
+},
+"di_iki_malzeme_tatli": {
+"es": {
+"t": "Un postre con dos ingredientes",
+"b": "Busquen un postre con dos ingredientes principales dentro de su presupuesto. Háganlo juntos o por video; decorar no tiene por qué sumar ingredientes."
+},
+"pt-BR": {
+"t": "Sobremesa de dois ingredientes",
+"b": "Achem uma sobremesa com dois ingredientes principais dentro do orçamento. Façam juntos ou por vídeo; decorar não precisa de mais ingredientes."
+},
+"de": {
+"t": "Dessert aus zwei Zutaten",
+"b": "Sucht ein Dessert mit zwei Hauptzutaten, das ins Budget passt. Macht es zusammen oder im Videocall – Verzieren braucht keine weiteren Zutaten."
+},
+"fr": {
+"t": "Un dessert à deux ingrédients",
+"b": "Trouvez un dessert à deux ingrédients principaux dans votre budget. Faites-le ensemble ou en visio ; la décoration n'a pas besoin d'ingrédients en plus."
+},
+"uk": {
+"t": "Десерт із двох інгредієнтів",
+"b": "Знайдіть десерт із двох основних інгредієнтів у межах бюджету. Приготуйте разом чи по відеозв'язку; прикрашати можна без додаткових продуктів."
+}
+},
+"di_bowling_ilk_tur": {
+"es": {
+"t": "La primera ronda no cuenta",
+"b": "Elijan bowling o un juego parecido en un horario cómodo. Revisen precios antes y tomen la primera ronda como práctica."
+},
+"pt-BR": {
+"t": "A primeira rodada não conta",
+"b": "Escolham boliche ou algo parecido num horário bom. Vejam os preços antes e tratem a primeira rodada como treino."
+},
+"de": {
+"t": "Die erste Runde zählt nicht",
+"b": "Wählt Bowling oder ein ähnliches Spiel zu einer passenden Zeit. Prüft die Preise vorher und nehmt die erste Runde als Übung."
+},
+"fr": {
+"t": "La première partie ne compte pas",
+"b": "Choisissez un bowling ou un jeu similaire à une heure qui vous va. Vérifiez les prix avant et considérez la première partie comme un échauffement."
+},
+"uk": {
+"t": "Перший раунд не рахується",
+"b": "Оберіть боулінг чи схожу гру в зручний час. Заздалегідь гляньте ціни, а перший раунд вважайте тренувальним."
+}
+},
+"di_resim_atolyesi": {
+"es": {
+"t": "Probar colores juntos",
+"b": "Busquen un taller de pintura para principiantes. Revisen si incluye materiales y pinten versiones distintas del mismo paisaje."
+},
+"pt-BR": {
+"t": "Testar cores juntos",
+"b": "Procurem uma oficina de pintura pra iniciantes. Vejam se o material está incluso e pintem versões diferentes da mesma paisagem."
+},
+"de": {
+"t": "Gemeinsam Farben ausprobieren",
+"b": "Sucht einen Malkurs für Anfänger. Prüft, ob Material inklusive ist, und malt verschiedene Versionen desselben Motivs."
+},
+"fr": {
+"t": "Essayer les couleurs ensemble",
+"b": "Trouvez un atelier de peinture pour débutants. Vérifiez si le matériel est fourni et peignez des versions différentes du même paysage."
+},
+"uk": {
+"t": "Пробувати кольори разом",
+"b": "Знайдіть майстер-клас із малювання для початківців. Перевірте, чи матеріали включено, і намалюйте різні версії того самого краєвиду."
+}
+},
+"di_matine_sohbeti": {
+"es": {
+"t": "Una obra de día",
+"b": "Elijan una función de teatro diurna. Planeen entradas y traslado antes, y después charlen sobre la escena que les quedó."
+},
+"pt-BR": {
+"t": "Uma peça de dia",
+"b": "Escolham uma sessão de teatro à tarde. Planejem ingressos e deslocamento antes, e depois conversem sobre a cena que ficou."
+},
+"de": {
+"t": "Ein Theaterstück am Tag",
+"b": "Wählt eine Nachmittagsvorstellung. Plant Karten und Anfahrt vorher und sprecht danach über die Szene, die geblieben ist."
+},
+"fr": {
+"t": "Une matinée au théâtre",
+"b": "Choisissez une représentation en journée. Prévoyez billets et trajet, puis discutez de la scène qui vous a marqués."
+},
+"uk": {
+"t": "Денна вистава",
+"b": "Оберіть денний показ у театрі. Заздалегідь сплануйте квитки й дорогу, а потім поговоріть про сцену, яка запам'яталася."
+}
+},
+"di_farkli_mutfak": {
+"es": {
+"t": "Primer bocado de una cocina nueva",
+"b": "Prueben una cocina que ninguno conozca bien. Revisen menú y presupuesto antes y elijan dos platos para compartir."
+},
+"pt-BR": {
+"t": "Primeira garfada de uma cozinha nova",
+"b": "Experimentem uma culinária que nenhum dos dois conhece bem. Vejam cardápio e orçamento antes e escolham dois pratos pra dividir."
+},
+"de": {
+"t": "Erster Bissen einer neuen Küche",
+"b": "Probiert eine Küche, die keiner von euch gut kennt. Checkt vorher Karte und Budget und wählt zwei Gerichte zum Teilen."
+},
+"fr": {
+"t": "Première bouchée d'une nouvelle cuisine",
+"b": "Goûtez une cuisine que vous connaissez mal tous les deux. Vérifiez la carte et le budget, puis choisissez deux plats à partager."
+},
+"uk": {
+"t": "Перший смак нової кухні",
+"b": "Спробуйте кухню, якої жоден із вас добре не знає. Заздалегідь гляньте меню й бюджет і оберіть дві страви, щоб поділитися."
+}
+},
+"di_trenle_gunubirlik": {
+"es": {
+"t": "Un pueblo junto a las vías",
+"b": "Elijan un pueblo al que se llegue en tren. Descubran una panadería local y un recorrido corto a pie. Revisen pasajes y horarios de vuelta antes."
+},
+"pt-BR": {
+"t": "Uma cidadezinha à beira dos trilhos",
+"b": "Escolham uma cidade pequena acessível de trem. Descubram uma padaria local e um passeio curto a pé. Vejam passagens e horários de volta antes."
+},
+"de": {
+"t": "Ein Ort an der Bahnstrecke",
+"b": "Sucht einen kleinen Ort, den ihr mit dem Zug erreicht. Entdeckt einen Bäcker vor Ort und einen kurzen Spazierweg. Prüft vorher Rückfahrkarten und Zeiten."
+},
+"fr": {
+"t": "Une petite ville au bout des rails",
+"b": "Choisissez une petite ville accessible en train. Découvrez une boulangerie locale et une courte balade. Vérifiez billets et horaires de retour avant."
+},
+"uk": {
+"t": "Містечко біля колії",
+"b": "Оберіть невелике місто, куди можна доїхати потягом. Знайдіть місцеву пекарню й короткий пішохідний маршрут. Перевірте квитки й розклад назад заздалегідь."
+}
+},
+"di_acik_hava_sinema": {
+"es": {
+"t": "Cine al aire libre",
+"b": "Busquen una función al aire libre según la estación. Revisen entradas, asientos y clima, y lleven un abrigo liviano."
+},
+"pt-BR": {
+"t": "Cinema ao ar livre",
+"b": "Procurem uma sessão ao ar livre adequada à estação. Vejam ingressos, lugares e o tempo, e levem um casaquinho."
+},
+"de": {
+"t": "Freiluftkino",
+"b": "Sucht eine Open-Air-Vorstellung, die zur Jahreszeit passt. Prüft Karten, Sitzplätze und Wetter und nehmt eine leichte Jacke mit."
+},
+"fr": {
+"t": "Cinéma en plein air",
+"b": "Trouvez une séance en plein air adaptée à la saison. Vérifiez billets, places et météo, et prenez une petite laine."
+},
+"uk": {
+"t": "Кіно просто неба",
+"b": "Знайдіть показ просто неба відповідно до сезону. Перевірте квитки, місця й погоду та візьміть легку кофтинку."
+}
+},
+"di_kahve_atolyesi": {
+"es": {
+"t": "Los pequeños detalles del café",
+"b": "Hagan un taller corto de café. Después preparen una taza con lo que tengan en casa y prueben un detalle que aprendieron."
+},
+"pt-BR": {
+"t": "Os pequenos detalhes do café",
+"b": "Façam uma oficina curta de café. Depois preparem uma xícara com o que têm em casa e testem um detalhe que aprenderam."
+},
+"de": {
+"t": "Die kleinen Details beim Kaffee",
+"b": "Besucht einen kurzen Kaffee-Workshop. Kocht danach zu Hause mit dem, was ihr habt, eine Tasse und probiert einen gelernten Kniff aus."
+},
+"fr": {
+"t": "Les petits détails du café",
+"b": "Suivez un court atelier café. Ensuite, préparez une tasse avec ce que vous avez à la maison et testez un détail appris."
+},
+"uk": {
+"t": "Маленькі секрети кави",
+"b": "Сходіть на короткий майстер-клас із кави. Потім зваріть чашку з того, що є вдома, і випробуйте одну навчену дрібницю."
+}
+},
+"di_kacis_oyunu": {
+"es": {
+"t": "Buscar pistas juntos",
+"b": "Elijan un juego de enigmas o escape room con el que los dos se sientan cómodos. Revisen contenido y costo por persona, y después comenten las pistas que vio cada uno."
+},
+"pt-BR": {
+"t": "Procurar pistas juntos",
+"b": "Escolham um jogo de enigmas ou escape room em que os dois se sintam à vontade. Vejam o conteúdo e o custo por pessoa, e depois conversem sobre as pistas que cada um notou."
+},
+"de": {
+"t": "Gemeinsam Hinweise suchen",
+"b": "Wählt ein Rätsel- oder Escape-Spiel, bei dem ihr euch beide wohlfühlt. Prüft Inhalt und Kosten pro Person und sprecht danach über die Hinweise, die jeder bemerkt hat."
+},
+"fr": {
+"t": "Chercher des indices ensemble",
+"b": "Choisissez un jeu d'énigmes ou un escape game qui vous convient à tous les deux. Vérifiez le contenu et le prix par personne, puis parlez des indices que chacun a remarqués."
+},
+"uk": {
+"t": "Шукати підказки разом",
+"b": "Оберіть гру з загадками чи квест-кімнату, комфортну для обох. Перевірте зміст і ціну на людину, а потім обговоріть підказки, які помітив кожен."
+}
+}
+}
