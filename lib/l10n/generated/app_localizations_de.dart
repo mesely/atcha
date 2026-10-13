@@ -4728,7 +4728,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get widgetActionGame => 'Runde gespielt';
 
   @override
-  String get widgetActionJourney => 'Reise fortgesetzt';
+  String get widgetActionJourney => 'Weg fortgesetzt';
 
   @override
   String get widgetActionMemory => 'Erinnerung hinzugefügt';

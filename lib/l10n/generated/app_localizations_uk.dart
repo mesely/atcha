@@ -1734,7 +1734,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get faceMemory => 'Спогад';
 
   @override
-  String get faceConversation => 'Розмова';
+  String get faceConversation => 'Бесіда';
 
   @override
   String get faceActionPick => 'Обери';
@@ -2063,7 +2063,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get playHubSoloEyebrow => 'Спершу запроси';
 
   @override
-  String get guideCategoryConversation => 'Розмова';
+  String get guideCategoryConversation => 'Бесіда';
 
   @override
   String get guideCategoryAppreciation => 'Вдячність';

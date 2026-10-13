@@ -4704,7 +4704,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetActionGame => 'Jugó una ronda';
 
   @override
-  String get widgetActionJourney => 'Avanzó en un viaje';
+  String get widgetActionJourney => 'Avanzó en un recorrido';
 
   @override
   String get widgetActionMemory => 'Añadió un recuerdo';

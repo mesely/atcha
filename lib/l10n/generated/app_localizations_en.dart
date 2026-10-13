@@ -2219,17 +2219,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideAnswersTitle => 'Your answers';
 
   @override
-  String get themesTitle => 'Themes';
+  String get themesTitle => 'Topics';
 
   @override
   String get themesLead =>
-      'Each theme is a topic. Play it with any game, as much as you like.';
+      'Pick a topic and take a closer look with games and journeys.';
 
   @override
-  String get themesLoadErrorTitle => 'Themes couldn\'t load.';
+  String get themesLoadErrorTitle => 'Topics couldn\'t load.';
 
   @override
-  String get themePlayAsTitle => 'Play this theme as';
+  String get themePlayAsTitle => 'Play this topic as';
 
   @override
   String get themeFullRound => 'Full round';
@@ -2238,7 +2238,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeShortRound => 'Short round';
 
   @override
-  String get themeGuidesTitle => 'Journeys in this theme';
+  String get themeGuidesTitle => 'Journeys on this topic';
 
   @override
   String get themeLockedTitle => 'This topic is in Atcha+.';
@@ -2248,7 +2248,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'With Atcha+, every topic, game and journey opens for both of you.';
 
   @override
-  String get themeNotFoundTitle => 'This theme is no longer here.';
+  String get themeNotFoundTitle => 'This topic is no longer here.';
 
   @override
   String get gameLimitTitle => 'That\'s it for today.';

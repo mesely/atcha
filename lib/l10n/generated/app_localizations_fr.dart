@@ -4723,7 +4723,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get widgetActionGame => 'A joué une manche';
 
   @override
-  String get widgetActionJourney => 'A avancé dans un voyage';
+  String get widgetActionJourney => 'A avancé dans un parcours';
 
   @override
   String get widgetActionMemory => 'A ajouté un souvenir';
