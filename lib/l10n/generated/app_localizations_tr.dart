@@ -4760,4 +4760,100 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussMessageActions => 'Mesaj';
+
+  @override
+  String get weeklyPredictName => 'Haftanın Tahmin Oyunu';
+
+  @override
+  String get weeklyAuctionName => 'Haftanın Açık Artırması';
+
+  @override
+  String get weeklyEntryPredictLine =>
+      'Bu hafta: bir listeyi doğru sıraya dizmeye çalışın, sonra birlikte görün.';
+
+  @override
+  String get weeklyEntryAuctionLine =>
+      'Bu hafta: aynı bütçeyle bir kadro kurun, sonra hangisinin daha iyi olduğuna oy verin.';
+
+  @override
+  String get weeklyEmpty =>
+      'Bu hafta için liste hazır değil. Birazdan tekrar bakın.';
+
+  @override
+  String get weeklyAnswerSealed => 'Cevabın kilitlendi';
+
+  @override
+  String weeklyWaitingFor(String name) {
+    return '$name henüz cevaplamadı. İkiniz de cevaplayınca birlikte görürsünüz.';
+  }
+
+  @override
+  String weeklyPartnerAnswered(String name) {
+    return '$name cevapladı. Sıra sende.';
+  }
+
+  @override
+  String get weeklyPredictHint =>
+      'Sürükleyin ya da okları kullanın. En üstte, listenin başında olduğunu düşündüğünüz olsun.';
+
+  @override
+  String weeklyPoints(int points) {
+    return '$points puan';
+  }
+
+  @override
+  String weeklyPredictExact(int count) {
+    return '$count tam isabet';
+  }
+
+  @override
+  String get weeklyPredictTruth => 'Gerçek sıra';
+
+  @override
+  String weeklyAuctionBudget(int left, int total) {
+    return 'Kalan puan: $left / $total';
+  }
+
+  @override
+  String weeklyAuctionPicked(int n, int max) {
+    return '$n / $max seçildi';
+  }
+
+  @override
+  String get weeklyAuctionConfirm => 'Kadromu kur';
+
+  @override
+  String get weeklyAuctionOverBudget => 'Seçtiklerin bütçeyi aşıyor.';
+
+  @override
+  String weeklyRosterOf(String name) {
+    return '$name kadrosu';
+  }
+
+  @override
+  String get weeklyAuctionVoteTitle => 'Hangi kadro daha iyi?';
+
+  @override
+  String weeklyAuctionVoted(String name) {
+    return 'Oyunu verdin. $name da oy verince sonuç görünür.';
+  }
+
+  @override
+  String weeklyAuctionWinner(String name) {
+    return 'Kazanan kadro: $name';
+  }
+
+  @override
+  String get weeklyAuctionSplit => 'Oylar bölündü. Bu tartışma sizde kalsın.';
+
+  @override
+  String weeklySource(String name, String license) {
+    return 'Kaynak: $name · $license';
+  }
+
+  @override
+  String get weeklyNextWeek => 'Gelecek hafta sıradaki oyun gelir.';
+
+  @override
+  String get failureOverBudget => 'Seçtiklerin bütçeyi aşıyor.';
 }

@@ -4945,4 +4945,101 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discussMessageActions => 'Nachricht';
+
+  @override
+  String get weeklyPredictName => 'Das Rate-Spiel der Woche';
+
+  @override
+  String get weeklyAuctionName => 'Die Auktion der Woche';
+
+  @override
+  String get weeklyEntryPredictLine =>
+      'Diese Woche: Bringt eine Liste in die richtige Reihenfolge und seht sie dann gemeinsam an.';
+
+  @override
+  String get weeklyEntryAuctionLine =>
+      'Diese Woche: Stellt mit demselben Budget ein Team zusammen und stimmt ab, welches besser ist.';
+
+  @override
+  String get weeklyEmpty =>
+      'Die Liste dieser Woche ist noch nicht fertig. Schaut gleich noch einmal nach.';
+
+  @override
+  String get weeklyAnswerSealed => 'Deine Antwort ist versiegelt';
+
+  @override
+  String weeklyWaitingFor(String name) {
+    return '$name hat noch nicht geantwortet. Ihr seht alles gemeinsam, sobald ihr beide geantwortet habt.';
+  }
+
+  @override
+  String weeklyPartnerAnswered(String name) {
+    return '$name hat geantwortet. Du bist dran.';
+  }
+
+  @override
+  String get weeklyPredictHint =>
+      'Zieh oder nutze die Pfeile. Oben steht, was deiner Meinung nach zuerst kommt.';
+
+  @override
+  String weeklyPoints(int points) {
+    return '$points Punkte';
+  }
+
+  @override
+  String weeklyPredictExact(int count) {
+    return '$count genau richtig';
+  }
+
+  @override
+  String get weeklyPredictTruth => 'Die echte Reihenfolge';
+
+  @override
+  String weeklyAuctionBudget(int left, int total) {
+    return 'Übrige Punkte: $left / $total';
+  }
+
+  @override
+  String weeklyAuctionPicked(int n, int max) {
+    return '$n / $max gewählt';
+  }
+
+  @override
+  String get weeklyAuctionConfirm => 'Mein Team festlegen';
+
+  @override
+  String get weeklyAuctionOverBudget => 'Deine Auswahl übersteigt das Budget.';
+
+  @override
+  String weeklyRosterOf(String name) {
+    return '${name}s Team';
+  }
+
+  @override
+  String get weeklyAuctionVoteTitle => 'Welches Team ist besser?';
+
+  @override
+  String weeklyAuctionVoted(String name) {
+    return 'Du hast abgestimmt. Das Ergebnis erscheint, sobald auch $name abgestimmt hat.';
+  }
+
+  @override
+  String weeklyAuctionWinner(String name) {
+    return 'Siegerteam: $name';
+  }
+
+  @override
+  String get weeklyAuctionSplit =>
+      'Die Stimmen sind geteilt. Diese Debatte klärt ihr unter euch.';
+
+  @override
+  String weeklySource(String name, String license) {
+    return 'Quelle: $name · $license';
+  }
+
+  @override
+  String get weeklyNextWeek => 'Nächste Woche kommt das nächste Spiel.';
+
+  @override
+  String get failureOverBudget => 'Deine Auswahl übersteigt das Budget.';
 }

@@ -51,6 +51,7 @@ import '../features/today/presentation/today_screen.dart';
 import '../features/us/calendar/calendar_screen.dart';
 import '../features/us/presentation/us_screen.dart';
 import '../features/us/weekly/weekly_screen.dart';
+import '../features/weekly_game/weekly_game_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
@@ -91,6 +92,7 @@ abstract final class Routes {
   static const memories = '/memories';
   static const themes = '/play/themes';
   static const duel = '/play/duel';
+  static const weeklyGame = '/play/weekly';
   static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
   static const guides = '/guides';
   static const ask = '/ask';
@@ -370,6 +372,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.duel,
         pageBuilder: (context, state) => _page(state, const DuelScreen()),
+      ),
+      GoRoute(
+        path: Routes.weeklyGame,
+        pageBuilder: (context, state) =>
+            _page(state, const WeeklyGameScreen()),
       ),
       GoRoute(
         path: '/play/solo/:game',

@@ -1809,6 +1809,146 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/today/topic_distance_sun.webp"
+  },
+  {
+   "id": 127,
+   "twin": 128,
+   "key": "weekly_predict",
+   "theme": "red",
+   "category": "games",
+   "name": "weekly_predict",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Tahmin Oyunu; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/weekly_predict_red.webp"
+  },
+  {
+   "id": 128,
+   "twin": 127,
+   "key": "weekly_predict",
+   "theme": "sun",
+   "category": "games",
+   "name": "weekly_predict",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Tahmin Oyunu; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/weekly_predict_sun.webp"
+  },
+  {
+   "id": 129,
+   "twin": 130,
+   "key": "auction",
+   "theme": "red",
+   "category": "games",
+   "name": "auction",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Açık Artırması; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/auction_red.webp"
+  },
+  {
+   "id": 130,
+   "twin": 129,
+   "key": "auction",
+   "theme": "sun",
+   "category": "games",
+   "name": "auction",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Açık Artırması; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/auction_sun.webp"
+  },
+  {
+   "id": 131,
+   "twin": 132,
+   "key": "year_in_review",
+   "theme": "red",
+   "category": "us",
+   "name": "year_in_review",
+   "purpose": "Atcha HS 1.0.8 — Bizim yılımız; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/year_in_review_red.webp"
+  },
+  {
+   "id": 132,
+   "twin": 131,
+   "key": "year_in_review",
+   "theme": "sun",
+   "category": "us",
+   "name": "year_in_review",
+   "purpose": "Atcha HS 1.0.8 — Bizim yılımız; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/year_in_review_sun.webp"
+  },
+  {
+   "id": 133,
+   "twin": 134,
+   "key": "capsule_sealed",
+   "theme": "red",
+   "category": "us",
+   "name": "capsule_sealed",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (mühürlü); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_sealed_red.webp"
+  },
+  {
+   "id": 134,
+   "twin": 133,
+   "key": "capsule_sealed",
+   "theme": "sun",
+   "category": "us",
+   "name": "capsule_sealed",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (mühürlü); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_sealed_sun.webp"
+  },
+  {
+   "id": 135,
+   "twin": 136,
+   "key": "capsule_opened",
+   "theme": "red",
+   "category": "us",
+   "name": "capsule_opened",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (açılmış); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_opened_red.webp"
+  },
+  {
+   "id": 136,
+   "twin": 135,
+   "key": "capsule_opened",
+   "theme": "sun",
+   "category": "us",
+   "name": "capsule_opened",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (açılmış); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_opened_sun.webp"
   }
  ]
 }

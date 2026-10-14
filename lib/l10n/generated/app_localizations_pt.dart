@@ -4933,6 +4933,104 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get discussMessageActions => 'Mensagem';
+
+  @override
+  String get weeklyPredictName => 'O jogo de adivinhação da semana';
+
+  @override
+  String get weeklyAuctionName => 'O leilão da semana';
+
+  @override
+  String get weeklyEntryPredictLine =>
+      'Nesta semana: tentem colocar uma lista na ordem certa e vejam juntos.';
+
+  @override
+  String get weeklyEntryAuctionLine =>
+      'Nesta semana: montem uma escalação com o mesmo orçamento e votem em qual é melhor.';
+
+  @override
+  String get weeklyEmpty =>
+      'A lista desta semana ainda não está pronta. Olhem de novo daqui a pouco.';
+
+  @override
+  String get weeklyAnswerSealed => 'Sua resposta está selada';
+
+  @override
+  String weeklyWaitingFor(String name) {
+    return '$name ainda não respondeu. Vocês veem tudo juntos quando os dois responderem.';
+  }
+
+  @override
+  String weeklyPartnerAnswered(String name) {
+    return '$name já respondeu. Sua vez.';
+  }
+
+  @override
+  String get weeklyPredictHint =>
+      'Arraste ou use as setas. No topo, o que você acha que vem primeiro.';
+
+  @override
+  String weeklyPoints(int points) {
+    return '$points pontos';
+  }
+
+  @override
+  String weeklyPredictExact(int count) {
+    return '$count exatos';
+  }
+
+  @override
+  String get weeklyPredictTruth => 'A ordem real';
+
+  @override
+  String weeklyAuctionBudget(int left, int total) {
+    return 'Pontos restantes: $left / $total';
+  }
+
+  @override
+  String weeklyAuctionPicked(int n, int max) {
+    return '$n / $max escolhidos';
+  }
+
+  @override
+  String get weeklyAuctionConfirm => 'Fechar minha escalação';
+
+  @override
+  String get weeklyAuctionOverBudget =>
+      'O que você escolheu passa do orçamento.';
+
+  @override
+  String weeklyRosterOf(String name) {
+    return 'A escalação de $name';
+  }
+
+  @override
+  String get weeklyAuctionVoteTitle => 'Qual escalação é melhor?';
+
+  @override
+  String weeklyAuctionVoted(String name) {
+    return 'Você votou. O resultado aparece quando $name também votar.';
+  }
+
+  @override
+  String weeklyAuctionWinner(String name) {
+    return 'Escalação vencedora: $name';
+  }
+
+  @override
+  String get weeklyAuctionSplit =>
+      'Os votos se dividiram. Essa discussão fica com vocês.';
+
+  @override
+  String weeklySource(String name, String license) {
+    return 'Fonte: $name · $license';
+  }
+
+  @override
+  String get weeklyNextWeek => 'Na semana que vem chega o próximo jogo.';
+
+  @override
+  String get failureOverBudget => 'O que você escolheu passa do orçamento.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
