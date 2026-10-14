@@ -25,7 +25,7 @@ def label(entity):
         v = lb.get(l.lower()) or lb.get(l) or lb.get('en') or lb.get('mul') or next(iter(lb.values()))
         out[l] = v
     out.update(PART.get(entity['qid'], {}))
-    return out
+    return {k: v[:1].upper() + v[1:] for k, v in out.items()}
 
 def pick(listname, names, fact=None):
     by = {}
@@ -51,61 +51,45 @@ def predict(id_, title, subtitle, items, source, order):
     lists.append({'id': id_, 'kind': 'predict', 'title': title, 'subtitle': subtitle, 'items': items, 'budget': None,
                   'source': source, 'sort': order})
 
-peaks = ['Mount Everest', 'K2', 'Kangchenjunga', 'Lhotse', 'Makalu', 'Cho Oyu', 'Dhaulagiri', 'Manaslu', 'Nanga Parbat', 'Annapurna I']
-predict('highest_peaks',
-        T('Dünyanın en yüksek 10 dağı', 'The 10 highest mountains in the world', 'Las 10 montañas más altas del mundo',
-          'As 10 montanhas mais altas do mundo', 'Die 10 höchsten Berge der Welt', 'Les 10 plus hautes montagnes du monde',
-          '10 найвищих гір світу'),
-        T('Yüksekten alçağa doğru sıralayın.', 'Order them from highest to lowest.', 'Ordénalas de la más alta a la más baja.',
-          'Ordene da mais alta para a mais baixa.', 'Ordnet sie vom höchsten zum niedrigsten.', 'Classez-les du plus haut au plus bas.',
-          'Розташуйте від найвищої до найнижчої.'),
-        pick('peaks', peaks, [8849, 8611, 8586, 8516, 8485, 8188, 8167, 8163, 8126, 8091]), WD, 10)
+def years(listname, names):
+    items = pick(listname, names)
+    by = {e['search']: e for e in R[listname]}
+    ys = [by[n]['year'] for n in names]
+    assert ys == sorted(ys) and len(set(ys)) == len(ys), ys
+    for it, y in zip(items, ys):
+        it['fact_n'], it['fact_u'] = y, 'year'
+    return items
 
-predict('largest_islands',
-        T('Dünyanın en büyük 10 adası', 'The 10 largest islands in the world', 'Las 10 islas más grandes del mundo',
-          'As 10 maiores ilhas do mundo', 'Die 10 größten Inseln der Welt', 'Les 10 plus grandes îles du monde', '10 найбільших островів світу'),
-        T('Yüzölçümüne göre büyükten küçüğe sıralayın.', 'Order them by area, largest first.', 'Ordénalas por superficie, de mayor a menor.',
-          'Ordene por área, da maior para a menor.', 'Ordnet sie nach Fläche, die größte zuerst.', 'Classez-les par superficie, de la plus grande à la plus petite.',
-          'Розташуйте за площею — від найбільшого.'),
-        pick('islands', ['Greenland', 'New Guinea', 'Borneo', 'Madagascar', 'Baffin Island', 'Sumatra', 'Honshu', 'Victoria Island', 'Great Britain', 'Ellesmere Island']),
+predict('romantic_films',
+        T('Aşk filmleri: hangisi ne zaman çıktı?', 'Love films: when did each come out?', 'Películas de amor: ¿cuándo salió cada una?',
+          'Filmes de amor: quando cada um estreou?', 'Liebesfilme: wann kam welcher heraus?', 'Films d’amour : quand est sorti chacun ?',
+          'Фільми про кохання: коли вийшов кожен?'),
+        T('Çıkış yılına göre, en eskiden en yeniye sıralayın.', 'Order them by release year, oldest first.', 'Ordénalas por año de estreno, de la más antigua a la más reciente.',
+          'Ordene pelo ano de estreia, do mais antigo ao mais recente.', 'Ordnet sie nach Erscheinungsjahr, den ältesten zuerst.', 'Classez-les par année de sortie, du plus ancien au plus récent.',
+          'Розташуйте за роком виходу — від найстарішого.'),
+        years('films_romantic', ['Casablanca', 'Roman Holiday', 'Dirty Dancing', 'Pretty Woman', 'Titanic', 'Notting Hill', 'Moulin Rouge!', 'The Notebook', 'Pride & Prejudice', 'La La Land']),
+        WD, 10)
+
+predict('series_years',
+        T('Birlikte maraton yaptığınız diziler: hangisi ne zaman başladı?', 'Series you binge together: when did each start?', 'Series que maratonean juntos: ¿cuándo empezó cada una?',
+          'Séries que vocês maratonam juntos: quando cada uma começou?', 'Serien, die ihr zusammen bingt: wann hat welche angefangen?', 'Séries que vous enchaînez à deux : quand a commencé chacune ?',
+          'Серіали, які ви дивитеся разом: коли стартував кожен?'),
+        T('İlk yayın yılına göre, en eskiden en yeniye sıralayın.', 'Order them by premiere year, oldest first.', 'Ordénalas por año de estreno, de la más antigua a la más reciente.',
+          'Ordene pelo ano de estreia, do mais antigo ao mais recente.', 'Ordnet sie nach Premierenjahr, die älteste zuerst.', 'Classez-les par année de première diffusion, de la plus ancienne à la plus récente.',
+          'Розташуйте за роком прем’єри — від найстарішого.'),
+        years('series_year', ['Sex and the City', 'Gilmore Girls', 'Lost', 'The Big Bang Theory', 'Sherlock', 'Game of Thrones', 'Stranger Things', 'Bridgerton', 'Squid Game', 'Wednesday']),
         WD, 20)
-
-predict('largest_lakes',
-        T('Dünyanın en büyük 10 gölü', 'The 10 largest lakes in the world', 'Los 10 lagos más grandes del mundo',
-          'Os 10 maiores lagos do mundo', 'Die 10 größten Seen der Welt', 'Les 10 plus grands lacs du monde', '10 найбільших озер світу'),
-        T('Yüzölçümüne göre büyükten küçüğe sıralayın.', 'Order them by surface area, largest first.', 'Ordénalos por superficie, de mayor a menor.',
-          'Ordene por área da superfície, do maior para o menor.', 'Ordnet sie nach Fläche, der größte zuerst.', 'Classez-les par superficie, du plus grand au plus petit.',
-          'Розташуйте за площею поверхні — від найбільшого.'),
-        pick('lakes', ['Caspian Sea', 'Lake Superior', 'Lake Victoria', 'Lake Huron', 'Lake Michigan', 'Lake Tanganyika', 'Lake Baikal', 'Great Bear Lake', 'Lake Malawi', 'Great Slave Lake']),
-        WD, 30)
-
-predict('largest_countries',
-        T('Yüzölçümü en büyük 10 ülke', 'The 10 largest countries by area', 'Los 10 países más grandes por superficie',
-          'Os 10 maiores países em área', 'Die 10 flächengrößten Länder', 'Les 10 plus grands pays par superficie', '10 найбільших країн за площею'),
-        T('Toplam yüzölçümüne göre büyükten küçüğe sıralayın.', 'Order them by total area, largest first.', 'Ordénalos por superficie total, de mayor a menor.',
-          'Ordene pela área total, do maior para o menor.', 'Ordnet sie nach Gesamtfläche, das größte zuerst.', 'Classez-les par superficie totale, du plus grand au plus petit.',
-          'Розташуйте за загальною площею — від найбільшої.'),
-        pick('area', ['Russia', 'Canada', 'United States of America', 'China', 'Brazil', 'Australia', 'India', 'Argentina', 'Kazakhstan', 'Algeria']),
-        WD, 40)
-
-predict('populous_countries',
-        T('Nüfusu en kalabalık 10 ülke', 'The 10 most populous countries', 'Los 10 países más poblados',
-          'Os 10 países mais populosos', 'Die 10 bevölkerungsreichsten Länder', 'Les 10 pays les plus peuplés', '10 найбільших країн за населенням'),
-        T('Güncel tahminlere göre kalabalıktan seyreğe sıralayın.', 'Order them by current population estimates, most people first.', 'Ordénalos según las estimaciones actuales, de más a menos habitantes.',
-          'Ordene pelas estimativas atuais, da maior população para a menor.', 'Ordnet sie nach aktuellen Schätzungen, die meisten Einwohner zuerst.', 'Classez-les selon les estimations actuelles, du plus peuplé au moins peuplé.',
-          'Розташуйте за сучасними оцінками — від найбільшого населення.'),
-        pick('population', ['India', 'China', 'United States of America', 'Indonesia', 'Pakistan', 'Nigeria', 'Brazil', 'Bangladesh', 'Russia', 'Mexico']),
-        WD, 50)
 
 # Netflix lists straight from the open TSV.
 tsv = list(csv.DictReader(io.StringIO((HERE / 'data/netflix_most_popular.tsv').read_text()), delimiter='\t'))
-def netflix(category):
+def netflix(category, season=False):
     rows = sorted([r for r in tsv if r['category'] == category], key=lambda r: int(r['rank']))
     seen, out = set(), []
     for r in rows:
-        if r['show_title'] in seen: continue
-        seen.add(r['show_title'])
-        out.append(r['show_title'])
+        t = r['season_title'] if season else r['show_title']
+        if t in seen: continue
+        seen.add(t)
+        out.append(t)
     assert len(out) == 10, (category, out)
     return [{'id': f'i{i + 1:02d}', 'label': {l: t for l in LANGS}} for i, t in enumerate(out)]
 
@@ -127,6 +111,25 @@ predict('netflix_films_world',
           'Розташуйте за годинами перегляду — від найпопулярнішого.'),
         netflix('Films (Non-English)'), NF, 70)
 
+
+predict('netflix_series_english',
+        T('Netflix’te en çok izlenen 10 İngilizce dizi sezonu', 'The 10 most-watched English-language series seasons on Netflix', 'Las 10 temporadas de series en inglés más vistas en Netflix',
+          'As 10 temporadas de séries em inglês mais assistidas na Netflix', 'Die 10 meistgesehenen englischsprachigen Serienstaffeln auf Netflix', 'Les 10 saisons de séries en anglais les plus regardées sur Netflix',
+          '10 найпопулярніших сезонів англомовних серіалів Netflix'),
+        T('İzlenme saatine göre, en çoktan aza doğru sıralayın.', 'Order them by hours viewed, most-watched first.', 'Ordénalas por horas vistas, de la más vista a la menos.',
+          'Ordene por horas assistidas, da mais vista para a menos.', 'Ordnet sie nach Sehstunden, die meistgesehene zuerst.', 'Classez-les par heures visionnées, de la plus regardée à la moins regardée.',
+          'Розташуйте за годинами перегляду — від найпопулярнішого.'),
+        netflix('TV (English)', True), NF, 80)
+
+predict('netflix_series_world',
+        T('Netflix’te en çok izlenen 10 yabancı dilli dizi sezonu', 'The 10 most-watched non-English series seasons on Netflix', 'Las 10 temporadas de series en otros idiomas más vistas en Netflix',
+          'As 10 temporadas de séries em outros idiomas mais assistidas na Netflix', 'Die 10 meistgesehenen nicht-englischsprachigen Serienstaffeln auf Netflix', 'Les 10 saisons de séries non anglophones les plus regardées sur Netflix',
+          '10 найпопулярніших сезонів неангломовних серіалів Netflix'),
+        T('İzlenme saatine göre, en çoktan aza doğru sıralayın.', 'Order them by hours viewed, most-watched first.', 'Ordénalas por horas vistas, de la más vista a la menos.',
+          'Ordene por horas assistidas, da mais vista para a menos.', 'Ordnet sie nach Sehstunden, die meistgesehene zuerst.', 'Classez-les par heures visionnées, de la plus regardée à la moins regardée.',
+          'Розташуйте за годинами перегляду — від найпопулярнішого.'),
+        netflix('TV (Non-English)', True), NF, 90)
+
 # ── Açık Artırma ────────────────────────────────────────────────────────────
 def auction(id_, title, subtitle, listname, names, order):
     items = pick(listname, names)
@@ -147,13 +150,21 @@ auction('dream_trip',
           'У вас 100 балів. Кожне місце має ціну; оберіть п’ять зупинок.'),
         'cities', ['Paris', 'Rome', 'Istanbul', 'Tokyo', 'New York City', 'Barcelona', 'Lisbon', 'Kyoto', 'Santorini', 'Cappadocia'], 10)
 
-auction('dream_dinner',
-        T('Akşam yemeği masanıza 5 konuk', 'Five guests for your dinner table', 'Cinco invitados para vuestra mesa', 'Cinco convidados para a sua mesa',
-          'Fünf Gäste für euren Tisch', 'Cinq invités à votre table', 'П’ятеро гостей за вашим столом'),
-        T('100 puanınız var. Her konuğun bir fiyatı var; masanıza 5 kişi seçin.', 'You have 100 points. Every guest has a price; choose five for your table.', 'Tenéis 100 puntos. Cada invitado tiene un precio; elegid cinco.',
-          'Vocês têm 100 pontos. Cada convidado tem um preço; escolham cinco.', 'Ihr habt 100 Punkte. Jeder Gast hat einen Preis; wählt fünf.', 'Vous avez 100 points. Chaque invité a un prix ; choisissez-en cinq.',
-          'У вас 100 балів. Кожен гість має ціну; оберіть п’ятьох.'),
-        'people', ['Albert Einstein', 'Leonardo da Vinci', 'Cleopatra', 'Wolfgang Amadeus Mozart', 'Marie Curie', 'Frida Kahlo', 'Charlie Chaplin', 'Mustafa Kemal Atatürk', 'Audrey Hepburn', 'Freddie Mercury'], 20)
+auction('date_night',
+        T('Mükemmel randevu gecesi için 5 etkinlik', 'Five activities for the perfect date night', 'Cinco planes para la cita perfecta', 'Cinco programas para o encontro perfeito',
+          'Fünf Ideen für das perfekte Date', 'Cinq idées pour le rendez-vous parfait', 'П’ять ідей для ідеального побачення'),
+        T('100 puanınız var. Her etkinliğin bir fiyatı var; sevgilinizle yapacağınız 5 şeyi seçin.', 'You have 100 points. Every activity has a price; pick five things to do together.', 'Tenéis 100 puntos. Cada plan tiene un precio; elegid cinco para hacer juntos.',
+          'Vocês têm 100 pontos. Cada programa tem um preço; escolham cinco para fazer juntos.', 'Ihr habt 100 Punkte. Jede Idee hat einen Preis; wählt fünf, die ihr zusammen macht.', 'Vous avez 100 points. Chaque idée a un prix ; choisissez-en cinq à faire ensemble.',
+          'У вас 100 балів. Кожна ідея має ціну; оберіть п’ять, які зробите разом.'),
+        'dates', ['Picnic', 'Karaoke', 'Bowling', 'Escape room', 'Hot air balloon', 'Camping', 'Road trip', 'Ice skating', 'Wine tasting', 'Amusement park'], 20)
+
+auction('movie_night',
+        T('Film maratonunuz için 5 film', 'Five films for your movie marathon', 'Cinco películas para su maratón', 'Cinco filmes para a maratona de vocês',
+          'Fünf Filme für euren Filmmarathon', 'Cinq films pour votre marathon', 'П’ять фільмів для вашого марафону'),
+        T('100 puanınız var. Her filmin bir fiyatı var; bu gece izleyeceğiniz 5 filmi seçin.', 'You have 100 points. Every film has a price; choose the five you will watch tonight.', 'Tenéis 100 puntos. Cada película tiene un precio; elegid las cinco que veréis esta noche.',
+          'Vocês têm 100 pontos. Cada filme tem um preço; escolham os cinco que vão ver hoje à noite.', 'Ihr habt 100 Punkte. Jeder Film hat einen Preis; wählt fünf für heute Abend.', 'Vous avez 100 points. Chaque film a un prix ; choisissez les cinq que vous verrez ce soir.',
+          'У вас 100 балів. Кожен фільм має ціну; оберіть п’ять на сьогоднішній вечір.'),
+        'movies', ['Titanic', 'The Notebook', 'La La Land', 'Inception', 'Interstellar', 'Forrest Gump', 'Amélie', 'The Lion King', "Harry Potter and the Philosopher's Stone", 'Mamma Mia!'], 25)
 
 auction('dream_festival',
         T('Festival sahneniz için 5 grup', 'Five bands for your festival stage', 'Cinco bandas para vuestro escenario', 'Cinco bandas para o seu palco',

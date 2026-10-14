@@ -100,7 +100,8 @@ enum AtchaArtwork {
   gameAuction(129, AtchaArtworkCategory.games, 'auction'),
   yearInReview(131, AtchaArtworkCategory.us, 'year_in_review'),
   capsuleSealed(133, AtchaArtworkCategory.us, 'capsule_sealed'),
-  capsuleOpened(135, AtchaArtworkCategory.us, 'capsule_opened');
+  capsuleOpened(135, AtchaArtworkCategory.us, 'capsule_opened'),
+  topicIntimacy(137, AtchaArtworkCategory.today, 'topic_intimacy');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -161,6 +162,7 @@ enum AtchaArtwork {
   /// like what it is while every card stays in one family. Null for a topic
   /// outside the pool.
   static List<AtchaArtwork>? topicVariants(String? packId) => switch (packId) {
+    'yakinlik' => const [topicIntimacy, topicRomance, connectedMoment],
     'romantik' ||
     'flortoz' ||
     'evlilik' ||

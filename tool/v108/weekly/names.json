@@ -1,212 +1,86 @@
 {
- "peaks": [
+ "films_romantic": [
   [
-   "Mount Everest",
-   "mountain"
+   "Casablanca",
+   "film"
   ],
   [
-   "K2",
-   "mountain"
+   "Roman Holiday",
+   "film"
   ],
   [
-   "Kangchenjunga",
-   "mountain"
+   "Dirty Dancing",
+   "1987"
   ],
   [
-   "Lhotse",
-   "mountain"
+   "Pretty Woman",
+   "film"
   ],
   [
-   "Makalu",
-   "mountain"
+   "Titanic",
+   "1997"
   ],
   [
-   "Cho Oyu",
-   "mountain"
+   "Notting Hill",
+   "film"
   ],
   [
-   "Dhaulagiri",
-   "mountain"
+   "Moulin Rouge!",
+   "film"
   ],
   [
-   "Manaslu",
-   "mountain"
+   "The Notebook",
+   "film"
   ],
   [
-   "Nanga Parbat",
-   "mountain"
+   "Pride & Prejudice",
+   "2005"
   ],
   [
-   "Annapurna I",
-   "mountain"
+   "La La Land",
+   "film"
   ]
  ],
- "islands": [
+ "series_year": [
   [
-   "Greenland",
-   "island"
+   "The Big Bang Theory",
+   "sitcom"
   ],
   [
-   "New Guinea",
-   "island"
+   "Sex and the City",
+   "series"
   ],
   [
-   "Borneo",
-   "island"
+   "Gilmore Girls",
+   "series"
   ],
   [
-   "Madagascar",
-   "island"
+   "Lost",
+   "series"
   ],
   [
-   "Baffin Island",
-   "island"
+   "Game of Thrones",
+   "series"
   ],
   [
-   "Sumatra",
-   "island"
+   "Sherlock",
+   "series"
   ],
   [
-   "Honshu",
-   "island"
+   "Stranger Things",
+   "series"
   ],
   [
-   "Victoria Island",
-   "island"
+   "Squid Game",
+   "series"
   ],
   [
-   "Great Britain",
-   "island"
+   "Bridgerton",
+   "series"
   ],
   [
-   "Ellesmere Island",
-   "island in"
-  ]
- ],
- "lakes": [
-  [
-   "Caspian Sea",
-   "lake"
-  ],
-  [
-   "Lake Superior",
-   "lake"
-  ],
-  [
-   "Lake Victoria",
-   "lake"
-  ],
-  [
-   "Lake Huron",
-   "lake"
-  ],
-  [
-   "Lake Michigan",
-   "lake"
-  ],
-  [
-   "Lake Tanganyika",
-   "lake"
-  ],
-  [
-   "Lake Baikal",
-   "lake"
-  ],
-  [
-   "Great Bear Lake",
-   "lake"
-  ],
-  [
-   "Lake Malawi",
-   "lake"
-  ],
-  [
-   "Great Slave Lake",
-   "lake"
-  ]
- ],
- "population": [
-  [
-   "India",
-   "country"
-  ],
-  [
-   "China",
-   "country"
-  ],
-  [
-   "United States of America",
-   "country"
-  ],
-  [
-   "Indonesia",
-   "country"
-  ],
-  [
-   "Pakistan",
-   "country"
-  ],
-  [
-   "Nigeria",
-   "country"
-  ],
-  [
-   "Brazil",
-   "country"
-  ],
-  [
-   "Bangladesh",
-   "country"
-  ],
-  [
-   "Russia",
-   "country"
-  ],
-  [
-   "Mexico",
-   "country"
-  ]
- ],
- "area": [
-  [
-   "Russia",
-   "country"
-  ],
-  [
-   "Canada",
-   "country"
-  ],
-  [
-   "United States of America",
-   "country"
-  ],
-  [
-   "China",
-   "country"
-  ],
-  [
-   "Brazil",
-   "country"
-  ],
-  [
-   "Australia",
-   "country"
-  ],
-  [
-   "India",
-   "country"
-  ],
-  [
-   "Argentina",
-   "country"
-  ],
-  [
-   "Kazakhstan",
-   "country"
-  ],
-  [
-   "Algeria",
-   "country"
+   "Wednesday",
+   "series"
   ]
  ],
  "cities": [
@@ -235,102 +109,104 @@
    "city"
   ],
   [
-   "London",
-   "capital"
-  ],
-  [
    "Lisbon",
    "capital"
   ],
   [
-   "Amsterdam",
-   "capital"
-  ],
-  [
-   "Prague",
-   "capital"
-  ],
-  [
-   "Vienna",
-   "capital"
-  ],
-  [
-   "Venice",
+   "Kyoto",
    "city"
-  ],
-  [
-   "Cappadocia",
-   "region"
   ],
   [
    "Santorini",
    "island"
   ],
   [
-   "Kyoto",
-   "city"
+   "Cappadocia",
+   "region"
   ]
  ],
- "people": [
+ "dates": [
   [
-   "Albert Einstein",
-   "physicist"
+   "Picnic",
+   "meal"
   ],
   [
-   "Leonardo da Vinci",
-   "polymath"
+   "Karaoke",
+   "entertainment"
   ],
   [
-   "Cleopatra",
-   "queen"
+   "Bowling",
+   "sport|ball game|target"
   ],
   [
-   "Wolfgang Amadeus Mozart",
-   "composer"
+   "Escape room",
+   "real-life|physical|live"
   ],
   [
-   "Marie Curie",
-   "physicist"
+   "Hot air balloon",
+   "balloon|aircraft"
   ],
   [
-   "Frida Kahlo",
-   "painter"
+   "Camping",
+   "outdoor|recreation|activity"
   ],
   [
-   "Charlie Chaplin",
-   "actor"
+   "Road trip",
+   "travel|journey|trip"
   ],
   [
-   "Mustafa Kemal Atatürk",
-   "president"
+   "Ice skating",
+   "sport|activity|winter"
   ],
   [
-   "Audrey Hepburn",
-   "actress"
+   "Wine tasting",
+   "wine|tasting|activity"
   ],
   [
-   "Freddie Mercury",
-   "singer"
+   "Amusement park",
+   "park|attraction"
+  ]
+ ],
+ "movies": [
+  [
+   "Titanic",
+   "1997"
   ],
   [
-   "Nikola Tesla",
-   "inventor"
+   "The Notebook",
+   "film"
   ],
   [
-   "Rumi",
-   "poet"
+   "La La Land",
+   "film"
   ],
   [
-   "Pablo Picasso",
-   "painter"
+   "Inception",
+   "film"
   ],
   [
-   "William Shakespeare",
-   "playwright"
+   "Interstellar",
+   "film"
   ],
   [
-   "Maya Angelou",
-   "poet"
+   "Forrest Gump",
+   "film"
+  ],
+  [
+   "Amélie",
+   "film"
+  ],
+  [
+   "The Lion King",
+   "1994"
+  ],
+  [
+   "Harry Potter and the Philosopher's Stone",
+   "film"
+  ],
+  [
+   "Mamma Mia!",
+   "film"
   ]
  ],
  "bands": [
@@ -359,39 +235,19 @@
    "band"
   ],
   [
-   "U2",
-   "band"
+   "Daft Punk",
+   "electronic|band|duo"
   ],
   [
    "Metallica",
    "band"
   ],
   [
-   "The Rolling Stones",
-   "band"
-  ],
-  [
-   "Daft Punk",
-   "duo"
-  ],
-  [
    "ABBA",
-   "band"
+   "pop|group|quartet|band"
   ],
   [
    "Radiohead",
-   "band"
-  ],
-  [
-   "Red Hot Chili Peppers",
-   "band"
-  ],
-  [
-   "Imagine Dragons",
-   "band"
-  ],
-  [
-   "Maroon 5",
    "band"
   ]
  ]

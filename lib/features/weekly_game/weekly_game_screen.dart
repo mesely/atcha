@@ -566,7 +566,7 @@ class _PredictResult extends StatelessWidget {
                     [
                       game.item(id)?.label.resolve(lang) ?? '',
                       if (r.facts[id] case (final n, final u)?)
-                        '${nf.format(n)} $u',
+                        u == 'year' ? '$n' : '${nf.format(n)} $u',
                     ].join(' · '),
                     style: type.subhead.copyWith(color: colors.textPrimary),
                   ),

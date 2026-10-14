@@ -12,30 +12,32 @@
    }
   },
   {
-   "qid": "Q28453495",
+   "qid": "Q46383",
    "search": "Sushi",
-   "desc": "2012 studio album by James Ferraro",
-   "links": 2,
+   "desc": "portioned prepared vinegared rice topped or rolled with other ingredients",
+   "links": 119,
    "labels": {
-    "en": "Sushi",
-    "es": "Sushi",
-    "mul": "Sushi"
+    "tr": "suşi",
+    "en": "sushi",
+    "es": "sushi",
+    "de": "Sushi",
+    "fr": "sushi",
+    "uk": "суші"
    }
   },
   {
-   "qid": "Q51974",
+   "qid": "Q6663",
    "search": "Hamburger",
-   "desc": "German sports club based in Hamburg, with its largest branch being its football department",
-   "links": 76,
+   "desc": "American sandwich of ground beef patty",
+   "links": 101,
    "labels": {
-    "tr": "Hamburger SV",
-    "en": "Hamburger SV",
-    "es": "Hamburgo S.V.",
-    "pt-br": "Hamburger SV",
-    "de": "Hamburger SV",
-    "fr": "Hambourg SV",
-    "uk": "Гамбург",
-    "mul": "Hamburger SV"
+    "tr": "hamburger",
+    "en": "hamburger",
+    "es": "hamburguesa",
+    "pt-br": "hambúrguer",
+    "de": "Burger",
+    "fr": "hamburger",
+    "uk": "гамбургер"
    }
   },
   {
@@ -157,31 +159,29 @@
    }
   },
   {
-   "qid": "Q4849487",
+   "qid": "Q187495",
    "search": "Baklava",
-   "desc": "world music acoustic band",
-   "links": 3,
+   "desc": "layered pastry from the Middle East",
+   "links": 80,
    "labels": {
-    "en": "Baklava",
-    "es": "Baklava",
+    "tr": "Baklava",
+    "en": "baklava",
+    "es": "baklava",
+    "pt-br": "Baklava",
     "de": "Baklava",
-    "fr": "Baklava",
-    "mul": "Baklava"
+    "fr": "baklava",
+    "uk": "баклава"
    }
   },
   {
-   "qid": "Q241987",
+   "qid": "Q30635688",
    "search": "Hummus",
-   "desc": "Levantine and Middle Eastern chickpea puree",
-   "links": 64,
+   "desc": "type of Arab salad",
+   "links": 10,
    "labels": {
-    "tr": "Humus",
-    "en": "hummus",
-    "es": "hummus",
-    "pt-br": "homus",
-    "de": "Hummus",
-    "fr": "houmous",
-    "uk": "Хумус"
+    "en": "Hummus salad",
+    "es": "Ensalada de hummus",
+    "uk": "Хумусний салат"
    }
   },
   {
@@ -228,20 +228,6 @@
    }
   },
   {
-   "qid": "Q404973",
-   "search": "Peking duck",
-   "desc": "roast duck from Beijing (Peking)",
-   "links": 53,
-   "labels": {
-    "tr": "Pekin ördeği",
-    "en": "Peking duck",
-    "es": "Pato laqueado a la pekinesa",
-    "de": "Pekingente",
-    "fr": "Canard laqué de Pékin",
-    "uk": "Пекінська качка"
-   }
-  },
-  {
    "qid": "Q141898",
    "search": "Kimchi",
    "desc": "Traditional Korean dish of fermented vegetables",
@@ -270,19 +256,19 @@
    }
   },
   {
-   "qid": "Q16556",
+   "qid": "Q25292",
    "search": "Phở",
-   "desc": "capital city of the U.S. state of Arizona and seat of Maricopa County",
-   "links": 163,
+   "desc": "palm tree cultivated for its edible sweet fruit",
+   "links": 122,
    "labels": {
-    "tr": "Phoenix",
-    "en": "Phoenix",
-    "es": "Phoenix",
-    "pt-br": "Phoenix",
-    "de": "Phoenix",
-    "fr": "Phoenix",
-    "uk": "Фінікс",
-    "mul": "Phoenix"
+    "tr": "hurma ağacı",
+    "en": "date palm",
+    "es": "Phoenix dactylifera",
+    "pt-br": "Phoenix dactylifera",
+    "de": "Echte Dattelpalme",
+    "fr": "Phoenix dactylifera",
+    "uk": "Фінік їстівний",
+    "mul": "Phoenix dactylifera"
    }
   },
   {
@@ -329,13 +315,16 @@
    }
   },
   {
-   "qid": "Q117453916",
+   "qid": "Q11293688",
    "search": "Schnitzel",
-   "desc": "American progamer",
-   "links": 0,
+   "desc": "breaded, fried flat piece of meat",
+   "links": 35,
    "labels": {
-    "en": "Schnitzel",
-    "mul": "Schnitzel"
+    "tr": "Şnitzel",
+    "en": "schnitzel",
+    "de": "Schnitzel",
+    "fr": "escalope panée",
+    "uk": "шніцель"
    }
   },
   {
@@ -354,12 +343,18 @@
    }
   },
   {
-   "qid": "Q99906605",
+   "qid": "Q4551",
    "search": "Borscht",
-   "desc": "family name",
-   "links": 0,
+   "desc": "Ukrainian beet soup",
+   "links": 77,
    "labels": {
-    "mul": "Borscht"
+    "tr": "borç çorbası",
+    "en": "borscht",
+    "es": "borsch",
+    "pt-br": "borsch",
+    "de": "Borschtsch",
+    "fr": "bortsch",
+    "uk": "борщ"
    }
   },
   {
@@ -378,18 +373,18 @@
    }
   },
   {
-   "qid": "Q37152046",
+   "qid": "Q207832",
    "search": "Croissant",
-   "desc": "family name",
-   "links": 0,
+   "desc": "French pastry",
+   "links": 69,
    "labels": {
-    "tr": "Croissant",
-    "en": "Croissant",
-    "es": "Croissant",
-    "pt-br": "Croissant",
+    "tr": "kruvasan",
+    "en": "croissant",
+    "es": "cruasán",
+    "pt-br": "croissant",
     "de": "Croissant",
-    "fr": "Croissant",
-    "mul": "Croissant"
+    "fr": "croissant",
+    "uk": "круасан"
    }
   },
   {
@@ -408,19 +403,18 @@
    }
   },
   {
-   "qid": "Q170035",
+   "qid": "Q183095",
    "search": "Ratatouille",
-   "desc": "2007 animated film directed by Brad Bird",
-   "links": 81,
+   "desc": "French dish",
+   "links": 62,
    "labels": {
     "tr": "Ratatuy",
-    "en": "Ratatouille",
-    "es": "Ratatouille",
+    "en": "ratatouille",
+    "es": "ratatouille",
     "pt-br": "Ratatouille",
     "de": "Ratatouille",
-    "fr": "Ratatouille",
-    "uk": "Рататуй",
-    "mul": "Ratatouille"
+    "fr": "ratatouille",
+    "uk": "рататуй"
    }
   },
   {
@@ -469,13 +463,18 @@
    }
   },
   {
-   "qid": "Q113546423",
+   "qid": "Q1362405",
    "search": "Gelato",
-   "desc": "Gelato is a print-on-demand platform based in Oslo, Norway.",
-   "links": 1,
+   "desc": "Italian style of ice cream",
+   "links": 40,
    "labels": {
-    "en": "Gelato",
-    "mul": "Gelato"
+    "tr": "gelato",
+    "en": "gelato",
+    "es": "gelato",
+    "pt-br": "gelato",
+    "de": "Gelato",
+    "fr": "gelato",
+    "uk": "Джелато"
    }
   },
   {
@@ -508,26 +507,30 @@
    }
   },
   {
-   "qid": "Q958917",
+   "qid": "Q4815005",
    "search": "Pide",
-   "desc": "Portuguese secret police that existed during the Estado Novo regime of António de Oliveira Salazar",
-   "links": 21,
+   "desc": "Turkish oven-baked flatbread",
+   "links": 10,
    "labels": {
-    "tr": "PIDE",
-    "en": "PIDE",
-    "es": "PIDE",
-    "de": "Polícia Internacional e de Defesa do Estado",
-    "fr": "Police internationale et de défense de l'État"
+    "tr": "pide",
+    "en": "pide",
+    "es": "pide",
+    "de": "Pide",
+    "uk": "піде"
    }
   },
   {
-   "qid": "Q25020391",
+   "qid": "Q262796",
    "search": "Manti",
-   "desc": "island in Kotabaru Regency, South Kalimantan Province, Indonesia",
-   "links": 4,
+   "desc": "dish",
+   "links": 43,
    "labels": {
-    "en": "Manti Island",
-    "mul": "Pulau Manti"
+    "tr": "mantı",
+    "en": "manti",
+    "es": "Mantı",
+    "de": "mantı",
+    "fr": "mantı",
+    "uk": "манти"
    }
   },
   {
@@ -545,32 +548,17 @@
    }
   },
   {
-   "qid": "Q25482449",
+   "qid": "Q8196212",
    "search": "Börek",
-   "desc": "family name",
-   "links": 2,
+   "desc": "stuffed phyllo pastry",
+   "links": 47,
    "labels": {
-    "tr": "Borek",
-    "en": "Borek",
-    "es": "Borek",
-    "pt-br": "Borek",
-    "de": "Borek",
-    "fr": "Borek",
-    "mul": "Borek"
-   }
-  },
-  {
-   "qid": "Q2152404",
-   "search": "Menemen",
-   "desc": "town and district in İzmir Province, Turkey",
-   "links": 35,
-   "labels": {
-    "tr": "Menemen",
-    "en": "Menemen",
-    "es": "Menemen",
-    "de": "Menemen",
-    "fr": "Menemen",
-    "mul": "Menemen"
+    "tr": "börek",
+    "en": "börek",
+    "es": "Börek",
+    "de": "Börek",
+    "fr": "Börek",
+    "uk": "бурек"
    }
   },
   {
@@ -616,12 +604,17 @@
    }
   },
   {
-   "qid": "Q30259636",
+   "qid": "Q903997",
    "search": "Simit",
-   "desc": "facility in Changning, China",
-   "links": 1,
+   "desc": "ring-shaped bread roll originating in Turkey, typically encrusted with sesame seeds",
+   "links": 36,
    "labels": {
-    "en": "Shanghai Institute of Microsystem and Information Technology"
+    "tr": "simit",
+    "en": "simit",
+    "es": "simit",
+    "de": "Koulouri",
+    "fr": "simit",
+    "uk": "Симіт"
    }
   },
   {
@@ -638,20 +631,6 @@
     "fr": "kenafeh",
     "uk": "Кнафе",
     "mul": "kunāfa"
-   }
-  },
-  {
-   "qid": "Q166960",
-   "search": "Turkish delight",
-   "desc": "1973 Dutch film directed by Paul Verhoeven",
-   "links": 28,
-   "labels": {
-    "tr": "Türk Lokumu (film, 1973)",
-    "en": "Turkish Delight",
-    "es": "Turks fruit",
-    "de": "Türkische Früchte",
-    "fr": "Turkish Délices",
-    "uk": "Рахат-Лукум"
    }
   },
   {
@@ -698,18 +677,18 @@
    }
   },
   {
-   "qid": "Q37266815",
+   "qid": "Q375",
    "search": "Waffle",
-   "desc": "family name",
-   "links": 0,
+   "desc": "batter- or dough-based food cooked between two patterned, shaped plates",
+   "links": 63,
    "labels": {
-    "tr": "Waffle",
-    "en": "Waffle",
-    "es": "Waffle",
-    "pt-br": "Waffle",
-    "de": "Waffle",
-    "fr": "Waffle",
-    "mul": "Waffle"
+    "tr": "waffle",
+    "en": "waffle",
+    "es": "gofre",
+    "pt-br": "waffle",
+    "de": "Waffel",
+    "fr": "gaufre",
+    "uk": "вафлі"
    }
   },
   {
@@ -827,19 +806,19 @@
    }
   },
   {
-   "qid": "Q16556",
+   "qid": "Q25292",
    "search": "Pho",
-   "desc": "capital city of the U.S. state of Arizona and seat of Maricopa County",
-   "links": 163,
+   "desc": "palm tree cultivated for its edible sweet fruit",
+   "links": 122,
    "labels": {
-    "tr": "Phoenix",
-    "en": "Phoenix",
-    "es": "Phoenix",
-    "pt-br": "Phoenix",
-    "de": "Phoenix",
-    "fr": "Phoenix",
-    "uk": "Фінікс",
-    "mul": "Phoenix"
+    "tr": "hurma ağacı",
+    "en": "date palm",
+    "es": "Phoenix dactylifera",
+    "pt-br": "Phoenix dactylifera",
+    "de": "Echte Dattelpalme",
+    "fr": "Phoenix dactylifera",
+    "uk": "Фінік їстівний",
+    "mul": "Phoenix dactylifera"
    }
   },
   {
@@ -900,29 +879,35 @@
    }
   },
   {
-   "qid": "Q98755017",
+   "qid": "Q13233",
    "search": "Ice cream",
-   "desc": "2020 single by Blackpink and Selena Gomez",
-   "links": 18,
+   "desc": "frozen dessert made from frozen milk or cream, sugar, and a flavour",
+   "links": 140,
    "labels": {
-    "tr": "Ice Cream (Blackpink ve Selena Gomez şarkısı)",
-    "en": "Ice Cream",
-    "es": "Ice Cream",
-    "fr": "Ice Cream",
-    "mul": "Ice Cream"
+    "tr": "dondurma",
+    "en": "ice cream",
+    "es": "helado",
+    "pt-br": "sorvete",
+    "de": "Speiseeis",
+    "fr": "crème glacée",
+    "uk": "морозиво"
    }
   }
  ],
  "meyveler": [
   {
-   "qid": "Q312",
+   "qid": "Q89",
    "search": "Apple",
-   "desc": "American multinational technology company based in Cupertino, California",
-   "links": 158,
+   "desc": "edible fruit of the apple tree",
+   "links": 210,
    "labels": {
-    "en": "Apple Inc.",
-    "fr": "Apple",
-    "mul": "Apple Inc."
+    "tr": "elma",
+    "en": "apple",
+    "es": "manzana",
+    "pt-br": "maçã",
+    "de": "Apfel",
+    "fr": "pomme",
+    "uk": "яблуко"
    }
   },
   {
@@ -941,19 +926,18 @@
    }
   },
   {
-   "qid": "Q1054564",
+   "qid": "Q169",
    "search": "Mango",
-   "desc": "Italian singer-songwriter (1954–2014)",
-   "links": 47,
+   "desc": "fruit of the mango tree",
+   "links": 144,
    "labels": {
-    "tr": "Mango",
-    "en": "Mango",
-    "es": "Mango",
-    "pt-br": "Mango",
+    "tr": "mango",
+    "en": "mango",
+    "es": "mango",
+    "pt-br": "manga",
     "de": "Mango",
-    "fr": "Mango",
-    "uk": "Манго",
-    "mul": "Mango"
+    "fr": "mangue",
+    "uk": "манго"
    }
   },
   {
@@ -989,18 +973,18 @@
    }
   },
   {
-   "qid": "Q37020055",
+   "qid": "Q10978",
    "search": "Grape",
-   "desc": "family name",
-   "links": 0,
+   "desc": "edible berry of a flowering plant in the family Vitaceae",
+   "links": 178,
    "labels": {
-    "tr": "Grape",
-    "en": "Grape",
-    "es": "Grape",
-    "pt-br": "Grape",
-    "de": "Grape",
-    "fr": "Grape",
-    "mul": "Grape"
+    "tr": "üzüm",
+    "en": "grape",
+    "es": "uva",
+    "pt-br": "uva",
+    "de": "Weintraube",
+    "fr": "raisin",
+    "uk": "виноград"
    }
   },
   {
@@ -1020,29 +1004,34 @@
    }
   },
   {
-   "qid": "Q16878249",
+   "qid": "Q13189",
    "search": "Peach",
-   "desc": "family name",
-   "links": 1,
+   "desc": "species of fruit tree (for the fruit use Q13202263)",
+   "links": 152,
    "labels": {
-    "en": "Peach",
-    "mul": "Peach"
+    "tr": "şeftali",
+    "en": "Prunus persica",
+    "es": "Prunus persica",
+    "pt-br": "Pessegueiro",
+    "de": "Pfirsich",
+    "fr": "pêcher",
+    "uk": "персик",
+    "mul": "Prunus persica"
    }
   },
   {
-   "qid": "Q16865535",
+   "qid": "Q196",
    "search": "Cherry",
-   "desc": "family name",
-   "links": 4,
+   "desc": "fruit of the cherry tree",
+   "links": 91,
    "labels": {
-    "tr": "Cherry",
-    "en": "Cherry",
-    "es": "Cherry",
-    "pt-br": "Cherry",
-    "de": "Cherry",
-    "fr": "Cherry",
-    "uk": "Черрі",
-    "mul": "Cherry"
+    "tr": "kiraz",
+    "en": "cherry",
+    "es": "cereza",
+    "pt-br": "cereja",
+    "de": "Kirsche",
+    "fr": "cerise",
+    "uk": "вишня"
    }
   },
   {
@@ -1093,17 +1082,19 @@
    }
   },
   {
-   "qid": "Q2157233",
+   "qid": "Q500",
    "search": "Lemon",
-   "desc": "Polish rock band",
-   "links": 2,
+   "desc": "nothospecies of plant",
+   "links": 173,
    "labels": {
-    "en": "LemON",
-    "es": "LemON",
-    "de": "LemON",
-    "fr": "LemON",
-    "uk": "LemON",
-    "mul": "LemON"
+    "tr": "limon",
+    "en": "Citrus × limon",
+    "es": "limonero",
+    "pt-br": "Citrus ×limon",
+    "de": "Zitrone",
+    "fr": "citronnier",
+    "uk": "лимон",
+    "mul": "Citrus × limon"
    }
   },
   {
@@ -1123,18 +1114,17 @@
    }
   },
   {
-   "qid": "Q37276688",
+   "qid": "Q12372598",
    "search": "Plum",
-   "desc": "family name",
-   "links": 0,
+   "desc": "fruit; use Q6401215 for the taxon; Q13223298 for the species",
+   "links": 82,
    "labels": {
-    "tr": "Plum",
-    "en": "Plum",
-    "es": "Plum",
-    "pt-br": "Plum",
-    "de": "Plum",
-    "fr": "Plum",
-    "mul": "Plum"
+    "tr": "erik",
+    "en": "plum",
+    "es": "ciruela",
+    "de": "Pflaumen",
+    "fr": "prune",
+    "uk": "слива"
    }
   },
   {
@@ -1181,34 +1171,35 @@
    }
   },
   {
-   "qid": "Q37312192",
+   "qid": "Q12252383",
    "search": "Raspberry",
-   "desc": "family name",
-   "links": 0,
+   "desc": "species of plant",
+   "links": 92,
    "labels": {
-    "tr": "Raspberry",
-    "en": "Raspberry",
-    "es": "Raspberry",
-    "pt-br": "Raspberry",
-    "de": "Raspberry",
-    "fr": "Raspberry",
-    "mul": "Raspberry"
+    "tr": "Rubus idaeus",
+    "en": "Rubus idaeus",
+    "es": "Rubus idaeus",
+    "pt-br": "Rubus idaeus",
+    "de": "Himbeere",
+    "fr": "framboisier",
+    "uk": "малина звичайна",
+    "mul": "Rubus idaeus"
    }
   },
   {
-   "qid": "Q171819",
+   "qid": "Q602740",
    "search": "Blackberry",
-   "desc": "line of wireless handheld devices and services",
-   "links": 59,
+   "desc": "genus of plants",
+   "links": 73,
    "labels": {
-    "tr": "BlackBerry",
-    "en": "BlackBerry",
-    "es": "BlackBerry",
-    "pt-br": "BlackBerry",
-    "de": "BlackBerry",
-    "fr": "BlackBerry",
-    "uk": "BlackBerry",
-    "mul": "BlackBerry"
+    "tr": "Rubus",
+    "en": "Rubus",
+    "es": "Rubus",
+    "pt-br": "Rubus",
+    "de": "Rubus",
+    "fr": "Rubus",
+    "uk": "рубус",
+    "mul": "Rubus"
    }
   },
   {
@@ -1260,17 +1251,19 @@
    }
   },
   {
-   "qid": "Q1968481",
+   "qid": "Q156790",
    "search": "Passion fruit",
-   "desc": "Dutch musical group",
-   "links": 12,
+   "desc": "species of plant",
+   "links": 77,
    "labels": {
-    "tr": "Passion Fruit",
-    "en": "Passion Fruit",
-    "es": "Passion Fruit",
-    "de": "Passion Fruit",
-    "fr": "Passion Fruit",
-    "mul": "Passion Fruit"
+    "tr": "Passiflora edulis",
+    "en": "Passiflora edulis",
+    "es": "Passiflora edulis",
+    "pt-br": "Passiflora edulis",
+    "de": "Passiflora edulis",
+    "fr": "grenadille",
+    "uk": "Маракуя",
+    "mul": "Passiflora edulis"
    }
   },
   {
@@ -1366,18 +1359,19 @@
    }
   },
   {
-   "qid": "Q37574820",
+   "qid": "Q43300",
    "search": "Quince",
-   "desc": "family name",
-   "links": 0,
+   "desc": "species of flowering plant in the rose family Rosaceae",
+   "links": 110,
    "labels": {
-    "tr": "Quince",
-    "en": "Quince",
-    "es": "Quince",
-    "pt-br": "Quince",
-    "de": "Quince",
-    "fr": "Quince",
-    "mul": "Quince"
+    "tr": "Ayva",
+    "en": "Cydonia oblonga",
+    "es": "Cydonia",
+    "pt-br": "Marmeleiro",
+    "de": "Quitte",
+    "fr": "Cydonia oblonga",
+    "uk": "Айва",
+    "mul": "Cydonia oblonga"
    }
   },
   {
@@ -1429,32 +1423,32 @@
    }
   },
   {
-   "qid": "Q841156",
+   "qid": "Q4045141",
    "search": "Nectarine",
-   "desc": "a peach of a variety with smooth, thin, brightly colored skin and rich firm flesh",
-   "links": 35,
+   "desc": "genus of insects",
+   "links": 4,
    "labels": {
-    "tr": "nektarin",
-    "en": "nectarine",
-    "es": "Prunus persica var. nucipersica",
-    "de": "Nektarine",
-    "fr": "nectarine",
-    "uk": "Нектарин"
+    "en": "Nectarinella",
+    "es": "Nectarinella",
+    "pt-br": "Nectarinella",
+    "de": "Nectarinella",
+    "fr": "Nectarinella",
+    "uk": "Nectarinella",
+    "mul": "Nectarinella"
    }
   },
   {
-   "qid": "Q1043415",
+   "qid": "Q460517",
    "search": "Clementine",
-   "desc": "female given name",
-   "links": 2,
+   "desc": "nothospecies of plant, Clementine",
+   "links": 46,
    "labels": {
-    "tr": "Clementine",
-    "en": "Clementine",
-    "es": "Clementine",
-    "pt-br": "Clementine",
+    "en": "Citrinos × clementina",
+    "es": "clementina",
     "de": "Clementine",
-    "fr": "Clementine",
-    "mul": "Clementine"
+    "fr": "clémentine",
+    "uk": "Клементин",
+    "mul": "Citrus × clementina"
    }
   },
   {
@@ -1506,28 +1500,19 @@
    }
   },
   {
-   "qid": "Q12482165",
-   "search": "Durian",
-   "desc": "village in Central Lombok Regency, West Nusa Tenggara, Indonesia",
-   "links": 4,
-   "labels": {
-    "tr": "Durian",
-    "en": "Durian",
-    "es": "Durian",
-    "pt-br": "Durian",
-    "de": "Durian",
-    "mul": "Durian"
-   }
-  },
-  {
-   "qid": "Q4250698",
+   "qid": "Q476864",
    "search": "Rambutan",
-   "desc": "district in Banyuasin Regency, South Sumatra Province, Indonesia",
-   "links": 5,
+   "desc": "species of plant, rambutan",
+   "links": 87,
    "labels": {
-    "en": "Rambutan",
+    "tr": "Rambutan",
+    "en": "Nephelium lappaceum",
+    "es": "Nephelium lappaceum",
+    "pt-br": "Rambutã",
     "de": "Rambutan",
-    "mul": "Rambutan"
+    "fr": "ramboutan",
+    "uk": "Рамбутан",
+    "mul": "Nephelium lappaceum"
    }
   },
   {
@@ -1797,19 +1782,19 @@
    }
   },
   {
-   "qid": "Q18648740",
+   "qid": "Q37083",
    "search": "Olive",
-   "desc": "female given name",
-   "links": 3,
+   "desc": "olive plant, species of plant used as food",
+   "links": 136,
    "labels": {
-    "tr": "Olive",
-    "en": "Olive",
-    "es": "Olive",
-    "pt-br": "Olive",
-    "de": "Olive",
-    "fr": "Olive",
-    "uk": "Олів",
-    "mul": "Olive"
+    "tr": "Zeytin",
+    "en": "Olea europaea",
+    "es": "Olivo",
+    "pt-br": "Oliveira",
+    "de": "Olivenbaum",
+    "fr": "olivier européen",
+    "uk": "маслина європейська",
+    "mul": "Olea europaea"
    }
   },
   {
@@ -1845,18 +1830,19 @@
    }
   },
   {
-   "qid": "Q7026",
+   "qid": "Q207642",
    "search": "Cat",
-   "desc": "Western Romance language",
-   "links": 183,
+   "desc": "species of plant, commonly used by humans for its psychoactive effects",
+   "links": 62,
    "labels": {
-    "tr": "Katalanca",
-    "en": "Catalan",
-    "es": "catalán",
-    "pt-br": "língua catalã",
-    "de": "Katalanisch",
-    "fr": "catalan",
-    "uk": "каталанська мова"
+    "tr": "Gat",
+    "en": "Catha edulis",
+    "es": "Catha edulis",
+    "pt-br": "Catha edulis",
+    "de": "Kathstrauch",
+    "fr": "Khat",
+    "uk": "Catha edulis",
+    "mul": "Catha edulis"
    }
   },
   {
@@ -1907,31 +1893,34 @@
    }
   },
   {
-   "qid": "Q1894793",
+   "qid": "Q31431",
    "search": "Parrot",
-   "desc": "French electronics company",
-   "links": 7,
+   "desc": "order of birds",
+   "links": 141,
    "labels": {
-    "en": "Parrot",
-    "es": "Parrot",
-    "de": "Parrot SA",
-    "fr": "Parrot",
-    "mul": "Parrot"
+    "tr": "papağan",
+    "en": "parrot",
+    "es": "Psittaciformes",
+    "pt-br": "Psittaciformes",
+    "de": "Papageien",
+    "fr": "Psittaciformes",
+    "uk": "папугоподібні",
+    "mul": "Psittaciformes"
    }
   },
   {
-   "qid": "Q16869614",
+   "qid": "Q7369",
    "search": "Dolphin",
-   "desc": "family name",
-   "links": 1,
+   "desc": "marine mammal, closely related to whales and porpoises",
+   "links": 120,
    "labels": {
-    "tr": "Dolphin",
-    "en": "Dolphin",
-    "es": "Dolphin",
-    "pt-br": "Dolphin",
-    "de": "Dolphin",
-    "fr": "Dolphin",
-    "mul": "Dolphin"
+    "tr": "Yunus",
+    "en": "dolphin",
+    "es": "delfín",
+    "pt-br": "Golfinho",
+    "de": "Delfin",
+    "fr": "dauphin",
+    "uk": "дельфіни"
    }
   },
   {
@@ -1951,33 +1940,35 @@
    }
   },
   {
-   "qid": "Q6555385",
+   "qid": "Q140",
    "search": "Lion",
-   "desc": "family name",
-   "links": 1,
+   "desc": "species of big cat",
+   "links": 244,
    "labels": {
-    "tr": "Lion",
-    "en": "Lion",
-    "es": "Lion",
-    "pt-br": "Lion",
-    "de": "Lion",
-    "fr": "Lion",
-    "mul": "Lion"
+    "tr": "aslan",
+    "en": "lion",
+    "es": "león",
+    "pt-br": "leão",
+    "de": "Löwe",
+    "fr": "lion",
+    "uk": "лев",
+    "mul": "Panthera leo"
    }
   },
   {
-   "qid": "Q79081545",
+   "qid": "Q19939",
    "search": "Tiger",
-   "desc": "unisex given name",
-   "links": 0,
+   "desc": "species of big cat",
+   "links": 206,
    "labels": {
-    "tr": "Tiger",
-    "en": "Tiger",
-    "es": "Tiger",
-    "pt-br": "Tiger",
+    "tr": "Kaplan",
+    "en": "tiger",
+    "es": "tigre",
+    "pt-br": "tigre",
     "de": "Tiger",
-    "fr": "Tiger",
-    "mul": "Tiger"
+    "fr": "tigre",
+    "uk": "тигр",
+    "mul": "Panthera tigris"
    }
   },
   {
@@ -1997,18 +1988,19 @@
    }
   },
   {
-   "qid": "Q1336200",
+   "qid": "Q9147",
    "search": "Penguin",
-   "desc": "imprint of Penguine Random House",
-   "links": 35,
+   "desc": "family of birds in the order Sphenisciformes",
+   "links": 142,
    "labels": {
-    "tr": "Penguin Books",
-    "en": "Penguin Books",
-    "es": "Penguin Books",
-    "de": "Penguin Books",
-    "fr": "Penguin Books",
-    "uk": "Penguin Books",
-    "mul": "Penguin Books"
+    "tr": "Penguen",
+    "en": "penguin",
+    "es": "pingüino",
+    "pt-br": "pinguim",
+    "de": "Pinguine",
+    "fr": "manchot",
+    "uk": "пінгвіни",
+    "mul": "Spheniscidae"
    }
   },
   {
@@ -2044,17 +2036,17 @@
    }
   },
   {
-   "qid": "Q2617620",
+   "qid": "Q5070208",
    "search": "Kangaroo",
-   "desc": "1982 video game",
-   "links": 8,
+   "desc": "common name for some marsupials indigenous to Australia in the family Macropodidae",
+   "links": 124,
    "labels": {
-    "en": "Kangaroo",
-    "es": "Kangaroo",
-    "pt-br": "Kangaroo",
-    "de": "Kangaroo",
-    "fr": "Kangaroo",
-    "mul": "Kangaroo"
+    "tr": "kanguru",
+    "en": "kangaroo",
+    "es": "canguro",
+    "de": "Echte Kängurus",
+    "fr": "kangourou",
+    "uk": "кенгуру"
    }
   },
   {
@@ -2074,19 +2066,19 @@
    }
   },
   {
-   "qid": "Q16093204",
+   "qid": "Q18498",
    "search": "Wolf",
-   "desc": "family name",
-   "links": 6,
+   "desc": "species of mammal",
+   "links": 195,
    "labels": {
-    "tr": "Wolf",
-    "en": "Wolf",
-    "es": "Wolf",
-    "pt-br": "Wolf",
+    "tr": "kurt",
+    "en": "grey wolf",
+    "es": "lobo",
+    "pt-br": "Lobo",
     "de": "Wolf",
-    "fr": "Wolf",
-    "uk": "Вольф",
-    "mul": "Wolf"
+    "fr": "loup",
+    "uk": "вовк",
+    "mul": "Canis lupus"
    }
   },
   {
@@ -2106,15 +2098,17 @@
    }
   },
   {
-   "qid": "Q994371",
+   "qid": "Q8021345",
    "search": "Owl",
-   "desc": "a C++ object-oriented application framework designed to simplify desktop application development",
-   "links": 5,
+   "desc": "common name denoting a group of nocturnal birds",
+   "links": 13,
    "labels": {
-    "en": "Object Windows Library",
-    "de": "Object Windows Library",
-    "fr": "Object Windows Library",
-    "mul": "Object Windows Library"
+    "en": "owl",
+    "es": "lechuza",
+    "pt-br": "coruja",
+    "de": "Eule",
+    "fr": "chouette",
+    "uk": "сова"
    }
   },
   {
@@ -2134,32 +2128,32 @@
    }
   },
   {
-   "qid": "Q2439756",
+   "qid": "Q3901583",
    "search": "Flamingo",
-   "desc": "Brandon Flowers debut music album",
-   "links": 11,
+   "desc": "family of birds",
+   "links": 48,
    "labels": {
-    "tr": "Flamingo",
-    "en": "Flamingo",
-    "es": "Flamingo",
+    "en": "Flamingos",
+    "es": "Phoenicopteridae",
+    "pt-br": "Phoenicopteridae",
     "de": "Flamingo",
-    "fr": "Flamingo",
-    "mul": "Flamingo"
+    "fr": "Phoenicopteridae",
+    "uk": "Phoenicopteridae"
    }
   },
   {
-   "qid": "Q14240",
+   "qid": "Q201251",
    "search": "Peacock",
-   "desc": "star in the southern constellation Pavo",
-   "links": 27,
+   "desc": "group of birds formed by the Indian peafowl, the green peafowl and the Congo peafowl",
+   "links": 69,
    "labels": {
-    "en": "Peacock",
-    "es": "Peacock",
-    "pt-br": "Alpha Pavonis",
-    "de": "Peacock",
-    "fr": "Peacock",
-    "uk": "Пікок (зоря)",
-    "mul": "Peacock"
+    "tr": "tavus kuşu",
+    "en": "peafowl",
+    "es": "pavos reales",
+    "pt-br": "pavão",
+    "de": "Pfau",
+    "fr": "paon",
+    "uk": "павич"
    }
   },
   {
@@ -2178,19 +2172,19 @@
    }
   },
   {
-   "qid": "Q503013",
+   "qid": "Q6120",
    "search": "Hedgehog",
-   "desc": "American pornographic actor (born 1953)",
-   "links": 46,
+   "desc": "subfamily of small spiny mammals",
+   "links": 90,
    "labels": {
-    "tr": "Ron Jeremy",
-    "en": "Ron Jeremy",
-    "es": "Ron Jeremy",
-    "pt-br": "Ron Jeremy",
-    "de": "Ron Jeremy",
-    "fr": "Ron Jeremy",
-    "uk": "Рон Джеремі",
-    "mul": "Ron Jeremy"
+    "tr": "kirpi",
+    "en": "hedgehog",
+    "es": "erizos",
+    "pt-br": "Erinaceinae",
+    "de": "Stacheligel",
+    "fr": "hérisson",
+    "uk": "Erinaceinae",
+    "mul": "Erinaceinae"
    }
   },
   {
@@ -2209,18 +2203,19 @@
    }
   },
   {
-   "qid": "Q112155701",
+   "qid": "Q200184",
    "search": "Otter",
-   "desc": "male given name",
-   "links": 0,
+   "desc": "subfamily of mammals",
+   "links": 97,
    "labels": {
-    "tr": "Otter",
-    "en": "Otter",
-    "es": "Otter",
-    "pt-br": "Otter",
+    "tr": "Lutrinae",
+    "en": "otter",
+    "es": "nutrias",
+    "pt-br": "Lutrinae",
     "de": "Otter",
-    "fr": "Otter",
-    "mul": "Otter"
+    "fr": "Lutrinae",
+    "uk": "Видрові",
+    "mul": "Lutrinae"
    }
   },
   {
@@ -2283,18 +2278,18 @@
    }
   },
   {
-   "qid": "Q255496",
+   "qid": "Q11946202",
    "search": "Butterfly",
-   "desc": "1997 album by Mariah Carey",
-   "links": 24,
+   "desc": "group of insects in the order Lepidoptera",
+   "links": 139,
    "labels": {
-    "tr": "Butterfly (Mariah Carey albümü)",
-    "en": "Butterfly",
-    "es": "Butterfly",
-    "de": "Butterfly",
-    "fr": "Butterfly",
-    "uk": "Butterfly",
-    "mul": "Butterfly"
+    "tr": "kelebek",
+    "en": "butterfly",
+    "es": "Rhopalocera",
+    "pt-br": "borboleta",
+    "de": "Tagfalter",
+    "fr": "Rhopalocères",
+    "uk": "Rhopalocera"
    }
   },
   {
@@ -2326,14 +2321,18 @@
    }
   },
   {
-   "qid": "Q16869697",
+   "qid": "Q3736439",
    "search": "Duck",
-   "desc": "family name",
-   "links": 1,
+   "desc": "common name for many species in the bird family Anatidae",
+   "links": 143,
    "labels": {
-    "en": "Duck",
-    "de": "Duck",
-    "mul": "Duck"
+    "tr": "ördek",
+    "en": "duck",
+    "es": "pato",
+    "pt-br": "pato",
+    "de": "Ente",
+    "fr": "canard",
+    "uk": "качки"
    }
   },
   {
@@ -2368,17 +2367,18 @@
    }
   },
   {
-   "qid": "Q845135",
+   "qid": "Q830",
    "search": "Cow",
-   "desc": "Chinese family name (周)",
-   "links": 16,
+   "desc": "large, domesticated, cloven-hooved herbivores",
+   "links": 238,
    "labels": {
-    "en": "Zhou",
-    "es": "Zhou",
-    "de": "Zhou",
-    "fr": "Zhou",
-    "uk": "Чжоу",
-    "mul": "周"
+    "tr": "sığır",
+    "en": "cattle",
+    "es": "Bos primigenius taurus",
+    "pt-br": "gado bovino",
+    "de": "Hausrind",
+    "fr": "Bos taurus",
+    "uk": "корова"
    }
   },
   {
@@ -2414,16 +2414,19 @@
    }
   },
   {
-   "qid": "Q1937126",
+   "qid": "Q19707",
    "search": "Donkey",
-   "desc": "2008 studio album by CSS",
-   "links": 7,
+   "desc": "subspecies of mammal (donkey as a domesticated subspecies); beast of burden, similar to a horse, but smaller",
+   "links": 172,
    "labels": {
-    "en": "Donkey",
-    "es": "Donkey",
-    "de": "Donkey",
-    "fr": "Donkey",
-    "mul": "Donkey"
+    "tr": "eşek",
+    "en": "donkey",
+    "es": "Equus africanus asinus",
+    "pt-br": "asno",
+    "de": "Hausesel",
+    "fr": "âne commun",
+    "uk": "віслюк",
+    "mul": "Equus africanus asinus"
    }
   },
   {
@@ -2441,18 +2444,18 @@
    }
   },
   {
-   "qid": "Q37554416",
+   "qid": "Q2274076",
    "search": "Sloth",
-   "desc": "family name",
-   "links": 0,
+   "desc": "suborder of mammals",
+   "links": 93,
    "labels": {
-    "tr": "Sloth",
-    "en": "Sloth",
-    "es": "Sloth",
-    "pt-br": "Sloth",
-    "de": "Sloth",
-    "fr": "Sloth",
-    "mul": "Sloth"
+    "tr": "Tembel hayvan",
+    "en": "sloth",
+    "es": "Folivora",
+    "de": "Faultiere",
+    "fr": "paresseux",
+    "uk": "Folivora",
+    "mul": "Folivora"
    }
   },
   {
@@ -2533,18 +2536,19 @@
    }
   },
   {
-   "qid": "Q37126053",
+   "qid": "Q42569",
    "search": "Llama",
-   "desc": "family name",
-   "links": 0,
+   "desc": "species of mammal",
+   "links": 102,
    "labels": {
-    "tr": "Llama",
-    "en": "Llama",
-    "es": "Llama",
-    "pt-br": "Llama",
-    "de": "Llama",
-    "fr": "Llama",
-    "mul": "Llama"
+    "tr": "Lama",
+    "en": "llama",
+    "es": "llama",
+    "pt-br": "lhama",
+    "de": "Lama",
+    "fr": "lama",
+    "uk": "лама",
+    "mul": "Lama glama"
    }
   },
   {
@@ -2658,18 +2662,19 @@
    }
   },
   {
-   "qid": "Q758540",
+   "qid": "Q223044",
    "search": "Turtle",
-   "desc": "first combat submersible; United States, 1775",
-   "links": 21,
+   "desc": "order of reptiles characterized by a shell",
+   "links": 159,
    "labels": {
-    "en": "Turtle",
-    "es": "Tortuga",
-    "pt-br": "Tartaruga",
-    "de": "Turtle",
-    "fr": "Turtle",
-    "uk": "Черепаха (підводний човен)",
-    "mul": "Turtle"
+    "tr": "Kaplumbağa",
+    "en": "Testudines",
+    "es": "Testudines",
+    "pt-br": "Testudinata",
+    "de": "Schildkröten",
+    "fr": "tortue",
+    "uk": "черепахи",
+    "mul": "Testudines"
    }
   },
   {
@@ -2720,49 +2725,49 @@
    }
   },
   {
-   "qid": "Q20727140",
+   "qid": "Q25429",
    "search": "Swallow",
-   "desc": "family name",
-   "links": 1,
+   "desc": "species of bird",
+   "links": 104,
    "labels": {
-    "tr": "Swallow",
-    "en": "Swallow",
-    "es": "Swallow",
-    "pt-br": "Swallow",
-    "de": "Swallow",
-    "fr": "Swallow",
-    "mul": "Swallow"
+    "tr": "Kır kırlangıcı",
+    "en": "Barn Swallow",
+    "es": "golondrina",
+    "de": "Rauchschwalbe",
+    "fr": "hirondelle rustique",
+    "uk": "сільська ластівка",
+    "mul": "Hirundo rustica"
    }
   },
   {
-   "qid": "Q16865894",
+   "qid": "Q666368",
    "search": "Crow",
-   "desc": "family name",
-   "links": 1,
+   "desc": "genus of insects",
+   "links": 16,
    "labels": {
-    "tr": "Crow",
-    "en": "Crow",
-    "es": "Crow",
-    "pt-br": "Crow",
-    "de": "Crow",
-    "fr": "Crow",
-    "mul": "Crow"
+    "en": "Euploea",
+    "es": "Euploea",
+    "pt-br": "Euploea",
+    "de": "Euploea",
+    "fr": "Euploea",
+    "uk": "Euploea",
+    "mul": "Euploea"
    }
   },
   {
-   "qid": "Q22889",
+   "qid": "Q28425",
    "search": "Bat",
-   "desc": "city in Somerset, England, United Kingdom",
-   "links": 99,
+   "desc": "order of placental mammals (Placentalia)",
+   "links": 184,
    "labels": {
-    "tr": "Bath",
-    "en": "Bath",
-    "es": "Bath",
-    "pt-br": "Bath",
-    "de": "Bath",
-    "fr": "Bath",
-    "uk": "Бат",
-    "mul": "Bath"
+    "tr": "yarasa",
+    "en": "Chiroptera",
+    "es": "Chiroptera",
+    "pt-br": "Chiroptera",
+    "de": "Fledertiere",
+    "fr": "Chiroptera",
+    "uk": "лиликоподібні",
+    "mul": "Chiroptera"
    }
   },
   {
@@ -2844,19 +2849,18 @@
    }
   },
   {
-   "qid": "Q912985",
+   "qid": "Q105674",
    "search": "Running",
-   "desc": "position in American and Canadian football",
-   "links": 25,
+   "desc": "activity that involves the rapid terrestrial locomotion of feet",
+   "links": 86,
    "labels": {
-    "tr": "Running Back",
-    "en": "running back",
-    "es": "running back",
-    "pt-br": "Running Back",
-    "de": "Runningback",
-    "fr": "running back",
-    "uk": "Ранінбек",
-    "mul": "Running back"
+    "tr": "koşu",
+    "en": "running",
+    "es": "carrera a pie",
+    "pt-br": "corrida",
+    "de": "Laufen",
+    "fr": "course à pied",
+    "uk": "біг"
    }
   },
   {
@@ -2889,18 +2893,18 @@
    }
   },
   {
-   "qid": "Q73540256",
+   "qid": "Q272460",
    "search": "Pilates",
-   "desc": "family name",
-   "links": 0,
+   "desc": "physical fitness system",
+   "links": 45,
    "labels": {
     "tr": "Pilates",
-    "en": "Pilates",
+    "en": "pilates",
     "es": "Pilates",
     "pt-br": "Pilates",
     "de": "Pilates",
-    "fr": "Pilates",
-    "mul": "Pilates"
+    "fr": "pilates",
+    "uk": "Пілатес"
    }
   },
   {
@@ -3141,21 +3145,6 @@
    }
   },
   {
-   "qid": "Q179226",
-   "search": "Horseback riding",
-   "desc": "horse riding",
-   "links": 76,
-   "labels": {
-    "tr": "binicilik",
-    "en": "equestrianism",
-    "es": "equitación",
-    "pt-br": "hipismo",
-    "de": "Reiten",
-    "fr": "équitation",
-    "uk": "верхова їзда"
-   }
-  },
-  {
    "qid": "Q779272",
    "search": "Ice skating",
    "desc": "activity on ice, either outdoors or indoors at a skating rink",
@@ -3170,29 +3159,28 @@
    }
   },
   {
-   "qid": "Q11639",
+   "qid": "Q5716684",
    "search": "Dance",
-   "desc": "rhythmic movement of the body",
-   "links": 196,
+   "desc": "person who uses their body to express themselves through movement and dance",
+   "links": 28,
    "labels": {
-    "tr": "dans",
-    "en": "dance",
-    "es": "danza",
-    "de": "Tanz",
-    "fr": "danse",
-    "uk": "танець"
+    "tr": "dansçı",
+    "en": "dancer",
+    "es": "bailarín",
+    "pt-br": "dançarino",
+    "de": "Tänzer",
+    "fr": "danseur ou danseuse",
+    "uk": "танцюрист"
    }
   },
   {
-   "qid": "Q37248683",
+   "qid": "Q4951133",
    "search": "Bowling",
-   "desc": "family name",
+   "desc": "1978 video game for the Atari VCS",
    "links": 1,
    "labels": {
-    "tr": "Bowling",
     "en": "Bowling",
     "es": "Bowling",
-    "pt-br": "Bowling",
     "de": "Bowling",
     "fr": "Bowling",
     "mul": "Bowling"
@@ -3257,16 +3245,12 @@
    }
   },
   {
-   "qid": "Q2094083",
+   "qid": "Q9340848",
    "search": "Kayaking",
-   "desc": "act of using a kayak",
-   "links": 16,
+   "desc": "sporting event",
+   "links": 1,
    "labels": {
-    "tr": "kayakçılık",
-    "en": "kayaking",
-    "es": "kayak",
-    "fr": "kayak",
-    "uk": "каякінг"
+    "en": "Kayaking"
    }
   },
   {
@@ -3285,31 +3269,23 @@
    }
   },
   {
-   "qid": "Q178380",
+   "qid": "Q7134583",
    "search": "Paragliding",
-   "desc": "soaring or thermaling with a paraglider",
-   "links": 50,
+   "desc": "1991 video game",
+   "links": 1,
    "labels": {
-    "tr": "Yamaç paraşütü",
-    "en": "paragliding",
-    "es": "parapente",
-    "de": "Gleitschirmfliegen",
-    "fr": "parapente",
-    "uk": "парапланеризм"
+    "en": "Paragliding Simulation",
+    "mul": "Paragliding Simulation"
    }
   },
   {
-   "qid": "Q12014207",
+   "qid": "Q140074823",
    "search": "Trekking",
-   "desc": "backpacking or hiking",
-   "links": 16,
+   "desc": "a sport where the goal is to complete a route through the mountains",
+   "links": 3,
    "labels": {
-    "tr": "doğa turu",
-    "en": "trekking",
-    "es": "excursionismo",
-    "pt-br": "Trekking",
-    "de": "Trekking",
-    "fr": "trekking"
+    "en": "mountain tourism",
+    "uk": "гірський туризм"
    }
   },
   {
@@ -3417,33 +3393,27 @@
    }
   },
   {
-   "qid": "Q40244",
+   "qid": "Q795399",
    "search": "Marathon",
-   "desc": "long-distance running event with an official distance of 42.195 km",
-   "links": 109,
+   "desc": "1994 video game developed by Bungie",
+   "links": 10,
    "labels": {
-    "tr": "Maraton",
-    "en": "marathon",
-    "es": "maratón",
-    "pt-br": "maratona",
-    "de": "Marathonlauf",
-    "fr": "marathon",
-    "uk": "марафонський біг"
+    "en": "Marathon",
+    "mul": "Marathon"
    }
   },
   {
-   "qid": "Q37310840",
+   "qid": "Q1582389",
    "search": "Padel",
-   "desc": "family name",
-   "links": 0,
+   "desc": "racket sport that combines tennis and squash",
+   "links": 40,
    "labels": {
     "tr": "Padel",
-    "en": "Padel",
-    "es": "Padel",
-    "pt-br": "Padel",
+    "en": "padel",
+    "es": "pádel",
     "de": "Padel",
-    "fr": "Padel",
-    "mul": "Padel"
+    "fr": "padel",
+    "uk": "падель"
    }
   },
   {
@@ -3490,18 +3460,18 @@
    }
   },
   {
-   "qid": "Q37492828",
+   "qid": "Q455550",
    "search": "Camping",
-   "desc": "family name",
-   "links": 0,
+   "desc": "outdoor recreational activity",
+   "links": 52,
    "labels": {
-    "tr": "Camping",
-    "en": "Camping",
-    "es": "Camping",
-    "pt-br": "Camping",
+    "tr": "Kamp",
+    "en": "camping",
+    "es": "acampada",
+    "pt-br": "acampamento",
     "de": "Camping",
-    "fr": "Camping",
-    "mul": "Camping"
+    "fr": "camping",
+    "uk": "кемпінг"
    }
   },
   {
@@ -3548,32 +3518,25 @@
    }
   },
   {
-   "qid": "Q2072840",
+   "qid": "Q17522146",
    "search": "CrossFit",
-   "desc": "American branded fitness regimen",
-   "links": 40,
+   "desc": "Athletic competition organized by Crossfit Inc.",
+   "links": 10,
    "labels": {
-    "tr": "CrossFit",
-    "en": "CrossFit",
-    "es": "CrossFit",
-    "de": "CrossFit",
-    "fr": "CrossFit",
-    "uk": "кросфіт",
-    "mul": "CrossFit"
+    "en": "CrossFit Games",
+    "es": "CrossFit Games",
+    "de": "CrossFit Games",
+    "fr": "CrossFit Games"
    }
   },
   {
-   "qid": "Q14718428",
+   "qid": "Q123344779",
    "search": "Zumba",
-   "desc": "genus of insects",
-   "links": 2,
+   "desc": "Peruvian dancer (1987-)",
+   "links": 1,
    "labels": {
     "en": "Zumba",
     "es": "Zumba",
-    "pt-br": "Zumba",
-    "de": "Zumba",
-    "fr": "Zumba",
-    "uk": "Zumba",
     "mul": "Zumba"
    }
   },
@@ -3606,29 +3569,33 @@
    }
   },
   {
-   "qid": "Q36997276",
+   "qid": "Q131689",
    "search": "Frisbee",
-   "desc": "family name",
-   "links": 0,
+   "desc": "gliding toy or sporting item, generally plastic and roughly 20–25 cm in diameter with a pronounced lip, used recreationally and competitively for throwing and catching",
+   "links": 56,
    "labels": {
-    "tr": "Frisbee",
-    "en": "Frisbee",
-    "es": "Frisbee",
-    "pt-br": "Frisbee",
+    "tr": "Frizbi",
+    "en": "flying disc",
+    "es": "disco volador",
     "de": "Frisbee",
-    "fr": "Frisbee",
-    "mul": "Frisbee"
+    "fr": "frisbee",
+    "uk": "Літаючий диск"
    }
   },
   {
-   "qid": "Q10851214",
+   "qid": "Q186471",
    "search": "Ultimate",
-   "desc": "2012 greatest hits album by Jolin Tsai",
-   "links": 4,
+   "desc": "American mixed martial arts (MMA) promotion company",
+   "links": 62,
    "labels": {
-    "en": "Ultimate",
-    "fr": "Ultimate",
-    "mul": "Ultimate"
+    "tr": "Ultimate Fighting Championship",
+    "en": "Ultimate Fighting Championship",
+    "es": "Ultimate Fighting Championship",
+    "pt-br": "Ultimate Fighting Championship",
+    "de": "Ultimate Fighting Championship",
+    "fr": "Ultimate Fighting Championship",
+    "uk": "Абсолютний бійцівський чемпіонат",
+    "mul": "Ultimate Fighting Championship"
    }
   },
   {
@@ -3759,32 +3726,26 @@
    }
   },
   {
-   "qid": "Q1903",
+   "qid": "Q5051418",
    "search": "Catan",
-   "desc": "city in Sicily, Italy",
-   "links": 119,
+   "desc": "2008 video game",
+   "links": 1,
    "labels": {
-    "tr": "Katanya",
-    "en": "Catania",
-    "es": "Catania",
-    "pt-br": "Catânia",
-    "de": "Catania",
-    "fr": "Catane",
-    "uk": "Катанія",
-    "mul": "Catania"
+    "en": "Catan",
+    "es": "Catan",
+    "fr": "Catan",
+    "mul": "Catan"
    }
   },
   {
-   "qid": "Q6304362",
+   "qid": "Q7897207",
    "search": "Uno",
-   "desc": "male given name",
-   "links": 3,
+   "desc": "2006 video game adaptation of the card game",
+   "links": 6,
    "labels": {
-    "tr": "Uno",
     "en": "Uno",
     "es": "Uno",
     "pt-br": "Uno",
-    "de": "Uno",
     "fr": "Uno",
     "mul": "Uno"
    }
@@ -3830,29 +3791,28 @@
    }
   },
   {
-   "qid": "Q8081",
+   "qid": "Q55643437",
    "search": "Twister",
-   "desc": "violently rotating column of air that is in contact with both the earth's surface and a cumulonimbus cloud in the air",
-   "links": 158,
+   "desc": "1986 video game",
+   "links": 1,
    "labels": {
-    "tr": "hortum",
-    "en": "tornado",
-    "es": "tornado",
-    "pt-br": "tornado",
-    "de": "Tornado",
-    "fr": "tornade",
-    "uk": "смерч"
+    "en": "Twister",
+    "mul": "Twister"
    }
   },
   {
-   "qid": "Q104660734",
+   "qid": "Q32907",
    "search": "Dominoes",
-   "desc": "original song written, composed, and performed by Paul McCartney",
-   "links": 1,
+   "desc": "game played with rectangular tiles",
+   "links": 76,
    "labels": {
-    "en": "Dominoes",
-    "es": "Dominoes",
-    "mul": "Dominoes"
+    "tr": "domino",
+    "en": "dominoes",
+    "es": "Dominó",
+    "pt-br": "Dominó",
+    "de": "Domino",
+    "fr": "dominos",
+    "uk": "доміно"
    }
   },
   {
@@ -4027,15 +3987,11 @@
    }
   },
   {
-   "qid": "Q3804046",
+   "qid": "Q105038239",
    "search": "It Takes Two",
-   "desc": "original song written and composed by Sylvia Moy and William Stevenson; first recorded 1966 by Marvin Gaye & Kim Weston",
-   "links": 6,
+   "desc": "2021 action-adventure video game developed by Hazelight Studios",
+   "links": 27,
    "labels": {
-    "en": "It Takes Two",
-    "es": "It Takes Two",
-    "de": "It Takes Two",
-    "fr": "It Takes Two",
     "mul": "It Takes Two"
    }
   },
@@ -4074,30 +4030,24 @@
    }
   },
   {
-   "qid": "Q253414",
+   "qid": "Q326704",
    "search": "FIFA",
-   "desc": "international governing body of association football",
-   "links": 150,
+   "desc": "association football video game series",
+   "links": 48,
    "labels": {
-    "tr": "FIFA",
-    "en": "FIFA",
-    "es": "FIFA",
-    "pt-br": "FIFA",
-    "de": "FIFA",
-    "fr": "Fédération internationale de football association",
-    "uk": "ФІФА",
-    "mul": "Fédération Internationale de Football Association"
+    "mul": "FIFA"
    }
   },
   {
-   "qid": "Q189007",
+   "qid": "Q1714101",
    "search": "Just Dance",
-   "desc": "2008 song by Lady Gaga",
-   "links": 42,
+   "desc": "2009 video game",
+   "links": 16,
    "labels": {
     "tr": "Just Dance",
     "en": "Just Dance",
     "es": "Just Dance",
+    "pt-br": "Just Dance",
     "de": "Just Dance",
     "fr": "Just Dance",
     "uk": "Just Dance",
@@ -4262,33 +4212,30 @@
    }
   },
   {
-   "qid": "Q12389",
+   "qid": "Q2564684",
    "search": "Donkey Kong",
-   "desc": "fictional ape from the Donkey Kong series",
-   "links": 44,
+   "desc": "1994 platform game for the Game Boy",
+   "links": 16,
    "labels": {
-    "tr": "Donkey Kong",
     "en": "Donkey Kong",
     "es": "Donkey Kong",
-    "pt-br": "Donkey Kong",
     "de": "Donkey Kong",
     "fr": "Donkey Kong",
-    "uk": "Донкі Конг",
     "mul": "Donkey Kong"
    }
   },
   {
-   "qid": "Q16277992",
+   "qid": "Q1361363",
    "search": "Kirby",
-   "desc": "given name",
-   "links": 2,
+   "desc": "2010 video game",
+   "links": 18,
    "labels": {
-    "tr": "Kirby",
-    "en": "Kirby",
-    "es": "Kirby",
-    "de": "Kirby",
-    "fr": "Kirby",
-    "mul": "Kirby"
+    "tr": "Kirby's Epic Yarn",
+    "en": "Kirby's Epic Yarn",
+    "es": "Kirby's Epic Yarn",
+    "de": "Kirby und das magische Garn",
+    "fr": "Kirby : Au fil de l'aventure",
+    "mul": "Kirby's Epic Yarn"
    }
   },
   {
@@ -4322,32 +4269,31 @@
    }
   },
   {
-   "qid": "Q2569513",
+   "qid": "Q59756366",
    "search": "Hades",
-   "desc": "genus of insects",
-   "links": 7,
+   "desc": "2020 action role-playing game developed by Supergiant Games",
+   "links": 29,
    "labels": {
-    "en": "Hades",
+    "tr": "Hades",
     "es": "Hades",
     "pt-br": "Hades",
     "de": "Hades",
     "fr": "Hades",
-    "uk": "Hades",
     "mul": "Hades"
    }
   },
   {
-   "qid": "Q3664222",
+   "qid": "Q28451532",
    "search": "Celeste",
-   "desc": "unisex given name",
-   "links": 5,
+   "desc": "2018 video game",
+   "links": 34,
    "labels": {
     "tr": "Celeste",
     "en": "Celeste",
     "es": "Celeste",
-    "pt-br": "Celeste",
     "de": "Celeste",
     "fr": "Celeste",
+    "uk": "Celeste",
     "mul": "Celeste"
    }
   },
@@ -4363,7 +4309,7 @@
   },
   {
    "qid": "Q3208174",
-   "search": "Dont Starve",
+   "search": "Don't Starve",
    "desc": "2013 video game developed by Klei Entertainment",
    "links": 21,
    "labels": {
@@ -4378,14 +4324,14 @@
    }
   },
   {
-   "qid": "Q6582",
+   "qid": "Q17262",
    "search": "Carcassonne",
-   "desc": "French commune in Aude, Occitania",
-   "links": 96,
+   "desc": "2000 board game",
+   "links": 31,
    "labels": {
-    "tr": "Carcassonne",
+    "tr": "Carcassonne (masa oyunu)",
     "en": "Carcassonne",
-    "es": "Carcasona",
+    "es": "Carcassonne",
     "pt-br": "Carcassonne",
     "de": "Carcassonne",
     "fr": "Carcassonne",
@@ -4394,26 +4340,28 @@
    }
   },
   {
-   "qid": "Q60608326",
+   "qid": "Q7800668",
    "search": "Ticket to Ride",
-   "desc": "vocal track by The Beatles; 1965 studio recording",
-   "links": 0,
+   "desc": "2008 video game",
+   "links": 1,
    "labels": {
     "en": "Ticket to Ride",
-    "es": "Ticket to Ride",
-    "de": "Ticket to Ride",
-    "fr": "Ticket to Ride",
     "mul": "Ticket to Ride"
    }
   },
   {
-   "qid": "Q37078606",
+   "qid": "Q906623",
    "search": "Dixit",
-   "desc": "family name",
-   "links": 0,
+   "desc": "2008 party card game",
+   "links": 24,
    "labels": {
+    "tr": "Dixit",
     "en": "Dixit",
-    "mul": "Dixit"
+    "es": "Dixit",
+    "pt-br": "Dixit",
+    "de": "Dixit",
+    "fr": "Dixit",
+    "uk": "Dixit (гра)"
    }
   },
   {
@@ -4427,63 +4375,47 @@
    }
   },
   {
-   "qid": "Q54118",
+   "qid": "Q44367843",
    "search": "Azul",
-   "desc": "city in province Buenos Aires, Argentina",
-   "links": 23,
+   "desc": "2017 board game",
+   "links": 10,
    "labels": {
-    "tr": "Azul, Buenos Aires",
     "en": "Azul",
     "es": "Azul",
-    "pt-br": "Azul",
     "de": "Azul",
     "fr": "Azul",
-    "uk": "Асуль",
+    "uk": "Azul (настільна гра)",
     "mul": "Azul"
    }
   },
   {
-   "qid": "Q12184",
+   "qid": "Q114944723",
    "search": "Pandemic",
-   "desc": "epidemic of infectious disease that has spread across a large region with global health impact",
-   "links": 150,
+   "desc": "2018 video game",
+   "links": 0,
    "labels": {
-    "tr": "pandemi",
-    "en": "pandemic",
-    "es": "pandemia",
-    "pt-br": "pandemia",
-    "de": "Pandemie",
-    "fr": "pandémie",
-    "uk": "пандемія"
+    "en": "Pandemic: The Board Game",
+    "mul": "Pandemic: The Board Game"
    }
   },
   {
-   "qid": "Q20108946",
+   "qid": "Q124074136",
    "search": "Splendor",
-   "desc": "former Belgian cycling team (1975-1989)",
-   "links": 8,
+   "desc": "2015 video game",
+   "links": 0,
    "labels": {
     "en": "Splendor",
-    "es": "Splendor",
-    "pt-br": "Splendor",
-    "de": "Hitachi-VTM",
-    "fr": "Splendor",
-    "uk": "Splendor"
+    "mul": "Splendor"
    }
   },
   {
-   "qid": "Q21447621",
+   "qid": "Q1969196",
    "search": "Mikado",
-   "desc": "genus of insects",
-   "links": 4,
+   "desc": "table game played with special sticks",
+   "links": 5,
    "labels": {
-    "en": "Mikado",
-    "es": "Mikado",
-    "pt-br": "Mikado",
-    "de": "Mikado",
-    "fr": "Mikado",
-    "uk": "Mikado",
-    "mul": "Mikado"
+    "tr": "mikado",
+    "en": "pick-up sticks"
    }
   },
   {
@@ -4524,18 +4456,13 @@
    }
   },
   {
-   "qid": "Q1914636",
+   "qid": "Q63225531",
    "search": "Operation",
-   "desc": "series of actions done by an agent which results in an external change of state",
-   "links": 13,
+   "desc": "1998 video game",
+   "links": 0,
    "labels": {
-    "tr": "etkinlik",
-    "en": "activity",
-    "es": "actividad",
-    "pt-br": "atividade",
-    "de": "Tätigkeit",
-    "fr": "activité",
-    "uk": "діяльність"
+    "en": "Operation",
+    "mul": "Operation"
    }
   }
  ],
@@ -4651,18 +4578,14 @@
    }
   },
   {
-   "qid": "Q47703",
+   "qid": "Q4051101",
    "search": "The Godfather",
-   "desc": "1972 American epic gangster drama film directed by Francis Ford Coppola",
-   "links": 104,
+   "desc": "1991 video game based on the Godfather movie trilogy",
+   "links": 5,
    "labels": {
-    "tr": "Baba",
     "en": "The Godfather",
-    "es": "El padrino",
-    "pt-br": "The Godfather",
-    "de": "Der Pate",
-    "fr": "Le Parrain",
-    "uk": "Хрещений батько"
+    "fr": "The Godfather",
+    "mul": "The Godfather"
    }
   },
   {
@@ -4766,6 +4689,21 @@
     "de": "Findet Nemo",
     "fr": "Le Monde de Nemo",
     "uk": "У пошуках Немо"
+   }
+  },
+  {
+   "qid": "Q102438",
+   "search": "Harry Potter and the Philosopher's Stone",
+   "desc": "2001 film directed by Chris Columbus",
+   "links": 89,
+   "labels": {
+    "tr": "Harry Potter ve Felsefe Taşı",
+    "en": "Harry Potter and the Philosopher's Stone",
+    "es": "Harry Potter y la piedra filosofal",
+    "pt-br": "Harry Potter e a Pedra Filosofal",
+    "de": "Harry Potter und der Stein der Weisen",
+    "fr": "Harry Potter à l'école des sorciers",
+    "uk": "Гаррі Поттер і філософський камінь"
    }
   },
   {
@@ -5132,21 +5070,6 @@
    }
   },
   {
-   "qid": "Q20000249",
-   "search": "Coco",
-   "desc": "female given name",
-   "links": 1,
-   "labels": {
-    "tr": "Coco",
-    "en": "Coco",
-    "es": "Coco",
-    "pt-br": "Coco",
-    "de": "Coco",
-    "fr": "Coco",
-    "mul": "Coco"
-   }
-  },
-  {
    "qid": "Q3282963",
    "search": "Inside Out",
    "desc": "2011 film directed by Artie Mandelberg",
@@ -5253,18 +5176,16 @@
    }
   },
   {
-   "qid": "Q45529",
+   "qid": "Q2006428",
    "search": "Ghost",
-   "desc": "soul or spirit of a dead person or animal that can appear to the living",
-   "links": 106,
+   "desc": "stage musical based on the 1990 movie",
+   "links": 7,
    "labels": {
-    "tr": "hayalet",
-    "en": "ghost",
-    "es": "fantasma",
-    "de": "Gespenst",
-    "fr": "fantôme",
-    "uk": "привид",
-    "mul": "ghost"
+    "en": "Ghost",
+    "es": "Ghost",
+    "de": "Ghost the Musical",
+    "fr": "Ghost the Musical",
+    "mul": "Ghost"
    }
   },
   {
@@ -5297,6 +5218,22 @@
    }
   },
   {
+   "qid": "Q498906",
+   "search": "Ferris Bueller's Day Off",
+   "desc": "1986 film by John Hughes",
+   "links": 37,
+   "labels": {
+    "tr": "Ferris Bueller'le Bir Gün",
+    "en": "Ferris Bueller's Day Off",
+    "es": "Ferris Bueller's Day Off",
+    "pt-br": "Curtindo a Vida Adoidado",
+    "de": "Ferris macht blau",
+    "fr": "La Folle Journée de Ferris Bueller",
+    "uk": "Вихідний день Ферріса Бюллера",
+    "mul": "Ferris Bueller's Day Off"
+   }
+  },
+  {
    "qid": "Q631103",
    "search": "Mean Girls",
    "desc": "2004 film by Mark Waters",
@@ -5308,22 +5245,6 @@
     "de": "Girls Club – Vorsicht bissig!",
     "fr": "Lolita malgré moi",
     "uk": "Погані дівчиська"
-   }
-  },
-  {
-   "qid": "Q167447",
-   "search": "Barbie",
-   "desc": "fashion doll brand and media franchise",
-   "links": 85,
-   "labels": {
-    "tr": "Barbie",
-    "en": "Barbie",
-    "es": "Barbie",
-    "pt-br": "Barbie",
-    "de": "Barbie",
-    "fr": "Barbie",
-    "uk": "Барбі",
-    "mul": "Barbie"
    }
   },
   {
@@ -5431,16 +5352,12 @@
  ],
  "diziler": [
   {
-   "qid": "Q961460",
+   "qid": "Q79784",
    "search": "Friends",
-   "desc": "Swedish musical group; \"dansband\"",
-   "links": 14,
+   "desc": "American sitcom (1994–2004)",
+   "links": 92,
    "labels": {
-    "tr": "Friends",
-    "en": "Friends",
-    "es": "Friends",
-    "de": "Friends",
-    "fr": "Friends",
+    "uk": "Друзі",
     "mul": "Friends"
    }
   },
@@ -5490,15 +5407,14 @@
    }
   },
   {
-   "qid": "Q23829",
+   "qid": "Q23831",
    "search": "The Office",
-   "desc": "British sitcom television series",
-   "links": 41,
+   "desc": "American sitcom broadcast on NBC",
+   "links": 76,
    "labels": {
-    "tr": "The Office (İngiliz TV dizisi)",
+    "tr": "The Office",
     "en": "The Office",
     "es": "The Office",
-    "pt-br": "The Office",
     "de": "The Office",
     "fr": "The Office",
     "uk": "Офіс",
@@ -5649,10 +5565,10 @@
    }
   },
   {
-   "qid": "Q16869414",
+   "qid": "Q28443710",
    "search": "Dark",
-   "desc": "family name",
-   "links": 2,
+   "desc": "2017 German science fiction TV series",
+   "links": 44,
    "labels": {
     "tr": "Dark",
     "en": "Dark",
@@ -5660,7 +5576,7 @@
     "pt-br": "Dark",
     "de": "Dark",
     "fr": "Dark",
-    "mul": "Dark"
+    "uk": "Пітьма"
    }
   },
   {
@@ -5734,6 +5650,21 @@
     "de": "Cobra Kai",
     "fr": "Cobra Kai",
     "uk": "Кобра Кай"
+   }
+  },
+  {
+   "qid": "Q85808226",
+   "search": "The Queen's Gambit",
+   "desc": "2020 television miniseries",
+   "links": 45,
+   "labels": {
+    "tr": "The Queen's Gambit",
+    "en": "The Queen's Gambit",
+    "es": "Gambito de Reina",
+    "pt-br": "The Queen's Gambit",
+    "de": "Das Damengambit",
+    "fr": "Le Jeu de la dame",
+    "uk": "Ферзевий гамбіт"
    }
   },
   {
@@ -5841,31 +5772,39 @@
    }
   },
   {
-   "qid": "Q55759004",
+   "qid": "Q8539",
    "search": "The Big Bang Theory",
-   "desc": "season of television series",
-   "links": 11,
+   "desc": "American television sitcom (2007–2019)",
+   "links": 99,
    "labels": {
-    "en": "The Big Bang Theory, season 12",
-    "es": "The Big Bang Theory, temporada 12",
-    "de": "The Big Bang Theory/Staffel 12",
-    "fr": "saison 12 de The Big Bang Theory",
-    "uk": "Теорія великого вибуху (сезон 12)"
+    "tr": "The Big Bang Theory",
+    "en": "The Big Bang Theory",
+    "es": "The Big Bang Theory",
+    "pt-br": "The Big Bang Theory",
+    "de": "The Big Bang Theory",
+    "fr": "The Big Bang Theory",
+    "uk": "Теорія великого вибуху",
+    "mul": "The Big Bang Theory"
    }
   },
   {
-   "qid": "Q4208862",
+   "qid": "Q147235",
    "search": "How I Met Your Mother",
-   "desc": "Russian television series",
-   "links": 2,
+   "desc": "American sitcom (2005–2014)",
+   "links": 77,
    "labels": {
+    "tr": "How I Met Your Mother",
     "en": "How I Met Your Mother",
-    "de": "Kak ya vstretil vashu mamu"
+    "es": "How I Met Your Mother",
+    "pt-br": "How I Met Your Mother",
+    "de": "How I Met Your Mother",
+    "fr": "How I Met Your Mother",
+    "uk": "Як я зустрів вашу маму"
    }
   },
   {
    "qid": "Q438406",
-   "search": "Greys Anatomy",
+   "search": "Grey's Anatomy",
    "desc": "American medical drama television series",
    "links": 69,
    "labels": {
@@ -5879,18 +5818,19 @@
    }
   },
   {
-   "qid": "Q3947",
+   "qid": "Q23558",
    "search": "House",
-   "desc": "building usually intended for living in",
-   "links": 210,
+   "desc": "American television medical drama",
+   "links": 75,
    "labels": {
-    "tr": "ev",
-    "en": "house",
-    "es": "casa",
-    "pt-br": "casa",
-    "de": "Haus",
-    "fr": "maison",
-    "uk": "житло"
+    "tr": "House",
+    "en": "House M.D.",
+    "es": "House M. D.",
+    "pt-br": "House, M.D.",
+    "de": "Dr. House",
+    "fr": "Dr House",
+    "uk": "Доктор Хаус",
+    "mul": "House M.D."
    }
   },
   {
@@ -5985,15 +5925,19 @@
    }
   },
   {
-   "qid": "Q3468899",
+   "qid": "Q23733",
    "search": "Seinfeld",
-   "desc": "season of television series",
-   "links": 5,
+   "desc": "American television sitcom (1989–1998)",
+   "links": 50,
    "labels": {
-    "tr": "Seinfeld (4. sezon)",
-    "en": "Seinfeld, season 4",
-    "de": "Seinfeld/Staffel 4",
-    "fr": "saison 4 de Seinfeld"
+    "tr": "Seinfeld",
+    "en": "Seinfeld",
+    "es": "Seinfeld",
+    "pt-br": "Seinfeld",
+    "de": "Seinfeld",
+    "fr": "Seinfeld",
+    "uk": "Сайнфелд",
+    "mul": "Seinfeld"
    }
   },
   {
@@ -6115,15 +6059,18 @@
    }
   },
   {
-   "qid": "Q31388",
+   "qid": "Q16756",
    "search": "Modern Family",
-   "desc": "first season of the series Modern Family",
-   "links": 8,
+   "desc": "American television sitcom (2009–2020)",
+   "links": 61,
    "labels": {
-    "en": "Modern Family, season 1",
-    "es": "primera temporada de Modern Family",
-    "de": "Modern Family/Staffel 1",
-    "fr": "saison 1 de Modern Family"
+    "tr": "Modern Family",
+    "en": "Modern Family",
+    "es": "Familia Moderna",
+    "pt-br": "Modern Family",
+    "de": "Modern Family",
+    "fr": "Modern Family",
+    "uk": "Американська сімейка"
    }
   },
   {
@@ -6505,35 +6452,34 @@
    }
   },
   {
-   "qid": "Q773853",
+   "qid": "Q641",
    "search": "Venice",
-   "desc": "beachfront neighborhood in Los Angeles, California, USA",
-   "links": 37,
+   "desc": "capital city of Veneto, Italy",
+   "links": 187,
    "labels": {
-    "tr": "Venice",
+    "tr": "Venedik",
     "en": "Venice",
-    "es": "Venice",
-    "pt-br": "Venice",
-    "de": "Venice",
-    "fr": "Venice",
-    "uk": "Веніс",
-    "mul": "Venice"
+    "es": "Venecia",
+    "pt-br": "Veneza",
+    "de": "Venedig",
+    "fr": "Venise",
+    "uk": "Венеція"
    }
   },
   {
-   "qid": "Q950780",
+   "qid": "Q2044",
    "search": "Florence",
-   "desc": "female given name",
-   "links": 9,
+   "desc": "Italian city and commune, located in Tuscany",
+   "links": 182,
    "labels": {
-    "tr": "Florence",
+    "tr": "Firenze",
     "en": "Florence",
-    "es": "Florence",
-    "pt-br": "Florence",
-    "de": "Florence",
+    "es": "Florencia",
+    "pt-br": "Florença",
+    "de": "Florenz",
     "fr": "Florence",
-    "uk": "Флоренс",
-    "mul": "Florence"
+    "uk": "Флоренція",
+    "mul": "Firenze"
    }
   },
   {
@@ -6752,19 +6698,19 @@
    }
   },
   {
-   "qid": "Q3125978",
+   "qid": "Q4648",
    "search": "Bali",
-   "desc": "province of Indonesia",
-   "links": 68,
+   "desc": "island in Bali Province, Indonesia",
+   "links": 99,
    "labels": {
-    "tr": "Bali",
-    "en": "Bali",
-    "es": "Provincia de Bali",
+    "tr": "Bali Adası",
+    "en": "Bali Island",
+    "es": "Bali",
     "pt-br": "Bali",
-    "de": "Provinz Bali",
-    "fr": "province de Bali",
+    "de": "Bali",
+    "fr": "Bali",
     "uk": "Балі",
-    "mul": "Bali"
+    "mul": "Pulau Bali"
    }
   },
   {
@@ -6828,19 +6774,18 @@
    }
   },
   {
-   "qid": "Q18915128",
+   "qid": "Q3130",
    "search": "Sydney",
-   "desc": "unisex given name",
-   "links": 3,
+   "desc": "capital city of New South Wales, Australia",
+   "links": 225,
    "labels": {
-    "tr": "Sydney",
+    "tr": "Sidney",
     "en": "Sydney",
-    "es": "Sydney",
+    "es": "Sídney",
     "pt-br": "Sydney",
     "de": "Sydney",
     "fr": "Sydney",
-    "uk": "Сідні",
-    "mul": "Sydney"
+    "uk": "Сідней"
    }
   },
   {
@@ -6939,19 +6884,18 @@
    }
   },
   {
-   "qid": "Q44754",
+   "qid": "Q1486",
    "search": "Buenos Aires",
-   "desc": "province of Argentina",
-   "links": 88,
+   "desc": "capital and largest city of Argentina",
+   "links": 231,
    "labels": {
-    "tr": "Buenos Aires eyaleti",
-    "en": "Buenos Aires Province",
-    "es": "Provincia de Buenos Aires",
+    "tr": "Buenos Aires",
+    "en": "Buenos Aires",
+    "es": "Buenos Aires",
     "pt-br": "Buenos Aires",
     "de": "Buenos Aires",
-    "fr": "province de Buenos Aires",
-    "uk": "Буенос-Айрес",
-    "mul": "Provincia de Buenos Aires"
+    "fr": "Buenos Aires",
+    "uk": "Буенос-Айрес"
    }
   },
   {
@@ -7033,19 +6977,18 @@
    }
   },
   {
-   "qid": "Q2297724",
+   "qid": "Q3640",
    "search": "Ankara",
-   "desc": "province in west-central Turkey",
-   "links": 87,
+   "desc": "capital of Turkey",
+   "links": 214,
    "labels": {
     "tr": "Ankara",
-    "en": "Ankara Province",
-    "es": "provincia de Ankara",
+    "en": "Ankara",
+    "es": "Ankara",
     "pt-br": "Ancara",
     "de": "Ankara",
     "fr": "Ankara",
-    "uk": "Анкара",
-    "mul": "Ankara ili"
+    "uk": "Анкара"
    }
   },
   {
@@ -7807,19 +7750,18 @@
    }
   },
   {
-   "qid": "Q14021944",
+   "qid": "Q810",
    "search": "Jordan",
-   "desc": "unisex given name",
-   "links": 3,
+   "desc": "country in West Asia",
+   "links": 261,
    "labels": {
-    "tr": "Jordan",
+    "tr": "Ürdün",
     "en": "Jordan",
-    "es": "Jordan",
-    "pt-br": "Jordan",
-    "de": "Jordan",
-    "fr": "Jordan",
-    "uk": "Жордан (значення)",
-    "mul": "Jordan"
+    "es": "Jordania",
+    "pt-br": "Jordânia",
+    "de": "Jordanien",
+    "fr": "Jordanie",
+    "uk": "Йорданія"
    }
   },
   {
@@ -8551,18 +8493,19 @@
    }
   },
   {
-   "qid": "Q2747456",
+   "qid": "Q7542",
    "search": "Prince",
-   "desc": "titile of nobility, male member of a monarch's or former monarch's family",
-   "links": 77,
+   "desc": "American musician (1958–2016)",
+   "links": 104,
    "labels": {
-    "tr": "prens",
-    "en": "prince",
-    "es": "príncipe",
-    "de": "Prinz",
-    "fr": "prince",
-    "uk": "принц",
-    "mul": "prince"
+    "tr": "Prince",
+    "en": "Prince",
+    "es": "Prince",
+    "pt-br": "Prince",
+    "de": "Prince",
+    "fr": "Prince",
+    "uk": "Прінс",
+    "mul": "Prince"
    }
   },
   {
@@ -8598,10 +8541,10 @@
    }
   },
   {
-   "qid": "Q354370",
+   "qid": "Q23215",
    "search": "Adele",
-   "desc": "female given name",
-   "links": 10,
+   "desc": "English singer-songwriter (born 1988)",
+   "links": 117,
    "labels": {
     "tr": "Adele",
     "en": "Adele",
@@ -8609,6 +8552,7 @@
     "pt-br": "Adele",
     "de": "Adele",
     "fr": "Adele",
+    "uk": "Адель",
     "mul": "Adele"
    }
   },
@@ -8635,16 +8579,12 @@
    }
   },
   {
-   "qid": "Q17136804",
+   "qid": "Q36844",
    "search": "Rihanna",
-   "desc": "female given name",
-   "links": 2,
+   "desc": "Barbadian singer (born 1988)",
+   "links": 139,
    "labels": {
-    "tr": "Rihanna",
-    "en": "Rihanna",
-    "es": "Rihanna",
-    "de": "Rihanna",
-    "fr": "Rihanna",
+    "uk": "Ріанна",
     "mul": "Rihanna"
    }
   },
@@ -8674,18 +8614,12 @@
    }
   },
   {
-   "qid": "Q28128723",
+   "qid": "Q21914464",
    "search": "Dua Lipa",
-   "desc": "2017 studio album by Dua Lipa",
-   "links": 25,
+   "desc": "British singer-songwriter",
+   "links": 101,
    "labels": {
-    "tr": "Dua Lipa",
-    "en": "Dua Lipa",
-    "es": "Dua Lipa",
-    "pt-br": "Dua Lipa",
-    "de": "Dua Lipa",
-    "fr": "Dua Lipa",
-    "uk": "Dua Lipa",
+    "uk": "Дуа Ліпа",
     "mul": "Dua Lipa"
    }
   },
@@ -8730,16 +8664,12 @@
    }
   },
   {
-   "qid": "Q18061902",
+   "qid": "Q34424",
    "search": "Shakira",
-   "desc": "female given name",
-   "links": 2,
+   "desc": "Colombian singer-songwriter (born 1977)",
+   "links": 220,
    "labels": {
-    "tr": "Shakira",
-    "en": "Shakira",
-    "es": "Shakira",
-    "de": "Shakira",
-    "fr": "Shakira",
+    "uk": "Шакіра",
     "mul": "Shakira"
    }
   },
@@ -9100,20 +9030,6 @@
    }
   },
   {
-   "qid": "Q21513044",
-   "search": "Duman",
-   "desc": "family name",
-   "links": 2,
-   "labels": {
-    "en": "Duman",
-    "es": "Duman",
-    "pt-br": "Duman",
-    "de": "Duman",
-    "fr": "Duman",
-    "mul": "Duman"
-   }
-  },
-  {
    "qid": "Q754092",
    "search": "Mor ve Ötesi",
    "desc": "Turkish band",
@@ -9233,17 +9149,6 @@
     "de": "Arielle, die Meerjungfrau",
     "fr": "La Petite Sirène",
     "uk": "Русалонька"
-   }
-  },
-  {
-   "qid": "Q111255303",
-   "search": "Beauty and the Beast",
-   "desc": "2018 video game",
-   "links": 0,
-   "labels": {
-    "en": "Beauty and the Beast",
-    "es": "La Bella y la Bestia - Buscando Objetos Ocultos",
-    "mul": "Beauty and the Beast"
    }
   },
   {
@@ -9470,36 +9375,6 @@
    }
   },
   {
-   "qid": "Q20000249",
-   "search": "Coco",
-   "desc": "female given name",
-   "links": 1,
-   "labels": {
-    "tr": "Coco",
-    "en": "Coco",
-    "es": "Coco",
-    "pt-br": "Coco",
-    "de": "Coco",
-    "fr": "Coco",
-    "mul": "Coco"
-   }
-  },
-  {
-   "qid": "Q131272",
-   "search": "Soul",
-   "desc": "genre of popular music",
-   "links": 75,
-   "labels": {
-    "tr": "Soul",
-    "en": "soul",
-    "es": "soul",
-    "pt-br": "soul",
-    "de": "Soul",
-    "fr": "soul",
-    "uk": "соул"
-   }
-  },
-  {
    "qid": "Q182153",
    "search": "Cars",
    "desc": "2006 American animated film directed by John Lasseter",
@@ -9628,6 +9503,21 @@
     "de": "Mein Nachbar Totoro",
     "fr": "Mon voisin Totoro",
     "uk": "Мій сусід Тоторо"
+   }
+  },
+  {
+   "qid": "Q29011",
+   "search": "Howl's Moving Castle",
+   "desc": "2004 anime film directed by Hayao Miyazaki",
+   "links": 63,
+   "labels": {
+    "tr": "Yürüyen Şato",
+    "en": "Howl's Moving Castle",
+    "es": "Howl no Ugoku Shiro",
+    "pt-br": "Howl no Ugoku Shiro",
+    "de": "Das wandelnde Schloss",
+    "fr": "Le Château ambulant",
+    "uk": "Мандрівний замок"
    }
   },
   {
@@ -9762,20 +9652,6 @@
    }
   },
   {
-   "qid": "Q10448",
-   "search": "Hercules",
-   "desc": "constellation in the northern celestial hemisphere",
-   "links": 89,
-   "labels": {
-    "tr": "Hercules",
-    "en": "Hercules",
-    "es": "Hércules",
-    "de": "Herkules",
-    "fr": "Hercule",
-    "uk": "Геркулес"
-   }
-  },
-  {
    "qid": "Q208696",
    "search": "Tarzan",
    "desc": "1999 animated film directed by Kevin Lima and Chris Buck",
@@ -9879,21 +9755,6 @@
    }
   },
   {
-   "qid": "Q7366",
-   "search": "Sing",
-   "desc": "musical composition for voice(s)",
-   "links": 158,
-   "labels": {
-    "tr": "şarkı",
-    "en": "song",
-    "es": "canción",
-    "pt-br": "canção",
-    "de": "Lied",
-    "fr": "chanson",
-    "uk": "пісня"
-   }
-  },
-  {
    "qid": "Q13619743",
    "search": "Minions",
    "desc": "2015 animated film by Pierre Coffin and Kyle Balda",
@@ -9906,22 +9767,6 @@
     "de": "Minions",
     "fr": "Les Minions",
     "uk": "Посіпаки"
-   }
-  },
-  {
-   "qid": "Q8678",
-   "search": "Rio",
-   "desc": "city of Rio de Janeiro state, Brazil",
-   "links": 263,
-   "labels": {
-    "tr": "Rio de Janeiro",
-    "en": "Rio de Janeiro",
-    "es": "Río de Janeiro",
-    "pt-br": "Rio de Janeiro",
-    "de": "Rio de Janeiro",
-    "fr": "Rio de Janeiro",
-    "uk": "Ріо-де-Жанейро",
-    "mul": "Rio de Janeiro"
    }
   },
   {
@@ -10027,22 +9872,6 @@
    }
   },
   {
-   "qid": "Q12795232",
-   "search": "Luca",
-   "desc": "male given name",
-   "links": 1,
-   "labels": {
-    "tr": "Luca",
-    "en": "Luca",
-    "es": "Luca",
-    "pt-br": "Luca",
-    "de": "Luca",
-    "fr": "Luca",
-    "uk": "Лука",
-    "mul": "Luca"
-   }
-  },
-  {
    "qid": "Q59690895",
    "search": "Onward",
    "desc": "2020 film directed by Dan Scanlon",
@@ -10054,22 +9883,6 @@
     "de": "Onward: Keine halben Sachen",
     "fr": "En avant",
     "uk": "Уперед"
-   }
-  },
-  {
-   "qid": "Q3276175",
-   "search": "Ferdinand",
-   "desc": "male given name",
-   "links": 12,
-   "labels": {
-    "tr": "Ferdinand",
-    "en": "Ferdinand",
-    "es": "Ferdinand",
-    "pt-br": "Ferdinand",
-    "de": "Ferdinand",
-    "fr": "Ferdinand",
-    "uk": "Фердинанд",
-    "mul": "Ferdinand"
    }
   },
   {

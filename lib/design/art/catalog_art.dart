@@ -54,7 +54,7 @@ enum CatalogVisual {
 CatalogVisual topicVisual(String id) => switch (id) {
   'gunluk' => CatalogVisual.journal,
   'eglenceli' || 'bizim_evde' => CatalogVisual.play,
-  'romantik' || 'flortoz' => CatalogVisual.hearts,
+  'romantik' || 'flortoz' || 'yakinlik' => CatalogVisual.hearts,
   'anilar' => CatalogVisual.camera,
   'gelecek' => CatalogVisual.future,
   'para' => CatalogVisual.wallet,
