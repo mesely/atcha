@@ -1,0 +1,316 @@
+// Ne yapardın? — her pakete beş yeni senaryo (üç seçenek)
+
+# v108_wwyd_derin_01 derin what_would_you_do tone=deep depth=3 risk=R1
+tr: Partnerin üzgün görünüyor ama ne olduğunu anlatmak istemiyor. Ne yaparsın? // Yanına oturur, hiçbir şey sormadan beklerim // Nazikçe sorar, istemezse üstelemem // Ona biraz alan bırakır, akşam tekrar bakarım
+en: Your partner seems down but doesn't want to say why. What do you do? // Sit beside them and wait without asking // Ask gently and drop it if they'd rather not // Give them space and check in again this evening
+es: Tu pareja parece triste, pero no quiere contar por qué. ¿Qué haces? // Me siento a su lado y espero sin preguntar // Pregunto con suavidad y no insisto si no quiere // Le doy espacio y vuelvo a verlo por la noche
+pt-BR: Seu parceiro parece chateado, mas não quer contar o motivo. O que você faz? // Sento ao lado e espero sem perguntar // Pergunto com delicadeza e não insisto se não for o momento // Dou espaço e vejo de novo à noite
+de: Dein Partner wirkt bedrückt, möchte aber nicht sagen, warum. Was tust du? // Ich setze mich dazu und warte, ohne zu fragen // Ich frage behutsam nach und lasse es, wenn es nicht erwünscht ist // Ich lasse Raum und schaue abends noch einmal nach
+fr: Ton partenaire a l’air abattu mais ne dit pas pourquoi. Que fais-tu ? // Je m’assois à côté sans poser de question // Je demande doucement et je n’insiste pas si ce n’est pas le moment // Je laisse un peu d’espace et je reprends des nouvelles ce soir
+uk: Твій партнер не в гуморі, але не розповідає чому. Що ти зробиш? // Сяду поруч і почекаю, нічого не питаючи // М’яко запитаю й не наполягатиму, якщо зараз не на часі // Дам простір і ввечері перепитаю
+
+# v108_wwyd_derin_02 derin what_would_you_do tone=deep depth=3 risk=R1
+tr: Partnerin sana önemli bir konuda yanlış anlaşıldığını söylüyor. Ne yaparsın? // Hemen savunmaya geçmeden önce dinlerim // Ne düşündüğümü sakince anlatırım // Önce özür diler, sonra konuşuruz
+en: Your partner says you misunderstood them on something important. What do you do? // Listen before I defend myself // Calmly explain what I was thinking // Apologise first, then talk
+es: Tu pareja dice que lo malinterpretaste en algo importante. ¿Qué haces? // Escucho antes de ponerme a la defensiva // Explico con calma lo que estaba pensando // Primero pido perdón y luego hablamos
+pt-BR: Seu parceiro diz que você entendeu mal algo importante pra vocês. O que você faz? // Escuto antes de me defender // Explico com calma o que eu estava pensando // Peço desculpas primeiro e depois a gente conversa
+de: Dein Partner sagt, dass du bei etwas Wichtigem falsch verstanden hast, was gemeint war. Was tust du? // Ich höre zu, bevor ich mich verteidige // Ich erkläre ruhig, was ich gedacht habe // Ich entschuldige mich zuerst, dann reden wir
+fr: Ton partenaire dit que tu as mal compris quelque chose d’important pour vous. Que fais-tu ? // J’écoute avant de me défendre // J’explique calmement ce que je pensais // Je m’excuse d’abord, puis on en parle
+uk: Партнер каже, що ти неправильно зрозумів(-ла) щось для вас важливе. Що ти зробиш? // Вислухаю, перш ніж захищатися // Спокійно поясню, що я мав(-ла) на увазі // Спершу вибачуся, а потім поговоримо
+
+# v108_wwyd_derin_03 derin what_would_you_do tone=deep depth=2
+tr: Eski bir arkadaşın aniden hayatına geri dönüyor ve partnerin bundan rahatsız. Ne yaparsın? // Partnerime nedenini sorar, duygularını dinlerim // Arkadaşımla sınırları açıkça konuşurum // Birlikte buluşmayı teklif ederim
+en: An old friend suddenly comes back into your life and your partner feels uneasy. What do you do? // Ask why and listen to how they feel // Talk with the friend about clear boundaries // Suggest meeting up together
+es: Un viejo amigo reaparece de repente en tu vida y tu pareja se siente incómoda. ¿Qué haces? // Le pregunto por qué y escucho lo que siente // Hablo con mi amigo de límites claros // Propongo que nos veamos los tres
+pt-BR: Um velho amigo reaparece de repente na sua vida e seu parceiro fica incomodado. O que você faz? // Pergunto por quê e escuto como a situação é pra essa pessoa // Converso com o amigo sobre limites claros // Proponho nos encontrarmos juntos
+de: Ein alter Freund taucht plötzlich wieder in deinem Leben auf, und dein Partner ist verunsichert. Was tust du? // Ich frage nach dem Grund und höre zu, wie sich das für meinen Partner anfühlt // Ich spreche mit dem Freund über klare Grenzen // Ich schlage ein gemeinsames Treffen vor
+fr: Un vieil ami réapparaît soudain dans ta vie et ton partenaire en est mal à l’aise. Que fais-tu ? // Je demande pourquoi et j’écoute ce que cela fait ressentir // Je parle de limites claires avec cet ami // Je propose qu’on se voie tous ensemble
+uk: Давній друг раптом повертається у твоє життя, і партнеру це неприємно. Що ти зробиш? // Запитаю чому й вислухаю, що партнер відчуває // Поговорю з другом про чіткі межі // Запропоную зустрітися всім разом
+
+# v108_wwyd_derin_04 derin what_would_you_do tone=deep depth=3 risk=R1
+tr: Partnerin bir hatasını kabul etmekte zorlanıyor. Ne yaparsın? // Sakin kalıp ona zaman tanırım // Kendi yaptığım bir hatayı örnek vererek konuşurum // Önemli değilse üstüne gitmem
+en: Your partner finds it hard to admit a mistake. What do you do? // Stay calm and give them time // Talk about a mistake of my own as an example // Let it go if it isn't important
+es: A tu pareja le cuesta admitir un error. ¿Qué haces? // Mantengo la calma y le doy tiempo // Hablo de un error mío como ejemplo // Lo dejo pasar si no es importante
+pt-BR: Seu parceiro tem dificuldade de admitir um erro. O que você faz? // Mantenho a calma e dou tempo // Falo de um erro meu como exemplo // Deixo pra lá se não for importante
+de: Deinem Partner fällt es schwer, einen Fehler zuzugeben. Was tust du? // Ich bleibe ruhig und lasse Zeit // Ich erzähle von einem eigenen Fehler als Beispiel // Ich lasse es auf sich beruhen, wenn es nicht wichtig ist
+fr: Ton partenaire a du mal à reconnaître une erreur. Que fais-tu ? // Je reste calme et je laisse du temps // J’évoque une de mes erreurs comme exemple // Je laisse passer si ce n’est pas important
+uk: Партнеру важко визнати свою помилку. Що ти зробиш? // Збережу спокій і дам трохи часу // Розповім про власну помилку як приклад // Не чіпатиму, якщо це неважливо
+
+# v108_wwyd_derin_05 derin what_would_you_do tone=deep depth=2
+tr: Partnerin sana, sizin için çok önemli bir hayalinden vazgeçmeyi düşündüğünü söylüyor. Ne yaparsın? // Nedenini sorar, onu destekleyeceğimi söylerim // Birlikte başka yollar ararız // Biraz düşünmesi için ona zaman tanırım
+en: Your partner says they're thinking of giving up a dream that matters a lot to them. What do you do? // Ask why and tell them I'll support them // Look for other paths together // Give them time to think it over
+es: Tu pareja te dice que está pensando en renunciar a un sueño que le importa mucho. ¿Qué haces? // Le pregunto por qué y le digo que lo apoyaré // Buscamos otros caminos juntos // Le doy tiempo para pensarlo
+pt-BR: Seu parceiro diz que está pensando em desistir de um sonho muito importante pra vocês. O que você faz? // Pergunto por quê e digo que vou apoiar // A gente procura outros caminhos juntos // Dou um tempo pra pensar
+de: Dein Partner sagt, dass ein Traum, der viel bedeutet, vielleicht aufgegeben werden soll. Was tust du? // Ich frage nach dem Grund und sage, dass ich unterstütze, was auch kommt // Wir suchen gemeinsam andere Wege // Ich lasse Zeit zum Nachdenken
+fr: Ton partenaire dit envisager d’abandonner un rêve qui compte beaucoup. Que fais-tu ? // Je demande pourquoi et je dis que je soutiendrai // On cherche d’autres chemins ensemble // Je laisse le temps d’y réfléchir
+uk: Партнер каже, що думає відмовитися від мрії, яка дуже важлива. Що ти зробиш? // Запитаю чому й скажу, що підтримаю // Разом пошукаємо інші шляхи // Дам час подумати
+
+# v108_wwyd_romantik_01 romantik what_would_you_do
+tr: Partnerin yıldönümünüzü tam unuttu gibi görünüyor. Ne yaparsın? // Sakin bir şekilde hatırlatırım // Hiçbir şey demeden kendi sürprizimi yaparım // Akşam yemeğinde şaka yollu açarım
+en: Your partner seems to have completely forgotten your anniversary. What do you do? // Calmly remind them // Say nothing and plan my own surprise // Bring it up lightly over dinner
+es: Tu pareja parece haberse olvidado por completo de vuestro aniversario. ¿Qué haces? // Se lo recuerdo con calma // No digo nada y preparo mi propia sorpresa // Lo saco en broma durante la cena
+pt-BR: Seu parceiro parece ter esquecido completamente o aniversário de vocês. O que você faz? // Lembro com calma // Não digo nada e preparo minha própria surpresa // Toco no assunto de brincadeira no jantar
+de: Dein Partner scheint euren Jahrestag völlig vergessen zu haben. Was tust du? // Ich erinnere in Ruhe daran // Ich sage nichts und plane meine eigene Überraschung // Ich spreche es beim Essen scherzhaft an
+fr: Ton partenaire semble avoir complètement oublié votre anniversaire de couple. Que fais-tu ? // Je le rappelle calmement // Je ne dis rien et je prépare ma propre surprise // J’en parle en plaisantant pendant le dîner
+uk: Здається, твій партнер зовсім забув про вашу річницю. Що ти зробиш? // Спокійно нагадаю // Нічого не скажу й підготую власний сюрприз // Жартома згадаю за вечерею
+
+# v108_wwyd_romantik_02 romantik what_would_you_do
+tr: Bir akşam beklenmedik şekilde ikinizin de planı iptal oldu. Ne yaparsınız? // Evde hazır malzemeyle özel bir yemek yaparız // Son dakikada bir şeyler ayarlayıp dışarı çıkarız // Telefonları bırakıp sadece sohbet ederiz
+en: Both of your plans for the evening unexpectedly fall through. What do you do? // Cook something special from what we have at home // Arrange something last-minute and go out // Put the phones away and just talk
+es: Una noche se cancelan inesperadamente los planes de los dos. ¿Qué hacen? // Cocinamos algo especial con lo que haya en casa // Improvisamos algo y salimos // Dejamos los móviles y solo conversamos
+pt-BR: De repente os planos de vocês dois pra noite são cancelados. O que vocês fazem? // Fazemos algo especial com o que tem em casa // Improvisamos algo e saímos // Largamos os celulares e só conversamos
+de: An einem Abend fallen unerwartet die Pläne von euch beiden aus. Was macht ihr? // Wir kochen etwas Besonderes aus dem, was da ist // Wir organisieren spontan etwas und gehen aus // Wir legen die Handys weg und reden einfach
+fr: Un soir, vos plans à tous les deux tombent à l’eau. Que faites-vous ? // On cuisine quelque chose de spécial avec ce qu’on a // On improvise une sortie // On pose les téléphones et on discute simplement
+uk: Одного вечора плани обох раптово скасовуються. Що ви робите? // Готуємо щось особливе з того, що є вдома // Імпровізуємо й виходимо кудись // Відкладаємо телефони й просто розмовляємо
+
+# v108_wwyd_romantik_03 romantik what_would_you_do
+tr: Partnerin sana bir şiir ya da şarkı yazdı ama pek iyi değil. Ne yaparsın? // İçtenliğini överim // Birlikte gülüp ona eşlik ederim // Bir kenara kaldırıp sonra ilk yaptığı gibi saklarım
+en: Your partner wrote you a poem or song, and it isn't very good. What do you do? // Praise how heartfelt it is // Laugh with them and join in // Keep it safe like a treasure
+es: Tu pareja te escribió un poema o una canción y no es muy buena. ¿Qué haces? // Elogio lo sincera que es // Me río con ella y la acompaño // La guardo como un tesoro
+pt-BR: Seu parceiro escreveu um poema ou uma música pra você, mas não ficou muito bom. O que você faz? // Elogio o quanto é sincero // Rio junto e entro na brincadeira // Guardo como um tesouro
+de: Dein Partner hat dir ein Gedicht oder Lied geschrieben, und es ist nicht besonders gut. Was tust du? // Ich lobe, wie herzlich es ist // Ich lache mit und stimme ein // Ich bewahre es wie einen Schatz auf
+fr: Ton partenaire t’a écrit un poème ou une chanson, mais ce n’est pas très réussi. Que fais-tu ? // Je loue sa sincérité // Je ris avec mon partenaire et je l’accompagne // Je le garde précieusement comme un trésor
+uk: Партнер(-ка) написав(-ла) тобі вірш чи пісню, але вони не дуже вдалі. Що ти зробиш? // Похвалю за щирість // Посміюся разом і підспіваю // Збережу, як скарб
+
+# v108_wwyd_romantik_04 romantik what_would_you_do
+tr: Romantik bir akşam yemeğinde garson yanlış sipariş getirdi. Ne yaparsınız? // Sorun etmeyip yeriz // Nazikçe düzeltmelerini isteriz // Duruma gülüp başka bir şey söyleriz
+en: At a romantic dinner, the waiter brings the wrong order. What do you do? // Don't fuss and eat it // Politely ask for it to be fixed // Laugh about it and order something else
+es: En una cena romántica, el camarero trae un pedido equivocado. ¿Qué hacen? // No le damos importancia y lo comemos // Pedimos con amabilidad que lo cambien // Nos reímos y pedimos otra cosa
+pt-BR: Num jantar romântico, o garçom traz o pedido errado. O que vocês fazem? // Não fazemos caso e comemos // Pedimos com educação pra trocar // Rimos da situação e pedimos outra coisa
+de: Beim romantischen Abendessen bringt der Kellner die falsche Bestellung. Was macht ihr? // Wir machen kein Aufheben und essen es // Wir bitten höflich, es auszutauschen // Wir lachen darüber und bestellen etwas anderes
+fr: Lors d’un dîner romantique, le serveur apporte la mauvaise commande. Que faites-vous ? // On n’en fait pas un drame et on mange // On demande poliment de la changer // On en rit et on commande autre chose
+uk: Під час романтичної вечері офіціант приносить не те замовлення. Що ви робите? // Не звертаємо уваги й їмо // Ввічливо просимо замінити // Сміємося й замовляємо щось інше
+
+# v108_wwyd_romantik_05 romantik what_would_you_do
+tr: Partnerin seni çok sevdiğini bir kalabalığın önünde yüksek sesle söylemek istiyor. Ne yaparsın? // Mutlu olurum ve ben de söylerim // Gülerek utanırım ama hoşuma gider // Önce birlikte yalnız kalmayı isterim
+en: Your partner wants to say out loud in front of a crowd how much they love you. What do you do? // I'm happy and say it back // I blush and laugh but secretly love it // I'd prefer to be alone first
+es: Tu pareja quiere decir en voz alta delante de todos cuánto te quiere. ¿Qué haces? // Me alegro y yo también lo digo // Me da vergüenza y me río, pero me encanta // Prefiero que primero estemos a solas
+pt-BR: Seu parceiro quer dizer em voz alta, diante de todo mundo, o quanto te ama. O que você faz? // Fico feliz e digo também // Fico com vergonha e rio, mas adoro // Prefiro que a gente fique a sós primeiro
+de: Deinem Partner ist danach, vor einer Menschenmenge laut zu sagen, wie sehr du geliebt wirst. Was tust du? // Ich freue mich und sage es auch // Ich werde verlegen, lache, aber es gefällt mir // Ich möchte zuerst allein sein
+fr: Ton partenaire a envie de dire à voix haute devant la foule combien tu comptes. Que fais-tu ? // Je suis heureux et je le dis aussi // Je rougis en riant, mais ça me plaît // Je préfère qu’on soit d’abord seuls
+uk: Партнер хоче вголос сказати перед натовпом, як сильно тебе любить. Що ти зробиш? // Зраджу й скажу те саме у відповідь // Засоромлюся й засміюся, але мені приємно // Хочу спершу побути наодинці
+
+# v108_wwyd_birlikte_yasam_01 birlikte_yasam what_would_you_do
+tr: Eve geldiğinde bulaşıkların hâlâ yıkanmadığını görüyorsun. Ne yaparsın? // Sessizce yıkarım // Partnerime bir not bırakırım // Akşam sakin bir tonda konuşurum
+en: You come home and find the dishes still not done. What do you do? // Quietly do them // Leave my partner a note // Bring it up calmly in the evening
+es: Llegas a casa y los platos siguen sin lavar. ¿Qué haces? // Los lavo sin decir nada // Le dejo una nota a mi pareja // Lo hablo con calma por la noche
+pt-BR: Você chega em casa e a louça ainda não foi lavada. O que você faz? // Lavo em silêncio // Deixo um bilhete pro meu parceiro // Converso com calma à noite
+de: Du kommst nach Hause und das Geschirr ist immer noch nicht gespült. Was tust du? // Ich spüle es still // Ich hinterlasse meinem Partner einen Zettel // Ich spreche am Abend in ruhigem Ton darüber
+fr: Tu rentres et la vaisselle n’est toujours pas faite. Que fais-tu ? // Je la lave en silence // Je laisse un mot à mon partenaire // J’en parle calmement le soir
+uk: Ти приходиш додому, а посуд досі не вимитий. Що ти зробиш? // Тихо помию // Залишу партнерові записку // Спокійно поговорю ввечері
+
+# v108_wwyd_birlikte_yasam_02 birlikte_yasam what_would_you_do
+tr: Partnerin evi sizin için sevdiğiniz bir şekilde yeniden düzenlemek istiyor ama sen şimdiki düzeni seviyorsun. Ne yaparsın? // Denemesine izin veririm // Önce birlikte bir plan yaparız // Birkaç şeyi olduğu gibi bırakmayı öneririm
+en: Your partner wants to rearrange the home in a way you both might like, but you love the current setup. What do you do? // Let them try // Make a plan together first // Suggest keeping a few things as they are
+es: Tu pareja quiere reorganizar la casa de un modo que quizá os guste a los dos, pero a ti te gusta como está. ¿Qué haces? // Dejo que lo pruebe // Hacemos un plan juntos antes // Propongo dejar algunas cosas como están
+pt-BR: Seu parceiro quer reorganizar a casa de um jeito que talvez agrade aos dois, mas você gosta do arranjo atual. O que você faz? // Deixo tentar // Fazemos um plano juntos antes // Sugiro manter algumas coisas como estão
+de: Dein Partner möchte die Wohnung so umstellen, dass es euch beiden gefallen könnte, aber du magst die jetzige Einrichtung. Was tust du? // Ich lasse es ausprobieren // Wir machen zuerst gemeinsam einen Plan // Ich schlage vor, einiges so zu lassen, wie es ist
+fr: Ton partenaire veut réaménager la maison d’une façon qui pourrait vous plaire, mais tu aimes l’agencement actuel. Que fais-tu ? // Je le laisse essayer // On fait d’abord un plan ensemble // Je propose de garder certaines choses telles quelles
+uk: Партнер хоче переставити меблі так, що, можливо, сподобається вам обом, але тобі подобається теперішній вигляд. Що ти зробиш? // Дозволю спробувати // Спершу складемо план разом // Запропоную залишити дещо як є
+
+# v108_wwyd_birlikte_yasam_03 birlikte_yasam what_would_you_do
+tr: Gece geç saate kadar çalışman gerekiyor ve partnerin uyumak istiyor. Ne yaparsın? // Başka bir odaya geçerim // Kulaklık takıp sessiz çalışırım // Işığı kısıp yan yana çalışırım
+en: You have to work late into the night and your partner wants to sleep. What do you do? // Move to another room // Put on headphones and work quietly // Dim the light and work beside them
+es: Tienes que trabajar hasta tarde y tu pareja quiere dormir. ¿Qué haces? // Me cambio a otra habitación // Me pongo auriculares y trabajo en silencio // Bajo la luz y trabajo a su lado
+pt-BR: Você precisa trabalhar até tarde e seu parceiro quer dormir. O que você faz? // Vou pra outro cômodo // Coloco fones e trabalho em silêncio // Baixo a luz e trabalho ao lado
+de: Du musst bis spät in die Nacht arbeiten, und dein Partner will schlafen. Was tust du? // Ich gehe in ein anderes Zimmer // Ich setze Kopfhörer auf und arbeite leise // Ich dimme das Licht und arbeite daneben
+fr: Tu dois travailler tard dans la nuit et ton partenaire veut dormir. Que fais-tu ? // Je vais dans une autre pièce // Je mets un casque et je travaille en silence // Je baisse la lumière et je travaille à côté
+uk: Тобі треба працювати допізна, а партнер хоче спати. Що ти зробиш? // Перейду в іншу кімнату // Вдягну навушники й працюватиму тихо // Притемню світло й працюватиму поруч
+
+# v108_wwyd_birlikte_yasam_04 birlikte_yasam what_would_you_do
+tr: Evde bir şey bozuldu ve tamir pahalı. Ne yaparsınız? // Birkaç seçenek karşılaştırıp birlikte karar veririm // Önce kendim bir şeyler denerim // Bütçeye bakıp ortak karar alırız
+en: Something breaks at home and the repair is expensive. What do you do? // Compare a few options and decide together // Try fixing it myself first // Check the budget and decide together
+es: Se rompe algo en casa y la reparación es cara. ¿Qué hacen? // Comparo varias opciones y decidimos juntos // Intento arreglarlo yo primero // Miramos el presupuesto y decidimos juntos
+pt-BR: Algo quebra em casa e o conserto é caro. O que vocês fazem? // Comparo algumas opções e decidimos juntos // Tento consertar eu mesmo primeiro // Olhamos o orçamento e decidimos juntos
+de: Zu Hause geht etwas kaputt und die Reparatur ist teuer. Was macht ihr? // Ich vergleiche einige Optionen und wir entscheiden gemeinsam // Ich versuche es zuerst selbst zu reparieren // Wir schauen aufs Budget und entscheiden gemeinsam
+fr: Quelque chose casse à la maison et la réparation coûte cher. Que faites-vous ? // Je compare quelques options et on décide ensemble // J’essaie d’abord de réparer moi-même // On regarde le budget et on décide ensemble
+uk: Вдома щось зламалося, а ремонт коштує дорого. Що ви робите? // Порівняю кілька варіантів, і вирішимо разом // Спершу спробую полагодити сам // Подивимося на бюджет і вирішимо разом
+
+# v108_wwyd_birlikte_yasam_05 birlikte_yasam what_would_you_do
+tr: Bir hafta sonu evde misafir ağırlama konusunda ikinizin fikri ayrı. Ne yaparsınız? // Ben misafir istiyorsam bir sınır koyarım // Başka bir hafta sonuna erteleriz // Kısa bir ziyaret olarak ayarlarız
+en: You disagree about hosting guests this weekend. What do you do? // If I want guests, I set a limit // Move it to another weekend // Make it a short visit
+es: No están de acuerdo en recibir invitados este fin de semana. ¿Qué hacen? // Si yo quiero invitados, pongo un límite // Lo dejamos para otro fin de semana // Lo convertimos en una visita corta
+pt-BR: Vocês discordam sobre receber visitas neste fim de semana. O que vocês fazem? // Se eu quero visitas, coloco um limite // Deixamos pra outro fim de semana // Transformamos numa visita curta
+de: Ihr seid euch uneinig, ob ihr dieses Wochenende Gäste empfangt. Was macht ihr? // Wenn ich Gäste möchte, setze ich eine Grenze // Wir verschieben es auf ein anderes Wochenende // Wir machen daraus einen kurzen Besuch
+fr: Vous n’êtes pas d’accord pour recevoir des invités ce week-end. Que faites-vous ? // Si j’en veux, je pose une limite // On reporte à un autre week-end // On en fait une visite courte
+uk: Ви не згодні щодо того, чи приймати гостей цих вихідних. Що ви робите? // Якщо я хочу гостей, ставлю межу // Переносимо на інші вихідні // Робимо візит коротким
+
+# v108_wwyd_gelecek_01 gelecek what_would_you_do
+tr: Her ikinize de aynı anda yeni bir iş teklifi geldi, ama farklı şehirlerde. Ne yaparsınız? // Birlikte artı eksi listesi çıkarırız // Birimiz kariyerini bir süre öne alır // Başka bir yol arayıp ikisini de değerlendiririz
+en: You both get job offers at the same time, in different cities. What do you do? // Make a pros-and-cons list together // One of us puts their career first for a while // Look for another way to weigh both
+es: Les llegan a los dos ofertas de trabajo a la vez, en ciudades distintas. ¿Qué hacen? // Hacemos juntos una lista de pros y contras // Uno de los dos prioriza su carrera durante un tiempo // Buscamos otra manera de valorar las dos
+pt-BR: Os dois recebem propostas de emprego ao mesmo tempo, em cidades diferentes. O que vocês fazem? // Fazemos juntos uma lista de prós e contras // Um de nós prioriza a carreira por um tempo // Buscamos outro jeito de avaliar as duas
+de: Ihr bekommt beide gleichzeitig ein Jobangebot, in verschiedenen Städten. Was macht ihr? // Wir erstellen gemeinsam eine Pro-und-Contra-Liste // Einer von uns stellt die Karriere eine Zeit lang zurück // Wir suchen einen anderen Weg, beide Angebote abzuwägen
+fr: Vous recevez tous les deux une offre d’emploi en même temps, dans des villes différentes. Que faites-vous ? // On dresse ensemble une liste des pour et des contre // L’un de nous met sa carrière en avant un temps // On cherche une autre façon de peser les deux
+uk: Ви обоє одночасно отримали пропозиції роботи в різних містах. Що ви робите? // Разом складаємо список «за» і «проти» // Один з нас на деякий час ставить кар’єру на перше місце // Шукаємо інший спосіб зважити обидві
+
+# v108_wwyd_gelecek_02 gelecek what_would_you_do
+tr: Bir yıllık tatil bütçeniz var ve iki farklı hayal var: macera ya da dinlenmek. Ne yaparsınız? // İki tatil yapıp yarı yarıya bölüşürüz // Bu yıl biri, gelecek yıl diğeri // İkisini birleştiren bir yer ararız
+en: You have one year's holiday budget and two dreams: adventure or rest. What do you do? // Take two shorter trips, half each // One this year, the other next year // Find a place that mixes both
+es: Tienen el presupuesto de unas vacaciones al año y dos sueños: aventura o descanso. ¿Qué hacen? // Hacemos dos viajes más cortos, mitad y mitad // Uno este año y otro el siguiente // Buscamos un lugar que combine ambos
+pt-BR: Vocês têm o orçamento de uma viagem por ano e dois sonhos: aventura ou descanso. O que vocês fazem? // Fazemos duas viagens mais curtas, meio a meio // Uma este ano, outra no próximo // Procuramos um lugar que una os dois
+de: Ihr habt das Urlaubsbudget für ein Jahr und zwei Träume: Abenteuer oder Erholung. Was macht ihr? // Zwei kürzere Reisen, je zur Hälfte // Dieses Jahr die eine, nächstes Jahr die andere // Ein Ziel, das beides verbindet
+fr: Vous avez le budget d’un seul voyage par an et deux envies : aventure ou repos. Que faites-vous ? // Deux voyages plus courts, moitié-moitié // L’un cette année, l’autre l’an prochain // On cherche un lieu qui mélange les deux
+uk: У вас бюджет на одну відпустку на рік і дві мрії: пригоди або відпочинок. Що ви робите? // Робимо дві коротші поїздки, порівну // Цього року одну, наступного — іншу // Шукаємо місце, що поєднує обидва варіанти
+
+# v108_wwyd_gelecek_03 gelecek what_would_you_do
+tr: Gelecekle ilgili bir konuda (çocuk, taşınma, ev) sen heyecanlısın ama partnerin tereddütlü. Ne yaparsın? // Onun endişelerini önce dinlerim // Kendi nedenlerimi sakince anlatırım // İkimiz de rahat edene kadar acele etmeyiz
+en: On something about the future (kids, moving, a home), you're excited but your partner hesitates. What do you do? // Listen to their worries first // Explain my reasons calmly // Not rush until we both feel at ease
+es: Sobre algo del futuro (hijos, mudanza, casa), tú estás ilusionado pero tu pareja duda. ¿Qué haces? // Primero escucho sus preocupaciones // Explico con calma mis razones // No me apresuro hasta que los dos estemos tranquilos
+pt-BR: Sobre algo do futuro (filhos, mudança, casa), você está animado, mas seu parceiro hesita. O que você faz? // Escuto primeiro as preocupações // Explico com calma meus motivos // Não me apresso até os dois ficarem tranquilos
+de: Bei einem Zukunftsthema (Kinder, Umzug, Haus) bist du begeistert, aber dein Partner zögert. Was tust du? // Ich höre zuerst die Sorgen an // Ich erkläre ruhig meine Gründe // Wir drängen nicht, bis wir beide ein gutes Gefühl haben
+fr: Sur un sujet d’avenir (enfants, déménagement, logement), tu es enthousiaste mais ton partenaire hésite. Que fais-tu ? // J’écoute d’abord ses inquiétudes // J’explique calmement mes raisons // On ne se presse pas tant qu’on n’est pas tous les deux à l’aise
+uk: Щодо чогось у майбутньому (діти, переїзд, дім) ти в захваті, а партнер вагається. Що ти зробиш? // Спершу вислухаю занепокоєння // Спокійно поясню свої причини // Не поспішатимемо, поки обидва не почуватимемося спокійно
+
+# v108_wwyd_gelecek_04 gelecek what_would_you_do
+tr: Yeni yıl için bir hedef listesi yapıyorsunuz ve biriniz çok iddialı. Ne yaparsınız? // Küçük adımlara bölerek gerçekçi hale getiririz // İddialı olanı da listeye alırız // Her ay birlikte gözden geçiririz
+en: You're making a goals list for the new year and one of you is very ambitious. What do you do? // Break it into small steps to make it realistic // Keep the ambitious goal on the list // Review it together every month
+es: Hacen una lista de metas para el año nuevo y uno de los dos es muy ambicioso. ¿Qué hacen? // La dividimos en pasos pequeños para hacerla realista // Dejamos la meta ambiciosa en la lista // La revisamos juntos cada mes
+pt-BR: Vocês fazem uma lista de metas pro ano novo e um dos dois é muito ambicioso. O que vocês fazem? // Dividimos em passos pequenos pra ficar realista // Mantemos a meta ambiciosa na lista // Revisamos juntos todo mês
+de: Ihr schreibt eine Zielliste fürs neue Jahr, und einer von euch ist sehr ehrgeizig. Was macht ihr? // Wir teilen es in kleine Schritte, damit es realistisch wird // Das ehrgeizige Ziel bleibt auf der Liste // Wir gehen die Liste jeden Monat gemeinsam durch
+fr: Vous dressez une liste d’objectifs pour la nouvelle année et l’un de vous est très ambitieux. Que faites-vous ? // On la découpe en petites étapes pour la rendre réaliste // On garde l’objectif ambitieux sur la liste // On la revoit ensemble chaque mois
+uk: Ви складаєте список цілей на новий рік, і один із вас дуже амбітний. Що ви робите? // Ділимо на маленькі кроки, щоб було реалістично // Залишаємо амбітну ціль у списку // Щомісяця переглядаємо разом
+
+# v108_wwyd_gelecek_05 gelecek what_would_you_do
+tr: Uzun süredir birlikte yapmak istediğiniz bir yolculuğa çıkma fırsatı doğdu ama zamanlama pek uygun değil. Ne yaparsınız? // Zamanlamayı ayarlayıp gideriz // Daha uygun bir zamana kesin tarih koyarız // Küçük bir versiyonunu hemen yaparız
+en: A chance appears for a trip you've long wanted to take together, but the timing is not ideal. What do you do? // Adjust the timing and go // Set a firm date for a better time // Do a small version right away
+es: Surge la oportunidad de hacer un viaje que llevan tiempo queriendo hacer juntos, pero el momento no es ideal. ¿Qué hacen? // Ajustamos las fechas y vamos // Fijamos una fecha concreta para un momento mejor // Hacemos una versión pequeña ya
+pt-BR: Surge a chance de fazer uma viagem que vocês querem há tempos, mas o momento não é ideal. O que vocês fazem? // Ajustamos o calendário e vamos // Marcamos uma data firme pra um momento melhor // Fazemos uma versão pequena já
+de: Es ergibt sich die Chance auf eine Reise, die ihr schon lange zusammen machen wollt, aber der Zeitpunkt ist ungünstig. Was macht ihr? // Wir passen den Zeitplan an und fahren // Wir legen ein festes Datum für eine bessere Zeit fest // Wir machen sofort eine kleine Version
+fr: L’occasion se présente de faire un voyage que vous voulez faire ensemble depuis longtemps, mais le moment est mal choisi. Que faites-vous ? // On ajuste le calendrier et on part // On fixe une date ferme pour un meilleur moment // On en fait tout de suite une petite version
+uk: Трапилася нагода вирушити в подорож, про яку ви давно мріяли, але час не дуже підходящий. Що ви робите? // Підлаштовуємо графік і їдемо // Призначаємо чітку дату на кращий час // Одразу робимо невеликий варіант
+
+# v108_wwyd_evlilik_01 evlilik what_would_you_do
+tr: Bir düğün davetinde partnerin sizin için fazla kalabalık bir kutlama düşünüyor. Ne yaparsın? // Kendi düşüncemi açıkça söylerim // Ortada buluşacak bir plan öneririm // Kendi isteklerini önceliklendirmesine izin veririm
+en: Your partner pictures a wedding that's much bigger than you'd want. What do you do? // Say what I'd prefer openly // Suggest a plan in the middle // Let them put their wishes first
+es: Tu pareja imagina una boda mucho más grande de lo que tú querrías. ¿Qué haces? // Digo abiertamente lo que prefiero // Propongo un plan intermedio // Dejo que priorice sus deseos
+pt-BR: Seu parceiro imagina um casamento bem maior do que você gostaria. O que você faz? // Digo abertamente o que prefiro // Proponho um meio-termo // Deixo priorizar o que se deseja
+de: Dein Partner stellt sich eine viel größere Hochzeit vor, als du dir wünschst. Was tust du? // Ich sage offen, was ich lieber hätte // Ich schlage einen Kompromiss vor // Ich lasse den Wünschen des Partners den Vortritt
+fr: Ton partenaire imagine un mariage bien plus grand que ce que tu souhaites. Que fais-tu ? // Je dis ouvertement ce que je préfère // Je propose un compromis // Je le laisse privilégier ses souhaits
+uk: Партнер уявляє весілля набагато масштабніше, ніж хотів би ти. Що ти зробиш? // Відверто скажу, чого хочу я // Запропоную компроміс // Дозволю партнеру поставити свої бажання на перше місце
+
+# v108_wwyd_evlilik_02 evlilik what_would_you_do
+tr: Evlilik sonrası soyadı konusunda ikinizin fikri farklı. Ne yaparsınız? // Birlikte artılarını eksilerini konuşuruz // Kararı kişinin kendi tercihine bırakırız // İkimizin de rahat olacağı yeni bir çözüm ararız
+en: You see differently about surnames after marriage. What do you do? // Talk through the pros and cons together // Leave it to each person's own choice // Find a new solution we're both at ease with
+es: Piensan distinto sobre los apellidos después de casarse. ¿Qué hacen? // Hablamos juntos de pros y contras // Dejamos que cada uno decida lo suyo // Buscamos una solución nueva con la que ambos estemos a gusto
+pt-BR: Vocês pensam diferente sobre o sobrenome depois do casamento. O que vocês fazem? // Conversamos juntos sobre os prós e contras // Deixamos cada um decidir // Buscamos uma solução nova com a qual os dois fiquem à vontade
+de: Ihr seht das Thema Nachname nach der Heirat unterschiedlich. Was macht ihr? // Wir besprechen Vor- und Nachteile gemeinsam // Wir überlassen es jedem selbst // Wir suchen eine neue Lösung, mit der wir beide gut leben können
+fr: Vous n’êtes pas d’accord sur le nom de famille après le mariage. Que faites-vous ? // On discute ensemble des avantages et inconvénients // On laisse chacun décider pour soi // On cherche une nouvelle solution qui convienne aux deux
+uk: Ви по-різному дивитеся на прізвище після шлюбу. Що ви робите? // Разом обговорюємо плюси й мінуси // Залишаємо вибір кожному // Шукаємо нове рішення, яке влаштує обох
+
+# v108_wwyd_evlilik_03 evlilik what_would_you_do
+tr: Evliliğin ilk yılında ev işlerini nasıl paylaşacağınıza karar vermeniz gerekiyor. Ne yaparsınız? // Her birimiz daha iyi yaptığımız ya da daha çok sevdiğimiz işi alırız // Haftalık nöbet sistemi kurarız // Hepsini yarı yarıya böleriz
+en: In your first year of marriage you need to decide how to split chores. What do you do? // Each takes what we're better at or enjoy more // Set up a weekly rota // Split everything fifty-fifty
+es: En el primer año de matrimonio tienen que decidir cómo repartirse las tareas. ¿Qué hacen? // Cada uno hace lo que mejor se le da o más disfruta // Montamos turnos semanales // Lo repartimos todo al cincuenta por ciento
+pt-BR: No primeiro ano de casamento, vocês precisam decidir como dividir as tarefas. O que vocês fazem? // Cada um faz o que faz melhor ou gosta mais // Montamos um rodízio semanal // Dividimos tudo meio a meio
+de: Im ersten Ehejahr müsst ihr entscheiden, wie ihr den Haushalt aufteilt. Was macht ihr? // Jeder übernimmt, was man besser kann oder lieber mag // Wir führen einen Wochenplan ein // Wir teilen alles fifty-fifty
+fr: La première année de mariage, vous devez décider comment partager les tâches. Que faites-vous ? // Chacun prend ce qu’il sait le mieux faire ou aime le plus // On met en place un roulement hebdomadaire // On partage tout moitié-moitié
+uk: У перший рік шлюбу вам треба вирішити, як ділити домашні справи. Що ви робите? // Кожен бере те, що вміє краще або любить більше // Вводимо тижневий графік // Ділимо все порівну
+
+# v108_wwyd_evlilik_04 evlilik what_would_you_do
+tr: İki aile bayramda aynı gün sizi görmek istiyor. Ne yaparsınız? // Gün içine iki ziyaret sığdırırız // Bu yıl biri, gelecek yıl diğeri // İki aileyi bir araya getiririz
+en: Both families want to see you on the same holiday. What do you do? // Fit two visits into the day // One this year, the other next year // Bring both families together
+es: Las dos familias quieren veros el mismo día festivo. ¿Qué hacen? // Metemos dos visitas en el día // Una este año y otra el siguiente // Reunimos a las dos familias
+pt-BR: As duas famílias querem ver vocês no mesmo feriado. O que vocês fazem? // Encaixamos duas visitas no dia // Uma este ano, outra no próximo // Reunimos as duas famílias
+de: Beide Familien wollen euch am selben Feiertag sehen. Was macht ihr? // Wir packen zwei Besuche in den Tag // Dieses Jahr die eine, nächstes Jahr die andere // Wir bringen beide Familien zusammen
+fr: Les deux familles veulent vous voir le même jour de fête. Que faites-vous ? // On place deux visites dans la journée // L’une cette année, l’autre l’an prochain // On réunit les deux familles
+uk: Обидві родини хочуть бачити вас у той самий святковий день. Що ви робите? // Вмістимо два візити в один день // Цього року одна, наступного — інша // Збираємо обидві родини разом
+
+# v108_wwyd_evlilik_05 evlilik what_would_you_do
+tr: Eşin bir akşam arkadaşlarıyla dışarıda çok geç saate kadar kaldı ve telefonuna bakmadı. Ne yaparsın? // Geldiğinde nasıl geçtiğini sorarım // Endişelendiğimi sakin bir dille söylerim // Bir sonraki sefer için kısa bir haber vermeyi konuşuruz
+en: Your spouse stayed out with friends very late and didn't check their phone. What do you do? // Ask how the evening went when they're back // Calmly say I was worried // Agree on a quick heads-up for next time
+es: Tu cónyuge se quedó muy tarde con amigos y no miró el móvil. ¿Qué haces? // Le pregunto cómo fue la noche cuando llega // Le digo con calma que estaba preocupado // Acordamos avisar con un mensaje para la próxima
+pt-BR: Seu cônjuge ficou até muito tarde com os amigos e não olhou o celular. O que você faz? // Pergunto como foi a noite quando chegar // Digo com calma que fiquei preocupado // Combinamos um aviso rápido para a próxima vez
+de: Dein Ehepartner war bis sehr spät mit Freunden unterwegs und hat nicht aufs Handy geschaut. Was tust du? // Ich frage, wie der Abend war, bei der Rückkehr // Ich sage ruhig, dass ich mir Sorgen gemacht habe // Wir vereinbaren für das nächste Mal eine kurze Nachricht
+fr: Ton conjoint est resté très tard avec des amis sans regarder son téléphone. Que fais-tu ? // Je demande comment s’est passée la soirée à son retour // Je dis calmement que je me suis inquiété // On convient d’un petit message pour la prochaine fois
+uk: Твоя друга половинка дуже довго залишалася з друзями й не дивилася в телефон. Що ти зробиш? // Запитаю, як минув вечір, коли повернеться // Спокійно скажу, що хвилювався // Домовимося про коротке повідомлення наступного разу
+
+# v108_wwyd_para_01 para what_would_you_do
+tr: Partnerin pazarda hep en pahalı olanı seçiyor. Ne yaparsın? // Sorun etmem, her kişinin zevki var // Hesabı birlikte konuşurum // Bütçeye uygun bir alışveriş listesi öneririm
+en: Your partner keeps choosing the priciest option at the market. What do you do? // Don't mind; everyone has their taste // Talk through the numbers together // Suggest a budget-friendly shopping list
+es: Tu pareja siempre elige lo más caro en el mercado. ¿Qué haces? // No me importa; cada quien tiene su gusto // Hablamos de las cuentas juntos // Propongo una lista de la compra ajustada al presupuesto
+pt-BR: Seu parceiro sempre escolhe a opção mais cara na feira. O que você faz? // Não ligo; cada um tem seu gosto // Conversamos sobre os números juntos // Sugiro uma lista de compras que caiba no orçamento
+de: Dein Partner greift auf dem Markt immer zur teuersten Option. Was tust du? // Es stört mich nicht; jeder hat den eigenen Geschmack // Wir besprechen die Zahlen gemeinsam // Ich schlage eine Einkaufsliste fürs Budget vor
+fr: Ton partenaire choisit toujours le plus cher au marché. Que fais-tu ? // Ça ne me dérange pas, chacun ses goûts // On regarde les chiffres ensemble // Je propose une liste de courses adaptée au budget
+uk: Партнер на ринку завжди вибирає найдорожче. Що ти зробиш? // Не перейматимуся, у кожного свій смак // Обговоримо цифри разом // Запропоную список покупок у межах бюджету
+
+# v108_wwyd_para_02 para what_would_you_do
+tr: Partnerin sana haber vermeden hayır kurumuna bağış yaptı. Ne yaparsın? // Gönlünden geleni destekler, sadece haber vermesini isterim // Miktar küçükse önemsemem // Bundan sonra büyük miktarlar için birbirimize haber vermeyi konuşuruz
+en: Your partner donated to a charity without telling you. What do you do? // Support their generosity and just ask them to tell me // Don't mind if it's small // Agree to tell each other about larger amounts
+es: Tu pareja hizo una donación a una causa sin avisarte. ¿Qué haces? // Apoyo su generosidad y solo le pido que me avise // No me importa si es pequeña // Acordamos avisarnos cuando sean cantidades grandes
+pt-BR: Seu parceiro fez uma doação sem avisar você. O que você faz? // Apoio a generosidade e só peço que me avise // Não ligo se for pouco // Combinamos avisar um ao outro quando forem valores maiores
+de: Dein Partner hat gespendet, ohne dir Bescheid zu sagen. Was tust du? // Ich unterstütze die Großzügigkeit und bitte nur um Bescheid // Es stört mich nicht, wenn es wenig ist // Wir vereinbaren, uns bei größeren Beträgen zu informieren
+fr: Ton partenaire a fait un don sans t’en parler. Que fais-tu ? // Je soutiens sa générosité et je demande juste à être prévenu // Ça ne me gêne pas si c’est peu // On convient de s’informer pour les montants plus importants
+uk: Партнер зробив пожертву, не сказавши тобі. Що ти зробиш? // Підтримаю щедрість і попрошу лише попереджати // Якщо сума невелика, не перейматимуся // Домовимося повідомляти одне одного про великі суми
+
+# v108_wwyd_para_03 para what_would_you_do
+tr: İkiniz de büyük bir hedef için birikim yapıyorsunuz ve biri küçük bir lüks harcama yaptı. Ne yaparsınız? // Küçük keyiflere de yer olmalı derim // Bir sonraki ay için dengeleriz // Hedefe odaklı kalmak adına hatırlatırım
+en: You're both saving for a big goal and one of you makes a small luxury purchase. What do you do? // Small joys deserve room too // Balance it out next month // Remind them to stay on target
+es: Los dos están ahorrando para una gran meta y uno hace una pequeña compra de lujo. ¿Qué hacen? // Digo que también hay que dejar espacio a los pequeños gustos // Lo compensamos el mes que viene // Le recuerdo que nos centremos en la meta
+pt-BR: Os dois estão poupando para uma grande meta e um faz uma pequena compra de luxo. O que vocês fazem? // Digo que pequenos prazeres também merecem espaço // Compensamos no mês seguinte // Lembro de manter o foco na meta
+de: Ihr spart beide für ein großes Ziel, und einer gönnt sich eine kleine Luxusausgabe. Was macht ihr? // Kleine Freuden verdienen auch Platz // Wir gleichen es nächsten Monat aus // Ich erinnere ans Ziel
+fr: Vous épargnez tous les deux pour un grand projet et l’un de vous s’offre un petit luxe. Que faites-vous ? // Les petits plaisirs ont aussi leur place // On compense le mois suivant // Je rappelle de rester concentrés sur l’objectif
+uk: Ви обоє відкладаєте на велику ціль, а один купив собі маленьку розкіш. Що ви робите? // Кажу, що маленьким радощам теж є місце // Компенсуємо наступного місяця // Нагадую, що варто триматися мети
+
+# v108_wwyd_para_04 para what_would_you_do
+tr: Bir arkadaşın senden ödünç para istiyor. Ne yaparsın? // Partnerimle konuşmadan vermem // Küçük bir miktar verir, sonra haber veririm // Kibarca hayır derim
+en: A friend asks to borrow money from you. What do you do? // Don't lend without talking to my partner // Lend a small amount and tell them after // Politely say no
+es: Un amigo te pide dinero prestado. ¿Qué haces? // No presto sin hablar con mi pareja // Presto una cantidad pequeña y se lo cuento después // Digo que no con educación
+pt-BR: Um amigo te pede dinheiro emprestado. O que você faz? // Não empresto sem falar com meu parceiro // Empresto um valor pequeno e conto depois // Digo não com educação
+de: Ein Freund bittet dich um geliehenes Geld. Was tust du? // Ich verleihe nichts, ohne mit meinem Partner zu sprechen // Ich leihe einen kleinen Betrag und sage es danach // Ich lehne höflich ab
+fr: Un ami te demande de prêter de l’argent. Que fais-tu ? // Je ne prête rien sans en parler à mon partenaire // Je prête un petit montant et je préviens après // Je refuse poliment
+uk: Друг просить у тебе гроші в борг. Що ти зробиш? // Не позичатиму, не поговоривши з партнером // Позичу невелику суму й потім повідомлю // Чемно відмовлю
+
+# v108_wwyd_para_05 para what_would_you_do
+tr: Yeni bir telefon almak istiyorsun ama eskisi hâlâ çalışıyor. Ne yaparsın? // Eskisi bozulana kadar beklerim // Partnerimle konuşup karar veririm // Kampanyayı bekleyip alırım
+en: You want a new phone, but your old one still works. What do you do? // Wait until it breaks // Talk it over with my partner and decide // Wait for a sale and then buy
+es: Quieres un móvil nuevo, pero el viejo aún funciona. ¿Qué haces? // Espero hasta que se rompa // Lo hablo con mi pareja y decidimos // Espero una oferta y lo compro
+pt-BR: Você quer um celular novo, mas o antigo ainda funciona. O que você faz? // Espero até quebrar // Converso com meu parceiro e decidimos // Espero uma promoção e compro
+de: Du möchtest ein neues Handy, aber das alte funktioniert noch. Was tust du? // Ich warte, bis es kaputtgeht // Ich bespreche es mit meinem Partner und wir entscheiden // Ich warte auf ein Angebot und kaufe dann
+fr: Tu veux un nouveau téléphone, mais l’ancien fonctionne encore. Que fais-tu ? // J’attends la panne // J’en parle avec mon partenaire et on décide // J’attends une promotion et j’achète
+uk: Ти хочеш новий телефон, але старий ще працює. Що ти зробиш? // Чекатиму, поки зламається // Обговорю з партнером і вирішимо // Дочекаюся знижки й куплю
+
+# v108_wwyd_sosyal_hayat_01 sosyal_hayat what_would_you_do
+tr: Partnerinin arkadaşlarıyla bir akşamda kendini biraz yabancı hissediyorsun. Ne yaparsın? // Sohbete katılmak için sorular sorarım // Partnerimle kısaca göz göze gelip destek isterim // Bir ara dışarı çıkıp nefes alırım
+en: At an evening with your partner's friends, you feel a bit out of place. What do you do? // Ask questions to join the conversation // Catch my partner's eye for a bit of support // Step out for some air
+es: En una noche con los amigos de tu pareja te sientes un poco fuera de lugar. ¿Qué haces? // Hago preguntas para entrar en la conversación // Busco la mirada de mi pareja para sentirme apoyado // Salgo un momento a tomar el aire
+pt-BR: Numa noite com os amigos do seu parceiro, você se sente um pouco deslocado. O que você faz? // Faço perguntas pra entrar na conversa // Busco o olhar do meu parceiro pra ter apoio // Saio um pouco pra tomar ar
+de: Bei einem Abend mit den Freunden deines Partners fühlst du dich etwas fehl am Platz. Was tust du? // Ich stelle Fragen, um ins Gespräch zu kommen // Ich suche kurz den Blick meines Partners für etwas Rückhalt // Ich gehe kurz an die frische Luft
+fr: Lors d’une soirée avec les amis de ton partenaire, tu te sens un peu à l’écart. Que fais-tu ? // Je pose des questions pour entrer dans la conversation // Je cherche le regard de mon partenaire pour avoir du soutien // Je sors prendre l’air un instant
+uk: На вечорі з друзями партнера ти почуваєшся трохи чужим. Що ти зробиш? // Ставлю запитання, щоб долучитися до розмови // Шукаю погляду партнера для підтримки // Ненадовго виходжу подихати повітрям
+
+# v108_wwyd_sosyal_hayat_02 sosyal_hayat what_would_you_do
+tr: Arkadaşlarınız aynı akşam iki farklı yere çağırıyor. Ne yaparsınız? // Yarı yarıya ikisine de uğrarız // Daha uzun zamandır görmediğimizi seçeriz // Bu kez ayrı gideriz, yarın anlatırız
+en: Friends invite you to two different places on the same evening. What do you do? // Drop by both for half the time // Choose the one we haven't seen in longer // Go separately this time and swap stories tomorrow
+es: Los amigos los invitan a dos sitios distintos la misma noche. ¿Qué hacen? // Pasamos por los dos la mitad del tiempo // Elegimos a quienes hace más que no vemos // Esta vez vamos por separado y nos lo contamos mañana
+pt-BR: Amigos convidam vocês pra dois lugares diferentes na mesma noite. O que vocês fazem? // Passamos nos dois, metade do tempo em cada // Escolhemos o que faz mais tempo que não vemos // Dessa vez vamos separados e contamos tudo amanhã
+de: Freunde laden euch am selben Abend an zwei verschiedene Orte ein. Was macht ihr? // Wir schauen bei beiden vorbei, jeweils halb so lang // Wir wählen die, die wir länger nicht gesehen haben // Diesmal gehen wir getrennt und erzählen uns morgen alles
+fr: Des amis vous invitent à deux endroits différents le même soir. Que faites-vous ? // On passe aux deux, la moitié du temps chacun // On choisit ceux qu’on n’a pas vus depuis le plus longtemps // Cette fois on y va séparément et on se raconte demain
+uk: Друзі запрошують вас у двох різних місцях в один вечір. Що ви робите? // Заходимо в обидва місця, по половині часу // Обираємо тих, кого давніше не бачили // Цього разу йдемо окремо й завтра розповідаємо одне одному
+
+# v108_wwyd_sosyal_hayat_03 sosyal_hayat what_would_you_do
+tr: Bir arkadaşın partnerin hakkında seni rahatsız eden bir şaka yaptı. Ne yaparsın? // O an gülümseyip sonra arkadaşımla konuşurum // Hemen nazikçe sınır koyarım // Partnerimle durumu konuşup ona sorarım
+en: A friend makes a joke about your partner that bothers you. What do you do? // Smile in the moment and talk to the friend later // Politely set a limit right then // Talk to my partner and ask what they'd like
+es: Un amigo hace una broma sobre tu pareja que te molesta. ¿Qué haces? // Sonrío en el momento y hablo con mi amigo después // Pongo un límite educado al instante // Hablo con mi pareja y le pregunto qué prefiere
+pt-BR: Um amigo faz uma piada sobre seu parceiro que te incomoda. O que você faz? // Sorrio na hora e converso depois // Coloco um limite educado na hora // Converso com meu parceiro e pergunto o que prefere
+de: Ein Freund macht einen Witz über deinen Partner, der dich stört. Was tust du? // Ich lächle im Moment und spreche später mit dem Freund // Ich setze sofort höflich eine Grenze // Ich spreche mit meinem Partner und frage, was gewünscht wird
+fr: Un ami fait une blague sur ton partenaire qui te dérange. Que fais-tu ? // Je souris sur le moment et j’en parle plus tard à cet ami // Je pose tout de suite une limite polie // J’en parle à mon partenaire et je demande ce qui lui conviendrait
+uk: Друг жартує про партнера так, що тебе це зачіпає. Що ти зробиш? // Усміхнуся зараз, а з другом поговорю пізніше // Одразу чемно поставлю межу // Поговорю з партнером і запитаю, що краще
+
+# v108_wwyd_sosyal_hayat_04 sosyal_hayat what_would_you_do
+tr: Bir davette tanıdığın kimse yok, partnerin ise herkesi tanıyor. Ne yaparsın? // Partnerimin tanıttığı kişilerle sohbet ederim // Kendi başıma biriyle konuşmaya çalışırım // Yemek ya da müzik gibi bir şeyle ilgilenirim
+en: At a party you know no one, but your partner knows everyone. What do you do? // Chat with the people my partner introduces // Try to start a conversation on my own // Busy myself with food or music
+es: En una fiesta no conoces a nadie, pero tu pareja conoce a todos. ¿Qué haces? // Charlo con quienes me presenta mi pareja // Intento iniciar una conversación por mi cuenta // Me entretengo con la comida o la música
+pt-BR: Numa festa você não conhece ninguém, mas seu parceiro conhece todo mundo. O que você faz? // Converso com quem meu parceiro apresenta // Tento puxar assunto por conta própria // Me distraio com a comida ou a música
+de: Auf einer Feier kennst du niemanden, dein Partner aber alle. Was tust du? // Ich unterhalte mich mit den Leuten, die mein Partner mir vorstellt // Ich versuche selbst ein Gespräch zu beginnen // Ich beschäftige mich mit Essen oder Musik
+fr: À une fête, tu ne connais personne, mais ton partenaire connaît tout le monde. Que fais-tu ? // Je discute avec les gens que mon partenaire me présente // J’essaie d’engager la conversation moi-même // Je m’occupe avec la nourriture ou la musique
+uk: На вечірці ти нікого не знаєш, а партнер знає всіх. Що ти зробиш? // Розмовляю з тими, з ким мене знайомить партнер // Сам(а) намагаюся почати розмову // Займаюся їжею чи музикою
+
+# v108_wwyd_sosyal_hayat_05 sosyal_hayat what_would_you_do
+tr: Komşular sizi sık sık çaya çağırıyor ama siz biraz yoruldunuz. Ne yaparsınız? // Kısa bir süre uğrayıp kibarca ayrılırız // Başka bir güne söz veririz // Bu hafta sonu için küçük bir hediye bırakırız
+en: Neighbours keep inviting you for tea, but you're tired. What do you do? // Stop by briefly and leave politely // Promise another day // Leave a small gift for this weekend
+es: Los vecinos los invitan a menudo a tomar té, pero están cansados. ¿Qué hacen? // Pasamos un rato y nos despedimos con educación // Prometemos otro día // Dejamos un pequeño detalle para este fin de semana
+pt-BR: Os vizinhos convidam vocês pra um chá com frequência, mas vocês estão cansados. O que vocês fazem? // Passamos rapidinho e nos despedimos com educação // Prometemos outro dia // Deixamos um mimo pequeno pra este fim de semana
+de: Die Nachbarn laden euch oft zum Tee ein, aber ihr seid müde. Was macht ihr? // Wir schauen kurz vorbei und verabschieden uns höflich // Wir versprechen einen anderen Tag // Wir lassen ein kleines Geschenk für dieses Wochenende da
+fr: Les voisins vous invitent souvent à prendre le thé, mais vous êtes fatigués. Que faites-vous ? // On passe brièvement et on part poliment // On promet un autre jour // On laisse un petit cadeau pour ce week-end
+uk: Сусіди часто запрошують вас на чай, але ви втомилися. Що ви робите? // Заходимо ненадовго й чемно прощаємося // Обіцяємо інший день // Залишаємо невеликий презент на ці вихідні

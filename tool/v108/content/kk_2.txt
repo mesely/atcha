@@ -1,0 +1,163 @@
+// Kaç Kalp? — sınırlar, eğlenceli, kayın aile
+
+# v108_kk_sinirlar_01 sinirlar kac_kalp tone=deep depth=2 risk=R1
+tr: Hayır demek, bu ilişkide bana kendimi suçlu hissettirmiyor.
+en: Saying no in this relationship doesn't make me feel guilty.
+es: Decir que no en esta relación no me hace sentir culpa.
+pt-BR: Dizer não nesse relacionamento não me faz sentir culpa.
+de: Nein zu sagen lässt mich in dieser Beziehung nicht schuldig fühlen.
+fr: Dire non dans cette relation ne me fait pas culpabiliser.
+uk: Сказати «ні» в цих стосунках — для мене не привід для почуття провини.
+
+# v108_kk_sinirlar_02 sinirlar kac_kalp
+tr: Birbirimizin arkadaş çevresine karışmadan saygı duyarız.
+en: We respect each other's friends without interfering.
+es: Respetamos las amistades del otro sin meternos.
+pt-BR: A gente respeita as amizades um do outro sem se meter.
+de: Wir respektieren den Freundeskreis des anderen, ohne uns einzumischen.
+fr: On respecte les amis de l’autre sans s’en mêler.
+uk: Ми поважаємо коло друзів одне одного й не втручаємося.
+
+# v108_kk_sinirlar_03 sinirlar kac_kalp
+tr: Tek başıma geçirdiğim zaman ilişkimize zarar vermez, iyi gelir.
+en: The time I spend alone doesn't hurt our relationship, it helps it.
+es: El tiempo que paso a solas no daña nuestra relación, la favorece.
+pt-BR: O tempo que passo a sós não prejudica nosso relacionamento, só ajuda.
+de: Die Zeit, die ich allein verbringe, schadet unserer Beziehung nicht, sie tut ihr gut.
+fr: Le temps que je passe à moi ne nuit pas à notre relation, il lui fait du bien.
+uk: Час, який я проводжу наодинці, не шкодить нашим стосункам, а допомагає їм.
+
+# v108_kk_sinirlar_04 sinirlar kac_kalp tone=deep depth=3 risk=R1
+tr: Ortak paylaşımlarda bir şeyi anlatmak istemediğimde bunu söyleyebilirim.
+en: When I don't want to share something, I can say so.
+es: Cuando no quiero contar algo, puedo decirlo.
+pt-BR: Quando não quero contar alguma coisa, posso dizer isso.
+de: Wenn ich etwas nicht erzählen möchte, kann ich das sagen.
+fr: Quand je ne veux pas partager quelque chose, je peux le dire.
+uk: Коли я не хочу про щось розповідати, я можу так і сказати.
+
+# v108_kk_sinirlar_05 sinirlar kac_kalp
+tr: Sosyal medyada birbirimizle ilgili neyi paylaşacağımızı birlikte konuşuruz.
+en: We talk together about what we post about each other on social media.
+es: Hablamos juntos de qué publicamos el uno del otro en redes sociales.
+pt-BR: A gente conversa sobre o que posta um do outro nas redes sociais.
+de: Wir sprechen gemeinsam darüber, was wir in sozialen Medien voneinander posten.
+fr: On discute ensemble de ce qu’on publie l’un de l’autre sur les réseaux sociaux.
+uk: Ми разом домовляємося, що публікуємо одне про одного в соцмережах.
+
+# v108_kk_sinirlar_06 sinirlar kac_kalp tone=deep depth=3 risk=R1
+tr: Partnerimin bir davranışı beni rahatsız ettiğinde bunu nazikçe söylemek bana zor gelmez.
+en: When something my partner does bothers me, I find it easy to say so kindly.
+es: Cuando algo que hace mi pareja me molesta, me resulta fácil decirlo con cariño.
+pt-BR: Quando algo que meu parceiro faz me incomoda, é fácil falar com carinho.
+de: Wenn mich etwas am Verhalten meines Partners stört, fällt es mir leicht, das freundlich zu sagen.
+fr: Quand un comportement de mon partenaire me gêne, je trouve facile de le dire avec douceur.
+uk: Коли щось у поведінці партнера мене засмучує, мені неважко сказати про це лагідно.
+
+# v108_kk_eglenceli_01 eglenceli kac_kalp
+tr: Sadece ikimizin anladığı şakalarımız var.
+en: We have jokes only the two of us understand.
+es: Tenemos bromas que solo entendemos nosotros dos.
+pt-BR: A gente tem piadas que só nós dois entendemos.
+de: Wir haben Witze, die nur wir beide verstehen.
+fr: On a des blagues que nous deux seulement comprenons.
+uk: У нас є жарти, які розуміємо тільки ми двоє.
+
+# v108_kk_eglenceli_02 eglenceli kac_kalp
+tr: Planlanmamış bir akşam macerası beni heyecanlandırır.
+en: An unplanned evening adventure excites me.
+es: Una aventura de noche sin planear me emociona.
+pt-BR: Uma aventura de noite sem planejamento me anima.
+de: Ein ungeplantes Abendabenteuer begeistert mich.
+fr: Une aventure improvisée en soirée m’enthousiasme.
+uk: Незапланована вечірня пригода мене захоплює.
+
+# v108_kk_eglenceli_03 eglenceli kac_kalp
+tr: Birlikte yeni bir şey denemek, bildiğimiz bir şeyi yapmaktan daha çok hoşuma gider.
+en: I enjoy trying something new together more than doing something familiar.
+es: Disfruto más probando algo nuevo juntos que haciendo algo conocido.
+pt-BR: Gosto mais de experimentar algo novo juntos do que de fazer algo conhecido.
+de: Etwas Neues gemeinsam auszuprobieren macht mir mehr Spaß als etwas Vertrautes zu tun.
+fr: J’aime plus essayer quelque chose de nouveau ensemble que refaire du connu.
+uk: Пробувати разом щось нове мені приємніше, ніж робити щось знайоме.
+
+# v108_kk_eglenceli_04 eglenceli kac_kalp
+tr: Bir yarışmada partnerimle rakip olmak eğlencelidir.
+en: Being rivals with my partner in a contest is fun.
+es: Competir contra mi pareja en un concurso es divertido.
+pt-BR: Ser rival do meu parceiro numa competição é divertido.
+de: Mit meinem Partner in einem Wettbewerb Rivalen zu sein macht Spaß.
+fr: Être rivaux avec mon partenaire dans un concours, c’est amusant.
+uk: Змагатися з партнером у конкурсі — це весело.
+
+# v108_kk_eglenceli_05 eglenceli kac_kalp
+tr: Birbirimizin taklidini yapıp güleriz.
+en: We laugh at our impressions of each other.
+es: Nos reímos imitándonos el uno al otro.
+pt-BR: A gente ri imitando um ao outro.
+de: Wir lachen darüber, uns gegenseitig nachzumachen.
+fr: On rit en s’imitant l’un l’autre.
+uk: Ми сміємося, коли пародіюємо одне одного.
+
+# v108_kk_eglenceli_06 eglenceli kac_kalp
+tr: Basit bir şey bile birlikte yapınca eğlenceli oluyor.
+en: Even something simple turns fun when we do it together.
+es: Hasta lo más sencillo se vuelve divertido si lo hacemos juntos.
+pt-BR: Até algo simples fica divertido quando a gente faz junto.
+de: Selbst etwas Einfaches wird lustig, wenn wir es zusammen machen.
+fr: Même quelque chose de simple devient amusant quand on le fait ensemble.
+uk: Навіть щось просте стає веселим, коли ми робимо це разом.
+
+# v108_kk_kayin_aile_01 kayin_aile kac_kalp
+tr: Partnerimin ailesiyle aramın iyi olması benim için önemli.
+en: Getting along with my partner's family matters to me.
+es: Llevarme bien con la familia de mi pareja es importante para mí.
+pt-BR: Me dar bem com a família do meu parceiro é importante pra mim.
+de: Mir ist wichtig, mich mit der Familie meines Partners gut zu verstehen.
+fr: Bien m’entendre avec la famille de mon partenaire compte pour moi.
+uk: Мені важливо ладнати з родиною партнера.
+
+# v108_kk_kayin_aile_02 kayin_aile kac_kalp tone=deep depth=3 risk=R1
+tr: Ailemle ilgili bir sorunu partnerimle konuşabilirim, o da taraf tutmaz.
+en: I can talk to my partner about a problem with my family, and they don't take sides.
+es: Puedo hablar con mi pareja de un problema con mi familia sin que tome partido.
+pt-BR: Posso conversar com meu parceiro sobre um problema com minha família sem que haja tomada de partido.
+de: Ich kann mit meinem Partner über ein Problem mit meiner Familie sprechen, ohne dass Partei ergriffen wird.
+fr: Je peux parler à mon partenaire d’un souci avec ma famille sans qu’on prenne parti.
+uk: Я можу поговорити з партнером про проблему з моєю родиною, і ніхто не стає на чийсь бік.
+
+# v108_kk_kayin_aile_03 kayin_aile kac_kalp
+tr: Aile toplantılarında partnerimin yanımda olduğunu hissederim.
+en: At family gatherings, I feel my partner has my back.
+es: En las reuniones familiares siento que mi pareja está de mi lado.
+pt-BR: Nas reuniões de família, sinto que meu parceiro está ao meu lado.
+de: Bei Familientreffen spüre ich, dass mein Partner hinter mir steht.
+fr: Aux réunions de famille, je sens que mon partenaire est à mes côtés.
+uk: На родинних зустрічах я відчуваю, що партнер на моєму боці.
+
+# v108_kk_kayin_aile_04 kayin_aile kac_kalp
+tr: Tatil planlarında iki tarafın ailesini de düşünmek gerekir.
+en: Holiday plans should take both families into account.
+es: Los planes de vacaciones deberían tener en cuenta a las dos familias.
+pt-BR: Os planos de férias deveriam levar as duas famílias em conta.
+de: Bei Urlaubsplänen sollten beide Familien berücksichtigt werden.
+fr: Les plans de vacances devraient tenir compte des deux familles.
+uk: У планах на відпустку слід враховувати обидві родини.
+
+# v108_kk_kayin_aile_05 kayin_aile kac_kalp tone=deep depth=3 risk=R1
+tr: Aileler bizim kararlarımıza karıştığında bunu birlikte nazikçe sınırlayabiliriz.
+en: When families get involved in our decisions, we can set limits kindly together.
+es: Cuando las familias se meten en nuestras decisiones, podemos poner límites juntos y con amabilidad.
+pt-BR: Quando as famílias se metem nas nossas decisões, a gente consegue impor limites juntos, com gentileza.
+de: Wenn sich Familien in unsere Entscheidungen einmischen, können wir gemeinsam freundlich Grenzen setzen.
+fr: Quand les familles se mêlent de nos décisions, on peut poser des limites ensemble, avec tact.
+uk: Коли родини втручаються в наші рішення, ми можемо разом чемно поставити межі.
+
+# v108_kk_kayin_aile_06 kayin_aile kac_kalp
+tr: Partnerimin ailesiyle kendi ailemle olduğum kadar rahat olabilirim.
+en: I can be as relaxed with my partner's family as with my own.
+es: Con la familia de mi pareja puedo estar tan a gusto como con la mía.
+pt-BR: Consigo ficar tão à vontade com a família do meu parceiro quanto com a minha.
+de: Bei der Familie meines Partners kann ich genauso entspannt sein wie bei meiner eigenen.
+fr: Je peux être aussi à l’aise avec la famille de mon partenaire qu’avec la mienne.
+uk: З родиною партнера я можу почуватися так само невимушено, як зі своєю.

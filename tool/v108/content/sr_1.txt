@@ -1,0 +1,334 @@
+// Sırala — her biri dört seçenek, en önemliden başlayarak sıralanır
+
+# v108_sr_derin_01 derin sirala tone=deep
+tr: İlişkide kendini güvende hissetmek için en önemli şeyler? // Dürüstlük // Tutarlılık // Şefkat // Zaman ayırmak
+en: What matters most for feeling safe in a relationship? // Honesty // Consistency // Tenderness // Making time
+es: ¿Qué es lo más importante para sentirte seguro en una relación? // Honestidad // Coherencia // Ternura // Dedicar tiempo
+pt-BR: O que mais importa pra se sentir seguro num relacionamento? // Honestidade // Coerência // Carinho // Dedicar tempo
+de: Was ist am wichtigsten, um sich in einer Beziehung sicher zu fühlen? // Ehrlichkeit // Verlässlichkeit // Zärtlichkeit // Zeit füreinander
+fr: Qu’est-ce qui compte le plus pour se sentir en sécurité dans une relation ? // L’honnêteté // La constance // La tendresse // Le temps accordé
+uk: Що найважливіше, щоб почуватися в безпеці у стосунках? // Чесність // Послідовність // Ніжність // Приділений час
+
+# v108_sr_derin_02 derin sirala tone=deep
+tr: Zor bir günden sonra partnerimden en çok ne beklerim? // Dinlenmesi // Sarılması // Çözüm önermesi // Beni yalnız bırakması
+en: After a hard day, what do I most want from my partner? // To listen // A hug // Solutions // Some space
+es: Después de un día difícil, ¿qué espero más de mi pareja? // Que me escuche // Un abrazo // Soluciones // Un poco de espacio
+pt-BR: Depois de um dia difícil, o que mais espero do meu parceiro? // Que me escute // Um abraço // Soluções // Um pouco de espaço
+de: Was wünsche ich mir nach einem harten Tag am meisten von meinem Partner? // Zuhören // Eine Umarmung // Lösungsvorschläge // Etwas Raum
+fr: Après une journée difficile, qu’est-ce que j’attends le plus de mon partenaire ? // Qu’il m’écoute // Un câlin // Des solutions // Un peu d’espace
+uk: Що я найбільше хочу від партнера після важкого дня? // Щоб вислухав // Обійми // Поради, як вирішити // Трохи простору
+
+# v108_sr_derin_03 derin sirala tone=deep
+tr: Bir ilişkiyi en çok ne güçlendirir? // Ortak anılar // Açık konuşmak // Birbirine destek olmak // Ortak hedefler
+en: What strengthens a relationship the most? // Shared memories // Speaking openly // Supporting each other // Common goals
+es: ¿Qué fortalece más una relación? // Recuerdos compartidos // Hablar con franqueza // Apoyarse // Metas en común
+pt-BR: O que mais fortalece um relacionamento? // Memórias compartilhadas // Conversar abertamente // Apoiar um ao outro // Objetivos em comum
+de: Was stärkt eine Beziehung am meisten? // Gemeinsame Erinnerungen // Offen reden // Einander unterstützen // Gemeinsame Ziele
+fr: Qu’est-ce qui renforce le plus une relation ? // Les souvenirs communs // Parler franchement // Se soutenir // Des objectifs communs
+uk: Що найбільше зміцнює стосунки? // Спільні спогади // Відверті розмови // Підтримка одне одного // Спільні цілі
+
+# v108_sr_derin_04 derin sirala tone=deep
+tr: Bir tartışmadan sonra barışmak için neye ihtiyacım olur? // Özür // Biraz zaman // Bir dokunuş // Konuyu açıkça konuşmak
+en: After an argument, what do I need to make up? // An apology // A little time // A touch // Talking it through
+es: Después de una discusión, ¿qué necesito para hacer las paces? // Una disculpa // Un poco de tiempo // Un gesto de contacto // Hablarlo con claridad
+pt-BR: Depois de uma discussão, do que preciso pra fazer as pazes? // Um pedido de desculpas // Um tempo // Um toque // Conversar com clareza
+de: Was brauche ich nach einem Streit, um mich zu versöhnen? // Eine Entschuldigung // Etwas Zeit // Eine Berührung // Ein klärendes Gespräch
+fr: Après une dispute, de quoi ai-je besoin pour faire la paix ? // Des excuses // Un peu de temps // Un geste tendre // En parler clairement
+uk: Що мені потрібно, щоб помиритися після суперечки? // Вибачення // Трохи часу // Дотик // Відверта розмова
+
+# v108_sr_derin_05 derin sirala tone=deep
+tr: Partnerimde en çok hayran olduğum özellik hangisi? // Sabrı // Zekâsı // Cömertliği // Mizahı
+en: Which of my partner's qualities do I admire most? // Patience // Intelligence // Generosity // Sense of humour
+es: ¿Qué cualidad de mi pareja admiro más? // Su paciencia // Su inteligencia // Su generosidad // Su sentido del humor
+pt-BR: Qual qualidade do meu parceiro eu mais admiro? // A paciência // A inteligência // A generosidade // O senso de humor
+de: Welche Eigenschaft meines Partners bewundere ich am meisten? // Geduld // Intelligenz // Großzügigkeit // Humor
+fr: Quelle qualité de mon partenaire est-ce que j’admire le plus ? // Sa patience // Son intelligence // Sa générosité // Son humour
+uk: Яку рису партнера я ціную найбільше? // Терпіння // Розум // Щедрість // Почуття гумору
+
+# v108_sr_eglenceli_01 eglenceli sirala
+tr: Hafta sonu sabahı için en güzel plan hangisi? // Uzun bir kahvaltı // Yürüyüş // Ev işleri sonrası kanepe // Spontane bir gezi
+en: Best plan for a weekend morning? // A long breakfast // A walk // The couch after chores // A spontaneous trip
+es: ¿Cuál es el mejor plan para una mañana de fin de semana? // Un desayuno largo // Un paseo // El sofá después de las tareas // Una escapada improvisada
+pt-BR: Qual é o melhor plano pra uma manhã de fim de semana? // Um café da manhã demorado // Uma caminhada // O sofá depois das tarefas // Um passeio de última hora
+de: Was ist der schönste Plan für einen Wochenendmorgen? // Langes Frühstück // Spaziergang // Sofa nach dem Haushalt // Spontaner Ausflug
+fr: Quel est le meilleur plan pour un matin de week-end ? // Un long petit-déjeuner // Une balade // Le canapé après le ménage // Une escapade improvisée
+uk: Який найкращий план на ранок вихідного? // Довгий сніданок // Прогулянка // Диван після домашніх справ // Спонтанна поїздка
+
+# v108_sr_eglenceli_02 eglenceli sirala
+tr: Yağmurlu bir akşam için sıralayın. // Film maratonu // Sıcak bir yemek yapmak // Oyun oynamak // Sohbet etmek
+en: Rank these for a rainy evening. // A film marathon // Cooking something warm // Playing games // Just talking
+es: Ordenen esto para una tarde de lluvia. // Maratón de películas // Cocinar algo calentito // Jugar // Charlar
+pt-BR: Ordenem isto para uma noite de chuva. // Maratona de filmes // Cozinhar algo quentinho // Jogar // Conversar
+de: Bringt diese Dinge für einen Regenabend in eure Reihenfolge. // Filmmarathon // Etwas Warmes kochen // Spielen // Einfach reden
+fr: Classez ceci pour une soirée de pluie. // Marathon de films // Cuisiner un plat chaud // Jouer // Discuter
+uk: Розставте ці заняття для дощового вечора. // Марафон фільмів // Приготувати щось тепле // Пограти в ігри // Поговорити
+
+# v108_sr_eglenceli_03 eglenceli sirala
+tr: Birlikte yeni bir şey öğrenecek olsak? // Yemek yapmak // Bir dil // Dans // Bir enstrüman
+en: If we learned something new together? // Cooking // A language // Dancing // An instrument
+es: Si aprendiéramos algo nuevo juntos, ¿qué sería? // Cocinar // Un idioma // Bailar // Un instrumento
+pt-BR: Se a gente aprendesse algo novo junto? // Culinária // Um idioma // Dança // Um instrumento
+de: Wenn wir zusammen etwas Neues lernen würden? // Kochen // Eine Sprache // Tanzen // Ein Instrument
+fr: Si on apprenait quelque chose de nouveau ensemble ? // La cuisine // Une langue // La danse // Un instrument
+uk: Якби ми разом вивчали щось нове? // Кулінарію // Мову // Танці // Музичний інструмент
+
+# v108_sr_eglenceli_04 eglenceli sirala
+tr: Bir doğum günü sürprizinde en çok neyi severim? // Hediye // Pasta // Kalabalık bir kutlama // Sakin bir akşam yemeği
+en: What do I like most in a birthday surprise? // A gift // A cake // A big celebration // A quiet dinner
+es: ¿Qué es lo que más me gusta de una sorpresa de cumpleaños? // Un regalo // Una tarta // Una gran celebración // Una cena tranquila
+pt-BR: O que mais gosto numa surpresa de aniversário? // Um presente // Um bolo // Uma festa grande // Um jantar tranquilo
+de: Was mag ich bei einer Geburtstagsüberraschung am liebsten? // Ein Geschenk // Eine Torte // Eine große Feier // Ein ruhiges Abendessen
+fr: Qu’est-ce que j’aime le plus dans une surprise d’anniversaire ? // Un cadeau // Un gâteau // Une grande fête // Un dîner tranquille
+uk: Що мені найбільше подобається у сюрпризі на день народження? // Подарунок // Торт // Велике свято // Тиха вечеря
+
+# v108_sr_eglenceli_05 eglenceli sirala
+tr: Bir tatil günü için en önemli şeyler? // Güzel bir yer // İyi yemek // Hiçbir plan olmaması // Yeni keşifler
+en: What matters most for a holiday day? // A beautiful place // Good food // No plans at all // New discoveries
+es: ¿Qué es lo más importante para un día de vacaciones? // Un lugar bonito // Buena comida // Ningún plan // Descubrir cosas nuevas
+pt-BR: O que mais importa num dia de férias? // Um lugar bonito // Boa comida // Nenhum compromisso // Novas descobertas
+de: Was ist an einem Urlaubstag am wichtigsten? // Ein schöner Ort // Gutes Essen // Gar keine Pläne // Neue Entdeckungen
+fr: Qu’est-ce qui compte le plus pour une journée de vacances ? // Un bel endroit // Une bonne table // Aucun programme // De nouvelles découvertes
+uk: Що найважливіше для дня відпустки? // Гарне місце // Смачна їжа // Жодних планів // Нові відкриття
+
+# v108_sr_romantik_01 romantik sirala
+tr: Romantik bir akşam için en önemli şeyler? // Ortam // Müzik // Yemek // Baş başa konuşmak
+en: What matters most for a romantic evening? // The setting // The music // The food // Talking just us two
+es: ¿Qué es lo más importante para una noche romántica? // El ambiente // La música // La comida // Hablar a solas
+pt-BR: O que mais importa numa noite romântica? // O ambiente // A música // A comida // Conversar a sós
+de: Was ist für einen romantischen Abend am wichtigsten? // Die Atmosphäre // Die Musik // Das Essen // Zu zweit reden
+fr: Qu’est-ce qui compte le plus pour une soirée romantique ? // L’ambiance // La musique // Le repas // Parler en tête à tête
+uk: Що найважливіше для романтичного вечора? // Атмосфера // Музика // Їжа // Розмова віч-на-віч
+
+# v108_sr_romantik_02 romantik sirala
+tr: Sevgiyi en çok nasıl hissederim? // Sözlerle // Dokunuşla // Hediyelerle // Birlikte geçen zamanla
+en: How do I feel loved most? // Through words // Through touch // Through gifts // Through time together
+es: ¿Cómo siento más el cariño? // Con palabras // Con el contacto // Con regalos // Con el tiempo juntos
+pt-BR: De que forma sinto mais amor? // Por palavras // Pelo toque // Por presentes // Pelo tempo juntos
+de: Wie spüre ich Liebe am stärksten? // Durch Worte // Durch Berührung // Durch Geschenke // Durch gemeinsame Zeit
+fr: Comment est-ce que je sens le plus l’amour ? // Par les mots // Par le toucher // Par les cadeaux // Par le temps passé ensemble
+uk: Як я найкраще відчуваю любов? // Через слова // Через дотик // Через подарунки // Через спільний час
+
+# v108_sr_romantik_03 romantik sirala
+tr: Sürpriz bir jestin en güzel yanı? // Düşünülmüş olması // Beklenmedik olması // Emek verilmesi // Birlikte yaşanması
+en: What is the best part of a surprise gesture? // That it was thoughtful // That it was unexpected // The effort put in // Living it together
+es: ¿Qué es lo mejor de un gesto sorpresa? // Que sea pensado // Que sea inesperado // El esfuerzo // Vivirlo juntos
+pt-BR: Qual é a melhor parte de um gesto surpresa? // Ser pensado com carinho // Ser inesperado // O esforço envolvido // Viver junto
+de: Was ist das Schönste an einer überraschenden Geste? // Dass sie durchdacht ist // Dass sie unerwartet kommt // Der Aufwand // Sie gemeinsam zu erleben
+fr: Quel est le plus beau côté d’une attention surprise ? // Qu’elle soit réfléchie // Qu’elle soit inattendue // L’effort fourni // La vivre ensemble
+uk: Що найкраще у несподіваному жесті? // Продуманість // Несподіванка // Вкладені зусилля // Пережити його разом
+
+# v108_sr_romantik_04 romantik sirala
+tr: Bir ilk buluşmayı en iyi ne anlatır? // Heyecan // Merak // Rahatlık // Kahkaha
+en: What describes a first date best? // Excitement // Curiosity // Ease // Laughter
+es: ¿Qué describe mejor una primera cita? // Emoción // Curiosidad // Comodidad // Risas
+pt-BR: O que melhor descreve um primeiro encontro? // Emoção // Curiosidade // Leveza // Risadas
+de: Was beschreibt ein erstes Date am besten? // Aufregung // Neugier // Leichtigkeit // Lachen
+fr: Qu’est-ce qui décrit le mieux un premier rendez-vous ? // L’excitation // La curiosité // L’aisance // Les rires
+uk: Що найкраще описує перше побачення? // Хвилювання // Цікавість // Легкість // Сміх
+
+# v108_sr_romantik_05 romantik sirala
+tr: Yıldönümü için ne yapmak isterim? // Seyahat // Güzel bir akşam yemeği // Anılarla dolu bir gün // Evde sakin bir akşam
+en: What would I like for an anniversary? // A trip // A beautiful dinner // A day full of memories // A quiet night at home
+es: ¿Qué me gustaría hacer en un aniversario? // Un viaje // Una cena especial // Un día lleno de recuerdos // Una noche tranquila en casa
+pt-BR: O que eu gostaria de fazer num aniversário de namoro? // Uma viagem // Um jantar especial // Um dia cheio de lembranças // Uma noite tranquila em casa
+de: Was würde ich mir zum Jahrestag wünschen? // Eine Reise // Ein schönes Abendessen // Ein Tag voller Erinnerungen // Ein ruhiger Abend zu Hause
+fr: Que j’aimerais faire pour un anniversaire de couple ? // Un voyage // Un beau dîner // Une journée pleine de souvenirs // Une soirée tranquille à la maison
+uk: Що б мені хотілося на річницю? // Подорож // Чудова вечеря // День, сповнений спогадів // Тихий вечір удома
+
+# v108_sr_gelecek_01 gelecek sirala
+tr: Gelecekte en çok neye önem veririm? // Huzurlu bir ev // Sağlık // Birlikte yolculuklar // Maddi rahatlık
+en: In the future, what do I value most? // A peaceful home // Health // Travelling together // Financial comfort
+es: En el futuro, ¿qué valoro más? // Un hogar tranquilo // La salud // Viajar juntos // La estabilidad económica
+pt-BR: No futuro, o que mais valorizo? // Um lar tranquilo // Saúde // Viajar juntos // Estabilidade financeira
+de: Was ist mir in der Zukunft am wichtigsten? // Ein ruhiges Zuhause // Gesundheit // Gemeinsam reisen // Finanzielle Sicherheit
+fr: Dans l’avenir, qu’est-ce que je valorise le plus ? // Un foyer paisible // La santé // Voyager ensemble // Le confort financier
+uk: Що для мене найцінніше в майбутньому? // Спокійний дім // Здоров’я // Спільні подорожі // Фінансову стабільність
+
+# v108_sr_gelecek_02 gelecek sirala
+tr: Önümüzdeki yıl için en çok hangisini isterim? // Yeni bir yer görmek // Bir hedefi tamamlamak // Daha çok dinlenmek // Birlikte yeni bir alışkanlık
+en: For next year, what do I want most? // Seeing a new place // Finishing a goal // More rest // A new habit together
+es: Para el año que viene, ¿qué deseo más? // Conocer un lugar nuevo // Cumplir una meta // Descansar más // Un hábito nuevo juntos
+pt-BR: Pro próximo ano, o que mais desejo? // Conhecer um lugar novo // Concluir uma meta // Descansar mais // Um novo hábito juntos
+de: Was wünsche ich mir fürs nächste Jahr am meisten? // Einen neuen Ort sehen // Ein Ziel erreichen // Mehr Ruhe // Eine neue gemeinsame Gewohnheit
+fr: Pour l’année prochaine, que je désire le plus ? // Découvrir un nouveau lieu // Atteindre un objectif // Plus de repos // Une nouvelle habitude à deux
+uk: Чого я найбільше хочу на наступний рік? // Побачити нове місце // Досягти мети // Більше відпочивати // Нову спільну звичку
+
+# v108_sr_gelecek_03 gelecek sirala
+tr: Yaşlandığımızda birlikte yapmak istediğim şeyler? // Bahçeyle ilgilenmek // Seyahat etmek // Torunlarla vakit geçirmek // Hobilere dalmak
+en: When we're older, what would I like to do together? // Tend a garden // Travel // Spend time with grandchildren // Dive into hobbies
+es: Cuando seamos mayores, ¿qué me gustaría hacer juntos? // Cuidar un jardín // Viajar // Pasar tiempo con los nietos // Dedicarnos a nuestras aficiones
+pt-BR: Quando a gente for mais velho, o que eu gostaria de fazer junto? // Cuidar de um jardim // Viajar // Passar tempo com os netos // Mergulhar em hobbies
+de: Was möchte ich tun, wenn wir älter sind? // Einen Garten pflegen // Reisen // Zeit mit Enkeln verbringen // Hobbys nachgehen
+fr: Quand on sera plus âgés, que j’aimerais faire ensemble ? // Jardiner // Voyager // Passer du temps avec les petits-enfants // Se plonger dans nos passions
+uk: Що мені хотілося б робити разом, коли ми станемо старшими? // Доглядати за садом // Подорожувати // Проводити час з онуками // Займатися хобі
+
+# v108_sr_gelecek_04 gelecek sirala
+tr: Bir evde en çok neye ihtiyaç duyarız? // Geniş bir mutfak // Sessiz bir köşe // Güzel bir manzara // Misafir odası
+en: What do we need most in a home? // A big kitchen // A quiet corner // A nice view // A guest room
+es: ¿Qué necesitamos más en una casa? // Una cocina grande // Un rincón tranquilo // Buenas vistas // Una habitación de invitados
+pt-BR: O que mais precisamos numa casa? // Uma cozinha grande // Um canto tranquilo // Uma bela vista // Um quarto de hóspedes
+de: Was brauchen wir in einem Zuhause am meisten? // Eine große Küche // Eine ruhige Ecke // Eine schöne Aussicht // Ein Gästezimmer
+fr: De quoi avons-nous le plus besoin dans un logement ? // Une grande cuisine // Un coin tranquille // Une belle vue // Une chambre d’amis
+uk: Що нам найбільше потрібно в домі? // Велика кухня // Тихий куточок // Гарний краєвид // Кімната для гостей
+
+# v108_sr_gelecek_05 gelecek sirala
+tr: Bir sonraki büyük adım için neye hazır olmak isterim? // Maddi hazırlık // Duygusal hazırlık // Aile desteği // Doğru zaman
+en: For the next big step, what do I want to be ready? // Money // Feelings // Family support // The right timing
+es: Para el próximo gran paso, ¿qué quiero tener listo? // Lo económico // Lo emocional // El apoyo familiar // El momento adecuado
+pt-BR: Pro próximo grande passo, o que quero ter pronto? // O financeiro // O emocional // O apoio da família // O momento certo
+de: Wofür möchte ich bereit sein, bevor wir den nächsten großen Schritt gehen? // Finanzielles // Emotionales // Rückhalt der Familie // Der richtige Zeitpunkt
+fr: Pour la prochaine grande étape, qu’est-ce que je veux avoir prêt ? // Le financier // L’émotionnel // Le soutien familial // Le bon moment
+uk: Що я хочу мати готовим перед наступним великим кроком? // Фінанси // Емоційну готовність // Підтримку родини // Слушний момент
+
+# v108_sr_sosyal_hayat_01 sosyal_hayat sirala
+tr: Arkadaşlarla bir akşam için en önemli şeyler? // İyi sohbet // Yemek // Oyun // Müzik
+en: What matters most for an evening with friends? // Good conversation // Food // Games // Music
+es: ¿Qué es lo más importante en una noche con amigos? // Buena conversación // Comida // Juegos // Música
+pt-BR: O que mais importa numa noite com os amigos? // Boa conversa // Comida // Jogos // Música
+de: Was ist an einem Abend mit Freunden am wichtigsten? // Gute Gespräche // Essen // Spiele // Musik
+fr: Qu’est-ce qui compte le plus pour une soirée entre amis ? // Une bonne discussion // La nourriture // Les jeux // La musique
+uk: Що найважливіше у вечорі з друзями? // Гарна розмова // Їжа // Ігри // Музика
+
+# v108_sr_sosyal_hayat_02 sosyal_hayat sirala
+tr: Kalabalık bir ortamda ikimiz için neyi tercih ederim? // Birlikte durmak // Ayrı sohbetler // Erken ayrılmak // Dans pistinde olmak
+en: In a crowded setting, what do I prefer for the two of us? // Staying together // Separate chats // Leaving early // Being on the dance floor
+es: En un ambiente lleno de gente, ¿qué prefiero para los dos? // Estar juntos // Charlas por separado // Irnos pronto // Estar en la pista de baile
+pt-BR: Num lugar cheio, o que prefiro pra nós dois? // Ficar juntos // Conversas separadas // Ir embora cedo // Estar na pista de dança
+de: Was bevorzuge ich für uns beide in einer großen Runde? // Zusammenbleiben // Getrennte Gespräche // Früh gehen // Auf der Tanzfläche sein
+fr: Dans un lieu bondé, que je préfère pour nous deux ? // Rester ensemble // Discuter chacun de son côté // Partir tôt // Être sur la piste de danse
+uk: Що я віддаю перевагу робити для нас двох у багатолюдному місці? // Бути разом // Розмовляти окремо // Піти раніше // Танцювати
+
+# v108_sr_sosyal_hayat_03 sosyal_hayat sirala
+tr: Ev sahibi olmanın en güzel yanı? // Sofra hazırlamak // Eve gelen kişileri ağırlamak // Sohbetin ortasında olmak // Sonra ortalığı birlikte toplamak
+en: What is the best part of hosting? // Setting the table // Welcoming people in // Being in the middle of the chat // Tidying up together afterwards
+es: ¿Qué es lo mejor de recibir invitados en casa? // Preparar la mesa // Dar la bienvenida // Estar en medio de la charla // Recoger juntos después
+pt-BR: Qual é a melhor parte de receber gente em casa? // Arrumar a mesa // Recepcionar as pessoas // Estar no meio da conversa // Arrumar tudo juntos depois
+de: Was ist das Schönste am Gastgeben? // Den Tisch decken // Menschen willkommen heißen // Mitten im Gespräch sein // Danach gemeinsam aufräumen
+fr: Quel est le plus beau côté du fait de recevoir ? // Mettre la table // Accueillir les gens // Être au cœur de la conversation // Ranger ensemble ensuite
+uk: Що найприємніше у прийманні гостей? // Накривати на стіл // Зустрічати людей // Бути в центрі розмови // Разом прибирати потім
+
+# v108_sr_sosyal_hayat_04 sosyal_hayat sirala
+tr: Yeni tanıştığımız çiftle ilk buluşmada ne iyi gider? // Bir kafe // Yemek // Yürüyüş // Bir etkinlik
+en: What works best for a first meet-up with a new couple? // A café // A meal // A walk // An event
+es: ¿Qué funciona mejor para un primer encuentro con otra pareja? // Una cafetería // Una comida // Un paseo // Un evento
+pt-BR: O que funciona melhor num primeiro encontro com outro casal? // Um café // Uma refeição // Uma caminhada // Um evento
+de: Was passt am besten für ein erstes Treffen mit einem neuen Paar? // Ein Café // Ein Essen // Ein Spaziergang // Eine Veranstaltung
+fr: Qu’est-ce qui marche le mieux pour une première rencontre avec un autre couple ? // Un café // Un repas // Une balade // Une sortie
+uk: Що найкраще підходить для першої зустрічі з новою парою? // Кав’ярня // Обід чи вечеря // Прогулянка // Захід
+
+# v108_sr_sosyal_hayat_05 sosyal_hayat sirala
+tr: Arkadaşlarla yapılan tatilde en çok neye dikkat ederim? // Rahatlık // Eğlence // Maliyet // Birlikte geçirilen zaman
+en: On a trip with friends, what do I care about most? // Comfort // Fun // Cost // Time as just the two of us
+es: En un viaje con amigos, ¿qué me importa más? // La comodidad // La diversión // El coste // El tiempo a solas los dos
+pt-BR: Numa viagem com amigos, o que mais me importa? // Conforto // Diversão // Custo // Tempo só nós dois
+de: Worauf achte ich bei einer Reise mit Freunden am meisten? // Komfort // Spaß // Kosten // Zeit zu zweit
+fr: Lors d’un voyage entre amis, à quoi je tiens le plus ? // Le confort // L’amusement // Le coût // Le temps à deux
+uk: На що я найбільше звертаю увагу в подорожі з друзями? // Комфорт // Розваги // Вартість // Час тільки вдвох
+
+# v108_sr_iletisim_01 iletisim sirala
+tr: Zor bir konuyu konuşmak için en iyi zaman? // Akşam yemeğinden sonra // Hafta sonu sabahı // Yürüyüşte // Aklıma geldiği an
+en: Best time to talk about something hard? // After dinner // Weekend morning // On a walk // The moment it comes to mind
+es: ¿Cuál es el mejor momento para hablar de algo difícil? // Después de cenar // Una mañana de fin de semana // Paseando // En cuanto se me ocurre
+pt-BR: Qual é o melhor momento pra falar de algo difícil? // Depois do jantar // Manhã de fim de semana // Durante uma caminhada // Na hora em que vem à cabeça
+de: Wann ist der beste Zeitpunkt, um etwas Schwieriges zu besprechen? // Nach dem Abendessen // Am Wochenendmorgen // Beim Spazierengehen // Sobald es mir einfällt
+fr: Quel est le meilleur moment pour parler de quelque chose de difficile ? // Après le dîner // Un matin de week-end // En marchant // Dès que ça me vient à l’esprit
+uk: Коли найкраще говорити про щось складне? // Після вечері // У ранок вихідного // Під час прогулянки // Одразу, як подумаю про це
+
+# v108_sr_iletisim_02 iletisim sirala
+tr: Beni en iyi hangisi dinlendirir? // Dinlenilmek // Fikir sorulması // Sarılmak // Sessizce yanımda olunması
+en: What calms me most? // Being listened to // Being asked for ideas // A hug // Someone quietly beside me
+es: ¿Qué me tranquiliza más? // Que me escuchen // Que me pidan ideas // Un abrazo // Alguien a mi lado en silencio
+pt-BR: O que mais me acalma? // Ser escutado // Pedirem minha opinião // Um abraço // Alguém em silêncio ao meu lado
+de: Was beruhigt mich am meisten? // Dass mir zugehört wird // Dass man mich nach Ideen fragt // Eine Umarmung // Jemand, der still bei mir ist
+fr: Qu’est-ce qui m’apaise le plus ? // Être écouté // Qu’on me demande mon avis // Un câlin // Une présence silencieuse à mes côtés
+uk: Що мене найбільше заспокоює? // Коли мене слухають // Коли питають мою думку // Обійми // Тиха присутність поруч
+
+# v108_sr_iletisim_03 iletisim sirala
+tr: Bir sorunu konuşurken en çok neye dikkat ederim? // Ses tonuna // Kelime seçimine // Göz temasına // Zamanlamaya
+en: When we talk through a problem, what do I notice most? // Tone of voice // Choice of words // Eye contact // Timing
+es: Cuando hablamos de un problema, ¿en qué me fijo más? // En el tono de voz // En las palabras elegidas // En el contacto visual // En el momento
+pt-BR: Quando a gente conversa sobre um problema, no que mais reparo? // No tom de voz // Na escolha das palavras // No contato visual // No momento
+de: Worauf achte ich am meisten, wenn wir ein Problem besprechen? // Tonfall // Wortwahl // Blickkontakt // Zeitpunkt
+fr: Quand on parle d’un problème, à quoi suis-je le plus attentif ? // Au ton de la voix // Au choix des mots // Au contact visuel // Au moment choisi
+uk: На що я найбільше звертаю увагу, коли ми обговорюємо проблему? // Інтонація // Добір слів // Зоровий контакт // Вибір моменту
+
+# v108_sr_iletisim_04 iletisim sirala
+tr: Mesajlaşmada en çok neyi önemserim? // Hızlı cevap // Samimi dil // Emoji ve ses tonu // Açık anlam
+en: In texting, what do I care about most? // A quick reply // A warm tone // Emoji and tone // Clear meaning
+es: En los mensajes, ¿qué me importa más? // Que respondan rápido // Un tono cercano // Emojis y tono // Que se entienda bien
+pt-BR: Nas mensagens, o que mais me importa? // Resposta rápida // Linguagem carinhosa // Emojis e tom // Clareza
+de: Was ist mir beim Chatten am wichtigsten? // Schnelle Antwort // Herzlicher Ton // Emojis und Tonfall // Klare Aussage
+fr: Dans les messages, qu’est-ce qui compte le plus pour moi ? // Une réponse rapide // Un ton chaleureux // Les emojis et le ton // Un sens clair
+uk: Що для мене найважливіше в листуванні? // Швидка відповідь // Теплий тон // Емодзі й інтонація // Зрозумілий зміст
+
+# v108_sr_iletisim_05 iletisim sirala
+tr: İyi bir özür neleri içerir? // Samimiyet // Sorumluluk almak // Telafi önerisi // Aynı hatayı tekrarlamama sözü
+en: What does a good apology include? // Sincerity // Taking responsibility // Offering to put it right // A promise not to repeat it
+es: ¿Qué incluye una buena disculpa? // Sinceridad // Asumir la responsabilidad // Ofrecer una reparación // La promesa de no repetirlo
+pt-BR: O que um bom pedido de desculpas inclui? // Sinceridade // Assumir a responsabilidade // Propor reparar // A promessa de não repetir
+de: Was gehört zu einer guten Entschuldigung? // Aufrichtigkeit // Verantwortung übernehmen // Wiedergutmachung anbieten // Das Versprechen, es nicht zu wiederholen
+fr: Qu’est-ce qui fait de bonnes excuses ? // La sincérité // Assumer sa responsabilité // Proposer de réparer // La promesse de ne pas recommencer
+uk: Що входить до щирого вибачення? // Щирість // Визнання відповідальності // Пропозиція виправити // Обіцянка не повторювати
+
+# v108_sr_iletisim_06 iletisim sirala
+tr: Gün sonunda birbirimize ne sormak isterim? // Günün nasıldı? // En çok ne seni güldürdü? // Seni ne zorladı? // Yarın ne var?
+en: At the end of the day, what do I want to ask? // How was your day? // What made you laugh most? // What was hard today? // What's on for tomorrow?
+es: Al final del día, ¿qué me gustaría preguntar? // ¿Cómo te fue el día? // ¿Qué te hizo reír más? // ¿Qué te costó hoy? // ¿Qué tienes mañana?
+pt-BR: No fim do dia, o que quero perguntar? // Como foi seu dia? // O que mais te fez rir? // O que foi difícil hoje? // O que tem pra amanhã?
+de: Was möchte ich am Ende des Tages fragen? // Wie war dein Tag? // Was hat dich am meisten zum Lachen gebracht? // Was war heute schwer? // Was steht morgen an?
+fr: Que veux-je demander en fin de journée ? // Comment s’est passée ta journée ? // Qu’est-ce qui t’a le plus fait rire ? // Qu’est-ce qui a été dur aujourd’hui ? // Qu’as-tu demain ?
+uk: Що я хочу запитати наприкінці дня? // Як минув твій день? // Що тебе найбільше розсмішило? // Що було важко сьогодні? // Що в тебе завтра?
+
+# v108_sr_para_hayat_01 para_hayat sirala
+tr: Ortak para konusunda en önemli ilkeler? // Şeffaflık // Adil paylaşım // Birikim // Eğlenceye pay ayırmak
+en: The most important principles for shared money? // Transparency // A fair split // Saving // Room for fun
+es: ¿Cuáles son los principios más importantes para el dinero en común? // Transparencia // Un reparto justo // Ahorro // Margen para el ocio
+pt-BR: Quais são os princípios mais importantes pro dinheiro em comum? // Transparência // Divisão justa // Poupança // Espaço pro lazer
+de: Welche Grundsätze sind beim gemeinsamen Geld am wichtigsten? // Transparenz // Faire Aufteilung // Sparen // Spielraum für Spaß
+fr: Quels principes comptent le plus pour l’argent commun ? // La transparence // Un partage équitable // L’épargne // De la place pour le plaisir
+uk: Які принципи найважливіші для спільних грошей? // Прозорість // Справедливий розподіл // Заощадження // Місце для розваг
+
+# v108_sr_para_hayat_02 para_hayat sirala
+tr: Beklenmedik bir ek gelir gelse önce ne yaparız? // Birikime koymak // Borcu kapatmak // Birlikte bir şey yapmak // Birbirimize sürpriz
+en: If an extra bit of income came in, what first? // Save it // Pay down debt // Do something together // Surprise each other
+es: Si entrara un ingreso extra, ¿qué haríamos primero? // Ahorrarlo // Pagar deudas // Hacer algo juntos // Sorprendernos
+pt-BR: Se entrasse uma renda extra, o que faríamos primeiro? // Poupar // Quitar dívidas // Fazer algo juntos // Surpreender um ao outro
+de: Wenn zusätzliches Geld käme, was würden wir zuerst tun? // Sparen // Schulden tilgen // Etwas gemeinsam unternehmen // Uns gegenseitig überraschen
+fr: Si un revenu supplémentaire arrivait, que ferait-on d’abord ? // L’épargner // Rembourser une dette // Faire quelque chose ensemble // Se faire une surprise
+uk: Якби з’явився додатковий дохід, що б ми зробили спершу? // Відкласти // Погасити борг // Зробити щось разом // Влаштувати одне одному сюрприз
+
+# v108_sr_para_hayat_03 para_hayat sirala
+tr: Aylık bütçede en son kısacağımız kalem? // Yemek dışarıda // Tatil // Hobiler // Abonelikler
+en: In the monthly budget, what would we cut last? // Eating out // Holidays // Hobbies // Subscriptions
+es: En el presupuesto mensual, ¿qué recortaríamos en último lugar? // Comer fuera // Vacaciones // Aficiones // Suscripciones
+pt-BR: No orçamento do mês, o que cortaríamos por último? // Comer fora // Férias // Hobbies // Assinaturas
+de: Was würden wir im Monatsbudget zuletzt kürzen? // Auswärts essen // Urlaub // Hobbys // Abos
+fr: Dans le budget mensuel, que couperait-on en dernier ? // Les restaurants // Les vacances // Les loisirs // Les abonnements
+uk: Що ми скоротимо в місячному бюджеті в останню чергу? // Їжу поза домом // Відпустку // Хобі // Підписки
+
+# v108_sr_para_hayat_04 para_hayat sirala
+tr: Ev düzeninde bana en çok ne huzur verir? // Temiz bir ev // Planlı alışveriş // Düzenli yemekler // Dengeli iş paylaşımı
+en: What gives me peace in how the home runs? // A clean home // Planned shopping // Regular meals // A balanced split of chores
+es: ¿Qué me da más tranquilidad en el funcionamiento de la casa? // Una casa limpia // Compras planificadas // Comidas regulares // Un reparto equilibrado de tareas
+pt-BR: O que mais me dá paz no funcionamento da casa? // Casa limpa // Compras planejadas // Refeições regulares // Divisão equilibrada de tarefas
+de: Was gibt mir beim Haushaltsalltag am meisten Ruhe? // Ein sauberes Zuhause // Geplante Einkäufe // Regelmäßige Mahlzeiten // Ausgewogene Aufgabenteilung
+fr: Qu’est-ce qui m’apaise le plus dans l’organisation de la maison ? // Un intérieur propre // Des courses planifiées // Des repas réguliers // Un partage équilibré des tâches
+uk: Що найбільше заспокоює мене в організації побуту? // Чистий дім // Заплановані покупки // Регулярні страви // Збалансований розподіл справ
+
+# v108_sr_para_hayat_05 para_hayat sirala
+tr: Hediye alırken en çok neyi önemserim? // Düşünceli olması // Kullanışlı olması // Sürpriz olması // El yapımı olması
+en: When I get a gift, what do I value most? // That it's thoughtful // That it's useful // That it's a surprise // That it's handmade
+es: Al recibir un regalo, ¿qué valoro más? // Que sea considerado // Que sea útil // Que sea sorpresa // Que sea hecho a mano
+pt-BR: Ao ganhar um presente, o que mais valorizo? // Que seja pensado // Que seja útil // Que seja surpresa // Que seja feito à mão
+de: Was schätze ich bei einem Geschenk am meisten? // Dass es durchdacht ist // Dass es nützlich ist // Dass es eine Überraschung ist // Dass es selbst gemacht ist
+fr: Quand je reçois un cadeau, qu’est-ce que j’apprécie le plus ? // Qu’il soit réfléchi // Qu’il soit utile // Qu’il soit une surprise // Qu’il soit fait main
+uk: Що я найбільше ціную в подарунку? // Продуманість // Практичність // Несподіванку // Ручну роботу
+
+# v108_sr_para_hayat_06 para_hayat sirala
+tr: Büyük bir alışverişten önce neye bakarım? // Fiyat // Kalite // Yorumlar // Partnerimin fikri
+en: Before a big purchase, what do I look at? // Price // Quality // Reviews // My partner's opinion
+es: Antes de una compra grande, ¿en qué me fijo? // En el precio // En la calidad // En las reseñas // En la opinión de mi pareja
+pt-BR: Antes de uma compra grande, no que eu olho? // No preço // Na qualidade // Nas avaliações // Na opinião do meu parceiro
+de: Worauf schaue ich vor einer größeren Anschaffung? // Preis // Qualität // Bewertungen // Die Meinung meines Partners
+fr: Avant un gros achat, à quoi je regarde ? // Le prix // La qualité // Les avis // L’opinion de mon partenaire
+uk: На що я дивлюся перед великою покупкою? // Ціна // Якість // Відгуки // Думка партнера
