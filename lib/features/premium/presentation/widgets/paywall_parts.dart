@@ -400,6 +400,141 @@ class _FeatureTile extends StatelessWidget {
   }
 }
 
+/// What Atcha+ opens, as rows on one champagne card: the object, the name and
+/// one honest line each (only what the server actually gates).
+class PremiumPlusList extends StatelessWidget {
+  const PremiumPlusList({super.key, required this.features});
+
+  final List<PremiumFeature> features;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return GlassSurface(
+      key: const ValueKey('premium_plus_list'),
+      tint: colors.champagne.withValues(alpha: 0.07),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AtchaSpace.lg,
+        vertical: AtchaSpace.sm,
+      ),
+      child: Column(
+        children: [
+          for (final (i, f) in features.indexed) ...[
+            if (i > 0) Divider(height: 1, color: colors.glassBorder),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ObjectGlyph(f.object, color: colors.champagne),
+                  const SizedBox(width: AtchaSpace.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          f.title,
+                          style: type.subhead.copyWith(
+                            color: colors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: AtchaSpace.xxs),
+                        Text(
+                          f.detail,
+                          style: type.footnote.copyWith(
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ).atchaEntrance(index: i),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// What stays free for ever, with the support art beside the title: said
+/// plainly, nothing in it is a teaser.
+class PremiumFreeCard extends StatelessWidget {
+  const PremiumFreeCard({super.key, required this.title, required this.items});
+
+  final String title;
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    return GlassSurface(
+      key: const ValueKey('premium_always_free'),
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: type.headline.copyWith(color: colors.textPrimary),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 96,
+                height: 80,
+                child: AtchaArt(
+                  AtchaArtwork.premiumSupport,
+                  maxHeight: 80,
+                  fallback: ObjectGlyph(
+                    AtchaObject.sparkles,
+                    size: 48,
+                    color: colors.champagne,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          for (final item in items)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Icon(
+                      AtchaIcons.successFill,
+                      size: AtchaIcons.scaled(context, 16),
+                      color: colors.champagne,
+                    ),
+                  ),
+                  const SizedBox(width: AtchaSpace.sm),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: type.subhead.copyWith(color: colors.textSecondary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// One subscription plan. The price is the store's own localized string.
 class PlanCard extends StatelessWidget {
   const PlanCard({

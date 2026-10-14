@@ -1454,7 +1454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Memories and Talk are always free. Atcha+ opens all three of Today\'s experiences and the whole of Explore for both of you.';
+      'Memories, Talk and the weekly game are always free. Atcha+ opens all three of Today and all of Explore for both of you.';
 
   @override
   String get premiumPlansTitle => 'Choose a plan';
@@ -3298,7 +3298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'One of Today\'s experiences every day · Talk and all your conversations · Memories and photos · On this day · Important days and your plans · Personalization · Safety and account settings · Exporting your data';
+      'One of Today\'s experiences every day · The weekly game · Talk and all your conversations · Memories and photos · On this day · Important days and your plans · Our year and the Time capsule · Personalization, safety and account settings · Exporting your data';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3519,7 +3519,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Every game, quiz and journey, and your own questions';
+      'Every game, quiz and journey, your own questions and the special packs';
 
   @override
   String get premiumFeatNew => 'New Atcha+ content';
@@ -5263,4 +5263,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'You\'ve both turned it on. The pack shows in Explore and Today; switch it off and it goes at once.';
+
+  @override
+  String get premiumFreeToday =>
+      'One of Today\'s experiences every day: a question, a quiz or a game';
+
+  @override
+  String get premiumFreeWeekly => 'The weekly game: duel, guessing and auction';
+
+  @override
+  String get premiumFreeTalk => 'Talk and all your conversations';
+
+  @override
+  String get premiumFreeMemories => 'Memories and photos, On this day';
+
+  @override
+  String get premiumFreeDays => 'Important days and your plans';
+
+  @override
+  String get premiumFreeUs => 'Our year and the Time capsule';
+
+  @override
+  String get premiumFreeYou =>
+      'Personalization, safety, account settings and exporting your data';
 }

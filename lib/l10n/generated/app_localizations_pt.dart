@@ -1463,7 +1463,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Lembranças e Conversar são sempre grátis. O Atcha+ libera as três experiências de Hoje e todo o Explorar para vocês dois.';
+      'Memórias, Conversa e o jogo da semana são sempre grátis. O Atcha+ abre as três experiências de Hoje e todo o Explorar para os dois.';
 
   @override
   String get premiumPlansTitle => 'Escolha um plano';
@@ -3324,7 +3324,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Uma experiência de Hoje por dia · Conversar e todas as conversas de vocês · Lembranças e fotos · Neste mesmo dia · Datas importantes e planos · Personalização · Segurança e configurações da conta · Exportar seus dados';
+      'Uma experiência de Hoje por dia · O jogo da semana · Conversa e todas as suas conversas · Memórias e fotos · Neste dia · Dias importantes e seus planos · Nosso ano e a Cápsula do tempo · Personalização, segurança e configurações da conta · Exportar seus dados';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3547,7 +3547,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Todos os jogos, quizzes e jornadas, e as perguntas de vocês';
+      'Todos os jogos, quizzes e jornadas, suas próprias perguntas e os pacotes especiais';
 
   @override
   String get premiumFeatNew => 'Novos conteúdos do Atcha+';
@@ -5297,6 +5297,30 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Os dois ativaram. O pacote aparece em Explorar e Hoje; se você desativar, some na hora.';
+
+  @override
+  String get premiumFreeToday =>
+      'Uma experiência de Hoje por dia: pergunta, quiz ou jogo';
+
+  @override
+  String get premiumFreeWeekly =>
+      'O jogo da semana: duelo, adivinhação e leilão';
+
+  @override
+  String get premiumFreeTalk => 'Conversa e todas as suas conversas';
+
+  @override
+  String get premiumFreeMemories => 'Memórias e fotos, Neste dia';
+
+  @override
+  String get premiumFreeDays => 'Dias importantes e seus planos';
+
+  @override
+  String get premiumFreeUs => 'Nosso ano e a Cápsula do tempo';
+
+  @override
+  String get premiumFreeYou =>
+      'Personalização, segurança, configurações da conta e exportar seus dados';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

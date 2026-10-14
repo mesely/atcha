@@ -2344,7 +2344,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumLead.
   ///
   /// In tr, this message translates to:
-  /// **'Anılar ve Konuş hep ücretsiz. Atcha+ Bugün\'ün üç deneyimini ve Keşfet\'in tamamını ikinize birden açar.'**
+  /// **'Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Bugün’ün üç deneyimini ve Keşfet’in tamamını ikinize birden açar.'**
   String get premiumLead;
 
   /// No description provided for @premiumPlansTitle.
@@ -5356,7 +5356,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFreeList.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün Bugün\'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma'**
+  /// **'Her gün Bugün’den bir deneyim · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma'**
   String get premiumFreeList;
 
   /// No description provided for @premiumYearlyRenewal.
@@ -5710,7 +5710,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatExploreDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Tüm oyunlar, quizler ve yolculuklar'**
+  /// **'Tüm oyunlar, quizler ve yolculuklar; kendi sorularınız ve özel paketler'**
   String get premiumFeatExploreDetail;
 
   /// No description provided for @premiumFeatNew.
@@ -8417,6 +8417,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.'**
   String get settingsIntimateMutual;
+
+  /// No description provided for @premiumFreeToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün’den her gün bir deneyim: soru, quiz ya da oyun'**
+  String get premiumFreeToday;
+
+  /// No description provided for @premiumFreeWeekly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın oyunu: düello, tahmin ve açık artırma'**
+  String get premiumFreeWeekly;
+
+  /// No description provided for @premiumFreeTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuş ve bütün sohbetleriniz'**
+  String get premiumFreeTalk;
+
+  /// No description provided for @premiumFreeMemories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar ve fotoğraflar, Geçen yıl bugün'**
+  String get premiumFreeMemories;
+
+  /// No description provided for @premiumFreeDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önemli günler ve planlarınız'**
+  String get premiumFreeDays;
+
+  /// No description provided for @premiumFreeUs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim yılımız ve Zaman kapsülü'**
+  String get premiumFreeUs;
+
+  /// No description provided for @premiumFreeYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma'**
+  String get premiumFreeYou;
 }
 
 class _AppLocalizationsDelegate

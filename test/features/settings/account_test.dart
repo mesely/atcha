@@ -256,16 +256,20 @@ void main() {
         ),
       );
       // What never costs anything is said plainly.
-      expect(
-        tester
-            .widget<Text>(find.byKey(const ValueKey('premium_always_free')))
-            .data,
-        allOf(
-          contains("Bugün'den bir deneyim"),
-          contains('Konuş'),
-          contains('Anılar'),
-        ),
-      );
+      final free = find.byKey(const ValueKey('premium_always_free'));
+      for (final line in [
+        "Bugün’den her gün bir deneyim",
+        'Haftanın oyunu',
+        'Konuş',
+        'Anılar',
+        'Zaman kapsülü',
+      ]) {
+        expect(
+          find.descendant(of: free, matching: find.textContaining(line)),
+          findsOneWidget,
+          reason: line,
+        );
+      }
       await tester.tap(find.text('Devam et'));
       await tester.pump();
       expect(kit.store.bought, [PremiumProducts.yearly]);
