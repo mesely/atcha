@@ -1,0 +1,964 @@
+{
+ "yemekler": [
+  {
+   "qid": "Q12230290",
+   "year": null,
+   "search": "Hummus",
+   "desc": "A famous Levantine dish made of boiled chickpeas with garlic, topped with toasted or fried bread, and salted yogurt.",
+   "links": 4,
+   "labels": {
+    "en": "Hummus Fatteh",
+    "es": "Fattet hummus"
+   }
+  },
+  {
+   "qid": "Q404973",
+   "year": null,
+   "search": "Peking duck",
+   "desc": "roast duck from Beijing (Peking)",
+   "links": 53,
+   "labels": {
+    "tr": "Pekin ördeği",
+    "en": "Peking duck",
+    "es": "Pato laqueado a la pekinesa",
+    "de": "Pekingente",
+    "fr": "Canard laqué de Pékin",
+    "uk": "Пекінська качка"
+   }
+  },
+  {
+   "qid": "Q1920415",
+   "year": null,
+   "search": "Menemen",
+   "desc": "Turkish tomato, fresh pepper and optional onion with egg.",
+   "links": 27,
+   "labels": {
+    "tr": "menemen",
+    "en": "menemen",
+    "es": "Menemen (comida)",
+    "de": "Menemen",
+    "fr": "Menemen",
+    "uk": "менемен",
+    "mul": "menemen"
+   }
+  },
+  {
+   "qid": "Q396184",
+   "year": null,
+   "search": "Poutine",
+   "desc": "dish of french fries, cheese curds and gravy",
+   "links": 40,
+   "labels": {
+    "tr": "Poutine",
+    "en": "poutine",
+    "es": "Poutine",
+    "pt-br": "poutine",
+    "de": "Poutine",
+    "fr": "poutine",
+    "uk": "Путін"
+   }
+  },
+  {
+   "qid": "Q279575",
+   "year": null,
+   "search": "Khachapuri",
+   "desc": "traditional Georgian dish of cheese-filled bread",
+   "links": 53,
+   "labels": {
+    "tr": "haçapuri",
+    "en": "khachapuri",
+    "es": "khachapuri",
+    "de": "Chatschapuri",
+    "fr": "khatchapouri",
+    "uk": "хачапурі"
+   }
+  },
+  {
+   "qid": "Q642702",
+   "year": null,
+   "search": "Arepa",
+   "desc": "ground maize flatbread dish of Colombia and Venezuela",
+   "links": 37,
+   "labels": {
+    "tr": "Arepa",
+    "en": "arepa",
+    "es": "Arepa",
+    "de": "Arepa",
+    "fr": "arepa",
+    "uk": "Арепа"
+   }
+  },
+  {
+   "qid": "Q6685108",
+   "year": null,
+   "search": "Pad see ew",
+   "desc": "Asian stir fried noodle dish",
+   "links": 9,
+   "labels": {
+    "en": "phat si io",
+    "de": "phat si io",
+    "fr": "Pad see ew"
+   }
+  },
+  {
+   "qid": "Q1190475",
+   "year": null,
+   "search": "Tteokbokki",
+   "desc": "South Korean dish made from rice and flour cakes",
+   "links": 39,
+   "labels": {
+    "tr": "tteokbokki",
+    "en": "tteokbokki",
+    "es": "tteokbokki",
+    "de": "Tteokbokki",
+    "fr": "tteokbokki",
+    "uk": "токпоккі"
+   }
+  }
+ ],
+ "filmler": [
+  {
+   "qid": "Q253978",
+   "year": 1987,
+   "search": "Dirty Dancing",
+   "desc": "1987 film directed by Emile Ardolino",
+   "links": 44,
+   "labels": {
+    "tr": "İlk Aşk, İlk Dans",
+    "en": "Dirty Dancing",
+    "es": "Dirty Dancing",
+    "de": "Dirty Dancing",
+    "fr": "Dirty Dancing",
+    "uk": "Брудні танці"
+   }
+  },
+  {
+   "qid": "Q44578",
+   "year": 1997,
+   "search": "Titanic",
+   "desc": "1997 film directed by James Cameron",
+   "links": 119,
+   "labels": {
+    "tr": "Titanik",
+    "en": "Titanic",
+    "pt-br": "Titanic",
+    "de": "Titanic",
+    "fr": "Titanic",
+    "uk": "Титанік"
+   }
+  },
+  {
+   "qid": "Q267721",
+   "year": 1978,
+   "search": "Grease",
+   "desc": "1978 film directed by Randal Kleiser",
+   "links": 44,
+   "labels": {
+    "tr": "Grease",
+    "en": "Grease",
+    "es": "Grease",
+    "de": "Grease",
+    "fr": "Grease",
+    "uk": "Бріолін"
+   }
+  },
+  {
+   "qid": "Q110206",
+   "year": 1971,
+   "search": "Dirty Harry",
+   "desc": "1971 film directed by Don Siegel",
+   "links": 46,
+   "labels": {
+    "tr": "Kirli Adam",
+    "en": "Dirty Harry",
+    "es": "Harry el sucio",
+    "de": "Dirty Harry",
+    "fr": "L'Inspecteur Harry",
+    "uk": "Брудний Гаррі"
+   }
+  },
+  {
+   "qid": "Q46717",
+   "year": 2003,
+   "search": "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "desc": "2003 American adventure fantasy comedy film directed by Gore Verbinski",
+   "links": 76,
+   "labels": {
+    "tr": "Karayip Korsanları: Siyah İnci'nin Laneti",
+    "en": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "es": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "pt-br": "Piratas do Caribe: A Maldição do Pérola Negra",
+    "de": "Fluch der Karibik",
+    "fr": "Pirates des Caraïbes : La Malédiction du Black Pearl",
+    "uk": "Пірати Карибського моря: Прокляття «Чорної перлини»"
+   }
+  },
+  {
+   "qid": "Q172241",
+   "year": 1994,
+   "search": "The Shawshank Redemption",
+   "desc": "1994 film directed by Frank Darabont",
+   "links": 86,
+   "labels": {
+    "tr": "Esaretin Bedeli",
+    "en": "The Shawshank Redemption",
+    "es": "The Shawshank Redemption",
+    "pt-br": "The Shawshank Redemption",
+    "de": "Die Verurteilten",
+    "fr": "Les Évadés",
+    "uk": "Втеча з Шоушенка"
+   }
+  },
+  {
+   "qid": "Q483941",
+   "year": 1993,
+   "search": "Schindler's List",
+   "desc": "1993 film directed by Steven Spielberg",
+   "links": 88,
+   "labels": {
+    "tr": "Schindler'in Listesi",
+    "en": "Schindler's List",
+    "es": "La lista de Schindler",
+    "pt-br": "A Lista de Schindler",
+    "de": "Schindlers Liste",
+    "fr": "La Liste de Schindler",
+    "uk": "Список Шиндлера"
+   }
+  },
+  {
+   "qid": "Q133654",
+   "year": 1991,
+   "search": "The Silence of the Lambs",
+   "desc": "1991 film directed by Jonathan Demme",
+   "links": 86,
+   "labels": {
+    "tr": "Kuzuların Sessizliği",
+    "en": "The Silence of the Lambs",
+    "es": "The Silence of the Lambs",
+    "pt-br": "O Silêncio dos Inocentes",
+    "de": "Das Schweigen der Lämmer",
+    "fr": "Le Silence des agneaux",
+    "uk": "Мовчання ягнят"
+   }
+  }
+ ],
+ "sporlar": [
+  {
+   "qid": "Q3177899",
+   "year": null,
+   "search": "Bowling",
+   "desc": "class of sports in which a player rolls a bowling ball towards a target",
+   "links": 40,
+   "labels": {
+    "tr": "Bovling",
+    "en": "bowling",
+    "es": "bolos",
+    "de": "Bowlingsport",
+    "fr": "jeu de quilles",
+    "uk": "Боулінг"
+   }
+  },
+  {
+   "qid": "Q179226",
+   "year": null,
+   "search": "Equestrianism",
+   "desc": "horse riding",
+   "links": 76,
+   "labels": {
+    "tr": "binicilik",
+    "en": "equestrianism",
+    "es": "equitación",
+    "pt-br": "hipismo",
+    "de": "Reiten",
+    "fr": "équitation",
+    "uk": "верхова їзда"
+   }
+  },
+  {
+   "qid": "Q11633",
+   "year": null,
+   "search": "Photography",
+   "desc": "art, science, and practice of creating durable images by recording light or other electromagnetic radiation",
+   "links": 164,
+   "labels": {
+    "tr": "fotoğrafçılık",
+    "en": "photography",
+    "es": "fotografía",
+    "pt-br": "fotografia",
+    "de": "Fotografie",
+    "fr": "photographie",
+    "uk": "фотографія"
+   }
+  },
+  {
+   "qid": "Q124946",
+   "year": null,
+   "search": "Gardening",
+   "desc": "practice of growing and cultivating plants",
+   "links": 92,
+   "labels": {
+    "tr": "bahçıvan",
+    "en": "gardening",
+    "es": "jardinería",
+    "pt-br": "jardinagem",
+    "de": "Gärtnern",
+    "fr": "jardinage",
+    "uk": "садівництво"
+   }
+  },
+  {
+   "qid": "Q219239",
+   "year": null,
+   "search": "Cooking",
+   "desc": "a set of instructions for preparing a processed food item",
+   "links": 58,
+   "labels": {
+    "en": "recipe",
+    "es": "receta de cocina",
+    "de": "Kochrezept",
+    "fr": "recette de cuisine",
+    "uk": "кулінарний рецепт"
+   }
+  },
+  {
+   "qid": "Q3305213",
+   "year": null,
+   "search": "Painting",
+   "desc": "visual artwork, surface artistically covered with paint",
+   "links": 48,
+   "labels": {
+    "tr": "tablo",
+    "en": "painting",
+    "es": "pintura",
+    "pt-br": "pintura",
+    "de": "Gemälde",
+    "fr": "peinture",
+    "uk": "картина"
+   }
+  },
+  {
+   "qid": "Q17379525",
+   "year": null,
+   "search": "Pottery",
+   "desc": "class of physical objects, as distinguished from the craft of pottery",
+   "links": 2,
+   "labels": {
+    "en": "pottery ware",
+    "es": "alfarería (productos)",
+    "de": "Töpferware",
+    "fr": "poterie",
+    "uk": "гончарні вироби"
+   }
+  },
+  {
+   "qid": "Q560575",
+   "year": null,
+   "search": "Amateur astronomy",
+   "desc": "hobby whose participants enjoy watching the sky",
+   "links": 48,
+   "labels": {
+    "tr": "Amatör astronomi",
+    "en": "amateur astronomy",
+    "es": "astronomía amateur",
+    "de": "Amateurastronomie",
+    "fr": "astronomie amateur",
+    "uk": "аматорська астрономія"
+   }
+  },
+  {
+   "qid": "Q229345",
+   "year": null,
+   "search": "Karaoke",
+   "desc": "form of entertainment involving singing to recorded music",
+   "links": 67,
+   "labels": {
+    "tr": "Karaoke",
+    "en": "karaoke",
+    "es": "karaoke",
+    "pt-br": "karaokê",
+    "de": "Karaoke",
+    "fr": "karaoké",
+    "uk": "караоке"
+   }
+  },
+  {
+   "qid": "Q506294",
+   "year": null,
+   "search": "Picnic",
+   "desc": "an excursion at which a meal is eaten outdoors",
+   "links": 48,
+   "labels": {
+    "tr": "Piknik",
+    "en": "picnic",
+    "es": "pícnic",
+    "pt-br": "piquenique",
+    "de": "Picknick",
+    "fr": "pique-nique",
+    "uk": "пікнік"
+   }
+  },
+  {
+   "qid": "Q17015069",
+   "year": null,
+   "search": "Escape room",
+   "desc": "physical puzzle game played by a team of players",
+   "links": 35,
+   "labels": {
+    "tr": "Evden Kaçış",
+    "en": "escape room",
+    "es": "escape room",
+    "de": "Escape-Room",
+    "fr": "escape game",
+    "uk": "квест-кімната"
+   }
+  },
+  {
+   "qid": "Q194195",
+   "year": null,
+   "search": "Amusement park",
+   "desc": "park with rides and attractions",
+   "links": 57,
+   "labels": {
+    "tr": "eğlence parkı",
+    "en": "amusement park",
+    "es": "parque de atracciones",
+    "de": "Vergnügungspark",
+    "fr": "parc d'attractions",
+    "uk": "парк розваг"
+   }
+  },
+  {
+   "qid": "Q1551574",
+   "year": null,
+   "search": "Hot air balloon",
+   "desc": "lighter than air aircraft consisting of a bag, called an envelope, which contains heated air",
+   "links": 56,
+   "labels": {
+    "tr": "sıcak hava balonu",
+    "en": "hot air balloon",
+    "es": "globo de aire caliente",
+    "de": "Heißluftballon",
+    "fr": "montgolfière",
+    "uk": "Монгольф'єр"
+   }
+  },
+  {
+   "qid": "Q6739884",
+   "year": null,
+   "search": "Road trip",
+   "desc": "long-distance journey on the road",
+   "links": 10,
+   "labels": {
+    "tr": "kara yolu gezisi",
+    "en": "road trip",
+    "de": "Roadtrip",
+    "fr": "road trip"
+   }
+  },
+  {
+   "qid": "Q2166448",
+   "year": null,
+   "search": "Wine tasting",
+   "desc": "method of judging wine",
+   "links": 16,
+   "labels": {
+    "tr": "Şarap tadımı",
+    "en": "wine tasting",
+    "es": "cata de vinos",
+    "de": "Weinprobe",
+    "fr": "dégustation du vin",
+    "uk": "Дегустація вина"
+   }
+  },
+  {
+   "qid": "Q685629",
+   "year": null,
+   "search": "Birdwatching",
+   "desc": "observation of birds as a recreational activity or citizen science",
+   "links": 46,
+   "labels": {
+    "tr": "kuş gözlemi",
+    "en": "birdwatching",
+    "es": "observación de aves",
+    "pt-br": "observação de aves",
+    "de": "Vogelbeobachtung",
+    "fr": "observation ornithologique",
+    "uk": "спостереження за птахами"
+   }
+  }
+ ],
+ "muzik": [
+  {
+   "qid": "Q409",
+   "year": null,
+   "search": "Bob Marley",
+   "desc": "Jamaican reggae musician (1945–1981)",
+   "links": 135,
+   "labels": {
+    "tr": "Bob Marley",
+    "en": "Bob Marley",
+    "es": "Bob Marley",
+    "pt-br": "Bob Marley",
+    "de": "Bob Marley",
+    "fr": "Bob Marley",
+    "uk": "Боб Марлі",
+    "mul": "Bob Marley"
+   }
+  },
+  {
+   "qid": "Q714",
+   "year": null,
+   "search": "Stevie Wonder",
+   "desc": "American and Ghanaian singer-songwriter, composer and record producer (born 1950)",
+   "links": 85,
+   "labels": {
+    "tr": "Stevie Wonder",
+    "en": "Stevie Wonder",
+    "es": "Stevie Wonder",
+    "pt-br": "Stevie Wonder",
+    "de": "Stevie Wonder",
+    "fr": "Stevie Wonder",
+    "uk": "Стіві Вандер",
+    "mul": "Stevie Wonder"
+   }
+  },
+  {
+   "qid": "Q144622",
+   "year": null,
+   "search": "Phil Collins",
+   "desc": "English drummer, singer, and songwriter (born 1951)",
+   "links": 84,
+   "labels": {
+    "tr": "Phil Collins",
+    "en": "Phil Collins",
+    "es": "Phil Collins",
+    "pt-br": "Phil Collins",
+    "de": "Phil Collins",
+    "fr": "Phil Collins",
+    "uk": "Філ Коллінз",
+    "mul": "Phil Collins"
+   }
+  },
+  {
+   "qid": "Q483203",
+   "year": null,
+   "search": "Sting",
+   "desc": "British musician (born 1951)",
+   "links": 80,
+   "labels": {
+    "tr": "Sting",
+    "en": "Sting",
+    "es": "Sting",
+    "pt-br": "Sting",
+    "de": "Sting",
+    "fr": "Sting",
+    "uk": "Стінг",
+    "mul": "Sting"
+   }
+  },
+  {
+   "qid": "Q15123969",
+   "year": null,
+   "search": "Sam Smith",
+   "desc": "British singer-songwriter (born 1992)",
+   "links": 66,
+   "labels": {
+    "tr": "Sam Smith",
+    "en": "Sam Smith",
+    "es": "Sam Smith",
+    "pt-br": "Sam Smith",
+    "de": "Sam Smith",
+    "fr": "Sam Smith",
+    "uk": "Сем Сміт",
+    "mul": "Sam Smith"
+   }
+  },
+  {
+   "qid": "Q34086",
+   "year": null,
+   "search": "Justin Bieber",
+   "desc": "Canadian singer-songwriter (born 1994)",
+   "links": 163,
+   "labels": {
+    "uk": "Джастін Бібер",
+    "mul": "Justin Bieber"
+   }
+  },
+  {
+   "qid": "Q83287",
+   "year": null,
+   "search": "Selena Gomez",
+   "desc": "American singer and actress (born 1992)",
+   "links": 158,
+   "labels": {
+    "tr": "Selena Gomez",
+    "en": "Selena Gomez",
+    "es": "Selena Gomez",
+    "pt-br": "Selena Gomez",
+    "de": "Selena Gomez",
+    "fr": "Selena Gomez",
+    "uk": "Селена Гомес",
+    "mul": "Selena Gomez"
+   }
+  },
+  {
+   "qid": "Q37150",
+   "year": null,
+   "search": "Lana Del Rey",
+   "desc": "American singer-songwriter (born 1985)",
+   "links": 149,
+   "labels": {
+    "tr": "Lana Del Rey",
+    "en": "Lana Del Rey",
+    "es": "Lana Del Rey",
+    "pt-br": "Lana Del Rey",
+    "de": "Lana Del Rey",
+    "fr": "Lana Del Rey",
+    "uk": "Лана Дель Рей",
+    "mul": "Lana Del Rey"
+   }
+  },
+  {
+   "qid": "Q42315001",
+   "year": null,
+   "search": "Lewis Capaldi",
+   "desc": "Scottish singer-songwriter (born 1996)",
+   "links": 44,
+   "labels": {
+    "tr": "Lewis Capaldi",
+    "en": "Lewis Capaldi",
+    "es": "Lewis Capaldi",
+    "pt-br": "Lewis Capaldi",
+    "de": "Lewis Capaldi",
+    "fr": "Lewis Capaldi",
+    "uk": "Льюїс Капальді"
+   }
+  },
+  {
+   "qid": "Q21621919",
+   "year": null,
+   "search": "Post Malone",
+   "desc": "American singer and rapper (born 1995)",
+   "links": 56,
+   "labels": {
+    "mul": "Post Malone"
+   }
+  },
+  {
+   "qid": "Q51120673",
+   "year": null,
+   "search": "Doja Cat",
+   "desc": "American singer and rapper (born 1995)",
+   "links": 61,
+   "labels": {
+    "uk": "Доджа Кет",
+    "mul": "Doja Cat"
+   }
+  },
+  {
+   "qid": "Q44333953",
+   "year": null,
+   "search": "Bad Bunny",
+   "desc": "Puerto Rican rapper, singer, and record producer (born 1994)",
+   "links": 61,
+   "labels": {
+    "mul": "Bad Bunny"
+   }
+  },
+  {
+   "qid": "Q28843759",
+   "year": null,
+   "search": "Rosalía",
+   "desc": "Spanish singer-songwriter (born 1992)",
+   "links": 54,
+   "labels": {
+    "tr": "Rosalía",
+    "en": "Rosalía",
+    "es": "Rosalía",
+    "pt-br": "Rosalía",
+    "de": "Rosalía",
+    "fr": "Rosalía",
+    "uk": "Розалія",
+    "mul": "Rosalía"
+   }
+  },
+  {
+   "qid": "Q47122",
+   "year": null,
+   "search": "Enrique Iglesias",
+   "desc": "Spanish singer, songwriter and producer (born 1975)",
+   "links": 90,
+   "labels": {
+    "tr": "Enrique Iglesias",
+    "en": "Enrique Iglesias",
+    "es": "Enrique Iglesias",
+    "pt-br": "Enrique Iglesias",
+    "de": "Enrique Iglesias",
+    "fr": "Enrique Iglesias",
+    "uk": "Енріке Іглесіас",
+    "mul": "Enrique Iglesias"
+   }
+  },
+  {
+   "qid": "Q40586",
+   "year": null,
+   "search": "Gipsy Kings",
+   "desc": "French-Spanish musical group",
+   "links": 46,
+   "labels": {
+    "tr": "Gipsy Kings",
+    "en": "Gipsy Kings",
+    "es": "Gipsy Kings",
+    "de": "Gipsy Kings",
+    "fr": "Gipsy Kings",
+    "uk": "Gipsy Kings",
+    "mul": "Gipsy Kings"
+   }
+  },
+  {
+   "qid": "Q37615",
+   "year": null,
+   "search": "Luciano Pavarotti",
+   "desc": "Italian operatic tenor (1935–2006)",
+   "links": 99,
+   "labels": {
+    "uk": "Лучано Паваротті",
+    "mul": "Luciano Pavarotti"
+   }
+  },
+  {
+   "qid": "Q42493",
+   "year": null,
+   "search": "Katy Perry",
+   "desc": "American singer",
+   "links": 122,
+   "labels": {
+    "tr": "Katy Perry",
+    "en": "Katy Perry",
+    "es": "Katy Perry",
+    "pt-br": "Katy Perry",
+    "de": "Katy Perry",
+    "fr": "Katy Perry",
+    "uk": "Кеті Перрі",
+    "mul": "Katy Perry"
+   }
+  },
+  {
+   "qid": "Q4235",
+   "year": null,
+   "search": "Miley Cyrus",
+   "desc": "American singer, actress, and television personality (born 1992)",
+   "links": 119,
+   "labels": {
+    "en": "Miley Cyrus",
+    "uk": "Майлі Сайрус",
+    "mul": "Miley Cyrus"
+   }
+  },
+  {
+   "qid": "Q17198340",
+   "year": null,
+   "search": "Shawn Mendes",
+   "desc": "Canadian singer",
+   "links": 69,
+   "labels": {
+    "tr": "Shawn Mendes",
+    "en": "Shawn Mendes",
+    "es": "Shawn Mendes",
+    "pt-br": "Shawn Mendes",
+    "de": "Shawn Mendes",
+    "fr": "Shawn Mendes",
+    "uk": "Шон Мендес"
+   }
+  },
+  {
+   "qid": "Q19810390",
+   "year": null,
+   "search": "Charlie Puth",
+   "desc": "American singer, songwriter, and record producer",
+   "links": 60,
+   "labels": {
+    "tr": "Charlie Puth",
+    "en": "Charlie Puth",
+    "es": "Charlie Puth",
+    "pt-br": "Charlie Puth",
+    "de": "Charlie Puth",
+    "fr": "Charlie Puth",
+    "uk": "Чарлі Пут",
+    "mul": "Charlie Puth"
+   }
+  },
+  {
+   "qid": "Q44857",
+   "year": null,
+   "search": "John Legend",
+   "desc": "American singer-songwriter",
+   "links": 57,
+   "labels": {
+    "tr": "John Legend",
+    "en": "John Legend",
+    "es": "John Legend",
+    "pt-br": "John Legend",
+    "de": "John Legend",
+    "fr": "John Legend",
+    "uk": "Джон Ледженд",
+    "mul": "John Legend"
+   }
+  }
+ ],
+ "diziler": [
+  {
+   "qid": "Q117184121",
+   "year": 2024,
+   "search": "Nobody Wants This",
+   "desc": "American TV series",
+   "links": 17,
+   "labels": {
+    "en": "Nobody Wants This",
+    "es": "Nobody Wants This",
+    "pt-br": "Ninguém Quer",
+    "de": "Nobody Wants This",
+    "fr": "Nobody Wants This",
+    "uk": "Ніхто цього не хоче"
+   }
+  },
+  {
+   "qid": "Q85846472",
+   "year": 2020,
+   "search": "Love Is Blind",
+   "desc": "American reality television series",
+   "links": 9,
+   "labels": {
+    "en": "Love Is Blind",
+    "es": "Love Is Blind",
+    "de": "Liebe macht blind",
+    "fr": "Love Is Blind",
+    "uk": "Кохання наосліп"
+   }
+  },
+  {
+   "qid": "Q89414035",
+   "year": 2020,
+   "search": "Outer Banks",
+   "desc": "2020 American television series",
+   "links": 24,
+   "labels": {
+    "en": "Outer Banks",
+    "es": "Outer Banks",
+    "pt-br": "Outer Banks",
+    "de": "Outer Banks",
+    "fr": "Outer Banks",
+    "uk": "Зовнішні мілини"
+   }
+  },
+  {
+   "qid": "Q60745869",
+   "year": 2019,
+   "search": "Virgin River",
+   "desc": "American romance drama web television series",
+   "links": 20,
+   "labels": {
+    "tr": "Virgin River",
+    "en": "Virgin River",
+    "es": "Virgin River",
+    "de": "Virgin River",
+    "fr": "Virgin River",
+    "uk": "Вірджин-Рівер"
+   }
+  },
+  {
+   "qid": "Q106623586",
+   "year": 2022,
+   "search": "Heartstopper",
+   "desc": "2022 British teen television series",
+   "links": 35,
+   "labels": {
+    "tr": "Heartstopper",
+    "en": "Heartstopper",
+    "es": "Heartstopper",
+    "de": "Heartstopper",
+    "fr": "Heartstopper",
+    "uk": "Коли завмирає серце",
+    "mul": "Heartstopper"
+   }
+  },
+  {
+   "qid": "Q81672757",
+   "year": 2020,
+   "search": "Normal People",
+   "desc": "Hulu and BBC Three television series",
+   "links": 28,
+   "labels": {
+    "tr": "Normal People",
+    "en": "Normal People",
+    "es": "Normal People",
+    "de": "Normal People",
+    "fr": "Normal People",
+    "uk": "Нормальні люди"
+   }
+  },
+  {
+   "qid": "Q85748936",
+   "year": 2020,
+   "search": "Bridgerton",
+   "desc": "American television series",
+   "links": 36,
+   "labels": {
+    "tr": "Bridgerton",
+    "en": "Bridgerton",
+    "es": "Los Bridgerton",
+    "de": "Bridgerton",
+    "fr": "La Chronique des Bridgerton",
+    "uk": "Бріджертони"
+   }
+  },
+  {
+   "qid": "Q199853",
+   "year": 2007,
+   "search": "Gossip Girl",
+   "desc": "2007 American teen drama television series",
+   "links": 52,
+   "labels": {
+    "tr": "Dedikoducu Kız",
+    "en": "Gossip Girl",
+    "es": "Gossip Girl",
+    "de": "Gossip Girl",
+    "fr": "Gossip Girl",
+    "uk": "Пліткарка",
+    "mul": "Gossip Girl"
+   }
+  },
+  {
+   "qid": "Q28537",
+   "year": 2009,
+   "search": "The Vampire Diaries",
+   "desc": "2009 American supernatural teen drama television series",
+   "links": 65,
+   "labels": {
+    "tr": "The Vampire Diaries",
+    "en": "The Vampire Diaries",
+    "es": "The Vampire diaries",
+    "de": "Vampire Diaries",
+    "fr": "Vampire Diaries",
+    "uk": "Щоденники вампіра",
+    "mul": "The Vampire Diaries"
+   }
+  },
+  {
+   "qid": "Q23001951",
+   "year": 2017,
+   "search": "Riverdale",
+   "desc": "American teen drama television series (2017–2023)",
+   "links": 51,
+   "labels": {
+    "tr": "Riverdale",
+    "en": "Riverdale",
+    "es": "Riverdale",
+    "pt-br": "Riverdale",
+    "de": "Riverdale",
+    "fr": "Riverdale",
+    "uk": "Рівердейл"
+   }
+  }
+ ]
+}

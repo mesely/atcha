@@ -1,0 +1,209 @@
+{
+ "filmler": [
+  {
+   "qid": "Q2875",
+   "year": 1939,
+   "search": "Gone with the Wind",
+   "desc": "1939 film directed by Victor Fleming",
+   "links": 80,
+   "labels": {
+    "tr": "Rüzgâr Gibi Geçti",
+    "en": "Gone with the Wind",
+    "es": "Lo que el viento se llevó",
+    "pt-br": "Gone with the Wind",
+    "de": "Vom Winde verweht",
+    "fr": "Autant en emporte le vent",
+    "uk": "Звіяні вітром"
+   }
+  },
+  {
+   "qid": "Q3567446",
+   "year": 1961,
+   "search": "West Side Story",
+   "desc": "1961 studio album by Cal Tjader",
+   "links": 2,
+   "labels": {
+    "en": "West Side Story",
+    "de": "West Side Story",
+    "fr": "West Side Story",
+    "mul": "West Side Story"
+   }
+  },
+  {
+   "qid": "Q60072",
+   "year": 1965,
+   "search": "The Sound of Music",
+   "desc": "1965 film by Robert Wise",
+   "links": 64,
+   "labels": {
+    "tr": "Neşeli Günler",
+    "en": "The Sound of Music",
+    "es": "Sonrisas y Lágrimas",
+    "pt-br": "A Noviça Rebelde",
+    "de": "Meine Lieder – meine Träume",
+    "fr": "La Mélodie du bonheur",
+    "uk": "Звуки музики"
+   }
+  },
+  {
+   "qid": "Q309153",
+   "year": 1952,
+   "search": "Singin' in the Rain",
+   "desc": "1952 film directed by Gene Kelly and Stanley Donen",
+   "links": 51,
+   "labels": {
+    "tr": "Singin' in the Rain",
+    "en": "Singin' in the Rain",
+    "es": "Cantando bajo la lluvia",
+    "pt-br": "Singin' in the Rain",
+    "de": "Du sollst mein Glücksstern sein",
+    "fr": "Chantons sous la pluie",
+    "uk": "Співаючи під дощем"
+   }
+  },
+  {
+   "qid": "Q107167",
+   "year": 1993,
+   "search": "Sleepless in Seattle",
+   "desc": "1993 film directed by Nora Ephron",
+   "links": 48,
+   "labels": {
+    "tr": "Sevginin Bağladıkları",
+    "en": "Sleepless in Seattle",
+    "es": "Sleepless in Seattle",
+    "pt-br": "Sintonia de Amor",
+    "de": "Schlaflos in Seattle",
+    "fr": "Nuits blanches à Seattle",
+    "uk": "Несплячі в Сіетлі"
+   }
+  },
+  {
+   "qid": "Q471169",
+   "year": 1989,
+   "search": "When Harry Met Sally...",
+   "desc": "1989 film by Rob Reiner",
+   "links": 46,
+   "labels": {
+    "tr": "When Harry Met Sally...",
+    "en": "When Harry Met Sally",
+    "es": "When Harry Met Sally...",
+    "pt-br": "When Harry Met Sally...",
+    "de": "Harry und Sally",
+    "fr": "Quand Harry rencontre Sally",
+    "uk": "Коли Гаррі зустрів Саллі"
+   }
+  },
+  {
+   "qid": "Q29588623",
+   "year": 2018,
+   "search": "Crazy Rich Asians",
+   "desc": "2018 film directed by Jon M. Chu",
+   "links": 35,
+   "labels": {
+    "tr": "Crazy Rich Asians",
+    "en": "Crazy Rich Asians",
+    "es": "Crazy Rich Asians",
+    "de": "Crazy Rich",
+    "fr": "Crazy Rich Asians",
+    "uk": "Шалено багаті азійці"
+   }
+  },
+  {
+   "qid": "Q25136757",
+   "year": 2017,
+   "search": "Call Me by Your Name",
+   "desc": "2017 film by Luca Guadagnino",
+   "links": 58,
+   "labels": {
+    "tr": "Beni Adınla Çağır",
+    "en": "Call Me by Your Name",
+    "es": "Call Me by Your Name",
+    "pt-br": "Me Chame Pelo Seu Nome",
+    "de": "Call Me by Your Name",
+    "fr": "Call Me by Your Name",
+    "uk": "Назви мене своїм ім'ям"
+   }
+  },
+  {
+   "qid": "Q1626186",
+   "year": 2007,
+   "search": "Atonement",
+   "desc": "2007 film directed by Joe Wright",
+   "links": 53,
+   "labels": {
+    "tr": "Kefaret",
+    "en": "Atonement",
+    "es": "Atonement",
+    "pt-br": "Atonement",
+    "de": "Abbitte",
+    "fr": "Reviens-moi",
+    "uk": "Спокута (фільм, 2007)"
+   }
+  },
+  {
+   "qid": "Q14704171",
+   "year": 2014,
+   "search": "The Fault in Our Stars",
+   "desc": "2014 film directed by Josh Boone",
+   "links": 45,
+   "labels": {
+    "tr": "Aynı Yıldızın Altında",
+    "en": "The Fault in Our Stars",
+    "es": "Bajo la misma estrella",
+    "pt-br": "A Culpa É das Estrelas",
+    "de": "Das Schicksal ist ein mieser Verräter",
+    "fr": "Nos étoiles contraires",
+    "uk": "Винні зірки",
+    "mul": "The Fault in Our Stars"
+   }
+  },
+  {
+   "qid": "Q4668586",
+   "year": 2013,
+   "search": "About Time",
+   "desc": "2013 British film, directed by Richard Curtis",
+   "links": 39,
+   "labels": {
+    "tr": "About Time",
+    "en": "About Time",
+    "es": "About Time",
+    "de": "Alles eine Frage der Zeit",
+    "fr": "Il était temps",
+    "uk": "Бойфренд з майбутнього"
+   }
+  },
+  {
+   "qid": "Q519490",
+   "year": 2011,
+   "search": "Crazy, Stupid, Love",
+   "desc": "2011 film directed by Glenn Ficarra and John Requa",
+   "links": 41,
+   "labels": {
+    "tr": "Çılgın Aptal Aşk",
+    "en": "Crazy, Stupid, Love.",
+    "es": "Crazy, Stupid, Love.",
+    "de": "Crazy, Stupid, Love",
+    "fr": "Crazy, Stupid, Love",
+    "uk": "Це безглузде кохання"
+   }
+  }
+ ],
+ "ulkeler": [
+  {
+   "qid": "Q822",
+   "year": null,
+   "search": "Lebanon",
+   "desc": "country in West Asia",
+   "links": 263,
+   "labels": {
+    "tr": "Lübnan",
+    "en": "Lebanon",
+    "es": "Líbano",
+    "pt-br": "Líbano",
+    "de": "Libanon",
+    "fr": "Liban",
+    "uk": "Ліван"
+   }
+  }
+ ]
+}

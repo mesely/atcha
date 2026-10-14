@@ -265,6 +265,17 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
                       color: context.colors.textSecondary,
                     ),
                   ),
+                  if (m.sourceName != null)
+                    Text(
+                      context.l10n.weeklySource(
+                        m.sourceName!,
+                        m.sourceLicense ?? '',
+                      ),
+                      key: const ValueKey('duel-source'),
+                      style: context.type.caption.copyWith(
+                        color: context.colors.textTertiary,
+                      ),
+                    ),
                 ],
               ),
             ),

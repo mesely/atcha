@@ -195,5 +195,9 @@ const cat = await rpc(A, 'pack_catalog');
 assert.ok(cat.packs.some((p) => p.id === 'yakinlik'), 'the pack shows once mutual');
 await rpc(C, 'set_intimate_consent', false);
 assert.ok(!(await rpc(A, 'pack_catalog')).packs.some((p) => p.id === 'yakinlik'), 'and disappears when one withdraws');
+// 9. New duel topics: 64 options in every language, same order.
+const dt = (await db.query(`select id, cardinality(options) n, (select count(*) from jsonb_each(options_i18n) e where jsonb_array_length(e.value) = 64)::int langs from public.duel_topics where id in ('film_gecesi','dizi_maratonu','netflix_gecesi','cizgi_film','konser','hafta_sonu_sehri','hayal_tatil','birlikte_etkinlik','dunya_yemegi')`)).rows;
+assert.equal(dt.length, 9);
+for (const t of dt) { assert.equal(t.n, 64, t.id); assert.equal(t.langs, 7, t.id); }
 console.log('thin pack/game combinations left (<10 questions):', thin.length);
 console.log('1.0.8 backend: no repeats in 60 days, person history, duel rotation, new content, weekly games (sealed until both answer, budget, vote), time capsule (locked on the server, photo unreadable until the day, delete), year in review passed.');

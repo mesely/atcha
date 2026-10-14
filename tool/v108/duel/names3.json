@@ -1,0 +1,62 @@
+{
+ "filmler": [
+  [
+   "Gone with the Wind",
+   "film"
+  ],
+  [
+   "West Side Story",
+   "1961"
+  ],
+  [
+   "The Sound of Music",
+   "film"
+  ],
+  [
+   "Singin' in the Rain",
+   "film"
+  ],
+  [
+   "Sleepless in Seattle",
+   "film"
+  ],
+  [
+   "When Harry Met Sally...",
+   "film"
+  ],
+  [
+   "Crazy Rich Asians",
+   "film"
+  ],
+  [
+   "Call Me by Your Name",
+   "film"
+  ],
+  [
+   "Atonement",
+   "film"
+  ],
+  [
+   "The Fault in Our Stars",
+   "film"
+  ],
+  [
+   "About Time",
+   "film"
+  ],
+  [
+   "Crazy, Stupid, Love",
+   "film"
+  ]
+ ],
+ "ulkeler": [
+  [
+   "Lebanon",
+   "country|state"
+  ],
+  [
+   "Oman",
+   "country|sultanate"
+  ]
+ ]
+}
