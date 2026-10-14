@@ -1,0 +1,154 @@
+{
+ "retire": [
+  "tot_uzak_mesafe_01",
+  "tot_uzak_mesafe_02",
+  "v103_takdir_minnet_01"
+ ],
+ "en_prompt": {
+  "v105_sy_gelenek_degerler_02": "At the holiday, the order for kissing the elders' hands gets muddled. What do you do?",
+  "v105_sy_gelenek_degerler_03": "At a wedding, the gold-gifting ceremony drags on and on. What do you do?",
+  "v105_sy_gelenek_degerler_04": "A neighbour invites you for the Ramadan evening meal, but you had plans. What do you do?",
+  "v105_sy_gelenek_degerler_05": "At an engagement, a debate starts over which elder puts on the rings. What do you do?",
+  "v105_sy_kayin_aile_01": "On the first morning of the holiday, both families invite you to breakfast at the same time. What do you do?"
+ },
+ "en_options": {
+  "v105_sy_gelenek_degerler_02": [
+   "I start with the eldest",
+   "My own family first",
+   "My partner's family first",
+   "I hug everyone"
+  ],
+  "v105_sy_gelenek_degerler_03": [
+   "We patiently carry on",
+   "I ask for the music",
+   "We thank everyone and wrap up",
+   "We collect the gifts all together later"
+  ],
+  "v105_sy_gelenek_degerler_04": [
+   "We go to the invitation",
+   "We stop by briefly",
+   "We promise another day",
+   "We invite the neighbour to ours"
+  ],
+  "v105_sy_gelenek_degerler_05": [
+   "The oldest elder does it",
+   "One elder from each family",
+   "We do it ourselves",
+   "We draw lots"
+  ],
+  "v105_sy_kayin_aile_01": [
+   "One in the morning, the other at noon",
+   "We toss a coin",
+   "We bring both families together",
+   "One this year, the other next year"
+  ],
+  "v105_sy_gelenek_degerler_01": [
+   "Tradition is tradition, so be it",
+   "A little for the joke",
+   "A surprise with sugar instead of salt",
+   "We decide, not the families"
+  ],
+  "v105_sy_gelenek_degerler_06": [
+   "I give it, I trust them",
+   "I talk to my partner and we decide together",
+   "I politely say no",
+   "I suggest leaving it with a close neighbour"
+  ],
+  "v105_ht_bizim_evde_01": [
+   "Dishes",
+   "Laundry"
+  ],
+  "v105_ht_bizim_evde_02": [
+   "Sunday breakfast",
+   "Sunday brunch"
+  ],
+  "v105_ht_bizim_evde_03": [
+   "Blanket",
+   "Air conditioning"
+  ],
+  "v105_ht_bizim_evde_04": [
+   "Plants",
+   "Pet"
+  ],
+  "v105_ht_bizim_evde_05": [
+   "Minimal home",
+   "Full-to-the-brim home"
+  ],
+  "v105_ht_bizim_evde_06": [
+   "Candles",
+   "Dim lamps"
+  ],
+  "v105_ht_bizim_evde_07": [
+   "Home cooking",
+   "Takeaway"
+  ],
+  "v105_ht_bizim_evde_08": [
+   "Sofa",
+   "Bed"
+  ],
+  "v105_ht_bizim_evde_09": [
+   "Music on",
+   "Silence"
+  ],
+  "v105_ht_bizim_evde_10": [
+   "Cleaning early",
+   "Last-minute cleaning"
+  ],
+  "v105_ht_bizim_evde_11": [
+   "Hosting guests",
+   "Visiting guests"
+  ],
+  "v105_ht_bizim_evde_12": [
+   "Morning shower",
+   "Evening shower"
+  ],
+  "v105_ht_bizim_evde_13": [
+   "Blanket and a series",
+   "Ski trip"
+  ],
+  "v105_ht_bizim_evde_14": [
+   "Balcony time",
+   "Garden time"
+  ],
+  "v105_ht_bizim_evde_15": [
+   "Holiday breakfast at home",
+   "Holiday breakfast with family"
+  ],
+  "v105_sr_bizim_evde_01": [
+   "Dishes",
+   "Laundry",
+   "Ironing",
+   "Dusting"
+  ],
+  "v105_sr_bizim_evde_02": [
+   "Order",
+   "Quiet",
+   "A nice scent",
+   "Light"
+  ],
+  "v105_sr_bizim_evde_03": [
+   "Bed",
+   "Sofa",
+   "Coffee machine",
+   "Plants"
+  ],
+  "v105_sr_bizim_evde_04": [
+   "Dinner",
+   "A series",
+   "Chatting",
+   "Early sleep"
+  ],
+  "v105_sr_bizim_evde_05": [
+   "Cleaning",
+   "Food",
+   "How it looks",
+   "Music"
+  ],
+  "v105_sr_bizim_evde_06": [
+   "Renovating",
+   "Resting",
+   "Cooking",
+   "Guests"
+  ]
+ }
+}

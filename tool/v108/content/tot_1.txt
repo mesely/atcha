@@ -1,0 +1,154 @@
+// Ya o ya bu (this_or_that) ve Kırmızı/Yeşil bayrak (red_green)
+
+# v108_tot_kiskanclik_01 kiskanclik this_or_that tone=deep risk=R1
+tr: Bir güvensizlik anında: konuşmak mı, kendi başına sakinleşmek mi? // Konuşmak // Kendi başıma sakinleşmek
+en: In a moment of insecurity: talk it out, or calm down alone first? // Talk it out // Calm down alone
+es: En un momento de inseguridad: ¿hablarlo o calmarte a solas primero? // Hablarlo // Calmarme a solas
+pt-BR: Num momento de insegurança: conversar ou se acalmar a sós primeiro? // Conversar // Me acalmar a sós
+de: In einem Moment der Unsicherheit: darüber reden oder erst allein zur Ruhe kommen? // Darüber reden // Allein zur Ruhe kommen
+fr: Dans un moment d’insécurité : en parler, ou d’abord se calmer de son côté ? // En parler // Me calmer de mon côté
+uk: У мить невпевненості: поговорити чи спершу заспокоїтися наодинці? // Поговорити // Заспокоїтися наодинці
+
+# v108_tot_kiskanclik_02 kiskanclik this_or_that tone=deep risk=R1
+tr: Partnerin tatilde eski bir arkadaşıyla karşılaştı: hemen anlatmasını mı, akşam anlatmasını mı tercih edersin? // Hemen // Akşam
+en: Your partner bumped into an old friend on holiday: tell you straight away, or in the evening? // Straight away // In the evening
+es: Tu pareja se encontró con un viejo amigo de vacaciones: ¿que te lo cuente enseguida o por la noche? // Enseguida // Por la noche
+pt-BR: Seu parceiro encontrou um velho amigo nas férias: prefere que conte na hora ou à noite? // Na hora // À noite
+de: Dein Partner hat im Urlaub einen alten Freund getroffen: lieber sofort davon erfahren oder am Abend? // Sofort // Am Abend
+fr: Ton partenaire a croisé un vieil ami en vacances : tu préfères l’apprendre tout de suite ou le soir ? // Tout de suite // Le soir
+uk: Партнер зустрів у відпустці давнього друга: ти хочеш дізнатися одразу чи ввечері? // Одразу // Ввечері
+
+# v108_tot_kiskanclik_03 kiskanclik this_or_that tone=deep risk=R1
+tr: Güveni artıran şey: söz verdiğini yapmak mı, her şeyi paylaşmak mı? // Söz verdiğini yapmak // Her şeyi paylaşmak
+en: What builds trust more: doing what you said, or sharing everything? // Doing what you said // Sharing everything
+es: ¿Qué genera más confianza: hacer lo que se dijo o compartirlo todo? // Hacer lo que se dijo // Compartirlo todo
+pt-BR: O que constrói mais confiança: fazer o que disse ou compartilhar tudo? // Fazer o que disse // Compartilhar tudo
+de: Was schafft mehr Vertrauen: das zu tun, was man gesagt hat, oder alles zu teilen? // Tun, was man sagt // Alles teilen
+fr: Qu’est-ce qui renforce le plus la confiance : faire ce qu’on a dit, ou tout partager ? // Faire ce qu’on a dit // Tout partager
+uk: Що більше зміцнює довіру: робити, що обіцяв(-ла), чи ділитися всім? // Робити, що обіцяв(-ла) // Ділитися всім
+
+# v108_tot_kiskanclik_04 kiskanclik this_or_that tone=deep risk=R1
+tr: Mesafe hissettiğinde: sarılmak mı, açık konuşmak mı? // Sarılmak // Açık konuşmak
+en: When we feel distant: a hug, or an honest talk? // A hug // An honest talk
+es: Cuando sentimos distancia: ¿un abrazo o una charla sincera? // Un abrazo // Una charla sincera
+pt-BR: Quando sentimos distância: um abraço ou uma conversa sincera? // Um abraço // Uma conversa sincera
+de: Wenn wir Distanz spüren: eine Umarmung oder ein ehrliches Gespräch? // Eine Umarmung // Ein ehrliches Gespräch
+fr: Quand on sent de la distance : un câlin, ou une discussion franche ? // Un câlin // Une discussion franche
+uk: Коли відчуваємо дистанцію: обійми чи відверта розмова? // Обійми // Відверта розмова
+
+# v108_tot_kiskanclik_05 kiskanclik this_or_that tone=deep risk=R1
+tr: Kıskançlık hissedince: şaka yapmak mı, ciddi konuşmak mı? // Şaka yapmak // Ciddi konuşmak
+en: When jealousy shows up: make a joke, or have a serious talk? // Make a joke // Have a serious talk
+es: Cuando aparecen los celos: ¿una broma o una charla seria? // Una broma // Una charla seria
+pt-BR: Quando aparece o ciúme: fazer uma piada ou ter uma conversa séria? // Fazer uma piada // Ter uma conversa séria
+de: Wenn Eifersucht aufkommt: einen Scherz machen oder ernst reden? // Einen Scherz machen // Ernst reden
+fr: Quand la jalousie arrive : une blague, ou une discussion sérieuse ? // Une blague // Une discussion sérieuse
+uk: Коли з’являються ревнощі: пожартувати чи серйозно поговорити? // Пожартувати // Серйозно поговорити
+
+# v108_tot_kiskanclik_06 kiskanclik this_or_that tone=deep risk=R1
+tr: Partnerin arkadaş çevresiyle: ortak buluşmalar mı, ayrı ayrı buluşmalar mı? // Ortak buluşmalar // Ayrı ayrı buluşmalar
+en: With your partner's friends: joint get-togethers, or separate ones? // Joint get-togethers // Separate ones
+es: Con las amistades de tu pareja: ¿encuentros juntos o por separado? // Juntos // Por separado
+pt-BR: Com os amigos do seu parceiro: encontros juntos ou separados? // Juntos // Separados
+de: Mit den Freunden deines Partners: gemeinsame Treffen oder getrennte? // Gemeinsame Treffen // Getrennte Treffen
+fr: Avec les amis de ton partenaire : des sorties communes, ou chacun de son côté ? // Des sorties communes // Chacun de son côté
+uk: З друзями партнера: спільні зустрічі чи окремі? // Спільні зустрічі // Окремі зустрічі
+
+# v108_tot_flortoz_01 flortoz this_or_that tone=flirty
+tr: Bir akşam: fısıltı mı, kahkaha mı? // Fısıltı // Kahkaha
+en: For an evening: whispers or laughter? // Whispers // Laughter
+es: Para una noche: ¿susurros o carcajadas? // Susurros // Carcajadas
+pt-BR: Pra uma noite: sussurros ou gargalhadas? // Sussurros // Gargalhadas
+de: Für einen Abend: Flüstern oder Lachen? // Flüstern // Lachen
+fr: Pour une soirée : des murmures ou des éclats de rire ? // Des murmures // Des éclats de rire
+uk: Для вечора: шепіт чи сміх? // Шепіт // Сміх
+
+# v108_tot_flortoz_02 flortoz this_or_that tone=flirty
+tr: Bir randevuda: mum ışığı mı, şehir ışıkları mı? // Mum ışığı // Şehir ışıkları
+en: On a date: candlelight or city lights? // Candlelight // City lights
+es: En una cita: ¿luz de velas o luces de la ciudad? // Luz de velas // Luces de la ciudad
+pt-BR: Num encontro: luz de velas ou luzes da cidade? // Luz de velas // Luzes da cidade
+de: Beim Date: Kerzenlicht oder Lichter der Stadt? // Kerzenlicht // Lichter der Stadt
+fr: Pour un rendez-vous : lumière de bougie ou lumières de la ville ? // Lumière de bougie // Lumières de la ville
+uk: На побаченні: світло свічок чи вогні міста? // Світло свічок // Вогні міста
+
+# v108_tot_flortoz_03 flortoz this_or_that tone=flirty
+tr: Bir iltifat: sözle mi, yazıyla mı? // Sözle // Yazıyla
+en: A compliment: spoken or written? // Spoken // Written
+es: Un cumplido: ¿de palabra o por escrito? // De palabra // Por escrito
+pt-BR: Um elogio: falado ou escrito? // Falado // Escrito
+de: Ein Kompliment: gesprochen oder geschrieben? // Gesprochen // Geschrieben
+fr: Un compliment : dit à voix haute ou écrit ? // À voix haute // Écrit
+uk: Комплімент: сказаний чи написаний? // Сказаний // Написаний
+
+# v108_tot_flortoz_04 flortoz this_or_that tone=flirty
+tr: Tatlı bir sürpriz: kapıda mı, mesajla mı? // Kapıda // Mesajla
+en: A sweet surprise: at the door or by message? // At the door // By message
+es: Una dulce sorpresa: ¿en la puerta o por mensaje? // En la puerta // Por mensaje
+pt-BR: Uma surpresa carinhosa: na porta ou por mensagem? // Na porta // Por mensagem
+de: Eine süße Überraschung: an der Tür oder per Nachricht? // An der Tür // Per Nachricht
+fr: Une douce surprise : à la porte ou par message ? // À la porte // Par message
+uk: Мила несподіванка: біля дверей чи повідомленням? // Біля дверей // Повідомленням
+
+# v108_tot_flortoz_05 flortoz this_or_that tone=flirty
+tr: Başbaşa bir gece: müzik mi, sessizlik mi? // Müzik // Sessizlik
+en: A night for two: music or silence? // Music // Silence
+es: Una noche para dos: ¿música o silencio? // Música // Silencio
+pt-BR: Uma noite a dois: música ou silêncio? // Música // Silêncio
+de: Ein Abend zu zweit: Musik oder Stille? // Musik // Stille
+fr: Une soirée à deux : de la musique ou du silence ? // De la musique // Du silence
+uk: Вечір удвох: музика чи тиша? // Музика // Тиша
+
+# v108_tot_flortoz_06 flortoz this_or_that tone=flirty
+tr: Bir sabah: uzun bir sarılma mı, sürpriz bir kahvaltı mı? // Uzun bir sarılma // Sürpriz bir kahvaltı
+en: One morning: a long hug or a surprise breakfast? // A long hug // A surprise breakfast
+es: Una mañana: ¿un abrazo largo o un desayuno sorpresa? // Un abrazo largo // Un desayuno sorpresa
+pt-BR: Numa manhã: um abraço longo ou um café da manhã surpresa? // Um abraço longo // Um café da manhã surpresa
+de: An einem Morgen: eine lange Umarmung oder ein Überraschungsfrühstück? // Eine lange Umarmung // Ein Überraschungsfrühstück
+fr: Un matin : un long câlin ou un petit-déjeuner surprise ? // Un long câlin // Un petit-déjeuner surprise
+uk: Одного ранку: довгі обійми чи сніданок-сюрприз? // Довгі обійми // Сніданок-сюрприз
+
+# v108_rg_uzak_mesafe_01 uzak_mesafe red_green
+tr: Her gün aynı saatte kısa bir görüntülü arama yapmak.
+en: Having a short video call at the same time every day.
+es: Hacer una videollamada corta a la misma hora cada día.
+pt-BR: Fazer uma chamada de vídeo curtinha no mesmo horário todo dia.
+de: Jeden Tag zur selben Zeit kurz zu videotelefonieren.
+fr: Faire chaque jour un court appel vidéo à la même heure.
+uk: Щодня в один і той самий час робити короткий відеодзвінок.
+
+# v108_rg_uzak_mesafe_02 uzak_mesafe red_green
+tr: Aranın bozulduğu bir günün ardından sessizce mesajlaşmayı kesmek.
+en: Going silent for days after a small disagreement.
+es: Dejar de escribirse durante días después de un pequeño desacuerdo.
+pt-BR: Ficar dias sem mandar mensagem depois de uma pequena discordância.
+de: Nach einer kleinen Meinungsverschiedenheit tagelang nicht mehr zu schreiben.
+fr: Arrêter de s’écrire pendant des jours après un petit désaccord.
+uk: Кілька днів не писати одне одному після невеликої незгоди.
+
+# v108_rg_uzak_mesafe_03 uzak_mesafe red_green
+tr: Birbirimizin gününü kısa sesli notlarla paylaşmak.
+en: Sharing each other's day through short voice notes.
+es: Compartir el día del otro con notas de voz cortas.
+pt-BR: Compartilhar o dia um do outro com áudios curtinhos.
+de: Den Tag des anderen mit kurzen Sprachnachrichten zu teilen.
+fr: Partager la journée de l’autre avec de courts messages vocaux.
+uk: Ділитися своїм днем за допомогою коротких голосових повідомлень.
+
+# v108_rg_uzak_mesafe_04 uzak_mesafe red_green
+tr: Görüşme planlarını son dakikada iptal etmek.
+en: Cancelling a planned visit at the last minute.
+es: Cancelar a última hora una visita planeada.
+pt-BR: Cancelar no último minuto uma visita combinada.
+de: Einen geplanten Besuch in letzter Minute abzusagen.
+fr: Annuler une visite prévue à la dernière minute.
+uk: Скасувати заплановану зустріч в останню хвилину.
+
+# v108_rg_uzak_mesafe_05 uzak_mesafe red_green
+tr: Bir sonraki buluşma tarihini hep önceden belirlemek.
+en: Always fixing the date of the next visit in advance.
+es: Fijar siempre con antelación la fecha de la próxima visita.
+pt-BR: Sempre marcar com antecedência a data do próximo encontro.
+de: Das Datum des nächsten Besuchs immer schon im Voraus festzulegen.
+fr: Toujours fixer à l’avance la date de la prochaine rencontre.
+uk: Завжди заздалегідь призначати дату наступної зустрічі.

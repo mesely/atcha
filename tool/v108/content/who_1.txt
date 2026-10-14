@@ -1,0 +1,271 @@
+// Hangimiz? — seçeneksiz; ikiniz birbirinizi/kendinizi işaretlersiniz
+
+# v108_who_aile_01 aile who_more
+tr: Hangimiz aile aramalarını daha çabuk geri döner?
+en: Which of us returns family calls faster?
+es: ¿Quién de los dos devuelve antes las llamadas de la familia?
+pt-BR: Quem de nós retorna mais rápido as ligações da família?
+de: Wer von uns ruft bei Anrufen aus der Familie schneller zurück?
+fr: Lequel de nous rappelle le plus vite quand la famille appelle ?
+uk: Хто з нас швидше передзвонює, коли телефонує родина?
+
+# v108_who_aile_02 aile who_more
+tr: Hangimiz aile toplantılarında daha çok konuşur?
+en: Which of us talks more at family gatherings?
+es: ¿Quién de los dos habla más en las reuniones familiares?
+pt-BR: Quem de nós fala mais nas reuniões de família?
+de: Wer von uns redet bei Familientreffen mehr?
+fr: Lequel de nous parle le plus aux réunions de famille ?
+uk: Хто з нас більше говорить на сімейних зустрічах?
+
+# v108_who_aile_03 aile who_more
+tr: Hangimiz aile fotoğraflarında gözleri kapalı çıkar?
+en: Which of us is more likely to have their eyes closed in family photos?
+es: ¿A quién de los dos le suelen salir los ojos cerrados en las fotos familiares?
+pt-BR: Quem de nós costuma sair de olhos fechados nas fotos de família?
+de: Wer von uns hat auf Familienfotos öfter die Augen zu?
+fr: Lequel de nous a le plus souvent les yeux fermés sur les photos de famille ?
+uk: У кого з нас частіше заплющені очі на сімейних фото?
+
+# v108_who_aile_04 aile who_more
+tr: Hangimiz aile büyüklerinin hikâyelerini daha çok dinlemeyi sever?
+en: Which of us enjoys listening to the older relatives' stories more?
+es: ¿A quién de los dos le gusta más escuchar las historias de los mayores de la familia?
+pt-BR: Quem de nós gosta mais de ouvir as histórias dos parentes mais velhos?
+de: Wer von uns hört den Geschichten der älteren Verwandten lieber zu?
+fr: Lequel de nous aime le plus écouter les histoires des aînés de la famille ?
+uk: Кому з нас більше подобається слухати історії старших родичів?
+
+# v108_who_aile_05 aile who_more
+tr: Hangimiz bir aile yemeğinde sofrayı kurmaya daha çabuk el atar?
+en: Which of us jumps in faster to set the table at a family meal?
+es: ¿Quién de los dos se pone antes a poner la mesa en una comida familiar?
+pt-BR: Quem de nós corre mais rápido pra arrumar a mesa no almoço de família?
+de: Wer von uns deckt bei einem Familienessen schneller den Tisch?
+fr: Lequel de nous met le plus vite la table lors d’un repas de famille ?
+uk: Хто з нас швидше береться накривати на стіл на сімейному обіді?
+
+# v108_who_evlilik_01 evlilik who_more
+tr: Hangimiz yıldönümünü daha önceden hatırlar?
+en: Which of us remembers the anniversary earlier?
+es: ¿Quién de los dos se acuerda antes del aniversario?
+pt-BR: Quem de nós lembra do aniversário de casamento com mais antecedência?
+de: Wer von uns denkt früher an den Jahrestag?
+fr: Lequel de nous pense à l’anniversaire de notre histoire le premier ?
+uk: Хто з нас раніше згадує про річницю?
+
+# v108_who_evlilik_02 evlilik who_more
+tr: Hangimiz ev bütçesini daha çok takip eder?
+en: Which of us keeps a closer eye on the household budget?
+es: ¿Quién de los dos lleva más de cerca el presupuesto de la casa?
+pt-BR: Quem de nós acompanha mais de perto o orçamento da casa?
+de: Wer von uns behält das Haushaltsbudget besser im Blick?
+fr: Lequel de nous suit de plus près le budget du foyer ?
+uk: Хто з нас уважніше стежить за домашнім бюджетом?
+
+# v108_who_evlilik_03 evlilik who_more
+tr: Hangimiz büyük kararlarda daha çok araştırma yapar?
+en: Which of us does more research before big decisions?
+es: ¿Quién de los dos investiga más antes de las decisiones importantes?
+pt-BR: Quem de nós pesquisa mais antes das grandes decisões?
+de: Wer von uns recherchiert vor großen Entscheidungen mehr?
+fr: Lequel de nous se renseigne le plus avant les grandes décisions ?
+uk: Хто з нас більше вивчає питання перед великими рішеннями?
+
+# v108_who_evlilik_04 evlilik who_more
+tr: Hangimiz günün sonunda “nasıldı günün?” diye daha çok sorar?
+en: Which of us asks "how was your day?" more at the end of the day?
+es: ¿Quién de los dos pregunta más al final del día «¿cómo te fue?»?
+pt-BR: Quem de nós mais pergunta «como foi o seu dia?» no fim do dia?
+de: Wer von uns fragt am Abend öfter „Wie war dein Tag?“
+fr: Lequel de nous demande le plus « Comment s’est passée ta journée ? » le soir ?
+uk: Хто з нас частіше запитує ввечері «Як минув твій день?»
+
+# v108_who_evlilik_05 evlilik who_more
+tr: Hangimiz evde ışığı ve fişleri kapatmayı daha çok unutur?
+en: Which of us forgets more often to switch off lights and plugs at home?
+es: ¿Quién de los dos se olvida más de apagar luces y enchufes en casa?
+pt-BR: Quem de nós mais esquece de apagar luzes e tomadas em casa?
+de: Wer von uns vergisst zu Hause häufiger, Lichter und Stecker auszumachen?
+fr: Lequel de nous oublie le plus d’éteindre les lumières et les prises à la maison ?
+uk: Хто з нас частіше забуває вимикати світло й прилади вдома?
+
+# v108_who_gelecek_01 gelecek who_more
+tr: Hangimiz geleceği daha detaylı planlar?
+en: Which of us plans the future in more detail?
+es: ¿Quién de los dos planea el futuro con más detalle?
+pt-BR: Quem de nós planeja o futuro com mais detalhes?
+de: Wer von uns plant die Zukunft detaillierter?
+fr: Lequel de nous planifie l’avenir plus en détail ?
+uk: Хто з нас планує майбутнє докладніше?
+
+# v108_who_gelecek_02 gelecek who_more
+tr: Hangimiz yeni bir şehre taşınmaya daha hevesli?
+en: Which of us is keener to move to a new city?
+es: ¿Quién de los dos tiene más ganas de mudarse a una ciudad nueva?
+pt-BR: Quem de nós está mais animado pra se mudar pra uma cidade nova?
+de: Wer von uns hat mehr Lust, in eine neue Stadt zu ziehen?
+fr: Lequel de nous a le plus envie de déménager dans une nouvelle ville ?
+uk: Кому з нас більше хочеться переїхати в нове місто?
+
+# v108_who_gelecek_03 gelecek who_more
+tr: Hangimiz yaşlandığımızda bahçeyle daha çok ilgilenir?
+en: Which of us will tend the garden more when we're old?
+es: ¿Quién de los dos cuidará más el jardín cuando seamos mayores?
+pt-BR: Quem de nós vai cuidar mais do jardim quando a gente for mais velho?
+de: Wer von uns wird sich im Alter mehr um den Garten kümmern?
+fr: Lequel de nous s’occupera le plus du jardin quand on sera vieux ?
+uk: Хто з нас більше доглядатиме за садом, коли ми постарішаємо?
+
+# v108_who_gelecek_04 gelecek who_more
+tr: Hangimiz bir hedefe ulaşmak için daha sabırlıdır?
+en: Which of us is more patient about reaching a goal?
+es: ¿Quién de los dos es más paciente para alcanzar una meta?
+pt-BR: Quem de nós tem mais paciência pra alcançar uma meta?
+de: Wer von uns hat mehr Geduld, ein Ziel zu erreichen?
+fr: Lequel de nous est le plus patient pour atteindre un objectif ?
+uk: Хто з нас терплячіший на шляху до цілі?
+
+# v108_who_gelecek_05 gelecek who_more
+tr: Hangimiz geleceğe daha iyimser bakar?
+en: Which of us looks at the future more optimistically?
+es: ¿Quién de los dos mira el futuro con más optimismo?
+pt-BR: Quem de nós olha o futuro com mais otimismo?
+de: Wer von uns blickt optimistischer in die Zukunft?
+fr: Lequel de nous regarde l’avenir avec plus d’optimisme ?
+uk: Хто з нас оптимістичніше дивиться в майбутнє?
+
+# v108_who_kariyer_01 kariyer who_more
+tr: Hangimiz işte daha çok mesai yapar?
+en: Which of us works more overtime?
+es: ¿Quién de los dos hace más horas extra en el trabajo?
+pt-BR: Quem de nós faz mais hora extra no trabalho?
+de: Wer von uns macht mehr Überstunden?
+fr: Lequel de nous fait le plus d’heures supplémentaires ?
+uk: Хто з нас більше працює понаднормово?
+
+# v108_who_kariyer_02 kariyer who_more
+tr: Hangimiz iş yerinde yeni bir şey denemekten daha çok keyif alır?
+en: Which of us enjoys trying something new at work more?
+es: ¿A quién de los dos le gusta más probar algo nuevo en el trabajo?
+pt-BR: Quem de nós gosta mais de tentar algo novo no trabalho?
+de: Wer von uns probiert bei der Arbeit lieber etwas Neues aus?
+fr: Lequel de nous aime le plus essayer quelque chose de nouveau au travail ?
+uk: Кому з нас більше подобається пробувати щось нове на роботі?
+
+# v108_who_kariyer_03 kariyer who_more
+tr: Hangimiz işle ilgili şikâyetleri daha çok eve getirir?
+en: Which of us brings more work complaints home?
+es: ¿Quién de los dos trae más quejas del trabajo a casa?
+pt-BR: Quem de nós leva mais reclamações do trabalho pra casa?
+de: Wer von uns bringt mehr Arbeitsfrust mit nach Hause?
+fr: Lequel de nous ramène le plus de plaintes du travail à la maison ?
+uk: Хто з нас частіше приносить додому робочі скарги?
+
+# v108_who_kariyer_04 kariyer who_more
+tr: Hangimiz toplantılarda daha çabuk sıkılır?
+en: Which of us gets bored faster in meetings?
+es: ¿Quién de los dos se aburre antes en las reuniones?
+pt-BR: Quem de nós se entedia mais rápido em reuniões?
+de: Wer von uns langweilt sich in Meetings schneller?
+fr: Lequel de nous s’ennuie le plus vite en réunion ?
+uk: Хто з нас швидше нудьгує на нарадах?
+
+# v108_who_kariyer_05 kariyer who_more
+tr: Hangimiz hafta sonu işle ilgili e-postalara bakmaya daha yatkındır?
+en: Which of us is more likely to check work emails at the weekend?
+es: ¿Quién de los dos tiene más probabilidad de mirar el correo del trabajo en el fin de semana?
+pt-BR: Quem de nós tem mais chance de olhar e-mails do trabalho no fim de semana?
+de: Wer von uns schaut am Wochenende eher in die Arbeits-Mails?
+fr: Lequel de nous est le plus susceptible de consulter ses e-mails pro le week-end ?
+uk: Хто з нас схильніший перевіряти робочу пошту у вихідні?
+
+# v108_who_kiskanclik_01 kiskanclik who_more tone=deep risk=R1
+tr: Hangimiz küçük şeylerde daha kolay tedirgin olur?
+en: Which of us gets uneasy more easily over small things?
+es: ¿Quién de los dos se inquieta antes por cosas pequeñas?
+pt-BR: Quem de nós se inquieta com mais facilidade por coisas pequenas?
+de: Wer von uns wird bei Kleinigkeiten schneller unruhig?
+fr: Lequel de nous s’inquiète le plus vite pour des petites choses ?
+uk: Хто з нас легше тривожиться через дрібниці?
+
+# v108_who_kiskanclik_02 kiskanclik who_more tone=deep risk=R1
+tr: Hangimiz “neredesin?” mesajını daha sık atar?
+en: Which of us sends the "where are you?" message more often?
+es: ¿Quién de los dos manda más a menudo el mensaje de «¿dónde estás?»?
+pt-BR: Quem de nós manda com mais frequência a mensagem «cadê você?»?
+de: Wer von uns schreibt öfter „Wo bist du?“
+fr: Lequel de nous envoie plus souvent le message « Tu es où ? » ?
+uk: Хто з нас частіше пише «Ти де?»
+
+# v108_who_kiskanclik_03 kiskanclik who_more tone=deep risk=R1
+tr: Hangimiz güvensizlik hissettiğinde bunu daha rahat söyler?
+en: Which of us says more easily when they feel insecure?
+es: ¿Quién de los dos dice con más facilidad cuando se siente con inseguridad?
+pt-BR: Quem de nós fala com mais facilidade quando sente insegurança?
+de: Wer von uns spricht leichter aus, wenn Unsicherheit aufkommt?
+fr: Lequel de nous dit le plus facilement quand il se sent en insécurité ?
+uk: Хто з нас легше зізнається, коли відчуває невпевненість?
+
+# v108_who_kiskanclik_04 kiskanclik who_more tone=deep risk=R1
+tr: Hangimiz eski sevgililerden daha rahat bahseder?
+en: Which of us talks about exes more comfortably?
+es: ¿Quién de los dos habla con más naturalidad de sus ex?
+pt-BR: Quem de nós fala de ex com mais naturalidade?
+de: Wer von uns spricht lockerer über Ex-Partner?
+fr: Lequel de nous parle le plus naturellement de ses ex ?
+uk: Хто з нас невимушеніше говорить про колишніх?
+
+# v108_who_kiskanclik_05 kiskanclik who_more tone=deep risk=R1
+tr: Hangimiz diğerinin başarısına daha içten sevinir?
+en: Which of us celebrates the other's success more wholeheartedly?
+es: ¿Quién de los dos celebra con más entusiasmo el éxito del otro?
+pt-BR: Quem de nós comemora com mais entusiasmo as conquistas do outro?
+de: Wer von uns freut sich aufrichtiger über den Erfolg des anderen?
+fr: Lequel de nous se réjouit le plus sincèrement de la réussite de l’autre ?
+uk: Хто з нас щиріше радіє успіхам іншого?
+
+# v108_who_flortoz_01 flortoz who_more tone=flirty
+tr: Hangimiz buluşmaya hazırlanırken daha çok heyecanlanır?
+en: Which of us gets more excited getting ready for a date?
+es: ¿Quién de los dos se emociona más al prepararse para una cita?
+pt-BR: Quem de nós fica mais animado se arrumando pra um encontro?
+de: Wer von uns freut sich beim Fertigmachen fürs Date mehr?
+fr: Lequel de nous s’emballe le plus en se préparant pour un rendez-vous ?
+uk: Хто з нас більше хвилюється, збираючись на побачення?
+
+# v108_who_flortoz_02 flortoz who_more tone=flirty
+tr: Hangimiz bakışlarıyla daha çok şey anlatır?
+en: Which of us says more with a glance?
+es: ¿Quién de los dos dice más con una mirada?
+pt-BR: Quem de nós diz mais com um olhar?
+de: Wer von uns sagt mehr mit einem Blick?
+fr: Lequel de nous en dit le plus d’un seul regard ?
+uk: Хто з нас більше каже одним поглядом?
+
+# v108_who_flortoz_03 flortoz who_more tone=flirty
+tr: Hangimiz ilk adımı atmaya daha cesurdur?
+en: Which of us is bolder about making the first move?
+es: ¿Quién de los dos es más atrevido para dar el primer paso?
+pt-BR: Quem de nós é mais ousado pra dar o primeiro passo?
+de: Wer von uns traut sich eher, den ersten Schritt zu machen?
+fr: Lequel de nous ose le plus faire le premier pas ?
+uk: Хто з нас сміливіше робить перший крок?
+
+# v108_who_flortoz_04 flortoz who_more tone=flirty
+tr: Hangimiz sürpriz bir mesajla diğerini daha çok güldürür?
+en: Which of us makes the other smile more with a surprise message?
+es: ¿Quién de los dos hace sonreír más al otro con un mensaje sorpresa?
+pt-BR: Quem de nós faz o outro sorrir mais com uma mensagem surpresa?
+de: Wer von uns bringt den anderen mit einer Überraschungsnachricht öfter zum Lächeln?
+fr: Lequel de nous fait le plus sourire l’autre avec un message surprise ?
+uk: Хто з нас частіше змушує іншого усміхнутися повідомленням-сюрпризом?
+
+# v108_who_flortoz_05 flortoz who_more tone=flirty
+tr: Hangimiz dans pistinde daha rahat hareket eder?
+en: Which of us moves more freely on the dance floor?
+es: ¿Quién de los dos se mueve con más soltura en la pista de baile?
+pt-BR: Quem de nós se solta mais na pista de dança?
+de: Wer von uns bewegt sich auf der Tanzfläche lockerer?
+fr: Lequel de nous se sent le plus à l’aise sur la piste de danse ?
+uk: Хто з нас розкутіше почувається на танцполі?
