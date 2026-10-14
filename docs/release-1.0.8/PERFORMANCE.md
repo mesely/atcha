@@ -10,19 +10,26 @@ Postgres 15 (Docker) with a synthetic busy couple (120 activities, 720
 messages), not from production (a production timing query was not allowed from
 this session).
 
-## Cold start (profile, authenticated, warm disk)
+## Cold start (profile, authenticated, warm disk) — the 1.0.7 code
 
-| Metric | Before (1.0.7 code) | After |
-|---|---|---|
-| `am start -W` TotalTime (splash window up) | 2.2 – 2.9 s (5 runs) | see below |
-| First Flutter frame with content | ≈ 4.2 s (screen capture every 0.3 s) | see below |
-| Bugün cards on screen | ≈ 5.4 s (5 runs: 5.36 – 6.13 s, ± 0.5 s polling) | see below |
-| Memory (PSS, after sign-in and Bugün) | 163 MB total (Java 12 MB, native 40 MB, code 31 MB) | see below |
+| Metric | Measured |
+|---|---|
+| `am start -W` TotalTime (splash window up) | 2.2 – 2.9 s (5 runs) |
+| First Flutter frame with content | ≈ 4.2 s (screen capture every 0.3 s) |
+| Bugün cards on screen | ≈ 5.4 s (5 runs: 5.36 – 6.13 s, ± 0.5 s polling) |
+| Memory (PSS, after sign-in and Bugün) | 163 MB total (Java 12 MB, native 40 MB, code 31 MB) |
 
 The 1.0.7 notes measured the same emulator at 3.3 – 5.5 s; the numbers agree.
 `Supabase.initialize` does not wait for the network (the stored session is set
 at once), so the time before the first frame is the platform start plus the
 Dart isolate, not a request.
+
+**After the 1.0.8 fixes: not re-measured on the emulator.** The Mac's disk
+filled up twice during the second profile build (Gradle could not write its
+transform cache) and the emulator froze; I stopped it rather than report a
+number from a broken run. The effect of the two request fixes is shown by two
+regression tests instead, which fail on the 1.0.7 code and pass now (below).
+No frame-time claim is made for 1.0.8.
 
 ## What the first seconds ask the server (Kong access log, one cold start)
 
@@ -50,7 +57,12 @@ and a profile `PATCH` (time zone). Two of them were pure repeats:
    has a fallback (cosmetic, but it removes a layout jump when a round could not
    be prepared).
 
-Measured after: see "After" column above and the request list below.
+Evidence for 1 and 2: `test/features/home_widget/startup_requests_test.dart`
+counts the requests. On the 1.0.7 code it fails (`my_entitlement` 2 instead of 1
+after a session refresh; `weekly_overview` 1 instead of 0 while starting); on the
+1.0.8 code it passes. Expected at start: 15 requests → 12 (`my_entitlement` 2→1,
+`weekly_overview` 3→1 inside the first seconds, the third being Today's payload
+change which now lands after the quiet period).
 
 ## Conversation history (`discussion_history`, reference 139 – 171 ms in production)
 
