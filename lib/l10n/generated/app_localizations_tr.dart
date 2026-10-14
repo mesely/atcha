@@ -5163,4 +5163,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Giriş yap';
+
+  @override
+  String get todayQuizTagline => 'Küçük keşifler';
+
+  @override
+  String get todayGameTagline => 'İçinden geleni seç';
 }

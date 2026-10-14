@@ -5400,4 +5400,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Увійти';
+
+  @override
+  String get todayQuizTagline => 'Маленькі відкриття';
+
+  @override
+  String get todayGameTagline => 'Слухай серце';
 }

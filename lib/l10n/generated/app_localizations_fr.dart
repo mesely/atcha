@@ -5347,4 +5347,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Se connecter';
+
+  @override
+  String get todayQuizTagline => 'Petites découvertes';
+
+  @override
+  String get todayGameTagline => 'Suis ton cœur';
 }

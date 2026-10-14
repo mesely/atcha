@@ -1395,5 +1395,7 @@
   "authReviewTitle": "Acceso de revisión de la tienda",
   "authReviewBody": "Solo para las dos cuentas de demostración de los revisores. Introduce la contraseña de revisión para {email}.",
   "authReviewPassphrase": "Contraseña de revisión",
-  "authReviewContinue": "Entrar"
+  "authReviewContinue": "Entrar",
+  "todayQuizTagline": "Pequeños descubrimientos",
+  "todayGameTagline": "Sigue tu corazón"
 }

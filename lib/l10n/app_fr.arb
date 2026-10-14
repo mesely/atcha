@@ -1395,5 +1395,7 @@
   "authReviewTitle": "Connexion pour l’examen du magasin",
   "authReviewBody": "Réservé aux deux comptes de démonstration des examinateurs. Saisis la phrase secrète d’examen pour {email}.",
   "authReviewPassphrase": "Phrase secrète d’examen",
-  "authReviewContinue": "Se connecter"
+  "authReviewContinue": "Se connecter",
+  "todayQuizTagline": "Petites découvertes",
+  "todayGameTagline": "Suis ton cœur"
 }

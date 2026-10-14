@@ -211,7 +211,6 @@ final widgetSyncProvider = Provider<void>((ref) {
     ..listen(todayControllerProvider, (_, _) => update())
     ..listen(inboxProvider, (_, _) => update())
     ..listen(themeChoiceProvider, (_, _) => update())
-    ..listen(weeklyOverviewProvider, (_, _) => update())
     ..listen(usCoupleClockProvider, (_, _) => update())
     ..listen(widgetShowNamesProvider, (_, _) => update())
     ..listen(widgetFocusProvider, (_, _) => update())
@@ -219,6 +218,15 @@ final widgetSyncProvider = Provider<void>((ref) {
     // Kept alive here so the widget gets your photos once their links load.
     ..listen(myAvatarImageProvider, (_, _) => update())
     ..listen(partnerAvatarImageProvider, (_, _) => update());
+  // The week's numbers only matter to the widget snapshot (Biz asks for them
+  // itself), so reading them waits until the app has started: Today's own
+  // request goes first, and the week costs one request less at start.
+  final weekTimer = Timer(_startupQuiet, () {
+    if (!ref.mounted) return;
+    ref.listen(weeklyOverviewProvider, (_, _) => update());
+    update();
+  });
+  ref.onDispose(weekTimer.cancel);
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     // A widget added while the app was in the background gets its pictures
     // the next time the app comes forward.

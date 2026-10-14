@@ -5338,6 +5338,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Entrar';
+
+  @override
+  String get todayQuizTagline => 'Pequenas descobertas';
+
+  @override
+  String get todayGameTagline => 'Vá pelo coração';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

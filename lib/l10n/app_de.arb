@@ -1395,5 +1395,7 @@
   "authReviewTitle": "Anmeldung für Store-Prüfer",
   "authReviewBody": "Nur für die beiden Demokonten der Store-Prüfer. Gib die Prüf-Passphrase für {email} ein.",
   "authReviewPassphrase": "Prüf-Passphrase",
-  "authReviewContinue": "Anmelden"
+  "authReviewContinue": "Anmelden",
+  "todayQuizTagline": "Kleine Entdeckungen",
+  "todayGameTagline": "Hör auf dein Herz"
 }
