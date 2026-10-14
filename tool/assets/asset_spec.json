@@ -1979,6 +1979,258 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/today/topic_intimacy_sun.webp"
+  },
+  {
+   "id": 139,
+   "twin": 140,
+   "key": "duel_film_gecesi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_film_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_film_gecesi_red.webp"
+  },
+  {
+   "id": 140,
+   "twin": 139,
+   "key": "duel_film_gecesi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_film_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_film_gecesi_sun.webp"
+  },
+  {
+   "id": 141,
+   "twin": 142,
+   "key": "duel_dizi_maratonu",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_dizi_maratonu",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dizi_maratonu_red.webp"
+  },
+  {
+   "id": 142,
+   "twin": 141,
+   "key": "duel_dizi_maratonu",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_dizi_maratonu",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dizi_maratonu_sun.webp"
+  },
+  {
+   "id": 143,
+   "twin": 144,
+   "key": "duel_netflix_gecesi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_netflix_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_netflix_gecesi_red.webp"
+  },
+  {
+   "id": 144,
+   "twin": 143,
+   "key": "duel_netflix_gecesi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_netflix_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_netflix_gecesi_sun.webp"
+  },
+  {
+   "id": 145,
+   "twin": 146,
+   "key": "duel_cizgi_film",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_cizgi_film",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_cizgi_film_red.webp"
+  },
+  {
+   "id": 146,
+   "twin": 145,
+   "key": "duel_cizgi_film",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_cizgi_film",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_cizgi_film_sun.webp"
+  },
+  {
+   "id": 147,
+   "twin": 148,
+   "key": "duel_konser",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_konser",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_konser_red.webp"
+  },
+  {
+   "id": 148,
+   "twin": 147,
+   "key": "duel_konser",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_konser",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_konser_sun.webp"
+  },
+  {
+   "id": 149,
+   "twin": 150,
+   "key": "duel_hafta_sonu_sehri",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_hafta_sonu_sehri",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hafta_sonu_sehri_red.webp"
+  },
+  {
+   "id": 150,
+   "twin": 149,
+   "key": "duel_hafta_sonu_sehri",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_hafta_sonu_sehri",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hafta_sonu_sehri_sun.webp"
+  },
+  {
+   "id": 151,
+   "twin": 152,
+   "key": "duel_hayal_tatil",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_hayal_tatil",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hayal_tatil_red.webp"
+  },
+  {
+   "id": 152,
+   "twin": 151,
+   "key": "duel_hayal_tatil",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_hayal_tatil",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hayal_tatil_sun.webp"
+  },
+  {
+   "id": 153,
+   "twin": 154,
+   "key": "duel_birlikte_etkinlik",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_birlikte_etkinlik",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_birlikte_etkinlik_red.webp"
+  },
+  {
+   "id": 154,
+   "twin": 153,
+   "key": "duel_birlikte_etkinlik",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_birlikte_etkinlik",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_birlikte_etkinlik_sun.webp"
+  },
+  {
+   "id": 155,
+   "twin": 156,
+   "key": "duel_dunya_yemegi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_dunya_yemegi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dunya_yemegi_red.webp"
+  },
+  {
+   "id": 156,
+   "twin": 155,
+   "key": "duel_dunya_yemegi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_dunya_yemegi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dunya_yemegi_sun.webp"
   }
  ]
 }

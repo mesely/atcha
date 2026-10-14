@@ -18,9 +18,12 @@ import 'duel_data.dart';
 
 /// The duel's own art: two glass forms facing each other (BORDO / GÜNEŞ).
 class DuelArt extends StatelessWidget {
-  const DuelArt({super.key, this.size = 56, this.wide = false});
+  const DuelArt({super.key, this.size = 56, this.wide = false, this.topicId});
 
   final double size;
+
+  /// The topic's own scene when it has one (the newer topics).
+  final String? topicId;
 
   /// The whole scene (two sides and the shared trophy) at [size] high,
   /// in a soft glass frame; otherwise a square crop on the trophy.
@@ -29,7 +32,8 @@ class DuelArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final variant = context.colors.variant;
-    final asset = AtchaArtwork.gameDuel.assetFor(variant);
+    final asset = (AtchaArtwork.forDuelTopic(topicId) ?? AtchaArtwork.gameDuel)
+        .assetFor(variant);
     Widget fallback(BuildContext context) => ObjectGlyph(
       AtchaObject.balanceScale,
       size: size,
@@ -238,7 +242,7 @@ class _DuelScreenState extends ConsumerState<DuelScreen> {
     return AtchaPage(
       notice: _notice,
       children: [
-        const DuelArt(size: 112, wide: true),
+        DuelArt(size: 112, wide: true, topicId: m.topicId),
         const SizedBox(height: AtchaSpace.lg),
         Row(
           children: [
@@ -953,10 +957,10 @@ class DuelEntry extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(
-                    key: ValueKey('duel-entry-art'),
+                  SizedBox(
+                    key: const ValueKey('duel-entry-art'),
                     height: 104,
-                    child: _DuelScene(),
+                    child: _DuelScene(topicId: m.topicId),
                   ),
                   const SizedBox(height: AtchaSpace.sm),
                   Text(
@@ -981,11 +985,15 @@ class DuelEntry extends ConsumerWidget {
 
 /// The duel's full scene (both sides and the trophy), unframed.
 class _DuelScene extends StatelessWidget {
-  const _DuelScene();
+  const _DuelScene({this.topicId});
+
+  final String? topicId;
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    AtchaArtwork.gameDuel.assetFor(context.colors.variant),
+    (AtchaArtwork.forDuelTopic(topicId) ?? AtchaArtwork.gameDuel).assetFor(
+      context.colors.variant,
+    ),
     fit: BoxFit.contain,
     gaplessPlayback: true,
     excludeFromSemantics: true,

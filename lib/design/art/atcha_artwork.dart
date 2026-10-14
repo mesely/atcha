@@ -101,7 +101,17 @@ enum AtchaArtwork {
   yearInReview(131, AtchaArtworkCategory.us, 'year_in_review'),
   capsuleSealed(133, AtchaArtworkCategory.us, 'capsule_sealed'),
   capsuleOpened(135, AtchaArtworkCategory.us, 'capsule_opened'),
-  topicIntimacy(137, AtchaArtworkCategory.today, 'topic_intimacy');
+  topicIntimacy(137, AtchaArtworkCategory.today, 'topic_intimacy'),
+  // The new duel topics, one scene each.
+  duelFilm(139, AtchaArtworkCategory.games, 'duel_film_gecesi'),
+  duelSeries(141, AtchaArtworkCategory.games, 'duel_dizi_maratonu'),
+  duelStreaming(143, AtchaArtworkCategory.games, 'duel_netflix_gecesi'),
+  duelAnimation(145, AtchaArtworkCategory.games, 'duel_cizgi_film'),
+  duelConcert(147, AtchaArtworkCategory.games, 'duel_konser'),
+  duelGetaway(149, AtchaArtworkCategory.games, 'duel_hafta_sonu_sehri'),
+  duelHoliday(151, AtchaArtworkCategory.games, 'duel_hayal_tatil'),
+  duelActivity(153, AtchaArtworkCategory.games, 'duel_birlikte_etkinlik'),
+  duelDinner(155, AtchaArtworkCategory.games, 'duel_dunya_yemegi');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -142,6 +152,20 @@ enum AtchaArtwork {
   /// Whether this concept's art has been built for [variant].
   bool isBuilt(AtchaThemeVariant variant) =>
       atchaArtworkSizes.containsKey(assetFor(variant));
+
+  /// The scene of a duel topic; null for the older topics (the duel's own art).
+  static AtchaArtwork? forDuelTopic(String? id) => switch (id) {
+    'film_gecesi' => duelFilm,
+    'dizi_maratonu' => duelSeries,
+    'netflix_gecesi' => duelStreaming,
+    'cizgi_film' => duelAnimation,
+    'konser' => duelConcert,
+    'hafta_sonu_sehri' => duelGetaway,
+    'hayal_tatil' => duelHoliday,
+    'birlikte_etkinlik' => duelActivity,
+    'dunya_yemegi' => duelDinner,
+    _ => null,
+  };
 
   /// A guide's art, by its catalog art key (`coffee`, `moon`, …): one of the
   /// bespoke concepts, never the emoji-like 3D objects.
