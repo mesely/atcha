@@ -380,14 +380,19 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         const SizedBox(height: AtchaSpace.x2l),
         SectionHeader(title: l10n.premiumFeaturesTitle),
         const SizedBox(height: AtchaSpace.md),
-        PremiumFeatureShelf(features: premiumFeatures(context)),
-        const SizedBox(height: AtchaSpace.x2l),
-        SectionHeader(title: l10n.premiumFreeTitle),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          l10n.premiumFreeList,
-          key: const ValueKey('premium_always_free'),
-          style: type.subhead.copyWith(color: colors.textSecondary),
+        PremiumPlusList(features: premiumFeatures(context)),
+        const SizedBox(height: AtchaSpace.xl),
+        PremiumFreeCard(
+          title: l10n.premiumFreeTitle,
+          items: [
+            l10n.premiumFreeToday,
+            l10n.premiumFreeWeekly,
+            l10n.premiumFreeTalk,
+            l10n.premiumFreeMemories,
+            l10n.premiumFreeDays,
+            l10n.premiumFreeUs,
+            l10n.premiumFreeYou,
+          ],
         ),
         const SizedBox(height: AtchaSpace.x2l),
         if (!storeDown) ...[

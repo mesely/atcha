@@ -1435,7 +1435,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Anılar ve Konuş hep ücretsiz. Atcha+ Bugün\'ün üç deneyimini ve Keşfet\'in tamamını ikinize birden açar.';
+      'Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Bugün’ün üç deneyimini ve Keşfet’in tamamını ikinize birden açar.';
 
   @override
   String get premiumPlansTitle => 'Planını seç';
@@ -3262,7 +3262,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Her gün Bugün\'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma';
+      'Her gün Bugün’den bir deneyim · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3482,7 +3482,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumFeatExplore => 'Keşfet\'in tamamı';
 
   @override
-  String get premiumFeatExploreDetail => 'Tüm oyunlar, quizler ve yolculuklar';
+  String get premiumFeatExploreDetail =>
+      'Tüm oyunlar, quizler ve yolculuklar; kendi sorularınız ve özel paketler';
 
   @override
   String get premiumFeatNew => 'Yeni Atcha+ içerikleri';
@@ -5121,4 +5122,28 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.';
+
+  @override
+  String get premiumFreeToday =>
+      'Bugün’den her gün bir deneyim: soru, quiz ya da oyun';
+
+  @override
+  String get premiumFreeWeekly =>
+      'Haftanın oyunu: düello, tahmin ve açık artırma';
+
+  @override
+  String get premiumFreeTalk => 'Konuş ve bütün sohbetleriniz';
+
+  @override
+  String get premiumFreeMemories => 'Anılar ve fotoğraflar, Geçen yıl bugün';
+
+  @override
+  String get premiumFreeDays => 'Önemli günler ve planlarınız';
+
+  @override
+  String get premiumFreeUs => 'Bizim yılımız ve Zaman kapsülü';
+
+  @override
+  String get premiumFreeYou =>
+      'Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma';
 }

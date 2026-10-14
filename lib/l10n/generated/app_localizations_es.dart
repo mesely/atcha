@@ -1463,7 +1463,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Recuerdos y Hablar son siempre gratis. Atcha+ abre las tres experiencias de Hoy y todo Explorar para los dos.';
+      'Recuerdos, Charla y el juego de la semana son siempre gratis. Atcha+ abre las tres experiencias de Hoy y todo Explorar para los dos.';
 
   @override
   String get premiumPlansTitle => 'Elige un plan';
@@ -3317,7 +3317,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Una experiencia de Hoy cada día · Hablar y todas sus conversaciones · Recuerdos y fotos · Un día como hoy · Fechas importantes y sus planes · Personalización · Seguridad y ajustes de la cuenta · Exportar tus datos';
+      'Una experiencia de Hoy cada día · El juego de la semana · Charla y todas sus conversaciones · Recuerdos y fotos · Tal día como hoy · Días importantes y sus planes · Nuestro año y la Cápsula del tiempo · Personalización, seguridad y ajustes de cuenta · Exportar tus datos';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3539,7 +3539,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Todos los juegos, quizzes y recorridos, y sus propias preguntas';
+      'Todos los juegos, quizzes y viajes, tus propias preguntas y los packs especiales';
 
   @override
   String get premiumFeatNew => 'Nuevo contenido de Atcha+';
@@ -5284,4 +5284,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Los dos lo activaron. El pack aparece en Explorar y Hoy; si lo desactivas, desaparece al instante.';
+
+  @override
+  String get premiumFreeToday =>
+      'Una experiencia de Hoy cada día: pregunta, quiz o juego';
+
+  @override
+  String get premiumFreeWeekly =>
+      'El juego de la semana: duelo, adivinar y subasta';
+
+  @override
+  String get premiumFreeTalk => 'Charla y todas sus conversaciones';
+
+  @override
+  String get premiumFreeMemories => 'Recuerdos y fotos, Tal día como hoy';
+
+  @override
+  String get premiumFreeDays => 'Días importantes y sus planes';
+
+  @override
+  String get premiumFreeUs => 'Nuestro año y la Cápsula del tiempo';
+
+  @override
+  String get premiumFreeYou =>
+      'Personalización, seguridad, ajustes de cuenta y exportar tus datos';
 }

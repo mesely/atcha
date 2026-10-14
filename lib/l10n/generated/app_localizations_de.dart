@@ -1472,7 +1472,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Erinnerungen und Reden sind immer kostenlos. Atcha+ öffnet alle drei Erlebnisse von Heute und ganz Entdecken für euch beide.';
+      'Erinnerungen, Gespräche und das Wochenspiel bleiben immer kostenlos. Atcha+ öffnet alle drei Erlebnisse von Heute und ganz Entdecken für euch beide.';
 
   @override
   String get premiumPlansTitle => 'Wähle einen Plan';
@@ -3336,7 +3336,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Jeden Tag ein Erlebnis aus Heute · Reden und alle eure Gespräche · Erinnerungen und Fotos · An diesem Tag · Wichtige Tage und eure Pläne · Personalisierung · Sicherheit und Kontoeinstellungen · Export deiner Daten';
+      'Jeden Tag ein Erlebnis aus Heute · Das Wochenspiel · Gespräche und alle Unterhaltungen · Erinnerungen und Fotos · An diesem Tag · Wichtige Tage und eure Pläne · Unser Jahr und die Zeitkapsel · Personalisierung, Sicherheit und Kontoeinstellungen · Datenexport';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3558,7 +3558,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Alle Spiele, Quizze und Wege, dazu eure eigenen Fragen';
+      'Alle Spiele, Quizze und Reisen, eigene Fragen und die besonderen Pakete';
 
   @override
   String get premiumFeatNew => 'Neue Atcha+-Inhalte';
@@ -5308,4 +5308,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Ihr habt es beide eingeschaltet. Das Paket erscheint in Entdecken und Heute; schaltest du es aus, verschwindet es sofort.';
+
+  @override
+  String get premiumFreeToday =>
+      'Jeden Tag ein Erlebnis aus Heute: Frage, Quiz oder Spiel';
+
+  @override
+  String get premiumFreeWeekly => 'Das Wochenspiel: Duell, Raten und Auktion';
+
+  @override
+  String get premiumFreeTalk => 'Gespräche und alle eure Unterhaltungen';
+
+  @override
+  String get premiumFreeMemories => 'Erinnerungen und Fotos, An diesem Tag';
+
+  @override
+  String get premiumFreeDays => 'Wichtige Tage und eure Pläne';
+
+  @override
+  String get premiumFreeUs => 'Unser Jahr und die Zeitkapsel';
+
+  @override
+  String get premiumFreeYou =>
+      'Personalisierung, Sicherheit, Kontoeinstellungen und Datenexport';
 }

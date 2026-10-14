@@ -1499,7 +1499,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Спогади й Розмова завжди безкоштовні. Atcha+ відкриває всі три активності «Сьогодні» і весь розділ «Відкривати» для вас обох.';
+      'Спогади, розмови й гра тижня завжди безкоштовні. Atcha+ відкриває всі три речі в «Сьогодні» та весь розділ «Відкрити» для вас обох.';
 
   @override
   String get premiumPlansTitle => 'Обери план';
@@ -3382,7 +3382,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Щодня одна активність із «Сьогодні» · Розмова й усі ваші бесіди · Спогади й фото · Цього ж дня · Важливі дати й ваші плани · Персоналізація · Безпека й налаштування облікового запису · Експорт твоїх даних';
+      'Щодня одна річ із «Сьогодні» · Гра тижня · Розмови та всі діалоги · Спогади й фото · «Цього дня» · Важливі дні та плани · Наш рік і Капсула часу · Персоналізація, безпека й налаштування акаунта · Експорт даних';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3607,7 +3607,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Усі ігри, квізи й мандрівки, а також ваші власні питання';
+      'Усі ігри, вікторини й подорожі, власні запитання та особливі пакети';
 
   @override
   String get premiumFeatNew => 'Новий вміст Atcha+';
@@ -5360,4 +5360,27 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Ви обоє це ввімкнули. Пакет з’являється в «Відкрити» та «Сьогодні»; вимкни — і він одразу зникне.';
+
+  @override
+  String get premiumFreeToday =>
+      'Щодня одна річ із «Сьогодні»: запитання, вікторина або гра';
+
+  @override
+  String get premiumFreeWeekly => 'Гра тижня: дуель, вгадайка й аукціон';
+
+  @override
+  String get premiumFreeTalk => 'Розмови та всі ваші діалоги';
+
+  @override
+  String get premiumFreeMemories => 'Спогади й фото, «Цього дня»';
+
+  @override
+  String get premiumFreeDays => 'Важливі дні та ваші плани';
+
+  @override
+  String get premiumFreeUs => 'Наш рік і Капсула часу';
+
+  @override
+  String get premiumFreeYou =>
+      'Персоналізація, безпека, налаштування акаунта й експорт даних';
 }

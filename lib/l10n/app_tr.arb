@@ -857,7 +857,7 @@
   },
   "premiumEyebrow": "Atcha+",
   "premiumTitle": "Birlikte daha fazlası.",
-  "premiumLead": "Anılar ve Konuş hep ücretsiz. Atcha+ Bugün'ün üç deneyimini ve Keşfet'in tamamını ikinize birden açar.",
+  "premiumLead": "Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Bugün’ün üç deneyimini ve Keşfet’in tamamını ikinize birden açar.",
   "premiumPlansTitle": "Planını seç",
   "premiumMonthly": "Aylık",
   "premiumYearly": "Yıllık",
@@ -1883,7 +1883,7 @@
   "safetyProfessional": "Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.",
   "safetyQuickExit": "Hızlı çık",
   "premiumFreeTitle": "Hep ücretsiz kalanlar",
-  "premiumFreeList": "Her gün Bugün'den bir deneyim · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Kişiselleştirme · Güvenlik ve hesap ayarları · Verilerini dışa aktarma",
+  "premiumFreeList": "Her gün Bugün’den bir deneyim · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma",
   "premiumYearlyRenewal": "Toplam {price}, yılda bir kez. Bugün başlarsan {date} tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.",
   "@premiumYearlyRenewal": {
     "placeholders": {
@@ -2047,7 +2047,7 @@
   "premiumFeatToday": "Bugün'ün üç deneyimi",
   "premiumFeatTodayDetail": "Soru, quiz ve oyun; her gün üçü de",
   "premiumFeatExplore": "Keşfet'in tamamı",
-  "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve yolculuklar",
+  "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve yolculuklar; kendi sorularınız ve özel paketler",
   "premiumFeatNew": "Yeni Atcha+ içerikleri",
   "premiumFeatNewDetail": "Yeni konular ve yolculuklar geldikçe",
   "atchaPlus": "Atcha+",
@@ -3326,5 +3326,12 @@
   "settingsIntimate": "Yakınlık paketi (18+)",
   "settingsIntimateDetail": "Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.",
   "settingsIntimateWaiting": "Senin tarafın açık. Paket, partnerin de açtığında görünür.",
-  "settingsIntimateMutual": "İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar."
+  "settingsIntimateMutual": "İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.",
+  "premiumFreeToday": "Bugün’den her gün bir deneyim: soru, quiz ya da oyun",
+  "premiumFreeWeekly": "Haftanın oyunu: düello, tahmin ve açık artırma",
+  "premiumFreeTalk": "Konuş ve bütün sohbetleriniz",
+  "premiumFreeMemories": "Anılar ve fotoğraflar, Geçen yıl bugün",
+  "premiumFreeDays": "Önemli günler ve planlarınız",
+  "premiumFreeUs": "Bizim yılımız ve Zaman kapsülü",
+  "premiumFreeYou": "Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma"
 }

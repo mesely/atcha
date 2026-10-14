@@ -1462,7 +1462,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumLead =>
-      'Souvenirs et Parler sont toujours gratuits. Atcha+ débloque les trois expériences d’Aujourd’hui et tout Explorer pour vous deux.';
+      'Souvenirs, Discussion et le jeu de la semaine restent gratuits. Atcha+ ouvre les trois expériences d’Aujourd’hui et tout Explorer pour vous deux.';
 
   @override
   String get premiumPlansTitle => 'Choisis une offre';
@@ -3327,7 +3327,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumFreeList =>
-      'Une expérience d’Aujourd’hui chaque jour · Parler et toutes vos discussions · Souvenirs et photos · Jour pour jour · Dates importantes et vos projets · Personnalisation · Sécurité et réglages du compte · Export de tes données';
+      'Une expérience d’Aujourd’hui chaque jour · Le jeu de la semaine · Discussion et toutes vos conversations · Souvenirs et photos · Il y a un an · Jours importants et vos plans · Notre année et la Capsule temporelle · Personnalisation, sécurité et réglages du compte · Export de tes données';
 
   @override
   String premiumYearlyRenewal(String price, String date) {
@@ -3550,7 +3550,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumFeatExploreDetail =>
-      'Tous les jeux, quiz et parcours, et vos propres questions';
+      'Tous les jeux, quiz et parcours, tes propres questions et les packs spéciaux';
 
   @override
   String get premiumFeatNew => 'Nouveaux contenus Atcha+';
@@ -5306,4 +5306,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Vous l’avez activé tous les deux. Le pack apparaît dans Explorer et Aujourd’hui ; désactive-le et il disparaît aussitôt.';
+
+  @override
+  String get premiumFreeToday =>
+      'Une expérience d’Aujourd’hui chaque jour : question, quiz ou jeu';
+
+  @override
+  String get premiumFreeWeekly =>
+      'Le jeu de la semaine : duel, devinettes et enchères';
+
+  @override
+  String get premiumFreeTalk => 'Discussion et toutes vos conversations';
+
+  @override
+  String get premiumFreeMemories => 'Souvenirs et photos, Il y a un an';
+
+  @override
+  String get premiumFreeDays => 'Jours importants et vos plans';
+
+  @override
+  String get premiumFreeUs => 'Notre année et la Capsule temporelle';
+
+  @override
+  String get premiumFreeYou =>
+      'Personnalisation, sécurité, réglages du compte et export de tes données';
 }
