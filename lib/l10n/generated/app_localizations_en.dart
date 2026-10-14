@@ -5309,4 +5309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayGameTagline => 'Go with your heart';
+
+  @override
+  String get todaySummaryBrowse => 'Here\'s today\'s lineup.';
 }

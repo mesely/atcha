@@ -1397,5 +1397,6 @@
   "authReviewPassphrase": "Prüf-Passphrase",
   "authReviewContinue": "Anmelden",
   "todayQuizTagline": "Kleine Entdeckungen",
-  "todayGameTagline": "Hör auf dein Herz"
+  "todayGameTagline": "Hör auf dein Herz",
+  "todaySummaryBrowse": "Das steht heute an."
 }

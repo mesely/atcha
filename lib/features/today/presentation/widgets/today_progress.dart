@@ -67,13 +67,16 @@ class TodayProgressLabel extends StatelessWidget {
   final bool complete;
   @override
   Widget build(BuildContext context) {
-    final text = todaySummary(
-      steps,
-      language: Localizations.localeOf(context).toLanguageTag(),
-      partnerName: partnerName,
-      complete: complete,
-    );
-    if (text == null) return const SizedBox.shrink();
+    // When a round could not be prepared (or no sentence fits the day), the
+    // line still says something kind instead of leaving the row empty.
+    final text =
+        todaySummary(
+          steps,
+          language: Localizations.localeOf(context).toLanguageTag(),
+          partnerName: partnerName,
+          complete: complete,
+        ) ??
+        context.l10n.todaySummaryBrowse;
     return Text(
       text,
       key: const ValueKey('today-summary'),

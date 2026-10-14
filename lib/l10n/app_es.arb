@@ -1397,5 +1397,6 @@
   "authReviewPassphrase": "Contraseña de revisión",
   "authReviewContinue": "Entrar",
   "todayQuizTagline": "Pequeños descubrimientos",
-  "todayGameTagline": "Sigue tu corazón"
+  "todayGameTagline": "Sigue tu corazón",
+  "todaySummaryBrowse": "Esto es lo de hoy."
 }

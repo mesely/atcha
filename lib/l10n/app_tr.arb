@@ -3347,5 +3347,6 @@
   "authReviewPassphrase": "İnceleme parolası",
   "authReviewContinue": "Giriş yap",
   "todayQuizTagline": "Küçük keşifler",
-  "todayGameTagline": "İçinden geleni seç"
+  "todayGameTagline": "İçinden geleni seç",
+  "todaySummaryBrowse": "Bugünün listesi burada."
 }
