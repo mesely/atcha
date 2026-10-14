@@ -5031,6 +5031,257 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get failureOverBudget => 'O que você escolheu passa do orçamento.';
+
+  @override
+  String get capsuleEyebrow => 'Para vocês dois';
+
+  @override
+  String get capsuleTitle => 'Cápsula do tempo';
+
+  @override
+  String get capsuleLead =>
+      'Uma carta para vocês no futuro: até 1.000 caracteres e uma foto. Depois de selada, ninguém pode ler, nem vocês. Quando chegar o dia, vocês abrem juntos e ela vira uma memória.';
+
+  @override
+  String get capsuleWrite => 'Preparar uma cápsula';
+
+  @override
+  String get capsuleBodyLabel => 'Para vocês no futuro';
+
+  @override
+  String get capsuleBodyHint =>
+      'O que você gostaria que tivesse acontecido quando ler isto?';
+
+  @override
+  String get capsulePhotoAdd => 'Adicionar uma foto (opcional)';
+
+  @override
+  String get capsulePhotoRemove => 'Remover a foto';
+
+  @override
+  String get capsuleOpensLabel => 'Quando deve abrir?';
+
+  @override
+  String capsulePresetMonths(int n) {
+    return 'Daqui a $n meses';
+  }
+
+  @override
+  String get capsulePresetYear => 'Daqui a 1 ano';
+
+  @override
+  String get capsulePresetAnniversary => 'No nosso aniversário';
+
+  @override
+  String get capsulePresetPick => 'Escolher data';
+
+  @override
+  String get capsuleDatePickerTitle => 'Data de abertura';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Abre em $date';
+  }
+
+  @override
+  String get capsuleSealButton => 'Selar';
+
+  @override
+  String get capsuleSealConfirmTitle => 'Selar esta cápsula?';
+
+  @override
+  String capsuleSealConfirmBody(String date) {
+    return 'Ninguém poderá ler até $date, nem você. Depois de selada, não pode ser editada, só apagada.';
+  }
+
+  @override
+  String get capsuleSealed => 'Selada';
+
+  @override
+  String capsuleDaysLeft(int n) {
+    return 'Faltam $n dias';
+  }
+
+  @override
+  String get capsuleHasPhoto => 'tem uma foto';
+
+  @override
+  String capsulePartnerSealed(String name, String date) {
+    return '$name também selou uma cápsula. Abre em $date';
+  }
+
+  @override
+  String capsulePartnerReady(String name) {
+    return 'A cápsula de $name abre hoje.';
+  }
+
+  @override
+  String get capsuleReadyTitle => 'Pronta para abrir';
+
+  @override
+  String get capsuleReadyBody => 'Chegou o dia da sua cápsula. Abram juntos.';
+
+  @override
+  String get capsuleOpenMine => 'Abrir minha cápsula';
+
+  @override
+  String capsuleOpenPartner(String name) {
+    return 'Abrir a cápsula de $name';
+  }
+
+  @override
+  String get capsuleDelete => 'Apagar a cápsula';
+
+  @override
+  String get capsuleDeleteConfirmTitle => 'Apagar esta cápsula?';
+
+  @override
+  String get capsuleDeleteConfirmBody =>
+      'O que está dentro é apagado para sempre. Não dá para desfazer.';
+
+  @override
+  String get capsuleOpenedTitle => 'Cápsulas abertas';
+
+  @override
+  String get capsuleOpenedMine => 'Sua cápsula';
+
+  @override
+  String capsuleOpenedPartner(String name) {
+    return 'A cápsula de $name';
+  }
+
+  @override
+  String get capsuleOpenedDetail => 'Nas Memórias';
+
+  @override
+  String get capsuleMemoryTitle => 'Cápsula do tempo';
+
+  @override
+  String get bizCapsuleTitle => 'Cápsula do tempo';
+
+  @override
+  String get bizCapsuleDetail => 'Uma carta para vocês no futuro';
+
+  @override
+  String bizCapsuleSealedDetail(int n) {
+    return 'Selada · faltam $n dias';
+  }
+
+  @override
+  String get bizCapsuleReadyDetail => 'Pronta para abrir';
+
+  @override
+  String get inboxCapsule => 'A cápsula do tempo de vocês abre hoje.';
+
+  @override
+  String get failureCapsuleExists => 'Você já tem uma cápsula selada.';
+
+  @override
+  String get yearTitle => 'Nosso ano';
+
+  @override
+  String get yearEyebrow => 'O resumo do ano';
+
+  @override
+  String yearHeading(int year) {
+    return 'Nosso $year';
+  }
+
+  @override
+  String get yearEmpty =>
+      'Ainda não há nada deste ano para mostrar. Vai se formando conforme vocês respondem e jogam.';
+
+  @override
+  String yearDaysTogether(int n) {
+    return '$n dias juntos';
+  }
+
+  @override
+  String yearDaysThisYear(int n) {
+    return '$n deles neste ano';
+  }
+
+  @override
+  String get yearAnswersEyebrow => 'Respostas';
+
+  @override
+  String get yearAnswersLine => 'respostas entre vocês dois';
+
+  @override
+  String yearRounds(int n) {
+    return '$n perguntas, quizzes e jogos abertos';
+  }
+
+  @override
+  String get yearGamesEyebrow => 'Jogos';
+
+  @override
+  String yearTopGame(int n) {
+    return 'o mais jogado, $n vezes';
+  }
+
+  @override
+  String yearWeeklyGames(int n) {
+    return '$n jogos semanais concluídos';
+  }
+
+  @override
+  String get yearMemoriesEyebrow => 'Memórias';
+
+  @override
+  String get yearMemoriesLine => 'memórias guardadas';
+
+  @override
+  String yearPhotos(int n) {
+    return 'com $n fotos';
+  }
+
+  @override
+  String get yearRhythmEyebrow => 'O ritmo de vocês';
+
+  @override
+  String get yearStreakLine => 'dias seguidos, a maior sequência de vocês';
+
+  @override
+  String yearActiveDays(int n) {
+    return '$n dias diferentes';
+  }
+
+  @override
+  String yearBusiestDay(String weekday) {
+    return 'principalmente às ${weekday}s';
+  }
+
+  @override
+  String yearBusiestMonth(String month) {
+    return 'mês mais ativo: $month';
+  }
+
+  @override
+  String get yearShare => 'Compartilhar este cartão';
+
+  @override
+  String get yearShareText => 'Nosso ano, com o Atcha HS';
+
+  @override
+  String get yearSharePrivacy =>
+      'A imagem que você compartilha tem só os números deste cartão: sem nomes, respostas nem fotos.';
+
+  @override
+  String get yearToCapsule => 'Deixar uma cápsula para o ano que vem';
+
+  @override
+  String get bizYearTitle => 'Nosso ano';
+
+  @override
+  String bizYearDetail(int year) {
+    return 'O resumo de $year já está pronto';
+  }
+
+  @override
+  String settingsVersion(String version) {
+    return 'Atcha HS $version';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

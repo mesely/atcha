@@ -1,11 +1,16 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/capsule/capsule_data.dart';
+import 'package:atcha/features/capsule/capsule_screen.dart';
 import 'package:atcha/features/duel/duel_data.dart';
+import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/weekly_game/weekly_game_data.dart';
 import 'package:atcha/features/weekly_game/weekly_game_screen.dart';
+import 'package:atcha/features/year/year_data.dart';
+import 'package:atcha/features/year/year_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -206,5 +211,225 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     });
+  }
+
+  for (final theme in [AtchaThemeVariant.red, AtchaThemeVariant.yellow]) {
+    group('1.0.8 capsule and year ${theme.name}', () {
+      testWidgets('capsule: write, seal after a confirmation, delete', (tester) async {
+        final repo = _FakeCapsules();
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              ...await PlayKit().overrides(),
+              capsuleRepositoryProvider.overrideWithValue(repo),
+            ],
+            child: const CapsuleScreen(),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        await preview(tester, 'capsule-empty-${theme.name}');
+        await tester.tap(find.byKey(const ValueKey('capsule-write')));
+        await tester.pump(const Duration(milliseconds: 100));
+        // Nothing can be sealed without words and a date.
+        AtchaButton sealButton() =>
+            tester.widget<AtchaButton>(find.byKey(const ValueKey('capsule-seal')));
+        await reveal(tester, find.byKey(const ValueKey('capsule-seal')));
+        expect(sealButton().onPressed, isNull);
+        await tester.enterText(
+          find.descendant(
+            of: find.byKey(const ValueKey('capsule-body')),
+            matching: find.byType(TextField),
+          ),
+          'Bir yıl sonra bunu birlikte okuyalım.',
+        );
+        await tester.pump();
+        expect(find.text('37 / 1000'), findsOneWidget);
+        await reveal(tester, find.byKey(const ValueKey('capsule-photo')));
+        await preview(tester, 'capsule-write-${theme.name}');
+        final preset = find.textContaining('1 yıl');
+        await reveal(tester, preset);
+        await tester.tap(preset);
+        await tester.pump();
+        expect(find.byKey(const ValueKey('capsule-chosen-date')), findsOneWidget);
+        await reveal(tester, find.byKey(const ValueKey('capsule-seal')));
+        expect(sealButton().onPressed, isNotNull);
+        await tester.tap(find.byKey(const ValueKey('capsule-seal')));
+        await tester.pump(const Duration(milliseconds: 200));
+        // The confirmation says it cannot be edited.
+        expect(find.textContaining('düzenlenemez'), findsOneWidget);
+        await tester.tap(find.text('Mühürle').last);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(repo.sealedBody, 'Bir yıl sonra bunu birlikte okuyalım.');
+        expect(find.byKey(const ValueKey('capsule-mine')), findsOneWidget);
+        expect(find.textContaining('gün kaldı'), findsOneWidget);
+        // The body is not on the screen again: sealed means sealed.
+        expect(find.textContaining('birlikte okuyalım'), findsNothing);
+        await preview(tester, 'capsule-sealed-${theme.name}');
+        await reveal(tester, find.byKey(const ValueKey('capsule-delete')));
+        await tester.tap(find.byKey(const ValueKey('capsule-delete')));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(find.text('Kapsül silinsin mi?'), findsOneWidget);
+        await tester.tap(find.text('Kapsülü sil').last);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(repo.deleted, isTrue);
+        expect(find.byKey(const ValueKey('capsule-mine')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('capsule: the day comes, both can be opened', (tester) async {
+        final repo = _FakeCapsules()
+          ..mine = const CapsuleInfo(id: 'm1', opensOn: null, hasPhoto: false, ready: true, daysLeft: 0)
+          ..partner = const CapsuleInfo(id: 'p1', opensOn: null, hasPhoto: true, ready: true, daysLeft: 0);
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              ...await PlayKit().overrides(),
+              capsuleRepositoryProvider.overrideWithValue(repo),
+            ],
+            child: const CapsuleScreen(),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.byKey(const ValueKey('capsule-open-mine')), findsOneWidget);
+        expect(find.byKey(const ValueKey('capsule-open-partner')), findsOneWidget);
+        await preview(tester, 'capsule-ready-${theme.name}');
+        await tester.tap(find.byKey(const ValueKey('capsule-open-mine')));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(repo.opened, ['m1']);
+        expect(repo.openTitle, 'Zaman kapsülü');
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('year: cards, a share that carries only figures', (tester) async {
+        final sharer = _FakeSharer();
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              ...await PlayKit().overrides(),
+              yearRepositoryProvider.overrideWithValue(_FakeYear()),
+              yearSharerProvider.overrideWithValue(sharer),
+            ],
+            child: const YearScreen(preview: true),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.text('Bizim 2026'), findsOneWidget);
+        expect(find.text('2026'), findsOneWidget);
+        expect(find.text('Birlikte 497 gün'), findsOneWidget);
+        await preview(tester, 'year-cover-${theme.name}');
+        await tester.drag(find.byKey(const ValueKey('year-pages')), const Offset(-500, 0));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.text('1.284'), findsOneWidget);
+        await preview(tester, 'year-answers-${theme.name}');
+        await reveal(tester, find.byKey(const ValueKey('year-share')));
+        await tester.tap(find.byKey(const ValueKey('year-share')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(sharer.png, isNotNull);
+        expect(sharer.png!.length, greaterThan(1000));
+        expect(sharer.text, 'Atcha HS ile bizim yılımız');
+        expect(tester.takeException(), isNull);
+      });
+    });
+  }
+}
+
+class _FakeCapsules implements CapsuleRepository {
+  CapsuleInfo? mine;
+  CapsuleInfo? partner;
+  String? sealedBody;
+  bool deleted = false;
+  final opened = <String>[];
+  String? openTitle;
+
+  CapsuleState _state({String? openedId}) => CapsuleState(
+    today: DateTime(2026, 10, 14),
+    mine: mine,
+    partner: partner,
+    openedId: openedId,
+  );
+
+  @override
+  Future<CapsuleState> state() async => _state();
+
+  @override
+  Future<CapsuleState> seal({
+    required String coupleId,
+    required String body,
+    required DateTime opensOn,
+    ProcessedPhoto? photo,
+  }) async {
+    sealedBody = body;
+    mine = CapsuleInfo(id: 'm1', opensOn: opensOn, hasPhoto: photo != null, ready: false, daysLeft: 365);
+    return _state();
+  }
+
+  @override
+  Future<CapsuleState> delete(String id) async {
+    deleted = true;
+    mine = null;
+    return _state();
+  }
+
+  @override
+  Future<CapsuleState> open(String id, String memoryTitle) async {
+    opened.add(id);
+    openTitle = memoryTitle;
+    return _state();
+  }
+}
+
+class _FakeYear implements YearRepository {
+  @override
+  Future<YearInReview> load({bool preview = false}) async => YearInReview.fromJson(const {
+    'visible': true,
+    'preview': true,
+    'year': 2026,
+    'days_together': 497,
+    'days_this_year': 287,
+    'answers': 1284,
+    'answers_mine': 640,
+    'rounds': 211,
+    'top_games': [
+      {'game': 'who_more', 'n': 18, 'title': {'tr': 'Hangimiz?'}},
+    ],
+    'weekly_games': 3,
+    'memories': 14,
+    'photos': 31,
+    'active_days': 190,
+    'best_streak': 23,
+    'busiest_weekday': 6,
+    'busiest_month': 9,
+  });
+}
+
+class _FakeSharer implements YearSharer {
+  Uint8List? png;
+  String? text;
+
+  @override
+  Future<void> sharePng(String fileName, Uint8List png, String text, {Rect? origin}) async {
+    this.png = png;
+    this.text = text;
   }
 }

@@ -7985,6 +7985,414 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Seçtiklerin bütçeyi aşıyor.'**
   String get failureOverBudget;
+
+  /// No description provided for @capsuleEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için'**
+  String get capsuleEyebrow;
+
+  /// No description provided for @capsuleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman kapsülü'**
+  String get capsuleTitle;
+
+  /// No description provided for @capsuleLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecekteki ikinize bir mektup: en fazla 1.000 karakter ve bir fotoğraf. Mühürlenince kimse, siz bile okuyamaz. Gün gelince birlikte açarsınız ve Anılar’a geçer.'**
+  String get capsuleLead;
+
+  /// No description provided for @capsuleWrite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kapsül hazırla'**
+  String get capsuleWrite;
+
+  /// No description provided for @capsuleBodyLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecekteki sizlere'**
+  String get capsuleBodyLabel;
+
+  /// No description provided for @capsuleBodyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu okurken neler olmuş olsun istersin?'**
+  String get capsuleBodyHint;
+
+  /// No description provided for @capsulePhotoAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle (isteğe bağlı)'**
+  String get capsulePhotoAdd;
+
+  /// No description provided for @capsulePhotoRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get capsulePhotoRemove;
+
+  /// No description provided for @capsuleOpensLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman açılsın?'**
+  String get capsuleOpensLabel;
+
+  /// No description provided for @capsulePresetMonths.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} ay sonra'**
+  String capsulePresetMonths(int n);
+
+  /// No description provided for @capsulePresetYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 yıl sonra'**
+  String get capsulePresetYear;
+
+  /// No description provided for @capsulePresetAnniversary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümümüzde'**
+  String get capsulePresetAnniversary;
+
+  /// No description provided for @capsulePresetPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih seç'**
+  String get capsulePresetPick;
+
+  /// No description provided for @capsuleDatePickerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılış tarihi'**
+  String get capsuleDatePickerTitle;
+
+  /// No description provided for @capsuleOpensOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılış: {date}'**
+  String capsuleOpensOn(String date);
+
+  /// No description provided for @capsuleSealButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürle'**
+  String get capsuleSealButton;
+
+  /// No description provided for @capsuleSealConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsül mühürlensin mi?'**
+  String get capsuleSealConfirmTitle;
+
+  /// No description provided for @capsuleSealConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihine kadar kimse okuyamaz, sen de. Mühürlendikten sonra düzenlenemez; yalnızca silebilirsin.'**
+  String capsuleSealConfirmBody(String date);
+
+  /// No description provided for @capsuleSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürlendi'**
+  String get capsuleSealed;
+
+  /// No description provided for @capsuleDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün kaldı'**
+  String capsuleDaysLeft(int n);
+
+  /// No description provided for @capsuleHasPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'bir fotoğraf var'**
+  String get capsuleHasPhoto;
+
+  /// No description provided for @capsulePartnerSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} de bir kapsül mühürledi. Açılış: {date}'**
+  String capsulePartnerSealed(String name, String date);
+
+  /// No description provided for @capsulePartnerReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kapsülü bugün açılıyor.'**
+  String capsulePartnerReady(String name);
+
+  /// No description provided for @capsuleReadyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılmaya hazır'**
+  String get capsuleReadyTitle;
+
+  /// No description provided for @capsuleReadyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsülünün günü geldi. Birlikte açın.'**
+  String get capsuleReadyBody;
+
+  /// No description provided for @capsuleOpenMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsülümü aç'**
+  String get capsuleOpenMine;
+
+  /// No description provided for @capsuleOpenPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: kapsülü aç'**
+  String capsuleOpenPartner(String name);
+
+  /// No description provided for @capsuleDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsülü sil'**
+  String get capsuleDelete;
+
+  /// No description provided for @capsuleDeleteConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsül silinsin mi?'**
+  String get capsuleDeleteConfirmTitle;
+
+  /// No description provided for @capsuleDeleteConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçindekiler kalıcı olarak silinir. Bu geri alınamaz.'**
+  String get capsuleDeleteConfirmBody;
+
+  /// No description provided for @capsuleOpenedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılmış kapsüller'**
+  String get capsuleOpenedTitle;
+
+  /// No description provided for @capsuleOpenedMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin kapsülün'**
+  String get capsuleOpenedMine;
+
+  /// No description provided for @capsuleOpenedPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kapsülü'**
+  String capsuleOpenedPartner(String name);
+
+  /// No description provided for @capsuleOpenedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar’da'**
+  String get capsuleOpenedDetail;
+
+  /// No description provided for @capsuleMemoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman kapsülü'**
+  String get capsuleMemoryTitle;
+
+  /// No description provided for @bizCapsuleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman kapsülü'**
+  String get bizCapsuleTitle;
+
+  /// No description provided for @bizCapsuleDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecekteki ikinize bir mektup'**
+  String get bizCapsuleDetail;
+
+  /// No description provided for @bizCapsuleSealedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürlü · {n} gün kaldı'**
+  String bizCapsuleSealedDetail(int n);
+
+  /// No description provided for @bizCapsuleReadyDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılmaya hazır'**
+  String get bizCapsuleReadyDetail;
+
+  /// No description provided for @inboxCapsule.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman kapsülünüz bugün açılıyor.'**
+  String get inboxCapsule;
+
+  /// No description provided for @failureCapsuleExists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaten mühürlü bir kapsülün var.'**
+  String get failureCapsuleExists;
+
+  /// No description provided for @yearTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim yılımız'**
+  String get yearTitle;
+
+  /// No description provided for @yearEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılın özeti'**
+  String get yearEyebrow;
+
+  /// No description provided for @yearHeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim {year}'**
+  String yearHeading(int year);
+
+  /// No description provided for @yearEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yıldan gösterilecek bir şey henüz birikmedi. Cevapladıkça ve oynadıkça burada görünür.'**
+  String get yearEmpty;
+
+  /// No description provided for @yearDaysTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte {n} gün'**
+  String yearDaysTogether(int n);
+
+  /// No description provided for @yearDaysThisYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yıl {n} gün birlikte geçti'**
+  String yearDaysThisYear(int n);
+
+  /// No description provided for @yearAnswersEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar'**
+  String get yearAnswersEyebrow;
+
+  /// No description provided for @yearAnswersLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'cevap verdiniz, ikiniz birlikte'**
+  String get yearAnswersLine;
+
+  /// No description provided for @yearRounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} soru, quiz ve oyun açtınız'**
+  String yearRounds(int n);
+
+  /// No description provided for @yearGamesEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get yearGamesEyebrow;
+
+  /// No description provided for @yearTopGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'en çok oynadığınız oyun, {n} kez'**
+  String yearTopGame(int n);
+
+  /// No description provided for @yearWeeklyGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} haftalık oyun tamamladınız'**
+  String yearWeeklyGames(int n);
+
+  /// No description provided for @yearMemoriesEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılar'**
+  String get yearMemoriesEyebrow;
+
+  /// No description provided for @yearMemoriesLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'anı biriktirdiniz'**
+  String get yearMemoriesLine;
+
+  /// No description provided for @yearPhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} fotoğrafla'**
+  String yearPhotos(int n);
+
+  /// No description provided for @yearRhythmEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritminiz'**
+  String get yearRhythmEyebrow;
+
+  /// No description provided for @yearStreakLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün üst üste, en uzun seriniz'**
+  String get yearStreakLine;
+
+  /// No description provided for @yearActiveDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} farklı gün'**
+  String yearActiveDays(int n);
+
+  /// No description provided for @yearBusiestDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'en çok {weekday} günleri'**
+  String yearBusiestDay(String weekday);
+
+  /// No description provided for @yearBusiestMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'en yoğun ay {month}'**
+  String yearBusiestMonth(String month);
+
+  /// No description provided for @yearShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kartı paylaş'**
+  String get yearShare;
+
+  /// No description provided for @yearShareText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha HS ile bizim yılımız'**
+  String get yearShareText;
+
+  /// No description provided for @yearSharePrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşılan görselde yalnızca bu kartın rakamları olur: isim, cevap ya da fotoğraf yok.'**
+  String get yearSharePrivacy;
+
+  /// No description provided for @yearToCapsule.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecek yıla bir kapsül bırak'**
+  String get yearToCapsule;
+
+  /// No description provided for @bizYearTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim yılımız'**
+  String get bizYearTitle;
+
+  /// No description provided for @bizYearDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'{year} özetiniz hazır'**
+  String bizYearDetail(int year);
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha HS {version}'**
+  String settingsVersion(String version);
 }
 
 class _AppLocalizationsDelegate

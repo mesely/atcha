@@ -9,6 +9,7 @@ import '../design/design.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
 import '../features/auth/presentation/welcome_screen.dart';
+import '../features/capsule/capsule_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
 import '../features/couple/presentation/connected_moment.dart';
 import '../features/couple/presentation/join_screen.dart';
@@ -52,6 +53,7 @@ import '../features/us/calendar/calendar_screen.dart';
 import '../features/us/presentation/us_screen.dart';
 import '../features/us/weekly/weekly_screen.dart';
 import '../features/weekly_game/weekly_game_screen.dart';
+import '../features/year/year_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
@@ -93,6 +95,8 @@ abstract final class Routes {
   static const themes = '/play/themes';
   static const duel = '/play/duel';
   static const weeklyGame = '/play/weekly';
+  static const capsule = '/us/capsule';
+  static const year = '/us/year';
   static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
   static const guides = '/guides';
   static const ask = '/ask';
@@ -372,6 +376,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.duel,
         pageBuilder: (context, state) => _page(state, const DuelScreen()),
+      ),
+      GoRoute(
+        path: Routes.year,
+        pageBuilder: (context, state) => _page(
+          state,
+          YearScreen(preview: state.uri.queryParameters['preview'] == '1'),
+        ),
+      ),
+      GoRoute(
+        path: Routes.capsule,
+        pageBuilder: (context, state) => _page(state, const CapsuleScreen()),
       ),
       GoRoute(
         path: Routes.weeklyGame,

@@ -4996,4 +4996,256 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureOverBudget => 'Your picks go over the budget.';
+
+  @override
+  String get capsuleEyebrow => 'For the two of you';
+
+  @override
+  String get capsuleTitle => 'Time capsule';
+
+  @override
+  String get capsuleLead =>
+      'A letter to your future selves: up to 1,000 characters and one photo. Once sealed, nobody can read it, not even you. When the day comes you open it together and it becomes a memory.';
+
+  @override
+  String get capsuleWrite => 'Prepare a capsule';
+
+  @override
+  String get capsuleBodyLabel => 'To your future selves';
+
+  @override
+  String get capsuleBodyHint =>
+      'What do you hope has happened by the time you read this?';
+
+  @override
+  String get capsulePhotoAdd => 'Add a photo (optional)';
+
+  @override
+  String get capsulePhotoRemove => 'Remove the photo';
+
+  @override
+  String get capsuleOpensLabel => 'When should it open?';
+
+  @override
+  String capsulePresetMonths(int n) {
+    return 'In $n months';
+  }
+
+  @override
+  String get capsulePresetYear => 'In 1 year';
+
+  @override
+  String get capsulePresetAnniversary => 'On our anniversary';
+
+  @override
+  String get capsulePresetPick => 'Pick a date';
+
+  @override
+  String get capsuleDatePickerTitle => 'Opening date';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Opens $date';
+  }
+
+  @override
+  String get capsuleSealButton => 'Seal it';
+
+  @override
+  String get capsuleSealConfirmTitle => 'Seal this capsule?';
+
+  @override
+  String capsuleSealConfirmBody(String date) {
+    return 'Nobody can read it until $date, you included. Once sealed it can\'t be edited, only deleted.';
+  }
+
+  @override
+  String get capsuleSealed => 'Sealed';
+
+  @override
+  String capsuleDaysLeft(int n) {
+    return '$n days to go';
+  }
+
+  @override
+  String get capsuleHasPhoto => 'has a photo';
+
+  @override
+  String capsulePartnerSealed(String name, String date) {
+    return '$name sealed a capsule too. Opens $date';
+  }
+
+  @override
+  String capsulePartnerReady(String name) {
+    return '$name\'s capsule opens today.';
+  }
+
+  @override
+  String get capsuleReadyTitle => 'Ready to open';
+
+  @override
+  String get capsuleReadyBody =>
+      'The day has come for your capsule. Open it together.';
+
+  @override
+  String get capsuleOpenMine => 'Open my capsule';
+
+  @override
+  String capsuleOpenPartner(String name) {
+    return 'Open $name\'s capsule';
+  }
+
+  @override
+  String get capsuleDelete => 'Delete the capsule';
+
+  @override
+  String get capsuleDeleteConfirmTitle => 'Delete this capsule?';
+
+  @override
+  String get capsuleDeleteConfirmBody =>
+      'What\'s inside is deleted for good. This can\'t be undone.';
+
+  @override
+  String get capsuleOpenedTitle => 'Opened capsules';
+
+  @override
+  String get capsuleOpenedMine => 'Your capsule';
+
+  @override
+  String capsuleOpenedPartner(String name) {
+    return '$name\'s capsule';
+  }
+
+  @override
+  String get capsuleOpenedDetail => 'In Memories';
+
+  @override
+  String get capsuleMemoryTitle => 'Time capsule';
+
+  @override
+  String get bizCapsuleTitle => 'Time capsule';
+
+  @override
+  String get bizCapsuleDetail => 'A letter to your future selves';
+
+  @override
+  String bizCapsuleSealedDetail(int n) {
+    return 'Sealed · $n days to go';
+  }
+
+  @override
+  String get bizCapsuleReadyDetail => 'Ready to open';
+
+  @override
+  String get inboxCapsule => 'Your time capsule opens today.';
+
+  @override
+  String get failureCapsuleExists => 'You already have a sealed capsule.';
+
+  @override
+  String get yearTitle => 'Our year';
+
+  @override
+  String get yearEyebrow => 'Your year in review';
+
+  @override
+  String yearHeading(int year) {
+    return 'Our $year';
+  }
+
+  @override
+  String get yearEmpty =>
+      'Nothing from this year to show yet. It builds up as you answer and play.';
+
+  @override
+  String yearDaysTogether(int n) {
+    return '$n days together';
+  }
+
+  @override
+  String yearDaysThisYear(int n) {
+    return '$n of them this year';
+  }
+
+  @override
+  String get yearAnswersEyebrow => 'Answers';
+
+  @override
+  String get yearAnswersLine => 'answers between the two of you';
+
+  @override
+  String yearRounds(int n) {
+    return '$n questions, quizzes and games opened';
+  }
+
+  @override
+  String get yearGamesEyebrow => 'Games';
+
+  @override
+  String yearTopGame(int n) {
+    return 'your most played, $n times';
+  }
+
+  @override
+  String yearWeeklyGames(int n) {
+    return '$n weekly games finished';
+  }
+
+  @override
+  String get yearMemoriesEyebrow => 'Memories';
+
+  @override
+  String get yearMemoriesLine => 'memories kept';
+
+  @override
+  String yearPhotos(int n) {
+    return 'with $n photos';
+  }
+
+  @override
+  String get yearRhythmEyebrow => 'Your rhythm';
+
+  @override
+  String get yearStreakLine => 'days in a row, your longest streak';
+
+  @override
+  String yearActiveDays(int n) {
+    return '$n different days';
+  }
+
+  @override
+  String yearBusiestDay(String weekday) {
+    return 'most often on ${weekday}s';
+  }
+
+  @override
+  String yearBusiestMonth(String month) {
+    return 'busiest month: $month';
+  }
+
+  @override
+  String get yearShare => 'Share this card';
+
+  @override
+  String get yearShareText => 'Our year, with Atcha HS';
+
+  @override
+  String get yearSharePrivacy =>
+      'The picture you share holds only this card\'s figures: no names, answers or photos.';
+
+  @override
+  String get yearToCapsule => 'Leave a capsule for next year';
+
+  @override
+  String get bizYearTitle => 'Our year';
+
+  @override
+  String bizYearDetail(int year) {
+    return 'Your $year recap is ready';
+  }
+
+  @override
+  String settingsVersion(String version) {
+    return 'Atcha HS $version';
+  }
 }

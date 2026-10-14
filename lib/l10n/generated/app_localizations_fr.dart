@@ -5039,4 +5039,256 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureOverBudget => 'Ton choix dépasse le budget.';
+
+  @override
+  String get capsuleEyebrow => 'Pour vous deux';
+
+  @override
+  String get capsuleTitle => 'Capsule temporelle';
+
+  @override
+  String get capsuleLead =>
+      'Une lettre pour vous dans le futur : jusqu’à 1 000 caractères et une photo. Une fois scellée, personne ne peut la lire, pas même vous. Le jour venu, vous l’ouvrez ensemble et elle devient un souvenir.';
+
+  @override
+  String get capsuleWrite => 'Préparer une capsule';
+
+  @override
+  String get capsuleBodyLabel => 'À vous dans le futur';
+
+  @override
+  String get capsuleBodyHint =>
+      'Qu’aimerais-tu qu’il se soit passé quand tu liras ceci ?';
+
+  @override
+  String get capsulePhotoAdd => 'Ajouter une photo (facultatif)';
+
+  @override
+  String get capsulePhotoRemove => 'Retirer la photo';
+
+  @override
+  String get capsuleOpensLabel => 'Quand doit-elle s’ouvrir ?';
+
+  @override
+  String capsulePresetMonths(int n) {
+    return 'Dans $n mois';
+  }
+
+  @override
+  String get capsulePresetYear => 'Dans 1 an';
+
+  @override
+  String get capsulePresetAnniversary => 'À notre anniversaire';
+
+  @override
+  String get capsulePresetPick => 'Choisir une date';
+
+  @override
+  String get capsuleDatePickerTitle => 'Date d’ouverture';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'S’ouvre le $date';
+  }
+
+  @override
+  String get capsuleSealButton => 'Sceller';
+
+  @override
+  String get capsuleSealConfirmTitle => 'Sceller cette capsule ?';
+
+  @override
+  String capsuleSealConfirmBody(String date) {
+    return 'Personne ne pourra la lire avant le $date, toi non plus. Une fois scellée, elle ne peut plus être modifiée, seulement supprimée.';
+  }
+
+  @override
+  String get capsuleSealed => 'Scellée';
+
+  @override
+  String capsuleDaysLeft(int n) {
+    return 'Encore $n jours';
+  }
+
+  @override
+  String get capsuleHasPhoto => 'avec une photo';
+
+  @override
+  String capsulePartnerSealed(String name, String date) {
+    return '$name a aussi scellé une capsule. S’ouvre le $date';
+  }
+
+  @override
+  String capsulePartnerReady(String name) {
+    return 'La capsule de $name s’ouvre aujourd’hui.';
+  }
+
+  @override
+  String get capsuleReadyTitle => 'Prête à être ouverte';
+
+  @override
+  String get capsuleReadyBody =>
+      'Le jour de ta capsule est arrivé. Ouvrez-la ensemble.';
+
+  @override
+  String get capsuleOpenMine => 'Ouvrir ma capsule';
+
+  @override
+  String capsuleOpenPartner(String name) {
+    return 'Ouvrir la capsule de $name';
+  }
+
+  @override
+  String get capsuleDelete => 'Supprimer la capsule';
+
+  @override
+  String get capsuleDeleteConfirmTitle => 'Supprimer cette capsule ?';
+
+  @override
+  String get capsuleDeleteConfirmBody =>
+      'Son contenu est supprimé définitivement. C’est irréversible.';
+
+  @override
+  String get capsuleOpenedTitle => 'Capsules ouvertes';
+
+  @override
+  String get capsuleOpenedMine => 'Ta capsule';
+
+  @override
+  String capsuleOpenedPartner(String name) {
+    return 'La capsule de $name';
+  }
+
+  @override
+  String get capsuleOpenedDetail => 'Dans Souvenirs';
+
+  @override
+  String get capsuleMemoryTitle => 'Capsule temporelle';
+
+  @override
+  String get bizCapsuleTitle => 'Capsule temporelle';
+
+  @override
+  String get bizCapsuleDetail => 'Une lettre pour vous dans le futur';
+
+  @override
+  String bizCapsuleSealedDetail(int n) {
+    return 'Scellée · encore $n jours';
+  }
+
+  @override
+  String get bizCapsuleReadyDetail => 'Prête à être ouverte';
+
+  @override
+  String get inboxCapsule => 'Votre capsule temporelle s’ouvre aujourd’hui.';
+
+  @override
+  String get failureCapsuleExists => 'Tu as déjà une capsule scellée.';
+
+  @override
+  String get yearTitle => 'Notre année';
+
+  @override
+  String get yearEyebrow => 'Le bilan de l’année';
+
+  @override
+  String yearHeading(int year) {
+    return 'Notre $year';
+  }
+
+  @override
+  String get yearEmpty =>
+      'Rien à montrer pour cette année pour l’instant. Cela se remplit à mesure que vous répondez et jouez.';
+
+  @override
+  String yearDaysTogether(int n) {
+    return '$n jours ensemble';
+  }
+
+  @override
+  String yearDaysThisYear(int n) {
+    return '$n d’entre eux cette année';
+  }
+
+  @override
+  String get yearAnswersEyebrow => 'Réponses';
+
+  @override
+  String get yearAnswersLine => 'réponses à vous deux';
+
+  @override
+  String yearRounds(int n) {
+    return '$n questions, quiz et jeux ouverts';
+  }
+
+  @override
+  String get yearGamesEyebrow => 'Jeux';
+
+  @override
+  String yearTopGame(int n) {
+    return 'votre jeu favori, $n fois';
+  }
+
+  @override
+  String yearWeeklyGames(int n) {
+    return '$n jeux de la semaine terminés';
+  }
+
+  @override
+  String get yearMemoriesEyebrow => 'Souvenirs';
+
+  @override
+  String get yearMemoriesLine => 'souvenirs gardés';
+
+  @override
+  String yearPhotos(int n) {
+    return 'avec $n photos';
+  }
+
+  @override
+  String get yearRhythmEyebrow => 'Votre rythme';
+
+  @override
+  String get yearStreakLine => 'jours d’affilée, votre plus longue série';
+
+  @override
+  String yearActiveDays(int n) {
+    return '$n jours différents';
+  }
+
+  @override
+  String yearBusiestDay(String weekday) {
+    return 'surtout le $weekday';
+  }
+
+  @override
+  String yearBusiestMonth(String month) {
+    return 'mois le plus actif : $month';
+  }
+
+  @override
+  String get yearShare => 'Partager cette carte';
+
+  @override
+  String get yearShareText => 'Notre année avec Atcha HS';
+
+  @override
+  String get yearSharePrivacy =>
+      'L’image partagée ne contient que les chiffres de cette carte : ni noms, ni réponses, ni photos.';
+
+  @override
+  String get yearToCapsule => 'Laisser une capsule pour l’an prochain';
+
+  @override
+  String get bizYearTitle => 'Notre année';
+
+  @override
+  String bizYearDetail(int year) {
+    return 'Votre bilan $year est prêt';
+  }
+
+  @override
+  String settingsVersion(String version) {
+    return 'Atcha HS $version';
+  }
 }

@@ -7,12 +7,14 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../capsule/capsule_data.dart';
 import '../../dates/domain/important_date.dart';
 import '../../personalization/couple_context.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../year/year_data.dart';
 import '../weekly/weekly_data.dart';
 import '../weekly/weekly_screen.dart';
 import 'us_providers.dart';
@@ -83,7 +85,60 @@ class _BizSpace extends ConsumerWidget {
     );
 
     final dates = ref.watch(usUpcomingDatesProvider);
+    final capsule = connected ? ref.watch(capsuleStateProvider).value : null;
+    final yearReview = connected ? ref.watch(yearInReviewProvider(false)).value : null;
     final links = <Widget>[
+      if (connected) ...[
+        if (yearReview != null && yearReview.visible)
+          LinkEntry(
+            key: const ValueKey('biz-year'),
+            title: l10n.bizYearTitle,
+            detail: l10n.bizYearDetail(yearReview.year),
+            leading: SizedBox(
+              width: 64,
+              height: 64,
+              child: AtchaArt(
+                AtchaArtwork.yearInReview,
+                maxHeight: 64,
+                fallback: Center(
+                  child: ObjectGlyph(
+                    AtchaObject.sparkles,
+                    size: 40,
+                    color: context.colors.rose,
+                  ),
+                ),
+              ),
+            ),
+            onPressed: () => context.push(Routes.year),
+          ),
+        LinkEntry(
+          key: const ValueKey('biz-capsule'),
+          title: l10n.bizCapsuleTitle,
+          detail: capsule?.anyReady == true
+              ? l10n.bizCapsuleReadyDetail
+              : capsule?.mine?.sealed == true
+              ? l10n.bizCapsuleSealedDetail(capsule!.mine!.daysLeft)
+              : l10n.bizCapsuleDetail,
+          leading: SizedBox(
+            width: 64,
+            height: 64,
+            child: AtchaArt(
+              capsule?.anyReady == true
+                  ? AtchaArtwork.capsuleOpened
+                  : AtchaArtwork.capsuleSealed,
+              maxHeight: 64,
+              fallback: Center(
+                child: ObjectGlyph(
+                  AtchaObject.hourglass,
+                  size: 40,
+                  color: context.colors.rose,
+                ),
+              ),
+            ),
+          ),
+          onPressed: () => context.push(Routes.capsule),
+        ),
+      ],
       LinkEntry(
         title: l10n.bizPremiumTitle,
         detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
