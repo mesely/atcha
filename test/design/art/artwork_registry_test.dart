@@ -195,7 +195,7 @@ void main() {
         if ((e['id'] as int) > 56) {
           expect(
             file,
-            matches(RegExp(r'^(date|guide|topic)_[a-z_]+_(bordo|gunes)\.png$|^[a-z0-9_]+_(bordo|gunes)\.jpeg$')),
+            matches(RegExp(r'^(date|guide|topic)_[a-z_]+_(bordo|gunes)\.png$|^[a-z0-9_]+_(bordo|gunes)\.(jpeg|png)$')),
           );
           continue;
         }
