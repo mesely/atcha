@@ -36,12 +36,12 @@ begin
   v_from := make_date(v_year, 1, 1);
   v_to := make_date(v_year + 1, 1, 1);
 
-  select coalesce(jsonb_agg(jsonb_build_object('game', t.game_type_id, 'n', t.n) order by t.n desc), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object('game', t.game_type_id, 'n', t.n, 'title', t.title) order by t.n desc), '[]'::jsonb)
   into v_games
-  from (select a.game_type_id, count(*) as n from activities a
+  from (select a.game_type_id, g.title, count(*) as n from activities a join game_types g on g.id = a.game_type_id
         where a.couple_id = v_couple and a.kind = 'game' and a.game_type_id is not null
           and (a.created_at at time zone v_tz)::date >= v_from and (a.created_at at time zone v_tz)::date < v_to
-        group by a.game_type_id order by count(*) desc limit 3) t;
+        group by a.game_type_id, g.title order by count(*) desc limit 3) t;
 
   -- Longest run of days on which either of you answered something.
   with d as (

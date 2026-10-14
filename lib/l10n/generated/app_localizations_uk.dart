@@ -5093,4 +5093,256 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get failureOverBudget => 'Твій вибір перевищує бюджет.';
+
+  @override
+  String get capsuleEyebrow => 'Для вас обох';
+
+  @override
+  String get capsuleTitle => 'Капсула часу';
+
+  @override
+  String get capsuleLead =>
+      'Лист вам обом у майбутньому: до 1000 символів і одне фото. Після запечатування його не прочитає ніхто, навіть ви. Коли настане день, ви відкриєте його разом, і він стане спогадом.';
+
+  @override
+  String get capsuleWrite => 'Підготувати капсулу';
+
+  @override
+  String get capsuleBodyLabel => 'Вам у майбутньому';
+
+  @override
+  String get capsuleBodyHint =>
+      'Що, на твою думку, має статися до того, як ти це прочитаєш?';
+
+  @override
+  String get capsulePhotoAdd => 'Додати фото (необов’язково)';
+
+  @override
+  String get capsulePhotoRemove => 'Прибрати фото';
+
+  @override
+  String get capsuleOpensLabel => 'Коли її відкрити?';
+
+  @override
+  String capsulePresetMonths(int n) {
+    return 'Через $n міс.';
+  }
+
+  @override
+  String get capsulePresetYear => 'Через 1 рік';
+
+  @override
+  String get capsulePresetAnniversary => 'На нашу річницю';
+
+  @override
+  String get capsulePresetPick => 'Обрати дату';
+
+  @override
+  String get capsuleDatePickerTitle => 'Дата відкриття';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Відкриється $date';
+  }
+
+  @override
+  String get capsuleSealButton => 'Запечатати';
+
+  @override
+  String get capsuleSealConfirmTitle => 'Запечатати цю капсулу?';
+
+  @override
+  String capsuleSealConfirmBody(String date) {
+    return 'Її не прочитає ніхто до $date, навіть ти. Після запечатування її не можна редагувати, лише видалити.';
+  }
+
+  @override
+  String get capsuleSealed => 'Запечатано';
+
+  @override
+  String capsuleDaysLeft(int n) {
+    return 'Залишилось $n дн.';
+  }
+
+  @override
+  String get capsuleHasPhoto => 'є фото';
+
+  @override
+  String capsulePartnerSealed(String name, String date) {
+    return '$name теж запечатав(-ла) капсулу. Відкриється $date';
+  }
+
+  @override
+  String capsulePartnerReady(String name) {
+    return 'Капсула від $name відкривається сьогодні.';
+  }
+
+  @override
+  String get capsuleReadyTitle => 'Готова до відкриття';
+
+  @override
+  String get capsuleReadyBody =>
+      'Настав день твоєї капсули. Відкрийте її разом.';
+
+  @override
+  String get capsuleOpenMine => 'Відкрити мою капсулу';
+
+  @override
+  String capsuleOpenPartner(String name) {
+    return 'Відкрити капсулу від $name';
+  }
+
+  @override
+  String get capsuleDelete => 'Видалити капсулу';
+
+  @override
+  String get capsuleDeleteConfirmTitle => 'Видалити цю капсулу?';
+
+  @override
+  String get capsuleDeleteConfirmBody =>
+      'Вміст буде видалено назавжди. Це не можна скасувати.';
+
+  @override
+  String get capsuleOpenedTitle => 'Відкриті капсули';
+
+  @override
+  String get capsuleOpenedMine => 'Твоя капсула';
+
+  @override
+  String capsuleOpenedPartner(String name) {
+    return 'Капсула від $name';
+  }
+
+  @override
+  String get capsuleOpenedDetail => 'У спогадах';
+
+  @override
+  String get capsuleMemoryTitle => 'Капсула часу';
+
+  @override
+  String get bizCapsuleTitle => 'Капсула часу';
+
+  @override
+  String get bizCapsuleDetail => 'Лист вам у майбутньому';
+
+  @override
+  String bizCapsuleSealedDetail(int n) {
+    return 'Запечатано · залишилось $n дн.';
+  }
+
+  @override
+  String get bizCapsuleReadyDetail => 'Готова до відкриття';
+
+  @override
+  String get inboxCapsule => 'Ваша капсула часу відкривається сьогодні.';
+
+  @override
+  String get failureCapsuleExists => 'У тебе вже є запечатана капсула.';
+
+  @override
+  String get yearTitle => 'Наш рік';
+
+  @override
+  String get yearEyebrow => 'Підсумок року';
+
+  @override
+  String yearHeading(int year) {
+    return 'Наш $year';
+  }
+
+  @override
+  String get yearEmpty =>
+      'З цього року поки нічого показувати. Усе з’явиться, коли ви відповідатимете й гратимете.';
+
+  @override
+  String yearDaysTogether(int n) {
+    return '$n днів разом';
+  }
+
+  @override
+  String yearDaysThisYear(int n) {
+    return '$n із них — цього року';
+  }
+
+  @override
+  String get yearAnswersEyebrow => 'Відповіді';
+
+  @override
+  String get yearAnswersLine => 'відповідей від вас обох';
+
+  @override
+  String yearRounds(int n) {
+    return '$n запитань, вікторин та ігор';
+  }
+
+  @override
+  String get yearGamesEyebrow => 'Ігри';
+
+  @override
+  String yearTopGame(int n) {
+    return 'ваша найулюбленіша, $n разів';
+  }
+
+  @override
+  String yearWeeklyGames(int n) {
+    return '$n тижневих ігор завершено';
+  }
+
+  @override
+  String get yearMemoriesEyebrow => 'Спогади';
+
+  @override
+  String get yearMemoriesLine => 'спогадів збережено';
+
+  @override
+  String yearPhotos(int n) {
+    return 'із $n фото';
+  }
+
+  @override
+  String get yearRhythmEyebrow => 'Ваш ритм';
+
+  @override
+  String get yearStreakLine => 'днів поспіль, ваша найдовша серія';
+
+  @override
+  String yearActiveDays(int n) {
+    return '$n різних днів';
+  }
+
+  @override
+  String yearBusiestDay(String weekday) {
+    return 'найчастіше: $weekday';
+  }
+
+  @override
+  String yearBusiestMonth(String month) {
+    return 'найактивніший місяць: $month';
+  }
+
+  @override
+  String get yearShare => 'Поділитися цією карткою';
+
+  @override
+  String get yearShareText => 'Наш рік з Atcha HS';
+
+  @override
+  String get yearSharePrivacy =>
+      'У картинці, якою ви ділитеся, лише цифри цієї картки: без імен, відповідей і фото.';
+
+  @override
+  String get yearToCapsule => 'Залишити капсулу на наступний рік';
+
+  @override
+  String get bizYearTitle => 'Наш рік';
+
+  @override
+  String bizYearDetail(int year) {
+    return 'Підсумок $year готовий';
+  }
+
+  @override
+  String settingsVersion(String version) {
+    return 'Atcha HS $version';
+  }
 }

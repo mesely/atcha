@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
+import '../../../core/app_version.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
@@ -407,7 +408,59 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ],
         ),
+        gap(),
+        _VersionFooter(
+          text: l10n.settingsVersion(appVersionName),
+          // Seven taps open the hidden preview of "Bizim yılımız" (for
+          // checking the card outside 20 December – 15 January).
+          onSecret: couple == null
+              ? null
+              : () => context.push('${Routes.year}?preview=1'),
+        ),
       ],
     );
   }
+}
+
+/// "Atcha HS 1.0.8": and, seven quick taps in, the year preview.
+class _VersionFooter extends StatefulWidget {
+  const _VersionFooter({required this.text, required this.onSecret});
+
+  final String text;
+  final VoidCallback? onSecret;
+
+  @override
+  State<_VersionFooter> createState() => _VersionFooterState();
+}
+
+class _VersionFooterState extends State<_VersionFooter> {
+  var _taps = 0;
+  DateTime? _last;
+
+  void _tap() {
+    final now = DateTime.now();
+    _taps = _last != null && now.difference(_last!) < const Duration(seconds: 2)
+        ? _taps + 1
+        : 1;
+    _last = now;
+    if (_taps >= 7) {
+      _taps = 0;
+      widget.onSecret?.call();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    key: const ValueKey('settings-version'),
+    behavior: HitTestBehavior.opaque,
+    onTap: _tap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.lg),
+      child: Text(
+        widget.text,
+        textAlign: TextAlign.center,
+        style: context.type.caption.copyWith(color: context.colors.textTertiary),
+      ),
+    ),
+  );
 }

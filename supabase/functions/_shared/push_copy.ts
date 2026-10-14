@@ -40,6 +40,7 @@ export const PUSH_KINDS = [
   'date_plan_reminder',
   'important_date',
   'weekly_report',
+  'capsule_ready',
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
@@ -49,6 +50,7 @@ export type PushLocale = typeof PUSH_LOCALES[number];
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
     weekly_report: 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakın.',
+    capsule_ready: 'Zaman kapsülünüz bugün açılıyor. Birlikte açın.',
     game_nudge: '{name} seni dürttü — oyunda sıra sende.',
     guide_nudge: '{name} seni dürttü — yolculukta sıra sende.',
     question_nudge: '{name} seni dürttü — soruda sıra sende.',
@@ -80,6 +82,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   en: {
     weekly_report: 'Your weekly report is ready. Look back on your week together.',
+    capsule_ready: 'Your time capsule opens today. Open it together.',
     game_nudge: '{name} nudged you — it’s your turn in the game.',
     guide_nudge: '{name} nudged you — it’s your turn in the journey.',
     question_nudge: '{name} nudged you — it’s your turn to answer.',
@@ -111,6 +114,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   es: {
     weekly_report: 'Su resumen semanal está listo. Repasen juntos la semana.',
+    capsule_ready: 'Su cápsula del tiempo se abre hoy. Ábranla juntos.',
     game_nudge: '{name} te da un toque: te toca en el juego.',
     guide_nudge: '{name} te da un toque: te toca en el recorrido.',
     question_nudge: '{name} te da un toque: te toca responder.',
@@ -142,6 +146,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   'pt-BR': {
     weekly_report: 'O resumo da semana está pronto. Revejam juntos a semana de vocês.',
+    capsule_ready: 'A cápsula do tempo de vocês abre hoje. Abram juntos.',
     game_nudge: '{name} te cutucou: é sua vez no jogo.',
     guide_nudge: '{name} te cutucou: é sua vez na jornada.',
     question_nudge: '{name} te cutucou: é sua vez de responder.',
@@ -173,6 +178,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   de: {
     weekly_report: 'Euer Wochenrückblick ist da. Schaut gemeinsam auf eure Woche.',
+    capsule_ready: 'Eure Zeitkapsel öffnet sich heute. Öffnet sie gemeinsam.',
     game_nudge: '{name} stupst dich an: Du bist im Spiel dran.',
     guide_nudge: '{name} stupst dich an: Du bist im Weg dran.',
     question_nudge: '{name} stupst dich an: Du bist mit Antworten dran.',
@@ -204,6 +210,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   fr: {
     weekly_report: 'Votre bilan de la semaine est prêt. Regardez votre semaine ensemble.',
+    capsule_ready: 'Votre capsule temporelle s’ouvre aujourd’hui. Ouvrez-la ensemble.',
     game_nudge: '{name} te fait signe : c’est ton tour dans le jeu.',
     guide_nudge: '{name} te fait signe : c’est ton tour dans le parcours.',
     question_nudge: '{name} te fait signe : c’est à toi de répondre.',
@@ -235,6 +242,7 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
   uk: {
     weekly_report: 'Ваш тижневий підсумок готовий. Погляньте на свій тиждень разом.',
+    capsule_ready: 'Ваша капсула часу відкривається сьогодні. Відкрийте її разом.',
     game_nudge: '{name} нагадує: у грі твоя черга.',
     guide_nudge: '{name} нагадує: у мандрівці твоя черга.',
     question_nudge: '{name} нагадує: твоя черга відповідати.',

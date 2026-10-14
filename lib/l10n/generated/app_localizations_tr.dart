@@ -4856,4 +4856,254 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get failureOverBudget => 'Seçtiklerin bütçeyi aşıyor.';
+
+  @override
+  String get capsuleEyebrow => 'İkiniz için';
+
+  @override
+  String get capsuleTitle => 'Zaman kapsülü';
+
+  @override
+  String get capsuleLead =>
+      'Gelecekteki ikinize bir mektup: en fazla 1.000 karakter ve bir fotoğraf. Mühürlenince kimse, siz bile okuyamaz. Gün gelince birlikte açarsınız ve Anılar’a geçer.';
+
+  @override
+  String get capsuleWrite => 'Bir kapsül hazırla';
+
+  @override
+  String get capsuleBodyLabel => 'Gelecekteki sizlere';
+
+  @override
+  String get capsuleBodyHint => 'Bunu okurken neler olmuş olsun istersin?';
+
+  @override
+  String get capsulePhotoAdd => 'Fotoğraf ekle (isteğe bağlı)';
+
+  @override
+  String get capsulePhotoRemove => 'Fotoğrafı kaldır';
+
+  @override
+  String get capsuleOpensLabel => 'Ne zaman açılsın?';
+
+  @override
+  String capsulePresetMonths(int n) {
+    return '$n ay sonra';
+  }
+
+  @override
+  String get capsulePresetYear => '1 yıl sonra';
+
+  @override
+  String get capsulePresetAnniversary => 'Yıldönümümüzde';
+
+  @override
+  String get capsulePresetPick => 'Tarih seç';
+
+  @override
+  String get capsuleDatePickerTitle => 'Açılış tarihi';
+
+  @override
+  String capsuleOpensOn(String date) {
+    return 'Açılış: $date';
+  }
+
+  @override
+  String get capsuleSealButton => 'Mühürle';
+
+  @override
+  String get capsuleSealConfirmTitle => 'Kapsül mühürlensin mi?';
+
+  @override
+  String capsuleSealConfirmBody(String date) {
+    return '$date tarihine kadar kimse okuyamaz, sen de. Mühürlendikten sonra düzenlenemez; yalnızca silebilirsin.';
+  }
+
+  @override
+  String get capsuleSealed => 'Mühürlendi';
+
+  @override
+  String capsuleDaysLeft(int n) {
+    return '$n gün kaldı';
+  }
+
+  @override
+  String get capsuleHasPhoto => 'bir fotoğraf var';
+
+  @override
+  String capsulePartnerSealed(String name, String date) {
+    return '$name de bir kapsül mühürledi. Açılış: $date';
+  }
+
+  @override
+  String capsulePartnerReady(String name) {
+    return '$name kapsülü bugün açılıyor.';
+  }
+
+  @override
+  String get capsuleReadyTitle => 'Açılmaya hazır';
+
+  @override
+  String get capsuleReadyBody => 'Kapsülünün günü geldi. Birlikte açın.';
+
+  @override
+  String get capsuleOpenMine => 'Kapsülümü aç';
+
+  @override
+  String capsuleOpenPartner(String name) {
+    return '$name: kapsülü aç';
+  }
+
+  @override
+  String get capsuleDelete => 'Kapsülü sil';
+
+  @override
+  String get capsuleDeleteConfirmTitle => 'Kapsül silinsin mi?';
+
+  @override
+  String get capsuleDeleteConfirmBody =>
+      'İçindekiler kalıcı olarak silinir. Bu geri alınamaz.';
+
+  @override
+  String get capsuleOpenedTitle => 'Açılmış kapsüller';
+
+  @override
+  String get capsuleOpenedMine => 'Senin kapsülün';
+
+  @override
+  String capsuleOpenedPartner(String name) {
+    return '$name kapsülü';
+  }
+
+  @override
+  String get capsuleOpenedDetail => 'Anılar’da';
+
+  @override
+  String get capsuleMemoryTitle => 'Zaman kapsülü';
+
+  @override
+  String get bizCapsuleTitle => 'Zaman kapsülü';
+
+  @override
+  String get bizCapsuleDetail => 'Gelecekteki ikinize bir mektup';
+
+  @override
+  String bizCapsuleSealedDetail(int n) {
+    return 'Mühürlü · $n gün kaldı';
+  }
+
+  @override
+  String get bizCapsuleReadyDetail => 'Açılmaya hazır';
+
+  @override
+  String get inboxCapsule => 'Zaman kapsülünüz bugün açılıyor.';
+
+  @override
+  String get failureCapsuleExists => 'Zaten mühürlü bir kapsülün var.';
+
+  @override
+  String get yearTitle => 'Bizim yılımız';
+
+  @override
+  String get yearEyebrow => 'Yılın özeti';
+
+  @override
+  String yearHeading(int year) {
+    return 'Bizim $year';
+  }
+
+  @override
+  String get yearEmpty =>
+      'Bu yıldan gösterilecek bir şey henüz birikmedi. Cevapladıkça ve oynadıkça burada görünür.';
+
+  @override
+  String yearDaysTogether(int n) {
+    return 'Birlikte $n gün';
+  }
+
+  @override
+  String yearDaysThisYear(int n) {
+    return 'Bu yıl $n gün birlikte geçti';
+  }
+
+  @override
+  String get yearAnswersEyebrow => 'Cevaplar';
+
+  @override
+  String get yearAnswersLine => 'cevap verdiniz, ikiniz birlikte';
+
+  @override
+  String yearRounds(int n) {
+    return '$n soru, quiz ve oyun açtınız';
+  }
+
+  @override
+  String get yearGamesEyebrow => 'Oyunlar';
+
+  @override
+  String yearTopGame(int n) {
+    return 'en çok oynadığınız oyun, $n kez';
+  }
+
+  @override
+  String yearWeeklyGames(int n) {
+    return '$n haftalık oyun tamamladınız';
+  }
+
+  @override
+  String get yearMemoriesEyebrow => 'Anılar';
+
+  @override
+  String get yearMemoriesLine => 'anı biriktirdiniz';
+
+  @override
+  String yearPhotos(int n) {
+    return '$n fotoğrafla';
+  }
+
+  @override
+  String get yearRhythmEyebrow => 'Ritminiz';
+
+  @override
+  String get yearStreakLine => 'gün üst üste, en uzun seriniz';
+
+  @override
+  String yearActiveDays(int n) {
+    return '$n farklı gün';
+  }
+
+  @override
+  String yearBusiestDay(String weekday) {
+    return 'en çok $weekday günleri';
+  }
+
+  @override
+  String yearBusiestMonth(String month) {
+    return 'en yoğun ay $month';
+  }
+
+  @override
+  String get yearShare => 'Bu kartı paylaş';
+
+  @override
+  String get yearShareText => 'Atcha HS ile bizim yılımız';
+
+  @override
+  String get yearSharePrivacy =>
+      'Paylaşılan görselde yalnızca bu kartın rakamları olur: isim, cevap ya da fotoğraf yok.';
+
+  @override
+  String get yearToCapsule => 'Gelecek yıla bir kapsül bırak';
+
+  @override
+  String get bizYearTitle => 'Bizim yılımız';
+
+  @override
+  String bizYearDetail(int year) {
+    return '$year özetiniz hazır';
+  }
+
+  @override
+  String settingsVersion(String version) {
+    return 'Atcha HS $version';
+  }
 }

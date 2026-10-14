@@ -3104,5 +3104,223 @@
     }
   },
   "weeklyNextWeek": "Gelecek hafta sıradaki oyun gelir.",
-  "failureOverBudget": "Seçtiklerin bütçeyi aşıyor."
+  "failureOverBudget": "Seçtiklerin bütçeyi aşıyor.",
+  "capsuleEyebrow": "İkiniz için",
+  "capsuleTitle": "Zaman kapsülü",
+  "capsuleLead": "Gelecekteki ikinize bir mektup: en fazla 1.000 karakter ve bir fotoğraf. Mühürlenince kimse, siz bile okuyamaz. Gün gelince birlikte açarsınız ve Anılar’a geçer.",
+  "capsuleWrite": "Bir kapsül hazırla",
+  "capsuleBodyLabel": "Gelecekteki sizlere",
+  "capsuleBodyHint": "Bunu okurken neler olmuş olsun istersin?",
+  "capsulePhotoAdd": "Fotoğraf ekle (isteğe bağlı)",
+  "capsulePhotoRemove": "Fotoğrafı kaldır",
+  "capsuleOpensLabel": "Ne zaman açılsın?",
+  "capsulePresetMonths": "{n} ay sonra",
+  "@capsulePresetMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capsulePresetYear": "1 yıl sonra",
+  "capsulePresetAnniversary": "Yıldönümümüzde",
+  "capsulePresetPick": "Tarih seç",
+  "capsuleDatePickerTitle": "Açılış tarihi",
+  "capsuleOpensOn": "Açılış: {date}",
+  "@capsuleOpensOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleSealButton": "Mühürle",
+  "capsuleSealConfirmTitle": "Kapsül mühürlensin mi?",
+  "capsuleSealConfirmBody": "{date} tarihine kadar kimse okuyamaz, sen de. Mühürlendikten sonra düzenlenemez; yalnızca silebilirsin.",
+  "@capsuleSealConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleSealed": "Mühürlendi",
+  "capsuleDaysLeft": "{n} gün kaldı",
+  "@capsuleDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capsuleHasPhoto": "bir fotoğraf var",
+  "capsulePartnerSealed": "{name} de bir kapsül mühürledi. Açılış: {date}",
+  "@capsulePartnerSealed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "capsulePartnerReady": "{name} kapsülü bugün açılıyor.",
+  "@capsulePartnerReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleReadyTitle": "Açılmaya hazır",
+  "capsuleReadyBody": "Kapsülünün günü geldi. Birlikte açın.",
+  "capsuleOpenMine": "Kapsülümü aç",
+  "capsuleOpenPartner": "{name}: kapsülü aç",
+  "@capsuleOpenPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleDelete": "Kapsülü sil",
+  "capsuleDeleteConfirmTitle": "Kapsül silinsin mi?",
+  "capsuleDeleteConfirmBody": "İçindekiler kalıcı olarak silinir. Bu geri alınamaz.",
+  "capsuleOpenedTitle": "Açılmış kapsüller",
+  "capsuleOpenedMine": "Senin kapsülün",
+  "capsuleOpenedPartner": "{name} kapsülü",
+  "@capsuleOpenedPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleOpenedDetail": "Anılar’da",
+  "capsuleMemoryTitle": "Zaman kapsülü",
+  "bizCapsuleTitle": "Zaman kapsülü",
+  "bizCapsuleDetail": "Gelecekteki ikinize bir mektup",
+  "bizCapsuleSealedDetail": "Mühürlü · {n} gün kaldı",
+  "@bizCapsuleSealedDetail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bizCapsuleReadyDetail": "Açılmaya hazır",
+  "inboxCapsule": "Zaman kapsülünüz bugün açılıyor.",
+  "failureCapsuleExists": "Zaten mühürlü bir kapsülün var.",
+  "yearTitle": "Bizim yılımız",
+  "yearEyebrow": "Yılın özeti",
+  "yearHeading": "Bizim {year}",
+  "@yearHeading": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "yearEmpty": "Bu yıldan gösterilecek bir şey henüz birikmedi. Cevapladıkça ve oynadıkça burada görünür.",
+  "yearDaysTogether": "Birlikte {n} gün",
+  "@yearDaysTogether": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearDaysThisYear": "Bu yıl {n} gün birlikte geçti",
+  "@yearDaysThisYear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearAnswersEyebrow": "Cevaplar",
+  "yearAnswersLine": "cevap verdiniz, ikiniz birlikte",
+  "yearRounds": "{n} soru, quiz ve oyun açtınız",
+  "@yearRounds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearGamesEyebrow": "Oyunlar",
+  "yearTopGame": "en çok oynadığınız oyun, {n} kez",
+  "@yearTopGame": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearWeeklyGames": "{n} haftalık oyun tamamladınız",
+  "@yearWeeklyGames": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearMemoriesEyebrow": "Anılar",
+  "yearMemoriesLine": "anı biriktirdiniz",
+  "yearPhotos": "{n} fotoğrafla",
+  "@yearPhotos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearRhythmEyebrow": "Ritminiz",
+  "yearStreakLine": "gün üst üste, en uzun seriniz",
+  "yearActiveDays": "{n} farklı gün",
+  "@yearActiveDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearBusiestDay": "en çok {weekday} günleri",
+  "@yearBusiestDay": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "yearBusiestMonth": "en yoğun ay {month}",
+  "@yearBusiestMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "yearShare": "Bu kartı paylaş",
+  "yearShareText": "Atcha HS ile bizim yılımız",
+  "yearSharePrivacy": "Paylaşılan görselde yalnızca bu kartın rakamları olur: isim, cevap ya da fotoğraf yok.",
+  "yearToCapsule": "Gelecek yıla bir kapsül bırak",
+  "bizYearTitle": "Bizim yılımız",
+  "bizYearDetail": "{year} özetiniz hazır",
+  "@bizYearDetail": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVersion": "Atcha HS {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }
