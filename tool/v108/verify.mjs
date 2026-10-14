@@ -199,5 +199,25 @@ assert.ok(!(await rpc(A, 'pack_catalog')).packs.some((p) => p.id === 'yakinlik')
 const dt = (await db.query(`select id, cardinality(options) n, (select count(*) from jsonb_each(options_i18n) e where jsonb_array_length(e.value) = 64)::int langs from public.duel_topics where id in ('film_gecesi','dizi_maratonu','netflix_gecesi','cizgi_film','konser','hafta_sonu_sehri','hayal_tatil','birlikte_etkinlik','dunya_yemegi')`)).rows;
 assert.equal(dt.length, 9);
 for (const t of dt) { assert.equal(t.n, 64, t.id); assert.equal(t.langs, 7, t.id); }
+// 10. Subscription rules on the server: one purchase opens the couple; cancelled keeps access until expiry.
+await db.exec(`update public.couples set preview_started_at = now() - interval '10 days', preview_expires_at = now() - interval '7 days' where id = '${c2}'`);
+const prem = async () => (await db.query(`select public.couple_is_premium('${c2}') p, public.couple_access('${c2}') a`)).rows[0];
+assert.deepEqual(await prem(), { p: false, a: 'free' }, 'preview over, nothing paid: free');
+const buy = (status, expires, uid = A, ref = 'tok-' + Math.random()) => db.exec(`insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, expires_at, environment, store_payload, verified_at)
+  values ('${uid}', 'play_store', 'atcha_plus_monthly', '${ref}', '${status}', false, ${expires}, 'production', '{}', now())`);
+await buy('expired', "now() - interval '1 day'");
+assert.equal((await prem()).p, false, 'an expired purchase grants nothing');
+await buy('refunded', "now() + interval '20 days'");
+assert.equal((await prem()).p, false, 'a refunded purchase grants nothing');
+await buy('cancelled', "now() + interval '20 days'");
+assert.deepEqual(await prem(), { p: true, a: 'paid' }, 'cancelled (auto-renew off) keeps access until it expires, for the couple');
+await db.exec(`delete from public.purchases where user_id = '${A}'`);
+await buy('active', "now() + interval '30 days'", C);
+assert.equal((await prem()).p, true, "either partner's purchase opens it for both");
+await db.exec(`update public.purchases set expires_at = now() - interval '1 minute' where user_id = '${C}'`);
+assert.equal((await prem()).p, false, 'and it closes at expiry, by the server clock');
+await db.exec(`insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, expires_at, environment, store_payload, verified_at)
+  values ('${A}', 'manual', 'private_beta', 'private_beta:${A}', 'active', false, null, 'production', '{}', now())`);
+assert.equal((await prem()).p, true, 'the private-beta grant (manual, no expiry) keeps the couple open');
 console.log('thin pack/game combinations left (<10 questions):', thin.length);
 console.log('1.0.8 backend: no repeats in 60 days, person history, duel rotation, new content, weekly games (sealed until both answer, budget, vote), time capsule (locked on the server, photo unreadable until the day, delete), year in review passed.');
