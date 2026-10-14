@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:atcha/core/app_version.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/capsule/capsule_data.dart';
@@ -149,6 +150,11 @@ Future<void> reveal(WidgetTester tester, Finder f) async {
 }
 
 void main() {
+  test('the version shown in Settings is the pubspec version', () {
+    final line = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
+    expect(line, contains(appVersionName));
+  });
+
   for (final theme in [AtchaThemeVariant.red, AtchaThemeVariant.yellow]) {
     group('1.0.8 weekly games ${theme.name}', () {
       Future<void> pumpGame(WidgetTester tester, _FakeWeekly repo) async {

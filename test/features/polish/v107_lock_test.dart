@@ -145,7 +145,7 @@ void main() {
         'es': 'Predeterminado del sistema',
         'pt-BR': 'Padrão do sistema',
         'de': 'Systemstandard',
-        'fr': 'Langue du système par défaut',
+        'fr': 'Langue du système',
         'uk': 'Системна за замовчуванням',
       };
       for (final l in atchaLocales) {
