@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-DIR = Path(__file__).resolve().parents[2] / 'docs/release-1.0.7/store'
+DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'docs/release-1.0.7/store'
 LIMITS = {'title': 30, 'subtitle': 30, 'short_description': 80, 'keywords': 100,
           'promotional_text': 170, 'full_description': 4000, 'whats_new': 500}
 # Claims the listing must never make (any language): science/therapy/score/expert.
