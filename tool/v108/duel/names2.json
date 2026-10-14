@@ -1,0 +1,292 @@
+{
+ "yemekler": [
+  [
+   "Hummus",
+   "spread|dip|dish|paste"
+  ],
+  [
+   "Pho",
+   "soup|noodle"
+  ],
+  [
+   "Peking duck",
+   "duck|roast|dish"
+  ],
+  [
+   "Menemen",
+   "egg|dish"
+  ],
+  [
+   "Turkish delight",
+   "delight|confection|sweet|lokum"
+  ],
+  [
+   "Poutine",
+   "dish|canadian|fries"
+  ],
+  [
+   "Khachapuri",
+   "bread|georgian|dish"
+  ],
+  [
+   "Arepa",
+   "bread|cake|dish|venezuel"
+  ],
+  [
+   "Pad see ew",
+   "noodle|dish"
+  ],
+  [
+   "Tteokbokki",
+   "rice cake|dish|korean"
+  ]
+ ],
+ "filmler": [
+  [
+   "Dirty Dancing",
+   "1987"
+  ],
+  [
+   "Coco",
+   "film"
+  ],
+  [
+   "Barbie",
+   "film|movie"
+  ],
+  [
+   "Titanic",
+   "1997"
+  ],
+  [
+   "Grease",
+   "film"
+  ],
+  [
+   "Dirty Harry",
+   "film"
+  ],
+  [
+   "Pirates of the Caribbean: The Curse of the Black Pearl",
+   "film"
+  ],
+  [
+   "The Shawshank Redemption",
+   "film"
+  ],
+  [
+   "Schindler's List",
+   "film"
+  ],
+  [
+   "The Silence of the Lambs",
+   "film"
+  ]
+ ],
+ "sporlar": [
+  [
+   "Dance",
+   "art form|performing|activity|social|form of"
+  ],
+  [
+   "Bowling",
+   "sport|class of sports"
+  ],
+  [
+   "Equestrianism",
+   "sport|riding"
+  ],
+  [
+   "Photography",
+   "art|practice|science|process"
+  ],
+  [
+   "Gardening",
+   "activity|hobby|practice|cultivat"
+  ],
+  [
+   "Cooking",
+   "process|practice|art|preparation"
+  ],
+  [
+   "Painting",
+   "art|practice|form"
+  ],
+  [
+   "Pottery",
+   "craft|art|practice|ceramic"
+  ],
+  [
+   "Amateur astronomy",
+   "hobby|astronomy|observation"
+  ],
+  [
+   "Karaoke",
+   "entertainment|singing"
+  ],
+  [
+   "Picnic",
+   "meal|excursion"
+  ],
+  [
+   "Escape room",
+   "real-life|physical|live|puzzle"
+  ],
+  [
+   "Amusement park",
+   "park|attraction"
+  ],
+  [
+   "Hot air balloon",
+   "balloon|aircraft"
+  ],
+  [
+   "Road trip",
+   "journey|trip|travel"
+  ],
+  [
+   "Wine tasting",
+   "wine|tasting"
+  ],
+  [
+   "Birdwatching",
+   "hobby|observation|activity|recreation"
+  ],
+  [
+   "Stand-up paddleboarding",
+   "water|sport|paddle"
+  ]
+ ],
+ "muzik": [
+  [
+   "Bob Marley",
+   "singer|musician"
+  ],
+  [
+   "Stevie Wonder",
+   "singer|musician"
+  ],
+  [
+   "Phil Collins",
+   "singer|musician|drummer"
+  ],
+  [
+   "Sting",
+   "singer|musician|bassist"
+  ],
+  [
+   "Sam Smith",
+   "singer"
+  ],
+  [
+   "Justin Bieber",
+   "singer"
+  ],
+  [
+   "Selena Gomez",
+   "singer|actress"
+  ],
+  [
+   "Lana Del Rey",
+   "singer"
+  ],
+  [
+   "Lewis Capaldi",
+   "singer"
+  ],
+  [
+   "Post Malone",
+   "rapper|singer"
+  ],
+  [
+   "Doja Cat",
+   "rapper|singer"
+  ],
+  [
+   "Bad Bunny",
+   "rapper|singer"
+  ],
+  [
+   "Rosalía",
+   "singer"
+  ],
+  [
+   "Enrique Iglesias",
+   "singer"
+  ],
+  [
+   "Gipsy Kings",
+   "band|group"
+  ],
+  [
+   "Eros Ramazzotti",
+   "singer"
+  ],
+  [
+   "Luciano Pavarotti",
+   "tenor|singer"
+  ],
+  [
+   "Katy Perry",
+   "singer"
+  ],
+  [
+   "Miley Cyrus",
+   "singer"
+  ],
+  [
+   "Shawn Mendes",
+   "singer"
+  ],
+  [
+   "Charlie Puth",
+   "singer"
+  ],
+  [
+   "John Legend",
+   "singer"
+  ]
+ ],
+ "diziler": [
+  [
+   "Nobody Wants This",
+   "series"
+  ],
+  [
+   "Love Is Blind",
+   "series|reality"
+  ],
+  [
+   "Outer Banks",
+   "series"
+  ],
+  [
+   "Virgin River",
+   "series"
+  ],
+  [
+   "Heartstopper",
+   "series"
+  ],
+  [
+   "Normal People",
+   "series|television"
+  ],
+  [
+   "Bridgerton",
+   "series"
+  ],
+  [
+   "Gossip Girl",
+   "series"
+  ],
+  [
+   "The Vampire Diaries",
+   "series"
+  ],
+  [
+   "Riverdale",
+   "series"
+  ]
+ ]
+}

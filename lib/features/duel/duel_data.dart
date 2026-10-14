@@ -138,6 +138,8 @@ class DuelMatch {
     required this.conflict,
     required this.finished,
     this.optionsI18n = const {},
+    this.sourceName,
+    this.sourceLicense,
     this.state,
     this.myPick,
     this.partnerPick,
@@ -162,6 +164,8 @@ class DuelMatch {
             if (e.value is List && (e.value as List).length == options.length)
               '${e.key}': [for (final o in e.value as List) '$o'],
       },
+      sourceName: (topic['source'] as Map?)?['name'] as String?,
+      sourceLicense: (topic['source'] as Map?)?['license'] as String?,
       state: state is Map
           ? DuelProgress.fromJson(state.cast<String, Object?>(), options.length)
           : null,
@@ -177,6 +181,10 @@ class DuelMatch {
 
   final DateTime week;
   final String topicId;
+
+  /// Where the options come from (open data), when the topic says so.
+  final String? sourceName;
+  final String? sourceLicense;
   final LocalizedText title;
   final List<String> options;
 
