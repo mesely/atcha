@@ -3001,5 +3001,108 @@
   "discussEditing": "Mesajını düzenliyorsun",
   "discussCancelEdit": "Düzenlemeyi bırak",
   "discussEdited": "düzenlendi",
-  "discussMessageActions": "Mesaj"
+  "discussMessageActions": "Mesaj",
+  "weeklyPredictName": "Haftanın Tahmin Oyunu",
+  "weeklyAuctionName": "Haftanın Açık Artırması",
+  "weeklyEntryPredictLine": "Bu hafta: bir listeyi doğru sıraya dizmeye çalışın, sonra birlikte görün.",
+  "weeklyEntryAuctionLine": "Bu hafta: aynı bütçeyle bir kadro kurun, sonra hangisinin daha iyi olduğuna oy verin.",
+  "weeklyEmpty": "Bu hafta için liste hazır değil. Birazdan tekrar bakın.",
+  "weeklyAnswerSealed": "Cevabın kilitlendi",
+  "weeklyWaitingFor": "{name} henüz cevaplamadı. İkiniz de cevaplayınca birlikte görürsünüz.",
+  "@weeklyWaitingFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyPartnerAnswered": "{name} cevapladı. Sıra sende.",
+  "@weeklyPartnerAnswered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyPredictHint": "Sürükleyin ya da okları kullanın. En üstte, listenin başında olduğunu düşündüğünüz olsun.",
+  "weeklyPoints": "{points} puan",
+  "@weeklyPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyPredictExact": "{count} tam isabet",
+  "@weeklyPredictExact": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyPredictTruth": "Gerçek sıra",
+  "weeklyAuctionBudget": "Kalan puan: {left} / {total}",
+  "@weeklyAuctionBudget": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyAuctionPicked": "{n} / {max} seçildi",
+  "@weeklyAuctionPicked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyAuctionConfirm": "Kadromu kur",
+  "weeklyAuctionOverBudget": "Seçtiklerin bütçeyi aşıyor.",
+  "weeklyRosterOf": "{name} kadrosu",
+  "@weeklyRosterOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyAuctionVoteTitle": "Hangi kadro daha iyi?",
+  "weeklyAuctionVoted": "Oyunu verdin. {name} da oy verince sonuç görünür.",
+  "@weeklyAuctionVoted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyAuctionWinner": "Kazanan kadro: {name}",
+  "@weeklyAuctionWinner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyAuctionSplit": "Oylar bölündü. Bu tartışma sizde kalsın.",
+  "weeklySource": "Kaynak: {name} · {license}",
+  "@weeklySource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyNextWeek": "Gelecek hafta sıradaki oyun gelir.",
+  "failureOverBudget": "Seçtiklerin bütçeyi aşıyor."
 }

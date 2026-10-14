@@ -8,10 +8,10 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
-import '../../duel/duel_screen.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../weekly_game/weekly_game_screen.dart';
 import '../domain/play_catalog.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
@@ -131,7 +131,7 @@ class PlayScreen extends ConsumerWidget {
           ),
         ] else ...[
           // Haftanın Düellosu: a framed row above everything else.
-          padded(const DuelEntry()),
+          padded(const WeeklyGameEntry()),
           const SizedBox(height: AtchaSpace.lg),
           if (locked)
             padded(

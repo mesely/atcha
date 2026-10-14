@@ -7841,6 +7841,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Mesaj'**
   String get discussMessageActions;
+
+  /// No description provided for @weeklyPredictName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Tahmin Oyunu'**
+  String get weeklyPredictName;
+
+  /// No description provided for @weeklyAuctionName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Açık Artırması'**
+  String get weeklyAuctionName;
+
+  /// No description provided for @weeklyEntryPredictLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta: bir listeyi doğru sıraya dizmeye çalışın, sonra birlikte görün.'**
+  String get weeklyEntryPredictLine;
+
+  /// No description provided for @weeklyEntryAuctionLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta: aynı bütçeyle bir kadro kurun, sonra hangisinin daha iyi olduğuna oy verin.'**
+  String get weeklyEntryAuctionLine;
+
+  /// No description provided for @weeklyEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta için liste hazır değil. Birazdan tekrar bakın.'**
+  String get weeklyEmpty;
+
+  /// No description provided for @weeklyAnswerSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın kilitlendi'**
+  String get weeklyAnswerSealed;
+
+  /// No description provided for @weeklyWaitingFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz cevaplamadı. İkiniz de cevaplayınca birlikte görürsünüz.'**
+  String weeklyWaitingFor(String name);
+
+  /// No description provided for @weeklyPartnerAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı. Sıra sende.'**
+  String weeklyPartnerAnswered(String name);
+
+  /// No description provided for @weeklyPredictHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürükleyin ya da okları kullanın. En üstte, listenin başında olduğunu düşündüğünüz olsun.'**
+  String get weeklyPredictHint;
+
+  /// No description provided for @weeklyPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'{points} puan'**
+  String weeklyPoints(int points);
+
+  /// No description provided for @weeklyPredictExact.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tam isabet'**
+  String weeklyPredictExact(int count);
+
+  /// No description provided for @weeklyPredictTruth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek sıra'**
+  String get weeklyPredictTruth;
+
+  /// No description provided for @weeklyAuctionBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan puan: {left} / {total}'**
+  String weeklyAuctionBudget(int left, int total);
+
+  /// No description provided for @weeklyAuctionPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} / {max} seçildi'**
+  String weeklyAuctionPicked(int n, int max);
+
+  /// No description provided for @weeklyAuctionConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadromu kur'**
+  String get weeklyAuctionConfirm;
+
+  /// No description provided for @weeklyAuctionOverBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiklerin bütçeyi aşıyor.'**
+  String get weeklyAuctionOverBudget;
+
+  /// No description provided for @weeklyRosterOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kadrosu'**
+  String weeklyRosterOf(String name);
+
+  /// No description provided for @weeklyAuctionVoteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi kadro daha iyi?'**
+  String get weeklyAuctionVoteTitle;
+
+  /// No description provided for @weeklyAuctionVoted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunu verdin. {name} da oy verince sonuç görünür.'**
+  String weeklyAuctionVoted(String name);
+
+  /// No description provided for @weeklyAuctionWinner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazanan kadro: {name}'**
+  String weeklyAuctionWinner(String name);
+
+  /// No description provided for @weeklyAuctionSplit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oylar bölündü. Bu tartışma sizde kalsın.'**
+  String get weeklyAuctionSplit;
+
+  /// No description provided for @weeklySource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak: {name} · {license}'**
+  String weeklySource(String name, String license);
+
+  /// No description provided for @weeklyNextWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelecek hafta sıradaki oyun gelir.'**
+  String get weeklyNextWeek;
+
+  /// No description provided for @failureOverBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiklerin bütçeyi aşıyor.'**
+  String get failureOverBudget;
 }
 
 class _AppLocalizationsDelegate

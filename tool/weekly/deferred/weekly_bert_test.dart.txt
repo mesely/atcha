@@ -1,0 +1,85 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:atcha/features/us/weekly/weekly_bert.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:onnx_runtime_dart/onnx_runtime_dart.dart'
+    show WordPieceTokenizer;
+
+void main() {
+  test(
+    'Turkish WordPiece exactly matches the publisher reference tokenizer',
+    () {
+      final tokenizer = WordPieceTokenizer.fromJson(
+        File('assets/models/weekly_bert/tokenizer.json').readAsStringSync(),
+      );
+      final fixtures = jsonDecode(
+        File('test/features/us/weekly/bert_tokenizer_fixture.json')
+            .readAsStringSync(),
+      ) as List;
+      for (final entry in fixtures) {
+        final f = (entry as Map).cast<String, dynamic>();
+        expect(tokenizer.encode(f['text'] as String), f['ids']);
+      }
+      expect(
+        tokenizer
+            .encode(List.filled(200, 'birlikte').join(' '), maxLength: 129)
+            .length,
+        129,
+      );
+    },
+  );
+  test('negation, short input and ambiguous vectors abstain instead of invented agreement', () {
+    expect(
+      textSimilarityVerdict(
+        'Evde birlikte film izlemeyi severim.',
+        'Beraber film seyretmek hoşuma gidiyor.',
+        .90,
+      ),
+      'similar',
+    );
+    for (final negation in [
+      'Evde film izlemeyi sevmiyorum.',
+      'Evde film izlemeyi sevmiyoruz.',
+      'Evde film izlemeyi istemem.',
+      'Evde olmak bana göre değil.',
+      'I do not want to stay home.',
+    ]) {
+      expect(
+        textSimilarityVerdict(
+          'Evde birlikte film izlemeyi severim.',
+          negation,
+          .95,
+        ),
+        'uncertain',
+      );
+    }
+    expect(textSimilarityVerdict('Evet', 'Hayır', .1), 'uncertain');
+    expect(
+      textSimilarityVerdict(
+        'Evde birlikte film izlemeyi severim.',
+        'Yarın iş toplantısında bütçeyi konuşacağız.',
+        .20,
+      ),
+      'different',
+    );
+    expect(
+      textSimilarityVerdict(
+        'Evde birlikte film izlemeyi severim.',
+        'Beraber biraz vakit geçirmek iyi olur.',
+        .60,
+      ),
+      'uncertain',
+    );
+    expect(
+      textSimilarityVerdict(
+        'Evde birlikte film izlemeyi severim.',
+        'Beraber film seyretmek hoşuma gidiyor.',
+        double.nan,
+      ),
+      'uncertain',
+    );
+    expect(embeddingCosine([1, 0], [1, 0]), 1);
+    expect(embeddingCosine([0, 0], [1, 0]).isNaN, isTrue);
+  });
+}

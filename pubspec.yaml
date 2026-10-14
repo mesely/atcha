@@ -73,6 +73,7 @@ flutter:
     - assets/atcha/saved/
     - assets/atcha/today/
     - assets/atcha/topics/
+    - assets/atcha/us/
     - assets/atcha/catalog/scenes_1.webp
     - assets/atcha/catalog/scenes_2.webp
     - assets/atcha/catalog/scenes_3.webp

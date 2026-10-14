@@ -1,0 +1,21 @@
+{
+  "model.onnx": {
+    "source": "https://huggingface.co/Xenova/distiluse-base-multilingual-cased-v2/resolve/cad454171d918d9873a2701ba245054b6c1760dd/onnx/model_quantized.onnx",
+    "bytes": 136892899,
+    "sha256": "09ffd04deb2dae9d1c8a031e79818566e50a8e368a5d0cad22e1e06e25ebc60d",
+    "transformer_source_sha256": "1724c10ba3b33b58afb6ce73bbf3e0528921bd4d4e1bf5a569b6d73f234e72bf",
+    "projection_source": "https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v2/resolve/bfe45d0732ca50787611c0fe107ba278c7f3f889/2_Dense/model.safetensors",
+    "projection_source_sha256": "0a21b1ce908e772ebf09f93c20ca09524c32706e9918d9c0169a3f0663b191ed",
+    "pipeline": "quantized DistilBERT + masked mean pooling + publisher Dense Tanh 512"
+  },
+  "tokenizer.json": {
+    "source": "https://huggingface.co/Xenova/distiluse-base-multilingual-cased-v2/resolve/cad454171d918d9873a2701ba245054b6c1760dd/tokenizer.json",
+    "bytes": 2919362,
+    "sha256": "bf1b59b7b11c95f194f51708d918eea378e09d05f84c0e1656dc5180e8117088"
+  },
+  "config.json": {
+    "source": "https://huggingface.co/Xenova/distiluse-base-multilingual-cased-v2/resolve/cad454171d918d9873a2701ba245054b6c1760dd/config.json",
+    "bytes": 609,
+    "sha256": "8126a9a41d711a1bf4df3db1cc9b25a23097c3c36f63077c637d42d7188332ba"
+  }
+}

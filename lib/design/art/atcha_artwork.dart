@@ -19,6 +19,7 @@ enum AtchaArtworkCategory {
   ideas,
   guides,
   topics,
+  us,
 }
 
 /// The bespoke Atcha art library (56 images: 28 concepts, each drawn once for
@@ -93,7 +94,13 @@ enum AtchaArtwork {
   topicFun(119, AtchaArtworkCategory.today, 'topic_fun'),
   topicTalk(121, AtchaArtworkCategory.today, 'topic_talk'),
   topicMoney(123, AtchaArtworkCategory.today, 'topic_money'),
-  topicDistance(125, AtchaArtworkCategory.today, 'topic_distance');
+  topicDistance(125, AtchaArtworkCategory.today, 'topic_distance'),
+  // 1.0.8: the weekly games, Bizim yılımız and the time capsule.
+  gameWeeklyPredict(127, AtchaArtworkCategory.games, 'weekly_predict'),
+  gameAuction(129, AtchaArtworkCategory.games, 'auction'),
+  yearInReview(131, AtchaArtworkCategory.us, 'year_in_review'),
+  capsuleSealed(133, AtchaArtworkCategory.us, 'capsule_sealed'),
+  capsuleOpened(135, AtchaArtworkCategory.us, 'capsule_opened');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 
@@ -212,6 +219,8 @@ enum AtchaArtwork {
     'guess' => gameGuess,
     'bizim_quiz' => gameBizimQuiz,
     'duel' => gameDuel,
+    'weekly_predict' => gameWeeklyPredict,
+    'auction' => gameAuction,
     _ => null,
   };
 }

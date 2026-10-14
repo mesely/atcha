@@ -1,0 +1,181 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:onnx_runtime_dart/onnx_runtime_dart.dart'
+    show WordPieceTokenizer;
+
+import '../../../core/supabase/supabase_providers.dart';
+import '../../session/presentation/session_controller.dart';
+import 'weekly_data.dart';
+
+const weeklyBertAssets = 'assets/models/weekly_bert';
+
+// Sentence embeddings estimate wording similarity, not logical entailment.
+// Conservative abstention avoids treating negation, one-word or cut-off answers
+// as proof of agreement/disagreement. No relationship score is generated.
+String textSimilarityVerdict(String a, String b, double cosine) {
+  final words = RegExp(r'[\p{L}\p{N}]+', unicode: true);
+  final negation = RegExp(
+    r"\b(no|not|never|don't|doesn't|can't|hayır|değil\p{L}*|asla|yok)\b|\p{L}+(m[ıiuü]yor\p{L}*|m[ae]d\p{L}*|mam|mem|maz|mez)\b",
+    unicode: true,
+    caseSensitive: false,
+  );
+  if (!cosine.isFinite ||
+      a.length > 1500 ||
+      b.length > 1500 ||
+      words.allMatches(a).length < 3 ||
+      words.allMatches(b).length < 3 ||
+      negation.hasMatch(a) ||
+      negation.hasMatch(b)) {
+    return 'uncertain';
+  }
+  if (cosine >= 0.80) return 'similar';
+  if (cosine <= 0.35) return 'different';
+  return 'uncertain';
+}
+
+double embeddingCosine(List<num> a, List<num> b) {
+  if (a.isEmpty || a.length != b.length) return double.nan;
+  double dot = 0, aa = 0, bb = 0;
+  for (var i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    aa += a[i] * a[i];
+    bb += b[i] * b[i];
+  }
+  return aa == 0 || bb == 0 ? double.nan : dot / math.sqrt(aa * bb);
+}
+
+List<List<int>> _tokenize((String, List<String>) input) {
+  final tokenizer = WordPieceTokenizer.fromJson(input.$1);
+  // Retain up to 129 tokens to detect truncation at the model's 128 limit.
+  return [for (final text in input.$2) tokenizer.encode(text, maxLength: 129)];
+}
+
+class LocalWeeklyBert {
+  Future<List<String>> classify(List<Map<String, dynamic>> pairs) async {
+    final tokenizer = await rootBundle.loadString(
+      '$weeklyBertAssets/tokenizer.json',
+    );
+    final texts = [
+      for (final p in pairs) ...['${p['a'] ?? ''}', '${p['b'] ?? ''}'],
+    ];
+    final tokens = await compute(_tokenize, (tokenizer, texts));
+    final session = await OnnxRuntime().createSessionFromAsset(
+      '$weeklyBertAssets/model.onnx',
+      options: OrtSessionOptions(intraOpNumThreads: 2, interOpNumThreads: 1),
+    );
+    try {
+      final results = <String>[];
+      for (var i = 0; i < pairs.length; i++) {
+        final a = tokens[i * 2], b = tokens[i * 2 + 1];
+        if (a.length > 128 || b.length > 128) {
+          results.add('uncertain');
+          continue;
+        }
+        final vectors = <List<num>>[];
+        for (final ids in [a, b]) {
+          final inputs = <String, OrtValue>{};
+          Map<String, OrtValue> outputs = {};
+          try {
+            inputs['input_ids'] = await OrtValue.fromList(
+              Int64List.fromList(ids),
+              [1, ids.length],
+            );
+            inputs['attention_mask'] = await OrtValue.fromList(
+              Int64List.fromList(List.filled(ids.length, 1)),
+              [1, ids.length],
+            );
+            outputs = await session.run(inputs);
+            final data = await outputs['sentence_embedding']!.asList();
+            vectors.add((data.first as List).cast<num>());
+          } finally {
+            for (final value in [...inputs.values, ...outputs.values]) {
+              await value.dispose();
+            }
+          }
+        }
+        results.add(
+          textSimilarityVerdict(
+            texts[i * 2],
+            texts[i * 2 + 1],
+            embeddingCosine(vectors[0], vectors[1]),
+          ),
+        );
+      }
+      return results;
+    } finally {
+      await session.close();
+    }
+  }
+}
+
+// Runs only while the app is visible, for a connected consenting couple. A
+// couple change or permission withdrawal while inference runs invalidates writes.
+// Native inference uses the plugin's background task queue; the model is released
+// after each small batch. Only item id and a bounded label return to our server.
+final weeklyBertCoordinatorProvider = Provider<void>((ref) {
+  if (kIsWeb ||
+      ![
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+      ].contains(defaultTargetPlatform)) {
+    return;
+  }
+  var busy = false, disposed = false;
+  var nextAttempt = DateTime.fromMillisecondsSinceEpoch(0);
+  Future<void> update() async {
+    if (disposed ||
+        busy ||
+        DateTime.now().isBefore(nextAttempt) ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    final couple = ref.read(sessionProvider).value?.couple;
+    final overview = ref.read(weeklyOverviewProvider).value;
+    if (couple?.isConnected != true || overview?.aiBoth != true) return;
+    busy = true;
+    nextAttempt = DateTime.now().add(const Duration(seconds: 45));
+    try {
+      final client = ref.read(supabaseClientProvider);
+      final pairs = weekRows(
+        await client.rpc('local_weekly_text_pairs', params: {'p_limit': 3}),
+      );
+      if (pairs.isEmpty || disposed) return;
+      final verdicts = await LocalWeeklyBert().classify(pairs);
+      for (var i = 0; i < pairs.length; i++) {
+        if (disposed ||
+            ref.read(sessionProvider).value?.couple?.id != couple!.id ||
+            ref.read(weeklyOverviewProvider).value?.aiBoth != true) {
+          return;
+        }
+        await client.rpc(
+          'record_local_weekly_text',
+          params: {'p_item': pairs[i]['id'], 'p_verdict': verdicts[i]},
+        );
+      }
+      if (!disposed) ref.invalidate(weeklyOverviewProvider);
+    } catch (_) {
+      // Service/native-model outages stay unclassified; never log answers.
+      nextAttempt = DateTime.now().add(const Duration(minutes: 5));
+    } finally {
+      busy = false;
+    }
+  }
+
+  ref.listen(weeklyOverviewProvider, (_, _) => unawaited(update()));
+  final lifecycle = AppLifecycleListener(onResume: () => unawaited(update()));
+  final timer = Timer.periodic(
+    const Duration(minutes: 1),
+    (_) => unawaited(update()),
+  );
+  ref.onDispose(() {
+    disposed = true;
+    lifecycle.dispose();
+    timer.cancel();
+  });
+});
