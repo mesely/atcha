@@ -5750,6 +5750,344 @@
     "bytes": 39538,
     "sha256": "5b9034309bf407757070ef9121e37bd746c0da6cf8bfa1a0d69040d89e8a96ee"
    }
+  },
+  {
+   "id": 127,
+   "twin": 128,
+   "key": "weekly_predict",
+   "theme": "red",
+   "category": "games",
+   "name": "weekly_predict",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Tahmin Oyunu; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/weekly_predict_red.webp",
+   "source": {
+    "file": "weekly_predict_bordo.png",
+    "sha256": "78b9b4aea3867b5122870fd14c9245a4d51184c0e862e187395f894c3584d564"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 506,
+    "height": 444,
+    "bytes": 33234,
+    "sha256": "d9d43d758714337d78ba86a436e6e02b00359f5d4562aee59f541f529fb9b375"
+   }
+  },
+  {
+   "id": 128,
+   "twin": 127,
+   "key": "weekly_predict",
+   "theme": "sun",
+   "category": "games",
+   "name": "weekly_predict",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Tahmin Oyunu; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/weekly_predict_sun.webp",
+   "source": {
+    "file": "weekly_predict_gunes.png",
+    "sha256": "71179ac2349db22d16a2367f47952578dff857ace8310c1254d91bdad73e2ec6"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 517,
+    "height": 454,
+    "bytes": 24466,
+    "sha256": "151923275097210c4b0e05949e848bb1caf5ccdc8504e773318ba7bbf60595a5"
+   }
+  },
+  {
+   "id": 129,
+   "twin": 130,
+   "key": "auction",
+   "theme": "red",
+   "category": "games",
+   "name": "auction",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Açık Artırması; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/auction_red.webp",
+   "source": {
+    "file": "auction_bordo.png",
+    "sha256": "35a5fe220ff89560fdab532d50ddfcb1e977cab1a33abcbd8eb0dad16de331e6"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 756,
+    "height": 425,
+    "bytes": 41458,
+    "sha256": "1a21db02fddbbe6854ed73d6b2f9a77d2d8baf3db4e5f8517d9ffccf5d3bbc17"
+   }
+  },
+  {
+   "id": 130,
+   "twin": 129,
+   "key": "auction",
+   "theme": "sun",
+   "category": "games",
+   "name": "auction",
+   "purpose": "Atcha HS 1.0.8 — Haftanın Açık Artırması; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/auction_sun.webp",
+   "source": {
+    "file": "auction_gunes.png",
+    "sha256": "58ce7dbb1b4f8b9a2d002b88e8c00bd4002ca2e84deb5681d39c7de4f2a34f56"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 745,
+    "height": 419,
+    "bytes": 36770,
+    "sha256": "80bbdff2331d4f2e6d4fe962948d6d50bb02ae2262b0cad8e866e3a3d170e26d"
+   }
+  },
+  {
+   "id": 131,
+   "twin": 132,
+   "key": "year_in_review",
+   "theme": "red",
+   "category": "us",
+   "name": "year_in_review",
+   "purpose": "Atcha HS 1.0.8 — Bizim yılımız; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/year_in_review_red.webp",
+   "source": {
+    "file": "year_in_review_bordo.png",
+    "sha256": "b1a4851d7fa8b9e4678288b4ed23af8c8f308c56dbe9cd9738a1350bb462b24f"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 411,
+    "height": 447,
+    "bytes": 45182,
+    "sha256": "6b834c25971cbc7b2e7ab6db8f7ec0077d74a8a14d7da004b748c5d4a10e9080"
+   }
+  },
+  {
+   "id": 132,
+   "twin": 131,
+   "key": "year_in_review",
+   "theme": "sun",
+   "category": "us",
+   "name": "year_in_review",
+   "purpose": "Atcha HS 1.0.8 — Bizim yılımız; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/year_in_review_sun.webp",
+   "source": {
+    "file": "year_in_review_gunes.png",
+    "sha256": "1f8f2da76f84356ffc87d7209fbeb06acfa2481f58f7cd243162690813a7b5a1"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 417,
+    "height": 453,
+    "bytes": 38884,
+    "sha256": "64873e0f1387638dda7675e3ba4227839877fe3ceebd99a8fe182c2c48291d50"
+   }
+  },
+  {
+   "id": 133,
+   "twin": 134,
+   "key": "capsule_sealed",
+   "theme": "red",
+   "category": "us",
+   "name": "capsule_sealed",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (mühürlü); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_sealed_red.webp",
+   "source": {
+    "file": "capsule_sealed_bordo.png",
+    "sha256": "fe12992b8898af1ff644c7f6b6c9179091a89fbacd8e44b536e3c335100f203e"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 663,
+    "height": 423,
+    "bytes": 35266,
+    "sha256": "9401df2677c0dc9aa7534567826b9abb1bcae8a098c754867346bf06b2e4f15e"
+   }
+  },
+  {
+   "id": 134,
+   "twin": 133,
+   "key": "capsule_sealed",
+   "theme": "sun",
+   "category": "us",
+   "name": "capsule_sealed",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (mühürlü); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_sealed_sun.webp",
+   "source": {
+    "file": "capsule_sealed_gunes.png",
+    "sha256": "a604de82dfee92c1a3123d2035e1ebf09015a88a7d4060be32b11d9ac0229efc"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 674,
+    "height": 430,
+    "bytes": 42812,
+    "sha256": "348fb45a8a86eb6cb95b737745584facf3e632a674d7c9d4207fc733238890a5"
+   }
+  },
+  {
+   "id": 135,
+   "twin": 136,
+   "key": "capsule_opened",
+   "theme": "red",
+   "category": "us",
+   "name": "capsule_opened",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (açılmış); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_opened_red.webp",
+   "source": {
+    "file": "capsule_opened_bordo.png",
+    "sha256": "103c475c90d68b8b02cd19b2fbbb6589a0947db036ce4e54573075882bcc85bb"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 693,
+    "height": 403,
+    "bytes": 32502,
+    "sha256": "4fd612146a58c25ec9e0a104d00469e4f59b61b2fd95b076374d49ece685533e"
+   }
+  },
+  {
+   "id": 136,
+   "twin": 135,
+   "key": "capsule_opened",
+   "theme": "sun",
+   "category": "us",
+   "name": "capsule_opened",
+   "purpose": "Atcha HS 1.0.8 — Zaman kapsülü (açılmış); generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Biz"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/us/capsule_opened_sun.webp",
+   "source": {
+    "file": "capsule_opened_gunes.png",
+    "sha256": "ffb8f99b2f32491a1ea00ad4c89e032ea4fa94b4ef2f87c58df58145f898bd23"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 717,
+    "height": 417,
+    "bytes": 49526,
+    "sha256": "1e8c95f4b0ee7501f6370b5e7298bc5087f6ecc3ef12f6042c2dd6682df3ffde"
+   }
+  },
+  {
+   "id": 137,
+   "twin": 138,
+   "key": "topic_intimacy",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_intimacy",
+   "purpose": "Atcha HS 1.0.8 — Yakınlık paketi; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_intimacy_red.webp",
+   "source": {
+    "file": "pack_yakinlik_bordo.png",
+    "sha256": "9b49c1015e0347c3f6550aac3d613359a062992fce3bea448b36288faf40e7ed"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 696,
+    "height": 431,
+    "bytes": 33420,
+    "sha256": "20798e076b0b687b7627e91fa25dd69d9b4f7f5a9a3faa62ca9527c73718caa0"
+   }
+  },
+  {
+   "id": 138,
+   "twin": 137,
+   "key": "topic_intimacy",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_intimacy",
+   "purpose": "Atcha HS 1.0.8 — Yakınlık paketi; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_intimacy_sun.webp",
+   "source": {
+    "file": "pack_yakinlik_gunes.png",
+    "sha256": "b7e7f06199f9895bd5e36a20108d0004df0d76414d7d417982dc05a1a1a76df9"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 675,
+    "height": 418,
+    "bytes": 29188,
+    "sha256": "600c7c3af4619fdae39e1bda3d96ed6935347562bc6a795df384be761ae8cda2"
+   }
   }
  ]
 }

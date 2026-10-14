@@ -81,3 +81,29 @@ for stem, (key, category) in ART.items():
                 bg.alpha_composite(out)
                 bg.convert('RGB').save(preview / f'{key}_{theme}_{name}.png')
 registry.write_text(reg)
+
+# Spec/manifest: one library. Entries for these ids are rewritten from the outputs.
+import hashlib, json
+IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137}
+SRCKEY = {k: stem for stem, (k, _) in ART.items()}
+spec = json.loads((ROOT / 'tool/assets/asset_spec.json').read_text())
+manifest_path = ROOT / 'tool/assets/final_asset_manifest.json'
+manifest = json.loads(manifest_path.read_text())
+manifest['entries'] = [e for e in manifest['entries'] if e['id'] < 127]
+by_id = {e['id']: e for e in spec['entries']}
+for key, red_id in sorted(IDS.items(), key=lambda kv: kv[1]):
+    for theme, idx, master in [('red', red_id, 'bordo'), ('sun', red_id + 1, 'gunes')]:
+        entry = by_id[idx]
+        out = ROOT / entry['output']
+        if not out.exists():
+            continue
+        src = SRC / f'{SRCKEY[key]}_{master}.png'
+        with Image.open(out) as im:
+            w, h = im.size
+        manifest['entries'].append({
+            **entry,
+            'source': {'file': src.name, 'sha256': hashlib.sha256(src.read_bytes()).hexdigest()},
+            'selection': {'reason': 'Reviewed Gemini original (1.0.8)', 'mode': 'A'},
+            'output_info': {'width': w, 'height': h, 'bytes': out.stat().st_size,
+                            'sha256': hashlib.sha256(out.read_bytes()).hexdigest()}})
+manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
