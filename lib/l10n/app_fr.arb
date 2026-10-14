@@ -1210,7 +1210,7 @@
   "todaySummaryQuestionAndQuiz": "La question et le quiz du jour vous attendent.",
   "todaySummaryQuestionAndGame": "La question du jour et le jeu vous attendent.",
   "settingsLanguage": "Langue",
-  "settingsLanguageSystem": "Langue du système par défaut",
+  "settingsLanguageSystem": "Langue du système",
   "settingsLanguageSelected": "Sélectionnée",
   "safetyEmergencyTitle": "{number} Urgences",
   "safetyPoliceTitle": "{number} Police",

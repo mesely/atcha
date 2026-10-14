@@ -4615,7 +4615,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsLanguage => 'Langue';
 
   @override
-  String get settingsLanguageSystem => 'Langue du système par défaut';
+  String get settingsLanguageSystem => 'Langue du système';
 
   @override
   String get settingsLanguageSelected => 'Sélectionnée';

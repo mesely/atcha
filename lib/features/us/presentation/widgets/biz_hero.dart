@@ -255,7 +255,7 @@ class BizHero extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (origin != null && dayNumber > 1) ...[
+                if (origin != null) ...[
                   const SizedBox(height: AtchaSpace.sm),
                   Text(
                     l10n.usSinceDate(longDate(locale, origin)),
