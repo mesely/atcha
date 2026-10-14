@@ -114,5 +114,72 @@ await vote(C, A);
 ws = await state(C, '2026-10-26');
 assert.equal(ws.result.winner, A);
 assert.equal(ws.finished, true);
+// 6. Zaman kapsülü: locked on the server until the day.
+const asUser = async (uid, sql, params = []) => {
+  await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub', '${uid}', false);`);
+  try { return (await db.query(sql, params)).rows; } finally { await db.exec('reset role'); }
+};
+const rpc = async (uid, fn, ...args) => (await asUser(uid, `select public.${fn}(${args.map((_, i) => '$' + (i + 1)).join(', ')}) r`, args))[0].r;
+const D = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const cap1 = '50000000-0000-0000-0000-000000000001';
+await db.exec(`update public.couples set timezone = 'UTC' where id = '${c2}'`);
+await assert.rejects(rpc(A, 'capsule_seal', cap1, 'Merhaba', D(10), null), /invalid_date/);
+await assert.rejects(rpc(A, 'capsule_seal', cap1, 'Merhaba', D(800), null), /invalid_date/);
+await assert.rejects(rpc(A, 'capsule_seal', cap1, '   ', D(40), null), /invalid_request/);
+await assert.rejects(rpc(A, 'capsule_seal', cap1, 'x'.repeat(1001), D(40), null), /invalid_request/);
+let st = await rpc(A, 'capsule_seal', cap1, 'Bir yıl sonra bunu okurken yanımda ol.', D(40), null);
+assert.equal(st.mine.sealed, true);
+assert.equal(st.mine.has_photo, false);
+assert.ok(!JSON.stringify(st).includes('yanımda'), 'the author gets metadata only');
+await assert.rejects(asUser(A, 'select body from public.time_capsules'), /permission denied/);
+await assert.rejects(asUser(C, 'select * from public.time_capsules'), /permission denied/);
+st = await rpc(C, 'capsule_state');
+assert.equal(st.partner.opens_on, D(40));
+assert.ok(!JSON.stringify(st).includes('yanımda'), 'the partner gets metadata only');
+await assert.rejects(rpc(A, 'capsule_seal', '50000000-0000-0000-0000-000000000009', 'İkincisi', D(50), null), /capsule_exists/);
+await assert.rejects(rpc(C, 'capsule_open', cap1, 'Zaman kapsülü'), /not_today/);
+await assert.rejects(rpc(C, 'capsule_delete', cap1), /not_found/, 'only the author deletes');
+// delete, then seal again with a photo through the draft step
+await rpc(A, 'capsule_delete', cap1);
+assert.equal((await rpc(A, 'capsule_state')).mine, null);
+const cap2 = '50000000-0000-0000-0000-000000000002';
+await rpc(A, 'capsule_begin', cap2);
+const photo = `${c2}/${cap2}/abcdefgh12.jpg`;
+// Storage evaluates the policy as the caller; here the function runs as the
+// owner with the caller's id (the stand-in has no default grants).
+const may = async (uid, name, write) => {
+  await db.exec(`select set_config('request.jwt.claim.sub', '${uid}', false)`);
+  return (await db.query('select public.can_access_media_path($1, $2) ok', [name, write])).rows[0].ok;
+};
+assert.equal(await may(A, photo, true), true, 'the author uploads into the draft');
+assert.equal(await may(C, photo, true), false, 'the partner cannot');
+assert.equal(await may(A, photo, false), false, 'nobody reads before the day, the author included');
+assert.equal(await may(C, photo, false), false);
+await assert.rejects(rpc(A, 'capsule_seal', cap2, 'Foto ile', D(60), photo), /invalid_request/, 'the photo must really be there');
+await db.exec(`insert into storage.objects (bucket_id, name, owner) values ('couple-media', '${photo}', '${A}')`);
+st = await rpc(A, 'capsule_seal', cap2, 'Foto ile', D(60), photo);
+assert.equal(st.mine.has_photo, true);
+assert.equal(await may(A, photo, true), false, 'sealed: no more writes');
+// the day comes
+await db.exec(`update public.time_capsules set opens_on = current_date where id = '${cap2}'`);
+st = await rpc(C, 'capsule_state');
+assert.equal(st.partner.ready, true);
+assert.equal((await db.query(`select public.enqueue_capsule_notifications() n`)).rows[0].n >= 0, true);
+st = await rpc(C, 'capsule_open', cap2, 'Zaman kapsülü');
+assert.equal(st.opened.length, 1);
+const mem = (await db.query(`select title, body, created_by from public.memories where id = '${cap2}'`)).rows[0];
+assert.equal(mem.body, 'Foto ile');
+assert.equal(mem.created_by, A);
+assert.equal(await may(C, photo, false), true, 'opened: the couple reads the photo');
+assert.equal((await db.query(`select count(*)::int n from public.memory_media where memory_id = '${cap2}'`)).rows[0].n, 1);
+// one person, one open capsule again
+st = await rpc(A, 'capsule_seal', '50000000-0000-0000-0000-000000000003', 'Yenisi', D(35), null);
+assert.equal(st.mine.sealed, true);
+
+// 7. Bizim yılımız counts, never text.
+const yr = await rpc(A, 'year_in_review', true);
+assert.equal(yr.visible, true);
+assert.equal(typeof yr.answers, 'number');
+assert.ok(!JSON.stringify(yr).includes('Foto ile'));
 console.log('thin pack/game combinations left (<10 questions):', thin.length);
-console.log('1.0.8 backend: no repeats in 60 days (daily, quiz, game), person history across couples, duel topic rotation passed.');
+console.log('1.0.8 backend: no repeats in 60 days, person history, duel rotation, new content, weekly games (sealed until both answer, budget, vote), time capsule (locked on the server, photo unreadable until the day, delete), year in review passed.');
