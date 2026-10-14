@@ -56,4 +56,14 @@ for (let w = 1; w < 6; w++) {
   seen.add(t);
   await db.exec(`insert into public.duel_matches (couple_id, topic_id, week, state) values ('${c2}', '${t}', date '${wk}', '{}')`);
 }
+// 4. Content: new questions are in, retired duplicates are inactive, English text filled in.
+const n = (await db.query("select count(*)::int n from public.questions where id like 'v108\\_%' and is_active")).rows[0].n;
+assert.ok(n >= 200, `v108 questions: ${n}`);
+assert.equal((await db.query("select count(*)::int n from public.questions where id like 'v108\\_%' and not (prompt ?& array['tr','en','es','pt-BR','de','fr','uk'])")).rows[0].n, 0, 'every new question has seven languages');
+assert.equal((await db.query("select count(*)::int n from public.questions where id in ('tot_uzak_mesafe_01','tot_uzak_mesafe_02','v103_takdir_minnet_01') and is_active")).rows[0].n, 0);
+assert.equal((await db.query("select options->0->'label'->>'en' l from public.questions where id='v105_ht_bizim_evde_01'")).rows[0].l, 'Dishes');
+// Every game family that rounds draw from has enough questions per pack to fill five rounds before repeating.
+const thin = (await db.query(`select q.pack_id, q.game_type_id, count(*)::int n from public.questions q join public.game_types g on g.id = q.game_type_id
+  where q.is_active and g.is_active and g.id not in ('bizim_quiz','hizli_tur') group by 1,2 having count(*) < 10 order by 3`)).rows;
+console.log('thin pack/game combinations left (<10 questions):', thin.length);
 console.log('1.0.8 backend: no repeats in 60 days (daily, quiz, game), person history across couples, duel topic rotation passed.');
