@@ -85,6 +85,7 @@ AtchaArtwork guideArtwork(String id, GuideCategory category, String? art) {
 AtchaArtwork topicArtwork(String id) => switch (id) {
   'gunluk' => AtchaArtwork.topicGunluk,
   'eglenceli' || 'bizim_evde' => AtchaArtwork.gameThisOrThat,
+  'yakinlik' => AtchaArtwork.topicIntimacy,
   'romantik' || 'flortoz' => AtchaArtwork.dateRomantik,
   'anilar' => AtchaArtwork.memoriesHero,
   'gelecek' || 'kariyer' => AtchaArtwork.guideHayallerGelecek,

@@ -1949,6 +1949,36 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/us/capsule_opened_sun.webp"
+  },
+  {
+   "id": 137,
+   "twin": 138,
+   "key": "topic_intimacy",
+   "theme": "red",
+   "category": "today",
+   "name": "topic_intimacy",
+   "purpose": "Atcha HS 1.0.8 — Yakınlık paketi; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_intimacy_red.webp"
+  },
+  {
+   "id": 138,
+   "twin": 137,
+   "key": "topic_intimacy",
+   "theme": "sun",
+   "category": "today",
+   "name": "topic_intimacy",
+   "purpose": "Atcha HS 1.0.8 — Yakınlık paketi; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Today",
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/topic_intimacy_sun.webp"
   }
  ]
 }
