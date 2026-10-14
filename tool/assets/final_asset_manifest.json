@@ -6088,6 +6088,510 @@
     "bytes": 29188,
     "sha256": "600c7c3af4619fdae39e1bda3d96ed6935347562bc6a795df384be761ae8cda2"
    }
+  },
+  {
+   "id": 139,
+   "twin": 140,
+   "key": "duel_film_gecesi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_film_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_film_gecesi_red.webp",
+   "source": {
+    "file": "duel_film_gecesi_bordo.png",
+    "sha256": "6e1847e7bed4fb874ba21b44bf634dcaa479c8ceb23488d564adab3573cdd0d2"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 578,
+    "height": 433,
+    "bytes": 33972,
+    "sha256": "bac27cd0cc79575ff5f466d6937424f70d3717a96d82075ccc94d2e5a3c1e345"
+   }
+  },
+  {
+   "id": 140,
+   "twin": 139,
+   "key": "duel_film_gecesi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_film_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_film_gecesi_sun.webp",
+   "source": {
+    "file": "duel_film_gecesi_gunes.png",
+    "sha256": "75715c76c411f51e17555c2fabab2ffa66a45dc0b720f03066c1f052bfb61554"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 590,
+    "height": 442,
+    "bytes": 37148,
+    "sha256": "c3e32b493cf8dcf8313bf8b28930a9896e71d8dbb5123e5306fbd3ad4b07609c"
+   }
+  },
+  {
+   "id": 141,
+   "twin": 142,
+   "key": "duel_dizi_maratonu",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_dizi_maratonu",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dizi_maratonu_red.webp",
+   "source": {
+    "file": "duel_dizi_maratonu_bordo.png",
+    "sha256": "058d402e91de725612ec2d004b4b2294ec556828bc2cc16a45239b4bae7fed34"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 838,
+    "height": 456,
+    "bytes": 45978,
+    "sha256": "70da937ac2200cb5323ecb4aebcf1a7a10d5896d8d36441e3d95997764d082cb"
+   }
+  },
+  {
+   "id": 142,
+   "twin": 141,
+   "key": "duel_dizi_maratonu",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_dizi_maratonu",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dizi_maratonu_sun.webp",
+   "source": {
+    "file": "duel_dizi_maratonu_gunes.png",
+    "sha256": "6d0c254027689c6f26535cd9a0b88ee5f41f14e030440e32c8cd8edcfe0c24a7"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 844,
+    "height": 459,
+    "bytes": 40918,
+    "sha256": "5a69cbe30722210f47031642bbca063a2f677644cbe0be3e4e285fee8c49d21e"
+   }
+  },
+  {
+   "id": 143,
+   "twin": 144,
+   "key": "duel_netflix_gecesi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_netflix_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_netflix_gecesi_red.webp",
+   "source": {
+    "file": "duel_netflix_gecesi_bordo.png",
+    "sha256": "4f7d6753aa219744d0e9c080ed0b4eeca28547e1c562a7864fb0d023a4662ef6"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 893,
+    "height": 340,
+    "bytes": 41860,
+    "sha256": "0328cbacb9b24dbc43649bc14712e3d3e60c7fc26ee35cd09ed82e0988c74825"
+   }
+  },
+  {
+   "id": 144,
+   "twin": 143,
+   "key": "duel_netflix_gecesi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_netflix_gecesi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_netflix_gecesi_sun.webp",
+   "source": {
+    "file": "duel_netflix_gecesi_gunes.png",
+    "sha256": "cf99e779fda8cfc469559c1b06899062ca6bdcadb557ef57b67b69b30e41ccd4"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 904,
+    "height": 344,
+    "bytes": 37404,
+    "sha256": "b83ba5d5f1c20c32251c0e952a8c9c642f79e6e014b5a79a3b88970a9f1d1a43"
+   }
+  },
+  {
+   "id": 145,
+   "twin": 146,
+   "key": "duel_cizgi_film",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_cizgi_film",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_cizgi_film_red.webp",
+   "source": {
+    "file": "duel_cizgi_film_bordo.png",
+    "sha256": "bae3178fec8264c9bd9f8a00bf47d52b50d58ef0819bd704ee65f082a27f9792"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 412,
+    "height": 522,
+    "bytes": 52056,
+    "sha256": "b0b01a2080ec38c2450403bb21a6eb2ad0cabfe88b01385301e4c1babaaccc44"
+   }
+  },
+  {
+   "id": 146,
+   "twin": 145,
+   "key": "duel_cizgi_film",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_cizgi_film",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_cizgi_film_sun.webp",
+   "source": {
+    "file": "duel_cizgi_film_gunes.png",
+    "sha256": "d702996353e53bf2e87b87a9a3d651d1b23c32134bb0af90b2523a7da73a08f2"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 416,
+    "height": 527,
+    "bytes": 40138,
+    "sha256": "782b23ddfb1dd947572dc2d88c8d8770fb09318e0b46ff0b7460557e827ae9dc"
+   }
+  },
+  {
+   "id": 147,
+   "twin": 148,
+   "key": "duel_konser",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_konser",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_konser_red.webp",
+   "source": {
+    "file": "duel_konser_bordo.png",
+    "sha256": "45956b9cea578ce28ba483d5f8431d23a2d2dea4f6381446b826776b513e6b60"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 545,
+    "height": 505,
+    "bytes": 46440,
+    "sha256": "00d38a5ef1b12aac09a2034e318def9e1c6de4f23c5745b2430e8aff47275492"
+   }
+  },
+  {
+   "id": 148,
+   "twin": 147,
+   "key": "duel_konser",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_konser",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_konser_sun.webp",
+   "source": {
+    "file": "duel_konser_gunes.png",
+    "sha256": "c7a97bf3feacc80af7f35d917501cd22c3cdcf3006f6f4615917461f53c2f953"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 553,
+    "height": 512,
+    "bytes": 41130,
+    "sha256": "3ddaeaeb896beff5dce4a3513c552e8a6d9e98c0eb5f9288904c969cec627554"
+   }
+  },
+  {
+   "id": 149,
+   "twin": 150,
+   "key": "duel_hafta_sonu_sehri",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_hafta_sonu_sehri",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hafta_sonu_sehri_red.webp",
+   "source": {
+    "file": "duel_hafta_sonu_sehri_bordo.png",
+    "sha256": "1734457dfbc44a497aab88889b297b4c72ca7f0b0729676d826d85ff1563c3d4"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 536,
+    "height": 467,
+    "bytes": 30256,
+    "sha256": "e1e598fb0f1a1729049c93af2132dc0f8336bf4cbdd5b0e003f8b6fc5085f3b2"
+   }
+  },
+  {
+   "id": 150,
+   "twin": 149,
+   "key": "duel_hafta_sonu_sehri",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_hafta_sonu_sehri",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hafta_sonu_sehri_sun.webp",
+   "source": {
+    "file": "duel_hafta_sonu_sehri_gunes.png",
+    "sha256": "bbcf98758934c927e38ae97e391b3681c45c686f02b7775596f15db8513f927e"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 547,
+    "height": 477,
+    "bytes": 29058,
+    "sha256": "eae0ddd8562b63fff00c7780bcfdc8021f71a1fe6140adbef9dd6b512c2f8bfb"
+   }
+  },
+  {
+   "id": 151,
+   "twin": 152,
+   "key": "duel_hayal_tatil",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_hayal_tatil",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hayal_tatil_red.webp",
+   "source": {
+    "file": "duel_hayal_tatil_bordo.png",
+    "sha256": "4d559fc239c3a6351eaa390311f71dd41ec64588a829d4614c6e689dcefffa1e"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 611,
+    "height": 474,
+    "bytes": 51778,
+    "sha256": "ad36e9a870f3884775564893c0a54e5ae0b1a7d09fce29077bbdcb441e8c1e9d"
+   }
+  },
+  {
+   "id": 152,
+   "twin": 151,
+   "key": "duel_hayal_tatil",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_hayal_tatil",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_hayal_tatil_sun.webp",
+   "source": {
+    "file": "duel_hayal_tatil_gunes.png",
+    "sha256": "726de29489c3e5a1ac7fa6551b8451d513853409abe28aff2f4d1a45bbd4b328"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 624,
+    "height": 484,
+    "bytes": 49130,
+    "sha256": "5970091c7ef5e74007dd659d3fcca284cd880b83881c8711f00aa03552668a3b"
+   }
+  },
+  {
+   "id": 153,
+   "twin": 154,
+   "key": "duel_birlikte_etkinlik",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_birlikte_etkinlik",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_birlikte_etkinlik_red.webp",
+   "source": {
+    "file": "duel_birlikte_etkinlik_bordo.png",
+    "sha256": "f02c64bd2f93fbe92871c7b4e779d56ed57296b9a06e64e8f97cfc85d7e9292f"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 645,
+    "height": 488,
+    "bytes": 35816,
+    "sha256": "a265d5fd10a8e0feec34022c71bdd605784d08e52073c7f799162664637151c6"
+   }
+  },
+  {
+   "id": 154,
+   "twin": 153,
+   "key": "duel_birlikte_etkinlik",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_birlikte_etkinlik",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_birlikte_etkinlik_sun.webp",
+   "source": {
+    "file": "duel_birlikte_etkinlik_gunes.png",
+    "sha256": "b20c6276b4543e3aecc86f81143b4e4e40b16d5cfcc0d3fd340fc938ee450d2e"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 660,
+    "height": 499,
+    "bytes": 42682,
+    "sha256": "d413e90a334d29220c893c71301a74241934b7450fa438f814fd4bb231540d78"
+   }
+  },
+  {
+   "id": 155,
+   "twin": 156,
+   "key": "duel_dunya_yemegi",
+   "theme": "red",
+   "category": "games",
+   "name": "duel_dunya_yemegi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dunya_yemegi_red.webp",
+   "source": {
+    "file": "duel_dunya_yemegi_bordo.png",
+    "sha256": "e0a39815f437e760232b91af0bbd7a2b2b0ac750f6b2ef6285e09b6209edbcce"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 850,
+    "height": 476,
+    "bytes": 46456,
+    "sha256": "149dc50e78e0086d8a0fa3fa26640815a279137bfd1d89619ae2da614e1dfe4d"
+   }
+  },
+  {
+   "id": 156,
+   "twin": 155,
+   "key": "duel_dunya_yemegi",
+   "theme": "sun",
+   "category": "games",
+   "name": "duel_dunya_yemegi",
+   "purpose": "Atcha HS 1.0.8 — a duel topic; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/duel_dunya_yemegi_sun.webp",
+   "source": {
+    "file": "duel_dunya_yemegi_gunes.png",
+    "sha256": "27044c6c090d0d91709f5df1252ac8538b57b2beadfcb17b76da1cc97b1ee917"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 852,
+    "height": 477,
+    "bytes": 52002,
+    "sha256": "b6365cf591d8d989d58e2e727245153b1ffff8722b7142b388174877219ddc50"
+   }
   }
  ]
 }

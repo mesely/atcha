@@ -30,6 +30,15 @@ ART = {
     'weekly_predict': ('weekly_predict', 'games'),
     'auction': ('auction', 'games'),
     'pack_yakinlik': ('topic_intimacy', 'today'),
+    'duel_film_gecesi': ('duel_film_gecesi', 'games'),
+    'duel_dizi_maratonu': ('duel_dizi_maratonu', 'games'),
+    'duel_netflix_gecesi': ('duel_netflix_gecesi', 'games'),
+    'duel_cizgi_film': ('duel_cizgi_film', 'games'),
+    'duel_konser': ('duel_konser', 'games'),
+    'duel_hafta_sonu_sehri': ('duel_hafta_sonu_sehri', 'games'),
+    'duel_hayal_tatil': ('duel_hayal_tatil', 'games'),
+    'duel_birlikte_etkinlik': ('duel_birlikte_etkinlik', 'games'),
+    'duel_dunya_yemegi': ('duel_dunya_yemegi', 'games'),
 }
 preview = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 registry = ROOT / 'lib/design/art/atcha_artwork_data.g.dart'
@@ -84,7 +93,7 @@ registry.write_text(reg)
 
 # Spec/manifest: one library. Entries for these ids are rewritten from the outputs.
 import hashlib, json
-IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137}
+IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137, 'duel_film_gecesi': 139, 'duel_dizi_maratonu': 141, 'duel_netflix_gecesi': 143, 'duel_cizgi_film': 145, 'duel_konser': 147, 'duel_hafta_sonu_sehri': 149, 'duel_hayal_tatil': 151, 'duel_birlikte_etkinlik': 153, 'duel_dunya_yemegi': 155}
 SRCKEY = {k: stem for stem, (k, _) in ART.items()}
 spec = json.loads((ROOT / 'tool/assets/asset_spec.json').read_text())
 manifest_path = ROOT / 'tool/assets/final_asset_manifest.json'
