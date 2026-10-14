@@ -1,0 +1,258 @@
+[
+{
+"qid": "Q718",
+"links": 270,
+"tr": "satranç",
+"en": "chess",
+"es": "ajedrez",
+"pt-br": "xadrez",
+"de": "Schach",
+"fr": "échecs",
+"uk": "шахи"
+},
+{
+"qid": "Q11411",
+"links": 105,
+"tr": "tavla",
+"en": "backgammon",
+"es": "backgammon",
+"de": "Backgammon",
+"fr": "backgammon",
+"uk": "Нарди"
+},
+{
+"qid": "Q1293",
+"links": 98,
+"tr": "Dama",
+"en": "checkers",
+"es": "damas",
+"pt-br": "Damas",
+"de": "Dame",
+"fr": "dames",
+"uk": "шашки"
+},
+{
+"qid": "Q17243",
+"links": 81,
+"tr": "Monopoly",
+"en": "Monopoly",
+"es": "Monopoly",
+"pt-br": "Banco Imobiliário",
+"de": "Monopoly",
+"fr": "Monopoly",
+"uk": "Монополія"
+},
+{
+"qid": "Q17243",
+"links": 81,
+"tr": "Monopoly",
+"en": "Monopoly",
+"es": "Monopoly",
+"pt-br": "Banco Imobiliário",
+"de": "Monopoly",
+"fr": "Monopoly",
+"uk": "Монополія"
+},
+{
+"qid": "Q170436",
+"links": 69,
+"tr": "Scrabble",
+"en": "Scrabble",
+"es": "Scrabble",
+"de": "Scrabble",
+"fr": "Scrabble",
+"uk": "Скрабл"
+},
+{
+"qid": "Q12263",
+"links": 64,
+"tr": "Mahjong",
+"en": "mahjong",
+"es": "mahjong",
+"de": "Mah-Jongg",
+"fr": "mah-jong",
+"uk": "маджонг"
+},
+{
+"qid": "Q191448",
+"links": 63,
+"tr": "xiangqi",
+"en": "xiangqi",
+"es": "xiangqi",
+"pt-br": "xiangqi",
+"de": "Xiangqi",
+"fr": "xiangqi",
+"uk": "сянці"
+},
+{
+"qid": "Q210339",
+"links": 54,
+"tr": "tic-tac-toe",
+"en": "tic-tac-toe",
+"es": "tres en raya",
+"pt-br": "jogo da velha",
+"de": "Tic-Tac-Toe",
+"fr": "tic-tac-toe",
+"uk": "хрестики-нулики"
+},
+{
+"qid": "Q206230",
+"links": 54,
+"tr": "çaturanga",
+"en": "chaturanga",
+"es": "chaturanga",
+"de": "Chaturanga",
+"fr": "chaturanga",
+"uk": "чатуранґа"
+},
+{
+"qid": "Q17271",
+"links": 42,
+"tr": "Catan",
+"en": "The Settlers of Catan",
+"es": "Los Colonos de Catán",
+"pt-br": "Colonizadores de Catan",
+"de": "Die Siedler von Catan",
+"fr": "Les Colons de Catane",
+"uk": "Колонізатори"
+},
+{
+"qid": "Q17271",
+"links": 42,
+"tr": "Catan",
+"en": "The Settlers of Catan",
+"es": "Los Colonos de Catán",
+"pt-br": "Colonizadores de Catan",
+"de": "Die Siedler von Catan",
+"fr": "Les Colons de Catane",
+"uk": "Колонізатори"
+},
+{
+"qid": "Q17245",
+"links": 41,
+"tr": "Cluedo",
+"es": "Cluedo",
+"de": "Cluedo",
+"fr": "Cluedo",
+"uk": "Cluedo"
+},
+{
+"qid": "Q697302",
+"links": 41,
+"tr": "Yılanlar ve Merdivenler",
+"en": "snakes and ladders",
+"es": "Serpientes y escaleras",
+"de": "Leiterspiel",
+"fr": "Serpents et échelles",
+"uk": "Ліла"
+},
+{
+"qid": "Q209669",
+"links": 40,
+"tr": "Dokuz taş",
+"en": "nine men's morris",
+"es": "Juego del molino",
+"de": "Mühle",
+"fr": "jeu du moulin",
+"uk": "Млин (гра)"
+},
+{
+"qid": "Q1128406",
+"links": 40,
+"tr": "yazışmalı satranç",
+"en": "correspondence chess",
+"es": "Ajedrez postal",
+"de": "Fernschach",
+"fr": "échecs par correspondance",
+"uk": "заочні шахи"
+},
+{
+"qid": "Q12541",
+"links": 38,
+"tr": "Risk",
+"en": "Risk",
+"es": "Risk",
+"pt-br": "Risco",
+"de": "Risiko",
+"fr": "Risk",
+"uk": "Ризик"
+},
+{
+"qid": "Q953491",
+"links": 38,
+"tr": "Amiral battı (oyun)",
+"en": "Battleship",
+"es": "Batalla naval",
+"de": "Schiffe versenken",
+"fr": "bataille navale",
+"uk": "Морський бій"
+},
+{
+"qid": "Q953491",
+"links": 38,
+"tr": "Amiral battı (oyun)",
+"en": "Battleship",
+"es": "Batalla naval",
+"de": "Schiffe versenken",
+"fr": "bataille navale",
+"uk": "Морський бій"
+},
+{
+"qid": "Q582169",
+"links": 37,
+"tr": "Senet",
+"en": "Senet",
+"es": "senet",
+"de": "Senet",
+"fr": "senet",
+"uk": "Сенет"
+},
+{
+"qid": "Q937315",
+"links": 36,
+"tr": "Ur Kraliyet Oyunu",
+"en": "Royal Game of Ur",
+"es": "Juego real de Ur",
+"de": "Königliches Spiel von Ur",
+"fr": "Jeu royal d'Ur",
+"uk": "Королівська гра Ура"
+},
+{
+"qid": "Q937315",
+"links": 36,
+"tr": "Ur Kraliyet Oyunu",
+"en": "Royal Game of Ur",
+"es": "Juego real de Ur",
+"de": "Königliches Spiel von Ur",
+"fr": "Jeu royal d'Ur",
+"uk": "Королівська гра Ура"
+},
+{
+"qid": "Q796171",
+"links": 35,
+"tr": "Peçiç",
+"en": "Pachisi",
+"es": "Pachisi",
+"de": "Pachisi",
+"fr": "Pachisi",
+"uk": "Пачисі"
+},
+{
+"qid": "Q748139",
+"links": 34,
+"tr": "Reversi",
+"en": "Othello",
+"es": "Reversi",
+"de": "Othello",
+"fr": "Othello",
+"uk": "Реверсі"
+},
+{
+"qid": "Q1030283",
+"links": 32,
+"en": "Ludo",
+"es": "Ludo",
+"de": "Ludo",
+"fr": "Ludo"
+}
+]

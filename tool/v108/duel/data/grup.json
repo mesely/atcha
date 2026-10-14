@@ -1,0 +1,549 @@
+[
+{
+"qid": "Q1299",
+"links": 245,
+"en": "The Beatles",
+"pt-br": "The Beatles",
+"fr": "The Beatles"
+},
+{
+"qid": "Q223495",
+"links": 195,
+"tr": "The Carpenters",
+"en": "The Carpenters",
+"es": "The Carpenters",
+"de": "Carpenters",
+"fr": "The Carpenters",
+"uk": "The Carpenters"
+},
+{
+"qid": "Q15862",
+"links": 190,
+"tr": "Queen",
+"en": "Queen",
+"es": "Queen",
+"pt-br": "Queen",
+"de": "Queen",
+"fr": "Queen",
+"uk": "Queen"
+},
+{
+"qid": "Q45354",
+"links": 187,
+"tr": "The Doors",
+"en": "The Doors",
+"es": "The Doors",
+"pt-br": "The Doors",
+"de": "The Doors",
+"fr": "The Doors",
+"uk": "The Doors"
+},
+{
+"qid": "Q18233",
+"links": 162,
+"en": "ABBA",
+"de": "ABBA",
+"fr": "ABBA"
+},
+{
+"qid": "Q18233",
+"links": 162,
+"en": "ABBA",
+"de": "ABBA",
+"fr": "ABBA"
+},
+{
+"qid": "Q18233",
+"links": 162,
+"en": "ABBA",
+"de": "ABBA",
+"fr": "ABBA"
+},
+{
+"qid": "Q23471",
+"links": 143,
+"tr": "Lordi",
+"en": "Lordi",
+"es": "Lordi",
+"de": "Lordi",
+"fr": "Lordi",
+"uk": "Lordi"
+},
+{
+"qid": "Q11036",
+"links": 139,
+"tr": "The Rolling Stones",
+"en": "The Rolling Stones",
+"es": "The Rolling Stones",
+"pt-br": "The Rolling Stones",
+"de": "The Rolling Stones",
+"fr": "The Rolling Stones",
+"uk": "The Rolling Stones"
+},
+{
+"qid": "Q15920",
+"links": 130,
+"tr": "Metallica",
+"en": "Metallica",
+"es": "Metallica",
+"pt-br": "Metallica",
+"de": "Metallica",
+"fr": "Metallica",
+"uk": "Metallica"
+},
+{
+"qid": "Q13580495",
+"links": 125,
+"tr": "BTS",
+"en": "BTS",
+"es": "BTS",
+"pt-br": "BTS",
+"de": "BTS",
+"fr": "BTS",
+"uk": "BTS"
+},
+{
+"qid": "Q2331",
+"links": 120,
+"tr": "Led Zeppelin",
+"en": "Led Zeppelin",
+"es": "Led Zeppelin",
+"pt-br": "Led Zeppelin",
+"de": "Led Zeppelin",
+"fr": "Led Zeppelin",
+"uk": "Led Zeppelin"
+},
+{
+"qid": "Q261",
+"links": 117,
+"tr": "Linkin Park",
+"en": "Linkin Park",
+"es": "Linkin Park",
+"pt-br": "Linkin Park",
+"de": "Linkin Park",
+"fr": "Linkin Park",
+"uk": "Linkin Park"
+},
+{
+"qid": "Q396",
+"links": 115,
+"tr": "U2",
+"en": "U2",
+"es": "U2",
+"pt-br": "U2",
+"de": "U2",
+"fr": "U2",
+"uk": "U2"
+},
+{
+"qid": "Q11649",
+"links": 114,
+"tr": "Nirvana",
+"en": "Nirvana",
+"es": "Nirvana",
+"pt-br": "Nirvana",
+"de": "Nirvana",
+"fr": "Nirvana",
+"uk": "Nirvana"
+},
+{
+"qid": "Q42482",
+"links": 107,
+"tr": "Iron Maiden",
+"en": "Iron Maiden",
+"es": "Iron Maiden",
+"de": "Iron Maiden",
+"fr": "Iron Maiden",
+"uk": "Iron Maiden"
+},
+{
+"qid": "Q43510",
+"links": 107,
+"tr": "Nightwish",
+"en": "Nightwish",
+"es": "Nightwish",
+"de": "Nightwish",
+"fr": "Nightwish",
+"uk": "Nightwish"
+},
+{
+"qid": "Q10708",
+"links": 103,
+"tr": "Red Hot Chili Peppers",
+"en": "Red Hot Chili Peppers",
+"es": "Red Hot Chili Peppers",
+"pt-br": "Red Hot Chili Peppers",
+"de": "Red Hot Chili Peppers",
+"fr": "Red Hot Chili Peppers",
+"uk": "Red Hot Chili Peppers"
+},
+{
+"qid": "Q27593",
+"links": 103,
+"tr": "AC/DC",
+"en": "AC/DC",
+"es": "AC/DC",
+"pt-br": "AC/DC",
+"de": "AC/DC",
+"fr": "AC/DC",
+"uk": "AC/DC"
+},
+{
+"qid": "Q45188",
+"links": 103,
+"tr": "Coldplay",
+"en": "Coldplay",
+"es": "Coldplay",
+"pt-br": "Coldplay",
+"de": "Coldplay",
+"fr": "Coldplay",
+"uk": "Coldplay"
+},
+{
+"qid": "Q146027",
+"links": 102,
+"tr": "One Direction",
+"en": "One Direction",
+"es": "One Direction",
+"pt-br": "One Direction",
+"de": "One Direction",
+"fr": "One Direction"
+},
+{
+"qid": "Q40585",
+"links": 95,
+"tr": "30 Seconds to Mars",
+"en": "30 Seconds to Mars",
+"es": "Thirty Seconds to Mars",
+"de": "30 Seconds to Mars",
+"fr": "30 Seconds to Mars",
+"uk": "Thirty Seconds To Mars"
+},
+{
+"qid": "Q11895",
+"links": 93,
+"tr": "Guns N' Roses",
+"en": "Guns N' Roses",
+"es": "Guns N' Roses",
+"pt-br": "Guns N' Roses",
+"de": "Guns N' Roses",
+"fr": "Guns N’ Roses",
+"uk": "Guns N' Roses"
+},
+{
+"qid": "Q25177",
+"links": 93,
+"tr": "Rammstein",
+"en": "Rammstein",
+"es": "Rammstein",
+"de": "Rammstein",
+"fr": "Rammstein",
+"uk": "Rammstein"
+},
+{
+"qid": "Q58381",
+"links": 92,
+"tr": "Duran Duran",
+"en": "Duran Duran",
+"es": "Duran Duran",
+"pt-br": "Duran Duran",
+"de": "Duran Duran",
+"fr": "Duran Duran",
+"uk": "Duran Duran"
+},
+{
+"qid": "Q93346",
+"links": 92,
+"tr": "The Who",
+"en": "The Who",
+"es": "The Who",
+"pt-br": "The Who",
+"de": "The Who",
+"fr": "The Who",
+"uk": "The Who"
+},
+{
+"qid": "Q47871",
+"links": 92,
+"en": "Green Day",
+"es": "Green Day",
+"de": "Green Day"
+},
+{
+"qid": "Q44190",
+"links": 90,
+"tr": "Radiohead",
+"es": "Radiohead",
+"pt-br": "Radiohead",
+"de": "Radiohead",
+"fr": "Radiohead",
+"uk": "Radiohead"
+},
+{
+"qid": "Q124179",
+"links": 86,
+"tr": "Kiss",
+"en": "Kiss",
+"es": "Kiss",
+"pt-br": "Kiss",
+"de": "Kiss",
+"fr": "Kiss",
+"uk": "Kiss"
+},
+{
+"qid": "Q259254",
+"links": 86,
+"tr": "Bon Jovi",
+"en": "Bon Jovi",
+"es": "Bon Jovi",
+"pt-br": "Bon Jovi",
+"de": "Bon Jovi",
+"fr": "Bon Jovi",
+"uk": "Bon Jovi"
+},
+{
+"qid": "Q126826",
+"links": 84,
+"tr": "Aerosmith",
+"en": "Aerosmith",
+"es": "Aerosmith",
+"pt-br": "Aerosmith",
+"de": "Aerosmith",
+"fr": "Aerosmith",
+"uk": "Aerosmith"
+},
+{
+"qid": "Q82545",
+"links": 83,
+"tr": "Sex Pistols",
+"en": "Sex Pistols",
+"es": "Sex Pistols",
+"pt-br": "Sex Pistols",
+"de": "Sex Pistols",
+"fr": "Sex Pistols",
+"uk": "Sex Pistols"
+},
+{
+"qid": "Q50040",
+"links": 82,
+"tr": "Dire Straits",
+"en": "Dire Straits",
+"es": "Dire Straits",
+"pt-br": "Dire Straits",
+"de": "Dire Straits",
+"fr": "Dire Straits",
+"uk": "Dire Straits"
+},
+{
+"qid": "Q83468",
+"links": 82,
+"tr": "Judas Priest",
+"en": "Judas Priest",
+"es": "Judas Priest",
+"de": "Judas Priest",
+"fr": "Judas Priest",
+"uk": "Judas Priest"
+},
+{
+"qid": "Q482964",
+"links": 82,
+"tr": "Depeche Mode",
+"en": "Depeche Mode",
+"es": "Depeche Mode",
+"pt-br": "Depeche Mode",
+"de": "Depeche Mode",
+"fr": "Depeche Mode",
+"uk": "Depeche Mode"
+},
+{
+"qid": "Q183048",
+"links": 81,
+"tr": "The Beach Boys",
+"en": "The Beach Boys",
+"es": "The Beach Boys",
+"pt-br": "The Beach Boys",
+"de": "The Beach Boys",
+"fr": "The Beach Boys",
+"uk": "The Beach Boys"
+},
+{
+"qid": "Q189635",
+"links": 80,
+"tr": "Eagles",
+"en": "Eagles",
+"es": "Eagles",
+"pt-br": "Eagles",
+"de": "Eagles",
+"fr": "Eagles",
+"uk": "Eagles"
+},
+{
+"qid": "Q45165",
+"links": 79,
+"tr": "System of a Down",
+"en": "System of a Down",
+"es": "System of a Down",
+"pt-br": "System of a Down",
+"de": "System of a Down",
+"fr": "System of a Down",
+"uk": "System of a Down"
+},
+{
+"qid": "Q27417",
+"links": 78,
+"tr": "Modern Talking",
+"en": "Modern Talking",
+"es": "Modern Talking",
+"de": "Modern Talking",
+"fr": "Modern Talking",
+"uk": "Modern Talking"
+},
+{
+"qid": "Q125603",
+"links": 76,
+"tr": "The Clash",
+"en": "The Clash",
+"es": "The Clash",
+"de": "The Clash",
+"fr": "The Clash",
+"uk": "The Clash"
+},
+{
+"qid": "Q182223",
+"links": 76,
+"tr": "Maroon 5",
+"en": "Maroon 5",
+"es": "Maroon 5",
+"pt-br": "Maroon 5",
+"de": "Maroon 5",
+"fr": "Maroon 5",
+"uk": "Maroon 5"
+},
+{
+"qid": "Q7256860",
+"links": 76,
+"tr": "The Prodigy",
+"en": "The Prodigy",
+"es": "The Prodigy",
+"pt-br": "The Prodigy",
+"de": "The Prodigy",
+"fr": "The Prodigy",
+"uk": "The Prodigy"
+},
+{
+"qid": "Q56884561",
+"links": 76,
+"tr": "Måneskin",
+"en": "Måneskin",
+"es": "Måneskin",
+"pt-br": "Måneskin",
+"de": "Måneskin",
+"fr": "Måneskin",
+"uk": "Måneskin"
+},
+{
+"qid": "Q17140",
+"links": 75,
+"tr": "Backstreet Boys",
+"en": "Backstreet Boys",
+"es": "Backstreet Boys",
+"de": "Backstreet Boys",
+"fr": "Backstreet Boys",
+"uk": "Backstreet Boys"
+},
+{
+"qid": "Q46573",
+"links": 75,
+"tr": "Lacuna Coil",
+"en": "Lacuna Coil",
+"es": "Lacuna Coil",
+"pt-br": "Lacuna Coil",
+"de": "Lacuna Coil",
+"fr": "Lacuna Coil",
+"uk": "Lacuna Coil"
+},
+{
+"qid": "Q254138",
+"links": 74,
+"tr": "Slipknot",
+"en": "Slipknot",
+"es": "Slipknot",
+"pt-br": "Slipknot",
+"de": "Slipknot",
+"fr": "Slipknot",
+"uk": "Slipknot"
+},
+{
+"qid": "Q483407",
+"links": 74,
+"tr": "Ramones",
+"en": "Ramones",
+"es": "Ramones",
+"de": "Ramones",
+"fr": "Ramones",
+"uk": "Ramones"
+},
+{
+"qid": "Q134541",
+"links": 73,
+"tr": "The Black Eyed Peas",
+"en": "Black Eyed Peas",
+"es": "Black Eyed Peas",
+"de": "Black Eyed Peas",
+"fr": "Black Eyed Peas",
+"uk": "The Black Eyed Peas"
+},
+{
+"qid": "Q484427",
+"links": 73,
+"tr": "The Cure",
+"en": "The Cure",
+"es": "The Cure",
+"pt-br": "The Cure",
+"de": "The Cure",
+"fr": "The Cure",
+"uk": "The Cure"
+},
+{
+"qid": "Q11647",
+"links": 72,
+"tr": "Nine Inch Nails",
+"en": "Nine Inch Nails",
+"es": "Nine Inch Nails",
+"de": "Nine Inch Nails",
+"fr": "Nine Inch Nails",
+"uk": "Nine Inch Nails"
+},
+{
+"qid": "Q80304",
+"links": 72,
+"tr": "Korn",
+"en": "Korn",
+"es": "Korn",
+"pt-br": "Korn",
+"de": "Korn",
+"fr": "Korn",
+"uk": "Korn"
+},
+{
+"qid": "Q483810",
+"links": 72,
+"tr": "The Cranberries",
+"en": "The Cranberries",
+"es": "The Cranberries",
+"pt-br": "The Cranberries",
+"de": "The Cranberries",
+"fr": "The Cranberries",
+"uk": "The Cranberries"
+},
+{
+"qid": "Q482477",
+"links": 71,
+"tr": "Blink-182",
+"en": "Blink-182",
+"es": "Blink-182",
+"de": "Blink-182",
+"fr": "Blink-182",
+"uk": "Blink-182"
+}
+]

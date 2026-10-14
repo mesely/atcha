@@ -1,0 +1,397 @@
+[
+{
+"qid": "Q89",
+"links": 242,
+"tr": "elma",
+"en": "apple",
+"es": "manzana",
+"pt-br": "maçã",
+"de": "Apfel",
+"fr": "pomme",
+"uk": "яблуко"
+},
+{
+"qid": "Q503",
+"links": 228,
+"tr": "muz",
+"en": "banana",
+"es": "plátano",
+"pt-br": "banana",
+"de": "Banane",
+"fr": "banane",
+"uk": "банан"
+},
+{
+"qid": "Q10978",
+"links": 195,
+"tr": "üzüm",
+"en": "grape",
+"es": "uva",
+"pt-br": "uva",
+"de": "Weintraube",
+"fr": "raisin",
+"uk": "виноград"
+},
+{
+"qid": "Q13191",
+"links": 164,
+"tr": "Portakal",
+"en": "orange",
+"es": "naranja",
+"pt-br": "laranja",
+"de": "Orange",
+"fr": "orange",
+"uk": "апельсин"
+},
+{
+"qid": "Q169",
+"links": 149,
+"tr": "mango",
+"en": "mango",
+"es": "mango",
+"pt-br": "manga",
+"de": "Mango",
+"fr": "mangue",
+"uk": "манго"
+},
+{
+"qid": "Q3314483",
+"links": 114,
+"tr": "meyve",
+"en": "fruit",
+"es": "fruta",
+"pt-br": "fruta",
+"de": "Obst",
+"fr": "fruit comestible",
+"uk": "фрукт"
+},
+{
+"qid": "Q81513",
+"links": 112,
+"tr": "narenciye",
+"en": "Citrus",
+"es": "Citrus",
+"pt-br": "Citrus",
+"de": "Zitruspflanzen",
+"fr": "Citrus",
+"uk": "цитрус"
+},
+{
+"qid": "Q80024",
+"links": 108,
+"tr": "Pomelo",
+"en": "pomelo",
+"es": "Citrus maxima",
+"pt-br": "Citrus maxima",
+"de": "Pampelmuse",
+"fr": "Citrus maxima",
+"uk": "помело"
+},
+{
+"qid": "Q13186",
+"links": 103,
+"tr": "Kuru üzüm",
+"en": "raisin",
+"es": "pasa",
+"pt-br": "Passa",
+"de": "Rosine",
+"fr": "raisin sec",
+"uk": "родзинки"
+},
+{
+"qid": "Q13194",
+"links": 98,
+"tr": "Kivi",
+"en": "kiwifruit",
+"es": "kiwi",
+"pt-br": "Quiuí",
+"de": "Kiwifrucht",
+"fr": "kiwi",
+"uk": "Ківі"
+},
+{
+"qid": "Q44120",
+"links": 96,
+"en": "Prunus domestica",
+"es": "Prunus domestica",
+"pt-br": "Ameixeira",
+"de": "Pflaume",
+"fr": "prunier",
+"uk": "слива домашня"
+},
+{
+"qid": "Q476864",
+"links": 90,
+"tr": "Rambutan",
+"en": "Nephelium lappaceum",
+"es": "Nephelium lappaceum",
+"pt-br": "Rambutã",
+"de": "Rambutan",
+"fr": "ramboutan",
+"uk": "Рамбутан"
+},
+{
+"qid": "Q12372598",
+"links": 88,
+"tr": "erik",
+"en": "plum",
+"es": "ciruela",
+"de": "Pflaumen",
+"fr": "prune",
+"uk": "слива"
+},
+{
+"qid": "Q22691",
+"links": 87,
+"tr": "Frenk üzümü",
+"en": "Ribes",
+"de": "Johannisbeeren",
+"fr": "groseiller",
+"uk": "Смородина"
+},
+{
+"qid": "Q3733836",
+"links": 83,
+"tr": "kayısı",
+"en": "apricot",
+"es": "albaricoque",
+"de": "Aprikose",
+"fr": "abricot",
+"uk": "абрикос"
+},
+{
+"qid": "Q13181",
+"links": 82,
+"tr": "kızılcık",
+"en": "cranberry",
+"es": "arándano rojo",
+"pt-br": "Oxicoco",
+"de": "Moosbeeren",
+"fr": "canneberge",
+"uk": "Журавлина"
+},
+{
+"qid": "Q232755",
+"links": 82,
+"tr": "pitaya",
+"en": "pitahaya",
+"es": "Pitahaya",
+"de": "Drachenfrucht",
+"fr": "pitaya",
+"uk": "пітая"
+},
+{
+"qid": "Q13179",
+"links": 81,
+"tr": "ahududu",
+"en": "raspberry",
+"es": "frambuesa",
+"pt-br": "Framboesa",
+"de": "Himbeere",
+"fr": "framboise",
+"uk": "Малина звичайна"
+},
+{
+"qid": "Q13195",
+"links": 74,
+"tr": "Misket limonu",
+"en": "lime",
+"es": "lima",
+"pt-br": "lima",
+"de": "Limette",
+"fr": "lime",
+"uk": "лайм"
+},
+{
+"qid": "Q208021",
+"links": 74,
+"tr": "ceviz",
+"en": "walnut",
+"es": "nuez",
+"pt-br": "noz",
+"de": "Walnuss",
+"fr": "noix",
+"uk": "горіх волоський"
+},
+{
+"qid": "Q134185",
+"links": 73,
+"tr": "durian",
+"en": "durian",
+"es": "durio",
+"de": "Durian",
+"fr": "durian",
+"uk": "дуріан"
+},
+{
+"qid": "Q3181909",
+"links": 70,
+"en": "guava",
+"es": "guayaba",
+"de": "Guaven",
+"fr": "goyave"
+},
+{
+"qid": "Q5122903",
+"links": 67,
+"tr": "Kamkat",
+"en": "cumquat",
+"es": "quinoto",
+"pt-br": "Quincã",
+"de": "Kumquat",
+"fr": "kumquat",
+"uk": "Кумкват"
+},
+{
+"qid": "Q578307",
+"links": 63,
+"tr": "orman fındığı",
+"en": "hazelnut",
+"es": "avellana",
+"pt-br": "avelã",
+"de": "Haselnuss",
+"fr": "noisette",
+"uk": "ліщинні горіхи"
+},
+{
+"qid": "Q19842373",
+"links": 62,
+"tr": "böğürtlen",
+"en": "blackberry",
+"es": "mora",
+"de": "Brombeere",
+"fr": "mûre",
+"uk": "ожина"
+},
+{
+"qid": "Q147316",
+"links": 61,
+"en": "Ananas",
+"es": "Ananas",
+"pt-br": "Ananas",
+"de": "Ananas",
+"fr": "Ananas",
+"uk": "ананас"
+},
+{
+"qid": "Q465934",
+"links": 58,
+"en": "Citrus hystrix",
+"es": "Citrus × hystrix",
+"pt-br": "Citrus hystrix",
+"de": "Kaffernlimette",
+"fr": "Combava",
+"uk": "Citrus hystrix"
+},
+{
+"qid": "Q234901",
+"links": 57,
+"tr": "kuru yemiş",
+"en": "dried fruit",
+"es": "fruta seca",
+"de": "Trockenobst",
+"fr": "fruit séché",
+"uk": "сухофрукти"
+},
+{
+"qid": "Q16128920",
+"links": 56,
+"tr": "orman meyvesi",
+"en": "berry",
+"es": "fruta del bosque",
+"de": "Beere",
+"fr": "fruits rouges",
+"uk": "ягоди"
+},
+{
+"qid": "Q165449",
+"links": 55,
+"en": "cooking banana",
+"es": "plátano de cocinar",
+"pt-br": "banana-da-terra",
+"de": "Kochbanane",
+"fr": "banane plantain",
+"uk": "плантан"
+},
+{
+"qid": "Q212933",
+"links": 53,
+"tr": "Çam fıstığı",
+"en": "pine nut",
+"es": "Piñón",
+"pt-br": "pinhão",
+"de": "Pinienkern",
+"fr": "pignon de pin",
+"uk": "кедрові горішки"
+},
+{
+"qid": "Q1652093",
+"links": 53,
+"tr": "hurma",
+"en": "date",
+"es": "dátil",
+"de": "Dattel",
+"fr": "datte",
+"uk": "фініки"
+},
+{
+"qid": "Q29526",
+"links": 52,
+"en": "persimmon",
+"es": "caqui",
+"pt-br": "caqui",
+"de": "Kaki",
+"fr": "kaki",
+"uk": "хурма"
+},
+{
+"qid": "Q13178",
+"links": 49,
+"tr": "Yaban mersini",
+"en": "blueberry",
+"es": "Vaccinium",
+"pt-br": "Vaccinium sect. Cyanococcus",
+"de": "Vaccinium sect. Cyanococcus",
+"fr": "bleuet",
+"uk": "лохина"
+},
+{
+"qid": "Q460517",
+"links": 48,
+"en": "Citrinos × clementina",
+"es": "clementina",
+"de": "Clementine",
+"fr": "clémentine",
+"uk": "Клементин"
+},
+{
+"qid": "Q1621080",
+"links": 48,
+"tr": "zeytin",
+"en": "olive",
+"es": "oliva",
+"de": "Olive",
+"fr": "olive",
+"uk": "маслина (плід)"
+},
+{
+"qid": "Q13099586",
+"links": 47,
+"tr": "armut",
+"en": "pear",
+"es": "pera",
+"de": "Birne",
+"fr": "poire",
+"uk": "груша"
+},
+{
+"qid": "Q456471",
+"links": 46,
+"tr": "Riesling",
+"en": "Riesling",
+"es": "Riesling",
+"de": "Riesling",
+"fr": "Riesling",
+"uk": "Рислінг"
+}
+]

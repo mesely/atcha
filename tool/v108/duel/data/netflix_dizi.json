@@ -1,0 +1,1387 @@
+[
+{
+"qid": "Q106582931",
+"links": 110,
+"tr": "Squid Game",
+"en": "Squid Game",
+"es": "El juego del calamar",
+"pt-br": "Round 6",
+"de": "Squid Game",
+"fr": "Squid Game",
+"uk": "Гра в кальмара"
+},
+{
+"qid": "Q19798734",
+"links": 78,
+"tr": "Garip Şeyler",
+"en": "Stranger Things",
+"es": "Stranger Things",
+"pt-br": "Stranger Things",
+"de": "Stranger Things",
+"fr": "Stranger Things",
+"uk": "Дивні дива"
+},
+{
+"qid": "Q558112",
+"links": 65,
+"tr": "Black Mirror",
+"en": "Black Mirror",
+"es": "Black Mirror",
+"pt-br": "Black Mirror",
+"de": "Black Mirror",
+"fr": "Black Mirror",
+"uk": "Чорне дзеркало"
+},
+{
+"qid": "Q105553568",
+"links": 61,
+"tr": "Wednesday",
+"en": "Wednesday",
+"es": "Wednesday",
+"pt-br": "Wednesday",
+"de": "Wednesday",
+"fr": "Mercredi",
+"uk": "Венздей"
+},
+{
+"qid": "Q3330940",
+"links": 57,
+"tr": "House of Cards",
+"en": "House of Cards",
+"es": "House of Cards",
+"pt-br": "House of Cards",
+"de": "House of Cards",
+"fr": "House of Cards",
+"uk": "Картковий будинок"
+},
+{
+"qid": "Q20707362",
+"links": 57,
+"en": "The Crown",
+"uk": "Корона"
+},
+{
+"qid": "Q55632932",
+"links": 57,
+"tr": "Sex Education",
+"en": "Sex Education",
+"es": "Sex Education",
+"de": "Sex Education",
+"fr": "Sex Education",
+"uk": "Сексуальна освіта"
+},
+{
+"qid": "Q20642206",
+"links": 52,
+"tr": "Narcos",
+"en": "Narcos",
+"es": "Narcos",
+"pt-br": "Narcos",
+"de": "Narcos",
+"fr": "Narcos",
+"uk": "Нарки"
+},
+{
+"qid": "Q16977365",
+"links": 50,
+"tr": "Marvel's Daredevil",
+"en": "Daredevil",
+"es": "Daredevil",
+"de": "Marvel’s Daredevil",
+"fr": "Daredevil",
+"uk": "Шибайголова"
+},
+{
+"qid": "Q47500433",
+"links": 50,
+"tr": "The Witcher",
+"en": "The Witcher",
+"es": "The Witcher",
+"pt-br": "The Witcher",
+"de": "The Witcher",
+"fr": "The Witcher",
+"uk": "Відьмак"
+},
+{
+"qid": "Q18464203",
+"links": 49,
+"tr": "Ölmek İçin On Üç Sebep",
+"en": "13 Reasons Why",
+"es": "Por trece razones",
+"pt-br": "13 Reasons Why",
+"de": "Tote Mädchen lügen nicht",
+"fr": "13 Reasons Why",
+"uk": "13 причин чому"
+},
+{
+"qid": "Q7099650",
+"links": 47,
+"tr": "Orange Is the New Black",
+"en": "Orange Is the New Black",
+"es": "Orange is the new Black",
+"pt-br": "Orange Is the New Black",
+"de": "Orange Is the New Black",
+"fr": "Orange Is the New Black",
+"uk": "Помаранчевий — хіт сезону"
+},
+{
+"qid": "Q28443710",
+"links": 46,
+"tr": "Dark",
+"en": "Dark",
+"es": "Dark",
+"pt-br": "Dark",
+"de": "Dark",
+"fr": "Dark",
+"uk": "Пітьма"
+},
+{
+"qid": "Q39082126",
+"links": 45,
+"tr": "You",
+"en": "You",
+"es": "You",
+"de": "You - Du wirst mich lieben",
+"fr": "You",
+"uk": "Ти"
+},
+{
+"qid": "Q19520525",
+"links": 43,
+"tr": "Lucifer",
+"en": "Lucifer",
+"es": "Lucifer",
+"pt-br": "Lucifer",
+"de": "Lucifer",
+"fr": "Lucifer",
+"uk": "Люцифер"
+},
+{
+"qid": "Q96414952",
+"links": 43,
+"tr": "All of Us Are Dead",
+"en": "All of Us Are Dead",
+"es": "All of Us Are Dead",
+"de": "All of Us Are Dead",
+"fr": "All of Us Are Dead",
+"uk": "Усі ми мертві"
+},
+{
+"qid": "Q64584978",
+"links": 41,
+"tr": "Emily in Paris",
+"en": "Emily in Paris",
+"es": "Emily in Paris",
+"de": "Emily in Paris",
+"fr": "Emily in Paris",
+"uk": "Емілі в Парижі"
+},
+{
+"qid": "Q18605540",
+"links": 40,
+"tr": "Jessica Jones",
+"en": "Jessica Jones",
+"es": "A.K.A. Jessica Jones",
+"de": "Marvel’s Jessica Jones",
+"fr": "Jessica Jones",
+"uk": "Також відома як Джессіка Джонс"
+},
+{
+"qid": "Q25205293",
+"links": 40,
+"tr": "Ozark",
+"en": "Ozark",
+"es": "Ozark",
+"de": "Ozark",
+"fr": "Ozark",
+"uk": "Озарк"
+},
+{
+"qid": "Q21148896",
+"links": 39,
+"tr": "Iron Fist",
+"en": "Iron Fist",
+"es": "Iron Fist",
+"pt-br": "Punho de Ferro",
+"de": "Marvel’s Iron Fist",
+"fr": "Iron Fist",
+"uk": "Залізний кулак"
+},
+{
+"qid": "Q25340152",
+"links": 39,
+"tr": "Mindhunter",
+"en": "Mindhunter",
+"es": "Mindhunter",
+"pt-br": "Mindhunter",
+"de": "Mindhunter",
+"fr": "Mindhunter",
+"uk": "Мисливець за розумом"
+},
+{
+"qid": "Q44535025",
+"links": 38,
+"tr": "The Umbrella Academy",
+"en": "The Umbrella Academy",
+"es": "The Umbrella Academy",
+"de": "The Umbrella Academy",
+"fr": "Umbrella Academy",
+"uk": "Академія Амбрелла"
+},
+{
+"qid": "Q85748936",
+"links": 38,
+"tr": "Bridgerton",
+"en": "Bridgerton",
+"es": "Los Bridgerton",
+"de": "Bridgerton",
+"fr": "La Chronique des Bridgerton",
+"uk": "Бріджертони"
+},
+{
+"qid": "Q53000974",
+"links": 37,
+"tr": "Elite",
+"en": "Elite",
+"es": "Élite",
+"de": "Élite",
+"fr": "Élite",
+"uk": "Еліта"
+},
+{
+"qid": "Q17080059",
+"links": 36,
+"tr": "Sense8",
+"en": "Sense8",
+"es": "Sense8",
+"pt-br": "Sense8",
+"de": "Sense8",
+"fr": "Sense8",
+"uk": "Восьме чуття"
+},
+{
+"qid": "Q106623586",
+"links": 36,
+"tr": "Heartstopper",
+"en": "Heartstopper",
+"es": "Heartstopper",
+"de": "Heartstopper",
+"fr": "Heartstopper",
+"uk": "Коли завмирає серце"
+},
+{
+"qid": "Q20646602",
+"links": 36,
+"tr": "Luke Cage",
+"en": "Luke Cage",
+"es": "Luke Cage",
+"de": "Marvel’s Luke Cage",
+"fr": "Luke Cage",
+"uk": "Люк Кейдж"
+},
+{
+"qid": "Q22906308",
+"links": 36,
+"tr": "Altered Carbon",
+"en": "Altered Carbon",
+"es": "Altered Carbon",
+"de": "Altered Carbon – Das Unsterblichkeitsprogramm",
+"fr": "Altered Carbon",
+"uk": "Видозмінений вуглець"
+},
+{
+"qid": "Q48326845",
+"links": 35,
+"tr": "Cobra Kai",
+"en": "Cobra Kai",
+"es": "Cobra Kai",
+"pt-br": "Cobra Kai",
+"de": "Cobra Kai",
+"fr": "Cobra Kai",
+"uk": "Кобра Кай"
+},
+{
+"qid": "Q92590789",
+"links": 35,
+"tr": "The Sandman (dizi)",
+"en": "The Sandman",
+"es": "The Sandman",
+"de": "Sandman",
+"fr": "Sandman",
+"uk": "Пісочний чоловік"
+},
+{
+"qid": "Q109526557",
+"links": 34,
+"en": "One Piece",
+"es": "One Piece",
+"de": "One Piece",
+"fr": "One Piece",
+"uk": "One Piece"
+},
+{
+"qid": "Q110652727",
+"links": 34,
+"tr": "3 Cisim Problemi",
+"en": "3 Body Problem",
+"es": "3 Body Problem",
+"de": "3 Body Problem",
+"fr": "Le Problème à trois corps",
+"uk": "Проблема трьох тіл"
+},
+{
+"qid": "Q27089570",
+"links": 34,
+"tr": "The Punisher",
+"en": "The Punisher",
+"es": "The Punisher",
+"de": "Marvel’s The Punisher",
+"fr": "The Punisher",
+"uk": "Каратель"
+},
+{
+"qid": "Q50809037",
+"links": 34,
+"tr": "Chilling Adventures of Sabrina",
+"en": "Chilling Adventures of Sabrina",
+"es": "Chilling Adventures of Sabrina",
+"pt-br": "Chilling Adventures of Sabrina",
+"de": "Chilling Adventures of Sabrina",
+"fr": "Les Nouvelles Aventures de Sabrina",
+"uk": "Моторошні пригоди Сабріни"
+},
+{
+"qid": "Q103967305",
+"links": 33,
+"tr": "Alice in Borderland",
+"en": "Alice in Borderland",
+"es": "Alice in Borderland",
+"pt-br": "Alice in Borderland",
+"de": "Alice in Borderland",
+"fr": "Alice in Borderland",
+"uk": "Аліса в Прикордонні"
+},
+{
+"qid": "Q6757674",
+"links": 33,
+"tr": "Marco Polo",
+"en": "Marco Polo",
+"es": "Marco Polo",
+"de": "Marco Polo",
+"fr": "Marco Polo",
+"uk": "Марко Поло"
+},
+{
+"qid": "Q109608844",
+"links": 32,
+"tr": "Avatar: The Last Airbender",
+"en": "Avatar: The Last Airbender",
+"es": "Avatar: la leyenda de Aang",
+"pt-br": "Avatar: The Last Airbender",
+"de": "Avatar – Der Herr der Elemente",
+"fr": "Avatar, le dernier maître de l'air",
+"uk": "Аватар: Останній захисник"
+},
+{
+"qid": "Q22988401",
+"links": 32,
+"tr": "The Defenders",
+"en": "The Defenders",
+"es": "Los Defensores",
+"pt-br": "Os Defensores",
+"de": "Marvel’s The Defenders",
+"fr": "The Defenders",
+"uk": "Захисники"
+},
+{
+"qid": "Q107300488",
+"links": 30,
+"tr": "Young Royals",
+"en": "Young Royals",
+"es": "Jóvenes altezas",
+"de": "Young Royals",
+"fr": "Young Royals",
+"uk": "Молоді монархи"
+},
+{
+"qid": "Q25341232",
+"links": 30,
+"tr": "Lost in Space",
+"en": "Lost in Space",
+"es": "Lost in Space",
+"pt-br": "Lost in Space",
+"de": "Lost in Space – Verschollen zwischen fremden Welten",
+"fr": "Perdus dans l'espace",
+"uk": "Загублені у космосі"
+},
+{
+"qid": "Q28443618",
+"links": 30,
+"tr": "Atypical",
+"en": "Atypical",
+"es": "Atypical",
+"pt-br": "Atypical",
+"de": "Atypical",
+"fr": "Atypical",
+"uk": "Нетиповий"
+},
+{
+"qid": "Q90138922",
+"links": 30,
+"tr": "Never Have I Ever",
+"en": "Never Have I Ever",
+"es": "Yo nunca",
+"de": "Noch nie in meinem Leben …",
+"fr": "Mes premières fois",
+"uk": "Я ніколи не…"
+},
+{
+"qid": "Q104082429",
+"links": 29,
+"tr": "Lupin",
+"en": "Lupin",
+"es": "Lupin",
+"de": "Lupin",
+"fr": "Lupin",
+"uk": "Люпен"
+},
+{
+"qid": "Q109850709",
+"links": 28,
+"tr": "Berlin",
+"en": "Berlin",
+"es": "Berlín",
+"pt-br": "Berlim",
+"de": "Haus des Geldes: Berlin",
+"fr": "Berlin",
+"uk": "Берлін"
+},
+{
+"qid": "Q22662417",
+"links": 28,
+"tr": "Designated Survivor",
+"en": "Designated Survivor",
+"es": "Designated Survivor",
+"pt-br": "Designated Survivor",
+"de": "Designated Survivor",
+"fr": "Designated Survivor",
+"uk": "Останній кандидат (телесеріал)"
+},
+{
+"qid": "Q30947892",
+"links": 28,
+"tr": "Kingdom",
+"en": "Kingdom",
+"es": "Kingdom",
+"de": "Kingdom",
+"fr": "Kingdom",
+"uk": "Королівство (південнокорейський серіал)"
+},
+{
+"qid": "Q48855569",
+"links": 28,
+"tr": "The Rain",
+"en": "The Rain",
+"es": "The Rain",
+"de": "The Rain",
+"fr": "The Rain",
+"uk": "Дощ"
+},
+{
+"qid": "Q53406553",
+"links": 28,
+"tr": "Manifest",
+"en": "Manifest",
+"es": "Manifest",
+"de": "Manifest",
+"fr": "Manifest",
+"uk": "Маніфест"
+},
+{
+"qid": "Q98915688",
+"links": 27,
+"tr": "Gece Yarısı Ayini (mini dizi)",
+"en": "Midnight Mass",
+"es": "Midnight Mass",
+"de": "Midnight Mass",
+"fr": "Sermons de minuit",
+"uk": "Опівнічна меса (мінісеріал)"
+},
+{
+"qid": "Q1066246",
+"links": 27,
+"tr": "Mako Mermaids",
+"es": "Secret of Mako Island",
+"de": "Mako – Einfach Meerjungfrau",
+"fr": "Les Sirènes de Mako",
+"uk": "Мако: Острів таємниць"
+},
+{
+"qid": "Q16889037",
+"links": 27,
+"tr": "Unbreakable Kimmy Schmidt",
+"en": "Unbreakable Kimmy Schmidt",
+"es": "Unbreakable Kimmy Schmidt",
+"de": "Unbreakable Kimmy Schmidt",
+"fr": "Unbreakable Kimmy Schmidt",
+"uk": "Незламна Кіммі Шмідт"
+},
+{
+"qid": "Q112078154",
+"links": 27,
+"en": "Man vs. Bee",
+"es": "El hombre contra la abeja",
+"de": "Man vs. Bee",
+"fr": "Seul face à l'abeille",
+"uk": "Людина проти бджоли"
+},
+{
+"qid": "Q25340369",
+"links": 27,
+"tr": "Talihsiz Serüvenler Dizisi",
+"en": "A Series of Unfortunate Events",
+"es": "A Series of Unfortunate Events",
+"de": "Eine Reihe betrüblicher Ereignisse",
+"fr": "Les Désastreuses Aventures des orphelins Baudelaire",
+"uk": "Низка злощасних подій"
+},
+{
+"qid": "Q47484650",
+"links": 27,
+"tr": "Ratched",
+"en": "Ratched",
+"es": "Ratched",
+"de": "Ratched",
+"fr": "Ratched",
+"uk": "Сестра Ретчед"
+},
+{
+"qid": "Q100934044",
+"links": 26,
+"en": "Hellbound",
+"es": "Hellbound",
+"de": "Hellbound",
+"fr": "Hellbound",
+"uk": "Поклик пекла"
+},
+{
+"qid": "Q18150372",
+"links": 26,
+"tr": "Grace and Frankie",
+"en": "Grace and Frankie",
+"es": "Grace and Frankie",
+"de": "Grace and Frankie",
+"fr": "Grace et Frankie",
+"uk": "Ґрейс і Френкі"
+},
+{
+"qid": "Q19319517",
+"links": 26,
+"tr": "Fauda",
+"en": "Fauda",
+"es": "Fauda",
+"de": "Fauda",
+"fr": "Fauda",
+"uk": "Фауда"
+},
+{
+"qid": "Q19798744",
+"links": 26,
+"tr": "The OA",
+"en": "The OA",
+"es": "The OA",
+"pt-br": "The OA",
+"de": "The OA",
+"fr": "The OA",
+"uk": "The OA"
+},
+{
+"qid": "Q55632122",
+"links": 26,
+"tr": "Russian Doll",
+"en": "Russian Doll",
+"es": "Russian Doll",
+"de": "Matrjoschka",
+"fr": "Poupée russe",
+"uk": "Матрьошка"
+},
+{
+"qid": "Q56274745",
+"links": 26,
+"en": "Locke & Key",
+"es": "Locke & Key",
+"de": "Locke & Key",
+"fr": "Locke and Key",
+"uk": "Ключі Локків"
+},
+{
+"qid": "Q68210731",
+"links": 26,
+"en": "Fate: The Winx Saga",
+"es": "Fate: The Winx Saga",
+"de": "Fate: The Winx Saga",
+"fr": "Destin : La Saga Winx",
+"uk": "Доля: Сага Вінкс"
+},
+{
+"qid": "Q82396632",
+"links": 26,
+"tr": "Inventing Anna",
+"en": "Inventing Anna",
+"es": "Inventando a Anna",
+"de": "Inventing Anna",
+"fr": "Inventing Anna",
+"uk": "Вигадана Анна"
+},
+{
+"qid": "Q85712059",
+"links": 26,
+"tr": "Hollywood",
+"en": "Hollywood",
+"es": "Hollywood",
+"de": "Hollywood",
+"fr": "Hollywood",
+"uk": "Голлівуд"
+},
+{
+"qid": "Q88306935",
+"links": 26,
+"tr": "Tiger King",
+"en": "Tiger King: Murder, Mayhem and Madness",
+"es": "Rey Tigre",
+"de": "Tiger King: Großkatzen und ihre Raubtiere",
+"fr": "Au royaume des fauves",
+"uk": "Король тигрів"
+},
+{
+"qid": "Q107565086",
+"links": 26,
+"tr": "La casa de papel: Kore",
+"en": "Money Heist: Korea - Joint Economic Area",
+"es": "La casa de papel: Corea",
+"de": "Haus des Geldes: Korea",
+"fr": "Money Heist : Korea – Joint Economic Area"
+},
+{
+"qid": "Q116909156",
+"links": 25,
+"tr": "Gece Ajanı",
+"en": "The Night Agent",
+"es": "El agente nocturno",
+"pt-br": "The Night Agent",
+"de": "The Night Agent",
+"fr": "The Night Agent",
+"uk": "Нічний агент"
+},
+{
+"qid": "Q117425241",
+"links": 25,
+"tr": "The Diplomat (Amerikan televizyon dizisi)",
+"en": "The Diplomat",
+"es": "La diplomática",
+"de": "Diplomatische Beziehungen",
+"fr": "La Diplomate",
+"uk": "Дипломатка"
+},
+{
+"qid": "Q55609230",
+"links": 25,
+"tr": "Dead to Me",
+"en": "Dead to Me",
+"es": "Dead to Me",
+"pt-br": "Dead to Me",
+"de": "Dead to Me",
+"fr": "Dead to Me",
+"uk": "Мертвий для мене"
+},
+{
+"qid": "Q55657276",
+"links": 25,
+"tr": "Narcos: Mexico",
+"en": "Narcos: Mexico",
+"es": "Narcos: México",
+"de": "Narcos: Mexico",
+"fr": "Narcos: Mexico",
+"uk": "Нарко: Мексика"
+},
+{
+"qid": "Q60649578",
+"links": 25,
+"tr": "Uzay Kuvvetleri",
+"en": "Space Force",
+"es": "Space Force",
+"de": "Space Force",
+"fr": "Space Force",
+"uk": "Космічні війська"
+},
+{
+"qid": "Q98446867",
+"links": 25,
+"tr": "1899",
+"en": "1899",
+"es": "1899",
+"de": "1899",
+"fr": "1899",
+"uk": "1899"
+},
+{
+"qid": "Q27443124",
+"links": 25,
+"en": "Cable Girls",
+"es": "Las chicas del cable",
+"de": "Die Telefonistinnen",
+"fr": "Les Demoiselles du téléphone"
+},
+{
+"qid": "Q105619096",
+"links": 24,
+"en": "My Name",
+"es": "Mi nombre",
+"de": "My Name",
+"fr": "My Name",
+"uk": "Моє ім'я"
+},
+{
+"qid": "Q106758556",
+"links": 24,
+"tr": "Hometown Cha-Cha-Cha",
+"en": "Hometown Cha-Cha-Cha",
+"es": "Hometown Cha Cha Cha",
+"pt-br": "Hometown Cha-Cha-Cha",
+"de": "Hometown Cha-Cha-Cha",
+"fr": "Hometown Cha-Cha-Cha",
+"uk": "Ча-Ча-Ча на узбережжі"
+},
+{
+"qid": "Q115860329",
+"links": 24,
+"tr": "The Gentlemen (dizi, 2024)",
+"en": "The Gentlemen",
+"es": "The Gentlemen",
+"de": "The Gentlemen",
+"fr": "The Gentlemen",
+"uk": "Джентельмени (телесеріал)"
+},
+{
+"qid": "Q47814191",
+"links": 24,
+"en": "The Politician",
+"es": "The Politician",
+"de": "The Politician",
+"fr": "The Politician",
+"uk": "Політик"
+},
+{
+"qid": "Q89414035",
+"links": 24,
+"en": "Outer Banks",
+"es": "Outer Banks",
+"pt-br": "Outer Banks",
+"de": "Outer Banks",
+"fr": "Outer Banks",
+"uk": "Зовнішні мілини"
+},
+{
+"qid": "Q104145677",
+"links": 23,
+"tr": "Vikings: Valhalla",
+"en": "Vikings: Valhalla",
+"es": "Vikings: Valhalla",
+"pt-br": "Vikings: Valhalla",
+"de": "Vikings: Valhalla",
+"fr": "Vikings: Valhalla",
+"uk": "Вікінги: Вальгалла"
+},
+{
+"qid": "Q104762388",
+"links": 23,
+"en": "Sweet Tooth",
+"es": "Sweet Tooth",
+"pt-br": "Sweet Tooth (série de televisão)",
+"de": "Sweet Tooth",
+"fr": "Sweet Tooth",
+"uk": "Ласун (телесеріал)"
+},
+{
+"qid": "Q110118400",
+"links": 23,
+"en": "Extraordinary Attorney Woo",
+"es": "Woo, una abogada extraordinaria",
+"pt-br": "Extraordinary Attorney Woo",
+"de": "Extraordinary Attorney Woo",
+"fr": "Extraordinary Attorney Woo",
+"uk": "Надзвичайна юристка У"
+},
+{
+"qid": "Q24144688",
+"links": 23,
+"tr": "Maniac",
+"en": "Maniac",
+"es": "Maniac",
+"de": "Maniac",
+"fr": "Maniac",
+"uk": "Маніяк"
+},
+{
+"qid": "Q48816399",
+"links": 23,
+"tr": "Mesih",
+"en": "Messiah",
+"es": "Messiah",
+"pt-br": "Messiah",
+"de": "Messiah",
+"fr": "Messiah",
+"uk": "Месія"
+},
+{
+"qid": "Q55603316",
+"links": 23,
+"tr": "After Life",
+"en": "After Life",
+"es": "After Life",
+"de": "After Life",
+"fr": "After Life",
+"uk": "По той бік життя"
+},
+{
+"qid": "Q62033168",
+"links": 23,
+"tr": "Dracula",
+"en": "Dracula",
+"es": "Drácula",
+"de": "Dracula",
+"fr": "Dracula",
+"uk": "Дракула"
+},
+{
+"qid": "Q85800564",
+"links": 23,
+"tr": "Gölge ve Kemik",
+"en": "Shadow and Bone",
+"es": "Shadow and Bone",
+"de": "Shadow and Bone – Legenden der Grisha",
+"fr": "Shadow and Bone : La Saga Grisha",
+"uk": "Тінь та кістка"
+},
+{
+"qid": "Q98769084",
+"links": 23,
+"en": "Resident Evil",
+"es": "Resident Evil",
+"de": "Resident Evil",
+"fr": "Resident Evil",
+"uk": "Оселя зла"
+},
+{
+"qid": "Q39070180",
+"links": 23,
+"tr": "Insatiable",
+"en": "Insatiable",
+"es": "Insatiable",
+"de": "Insatiable",
+"fr": "Insatiable"
+},
+{
+"qid": "Q110885430",
+"links": 22,
+"tr": "The Watcher",
+"en": "The Watcher",
+"es": "Vigilante",
+"de": "The Watcher",
+"fr": "The Watcher",
+"uk": "Наглядач"
+},
+{
+"qid": "Q112168983",
+"links": 22,
+"tr": "Beef",
+"en": "Beef",
+"es": "Beef",
+"de": "BEEF",
+"fr": "Acharnés",
+"uk": "Сварка"
+},
+{
+"qid": "Q124175370",
+"links": 22,
+"en": "One Hundred Years of Solitude",
+"es": "Cien años de soledad",
+"de": "Hundert Jahre Einsamkeit",
+"fr": "Cent Ans de solitude",
+"uk": "Сто років самотності (серіал)"
+},
+{
+"qid": "Q24705137",
+"links": 22,
+"tr": "Travelers",
+"en": "Travelers",
+"es": "Travelers",
+"de": "Travelers – Die Reisenden",
+"fr": "Les Voyageurs du temps",
+"uk": "Мандрівники"
+},
+{
+"qid": "Q22906081",
+"links": 22,
+"tr": "3%",
+"en": "3%",
+"es": "3%",
+"pt-br": "3%",
+"de": "3%",
+"fr": "3%",
+"uk": "3%"
+},
+{
+"qid": "Q30600557",
+"links": 22,
+"tr": "The Spy",
+"en": "The Spy",
+"es": "El Espía",
+"de": "The Spy",
+"fr": "The Spy",
+"uk": "Шпигун"
+},
+{
+"qid": "Q58476599",
+"links": 22,
+"tr": "How to Sell Drugs Online (Fast)",
+"en": "How to Sell Drugs Online (Fast)",
+"es": "Cómo vender drogas online (a toda pastilla)",
+"de": "How to Sell Drugs Online (Fast)",
+"fr": "How to Sell Drugs Online (Fast)",
+"uk": "Як продавати наркотики онлайн (швидко)"
+},
+{
+"qid": "Q60747233",
+"links": 22,
+"tr": "Our Planet",
+"en": "Our Planet",
+"es": "Our Planet",
+"de": "Unser Planet",
+"fr": "Notre planète",
+"uk": "Наша планета"
+},
+{
+"qid": "Q62769546",
+"links": 22,
+"en": "The Society",
+"es": "The Society",
+"de": "The Society",
+"fr": "The Society",
+"uk": "Суспільство"
+},
+{
+"qid": "Q83962233",
+"links": 22,
+"tr": "Ragnarok",
+"en": "Ragnarok",
+"es": "Ragnarök",
+"pt-br": "Ragnarok",
+"de": "Ragnarök",
+"fr": "Ragnarök",
+"uk": "Рагнарьок"
+},
+{
+"qid": "Q1894972",
+"links": 22,
+"en": "Mystery Science Theater 3000",
+"es": "Mystery Science Theater 3000",
+"de": "Mystery Science Theater 3000",
+"fr": "Mystery Science Theater 3000"
+},
+{
+"qid": "Q18643718",
+"links": 22,
+"tr": "Love",
+"en": "Love",
+"es": "Love",
+"pt-br": "Love",
+"de": "Love",
+"fr": "Love"
+},
+{
+"qid": "Q23680123",
+"links": 22,
+"tr": "Santa Clarita Diet",
+"en": "Santa Clarita Diet",
+"es": "Santa Clarita Diet",
+"de": "Santa Clarita Diet",
+"fr": "Santa Clarita Diet"
+},
+{
+"qid": "Q55608702",
+"links": 22,
+"tr": "Cursed",
+"en": "Cursed",
+"es": "Cursed",
+"de": "Cursed – Die Auserwählte",
+"fr": "Cursed : La Rebelle"
+},
+{
+"qid": "Q110602969",
+"links": 21,
+"tr": "All the Light We Cannot See (dizi)",
+"en": "All the Light We Cannot See",
+"es": "All the Light We Cannot See",
+"de": "All the Light We Cannot See",
+"fr": "Toute la lumière que nous ne pouvons voir",
+"uk": "Все те незриме світло"
+},
+{
+"qid": "Q20714712",
+"links": 21,
+"en": "Fuller House",
+"es": "Fuller House",
+"de": "Fuller House",
+"fr": "La Fête à la maison : 20 Ans après",
+"uk": "Повніший будинок"
+},
+{
+"qid": "Q55615670",
+"links": 21,
+"tr": "Kaos (TV dizisi)",
+"en": "Kaos",
+"es": "Kaos",
+"de": "KAOS",
+"fr": "Kaos",
+"uk": "Каос"
+},
+{
+"qid": "Q60745869",
+"links": 21,
+"tr": "Virgin River",
+"en": "Virgin River",
+"es": "Virgin River",
+"de": "Virgin River",
+"fr": "Virgin River",
+"uk": "Вірджин-Рівер"
+},
+{
+"qid": "Q84349047",
+"links": 21,
+"en": "I Am Not Okay With This",
+"es": "Esta mierda me supera",
+"de": "I Am Not Okay With This",
+"fr": "I Am Not Okay with This",
+"uk": "Мені це не подобається"
+},
+{
+"qid": "Q117353211",
+"links": 21,
+"en": "When Life Gives You Tangerines",
+"es": "Si la vida te da mandarinas...",
+"de": "When Life Gives You Tangerines",
+"fr": "La vie portera ses fruits"
+},
+{
+"qid": "Q106536181",
+"links": 20,
+"tr": "The Lincoln Lawyer (dizi)",
+"en": "The Lincoln Lawyer",
+"es": "The Lincoln Lawyer",
+"de": "The Lincoln Lawyer",
+"fr": "La Défense Lincoln",
+"uk": "Лінкольн для адвоката"
+},
+{
+"qid": "Q5712285",
+"links": 20,
+"tr": "Hemlock Grove",
+"en": "Hemlock Grove",
+"es": "Hemlock Grove",
+"de": "Hemlock Grove",
+"fr": "Hemlock Grove",
+"uk": "Гемлокова Штольня"
+},
+{
+"qid": "Q20856971",
+"links": 20,
+"tr": "Master of None",
+"en": "Master of None",
+"es": "Master of None",
+"de": "Master of None",
+"fr": "Master of None",
+"uk": "Майстер нічого"
+},
+{
+"qid": "Q25208966",
+"links": 20,
+"tr": "GLOW",
+"en": "GLOW",
+"es": "GLOW",
+"de": "GLOW",
+"fr": "GLOW",
+"uk": "Блиск"
+},
+{
+"qid": "Q39058239",
+"links": 20,
+"tr": "The Kominsky Method",
+"en": "The Kominsky Method",
+"es": "El método Kominsky",
+"de": "The Kominsky Method",
+"fr": "La Méthode Kominsky",
+"uk": "Метод Комінськи"
+},
+{
+"qid": "Q65120863",
+"links": 20,
+"en": "Jupiter's Legacy",
+"es": "El legado de Júpiter",
+"de": "Jupiter's Legacy",
+"fr": "Jupiter's Legacy",
+"uk": "Спадок Юпітера (телесеріал)"
+},
+{
+"qid": "Q1758072",
+"links": 20,
+"tr": "Lilyhammer",
+"en": "Lilyhammer",
+"es": "Lilyhammer",
+"de": "Lilyhammer",
+"fr": "Lilyhammer"
+},
+{
+"qid": "Q113197148",
+"links": 20,
+"en": "The Glory",
+"es": "La gloria",
+"de": "The Glory",
+"fr": "The Glory"
+},
+{
+"qid": "Q104857863",
+"links": 19,
+"en": "Gabby's Dollhouse",
+"es": "La casa de muñecas de Gabby",
+"de": "Gabby's Dollhouse",
+"fr": "Gabby et la Maison magique",
+"uk": "Ляльковий будиночок Ґаббі"
+},
+{
+"qid": "Q18643684",
+"links": 19,
+"en": "Bloodline",
+"es": "Bloodline",
+"de": "Bloodline",
+"fr": "Bloodline",
+"uk": "Родовід"
+},
+{
+"qid": "Q107474096",
+"links": 19,
+"en": "Our Beloved Summer",
+"es": "Aquel año nuestro",
+"de": "Our Beloved Summer",
+"fr": "Our Beloved Summer",
+"uk": "Наше улюблене літо"
+},
+{
+"qid": "Q108817800",
+"links": 19,
+"en": "The Chestnut Man",
+"es": "The Chestnut Man",
+"de": "Der Kastanienmann",
+"fr": "Octobre",
+"uk": "Каштановий чоловічок"
+},
+{
+"qid": "Q25209034",
+"links": 19,
+"en": "Godless",
+"es": "Godless",
+"de": "Godless",
+"fr": "Godless",
+"uk": "Забуті Богом"
+},
+{
+"qid": "Q114566520",
+"links": 19,
+"tr": "FUBAR (TV dizisi)",
+"en": "FUBAR",
+"es": "FUBAR",
+"pt-br": "Fubar",
+"de": "Fubar",
+"fr": "Fubar",
+"uk": "ФУБАР"
+},
+{
+"qid": "Q126264784",
+"links": 19,
+"tr": "American Primeval",
+"en": "American Primeval",
+"es": "Érase una vez en el Oeste",
+"pt-br": "Terra Indomável",
+"de": "American Primeval",
+"fr": "À l'aube de l'Amérique",
+"uk": "Первісна Америка"
+},
+{
+"qid": "Q137844128",
+"links": 19,
+"en": "Teach You a Lesson",
+"es": "Así aprenderás",
+"pt-br": "Aprendendo a Lição",
+"de": "Teach You a Lesson",
+"fr": "Que ça vous serve de leçon !",
+"uk": "Даю тобі науку"
+},
+{
+"qid": "Q21784198",
+"links": 19,
+"tr": "Bir Katil Yaratmak",
+"en": "Making a Murderer",
+"es": "Fabricando un asesino",
+"de": "Making a Murderer",
+"fr": "Making a Murderer",
+"uk": "Творення убивці"
+},
+{
+"qid": "Q62002541",
+"links": 19,
+"en": "Formula 1: Drive to Survive",
+"es": "Formula 1: Drive to Survive",
+"pt-br": "Fórmula 1: Dirigir Para Viver",
+"de": "Formel 1: Drive to Survive",
+"fr": "Formula 1 : Pilotes de leur destin",
+"uk": "Формула 1: Жени, щоб вижити"
+},
+{
+"qid": "Q85763545",
+"links": 19,
+"tr": "Ginny & Georgia",
+"en": "Ginny & Georgia",
+"es": "Ginny y Georgia",
+"de": "Ginny & Georgia",
+"fr": "Ginny et Georgia",
+"uk": "Джинні й Джорджія"
+},
+{
+"qid": "Q85769774",
+"links": 19,
+"tr": "Into the Night",
+"en": "Into the Night",
+"es": "Into the Night",
+"de": "Into the Night",
+"fr": "Into the Night",
+"uk": "У темряву ночі (серіал)"
+},
+{
+"qid": "Q101252448",
+"links": 18,
+"en": "Cowboy Bebop",
+"es": "Cowboy Bebop",
+"de": "Cowboy Bebop",
+"fr": "Cowboy Bebop",
+"uk": "Ковбой Бібоп"
+},
+{
+"qid": "Q101083996",
+"links": 18,
+"en": "The Silent Sea",
+"es": "Mar de la tranquilidad",
+"pt-br": "O Mar da Tranquilidade",
+"de": "The Silent Sea",
+"fr": "The Silent Sea",
+"uk": "Море спокою"
+},
+{
+"qid": "Q105226735",
+"links": 18,
+"en": "D.P.",
+"es": "D.P.",
+"de": "D.P.",
+"fr": "D.P.",
+"uk": "Погоня за дезертирами"
+},
+{
+"qid": "Q18215247",
+"links": 18,
+"en": "Marseille",
+"es": "Marsella",
+"de": "Marseille",
+"fr": "Marseille",
+"uk": "Марсель"
+},
+{
+"qid": "Q114769724",
+"links": 18,
+"tr": "Sonsuzluk Yolcusu",
+"en": "The Eternaut",
+"es": "El Eternauta",
+"de": "Eternauta",
+"fr": "L'Éternaute",
+"uk": "Етернавт (телесеріал)"
+},
+{
+"qid": "Q124480521",
+"links": 18,
+"tr": "Parasyte: The Grey",
+"en": "Parasyte: The Grey",
+"es": "Parasyte: los grises",
+"de": "Parasyte: The Grey",
+"fr": "Parasyte: The Grey",
+"uk": "Паразит: Сірі"
+},
+{
+"qid": "Q20856882",
+"links": 18,
+"tr": "Dinozor Makineler",
+"en": "Dinotrux",
+"es": "Dinotrux",
+"de": "Dinotrux",
+"fr": "Dinotrux"
+},
+{
+"qid": "Q27890248",
+"links": 18,
+"en": "Gilmore Girls: A Year in the Life",
+"es": "Las 4 estaciones de las chicas Gilmore",
+"de": "Gilmore Girls: Ein neues Jahr",
+"fr": "Gilmore Girls : Une nouvelle année"
+},
+{
+"qid": "Q48727094",
+"links": 18,
+"en": "Sacred Games",
+"es": "Juegos sagrados",
+"de": "Der Pate von Bombay",
+"fr": "Le Seigneur de Bombay"
+},
+{
+"qid": "Q55635439",
+"links": 18,
+"tr": "The Order",
+"en": "The Order",
+"es": "The Order",
+"de": "The Order",
+"fr": "The Order"
+},
+{
+"qid": "Q97671423",
+"links": 18,
+"en": "Sex/Life",
+"es": "Sexo/Vida",
+"de": "Sex/Life",
+"fr": "Sex/Life"
+},
+{
+"qid": "Q52201581",
+"links": 17,
+"tr": "Hakan: Muhafız",
+"en": "The Protector",
+"es": "The Protector",
+"de": "The Protector",
+"fr": "Le Protecteur d'Istanbul",
+"uk": "Захисник (серіал)"
+},
+{
+"qid": "Q55012258",
+"links": 17,
+"en": "Guillermo del Toro's Cabinet of Curiosities",
+"es": "El gabinete de curiosidades de Guillermo del Toro",
+"de": "Guillermo Del Toro Presents 10 After Midnight",
+"fr": "Le Cabinet de curiosités de Guillermo del Toro",
+"uk": "Кабінет курйозів Ґільєрмо дель Торо"
+}
+]

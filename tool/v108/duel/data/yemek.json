@@ -1,0 +1,287 @@
+[
+{
+"qid": "Q6663",
+"links": 118,
+"tr": "hamburger",
+"en": "hamburger",
+"es": "hamburguesa",
+"pt-br": "hambúrguer",
+"de": "Burger",
+"fr": "hamburger",
+"uk": "гамбургер"
+},
+{
+"qid": "Q152088",
+"links": 102,
+"tr": "patates kızartması",
+"en": "fries",
+"es": "papas fritas",
+"de": "Pommes frites",
+"fr": "frite",
+"uk": "картопля фрі"
+},
+{
+"qid": "Q165112",
+"links": 93,
+"tr": "patlamış mısır",
+"en": "popcorn",
+"es": "palomitas de maíz",
+"de": "Popcorn",
+"fr": "pop-corn",
+"uk": "попкорн"
+},
+{
+"qid": "Q491517",
+"links": 91,
+"tr": "Samosa",
+"en": "samosa",
+"es": "samosa",
+"pt-br": "Chamuça",
+"de": "Samosa",
+"fr": "samoussa",
+"uk": "Самоса"
+},
+{
+"qid": "Q491517",
+"links": 91,
+"tr": "Samosa",
+"en": "samosa",
+"es": "samosa",
+"pt-br": "Chamuça",
+"de": "Samosa",
+"fr": "samoussa",
+"uk": "Самоса"
+},
+{
+"qid": "Q491517",
+"links": 91,
+"tr": "Samosa",
+"en": "samosa",
+"es": "samosa",
+"pt-br": "Chamuça",
+"de": "Samosa",
+"fr": "samoussa",
+"uk": "Самоса"
+},
+{
+"qid": "Q187495",
+"links": 89,
+"tr": "Baklava",
+"en": "baklava",
+"es": "baklava",
+"pt-br": "Baklava",
+"de": "Baklava",
+"fr": "baklava",
+"uk": "баклава"
+},
+{
+"qid": "Q188788",
+"links": 87,
+"tr": "felafel",
+"en": "falafel",
+"es": "faláfel",
+"pt-br": "falafel",
+"de": "Falafel",
+"fr": "falafel",
+"uk": "фалафель"
+},
+{
+"qid": "Q188788",
+"links": 87,
+"tr": "felafel",
+"en": "falafel",
+"es": "faláfel",
+"pt-br": "falafel",
+"de": "Falafel",
+"fr": "falafel",
+"uk": "фалафель"
+},
+{
+"qid": "Q271555",
+"links": 85,
+"tr": "Büryan",
+"en": "biryani",
+"es": "Biryani",
+"de": "Biryani",
+"fr": "biryani",
+"uk": "бір'яні"
+},
+{
+"qid": "Q20034",
+"links": 81,
+"tr": "Lazanya",
+"en": "lasagna",
+"es": "lasaña",
+"de": "Lasagne",
+"fr": "lasagnes",
+"uk": "лазанья"
+},
+{
+"qid": "Q234646",
+"links": 81,
+"tr": "Ramen",
+"en": "ramen",
+"es": "ramen",
+"pt-br": "ramen",
+"de": "Rāmen",
+"fr": "rāmen",
+"uk": "Рамен"
+},
+{
+"qid": "Q173265",
+"links": 77,
+"tr": "Patates cipsi",
+"en": "potato chip",
+"es": "papas fritas inglesas",
+"pt-br": "batata chips",
+"de": "Chips",
+"fr": "chips",
+"uk": "чипси"
+},
+{
+"qid": "Q206918",
+"links": 75,
+"tr": "musakka",
+"en": "moussaka",
+"es": "Musaca",
+"pt-br": "Mussaca",
+"de": "Mousakas",
+"fr": "moussaka",
+"uk": "мусака"
+},
+{
+"qid": "Q205762",
+"links": 74,
+"tr": "Gulaş",
+"en": "goulash",
+"es": "gulash",
+"de": "Gulasch",
+"fr": "goulasch",
+"uk": "гуляш"
+},
+{
+"qid": "Q205762",
+"links": 74,
+"tr": "Gulaş",
+"en": "goulash",
+"es": "gulash",
+"de": "Gulasch",
+"fr": "goulasch",
+"uk": "гуляш"
+},
+{
+"qid": "Q205762",
+"links": 74,
+"tr": "Gulaş",
+"en": "goulash",
+"es": "gulash",
+"de": "Gulasch",
+"fr": "goulasch",
+"uk": "гуляш"
+},
+{
+"qid": "Q205762",
+"links": 74,
+"tr": "Gulaş",
+"en": "goulash",
+"es": "gulash",
+"de": "Gulasch",
+"fr": "goulasch",
+"uk": "гуляш"
+},
+{
+"qid": "Q212121",
+"links": 73,
+"tr": "Paella",
+"en": "paella",
+"es": "paella",
+"de": "Paella",
+"fr": "paella",
+"uk": "Паелья"
+},
+{
+"qid": "Q375",
+"links": 68,
+"tr": "waffle",
+"en": "waffle",
+"es": "gofre",
+"pt-br": "waffle",
+"de": "Waffel",
+"fr": "gaufre",
+"uk": "вафлі"
+},
+{
+"qid": "Q44541",
+"links": 67,
+"tr": "pankek",
+"en": "pancake",
+"es": "panqueque",
+"pt-br": "panqueca",
+"de": "Pfannkuchen",
+"fr": "pancake",
+"uk": "панкейк"
+},
+{
+"qid": "Q154482",
+"links": 67,
+"en": "blood sausage",
+"es": "morcilla",
+"pt-br": "chouriço",
+"de": "Blutwurst",
+"fr": "boudin noir",
+"uk": "Кров'янка"
+},
+{
+"qid": "Q281278",
+"links": 66,
+"tr": "Rus salatası",
+"en": "Olivier salad",
+"es": "ensalada rusa",
+"pt-br": "salada de maionese",
+"de": "Salat Olivier",
+"fr": "salade russe",
+"uk": "Олів'є"
+},
+{
+"qid": "Q192892",
+"links": 65,
+"tr": "ayran",
+"en": "ayran",
+"es": "ayran",
+"de": "Ayran",
+"fr": "ayran",
+"uk": "айран"
+},
+{
+"qid": "Q12200",
+"links": 64,
+"tr": "Akıtma",
+"en": "crêpe",
+"es": "crepe",
+"pt-br": "Crêpe",
+"de": "Crêpe",
+"fr": "crêpe",
+"uk": "Креп"
+},
+{
+"qid": "Q322787",
+"links": 64,
+"tr": "Patates püresi",
+"en": "mashed potato",
+"es": "puré de papas",
+"pt-br": "purê de batata",
+"de": "Kartoffelpüree",
+"fr": "purée de pommes de terre",
+"uk": "картопляне пюре"
+},
+{
+"qid": "Q182339",
+"links": 62,
+"tr": "lokum",
+"en": "Turkish delight",
+"es": "Delicia turca",
+"de": "Lokum",
+"fr": "Loukoum",
+"uk": "лукум"
+}
+]

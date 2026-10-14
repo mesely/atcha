@@ -65,5 +65,54 @@ assert.equal((await db.query("select options->0->'label'->>'en' l from public.qu
 // Every game family that rounds draw from has enough questions per pack to fill five rounds before repeating.
 const thin = (await db.query(`select q.pack_id, q.game_type_id, count(*)::int n from public.questions q join public.game_types g on g.id = q.game_type_id
   where q.is_active and g.is_active and g.id not in ('bizim_quiz','hizli_tur') group by 1,2 having count(*) < 10 order by 3`)).rows;
+// 5. Haftanın oyunu: the order is duel → predict → auction; answers stay sealed until both have answered.
+const wk = async (d) => (await db.query(`select public.weekly_game_kind('${c2}', date '${d}') k`)).rows[0].k;
+assert.deepEqual([await wk('2026-10-12'), await wk('2026-10-19'), await wk('2026-10-26'), await wk('2026-11-02')], ['duel', 'predict', 'auction', 'duel']);
+const state = async (uid, d) => (await db.query(`select public.weekly_state('${c2}', date '${d}', '${uid}') s`)).rows[0].s;
+const submit = (uid, d, a) => db.query(`select public.weekly_submit_at('${uid}', '${c2}', date '${d}', $1::jsonb) s`, [JSON.stringify(a)]);
+let ws = await state(A, '2026-10-19');
+assert.equal(ws.kind, 'predict');
+assert.equal(ws.list.items.length, 10);
+assert.ok(!JSON.stringify(ws.list.items).includes('"value"'), 'the true order never reaches the client before reveal');
+const ids = ws.list.items.map((i) => i.id);
+await assert.rejects(submit(A, '2026-10-19', { order: ids.slice(1) }), /invalid_answer/);
+await assert.rejects(submit(A, '2026-10-19', { order: [...ids.slice(1), 'nope'] }), /invalid_answer/);
+await submit(A, '2026-10-19', { order: ids });
+ws = await state(C, '2026-10-19');
+assert.equal(ws.partner_answered, true);
+assert.equal(ws.revealed, false);
+assert.equal(ws.result, null, 'partner sees no result before answering');
+await submit(C, '2026-10-19', { order: [...ids].reverse() });
+ws = await state(A, '2026-10-19');
+assert.equal(ws.revealed, true);
+assert.equal(ws.result.truth.length, 10);
+assert.equal(ws.result.scores[A].score + ws.result.scores[C].score <= 200, true);
+// the same answer twice changes nothing
+await submit(A, '2026-10-19', { order: [...ids].reverse() });
+assert.deepEqual((await state(A, '2026-10-19')).result.answers[A].order, ids);
+// auction
+ws = await state(A, '2026-10-26');
+assert.equal(ws.kind, 'auction');
+assert.equal(ws.list.budget, 100);
+const byPrice = [...ws.list.items].sort((x, y) => y.price - x.price);
+await assert.rejects(submit(A, '2026-10-26', { pick: byPrice.slice(0, 5).map((i) => i.id) }), /over_budget/);
+const cheap = [...ws.list.items].sort((x, y) => x.price - y.price).slice(0, 5).map((i) => i.id);
+await submit(A, '2026-10-26', { pick: cheap });
+await assert.rejects(db.query(`select public.weekly_vote_at('${A}', '${c2}', date '2026-10-26', '${A}')`), /invalid_request/);
+const other = [...cheap].reverse();
+await submit(C, '2026-10-26', { pick: other });
+ws = await state(C, '2026-10-26');
+assert.equal(ws.revealed, true);
+assert.equal(ws.result.all_voted, false);
+const vote = (uid, f) => db.query(`select public.weekly_vote_at('${uid}', '${c2}', date '2026-10-26', '${f}') s`);
+await assert.rejects(vote(A, B), /invalid_request/, 'only a roster that exists can be voted for');
+await vote(A, A);
+ws = await state(C, '2026-10-26');
+assert.equal(ws.partner_voted, true);
+assert.equal(ws.result.winner, null, 'no winner until both voted');
+await vote(C, A);
+ws = await state(C, '2026-10-26');
+assert.equal(ws.result.winner, A);
+assert.equal(ws.finished, true);
 console.log('thin pack/game combinations left (<10 questions):', thin.length);
 console.log('1.0.8 backend: no repeats in 60 days (daily, quiz, game), person history across couples, duel topic rotation passed.');

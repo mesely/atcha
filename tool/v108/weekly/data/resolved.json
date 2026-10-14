@@ -1,0 +1,1431 @@
+{
+ "peaks": [
+  {
+   "qid": "Q513",
+   "search": "Mount Everest",
+   "desc": "Earth's highest mountain above sea level, located in the Mahalangur Himal sub-range of the Himalayas",
+   "links": 217,
+   "labels": {
+    "tr": "Everest Dağı",
+    "en": "Mount Everest",
+    "es": "Everest",
+    "pt-br": "Everest",
+    "de": "Mount Everest",
+    "fr": "Everest",
+    "uk": "Джомолунгма"
+   }
+  },
+  {
+   "qid": "Q43512",
+   "search": "K2",
+   "desc": "2nd-highest mountain on Earth",
+   "links": 107,
+   "labels": {
+    "tr": "K2",
+    "en": "K2",
+    "es": "K2",
+    "pt-br": "K2",
+    "de": "K2",
+    "fr": "K2",
+    "uk": "K2",
+    "mul": "K2"
+   }
+  },
+  {
+   "qid": "Q82019",
+   "search": "Kangchenjunga",
+   "desc": "third highest mountain in the world, in Nepal and India",
+   "links": 100,
+   "labels": {
+    "tr": "Kançencunga",
+    "en": "Kanchenjunga",
+    "es": "Kanchenjunga",
+    "de": "Kangchendzönga",
+    "fr": "Kangchenjunga",
+    "uk": "Канченджанґа"
+   }
+  },
+  {
+   "qid": "Q168702",
+   "search": "Lhotse",
+   "desc": "mountain in Nepal",
+   "links": 86,
+   "labels": {
+    "tr": "Lhotse",
+    "en": "Lhotse",
+    "es": "Lhotse",
+    "pt-br": "Lhotse",
+    "de": "Lhotse",
+    "fr": "Lhotse",
+    "uk": "Лхоцзе"
+   }
+  },
+  {
+   "qid": "Q169986",
+   "search": "Makalu",
+   "desc": "mountain in Nepal/China; 5th highest in the world",
+   "links": 88,
+   "labels": {
+    "tr": "Makalu",
+    "en": "Makalu",
+    "es": "Makalu",
+    "de": "Makalu",
+    "fr": "Makalu",
+    "uk": "Макалу"
+   }
+  },
+  {
+   "qid": "Q170089",
+   "search": "Cho Oyu",
+   "desc": "mountain in Nepal/China",
+   "links": 83,
+   "labels": {
+    "tr": "Cho Oyu",
+    "en": "Cho Oyu",
+    "es": "Cho Oyu",
+    "de": "Cho Oyu",
+    "fr": "Cho Oyu",
+    "uk": "Чо-Ойю"
+   }
+  },
+  {
+   "qid": "Q165440",
+   "search": "Dhaulagiri",
+   "desc": "mountain in Nepal",
+   "links": 89,
+   "labels": {
+    "tr": "Dhaulagiri",
+    "en": "Dhaulagiri",
+    "es": "Dhaulagiri",
+    "de": "Dhaulagiri",
+    "fr": "Dhaulagiri",
+    "uk": "Дхаулагірі"
+   }
+  },
+  {
+   "qid": "Q170070",
+   "search": "Manaslu",
+   "desc": "mountain in Nepal; eighth highest mountain in the world",
+   "links": 82,
+   "labels": {
+    "tr": "Manaslu Dağı",
+    "en": "Manaslu",
+    "es": "Manaslu",
+    "de": "Manaslu",
+    "fr": "Manaslu",
+    "uk": "Манаслу"
+   }
+  },
+  {
+   "qid": "Q130736",
+   "search": "Nanga Parbat",
+   "desc": "mountain in Pakistan; 9th highest in the world",
+   "links": 86,
+   "labels": {
+    "tr": "Nanga Parbat Dağı",
+    "en": "Nanga Parbat",
+    "es": "Nanga Parbat",
+    "de": "Nanga Parbat",
+    "fr": "Nanga Parbat",
+    "uk": "Нангапарбат"
+   }
+  },
+  {
+   "qid": "Q16466024",
+   "search": "Annapurna I",
+   "desc": "mountain in the Himalayas",
+   "links": 26,
+   "labels": {
+    "en": "Annapurna I",
+    "de": "Annapurna",
+    "fr": "Annapurna I",
+    "uk": "Аннапурна I"
+   }
+  }
+ ],
+ "islands": [
+  {
+   "qid": "Q223",
+   "search": "Greenland",
+   "desc": "autonomous territory of the Kingdom of Denmark and world's largest island",
+   "links": 209,
+   "labels": {
+    "tr": "Grönland",
+    "en": "Greenland",
+    "es": "Groenlandia",
+    "pt-br": "Groelândia",
+    "de": "Grönland",
+    "fr": "Groenland",
+    "uk": "Гренландія"
+   }
+  },
+  {
+   "qid": "Q40285",
+   "search": "New Guinea",
+   "desc": "island in the Pacific Ocean",
+   "links": 137,
+   "labels": {
+    "tr": "Yeni Gine",
+    "en": "New Guinea",
+    "es": "Nueva Guinea",
+    "de": "Neuguinea",
+    "fr": "Nouvelle-Guinée",
+    "uk": "Нова Гвінея"
+   }
+  },
+  {
+   "qid": "Q36117",
+   "search": "Borneo",
+   "desc": "third largest island in the world by area, located in south-east Asia",
+   "links": 132,
+   "labels": {
+    "tr": "Borneo",
+    "en": "Borneo",
+    "es": "Isla de Borneo",
+    "de": "Borneo",
+    "fr": "Bornéo",
+    "uk": "Борнео"
+   }
+  },
+  {
+   "qid": "Q1019",
+   "search": "Madagascar",
+   "desc": "island sovereign state off the coast of Southeast Africa, in the Indian Ocean",
+   "links": 267,
+   "labels": {
+    "tr": "Madagaskar",
+    "en": "Madagascar",
+    "es": "Madagascar",
+    "pt-br": "Madagascar",
+    "de": "Madagaskar",
+    "fr": "Madagascar",
+    "uk": "Мадагаскар"
+   }
+  },
+  {
+   "qid": "Q81178",
+   "search": "Baffin Island",
+   "desc": "largest Arctic island in Nunavut, Canada",
+   "links": 92,
+   "labels": {
+    "tr": "Baffin Adası",
+    "en": "Baffin Island",
+    "es": "isla de Baffin",
+    "pt-br": "Ilha de Baffin",
+    "de": "Baffininsel",
+    "fr": "île de Baffin",
+    "uk": "Баффінова Земля"
+   }
+  },
+  {
+   "qid": "Q3492",
+   "search": "Sumatra",
+   "desc": "island in western Indonesia, westernmost of the Sunda Islands",
+   "links": 140,
+   "labels": {
+    "tr": "Sumatra",
+    "en": "Sumatra",
+    "es": "Sumatra",
+    "pt-br": "Sumatra",
+    "de": "Sumatra",
+    "fr": "Sumatra",
+    "uk": "Суматра",
+    "mul": "Sumatra"
+   }
+  },
+  {
+   "qid": "Q13989",
+   "search": "Honshu",
+   "desc": "largest island of Japan",
+   "links": 133,
+   "labels": {
+    "tr": "Honshū",
+    "en": "Honshu",
+    "es": "Honshū",
+    "pt-br": "Honshu",
+    "de": "Honshū",
+    "fr": "Honshu",
+    "uk": "Хоншю",
+    "mul": "Honshu"
+   }
+  },
+  {
+   "qid": "Q158129",
+   "search": "Victoria Island",
+   "desc": "island in the Northwest Territories and Nunavut in Canada",
+   "links": 77,
+   "labels": {
+    "tr": "Victoria Adası",
+    "en": "Victoria Island",
+    "es": "Isla Victoria",
+    "de": "Victoria-Insel",
+    "fr": "île Victoria",
+    "uk": "Вікторія"
+   }
+  },
+  {
+   "qid": "Q23666",
+   "search": "Great Britain",
+   "desc": "island in the North Atlantic Ocean off the northwest coast of continental Europe",
+   "links": 163,
+   "labels": {
+    "tr": "Büyük Britanya",
+    "en": "Great Britain",
+    "es": "Gran Bretaña",
+    "pt-br": "Grã-Bretanha",
+    "de": "Großbritannien",
+    "fr": "Grande-Bretagne",
+    "uk": "Велика Британія",
+    "mul": "Great Britain"
+   }
+  },
+  {
+   "qid": "Q146841",
+   "search": "Ellesmere Island",
+   "desc": "part of the Qikiqtaaluk Region of the Canadian territory of Nunavut",
+   "links": 81,
+   "labels": {
+    "tr": "Ellesmere Adası",
+    "en": "Ellesmere Island",
+    "es": "Isla de Ellesmere",
+    "pt-br": "Ilha Ellesmere",
+    "de": "Ellesmere-Insel",
+    "fr": "île d'Ellesmere",
+    "uk": "Елсмір"
+   }
+  }
+ ],
+ "lakes": [
+  {
+   "qid": "Q5484",
+   "search": "Caspian Sea",
+   "desc": "largest landlocked salt lake, located between Europe and Asia",
+   "links": 198,
+   "labels": {
+    "tr": "Hazar Denizi",
+    "en": "Caspian Sea",
+    "es": "mar Caspio",
+    "pt-br": "Mar Cáspio",
+    "de": "Kaspisches Meer",
+    "fr": "mer Caspienne",
+    "uk": "Каспійське море"
+   }
+  },
+  {
+   "qid": "Q1066",
+   "search": "Lake Superior",
+   "desc": "largest of the Great Lakes of North America",
+   "links": 110,
+   "labels": {
+    "tr": "Superior Gölü",
+    "en": "Lake Superior",
+    "es": "Lago Superior",
+    "pt-br": "Lago Superior",
+    "de": "Oberer See",
+    "fr": "lac Supérieur",
+    "uk": "Озеро Верхнє"
+   }
+  },
+  {
+   "qid": "Q5505",
+   "search": "Lake Victoria",
+   "desc": "lake in east-central Africa",
+   "links": 156,
+   "labels": {
+    "tr": "Victoria Gölü",
+    "en": "Lake Victoria",
+    "es": "Victoria",
+    "pt-br": "Lago Vitória",
+    "de": "Victoriasee",
+    "fr": "lac Victoria",
+    "uk": "Вікторія"
+   }
+  },
+  {
+   "qid": "Q1383",
+   "search": "Lake Huron",
+   "desc": "one of the Great Lakes of North America",
+   "links": 99,
+   "labels": {
+    "tr": "Huron Gölü",
+    "en": "Lake Huron",
+    "es": "lago Hurón",
+    "pt-br": "Lago Huron",
+    "de": "Huronsee",
+    "fr": "lac Huron",
+    "uk": "Гурон"
+   }
+  },
+  {
+   "qid": "Q1169",
+   "search": "Lake Michigan",
+   "desc": "one of the Great Lakes of North America",
+   "links": 106,
+   "labels": {
+    "tr": "Michigan Gölü",
+    "en": "Lake Michigan",
+    "es": "Lago Míchigan",
+    "pt-br": "Lago Michigan",
+    "de": "Michigansee",
+    "fr": "lac Michigan",
+    "uk": "Мічиган"
+   }
+  },
+  {
+   "qid": "Q5511",
+   "search": "Lake Tanganyika",
+   "desc": "lake between Tanzania, DR Congo, Burundi and Zambia",
+   "links": 146,
+   "labels": {
+    "tr": "Tanganika Gölü",
+    "en": "Lake Tanganyika",
+    "es": "lago Tanganica",
+    "pt-br": "Lago Tanganica",
+    "de": "Tanganjikasee",
+    "fr": "lac Tanganyika",
+    "uk": "Танганьїка",
+    "mul": "Tanganyika"
+   }
+  },
+  {
+   "qid": "Q5513",
+   "search": "Lake Baikal",
+   "desc": "freshwater rift lake in southern Siberia, Russia; the greatest mountain lake in Asia and the most voluminous freshwater lake in the world",
+   "links": 167,
+   "labels": {
+    "tr": "Baykal Gölü",
+    "en": "Lake Baikal",
+    "es": "Baikal",
+    "pt-br": "Lago Baikal",
+    "de": "Baikalsee",
+    "fr": "lac Baïkal",
+    "uk": "Байкал"
+   }
+  },
+  {
+   "qid": "Q5525",
+   "search": "Great Bear Lake",
+   "desc": "large glacial lake in the Northwest Territories, Canada",
+   "links": 73,
+   "labels": {
+    "tr": "Büyük Ayı Gölü",
+    "en": "Great Bear Lake",
+    "es": "Gran Lago del Oso",
+    "de": "Großer Bärensee",
+    "fr": "Grand Lac de l'Ours",
+    "uk": "Велике Ведмеже озеро"
+   }
+  },
+  {
+   "qid": "Q5532",
+   "search": "Lake Malawi",
+   "desc": "African Great Lake",
+   "links": 105,
+   "labels": {
+    "tr": "Malavi Gölü",
+    "en": "Lake Malawi",
+    "es": "Lago Malaui",
+    "pt-br": "Lago Niassa",
+    "de": "Malawisee",
+    "fr": "lac Malawi",
+    "uk": "Ньяса"
+   }
+  },
+  {
+   "qid": "Q5539",
+   "search": "Great Slave Lake",
+   "desc": "lake in the Northwest Territories of Canada",
+   "links": 74,
+   "labels": {
+    "tr": "Büyük Esir Gölü",
+    "en": "Great Slave Lake",
+    "es": "Gran Lago del Esclavo",
+    "de": "Großer Sklavensee",
+    "fr": "Grand Lac des Esclaves",
+    "uk": "Велике Невільниче озеро"
+   }
+  }
+ ],
+ "population": [
+  {
+   "qid": "Q668",
+   "search": "India",
+   "desc": "country in South Asia",
+   "links": 313,
+   "labels": {
+    "tr": "Hindistan",
+    "en": "India",
+    "es": "India",
+    "pt-br": "Índia",
+    "de": "Indien",
+    "fr": "Inde",
+    "uk": "Індія"
+   }
+  },
+  {
+   "qid": "Q148",
+   "search": "China",
+   "desc": "country in East Asia",
+   "links": 320,
+   "labels": {
+    "tr": "Çin Halk Cumhuriyeti",
+    "en": "People's Republic of China",
+    "es": "República Popular China",
+    "pt-br": "República Popular da China",
+    "de": "Volksrepublik China",
+    "fr": "république populaire de Chine",
+    "uk": "Китайська Народна Республіка"
+   }
+  },
+  {
+   "qid": "Q30",
+   "search": "United States of America",
+   "desc": "country located primarily in North America",
+   "links": 334,
+   "labels": {
+    "tr": "Amerika Birleşik Devletleri",
+    "en": "United States",
+    "es": "Estados Unidos",
+    "pt-br": "Estados Unidos",
+    "de": "Vereinigte Staaten",
+    "fr": "États-Unis",
+    "uk": "Сполучені Штати Америки"
+   }
+  },
+  {
+   "qid": "Q252",
+   "search": "Indonesia",
+   "desc": "island country in Southeast Asia and Oceania",
+   "links": 296,
+   "labels": {
+    "tr": "Endonezya",
+    "en": "Indonesia",
+    "es": "Indonesia",
+    "pt-br": "Indonésia",
+    "de": "Indonesien",
+    "fr": "Indonésie",
+    "uk": "Індонезія"
+   }
+  },
+  {
+   "qid": "Q843",
+   "search": "Pakistan",
+   "desc": "sovereign state in South Asia",
+   "links": 281,
+   "labels": {
+    "tr": "Pakistan",
+    "en": "Pakistan",
+    "es": "Pakistán",
+    "pt-br": "Paquistão",
+    "de": "Pakistan",
+    "fr": "Pakistan",
+    "uk": "Пакистан"
+   }
+  },
+  {
+   "qid": "Q1033",
+   "search": "Nigeria",
+   "desc": "sovereign state in West Africa",
+   "links": 286,
+   "labels": {
+    "tr": "Nijerya",
+    "en": "Nigeria",
+    "es": "Nigeria",
+    "pt-br": "Nigéria",
+    "de": "Nigeria",
+    "fr": "Nigeria",
+    "uk": "Нігерія"
+   }
+  },
+  {
+   "qid": "Q155",
+   "search": "Brazil",
+   "desc": "country in South America",
+   "links": 306,
+   "labels": {
+    "tr": "Brezilya",
+    "en": "Brazil",
+    "es": "Brasil",
+    "pt-br": "Brasil",
+    "de": "Brasilien",
+    "fr": "Brésil",
+    "uk": "Бразилія"
+   }
+  },
+  {
+   "qid": "Q902",
+   "search": "Bangladesh",
+   "desc": "country in South Asia",
+   "links": 285,
+   "labels": {
+    "tr": "Bangladeş",
+    "en": "Bangladesh",
+    "es": "Bangladés",
+    "pt-br": "Bangladesh",
+    "de": "Bangladesch",
+    "fr": "Bangladesh",
+    "uk": "Бангладеш"
+   }
+  },
+  {
+   "qid": "Q159",
+   "search": "Russia",
+   "desc": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+   "links": 328,
+   "labels": {
+    "tr": "Rusya",
+    "en": "Russia",
+    "es": "Rusia",
+    "pt-br": "Rússia",
+    "de": "Russland",
+    "fr": "Russie",
+    "uk": "Росія"
+   }
+  },
+  {
+   "qid": "Q96",
+   "search": "Mexico",
+   "desc": "country in North America",
+   "links": 324,
+   "labels": {
+    "tr": "Meksika",
+    "en": "Mexico",
+    "es": "México",
+    "pt-br": "México",
+    "de": "Mexiko",
+    "fr": "Mexique",
+    "uk": "Мексика"
+   }
+  }
+ ],
+ "area": [
+  {
+   "qid": "Q159",
+   "search": "Russia",
+   "desc": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+   "links": 328,
+   "labels": {
+    "tr": "Rusya",
+    "en": "Russia",
+    "es": "Rusia",
+    "pt-br": "Rússia",
+    "de": "Russland",
+    "fr": "Russie",
+    "uk": "Росія"
+   }
+  },
+  {
+   "qid": "Q16",
+   "search": "Canada",
+   "desc": "country in North America",
+   "links": 316,
+   "labels": {
+    "tr": "Kanada",
+    "en": "Canada",
+    "es": "Canadá",
+    "pt-br": "Canadá",
+    "de": "Kanada",
+    "fr": "Canada",
+    "uk": "Канада"
+   }
+  },
+  {
+   "qid": "Q30",
+   "search": "United States of America",
+   "desc": "country located primarily in North America",
+   "links": 334,
+   "labels": {
+    "tr": "Amerika Birleşik Devletleri",
+    "en": "United States",
+    "es": "Estados Unidos",
+    "pt-br": "Estados Unidos",
+    "de": "Vereinigte Staaten",
+    "fr": "États-Unis",
+    "uk": "Сполучені Штати Америки"
+   }
+  },
+  {
+   "qid": "Q148",
+   "search": "China",
+   "desc": "country in East Asia",
+   "links": 320,
+   "labels": {
+    "tr": "Çin Halk Cumhuriyeti",
+    "en": "People's Republic of China",
+    "es": "República Popular China",
+    "pt-br": "República Popular da China",
+    "de": "Volksrepublik China",
+    "fr": "république populaire de Chine",
+    "uk": "Китайська Народна Республіка"
+   }
+  },
+  {
+   "qid": "Q155",
+   "search": "Brazil",
+   "desc": "country in South America",
+   "links": 306,
+   "labels": {
+    "tr": "Brezilya",
+    "en": "Brazil",
+    "es": "Brasil",
+    "pt-br": "Brasil",
+    "de": "Brasilien",
+    "fr": "Brésil",
+    "uk": "Бразилія"
+   }
+  },
+  {
+   "qid": "Q408",
+   "search": "Australia",
+   "desc": "country in Oceania",
+   "links": 323,
+   "labels": {
+    "tr": "Avustralya",
+    "en": "Australia",
+    "es": "Australia",
+    "pt-br": "Austrália",
+    "de": "Australien",
+    "fr": "Australie",
+    "uk": "Австралія"
+   }
+  },
+  {
+   "qid": "Q668",
+   "search": "India",
+   "desc": "country in South Asia",
+   "links": 313,
+   "labels": {
+    "tr": "Hindistan",
+    "en": "India",
+    "es": "India",
+    "pt-br": "Índia",
+    "de": "Indien",
+    "fr": "Inde",
+    "uk": "Індія"
+   }
+  },
+  {
+   "qid": "Q414",
+   "search": "Argentina",
+   "desc": "country in South America",
+   "links": 300,
+   "labels": {
+    "tr": "Arjantin",
+    "en": "Argentina",
+    "es": "Argentina",
+    "de": "Argentinien",
+    "fr": "Argentine",
+    "uk": "Аргентина"
+   }
+  },
+  {
+   "qid": "Q232",
+   "search": "Kazakhstan",
+   "desc": "sovereign state in Eastern Europe and Central Asia",
+   "links": 286,
+   "labels": {
+    "tr": "Kazakistan",
+    "en": "Kazakhstan",
+    "es": "Kazajistán",
+    "pt-br": "Cazaquistão",
+    "de": "Kasachstan",
+    "fr": "Kazakhstan",
+    "uk": "Казахстан"
+   }
+  },
+  {
+   "qid": "Q262",
+   "search": "Algeria",
+   "desc": "country in North Africa",
+   "links": 309,
+   "labels": {
+    "tr": "Cezayir",
+    "en": "Algeria",
+    "es": "Argelia",
+    "pt-br": "Argélia",
+    "de": "Algerien",
+    "fr": "Algérie",
+    "uk": "Алжир"
+   }
+  }
+ ],
+ "cities": [
+  {
+   "qid": "Q90",
+   "search": "Paris",
+   "desc": "capital and most populous city in France",
+   "links": 290,
+   "labels": {
+    "tr": "Paris",
+    "en": "Paris",
+    "es": "París",
+    "pt-br": "Paris",
+    "de": "Paris",
+    "fr": "Paris",
+    "uk": "Париж"
+   }
+  },
+  {
+   "qid": "Q220",
+   "search": "Rome",
+   "desc": "capital and largest city of Italy",
+   "links": 274,
+   "labels": {
+    "tr": "Roma",
+    "en": "Rome",
+    "es": "Roma",
+    "pt-br": "Roma",
+    "de": "Rom",
+    "fr": "Rome",
+    "uk": "Рим"
+   }
+  },
+  {
+   "qid": "Q406",
+   "search": "Istanbul",
+   "desc": "largest city in Turkey",
+   "links": 235,
+   "labels": {
+    "tr": "İstanbul",
+    "en": "Istanbul",
+    "es": "Estambul",
+    "pt-br": "Istambul",
+    "de": "Istanbul",
+    "fr": "Istanbul",
+    "uk": "Стамбул",
+    "mul": "İstanbul"
+   }
+  },
+  {
+   "qid": "Q1490",
+   "search": "Tokyo",
+   "desc": "capital and largest city of Japan",
+   "links": 266,
+   "labels": {
+    "tr": "Tokyo",
+    "en": "Tokyo",
+    "es": "Tokio",
+    "pt-br": "Tóquio",
+    "de": "Tokio",
+    "fr": "Tokyo",
+    "uk": "Токіо"
+   }
+  },
+  {
+   "qid": "Q60",
+   "search": "New York City",
+   "desc": "most populous city in the United States",
+   "links": 265,
+   "labels": {
+    "tr": "New York",
+    "en": "New York City",
+    "es": "Nueva York",
+    "pt-br": "Nova Iorque",
+    "de": "New York City",
+    "fr": "New York",
+    "uk": "Нью-Йорк"
+   }
+  },
+  {
+   "qid": "Q1492",
+   "search": "Barcelona",
+   "desc": "city in Catalonia, Spain",
+   "links": 203,
+   "labels": {
+    "tr": "Barselona",
+    "en": "Barcelona",
+    "es": "Barcelona",
+    "pt-br": "Barcelona",
+    "de": "Barcelona",
+    "fr": "Barcelone",
+    "uk": "Барселона"
+   }
+  },
+  {
+   "qid": "Q84",
+   "search": "London",
+   "desc": "capital and largest city of England and the United Kingdom",
+   "links": 285,
+   "labels": {
+    "tr": "Londra",
+    "en": "London",
+    "es": "Londres",
+    "pt-br": "Londres",
+    "de": "London",
+    "fr": "Londres",
+    "uk": "Лондон"
+   }
+  },
+  {
+   "qid": "Q597",
+   "search": "Lisbon",
+   "desc": "municipality and capital city of Portugal",
+   "links": 224,
+   "labels": {
+    "tr": "Lizbon",
+    "en": "Lisbon",
+    "es": "Lisboa",
+    "pt-br": "Lisboa",
+    "de": "Lissabon",
+    "fr": "Lisbonne",
+    "uk": "Лісабон"
+   }
+  },
+  {
+   "qid": "Q727",
+   "search": "Amsterdam",
+   "desc": "capital and most populous city of the Netherlands",
+   "links": 242,
+   "labels": {
+    "tr": "Amsterdam",
+    "en": "Amsterdam",
+    "es": "Ámsterdam",
+    "pt-br": "Amsterdã",
+    "de": "Amsterdam",
+    "fr": "Amsterdam",
+    "uk": "Амстердам",
+    "mul": "Amsterdam"
+   }
+  },
+  {
+   "qid": "Q1085",
+   "search": "Prague",
+   "desc": "capital city of the Czech Republic",
+   "links": 222,
+   "labels": {
+    "tr": "Prag",
+    "en": "Prague",
+    "es": "Praga",
+    "pt-br": "Praga",
+    "de": "Prag",
+    "fr": "Prague",
+    "uk": "Прага"
+   }
+  },
+  {
+   "qid": "Q1741",
+   "search": "Vienna",
+   "desc": "capital of and state in Austria",
+   "links": 243,
+   "labels": {
+    "tr": "Viyana",
+    "en": "Vienna",
+    "es": "Viena",
+    "de": "Wien",
+    "fr": "Vienne",
+    "uk": "Відень"
+   }
+  },
+  {
+   "qid": "Q641",
+   "search": "Venice",
+   "desc": "capital city of Veneto, Italy",
+   "links": 187,
+   "labels": {
+    "tr": "Venedik",
+    "en": "Venice",
+    "es": "Venecia",
+    "pt-br": "Veneza",
+    "de": "Venedig",
+    "fr": "Venise",
+    "uk": "Венеція"
+   }
+  },
+  {
+   "qid": "Q217265",
+   "search": "Cappadocia",
+   "desc": "historical region of Anatolia in Turkey",
+   "links": 92,
+   "labels": {
+    "tr": "Kapadokya",
+    "en": "Cappadocia",
+    "es": "Capadocia",
+    "pt-br": "Capadócia",
+    "de": "Kappadokien",
+    "fr": "Cappadoce",
+    "uk": "Каппадокія"
+   }
+  },
+  {
+   "qid": "Q129296",
+   "search": "Santorini",
+   "desc": "Greek island in the Cyclades",
+   "links": 76,
+   "labels": {
+    "tr": "Santorini",
+    "en": "Santorini",
+    "es": "Santorini",
+    "pt-br": "Santorini",
+    "de": "Santorin",
+    "fr": "Santorin",
+    "uk": "Санторіні"
+   }
+  },
+  {
+   "qid": "Q34600",
+   "search": "Kyoto",
+   "desc": "city in the Kyōto Prefecture, Japan",
+   "links": 232,
+   "labels": {
+    "tr": "Kyoto",
+    "en": "Kyoto",
+    "es": "Kioto",
+    "pt-br": "Quioto",
+    "de": "Kyōto",
+    "fr": "Kyoto",
+    "uk": "Кіото",
+    "mul": "Kyōto-shi"
+   }
+  }
+ ],
+ "people": [
+  {
+   "qid": "Q937",
+   "search": "Albert Einstein",
+   "desc": "German-born theoretical physicist (1879–1955)",
+   "links": 238,
+   "labels": {
+    "en": "Albert Einstein",
+    "de": "Albert Einstein",
+    "fr": "Albert Einstein",
+    "uk": "Альберт Айнштайн",
+    "mul": "Albert Einstein"
+   }
+  },
+  {
+   "qid": "Q762",
+   "search": "Leonardo da Vinci",
+   "desc": "Italian Renaissance polymath (1452−1519)",
+   "links": 244,
+   "labels": {
+    "en": "Leonardo da Vinci",
+    "de": "Leonardo da Vinci",
+    "fr": "Léonard de Vinci",
+    "uk": "Леонардо да Вінчі",
+    "mul": "Leonardo da Vinci"
+   }
+  },
+  {
+   "qid": "Q635",
+   "search": "Cleopatra",
+   "desc": "Queen of Ptolemaic Kingdom of Egypt from 51 to 30 BCE",
+   "links": 160,
+   "labels": {
+    "tr": "VII. Kleopatra",
+    "en": "Cleopatra",
+    "es": "Cleopatra",
+    "de": "Kleopatra VII.",
+    "fr": "Cléopâtre",
+    "uk": "Клеопатра VII"
+   }
+  },
+  {
+   "qid": "Q254",
+   "search": "Wolfgang Amadeus Mozart",
+   "desc": "Austrian composer of the Classical period (1756-1791)",
+   "links": 232,
+   "labels": {
+    "en": "Wolfgang Amadeus Mozart",
+    "es": "Wolfgang Amadeus Mozart",
+    "de": "Wolfgang Amadeus Mozart",
+    "fr": "Wolfgang Amadeus Mozart",
+    "uk": "Вольфганг Амадей Моцарт",
+    "mul": "Wolfgang Amadeus Mozart"
+   }
+  },
+  {
+   "qid": "Q7186",
+   "search": "Marie Curie",
+   "desc": "Polish-born French physicist and chemist (1867–1934)",
+   "links": 199,
+   "labels": {
+    "fr": "Marie Curie",
+    "uk": "Марія Склодовська-Кюрі",
+    "mul": "Marie Curie"
+   }
+  },
+  {
+   "qid": "Q5588",
+   "search": "Frida Kahlo",
+   "desc": "Mexican painter (1907–1954)",
+   "links": 176,
+   "labels": {
+    "tr": "Frida Kahlo",
+    "en": "Frida Kahlo",
+    "es": "Frida Kahlo",
+    "de": "Frida Kahlo",
+    "fr": "Frida Kahlo",
+    "uk": "Фріда Кало",
+    "mul": "Frida Kahlo"
+   }
+  },
+  {
+   "qid": "Q882",
+   "search": "Charlie Chaplin",
+   "desc": "English actor and filmmaker (1889–1977)",
+   "links": 206,
+   "labels": {
+    "tr": "Charlie Chaplin",
+    "en": "Charlie Chaplin",
+    "es": "Charles Chaplin",
+    "pt-br": "Charlie Chaplin",
+    "de": "Charlie Chaplin",
+    "fr": "Charlie Chaplin",
+    "uk": "Чарлі Чаплін",
+    "mul": "Charlie Chaplin"
+   }
+  },
+  {
+   "qid": "Q5152",
+   "search": "Mustafa Kemal Atatürk",
+   "desc": "founding father of the Republic of Turkey (c. 1881–1938)",
+   "links": 211,
+   "labels": {
+    "tr": "Mustafa Kemal Atatürk",
+    "en": "Mustafa Kemal Atatürk",
+    "es": "Mustafa Kemal Atatürk",
+    "pt-br": "Mustafa Kemal Atatürk",
+    "de": "Mustafa Kemal Atatürk",
+    "fr": "Mustafa Kemal Atatürk",
+    "uk": "Мустафа Кемаль Ататюрк",
+    "mul": "Mustafa Kemal Atatürk"
+   }
+  },
+  {
+   "qid": "Q42786",
+   "search": "Audrey Hepburn",
+   "desc": "British actress (1929–1993)",
+   "links": 119,
+   "labels": {
+    "tr": "Audrey Hepburn",
+    "en": "Audrey Hepburn",
+    "es": "Audrey Hepburn",
+    "pt-br": "Audrey Hepburn",
+    "de": "Audrey Hepburn",
+    "fr": "Audrey Hepburn",
+    "uk": "Одрі Гепберн",
+    "mul": "Audrey Hepburn"
+   }
+  },
+  {
+   "qid": "Q15869",
+   "search": "Freddie Mercury",
+   "desc": "British singer, songwriter and musician, frontman of the rock band Queen (1946–1991)",
+   "links": 150,
+   "labels": {
+    "tr": "Freddie Mercury",
+    "en": "Freddie Mercury",
+    "es": "Freddie Mercury",
+    "pt-br": "Freddie Mercury",
+    "de": "Freddie Mercury",
+    "fr": "Freddie Mercury",
+    "uk": "Фредді Мерк'юрі",
+    "mul": "Freddie Mercury"
+   }
+  },
+  {
+   "qid": "Q9036",
+   "search": "Nikola Tesla",
+   "desc": "Serbian-American engineer and inventor (1856-1943)",
+   "links": 178,
+   "labels": {
+    "tr": "Nikola Tesla",
+    "en": "Nikola Tesla",
+    "es": "Nikola Tesla",
+    "pt-br": "Nikola Tesla",
+    "de": "Nikola Tesla",
+    "fr": "Nikola Tesla",
+    "uk": "Нікола Тесла",
+    "mul": "Nikola Tesla"
+   }
+  },
+  {
+   "qid": "Q43347",
+   "search": "Rumi",
+   "desc": "Iranian poet",
+   "links": 118,
+   "labels": {
+    "tr": "Mevlânâ Celâleddin-i Rûmî",
+    "en": "Rumi",
+    "es": "Yalal ad-Din Muhammad Rumi",
+    "pt-br": "Jalal ad-Din Muhammad Rumi",
+    "de": "Dschalal ad-Din ar-Rumi",
+    "fr": "Djalâl ad-Dîn Rûmî",
+    "uk": "Джалаледдін Румі",
+    "mul": "Rumi"
+   }
+  },
+  {
+   "qid": "Q5593",
+   "search": "Pablo Picasso",
+   "desc": "Spanish painter and sculptor (1881–1973)",
+   "links": 213,
+   "labels": {
+    "en": "Pablo Picasso",
+    "es": "Pablo Picasso",
+    "uk": "Пабло Пікассо",
+    "mul": "Pablo Picasso"
+   }
+  },
+  {
+   "qid": "Q692",
+   "search": "William Shakespeare",
+   "desc": "English playwright and poet (1564–1616)",
+   "links": 237,
+   "labels": {
+    "en": "William Shakespeare",
+    "uk": "Вільям Шекспір",
+    "mul": "William Shakespeare"
+   }
+  },
+  {
+   "qid": "Q19526",
+   "search": "Maya Angelou",
+   "desc": "American poet, author, and civil rights activist (1928–2014)",
+   "links": 115,
+   "labels": {
+    "tr": "Maya Angelou",
+    "en": "Maya Angelou",
+    "es": "Maya Angelou",
+    "pt-br": "Maya Angelou",
+    "de": "Maya Angelou",
+    "fr": "Maya Angelou",
+    "uk": "Майя Енджелоу",
+    "mul": "Maya Angelou"
+   }
+  }
+ ],
+ "bands": [
+  {
+   "qid": "Q15862",
+   "search": "Queen",
+   "desc": "British musical group; rock band",
+   "links": 178,
+   "labels": {
+    "tr": "Queen",
+    "en": "Queen",
+    "es": "Queen",
+    "pt-br": "Queen",
+    "de": "Queen",
+    "fr": "Queen",
+    "uk": "Queen",
+    "mul": "Queen"
+   }
+  },
+  {
+   "qid": "Q1299",
+   "search": "The Beatles",
+   "desc": "English pop rock band (1960–1970)",
+   "links": 218,
+   "labels": {
+    "en": "The Beatles",
+    "pt-br": "The Beatles",
+    "fr": "The Beatles",
+    "mul": "The Beatles"
+   }
+  },
+  {
+   "qid": "Q2306",
+   "search": "Pink Floyd",
+   "desc": "English rock band",
+   "links": 112,
+   "labels": {
+    "tr": "Pink Floyd",
+    "en": "Pink Floyd",
+    "es": "Pink Floyd",
+    "pt-br": "Pink Floyd",
+    "de": "Pink Floyd",
+    "fr": "Pink Floyd",
+    "uk": "Pink Floyd",
+    "mul": "Pink Floyd"
+   }
+  },
+  {
+   "qid": "Q45188",
+   "search": "Coldplay",
+   "desc": "British rock band",
+   "links": 94,
+   "labels": {
+    "tr": "Coldplay",
+    "en": "Coldplay",
+    "es": "Coldplay",
+    "pt-br": "Coldplay",
+    "de": "Coldplay",
+    "fr": "Coldplay",
+    "uk": "Coldplay",
+    "mul": "Coldplay"
+   }
+  },
+  {
+   "qid": "Q11649",
+   "search": "Nirvana",
+   "desc": "American rock band",
+   "links": 106,
+   "labels": {
+    "tr": "Nirvana",
+    "en": "Nirvana",
+    "es": "Nirvana",
+    "pt-br": "Nirvana",
+    "de": "Nirvana",
+    "fr": "Nirvana",
+    "uk": "Nirvana",
+    "mul": "Nirvana"
+   }
+  },
+  {
+   "qid": "Q2331",
+   "search": "Led Zeppelin",
+   "desc": "English rock band (1968–1980)",
+   "links": 111,
+   "labels": {
+    "tr": "Led Zeppelin",
+    "en": "Led Zeppelin",
+    "es": "Led Zeppelin",
+    "pt-br": "Led Zeppelin",
+    "de": "Led Zeppelin",
+    "fr": "Led Zeppelin",
+    "uk": "Led Zeppelin",
+    "mul": "Led Zeppelin"
+   }
+  },
+  {
+   "qid": "Q396",
+   "search": "U2",
+   "desc": "Irish rock band",
+   "links": 106,
+   "labels": {
+    "tr": "U2",
+    "en": "U2",
+    "es": "U2",
+    "pt-br": "U2",
+    "de": "U2",
+    "fr": "U2",
+    "uk": "U2",
+    "mul": "U2"
+   }
+  },
+  {
+   "qid": "Q15920",
+   "search": "Metallica",
+   "desc": "American heavy metal band",
+   "links": 121,
+   "labels": {
+    "tr": "Metallica",
+    "en": "Metallica",
+    "es": "Metallica",
+    "pt-br": "Metallica",
+    "de": "Metallica",
+    "fr": "Metallica",
+    "uk": "Metallica",
+    "mul": "Metallica"
+   }
+  },
+  {
+   "qid": "Q11036",
+   "search": "The Rolling Stones",
+   "desc": "British rock band",
+   "links": 126,
+   "labels": {
+    "tr": "The Rolling Stones",
+    "en": "The Rolling Stones",
+    "es": "The Rolling Stones",
+    "pt-br": "The Rolling Stones",
+    "de": "The Rolling Stones",
+    "fr": "The Rolling Stones",
+    "uk": "The Rolling Stones",
+    "mul": "The Rolling Stones"
+   }
+  },
+  {
+   "qid": "Q185828",
+   "search": "Daft Punk",
+   "desc": "French electronic music band",
+   "links": 67,
+   "labels": {
+    "tr": "Daft Punk",
+    "en": "Daft Punk",
+    "es": "Daft Punk",
+    "pt-br": "Daft Punk",
+    "de": "Daft Punk",
+    "fr": "Daft Punk",
+    "uk": "Daft Punk",
+    "mul": "Daft Punk"
+   }
+  },
+  {
+   "qid": "Q18233",
+   "search": "ABBA",
+   "desc": "Swedish pop quartet",
+   "links": 154,
+   "labels": {
+    "en": "ABBA",
+    "de": "ABBA",
+    "fr": "ABBA",
+    "mul": "ABBA"
+   }
+  },
+  {
+   "qid": "Q44190",
+   "search": "Radiohead",
+   "desc": "British band",
+   "links": 82,
+   "labels": {
+    "tr": "Radiohead",
+    "es": "Radiohead",
+    "pt-br": "Radiohead",
+    "de": "Radiohead",
+    "fr": "Radiohead",
+    "uk": "Radiohead",
+    "mul": "Radiohead"
+   }
+  },
+  {
+   "qid": "Q10708",
+   "search": "Red Hot Chili Peppers",
+   "desc": "American rock band",
+   "links": 96,
+   "labels": {
+    "tr": "Red Hot Chili Peppers",
+    "en": "Red Hot Chili Peppers",
+    "es": "Red Hot Chili Peppers",
+    "pt-br": "Red Hot Chili Peppers",
+    "de": "Red Hot Chili Peppers",
+    "fr": "Red Hot Chili Peppers",
+    "uk": "Red Hot Chili Peppers",
+    "mul": "Red Hot Chili Peppers"
+   }
+  },
+  {
+   "qid": "Q391348",
+   "search": "Imagine Dragons",
+   "desc": "American pop rock band",
+   "links": 59,
+   "labels": {
+    "tr": "Imagine Dragons",
+    "en": "Imagine Dragons",
+    "es": "Imagine Dragons",
+    "pt-br": "Imagine Dragons",
+    "de": "Imagine Dragons",
+    "fr": "Imagine Dragons",
+    "uk": "Imagine Dragons",
+    "mul": "Imagine Dragons"
+   }
+  },
+  {
+   "qid": "Q182223",
+   "search": "Maroon 5",
+   "desc": "American pop rock band",
+   "links": 74,
+   "labels": {
+    "tr": "Maroon 5",
+    "en": "Maroon 5",
+    "es": "Maroon 5",
+    "pt-br": "Maroon 5",
+    "de": "Maroon 5",
+    "fr": "Maroon 5",
+    "uk": "Maroon 5",
+    "mul": "Maroon 5"
+   }
+  }
+ ]
+}

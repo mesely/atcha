@@ -1,0 +1,273 @@
+[
+{
+"qid": "Q144",
+"links": 333,
+"tr": "köpek",
+"en": "dog",
+"es": "perro",
+"pt-br": "cão",
+"de": "Haushund",
+"fr": "chien",
+"uk": "пес свійський"
+},
+{
+"qid": "Q146",
+"links": 321,
+"tr": "kedi",
+"en": "cat",
+"es": "gato doméstico",
+"pt-br": "gato",
+"de": "Hauskatze",
+"fr": "chat",
+"uk": "кіт свійський"
+},
+{
+"qid": "Q729",
+"links": 321,
+"tr": "hayvan",
+"en": "animal",
+"pt-br": "Animalia",
+"de": "Tier",
+"fr": "animal",
+"uk": "тварина"
+},
+{
+"qid": "Q5113",
+"links": 295,
+"tr": "kuş",
+"en": "bird",
+"es": "aves",
+"pt-br": "ave",
+"de": "Vögel",
+"fr": "oiseau",
+"uk": "птахи"
+},
+{
+"qid": "Q5",
+"links": 278,
+"tr": "insan",
+"en": "human",
+"es": "ser humano",
+"pt-br": "ser humano",
+"de": "Mensch",
+"fr": "être humain",
+"uk": "людина"
+},
+{
+"qid": "Q152",
+"links": 272,
+"tr": "balık",
+"en": "fish",
+"es": "pez",
+"pt-br": "peixe",
+"de": "Fisch",
+"fr": "poisson",
+"uk": "риби"
+},
+{
+"qid": "Q830",
+"links": 260,
+"tr": "sığır",
+"en": "cattle",
+"es": "Bos primigenius taurus",
+"pt-br": "gado bovino",
+"de": "Hausrind",
+"fr": "Bos taurus",
+"uk": "корова"
+},
+{
+"qid": "Q780",
+"links": 245,
+"tr": "Tavuk",
+"en": "chicken",
+"es": "pollo",
+"pt-br": "galinha",
+"de": "Huhn",
+"fr": "poulet",
+"uk": "курка"
+},
+{
+"qid": "Q2102",
+"links": 236,
+"tr": "yılan",
+"en": "snake",
+"es": "serpiente",
+"pt-br": "serpente",
+"de": "Schlange",
+"fr": "serpent",
+"uk": "змії"
+},
+{
+"qid": "Q7368",
+"links": 234,
+"tr": "Ovis aries",
+"en": "sheep",
+"es": "oveja",
+"pt-br": "ovelha",
+"de": "Hausschaf",
+"fr": "mouton",
+"uk": "вівця"
+},
+{
+"qid": "Q7378",
+"links": 221,
+"tr": "fil",
+"en": "elephant",
+"es": "elefante",
+"pt-br": "elefante",
+"de": "Elefant",
+"fr": "éléphant",
+"uk": "слон"
+},
+{
+"qid": "Q1367",
+"links": 170,
+"tr": "maymun",
+"en": "monkey",
+"es": "mono",
+"pt-br": "macaco",
+"de": "Affe",
+"fr": "singe",
+"uk": "мавпи"
+},
+{
+"qid": "Q2092297",
+"links": 168,
+"tr": "kartal",
+"en": "eagle",
+"es": "águila",
+"pt-br": "Águia",
+"de": "Adler",
+"fr": "aigle",
+"uk": "Справжні орли"
+},
+{
+"qid": "Q11946202",
+"links": 161,
+"tr": "kelebek",
+"en": "butterfly",
+"es": "Rhopalocera",
+"pt-br": "borboleta",
+"de": "Tagfalter",
+"fr": "Rhopalocères",
+"uk": "Rhopalocera"
+},
+{
+"qid": "Q3736439",
+"links": 153,
+"tr": "ördek",
+"en": "duck",
+"es": "pato",
+"pt-br": "pato",
+"de": "Ente",
+"fr": "canard",
+"uk": "качки"
+},
+{
+"qid": "Q9394",
+"links": 146,
+"tr": "Ada tavşanı",
+"en": "rabbit",
+"es": "conejo",
+"pt-br": "coelho",
+"de": "Kaninchen",
+"fr": "lapin",
+"uk": "кролі"
+},
+{
+"qid": "Q7369",
+"links": 131,
+"tr": "Yunus",
+"en": "dolphin",
+"es": "delfín",
+"pt-br": "Golfinho",
+"de": "Delfin",
+"fr": "dauphin",
+"uk": "дельфіни"
+},
+{
+"qid": "Q47253",
+"links": 119,
+"tr": "solucan",
+"en": "worm",
+"es": "gusano",
+"de": "Wurm",
+"fr": "ver",
+"uk": "черви"
+},
+{
+"qid": "Q308841",
+"links": 119,
+"tr": "salyangoz",
+"en": "snail",
+"es": "caracol",
+"de": "Schnecke",
+"fr": "escargot",
+"uk": "равлик"
+},
+{
+"qid": "Q43489",
+"links": 115,
+"tr": "Doğan",
+"en": "falcon",
+"es": "halcón",
+"pt-br": "Falco",
+"de": "Falken",
+"fr": "faucon",
+"uk": "Сокіл"
+},
+{
+"qid": "Q1865281",
+"links": 111,
+"tr": "balina",
+"en": "whale",
+"es": "ballena",
+"pt-br": "Baleia",
+"de": "Wal",
+"fr": "baleine",
+"uk": "кити"
+},
+{
+"qid": "Q30178",
+"links": 106,
+"tr": "Denizanası",
+"en": "jellyfish",
+"es": "medusa",
+"pt-br": "medusa",
+"de": "Qualle",
+"fr": "méduse",
+"uk": "медуза"
+},
+{
+"qid": "Q9458574",
+"links": 103,
+"tr": "Yaban arısı",
+"en": "wasps",
+"es": "Avispa",
+"pt-br": "vespa",
+"de": "Wespen",
+"fr": "guêpe",
+"uk": "оси"
+},
+{
+"qid": "Q25894",
+"links": 94,
+"tr": "Antilop",
+"en": "antelope",
+"es": "antílope",
+"de": "Antilope",
+"fr": "antilopes",
+"uk": "Антилопи"
+},
+{
+"qid": "Q123120",
+"links": 94,
+"tr": "Akbaba",
+"en": "vulture",
+"es": "buitre",
+"pt-br": "Abutre",
+"de": "Geier",
+"fr": "vautour",
+"uk": "Падальники"
+}
+]
