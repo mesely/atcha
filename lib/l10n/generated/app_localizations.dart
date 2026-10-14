@@ -8501,6 +8501,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İçinden geleni seç'**
   String get todayGameTagline;
+
+  /// No description provided for @todaySummaryBrowse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün listesi burada.'**
+  String get todaySummaryBrowse;
 }
 
 class _AppLocalizationsDelegate

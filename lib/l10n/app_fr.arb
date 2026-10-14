@@ -1397,5 +1397,6 @@
   "authReviewPassphrase": "Phrase secrète d’examen",
   "authReviewContinue": "Se connecter",
   "todayQuizTagline": "Petites découvertes",
-  "todayGameTagline": "Suis ton cœur"
+  "todayGameTagline": "Suis ton cœur",
+  "todaySummaryBrowse": "Voici le programme du jour."
 }

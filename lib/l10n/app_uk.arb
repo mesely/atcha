@@ -1397,5 +1397,6 @@
   "authReviewPassphrase": "Парольна фраза для перевірки",
   "authReviewContinue": "Увійти",
   "todayQuizTagline": "Маленькі відкриття",
-  "todayGameTagline": "Слухай серце"
+  "todayGameTagline": "Слухай серце",
+  "todaySummaryBrowse": "Ось що на сьогодні."
 }

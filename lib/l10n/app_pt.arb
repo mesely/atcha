@@ -1397,5 +1397,6 @@
   "authReviewPassphrase": "Senha de revisão",
   "authReviewContinue": "Entrar",
   "todayQuizTagline": "Pequenas descobertas",
-  "todayGameTagline": "Vá pelo coração"
+  "todayGameTagline": "Vá pelo coração",
+  "todaySummaryBrowse": "Aqui está o de hoje."
 }

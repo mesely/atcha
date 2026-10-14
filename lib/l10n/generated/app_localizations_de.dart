@@ -5354,4 +5354,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get todayGameTagline => 'Hör auf dein Herz';
+
+  @override
+  String get todaySummaryBrowse => 'Das steht heute an.';
 }

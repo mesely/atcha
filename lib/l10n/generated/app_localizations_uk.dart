@@ -5406,4 +5406,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get todayGameTagline => 'Слухай серце';
+
+  @override
+  String get todaySummaryBrowse => 'Ось що на сьогодні.';
 }

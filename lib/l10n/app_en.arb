@@ -1439,5 +1439,6 @@
   "authReviewPassphrase": "Review passphrase",
   "authReviewContinue": "Sign in",
   "todayQuizTagline": "Little discoveries",
-  "todayGameTagline": "Go with your heart"
+  "todayGameTagline": "Go with your heart",
+  "todaySummaryBrowse": "Here's today's lineup."
 }

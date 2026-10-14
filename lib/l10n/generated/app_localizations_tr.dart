@@ -5169,4 +5169,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayGameTagline => 'İçinden geleni seç';
+
+  @override
+  String get todaySummaryBrowse => 'Bugünün listesi burada.';
 }
