@@ -1,0 +1,91 @@
+// Hızlı Tur — on hızlı seçim; romantik ve eğlenceli paketlere yeni çiftler
+
+# v108_hz_romantik_01 romantik hizli_tur
+tr: Sürpriz çiçek mi, sürpriz yemek mi? // Çiçek // Yemek
+en: A surprise bouquet or a surprise dinner? // Bouquet // Dinner
+es: ¿Un ramo sorpresa o una cena sorpresa? // Ramo // Cena
+pt-BR: Um buquê surpresa ou um jantar surpresa? // Buquê // Jantar
+de: Ein Überraschungsstrauß oder ein Überraschungsessen? // Strauß // Essen
+fr: Un bouquet surprise ou un dîner surprise ? // Bouquet // Dîner
+uk: Букет-сюрприз чи вечеря-сюрприз? // Букет // Вечеря
+
+# v108_hz_romantik_03 romantik hizli_tur
+tr: Sevgi sözü mü, sevgi dolu bir davranış mı? // Söz // Davranış
+en: Loving words or a loving deed? // Words // A deed
+es: ¿Palabras de cariño o un gesto de cariño? // Palabras // Un gesto
+pt-BR: Palavras de carinho ou um gesto de carinho? // Palavras // Um gesto
+de: Liebe Worte oder eine liebevolle Tat? // Worte // Tat
+fr: Des mots tendres ou un geste tendre ? // Mots // Geste
+uk: Ласкаві слова чи ласкавий вчинок? // Слова // Вчинок
+
+# v108_hz_romantik_04 romantik hizli_tur
+tr: Yıldönümünde seyahat mi, evde özel akşam mı? // Seyahat // Evde özel akşam
+en: For an anniversary: a trip or a special night at home? // A trip // A night at home
+es: Para un aniversario: ¿un viaje o una noche especial en casa? // Un viaje // Una noche en casa
+pt-BR: Pra um aniversário de namoro: viagem ou noite especial em casa? // Viagem // Noite em casa
+de: Zum Jahrestag: eine Reise oder ein besonderer Abend zu Hause? // Reise // Abend zu Hause
+fr: Pour un anniversaire : un voyage ou une soirée spéciale à la maison ? // Voyage // Soirée à la maison
+uk: На річницю: подорож чи особливий вечір удома? // Подорож // Вечір удома
+
+# v108_hz_romantik_05 romantik hizli_tur
+tr: Birlikte yemek yapmak mı, dışarıda yemek mi? // Birlikte yapmak // Dışarıda
+en: Cooking together or eating out? // Cooking together // Eating out
+es: ¿Cocinar juntos o comer fuera? // Cocinar juntos // Comer fuera
+pt-BR: Cozinhar juntos ou comer fora? // Cozinhar juntos // Comer fora
+de: Zusammen kochen oder auswärts essen? // Zusammen kochen // Auswärts essen
+fr: Cuisiner ensemble ou dîner dehors ? // Cuisiner ensemble // Dîner dehors
+uk: Готувати разом чи вечеряти в ресторані? // Готувати разом // У ресторані
+
+# v108_hz_romantik_06 romantik hizli_tur
+tr: Uzun bir mesaj mı, kısa bir not mu? // Uzun mesaj // Kısa not
+en: A long message or a short note? // Long message // Short note
+es: ¿Un mensaje largo o una nota corta? // Mensaje largo // Nota corta
+pt-BR: Uma mensagem longa ou um bilhete curto? // Mensagem longa // Bilhete curto
+de: Eine lange Nachricht oder ein kurzer Zettel? // Lange Nachricht // Kurzer Zettel
+fr: Un long message ou un petit mot ? // Long message // Petit mot
+uk: Довге повідомлення чи коротка записка? // Довге // Коротка
+
+# v108_hz_eglenceli_01 eglenceli hizli_tur
+tr: Kahve mi, çay mı? // Kahve // Çay
+en: Coffee or tea? // Coffee // Tea
+es: ¿Café o té? // Café // Té
+pt-BR: Café ou chá? // Café // Chá
+de: Kaffee oder Tee? // Kaffee // Tee
+fr: Café ou thé ? // Café // Thé
+uk: Кава чи чай? // Кава // Чай
+
+# v108_hz_eglenceli_02 eglenceli hizli_tur
+tr: Deniz tatili mi, dağ tatili mi? // Deniz // Dağ
+en: A beach holiday or a mountain holiday? // Beach // Mountain
+es: ¿Vacaciones de playa o de montaña? // Playa // Montaña
+pt-BR: Férias de praia ou de montanha? // Praia // Montanha
+de: Strandurlaub oder Bergurlaub? // Strand // Berge
+fr: Vacances à la plage ou à la montagne ? // Plage // Montagne
+uk: Відпустка на морі чи в горах? // Море // Гори
+
+# v108_hz_eglenceli_03 eglenceli hizli_tur
+tr: Sabah insanı mı, gece insanı mı? // Sabah insanı // Gece insanı
+en: Morning person or night owl? // Morning person // Night owl
+es: ¿Persona de mañanas o noctámbula? // De mañanas // Noctámbula
+pt-BR: Pessoa matinal ou coruja noturna? // Matinal // Noturna
+de: Morgenmensch oder Nachteule? // Morgenmensch // Nachteule
+fr: Lève-tôt ou oiseau de nuit ? // Lève-tôt // Oiseau de nuit
+uk: Жайворонок чи сова? // Жайворонок // Сова
+
+# v108_hz_eglenceli_06 eglenceli hizli_tur
+tr: Piknik mi, kafe mi? // Piknik // Kafe
+en: A picnic or a café? // Picnic // Café
+es: ¿Picnic o cafetería? // Picnic // Cafetería
+pt-BR: Piquenique ou cafeteria? // Piquenique // Cafeteria
+de: Picknick oder Café? // Picknick // Café
+fr: Pique-nique ou café ? // Pique-nique // Café
+uk: Пікнік чи кав’ярня? // Пікнік // Кав’ярня
+
+# v108_hz_eglenceli_07 eglenceli hizli_tur
+tr: Kutu oyunu mu, video oyunu mu? // Kutu oyunu // Video oyunu
+en: A board game or a video game? // Board game // Video game
+es: ¿Juego de mesa o videojuego? // De mesa // Videojuego
+pt-BR: Jogo de tabuleiro ou videogame? // De tabuleiro // Videogame
+de: Brettspiel oder Videospiel? // Brettspiel // Videospiel
+fr: Jeu de société ou jeu vidéo ? // De société // Vidéo
+uk: Настільна гра чи відеогра? // Настільна // Відеогра

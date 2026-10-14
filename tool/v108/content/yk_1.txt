@@ -1,0 +1,519 @@
+// Yakınlık paketi — yetişkinlere, karşılıklı rıza ile açılır. Dil: nazik, açık, baskısız; grafik ayrıntı yok.
+
+# v108_yk_kk_01 yakinlik kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Fiziksel yakınlık hakkında partnerimle konuşmak bana rahat geliyor.
+en: Talking with my partner about physical closeness feels comfortable to me.
+es: Hablar con mi pareja sobre la cercanía física me resulta cómodo.
+pt-BR: Conversar com meu parceiro sobre intimidade física é confortável pra mim.
+de: Mit meinem Partner über körperliche Nähe zu sprechen fühlt sich für mich gut an.
+fr: Parler avec mon partenaire de l’intimité physique me met à l’aise.
+uk: Мені комфортно говорити з партнером про фізичну близькість.
+
+# v108_yk_kk_02 yakinlik kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Hayır dediğimde bunun saygıyla karşılanacağından eminim.
+en: When I say no, I know it will be met with respect.
+es: Cuando digo que no, tengo claro que se recibirá con respeto.
+pt-BR: Quando digo não, tenho certeza de que isso é recebido com respeito.
+de: Wenn ich Nein sage, bin ich sicher, dass das respektiert wird.
+fr: Quand je dis non, j’ai la certitude que ce sera accueilli avec respect.
+uk: Коли я кажу «ні», я певен(-на), що це сприймуть із повагою.
+
+# v108_yk_kk_03 yakinlik kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Yakın olduğumuz anlarda kendimi güvende hissediyorum.
+en: I feel safe in our close moments.
+es: Me siento a salvo en nuestros momentos de cercanía.
+pt-BR: Eu me sinto em segurança nos nossos momentos de intimidade.
+de: In unseren intimen Momenten fühle ich mich sicher.
+fr: Je me sens en sécurité dans nos moments d’intimité.
+uk: У наші близькі моменти я почуваюся в безпеці.
+
+# v108_yk_kk_04 yakinlik kac_kalp tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: İlişkimizdeki yakınlığın sıklığından memnunum.
+en: I'm happy with how often we are close.
+es: La frecuencia de nuestra cercanía me parece bien.
+pt-BR: Estou bem com a frequência da nossa intimidade.
+de: Ich bin zufrieden damit, wie oft wir uns nah sind.
+fr: La fréquence de notre intimité me convient.
+uk: Мене влаштовує, як часто ми буваємо близькими.
+
+# v108_yk_kk_05 yakinlik kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Nelerden hoşlandığımı partnerime anlatabiliyorum.
+en: I can tell my partner what I enjoy.
+es: Puedo decirle a mi pareja lo que me gusta.
+pt-BR: Consigo contar ao meu parceiro do que eu gosto.
+de: Ich kann meinem Partner sagen, was mir gefällt.
+fr: Je peux dire à mon partenaire ce que j’aime.
+uk: Я можу розповісти партнерові, що мені подобається.
+
+# v108_yk_kk_06 yakinlik kac_kalp tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yakınlıktan sonra sarılıp sakince vakit geçirmek benim için önemli.
+en: Cuddling and spending calm time together afterwards matters to me.
+es: Abrazarnos y pasar un rato tranquilos después es importante para mí.
+pt-BR: Ficar abraçado e passar um tempo tranquilo depois é importante pra mim.
+de: Danach zu kuscheln und ruhig Zeit miteinander zu verbringen ist mir wichtig.
+fr: Se câliner et passer un moment calme ensemble après compte pour moi.
+uk: Мені важливо після цього притулитися й спокійно побути разом.
+
+# v108_yk_sr_01 yakinlik sirala tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Partnerime yakın hissetmem için en çok ne işe yarar? // Uzun bir sarılma // Baş başa sohbet // Birlikte güldüğümüz bir an // El ele yürüyüş
+en: What helps me feel close to my partner most? // A long hug // A chat just the two of us // A moment of laughing together // A walk hand in hand
+es: ¿Qué me ayuda más a sentirme cerca de mi pareja? // Un abrazo largo // Una charla a solas // Un momento de risas juntos // Un paseo de la mano
+pt-BR: O que mais me ajuda a me sentir perto do meu parceiro? // Um abraço demorado // Uma conversa a sós // Um momento de risadas juntos // Uma caminhada de mãos dadas
+de: Was hilft mir am meisten, mich meinem Partner nah zu fühlen? // Eine lange Umarmung // Ein Gespräch zu zweit // Ein gemeinsamer Lacher // Ein Spaziergang Hand in Hand
+fr: Qu’est-ce qui m’aide le plus à me sentir proche de mon partenaire ? // Un long câlin // Une discussion en tête à tête // Un moment de rire partagé // Une balade main dans la main
+uk: Що найбільше допомагає мені відчути близькість із партнером? // Довгі обійми // Розмова наодинці // Мить спільного сміху // Прогулянка рука в руку
+
+# v108_yk_sr_02 yakinlik sirala tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Baş başa bir gece için en önemli şeyler? // Acele etmemek // Rahat bir ortam // Birbirimizi dinlemek // Samimi bir sohbet
+en: What matters most for a night just the two of you? // Not rushing // A relaxed setting // Listening to each other // An honest talk
+es: ¿Qué es lo más importante para una noche a solas los dos? // No tener prisa // Un ambiente relajado // Escucharnos // Una charla sincera
+pt-BR: O que mais importa numa noite só vocês dois? // Sem pressa // Um ambiente relaxado // Escutar um ao outro // Uma conversa sincera
+de: Was ist für einen Abend zu zweit am wichtigsten? // Sich nicht hetzen // Eine entspannte Atmosphäre // Einander zuhören // Ein ehrliches Gespräch
+fr: Qu’est-ce qui compte le plus pour une soirée à deux ? // Ne pas se presser // Une ambiance détendue // S’écouter // Une discussion sincère
+uk: Що найважливіше для вечора вдвох? // Без поспіху // Невимушена атмосфера // Слухати одне одного // Щира розмова
+
+# v108_yk_sr_03 yakinlik sirala tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Yakınlık konusunu açmak için en rahat yol? // Yürürken konuşmak // Yazarak anlatmak // Sakin bir akşam konuşmak // Şakayla başlamak
+en: What's the easiest way to bring up closeness? // Talking on a walk // Writing it down // A calm evening talk // Starting with a joke
+es: ¿Cuál es la forma más fácil de sacar el tema de la cercanía? // Hablarlo paseando // Escribirlo // Una charla tranquila por la noche // Empezar con una broma
+pt-BR: Qual é o jeito mais fácil de puxar o assunto da intimidade? // Conversar caminhando // Escrever // Uma conversa tranquila à noite // Começar com uma brincadeira
+de: Was ist der leichteste Weg, das Thema Nähe anzusprechen? // Beim Spazieren reden // Es aufschreiben // Ein ruhiges Gespräch am Abend // Mit einem Scherz anfangen
+fr: Quelle est la façon la plus simple d’aborder le sujet de l’intimité ? // En marchant // En l’écrivant // Une discussion calme le soir // En commençant par une blague
+uk: Який найлегший спосіб почати розмову про близькість? // Під час прогулянки // Написати // Спокійна вечірня розмова // Почати з жарту
+
+# v108_yk_sr_04 yakinlik sirala tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Dokunuşun anlamı benim için? // Şefkat // Güven // Oyunculuk // Arzu
+en: What does touch mean to me? // Tenderness // Trust // Playfulness // Desire
+es: ¿Qué significa para mí el contacto físico? // Ternura // Confianza // Juego // Deseo
+pt-BR: O que o toque significa pra mim? // Carinho // Confiança // Brincadeira // Desejo
+de: Was bedeutet mir Berührung? // Zärtlichkeit // Vertrauen // Verspieltheit // Verlangen
+fr: Que signifie le toucher pour moi ? // La tendresse // La confiance // Le jeu // Le désir
+uk: Що для мене означає дотик? // Ніжність // Довіра // Грайливість // Бажання
+
+# v108_yk_sr_05 yakinlik sirala tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Romantik bir akşamın havasını en çok ne belirler? // Müzik // Işık // Koku // Birlikte geçen zaman
+en: What sets the mood of a romantic evening most? // Music // Lighting // Scent // Time together
+es: ¿Qué marca más el ambiente de una noche romántica? // La música // La luz // El aroma // El tiempo juntos
+pt-BR: O que mais define o clima de uma noite romântica? // A música // A iluminação // O perfume // O tempo juntos
+de: Was bestimmt die Stimmung eines romantischen Abends am meisten? // Musik // Licht // Duft // Zeit zu zweit
+fr: Qu’est-ce qui crée le plus l’ambiance d’une soirée romantique ? // La musique // La lumière // Le parfum // Le temps passé ensemble
+uk: Що найбільше створює настрій романтичного вечора? // Музика // Світло // Аромат // Час разом
+
+# v108_yk_pr_01 yakinlik predict tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yakınlık istediğinde bunu genelde nasıl belli edersin? // Sarılarak // Bir bakışla // Sözle söylerek // Bir mesajla
+en: When you'd like closeness, how do you usually show it? // With a hug // With a look // By saying it // With a message
+es: Cuando quieres cercanía, ¿cómo lo muestras normalmente? // Con un abrazo // Con una mirada // Diciéndolo // Con un mensaje
+pt-BR: Quando você quer intimidade, como costuma demonstrar? // Com um abraço // Com um olhar // Falando // Com uma mensagem
+de: Wenn du dir Nähe wünschst, wie zeigst du das meistens? // Mit einer Umarmung // Mit einem Blick // Indem ich es sage // Mit einer Nachricht
+fr: Quand tu as envie d’intimité, comment le montres-tu d’habitude ? // Par un câlin // Par un regard // En le disant // Par un message
+uk: Коли тобі хочеться близькості, як ти зазвичай це показуєш? // Обіймами // Поглядом // Словами // Повідомленням
+
+# v108_yk_pr_02 yakinlik predict tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yorgun bir günün sonunda yakınlık için ne gerekir? // Önce dinlenmek // Biraz sohbet // Duş ve sakin bir ortam // Sabaha ertelemek
+en: At the end of a tiring day, what do you need before closeness? // Rest first // A little talk // A shower and a calm setting // Waiting until morning
+es: Al final de un día agotador, ¿qué necesitas antes de la cercanía? // Descansar primero // Un poco de charla // Una ducha y un ambiente tranquilo // Dejarlo para la mañana
+pt-BR: No fim de um dia cansativo, do que você precisa antes da intimidade? // Descansar primeiro // Um pouco de conversa // Um banho e um ambiente tranquilo // Deixar pra manhã
+de: Was brauchst du nach einem erschöpfenden Tag, bevor Nähe passt? // Erst ausruhen // Ein bisschen reden // Duschen und eine ruhige Umgebung // Es auf den Morgen verschieben
+fr: En fin de journée fatigante, de quoi as-tu besoin avant l’intimité ? // D’abord me reposer // Un peu de discussion // Une douche et un cadre calme // Attendre le matin
+uk: Що тобі потрібно перед близькістю наприкінці виснажливого дня? // Спершу відпочити // Трохи поговорити // Душ і спокійна обстановка // Відкласти до ранку
+
+# v108_yk_pr_03 yakinlik predict tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangi türden bir sürpriz seni daha çok heyecanlandırır? // Gece yarısı bir not // Beklenmedik bir öpücük // Hazırlanmış bir akşam // Kısa bir kaçamak
+en: Which kind of surprise excites you most? // A midnight note // An unexpected kiss // A prepared evening // A short getaway
+es: ¿Qué tipo de sorpresa te emociona más? // Una nota a medianoche // Un beso inesperado // Una noche preparada // Una escapada corta
+pt-BR: Que tipo de surpresa mais te empolga? // Um bilhete à meia-noite // Um beijo inesperado // Uma noite preparada // Uma escapada curta
+de: Welche Art Überraschung begeistert dich am meisten? // Ein Zettel um Mitternacht // Ein unerwarteter Kuss // Ein vorbereiteter Abend // Ein kurzer Ausflug
+fr: Quel genre de surprise t’enthousiasme le plus ? // Un mot à minuit // Un baiser inattendu // Une soirée préparée // Une petite escapade
+uk: Який сюрприз тебе найбільше хвилює? // Записка опівночі // Несподіваний поцілунок // Підготовлений вечір // Коротка втеча
+
+# v108_yk_pr_04 yakinlik predict tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Yakınlık konusunda rahatsız olduğunda ne yaparsın? // Hemen söylerim // Biraz bekleyip konuşurum // Bir işaret veririm // Zorlanırım, anlatmak isterim
+en: When something about closeness feels off, what do you do? // Say it right away // Wait a little, then talk // Give a signal // I find it hard, and I'd like to say it
+es: Cuando algo de la cercanía no te convence, ¿qué haces? // Lo digo enseguida // Espero un poco y hablo // Doy una señal // Me cuesta, pero quiero decirlo
+pt-BR: Quando algo na intimidade te incomoda, o que você faz? // Falo na hora // Espero um pouco e converso // Dou um sinal // Tenho dificuldade, mas quero falar
+de: Wenn dir bei der Nähe etwas nicht passt, was tust du? // Ich sage es sofort // Ich warte kurz und rede dann // Ich gebe ein Zeichen // Es fällt mir schwer, aber ich möchte es sagen
+fr: Quand quelque chose te met mal à l’aise dans l’intimité, que fais-tu ? // Je le dis tout de suite // J’attends un peu puis j’en parle // Je donne un signe // C’est difficile, mais je veux le dire
+uk: Що ти робиш, коли в близькості щось тебе напружує? // Кажу одразу // Трохи чекаю й розмовляю // Подаю знак // Мені важко, але я хочу сказати
+
+# v108_yk_pr_05 yakinlik predict tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Seni en çok hangisi rahatlatır? // Yavaş bir tempo // Önceden konuşmak // Baş başa kalmak // Telefonları bırakmak
+en: What puts you most at ease? // A slow pace // Talking beforehand // Being alone together // Putting phones away
+es: ¿Qué te tranquiliza más? // Un ritmo lento // Hablar antes // Estar a solas // Dejar los móviles
+pt-BR: O que mais te deixa à vontade? // Um ritmo lento // Conversar antes // Ficar a sós // Largar os celulares
+de: Was entspannt dich am meisten? // Ein langsames Tempo // Vorher darüber reden // Zu zweit allein sein // Handys weglegen
+fr: Qu’est-ce qui te met le plus à l’aise ? // Un rythme lent // En parler avant // Être seuls tous les deux // Poser les téléphones
+uk: Що тебе найбільше розслаблює? // Повільний темп // Поговорити заздалегідь // Бути наодинці // Відкласти телефони
+
+# v108_yk_pr_06 yakinlik predict tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yakınlıktan sonra en çok ne yapmak istersin? // Sarılıp konuşmak // Sessizce uzanmak // Bir şeyler atıştırmak // Birlikte duş
+en: Afterwards, what do you most like to do? // Cuddle and talk // Lie quietly together // Have a snack // Shower together
+es: Después, ¿qué es lo que más te gusta hacer? // Abrazarnos y hablar // Quedarnos callados juntos // Picar algo // Ducharnos juntos
+pt-BR: Depois, o que você mais gosta de fazer? // Ficar abraçado e conversar // Ficar deitado em silêncio // Beliscar alguma coisa // Tomar banho juntos
+de: Was machst du danach am liebsten? // Kuscheln und reden // Still beieinanderliegen // Eine Kleinigkeit essen // Zusammen duschen
+fr: Après, qu’aimes-tu le plus faire ? // Se câliner et discuter // Rester allongés en silence // Grignoter quelque chose // Prendre une douche ensemble
+uk: Що ти найбільше любиш робити після цього? // Притулитися й поговорити // Тихо лежати поруч // Щось перекусити // Разом прийняти душ
+
+# v108_yk_who_01 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz yakınlık için ilk adımı daha sık atar?
+en: Which of us takes the first step toward closeness more often?
+es: ¿Quién de los dos da más a menudo el primer paso hacia la cercanía?
+pt-BR: Quem de nós dá mais vezes o primeiro passo pra intimidade?
+de: Wer von uns macht öfter den ersten Schritt zur Nähe?
+fr: Lequel de nous fait le plus souvent le premier pas vers l’intimité ?
+uk: Хто з нас частіше робить перший крок до близькості?
+
+# v108_yk_who_02 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz bu konuları açmakta daha çekingen?
+en: Which of us is shyer about bringing these topics up?
+es: ¿Quién de los dos es más tímido a la hora de sacar estos temas?
+pt-BR: Quem de nós tem mais vergonha de puxar esses assuntos?
+de: Wer von uns ist schüchterner, diese Themen anzusprechen?
+fr: Lequel de nous est le plus timide pour aborder ces sujets ?
+uk: Хто з нас сором’язливіший у розмовах на ці теми?
+
+# v108_yk_who_03 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz romantik bir akşamı daha özenle hazırlar?
+en: Which of us prepares a romantic evening with more care?
+es: ¿Quién de los dos prepara con más cuidado una noche romántica?
+pt-BR: Quem de nós prepara uma noite romântica com mais capricho?
+de: Wer von uns bereitet einen romantischen Abend sorgfältiger vor?
+fr: Lequel de nous prépare une soirée romantique avec le plus de soin ?
+uk: Хто з нас ретельніше готує романтичний вечір?
+
+# v108_yk_who_04 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz uzun bir sarılmayı daha çok ister?
+en: Which of us wants a long hug more?
+es: ¿Quién de los dos quiere más un abrazo largo?
+pt-BR: Quem de nós quer mais um abraço demorado?
+de: Wer von uns wünscht sich öfter eine lange Umarmung?
+fr: Lequel de nous a le plus envie d’un long câlin ?
+uk: Хто з нас частіше хоче довгих обіймів?
+
+# v108_yk_who_05 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz ruh hâlini yakınlıktan önce konuşarak daha iyi anlatır?
+en: Which of us explains their mood better in words before closeness?
+es: ¿Quién de los dos explica mejor con palabras su estado de ánimo antes de la cercanía?
+pt-BR: Quem de nós explica melhor em palavras o próprio humor antes da intimidade?
+de: Wer von uns erklärt vor der Nähe die eigene Stimmung besser in Worten?
+fr: Lequel de nous explique le mieux son humeur avec des mots avant l’intimité ?
+uk: Хто з нас краще розповідає словами про свій настрій перед близькістю?
+
+# v108_yk_who_06 yakinlik who_more tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Hangimiz yakınlıktan sonra daha çabuk sakinleşip sohbet etmek ister?
+en: Which of us wants to talk sooner after being close?
+es: ¿Quién de los dos quiere conversar antes después de la cercanía?
+pt-BR: Quem de nós quer conversar mais cedo depois da intimidade?
+de: Wer von uns möchte nach der Nähe schneller reden?
+fr: Lequel de nous veut discuter plus vite après l’intimité ?
+uk: Хто з нас раніше хоче поговорити після близькості?
+
+# v108_yk_tot_01 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Bir akşam: mum ışığı mı, loş lamba mı? // Mum ışığı // Loş lamba
+en: For an evening: candlelight or a dim lamp? // Candlelight // A dim lamp
+es: Para una noche: ¿luz de velas o una lámpara tenue? // Luz de velas // Lámpara tenue
+pt-BR: Pra uma noite: luz de velas ou abajur fraquinho? // Luz de velas // Abajur fraquinho
+de: Für einen Abend: Kerzenlicht oder gedimmte Lampe? // Kerzenlicht // Gedimmte Lampe
+fr: Pour une soirée : bougies ou lampe tamisée ? // Bougies // Lampe tamisée
+uk: Для вечора: свічки чи приглушена лампа? // Свічки // Приглушена лампа
+
+# v108_yk_tot_02 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Başlangıç: bir öpücük mü, uzun bir sarılma mı? // Bir öpücük // Uzun bir sarılma
+en: A start: a kiss or a long hug? // A kiss // A long hug
+es: Para empezar: ¿un beso o un abrazo largo? // Un beso // Un abrazo largo
+pt-BR: Pra começar: um beijo ou um abraço demorado? // Um beijo // Um abraço demorado
+de: Als Anfang: ein Kuss oder eine lange Umarmung? // Ein Kuss // Eine lange Umarmung
+fr: Pour commencer : un baiser ou un long câlin ? // Un baiser // Un long câlin
+uk: Для початку: поцілунок чи довгі обійми? // Поцілунок // Довгі обійми
+
+# v108_yk_tot_03 yakinlik this_or_that tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: İstediğini söylemek mi, hissettirmek mi? // Söylemek // Hissettirmek
+en: Saying what you want, or letting it be felt? // Saying it // Letting it be felt
+es: ¿Decir lo que quieres o dejar que se note? // Decirlo // Dejar que se note
+pt-BR: Falar o que você quer ou deixar transparecer? // Falar // Deixar transparecer
+de: Sagen, was man will, oder es spüren lassen? // Sagen // Spüren lassen
+fr: Dire ce qu’on veut ou le laisser deviner ? // Le dire // Le laisser deviner
+uk: Сказати, чого хочеш, чи дати це відчути? // Сказати // Дати відчути
+
+# v108_yk_tot_04 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Yavaş bir müzik mi, sessizlik mi? // Yavaş müzik // Sessizlik
+en: Slow music or silence? // Slow music // Silence
+es: ¿Música lenta o silencio? // Música lenta // Silencio
+pt-BR: Música lenta ou silêncio? // Música lenta // Silêncio
+de: Langsame Musik oder Stille? // Langsame Musik // Stille
+fr: Musique douce ou silence ? // Musique douce // Silence
+uk: Повільна музика чи тиша? // Повільна музика // Тиша
+
+# v108_yk_tot_05 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Sabahın erken saatleri mi, gecenin geç saatleri mi? // Sabah erken // Gece geç
+en: Early morning or late at night? // Early morning // Late at night
+es: ¿Primera hora de la mañana o tarde por la noche? // Por la mañana temprano // Tarde por la noche
+pt-BR: De manhã cedinho ou tarde da noite? // De manhã cedo // Tarde da noite
+de: Früh am Morgen oder spät in der Nacht? // Früh am Morgen // Spät in der Nacht
+fr: Tôt le matin ou tard le soir ? // Tôt le matin // Tard le soir
+uk: Рано вранці чи пізно ввечері? // Рано вранці // Пізно ввечері
+
+# v108_yk_tot_06 yakinlik this_or_that tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Önceden konuşup planlamak mı, anın akışına bırakmak mı? // Önceden konuşmak // Anın akışına bırakmak
+en: Talking it over beforehand, or going with the moment? // Talk beforehand // Go with the moment
+es: ¿Hablarlo antes o dejarse llevar por el momento? // Hablarlo antes // Dejarse llevar
+pt-BR: Conversar antes ou deixar rolar no momento? // Conversar antes // Deixar rolar
+de: Vorher besprechen oder dem Moment folgen? // Vorher besprechen // Dem Moment folgen
+fr: En parler avant ou se laisser porter par le moment ? // En parler avant // Se laisser porter
+uk: Домовитися заздалегідь чи довіритися моменту? // Домовитися заздалегідь // Довіритися моменту
+
+# v108_yk_tot_07 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Bir fısıltı mı, bir not mu? // Fısıltı // Not
+en: A whisper or a note? // A whisper // A note
+es: ¿Un susurro o una nota? // Un susurro // Una nota
+pt-BR: Um sussurro ou um bilhete? // Um sussurro // Um bilhete
+de: Ein Flüstern oder ein Zettel? // Ein Flüstern // Ein Zettel
+fr: Un murmure ou un petit mot ? // Un murmure // Un petit mot
+uk: Шепіт чи записка? // Шепіт // Записка
+
+# v108_yk_tot_08 yakinlik this_or_that tone=flirty risk=R1 depth=1 construct=play
+tr: Evde baş başa bir akşam mı, bir otelde kaçamak mı? // Evde baş başa // Otelde kaçamak
+en: A quiet night in, or a hotel getaway? // A night in // A hotel getaway
+es: ¿Una noche tranquila en casa o una escapada a un hotel? // En casa // Escapada a un hotel
+pt-BR: Uma noite tranquila em casa ou uma escapada de hotel? // Em casa // Escapada de hotel
+de: Ein ruhiger Abend zu Hause oder ein Hotelwochenende? // Zu Hause // Hotelwochenende
+fr: Une soirée tranquille à la maison ou une escapade à l’hôtel ? // À la maison // Escapade à l’hôtel
+uk: Тихий вечір удома чи втеча до готелю? // Удома // Втеча до готелю
+
+# v108_yk_wwyd_01 yakinlik what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Partnerin yakınlık konusunda bir sınırını sana ilk kez söylüyor. Ne yaparsın? // Teşekkür edip dinlerim // Neye ihtiyacı olduğunu sorarım // Hemen sarılır, güvende hissettiririm
+en: Your partner tells you a boundary about closeness for the first time. What do you do? // Thank them and listen // Ask what they need // Hug them so they feel safe
+es: Tu pareja te cuenta por primera vez un límite sobre la cercanía. ¿Qué haces? // Le agradezco y escucho // Le pregunto qué necesita // Le abrazo para que se sienta a salvo
+pt-BR: Seu parceiro conta pela primeira vez um limite sobre intimidade. O que você faz? // Agradeço e escuto // Pergunto do que precisa // Abraço para a pessoa se sentir segura
+de: Dein Partner erzählt dir zum ersten Mal eine Grenze bei der Nähe. Was tust du? // Ich danke und höre zu // Ich frage, was gebraucht wird // Ich umarme und gebe Sicherheit
+fr: Ton partenaire te confie pour la première fois une limite sur l’intimité. Que fais-tu ? // Je remercie et j’écoute // Je demande ce dont mon partenaire a besoin // Je le prends dans mes bras pour le rassurer
+uk: Партнер уперше розповідає тобі про свою межу в близькості. Що ти зробиш? // Подякую й вислухаю // Запитаю, що партнерові потрібно // Обійму, щоб відчувалася безпека
+
+# v108_yk_wwyd_02 yakinlik what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Yakınlık isteği sende var ama partnerin çok yorgun. Ne yaparsın? // Sarılıp yalnızca yanında olurum // Sabaha ya da başka güne söz veririm // Ne hissettiğimi nazikçe anlatırım
+en: You'd like closeness but your partner is very tired. What do you do? // Cuddle and simply be there // Suggest the morning or another day // Gently say how I feel
+es: Tú quieres cercanía pero tu pareja está muy cansada. ¿Qué haces? // Me quedo abrazándole a su lado // Propongo la mañana u otro día // Le cuento con suavidad cómo me siento
+pt-BR: Você quer intimidade, mas seu parceiro está muito cansado. O que você faz? // Abraço e fico por perto // Combino pra manhã ou outro dia // Conto com delicadeza como me sinto
+de: Du wünschst dir Nähe, aber dein Partner ist sehr müde. Was tust du? // Ich kuschle und bin einfach da // Ich schlage den Morgen oder einen anderen Tag vor // Ich sage behutsam, wie es mir geht
+fr: Tu as envie d’intimité mais ton partenaire est très fatigué. Que fais-tu ? // Je me blottis et je reste simplement là // Je propose le matin ou un autre jour // Je dis doucement ce que je ressens
+uk: Тобі хочеться близькості, а партнер дуже втомився. Що ти зробиш? // Притулюся й просто побуду поруч // Запропоную ранок чи інший день // М’яко розкажу, що я відчуваю
+
+# v108_yk_wwyd_03 yakinlik what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: İkinizin yakınlık sıklığı beklentisi farklı. Ne yaparsınız? // Sakin bir saatte açıkça konuşuruz // Ortada bir ritim buluruz // Bir süre denemeden sonra tekrar konuşuruz
+en: You expect different amounts of closeness. What do you do? // Talk openly at a calm hour // Find a rhythm in the middle // Try something and talk again later
+es: Esperan frecuencias distintas de cercanía. ¿Qué hacen? // Hablamos con franqueza en un momento tranquilo // Buscamos un ritmo intermedio // Probamos algo y lo volvemos a hablar
+pt-BR: Vocês esperam frequências diferentes de intimidade. O que vocês fazem? // Conversamos abertamente num horário tranquilo // Achamos um ritmo no meio // Testamos e conversamos de novo depois
+de: Ihr wünscht euch unterschiedlich viel Nähe. Was macht ihr? // Wir reden offen in einer ruhigen Stunde // Wir finden einen Rhythmus in der Mitte // Wir probieren etwas aus und sprechen später wieder
+fr: Vous n’attendez pas la même fréquence d’intimité. Que faites-vous ? // On en parle franchement à un moment calme // On trouve un rythme intermédiaire // On essaie puis on en reparle
+uk: Ви очікуєте різної частоти близькості. Що ви робите? // Відверто говоримо в спокійну годину // Шукаємо ритм посередині // Пробуємо й повертаємося до розмови пізніше
+
+# v108_yk_wwyd_04 yakinlik what_would_you_do tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Partnerin sana romantik bir akşam sürprizi hazırlamış ama sen o gün çok stresli geçirdin. Ne yaparsın? // Stresimi anlatıp yavaşça başlarım // Önce biraz yalnız kalmak isterim // Akşamın havasına bırakırım
+en: Your partner prepared a romantic surprise evening, but you've had a stressful day. What do you do? // Tell them about the stress and start slowly // Ask for a little time alone first // Let the evening carry me
+es: Tu pareja te preparó una noche romántica sorpresa, pero tuviste un día muy estresante. ¿Qué haces? // Le cuento mi estrés y empiezo despacio // Pido primero un rato a solas // Me dejo llevar por la noche
+pt-BR: Seu parceiro preparou uma noite romântica surpresa, mas você teve um dia estressante. O que você faz? // Conto do estresse e começo devagar // Peço primeiro um tempo a sós // Deixo a noite me levar
+de: Dein Partner hat einen romantischen Überraschungsabend vorbereitet, du hattest aber einen stressigen Tag. Was tust du? // Ich erzähle vom Stress und fange langsam an // Ich bitte erst um etwas Zeit für mich // Ich lasse mich von dem Abend tragen
+fr: Ton partenaire a préparé une soirée romantique surprise, mais tu as eu une journée stressante. Que fais-tu ? // Je raconte mon stress et je commence doucement // Je demande d’abord un peu de temps pour moi // Je me laisse porter par la soirée
+uk: Партнер підготував романтичний вечір-сюрприз, а в тебе був стресовий день. Що ти зробиш? // Розкажу про стрес і почну повільно // Попрошу спершу трохи побути наодинці // Дозволю вечору мене захопити
+
+# v108_yk_wwyd_05 yakinlik what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication
+tr: Partnerin yakınlıkta yeni bir şey denemek istiyor ama sen emin değilsin. Ne yaparsın? // Duygularımı açıkça söylerim // Daha fazla bilgi isterim, acele etmem // Rahat olduğum kadarını denemeyi öneririm // Hayır diyebileceğimi bilerek konuşurum
+en: Your partner would like to try something new in closeness, but you're not sure. What do you do? // Say honestly how I feel // Ask for more information and not rush // Suggest trying only what I'm comfortable with // Talk knowing I can say no
+es: Tu pareja quiere probar algo nuevo en la cercanía, pero tú dudas. ¿Qué haces? // Digo con sinceridad cómo me siento // Pido más información y no me apresuro // Propongo probar solo lo que me resulte cómodo // Hablo sabiendo que puedo decir que no
+pt-BR: Seu parceiro quer experimentar algo novo na intimidade, mas você fica em dúvida. O que você faz? // Digo com sinceridade como me sinto // Peço mais informação e não me apresso // Sugiro experimentar só o que for confortável // Converso sabendo que posso dizer não
+de: Dein Partner möchte bei der Nähe etwas Neues ausprobieren, du bist unsicher. Was tust du? // Ich sage ehrlich, wie es mir geht // Ich frage nach mehr Informationen und hetze nicht // Ich schlage vor, nur auszuprobieren, was sich gut anfühlt // Ich spreche in dem Wissen, dass ich Nein sagen darf
+fr: Ton partenaire aimerait essayer quelque chose de nouveau dans l’intimité, mais tu hésites. Que fais-tu ? // Je dis honnêtement ce que je ressens // Je demande plus d’informations sans me presser // Je propose d’essayer seulement ce qui me met à l’aise // J’en parle en sachant que je peux dire non
+uk: Партнер хоче спробувати щось нове в близькості, а ти не певен(-на). Що ти зробиш? // Чесно скажу, що я відчуваю // Попрошу більше інформації й не поспішатиму // Запропоную пробувати лише те, що мені комфортно // Говоритиму, знаючи, що можу сказати «ні»
+
+# v108_yk_rg_01 yakinlik red_green tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: İstemediğinde “bugün değil” diyebilmek.
+en: Being able to say "not today" when you don't want to.
+es: Poder decir «hoy no» cuando no quieres.
+pt-BR: Poder dizer «hoje não» quando não quer.
+de: „Heute nicht“ sagen zu können, wenn man nicht möchte.
+fr: Pouvoir dire « pas aujourd’hui » quand on n’en a pas envie.
+uk: Мати змогу сказати «сьогодні ні», коли не хочеш.
+
+# v108_yk_rg_02 yakinlik red_green tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yakınlığı bir görev ya da borç gibi görmek.
+en: Treating closeness as a duty or a debt.
+es: Tratar la cercanía como un deber o una deuda.
+pt-BR: Tratar a intimidade como dever ou dívida.
+de: Nähe wie eine Pflicht oder Schuld zu behandeln.
+fr: Traiter l’intimité comme un devoir ou une dette.
+uk: Ставитися до близькості як до обов’язку чи боргу.
+
+# v108_yk_rg_03 yakinlik red_green tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Yakınlıktan önce birbirine ne istediğini sormak.
+en: Asking each other what they want before being close.
+es: Preguntarse qué quiere cada uno antes de la cercanía.
+pt-BR: Perguntar um ao outro o que quer antes da intimidade.
+de: Vor der Nähe einander zu fragen, was man möchte.
+fr: Se demander ce que chacun veut avant l’intimité.
+uk: Перед близькістю питати одне одного, чого хочеш.
+
+# v108_yk_rg_04 yakinlik red_green tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Partnerinin isteğini görmezden gelip konuyu hiç açmamak.
+en: Ignoring your partner's wishes and never bringing the subject up.
+es: Ignorar los deseos de tu pareja y no sacar nunca el tema.
+pt-BR: Ignorar os desejos do parceiro e nunca puxar o assunto.
+de: Die Wünsche des Partners zu ignorieren und das Thema nie anzusprechen.
+fr: Ignorer les souhaits de son partenaire et ne jamais aborder le sujet.
+uk: Ігнорувати бажання партнера й ніколи не порушувати цю тему.
+
+# v108_yk_rg_05 yakinlik red_green tone=flirty risk=R1 depth=1 construct=play
+tr: Yakınlıktan sonra birlikte gülüp sohbet etmek.
+en: Laughing and chatting together afterwards.
+es: Reírse y charlar juntos después.
+pt-BR: Rir e conversar juntos depois.
+de: Danach gemeinsam zu lachen und zu plaudern.
+fr: Rire et discuter ensemble après.
+uk: Сміятися й розмовляти разом після цього.
+
+# v108_yk_rg_06 yakinlik red_green tone=flirty risk=R1 depth=2 construct=sexual_communication
+tr: Partnerini ikna etmeye çalışmak.
+en: Trying to talk your partner round.
+es: Intentar convencer a tu pareja.
+pt-BR: Tentar convencer o parceiro.
+de: Den Partner überreden zu wollen.
+fr: Essayer de convaincre son partenaire.
+uk: Намагатися вмовити партнера.
+
+# v108_yk_ht_01 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Elini tutmak mı, omzuna yaslanmak mı? // Elini tutmak // Omzuna yaslanmak
+en: Holding hands or leaning on a shoulder? // Holding hands // Leaning on a shoulder
+es: ¿Darse la mano o apoyarse en el hombro? // Darse la mano // Apoyarse en el hombro
+pt-BR: Dar as mãos ou encostar no ombro? // Dar as mãos // Encostar no ombro
+de: Hand halten oder an die Schulter lehnen? // Hand halten // An die Schulter lehnen
+fr: Se tenir la main ou s’appuyer sur l’épaule ? // Se tenir la main // S’appuyer sur l’épaule
+uk: Тримати за руку чи схилитися на плече? // Тримати за руку // Схилитися на плече
+# v108_yk_ht_02 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Fotoğraf mı, el yazısı bir mektup mu? // Fotoğraf // El yazısı mektup
+en: A photo or a handwritten letter? // A photo // A handwritten letter
+es: ¿Una foto o una carta escrita a mano? // Una foto // Una carta a mano
+pt-BR: Uma foto ou uma carta escrita à mão? // Uma foto // Uma carta à mão
+de: Ein Foto oder ein handgeschriebener Brief? // Ein Foto // Ein handgeschriebener Brief
+fr: Une photo ou une lettre manuscrite ? // Une photo // Une lettre manuscrite
+uk: Фото чи лист від руки? // Фото // Лист від руки
+# v108_yk_ht_03 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Fısıltı mı, bakış mı? // Fısıltı // Bakış
+en: Whisper or glance? // Whisper // Glance
+es: ¿Susurro o mirada? // Susurro // Mirada
+pt-BR: Sussurro ou olhar? // Sussurro // Olhar
+de: Flüstern oder Blick? // Flüstern // Blick
+fr: Murmure ou regard ? // Murmure // Regard
+uk: Шепіт чи погляд? // Шепіт // Погляд
+
+# v108_yk_ht_04 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Mum mu, müzik mi? // Mum // Müzik
+en: Candles or music? // Candles // Music
+es: ¿Velas o música? // Velas // Música
+pt-BR: Velas ou música? // Velas // Música
+de: Kerzen oder Musik? // Kerzen // Musik
+fr: Bougies ou musique ? // Bougies // Musique
+uk: Свічки чи музика? // Свічки // Музика
+
+# v108_yk_ht_05 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Saç okşamak mı, sırt sıvazlamak mı? // Saç okşamak // Sırt sıvazlamak
+en: Stroking hair or rubbing a back? // Stroking hair // Rubbing a back
+es: ¿Acariciar el pelo o frotar la espalda? // Acariciar el pelo // Frotar la espalda
+pt-BR: Fazer carinho no cabelo ou nas costas? // No cabelo // Nas costas
+de: Haare streicheln oder den Rücken reiben? // Haare streicheln // Rücken reiben
+fr: Caresser les cheveux ou frotter le dos ? // Caresser les cheveux // Frotter le dos
+uk: Гладити волосся чи потирати спину? // Гладити волосся // Потирати спину
+# v108_yk_ht_06 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Yıldızlara bakmak mı, şömine başında oturmak mı? // Yıldızlara bakmak // Şömine başında oturmak
+en: Stargazing or sitting by a fireplace? // Stargazing // Sitting by a fireplace
+es: ¿Mirar las estrellas o sentarse junto a la chimenea? // Mirar las estrellas // Junto a la chimenea
+pt-BR: Olhar as estrelas ou ficar perto da lareira? // Olhar as estrelas // Perto da lareira
+de: Sterne beobachten oder am Kamin sitzen? // Sterne beobachten // Am Kamin sitzen
+fr: Regarder les étoiles ou rester près de la cheminée ? // Regarder les étoiles // Près de la cheminée
+uk: Дивитися на зорі чи сидіти біля каміна? // Дивитися на зорі // Біля каміна
+# v108_yk_ht_07 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Sürpriz mi, planlı mı? // Sürpriz // Planlı
+en: Surprise or planned? // Surprise // Planned
+es: ¿Sorpresa o planeado? // Sorpresa // Planeado
+pt-BR: Surpresa ou combinado? // Surpresa // Combinado
+de: Überraschung oder geplant? // Überraschung // Geplant
+fr: Surprise ou prévu ? // Surprise // Prévu
+uk: Сюрприз чи за планом? // Сюрприз // За планом
+
+# v108_yk_ht_08 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Yavaş mı, tutkulu mu? // Yavaş // Tutkulu
+en: Slow or passionate? // Slow // Passionate
+es: ¿Lento o apasionado? // Lento // Apasionado
+pt-BR: Devagar ou intenso? // Devagar // Intenso
+de: Langsam oder leidenschaftlich? // Langsam // Leidenschaftlich
+fr: Lent ou passionné ? // Lent // Passionné
+uk: Повільно чи пристрасно? // Повільно // Пристрасно
+
+# v108_yk_ht_09 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Konuşmak mı, sessizlik mi? // Konuşmak // Sessizlik
+en: Talking or silence? // Talking // Silence
+es: ¿Hablar o silencio? // Hablar // Silencio
+pt-BR: Conversar ou silêncio? // Conversar // Silêncio
+de: Reden oder schweigen? // Reden // Schweigen
+fr: Parler ou se taire ? // Parler // Silence
+uk: Говорити чи мовчати? // Говорити // Мовчати
+
+# v108_yk_ht_10 yakinlik hizli_tur tone=flirty risk=R1 depth=1 construct=play
+tr: Evde mi, dışarıda mı? // Evde // Dışarıda
+en: At home or away? // At home // Away
+es: ¿En casa o fuera? // En casa // Fuera
+pt-BR: Em casa ou fora? // Em casa // Fora
+de: Zu Hause oder unterwegs? // Zu Hause // Unterwegs
+fr: À la maison ou ailleurs ? // À la maison // Ailleurs
+uk: Удома чи деінде? // Удома // Деінде
+
+# v108_yk_d_01 yakinlik daily tone=flirty risk=R1 depth=2 fmt=text rank=4001 construct=sexual_communication
+tr: Seninle en yakın hissettiğim an hangisiydi, sence?
+en: When do you think I felt closest to you?
+es: ¿Cuándo crees que me sentí más cerca de ti?
+pt-BR: Quando você acha que me senti mais perto de você?
+de: Wann habe ich mich dir wohl am nächsten gefühlt?
+fr: Quand penses-tu que j’ai ressenti le plus de proximité avec toi ?
+uk: Коли, на твою думку, ми були найближчими?
+
+# v108_yk_d_02 yakinlik daily tone=flirty risk=R1 depth=2 fmt=text rank=4002 construct=sexual_communication
+tr: Dokunuşlarımızdan hangisi seni en çok rahatlatıyor?
+en: Which of our touches calms you most?
+es: ¿Cuál de nuestras caricias te tranquiliza más?
+pt-BR: Qual dos nossos toques mais te acalma?
+de: Welche unserer Berührungen beruhigt dich am meisten?
+fr: Lequel de nos gestes tendres t’apaise le plus ?
+uk: Який наш дотик тебе найбільше заспокоює?
+
+# v108_yk_d_03 yakinlik daily tone=flirty risk=R1 depth=3 fmt=text rank=4003 construct=sexual_communication
+tr: Yakınlık konusunda bana söylemek isteyip de söyleyemediğin bir şey var mı?
+en: Is there something about closeness you've wanted to tell me but haven't?
+es: ¿Hay algo sobre la cercanía que quieras decirme y no te hayas atrevido?
+pt-BR: Tem algo sobre intimidade que você quer me dizer e ainda não disse?
+de: Gibt es etwas über Nähe, das du mir sagen möchtest, aber noch nicht gesagt hast?
+fr: Y a-t-il quelque chose sur l’intimité que tu voudrais me dire sans l’avoir encore fait ?
+uk: Чи є щось про близькість, що ти хочеш мені сказати, але ще не сказав(-ла)?
+
+# v108_yk_d_04 yakinlik daily tone=flirty risk=R1 depth=2 fmt=text rank=4004 construct=sexual_communication
+tr: Hangi anımızı hatırlayınca gülümsüyorsun?
+en: Which memory of ours makes you smile?
+es: ¿Qué recuerdo nuestro te hace sonreír?
+pt-BR: De qual lembrança nossa você sorri?
+de: Bei welcher gemeinsamen Erinnerung musst du lächeln?
+fr: Quel souvenir de nous deux te fait sourire ?
+uk: Який наш спогад змушує тебе усміхатися?
+
+# v108_yk_d_05 yakinlik daily tone=flirty risk=R1 depth=2 fmt=text rank=4005 construct=sexual_communication
+tr: Baş başa bir akşam için bana bir isteğin olsa ne olurdu?
+en: If you had one wish from me for an evening for just the two of us, what would it be?
+es: Si tuvieras un deseo para una noche solo de los dos, ¿cuál sería?
+pt-BR: Se você tivesse um pedido pra uma noite só nossa, qual seria?
+de: Wenn du dir für einen Abend zu zweit etwas von mir wünschen dürftest, was wäre es?
+fr: Si tu avais un souhait pour une soirée rien que nous deux, ce serait quoi ?
+uk: Якби ти мав(-ла) одне бажання для вечора лише вдвох, яким воно було б?
+
+# v108_yk_d_06 yakinlik daily tone=flirty risk=R1 depth=2 fmt=choice rank=4006 construct=sexual_communication
+tr: Bu hafta birbirimize yakın olmak için ne yapabiliriz? // Bir akşam telefonsuz geçirmek // Birlikte yürümek // Baş başa bir yemek // Uzun bir sarılma
+en: What could we do this week to be closer? // Spend an evening phone-free // Go for a walk together // Have dinner just the two of us // A long hug
+es: ¿Qué podemos hacer esta semana para estar más cerca? // Pasar una noche sin móviles // Dar un paseo juntos // Cenar solos los dos // Un abrazo largo
+pt-BR: O que podemos fazer nesta semana pra ficar mais perto? // Passar uma noite sem celular // Caminhar juntos // Jantar só nós dois // Um abraço demorado
+de: Was können wir diese Woche tun, um uns näher zu sein? // Einen Abend ohne Handys // Zusammen spazieren gehen // Zu zweit essen // Eine lange Umarmung
+fr: Que pourrait-on faire cette semaine pour se rapprocher ? // Une soirée sans téléphone // Une balade ensemble // Un dîner rien que nous deux // Un long câlin
+uk: Що ми можемо зробити цього тижня, щоб бути ближчими? // Вечір без телефонів // Прогулянка разом // Вечеря лише вдвох // Довгі обійми

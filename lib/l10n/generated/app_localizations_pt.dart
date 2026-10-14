@@ -5282,6 +5282,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Pacote de intimidade (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Perguntas delicadas sobre desejo e intimidade. Aparece só se os dois ativarem; você nunca vê a escolha do outro.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'O seu lado está ativado. O pacote aparece quando seu parceiro também ativar.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'Os dois ativaram. O pacote aparece em Explorar e Hoje; se você desativar, some na hora.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

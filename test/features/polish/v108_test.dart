@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/capsule/capsule_data.dart';
 import 'package:atcha/features/capsule/capsule_screen.dart';
@@ -20,6 +21,22 @@ import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 
 Future<void> preview(WidgetTester tester, String name) async {
+  // Decode the art first so the picture shows what the phone shows.
+  final context = tester.element(find.byType(Scaffold).first);
+  await tester.runAsync(() async {
+    for (final a in [
+      AtchaArtwork.gameWeeklyPredict,
+      AtchaArtwork.gameAuction,
+      AtchaArtwork.capsuleSealed,
+      AtchaArtwork.capsuleOpened,
+      AtchaArtwork.yearInReview,
+    ]) {
+      for (final v in AtchaThemeVariant.values) {
+        await precacheImage(AssetImage(a.assetFor(v)), context);
+      }
+    }
+  });
+  await tester.pump(const Duration(milliseconds: 100));
   await tester.runAsync(() async {
     final image = await tester
         .renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first)

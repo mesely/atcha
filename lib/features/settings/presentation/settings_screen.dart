@@ -21,6 +21,7 @@ import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/export_sharer.dart';
+import '../data/intimate_repository.dart';
 import '../data/settings_repository.dart';
 import 'profile_screen.dart';
 import 'settings_providers.dart';
@@ -116,6 +117,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (await _run(() => _repo.updateCouple(couple.id, longDistance: value))) {
       await _refreshSession();
     }
+  }
+
+  var _intimateBusy = false;
+
+  Future<void> _setIntimate(bool allow) async {
+    setState(() => _intimateBusy = true);
+    await _run(() => ref.read(intimateRepositoryProvider).set(allow: allow));
+    ref.invalidate(intimateStateProvider);
+    if (mounted) setState(() => _intimateBusy = false);
   }
 
   Future<void> _setFlirty(bool allow) async {
@@ -270,6 +280,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               value: session.allowFlirty,
               onChanged: _flirtyBusy ? null : _setFlirty,
             ),
+            if (ref.watch(intimateStateProvider).value case final st?)
+              AtchaSwitchTile(
+                key: const ValueKey('settings-intimate'),
+                leading: AtchaIcons.heart,
+                title: l10n.settingsIntimate,
+                subtitle: st.mutual
+                    ? l10n.settingsIntimateMutual
+                    : st.mine
+                    ? l10n.settingsIntimateWaiting
+                    : l10n.settingsIntimateDetail,
+                value: st.mine,
+                onChanged: _intimateBusy ? null : _setIntimate,
+              ),
           ],
         ),
         gap(),

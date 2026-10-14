@@ -119,6 +119,21 @@ k = sub1(k, '''    left join lateral (
 k = sub1(k, 'order by not (q.prompt ?& v_langs), u.uses, u.last_used nulls first, random()',
          'order by not (q.prompt ?& v_langs), coalesce(u.uses, 0), u.last_used nulls first, random()')
 
+INT = "and (not p.requires_intimate or public.couple_allows_intimate(%s))"
+d = sub1(d, "      and (not p.is_premium or public.couple_is_premium(p_couple))\n", "      and (not p.is_premium or public.couple_is_premium(p_couple))\n      " + INT % 'p_couple' + "\n")
+r = sub1(r, "        and (not p.is_premium or v_premium)\n", "        and (not p.is_premium or v_premium)\n        " + INT % 'p_couple' + "\n")
+k = sub1(k, "        and (not p.is_premium or v_premium)\n", "        and (not p.is_premium or v_premium)\n        " + INT % 'p_couple' + "\n")
+g = sub1(g, "        and (not p.is_premium or v_premium)\n", "        and (not p.is_premium or v_premium)\n        " + INT % 'v_couple' + "\n")
+g = sub1(g, "    if v_pack.tone = 'flirty' and not public.couple_allows_flirty(v_couple) then\n      raise exception 'tone_not_enabled' using errcode = 'P0001';\n    end if;",
+         "    if v_pack.tone = 'flirty' and not public.couple_allows_flirty(v_couple) then\n      raise exception 'tone_not_enabled' using errcode = 'P0001';\n    end if;\n    if v_pack.requires_intimate and not public.couple_allows_intimate(v_couple) then\n      raise exception 'tone_not_enabled' using errcode = 'P0001';\n    end if;")
+pc = fn('pack_catalog')
+pc = sub1(pc, "  v_flirty boolean;\n", "  v_flirty boolean;\n  v_intimate boolean;\n")
+pc = sub1(pc, "  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);\n", "  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);\n  v_intimate := v_couple is not null and public.couple_allows_intimate(v_couple);\n")
+pc = sub1(pc, "where p.is_active and (p.tone <> 'flirty' or v_flirty) and", "where p.is_active and (p.tone <> 'flirty' or v_flirty) and (not p.requires_intimate or v_intimate) and")
+pl = fn('play_catalog')
+pl = sub1(pl, "  v_flirty boolean;\n", "  v_flirty boolean;\n  v_intimate boolean;\n")
+pl = sub1(pl, "  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);\n", "  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);\n  v_intimate := v_couple is not null and public.couple_allows_intimate(v_couple);\n")
+pl = sub1(pl, "where p.is_active and (p.tone <> 'flirty' or v_flirty) and", "where p.is_active and (p.tone <> 'flirty' or v_flirty) and (not p.requires_intimate or v_intimate) and")
 duel = '''CREATE OR REPLACE FUNCTION public.duel_week_topic(p_couple uuid, p_week date)
  RETURNS text
  LANGUAGE sql
@@ -144,6 +159,6 @@ AS $function$
      limit 1))
 $function$;
 '''
-out = head + d + '\n\n' + r + '\n\n' + k + '\n\n' + g + '\n\n' + duel + '\ncommit;\n'
+out = head + d + '\n\n' + r + '\n\n' + k + '\n\n' + g + '\n\n' + pc + '\n\n' + pl + '\n\n' + duel + '\ncommit;\n'
 (root / 'supabase/migrations/20261018004900_v108_no_repeat.sql').write_text(out)
 print(len(out))

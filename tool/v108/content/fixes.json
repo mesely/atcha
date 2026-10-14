@@ -150,5 +150,33 @@
    "Cooking",
    "Guests"
   ]
- }
+ },
+ "packs": [
+  {
+   "id": "yakinlik",
+   "tone": "flirty",
+   "premium": true,
+   "sort": 160,
+   "art": "candle",
+   "requires_intimate": true,
+   "title": {
+    "tr": "Yakınlık",
+    "en": "Closeness",
+    "es": "Cercanía",
+    "pt-BR": "Intimidade",
+    "de": "Nähe",
+    "fr": "Intimité",
+    "uk": "Близькість"
+   },
+   "description": {
+    "tr": "Arzu, dokunuş ve konuşması zor konular için nazik sorular. İkiniz de açarsanız ve yalnızca ikiniz için.",
+    "en": "Gentle questions about desire, touch and the things that are hard to say. Only if you both turn it on, and only for the two of you.",
+    "es": "Preguntas delicadas sobre el deseo, el contacto y lo que cuesta decir. Solo si los dos lo activan, y solo para ustedes dos.",
+    "pt-BR": "Perguntas delicadas sobre desejo, toque e o que é difícil de dizer. Só se os dois ativarem, e só para vocês dois.",
+    "de": "Behutsame Fragen zu Verlangen, Berührung und dem, was schwer zu sagen ist. Nur wenn ihr beide es einschaltet, und nur für euch zwei.",
+    "fr": "Des questions délicates sur le désir, le toucher et ce qui est difficile à dire. Seulement si vous l’activez tous les deux, rien que pour vous.",
+    "uk": "Дбайливі запитання про бажання, дотик і те, про що важко говорити. Лише якщо ви обоє це вмикаєте — і лише для вас двох."
+   }
+  }
+ ]
 }

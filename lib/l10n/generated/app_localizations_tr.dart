@@ -5106,4 +5106,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Yakınlık paketi (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'Senin tarafın açık. Paket, partnerin de açtığında görünür.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.';
 }

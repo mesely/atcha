@@ -28,7 +28,8 @@ GAME = {  # game -> (format, construct, presentation)
     'kac_kalp': ('scale', 'shared_meaning'), 'sirala': ('rank', 'shared_meaning'),
     'this_or_that': ('binary', 'play'), 'red_green': ('binary', 'shared_meaning'),
     'who_more': ('who', 'play'), 'predict': ('choice', 'empathic_accuracy'),
-    'what_would_you_do': ('choice', 'shared_meaning'), 'hizli_tur': ('binary', 'play')}
+    'what_would_you_do': ('choice', 'shared_meaning'), 'hizli_tur': ('binary', 'play'),
+    'daily': ('text', 'sexual_communication')}
 
 def parse():
     rows, cur = [], None
@@ -80,8 +81,11 @@ def check(rows):
         if fmt == 'rank' and not 4 <= n <= 5: problems.append(f'{i}: rank needs 4-5 options, has {n}')
         if fmt == 'choice' and not 3 <= n <= 5: problems.append(f'{i}: choice needs 3-5 options, has {n}')
         if fmt == 'binary' and q['game'] != 'red_green' and n != 2: problems.append(f'{i}: binary needs 2 options')
-        if fmt in ('scale', 'who', 'text') and n: problems.append(f'{i}: {fmt} takes no options')
+        if fmt in ('scale', 'who') and n: problems.append(f'{i}: {fmt} takes no options')
+        if fmt == 'text' and n and q['game'] != 'daily': problems.append(f'{i}: text takes no options')
         if q['game'] == 'red_green' and n: problems.append(f'{i}: red_green has fixed options')
+        if q['game'] == 'daily' and fmt == 'choice' and not 3 <= n <= 5: problems.append(f'{i}: daily choice needs 3-5 options')
+        if q['game'] == 'daily' and fmt == 'text' and n: problems.append(f'{i}: daily text takes no options')
     return problems
 
 def main():
@@ -108,6 +112,10 @@ begin;
                    "case when e.o->'label' ? 'en' then '{}'::jsonb else coalesce(x.add,'{}'::jsonb) end) order by e.n) "
                    f"from jsonb_array_elements(options) with ordinality e(o, n) left join jsonb_to_recordset({lit(new)}) as x(id text, add jsonb) "
                    f"on x.id = e.o->>'id') where id = '{qid}';")
+    for pk in fixes.get('packs', []):
+        out.append("insert into public.content_packs (id, title, description, tone, is_premium, sort_order, is_active, art, requires_intimate) values "
+                   f"({s_(pk['id'])}, {lit(pk['title'])}, {lit(pk['description'])}, {s_(pk['tone'])}, {str(pk['premium']).lower()}, {pk['sort']}, true, {s_(pk['art'])}, {str(pk.get('requires_intimate', False)).lower()}) "
+                   "on conflict (id) do nothing;")
     vals = []
     cols = ('id, pack_id, game_type_id, format, prompt, options, scale_labels, tone, daily_rank, is_active, presentation, construct, '
             'depth, risk, target_effect, cultural_tags, followup_type, evidence_ids, follow_up, locales')
@@ -125,8 +133,8 @@ begin;
             sl = {'kind': 'hearts', 'min': {l: HEARTS[l][0] for l in langs}, 'max': {l: HEARTS[l][1] for l in langs}}
         loc = "array['tr']" if m.get('loc') == 'tr' else 'null'
         vals.append('  (' + ', '.join([
-            s_(q['id']), s_(q['pack']), s_(q['game']), s_(fmt), lit({l: t[l]['p'] for l in langs}),
-            lit(opts) if opts else 'null', lit(sl) if sl else 'null', s_(m.get('tone', 'light')), 'null', 'true', 'null',
+            s_(q['id']), s_(q['pack']), 'null' if q['game'] == 'daily' else s_(q['game']), s_(fmt), lit({l: t[l]['p'] for l in langs}),
+            lit(opts) if opts else 'null', lit(sl) if sl else 'null', s_(m.get('tone', 'light')), (m['rank'] if q['game'] == 'daily' else 'null'), 'true', 'null',
             s_(m.get('construct', construct)), m.get('depth', '2'), s_(m.get('risk', 'R0')), s_(m.get('te', 'merak')),
             "'{}'::text[]", s_(m.get('fu', 'curiosity')), "'{}'::text[]", 'null', loc]) + ')')
     if vals:
@@ -136,4 +144,28 @@ begin;
     target.write_text('\n'.join(out) + '\n')
     print('written', target.name, target.stat().st_size)
 
-main()
+
+def dups(catalog_path):
+    """A new question must not repeat an existing one (any game) or another new one."""
+    import difflib
+    cat = json.load(open(catalog_path))
+    def norm(t): return re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', ' ', t.lower(), flags=re.U)).strip()
+    old = [(q['id'], q['gt'], [norm(q['prompt'].get(l, '')) for l in ('en', 'tr')]) for q in cat]
+    rows = parse()
+    new = [(r['id'], r['game'], [norm(r['t'][l]['p']) for l in ('en', 'tr')]) for r in rows]
+    bad = 0
+    for i, (nid, ng, nt) in enumerate(new):
+        for oid, og, ot in old + new[:i]:
+            if oid == nid: continue
+            if any(a and b and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.82) for a, b in zip(nt, ot)):
+                print(f'DUP {nid} ({ng}) ~ {oid} ({og}): {nt[0][:70]}')
+                bad += 1
+                break
+    print(bad, 'duplicates')
+    return bad
+
+
+if __name__ == '__main__':
+    if '--dups' in sys.argv:
+        sys.exit(1 if dups(sys.argv[sys.argv.index('--dups') + 1]) else 0)
+    main()

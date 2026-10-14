@@ -315,15 +315,6 @@ de: Wer macht an einem Abend zu zweit wohl den ersten Schritt? // Ich // Mein Pa
 fr: Lors d’une soirée en tête à tête, qui fait selon toi le premier pas ? // Moi // Mon partenaire // L’un comme l’autre // L’ambiance décide
 uk: Як гадаєш, хто робить перший крок увечері наодинці? // Я // Партнер // Будь-хто з нас // Вирішує атмосфера
 
-# v108_pr_flortoz_03 flortoz predict tone=flirty
-tr: Partnerinden duymayı en çok sevdiğin söz hangisi? // Bugün harikasın // Seni özledim // Seninle olmak çok iyi // Bu akşam çok güzel bir şey planladım
-en: Which words do you most love hearing from your partner? // You look wonderful today // I missed you // It's so good to be with you // I've planned something lovely tonight
-es: ¿Qué es lo que más te gusta oír de tu pareja? // Hoy estás espectacular // Te he echado de menos // Qué bien estoy contigo // He planeado algo muy bonito para esta noche
-pt-BR: O que você mais gosta de ouvir do seu parceiro? // Você está incrível hoje // Senti sua falta // É tão bom estar com você // Planejei algo lindo pra hoje à noite
-de: Welchen Satz hörst du von deinem Partner am liebsten? // Du siehst heute wundervoll aus // Ich habe dich vermisst // Es ist so schön, bei dir zu sein // Ich habe heute Abend etwas Schönes geplant
-fr: Quelle phrase aimes-tu le plus entendre de ton partenaire ? // Tu es magnifique aujourd’hui // Tu m’as manqué // C’est si bon d’être avec toi // J’ai prévu quelque chose de beau ce soir
-uk: Яку фразу від партнера ти любиш чути найбільше? // Сьогодні ти чудово виглядаєш // Я скучив(-ла) за тобою // Мені так добре з тобою // Я запланував(-ла) на вечір щось гарне
-
 # v108_pr_flortoz_04 flortoz predict tone=flirty
 tr: Dans ederken en çok neyi seversin? // Müziği // Birbirimize yakın olmayı // Gülüşmeyi // Sessizce göz göze gelmeyi
 en: When dancing together, what do you love most? // The music // Being close // The laughter // Quietly meeting each other's eyes

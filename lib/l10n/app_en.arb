@@ -1421,5 +1421,9 @@
   "yearToCapsule": "Leave a capsule for next year",
   "bizYearTitle": "Our year",
   "bizYearDetail": "Your {year} recap is ready",
-  "settingsVersion": "Atcha HS {version}"
+  "settingsVersion": "Atcha HS {version}",
+  "settingsIntimate": "Closeness pack (18+)",
+  "settingsIntimateDetail": "Gentle questions about desire and closeness. It appears only if you both turn it on; you never see the other's choice.",
+  "settingsIntimateWaiting": "Your side is on. The pack appears once your partner turns it on too.",
+  "settingsIntimateMutual": "You've both turned it on. The pack shows in Explore and Today; switch it off and it goes at once."
 }
