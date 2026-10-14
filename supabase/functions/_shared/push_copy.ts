@@ -274,7 +274,6 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
   },
 };
 
-
 const FALLBACK_NAME: Record<PushLocale, string> = {
   tr: 'Partnerin',
   en: 'Your partner',

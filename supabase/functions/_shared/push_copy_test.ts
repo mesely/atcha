@@ -173,5 +173,8 @@ Deno.test('bundled messages count in every language, Ukrainian plurals included'
   assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 12), 'Олена: 12 нових повідомлень.');
   assertEquals(renderPushCopy('discussion_message', 'Олена', 'uk', 22), 'Олена: 22 нові повідомлення.');
   assertEquals(renderPushCopy('memory_message', 'Ana', 'pt-BR', 4), 'Ana te mandou 4 mensagens novas.');
-  assertEquals(renderPushCopy('discussion_message', 'Lukas', 'de', 120), 'Lukas hat dir 99 neue Nachrichten geschrieben.');
+  assertEquals(
+    renderPushCopy('discussion_message', 'Lukas', 'de', 120),
+    'Lukas hat dir 99 neue Nachrichten geschrieben.',
+  );
 });

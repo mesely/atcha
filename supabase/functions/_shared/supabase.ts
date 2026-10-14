@@ -83,12 +83,16 @@ export function supabaseNotificationRepo(admin: SupabaseClient): NotificationRep
       const { data, error } = await admin.rpc('claim_notifications', { p_limit: limit });
       if (error) throw new Error('claim_notifications_failed');
       const rows = (data ?? []) as ClaimedNotification[];
-      const weeks = new Map<string,PromiseLike<Record<string,unknown> | undefined>>();
+      const weeks = new Map<string, PromiseLike<Record<string, unknown> | undefined>>();
       for (const row of rows) {
         if (!row.couple_id) continue;
-        if (!weeks.has(row.couple_id)) weeks.set(row.couple_id,
-          admin.rpc('widget_week_stats',{p_couple:row.couple_id})
-            .then(({data,error}) => error ? undefined : data as Record<string,unknown>));
+        if (!weeks.has(row.couple_id)) {
+          weeks.set(
+            row.couple_id,
+            admin.rpc('widget_week_stats', { p_couple: row.couple_id })
+              .then(({ data, error }) => error ? undefined : data as Record<string, unknown>),
+          );
+        }
         row.week_stats = await weeks.get(row.couple_id);
       }
       return rows;
