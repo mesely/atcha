@@ -1,0 +1,163 @@
+// Kaç Kalp? — romantik, derin, iletişim
+
+# v108_kk_romantik_01 romantik kac_kalp
+tr: Birbirimize küçük jestlerle sevgi göstermeyi hiç bırakmadık.
+en: We never stopped showing love through small gestures.
+es: Nunca hemos dejado de demostrarnos el cariño con pequeños gestos.
+pt-BR: A gente nunca deixou de demonstrar amor com pequenos gestos.
+de: Wir haben nie aufgehört, uns mit kleinen Gesten Liebe zu zeigen.
+fr: On n’a jamais cessé de se montrer de l’amour par de petits gestes.
+uk: Ми ніколи не припиняли показувати любов маленькими жестами.
+
+# v108_kk_romantik_02 romantik kac_kalp
+tr: Birlikte sessizce oturmak bile bana iyi geliyor.
+en: Even just sitting quietly together feels good to me.
+es: Incluso quedarnos en silencio juntos me sienta bien.
+pt-BR: Até ficar em silêncio juntos me faz bem.
+de: Selbst schweigend nebeneinander zu sitzen tut mir gut.
+fr: Même rester en silence ensemble me fait du bien.
+uk: Навіть просто мовчки сидіти поруч мені приємно.
+
+# v108_kk_romantik_03 romantik kac_kalp
+tr: Partnerimle ilk günlerdeki heyecanı hâlâ ara sıra yaşıyorum.
+en: I still feel the early-days excitement with my partner now and then.
+es: Todavía siento de vez en cuando la emoción de los primeros días con mi pareja.
+pt-BR: Ainda sinto de vez em quando a emoção dos primeiros dias com meu parceiro.
+de: Die Aufregung der ersten Zeit spüre ich mit meinem Partner hin und wieder noch.
+fr: Il m’arrive encore de ressentir avec mon partenaire l’excitation des débuts.
+uk: Інколи я й досі відчуваю з партнером хвилювання перших днів.
+
+# v108_kk_romantik_04 romantik kac_kalp
+tr: Bir konuda haklı olmaktan çok, ilişkimizin huzurlu kalması benim için önemli.
+en: A peaceful relationship matters more to me than being right.
+es: Para mí es más importante la paz en la relación que tener la razón.
+pt-BR: Pra mim, a paz no relacionamento vale mais do que ter razão.
+de: Mir ist ein friedliches Miteinander wichtiger, als recht zu haben.
+fr: Pour moi, la paix dans le couple compte plus que d’avoir raison.
+uk: Спокій у стосунках для мене важливіший за правоту.
+
+# v108_kk_romantik_05 romantik kac_kalp
+tr: Ayrı kaldığımız bir günün sonunda birbirimizi görmek için sabırsızlanırım.
+en: After a day apart, I can't wait to see my partner.
+es: Después de un día separados, me muero de ganas de ver a mi pareja.
+pt-BR: Depois de um dia longe, mal vejo a hora de encontrar meu parceiro.
+de: Nach einem Tag getrennt kann ich es kaum erwarten, meinen Partner zu sehen.
+fr: Après une journée loin l’un de l’autre, j’ai hâte de retrouver mon partenaire.
+uk: Після дня нарізно я з нетерпінням чекаю зустрічі з партнером.
+
+# v108_kk_romantik_06 romantik kac_kalp
+tr: Kendimi partnerimin yanında hiçbir rol yapmadan rahat hissederim.
+en: Around my partner I can relax without playing any role.
+es: Con mi pareja puedo relajarme sin tener que fingir nada.
+pt-BR: Com meu parceiro eu consigo relaxar sem precisar fingir nada.
+de: Bei meinem Partner kann ich mich entspannen, ohne eine Rolle zu spielen.
+fr: Avec mon partenaire, je peux me détendre sans jouer un rôle.
+uk: Поруч із партнером я можу розслабитися й не грати жодної ролі.
+
+# v108_kk_derin_01 derin kac_kalp tone=deep depth=3 risk=R1
+tr: Zor zamanlarda partnerime yaslanabileceğimi biliyorum.
+en: I know I can lean on my partner in hard times.
+es: Sé que puedo apoyarme en mi pareja en los momentos difíciles.
+pt-BR: Sei que posso me apoiar no meu parceiro nos momentos difíceis.
+de: Ich weiß, dass ich mich in schweren Zeiten auf meinen Partner stützen kann.
+fr: Je sais que je peux m’appuyer sur mon partenaire dans les moments difficiles.
+uk: Я знаю, що в складні часи можу спертися на партнера.
+
+# v108_kk_derin_02 derin kac_kalp tone=deep depth=3 risk=R1
+tr: Korkularımı partnerime açabilirim ve yargılanmam.
+en: I can share my fears with my partner without being judged.
+es: Puedo compartir mis miedos con mi pareja sin miedo a que me juzguen.
+pt-BR: Posso contar meus medos ao meu parceiro sem medo de julgamento.
+de: Ich kann meinem Partner meine Ängste anvertrauen, ohne verurteilt zu werden.
+fr: Je peux confier mes peurs à mon partenaire sans craindre le jugement.
+uk: Я можу ділитися зі своїм партнером страхами й не боятися осуду.
+
+# v108_kk_derin_03 derin kac_kalp tone=deep depth=3 risk=R1
+tr: Partnerim sayesinde kendimle ilgili sevmediğim şeyleri daha kolay kabul ediyorum.
+en: Thanks to my partner, I accept the things I dislike about myself more easily.
+es: Gracias a mi pareja acepto con más facilidad lo que no me gusta de mí.
+pt-BR: Graças ao meu parceiro, aceito com mais facilidade o que não gosto em mim.
+de: Dank meinem Partner nehme ich an mir leichter an, was ich nicht mag.
+fr: Grâce à mon partenaire, j’accepte plus facilement ce que je n’aime pas chez moi.
+uk: Завдяки партнерові мені легше приймати в собі те, що мені не подобається.
+
+# v108_kk_derin_04 derin kac_kalp tone=deep depth=2
+tr: Büyük kararlarda birbirimizin fikrini gerçekten merak ederiz.
+en: On big decisions, we are genuinely curious about each other's view.
+es: En las decisiones importantes, nos interesa de verdad la opinión del otro.
+pt-BR: Nas grandes decisões, a gente realmente quer saber a opinião do outro.
+de: Bei großen Entscheidungen interessiert uns die Sicht des anderen wirklich.
+fr: Pour les grandes décisions, l’avis de l’autre nous intéresse vraiment.
+uk: У великих рішеннях нам щиро цікава думка одне одного.
+
+# v108_kk_derin_05 derin kac_kalp tone=deep depth=3 risk=R1
+tr: Geçmişte yaşadığım zorlukları partnerimin anlayışla karşıladığını hissediyorum.
+en: I feel my partner meets the hard things from my past with understanding.
+es: Siento que mi pareja recibe con comprensión lo difícil de mi pasado.
+pt-BR: Sinto que meu parceiro acolhe com compreensão as coisas difíceis do meu passado.
+de: Ich spüre, dass mein Partner den schweren Dingen aus meiner Vergangenheit verständnisvoll begegnet.
+fr: J’ai le sentiment que mon partenaire accueille avec compréhension les épreuves de mon passé.
+uk: Я відчуваю, що партнер ставиться з розумінням до складного в моєму минулому.
+
+# v108_kk_derin_06 derin kac_kalp tone=deep depth=2
+tr: İlişkimizin bana kendimi daha iyi tanıma fırsatı verdiğini düşünüyorum.
+en: I think our relationship has helped me get to know myself better.
+es: Creo que nuestra relación me ha ayudado a conocerme mejor.
+pt-BR: Acho que nosso relacionamento me ajudou a me conhecer melhor.
+de: Ich glaube, unsere Beziehung hat mir geholfen, mich selbst besser kennenzulernen.
+fr: Je pense que notre relation m’a aidé à mieux me connaître.
+uk: Мені здається, що наші стосунки допомогли мені краще пізнати себе.
+
+# v108_kk_iletisim_01 iletisim kac_kalp
+tr: Bir sorunu konuşmadan önce biraz sakinleşmeye ihtiyacım olması normaldir.
+en: It's normal to need a little time to cool down before talking about a problem.
+es: Es normal necesitar un poco de tiempo para calmarse antes de hablar de un problema.
+pt-BR: É normal precisar de um tempo pra esfriar a cabeça antes de conversar sobre um problema.
+de: Es ist normal, sich erst etwas zu beruhigen, bevor man ein Problem bespricht.
+fr: Il est normal d’avoir besoin de se calmer un peu avant de parler d’un problème.
+uk: Це нормально — трохи заспокоїтися, перш ніж обговорювати проблему.
+
+# v108_kk_iletisim_02 iletisim kac_kalp
+tr: Partnerim bana bir şey söylediğinde sözünü tam anlamadan cevap vermemeye çalışırım.
+en: When my partner tells me something, I try not to answer before I've really understood.
+es: Cuando mi pareja me dice algo, intento no responder antes de haberlo entendido de verdad.
+pt-BR: Quando meu parceiro me diz algo, tento não responder antes de ter entendido de verdade.
+de: Wenn mein Partner mir etwas sagt, versuche ich nicht zu antworten, bevor ich es wirklich verstanden habe.
+fr: Quand mon partenaire me dit quelque chose, j’essaie de ne pas répondre avant d’avoir vraiment compris.
+uk: Коли партнер мені щось каже, я намагаюся не відповідати, поки по-справжньому не зрозумію.
+
+# v108_kk_iletisim_03 iletisim kac_kalp
+tr: Yazılı mesajda yanlış anlaşıldığımı hissetmem sık olur.
+en: I often feel misunderstood in written messages.
+es: A menudo siento que me malinterpretan en los mensajes escritos.
+pt-BR: Muitas vezes sinto que me entendem mal nas mensagens escritas.
+de: In geschriebenen Nachrichten fühle ich mich oft missverstanden.
+fr: On me comprend souvent de travers dans les messages écrits.
+uk: У письмових повідомленнях мене часто розуміють не так.
+
+# v108_kk_iletisim_04 iletisim kac_kalp
+tr: Gün içinde birbirimize ne yaşadığımızı anlatmak için zaman buluruz.
+en: We find time during the day to tell each other what we're going through.
+es: Encontramos tiempo durante el día para contarnos lo que estamos viviendo.
+pt-BR: A gente arruma tempo durante o dia pra contar um ao outro o que está vivendo.
+de: Wir finden im Laufe des Tages Zeit, uns zu erzählen, was wir erleben.
+fr: On trouve du temps dans la journée pour se raconter ce qu’on vit.
+uk: Протягом дня ми знаходимо час розповісти одне одному, що з нами відбувається.
+
+# v108_kk_iletisim_05 iletisim kac_kalp
+tr: Özür dilemek benim için, haklı olsam bile, zor değildir.
+en: Apologising isn't hard for me, even when I think I'm right.
+es: Pedir perdón no me cuesta, ni siquiera cuando creo tener razón.
+pt-BR: Pedir desculpas não é difícil pra mim, mesmo quando acho que tenho razão.
+de: Mich zu entschuldigen fällt mir nicht schwer, auch wenn ich mich im Recht fühle.
+fr: M’excuser ne me coûte pas, même quand je pense avoir raison.
+uk: Вибачатися мені нескладно, навіть коли я вважаю, що маю рацію.
+
+# v108_kk_iletisim_06 iletisim kac_kalp
+tr: Tartışmanın ortasında konuyu değiştirmeden asıl meseleye dönebiliriz.
+en: In the middle of an argument, we can come back to the real issue without changing the subject.
+es: En plena discusión, podemos volver al tema real sin desviarnos.
+pt-BR: No meio de uma discussão, a gente consegue voltar ao assunto de verdade sem mudar de tema.
+de: Mitten im Streit können wir zum eigentlichen Thema zurückkehren, ohne abzulenken.
+fr: En pleine dispute, on arrive à revenir au vrai sujet sans changer de thème.
+uk: Посеред суперечки ми вміємо повернутися до справжньої проблеми, не змінюючи теми.

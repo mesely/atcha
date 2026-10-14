@@ -1,0 +1,163 @@
+// Kaç Kalp? — gelecek, para ve hayat, kariyer
+
+# v108_kk_gelecek_01 gelecek kac_kalp
+tr: Beş yıl sonrasını hayal ederken partnerimi yanımda görüyorum.
+en: When I picture five years from now, my partner is in the picture.
+es: Cuando imagino dentro de cinco años, mi pareja está en la imagen.
+pt-BR: Quando imagino daqui a cinco anos, meu parceiro está na cena.
+de: Wenn ich mir die Zukunft in fünf Jahren vorstelle, ist mein Partner dabei.
+fr: Quand j’imagine dans cinq ans, mon partenaire est dans le tableau.
+uk: Коли я уявляю себе за п’ять років, мій партнер поруч.
+
+# v108_kk_gelecek_02 gelecek kac_kalp
+tr: Gelecekle ilgili hayallerimizi birbirimize açıkça anlatabiliyoruz.
+en: We can openly tell each other our dreams for the future.
+es: Podemos contarnos abiertamente nuestros sueños de futuro.
+pt-BR: A gente consegue contar abertamente um ao outro nossos sonhos pro futuro.
+de: Wir können uns offen unsere Zukunftsträume erzählen.
+fr: On peut se confier ouvertement nos rêves d’avenir.
+uk: Ми можемо відкрито розповідати одне одному про свої мрії щодо майбутнього.
+
+# v108_kk_gelecek_03 gelecek kac_kalp tone=deep depth=3 risk=R1
+tr: Birlikte yaşayacağımız yer konusunda aynı şeyleri düşünüyoruz.
+en: We think alike about where we'd like to live.
+es: Pensamos parecido sobre dónde nos gustaría vivir.
+pt-BR: A gente pensa parecido sobre onde gostaria de morar.
+de: Wir denken ähnlich darüber, wo wir leben möchten.
+fr: On pense pareil sur l’endroit où l’on aimerait vivre.
+uk: Ми схоже думаємо про те, де хотіли б жити.
+
+# v108_kk_gelecek_04 gelecek kac_kalp
+tr: Gelecek planlarımızı ara ara birlikte gözden geçirmek iyi olur.
+en: It's good to revisit our future plans together from time to time.
+es: Está bien repasar juntos nuestros planes de futuro de vez en cuando.
+pt-BR: É bom rever juntos nossos planos pro futuro de vez em quando.
+de: Es ist gut, unsere Zukunftspläne ab und zu gemeinsam zu überprüfen.
+fr: C’est bien de revoir ensemble nos projets d’avenir de temps en temps.
+uk: Корисно час від часу разом переглядати наші плани на майбутнє.
+
+# v108_kk_gelecek_05 gelecek kac_kalp tone=deep depth=3 risk=R1
+tr: Hayatımız değişse bile birlikte uyum sağlayabileceğimize inanıyorum.
+en: I believe we can adapt together even when life changes.
+es: Creo que podemos adaptarnos juntos aunque la vida cambie.
+pt-BR: Acredito que a gente consegue se adaptar junto, mesmo quando a vida muda.
+de: Ich glaube, wir können uns gemeinsam anpassen, selbst wenn sich das Leben verändert.
+fr: Je crois qu’on saura s’adapter ensemble, même quand la vie change.
+uk: Я вірю, що ми зможемо разом пристосуватися, навіть коли життя зміниться.
+
+# v108_kk_gelecek_06 gelecek kac_kalp
+tr: Beraber yapmak istediğimiz şeylerin bir listesi olması hoşuma gider.
+en: I like having a list of things we want to do together.
+es: Me gusta tener una lista de cosas que queremos hacer juntos.
+pt-BR: Gosto de ter uma lista de coisas que queremos fazer juntos.
+de: Ich mag es, eine Liste mit Dingen zu haben, die wir zusammen machen wollen.
+fr: J’aime avoir une liste de choses qu’on veut faire ensemble.
+uk: Мені подобається мати список справ, які ми хочемо зробити разом.
+
+# v108_kk_para_hayat_01 para_hayat kac_kalp
+tr: Para konusunu açıkça konuşmak bizim için rahat bir şey.
+en: Talking openly about money is comfortable for us.
+es: Hablar abiertamente de dinero nos resulta cómodo.
+pt-BR: Falar abertamente sobre dinheiro é confortável pra gente.
+de: Offen über Geld zu sprechen fällt uns leicht.
+fr: Parler ouvertement d’argent est naturel pour nous.
+uk: Відкрито говорити про гроші нам легко.
+
+# v108_kk_para_hayat_02 para_hayat kac_kalp
+tr: Büyük bir harcamadan önce birbirimize sormak gerekir.
+en: We should check with each other before a big purchase.
+es: Deberíamos consultarnos antes de una compra grande.
+pt-BR: A gente deve combinar antes de uma compra grande.
+de: Vor einer größeren Anschaffung sollten wir uns absprechen.
+fr: On devrait en parler avant un gros achat.
+uk: Перед великою покупкою нам варто порадитися одне з одним.
+
+# v108_kk_para_hayat_03 para_hayat kac_kalp
+tr: Birikim yapma konusunda aynı hedeflere sahibiz.
+en: We share the same goals when it comes to saving.
+es: Compartimos las mismas metas a la hora de ahorrar.
+pt-BR: A gente tem os mesmos objetivos quando o assunto é poupar.
+de: Beim Sparen haben wir dieselben Ziele.
+fr: On partage les mêmes objectifs en matière d’épargne.
+uk: У питанні заощаджень ми маємо спільні цілі.
+
+# v108_kk_para_hayat_04 para_hayat kac_kalp
+tr: Kendi harcamalarımızın bir kısmında birbirimize hesap vermek zorunda hissetmeyiz.
+en: We don't feel we must justify every one of our own expenses to each other.
+es: No sentimos que debamos justificarnos cada gasto personal.
+pt-BR: A gente não sente que precisa justificar cada gasto pessoal um ao outro.
+de: Wir haben nicht das Gefühl, uns jede eigene Ausgabe rechtfertigen zu müssen.
+fr: On n’a pas à se justifier pour chacune de nos dépenses personnelles.
+uk: Ми не почуваємося зобов’язаними звітувати одне перед одним за кожну власну витрату.
+
+# v108_kk_para_hayat_05 para_hayat kac_kalp
+tr: Ev işlerinin ve günlük görevlerin dağılımı bana adil geliyor.
+en: The split of chores and daily tasks feels fair to me.
+es: El reparto de tareas del hogar y del día a día me parece justo.
+pt-BR: A divisão das tarefas de casa e do dia a dia me parece justa.
+de: Die Aufteilung von Haushalt und Alltagsaufgaben finde ich fair.
+fr: Le partage des tâches ménagères et du quotidien me semble équitable.
+uk: Розподіл домашніх справ і щоденних завдань здається мені справедливим.
+
+# v108_kk_para_hayat_06 para_hayat kac_kalp
+tr: Para sıkıntısı yaşasak bile birbirimizi suçlamadan çözüm ararız.
+en: Even when money is tight, we look for solutions without blaming each other.
+es: Incluso con apuros de dinero, buscamos soluciones sin culparnos.
+pt-BR: Mesmo quando o dinheiro aperta, a gente busca soluções sem se culpar.
+de: Selbst wenn das Geld knapp ist, suchen wir Lösungen, ohne uns Vorwürfe zu machen.
+fr: Même quand l’argent manque, on cherche des solutions sans se reprocher quoi que ce soit.
+uk: Навіть коли з грошима скрутно, ми шукаємо рішення й не звинувачуємо одне одного.
+
+# v108_kk_kariyer_01 kariyer kac_kalp
+tr: Partnerimin işindeki hedeflerini gerçekten destekliyorum.
+en: I genuinely support my partner's goals at work.
+es: Apoyo de verdad las metas laborales de mi pareja.
+pt-BR: Eu apoio de verdade os objetivos de trabalho do meu parceiro.
+de: Ich unterstütze die beruflichen Ziele meines Partners wirklich.
+fr: Je soutiens vraiment les objectifs professionnels de mon partenaire.
+uk: Я щиро підтримую професійні цілі партнера.
+
+# v108_kk_kariyer_02 kariyer kac_kalp
+tr: Partnerim iş hayatımdaki zorlukları anlatmama kulak verir.
+en: My partner listens when I talk about the hard parts of my work life.
+es: Mi pareja me escucha cuando hablo de lo difícil de mi vida laboral.
+pt-BR: Meu parceiro me escuta quando falo das partes difíceis do meu trabalho.
+de: Mein Partner hört mir zu, wenn ich von den schwierigen Seiten meines Berufslebens erzähle.
+fr: Mon partenaire m’écoute quand je parle des difficultés de ma vie professionnelle.
+uk: Партнер слухає мене, коли я розповідаю про труднощі на роботі.
+
+# v108_kk_kariyer_03 kariyer kac_kalp tone=deep depth=3 risk=R1
+tr: Bir fırsat için şehir değiştirmek zorunda kalsak birlikte karar verebiliriz.
+en: If an opportunity meant relocating, we could decide together.
+es: Si una oportunidad implicara mudarnos, podríamos decidirlo juntos.
+pt-BR: Se uma oportunidade exigisse mudança de cidade, a gente decidiria junto.
+de: Wenn eine Chance einen Umzug bedeuten würde, könnten wir gemeinsam entscheiden.
+fr: Si une opportunité impliquait de déménager, on pourrait décider ensemble.
+uk: Якщо нова можливість вимагатиме переїзду, ми зможемо ухвалити рішення разом.
+
+# v108_kk_kariyer_04 kariyer kac_kalp
+tr: İş dışında birbirimize ayırdığımız zaman yeterli.
+en: The time we give each other outside of work is enough.
+es: El tiempo que nos dedicamos fuera del trabajo es suficiente.
+pt-BR: O tempo que a gente dedica um ao outro fora do trabalho é suficiente.
+de: Die Zeit, die wir uns außerhalb der Arbeit füreinander nehmen, reicht aus.
+fr: Le temps qu’on se consacre en dehors du travail est suffisant.
+uk: Часу, який ми приділяємо одне одному поза роботою, нам достатньо.
+
+# v108_kk_kariyer_05 kariyer kac_kalp
+tr: Başarılarımı partnerimle paylaşmak bana büyük keyif verir.
+en: Sharing my successes with my partner brings me real joy.
+es: Compartir mis logros con mi pareja me da mucha alegría.
+pt-BR: Compartilhar minhas conquistas com meu parceiro me dá muita alegria.
+de: Meine Erfolge mit meinem Partner zu teilen macht mir große Freude.
+fr: Partager mes réussites avec mon partenaire me procure beaucoup de joie.
+uk: Ділитися своїми успіхами з партнером мені дуже приємно.
+
+# v108_kk_kariyer_06 kariyer kac_kalp
+tr: İşteki stres eve taşındığında bunu birbirimize nazikçe söyleyebiliriz.
+en: When work stress spills into home, we can kindly say so to each other.
+es: Cuando el estrés del trabajo se cuela en casa, podemos decírnoslo con cariño.
+pt-BR: Quando o estresse do trabalho vai pra casa, a gente consegue avisar um ao outro com carinho.
+de: Wenn Stress von der Arbeit nach Hause schwappt, können wir uns das freundlich sagen.
+fr: Quand le stress du travail déborde à la maison, on peut se le dire avec douceur.
+uk: Коли робочий стрес переноситься додому, ми можемо чемно сказати про це одне одному.
