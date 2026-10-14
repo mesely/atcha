@@ -1,3 +1,37 @@
+# Atcha HS 1.0.8 (32) — tekrarsız sorular, haftanın oyunu, Zaman kapsülü, Bizim yılımız, Play hazırlığı (14 Ekim 2026)
+
+- **Tekrar eden sorular:** kök neden küçük paketlerin (flörtöz 10–15 soru) tekrar tekrar seçilmesi ve geçmişin çiftle
+  sınırlı kalması (yeni çiftte kişi baştan başlıyordu). Çözüm: kişi geçmişi dahil `seen_questions`, tüm seçiciler
+  "hiç kullanılmamış → en az → en eski". 60 günlük simülasyonda 675 sorudan **273 tekrar → 0**.
+- **İçerik:** denetim (1.760 satır) sonrası 3 yinelenen kapatıldı, İngilizce boşlukları dolduruldu; **276 yeni soru**
+  7 dilde (Kaç Kalp 59, Tahmin 44, Sırala 42, Ne yapardın 40, Hangimiz daha 34, …); **Yakınlık paketi** (58 soru,
+  iki tarafın açık rızası, kendi görseli). Aynı soru iki oyunda yok (`build_content.py --dups`).
+- **Düello:** 24 konu, 9'u Wikidata/Netflix açık verisinden (kaynak satırı sonuçta); haftanın oyunu Düello → Tahmin →
+  Açık Artırma (10 ilişkisel liste); **Bizim yılımız** (20 Ara–15 Oca), **Zaman kapsülü** (kilit sunucuda); hepsi
+  Gemini görselli, iki temada. Atcha+ sayfası yeniden (artı satırları + ücretsiz kart).
+- **Üretim:** 8 migration önce PGlite, sonra geri alınan kuru çalıştırma, sonra üretime uygulandı; cevaplar/kimlikler
+  aynı, bizim çiftin manuel premium satırı duruyor (`couple_is_premium` = true, başta ve sonda). `push-dispatch` yeniden
+  yayınlandı (kapsül bildirimi).
+- **Performans:** emülatörde (gerçek cihaz yok) soğuk açılış 2,2–2,9 sn / Bugün içeriği ≈5,4 sn; açılışta fazladan 4
+  istek kaldırıldı (`my_entitlement` oturum yenilemesinde, `weekly_overview` ilk 8 sn); iki regresyon testi. Konuşma
+  geçmişi per-satır yardımcılar yüzünden; tek taramaya indirme fark etmedi, gönderilmedi. Kaydırma ölçülemedi.
+  Ayrıntı `docs/release-1.0.8/PERFORMANCE.md`. Disk dolduğu için "sonra" ölçümü emülatörde alınamadı.
+- **Cila:** Bugün özet satırı boşsa yedek ("Bugünün listesi burada."), yuvarlak kart ikinci satırı; Biz "…tarihinden beri";
+  FR "Langue du système"; Bugün için `ReservedText` benzeri dil-paritesi testi (kartlar dilde en çok bir satır uzar).
+- **Docker:** yerel stack artık açılıyor (`v105_content` sırası onarıldı; Auth, OTP, Storage doğrulandı).
+- **Play hazırlığı:** hukuki site 7 dilde (`site/`, Crashlytics satırı eklendi), assetlinks, mağaza metinleri/grafikleri,
+  `docs/release-1.0.8/` içinde PLAY_CONSOLE_STEPS, DATA_SAFETY, CONTENT_RATING (18+), REVIEW_ACCESS, SUBSCRIPTION_AUDIT,
+  CONTENT_REPORT, PERFORMANCE, SCREENSHOTS. `review-login` fonksiyonu yazıldı ama **yayınlanmadı** (sırlar Selman'da).
+- **Doğrulama:** `flutter analyze` temiz; tam paket **1.235 geçti**; deno 99; PGlite zinciri geçti.
+- **Android:** `~/Desktop/son/Atcha-HS-1.0.8.apk` 69,2 MB (1.0.8/32, app.atcha.atcha, imza aa81e6a0…6921, debuggable
+  değil, dev işareti yok, production ref var). 1.0.7(31) → `Atcha-eski-apklar/Atcha-HS-1.0.7-build31.apk`. **AAB alınmadı**
+  (istek üzerine sona bırakıldı). **iPhone:** Release 1.0.8 (32) derlendi, mevcut uygulamanın üstüne kuruldu, açıldı.
+- **Git:** `claude/atcha-1.0.3` dalındaki 23 yerel commit yanlışlıkla 130 MB'lık `assets/models/weekly_bert` (rafta BERT)
+  içeriyordu; itme zaman aşımına uğradı. Geçmiş yeniden yazılmadı: commit'ler temiz yeni dala (`claude/atcha-1.0.8`,
+  model hariç) aktarılıp itildi.
+
+---
+
 # Atcha HS 1.0.7 (31) — widget'lar telefonda çizilmiyordu: düzeltildi (14 Ekim 2026)
 
 - **Kök neden (emülatörde gerçek senkronla yeniden üretildi):** çizim "son değişiklikten 2 sn sonra" kuruluydu;
@@ -106,14 +140,14 @@ mevcut uygulamanın üstüne kuruldu, cihaz kaydı 1.0.7/27, açıldı ve çalı
 ## Sonraki sürümler için havuz (sıra/sürüm kararı yok — buradan seçilir, eklenir, çıkarılır)
 
 - Küçük telefonda DE/PT-BR ritim cümlesi 3 satır: daha kısa doğal bir varyant ya da dar ekranda cümle noktaların altına.
-- `ReservedText` ile aynı "her dilde aynı geometri" testi Bugün, Keşfet ve oyun sonuç ekranlarına.
-- Biz başlığında "… tarihinden beri" ikinci satırı (bilgi değeri var; şu an yalnız tek telefon modunda).
-- Bugün: tur hazırlanamadığında üstteki davet satırı boş kalıyor; genel bir "Bugünün etkinliklerine göz atın" yedeği.
-- Fransızca "Langue du système par défaut" → daha doğal "Langue du système"; Ukraynaca karşılığı da gözden geçirilebilir.
+- Aynı dil-paritesi testi Keşfet ve oyun sonuç ekranlarına (Bugün 1.0.8'de eklendi).
+- Ukraynaca "sistem dili" karşılığı gözden geçirilebilir.
 - Bugün görsellerinin 2. ve 3. görünümü için özel 3B nesneler (şu an mevcut cam nesne kütüphanesinden).
 - Ukraynaca için Kiril içeren serif başlık fontu (alt küme, boyut bütçesiyle).
 - Android cihazda giriş sonrası 7 dil turu + widget'ın ana ekrana eklenmesi.
-- Cihazda 1.0.7 performans ölçümü (discussion_history ≈ 139–171 ms referansı, Bugün ve konuşma kaydırma).
+- Gerçek Android cihazda 1.0.8 performans ölçümü (soğuk açılış, Bugün, kaydırma, widget); `discussion_history` için etkinlik satırında son olay sütunu (şema değişikliği).
+- 1.0.8 AAB (Play yüklemesi için), `review-login` yayını + iki demo hesap (docs/release-1.0.8/REVIEW_ACCESS.md), Play Console adımları (PLAY_CONSOLE_STEPS.md).
+- Disk: Mac diski ~%98 dolu; derleme/emülatör sırasında iki kez doldu.
 - Play Console'a AAB yükleme (dışa yayın; Selman yapar).
 - Ücretli Apple hesabı gelince iOS push + widget (`tool/ios/enable_paid_account.md`); Crashlytics iOS konsol doğrulaması.
 - Bu ay nasılız? geçmiş ayların yan yana karşılaştırması.
