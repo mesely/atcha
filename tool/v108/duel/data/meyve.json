@@ -1,0 +1,77 @@
+[
+{
+"qid": "Q10978",
+"links": 195,
+"tr": "üzüm",
+"en": "grape",
+"es": "uva",
+"pt-br": "uva",
+"de": "Weintraube",
+"fr": "raisin",
+"uk": "виноград"
+},
+{
+"qid": "Q13191",
+"links": 164,
+"tr": "Portakal",
+"en": "orange",
+"es": "naranja",
+"pt-br": "laranja",
+"de": "Orange",
+"fr": "orange",
+"uk": "апельсин"
+},
+{
+"qid": "Q45757",
+"links": 115,
+"tr": "Artocarpus heterophyllus",
+"en": "Artocarpus heterophyllus",
+"es": "Artocarpus heterophyllus",
+"pt-br": "Artocarpus heterophyllus",
+"de": "Jackfrucht",
+"fr": "jacquier",
+"uk": "Джекфрут"
+},
+{
+"qid": "Q13181",
+"links": 82,
+"tr": "kızılcık",
+"en": "cranberry",
+"es": "arándano rojo",
+"pt-br": "Oxicoco",
+"de": "Moosbeeren",
+"fr": "canneberge",
+"uk": "Журавлина"
+},
+{
+"qid": "Q13179",
+"links": 81,
+"tr": "ahududu",
+"en": "raspberry",
+"es": "frambuesa",
+"pt-br": "Framboesa",
+"de": "Himbeere",
+"fr": "framboise",
+"uk": "Малина звичайна"
+},
+{
+"qid": "Q134185",
+"links": 73,
+"tr": "durian",
+"en": "durian",
+"es": "durio",
+"de": "Durian",
+"fr": "durian",
+"uk": "дуріан"
+},
+{
+"qid": "Q19842373",
+"links": 62,
+"tr": "böğürtlen",
+"en": "blackberry",
+"es": "mora",
+"de": "Brombeere",
+"fr": "mûre",
+"uk": "ожина"
+}
+]

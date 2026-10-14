@@ -1,0 +1,398 @@
+{
+ "peaks": [
+  [
+   "Mount Everest",
+   "mountain"
+  ],
+  [
+   "K2",
+   "mountain"
+  ],
+  [
+   "Kangchenjunga",
+   "mountain"
+  ],
+  [
+   "Lhotse",
+   "mountain"
+  ],
+  [
+   "Makalu",
+   "mountain"
+  ],
+  [
+   "Cho Oyu",
+   "mountain"
+  ],
+  [
+   "Dhaulagiri",
+   "mountain"
+  ],
+  [
+   "Manaslu",
+   "mountain"
+  ],
+  [
+   "Nanga Parbat",
+   "mountain"
+  ],
+  [
+   "Annapurna I",
+   "mountain"
+  ]
+ ],
+ "islands": [
+  [
+   "Greenland",
+   "island"
+  ],
+  [
+   "New Guinea",
+   "island"
+  ],
+  [
+   "Borneo",
+   "island"
+  ],
+  [
+   "Madagascar",
+   "island"
+  ],
+  [
+   "Baffin Island",
+   "island"
+  ],
+  [
+   "Sumatra",
+   "island"
+  ],
+  [
+   "Honshu",
+   "island"
+  ],
+  [
+   "Victoria Island",
+   "island"
+  ],
+  [
+   "Great Britain",
+   "island"
+  ],
+  [
+   "Ellesmere Island",
+   "island in"
+  ]
+ ],
+ "lakes": [
+  [
+   "Caspian Sea",
+   "lake"
+  ],
+  [
+   "Lake Superior",
+   "lake"
+  ],
+  [
+   "Lake Victoria",
+   "lake"
+  ],
+  [
+   "Lake Huron",
+   "lake"
+  ],
+  [
+   "Lake Michigan",
+   "lake"
+  ],
+  [
+   "Lake Tanganyika",
+   "lake"
+  ],
+  [
+   "Lake Baikal",
+   "lake"
+  ],
+  [
+   "Great Bear Lake",
+   "lake"
+  ],
+  [
+   "Lake Malawi",
+   "lake"
+  ],
+  [
+   "Great Slave Lake",
+   "lake"
+  ]
+ ],
+ "population": [
+  [
+   "India",
+   "country"
+  ],
+  [
+   "China",
+   "country"
+  ],
+  [
+   "United States of America",
+   "country"
+  ],
+  [
+   "Indonesia",
+   "country"
+  ],
+  [
+   "Pakistan",
+   "country"
+  ],
+  [
+   "Nigeria",
+   "country"
+  ],
+  [
+   "Brazil",
+   "country"
+  ],
+  [
+   "Bangladesh",
+   "country"
+  ],
+  [
+   "Russia",
+   "country"
+  ],
+  [
+   "Mexico",
+   "country"
+  ]
+ ],
+ "area": [
+  [
+   "Russia",
+   "country"
+  ],
+  [
+   "Canada",
+   "country"
+  ],
+  [
+   "United States of America",
+   "country"
+  ],
+  [
+   "China",
+   "country"
+  ],
+  [
+   "Brazil",
+   "country"
+  ],
+  [
+   "Australia",
+   "country"
+  ],
+  [
+   "India",
+   "country"
+  ],
+  [
+   "Argentina",
+   "country"
+  ],
+  [
+   "Kazakhstan",
+   "country"
+  ],
+  [
+   "Algeria",
+   "country"
+  ]
+ ],
+ "cities": [
+  [
+   "Paris",
+   "capital"
+  ],
+  [
+   "Rome",
+   "capital"
+  ],
+  [
+   "Istanbul",
+   "city"
+  ],
+  [
+   "Tokyo",
+   "capital"
+  ],
+  [
+   "New York City",
+   "city"
+  ],
+  [
+   "Barcelona",
+   "city"
+  ],
+  [
+   "London",
+   "capital"
+  ],
+  [
+   "Lisbon",
+   "capital"
+  ],
+  [
+   "Amsterdam",
+   "capital"
+  ],
+  [
+   "Prague",
+   "capital"
+  ],
+  [
+   "Vienna",
+   "capital"
+  ],
+  [
+   "Venice",
+   "city"
+  ],
+  [
+   "Cappadocia",
+   "region"
+  ],
+  [
+   "Santorini",
+   "island"
+  ],
+  [
+   "Kyoto",
+   "city"
+  ]
+ ],
+ "people": [
+  [
+   "Albert Einstein",
+   "physicist"
+  ],
+  [
+   "Leonardo da Vinci",
+   "polymath"
+  ],
+  [
+   "Cleopatra",
+   "queen"
+  ],
+  [
+   "Wolfgang Amadeus Mozart",
+   "composer"
+  ],
+  [
+   "Marie Curie",
+   "physicist"
+  ],
+  [
+   "Frida Kahlo",
+   "painter"
+  ],
+  [
+   "Charlie Chaplin",
+   "actor"
+  ],
+  [
+   "Mustafa Kemal Atatürk",
+   "president"
+  ],
+  [
+   "Audrey Hepburn",
+   "actress"
+  ],
+  [
+   "Freddie Mercury",
+   "singer"
+  ],
+  [
+   "Nikola Tesla",
+   "inventor"
+  ],
+  [
+   "Rumi",
+   "poet"
+  ],
+  [
+   "Pablo Picasso",
+   "painter"
+  ],
+  [
+   "William Shakespeare",
+   "playwright"
+  ],
+  [
+   "Maya Angelou",
+   "poet"
+  ]
+ ],
+ "bands": [
+  [
+   "Queen",
+   "band"
+  ],
+  [
+   "The Beatles",
+   "band"
+  ],
+  [
+   "Pink Floyd",
+   "band"
+  ],
+  [
+   "Coldplay",
+   "band"
+  ],
+  [
+   "Nirvana",
+   "band"
+  ],
+  [
+   "Led Zeppelin",
+   "band"
+  ],
+  [
+   "U2",
+   "band"
+  ],
+  [
+   "Metallica",
+   "band"
+  ],
+  [
+   "The Rolling Stones",
+   "band"
+  ],
+  [
+   "Daft Punk",
+   "duo"
+  ],
+  [
+   "ABBA",
+   "band"
+  ],
+  [
+   "Radiohead",
+   "band"
+  ],
+  [
+   "Red Hot Chili Peppers",
+   "band"
+  ],
+  [
+   "Imagine Dragons",
+   "band"
+  ],
+  [
+   "Maroon 5",
+   "band"
+  ]
+ ]
+}
