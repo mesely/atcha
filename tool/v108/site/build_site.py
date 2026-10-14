@@ -59,6 +59,6 @@ location.replace('{kind}/'+p+'.html');</script><noscript><a href="{kind}/en.html
 wk = OUT / '.well-known'; wk.mkdir(exist_ok=True)
 (wk / 'assetlinks.json').write_text(json.dumps([{'relation': ['delegate_permission/common.handle_all_urls'],
     'target': {'namespace': 'android_app', 'package_name': 'app.atcha.atcha',
-               'sha256_cert_fingerprints': [cfg['release_sha256']]}}], indent=2) + '\n')
+               'sha256_cert_fingerprints': [cfg['release_sha256']] + list(cfg.get('extra_sha256', []))}}], indent=2) + '\n')
 (OUT / '.nojekyll').write_text('')
 print('site built:', sum(1 for _ in OUT.rglob('*.html')), 'pages')
