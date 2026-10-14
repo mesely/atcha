@@ -1395,5 +1395,7 @@
   "authReviewTitle": "Вхід для перевірки магазину",
   "authReviewBody": "Лише для двох демо-акаунтів перевіряльників. Введи парольну фразу для {email}.",
   "authReviewPassphrase": "Парольна фраза для перевірки",
-  "authReviewContinue": "Увійти"
+  "authReviewContinue": "Увійти",
+  "todayQuizTagline": "Маленькі відкриття",
+  "todayGameTagline": "Слухай серце"
 }

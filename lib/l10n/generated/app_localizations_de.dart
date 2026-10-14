@@ -5348,4 +5348,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Anmelden';
+
+  @override
+  String get todayQuizTagline => 'Kleine Entdeckungen';
+
+  @override
+  String get todayGameTagline => 'Hör auf dein Herz';
 }

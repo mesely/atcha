@@ -5325,4 +5325,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Entrar';
+
+  @override
+  String get todayQuizTagline => 'Pequeños descubrimientos';
+
+  @override
+  String get todayGameTagline => 'Sigue tu corazón';
 }

@@ -1437,5 +1437,7 @@
   "authReviewTitle": "Store review sign-in",
   "authReviewBody": "Only for the store reviewers' two demo accounts. Enter the review passphrase for {email}.",
   "authReviewPassphrase": "Review passphrase",
-  "authReviewContinue": "Sign in"
+  "authReviewContinue": "Sign in",
+  "todayQuizTagline": "Little discoveries",
+  "todayGameTagline": "Go with your heart"
 }

@@ -46,14 +46,18 @@ final entitlementRepositoryProvider = Provider<EntitlementRepository>(
 /// Locked UI treats an unknown state as "not locked" rather than flashing
 /// locks it would take back.
 final entitlementProvider = FutureProvider<Entitlement>((ref) async {
-  final session = ref.watch(sessionProvider).value;
-  if (session == null) return Entitlement.free;
+  // Only who the user is and which couple they are in decide this answer:
+  // a refreshed session (a name, a photo, a time zone) must not ask the
+  // server again, least of all while Today is starting.
+  final userId = ref.watch(sessionProvider.select((s) => s.value?.userId));
+  if (userId == null) return Entitlement.free;
   // Depend on couple identity so linking/unlinking refreshes premium state.
-  ref
-    ..watch(sessionProvider.select((s) => s.value?.couple?.id))
-    ..watch(pulseProvider(PulseTopic.access));
+  final coupleId = ref.watch(
+    sessionProvider.select((s) => s.value?.couple?.id),
+  );
+  ref.watch(pulseProvider(PulseTopic.access));
   final prefs = ref.read(cachePreferencesProvider);
-  final cacheKey = 'entitlement:${session.userId}:${session.couple?.id}';
+  final cacheKey = 'entitlement:$userId:$coupleId';
   Entitlement result;
   try {
     result = await ref.watch(entitlementRepositoryProvider).fetch();

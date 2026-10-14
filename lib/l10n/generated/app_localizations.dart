@@ -8489,6 +8489,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Giriş yap'**
   String get authReviewContinue;
+
+  /// No description provided for @todayQuizTagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük keşifler'**
+  String get todayQuizTagline;
+
+  /// No description provided for @todayGameTagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçinden geleni seç'**
+  String get todayGameTagline;
 }
 
 class _AppLocalizationsDelegate

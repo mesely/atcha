@@ -3345,5 +3345,7 @@
     }
   },
   "authReviewPassphrase": "İnceleme parolası",
-  "authReviewContinue": "Giriş yap"
+  "authReviewContinue": "Giriş yap",
+  "todayQuizTagline": "Küçük keşifler",
+  "todayGameTagline": "İçinden geleni seç"
 }

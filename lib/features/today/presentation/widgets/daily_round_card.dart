@@ -46,7 +46,10 @@ class DailyRoundCard extends StatelessWidget {
     final r = round;
     final quiz = r.slot == 'quiz';
     final family = localized(context, r.title);
-    final topic = r.packTitle == null ? null : localized(context, r.packTitle!);
+    final topicName = r.packTitle == null
+        ? ''
+        : localized(context, r.packTitle!).trim();
+    final topic = topicName.isEmpty ? null : topicName;
     final state = r.state;
     final status = switch (state) {
       DailyRoundState.yourTurn when r.myAnswered == 0 => l10n.playStart,
@@ -73,15 +76,17 @@ class DailyRoundCard extends StatelessWidget {
             letterSpacing: 0,
           ),
         ),
-        if (topic != null) ...[
-          const SizedBox(height: 4),
-          Text(
-            quiz
-                ? l10n.todayQuizInvitation(topic)
-                : l10n.todayGameInvitation(topic),
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
-        ],
+        // The topic leads when the server named one; otherwise the card keeps
+        // its second line with the family's own tagline, so it is never bare.
+        const SizedBox(height: 4),
+        Text(
+          topic == null
+              ? (quiz ? l10n.todayQuizTagline : l10n.todayGameTagline)
+              : (quiz
+                    ? l10n.todayQuizInvitation(topic)
+                    : l10n.todayGameInvitation(topic)),
+          style: type.subhead.copyWith(color: colors.textSecondary),
+        ),
       ],
     );
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;

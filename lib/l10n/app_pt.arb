@@ -1395,5 +1395,7 @@
   "authReviewTitle": "Login de revisão da loja",
   "authReviewBody": "Só para as duas contas de demonstração dos revisores. Digite a senha de revisão para {email}.",
   "authReviewPassphrase": "Senha de revisão",
-  "authReviewContinue": "Entrar"
+  "authReviewContinue": "Entrar",
+  "todayQuizTagline": "Pequenas descobertas",
+  "todayGameTagline": "Vá pelo coração"
 }

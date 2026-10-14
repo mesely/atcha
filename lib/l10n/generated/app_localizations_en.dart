@@ -5303,4 +5303,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Sign in';
+
+  @override
+  String get todayQuizTagline => 'Little discoveries';
+
+  @override
+  String get todayGameTagline => 'Go with your heart';
 }
