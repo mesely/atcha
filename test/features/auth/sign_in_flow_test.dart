@@ -66,6 +66,45 @@ void main() {
     expect(find.text('Sana nasıl seslenelim?'), findsOneWidget);
   });
 
+  testWidgets('store review sign-in: a passphrase, never an email code', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 1600);
+    addTearDown(tester.view.reset);
+    final fakes = FlowFakes();
+    fakes.auth.onVerified = () => fakes.sessions.emit(FlowSessions.fresh());
+    final router = await pumpFlowApp(tester, fakes);
+    await tester.tap(find.text('Başla'));
+    await settle(tester);
+    expect(router.state.uri.path, Routes.auth);
+    await tester.enterText(find.byType(TextField), 'inceleme@ornek.com');
+    await tester.pump();
+    final link = find.byKey(const ValueKey('review-signin'));
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.enterText(
+      find.byKey(const ValueKey('review-passphrase')),
+      'wrong',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('review-continue')));
+    await tester.tap(find.byKey(const ValueKey('review-continue')));
+    await settle(tester);
+    expect(fakes.auth.reviewAttempts, [('inceleme@ornek.com', 'wrong')]);
+    expect(fakes.auth.sentTo, isEmpty);
+    expect(router.state.uri.path, Routes.auth);
+    // The right one signs in (the server decides who may).
+    await tester.enterText(
+      find.byKey(const ValueKey('review-passphrase')),
+      'right',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('review-continue')));
+    await tester.tap(find.byKey(const ValueKey('review-continue')));
+    await settle(tester);
+    expect(router.state.uri.path, Routes.onboarding);
+  });
+
   testWidgets('resend waits out the cooldown, then sends again', (
     tester,
   ) async {

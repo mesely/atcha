@@ -26,6 +26,11 @@ abstract interface class AuthRepository {
   /// DEV ONLY ([DevSignIn]): signs a seeded local test account in without
   /// an email code. Throws unless this is a debug build on a local stack.
   Future<void> devSignIn(String email);
+
+  /// The store reviewers' two demo accounts: the server hands out a one-time
+  /// sign-in only for those emails and only with the review passphrase
+  /// (`review-login`). Anyone else is refused.
+  Future<void> reviewSignIn({required String email, required String passphrase});
 }
 
 /// Where OAuth and magic-link flows return to. Must be listed in the
@@ -33,9 +38,10 @@ abstract interface class AuthRepository {
 const authCallbackUrl = 'atcha://auth/callback';
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._auth);
+  SupabaseAuthRepository(this._auth, [this._functions]);
 
   final GoTrueClient _auth;
+  final FunctionsClient? _functions;
 
   @override
   Future<void> sendEmailCode(String email) async {
@@ -83,6 +89,25 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> reviewSignIn({
+    required String email,
+    required String passphrase,
+  }) async {
+    try {
+      final res = await _functions!.invoke(
+        'review-login',
+        body: {'email': email, 'passphrase': passphrase},
+      );
+      final data = res.data;
+      final hash = data is Map ? data['token_hash'] : null;
+      if (hash is! String) throw const AuthFailure(AuthFailureKind.other);
+      await _auth.verifyOTP(type: OtpType.magiclink, tokenHash: hash);
+    } catch (e) {
+      throw mapAuthError(e, verifying: true);
+    }
+  }
+
+  @override
   Future<void> signInWith(SocialProvider provider) async {
     try {
       final launched = await _auth.signInWithOAuth(switch (provider) {
@@ -121,5 +146,8 @@ AppFailure mapAuthError(Object error, {bool verifying = false}) {
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider).auth),
+  (ref) {
+    final client = ref.watch(supabaseClientProvider);
+    return SupabaseAuthRepository(client.auth, client.functions);
+  },
 );

@@ -41,6 +41,8 @@ class SignInScreen extends ConsumerStatefulWidget {
 class _SignInScreenState extends ConsumerState<SignInScreen> {
   final _email = TextEditingController();
   final _focus = FocusNode();
+  final _pass = TextEditingController();
+  bool _reviewOpen = false;
   bool _touched = false;
   bool _sending = false;
   SocialProvider? _socialBusy;
@@ -59,6 +61,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   @override
   void dispose() {
     _email.dispose();
+    _pass.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -236,9 +239,64 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           // Last, so the form and the sign-in options keep the fold.
           const SizedBox(height: AtchaSpace.md),
           const LegalLinks(),
+          // For the store reviewers' demo accounts only (the server decides).
+          AtchaButton.tertiary(
+            key: const ValueKey('review-signin'),
+            label: l10n.authReviewSignIn,
+            compact: true,
+            expand: true,
+            onPressed: _busy
+                ? null
+                : () => setState(() => _reviewOpen = !_reviewOpen),
+          ),
+          if (_reviewOpen) ...[
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.authReviewBody(
+                _valid ? normalizeEmail(_email.text) : l10n.authEmailLabel,
+              ),
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            AtchaTextField(
+              key: const ValueKey('review-passphrase'),
+              controller: _pass,
+              label: l10n.authReviewPassphrase,
+              obscureText: true,
+            ),
+            const SizedBox(height: AtchaSpace.md),
+            AtchaButton.secondary(
+              key: const ValueKey('review-continue'),
+              label: l10n.authReviewContinue,
+              onPressed: _busy || !_valid
+                  ? null
+                  : () => _reviewSignIn(
+                      normalizeEmail(_email.text),
+                      _pass.text,
+                    ),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> _reviewSignIn(String email, String passphrase) async {
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .reviewSignIn(email: email, passphrase: passphrase);
+    } on AppFailure catch (e) {
+      if (mounted) setState(() => _error = e.message(context.l10n));
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
   }
 }
 

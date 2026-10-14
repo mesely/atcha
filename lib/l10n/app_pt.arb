@@ -1390,5 +1390,10 @@
   "premiumFreeMemories": "Memórias e fotos, Neste dia",
   "premiumFreeDays": "Dias importantes e seus planos",
   "premiumFreeUs": "Nosso ano e a Cápsula do tempo",
-  "premiumFreeYou": "Personalização, segurança, configurações da conta e exportar seus dados"
+  "premiumFreeYou": "Personalização, segurança, configurações da conta e exportar seus dados",
+  "authReviewSignIn": "Login de revisão da loja",
+  "authReviewTitle": "Login de revisão da loja",
+  "authReviewBody": "Só para as duas contas de demonstração dos revisores. Digite a senha de revisão para {email}.",
+  "authReviewPassphrase": "Senha de revisão",
+  "authReviewContinue": "Entrar"
 }

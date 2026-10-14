@@ -56,11 +56,11 @@ abstract final class Env {
   /// The legal pages the stores require (hosted on the web).
   static const privacyPolicyUrl = String.fromEnvironment(
     'PRIVACY_POLICY_URL',
-    defaultValue: 'https://atcha.app/privacy',
+    defaultValue: 'https://mesely.github.io/atcha-legal/privacy.html',
   );
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',
-    defaultValue: 'https://atcha.app/terms',
+    defaultValue: 'https://mesely.github.io/atcha-legal/terms.html',
   );
 
   /// Names of the defines that are missing or malformed.

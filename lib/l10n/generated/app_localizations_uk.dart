@@ -5383,4 +5383,21 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Персоналізація, безпека, налаштування акаунта й експорт даних';
+
+  @override
+  String get authReviewSignIn => 'Вхід для перевірки магазину';
+
+  @override
+  String get authReviewTitle => 'Вхід для перевірки магазину';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Лише для двох демо-акаунтів перевіряльників. Введи парольну фразу для $email.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Парольна фраза для перевірки';
+
+  @override
+  String get authReviewContinue => 'Увійти';
 }
