@@ -1390,5 +1390,10 @@
   "premiumFreeMemories": "Souvenirs et photos, Il y a un an",
   "premiumFreeDays": "Jours importants et vos plans",
   "premiumFreeUs": "Notre année et la Capsule temporelle",
-  "premiumFreeYou": "Personnalisation, sécurité, réglages du compte et export de tes données"
+  "premiumFreeYou": "Personnalisation, sécurité, réglages du compte et export de tes données",
+  "authReviewSignIn": "Connexion pour l’examen du magasin",
+  "authReviewTitle": "Connexion pour l’examen du magasin",
+  "authReviewBody": "Réservé aux deux comptes de démonstration des examinateurs. Saisis la phrase secrète d’examen pour {email}.",
+  "authReviewPassphrase": "Phrase secrète d’examen",
+  "authReviewContinue": "Se connecter"
 }

@@ -5330,4 +5330,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Personnalisation, sécurité, réglages du compte et export de tes données';
+
+  @override
+  String get authReviewSignIn => 'Connexion pour l’examen du magasin';
+
+  @override
+  String get authReviewTitle => 'Connexion pour l’examen du magasin';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Réservé aux deux comptes de démonstration des examinateurs. Saisis la phrase secrète d’examen pour $email.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Phrase secrète d’examen';
+
+  @override
+  String get authReviewContinue => 'Se connecter';
 }

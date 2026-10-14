@@ -3333,5 +3333,17 @@
   "premiumFreeMemories": "Anılar ve fotoğraflar, Geçen yıl bugün",
   "premiumFreeDays": "Önemli günler ve planlarınız",
   "premiumFreeUs": "Bizim yılımız ve Zaman kapsülü",
-  "premiumFreeYou": "Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma"
+  "premiumFreeYou": "Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma",
+  "authReviewSignIn": "Mağaza incelemesi girişi",
+  "authReviewTitle": "Mağaza incelemesi girişi",
+  "authReviewBody": "Yalnızca mağaza inceleyicilerinin iki demo hesabı içindir. {email} için inceleme parolasını gir.",
+  "@authReviewBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authReviewPassphrase": "İnceleme parolası",
+  "authReviewContinue": "Giriş yap"
 }

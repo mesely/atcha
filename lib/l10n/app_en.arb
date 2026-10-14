@@ -1432,5 +1432,10 @@
   "premiumFreeMemories": "Memories and photos, On this day",
   "premiumFreeDays": "Important days and your plans",
   "premiumFreeUs": "Our year and the Time capsule",
-  "premiumFreeYou": "Personalization, safety, account settings and exporting your data"
+  "premiumFreeYou": "Personalization, safety, account settings and exporting your data",
+  "authReviewSignIn": "Store review sign-in",
+  "authReviewTitle": "Store review sign-in",
+  "authReviewBody": "Only for the store reviewers' two demo accounts. Enter the review passphrase for {email}.",
+  "authReviewPassphrase": "Review passphrase",
+  "authReviewContinue": "Sign in"
 }

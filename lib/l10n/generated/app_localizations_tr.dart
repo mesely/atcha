@@ -5146,4 +5146,21 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma';
+
+  @override
+  String get authReviewSignIn => 'Mağaza incelemesi girişi';
+
+  @override
+  String get authReviewTitle => 'Mağaza incelemesi girişi';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Yalnızca mağaza inceleyicilerinin iki demo hesabı içindir. $email için inceleme parolasını gir.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'İnceleme parolası';
+
+  @override
+  String get authReviewContinue => 'Giriş yap';
 }

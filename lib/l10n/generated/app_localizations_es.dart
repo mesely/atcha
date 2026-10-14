@@ -5308,4 +5308,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Personalización, seguridad, ajustes de cuenta y exportar tus datos';
+
+  @override
+  String get authReviewSignIn => 'Acceso de revisión de la tienda';
+
+  @override
+  String get authReviewTitle => 'Acceso de revisión de la tienda';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Solo para las dos cuentas de demostración de los revisores. Introduce la contraseña de revisión para $email.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Contraseña de revisión';
+
+  @override
+  String get authReviewContinue => 'Entrar';
 }

@@ -5321,6 +5321,23 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Personalização, segurança, configurações da conta e exportar seus dados';
+
+  @override
+  String get authReviewSignIn => 'Login de revisão da loja';
+
+  @override
+  String get authReviewTitle => 'Login de revisão da loja';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Só para as duas contas de demonstração dos revisores. Digite a senha de revisão para $email.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Senha de revisão';
+
+  @override
+  String get authReviewContinue => 'Entrar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

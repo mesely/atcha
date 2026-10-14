@@ -8459,6 +8459,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kişiselleştirme, güvenlik, hesap ayarları ve verilerini dışa aktarma'**
   String get premiumFreeYou;
+
+  /// No description provided for @authReviewSignIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza incelemesi girişi'**
+  String get authReviewSignIn;
+
+  /// No description provided for @authReviewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza incelemesi girişi'**
+  String get authReviewTitle;
+
+  /// No description provided for @authReviewBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca mağaza inceleyicilerinin iki demo hesabı içindir. {email} için inceleme parolasını gir.'**
+  String authReviewBody(String email);
+
+  /// No description provided for @authReviewPassphrase.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnceleme parolası'**
+  String get authReviewPassphrase;
+
+  /// No description provided for @authReviewContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş yap'**
+  String get authReviewContinue;
 }
 
 class _AppLocalizationsDelegate

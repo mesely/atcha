@@ -5286,4 +5286,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Personalization, safety, account settings and exporting your data';
+
+  @override
+  String get authReviewSignIn => 'Store review sign-in';
+
+  @override
+  String get authReviewTitle => 'Store review sign-in';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Only for the store reviewers\' two demo accounts. Enter the review passphrase for $email.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Review passphrase';
+
+  @override
+  String get authReviewContinue => 'Sign in';
 }

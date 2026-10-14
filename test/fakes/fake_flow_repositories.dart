@@ -55,6 +55,22 @@ class FakeAuthRepository implements AuthRepository {
     socialAttempts.add(provider);
   }
 
+  /// (email, passphrase) pairs tried through the review sign-in.
+  final reviewAttempts = <(String, String)>[];
+  String reviewPassphrase = 'right';
+
+  @override
+  Future<void> reviewSignIn({
+    required String email,
+    required String passphrase,
+  }) async {
+    reviewAttempts.add((email, passphrase));
+    if (passphrase != reviewPassphrase) {
+      throw const AuthFailure(AuthFailureKind.invalidCredentials);
+    }
+    onVerified?.call();
+  }
+
   /// Emails signed in through the dev shortcut.
   final devSignIns = <String>[];
 

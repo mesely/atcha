@@ -5331,4 +5331,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get premiumFreeYou =>
       'Personalisierung, Sicherheit, Kontoeinstellungen und Datenexport';
+
+  @override
+  String get authReviewSignIn => 'Anmeldung für Store-Prüfer';
+
+  @override
+  String get authReviewTitle => 'Anmeldung für Store-Prüfer';
+
+  @override
+  String authReviewBody(String email) {
+    return 'Nur für die beiden Demokonten der Store-Prüfer. Gib die Prüf-Passphrase für $email ein.';
+  }
+
+  @override
+  String get authReviewPassphrase => 'Prüf-Passphrase';
+
+  @override
+  String get authReviewContinue => 'Anmelden';
 }

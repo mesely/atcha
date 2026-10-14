@@ -1390,5 +1390,10 @@
   "premiumFreeMemories": "Erinnerungen und Fotos, An diesem Tag",
   "premiumFreeDays": "Wichtige Tage und eure Pläne",
   "premiumFreeUs": "Unser Jahr und die Zeitkapsel",
-  "premiumFreeYou": "Personalisierung, Sicherheit, Kontoeinstellungen und Datenexport"
+  "premiumFreeYou": "Personalisierung, Sicherheit, Kontoeinstellungen und Datenexport",
+  "authReviewSignIn": "Anmeldung für Store-Prüfer",
+  "authReviewTitle": "Anmeldung für Store-Prüfer",
+  "authReviewBody": "Nur für die beiden Demokonten der Store-Prüfer. Gib die Prüf-Passphrase für {email} ein.",
+  "authReviewPassphrase": "Prüf-Passphrase",
+  "authReviewContinue": "Anmelden"
 }

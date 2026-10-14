@@ -122,3 +122,7 @@ verify_jwt = false
 
 [functions.weekly-semantics]
 verify_jwt = false
+
+# Store reviewers' two demo accounts only (REVIEW_ACCOUNTS + REVIEW_PASSPHRASE_SHA256 secrets).
+[functions.review-login]
+verify_jwt = false
