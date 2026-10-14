@@ -52,7 +52,8 @@ and a profile `PATCH` (time zone). Two of them were pure repeats:
    (`widget_sync.dart`): the week's numbers only matter to the home-screen
    snapshot, so the listener attaches after the 8-second quiet period that
    already guards drawing. Today's request goes first; `weekly_overview` drops
-   from 3 requests to 1 at start (Biz still reads it itself when opened).
+   from 3 requests to 0 in the first 8 seconds (Biz still reads it itself when
+   opened).
 3. **Bugün round cards never leave their second line bare** and the summary line
    has a fallback (cosmetic, but it removes a layout jump when a round could not
    be prepared).
@@ -60,9 +61,9 @@ and a profile `PATCH` (time zone). Two of them were pure repeats:
 Evidence for 1 and 2: `test/features/home_widget/startup_requests_test.dart`
 counts the requests. On the 1.0.7 code it fails (`my_entitlement` 2 instead of 1
 after a session refresh; `weekly_overview` 1 instead of 0 while starting); on the
-1.0.8 code it passes. Expected at start: 15 requests → 12 (`my_entitlement` 2→1,
-`weekly_overview` 3→1 inside the first seconds, the third being Today's payload
-change which now lands after the quiet period).
+1.0.8 code it passes. Expected at start: 15 requests → 11 in the first 8 seconds (`my_entitlement` 2→1;
+`weekly_overview` 3→0, then one request once the quiet period ends, unless Biz is
+opened first).
 
 ## Conversation history (`discussion_history`, reference 139 – 171 ms in production)
 
