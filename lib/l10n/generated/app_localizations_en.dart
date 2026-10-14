@@ -5248,4 +5248,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Closeness pack (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Gentle questions about desire and closeness. It appears only if you both turn it on; you never see the other\'s choice.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'Your side is on. The pack appears once your partner turns it on too.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'You\'ve both turned it on. The pack shows in Explore and Today; switch it off and it goes at once.';
 }

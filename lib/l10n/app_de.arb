@@ -1379,5 +1379,9 @@
   "yearToCapsule": "Eine Kapsel für nächstes Jahr hinterlassen",
   "bizYearTitle": "Unser Jahr",
   "bizYearDetail": "Euer Rückblick auf {year} ist da",
-  "settingsVersion": "Atcha HS {version}"
+  "settingsVersion": "Atcha HS {version}",
+  "settingsIntimate": "Nähe-Paket (18+)",
+  "settingsIntimateDetail": "Behutsame Fragen zu Verlangen und Nähe. Es erscheint nur, wenn ihr beide es einschaltet; die Wahl des anderen siehst du nie.",
+  "settingsIntimateWaiting": "Deine Seite ist an. Das Paket erscheint, sobald auch dein Partner es einschaltet.",
+  "settingsIntimateMutual": "Ihr habt es beide eingeschaltet. Das Paket erscheint in Entdecken und Heute; schaltest du es aus, verschwindet es sofort."
 }

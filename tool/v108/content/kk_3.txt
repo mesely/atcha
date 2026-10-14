@@ -63,15 +63,6 @@ de: Offen über Geld zu sprechen fällt uns leicht.
 fr: Parler ouvertement d’argent est naturel pour nous.
 uk: Відкрито говорити про гроші нам легко.
 
-# v108_kk_para_hayat_02 para_hayat kac_kalp
-tr: Büyük bir harcamadan önce birbirimize sormak gerekir.
-en: We should check with each other before a big purchase.
-es: Deberíamos consultarnos antes de una compra grande.
-pt-BR: A gente deve combinar antes de uma compra grande.
-de: Vor einer größeren Anschaffung sollten wir uns absprechen.
-fr: On devrait en parler avant un gros achat.
-uk: Перед великою покупкою нам варто порадитися одне з одним.
-
 # v108_kk_para_hayat_03 para_hayat kac_kalp
 tr: Birikim yapma konusunda aynı hedeflere sahibiz.
 en: We share the same goals when it comes to saving.

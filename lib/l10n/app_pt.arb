@@ -1379,5 +1379,9 @@
   "yearToCapsule": "Deixar uma cápsula para o ano que vem",
   "bizYearTitle": "Nosso ano",
   "bizYearDetail": "O resumo de {year} já está pronto",
-  "settingsVersion": "Atcha HS {version}"
+  "settingsVersion": "Atcha HS {version}",
+  "settingsIntimate": "Pacote de intimidade (18+)",
+  "settingsIntimateDetail": "Perguntas delicadas sobre desejo e intimidade. Aparece só se os dois ativarem; você nunca vê a escolha do outro.",
+  "settingsIntimateWaiting": "O seu lado está ativado. O pacote aparece quando seu parceiro também ativar.",
+  "settingsIntimateMutual": "Os dois ativaram. O pacote aparece em Explorar e Hoje; se você desativar, some na hora."
 }

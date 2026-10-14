@@ -18,15 +18,6 @@ de: Wer von uns redet bei Familientreffen mehr?
 fr: Lequel de nous parle le plus aux réunions de famille ?
 uk: Хто з нас більше говорить на сімейних зустрічах?
 
-# v108_who_aile_03 aile who_more
-tr: Hangimiz aile fotoğraflarında gözleri kapalı çıkar?
-en: Which of us is more likely to have their eyes closed in family photos?
-es: ¿A quién de los dos le suelen salir los ojos cerrados en las fotos familiares?
-pt-BR: Quem de nós costuma sair de olhos fechados nas fotos de família?
-de: Wer von uns hat auf Familienfotos öfter die Augen zu?
-fr: Lequel de nous a le plus souvent les yeux fermés sur les photos de famille ?
-uk: У кого з нас частіше заплющені очі на сімейних фото?
-
 # v108_who_aile_04 aile who_more
 tr: Hangimiz aile büyüklerinin hikâyelerini daha çok dinlemeyi sever?
 en: Which of us enjoys listening to the older relatives' stories more?
@@ -233,15 +224,6 @@ pt-BR: Quem de nós fica mais animado se arrumando pra um encontro?
 de: Wer von uns freut sich beim Fertigmachen fürs Date mehr?
 fr: Lequel de nous s’emballe le plus en se préparant pour un rendez-vous ?
 uk: Хто з нас більше хвилюється, збираючись на побачення?
-
-# v108_who_flortoz_02 flortoz who_more tone=flirty
-tr: Hangimiz bakışlarıyla daha çok şey anlatır?
-en: Which of us says more with a glance?
-es: ¿Quién de los dos dice más con una mirada?
-pt-BR: Quem de nós diz mais com um olhar?
-de: Wer von uns sagt mehr mit einem Blick?
-fr: Lequel de nous en dit le plus d’un seul regard ?
-uk: Хто з нас більше каже одним поглядом?
 
 # v108_who_flortoz_03 flortoz who_more tone=flirty
 tr: Hangimiz ilk adımı atmaya daha cesurdur?

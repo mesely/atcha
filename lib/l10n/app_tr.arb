@@ -3322,5 +3322,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsIntimate": "Yakınlık paketi (18+)",
+  "settingsIntimateDetail": "Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.",
+  "settingsIntimateWaiting": "Senin tarafın açık. Paket, partnerin de açtığında görünür.",
+  "settingsIntimateMutual": "İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar."
 }

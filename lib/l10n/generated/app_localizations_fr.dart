@@ -5291,4 +5291,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Pack intimité (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Des questions délicates sur le désir et l’intimité. Il n’apparaît que si vous l’activez tous les deux ; tu ne vois jamais le choix de l’autre.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'Ton côté est activé. Le pack apparaît quand ton partenaire l’active aussi.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'Vous l’avez activé tous les deux. Le pack apparaît dans Explorer et Aujourd’hui ; désactive-le et il disparaît aussitôt.';
 }

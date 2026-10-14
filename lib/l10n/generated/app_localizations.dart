@@ -8393,6 +8393,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Atcha HS {version}'**
   String settingsVersion(String version);
+
+  /// No description provided for @settingsIntimate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlık paketi (18+)'**
+  String get settingsIntimate;
+
+  /// No description provided for @settingsIntimateDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.'**
+  String get settingsIntimateDetail;
+
+  /// No description provided for @settingsIntimateWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın açık. Paket, partnerin de açtığında görünür.'**
+  String get settingsIntimateWaiting;
+
+  /// No description provided for @settingsIntimateMutual.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.'**
+  String get settingsIntimateMutual;
 }
 
 class _AppLocalizationsDelegate

@@ -1379,5 +1379,9 @@
   "yearToCapsule": "Залишити капсулу на наступний рік",
   "bizYearTitle": "Наш рік",
   "bizYearDetail": "Підсумок {year} готовий",
-  "settingsVersion": "Atcha HS {version}"
+  "settingsVersion": "Atcha HS {version}",
+  "settingsIntimate": "Пакет «Близькість» (18+)",
+  "settingsIntimateDetail": "Дбайливі запитання про бажання й близькість. З’являється лише якщо ви обоє це ввімкнули; вибору іншого ти не бачиш.",
+  "settingsIntimateWaiting": "Твій бік увімкнено. Пакет з’явиться, коли партнер теж його ввімкне.",
+  "settingsIntimateMutual": "Ви обоє це ввімкнули. Пакет з’являється в «Відкрити» та «Сьогодні»; вимкни — і він одразу зникне."
 }

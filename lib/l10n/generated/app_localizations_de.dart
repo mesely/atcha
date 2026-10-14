@@ -5293,4 +5293,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Nähe-Paket (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Behutsame Fragen zu Verlangen und Nähe. Es erscheint nur, wenn ihr beide es einschaltet; die Wahl des anderen siehst du nie.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'Deine Seite ist an. Das Paket erscheint, sobald auch dein Partner es einschaltet.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'Ihr habt es beide eingeschaltet. Das Paket erscheint in Entdecken und Heute; schaltest du es aus, verschwindet es sofort.';
 }

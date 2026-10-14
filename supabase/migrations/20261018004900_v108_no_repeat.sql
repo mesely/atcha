@@ -46,6 +46,7 @@ AS $function$
     where q.is_active and p.is_active and q.game_type_id is null and q.daily_rank is not null
       and public.content_fits(q.locales, ctx.langs) and public.content_fits(p.locales, ctx.langs)
       and (not p.is_premium or public.couple_is_premium(p_couple))
+      and (not p.requires_intimate or public.couple_allows_intimate(p_couple))
       and (q.tone <> 'flirty' or public.couple_allows_flirty(p_couple))
       and (coalesce(q.presentation, 'question'::presentation_kind) <> 'tiny_challenge' or ctx.status = 'active')
       -- A question the couple skipped or marked "not for us" does not come back.
@@ -126,6 +127,7 @@ begin
       where q.game_type_id = g.id and q.is_active and p.is_active
         and public.content_fits(q.locales, v_langs) and public.content_fits(p.locales, v_langs)
         and (not p.is_premium or v_premium)
+        and (not p.requires_intimate or public.couple_allows_intimate(p_couple))
         and ((q.tone <> 'flirty' and p.tone <> 'flirty') or v_flirty)
       group by q.pack_id
       having count(*) filter (where q.risk is distinct from 'R2')
@@ -226,6 +228,7 @@ begin
       where q.is_active and p.is_active and q.game_type_id = v_game.id
         and public.content_fits(q.locales, v_langs) and public.content_fits(p.locales, v_langs)
         and (not p.is_premium or v_premium)
+        and (not p.requires_intimate or public.couple_allows_intimate(p_couple))
         and ((q.tone <> 'flirty' and p.tone <> 'flirty') or v_flirty)
     )
     select e.pack_id into v_pack
@@ -304,6 +307,9 @@ begin
     if v_pack.tone = 'flirty' and not public.couple_allows_flirty(v_couple) then
       raise exception 'tone_not_enabled' using errcode = 'P0001';
     end if;
+    if v_pack.requires_intimate and not public.couple_allows_intimate(v_couple) then
+      raise exception 'tone_not_enabled' using errcode = 'P0001';
+    end if;
   end if;
   if not v_premium and (
     select count(*) from activities
@@ -331,6 +337,7 @@ begin
         and (p_pack is null or q.pack_id = p_pack)
         and public.content_fits(q.locales, v_langs) and public.content_fits(p.locales, v_langs)
         and (not p.is_premium or v_premium)
+        and (not p.requires_intimate or public.couple_allows_intimate(v_couple))
         and (q.tone <> 'flirty' or public.couple_allows_flirty(v_couple))
     ) r
     where r.risk is distinct from 'R2' or r.nth = 1
@@ -346,6 +353,114 @@ begin
   end if;
   perform public.notify_partner('game_started', (select id from activity_items where activity_id = v_activity and position = 0));
   return v_activity;
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.pack_catalog()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_couple uuid := public.my_couple_id();
+  v_premium boolean;
+  v_flirty boolean;
+  v_intimate boolean;
+  v_langs text[];
+begin
+  if auth.uid() is null then
+    raise exception 'not_authenticated' using errcode = '28000';
+  end if;
+  v_premium := coalesce(public.couple_is_premium(v_couple), false);
+  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);
+  v_intimate := v_couple is not null and public.couple_allows_intimate(v_couple);
+  v_langs := case when v_couple is null then array[public.my_language()] else public.couple_languages(v_couple) end;
+  return jsonb_build_object(
+    'is_premium', v_premium,
+    'packs', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'id', p.id, 'title', p.title, 'description', p.description, 'tone', p.tone,
+        'is_premium', p.is_premium, 'locked', public.couple_access(v_couple) = 'free' or (p.is_premium and not v_premium), 'art', p.art,
+        'question_count', x.questions, 'guide_count', x.guides, 'games', x.games
+      ) order by case when v_premium then public.preference_affinity(v_couple, p.id) else 0 end desc, p.sort_order, p.id), '[]'::jsonb)
+      from content_packs p
+      cross join lateral (
+        select
+          (select count(*) from questions q join game_types g on g.id = q.game_type_id
+            where q.pack_id = p.id and q.is_active and g.is_active and (q.tone <> 'flirty' or v_flirty)
+              and public.content_fits(q.locales, v_langs)) as questions,
+          (select count(*) from guides gd
+            where gd.pack_id = p.id and gd.is_active and (gd.tone <> 'flirty' or v_flirty)
+              and public.content_fits(gd.locales, v_langs)) as guides,
+          (select coalesce(jsonb_agg(jsonb_build_object(
+              'id', g.id, 'title', g.title, 'mode', g.mode, 'round_size', g.round_size,
+              'question_count', n.n, 'full_round', n.n >= g.round_size
+            ) order by g.sort_order, g.id), '[]'::jsonb)
+            from game_types g
+            cross join lateral (
+              select count(*) as n from questions q
+              where q.pack_id = p.id and q.game_type_id = g.id and q.is_active and (q.tone <> 'flirty' or v_flirty)
+                and public.content_fits(q.locales, v_langs)
+            ) n
+            where g.is_active and n.n > 0) as games
+      ) x
+      where p.is_active and (p.tone <> 'flirty' or v_flirty) and (not p.requires_intimate or v_intimate) and public.content_fits(p.locales, v_langs)
+        and (x.questions > 0 or x.guides > 0)
+    )
+  );
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.play_catalog()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_couple uuid := public.my_couple_id();
+  v_premium boolean;
+  v_flirty boolean;
+  v_intimate boolean;
+  v_langs text[];
+begin
+  if auth.uid() is null then
+    raise exception 'not_authenticated' using errcode = '28000';
+  end if;
+  v_premium := coalesce(public.couple_is_premium(v_couple), false);
+  v_flirty := v_couple is not null and public.couple_allows_flirty(v_couple);
+  v_intimate := v_couple is not null and public.couple_allows_intimate(v_couple);
+  v_langs := case when v_couple is null then array[public.my_language()] else public.couple_languages(v_couple) end;
+  return jsonb_build_object(
+    'is_premium', v_premium,
+    'free_games_per_day', public.free_games_per_day(),
+    'games', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'id', g.id, 'title', g.title, 'subtitle', g.subtitle, 'mode', g.mode,
+        'round_size', g.round_size, 'category', g.category,
+        'packs', (
+          select coalesce(jsonb_agg(jsonb_build_object(
+            'id', p.id, 'title', p.title, 'description', p.description, 'tone', p.tone,
+            'is_premium', p.is_premium, 'locked', p.is_premium and not v_premium,
+            'question_count', x.n
+          ) order by p.sort_order, p.id), '[]'::jsonb)
+          from content_packs p
+          join lateral (
+            select count(*) as n from questions q
+            where q.pack_id = p.id and q.game_type_id = g.id and q.is_active
+              and public.content_fits(q.locales, v_langs)
+          ) x on x.n > 0
+          where p.is_active and (p.tone <> 'flirty' or v_flirty) and (not p.requires_intimate or v_intimate) and public.content_fits(p.locales, v_langs)
+        )
+      ) order by g.sort_order, g.id), '[]'::jsonb)
+      from game_types g where g.is_active
+    ),
+    'date_ideas', jsonb_build_object(
+      'available', (select count(*) from date_ideas d where d.is_active and (not d.is_premium or v_premium)
+                     and public.content_fits(d.locales, v_langs)),
+      'locked', (select count(*) from date_ideas d where d.is_active and d.is_premium and not v_premium
+                  and public.content_fits(d.locales, v_langs))
+    )
+  );
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.duel_week_topic(p_couple uuid, p_week date)

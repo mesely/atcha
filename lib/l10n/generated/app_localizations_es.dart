@@ -5269,4 +5269,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Atcha HS $version';
   }
+
+  @override
+  String get settingsIntimate => 'Pack de cercanía (18+)';
+
+  @override
+  String get settingsIntimateDetail =>
+      'Preguntas delicadas sobre deseo y cercanía. Aparece solo si los dos lo activan; nunca ves la elección del otro.';
+
+  @override
+  String get settingsIntimateWaiting =>
+      'Tu parte está activada. El pack aparece cuando tu pareja también lo active.';
+
+  @override
+  String get settingsIntimateMutual =>
+      'Los dos lo activaron. El pack aparece en Explorar y Hoy; si lo desactivas, desaparece al instante.';
 }
