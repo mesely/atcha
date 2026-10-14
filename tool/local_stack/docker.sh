@@ -37,7 +37,12 @@ mkdir -p "$STATE/mail"
 cp -R "$ROOT/supabase/migrations" "$ROOT/supabase/functions" "$ROOT/supabase/templates" "$PROJECT/supabase/"
 # Local/hosted credentials must never be inherited by verification functions.
 rm -f "$PROJECT/supabase/functions"/.env*
-cp "$ROOT/supabase/seed.sql" "$PROJECT/supabase/seed.sql"
+# The catalog seed (packs, game types) must exist before the 1.0.5 content
+# migrations insert questions that reference it (questions_pack_id_fkey), as
+# in production and in the PGlite chain: ship it as an early migration and
+# keep an empty seed.sql.
+cp "$ROOT/supabase/seed.sql" "$PROJECT/supabase/migrations/20261012003000_catalog_seed.sql"
+: >"$PROJECT/supabase/seed.sql"
 node "$HERE/docker_config.mjs" "$ROOT/supabase/config.toml" "$PROJECT/supabase/config.toml"
 
 node --input-type=module - "$HERE" "$STATE" <<'JS'
