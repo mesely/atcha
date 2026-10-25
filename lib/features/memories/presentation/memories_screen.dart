@@ -100,8 +100,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     final List<Widget> slivers;
     if (memories == null) {
       slivers = [
-        SliverToBoxAdapter(child: _Header(people: people)),
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.x2l)),
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
         SliverToBoxAdapter(
           child: async.hasError && !async.isLoading
               ? ErrorState(
@@ -125,9 +124,6 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       final rewind = rewindYears(start, ref.read(clockProvider)());
       final rewindAlbum = rewind == null ? null : MemoryAlbum.year(rewind);
       slivers = [
-        SliverToBoxAdapter(
-          child: _Header(people: people, memories: memories, onAdd: add),
-        ),
         if (rewindAlbum != null)
           SliverToBoxAdapter(
             child: Padding(
@@ -144,21 +140,37 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
           ),
         const SliverToBoxAdapter(child: MemoryResurfacing()),
         const SliverToBoxAdapter(child: PastPlansPrompt()),
-        if (albums.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
+        SliverToBoxAdapter(
+          child: MemoryAlbumsShelf(
+            albums: albums,
+            counts: {
+              for (final a in albums)
+                a: memories.where((m) => a.contains(m, start)).length,
+            },
+            selected: album,
+            onSelect: (a) => setState(() => _album = a),
+            // The gallery starts right under: adding is a round button on
+            // the chip row, never a header that pushes the photos down.
+            trailing: AtchaIconButton(
+              icon: AtchaIcons.add,
+              semanticLabel: l10n.memoriesAdd,
+              style: AtchaIconButtonStyle.glass,
+              onPressed: add,
+            ),
+          ),
+        ),
+        // The idea card is for a thin archive; once there is a gallery the
+        // photos come first.
+        if (memories.length < 6) ...[
+          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
           SliverToBoxAdapter(
-            child: MemoryAlbumsShelf(
-              albums: albums,
-              counts: {
-                for (final a in albums)
-                  a: memories.where((m) => a.contains(m, start)).length,
-              },
-              selected: album,
-              onSelect: (a) => setState(() => _album = a),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+              child: _PromptCard(onAdd: add),
             ),
           ),
         ],
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.xl)),
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.lg)),
         _Gallery(
           // An album shows its memories only (no learned-day cards).
           memories: album == null
@@ -354,95 +366,6 @@ class _Gallery extends StatelessWidget {
   }
 }
 
-/// "Anılarınız", the count of memories and photos, and the two of you.
-class _Header extends StatelessWidget {
-  const _Header({required this.people, this.memories, this.onAdd});
-
-  final MemoryPeople people;
-  final List<Memory>? memories;
-
-  /// "Anı ekle" lives here, in the header, never floating over the photos.
-  final VoidCallback? onAdd;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final title = Semantics(
-      header: true,
-      child: LayoutBuilder(
-        builder: (context, constraints) => Text(
-          l10n.memoriesTitle,
-          style: type.pageTitle.copyWith(color: colors.textPrimary),
-          textScaler: AtchaType.wordSafeDisplayScaler(
-            context,
-            text: l10n.memoriesTitle,
-            style: type.pageTitle,
-            maxWidth: constraints.maxWidth,
-          ),
-        ),
-      ),
-    );
-    // The Biz tab's memories art lives here now, beside the title.
-    const art = ExcludeSemantics(
-      child: SizedBox(
-        width: 88,
-        height: 80,
-        child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 80),
-      ),
-    );
-    final facts = <Widget>[
-      Row(
-        children: [
-          Icon(
-            AtchaIcons.lock,
-            size: AtchaIcons.scaled(context, 14),
-            color: colors.textTertiary,
-          ),
-          const SizedBox(width: AtchaSpace.xs),
-          Flexible(
-            child: Text(
-              l10n.memoriesOnlyYou,
-              style: type.caption.copyWith(color: colors.textTertiary),
-            ),
-          ),
-        ],
-      ),
-    ];
-    // At large text the words take the full width (a title never breaks
-    // inside a word) and the picture steps aside.
-    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    title,
-                    const SizedBox(height: AtchaSpace.sm),
-                    ...facts,
-                  ],
-                ),
-              ),
-              if (!stacked) ...[const SizedBox(width: AtchaSpace.md), art],
-            ],
-          ),
-          if (onAdd != null) ...[
-            const SizedBox(height: AtchaSpace.lg),
-            _PromptCard(onAdd: onAdd!),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 /// An idea for what to add next, in a card: the picture, one line (a
 /// different idea each hour), a link to add it, and a quiet way to put it
 /// away for today (it comes back tomorrow; adding is always one tap on the
@@ -491,21 +414,30 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
     final colors = context.colors;
     final type = context.type;
     if (_isAway()) {
-      return Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: AtchaPillButton(
-          label: l10n.memoriesAdd,
-          icon: AtchaIcons.add,
-          onPressed: widget.onAdd,
+      // Adding stays one tap away on the round button beside the title.
+      return AtchaPressable(
+        onPressed: widget.onAdd,
+        semanticLabel: l10n.memoriesAdd,
+        excludeChildSemantics: true,
+        builder: (context, state) => Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.memoriesAdd,
+            style: type.buttonSmall.copyWith(
+              color: colors.textSecondary,
+              decoration: TextDecoration.underline,
+              decorationColor: colors.rose,
+            ),
+          ),
         ),
       );
     }
     return Container(
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.md,
-        AtchaSpace.md,
-        AtchaSpace.xs,
-        AtchaSpace.md,
+        AtchaSpace.sm,
+        AtchaSpace.xxs,
+        AtchaSpace.sm,
       ),
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.lgAll,
@@ -523,46 +455,34 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
         children: [
           const ExcludeSemantics(
             child: SizedBox(
-              width: 68,
-              height: 60,
-              child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 60),
+              width: 44,
+              height: 40,
+              child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 40),
             ),
           ),
           const SizedBox(width: AtchaSpace.md),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+            child: AtchaPressable(
+              onPressed: widget.onAdd,
+              semanticLabel:
+                  '${memorySuggestion(Localizations.localeOf(context).languageCode, DateTime.now())} ${l10n.memoriesAdd}',
+              excludeChildSemantics: true,
+              builder: (context, state) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
+                child: Text(
                   memorySuggestion(
                     Localizations.localeOf(context).languageCode,
                     DateTime.now(),
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: type.question.copyWith(
-                    fontSize: 17,
-                    height: 1.25,
+                    fontSize: 16,
+                    height: 1.22,
                     color: colors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: AtchaSpace.xs),
-                AtchaPressable(
-                  onPressed: widget.onAdd,
-                  semanticLabel: l10n.memoriesAdd,
-                  excludeChildSemantics: true,
-                  builder: (context, state) => Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    widthFactor: 1,
-                    child: Text(
-                      l10n.memoriesAdd,
-                      style: type.buttonSmall.copyWith(
-                        color: colors.textPrimary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: colors.rose,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           AtchaIconButton(

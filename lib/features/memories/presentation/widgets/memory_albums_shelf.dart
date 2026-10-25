@@ -27,7 +27,11 @@ class MemoryAlbumsShelf extends StatelessWidget {
     required this.counts,
     required this.selected,
     required this.onSelect,
+    this.trailing,
   });
+
+  /// A round action at the end of the row (the add button).
+  final Widget? trailing;
 
   final List<MemoryAlbum> albums;
   final Map<MemoryAlbum, int> counts;
@@ -35,42 +39,39 @@ class MemoryAlbumsShelf extends StatelessWidget {
   final ValueChanged<MemoryAlbum?> onSelect;
 
   @override
-  Widget build(BuildContext c) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget build(BuildContext c) => Row(
     children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-        child: Semantics(
-          header: true,
-          child: Text(
-            c.l10n.albumsTitle,
-            style: c.type.subhead.copyWith(color: c.colors.textTertiary),
+      Expanded(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+          child: Row(
+            children: [
+              if (albums.isNotEmpty) ...[
+                AtchaChip(
+                  label: c.l10n.albumAll,
+                  selected: selected == null,
+                  onPressed: () => onSelect(null),
+                ),
+                for (final album in albums) ...[
+                  const SizedBox(width: AtchaSpace.sm),
+                  AtchaChip(
+                    label: albumLabel(c, album),
+                    count: counts[album],
+                    selected: selected == album,
+                    onPressed: () => onSelect(selected == album ? null : album),
+                  ),
+                ],
+              ],
+            ],
           ),
         ),
       ),
-      const SizedBox(height: AtchaSpace.sm),
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-        child: Row(
-          children: [
-            AtchaChip(
-              label: c.l10n.albumAll,
-              selected: selected == null,
-              onPressed: () => onSelect(null),
-            ),
-            for (final album in albums) ...[
-              const SizedBox(width: AtchaSpace.sm),
-              AtchaChip(
-                label: albumLabel(c, album),
-                count: counts[album],
-                selected: selected == album,
-                onPressed: () => onSelect(selected == album ? null : album),
-              ),
-            ],
-          ],
-        ),
-      ),
+      if (trailing != null) ...[
+        const SizedBox(width: AtchaSpace.sm),
+        trailing!,
+        const SizedBox(width: AtchaSpace.xs),
+      ],
     ],
   );
 }

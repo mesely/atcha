@@ -236,7 +236,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               ),
             ),
           ],
-          const SizedBox(height: atchaSectionGap),
+          const SizedBox(height: AtchaSpace.xl),
           _quick(
             context,
             games: [...data.quizzes, ...data.rounds],

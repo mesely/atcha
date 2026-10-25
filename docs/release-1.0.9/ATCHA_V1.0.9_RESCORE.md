@@ -475,3 +475,51 @@ improvement is by design and not measured on a phone; the content count is a mea
 fact (38 thin combinations to 0), its quality is an editorial judgement made in this
 session without a second reviewer, and Ukrainian, German and French in particular
 deserve a native read.
+
+
+## Appendix: speed and coherence pass (build 34)
+
+**Measured, on an iPhone 12 (profile build of the real app against the screenshot
+world, scripted scrolling, 60 Hz):**
+
+| | before | after |
+|---|---:|---:|
+| Raster time per frame, median, scrolling Bugün / Keşfet / Konuş / Geçmiş | 21 to 30 ms | 2 to 3 ms |
+| Frames over 16.7 ms while scrolling those four tabs | 70 to 95 % | 0 |
+| Biz, scrolling | 136 of 141 frames slow | 9 to 22 of about 330 |
+
+The cause was not in the widget tree (build time was under 1 ms): the wine
+backdrop (five gradients, the window light's blurred panes, the grain) was being
+drawn again on the GPU for every frame. It is now painted once per size and look
+into a single picture and only drawn after that. Switching off the nav blur, the nav
+shadow, the window light or the grain, one by one, changed little (0.1 to 0.9 ms
+each); the backdrop was the whole problem. Still open, measured: the first opening of
+Keşfet builds for up to 340 ms once; Biz still has some slow raster frames (p90 about
+10 ms).
+
+**Coherence ("one piece, not a stack of parts"):**
+
+- One voice for titles: tab titles (Keşfet, Konuşmalar, Biz, the couple's name) are
+  set in the same serif as Bugün's greeting. The small centred title in the top bar
+  no longer repeats the page's own title; it appears only after the page title has
+  scrolled away, as in iOS.
+- Geçmiş starts with the memories: the big title, the lock caption and the picture
+  are gone; one row holds the album chips and a round add button, the idea card shows
+  only while the archive is thin (fewer than six memories), and the first photo row
+  now starts at 29 % of the screen height instead of 48 %.
+- Tighter vertical rhythm: section gaps 40 to 32 dp, Keşfet's lead to its first
+  section 80 to 32 dp.
+
+| | Paired | Atcha (art pass 3) | **Atcha now** |
+|---|---:|---:|---:|
+| UI/UX | 74 | 76 | **78** |
+| Design principles | 73 | 78 | **80** |
+| Product | 72 | 74 | **74** |
+| **Overall** | **73** | 75 | **77** |
+| Artistry (separate) | 70 | 86 | **87** |
+
+Honesty notes: these are our own rubric; the jump in UI/UX comes mostly from speed,
+measured on one phone (iPhone 12) in a profile build, not on a release build or an
+Android phone; the new look of Geçmiş was checked in rendered screenshots with
+placeholder photos, not yet with real photos on a device; no category is near 100 and
+we do not claim it.

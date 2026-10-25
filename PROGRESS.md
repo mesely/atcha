@@ -2977,3 +2977,15 @@ Agent worktrees cut off by API limits had their uncommitted work committed and
 pushed as `claude/funny-davinci-32y33k-wip-d-memories-dates` (dates taken,
 memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 (to continue). Verified at `f91f385`: analyze clean, `flutter test` 719 passed.
+
+
+## 1.0.9 (34): speed and coherence pass (2026-10-26)
+
+- Device profiling: `tool/showcase/main.dart` (profile build against the screenshot
+  world, bundle id `app.atcha.atcha.perf`, results in the app's Documents/perf.txt;
+  needs a temporary pubspec asset entry for `screens_test/fixtures/photos/`).
+- Backdrop baked into one picture (raster 25 ms to 3 ms per frame on iPhone 12).
+- Serif page titles; bar title fades in on scroll; Geçmiş header compacted (photos at
+  29 % of the screen); section gaps tightened.
+- 1,264 tests pass; goldens regenerated for the baked backdrop (grain resampling) and
+  the new titles.

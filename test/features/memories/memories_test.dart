@@ -323,7 +323,11 @@ void main() {
         photos: const [],
       );
       await pumpSpace(tester, kit, const MemoriesScreen());
-      expect(find.text('Geçmişiniz'), findsOneWidget);
+      expect(
+        find.text('Geçmişiniz'),
+        findsNothing,
+        reason: 'the gallery starts at once, no page title above it',
+      );
       expect(
         find.text('2 anı  ·  3 fotoğraf'),
         findsNothing,
@@ -347,7 +351,7 @@ void main() {
       );
       expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
       // Albums: everyday moments and dates, plus the relationship years.
-      expect(find.text('Albümler'), findsOneWidget);
+      expect(find.text('Hepsi'), findsOneWidget);
       expect(find.bySemanticsLabel('Buluşmalarımız, 1'), findsOneWidget);
       expect(find.bySemanticsLabel('Günlük anılar, 1'), findsOneWidget);
       expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);

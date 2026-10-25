@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -72,16 +73,20 @@ class AtchaBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (grain) AtchaTextures.ensureLoaded();
+    final dpr = MediaQuery.devicePixelRatioOf(context);
     final paint = RepaintBoundary(
       child: ValueListenableBuilder<ui.Image?>(
         valueListenable: AtchaTextures.grain,
         builder: (context, image, _) => CustomPaint(
-          painter: _BackdropPainter(
-            tones: context.colors.tones,
-            variant: variant,
-            tint: tint,
-            focus: focus,
-            grain: grain ? image : null,
+          painter: _BakedBackdropPainter(
+            _BackdropPainter(
+              tones: context.colors.tones,
+              variant: variant,
+              tint: tint,
+              focus: focus,
+              grain: grain ? image : null,
+            ),
+            dpr,
           ),
           size: Size.infinite,
         ),
@@ -96,6 +101,93 @@ class AtchaBackdrop extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The backdrop as one picture, painted once per size and look and then
+/// only drawn: the glows, the window light's blurred panes and the grain
+/// cost a few milliseconds of raster time each, which a phone cannot spare
+/// on every frame of a scroll or a page slide.
+class _BakedBackdropPainter extends CustomPainter {
+  _BakedBackdropPainter(this.source, this.dpr);
+
+  final _BackdropPainter source;
+  final double dpr;
+
+  /// Most looks kept at once (calm, stage and premium, in two themes).
+  static const int _kept = 6;
+
+  /// Above this many device pixels the picture is painted live instead
+  /// (a window on a desktop, not a phone).
+  static const double _maxPixels = 14e6;
+
+  static final LinkedHashMap<_BackdropLook, ui.Image> _cache = LinkedHashMap();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final w = (size.width * dpr).ceil();
+    final h = (size.height * dpr).ceil();
+    if (w * h > _maxPixels) return source.paint(canvas, size);
+    final look = _BackdropLook(source, w, h);
+    var image = _cache.remove(look);
+    if (image == null) {
+      try {
+        final recorder = ui.PictureRecorder();
+        final bake = Canvas(recorder)..scale(w / size.width, h / size.height);
+        source.paint(bake, size);
+        final picture = recorder.endRecording();
+        image = picture.toImageSync(w, h);
+        picture.dispose();
+      } on Object {
+        return source.paint(canvas, size);
+      }
+      while (_cache.length >= _kept) {
+        _cache.remove(_cache.keys.first)?.dispose();
+      }
+    }
+    _cache[look] = image;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BakedBackdropPainter old) =>
+      old.dpr != dpr || source.shouldRepaint(old.source);
+}
+
+/// What a baked backdrop looks like: everything its painter reads.
+class _BackdropLook {
+  const _BackdropLook(this.painter, this.width, this.height);
+
+  final _BackdropPainter painter;
+  final int width;
+  final int height;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _BackdropLook &&
+      other.width == width &&
+      other.height == height &&
+      other.painter.tones == painter.tones &&
+      other.painter.variant == painter.variant &&
+      other.painter.tint == painter.tint &&
+      other.painter.focus == painter.focus &&
+      other.painter.grain == painter.grain;
+
+  @override
+  int get hashCode => Object.hash(
+    width,
+    height,
+    painter.tones,
+    painter.variant,
+    painter.tint,
+    painter.focus,
+    painter.grain,
+  );
 }
 
 class _BackdropPainter extends CustomPainter {

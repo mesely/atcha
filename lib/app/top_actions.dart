@@ -124,7 +124,7 @@ class _Badge extends StatelessWidget {
 /// The tabs' pinned top strip: content starts below it (the safe-area top
 /// grows by its height) and scrolls under a short fade, so the actions stay
 /// legible over anything.
-class PinnedTopActions extends StatelessWidget {
+class PinnedTopActions extends StatefulWidget {
   const PinnedTopActions({
     super.key,
     required this.child,
@@ -135,11 +135,47 @@ class PinnedTopActions extends StatelessWidget {
   final Widget child;
   final Widget actions;
 
-  /// The tab's name, centered and small between the actions.
+  /// The tab's name, centered and small between the actions. It appears
+  /// once the page's own title has scrolled away (the page says it first).
   final String? title;
+
+  /// How far the page scrolls before the bar title is fully shown.
+  static const double _titleReveal = 56;
+
+  @override
+  State<PinnedTopActions> createState() => _PinnedTopActionsState();
+}
+
+class _PinnedTopActionsState extends State<PinnedTopActions> {
+  final _titleOpacity = ValueNotifier<double>(0);
+
+  @override
+  void didUpdateWidget(PinnedTopActions old) {
+    super.didUpdateWidget(old);
+    if (old.title != widget.title) _titleOpacity.value = 0;
+  }
+
+  @override
+  void dispose() {
+    _titleOpacity.dispose();
+    super.dispose();
+  }
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    final v = ((n.metrics.pixels - 24) / PinnedTopActions._titleReveal).clamp(
+      0.0,
+      1.0,
+    );
+    if (v != _titleOpacity.value) _titleOpacity.value = v;
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final child = widget.child;
+    final actions = widget.actions;
+    final title = widget.title;
     final mq = MediaQuery.of(context);
     final top = mq.padding.top;
     final colors = context.colors;
@@ -149,7 +185,10 @@ class PinnedTopActions extends StatelessWidget {
           data: mq.copyWith(
             padding: mq.padding.copyWith(top: top + topActionsBarHeight),
           ),
-          child: child,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _onScroll,
+            child: child,
+          ),
         ),
         Positioned(
           left: 0,
@@ -182,18 +221,23 @@ class PinnedTopActions extends StatelessWidget {
             right: mq.padding.right + AtchaSpace.gutter + 64,
             child: IgnorePointer(
               child: Center(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    t,
-                    key: const ValueKey('top-actions-title'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    textScaler: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: 1.3),
-                    style: context.type.headline.copyWith(
-                      color: colors.textPrimary,
+                child: ValueListenableBuilder<double>(
+                  valueListenable: _titleOpacity,
+                  builder: (context, v, child) =>
+                      Opacity(opacity: v, child: child),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      t,
+                      key: const ValueKey('top-actions-title'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.3),
+                      style: context.type.headline.copyWith(
+                        color: colors.textPrimary,
+                      ),
                     ),
                   ),
                 ),
