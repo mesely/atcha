@@ -23,8 +23,9 @@ import 'thread_actions.dart';
 import 'widgets/discussion_result.dart';
 import 'widgets/message_thread.dart';
 
-/// How often an open conversation asks for your partner's new messages.
-const discussionPollInterval = Duration(seconds: 10);
+/// How often an open conversation asks for new messages when the live
+/// pulse has not already said so (a fallback, not the mechanism).
+const discussionPollInterval = Duration(seconds: 40);
 
 /// One thing you did together, its result, your reactions and the two of
 /// you talking about it. Opens from Konuş, from Today after a reveal and

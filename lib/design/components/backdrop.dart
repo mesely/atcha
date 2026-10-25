@@ -289,24 +289,41 @@ class _BackdropPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final dark = !tones.isLight;
-    final shaft = Path()
-      ..moveTo(-w * 0.08, -h * 0.02)
-      ..lineTo(w * 0.62, -h * 0.02)
-      ..lineTo(w * 1.08, h * 0.56)
-      ..lineTo(w * 0.34, h * 0.56)
-      ..close();
+    // The window itself, thrown on the wall: four panes of light with the
+    // shadows of the mullions between them, slanted as a low sun slants
+    // them, brightest near the window and gone by the middle of the wall.
+    final to = Matrix4.translationValues(-w * 0.1, -h * 0.05, 0)
+      ..scaleByDouble(w * 0.95, h * 0.5, 1, 1)
+      ..multiply(Matrix4.identity()..setEntry(0, 1, 0.62));
+    const gap = 0.045;
+    final panes = Path();
+    for (var row = 0; row < 2; row++) {
+      for (var col = 0; col < 2; col++) {
+        panes.addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(
+              col * (0.5 + gap / 2),
+              row * (0.5 + gap / 2),
+              0.5 - gap / 2,
+              0.5 - gap / 2,
+            ),
+            const Radius.circular(0.012),
+          ),
+        );
+      }
+    }
     canvas.drawPath(
-      shaft,
+      panes.transform(to.storage),
       Paint()
         ..shader = ui.Gradient.linear(
-          Offset(w * 0.1, 0),
-          Offset(w * 0.8, h * 0.56),
+          Offset(w * 0.05, 0),
+          Offset(w * 0.75, h * 0.5),
           [
-            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.075 : 0.2),
+            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.085 : 0.26),
             AtchaPigments.leadWhite.withValues(alpha: 0),
           ],
         )
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.12),
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.03),
     );
     _glow(canvas, Offset.zero & size, Offset(w * 1.05, h * 1.0), w * 1.15, [
       AtchaPigments.ultramarine.withValues(alpha: dark ? 0.11 : 0.045),

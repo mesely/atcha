@@ -255,4 +255,30 @@ void main() {
     }
     expect(AtchaIcons.fillOf(AtchaIcons.save), AtchaIcons.saved);
   });
+
+  testWidgets('nav: slide a finger along the bar and the tab under it is '
+      'chosen when you let go', (tester) async {
+    var chosen = -1;
+    await pumpScreen(
+      tester,
+      Scaffold(
+        bottomNavigationBar: AtchaNavBar(
+          currentIndex: 0,
+          onSelected: (i) => chosen = i,
+          destinations: const [
+            AtchaNavDestination(icon: AtchaIcons.today, label: 'Bugün'),
+            AtchaNavDestination(icon: AtchaIcons.play, label: 'Oyna'),
+            AtchaNavDestination(icon: AtchaIcons.us, label: 'Biz'),
+          ],
+        ),
+      ),
+    );
+    final bar = tester.getRect(find.byType(BackdropFilter));
+    await tester.dragFrom(
+      Offset(bar.left + 40, bar.center.dy),
+      Offset(bar.width - 80, 0),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(chosen, 2);
+  });
 }

@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../art/pigments.dart';
 import '../icons.dart';
@@ -116,7 +118,15 @@ class AtchaNavBar extends StatelessWidget {
   }
 }
 
-class _NavItems extends StatelessWidget {
+/// The row of destinations and the lamp behind the chosen one.
+///
+/// The lamp moves like a drop of liquid glass: when the tab changes, its
+/// leading edge races ahead and the trailing edge follows a beat later, so
+/// it stretches in flight and settles into its own width. You can also put a
+/// finger on the bar and slide: the lamp follows, lifts a little (as a lens
+/// does when touched), ticks at each tab, and the tab under it is chosen when
+/// you let go. Reduced motion: it simply moves.
+class _NavItems extends StatefulWidget {
   const _NavItems({
     required this.destinations,
     required this.currentIndex,
@@ -130,39 +140,150 @@ class _NavItems extends StatelessWidget {
   final bool horizontal;
 
   @override
+  State<_NavItems> createState() => _NavItemsState();
+}
+
+class _NavItemsState extends State<_NavItems>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _flight = AnimationController(vsync: this);
+  int _from = 0;
+  int _to = 0;
+
+  /// While a finger slides along the bar: the lamp's centre, in tab units.
+  double? _scrub;
+  int _ticked = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    _from = _to = widget.currentIndex;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _flight.duration = context.motion.reduced
+        ? Duration.zero
+        : const Duration(milliseconds: 460);
+  }
+
+  @override
+  void didUpdateWidget(_NavItems old) {
+    super.didUpdateWidget(old);
+    if (old.currentIndex != widget.currentIndex) {
+      _from = _scrub?.round() ?? _to;
+      _to = widget.currentIndex;
+      _scrub = null;
+      unawaited(_flight.forward(from: 0));
+    }
+  }
+
+  @override
+  void dispose() {
+    _flight.dispose();
+    super.dispose();
+  }
+
+  void _slide(double dx, double itemWidth) {
+    final pos = (dx / itemWidth - 0.5).clamp(
+      0.0,
+      widget.destinations.length - 1.0,
+    );
+    setState(() => _scrub = pos);
+    final tab = pos.round();
+    if (tab != _ticked) {
+      _ticked = tab;
+      unawaited(HapticFeedback.selectionClick());
+    }
+  }
+
+  void _release() {
+    final scrub = _scrub;
+    if (scrub == null) return;
+    final tab = scrub.round();
+    setState(() => _scrub = null);
+    _ticked = -1;
+    if (tab != widget.currentIndex) widget.onSelected(tab);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final motion = context.motion;
+    final horizontal = widget.horizontal;
+    final n = widget.destinations.length;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final itemWidth = constraints.maxWidth / destinations.length;
-        final indicatorWidth = horizontal
+        final itemWidth = constraints.maxWidth / n;
+        final lampWidth = horizontal
             ? itemWidth - AtchaSpace.xs
             : math.min(itemWidth - 6, 68.0);
-        return Stack(
-          children: [
-            AnimatedPositioned(
-              duration: motion.slow,
-              curve: motion.snapCurve,
-              left: itemWidth * currentIndex + (itemWidth - indicatorWidth) / 2,
-              top: horizontal ? 0 : 6,
-              bottom: horizontal ? 0 : 6,
-              width: indicatorWidth,
-              child: const _Lamp(),
-            ),
-            Row(
-              children: [
-                for (var i = 0; i < destinations.length; i++)
-                  Expanded(
-                    child: _NavItem(
-                      destination: destinations[i],
-                      active: i == currentIndex,
-                      horizontal: horizontal,
-                      onPressed: () => onSelected(i),
+        double leftOf(double pos) =>
+            itemWidth * pos + (itemWidth - lampWidth) / 2;
+        return GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onHorizontalDragStart: (d) => _slide(d.localPosition.dx, itemWidth),
+          onHorizontalDragUpdate: (d) => _slide(d.localPosition.dx, itemWidth),
+          onHorizontalDragEnd: (_) => _release(),
+          onHorizontalDragCancel: () => setState(() => _scrub = null),
+          child: Stack(
+            children: [
+              AnimatedBuilder(
+                animation: _flight,
+                builder: (context, lamp) {
+                  var left = leftOf(_to.toDouble());
+                  var right = left + lampWidth;
+                  final scrub = _scrub;
+                  if (scrub != null) {
+                    left = leftOf(scrub);
+                    right = left + lampWidth;
+                  } else if (_flight.isAnimating && _from != _to) {
+                    final t = _flight.value;
+                    final fromLeft = leftOf(_from.toDouble());
+                    final forward = _to > _from;
+                    // The edge the lamp leads with arrives early; the other
+                    // one trails, so the drop stretches in flight.
+                    final lead = Curves.easeOutCubic.transform(t);
+                    final trail = Curves.easeInOutCubic.transform(
+                      ((t - 0.14) / 0.86).clamp(0.0, 1.0),
+                    );
+                    final fromRight = fromLeft + lampWidth;
+                    final toRight = leftOf(_to.toDouble()) + lampWidth;
+                    final toLeft = leftOf(_to.toDouble());
+                    left = forward
+                        ? fromLeft + (toLeft - fromLeft) * trail
+                        : fromLeft + (toLeft - fromLeft) * lead;
+                    right = forward
+                        ? fromRight + (toRight - fromRight) * lead
+                        : fromRight + (toRight - fromRight) * trail;
+                  }
+                  return Positioned(
+                    left: left,
+                    width: right - left,
+                    top: horizontal ? 0 : 6,
+                    bottom: horizontal ? 0 : 6,
+                    child: AnimatedScale(
+                      duration: context.motion.fast,
+                      scale: scrub == null ? 1 : 1.1,
+                      child: lamp,
                     ),
-                  ),
-              ],
-            ),
-          ],
+                  );
+                },
+                child: const _Lamp(),
+              ),
+              Row(
+                children: [
+                  for (var i = 0; i < n; i++)
+                    Expanded(
+                      child: _NavItem(
+                        destination: widget.destinations[i],
+                        active: i == (_scrub?.round() ?? widget.currentIndex),
+                        horizontal: horizontal,
+                        onPressed: () => widget.onSelected(i),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         );
       },
     );
@@ -306,7 +427,7 @@ class _GildedCapsule extends StatelessWidget {
       child: ClipRRect(
         borderRadius: radius,
         child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+          filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
           child: CustomPaint(
             foregroundPainter: _GildedEdge(radius: radius, dark: dark),
             child: DecoratedBox(
@@ -329,7 +450,8 @@ class _GildedCapsule extends StatelessWidget {
                   stops: const [0, 0.55, 1],
                 ),
               ),
-              child: child,
+              // The lamp moves inside; it must not repaint the glass.
+              child: RepaintBoundary(child: child),
             ),
           ),
         ),

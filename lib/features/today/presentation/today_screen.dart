@@ -35,8 +35,9 @@ import 'widgets/today_loop.dart';
 import 'widgets/today_progress.dart';
 import 'widgets/waiting_room.dart';
 
-/// How often Today re-checks while it is waiting on someone (states 2, 3).
-const todayPollInterval = Duration(seconds: 30);
+/// How often Today re-checks while it is waiting on someone (states 2, 3),
+/// in case the live pulse missed a change (a fallback, not the mechanism).
+const todayPollInterval = Duration(seconds: 60);
 
 /// "Bugün birlikte ne yapacağız?" — exactly three invitations: the day's
 /// question (the emotional anchor, dominant), today's quiz and today's
@@ -433,7 +434,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
     return [
       UsStrip(moods: payload.moods, statusLine: status),
-      const SizedBox(height: AtchaSpace.xl),
+      const SizedBox(height: AtchaSpace.lg),
       if (item == null && entries.isEmpty)
         EmptyState(
           title: l10n.todayEmptyTitle,
@@ -849,7 +850,12 @@ class _Header extends ConsumerWidget {
                 header: true,
                 child: Text(
                   name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
-                  style: context.type.pageTitle.copyWith(
+                  // The one personal line of the app, set in the serif.
+                  style: context.type.moment.copyWith(
+                    fontSize: 31,
+                    height: 1.12,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.6,
                     color: context.colors.textPrimary,
                   ),
                   textScaler: AtchaType.displayScaler(context),

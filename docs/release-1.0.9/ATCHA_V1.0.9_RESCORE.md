@@ -368,3 +368,53 @@ typography 82→83, polish 79→82; the rest unchanged.
 
 The 76 UI/UX target still stands unmet; this pass moved it by half a point. The
 "with Artistry" line is shown for transparency only and is not the headline.
+
+---
+
+# Art pass 2 (25 Oct 2026): motion, serif, mother-of-pearl
+
+**Reading done first.** Two sources could be read this session (web search and
+fetch were unavailable, so the pages were read in the in-app browser): Apple's
+Materials guidance and Flutter's fragment-shader documentation. What was taken
+from them: glass belongs to the functional layer (navigation, controls), not to
+content, and an interactive control may take a glass look while it is being
+touched; custom fragment shaders work with `Paint.shader` on both engines, but
+shader `ImageFilter`s only on Impeller, so none was used (older Android would
+throw). Everything below is plain painting and animation.
+
+## What changed
+
+- **The mood pearl is smaller** (36 pt on a 54 pt strip, was 54 on a 84 pt
+  strip) and has mother-of-pearl: a thin film that shifts rose, gold, sea green
+  and lilac across it, strongest while it is still unpainted.
+- **Light on the wall:** the background now throws the four panes of the
+  window, with the mullion shadows between them, slanted across the upper left;
+  the same window the pearls reflect.
+- **The nav lamp moves like a drop of liquid glass:** the leading edge races
+  ahead, the trailing edge follows, it stretches in flight and settles; and you
+  can slide a finger along the bar, the lamp follows (it lifts a little, ticks at
+  each tab) and the tab under it is chosen on release. Reduced motion just moves.
+- **The reveal opens with a bloom of candle light** behind the two circles.
+- **Serif where words are meant to be felt:** the greeting, and the day's
+  question (on the focus card and on the answer page).
+- **A second line of gold** inside the day's focus card, like a bookplate.
+- **Speed:** the blur under the bar is cheaper (σ 20, was 26); the lamp repaints
+  inside its own boundary; the pearl repaints alone; open conversations and Today
+  no longer poll every 10 s / 30 s on top of the live pulse (40 s / 60 s fallback).
+  No new continuous animation was added (the lamp, the pearl and the bloom
+  animate only on a gesture or an event).
+
+## Rescore
+
+| | Paired | Atcha before | **Atcha after** |
+|---|---:|---:|---:|
+| UI/UX | 74 | 75.0 | **75** (75.3) |
+| Design principles | 73 | 77 | **77** |
+| Product | 72 | 73 | 73 |
+| Overall (original method) | 73 | 74 | **74** |
+| Artistry (separate) | 70 | 84 | **86** |
+
+100 was the stated aim and is not reached, and should not be claimed: UI/UX is
+75, Artistry 86. The remaining distance is the same as before: no painted
+figuration, one hue world, a weaker retention hook than a streak by choice, and
+content breadth. A real-device pass is still outstanding.

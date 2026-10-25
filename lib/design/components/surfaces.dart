@@ -86,6 +86,39 @@ extension AtchaPaperContext on BuildContext {
       : colors.borderSubtle;
 }
 
+/// The fine gold line inside a framed [PaperCard].
+class _InsetFramePainter extends CustomPainter {
+  const _InsetFramePainter({required this.radius});
+
+  final BorderRadius radius;
+
+  static const double _inset = 6;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width < _inset * 4 || size.height < _inset * 4) return;
+    final rect = (Offset.zero & size).deflate(_inset);
+    final r = radius.topLeft.x - _inset;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, Radius.circular(r.clamp(4, 40))),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AtchaPigments.goldLeaf.withValues(alpha: 0.7),
+            AtchaPigments.goldShade.withValues(alpha: 0.22),
+          ],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_InsetFramePainter old) => old.radius != radius;
+}
+
 /// A hairline that is lit from one side, the way the edge of a pane or a
 /// frame is under a window: bright at the upper left, falling to [shade]
 /// at the lower right. One light source for the whole app.
@@ -149,6 +182,7 @@ class PaperCard extends StatelessWidget {
     this.semanticHint,
     this.width = double.infinity,
     this.shadow = true,
+    this.framed = false,
   }) : assert(stack >= 0 && stack <= 2);
 
   final Widget child;
@@ -170,41 +204,54 @@ class PaperCard extends StatelessWidget {
   /// The resting shadow. Off for paper inside paper.
   final bool shadow;
 
+  /// A second, finer line of gold just inside the edge, as on a bookplate or
+  /// a picture mount: for the one card a screen is about.
+  final bool framed;
+
   /// How far each stacked sheet peeks out below the card.
   static const double sheetPeek = 9;
+
+  Widget _mounted(Widget face) => framed
+      ? CustomPaint(
+          foregroundPainter: _InsetFramePainter(radius: borderRadius),
+          child: face,
+        )
+      : face;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
 
-    Widget face(bool pressed) => AnimatedContainer(
-      duration: context.motion.fast,
-      width: width,
-      padding: padding,
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        // A warm wash rather than flat white: lit top-left, a breath of
-        // blush (peach in yellow) at the far corner.
-        gradient: pressed
-            ? LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [colors.paper, colors.paperShade],
-              )
-            : colors.paperGradient,
-        boxShadow: shadow ? colors.paperShadow : null,
-      ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: borderRadius,
-        border: Border.all(color: colors.paperBorder),
-      ),
-      child: HeroScope(
-        child: IconTheme.merge(
-          data: IconThemeData(color: colors.onPaper),
-          child: DefaultTextStyle.merge(
-            style: type.body.copyWith(color: colors.onPaper),
-            child: child,
+    Widget face(bool pressed) => _mounted(
+      AnimatedContainer(
+        duration: context.motion.fast,
+        width: width,
+        padding: padding,
+        decoration: BoxDecoration(
+          borderRadius: borderRadius,
+          // A warm wash rather than flat white: lit top-left, a breath of
+          // blush (peach in yellow) at the far corner.
+          gradient: pressed
+              ? LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [colors.paper, colors.paperShade],
+                )
+              : colors.paperGradient,
+          boxShadow: shadow ? colors.paperShadow : null,
+        ),
+        foregroundDecoration: BoxDecoration(
+          borderRadius: borderRadius,
+          border: Border.all(color: colors.paperBorder),
+        ),
+        child: HeroScope(
+          child: IconTheme.merge(
+            data: IconThemeData(color: colors.onPaper),
+            child: DefaultTextStyle.merge(
+              style: type.body.copyWith(color: colors.onPaper),
+              child: child,
+            ),
           ),
         ),
       ),

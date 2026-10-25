@@ -78,6 +78,11 @@ void main() {
       expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicFamily));
       expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicHome));
       // The revealed question is the day's conversation.
+      // The closure is a tall card; bring its action into view like a thumb would.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('today-closure-open')),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('today-closure-open')));
       await tester.pumpAndSettle();
       expect(find.textContaining('discussion'), findsOneWidget);

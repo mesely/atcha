@@ -82,11 +82,16 @@ class Pearl extends StatelessWidget {
     required this.glaze,
     this.size = 52,
     this.gilded = false,
+    this.nacre = 0.4,
   });
 
   final AtchaGlaze glaze;
   final double size;
   final bool gilded;
+
+  /// How much mother-of-pearl sheen plays over the body (0–1): a pearl not
+  /// yet painted has the most.
+  final double nacre;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +105,7 @@ class Pearl extends StatelessWidget {
           castShadow: (light ? AtchaPigments.umber : AtchaPigments.ivoryBlack)
               .withValues(alpha: light ? 0.3 : 0.55),
           gilded: gilded,
+          nacre: nacre,
         ),
       ),
     );
@@ -113,11 +119,13 @@ class PearlPainter extends CustomPainter {
     required this.glaze,
     required this.castShadow,
     this.gilded = false,
+    this.nacre = 0,
   });
 
   final AtchaGlaze glaze;
   final Color castShadow;
   final bool gilded;
+  final double nacre;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -180,6 +188,31 @@ class PearlPainter extends CustomPainter {
           ],
         ).createShader(body),
     );
+
+    // Mother-of-pearl: a thin film that shifts colour across the body, rose
+    // to gold to sea-green to lilac, strongest where the surface turns.
+    if (nacre > 0) {
+      canvas.save();
+      canvas.clipPath(Path()..addOval(body));
+      canvas.drawCircle(
+        c,
+        radius,
+        Paint()
+          ..shader = SweepGradient(
+            center: const Alignment(-0.15, -0.1),
+            transform: const GradientRotation(-0.9),
+            colors: [
+              const Color(0xFFF4B8C8).withValues(alpha: 0.30 * nacre),
+              const Color(0xFFF2D58A).withValues(alpha: 0.26 * nacre),
+              const Color(0xFF9FD8C2).withValues(alpha: 0.28 * nacre),
+              const Color(0xFFB9A7F0).withValues(alpha: 0.30 * nacre),
+              const Color(0xFFF4B8C8).withValues(alpha: 0.30 * nacre),
+            ],
+          ).createShader(body)
+          ..blendMode = BlendMode.plus,
+      );
+      canvas.restore();
+    }
 
     // The turning edge: a cool, soft darkening where the sphere leaves the
     // light (what keeps it round rather than flat).
@@ -276,5 +309,6 @@ class PearlPainter extends CustomPainter {
   bool shouldRepaint(PearlPainter old) =>
       old.glaze != glaze ||
       old.castShadow != castShadow ||
-      old.gilded != gilded;
+      old.gilded != gilded ||
+      old.nacre != nacre;
 }

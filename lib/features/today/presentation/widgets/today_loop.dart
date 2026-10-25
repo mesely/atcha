@@ -135,6 +135,7 @@ class TodayFocusCard extends StatelessWidget {
       },
     );
     return PaperCard(
+      framed: true,
       key: ValueKey('today-focus-${e.slot.name}'),
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.xl,
@@ -162,7 +163,7 @@ class TodayFocusCard extends StatelessWidget {
               Text(
                 e.title,
                 style:
-                    (e.slot == TodaySlot.question ? type.title2 : type.title3)
+                    (e.slot == TodaySlot.question ? type.question : type.title3)
                         .copyWith(color: colors.onPaper),
               ),
               if (e.subtitle != null) ...[

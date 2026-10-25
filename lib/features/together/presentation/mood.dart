@@ -166,7 +166,7 @@ class _UsStripState extends ConsumerState<UsStrip> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         faces,
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: AtchaSpace.sm),
         // Yours: five orbs until you choose, then your state as one chip.
         if (mine == null)
           _MoodPicker(busy: _busy, onPick: _setMood)
@@ -244,8 +244,8 @@ class _MoodPicker extends StatefulWidget {
 }
 
 class _MoodPickerState extends State<_MoodPicker> {
-  static const double _pearl = 54;
-  static const double _height = 84;
+  static const double _pearl = 36;
+  static const double _height = 54;
 
   final _wire = GlobalKey();
   double _t = 0.5;
@@ -301,9 +301,9 @@ class _MoodPickerState extends State<_MoodPicker> {
     return Container(
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.lg,
-        AtchaSpace.md,
+        AtchaSpace.sm + 2,
         AtchaSpace.lg,
-        AtchaSpace.sm,
+        AtchaSpace.xs,
       ),
       decoration: BoxDecoration(
         color: context.veil(0.06),
@@ -350,7 +350,7 @@ class _MoodPickerState extends State<_MoodPicker> {
                           name,
                           maxLines: 1,
                           style: context.type.momentSmall.copyWith(
-                            fontSize: 17,
+                            fontSize: 15,
                             height: 1.2,
                             letterSpacing: 0,
                             color: colors.textPrimary,
@@ -364,7 +364,7 @@ class _MoodPickerState extends State<_MoodPicker> {
                   Positioned(
                     left: _pearl / 2,
                     right: _pearl / 2,
-                    top: 46,
+                    top: 33,
                     child: ExcludeSemantics(
                       child: Stack(
                         clipBehavior: Clip.none,
@@ -382,15 +382,15 @@ class _MoodPickerState extends State<_MoodPicker> {
                             ),
                           ),
                           Positioned.fill(
-                            top: -3.5,
-                            bottom: -3.5,
+                            top: -2.5,
+                            bottom: -2.5,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 for (final m in Mood.values)
                                   Container(
-                                    width: 10,
-                                    height: 10,
+                                    width: 8,
+                                    height: 8,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: MoodOrb.glaze(
@@ -416,14 +416,17 @@ class _MoodPickerState extends State<_MoodPicker> {
                     child: AnimatedAlign(
                       duration: _dragging ? Duration.zero : context.motion.base,
                       curve: Curves.easeOutBack,
-                      alignment: Alignment(x, 0.36),
-                      child: AnimatedScale(
-                        duration: context.motion.fast,
-                        scale: _dragging ? 1.12 : 1,
-                        child: Pearl(
-                          glaze: _glaze(light),
-                          size: _pearl,
-                          gilded: _painted && !_dragging,
+                      alignment: Alignment(x, 0.83),
+                      child: RepaintBoundary(
+                        child: AnimatedScale(
+                          duration: context.motion.fast,
+                          scale: _dragging ? 1.12 : 1,
+                          child: Pearl(
+                            glaze: _glaze(light),
+                            size: _pearl,
+                            gilded: _painted && !_dragging,
+                            nacre: _painted ? 0.35 : 1,
+                          ),
                         ),
                       ),
                     ),

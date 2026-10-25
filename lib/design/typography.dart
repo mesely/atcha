@@ -224,6 +224,17 @@ class AtchaType {
   /// navigation.
   TextStyle get moment => _moment(28, 34, -0.4);
 
+  /// 25/31 Fraunces Regular. The day's question, wherever it is set: a line
+  /// of something to be read slowly (the one place Atcha sets a sentence in
+  /// the serif at body length).
+  TextStyle get question =>
+      _moment(25, 31, -0.35).copyWith(fontWeight: FontWeight.w400);
+
+  /// 21/27 Fraunces Regular: [question] on a header that shares its width
+  /// with a picture.
+  TextStyle get questionCompact =>
+      _moment(21, 27, -0.25).copyWith(fontWeight: FontWeight.w400);
+
   /// 22/28 Fraunces Light. A smaller moment line (a connect moment's
   /// subtitle, a pull-quote in the editorial history).
   TextStyle get momentSmall => _moment(22, 28, -0.2);

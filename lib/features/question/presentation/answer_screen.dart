@@ -929,15 +929,14 @@ class _FaceHeader extends StatelessWidget {
                 header: true,
                 child: Text(
                   title,
-                  style: (compact ? type.title3 : type.title2).copyWith(
-                    color: colors.textPrimary,
-                  ),
+                  style: (compact ? type.questionCompact : type.question)
+                      .copyWith(color: colors.textPrimary),
                   // The title's width is the page column minus the art
                   // slot; at large text it eases back so no word breaks.
                   textScaler: AtchaType.wordSafeDisplayScaler(
                     context,
                     text: title,
-                    style: compact ? type.title3 : type.title2,
+                    style: compact ? type.questionCompact : type.question,
                     maxWidth:
                         math.min(
                           MediaQuery.sizeOf(context).width -

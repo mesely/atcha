@@ -1,3 +1,11 @@
+# Atcha HS 1.0.9 (33) — sanatsal geçiş 2: hareket, serif, sedef (25 Ekim 2026)
+
+- İnci küçüldü (36 pt) + sedef; duvarda pencere panoları; alt barın lambası sıvı gibi uzayarak kayar, parmakla
+  kaydırarak sekme seçilir; ortaya çıkışta mum ışığı parlaması; selamlama ve günün sorusu Fraunces; odak kartında ince altın
+  ikinci çizgi. Hız: bulanıklık σ20, lamba/inci kendi repaint sınırında, Konuş 10→40 sn ve Bugün 30→60 sn yoklama (canlı
+  darbe zaten var). UI/UX 75, Sanatsallık 86 (100 hedeflendi, ulaşılmadı).
+- Web arama/fetch bu oturumda çalışmadı; Apple Materials ve Flutter shader dokümanı tarayıcıdan okundu.
+
 # Atcha HS 1.0.9 (33) — sanatsal geçiş: Vermeer ışığı (25 Ekim 2026)
 
 - **İstek:** ruh hâli küreleri ve alt bar sadeydi; cam tema tonunda olsun; barok/rönesans/modern, Vermeer gibi.

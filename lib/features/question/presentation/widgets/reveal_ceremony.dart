@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../../../../design/art/art.dart';
+import '../../../../design/art/pigments.dart';
 import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 
@@ -127,6 +129,9 @@ class _RevealCeremonyState extends State<RevealCeremony>
           _span(t, 0.78, 1),
         );
 
+        // When the two circles meet, a bloom of candle light opens behind
+        // them and settles: the one moment of ceremony.
+        final bloom = math.sin(math.pi * _span(t, 0.05, 0.75));
         final motif = Center(
           child: AtchaRevealMotif(
             progress: meet,
@@ -137,6 +142,23 @@ class _RevealCeremonyState extends State<RevealCeremony>
             semanticLabel: widget.motifLabel,
           ),
         );
+        final glow = IgnorePointer(
+          child: Opacity(
+            opacity: bloom.clamp(0.0, 1.0),
+            child: Container(
+              height: 170,
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  radius: 0.62,
+                  colors: [
+                    AtchaPigments.goldLeaf.withValues(alpha: 0.34),
+                    AtchaPigments.goldLeaf.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
 
         final yours = _Unveil(progress: first, child: widget.yours);
         final theirs = _Unveil(progress: second, child: widget.theirs);
@@ -144,7 +166,10 @@ class _RevealCeremonyState extends State<RevealCeremony>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            motif,
+            Stack(
+              alignment: Alignment.center,
+              children: [if (widget.animate) glow, motif],
+            ),
             const SizedBox(height: AtchaSpace.lg),
             // Short picks face each other; at large text they stack like
             // written answers, so no word breaks inside itself.
