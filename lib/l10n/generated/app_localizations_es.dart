@@ -5334,4 +5334,309 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get todaySummaryBrowse => 'Esto es lo de hoy.';
+
+  @override
+  String get moodAsk => '¿Cómo estás hoy?';
+
+  @override
+  String get moodBright => 'Genial';
+
+  @override
+  String get moodGood => 'Bien';
+
+  @override
+  String get moodCalm => 'En calma';
+
+  @override
+  String get moodTired => 'Sin energía';
+
+  @override
+  String get moodHeavy => 'Día difícil';
+
+  @override
+  String get moodNeedQuiet => 'Un poco de calma';
+
+  @override
+  String get moodNeedHug => 'Un abrazo';
+
+  @override
+  String get moodNeedTalk => 'Hablar';
+
+  @override
+  String get moodNeedHelp => 'Una mano';
+
+  @override
+  String get moodNeedCelebrate => 'Celebrar';
+
+  @override
+  String get moodReplyHere => 'Estoy contigo';
+
+  @override
+  String get moodReplyTonight => 'Hablemos esta noche';
+
+  @override
+  String get moodReplyHeart => 'Te quiero';
+
+  @override
+  String moodNeedLine(Object need) {
+    return 'Ayudaría: $need';
+  }
+
+  @override
+  String moodPartnerReplied(Object name, Object reply) {
+    return '$name: $reply';
+  }
+
+  @override
+  String moodPartnerState(Object mood, Object name) {
+    return '$name: $mood';
+  }
+
+  @override
+  String get moodYours => 'Tu día';
+
+  @override
+  String get moodNeedPrompt => '¿Qué te ayudaría hoy? (opcional)';
+
+  @override
+  String get moodClear => 'Quitar mi estado de hoy';
+
+  @override
+  String presenceHere(Object name) {
+    return '$name está aquí';
+  }
+
+  @override
+  String get presenceOnThis => 'Ahora mismo están aquí a la vez';
+
+  @override
+  String get togetherOpen => 'Abrir a la vez';
+
+  @override
+  String get togetherOpenHint =>
+      'Están aquí a la vez: se abre en las dos pantallas al mismo tiempo.';
+
+  @override
+  String togetherOpenedBy(Object name) {
+    return '$name lo abrió';
+  }
+
+  @override
+  String get settingsPresenceTitle => 'Mostrar cuando estoy aquí';
+
+  @override
+  String get settingsPresenceBody =>
+      'Mientras Atcha está abierta, tu pareja ve que estás aquí; si lo apagas, tú tampoco la verás. No se guardan horas ni historial.';
+
+  @override
+  String get noteAdd => 'Añadir una nota';
+
+  @override
+  String get noteEdit => 'Editar nota';
+
+  @override
+  String get noteSheetTitle => 'Una nota a tu respuesta';
+
+  @override
+  String get noteHint => '¿Por qué esta? ¿Un momento que te recuerda?';
+
+  @override
+  String noteSealed(Object name) {
+    return 'Tu nota queda cerrada hasta que $name también responda.';
+  }
+
+  @override
+  String noteVisible(Object name) {
+    return 'Las respuestas ya están abiertas: $name verá tu nota enseguida.';
+  }
+
+  @override
+  String get noteRemove => 'Quitar nota';
+
+  @override
+  String noteSemantics(Object note) {
+    return 'Nota: $note';
+  }
+
+  @override
+  String get noteAdded => 'Nota añadida';
+
+  @override
+  String get talkTonight => 'Hablemos esta noche';
+
+  @override
+  String get talkTonightSaved => 'Guardado para esta noche';
+
+  @override
+  String get talkTonightTitle => 'Hablemos esta noche';
+
+  @override
+  String talkTonightByPartner(Object name) {
+    return 'Lo guardó $name';
+  }
+
+  @override
+  String get talkTonightByMe => 'Lo guardaste tú';
+
+  @override
+  String get talkDone => 'Ya lo hablamos';
+
+  @override
+  String get talkDoneState => 'Ya lo hablaron';
+
+  @override
+  String get talkLimit => 'Pueden guardar hasta tres temas.';
+
+  @override
+  String get failureNotRevealed => 'Esto se abre cuando hayan respondido.';
+
+  @override
+  String get localTonightBody => 'Guardaron algo para hablar esta noche.';
+
+  @override
+  String get todayFocusReady => 'Ya respondieron';
+
+  @override
+  String get todayFocusQuestionOpen => 'Sus respuestas se abren a la vez';
+
+  @override
+  String todayPartnerWaitingOnYou(Object name) {
+    return '$name respondió: te toca';
+  }
+
+  @override
+  String todayRoundPartnerProgress(String name, int done, int total) {
+    return '$name respondió $done/$total';
+  }
+
+  @override
+  String todayRoundYourProgress(int done, int total) {
+    return 'Tú: $done/$total';
+  }
+
+  @override
+  String get todayOpenConversation => 'Abrir la conversación';
+
+  @override
+  String get todayClosureTitle => 'La conversación de hoy';
+
+  @override
+  String get todayClosureBody =>
+      'Terminaron los tres. Ahora viene lo mejor: hablar de sus respuestas.';
+
+  @override
+  String get deepAnniversaryTitle => 'Se acerca su aniversario';
+
+  @override
+  String get deepAnniversaryBody =>
+      'Escriban una cápsula del tiempo para el futuro y ábranla cuando llegue el día.';
+
+  @override
+  String get deepYearTitle => 'Nuestro año';
+
+  @override
+  String get deepYearBody => 'Lo que respondieron y vivieron este año.';
+
+  @override
+  String get deepTimeTitle => '¿Tienen un rato para ustedes?';
+
+  @override
+  String get deepTimeBody =>
+      'Un juego más largo, un recorrido o un plan de cita.';
+
+  @override
+  String get exploreLead =>
+      'Para cuando terminen los tres de hoy o tengan tiempo para ustedes.';
+
+  @override
+  String get exploreQuickTitle => 'Algo rápido';
+
+  @override
+  String get exploreQuickSubtitle =>
+      'Cinco preguntas, unos minutos. Al final, sus respuestas lado a lado.';
+
+  @override
+  String exploreAllGames(int count) {
+    return 'Todos los juegos ($count)';
+  }
+
+  @override
+  String get exploreFewerGames => 'Mostrar menos';
+
+  @override
+  String get exploreDeepTitle => 'Cuando tengan tiempo para ustedes';
+
+  @override
+  String get exploreDeepSubtitle =>
+      'El juego de la semana, recorridos, ideas para citas y una carta al futuro.';
+
+  @override
+  String get exploreCapsuleTitle => 'Cápsula del tiempo';
+
+  @override
+  String get exploreCapsuleBody =>
+      'Una carta para el futuro que se abre el día elegido.';
+
+  @override
+  String get exploreAskTitle => 'Haz tu propia pregunta';
+
+  @override
+  String get exploreAskBody =>
+      'Escribe la pregunta que tienes en mente; se abre cuando hayan respondido.';
+
+  @override
+  String get konusTurnTitle => 'Te toca';
+
+  @override
+  String get konusTonightTitle => 'Esta noche';
+
+  @override
+  String get konusAllTitle => 'Todas las conversaciones';
+
+  @override
+  String get konusFilterUnread => 'Sin leer';
+
+  @override
+  String konusRowYou(Object text) {
+    return 'Tú: $text';
+  }
+
+  @override
+  String konusRowPartner(Object name, Object text) {
+    return '$name: $text';
+  }
+
+  @override
+  String konusRowPartnerNote(Object name) {
+    return '$name añadió una nota';
+  }
+
+  @override
+  String get konusRowNoMessages => 'Aún no hay mensajes';
+
+  @override
+  String get settingsReminderAuto => 'A mi hora de siempre';
+
+  @override
+  String get settingsReminderAutoHint =>
+      'Cerca de la hora en que sueles responder, como mucho una vez al día.';
+
+  @override
+  String get konusStartersTitle => 'Empieza la conversación';
+
+  @override
+  String get konusStarterWhy => '¿Por qué esa?';
+
+  @override
+  String get konusStarterDidntKnow => 'No lo sabía.';
+
+  @override
+  String get konusStarterRemind => 'Eso me recuerda algo…';
+
+  @override
+  String get bizHistoryTitle => 'Historial';
+
+  @override
+  String get bizHistoryDetail =>
+      'Sus recuerdos, las respuestas que compartieron y lo que hablaron.';
 }

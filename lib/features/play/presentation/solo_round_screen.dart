@@ -93,9 +93,8 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     }
   }
 
-  String get _first => _nameA.text.trim().isEmpty
-      ? context.l10n.soloText
-      : _nameA.text.trim();
+  String get _first =>
+      _nameA.text.trim().isEmpty ? context.l10n.soloText : _nameA.text.trim();
   String get _second => _nameB.text.trim().isEmpty
       ? context.l10n.soloPartner
       : _nameB.text.trim();
@@ -245,13 +244,19 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       const Center(child: ArtObject(AtchaObject.hourglass)),
       const SizedBox(height: AtchaSpace.xl),
       Text(
-        context.l10n.soloHandPhone(_second, turkishCase(_second, TurkishCase.dative)),
+        context.l10n.soloHandPhone(
+          _second,
+          turkishCase(_second, TurkishCase.dative),
+        ),
         textAlign: TextAlign.center,
         style: context.type.title2.copyWith(color: context.colors.textPrimary),
       ),
       const SizedBox(height: AtchaSpace.sm),
       Text(
-        context.l10n.soloSAnswersStayClosed(_first, turkishCase(_first, TurkishCase.genitive)),
+        context.l10n.soloSAnswersStayClosed(
+          _first,
+          turkishCase(_first, TurkishCase.genitive),
+        ),
         textAlign: TextAlign.center,
         style: context.type.callout.copyWith(
           color: context.colors.textSecondary,
@@ -277,9 +282,7 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Eyebrow(context.l10n.soloSTurn(player)),
-            ),
+            Expanded(child: Eyebrow(context.l10n.soloSTurn(player))),
             Text(
               '${_index + 1} / ${items.length}',
               style: context.type.footnote.copyWith(

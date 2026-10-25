@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,57 +22,113 @@ import 'hub/theme_providers.dart';
 import 'play_providers.dart';
 import 'solo_round_screen.dart';
 
-/// Keşfet: optional depth, for when you want more than Today's three. What
-/// waits for you, then plain consumer categories: quizzes, games, topics,
-/// guides, date ideas and asking your own question. Nothing here is
-/// featured over the rest; locked things read as locked and lead to the
-/// paywall only from themselves.
-class PlayScreen extends ConsumerWidget {
-  const PlayScreen({super.key});
+/// Keşfet: optional depth, layered. First something quick (the quiz and
+/// game families, four at a glance, the rest one tap away), then topics to
+/// talk about, then a band for when you have real time together (the
+/// week's game, journeys, date ideas, the capsule, your own question).
+/// Nothing here competes with Today; locked things read as locked and lead
+/// to the paywall only from themselves.
+class PlayScreen extends ConsumerStatefulWidget {
+  const PlayScreen({super.key, this.section});
 
-  /// One category as a section: its families as tiles, each opening the
-  /// family (a mixed round in one tap, or a topic).
-  static List<Widget> _families(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required List<GameFamily> games,
-    required Widget Function(Widget) padded,
-    bool locked = false,
-  }) {
-    if (games.isEmpty) return const [];
-    return [
-      const SizedBox(height: atchaSectionGap),
-      padded(SectionHeader(title: title, subtitle: subtitle)),
-      const SizedBox(height: AtchaSpace.lg),
-      padded(
-        AtchaGrid(
-          // Large text: one family per row, so titles break between words,
-          // never inside one.
-          minTileWidth: MediaQuery.textScalerOf(context).scale(13) > 19.5
-              ? 300
-              : 150,
-          maxColumns: 4,
-          fillLastRow: true,
-          children: [
-            for (final g in games)
-              FamilyTile(
-                game: g,
-                locked: locked,
-                onPressed: () => context.push(
-                  locked
-                      ? Routes.premium(source: 'explore_family')
-                      : Routes.game(g.id),
-                ),
-              ),
-          ],
-        ),
+  /// `deep` opens at "Birlikte vaktiniz varsa" (from Today's Layer 3 entry).
+  final String? section;
+
+  @override
+  ConsumerState<PlayScreen> createState() => _PlayScreenState();
+}
+
+class _PlayScreenState extends ConsumerState<PlayScreen> {
+  final _deepKey = GlobalKey();
+  bool _allFamilies = false;
+  String? _scrolledFor;
+
+  /// The quick families shown before "Tümü".
+  static const _glance = 4;
+
+  @override
+  void didUpdateWidget(PlayScreen old) {
+    super.didUpdateWidget(old);
+    if (old.section != widget.section) _scrolledFor = null;
+  }
+
+  void _maybeScrollToDeep() {
+    if (widget.section != 'deep' || _scrolledFor == widget.section) return;
+    final ctx = _deepKey.currentContext;
+    if (ctx == null) return;
+    _scrolledFor = widget.section;
+    unawaited(
+      Scrollable.ensureVisible(
+        ctx,
+        duration: context.motion.slow,
+        curve: AtchaMotion.emphasizedDecelerate,
       ),
-    ];
+    );
+  }
+
+  Widget _quick(
+    BuildContext context, {
+    required List<GameFamily> games,
+    required double side,
+    required bool locked,
+  }) {
+    final l10n = context.l10n;
+    final shown = _allFamilies ? games : games.take(_glance).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: SectionHeader(
+            title: l10n.exploreQuickTitle,
+            subtitle: l10n.exploreQuickSubtitle,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: AtchaGrid(
+            // Large text: one family per row, so titles break between words.
+            minTileWidth: MediaQuery.textScalerOf(context).scale(13) > 19.5
+                ? 300
+                : 150,
+            maxColumns: 4,
+            fillLastRow: true,
+            children: [
+              for (final g in shown)
+                FamilyTile(
+                  game: g,
+                  locked: locked,
+                  onPressed: () => context.push(
+                    locked
+                        ? Routes.premium(source: 'explore_family')
+                        : Routes.game(g.id),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (games.length > _glance) ...[
+          const SizedBox(height: AtchaSpace.sm),
+          Center(
+            child: AtchaButton.tertiary(
+              key: const ValueKey('explore-all-families'),
+              label: _allFamilies
+                  ? l10n.exploreFewerGames
+                  : l10n.exploreAllGames(games.length),
+              trailingIcon: _allFamilies
+                  ? AtchaIcons.chevronUp
+                  : AtchaIcons.chevronDown,
+              onPressed: () => setState(() => _allFamilies = !_allFamilies),
+            ),
+          ),
+        ],
+      ],
+    );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider).value;
     final catalog = ref.watch(playCatalogProvider);
     final l10n = context.l10n;
@@ -97,10 +155,37 @@ class PlayScreen extends ConsumerWidget {
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
     );
-
+    final now = DateTime.now();
+    final yearSeason =
+        (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
+    final header = padded(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.navExplore,
+              style: context.type.title1.copyWith(
+                color: context.colors.textPrimary,
+              ),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            l10n.exploreLead,
+            style: context.type.subhead.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
     final List<Widget> body;
     if (data == null) {
       body = [
+        header,
         if (catalog.hasError && !catalog.isLoading)
           padded(
             Padding(
@@ -117,6 +202,7 @@ class PlayScreen extends ConsumerWidget {
       ];
     } else {
       body = [
+        header,
         if (!connected) ...[
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
@@ -130,10 +216,8 @@ class PlayScreen extends ConsumerWidget {
             ),
           ),
         ] else ...[
-          // Haftanın Düellosu: a framed row above everything else.
-          padded(const WeeklyGameEntry()),
-          const SizedBox(height: AtchaSpace.lg),
-          if (locked)
+          if (locked) ...[
+            const SizedBox(height: AtchaSpace.xl),
             padded(
               PaperCard(
                 child: Builder(
@@ -151,34 +235,68 @@ class PlayScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          ..._families(
+          ],
+          const SizedBox(height: atchaSectionGap),
+          _quick(
             context,
-            title: l10n.exploreQuizzesTitle,
-            subtitle: l10n.exploreQuizzesSubtitle,
-            games: data.quizzes,
+            games: [...data.quizzes, ...data.rounds],
+            side: side,
             locked: locked,
-            padded: padded,
-          ),
-          ..._families(
-            context,
-            title: l10n.exploreGamesTitle,
-            subtitle: l10n.exploreGamesSubtitle,
-            games: data.rounds,
-            locked: locked,
-            padded: padded,
           ),
         ],
         _TopicsShelf(side: side),
+        if (connected) ...[
+          const SizedBox(height: atchaSectionGap + AtchaSpace.lg),
+          // Layer 3: a band of its own, for an evening or a weekend.
+          padded(
+            KeyedSubtree(
+              key: _deepKey,
+              child: _DeepBandHeader(
+                title: l10n.exploreDeepTitle,
+                subtitle: l10n.exploreDeepSubtitle,
+              ),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xl),
+          padded(const WeeklyGameEntry()),
+        ],
         _GuidesShelf(side: side),
         _IdeasShelf(side: side, catalog: data),
         if (connected) ...[
           const SizedBox(height: atchaSectionGap),
           padded(
-            AskEntry(
-              locked: locked || !data.isPremium,
-              onPressed: () => context.push(
-                locked ? Routes.premium(source: 'explore_ask') : Routes.ask,
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LinkEntry(
+                  key: const ValueKey('explore-capsule'),
+                  title: l10n.exploreCapsuleTitle,
+                  detail: l10n.exploreCapsuleBody,
+                  leading: const ArtObject(AtchaObject.loveLetter, size: 40),
+                  onPressed: () => context.push(Routes.capsule),
+                ),
+                if (yearSeason)
+                  LinkEntry(
+                    key: const ValueKey('explore-year'),
+                    title: l10n.deepYearTitle,
+                    detail: l10n.deepYearBody,
+                    leading: const ArtObject(AtchaObject.sparkles, size: 40),
+                    onPressed: () => context.push(Routes.year),
+                  ),
+                LinkEntry(
+                  key: const ValueKey('explore-ask'),
+                  title: l10n.exploreAskTitle,
+                  detail: l10n.exploreAskBody,
+                  leading: const ArtObject(AtchaObject.loveLetter, size: 40),
+                  badge: locked || !data.isPremium ? l10n.atchaPlus : null,
+                  onPressed: () => context.push(
+                    locked || !data.isPremium
+                        ? Routes.premium(source: 'explore_ask')
+                        : Routes.ask,
+                  ),
+                  last: true,
+                ),
+              ],
             ),
           ),
         ],
@@ -195,6 +313,9 @@ class PlayScreen extends ConsumerWidget {
           ),
         ],
       ];
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _maybeScrollToDeep();
+      });
     }
 
     return Scaffold(
@@ -212,9 +333,74 @@ class PlayScreen extends ConsumerWidget {
                   AtchaSpace.x3l +
                   MediaQuery.paddingOf(context).bottom,
             ),
-            children: body.skip(body.firstOrNull is SizedBox ? 1 : 0).toList(),
+            children: body,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The heading of Keşfet's Layer 3 band: larger than a shelf's, with its
+/// own object, so "we have an hour" reads differently from "something
+/// quick".
+class _DeepBandHeader extends StatelessWidget {
+  const _DeepBandHeader({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(AtchaSpace.lg),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            colors.champagneFill.withValues(alpha: colors.isLight ? 0.3 : 0.14),
+            context.veil(0.03),
+          ],
+        ),
+        border: Border.all(color: colors.champagne.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: [
+          const ExcludeSemantics(
+            child: AtchaArt(
+              AtchaArtwork.timeTogether,
+              width: 64,
+              maxHeight: 72,
+            ),
+          ),
+          const SizedBox(width: AtchaSpace.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: context.type.title2.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AtchaSpace.xs),
+                Text(
+                  subtitle,
+                  style: context.type.subhead.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -15,6 +15,7 @@ class NotificationPrefs {
     this.memories = true,
     this.reactions = true,
     this.reminderHour = defaultReminderHour,
+    this.reminderAuto = true,
   });
 
   /// The hour the daily reminder comes, local time (server default 20:00).
@@ -38,6 +39,7 @@ class NotificationPrefs {
           final int h when h >= 8 && h <= 22 => h,
           _ => defaultReminderHour,
         },
+        reminderAuto: json['reminder_auto'] != false,
       );
 
   final bool enabled;
@@ -51,6 +53,10 @@ class NotificationPrefs {
   final bool reactions;
   final int reminderHour;
 
+  /// 1.0.9: the reminder follows the hour you usually answer (until you
+  /// pick an hour yourself).
+  final bool reminderAuto;
+
   Map<String, Object?> toRow() => {
     'enabled': enabled,
     'date_plans': datePlans,
@@ -62,6 +68,7 @@ class NotificationPrefs {
     'memories': memories,
     'reactions': reactions,
     'reminder_hour': reminderHour,
+    'reminder_auto': reminderAuto,
   };
 
   NotificationPrefs copyWith({
@@ -75,6 +82,7 @@ class NotificationPrefs {
     bool? memories,
     bool? reactions,
     int? reminderHour,
+    bool? reminderAuto,
   }) => NotificationPrefs(
     enabled: enabled ?? this.enabled,
     datePlans: datePlans ?? this.datePlans,
@@ -86,6 +94,7 @@ class NotificationPrefs {
     memories: memories ?? this.memories,
     reactions: reactions ?? this.reactions,
     reminderHour: reminderHour ?? this.reminderHour,
+    reminderAuto: reminderAuto ?? this.reminderAuto,
   );
 
   @override
@@ -100,7 +109,8 @@ class NotificationPrefs {
       other.messages == messages &&
       other.memories == memories &&
       other.reactions == reactions &&
-      other.reminderHour == reminderHour;
+      other.reminderHour == reminderHour &&
+      other.reminderAuto == reminderAuto;
 
   @override
   int get hashCode => Object.hash(
@@ -114,5 +124,6 @@ class NotificationPrefs {
     memories,
     reactions,
     reminderHour,
+    reminderAuto,
   );
 }

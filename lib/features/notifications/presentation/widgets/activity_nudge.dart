@@ -44,9 +44,7 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
       });
     } on Object {
       if (mounted) {
-        setState(
-          () => _notice = context.l10n.nudgeCouldNotSendRight,
-        );
+        setState(() => _notice = context.l10n.nudgeCouldNotSendRight);
       }
     } finally {
       if (mounted) setState(() => _busy = false);

@@ -79,6 +79,12 @@ abstract final class Routes {
   /// Keşfet (the path stays `/play` for links already out there).
   static const play = '/play';
   static const explore = play;
+
+  /// Keşfet opened at "Birlikte vaktiniz varsa" (Layer 3).
+  static final exploreDeep = Uri(
+    path: play,
+    queryParameters: {'section': 'deep'},
+  ).toString();
   static const discuss = '/discuss';
 
   /// Anılar: the memories timeline, a tab.
@@ -390,8 +396,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.weeklyGame,
-        pageBuilder: (context, state) =>
-            _page(state, const WeeklyGameScreen()),
+        pageBuilder: (context, state) => _page(state, const WeeklyGameScreen()),
       ),
       GoRoute(
         path: '/play/solo/:game',
@@ -531,8 +536,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.play,
-                pageBuilder: (context, state) =>
-                    _page(state, const PlayScreen()),
+                pageBuilder: (context, state) => _page(
+                  state,
+                  PlayScreen(section: state.uri.queryParameters['section']),
+                ),
               ),
             ],
           ),

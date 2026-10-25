@@ -111,7 +111,10 @@ enum AtchaArtwork {
   duelGetaway(149, AtchaArtworkCategory.games, 'duel_hafta_sonu_sehri'),
   duelHoliday(151, AtchaArtworkCategory.games, 'duel_hayal_tatil'),
   duelActivity(153, AtchaArtworkCategory.games, 'duel_birlikte_etkinlik'),
-  duelDinner(155, AtchaArtworkCategory.games, 'duel_dunya_yemegi');
+  duelDinner(155, AtchaArtworkCategory.games, 'duel_dunya_yemegi'),
+  // 1.0.9: Bu akşam konuşalım, and Keşfet's deeper-time entry.
+  tonight(157, AtchaArtworkCategory.today, 'tonight'),
+  timeTogether(159, AtchaArtworkCategory.games, 'time_together');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 

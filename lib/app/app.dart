@@ -8,6 +8,7 @@ import '../features/home_widget/widget_sync.dart';
 import '../features/notifications/presentation/push_coordinator.dart';
 import '../features/premium/data/purchase_coordinator.dart';
 import '../features/session/data/profile_locale_sync.dart';
+import '../features/together/data/presence.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/locale_registry.dart';
 import 'app_locale.dart';
@@ -48,6 +49,8 @@ class AtchaApp extends ConsumerWidget {
     // One realtime channel per couple, open on every screen (also when a
     // notification opens a pushed route before the tabs exist).
     ref.watch(pulseListenerProvider);
+    // Şu an buradayız: announce this phone to the partner while Atcha is open.
+    ref.watch(partnerPresenceProvider);
     ref.watch(widgetSyncProvider);
     ref.watch(profileLocaleSyncProvider);
     final variant = ref.watch(themeChoiceProvider);

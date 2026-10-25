@@ -166,16 +166,33 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
             spacing: AtchaSpace.sm,
             runSpacing: AtchaSpace.sm,
             children: [
+              AtchaChip(
+                key: const ValueKey('reminder-auto'),
+                label: l10n.settingsReminderAuto,
+                selected: p.reminderAuto,
+                onPressed: () => _save(p.copyWith(reminderAuto: true)),
+              ),
               for (final h in NotificationPrefs.reminderHours)
                 AtchaChip(
                   label: l10n.settingsNotifReminderAt(
                     h.toString().padLeft(2, '0'),
                   ),
-                  selected: p.reminderHour == h,
-                  onPressed: () => _save(p.copyWith(reminderHour: h)),
+                  selected: !p.reminderAuto && p.reminderHour == h,
+                  onPressed: () =>
+                      _save(p.copyWith(reminderHour: h, reminderAuto: false)),
                 ),
             ],
           ),
+          if (p.reminderAuto) ...[
+            const SizedBox(height: AtchaSpace.sm),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+              child: Text(
+                l10n.settingsReminderAutoHint,
+                style: type.footnote.copyWith(color: colors.textSecondary),
+              ),
+            ),
+          ],
         ],
 
         if (_notice case final notice?)

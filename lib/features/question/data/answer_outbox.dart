@@ -34,6 +34,7 @@ class AnswerOutbox {
     required AnswerValue value,
     AnswerValue? prediction,
     String? questionId,
+    String? note,
   }) async {
     await _outbox.ready;
     for (final old in _outbox.items.toList()) {
@@ -55,6 +56,9 @@ class AnswerOutbox {
             : AnswerRules.normalize(prediction).toJson(),
         'p_client_id': id,
         'p_question': ?questionId,
+        // 1.0.9: the optional context, sealed with the answer. Absent means
+        // "keep what is there"; an empty string clears it.
+        'p_note': ?note,
       },
     );
     _notify(itemId);

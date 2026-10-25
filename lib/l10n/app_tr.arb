@@ -3348,5 +3348,122 @@
   "authReviewContinue": "Giriş yap",
   "todayQuizTagline": "Küçük keşifler",
   "todayGameTagline": "İçinden geleni seç",
-  "todaySummaryBrowse": "Bugünün listesi burada."
+  "todaySummaryBrowse": "Bugünün listesi burada.",
+  "moodAsk": "Bugün nasılsın?",
+  "moodBright": "Çok iyi",
+  "moodGood": "İyi",
+  "moodCalm": "Sakin",
+  "moodTired": "Yorgun",
+  "moodHeavy": "Zor bir gün",
+  "moodNeedQuiet": "Biraz sessizlik",
+  "moodNeedHug": "Sarılmak",
+  "moodNeedTalk": "Konuşmak",
+  "moodNeedHelp": "Biraz yardım",
+  "moodNeedCelebrate": "Kutlamak",
+  "moodReplyHere": "Yanındayım",
+  "moodReplyTonight": "Akşam konuşalım",
+  "moodReplyHeart": "Seni seviyorum",
+  "moodNeedLine": "{need} iyi gelir",
+  "moodPartnerReplied": "{name}: {reply}",
+  "moodPartnerState": "{name}: {mood}",
+  "moodYours": "Senin hâlin",
+  "moodNeedPrompt": "Bugün ne iyi gelir? (isteğe bağlı)",
+  "moodClear": "Bugünkü hâlimi kaldır",
+  "presenceHere": "{name} burada",
+  "presenceOnThis": "İkiniz de şu an buradasınız",
+  "togetherOpen": "Birlikte açın",
+  "togetherOpenHint": "İkiniz de buradasınız: ikinizin ekranında aynı anda açılır.",
+  "togetherOpenedBy": "{name} açtı",
+  "settingsPresenceTitle": "Buradayken göster",
+  "settingsPresenceBody": "Atcha açıkken partnerin seni burada görür; kapatırsan sen de onu görmezsin. Saat ya da geçmiş tutulmaz.",
+  "noteAdd": "Not ekle",
+  "noteEdit": "Notu düzenle",
+  "noteSheetTitle": "Cevabına bir not",
+  "noteHint": "Neden bunu seçtin? Aklına gelen bir an?",
+  "noteSealed": "Notun da cevabın gibi {name} cevaplayana kadar kapalı kalır.",
+  "noteVisible": "Cevaplar açık: {name} notunu hemen görür.",
+  "noteRemove": "Notu kaldır",
+  "noteSemantics": "Not: {note}",
+  "noteAdded": "Not eklendi",
+  "talkTonight": "Bu akşam konuşalım",
+  "talkTonightSaved": "Bu akşama ayrıldı",
+  "talkTonightTitle": "Bu akşam konuşalım",
+  "talkTonightByPartner": "{name} ayırdı",
+  "talkTonightByMe": "Sen ayırdın",
+  "talkDone": "Konuştuk",
+  "talkDoneState": "Bunu konuştunuz",
+  "talkLimit": "En fazla üç konu ayırabilirsiniz.",
+  "failureNotRevealed": "Bu, ikiniz de cevaplayınca açılır.",
+  "localTonightBody": "Bu akşam konuşmak için ayırdığınız bir konu var.",
+  "todayFocusReady": "İkiniz de cevapladınız",
+  "todayFocusQuestionOpen": "Cevaplarınız birlikte açılır",
+  "todayPartnerWaitingOnYou": "{name} cevapladı, sıra sende",
+  "todayRoundPartnerProgress": "{name} {done}/{total} cevapladı",
+  "@todayRoundPartnerProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayRoundYourProgress": "Sen {done}/{total}",
+  "@todayRoundYourProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayOpenConversation": "Konuşmayı aç",
+  "todayClosureTitle": "Bugünün sohbeti",
+  "todayClosureBody": "Üçünü de bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.",
+  "deepAnniversaryTitle": "Yıldönümünüz yaklaşıyor",
+  "deepAnniversaryBody": "Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.",
+  "deepYearTitle": "Bizim yılımız",
+  "deepYearBody": "Bu yıl birlikte neler cevapladınız, neler yaşadınız.",
+  "deepTimeTitle": "Birlikte biraz vaktiniz mi var?",
+  "deepTimeBody": "Uzun bir oyun, bir yolculuk ya da bir buluşma planı.",
+  "exploreLead": "Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.",
+  "exploreQuickTitle": "Kısa bir şey",
+  "exploreQuickSubtitle": "Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.",
+  "exploreAllGames": "Tüm oyunlar ({count})",
+  "@exploreAllGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreFewerGames": "Daha az göster",
+  "exploreDeepTitle": "Birlikte vaktiniz varsa",
+  "exploreDeepSubtitle": "Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.",
+  "exploreCapsuleTitle": "Zaman kapsülü",
+  "exploreCapsuleBody": "Geleceğinize bir mektup; gün gelince birlikte açılır.",
+  "exploreAskTitle": "Kendi sorunu sor",
+  "exploreAskBody": "Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.",
+  "konusTurnTitle": "Sıra sende",
+  "konusTonightTitle": "Bu akşam",
+  "konusAllTitle": "Tüm konuşmalar",
+  "konusFilterUnread": "Okunmamış",
+  "konusRowYou": "Sen: {text}",
+  "konusRowPartner": "{name}: {text}",
+  "konusRowPartnerNote": "{name} bir not ekledi",
+  "konusRowNoMessages": "Henüz konuşmadınız",
+  "settingsReminderAuto": "Ritmime göre",
+  "settingsReminderAutoHint": "Genelde cevapladığın saatte, günde en fazla bir kez.",
+  "konusStartersTitle": "Konuşmayı başlat",
+  "konusStarterWhy": "Neden bunu seçtin?",
+  "konusStarterDidntKnow": "Bunu bilmiyordum.",
+  "konusStarterRemind": "Bu bana bir şey hatırlattı…",
+  "bizHistoryTitle": "Geçmiş",
+  "bizHistoryDetail": "Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız."
 }

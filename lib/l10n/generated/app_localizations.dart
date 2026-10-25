@@ -8507,6 +8507,528 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugünün listesi burada.'**
   String get todaySummaryBrowse;
+
+  /// No description provided for @moodAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün nasılsın?'**
+  String get moodAsk;
+
+  /// No description provided for @moodBright.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok iyi'**
+  String get moodBright;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi'**
+  String get moodGood;
+
+  /// No description provided for @moodCalm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sakin'**
+  String get moodCalm;
+
+  /// No description provided for @moodTired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorgun'**
+  String get moodTired;
+
+  /// No description provided for @moodHeavy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor bir gün'**
+  String get moodHeavy;
+
+  /// No description provided for @moodNeedQuiet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz sessizlik'**
+  String get moodNeedQuiet;
+
+  /// No description provided for @moodNeedHug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sarılmak'**
+  String get moodNeedHug;
+
+  /// No description provided for @moodNeedTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmak'**
+  String get moodNeedTalk;
+
+  /// No description provided for @moodNeedHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz yardım'**
+  String get moodNeedHelp;
+
+  /// No description provided for @moodNeedCelebrate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kutlamak'**
+  String get moodNeedCelebrate;
+
+  /// No description provided for @moodReplyHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanındayım'**
+  String get moodReplyHere;
+
+  /// No description provided for @moodReplyTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam konuşalım'**
+  String get moodReplyTonight;
+
+  /// No description provided for @moodReplyHeart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni seviyorum'**
+  String get moodReplyHeart;
+
+  /// No description provided for @moodNeedLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{need} iyi gelir'**
+  String moodNeedLine(Object need);
+
+  /// No description provided for @moodPartnerReplied.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {reply}'**
+  String moodPartnerReplied(Object name, Object reply);
+
+  /// No description provided for @moodPartnerState.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {mood}'**
+  String moodPartnerState(Object mood, Object name);
+
+  /// No description provided for @moodYours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin hâlin'**
+  String get moodYours;
+
+  /// No description provided for @moodNeedPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün ne iyi gelir? (isteğe bağlı)'**
+  String get moodNeedPrompt;
+
+  /// No description provided for @moodClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü hâlimi kaldır'**
+  String get moodClear;
+
+  /// No description provided for @presenceHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} burada'**
+  String presenceHere(Object name);
+
+  /// No description provided for @presenceOnThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de şu an buradasınız'**
+  String get presenceOnThis;
+
+  /// No description provided for @togetherOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte açın'**
+  String get togetherOpen;
+
+  /// No description provided for @togetherOpenHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de buradasınız: ikinizin ekranında aynı anda açılır.'**
+  String get togetherOpenHint;
+
+  /// No description provided for @togetherOpenedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} açtı'**
+  String togetherOpenedBy(Object name);
+
+  /// No description provided for @settingsPresenceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradayken göster'**
+  String get settingsPresenceTitle;
+
+  /// No description provided for @settingsPresenceBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atcha açıkken partnerin seni burada görür; kapatırsan sen de onu görmezsin. Saat ya da geçmiş tutulmaz.'**
+  String get settingsPresenceBody;
+
+  /// No description provided for @noteAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not ekle'**
+  String get noteAdd;
+
+  /// No description provided for @noteEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notu düzenle'**
+  String get noteEdit;
+
+  /// No description provided for @noteSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabına bir not'**
+  String get noteSheetTitle;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bunu seçtin? Aklına gelen bir an?'**
+  String get noteHint;
+
+  /// No description provided for @noteSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notun da cevabın gibi {name} cevaplayana kadar kapalı kalır.'**
+  String noteSealed(Object name);
+
+  /// No description provided for @noteVisible.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açık: {name} notunu hemen görür.'**
+  String noteVisible(Object name);
+
+  /// No description provided for @noteRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notu kaldır'**
+  String get noteRemove;
+
+  /// No description provided for @noteSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not: {note}'**
+  String noteSemantics(Object note);
+
+  /// No description provided for @noteAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not eklendi'**
+  String get noteAdded;
+
+  /// No description provided for @talkTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam konuşalım'**
+  String get talkTonight;
+
+  /// No description provided for @talkTonightSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşama ayrıldı'**
+  String get talkTonightSaved;
+
+  /// No description provided for @talkTonightTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam konuşalım'**
+  String get talkTonightTitle;
+
+  /// No description provided for @talkTonightByPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ayırdı'**
+  String talkTonightByPartner(Object name);
+
+  /// No description provided for @talkTonightByMe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen ayırdın'**
+  String get talkTonightByMe;
+
+  /// No description provided for @talkDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuk'**
+  String get talkDone;
+
+  /// No description provided for @talkDoneState.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu konuştunuz'**
+  String get talkDoneState;
+
+  /// No description provided for @talkLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla üç konu ayırabilirsiniz.'**
+  String get talkLimit;
+
+  /// No description provided for @failureNotRevealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu, ikiniz de cevaplayınca açılır.'**
+  String get failureNotRevealed;
+
+  /// No description provided for @localTonightBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam konuşmak için ayırdığınız bir konu var.'**
+  String get localTonightBody;
+
+  /// No description provided for @todayFocusReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız'**
+  String get todayFocusReady;
+
+  /// No description provided for @todayFocusQuestionOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız birlikte açılır'**
+  String get todayFocusQuestionOpen;
+
+  /// No description provided for @todayPartnerWaitingOnYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı, sıra sende'**
+  String todayPartnerWaitingOnYou(Object name);
+
+  /// No description provided for @todayRoundPartnerProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} {done}/{total} cevapladı'**
+  String todayRoundPartnerProgress(String name, int done, int total);
+
+  /// No description provided for @todayRoundYourProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen {done}/{total}'**
+  String todayRoundYourProgress(int done, int total);
+
+  /// No description provided for @todayOpenConversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı aç'**
+  String get todayOpenConversation;
+
+  /// No description provided for @todayClosureTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün sohbeti'**
+  String get todayClosureTitle;
+
+  /// No description provided for @todayClosureBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üçünü de bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.'**
+  String get todayClosureBody;
+
+  /// No description provided for @deepAnniversaryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldönümünüz yaklaşıyor'**
+  String get deepAnniversaryTitle;
+
+  /// No description provided for @deepAnniversaryBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.'**
+  String get deepAnniversaryBody;
+
+  /// No description provided for @deepYearTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim yılımız'**
+  String get deepYearTitle;
+
+  /// No description provided for @deepYearBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yıl birlikte neler cevapladınız, neler yaşadınız.'**
+  String get deepYearBody;
+
+  /// No description provided for @deepTimeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte biraz vaktiniz mi var?'**
+  String get deepTimeTitle;
+
+  /// No description provided for @deepTimeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzun bir oyun, bir yolculuk ya da bir buluşma planı.'**
+  String get deepTimeBody;
+
+  /// No description provided for @exploreLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.'**
+  String get exploreLead;
+
+  /// No description provided for @exploreQuickTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir şey'**
+  String get exploreQuickTitle;
+
+  /// No description provided for @exploreQuickSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.'**
+  String get exploreQuickSubtitle;
+
+  /// No description provided for @exploreAllGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm oyunlar ({count})'**
+  String exploreAllGames(int count);
+
+  /// No description provided for @exploreFewerGames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha az göster'**
+  String get exploreFewerGames;
+
+  /// No description provided for @exploreDeepTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte vaktiniz varsa'**
+  String get exploreDeepTitle;
+
+  /// No description provided for @exploreDeepSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.'**
+  String get exploreDeepSubtitle;
+
+  /// No description provided for @exploreCapsuleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman kapsülü'**
+  String get exploreCapsuleTitle;
+
+  /// No description provided for @exploreCapsuleBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geleceğinize bir mektup; gün gelince birlikte açılır.'**
+  String get exploreCapsuleBody;
+
+  /// No description provided for @exploreAskTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sorunu sor'**
+  String get exploreAskTitle;
+
+  /// No description provided for @exploreAskBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.'**
+  String get exploreAskBody;
+
+  /// No description provided for @konusTurnTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get konusTurnTitle;
+
+  /// No description provided for @konusTonightTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam'**
+  String get konusTonightTitle;
+
+  /// No description provided for @konusAllTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm konuşmalar'**
+  String get konusAllTitle;
+
+  /// No description provided for @konusFilterUnread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okunmamış'**
+  String get konusFilterUnread;
+
+  /// No description provided for @konusRowYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen: {text}'**
+  String konusRowYou(Object text);
+
+  /// No description provided for @konusRowPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {text}'**
+  String konusRowPartner(Object name, Object text);
+
+  /// No description provided for @konusRowPartnerNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bir not ekledi'**
+  String konusRowPartnerNote(Object name);
+
+  /// No description provided for @konusRowNoMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz konuşmadınız'**
+  String get konusRowNoMessages;
+
+  /// No description provided for @settingsReminderAuto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritmime göre'**
+  String get settingsReminderAuto;
+
+  /// No description provided for @settingsReminderAutoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genelde cevapladığın saatte, günde en fazla bir kez.'**
+  String get settingsReminderAutoHint;
+
+  /// No description provided for @konusStartersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmayı başlat'**
+  String get konusStartersTitle;
+
+  /// No description provided for @konusStarterWhy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bunu seçtin?'**
+  String get konusStarterWhy;
+
+  /// No description provided for @konusStarterDidntKnow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu bilmiyordum.'**
+  String get konusStarterDidntKnow;
+
+  /// No description provided for @konusStarterRemind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bana bir şey hatırlattı…'**
+  String get konusStarterRemind;
+
+  /// No description provided for @bizHistoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get bizHistoryTitle;
+
+  /// No description provided for @bizHistoryDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.'**
+  String get bizHistoryDetail;
 }
 
 class _AppLocalizationsDelegate

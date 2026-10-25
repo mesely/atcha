@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../question/domain/activity_item.dart';
+import '../../together/domain/together.dart';
 
 /// What a couple did together, as the product names it (not the storage):
 /// a question (daily, your own, a guide), a quiz or a game.
@@ -23,6 +24,9 @@ enum DiscussionCategory {
 /// The Konuş filter: everything, or one category.
 enum DiscussionFilter {
   all('all'),
+
+  /// Threads with a message from your partner you have not read (1.0.9).
+  unread('unread'),
   questions('question'),
   quizzes('quiz'),
   games('game');
@@ -234,7 +238,13 @@ class SameCount {
 /// allows: always yours, your partner's once both answered.
 @immutable
 class DiscussionItem {
-  const DiscussionItem({required this.item, this.mine, this.partner});
+  const DiscussionItem({
+    required this.item,
+    this.mine,
+    this.partner,
+    this.mineNote,
+    this.partnerNote,
+  });
 
   factory DiscussionItem.fromJson(Map<String, Object?> json) => DiscussionItem(
     item: ActivityItem.fromJson({
@@ -244,11 +254,17 @@ class DiscussionItem {
     }),
     mine: AnswerValue.fromJson(json['mine']),
     partner: AnswerValue.fromJson(json['partner']),
+    mineNote: json['mine_note'] as String?,
+    partnerNote: json['partner_note'] as String?,
   );
 
   final ActivityItem item;
   final AnswerValue? mine;
   final AnswerValue? partner;
+
+  /// The notes on the two answers (the partner's only after the reveal).
+  final String? mineNote;
+  final String? partnerNote;
 
   bool get revealed => item.status.revealed;
 
@@ -302,6 +318,7 @@ class DiscussionSummary {
     this.unreadCount = 0,
     this.partnerActionAt,
     this.partnerAction,
+    this.talkTopic,
   });
 
   factory DiscussionSummary.fromJson(Map<String, Object?> json) {
@@ -352,8 +369,12 @@ class DiscussionSummary {
         json['latest_partner_action_at'] as String? ?? '',
       ),
       partnerAction: json['latest_partner_action'] as String?,
+      talkTopic: TalkTopicRef.fromJson(json['talk_topic']),
     );
   }
+
+  /// Tonight's open topic on this thread (1.0.9), if one of you saved it.
+  final TalkTopicRef? talkTopic;
 
   /// The newest message in the thread (a one-line, in-app preview).
   final LastMessage? lastMessage;

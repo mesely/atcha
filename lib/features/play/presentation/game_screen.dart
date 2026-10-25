@@ -219,7 +219,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ),
         const SizedBox(height: AtchaSpace.md),
         Text(
-          localUpper(context, 
+          localUpper(
+            context,
             [
               playModeLabel(l10n, game.mode),
               l10n.playRoundSize(game.roundSize),

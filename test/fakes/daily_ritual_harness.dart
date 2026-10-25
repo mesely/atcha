@@ -181,6 +181,12 @@ Future<GoRouter> pumpRitualApp(
         builder: (_, state) => stub('guide ${state.pathParameters['id']}'),
       ),
       GoRoute(path: Routes.newMemory, builder: (_, _) => stub('new memory')),
+      GoRoute(
+        path: '/discussion/:id',
+        builder: (_, state) => stub('discussion ${state.pathParameters['id']}'),
+      ),
+      GoRoute(path: Routes.capsule, builder: (_, _) => stub('capsule')),
+      GoRoute(path: Routes.year, builder: (_, _) => stub('year')),
     ],
   );
   addTearDown(router.dispose);

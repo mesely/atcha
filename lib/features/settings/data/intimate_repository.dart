@@ -33,7 +33,10 @@ class SupabaseIntimateRepository implements IntimateRepository {
           .rpc<Object?>('intimate_state')
           .timeout(const Duration(seconds: 15));
       final m = (json! as Map).cast<String, Object?>();
-      return IntimateState(mine: m['mine'] == true, mutual: m['mutual'] == true);
+      return IntimateState(
+        mine: m['mine'] == true,
+        mutual: m['mutual'] == true,
+      );
     } catch (e) {
       throw mapError(e);
     }

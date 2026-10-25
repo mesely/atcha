@@ -14,20 +14,24 @@ import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/presentation/push_prompt.dart';
+import '../../play/presentation/play_format.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/data/presence.dart';
+import '../../together/presentation/couple_faces.dart';
+import '../../together/presentation/mood.dart';
+import '../../together/presentation/tonight.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
 import 'widgets/daily_question_invitation.dart';
-import 'widgets/daily_round_card.dart';
 import 'widgets/daily_skip.dart';
-import 'widgets/today_hero.dart';
+import 'widgets/today_loop.dart';
 import 'widgets/today_progress.dart';
 import 'widgets/waiting_room.dart';
 
@@ -214,10 +218,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (mounted) _syncPolling(card?.stage);
     });
 
-    final allDone =
-        card != null &&
-        view != null &&
-        todayAllDone(_steps(view.payload, card));
     final offline = !online || (view?.offline ?? false);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
@@ -263,15 +263,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                                   day: view?.payload.day,
                                   session: session,
                                 ),
-                                // Both of you done with all three: the
-                                // line under the greeting points to Keşfet
-                                // (the footprint the day's line had).
-                                // Otherwise that height joins the gap below.
-                                if (allDone) ...[
-                                  const TodayGap(min: 8, max: 14),
-                                  const _ExploreCta(),
-                                ],
-                                TodayGap(min: 16, max: allDone ? 36 : 76),
+                                const SizedBox(height: AtchaSpace.lg),
                                 ..._content(
                                   context,
                                   today,
@@ -329,10 +321,106 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       }
       return const [TodayHeroSkeleton()];
     }
-    final item = view.payload.item;
-    if (item == null || card == null || session == null) {
+    final payload = view.payload;
+    final item = payload.item;
+    final partnerName = session?.partner?.firstName.isNotEmpty == true
+        ? session!.partner!.firstName
+        : (payload.partner?.firstName.isNotEmpty == true
+              ? payload.partner!.firstName
+              : l10n.partnerFallbackName);
+    final art = _art(payload);
+    final presence = ref.watch(partnerPresenceProvider).value;
+
+    // Before the partner joins: the user's own first answer, then a waiting
+    // room with three things to do; no rounds, no strip.
+    if (item != null && card?.stage == TodayStage.partnerNotLinked) {
+      final questionLocked = payload.locked('question') && !card!.myAnswered;
+      final skip = !questionLocked && !card!.myAnswered
+          ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
+          : null;
       return [
-        const SizedBox(height: AtchaSpace.x2l),
+        DailyQuestionInvitation(
+          prompt: item.prompt.resolve(
+            Localizations.localeOf(context).languageCode,
+          ),
+          art: art[0],
+          status: card.myAnswered ? l10n.todayRoundDone : l10n.todayAnswer,
+          locked: questionLocked,
+          onPressed: () => questionLocked
+              ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
+              : unawaited(_openItem(item)),
+        ),
+        ?skip,
+        const SizedBox(height: 14),
+        WaitingRoomCard(
+          answered: card.myAnswered,
+          partnerName: payload.partner?.firstName,
+        ),
+      ];
+    }
+
+    final entries = <TodayEntry>[
+      if (item != null && card != null)
+        _questionEntry(
+          context,
+          payload,
+          item,
+          card,
+          partnerName,
+          art[0],
+          presence,
+        ),
+      for (final (slot, round, a) in [
+        (TodaySlot.quiz, payload.rounds?.quiz, art[1]),
+        (TodaySlot.game, payload.rounds?.game, art[2]),
+      ])
+        if (round != null)
+          _roundEntry(context, payload, slot, round, partnerName, a, presence),
+    ];
+    final ordered = todayOrder(entries);
+    final focus = ordered.isNotEmpty && ordered.first.actionable
+        ? ordered.first
+        : null;
+    final rest = [
+      for (final e in ordered)
+        if (e != focus) e,
+    ];
+    final steps = card == null ? null : _steps(payload, card);
+    final allDone =
+        steps != null &&
+        payload.rounds?.quiz != null &&
+        payload.rounds?.game != null &&
+        todayAllDone(steps);
+    final questionFresh =
+        item != null &&
+        card != null &&
+        !card.myAnswered &&
+        !card.partnerAnswered &&
+        card.stage != TodayStage.revealed &&
+        card.stage != TodayStage.reacted &&
+        !payload.locked('question');
+    final skip = questionFresh
+        ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
+        : null;
+    final openTopics = [
+      for (final t in payload.talkTopics)
+        if (t.open) t,
+    ];
+    final deep = _deepTime(context, session, allDone);
+    final status = steps == null
+        ? null
+        : todaySummary(
+            steps,
+            language: Localizations.localeOf(context).toLanguageTag(),
+            partnerName: partnerName,
+            complete:
+                payload.rounds?.quiz != null && payload.rounds?.game != null,
+          );
+
+    return [
+      UsStrip(moods: payload.moods, statusLine: status),
+      const SizedBox(height: AtchaSpace.xl),
+      if (item == null && entries.isEmpty)
         EmptyState(
           title: l10n.todayEmptyTitle,
           message: l10n.todayEmptyBody,
@@ -341,118 +429,66 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             size: AtchaSpace.x5l * 1.5,
           ),
         ),
-        if (session != null)
-          ..._rounds(context, view, session, art: _art(view.payload)),
-      ];
-    }
-
-    final partnerName = session.partner?.firstName.isNotEmpty == true
-        ? session.partner!.firstName
-        : (view.payload.partner?.firstName.isNotEmpty == true
-              ? view.payload.partner!.firstName
-              : l10n.partnerFallbackName);
-    final revealed =
-        card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
-    final label = switch (card.stage) {
-      TodayStage.bothAnswered => l10n.todayReveal,
-      TodayStage.revealed || TodayStage.reacted => l10n.todayRoundDone,
-      _ when card.myAnswered => l10n.todayRoundWaiting(partnerName),
-      _ when card.partnerAnswered => l10n.todayPartnerAnsweredCopy(partnerName),
-      _ => l10n.todayAnswer,
-    };
-    final questionLocked =
-        view.payload.locked('question') &&
-        !card.myAnswered &&
-        !card.partnerAnswered;
-    final art = _art(view.payload);
-    final hero = DailyQuestionInvitation(
-      ordinal: (view.payload.access?.order.indexOf('question') ?? 0) + 1,
-      prompt: item.prompt.resolve(Localizations.localeOf(context).languageCode),
-      art: art[0],
-      status: label,
-      unreadCount: view.payload.discussion?.unreadCount ?? 0,
-      waiting: card.stage == TodayStage.youAnswered,
-      complete: revealed,
-      locked: questionLocked,
-      onPressed: () => questionLocked
-          ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
-          : revealed
-          ? unawaited(_openTalk(item))
-          : unawaited(
-              _openItem(
-                item,
-                intent: card.stage == TodayStage.bothAnswered
-                    ? AnswerIntentKind.reveal
-                    : null,
-              ),
-            ),
-    );
-
-    // Nobody has answered yet: the question can still be swapped.
-    final skip =
-        !questionLocked &&
-            !card.myAnswered &&
-            !card.partnerAnswered &&
-            !revealed
-        ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
-        : null;
-
-    final steps = _steps(view.payload, card);
-    final complete =
-        view.payload.rounds?.quiz != null && view.payload.rounds?.game != null;
-    // Before the partner joins: the user's own first answer, then a waiting
-    // room with three things to do; no x/3 progress and no locked rounds.
-    if (card.stage == TodayStage.partnerNotLinked) {
-      final invited = view.payload.partner?.firstName;
-      return [
-        hero,
-        ?skip,
-        const SizedBox(height: 14),
-        WaitingRoomCard(answered: card.myAnswered, partnerName: invited),
-      ];
-    }
-    return [
-      // "Bu soruyu geç" shares the progress line instead of taking a row of
-      // its own, so the three cards fit on one screen.
-      if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) ...[
-        TodayProgressLabel(
-          steps: steps,
-          partnerName: partnerName,
-          complete: complete,
+      if (focus != null) ...[
+        TodayFocusCard(
+          entry: focus,
+          footer: focus.slot == TodaySlot.question && skip != null
+              ? Padding(
+                  padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                  child: Center(child: skip),
+                )
+              : (focus.partnerHere
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                        child: Center(
+                          child: Text(
+                            l10n.presenceOnThis,
+                            style: context.type.footnote.copyWith(
+                              color: context.colors.todayQuestionAccent,
+                            ),
+                          ),
+                        ),
+                      )
+                    : null),
         ),
-        if (skip != null) Align(alignment: Alignment.centerRight, child: skip),
-      ] else
-        Row(
-          children: [
-            Expanded(
-              child: TodayProgressLabel(
-                steps: steps,
-                partnerName: partnerName,
-                complete: complete,
-              ),
-            ),
-            // Bounded, so a refusal notice under the link wraps.
-            if (skip != null)
-              Flexible(
-                child: Align(alignment: Alignment.centerRight, child: skip),
-              ),
-          ],
+        const SizedBox(height: AtchaSpace.lg),
+      ],
+      if (allDone) ...[
+        TodayClosureCard(
+          onOpenConversation: () => unawaited(_openBestThread(payload)),
+          tonight: _bestThread(payload) == null
+              ? null
+              : TalkTopicAction(activityId: _bestThread(payload)!),
         ),
-      TodayGap(min: skip == null ? AtchaSpace.md : AtchaSpace.xs, max: 20),
-      ..._rounds(
-        context,
-        view,
-        session,
-        steps: steps,
-        question: hero,
-        art: art,
-      ),
-      if (view.payload.access?.state == 'preview') ...[
-        const TodayGap(min: 8, max: 14),
+        const SizedBox(height: AtchaSpace.lg),
+      ],
+      for (final e in rest) ...[
+        TodayCompactRow(entry: e),
+        const SizedBox(height: AtchaSpace.sm),
+      ],
+      if (focus?.slot != TodaySlot.question && skip != null)
+        Align(alignment: AlignmentDirectional.centerEnd, child: skip),
+      if (openTopics.isNotEmpty) ...[
+        const SizedBox(height: AtchaSpace.lg),
+        TonightCard(topics: openTopics),
+      ],
+      if (deep != null) ...[const SizedBox(height: AtchaSpace.lg), deep],
+      if (payload.access?.freePlan ?? false) ...[
+        const SizedBox(height: AtchaSpace.md),
+        Text(
+          l10n.todayFreeNote,
+          textAlign: TextAlign.center,
+          style: context.type.footnote.copyWith(
+            color: context.colors.textTertiary,
+          ),
+        ),
+      ],
+      if (payload.access?.state == 'preview') ...[
+        const SizedBox(height: AtchaSpace.sm),
         Center(
           child: TextButton(
             onPressed: () => context.push(Routes.premium(source: 'preview')),
-            child: Text(switch (view.payload.access?.previewExpiresAt) {
+            child: Text(switch (payload.access?.previewExpiresAt) {
               final end? when end.isAfter(DateTime.now()) =>
                 '${l10n.previewTitle} · ${context.l10n.todayHLeft(end.difference(DateTime.now()).inHours)}',
               _ => l10n.previewTitle,
@@ -460,8 +496,245 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
         ),
       ],
-      PushPromptOnFirstReveal(revealed: revealed),
+      PushPromptOnFirstReveal(
+        revealed:
+            card?.stage == TodayStage.revealed ||
+            card?.stage == TodayStage.reacted,
+      ),
     ];
+  }
+
+  TodayEntry _questionEntry(
+    BuildContext context,
+    TodayPayload payload,
+    ActivityItem item,
+    TodayCardState card,
+    String partnerName,
+    AtchaArtwork? art,
+    PartnerHere? presence,
+  ) {
+    final l10n = context.l10n;
+    final revealed =
+        card.stage == TodayStage.revealed || card.stage == TodayStage.reacted;
+    final ready = card.stage == TodayStage.bothAnswered;
+    final locked =
+        payload.locked('question') && !card.myAnswered && !card.partnerAnswered;
+    final here = presence?.on(PresenceSurface.item(item.id)) ?? false;
+    final status = switch (card.stage) {
+      TodayStage.bothAnswered => l10n.todayFocusReady,
+      TodayStage.revealed || TodayStage.reacted => l10n.todayRoundDone,
+      _ when card.myAnswered => l10n.todayRoundWaiting(partnerName),
+      _ when card.partnerAnswered => l10n.todayPartnerWaitingOnYou(partnerName),
+      _ => l10n.todayFocusQuestionOpen,
+    };
+    return TodayEntry(
+      slot: TodaySlot.question,
+      label: l10n.todayQuestionLabel,
+      title: item.prompt.resolve(Localizations.localeOf(context).languageCode),
+      status: status,
+      cta: locked
+          ? l10n.todayLockedStatus
+          : ready
+          ? l10n.todayReveal
+          : revealed
+          ? l10n.todayOpenConversation
+          : card.myAnswered
+          ? l10n.todayRoundDone
+          : l10n.todayAnswer,
+      you: card.myAnswered ? FaceState.done : FaceState.open,
+      partner: here
+          ? FaceState.here
+          : card.partnerAnswered
+          ? FaceState.done
+          : FaceState.open,
+      waitingForPartner: card.myAnswered && !card.partnerAnswered,
+      partnerStarted: card.partnerAnswered && !card.myAnswered,
+      ready: ready,
+      done: revealed,
+      partnerHere: here,
+      locked: locked,
+      unread: payload.discussion?.unreadCount ?? 0,
+      art: art,
+      onOpen: () => locked
+          ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
+          : revealed
+          ? unawaited(_openTalk(item))
+          : unawaited(
+              _openItem(item, intent: ready ? AnswerIntentKind.reveal : null),
+            ),
+    );
+  }
+
+  TodayEntry _roundEntry(
+    BuildContext context,
+    TodayPayload payload,
+    TodaySlot slot,
+    DailyRound round,
+    String partnerName,
+    AtchaArtwork? art,
+    PartnerHere? presence,
+  ) {
+    final l10n = context.l10n;
+    final quiz = slot == TodaySlot.quiz;
+    final state = round.state;
+    final locked =
+        payload.locked(round.slot) &&
+        round.myAnswered == 0 &&
+        round.partnerAnswered == 0;
+    final topicName = round.packTitle == null
+        ? ''
+        : localized(context, round.packTitle!).trim();
+    final here =
+        presence?.on(PresenceSurface.activity(round.activityId)) ?? false;
+    final partnerAhead = round.partnerAnswered > round.myAnswered;
+    final status = switch (state) {
+      DailyRoundState.done => l10n.todayRoundDone,
+      DailyRoundState.waitingForPartner =>
+        round.partnerAnswered > 0
+            ? l10n.todayRoundPartnerProgress(
+                partnerName,
+                round.partnerAnswered,
+                round.total,
+              )
+            : l10n.todayRoundWaiting(partnerName),
+      DailyRoundState.yourTurn when partnerAhead =>
+        l10n.todayPartnerWaitingOnYou(partnerName),
+      DailyRoundState.yourTurn when round.myAnswered > 0 =>
+        l10n.todayRoundYourProgress(round.myAnswered, round.total),
+      DailyRoundState.yourTurn =>
+        quiz ? l10n.todayQuizTagline : l10n.todayGameTagline,
+    };
+    return TodayEntry(
+      slot: slot,
+      label: quiz ? l10n.todayQuizLabel : l10n.todayGameLabel,
+      title: localized(context, round.title),
+      subtitle: topicName.isEmpty
+          ? null
+          : (quiz
+                ? l10n.todayQuizInvitation(topicName)
+                : l10n.todayGameInvitation(topicName)),
+      status: status,
+      cta: locked
+          ? l10n.todayLockedStatus
+          : switch (state) {
+              DailyRoundState.done => l10n.todayOpenConversation,
+              DailyRoundState.waitingForPartner => l10n.todayRoundDone,
+              DailyRoundState.yourTurn when round.myAnswered > 0 =>
+                l10n.commonContinue,
+              DailyRoundState.yourTurn => l10n.playStart,
+            },
+      you: round.total > 0 && round.myAnswered >= round.total
+          ? FaceState.done
+          : FaceState.open,
+      partner: here
+          ? FaceState.here
+          : round.total > 0 && round.partnerAnswered >= round.total
+          ? FaceState.done
+          : FaceState.open,
+      waitingForPartner: state == DailyRoundState.waitingForPartner,
+      partnerStarted: state == DailyRoundState.yourTurn && partnerAhead,
+      myStarted: round.myAnswered > 0,
+      done: state == DailyRoundState.done,
+      partnerHere: here,
+      locked: locked,
+      unread: round.unreadCount,
+      art: art,
+      gameTypeId: round.gameTypeId,
+      onOpen: () => unawaited(
+        locked
+            ? _openAtchaPlus(round.slot, () => _openRound(round))
+            : _openRound(round),
+      ),
+    );
+  }
+
+  /// The day's conversation to open from the closure: the question's if it
+  /// is open, else a round with something unread, else the game.
+  String? _bestThread(TodayPayload payload) {
+    final item = payload.item;
+    final rounds = [?payload.rounds?.quiz, ?payload.rounds?.game];
+    if (item != null && item.status.revealed) return item.activityId;
+    for (final r in rounds) {
+      if (r.unreadCount > 0) return r.activityId;
+    }
+    return rounds.isEmpty ? item?.activityId : rounds.last.activityId;
+  }
+
+  Future<void> _openBestThread(TodayPayload payload) async {
+    final id = _bestThread(payload);
+    if (id == null) return;
+    await context.push(Routes.discussion(id, focus: true));
+    if (mounted) unawaited(_today.refresh());
+  }
+
+  /// Layer 3 at the right moment, one at most and only once the loop asks
+  /// for nothing: the anniversary week → a time capsule; the year's turn →
+  /// Bizim yılımız; a free evening or weekend after the day is done →
+  /// something longer together.
+  Widget? _deepTime(
+    BuildContext context,
+    SessionSnapshot? session,
+    bool allDone,
+  ) {
+    final l10n = context.l10n;
+    final now = ref.read(clockProvider)();
+    final start = session?.couple?.relationshipStart;
+    void open(String route, String kind, {bool tab = false}) {
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              AnalyticsEvent.deepTimeOpened,
+              props: {AnalyticsProp.kind: kind},
+            ),
+      );
+      if (tab) {
+        context.go(route);
+      } else {
+        unawaited(context.push(route));
+      }
+    }
+
+    if (start != null && session?.isConnected == true) {
+      var next = DateTime(now.year, start.month, start.day);
+      if (next.isBefore(DateTime(now.year, now.month, now.day))) {
+        next = DateTime(now.year + 1, start.month, start.day);
+      }
+      final days = next
+          .difference(DateTime(now.year, now.month, now.day))
+          .inDays;
+      if (days <= 7 && next.year > start.year) {
+        return DeepTimeEntry(
+          title: l10n.deepAnniversaryTitle,
+          detail: l10n.deepAnniversaryBody,
+          object: AtchaObject.loveLetter,
+          onPressed: () => open(Routes.capsule, 'capsule'),
+        );
+      }
+    }
+    final yearSeason =
+        (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
+    if (yearSeason && session?.isConnected == true) {
+      return DeepTimeEntry(
+        title: l10n.deepYearTitle,
+        detail: l10n.deepYearBody,
+        object: AtchaObject.sparkles,
+        onPressed: () => open(Routes.year, 'year'),
+      );
+    }
+    final weekend =
+        now.weekday >= DateTime.friday && now.hour >= 17 ||
+        now.weekday == DateTime.saturday ||
+        now.weekday == DateTime.sunday;
+    if (allDone && (weekend || now.hour >= 19)) {
+      return DeepTimeEntry(
+        title: l10n.deepTimeTitle,
+        detail: l10n.deepTimeBody,
+        object: AtchaObject.candle,
+        onPressed: () => open(Routes.exploreDeep, 'explore', tab: true),
+      );
+    }
+    return null;
   }
 
   /// The art of the day's question, quiz and game: three different looks,
@@ -492,139 +765,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       return TodayStep.open;
     }
     return r.partnerAnswered >= r.total ? TodayStep.both : TodayStep.mine;
-  }
-
-  /// Bugünün Quiz'i and Bugünün Oyunu: one card each, or a quiet note
-  /// while there is no partner (or no round).
-  List<Widget> _rounds(
-    BuildContext context,
-    TodayView view,
-    SessionSnapshot session, {
-    List<TodayStep>? steps,
-    Widget? question,
-    List<AtchaArtwork?> art = const [null, null, null],
-  }) {
-    final l10n = context.l10n;
-    final rounds =
-        view.payload.rounds ??
-        TodayRounds(partnerRequired: !session.isConnected);
-    final partner = session.partner?.firstName;
-    final partnerName = partner == null || partner.isEmpty
-        ? l10n.partnerFallbackName
-        : partner;
-    Widget block(String label, DailyRound? round, AtchaArtwork? art) {
-      if (round != null) {
-        final locked =
-            view.payload.locked(round.slot) &&
-            round.myAnswered == 0 &&
-            round.partnerAnswered == 0;
-        return DailyRoundCard(
-          label: label,
-          round: round,
-          partnerName: partnerName,
-          ordinal:
-              (view.payload.access?.order.indexOf(round.slot) ??
-                  (round.slot == 'quiz' ? 1 : 2)) +
-              1,
-          locked: locked,
-          art: art,
-          onPressed: () => unawaited(
-            locked
-                ? _openAtchaPlus(round.slot, () => _openRound(round))
-                : _openRound(round),
-          ),
-        );
-      }
-      return DailyRoundPlaceholder(
-        label: label,
-        message: rounds.partnerRequired
-            ? l10n.todayRoundNeedsPartner
-            : l10n.todayRoundNone,
-      );
-    }
-
-    // Dürt lives in the flow right after answering, not on Bugün's cards.
-    Widget railed(int i, Widget child) =>
-        steps == null ? child : TodayRailRow(step: steps[i], child: child);
-
-    // Least effort first: quiz, game, then the question (server order).
-    final order =
-        view.payload.access?.order ?? const ['quiz', 'game', 'question'];
-    final slots = [
-      ...order.where(
-        (s) =>
-            s == 'quiz' || s == 'game' || (s == 'question' && question != null),
-      ),
-    ];
-    return [
-      for (final (i, slot) in slots.indexed) ...[
-        if (i > 0 || question == null) const TodayGap(min: 10, max: 26),
-        switch (slot) {
-          'question' => railed(0, question!),
-          'quiz' => railed(1, block(l10n.todayQuizLabel, rounds.quiz, art[1])),
-          _ => railed(2, block(l10n.todayGameLabel, rounds.game, art[2])),
-        },
-      ],
-      if (view.payload.access?.freePlan ?? false) ...[
-        const TodayGap(min: 10, max: 18),
-        Text(
-          l10n.todayFreeNote,
-          textAlign: TextAlign.center,
-          style: context.type.footnote.copyWith(
-            color: context.colors.textTertiary,
-          ),
-        ),
-      ],
-    ];
-  }
-}
-
-/// "Daha fazla oyun için Keşfet'e göz atın": a quiet link to Keşfet once
-/// you have both finished the day.
-class _ExploreCta extends StatelessWidget {
-  const _ExploreCta();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final label = context.l10n.todayExploreCta;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: AtchaPressable(
-        key: const ValueKey('today-explore-cta'),
-        semanticLabel: label,
-        excludeChildSemantics: true,
-        onPressed: () => context.go(Routes.explore),
-        builder: (context, state) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xxs),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  label,
-                  style: context.type.moment.copyWith(
-                    fontSize: 15,
-                    height: 21 / 15,
-                    letterSpacing: 0,
-                    color: state.highlighted
-                        ? colors.textSecondary
-                        : colors.textPrimary,
-                  ),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.xs),
-              Icon(
-                AtchaIcons.forward,
-                size: AtchaIcons.scaled(context, 16),
-                color: colors.rose,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 

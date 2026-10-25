@@ -19,13 +19,16 @@ import '../../discuss/presentation/widgets/contextual_conversation.dart';
 import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/data/presence.dart';
+import '../../together/data/together_repository.dart';
+import '../../together/presentation/notes.dart';
+import '../../together/presentation/tonight.dart';
 import '../data/answer_draft_store.dart';
 import '../data/answer_outbox.dart';
 import '../domain/activity_item.dart';
 import '../domain/answer_phase.dart';
 import '../domain/answer_rules.dart';
 import '../domain/pending_answer.dart';
-
 import 'answer_controller.dart';
 import 'answer_intent.dart';
 import 'answer_text.dart';
@@ -95,6 +98,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     _poll?.cancel();
     _lifecycle.dispose();
     _text.dispose();
+    unawaited(_togetherSub?.cancel());
     super.dispose();
   }
 
@@ -175,6 +179,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           value: normalized,
           prediction: data.mine?.prediction,
           questionId: data.item.questionId,
+          note: (_note ?? '').isEmpty ? null : _note,
         );
     if (!mounted) return;
     setState(() => _submittedId = id);
@@ -214,6 +219,64 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     // Already sent from here: only a refused submission may be redone.
     final pending = ref.read(pendingAnswerProvider(_itemId)).value;
     return pending?.status == OutboxStatus.failed;
+  }
+
+  /// The optional note on a pick (1.0.9). Before you answer it rides with
+  /// the answer; after, it is saved on its own, still sealed until your
+  /// partner answered.
+  String? _note;
+  bool _noteSeeded = false;
+  StreamSubscription<void>? _togetherSub;
+
+  Future<void> _editNote(AnswerData data, String partnerName) async {
+    final answered = data.status.myAnswered;
+    final note = await showAnswerNoteSheet(
+      context,
+      partnerName: partnerName,
+      initial: _note,
+      sealed: !data.status.revealed,
+    );
+    if (note == null || !mounted) return;
+    final before = _note;
+    setState(() => _note = note);
+    if (!answered) return;
+    try {
+      await ref.read(togetherRepositoryProvider).setAnswerNote(_itemId, note);
+      if (note.isNotEmpty) {
+        unawaited(
+          ref
+              .read(analyticsProvider)
+              .track(
+                AnalyticsEvent.answerNoteAdded,
+                props: {AnalyticsProp.format: data.item.format.name},
+              ),
+        );
+      }
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _note = before);
+      _showFailure(e);
+    }
+  }
+
+  /// "Birlikte açın": your partner opened it for both of you.
+  void _listenTogether() {
+    _togetherSub ??= ref
+        .read(togetherRevealProvider)
+        .opened(PresenceSurface.item(_itemId))
+        .listen((_) {
+          if (!mounted) return;
+          final data = ref.read(answerControllerProvider(_itemId)).value;
+          if (data == null) return;
+          final phase = answerPhase(status: data.status);
+          if (phase == AnswerPhase.revealReady) unawaited(_reveal());
+        });
+  }
+
+  Future<void> _revealTogether() async {
+    ref.read(togetherRevealProvider).open(PresenceSurface.item(_itemId));
+    unawaited(ref.read(analyticsProvider).track(AnalyticsEvent.togetherReveal));
+    await _reveal();
   }
 
   Future<void> _reveal() async {
@@ -345,6 +408,11 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     AnswerPhase? phase;
     if (data != null) {
       _seed(data, pending, data.userId);
+      if (!_noteSeeded) {
+        _noteSeeded = true;
+        _note = data.mine?.note;
+      }
+      _listenTogether();
       phase = answerPhase(
         status: data.status,
         pending: pending,
@@ -373,72 +441,75 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         ? colors.champagne
         : (face?.accent(colors) ?? colors.rose);
 
-    return PopScope(
-      canPop: !_editing,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_close());
-      },
-      child: Scaffold(
-        body: Stack(
-          children: [
-            // The stage light, in the format's hue (champagne when the
-            // envelopes are ready).
-            Positioned(
-              top: -AtchaSpace.x5l,
-              left: 0,
-              right: 0,
-              height: AtchaSpace.x5l * 6,
-              child: IgnorePointer(
-                child: AnimatedContainer(
-                  duration: context.motion.slow,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      center: const Alignment(0.6, -0.2),
-                      radius: 0.8,
-                      colors: [
-                        glow.withValues(alpha: 0.16),
-                        glow.withValues(alpha: 0),
-                      ],
+    return PresenceScope(
+      surface: PresenceSurface.item(_itemId),
+      child: PopScope(
+        canPop: !_editing,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) unawaited(_close());
+        },
+        child: Scaffold(
+          body: Stack(
+            children: [
+              // The stage light, in the format's hue (champagne when the
+              // envelopes are ready).
+              Positioned(
+                top: -AtchaSpace.x5l,
+                left: 0,
+                right: 0,
+                height: AtchaSpace.x5l * 6,
+                child: IgnorePointer(
+                  child: AnimatedContainer(
+                    duration: context.motion.slow,
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        center: const Alignment(0.6, -0.2),
+                        radius: 0.8,
+                        colors: [
+                          glow.withValues(alpha: 0.16),
+                          glow.withValues(alpha: 0),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _TopBar(
-                    notice: _notice,
-                    onClose: _close,
-                    closeLabel: _editing
-                        ? context.l10n.commonCancel
-                        : context.l10n.commonClose,
-                    trailing: data != null && phase == AnswerPhase.revealed
-                        ? Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              WhyThisQuestionButton(itemId: data.item.id),
-                              _saveButton(data),
-                            ],
-                          )
-                        : null,
-                  ),
-                  Expanded(
-                    child: AnimatedSwitcher(
-                      duration: context.motion.slow,
-                      switchInCurve: context.motion.curve,
-                      switchOutCurve: context.motion.curve,
-                      child: KeyedSubtree(
-                        key: ValueKey((phase, _editing, data == null)),
-                        child: body,
+              SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _TopBar(
+                      notice: _notice,
+                      onClose: _close,
+                      closeLabel: _editing
+                          ? context.l10n.commonCancel
+                          : context.l10n.commonClose,
+                      trailing: data != null && phase == AnswerPhase.revealed
+                          ? Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                WhyThisQuestionButton(itemId: data.item.id),
+                                _saveButton(data),
+                              ],
+                            )
+                          : null,
+                    ),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: context.motion.slow,
+                        switchInCurve: context.motion.curve,
+                        switchOutCurve: context.motion.curve,
+                        child: KeyedSubtree(
+                          key: ValueKey((phase, _editing, data == null)),
+                          child: body,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -519,6 +590,13 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         reassurance: connected
             ? l10n.answerPrivacy(partnerName)
             : l10n.answerPrivacySolo,
+        note: data.item.format == AnswerFormat.text || !connected
+            ? null
+            : NoteLink(
+                hasNote: (_note ?? '').isNotEmpty,
+                preview: _note,
+                onPressed: () => unawaited(_editNote(data, partnerName)),
+              ),
         actionLabel: _editing ? l10n.answerSaveEdit : l10n.answerSeal,
         actionIcon: _editing ? null : AtchaIcons.letter,
         onSubmit: valueValid && (!_editing || _editDirty)
@@ -551,6 +629,13 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
                   ref.read(answerOutboxProvider).retry(pending.outboxId),
                 ),
           onEdit: () => _startEdit(myValue),
+          note: data.item.format == AnswerFormat.text || !connected
+              ? null
+              : NoteLink(
+                  hasNote: (_note ?? '').isNotEmpty,
+                  preview: _note,
+                  onPressed: () => unawaited(_editNote(data, partnerName)),
+                ),
           onDone: () => unawaited(Navigator.of(context).maybePop()),
           onPlay: connected && !data.status.partnerAnswered
               ? () => context.go(Routes.play)
@@ -560,10 +645,17 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
               : null,
         );
       case AnswerPhase.revealReady:
+        final together =
+            ref
+                .watch(partnerPresenceProvider)
+                .value
+                ?.on(PresenceSurface.item(_itemId)) ??
+            false;
         return _RevealReadyBody(
           header: header,
           busy: _revealBusy,
-          onReveal: _reveal,
+          together: together,
+          onReveal: together ? _revealTogether : _reveal,
         );
       case AnswerPhase.revealed:
         final mine = data.mine;
@@ -580,6 +672,8 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           partnerText: theirs == null ? '' : quote(theirs.value, mine: false),
           yourHearts: _hearts(data.item, mine?.value),
           partnerHearts: _hearts(data.item, theirs?.value),
+          yourNote: _note ?? mine?.note,
+          partnerNote: theirs?.note,
           short: data.item.format != AnswerFormat.text,
           same: _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
@@ -982,10 +1076,14 @@ class _ComposeBody extends StatelessWidget {
     required this.onSubmit,
     this.actionIcon,
     this.short = false,
+    this.note,
   });
 
   final _FaceHeader header;
   final Widget composer;
+
+  /// "Not ekle" under a pick (1.0.9); null for written answers.
+  final Widget? note;
   final String reassurance;
   final String actionLabel;
   final IconData? actionIcon;
@@ -1003,6 +1101,10 @@ class _ComposeBody extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (note != null) ...[
+            Align(alignment: AlignmentDirectional.centerStart, child: note),
+            const SizedBox(height: AtchaSpace.xs),
+          ],
           _Reassurance(text: reassurance),
           const SizedBox(height: AtchaSpace.md),
           AtchaButton.primary(
@@ -1038,6 +1140,7 @@ class _LockedBody extends StatelessWidget {
     required this.pending,
     required this.onRetry,
     required this.onEdit,
+    this.note,
     required this.onDone,
     this.activityId,
     this.onPlay,
@@ -1057,6 +1160,9 @@ class _LockedBody extends StatelessWidget {
   final PendingAnswer? pending;
   final VoidCallback? onRetry;
   final VoidCallback onEdit;
+
+  /// "Not ekle" / "Notu düzenle" (1.0.9), still sealed.
+  final Widget? note;
   final VoidCallback onDone;
 
   /// "Beklerken": something to do together while your partner hasn't
@@ -1161,6 +1267,7 @@ class _LockedBody extends StatelessWidget {
                   style: type.body.copyWith(color: colors.textPrimary),
                 ),
               ),
+              ?note,
             ],
           ),
         ),
@@ -1225,11 +1332,16 @@ class _RevealReadyBody extends StatelessWidget {
     required this.header,
     required this.busy,
     required this.onReveal,
+    this.together = false,
   });
 
   final _FaceHeader header;
   final bool busy;
   final VoidCallback onReveal;
+
+  /// You are both on this question right now: one tap opens it on both
+  /// phones (Şu an buradayız).
+  final bool together;
 
   @override
   Widget build(BuildContext context) {
@@ -1238,7 +1350,8 @@ class _RevealReadyBody extends StatelessWidget {
     final l10n = context.l10n;
     return _Page(
       bottom: AtchaButton.primary(
-        label: l10n.todayReveal,
+        key: ValueKey(together ? 'reveal-together' : 'reveal'),
+        label: together ? l10n.togetherOpen : l10n.todayReveal,
         icon: AtchaIcons.letter,
         loading: busy,
         haptic: AtchaHaptic.medium,
@@ -1266,9 +1379,11 @@ class _RevealReadyBody extends StatelessWidget {
               ),
               const SizedBox(height: AtchaSpace.md),
               Text(
-                l10n.readyLead,
+                together ? l10n.togetherOpenHint : l10n.readyLead,
                 textAlign: TextAlign.center,
-                style: type.callout.copyWith(color: colors.textSecondary),
+                style: type.callout.copyWith(
+                  color: together ? colors.rose : colors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -1297,6 +1412,8 @@ class _RevealedBody extends ConsumerWidget {
     required this.partnerText,
     this.yourHearts,
     this.partnerHearts,
+    this.yourNote,
+    this.partnerNote,
     required this.short,
     required this.same,
     required this.animate,
@@ -1315,6 +1432,10 @@ class _RevealedBody extends ConsumerWidget {
   final int? yourHearts;
   final int? partnerHearts;
 
+  /// The notes on the two answers (1.0.9), once both are open.
+  final String? yourNote;
+  final String? partnerNote;
+
   /// Picks (options, scale, people) rather than written answers.
   final bool short;
   final bool? same;
@@ -1332,12 +1453,22 @@ class _RevealedBody extends ConsumerWidget {
     final after = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if ((yourNote ?? '').isNotEmpty)
+          AnswerNoteLine(note: yourNote!, name: l10n.you),
+        if ((partnerNote ?? '').isNotEmpty)
+          AnswerNoteLine(note: partnerNote!, name: partnerName, partner: true),
         if (same != null) ...[
           const SizedBox(height: AtchaSpace.xl),
           AgreeLine(same: same!),
         ],
         const SizedBox(height: AtchaSpace.xl),
         RevealBridge(itemId: itemId, activityId: activityId),
+        const SizedBox(height: AtchaSpace.lg),
+        TalkTopicAction(
+          activityId: activityId,
+          itemId: itemId,
+          topic: discussion?.summary.talkTopic,
+        ),
         const SizedBox(height: AtchaSpace.xl),
         EmojiReactionBar(
           reactions: [

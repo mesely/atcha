@@ -161,4 +161,8 @@ const atchaArtworkSizes = <String, (int, int)>{
   'assets/atcha/games/duel_birlikte_etkinlik_sun.webp': (660, 499),
   'assets/atcha/games/duel_dunya_yemegi_red.webp': (850, 476),
   'assets/atcha/games/duel_dunya_yemegi_sun.webp': (852, 477),
+  'assets/atcha/today/tonight_red.webp': (508, 399),
+  'assets/atcha/today/tonight_sun.webp': (516, 405),
+  'assets/atcha/games/time_together_red.webp': (474, 428),
+  'assets/atcha/games/time_together_sun.webp': (478, 432),
 };

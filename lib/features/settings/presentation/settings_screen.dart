@@ -20,6 +20,7 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/data/presence.dart';
 import '../data/export_sharer.dart';
 import '../data/intimate_repository.dart';
 import '../data/settings_repository.dart';
@@ -319,6 +320,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 value: couple.longDistance,
                 onChanged: _busy ? null : (v) => _setLongDistance(couple, v),
               ),
+              // Şu an buradayız: on this phone only, both ways.
+              AtchaSwitchTile(
+                key: const ValueKey('settings-presence'),
+                leading: AtchaIcons.visible,
+                title: l10n.settingsPresenceTitle,
+                subtitle: l10n.settingsPresenceBody,
+                value: ref.watch(presenceSharingProvider),
+                onChanged: (v) => unawaited(
+                  ref.read(presenceSharingProvider.notifier).set(v),
+                ),
+              ),
             ],
           ),
         ],
@@ -482,7 +494,9 @@ class _VersionFooterState extends State<_VersionFooter> {
       child: Text(
         widget.text,
         textAlign: TextAlign.center,
-        style: context.type.caption.copyWith(color: context.colors.textTertiary),
+        style: context.type.caption.copyWith(
+          color: context.colors.textTertiary,
+        ),
       ),
     ),
   );

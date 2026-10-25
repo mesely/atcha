@@ -183,14 +183,33 @@ class GameRoundController extends AsyncNotifier<GameRoundData> {
 
   /// Queues your answer for [item]. Returns at once: the round moves on
   /// while the outbox delivers, offline included.
-  Future<void> submit(ActivityItem item, AnswerValue value) async {
+  ///
+  /// [note] (1.0.9) is the optional context, sealed with the answer; null
+  /// keeps a note already on the server.
+  Future<void> submit(
+    ActivityItem item,
+    AnswerValue value, {
+    String? note,
+  }) async {
     final current = state.value;
     if (current == null || item.status.revealed) return;
     final sent = {...current.sent, item.id};
     state = AsyncData(
       current.copyWith(sent: sent, pending: {...current.pending, item.id}),
     );
-    await ref.read(answerOutboxProvider).submit(itemId: item.id, value: value);
+    await ref
+        .read(answerOutboxProvider)
+        .submit(itemId: item.id, value: value, note: note);
+    if (note != null && note.trim().isNotEmpty) {
+      unawaited(
+        ref
+            .read(analyticsProvider)
+            .track(
+              AnalyticsEvent.answerNoteAdded,
+              props: {AnalyticsProp.format: item.format.name},
+            ),
+      );
+    }
     final slot = current.session.dailySlot;
     if (slot != null &&
         current.session.items.every((i) => sent.contains(i.id))) {

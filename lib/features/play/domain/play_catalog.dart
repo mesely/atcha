@@ -71,7 +71,8 @@ class GameFamily {
             'pt-BR': 'Cada um responde por si e depois vocês veem as respostas lado a lado.',
             'de': 'Beantwortet die Fragen für euch selbst und seht dann eure Antworten nebeneinander.',
             'fr': 'Répondez chacun pour vous, puis voyez vos réponses côte à côte.',
-            'uk': 'Кожен відповідає за себе, а потім ви бачите відповіді поруч.',
+            'uk':
+                'Кожен відповідає за себе, а потім ви бачите відповіді поруч.',
           })
         : LocalizedText.fromJson(json['subtitle']),
     mode: switch (CompareMode.parse(json['mode'])) {

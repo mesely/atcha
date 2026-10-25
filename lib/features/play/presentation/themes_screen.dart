@@ -72,19 +72,13 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
           selected: filter,
           onChanged: (v) => setState(() => filter = v),
           segments: [
-            Segment(
-              value: _TopicFilter.all,
-              label: context.l10n.themesAll,
-            ),
+            Segment(value: _TopicFilter.all, label: context.l10n.themesAll),
             Segment(
               value: _TopicFilter.questions,
               label: context.l10n.themesQuestions,
             ),
             const Segment(value: _TopicFilter.quizzes, label: 'Quiz'),
-            Segment(
-              value: _TopicFilter.games,
-              label: context.l10n.themesGames,
-            ),
+            Segment(value: _TopicFilter.games, label: context.l10n.themesGames),
           ],
         ),
         const SizedBox(height: AtchaSpace.xl),

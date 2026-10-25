@@ -5172,4 +5172,311 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todaySummaryBrowse => 'Bugünün listesi burada.';
+
+  @override
+  String get moodAsk => 'Bugün nasılsın?';
+
+  @override
+  String get moodBright => 'Çok iyi';
+
+  @override
+  String get moodGood => 'İyi';
+
+  @override
+  String get moodCalm => 'Sakin';
+
+  @override
+  String get moodTired => 'Yorgun';
+
+  @override
+  String get moodHeavy => 'Zor bir gün';
+
+  @override
+  String get moodNeedQuiet => 'Biraz sessizlik';
+
+  @override
+  String get moodNeedHug => 'Sarılmak';
+
+  @override
+  String get moodNeedTalk => 'Konuşmak';
+
+  @override
+  String get moodNeedHelp => 'Biraz yardım';
+
+  @override
+  String get moodNeedCelebrate => 'Kutlamak';
+
+  @override
+  String get moodReplyHere => 'Yanındayım';
+
+  @override
+  String get moodReplyTonight => 'Akşam konuşalım';
+
+  @override
+  String get moodReplyHeart => 'Seni seviyorum';
+
+  @override
+  String moodNeedLine(Object need) {
+    return '$need iyi gelir';
+  }
+
+  @override
+  String moodPartnerReplied(Object name, Object reply) {
+    return '$name: $reply';
+  }
+
+  @override
+  String moodPartnerState(Object mood, Object name) {
+    return '$name: $mood';
+  }
+
+  @override
+  String get moodYours => 'Senin hâlin';
+
+  @override
+  String get moodNeedPrompt => 'Bugün ne iyi gelir? (isteğe bağlı)';
+
+  @override
+  String get moodClear => 'Bugünkü hâlimi kaldır';
+
+  @override
+  String presenceHere(Object name) {
+    return '$name burada';
+  }
+
+  @override
+  String get presenceOnThis => 'İkiniz de şu an buradasınız';
+
+  @override
+  String get togetherOpen => 'Birlikte açın';
+
+  @override
+  String get togetherOpenHint =>
+      'İkiniz de buradasınız: ikinizin ekranında aynı anda açılır.';
+
+  @override
+  String togetherOpenedBy(Object name) {
+    return '$name açtı';
+  }
+
+  @override
+  String get settingsPresenceTitle => 'Buradayken göster';
+
+  @override
+  String get settingsPresenceBody =>
+      'Atcha açıkken partnerin seni burada görür; kapatırsan sen de onu görmezsin. Saat ya da geçmiş tutulmaz.';
+
+  @override
+  String get noteAdd => 'Not ekle';
+
+  @override
+  String get noteEdit => 'Notu düzenle';
+
+  @override
+  String get noteSheetTitle => 'Cevabına bir not';
+
+  @override
+  String get noteHint => 'Neden bunu seçtin? Aklına gelen bir an?';
+
+  @override
+  String noteSealed(Object name) {
+    return 'Notun da cevabın gibi $name cevaplayana kadar kapalı kalır.';
+  }
+
+  @override
+  String noteVisible(Object name) {
+    return 'Cevaplar açık: $name notunu hemen görür.';
+  }
+
+  @override
+  String get noteRemove => 'Notu kaldır';
+
+  @override
+  String noteSemantics(Object note) {
+    return 'Not: $note';
+  }
+
+  @override
+  String get noteAdded => 'Not eklendi';
+
+  @override
+  String get talkTonight => 'Bu akşam konuşalım';
+
+  @override
+  String get talkTonightSaved => 'Bu akşama ayrıldı';
+
+  @override
+  String get talkTonightTitle => 'Bu akşam konuşalım';
+
+  @override
+  String talkTonightByPartner(Object name) {
+    return '$name ayırdı';
+  }
+
+  @override
+  String get talkTonightByMe => 'Sen ayırdın';
+
+  @override
+  String get talkDone => 'Konuştuk';
+
+  @override
+  String get talkDoneState => 'Bunu konuştunuz';
+
+  @override
+  String get talkLimit => 'En fazla üç konu ayırabilirsiniz.';
+
+  @override
+  String get failureNotRevealed => 'Bu, ikiniz de cevaplayınca açılır.';
+
+  @override
+  String get localTonightBody =>
+      'Bu akşam konuşmak için ayırdığınız bir konu var.';
+
+  @override
+  String get todayFocusReady => 'İkiniz de cevapladınız';
+
+  @override
+  String get todayFocusQuestionOpen => 'Cevaplarınız birlikte açılır';
+
+  @override
+  String todayPartnerWaitingOnYou(Object name) {
+    return '$name cevapladı, sıra sende';
+  }
+
+  @override
+  String todayRoundPartnerProgress(String name, int done, int total) {
+    return '$name $done/$total cevapladı';
+  }
+
+  @override
+  String todayRoundYourProgress(int done, int total) {
+    return 'Sen $done/$total';
+  }
+
+  @override
+  String get todayOpenConversation => 'Konuşmayı aç';
+
+  @override
+  String get todayClosureTitle => 'Bugünün sohbeti';
+
+  @override
+  String get todayClosureBody =>
+      'Üçünü de bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.';
+
+  @override
+  String get deepAnniversaryTitle => 'Yıldönümünüz yaklaşıyor';
+
+  @override
+  String get deepAnniversaryBody =>
+      'Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.';
+
+  @override
+  String get deepYearTitle => 'Bizim yılımız';
+
+  @override
+  String get deepYearBody =>
+      'Bu yıl birlikte neler cevapladınız, neler yaşadınız.';
+
+  @override
+  String get deepTimeTitle => 'Birlikte biraz vaktiniz mi var?';
+
+  @override
+  String get deepTimeBody =>
+      'Uzun bir oyun, bir yolculuk ya da bir buluşma planı.';
+
+  @override
+  String get exploreLead =>
+      'Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.';
+
+  @override
+  String get exploreQuickTitle => 'Kısa bir şey';
+
+  @override
+  String get exploreQuickSubtitle =>
+      'Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.';
+
+  @override
+  String exploreAllGames(int count) {
+    return 'Tüm oyunlar ($count)';
+  }
+
+  @override
+  String get exploreFewerGames => 'Daha az göster';
+
+  @override
+  String get exploreDeepTitle => 'Birlikte vaktiniz varsa';
+
+  @override
+  String get exploreDeepSubtitle =>
+      'Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.';
+
+  @override
+  String get exploreCapsuleTitle => 'Zaman kapsülü';
+
+  @override
+  String get exploreCapsuleBody =>
+      'Geleceğinize bir mektup; gün gelince birlikte açılır.';
+
+  @override
+  String get exploreAskTitle => 'Kendi sorunu sor';
+
+  @override
+  String get exploreAskBody =>
+      'Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.';
+
+  @override
+  String get konusTurnTitle => 'Sıra sende';
+
+  @override
+  String get konusTonightTitle => 'Bu akşam';
+
+  @override
+  String get konusAllTitle => 'Tüm konuşmalar';
+
+  @override
+  String get konusFilterUnread => 'Okunmamış';
+
+  @override
+  String konusRowYou(Object text) {
+    return 'Sen: $text';
+  }
+
+  @override
+  String konusRowPartner(Object name, Object text) {
+    return '$name: $text';
+  }
+
+  @override
+  String konusRowPartnerNote(Object name) {
+    return '$name bir not ekledi';
+  }
+
+  @override
+  String get konusRowNoMessages => 'Henüz konuşmadınız';
+
+  @override
+  String get settingsReminderAuto => 'Ritmime göre';
+
+  @override
+  String get settingsReminderAutoHint =>
+      'Genelde cevapladığın saatte, günde en fazla bir kez.';
+
+  @override
+  String get konusStartersTitle => 'Konuşmayı başlat';
+
+  @override
+  String get konusStarterWhy => 'Neden bunu seçtin?';
+
+  @override
+  String get konusStarterDidntKnow => 'Bunu bilmiyordum.';
+
+  @override
+  String get konusStarterRemind => 'Bu bana bir şey hatırlattı…';
+
+  @override
+  String get bizHistoryTitle => 'Geçmiş';
+
+  @override
+  String get bizHistoryDetail =>
+      'Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.';
 }

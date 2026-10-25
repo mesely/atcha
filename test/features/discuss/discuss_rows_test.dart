@@ -59,7 +59,7 @@ Future<ProviderContainer> _pump(
 void main() {
   for (final theme in AtchaThemeVariant.values) {
     testWidgets(
-      'compact rows ${theme.name} keep titles, time and unread markers',
+      'rows ${theme.name} carry context: title, last line said, unread',
       (tester) async {
         final repo = FakeDiscussionRepository()
           ..rows.addAll([
@@ -88,8 +88,10 @@ void main() {
           variant: theme,
         );
         expect(find.text('Birlikte en çok güldüğümüz an?'), findsNWidgets(2));
-        expect(find.textContaining('Bunu çok'), findsNothing);
-        expect(find.textContaining('Haftaya yine'), findsNothing);
+        // 1.0.9: the last line said is part of the context (one line, line
+        // breaks folded), yours marked "Sen".
+        expect(find.textContaining('Bunu çok sevdim'), findsOneWidget);
+        expect(find.text('Sen: Haftaya yine'), findsOneWidget);
         expect(find.bySemanticsLabel(RegExp('Yeni mesaj var')), findsOneWidget);
         await settleImages(tester);
         await tester.runAsync(() async {

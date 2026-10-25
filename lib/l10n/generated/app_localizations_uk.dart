@@ -5409,4 +5409,308 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get todaySummaryBrowse => 'Ось що на сьогодні.';
+
+  @override
+  String get moodAsk => 'Як ти сьогодні?';
+
+  @override
+  String get moodBright => 'Чудово';
+
+  @override
+  String get moodGood => 'Добре';
+
+  @override
+  String get moodCalm => 'Спокійно';
+
+  @override
+  String get moodTired => 'Без сил';
+
+  @override
+  String get moodHeavy => 'Важкий день';
+
+  @override
+  String get moodNeedQuiet => 'Трохи тиші';
+
+  @override
+  String get moodNeedHug => 'Обійми';
+
+  @override
+  String get moodNeedTalk => 'Поговорити';
+
+  @override
+  String get moodNeedHelp => 'Трохи допомоги';
+
+  @override
+  String get moodNeedCelebrate => 'Святкувати';
+
+  @override
+  String get moodReplyHere => 'Я поруч';
+
+  @override
+  String get moodReplyTonight => 'Поговоримо ввечері';
+
+  @override
+  String get moodReplyHeart => 'Люблю тебе';
+
+  @override
+  String moodNeedLine(Object need) {
+    return 'Допоможе: $need';
+  }
+
+  @override
+  String moodPartnerReplied(Object name, Object reply) {
+    return '$name: $reply';
+  }
+
+  @override
+  String moodPartnerState(Object mood, Object name) {
+    return '$name: $mood';
+  }
+
+  @override
+  String get moodYours => 'Твій день';
+
+  @override
+  String get moodNeedPrompt => 'Що сьогодні допоможе? (необов’язково)';
+
+  @override
+  String get moodClear => 'Прибрати сьогоднішній настрій';
+
+  @override
+  String presenceHere(Object name) {
+    return '$name тут';
+  }
+
+  @override
+  String get presenceOnThis => 'Ви зараз обоє тут';
+
+  @override
+  String get togetherOpen => 'Відкрити разом';
+
+  @override
+  String get togetherOpenHint =>
+      'Ви обоє тут: відкриється на обох екранах одночасно.';
+
+  @override
+  String togetherOpenedBy(Object name) {
+    return '$name відкриває';
+  }
+
+  @override
+  String get settingsPresenceTitle => 'Показувати, коли я тут';
+
+  @override
+  String get settingsPresenceBody =>
+      'Поки Atcha відкрита, твоя половинка бачить, що ти тут; якщо вимкнеш, ти теж не бачитимеш. Час та історія не зберігаються.';
+
+  @override
+  String get noteAdd => 'Додати нотатку';
+
+  @override
+  String get noteEdit => 'Змінити нотатку';
+
+  @override
+  String get noteSheetTitle => 'Нотатка до відповіді';
+
+  @override
+  String get noteHint => 'Чому саме це? Момент, який воно нагадує?';
+
+  @override
+  String noteSealed(Object name) {
+    return 'Нотатка закрита, доки $name теж не відповість.';
+  }
+
+  @override
+  String noteVisible(Object name) {
+    return 'Відповіді відкриті: $name одразу побачить нотатку.';
+  }
+
+  @override
+  String get noteRemove => 'Прибрати нотатку';
+
+  @override
+  String noteSemantics(Object note) {
+    return 'Нотатка: $note';
+  }
+
+  @override
+  String get noteAdded => 'Нотатку додано';
+
+  @override
+  String get talkTonight => 'Поговоримо ввечері';
+
+  @override
+  String get talkTonightSaved => 'Відкладено на вечір';
+
+  @override
+  String get talkTonightTitle => 'Поговоримо ввечері';
+
+  @override
+  String talkTonightByPartner(Object name) {
+    return '$name: відкладено';
+  }
+
+  @override
+  String get talkTonightByMe => 'Відкладено тобою';
+
+  @override
+  String get talkDone => 'Ми поговорили';
+
+  @override
+  String get talkDoneState => 'Ви вже поговорили';
+
+  @override
+  String get talkLimit => 'Можна відкласти до трьох тем.';
+
+  @override
+  String get failureNotRevealed => 'Це відкриється, коли ви обоє відповісте.';
+
+  @override
+  String get localTonightBody => 'Ви відклали тему для розмови на вечір.';
+
+  @override
+  String get todayFocusReady => 'Ви обоє відповіли';
+
+  @override
+  String get todayFocusQuestionOpen => 'Ваші відповіді відкриються разом';
+
+  @override
+  String todayPartnerWaitingOnYou(Object name) {
+    return '$name: відповідь є, твоя черга';
+  }
+
+  @override
+  String todayRoundPartnerProgress(String name, int done, int total) {
+    return '$name: $done/$total відповідей';
+  }
+
+  @override
+  String todayRoundYourProgress(int done, int total) {
+    return 'Ти: $done/$total';
+  }
+
+  @override
+  String get todayOpenConversation => 'Відкрити розмову';
+
+  @override
+  String get todayClosureTitle => 'Сьогоднішня розмова';
+
+  @override
+  String get todayClosureBody =>
+      'Усі три готові. Тепер найкраще: поговорити про ваші відповіді.';
+
+  @override
+  String get deepAnniversaryTitle => 'Ваша річниця вже близько';
+
+  @override
+  String get deepAnniversaryBody =>
+      'Напишіть капсулу часу в майбутнє й відкрийте її разом.';
+
+  @override
+  String get deepYearTitle => 'Наш рік';
+
+  @override
+  String get deepYearBody => 'Що ви відповідали й пережили разом цього року.';
+
+  @override
+  String get deepTimeTitle => 'Маєте трохи часу на двох?';
+
+  @override
+  String get deepTimeBody => 'Довша гра, мандрівка чи план побачення.';
+
+  @override
+  String get exploreLead =>
+      'Коли сьогоднішні три вже позаду або маєте час на двох.';
+
+  @override
+  String get exploreQuickTitle => 'Щось коротке';
+
+  @override
+  String get exploreQuickSubtitle =>
+      'П’ять питань, кілька хвилин. Наприкінці ваші відповіді поруч.';
+
+  @override
+  String exploreAllGames(int count) {
+    return 'Усі ігри ($count)';
+  }
+
+  @override
+  String get exploreFewerGames => 'Показати менше';
+
+  @override
+  String get exploreDeepTitle => 'Коли маєте час на двох';
+
+  @override
+  String get exploreDeepSubtitle =>
+      'Гра тижня, мандрівки, ідеї побачень і лист у майбутнє.';
+
+  @override
+  String get exploreCapsuleTitle => 'Капсула часу';
+
+  @override
+  String get exploreCapsuleBody =>
+      'Лист у майбутнє, який ви відкриєте разом у визначений день.';
+
+  @override
+  String get exploreAskTitle => 'Постав своє питання';
+
+  @override
+  String get exploreAskBody =>
+      'Напиши питання, яке маєш на думці; воно відкриється, коли ви обоє відповісте.';
+
+  @override
+  String get konusTurnTitle => 'Твоя черга';
+
+  @override
+  String get konusTonightTitle => 'Сьогодні ввечері';
+
+  @override
+  String get konusAllTitle => 'Усі розмови';
+
+  @override
+  String get konusFilterUnread => 'Непрочитані';
+
+  @override
+  String konusRowYou(Object text) {
+    return 'Ти: $text';
+  }
+
+  @override
+  String konusRowPartner(Object name, Object text) {
+    return '$name: $text';
+  }
+
+  @override
+  String konusRowPartnerNote(Object name) {
+    return '$name додає нотатку';
+  }
+
+  @override
+  String get konusRowNoMessages => 'Ще немає повідомлень';
+
+  @override
+  String get settingsReminderAuto => 'У мій звичний час';
+
+  @override
+  String get settingsReminderAutoHint =>
+      'Приблизно тоді, коли ти зазвичай відповідаєш, не частіше разу на день.';
+
+  @override
+  String get konusStartersTitle => 'Почни розмову';
+
+  @override
+  String get konusStarterWhy => 'Чому саме це?';
+
+  @override
+  String get konusStarterDidntKnow => 'Оце для мене новина.';
+
+  @override
+  String get konusStarterRemind => 'Це мені дещо нагадало…';
+
+  @override
+  String get bizHistoryTitle => 'Історія';
+
+  @override
+  String get bizHistoryDetail =>
+      'Ваші спогади, спільні відповіді й те, про що ви говорили.';
 }

@@ -46,6 +46,7 @@ class IosLocalNotifications implements PushService {
   Future<void> sync(
     NotificationPrefs? prefs, {
     required String language,
+    int? habitHour,
   }) async {
     final arguments = {
       'enabled':
@@ -53,7 +54,10 @@ class IosLocalNotifications implements PushService {
           prefs.enabled &&
           prefs.dailyQuestion &&
           prefs.gentleReminder,
-      'hour': prefs?.reminderHour ?? NotificationPrefs.defaultReminderHour,
+      // 1.0.9: the hour you usually answer, unless you picked one.
+      'hour': prefs != null && prefs.reminderAuto && habitHour != null
+          ? habitHour
+          : prefs?.reminderHour ?? NotificationPrefs.defaultReminderHour,
       'language': language,
       // The reminder speaks the app's language; the copy lives in the ARB files.
       'body': l10nForTag(language).localReminderBody,
@@ -63,6 +67,38 @@ class IosLocalNotifications implements PushService {
         .catchError((Object _) {})
         .then((_) => channel.invokeMethod<void>('reminder', arguments));
     await _reminderQueue;
+  }
+
+  /// One local reminder today at [hour] while a topic is saved for tonight
+  /// (1.0.9). No remote push needed: the app plans it when it sees the
+  /// topic, and cancels it when there is none.
+  Future<void> planTonight({
+    required bool enabled,
+    required int hour,
+    required String body,
+  }) async {
+    try {
+      await channel.invokeMethod<void>('tonight', {
+        'enabled': enabled,
+        'hour': hour,
+        'body': body,
+      });
+    } on PlatformException {
+      // A refused notification is not worth an error on screen.
+    } on MissingPluginException {
+      // Older native build.
+    }
+  }
+
+  /// What waits for you, on the app icon.
+  Future<void> setBadge(int count) async {
+    try {
+      await channel.invokeMethod<void>('badge', {'count': count});
+    } on PlatformException {
+      // Badges off for Atcha: nothing to do.
+    } on MissingPluginException {
+      // Older native build.
+    }
   }
 
   @override

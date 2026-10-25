@@ -27,6 +27,7 @@ import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 import '../settings/account_test.dart' show AccountKit, pumpAccount;
+import '../today/today_menu_test.dart' show rounds;
 
 class _OfflineEntitlement implements EntitlementRepository {
   @override
@@ -144,13 +145,14 @@ void main() {
     );
   }
   testWidgets(
-    'Today puts server free game first, preserving question and quiz',
+    'Today puts the free game first; locked question and quiz follow as rows',
     (tester) async {
       final raw = Fixtures.todayPayload().toJson();
       final payload = TodayPayload.fromJson({
         ...raw,
         'today': {
           ...(raw['today'] as Map),
+          'rounds': rounds(),
           'access': const {
             'state': 'free',
             'order': ['game', 'question', 'quiz'],
@@ -162,14 +164,18 @@ void main() {
       final env = RitualEnv(today: FakeTodayRepository(payload: payload));
       await env.init();
       await pumpScreen(tester, env.scope(const TodayScreen()));
-      final game = find.text('Birlikte oynayın');
-      // Missing fixtures still retain a placeholder in the server's first position.
-      final question = find.byType(DailyQuestionInvitation);
-      expect(
-        tester.getTopLeft(find.text('BUGÜNÜN OYUNU')).dy,
-        lessThan(tester.getTopLeft(question).dy),
+      await tester.pump(const Duration(seconds: 1));
+      // The open one leads; what the free plan keeps closed sinks below it,
+      // still itself (named, marked Atcha+), never an empty placeholder.
+      expect(find.byKey(const ValueKey('today-focus-game')), findsOne);
+      final focus = tester.getRect(
+        find.byKey(const ValueKey('today-focus-game')),
       );
-      expect(game, findsNothing);
+      final question = tester.getRect(
+        find.byKey(const ValueKey('today-row-question')),
+      );
+      expect(focus.top, lessThan(question.top));
+      expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
     },
   );
   testWidgets('free Explore marks visible families; paid keeps them open', (

@@ -121,16 +121,21 @@ Benchmarks for quality:
 
 ## Information architecture
 
-Three tabs, kept on purpose:
+Five tabs (1.0.9: Geçmiş stays its own tab, by decision; the three-tab text was stale):
 
-- **Bugün:** what can we do together today.
-- **Oyna:** games, themes (packs), guided conversations and date ideas.
-- **Biz:** our story, which holds:
-  - upcoming important dates;
-  - the memories gallery;
-  - insights;
-  - saved answers;
-  - the timeline.
+- **Bugün:** the core loop for the two of you: the day's state (Günün hâli), the
+  next thing to do together, and what happened between you.
+- **Keşfet (Oyna):** optional depth: quick things, then "Birlikte vaktiniz varsa"
+  (weekly game, journeys, date ideas, time capsule), saved items.
+- **Konuş:** conversations about something: rows with faces, last line said,
+  unread; "Sıra sende" and "Bu akşam" pinned above the history.
+- **Geçmiş:** the archive (answers, rounds, memories, timeline).
+- **Biz:** our story: the day count, Bu hafta biz, the calendar, important dates,
+  time capsule, year.
+
+Three layers: **core loop** (2–10 minutes, dominates Bugün), **discovery**
+(Keşfet), **deep couple time** (journeys, dates, capsule, year; never forced into
+Bugün, offered at the right moment).
 
 Settings and profile open from the paired avatars. Premium is never a tab and
 never interrupts a reveal.

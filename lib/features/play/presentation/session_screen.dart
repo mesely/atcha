@@ -15,6 +15,8 @@ import '../../question/data/answer_draft_store.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/data/presence.dart';
+import '../../together/presentation/notes.dart';
 import '../data/play_repository.dart';
 import '../domain/game_session.dart';
 import 'play_format.dart';
@@ -51,6 +53,9 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
 
   /// Items whose pick changed on this screen (drafts to send at the end).
   final _changed = <String>{};
+
+  /// The optional note per item (1.0.9), sealed with its answer.
+  final _notes = <String, String>{};
 
   Timer? _poll;
   Timer? _advance;
@@ -110,15 +115,51 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       _values[item.id] = value;
       _changed.add(item.id);
     });
-    unawaited(_drafts.write(data.userId, item.id, AnswerDraft(value: value)));
+    unawaited(
+      _drafts.write(
+        data.userId,
+        item.id,
+        AnswerDraft(value: value, note: _notes[item.id]),
+      ),
+    );
     final last = _position == data.session.items.length - 1;
-    // Quick picks move on by themselves, except on the last card: that one
-    // waits for "Gönder", so the whole round can still be looked over.
-    if (item.format != AnswerFormat.text && value != null && !last) {
+    // Quick picks move on by themselves, except on the last card (it waits
+    // for "Gönder", so the whole round can still be looked over) and on a
+    // card with a note (you are taking your time there).
+    final noted = (_notes[item.id] ?? '').isNotEmpty;
+    if (item.format != AnswerFormat.text && value != null && !last && !noted) {
       _advance = Timer(const Duration(milliseconds: 230), () {
         if (mounted) unawaited(_next());
       });
     }
+  }
+
+  /// "Not ekle": the optional context for this card. Sealed with the answer
+  /// until your partner has answered it too.
+  Future<void> _editNote(
+    GameRoundData data,
+    ActivityItem item,
+    String partnerName,
+  ) async {
+    _advance?.cancel();
+    final note = await showAnswerNoteSheet(
+      context,
+      partnerName: partnerName,
+      initial: _notes[item.id] ?? item.myNote,
+      sealed: !item.status.revealed,
+    );
+    if (note == null || !mounted) return;
+    setState(() {
+      _notes[item.id] = note;
+      _changed.add(item.id);
+    });
+    unawaited(
+      _drafts.write(
+        data.userId,
+        item.id,
+        AnswerDraft(value: _values[item.id], note: note),
+      ),
+    );
   }
 
   bool _valid(ActivityItem item) {
@@ -184,7 +225,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         if (value == null || item.status.revealed || !_valid(item)) continue;
         final fresh = !item.status.myAnswered && !data.sent.contains(item.id);
         if (!fresh && !_changed.contains(item.id)) continue;
-        await _controller.submit(item, AnswerRules.normalize(value));
+        await _controller.submit(
+          item,
+          AnswerRules.normalize(value),
+          note: _notes[item.id],
+        );
         unawaited(_drafts.clear(data.userId, item.id));
         unawaited(
           ref
@@ -295,6 +340,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             _drafts.read(data.userId, item.id)?.value ??
             data.mine(item.id)?.value,
       );
+      if (!_notes.containsKey(item.id)) {
+        final draftNote = _drafts.read(data.userId, item.id)?.note;
+        final note = draftNote ?? item.myNote;
+        if (note != null) _notes[item.id] = note;
+      }
       final stored = _values[item.id];
       if (item.format == AnswerFormat.text &&
           _text(item.id).text.isEmpty &&
@@ -331,17 +381,21 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       body = DiscussionScreen(activityId: widget.activityId);
     }
     // The hand-off from the last card to the result: a short cross-fade.
-    return AnimatedSwitcher(
-      duration: context.motion.base,
-      switchInCurve: AtchaMotion.emphasizedDecelerate,
-      switchOutCurve: AtchaMotion.emphasizedAccelerate,
-      child: KeyedSubtree(
-        key: ValueKey(
-          !_finished && _position != null
-              ? 'play'
-              : (delivering ? 'wait' : 'done'),
+    // The round is announced to your partner while it is open (presence).
+    return PresenceScope(
+      surface: PresenceSurface.activity(widget.activityId),
+      child: AnimatedSwitcher(
+        duration: context.motion.base,
+        switchInCurve: AtchaMotion.emphasizedDecelerate,
+        switchOutCurve: AtchaMotion.emphasizedAccelerate,
+        child: KeyedSubtree(
+          key: ValueKey(
+            !_finished && _position != null
+                ? 'play'
+                : (delivering ? 'wait' : 'done'),
+          ),
+          child: body,
         ),
-        child: body,
       ),
     );
   }
@@ -365,7 +419,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     final valid = _valid(item);
     final last = index == total;
     // Quick picks move on by themselves; text, and the last card, have a
-    // button.
+    // button (and so does a card with a note: it no longer moves on alone).
     final button = item.format == AnswerFormat.text || last;
 
     final turn = RoundTurn(
@@ -418,7 +472,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (button) ...[
+          if (button || (_notes[item.id] ?? '').isNotEmpty) ...[
             AtchaButton.primary(
               label: last ? l10n.sessionSend : l10n.sessionNext,
               loading: last && _finishing,
@@ -454,7 +508,29 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       child: RoundSwitcher(
         child: KeyedSubtree(
           key: ValueKey(item.id),
-          child: RoundComposer(turn: turn),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              RoundComposer(turn: turn),
+              // "Not ekle" sits with the card (it scrolls with it), never
+              // in the fixed bar where it would crowd the main action.
+              if (item.format != AnswerFormat.text && !item.status.revealed)
+                Padding(
+                  padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: NoteLink(
+                      hasNote: (_notes[item.id] ?? '').isNotEmpty,
+                      preview: _notes[item.id],
+                      onPressed: _finishing
+                          ? null
+                          : () => unawaited(_editNote(data, item, partnerName)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

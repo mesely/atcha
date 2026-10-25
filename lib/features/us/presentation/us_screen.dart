@@ -14,6 +14,7 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/presentation/biz_together.dart';
 import '../../year/year_data.dart';
 import '../weekly/weekly_data.dart';
 import '../weekly/weekly_screen.dart';
@@ -86,8 +87,22 @@ class _BizSpace extends ConsumerWidget {
 
     final dates = ref.watch(usUpcomingDatesProvider);
     final capsule = connected ? ref.watch(capsuleStateProvider).value : null;
-    final yearReview = connected ? ref.watch(yearInReviewProvider(false)).value : null;
+    final yearReview = connected
+        ? ref.watch(yearInReviewProvider(false)).value
+        : null;
     final links = <Widget>[
+      // Geçmiş stays its own place; Biz points to it.
+      LinkEntry(
+        key: const ValueKey('biz-history'),
+        title: l10n.bizHistoryTitle,
+        detail: l10n.bizHistoryDetail,
+        leading: const SizedBox(
+          width: 64,
+          height: 64,
+          child: Center(child: ArtObject(AtchaObject.camera, size: 44)),
+        ),
+        onPressed: () => context.go(Routes.timeline),
+      ),
       if (connected) ...[
         if (yearReview != null && yearReview.visible)
           LinkEntry(
@@ -161,61 +176,53 @@ class _BizSpace extends ConsumerWidget {
               // The bottom keeps a clear band between the calendar and the
               // tab bar; the next section still starts below the fold.
               padding: EdgeInsets.fromLTRB(side, 16, side, _foldGap),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: connected
-                      ? math.max(
-                          0,
-                          bounds.viewportMainAxisExtent -
-                              MediaQuery.paddingOf(context).vertical -
-                              16 -
-                              _foldGap,
-                        )
-                      : 0,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        BizTabHeader(
-                          nickname: identity?.nickname,
-                          yourName: session.me.firstName,
-                          partnerName: partnerName,
-                          yourImage: yourImage,
-                          partnerImage: partnerImage,
-                          onAvatarsPressed: openSettings,
-                        ),
-                        BizHero(
-                          compact: connected,
-                          namedAbove:
-                              identity?.nickname?.trim().isNotEmpty != true,
-                          yourName: session.me.firstName,
-                          partnerName: partnerName,
-                          yourImage: yourImage,
-                          partnerImage: partnerImage,
-                          clock: clock,
-                          onAvatarsPressed: openSettings,
-                        ),
-                      ],
-                    ),
-                    if (connected)
-                      const Padding(
-                        padding: EdgeInsets.only(top: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            WeeklyCard(),
-                            SizedBox(height: 8),
-                            _CalendarButton(),
-                          ],
-                        ),
+              // 1.0.9: Biz flows (no first-screen geometry pinning the
+              // week card to the bottom, which left a tall empty band on
+              // big phones); the space carries the two of you right now.
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      BizTabHeader(
+                        nickname: identity?.nickname,
+                        yourName: session.me.firstName,
+                        partnerName: partnerName,
+                        yourImage: yourImage,
+                        partnerImage: partnerImage,
+                        onAvatarsPressed: openSettings,
                       ),
+                      BizHero(
+                        compact: connected,
+                        namedAbove:
+                            identity?.nickname?.trim().isNotEmpty != true,
+                        yourName: session.me.firstName,
+                        partnerName: partnerName,
+                        yourImage: yourImage,
+                        partnerImage: partnerImage,
+                        clock: clock,
+                        onAvatarsPressed: openSettings,
+                      ),
+                    ],
+                  ),
+                  if (connected) ...[
+                    const SizedBox(height: AtchaSpace.lg),
+                    const BizTogetherNow(),
+                    const Padding(
+                      padding: EdgeInsets.only(top: AtchaSpace.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          WeeklyCard(),
+                          SizedBox(height: 8),
+                          _CalendarButton(),
+                        ],
+                      ),
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
           ),

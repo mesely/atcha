@@ -234,6 +234,8 @@ class ActivityItem {
     this.target,
     this.promptOther,
     this.key,
+    this.myNote,
+    this.partnerNote,
   });
 
   factory ActivityItem.fromJson(Map<String, Object?> json) {
@@ -268,6 +270,8 @@ class ActivityItem {
       target: ItemTarget.parse(json['target']),
       promptOther: other is Map ? LocalizedText.fromJson(other) : null,
       key: AnswerValue.fromJson(json['key']),
+      myNote: json['mine_note'] as String?,
+      partnerNote: json['partner_note'] as String?,
       status: ItemStatus.fromJson(json),
     );
   }
@@ -309,6 +313,12 @@ class ActivityItem {
   /// The right answer, sent only once both have answered (Bizim Quizimiz).
   final AnswerValue? key;
 
+  /// The note you added to your answer (1.0.9), if any.
+  final String? myNote;
+
+  /// Your partner's note; the server sends it only once both answered.
+  final String? partnerNote;
+
   /// The prompt this viewer should read: their own wording when the item is
   /// about them or about both, the guessing wording otherwise.
   LocalizedText get promptForMe =>
@@ -343,6 +353,8 @@ class ActivityItem {
     target: target,
     promptOther: promptOther,
     key: key,
+    myNote: myNote,
+    partnerNote: partnerNote,
     status: status,
   );
 }
@@ -477,6 +489,7 @@ class AnswerRecord {
     required this.value,
     this.prediction,
     this.updatedAt,
+    this.note,
   });
 
   factory AnswerRecord.fromJson(Map<String, Object?> json) => AnswerRecord(
@@ -485,6 +498,7 @@ class AnswerRecord {
     value: AnswerValue.fromJson(json['value']) ?? const TextAnswer(''),
     prediction: AnswerValue.fromJson(json['prediction']),
     updatedAt: _date(json['updated_at']),
+    note: json['note'] as String?,
   );
 
   final String itemId;
@@ -492,6 +506,10 @@ class AnswerRecord {
   final AnswerValue value;
   final AnswerValue? prediction;
   final DateTime? updatedAt;
+
+  /// The optional context the answerer added (sealed like the answer: the
+  /// partner's row, and so its note, only comes back after the reveal).
+  final String? note;
 }
 
 enum ReactionKind {

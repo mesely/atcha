@@ -8,9 +8,13 @@ import '../../../app/app_locale.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/supabase_providers.dart';
+import '../../../l10n/locale_registry.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../settings/presentation/settings_providers.dart';
+import '../../today/domain/daily_round.dart';
+import '../../today/domain/today_payload.dart';
+import '../../today/presentation/today_controller.dart';
 import '../data/ios_local_notifications.dart';
 import '../data/push_service.dart';
 import '../domain/push_route.dart';
@@ -49,17 +53,53 @@ class PushCoordinator {
                 .sync(
                   next.value,
                   language: _ref.read(contentLanguageProvider),
+                  habitHour: _habitHour,
                 )
                 .catchError((Object _) {}),
           );
         }
       }, fireImmediately: true);
+      // 1.0.9, iPhone without remote push: what Today knows plans the
+      // device's own reminders (your hour, tonight's topic) and the badge.
+      _ref.listen(todayControllerProvider, (_, next) {
+        final payload = next.value?.payload;
+        if (payload == null || _ref.read(authUserIdProvider).value == null) {
+          return;
+        }
+        unawaited(_syncLocal(push, payload));
+      });
     }
     unawaited(_openInitial());
   }
 
   final Ref _ref;
   final _subs = <StreamSubscription<Object?>>[];
+
+  /// The hour this user usually answers, from the last Today read.
+  int? _habitHour;
+
+  Future<void> _syncLocal(IosLocalNotifications push, TodayPayload p) async {
+    final language = _ref.read(contentLanguageProvider);
+    final prefs = _ref.read(notificationPrefsProvider).value;
+    if (p.habitHour != _habitHour) {
+      _habitHour = p.habitHour;
+      await push
+          .sync(prefs, language: language, habitHour: _habitHour)
+          .catchError((Object _) {});
+    }
+    final hour = (prefs?.reminderAuto ?? true)
+        ? (p.habitHour ?? 20)
+        : (prefs?.reminderHour ?? 20);
+    await push.planTonight(
+      enabled:
+          (prefs?.enabled ?? true) &&
+          (prefs?.messages ?? true) &&
+          p.talkTopics.any((t) => t.open),
+      hour: hour,
+      body: l10nForTag(language).localTonightBody,
+    );
+    await push.setBadge(waitingOnYou(p));
+  }
 
   /// Registers the token when permission was already granted. Never asks.
   Future<void> registerIfAllowed() async {
@@ -69,10 +109,7 @@ class PushCoordinator {
     if (push is IosLocalNotifications && userId != null) {
       final prefs = await _ref.read(notificationPrefsProvider.future);
       if (_ref.read(authUserIdProvider).value != userId) return;
-      await push.sync(
-        prefs,
-        language: _ref.read(contentLanguageProvider),
-      );
+      await push.sync(prefs, language: _ref.read(contentLanguageProvider));
     }
     final token = await push.token();
     if (token != null) await _register(token);
@@ -229,3 +266,21 @@ final pushCoordinatorProvider = Provider<PushCoordinator>((ref) {
   ref.onDispose(c.dispose);
   return c;
 });
+
+/// What waits for you on Today (1.0.9 badge): a question or round your
+/// partner already answered, and unread messages on today's threads.
+int waitingOnYou(TodayPayload p) {
+  var n = 0;
+  final item = p.item;
+  if (item != null && item.status.partnerAnswered && !item.status.myAnswered) {
+    n++;
+  }
+  for (final r in [?p.rounds?.quiz, ?p.rounds?.game]) {
+    if (r.state == DailyRoundState.yourTurn &&
+        r.partnerAnswered > r.myAnswered) {
+      n++;
+    }
+    n += r.unreadCount;
+  }
+  return n + (p.discussion?.unreadCount ?? 0);
+}

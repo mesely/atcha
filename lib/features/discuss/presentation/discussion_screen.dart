@@ -13,6 +13,9 @@ import '../../question/domain/activity_item.dart';
 import '../../question/presentation/answer_text.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/data/presence.dart';
+import '../../together/presentation/couple_faces.dart';
+import '../../together/presentation/tonight.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
@@ -241,7 +244,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       );
     }
 
-    return Scaffold(
+    final thread = Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
@@ -273,12 +276,26 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (!widget.activityId.startsWith('memory:'))
+                            if (!widget.activityId.startsWith('memory:')) ...[
                               DiscussionResult(
                                 detail: detail,
                                 myName: myName,
                                 partnerName: partnerName,
                               ),
+                              if (detail.canDiscuss &&
+                                  detail.items.any((i) => i.revealed)) ...[
+                                const SizedBox(height: AtchaSpace.lg),
+                                _TogetherLine(
+                                  activityId: widget.activityId,
+                                  partnerName: partnerName,
+                                ),
+                                const SizedBox(height: AtchaSpace.sm),
+                                TalkTopicAction(
+                                  activityId: widget.activityId,
+                                  topic: summary.talkTopic,
+                                ),
+                              ],
+                            ],
                             const SizedBox(height: AtchaSpace.lg),
                             if (detail.canDiscuss)
                               EmojiReactionBar(
@@ -316,6 +333,17 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                   style: context.type.title3.copyWith(
                                     color: context.colors.textPrimary,
                                   ),
+                                ),
+                              if (detail.messages.isEmpty &&
+                                  !widget.activityId.startsWith('memory:'))
+                                _Starters(
+                                  onPick: (text) {
+                                    _input.text = text;
+                                    _input.selection = TextSelection.collapsed(
+                                      offset: text.length,
+                                    );
+                                    _focus.requestFocus();
+                                  },
                                 ),
                               MessageThread(
                                 onReply: reply,
@@ -358,6 +386,98 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
               ),
           ],
         ),
+      ),
+    );
+    if (widget.activityId.startsWith('memory:')) return thread;
+    // The thread is announced to your partner while it is open (presence).
+    return PresenceScope(
+      surface: PresenceSurface.activity(widget.activityId),
+      child: thread,
+    );
+  }
+}
+
+/// "Hilal burada": your partner is in this very conversation right now
+/// (or at least in Atcha). Nothing when they are away.
+class _TogetherLine extends ConsumerWidget {
+  const _TogetherLine({required this.activityId, required this.partnerName});
+
+  final String activityId;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final presence = ref.watch(partnerPresenceProvider).value;
+    if (presence == null || !presence.inApp) return const SizedBox.shrink();
+    final here = presence.on(PresenceSurface.activity(activityId));
+    return Row(
+      children: [
+        CoupleFaces(
+          size: 22,
+          you: FaceState.done,
+          partner: here ? FaceState.here : FaceState.done,
+        ),
+        const SizedBox(width: AtchaSpace.sm),
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              here
+                  ? context.l10n.presenceOnThis
+                  : context.l10n.presenceHere(partnerName),
+              style: context.type.footnote.copyWith(
+                color: here
+                    ? context.colors.rose
+                    : context.colors.textSecondary,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// An empty thread offers three ways in. A tap only fills the composer;
+/// nothing is sent until you send it.
+class _Starters extends StatelessWidget {
+  const _Starters({required this.onPick});
+
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final starters = [
+      l10n.konusStarterWhy,
+      l10n.konusStarterDidntKnow,
+      l10n.konusStarterRemind,
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.konusStartersTitle,
+            style: context.type.subhead.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Wrap(
+            spacing: AtchaSpace.sm,
+            runSpacing: AtchaSpace.sm,
+            children: [
+              for (final t in starters)
+                AtchaChip(
+                  label: t,
+                  selected: false,
+                  onPressed: () => onPick(t),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -76,6 +76,46 @@ import UserNotifications
             }
           }
         }
+      case "tonight":
+        // 1.0.9: one reminder today at the couple's hour while a topic is
+        // saved for tonight (no remote push on this build: no paid account).
+        center.removePendingNotificationRequests(withIdentifiers: ["atcha.tonight"])
+        guard let args = call.arguments as? [String: Any], args["enabled"] as? Bool == true,
+              let hour = args["hour"] as? Int else { result(nil); return }
+        center.getNotificationSettings { settings in
+          guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else {
+            DispatchQueue.main.async { result(nil) }; return
+          }
+          var date = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+          date.hour = hour
+          date.minute = 0
+          guard let fire = Calendar.current.date(from: date), fire > Date() else {
+            DispatchQueue.main.async { result(nil) }; return
+          }
+          let content = UNMutableNotificationContent()
+          content.title = "Atcha HS"
+          content.body = args["body"] as? String ?? "You saved something to talk about tonight."
+          content.sound = .default
+          content.userInfo = ["kind": "talk_reminder", "target_type": "today"]
+          let request = UNNotificationRequest(identifier: "atcha.tonight", content: content,
+            trigger: UNCalendarNotificationTrigger(dateMatching: date, repeats: false))
+          center.add(request) { error in
+            DispatchQueue.main.async {
+              result(error.map { FlutterError(code: "tonight", message: $0.localizedDescription, details: nil) })
+            }
+          }
+        }
+      case "badge":
+        // What waits for you in Atcha, on the icon (in-app state; no push).
+        let count = (call.arguments as? [String: Any])?["count"] as? Int ?? 0
+        if #available(iOS 16.0, *) {
+          center.setBadgeCount(count) { _ in DispatchQueue.main.async { result(nil) } }
+        } else {
+          DispatchQueue.main.async {
+            UIApplication.shared.applicationIconBadgeNumber = count
+            result(nil)
+          }
+        }
       default: result(FlutterMethodNotImplemented)
       }
     }

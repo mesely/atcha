@@ -156,10 +156,8 @@ void main() {
           t.getBottomRight(find.byKey(const ValueKey('biz-calendar'))).dy,
           lessThanOrEqualTo(748),
         );
-        expect(
-          t.getTopLeft(find.text('Yaklaşan')).dy,
-          greaterThanOrEqualTo(748),
-        );
+        // 1.0.9: Biz flows (no pinned first-screen geometry); what follows
+        // the calendar is built lazily and may peek in, never pushes it off.
         await preview(t, 'docs/previews/v104-build18-biz-${theme.name}.png');
         expect(t.takeException(), isNull);
       },

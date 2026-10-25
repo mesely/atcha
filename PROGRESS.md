@@ -1,3 +1,21 @@
+# Atcha HS 1.0.9 (33) — konuşma çekirdeği: Günün hâli, Şu an buradayız, cevap notu, Bu akşam konuşalım (25 Ekim 2026)
+
+- **Denetim:** Paired ile karşılaştırma `docs/release-1.0.9/ATCHA_V1.0.9_COMPETITIVE_AUDIT.md`; uygulanmış sürümün yeniden
+  puanı `ATCHA_V1.0.9_RESCORE.md` (Paired 73 · Atcha 66 → **72**: UI/UX 72, ilkeler 75, ürün 72). Kanıt tarafı: gerçek
+  cihazda 14 günlük ölçüm henüz yok.
+- **Çekirdek döngü:** Bugün tek odak kağıt + iki yüz (check/kesik halka/parıltı); Günün hâli (5 durum, tek dokunuş, isteğe bağlı,
+  gece yarısı biter); Realtime Presence (kaydedilmez, son görülme yok, "Buradayken göster" kapatılabilir); Birlikte açın;
+  seçmeli cevaplara **mühürlü not** (açılana kadar RLS/JSON/push'ta yok); **Bu akşam konuşalım** (en çok 3, yalnız açılmışlar);
+  Konuş satırları (yüzler, son söz, okunmamış) ve "Bu akşam / Sıra sende" pinleri; Keşfet katmanlandı; Layer 3 yalnız gün
+  bitince önerilir. Geçmiş **ayrı sekme** kaldı (Biz'e birleştirilmedi). Günün karesi ve Küçük jest yapılmadı (1.1).
+- **Bildirim bütçesi (sunucu):** sessiz türler yalnız gelen kutusu, uygulamadayken push yok, tur/sonuç paketlenir, günde 3
+  orta/düşük, hatırlatıcı kişinin cevap saatine uyar. iOS ücretli hesap olmadan: Realtime, açılışta yenileme, rozet, yerel hatırlatıcı.
+- **Görsel:** iki yeni Gemini görseli (ay + mum → Bu akşam; kum saati + anahtar → Birlikte vaktiniz varsa), iki temada.
+- **Üretim:** `20261025005700_v109_core` önce PGlite, sonra salt-okunur uyumluluk kontrolü (outbox türleri/durumları, analytics
+  adları), sonra üretime uygulandı; eklemeli, mevcut satırlara dokunmadı. `push-dispatch` yeniden yayınlandı.
+- **Doğrulama:** `flutter analyze` temiz; tam paket 1.244 geçti; yalnız `v108_test` yıl-paylaşımı 2 durumu kalır (1.0.9 öncesi
+  commit'te de başarısız: mevcut hata). Deno 99, PGlite v105/v108/v109 geçti. APK/IPA bu turda alınmadı.
+
 # Atcha HS 1.0.8 (32) — tekrarsız sorular, haftanın oyunu, Zaman kapsülü, Bizim yılımız, Play hazırlığı (14 Ekim 2026)
 
 - **Tekrar eden sorular:** kök neden küçük paketlerin (flörtöz 10–15 soru) tekrar tekrar seçilmesi ve geçmişin çiftle

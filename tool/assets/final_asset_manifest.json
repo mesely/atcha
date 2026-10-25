@@ -6592,6 +6592,122 @@
     "bytes": 52002,
     "sha256": "b6365cf591d8d989d58e2e727245153b1ffff8722b7142b388174877219ddc50"
    }
+  },
+  {
+   "id": 157,
+   "twin": 158,
+   "key": "tonight",
+   "theme": "red",
+   "category": "today",
+   "name": "tonight",
+   "purpose": "Atcha HS 1.0.9 — Bu akşam konuşalım: a glass moon beside a candle; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Konuş",
+    "Bugün",
+    "Bu akşam konuşalım"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/tonight_red.webp",
+   "source": {
+    "file": "tonight_bordo.png",
+    "sha256": "d0cc8dade31657eae476e3e278201d9f24b13d6b525271b28a88d73442f11e96"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 508,
+    "height": 399,
+    "bytes": 22130,
+    "sha256": "16242330f6e6356cc613828cbc32bc0a200b1e07dab16da0584d25303e9c4313"
+   }
+  },
+  {
+   "id": 158,
+   "twin": 157,
+   "key": "tonight",
+   "theme": "sun",
+   "category": "today",
+   "name": "tonight",
+   "purpose": "Atcha HS 1.0.9 — Bu akşam konuşalım: a glass moon beside a candle; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Konuş",
+    "Bugün",
+    "Bu akşam konuşalım"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/tonight_sun.webp",
+   "source": {
+    "file": "tonight_gunes.png",
+    "sha256": "d7d82bea77e0679a90fdfec0e56e9e2464b8b589c7aaa1a5fd4432b19ec6eab8"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 516,
+    "height": 405,
+    "bytes": 26998,
+    "sha256": "e605947b39de575890d9cc066deb52799f333bd42e2a84829fad76a2cfbf1d0e"
+   }
+  },
+  {
+   "id": 159,
+   "twin": 160,
+   "key": "time_together",
+   "theme": "red",
+   "category": "games",
+   "name": "time_together",
+   "purpose": "Atcha HS 1.0.9 — Keşfet \"Birlikte vaktiniz varsa\": a glass hourglass and key; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/time_together_red.webp",
+   "source": {
+    "file": "time_together_bordo.png",
+    "sha256": "32fde69f82cac32890716b7c36e68dc3da25dfe0cb6b2d33d4a0028354aece74"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 474,
+    "height": 428,
+    "bytes": 20030,
+    "sha256": "7357938f40329700f91d5dd6c5070ba9e6a8c247d97962504421c731ce4ad356"
+   }
+  },
+  {
+   "id": 160,
+   "twin": 159,
+   "key": "time_together",
+   "theme": "sun",
+   "category": "games",
+   "name": "time_together",
+   "purpose": "Atcha HS 1.0.9 — Keşfet \"Birlikte vaktiniz varsa\": a glass hourglass and key; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/time_together_sun.webp",
+   "source": {
+    "file": "time_together_gunes.png",
+    "sha256": "ce7b1f35bd93f51e1cd3e88854e02c8205d2fb905b61e7ac3b3865604ab1211f"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 478,
+    "height": 432,
+    "bytes": 30170,
+    "sha256": "f2377e474e53a9cdc0e78d6117e1585368958f4370a27d0ed7fac14723b054d8"
+   }
   }
  ]
 }

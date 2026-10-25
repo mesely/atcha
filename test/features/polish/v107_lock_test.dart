@@ -13,8 +13,9 @@ import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/presentation/widgets/hearts_rank.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
-import 'package:atcha/features/today/presentation/widgets/daily_round_card.dart';
+import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
+import 'package:atcha/features/together/presentation/couple_faces.dart';
 import 'package:atcha/features/us/weekly/monthly_checkin.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/l10n/locale_registry.dart';
@@ -284,29 +285,40 @@ void main() {
             'their words, nothing clips', (tester) async {
           await pumpScreen(
             tester,
-            Scaffold(
-              body: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    DailyQuestionInvitation(
-                      prompt:
-                          prompt[locale.toLanguageTag() == 'pt-BR'
-                              ? 'pt-BR'
-                              : locale.languageCode]!,
-                      status: 'Cevapla',
-                      art: AtchaArtwork.topicHome,
-                      onPressed: () {},
-                    ),
-                    const SizedBox(height: 12),
-                    DailyRoundCard(
-                      label: 'Bugünün Quiz’i',
-                      round: round,
-                      partnerName: 'Hilal',
-                      art: AtchaArtwork.savedEmpty,
-                      onPressed: () {},
-                    ),
-                  ],
+            ProviderScope(
+              overrides: await PlayKit().overrides(),
+              child: Scaffold(
+                body: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      DailyQuestionInvitation(
+                        prompt:
+                            prompt[locale.toLanguageTag() == 'pt-BR'
+                                ? 'pt-BR'
+                                : locale.languageCode]!,
+                        status: 'Cevapla',
+                        art: AtchaArtwork.topicHome,
+                        onPressed: () {},
+                      ),
+                      const SizedBox(height: 12),
+                      TodayCompactRow(
+                        entry: TodayEntry(
+                          slot: TodaySlot.quiz,
+                          label: 'Bugünün Quiz’i',
+                          title: localizedRoundTitle(round, locale),
+                          subtitle: 'Romantik',
+                          status: 'Hilal bekleniyor',
+                          cta: 'Oyna',
+                          you: FaceState.done,
+                          partner: FaceState.open,
+                          art: AtchaArtwork.savedEmpty,
+                          gameTypeId: round.gameTypeId,
+                          onOpen: () {},
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -611,3 +623,6 @@ class _FinishedDuel implements DuelRepository {
   @override
   Future<DateTime> invite() async => DateTime(2026);
 }
+
+String localizedRoundTitle(DailyRound round, Locale locale) =>
+    round.title.resolve(locale.languageCode);

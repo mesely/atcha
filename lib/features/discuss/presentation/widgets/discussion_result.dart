@@ -7,6 +7,7 @@ import '../../../play/presentation/play_format.dart' show personalizePrompt;
 import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../question/presentation/widgets/strengthen_link.dart';
+import '../../../together/presentation/notes.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
 import '../discussion_screen.dart';
@@ -198,6 +199,7 @@ class _SingleResult extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         cards,
+        ..._notes(context, entry, partnerName),
         if (same != null) ...[
           const SizedBox(height: AtchaSpace.md),
           _SameLine(same: same),
@@ -206,6 +208,19 @@ class _SingleResult extends StatelessWidget {
     );
   }
 }
+
+/// The two notes under an item (1.0.9): yours, and your partner's once the
+/// server sends it (after the reveal). Nothing when neither wrote one.
+List<Widget> _notes(
+  BuildContext context,
+  DiscussionItem entry,
+  String partnerName,
+) => [
+  if ((entry.mineNote ?? '').isNotEmpty)
+    AnswerNoteLine(note: entry.mineNote!, name: context.l10n.you),
+  if ((entry.partnerNote ?? '').isNotEmpty)
+    AnswerNoteLine(note: entry.partnerNote!, name: partnerName, partner: true),
+];
 
 class _AnswerCard extends StatelessWidget {
   const _AnswerCard({
@@ -422,6 +437,15 @@ class _RoundRow extends StatelessWidget {
             ],
           ),
         ),
+        if ((entry.mineNote ?? '').isNotEmpty ||
+            (entry.partnerNote ?? '').isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(left: AtchaSpace.xl),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _notes(context, entry, partnerName),
+            ),
+          ),
         if (resultInsight(context, entry, partnerName) case final note?) ...[
           const SizedBox(height: AtchaSpace.xs),
           Padding(

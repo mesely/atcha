@@ -57,10 +57,20 @@ void main() {
   });
 
   test('event names match the SQL check constraint', () {
-    expect(AnalyticsEvent.values.length, 64);
+    expect(AnalyticsEvent.values.length, 73);
     expect(
       AnalyticsEvent.values.map((e) => e.wire),
       containsAll([
+        // 1.0.9 (20261025005700_v109_core.sql): names only.
+        'mood_set',
+        'mood_replied',
+        'talk_topic_marked',
+        'talk_topic_done',
+        'answer_note_added',
+        'together_seen',
+        'together_reveal',
+        'deep_time_opened',
+        'konus_pin_opened',
         'onboarding_started',
         'reveal_completed',
         'date_idea_saved',

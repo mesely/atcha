@@ -10,6 +10,7 @@ as assets/atcha/<category>/<key>_<red|sun>.webp; sizes are registered in
 lib/design/art/atcha_artwork_data.g.dart. Twins share one shape (padded to the
 wider aspect, centred). Sources are kept as-is in art_sources/v108/.
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ sys.path.insert(0, str(ROOT / 'tool/assets'))
 from build_assets import background_model, key_out  # noqa: E402
 
 SRC = ROOT / 'art_sources/v108'
+SRC_V109 = ROOT / 'art_sources/v109'
 # source stem -> (runtime key, category)
 ART = {
     'capsule_sealed': ('capsule_sealed', 'us'),
@@ -39,14 +41,37 @@ ART = {
     'duel_hayal_tatil': ('duel_hayal_tatil', 'games'),
     'duel_birlikte_etkinlik': ('duel_birlikte_etkinlik', 'games'),
     'duel_dunya_yemegi': ('duel_dunya_yemegi', 'games'),
+    'tonight': ('tonight', 'today'),
+    'time_together': ('time_together', 'games'),
 }
+# 1.0.9: stems whose long contact shadow would pull the art off-centre.
+# Source crop box (x0, y0, x1, y1) and the width over which the left edge
+# dissolves into the backdrop, so the shadow ends softly instead of in a line.
+TRIM = {'tonight': ((380, 150, 960, 640), 100),
+        'time_together': ((400, 130, 930, 640), 120)}
+
+
+def trim(stem: str, im: Image.Image) -> Image.Image:
+    if stem not in TRIM:
+        return im
+    box, fade = TRIM[stem]
+    bg = np.asarray(im.crop((0, 0, 40, 40))).reshape(-1, 3).mean(axis=0)
+    im = im.crop(box)
+    px = np.asarray(im).astype(np.float32)
+    ramp = np.clip(np.arange(im.width) / fade, 0, 1)[None, :, None]
+    return Image.fromarray((px * ramp + bg * (1 - ramp)).astype(np.uint8))
+
+
+def src_dir(stem):
+    return SRC_V109 if (SRC_V109 / f'{stem}_bordo.png').exists() else SRC
+
+
 preview = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 registry = ROOT / 'lib/design/art/atcha_artwork_data.g.dart'
 reg = registry.read_text()
 
 
-def cutout(src: Path) -> Image.Image:
-    im = Image.open(src).convert('RGB')
+def cutout(im: Image.Image) -> Image.Image:
     rgb = np.asarray(im)
     out = key_out(rgb, background_model(rgb, 'quad'), 10, 40)
     a = np.asarray(out.getchannel('A'))
@@ -59,11 +84,13 @@ def cutout(src: Path) -> Image.Image:
 
 
 for stem, (key, category) in ART.items():
+    if os.environ.get('ONLY') and stem not in os.environ['ONLY'].split(','):
+        continue
     pair = {}
     for master, theme in [('bordo', 'red'), ('gunes', 'sun')]:
-        f = SRC / f'{stem}_{master}.png'
+        f = src_dir(stem) / f'{stem}_{master}.png'
         if f.exists():
-            pair[theme] = cutout(f)
+            pair[theme] = cutout(trim(stem, Image.open(f).convert('RGB')))
     if len(pair) < 2:
         print('skip (needs both themes):', stem)
         continue
@@ -93,7 +120,7 @@ registry.write_text(reg)
 
 # Spec/manifest: one library. Entries for these ids are rewritten from the outputs.
 import hashlib, json
-IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137, 'duel_film_gecesi': 139, 'duel_dizi_maratonu': 141, 'duel_netflix_gecesi': 143, 'duel_cizgi_film': 145, 'duel_konser': 147, 'duel_hafta_sonu_sehri': 149, 'duel_hayal_tatil': 151, 'duel_birlikte_etkinlik': 153, 'duel_dunya_yemegi': 155}
+IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137, 'duel_film_gecesi': 139, 'duel_dizi_maratonu': 141, 'duel_netflix_gecesi': 143, 'duel_cizgi_film': 145, 'duel_konser': 147, 'duel_hafta_sonu_sehri': 149, 'duel_hayal_tatil': 151, 'duel_birlikte_etkinlik': 153, 'duel_dunya_yemegi': 155, 'tonight': 157, 'time_together': 159}
 SRCKEY = {k: stem for stem, (k, _) in ART.items()}
 spec = json.loads((ROOT / 'tool/assets/asset_spec.json').read_text())
 manifest_path = ROOT / 'tool/assets/final_asset_manifest.json'
@@ -106,7 +133,7 @@ for key, red_id in sorted(IDS.items(), key=lambda kv: kv[1]):
         out = ROOT / entry['output']
         if not out.exists():
             continue
-        src = SRC / f'{SRCKEY[key]}_{master}.png'
+        src = src_dir(SRCKEY[key]) / f'{SRCKEY[key]}_{master}.png'
         with Image.open(out) as im:
             w, h = im.size
         manifest['entries'].append({

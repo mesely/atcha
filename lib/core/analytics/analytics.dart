@@ -71,7 +71,19 @@ enum AnalyticsEvent {
   shareCardShared('share_card_shared'),
   unpairCompleted('unpair_completed'),
   contentReported('content_reported'),
-  partnerBlocked('partner_blocked');
+  partnerBlocked('partner_blocked'),
+
+  // 1.0.9 (20261025005700_v109_core.sql). Names only: no state, note or
+  // topic content ever travels with them.
+  moodSet('mood_set'),
+  moodReplied('mood_replied'),
+  talkTopicMarked('talk_topic_marked'),
+  talkTopicDone('talk_topic_done'),
+  answerNoteAdded('answer_note_added'),
+  togetherSeen('together_seen'),
+  togetherReveal('together_reveal'),
+  deepTimeOpened('deep_time_opened'),
+  konusPinOpened('konus_pin_opened');
 
   const AnalyticsEvent(this.wire);
 

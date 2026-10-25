@@ -2,6 +2,7 @@ import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
+import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -69,9 +70,7 @@ void main() {
       'this_or_that',
       'would_you_rather',
     ]) {
-      testWidgets('$family: a pick moves on and stays a draft', (
-        tester,
-      ) async {
+      testWidgets('$family: a pick moves on and stays a draft', (tester) async {
         final kit = PlayKit(
           play: FakePlayRepository(
             sessions: {'act-1': PlayFixtures.round(gameTypeId: family)},
@@ -251,10 +250,32 @@ void main() {
         await pumpPlay(tester, PlayKit(), const PlayScreen());
         expect(find.text('Sıra sende'), findsNothing);
         expect(find.text('Karışık'), findsNothing);
-        expect(find.text("Quiz'ler"), findsOneWidget);
-        expect(find.text('Oyunlar'), findsOneWidget);
+        // 1.0.9 layers: something quick first, a band for real time
+        // together further down (the week's game, journeys, the capsule).
+        expect(find.text('Kısa bir şey'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Birlikte vaktiniz varsa'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.text('Birlikte vaktiniz varsa'), findsOneWidget);
       },
     );
+
+    testWidgets('quick families show four, the rest one tap away', (
+      tester,
+    ) async {
+      await pumpPlay(tester, PlayKit(), const PlayScreen());
+      final shown = find.byType(FamilyTile).evaluate().length;
+      expect(shown, lessThanOrEqualTo(4));
+      final more = find.byKey(const ValueKey('explore-all-families'));
+      if (more.evaluate().isNotEmpty) {
+        await tester.ensureVisible(more);
+        await tester.tap(more);
+        await tester.pumpAndSettle();
+        expect(find.byType(FamilyTile).evaluate().length, greaterThan(shown));
+      }
+    });
 
     testWidgets('solo: games wait for the partner; ideas stay open', (
       tester,

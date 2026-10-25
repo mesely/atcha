@@ -2231,6 +2231,66 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/games/duel_dunya_yemegi_sun.webp"
+  },
+  {
+   "id": 157,
+   "twin": 158,
+   "key": "tonight",
+   "theme": "red",
+   "category": "today",
+   "name": "tonight",
+   "purpose": "Atcha HS 1.0.9 — Bu akşam konuşalım: a glass moon beside a candle; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Konuş",
+    "Bugün",
+    "Bu akşam konuşalım"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/tonight_red.webp"
+  },
+  {
+   "id": 158,
+   "twin": 157,
+   "key": "tonight",
+   "theme": "sun",
+   "category": "today",
+   "name": "tonight",
+   "purpose": "Atcha HS 1.0.9 — Bu akşam konuşalım: a glass moon beside a candle; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Konuş",
+    "Bugün",
+    "Bu akşam konuşalım"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/tonight_sun.webp"
+  },
+  {
+   "id": 159,
+   "twin": 160,
+   "key": "time_together",
+   "theme": "red",
+   "category": "games",
+   "name": "time_together",
+   "purpose": "Atcha HS 1.0.9 — Keşfet \"Birlikte vaktiniz varsa\": a glass hourglass and key; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/time_together_red.webp"
+  },
+  {
+   "id": 160,
+   "twin": 159,
+   "key": "time_together",
+   "theme": "sun",
+   "category": "games",
+   "name": "time_together",
+   "purpose": "Atcha HS 1.0.9 — Keşfet \"Birlikte vaktiniz varsa\": a glass hourglass and key; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Keşfet"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/games/time_together_sun.webp"
   }
  ]
 }

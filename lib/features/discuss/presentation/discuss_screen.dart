@@ -8,12 +8,11 @@ import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../domain/discussion.dart';
-import 'discussion_labels.dart';
 import 'discussion_providers.dart';
+import 'widgets/konus_row.dart';
 
 /// Konuş: everything you answered together, newest first, and the
 /// conversations on it. One quiet filter row; each row opens its result
@@ -136,25 +135,33 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        SegmentedControl<DiscussionFilter>(
-          segments: [
-            for (final f in DiscussionFilter.values)
-              Segment(
-                value: f,
-                label: switch (f) {
-                  DiscussionFilter.all => l10n.discussFilterAll,
-                  DiscussionFilter.questions => l10n.discussFilterQuestions,
-                  DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
-                  DiscussionFilter.games => l10n.discussFilterGames,
-                },
-              ),
-          ],
-          selected: _filter,
-          onChanged: (f) {
-            if (_filter == f) return;
-            setState(() => _filter = f);
-            if (_scroll.hasClients) _scroll.jumpTo(0);
-          },
+        // What needs you first (unread), then the kinds.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (final f in DiscussionFilter.values) ...[
+                AtchaChip(
+                  key: ValueKey('konus-filter-${f.wire}'),
+                  label: switch (f) {
+                    DiscussionFilter.all => l10n.discussFilterAll,
+                    DiscussionFilter.unread => l10n.konusFilterUnread,
+                    DiscussionFilter.questions => l10n.discussFilterQuestions,
+                    DiscussionFilter.quizzes => l10n.discussFilterQuizzes,
+                    DiscussionFilter.games => l10n.discussFilterGames,
+                  },
+                  selected: _filter == f,
+                  onPressed: () {
+                    if (_filter == f) return;
+                    setState(() => _filter = f);
+                    if (_scroll.hasClients) _scroll.jumpTo(0);
+                  },
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+              ],
+            ],
+          ),
         ),
         const SizedBox(height: AtchaSpace.lg),
       ],
@@ -192,7 +199,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
           itemCount: data.rows.length,
           separatorBuilder: (context, _) =>
               const SizedBox(height: AtchaSpace.sm + 2),
-          itemBuilder: (context, i) => _HistoryRow(
+          itemBuilder: (context, i) => KonusRow(
             summary: data.rows[i],
             onOpen: () => context.push(Routes.discussion(data.rows[i].id)),
           ),
@@ -235,6 +242,22 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                   sliver: SliverMainAxisGroup(
                     slivers: [
                       SliverToBoxAdapter(child: header),
+                      if (_filter == DiscussionFilter.all)
+                        SliverToBoxAdapter(
+                          child: KonusPinsSection(
+                            onOpen: (id, source) {
+                              unawaited(
+                                ref
+                                    .read(analyticsProvider)
+                                    .track(
+                                      AnalyticsEvent.konusPinOpened,
+                                      props: {AnalyticsProp.source: source},
+                                    ),
+                              );
+                              unawaited(context.push(Routes.discussion(id)));
+                            },
+                          ),
+                        ),
                       ...slivers,
                     ],
                   ),
@@ -242,85 +265,6 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A compact history row: title, last activity time and unread marker.
-/// Answers, reactions and messages remain available in its detail screen.
-class _HistoryRow extends ConsumerWidget {
-  const _HistoryRow({required this.summary, required this.onOpen});
-
-  final DiscussionSummary summary;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final type = context.type;
-    final l10n = context.l10n;
-    final s = summary;
-    final title = discussionTitle(context, s).title;
-    final at = s.partnerActionAt ?? s.lastMessage?.at ?? s.at ?? s.day;
-    return AtchaPressable(
-      onPressed: onOpen,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      semanticLabel: [
-        discussionCategoryLabel(context, s),
-        title,
-        if (s.unread) l10n.discussUnreadSemantics,
-        if (s.messageCount > 0) l10n.discussMessageCount(s.messageCount),
-      ].join(', '),
-      excludeChildSemantics: true,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          color: state.highlighted
-              ? context.veil(0.08)
-              : colors.surfaceElevated.withValues(alpha: 0.42),
-          border: Border.all(
-            color: s.unread
-                ? colors.rose.withValues(alpha: 0.4)
-                : colors.borderSubtle,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  if (at != null) ...[
-                    const SizedBox(height: 4),
-                    RelativeActivityLabel(at: at),
-                  ],
-                ],
-              ),
-            ),
-            if (s.unread) ...[
-              const SizedBox(width: 12),
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: colors.rose,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ],
-            const SizedBox(width: 10),
-            Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
-          ],
         ),
       ),
     );

@@ -34,7 +34,7 @@ class SupabaseAnswerRepository implements AnswerRepository {
   static const _itemColumns =
       'id, activity_id, position, format, mode, allow_prediction, prompt, '
       'options, scale_labels, tone, pack_id, question_id, activities(day)';
-  static const _answerColumns = 'item_id, user_id, value, updated_at';
+  static const _answerColumns = 'item_id, user_id, value, note, updated_at';
 
   Future<T> _guard<T>(Future<T> Function() run) async {
     try {

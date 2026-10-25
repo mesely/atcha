@@ -12,6 +12,12 @@ Evidence tags used throughout:
 - **[U: …]**: real Atcha usage, read-only aggregates from production
 - **[I]**: inference. It is labelled as such and should be checked before anyone relies on it.
 
+> **1.0.9 decisions that override this audit** (manager, 25 Oct 2026; see
+> `ATCHA_V1.0.9_RESCORE.md`):
+> Geçmiş stays a separate tab (item #9 not built); Günün karesi and Küçük jest are not
+> built (v1.1); no paid-Apple dependency (item #7 dropped; iOS degrades to realtime,
+> refresh-on-open, a badge and local reminders); the owner uses Android *and* iOS.
+
 ---
 
 ## 1. Executive Summary
@@ -58,9 +64,11 @@ four product decisions:
    - Pushes ran at 7–8 per user per day in steady state, mostly game mechanics
      (`game_started`, `game_turn`, `game_results`). Partners opened about one a day.
    - Since 8 Oct no "today is ready" push has gone out [U: `daily_ready` = 7 in total].
-   - Selman's own phone is an iPhone, where Atcha has no remote push (README). So the
-     partner's actions do not pull him back, and the loop depends on him starting it
-     [U + A + I].
+   - Selman uses Atcha on **both Android and iOS** (corrected after the audit: it had
+     inferred an iPhone-only phone). Atcha has no remote push on iOS, and there will be
+     no paid Apple Developer Program account, so on iOS the partner's actions cannot
+     pull him back through a push; the return trigger there must come from the app
+     itself (see the 1.0.9 correction below) [U + A].
 4. **Too many surfaces for two people to use.**
    - Atcha 1.0.8 ships 13 game types, a weekly duel, a weekly game, guides, journeys,
      date ideas, date plans, Ask, a time capsule, a year page, memories, albums, a
@@ -159,10 +167,10 @@ Other caveats:
   used to find leaks, not to estimate population rates. Nothing is recommended for
   deletion only because two people did not use it.
 - **Platforms.** Both device tokens are Android. Selman's token was last refreshed on
-  14 Oct, a day he worked on the emulator (PROGRESS 1.0.8). His Paired screenshots and
-  the PROGRESS install notes show his own phone is an iPhone, where Atcha has local
-  notifications only (README). **[I]** Selman probably receives no remote Atcha push on
-  his own phone.
+  14 Oct, a day he worked on the emulator (PROGRESS 1.0.8). **Correction:** the audit
+  first read his Paired screenshots and the install notes as "his phone is an iPhone".
+  The owner uses both platforms, so the truthful statement is only: on iOS Atcha has
+  local notifications only (README), and that will not change (no paid Apple account).
 - **The 1.0.8 install is unverified.** Weekly game, capsule and year have zero rows.
   The server migrations are applied, but whether build 32 reached both phones is
   **INSUFFICIENT EVIDENCE**. Those features are classed TOO EARLY TO KNOW, not UNUSED.
@@ -511,7 +519,7 @@ OPEN            S opens Bugün (≈2 sessions/day, ~5 min)
 ACTION          S answers quiz (5) + game (5); the question often skipped
    ↓            → server: game_started + game_turn pushes to H
 PARTNER         H opens from the push (44% of H's sessions), answers (median gap 25 min)
-RESPONSE        → game_results push to S (lands on an Android token; S is on iPhone [I])
+RESPONSE        → game_results push to S (lands on an Android token; on iOS there is no remote push)
    ↓
 EMOTIONAL       Side-by-side results ("İkinizin cevapları yan yana"), learned items;
 REWARD          H writes the first message on 2/3 of threads
@@ -527,7 +535,7 @@ RETURN TRIGGER  Tomorrow evening's habit. Nothing from the app carries the day's
 |---|---|---|
 | L1 | The highest-value item is last and skippable | Question completed 3 / 10 days, but 3 / 3 two-sided when completed; `order` defaults to quiz → game → question [U, A] |
 | L2 | No partner presence where you start | Today cards show no faces; the presence widgets are unmounted [A] |
-| L3 | The trigger is asymmetric | S on iOS without remote push; S's pushes go to an Android token not refreshed since 14 Oct [U, A, I] |
+| L3 | The trigger is asymmetric | On iOS there is no remote push (and will not be); the Android token was not refreshed since 14 Oct [U, A] |
 | L4 | Mechanics pushes crowd out meaning | 40 of 84 of H's phase-2 pushes were game mechanics; ≈ 1 open a day [U] |
 | L5 | Async conversation decays | Reply median 198 min; 3.8 messages a thread [U] |
 | L6 | No bridge to real life | Saved 0, date plans 0. The day's discovery is not carried into the evening or the next day [U] |

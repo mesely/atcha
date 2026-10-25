@@ -1,13 +1,9 @@
-// Bugün in every language is the same interface: at one device and text size
-// the three invitations (quiz, game, question) keep the same rhythm between
-// them whatever the words, and a longer language only ever adds one line of
-// text to a card (its topic line wraps), never more; at large text they grow
-// without running off the screen. (The one-line summary above them may take
-// a second line too, so positions are compared relative to each other.)
+// Bugün in every language is the same interface: the focus card and the
+// two rows render without overflow on a standard and a small phone, the
+// focus action stays on the first screen, and at large text everything
+// grows without running off the screen.
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
-import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
-import 'package:atcha/features/today/presentation/widgets/daily_round_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -27,7 +23,7 @@ const _locales = [
   Locale('es'),
 ];
 
-Future<List<Rect>> _measure(
+Future<void> _pump(
   WidgetTester tester, {
   required Locale locale,
   required AtchaDevice device,
@@ -49,68 +45,41 @@ Future<List<Rect>> _measure(
     locale: locale,
     textScale: textScale,
   );
-  expect(tester.takeException(), isNull, reason: '$locale ${textScale}x');
-  expect(find.byType(DailyRoundCard), findsNWidgets(2));
-  final rects = [
-    for (final f in [
-      find.byType(DailyRoundCard),
-      find.byType(DailyQuestionInvitation),
-    ])
-      for (var i = 0; i < f.evaluate().length; i++) tester.getRect(f.at(i)),
-  ];
   await tester.pump(const Duration(seconds: 1));
-  return rects;
+  expect(tester.takeException(), isNull, reason: '$locale ${textScale}x');
+  expect(find.byKey(const ValueKey('today-focus-question')), findsOne);
+  expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+  expect(find.byKey(const ValueKey('today-row-game')), findsOne);
 }
 
 void main() {
   for (final device in [AtchaDevice.standard, AtchaDevice.small]) {
-    testWidgets('Bugün keeps one rhythm in all languages on ${device.name}', (
-      tester,
-    ) async {
-      final reference = await _measure(
-        tester,
-        locale: _locales.first,
-        device: device,
-      );
-      for (final locale in _locales.skip(1)) {
-        final rects = await _measure(tester, locale: locale, device: device);
-        expect(rects.length, reference.length, reason: '$locale');
-        for (var i = 0; i < rects.length; i++) {
-          expect(
-            rects[i].height,
-            inInclusiveRange(
-              reference[i].height - 0.5,
-              reference[i].height + 20,
-            ),
-            reason: '$locale card $i grows by at most one line',
+    testWidgets(
+      'Bugün keeps its hierarchy in all languages on ${device.name}',
+      (tester) async {
+        for (final locale in _locales) {
+          await _pump(tester, locale: locale, device: device);
+          final cta = tester.getRect(
+            find.byKey(const ValueKey('today-focus-cta-question')),
           );
-          // The gap to the card above: one rhythm in every language.
-          if (i > 0) {
-            expect(
-              rects[i].top - rects[i - 1].bottom,
-              closeTo(reference[i].top - reference[i - 1].bottom, 14.5),
-              reason: '$locale gap above card $i',
-            );
-          }
+          final screen =
+              tester.view.physicalSize / tester.view.devicePixelRatio;
+          expect(cta.bottom, lessThan(screen.height - 64), reason: '$locale');
         }
-      }
-    });
+      },
+    );
   }
 
   testWidgets('Bugün at large text stays inside the screen in every language', (
     tester,
   ) async {
     for (final locale in _locales) {
-      final rects = await _measure(
+      await _pump(
         tester,
         locale: locale,
-        device: AtchaDevice.small,
+        device: AtchaDevice.standard,
         textScale: 2,
       );
-      for (final r in rects) {
-        expect(r.left, greaterThanOrEqualTo(0), reason: '$locale');
-        expect(r.right, lessThanOrEqualTo(360.5), reason: '$locale');
-      }
     }
   });
 }

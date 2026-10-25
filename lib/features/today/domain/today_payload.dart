@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../question/domain/activity_item.dart';
 import '../../session/domain/session_snapshot.dart';
+import '../../together/domain/together.dart';
 import 'daily_round.dart';
 
 /// Everything Today renders, fetched in one pass (`get_today_all`): the
@@ -22,6 +23,9 @@ class TodayPayload {
     this.rounds,
     this.discussion,
     this.access,
+    this.moods = DailyMoods.empty,
+    this.talkTopics = const [],
+    this.habitHour,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -59,6 +63,9 @@ class TodayPayload {
       access: today['access'] is Map
           ? TodayAccess.fromJson((today['access']! as Map).cast())
           : null,
+      moods: DailyMoods.fromJson(today['moods']),
+      talkTopics: TalkTopic.listFromJson(today['talk_topics']),
+      habitHour: (today['habit_hour'] as num?)?.toInt(),
     );
   }
 
@@ -97,6 +104,15 @@ class TodayPayload {
   /// Which of today's three experiences are open (Atcha+ access); null
   /// from an older server or cache: nothing is locked then.
   final TodayAccess? access;
+
+  /// Günün hâli: today's two states (1.0.9; empty from an older server).
+  final DailyMoods moods;
+
+  /// Bu akşam konuşalım: open topics first, then recently talked ones.
+  final List<TalkTopic> talkTopics;
+
+  /// The hour you usually answer (couple time zone), once there is a habit.
+  final int? habitHour;
 
   /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
   bool locked(String slot) => access?.locked.contains(slot) ?? false;

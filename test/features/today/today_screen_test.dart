@@ -1,6 +1,5 @@
 import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/supabase/failure.dart';
-import 'package:atcha/core/text/tr_case.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/question/data/question_trust_repository.dart';
@@ -66,21 +65,24 @@ void main() {
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
   });
 
-  testWidgets('both done: "tamamladınız" and a link that opens Keşfet', (
-    tester,
-  ) async {
-    await pumpRitualApp(tester, await doneDay(partnerDone: true));
-    expect(find.text('Bugün üçünü de birlikte bitirdiniz.'), findsOneWidget);
-    // The day's motivational line is gone; the link takes its place.
-    expect(find.textContaining('yakınlığa yer açabilir'), findsNothing);
-    final art = tester.widgetList<AtchaArt>(find.byType(AtchaArt)).toList();
-    // Family-topic rounds and the gunluk question draw from the topic pool.
-    expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicFamily));
-    expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicHome));
-    await tester.tap(find.byKey(const ValueKey('today-explore-cta')));
-    await tester.pumpAndSettle();
-    expect(find.text('play'), findsOneWidget);
-  });
+  testWidgets(
+    'both done: "tamamladınız" and the day closes on a conversation',
+    (tester) async {
+      await pumpRitualApp(tester, await doneDay(partnerDone: true));
+      expect(find.text('Bugün üçünü de birlikte bitirdiniz.'), findsOneWidget);
+      // No focus card is left: the closure invites the conversation instead.
+      expect(find.byKey(const ValueKey('today-closure')), findsOneWidget);
+      expect(find.text('Bugünün sohbeti'), findsOneWidget);
+      final art = tester.widgetList<AtchaArt>(find.byType(AtchaArt)).toList();
+      // Family-topic rounds and the gunluk question draw from the topic pool.
+      expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicFamily));
+      expect(art.map((a) => a.artwork), contains(AtchaArtwork.topicHome));
+      // The revealed question is the day's conversation.
+      await tester.tap(find.byKey(const ValueKey('today-closure-open')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('discussion'), findsOneWidget);
+    },
+  );
 
   testWidgets('state 1: one action; tapping it opens the answer screen', (
     tester,
@@ -94,8 +96,10 @@ void main() {
 
     expect(find.text(Fixtures.textPrompt), findsOneWidget);
     expect(find.text('Cevapla'), findsOneWidget);
-    expect(find.text(trUpper("Bugünün Quiz'i")), findsOne);
-    expect(find.text(trUpper('Bugünün Oyunu')), findsOne);
+    // The question is the focus (this fixture has no rounds: no empty
+    // placeholders compete with it).
+    expect(find.byKey(const ValueKey('today-focus-question')), findsOne);
+    expect(find.byKey(const ValueKey('today-row-quiz')), findsNothing);
     expect(env.today.lastTimezone, 'Europe/Istanbul');
 
     await tester.tap(find.text('Cevapla'));
@@ -174,10 +178,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
 
-    expect(
-      find.text('Hilal cevapladı. Seninki de gelince ikisi birlikte açılır.'),
-      findsOneWidget,
-    );
+    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
     expect(find.byType(OfflineBanner), findsOneWidget);
     expect(find.textContaining('Çevrimdışısın'), findsOneWidget);
     expect(env.today.fetchCount, greaterThanOrEqualTo(1));
