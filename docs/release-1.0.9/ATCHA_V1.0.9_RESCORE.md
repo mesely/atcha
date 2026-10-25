@@ -291,3 +291,80 @@ New tests: closure card (rhythm, tomorrow line), the rhythm footer's timing
 - Family-tinted paper (the contrast gap) and semantic art per game family.
 - Chat bubbles in two strong colours and an "Okunmamış" divider in the thread.
 - A real device pass (both phones) and the 14-day outcome checks.
+
+---
+
+# Art pass (25 Oct 2026): "Vermeer light"
+
+Requested directly: the five mood pearls looked too simple, the bottom bar was
+plain next to Paired's, and the glass should follow the theme's tone, with
+art-historical colour and a painter's treatment of light, free hand.
+
+## The direction, in four rules
+
+1. **One light source.** A window at the upper left, everywhere: a soft slanted
+   shaft in the background; every card, the capsule and the frames carry an edge
+   that is bright where the window light reaches it and dull where it does not
+   (`LitEdgePainter`); the far lower corner leans cool (ultramarine), not grey.
+2. **Pigments, not hues** (`AtchaPigments`): lead-tin yellow, madder, vermilion,
+   verdigris, natural ultramarine, raw umber, lead white, ivory black, gold leaf.
+   Highlights lean warm, shadows lean cool.
+3. **Gilded frames only where something is ceremonial:** the nav capsule, the
+   closure card of the day, a chosen mood.
+4. **Fraunces (serif) for words that are meant to be felt** (a state's name, the
+   day's closure, the deep-time band); Inter for everything that is read.
+
+## What changed
+
+- **Günün hâli is one pearl on a wire** (was five coloured spheres). It rests
+  unpainted in the middle; slide it and it takes each state's pigment, let go and
+  that is your day; or touch the wire. It is painted Vermeer's way: the window
+  reflected in it (four panes and mullions, two when small), a warm bounce from the
+  table, a cool turning edge, a cast shadow, and a ring of gold leaf once chosen.
+  The names are in serif. Screen readers get five plain buttons.
+- **The navigation bar is a floating glass capsule:** blurred glass in the theme's
+  own tone, a window sheen across the top, a hairline of gold leaf, and a small
+  lamp behind the chosen tab (warm pearl of light, gold edge) that glides between
+  tabs; the news dot is gold.
+- **Surfaces:** cards and glass carry the lit edge; the background gets the
+  window's shaft and cool shadow; the day's closure sits in a gilded frame.
+- Tests: pearl drag, nav primitives, plus study sheets for the pearls and the
+  nav in both worlds.
+
+## A new criterion: Artistry (reported separately, on purpose)
+
+The original rubric has no place for "is this made like a work of art", which
+is what this pass is about. It is added here as a sixth category and reported
+**next to**, not folded into, the original scores, because it was added at the
+owner's request and favours Atcha's strategy by construction. Same scale (0–100),
+weights set before scoring.
+
+| Sub-criterion | W | Paired | Atcha | Evidence |
+|---|---:|---:|---:|---|
+| Light: one source, warm lights, cool shadows | 20 | 62 | 90 | Paired is flat pastel with no light model [P: 9196, 9198]; Atcha has the window shaft, lit edges, pearls |
+| Material: glass, pearl, paper, gold rendered | 20 | 60 | 88 | Paired flat vector (and stock photos [P: 9197]); Atcha glass, pearl and gilt, drawn and generated |
+| Palette and pigment harmony | 15 | 72 | 86 | Paired's purple-peach is coherent; Atcha's is art-historical, but still one wine world |
+| Composition: focal point, rhythm | 15 | 74 | 82 | Both strong; Atcha has one paper focal per screen |
+| Craft and finish: edges, texture, consistency | 15 | 76 | 86 | Grain, lit edges, frames, motion states |
+| Human figuration and narrative | 15 | 82 | 70 | Paired's illustrated people beat two faceless glass figures and abstract objects |
+| **Artistry** | | **70** | **84** | |
+
+Atcha is nowhere near 100 on it: the honest ceiling right now is figuration
+(no painted people, no real paintings) and a single hue world.
+
+## Rescore after the art pass
+
+UI/UX rows moved: warmth 79→80, imagery 72→75, colour and contrast 68→70,
+typography 82→83, polish 79→82; the rest unchanged.
+
+| | Paired | Atcha before art | **Atcha after art** |
+|---|---:|---:|---:|
+| UI/UX | 74 | 74.5 | **75** |
+| Design principles | 73 | 76 | **77** |
+| Product | 72 | 73 | 73 |
+| **Overall (original method)** | **73** | 74 | **74** |
+| Artistry (new, separate) | 70 | n/a | **84** |
+| Overall with Artistry at 10 % (40 / 50 / 10) | 72.8 | n/a | **75.0** |
+
+The 76 UI/UX target still stands unmet; this pass moved it by half a point. The
+"with Artistry" line is shown for transparency only and is not the headline.

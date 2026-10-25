@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import '../art/pigments.dart';
 import '../textures.dart';
 import '../theme.dart';
 import '../tokens.dart';
@@ -256,6 +257,8 @@ class _BackdropPainter extends CustomPainter {
         ]);
     }
 
+    _windowLight(canvas, size);
+
     final image = grain;
     if (image != null) {
       // Two texels per logical pixel: ≈ 1.5 device pixels on a 3× phone.
@@ -276,6 +279,39 @@ class _BackdropPainter extends CustomPainter {
           ),
       );
     }
+  }
+
+  /// One light source for the whole app: a window at the upper left. Its
+  /// light falls as a soft slanted shaft (warm, a little lead white); the
+  /// far lower corner is its shadow, which leans cool (ultramarine), as in a
+  /// painted room, never grey.
+  void _windowLight(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final dark = !tones.isLight;
+    final shaft = Path()
+      ..moveTo(-w * 0.08, -h * 0.02)
+      ..lineTo(w * 0.62, -h * 0.02)
+      ..lineTo(w * 1.08, h * 0.56)
+      ..lineTo(w * 0.34, h * 0.56)
+      ..close();
+    canvas.drawPath(
+      shaft,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(w * 0.1, 0),
+          Offset(w * 0.8, h * 0.56),
+          [
+            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.075 : 0.2),
+            AtchaPigments.leadWhite.withValues(alpha: 0),
+          ],
+        )
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.12),
+    );
+    _glow(canvas, Offset.zero & size, Offset(w * 1.05, h * 1.0), w * 1.15, [
+      AtchaPigments.ultramarine.withValues(alpha: dark ? 0.11 : 0.045),
+      AtchaPigments.ultramarine.withValues(alpha: 0),
+    ]);
   }
 
   @override

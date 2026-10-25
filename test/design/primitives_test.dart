@@ -147,7 +147,7 @@ void main() {
 
   for (final (width, pill) in [(393.0, false), (900.0, true)]) {
     testWidgets(
-      'nav bar at $width dp is ${pill ? 'a floating pill' : 'a glass bar'}',
+      'nav bar at $width dp is ${pill ? 'a centred pill' : 'a floating capsule'}',
       (tester) async {
         await pumpScreen(
           tester,
@@ -168,8 +168,12 @@ void main() {
             padding: const EdgeInsets.only(bottom: 20),
           ),
         );
-        expect(find.byType(GlassSurface), pill ? findsOneWidget : findsNothing);
-        expect(find.byType(GlassBar), pill ? findsNothing : findsOneWidget);
+        // 1.0.9 art pass: one gilded glass capsule at every width (floating
+        // with a margin on a phone, centred and narrower on a wide screen).
+        expect(find.byType(BackdropFilter), findsOneWidget);
+        final capsule = tester.getRect(find.byType(BackdropFilter));
+        expect(capsule.width, pill ? lessThan(width) : greaterThan(width - 40));
+        expect(capsule.left, greaterThan(0));
         // The selected tab wears the fill glyph; the others stay regular.
         expect(find.byIcon(AtchaIcons.playFill), findsOneWidget);
         expect(find.byIcon(AtchaIcons.today), findsOneWidget);

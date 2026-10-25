@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/text/tr_case.dart';
+import '../art/pigments.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import '../typography.dart';
@@ -102,18 +103,27 @@ class AtchaCard extends StatelessWidget {
             context.veil(highlighted ? 0.09 : 0.055),
           ],
         ),
-        border: Border.all(color: colors.glassBorder),
       ),
       child: child,
     );
-    if (onPressed == null) return card(false);
+    Widget lit(Widget card) => CustomPaint(
+      foregroundPainter: LitEdgePainter(
+        radius: radius,
+        light: AtchaPigments.leadWhite.withValues(
+          alpha: colors.isLight ? 0.9 : 0.3,
+        ),
+        shade: colors.glassBorder,
+      ),
+      child: card,
+    );
+    if (onPressed == null) return lit(card(false));
     return AtchaPressable(
       onPressed: onPressed,
       borderRadius: radius,
       semanticLabel: semanticLabel,
       semanticHint: semanticHint,
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => card(state.highlighted),
+      builder: (context, state) => lit(card(state.highlighted)),
     );
   }
 }

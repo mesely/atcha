@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/art/art.dart';
+import '../../../../design/art/pigments.dart';
 import '../../../../design/design.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../together/presentation/couple_faces.dart';
@@ -360,96 +361,109 @@ class TodayClosureCard extends ConsumerWidget {
     final colors = context.colors;
     final type = context.type;
     final week = ref.watch(weeklyOverviewProvider).value?.current;
-    return Container(
-      key: const ValueKey('today-closure'),
-      padding: const EdgeInsets.all(AtchaSpace.xl),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.rose.withValues(alpha: colors.isLight ? 0.34 : 0.30),
-            colors.rose.withValues(alpha: colors.isLight ? 0.12 : 0.08),
-          ],
-        ),
-        border: Border.all(color: colors.rose.withValues(alpha: 0.55)),
+    // Set in a gilded frame, lit from the window: the day's one ceremony.
+    return CustomPaint(
+      foregroundPainter: LitEdgePainter(
+        radius: AtchaRadius.lgAll,
+        light: AtchaPigments.goldLeaf.withValues(alpha: 0.95),
+        shade: AtchaPigments.goldShade.withValues(alpha: 0.5),
+        width: 1.4,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const CoupleFaces(
-                      you: FaceState.done,
-                      partner: FaceState.done,
-                    ),
-                    const SizedBox(height: AtchaSpace.md),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l10n.todayClosureTitle,
-                        style: type.title2.copyWith(color: colors.textPrimary),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.md),
-              const ExcludeSemantics(
-                child: SizedBox(
-                  width: 112,
-                  height: 96,
-                  child: AtchaArt(AtchaArtwork.togetherFigures, maxHeight: 96),
-                ),
-              ),
+      child: Container(
+        key: const ValueKey('today-closure'),
+        padding: const EdgeInsets.all(AtchaSpace.xl),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.lgAll,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              colors.rose.withValues(alpha: colors.isLight ? 0.34 : 0.30),
+              colors.rose.withValues(alpha: colors.isLight ? 0.12 : 0.08),
             ],
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            l10n.todayClosureBody,
-            style: type.callout.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.primary(
-            key: const ValueKey('today-closure-open'),
-            label: l10n.todayOpenConversation,
-            icon: AtchaIcons.chat,
-            onPressed: onOpenConversation,
-          ),
-          if (tonight != null) ...[
-            const SizedBox(height: AtchaSpace.md),
-            tonight!,
-          ],
-          if (week != null && week.days.isNotEmpty) ...[
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const CoupleFaces(
+                        you: FaceState.done,
+                        partner: FaceState.done,
+                      ),
+                      const SizedBox(height: AtchaSpace.md),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.todayClosureTitle,
+                          style: type.momentSmall.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: AtchaSpace.md),
+                const ExcludeSemantics(
+                  child: SizedBox(
+                    width: 112,
+                    height: 96,
+                    child: AtchaArt(
+                      AtchaArtwork.togetherFigures,
+                      maxHeight: 96,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AtchaSpace.sm),
+            Text(
+              l10n.todayClosureBody,
+              style: type.callout.copyWith(color: colors.textSecondary),
+            ),
             const SizedBox(height: AtchaSpace.lg),
-            Container(
-              padding: const EdgeInsets.all(AtchaSpace.md),
-              decoration: BoxDecoration(
-                borderRadius: AtchaRadius.mdAll,
-                color: context.veil(0.08),
+            AtchaButton.primary(
+              key: const ValueKey('today-closure-open'),
+              label: l10n.todayOpenConversation,
+              icon: AtchaIcons.chat,
+              onPressed: onOpenConversation,
+            ),
+            if (tonight != null) ...[
+              const SizedBox(height: AtchaSpace.md),
+              tonight!,
+            ],
+            if (week != null && week.days.isNotEmpty) ...[
+              const SizedBox(height: AtchaSpace.lg),
+              Container(
+                padding: const EdgeInsets.all(AtchaSpace.md),
+                decoration: BoxDecoration(
+                  borderRadius: AtchaRadius.mdAll,
+                  color: context.veil(0.08),
+                ),
+                child: WeekRhythm(week),
               ),
-              child: WeekRhythm(week),
+            ],
+            const SizedBox(height: AtchaSpace.md),
+            Row(
+              children: [
+                Icon(AtchaIcons.moon, size: 14, color: colors.textTertiary),
+                const SizedBox(width: AtchaSpace.sm),
+                Expanded(
+                  child: Text(
+                    l10n.todayClosureTomorrow,
+                    style: type.footnote.copyWith(color: colors.textSecondary),
+                  ),
+                ),
+              ],
             ),
           ],
-          const SizedBox(height: AtchaSpace.md),
-          Row(
-            children: [
-              Icon(AtchaIcons.moon, size: 14, color: colors.textTertiary),
-              const SizedBox(width: AtchaSpace.sm),
-              Expanded(
-                child: Text(
-                  l10n.todayClosureTomorrow,
-                  style: type.footnote.copyWith(color: colors.textSecondary),
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

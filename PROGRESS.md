@@ -1,3 +1,14 @@
+# Atcha HS 1.0.9 (33) — sanatsal geçiş: Vermeer ışığı (25 Ekim 2026)
+
+- **İstek:** ruh hâli küreleri ve alt bar sadeydi; cam tema tonunda olsun; barok/rönesans/modern, Vermeer gibi.
+- **Yapılan:** Günün hâli artık **tek bir inci**, bir tel üzerinde (sürükle ya da tele dokun); pigment paleti
+  (`AtchaPigments`); inciyi pencere yansıması, sıcak sıçrama ışığı, soğuk gölge ve seçilince altın halka boyar. Alt bar yüzen,
+  altın kenarlı cam kapsül + seçili sekmede küçük "lamba". Tek ışık kaynağı: arka planda pencere ışığı + soğuk gölge, kartlarda
+  ışıklı kenar (`LitEdgePainter`); günün kapanışı altın çerçevede, başlıklar Fraunces.
+- **Yeni kriter:** "Sanatsallık" (ışık, malzeme, palet, kompozisyon, işçilik, figürasyon), orijinal puandan ayrı raporlanır:
+  Paired 70, Atcha 84. UI/UX 75 (Paired 74); hedef 76'ya hâlâ ulaşılmadı.
+- **Doğrulama:** analyze temiz; tüm goldenlar bilerek güncellendi (arka plan değişti); cihaz/simülatör yok.
+
 # Atcha HS 1.0.9 (33) — cila turu: görünürlük, sıcaklık, kontrast, ritim (25 Ekim 2026)
 
 - **Neden Paired hâlâ daha bitmiş görünüyordu:** küçük sekme başlıkları, yüzeylerde zayıf kontrast, Bugün'ün üstünde 4 ince satır,

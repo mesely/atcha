@@ -1,5 +1,9 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
+import '../art/pigments.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
@@ -28,10 +32,13 @@ class AtchaNavDestination {
   final bool hasNews;
 }
 
-/// Bottom navigation in glass: three destinations over the wine, the
-/// selected one in the Phosphor fill style with a soft lit pill behind it
-/// that springs between tabs. On wide screens (≥ 600) it becomes a
-/// centred floating pill.
+/// Bottom navigation as a floating glass capsule, painted the way a gilded
+/// frame is: a hairline of gold leaf that is bright where the window light
+/// falls (upper left) and dull where it does not, a pane of blurred glass
+/// with a soft sheen across the top, and, behind the chosen tab, a small
+/// lamp: a warm pearl of light that glides between tabs. The selected tab
+/// takes the Phosphor fill style. On wide screens (≥ 600) it is a centred
+/// pill of the same make.
 ///
 /// The shell should set `Scaffold.extendBody: true` so content scrolls
 /// under the glass.
@@ -63,25 +70,25 @@ class AtchaNavBar extends StatelessWidget {
       horizontal: wide,
     );
     if (!wide) {
-      final tones = context.colors.tones;
-      return GlassBar(
-        // On the dark world the bar keeps a wine backing, so cream paper
-        // scrolling under it can't wash it grey and fade its labels.
-        color: tones.isLight
-            ? null
-            : Color.alphaBlend(
-                context.colors.glass,
-                tones.worldBottom.withValues(alpha: 0.82),
+      return SafeArea(
+        top: false,
+        minimum: const EdgeInsets.only(bottom: AtchaSpace.sm),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AtchaSpace.md,
+            0,
+            AtchaSpace.md,
+            AtchaSpace.xs,
+          ),
+          child: _GildedCapsule(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AtchaSpace.navBarHeight,
               ),
-        child: SafeArea(
-          top: false,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AtchaSpace.navBarHeight,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-              child: items,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+                child: items,
+              ),
             ),
           ),
         ),
@@ -94,11 +101,14 @@ class AtchaNavBar extends StatelessWidget {
         heightFactor: 1,
         child: SizedBox(
           width: pillItemWidth * destinations.length + AtchaSpace.sm * 2,
-          child: GlassSurface(
-            borderRadius: AtchaRadius.pillAll,
-            shadow: true,
-            padding: const EdgeInsets.all(AtchaSpace.sm),
-            child: SizedBox(height: AtchaSpace.navBarHeight - 8, child: items),
+          child: _GildedCapsule(
+            child: Padding(
+              padding: const EdgeInsets.all(AtchaSpace.sm),
+              child: SizedBox(
+                height: AtchaSpace.navBarHeight - 8,
+                child: items,
+              ),
+            ),
           ),
         ),
       ),
@@ -125,23 +135,19 @@ class _NavItems extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final itemWidth = constraints.maxWidth / destinations.length;
-        final indicatorWidth = horizontal ? itemWidth - AtchaSpace.xs : 60.0;
+        final indicatorWidth = horizontal
+            ? itemWidth - AtchaSpace.xs
+            : math.min(itemWidth - 6, 68.0);
         return Stack(
           children: [
             AnimatedPositioned(
               duration: motion.slow,
               curve: motion.snapCurve,
               left: itemWidth * currentIndex + (itemWidth - indicatorWidth) / 2,
-              top: horizontal ? 0 : AtchaSpace.sm - 2,
-              bottom: horizontal ? 0 : null,
+              top: horizontal ? 0 : 6,
+              bottom: horizontal ? 0 : 6,
               width: indicatorWidth,
-              height: horizontal ? null : 32,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: AtchaRadius.pillAll,
-                  color: context.veil(0.1),
-                ),
-              ),
+              child: const _Lamp(),
             ),
             Row(
               children: [
@@ -180,7 +186,10 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final motion = context.motion;
-    final color = active ? colors.textPrimary : colors.textTertiary;
+    // The lit tab is the brightest thing in the bar; the others recede.
+    final color = active
+        ? (colors.isLight ? colors.textPrimary : AtchaPigments.leadWhite)
+        : colors.textTertiary;
     final glyph = active
         ? (destination.selectedIcon ?? AtchaIcons.fillOf(destination.icon))
         : destination.icon;
@@ -190,7 +199,7 @@ class _NavItem extends StatelessWidget {
       children: [
         AnimatedSwitcher(
           duration: motion.fast,
-          child: Icon(glyph, key: ValueKey(active), size: 24, color: color),
+          child: Icon(glyph, key: ValueKey(active), size: 25, color: color),
         ),
         if (destination.hasNews)
           Positioned(
@@ -201,7 +210,7 @@ class _NavItem extends StatelessWidget {
               height: 8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.rose,
+                color: AtchaPigments.goldLeaf,
                 border: Border.all(color: colors.backgroundPrimary, width: 1.5),
               ),
             ),
@@ -256,6 +265,150 @@ class _NavItem extends StatelessWidget {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// The floating frame of the bar: a shadow it casts, a pane of blurred
+/// glass with the theme's tone, a sheen of window light across the top, and
+/// a gradient hairline of gold leaf.
+class _GildedCapsule extends StatelessWidget {
+  const _GildedCapsule({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final tones = colors.tones;
+    final dark = !tones.isLight;
+    final radius = BorderRadius.circular(AtchaSpace.navBarHeight / 2 + 2);
+    // On the dark world the glass keeps a wine backing, so cream paper
+    // scrolling under it cannot wash it grey; on the light world it is milk.
+    final base = dark
+        ? Color.alphaBlend(
+            colors.glass,
+            tones.worldBottom.withValues(alpha: 0.84),
+          )
+        : colors.glass;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: (dark ? const Color(0xFF14030A) : AtchaPigments.umber)
+                .withValues(alpha: dark ? 0.55 : 0.22),
+            blurRadius: 28,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+          child: CustomPaint(
+            foregroundPainter: _GildedEdge(radius: radius, dark: dark),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: base,
+                // The window's light falls across the glass from the upper
+                // left and is gone by the lower right.
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AtchaPigments.leadWhite.withValues(
+                      alpha: dark ? 0.1 : 0.55,
+                    ),
+                    AtchaPigments.leadWhite.withValues(alpha: 0),
+                    AtchaPigments.ultramarine.withValues(
+                      alpha: dark ? 0.06 : 0.0,
+                    ),
+                  ],
+                  stops: const [0, 0.55, 1],
+                ),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The hairline of gold leaf: bright at the upper left, a breath of rose
+/// in the middle, dull gold at the lower right.
+class _GildedEdge extends CustomPainter {
+  const _GildedEdge({required this.radius, required this.dark});
+
+  final BorderRadius radius;
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(0.6);
+    canvas.drawRRect(
+      radius.toRRect(rect),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.85 : 0.9),
+            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.14 : 0.5),
+            AtchaPigments.goldShade.withValues(alpha: dark ? 0.55 : 0.5),
+          ],
+          stops: const [0, 0.5, 1],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GildedEdge old) =>
+      old.dark != dark || old.radius != radius;
+}
+
+/// The lamp behind the chosen tab: a small pearl of warm light, brightest
+/// where the candle would be (upper centre), edged in gold.
+class _Lamp extends StatelessWidget {
+  const _Lamp();
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = !context.colors.isLight;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.pillAll,
+        gradient: RadialGradient(
+          center: const Alignment(-0.15, -0.7),
+          radius: 1.1,
+          colors: [
+            Color.lerp(
+              AtchaPigments.goldLeaf,
+              AtchaPigments.leadWhite,
+              dark ? 0.4 : 0.25,
+            )!.withValues(alpha: dark ? 0.5 : 0.66),
+            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.2 : 0.3),
+            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.07 : 0.12),
+          ],
+          stops: const [0, 0.55, 1],
+        ),
+        border: Border.all(
+          color: (dark ? AtchaPigments.goldLeaf : AtchaPigments.goldShade)
+              .withValues(alpha: dark ? 0.7 : 0.6),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.3 : 0.25),
+            blurRadius: 14,
+            spreadRadius: -2,
+          ),
+        ],
+      ),
     );
   }
 }

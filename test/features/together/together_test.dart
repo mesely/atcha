@@ -170,6 +170,34 @@ void main() {
       },
     );
 
+    testWidgets('Günün hâli: one pearl on a wire, slid to a state and let go', (
+      t,
+    ) async {
+      final env = RitualEnv();
+      await env.init();
+      final repo = FakeTogether();
+      await pumpScreen(
+        t,
+        ProviderScope(
+          retry: (_, _) => null,
+          overrides: [
+            ...env.overrides,
+            togetherRepositoryProvider.overrideWithValue(repo),
+            partnerPresenceProvider.overrideWith(
+              (ref) => Stream.value(PartnerHere.away),
+            ),
+          ],
+          child: const Scaffold(body: UsStrip(moods: DailyMoods())),
+        ),
+      );
+      final start = t.getCenter(find.byKey(const ValueKey('mood-calm')));
+      await t.dragFrom(start, const Offset(500, 0));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(repo.calls, ['mood:heavy:null']);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
+    });
+
     testWidgets('a note: empty cannot be saved; text comes back trimmed', (
       t,
     ) async {

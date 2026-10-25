@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../art/pigments.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import 'pressable.dart';
@@ -83,6 +84,48 @@ extension AtchaPaperContext on BuildContext {
       : onPhoto
       ? colors.onPhoto.withValues(alpha: 0.2)
       : colors.borderSubtle;
+}
+
+/// A hairline that is lit from one side, the way the edge of a pane or a
+/// frame is under a window: bright at the upper left, falling to [shade]
+/// at the lower right. One light source for the whole app.
+class LitEdgePainter extends CustomPainter {
+  const LitEdgePainter({
+    required this.radius,
+    required this.light,
+    required this.shade,
+    this.width = 1,
+  });
+
+  final BorderRadius radius;
+  final Color light;
+  final Color shade;
+  final double width;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final rect = (Offset.zero & size).deflate(width / 2);
+    canvas.drawRRect(
+      radius.toRRect(rect),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [light, shade],
+          stops: const [0, 0.85],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(LitEdgePainter old) =>
+      old.radius != radius ||
+      old.light != light ||
+      old.shade != shade ||
+      old.width != width;
 }
 
 /// The signature surface: an ivory paper card resting on the wine table,
@@ -283,12 +326,16 @@ class GlassSurface extends StatelessWidget {
       ),
     );
     if (!border && !shadow) return body;
-    return DecoratedBox(
-      position: DecorationPosition.foreground,
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        border: border ? Border.all(color: colors.glassBorder) : null,
-      ),
+    return CustomPaint(
+      foregroundPainter: border
+          ? LitEdgePainter(
+              radius: borderRadius,
+              light: AtchaPigments.leadWhite.withValues(
+                alpha: colors.isLight ? 0.9 : 0.34,
+              ),
+              shade: colors.glassBorder,
+            )
+          : null,
       child: shadow
           ? DecoratedBox(
               decoration: BoxDecoration(

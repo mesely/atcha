@@ -387,7 +387,7 @@ class _DeepBandHeader extends StatelessWidget {
                   header: true,
                   child: Text(
                     title,
-                    style: context.type.title2.copyWith(
+                    style: context.type.momentSmall.copyWith(
                       color: colors.textPrimary,
                     ),
                   ),

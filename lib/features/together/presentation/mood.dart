@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/pigments.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../session/presentation/session_controller.dart';
@@ -14,127 +15,7 @@ import '../data/presence.dart';
 import '../data/together_repository.dart';
 import '../domain/together.dart';
 import 'couple_faces.dart';
-
-/// A small glass orb, one tint per [Mood]: the same material as Atcha's
-/// glass spheres, drawn here so it follows both themes without an asset.
-class MoodOrb extends StatelessWidget {
-  const MoodOrb(this.mood, {super.key, this.size = 28, this.selected = false});
-
-  final Mood mood;
-  final double size;
-  final bool selected;
-
-  static Color tint(BuildContext context, Mood mood) {
-    final light = context.colors.isLight;
-    return switch (mood) {
-      Mood.bright => light ? const Color(0xFFE9A92B) : const Color(0xFFF0C890),
-      Mood.good => light ? const Color(0xFFD9694F) : const Color(0xFFF4A9BA),
-      Mood.calm => light ? const Color(0xFF5E9A86) : const Color(0xFF9CC8B4),
-      Mood.tired => light ? const Color(0xFF8D7BB8) : const Color(0xFFB9A7DE),
-      Mood.heavy => light ? const Color(0xFF6B4A5A) : const Color(0xFF8E6A7C),
-    };
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final color = tint(context, mood);
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        painter: _OrbPainter(
-          color: color,
-          shadow: context.colors.shade(0.35),
-          ring: selected ? context.ink : null,
-        ),
-      ),
-    );
-  }
-}
-
-class _OrbPainter extends CustomPainter {
-  _OrbPainter({required this.color, required this.shadow, this.ring});
-
-  final Color color;
-  final Color shadow;
-  final Color? ring;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = size.shortestSide / 2;
-    final c = size.center(Offset.zero);
-    final orb = r * 0.82;
-    // Contact shadow.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: c.translate(0, orb * 0.92),
-        width: orb * 1.5,
-        height: orb * 0.36,
-      ),
-      Paint()
-        ..color = shadow
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, orb * 0.18),
-    );
-    // Body: lit from the top left, deepening toward the bottom right.
-    final body = Rect.fromCircle(center: c, radius: orb);
-    canvas.drawCircle(
-      c,
-      orb,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.35, -0.45),
-          radius: 1.05,
-          colors: [
-            Color.lerp(color, Colors.white, 0.55)!,
-            color,
-            Color.lerp(color, Colors.black, 0.32)!,
-          ],
-          stops: const [0, 0.55, 1],
-        ).createShader(body),
-    );
-    // Inner rim light.
-    canvas.drawCircle(
-      c,
-      orb * 0.94,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = orb * 0.08
-        ..shader = LinearGradient(
-          begin: Alignment.bottomRight,
-          end: Alignment.topLeft,
-          colors: [
-            Colors.white.withValues(alpha: 0.35),
-            Colors.white.withValues(alpha: 0),
-          ],
-        ).createShader(body),
-    );
-    // Specular highlight.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: c.translate(-orb * 0.32, -orb * 0.42),
-        width: orb * 0.62,
-        height: orb * 0.36,
-      ),
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.7)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, orb * 0.06),
-    );
-    if (ring != null) {
-      canvas.drawCircle(
-        c,
-        r - 1,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = ring!,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_OrbPainter old) =>
-      old.color != color || old.ring != ring || old.shadow != shadow;
-}
+import 'mood_orb.dart';
 
 /// The words of Günün hâli, in the reader's language.
 extension MoodWords on AppLocalizations {
@@ -347,16 +228,76 @@ class _UsStripState extends ConsumerState<UsStrip> {
 
 /// "Bugün nasılsın?" and the five orbs, one tap each. Unboxed and quiet:
 /// an invitation beside the day, never a task competing with it.
-class _MoodPicker extends StatelessWidget {
+/// "Bugün nasılsın?" with one pearl on a wire. It rests unpainted in the
+/// middle; slide it and it takes the pigment of each state (lead-tin yellow,
+/// madder, verdigris, ultramarine, a black pearl), let go and that is your
+/// day; or touch the wire where you are. One gesture, one object, never a
+/// form. Screen readers get five plain buttons.
+class _MoodPicker extends StatefulWidget {
   const _MoodPicker({required this.busy, required this.onPick});
 
   final bool busy;
   final ValueChanged<Mood> onPick;
 
   @override
+  State<_MoodPicker> createState() => _MoodPickerState();
+}
+
+class _MoodPickerState extends State<_MoodPicker> {
+  static const double _pearl = 54;
+  static const double _height = 84;
+
+  final _wire = GlobalKey();
+  double _t = 0.5;
+  bool _painted = false;
+  bool _dragging = false;
+  int _stop = 2;
+
+  int get _nearest => (_t * 4).round().clamp(0, 4);
+
+  AtchaGlaze _glaze(bool light) {
+    if (!_painted) return AtchaGlaze.pearl;
+    final pos = (_t * 4).clamp(0.0, 4.0);
+    final i = pos.floor().clamp(0, 3);
+    return AtchaGlaze.lerp(
+      MoodOrb.glaze(Mood.values[i], light: light),
+      MoodOrb.glaze(Mood.values[i + 1], light: light),
+      pos - i,
+    );
+  }
+
+  void _slide(double dx) {
+    final box = _wire.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || box.size.width <= _pearl) return;
+    final t = ((dx - _pearl / 2) / (box.size.width - _pearl)).clamp(0.0, 1.0);
+    setState(() {
+      _t = t;
+      _painted = true;
+    });
+    if (_nearest != _stop) {
+      _stop = _nearest;
+      unawaited(HapticFeedback.selectionClick());
+    }
+  }
+
+  void _commit(int index) {
+    if (widget.busy) return;
+    setState(() {
+      _t = index / 4;
+      _painted = true;
+      _dragging = false;
+      _stop = index;
+    });
+    widget.onPick(Mood.values[index]);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final light = colors.isLight;
+    final x = -1 + 2 * _t;
+    final name = _painted ? l10n.mood(Mood.values[_nearest]) : l10n.moodAsk;
     return Container(
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.lg,
@@ -379,46 +320,140 @@ class _MoodPicker extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final m in Mood.values)
-                Flexible(
-                  child: AtchaPressable(
-                    key: ValueKey('mood-${m.wire}'),
-                    onPressed: busy ? null : () => onPick(m),
-                    semanticLabel: l10n.mood(m),
-                    excludeChildSemantics: true,
-                    builder: (context, state) => Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AtchaSpace.xxs,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AnimatedScale(
-                            scale: state.highlighted ? 1.18 : 1,
-                            duration: context.motion.fast,
-                            curve: Curves.easeOutBack,
-                            child: MoodOrb(m, size: 34),
+          const SizedBox(height: AtchaSpace.xs),
+          GestureDetector(
+            key: _wire,
+            behavior: HitTestBehavior.opaque,
+            onHorizontalDragStart: widget.busy
+                ? null
+                : (d) {
+                    setState(() => _dragging = true);
+                    _slide(d.localPosition.dx);
+                  },
+            onHorizontalDragUpdate: widget.busy
+                ? null
+                : (d) => _slide(d.localPosition.dx),
+            onHorizontalDragEnd: widget.busy ? null : (_) => _commit(_nearest),
+            onHorizontalDragCancel: () => setState(() => _dragging = false),
+            child: SizedBox(
+              height: _height,
+              child: Stack(
+                children: [
+                  // The state's name, in serif, above the pearl.
+                  Align(
+                    alignment: Alignment(x.clamp(-0.72, 0.72), -1),
+                    child: ExcludeSemantics(
+                      child: AnimatedOpacity(
+                        duration: context.motion.fast,
+                        opacity: _painted ? 1 : 0,
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          style: context.type.momentSmall.copyWith(
+                            fontSize: 17,
+                            height: 1.2,
+                            letterSpacing: 0,
+                            color: colors.textPrimary,
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            l10n.mood(m),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            style: context.type.caption.copyWith(
-                              color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  // The wire: a hairline in the five pigments, with a small
+                  // bead of colour at each place the pearl can rest.
+                  Positioned(
+                    left: _pearl / 2,
+                    right: _pearl / 2,
+                    top: 46,
+                    child: ExcludeSemantics(
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            height: 3,
+                            decoration: BoxDecoration(
+                              borderRadius: AtchaRadius.pillAll,
+                              gradient: LinearGradient(
+                                colors: [
+                                  for (final m in Mood.values)
+                                    MoodOrb.glaze(m, light: light).body,
+                                ],
+                              ),
+                            ),
+                          ),
+                          Positioned.fill(
+                            top: -3.5,
+                            bottom: -3.5,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                for (final m in Mood.values)
+                                  Container(
+                                    width: 10,
+                                    height: 10,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: MoodOrb.glaze(
+                                        m,
+                                        light: light,
+                                      ).body,
+                                      border: Border.all(
+                                        color: AtchaPigments.leadWhite
+                                            .withValues(alpha: 0.55),
+                                        width: 0.8,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                ),
-            ],
+                  // The pearl itself.
+                  ExcludeSemantics(
+                    child: AnimatedAlign(
+                      duration: _dragging ? Duration.zero : context.motion.base,
+                      curve: Curves.easeOutBack,
+                      alignment: Alignment(x, 0.36),
+                      child: AnimatedScale(
+                        duration: context.motion.fast,
+                        scale: _dragging ? 1.12 : 1,
+                        child: Pearl(
+                          glaze: _glaze(light),
+                          size: _pearl,
+                          gilded: _painted && !_dragging,
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Five touch places and five plain buttons for assistive
+                  // technology; a tap on the wire is one gesture.
+                  Positioned.fill(
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < Mood.values.length; i++)
+                          Expanded(
+                            child: Semantics(
+                              button: true,
+                              label: l10n.mood(Mood.values[i]),
+                              onTap: widget.busy ? null : () => _commit(i),
+                              child: ExcludeSemantics(
+                                child: GestureDetector(
+                                  key: ValueKey('mood-${Mood.values[i].wire}'),
+                                  behavior: HitTestBehavior.translucent,
+                                  onTap: widget.busy ? null : () => _commit(i),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -452,7 +487,7 @@ class _StateChip extends StatelessWidget {
     final type = context.type;
     final body = Row(
       children: [
-        MoodOrb(mood, size: 30),
+        MoodOrb(mood, size: 38, selected: !partner),
         const SizedBox(width: AtchaSpace.md),
         Expanded(
           child: Column(
