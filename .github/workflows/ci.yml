@@ -65,6 +65,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v105/verify.mjs
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v108/verify.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify.mjs
 
   goldens:
     if: github.event_name == 'workflow_dispatch' && inputs.goldens

@@ -264,7 +264,9 @@ await db.exec(`update couples set timezone = 'UTC' where id = '${couple}'`);
 const hour = Number((await db.query(`select extract(hour from now() at time zone 'UTC')::int h`)).rows[0].h);
 await db.exec(`insert into notification_prefs (user_id, reminder_hour) values ('${A}', ${(hour + 3) % 24 < 8 ? 12 : (hour + 3) % 24}) on conflict (user_id) do update set reminder_hour = excluded.reminder_hour`);
 const fn = (await db.query(`select prosrc from pg_proc where proname = 'enqueue_scheduled_notifications'`)).rows[0].prosrc;
-assert.ok(fn.includes("prime-time:"), 'prime-time slot present');
+// 1.0.9 replaced the extra 21:00 slot with one reminder a day at the
+// person's own hour (tool/v109/verify.mjs covers it).
+assert.ok(fn.includes("prime-time:") || fn.includes('habit_hour'), 'an evening ritual reminder is scheduled');
 assert.equal((await db.query(`select is_active from game_types where id = 'guess'`)).rows[0].is_active, false);
 assert.equal((await db.query(`select sort_order from game_types where id = 'bizim_quiz'`)).rows[0].sort_order, 99);
 assert.ok((await db.query(`select prompt->>'tr' t from questions where id = 'v105_kk_sinirlar_03'`)).rows[0].t.includes('sosyal medyada'));

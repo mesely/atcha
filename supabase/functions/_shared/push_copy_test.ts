@@ -53,7 +53,7 @@ Deno.test('push copy: English strings exist for every kind and are natural', () 
 });
 
 Deno.test('push copy: every kind the outbox accepts has copy in both locales', () => {
-  // Mirrors notification_outbox_kind_check (20261010000200_date_plans.sql).
+  // Mirrors notification_outbox_kind_check (20261025005700_v109_core.sql).
   const outboxKinds = [
     'game_nudge',
     'guide_nudge',
@@ -85,6 +85,10 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'weekly_report',
     'duel_invite',
     'capsule_ready',
+    'partner_mood',
+    'mood_reply',
+    'talk_topic',
+    'talk_reminder',
   ];
   assertEquals([...PUSH_KINDS].sort(), [...outboxKinds].sort());
   for (const k of PUSH_KINDS) {
@@ -94,6 +98,14 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
   // Guide and custom-question copy names no content, only the partner.
   assertEquals(renderPushCopy('question_asked', 'Can Yılmaz', 'en'), 'Can asked you a question.');
   assertEquals(renderPushCopy('guide_results', 'Can', 'tr').includes('Can'), false);
+  // 1.0.9: a state, a reply and tonight's topic never carry what was said.
+  assertEquals(renderPushCopy('partner_mood', 'Can', 'tr'), 'Can bugün nasıl olduğunu paylaştı.');
+  assertEquals(renderPushCopy('talk_topic', 'Can', 'en'), 'Can saved something to talk about tonight.');
+  for (const loc of ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk'] as const) {
+    for (const k of ['partner_mood', 'mood_reply', 'talk_topic', 'talk_reminder'] as const) {
+      assert(pushTemplates()[loc][k].length > 5, `${loc} ${k}`);
+    }
+  }
 });
 
 Deno.test('push copy: tone rules — no guilt words, no "bekliyor", no emoji, no exclamation', () => {

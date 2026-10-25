@@ -41,6 +41,10 @@ export const PUSH_KINDS = [
   'important_date',
   'weekly_report',
   'capsule_ready',
+  'partner_mood',
+  'mood_reply',
+  'talk_topic',
+  'talk_reminder',
 ] as const;
 
 export type PushKind = typeof PUSH_KINDS[number];
@@ -79,6 +83,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: "{name} Atcha+'ı ikiniz için açtı.",
     date_plan_reminder: 'Yarın birlikte bir planınız var.',
     important_date: 'Bugün takviminizde özel bir gün var.',
+    partner_mood: '{name} bugün nasıl olduğunu paylaştı.',
+    mood_reply: '{name} bugünkü hâline bir karşılık bıraktı.',
+    talk_topic: '{name} bu akşam konuşmak için bir konu ayırdı.',
+    talk_reminder: 'Bu akşam konuşmak için ayırdığınız bir konu var.',
   },
   en: {
     weekly_report: 'Your weekly report is ready. Look back on your week together.',
@@ -111,6 +119,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} unlocked Atcha+ for both of you.',
     date_plan_reminder: 'You have a plan together tomorrow.',
     important_date: "There's a special day on your calendar today.",
+    partner_mood: '{name} shared how they’re doing today.',
+    mood_reply: '{name} answered how you’re doing today.',
+    talk_topic: '{name} saved something to talk about tonight.',
+    talk_reminder: 'You saved something to talk about tonight.',
   },
   es: {
     weekly_report: 'Su resumen semanal está listo. Repasen juntos la semana.',
@@ -143,6 +155,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} activó Atcha+ para los dos.',
     date_plan_reminder: 'Mañana tienen un plan juntos.',
     important_date: 'Hoy hay un día especial en su calendario.',
+    partner_mood: '{name} compartió cómo está hoy.',
+    mood_reply: '{name} respondió a cómo estás hoy.',
+    talk_topic: '{name} guardó algo para hablar esta noche.',
+    talk_reminder: 'Guardaron algo para hablar esta noche.',
   },
   'pt-BR': {
     weekly_report: 'O resumo da semana está pronto. Revejam juntos a semana de vocês.',
@@ -175,6 +191,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} liberou o Atcha+ pra vocês dois.',
     date_plan_reminder: 'Amanhã vocês têm um plano juntos.',
     important_date: 'Hoje tem um dia especial na agenda de vocês.',
+    partner_mood: '{name} contou como está hoje.',
+    mood_reply: '{name} respondeu a como você está hoje.',
+    talk_topic: '{name} guardou um assunto para conversar hoje à noite.',
+    talk_reminder: 'Vocês guardaram um assunto para conversar hoje à noite.',
   },
   de: {
     weekly_report: 'Euer Wochenrückblick ist da. Schaut gemeinsam auf eure Woche.',
@@ -207,6 +227,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} hat Atcha+ für euch beide freigeschaltet.',
     date_plan_reminder: 'Morgen habt ihr etwas zusammen vor.',
     important_date: 'Heute steht ein besonderer Tag in eurem Kalender.',
+    partner_mood: '{name} hat geteilt, wie es heute geht.',
+    mood_reply: '{name} hat auf deine Stimmung von heute geantwortet.',
+    talk_topic: '{name} hat sich etwas für euer Gespräch heute Abend gemerkt.',
+    talk_reminder: 'Ihr habt euch ein Thema für heute Abend gemerkt.',
   },
   fr: {
     weekly_report: 'Votre bilan de la semaine est prêt. Regardez votre semaine ensemble.',
@@ -239,6 +263,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} a activé Atcha+ pour vous deux.',
     date_plan_reminder: 'Demain, vous avez un projet ensemble.',
     important_date: 'Il y a un jour spécial dans votre calendrier aujourd’hui.',
+    partner_mood: '{name} a partagé son humeur du jour.',
+    mood_reply: '{name} a répondu à ton humeur du jour.',
+    talk_topic: '{name} a gardé un sujet pour en parler ce soir.',
+    talk_reminder: 'Vous avez gardé un sujet pour en parler ce soir.',
   },
   uk: {
     weekly_report: 'Ваш тижневий підсумок готовий. Погляньте на свій тиждень разом.',
@@ -271,6 +299,10 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     premium_shared: '{name} відкриває Atcha+ для вас обох.',
     date_plan_reminder: 'Завтра у вас спільний план.',
     important_date: 'Сьогодні у вашому календарі особливий день.',
+    partner_mood: '{name} ділиться настроєм на сьогодні.',
+    mood_reply: '{name} відповідає на твій настрій сьогодні.',
+    talk_topic: '{name} пропонує поговорити про це ввечері.',
+    talk_reminder: 'Ви відклали тему для розмови на вечір.',
   },
 };
 
