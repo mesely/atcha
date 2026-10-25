@@ -1,0 +1,3844 @@
+{
+ "kac_kalp/bizim_evde": {
+  "have": 5,
+  "need": 5,
+  "existing": [
+   {
+    "id": "v105_kk_bizim_evde_01",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Ev işleri tam olarak eşit paylaşılmalıdır.",
+    "en": "Chores should be shared exactly equally.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_bizim_evde_02",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Evde düzen benim için huzur demektir.",
+    "en": "A tidy home means peace for me.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_bizim_evde_03",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Evde geçen bir cumartesi gecesi dışarıdan iyidir.",
+    "en": "A Saturday night in beats going out.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_bizim_evde_04",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Ev dekorasyonunda son söz ikimizindir.",
+    "en": "We both get the last word on decor.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_bizim_evde_05",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Misafir ağırlamak evimize enerji katar.",
+    "en": "Having guests over brings our home energy.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "kac_kalp/dugun_nisan": {
+  "have": 5,
+  "need": 5,
+  "existing": [
+   {
+    "id": "v105_kk_dugun_nisan_04",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Düğün parası yerine balayına harcanmalıdır.",
+    "en": "The wedding money is better spent on the honeymoon.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_dugun_nisan_05",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Evlilik teklifi sürpriz olmalıdır.",
+    "en": "A proposal should be a surprise.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_dugun_nisan_01",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Düğün sade ve küçük olmalıdır.",
+    "en": "A wedding should be simple and small.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_dugun_nisan_02",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Düğün kararlarında ailelerin sözü geçmelidir.",
+    "en": "Families should have a say in wedding decisions.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_dugun_nisan_03",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Nişan ve düğün gelenekleri bizim tarzımıza göre sadeleşebilir.",
+    "en": "Engagement and wedding traditions can be simplified to fit us.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "who_more/uzak_mesafe": {
+  "have": 5,
+  "need": 5,
+  "existing": [
+   {
+    "id": "who_uzak_mesafe_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz aramanın ortasında bir şey göstermek için odadan çıkar?",
+    "en": "Which of us leaves the room to find something to show on a call?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_uzak_mesafe_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz ziyaret çantasını günler öncesinden hazırlar?",
+    "en": "Which of us packs for a visit days early?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_uzak_mesafe_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz arama biter bitmez aklına geleni hemen yazar?",
+    "en": "Which of us messages the thing they remembered right after a call?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_uzak_mesafe_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz ziyaret günündeki hava durumuna daha sık bakar?",
+    "en": "Which of us checks visit-day weather more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_uzak_mesafe_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz paket açarken önce notu okur?",
+    "en": "Which of us reads the note first when opening a parcel?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "sirala/yakinlik": {
+  "have": 5,
+  "need": 5,
+  "existing": [
+   {
+    "id": "v108_yk_sr_01",
+    "tone": "flirty",
+    "format": "rank",
+    "tr": "Partnerime yakın hissetmem için en çok ne işe yarar?",
+    "en": "What helps me feel close to my partner most?",
+    "options_tr": [
+     "Uzun bir sarılma",
+     "Baş başa sohbet",
+     "Birlikte güldüğümüz bir an",
+     "El ele yürüyüş"
+    ],
+    "options_en": [
+     "A long hug",
+     "A chat just the two of us",
+     "A moment of laughing together",
+     "A walk hand in hand"
+    ]
+   },
+   {
+    "id": "v108_yk_sr_02",
+    "tone": "flirty",
+    "format": "rank",
+    "tr": "Baş başa bir gece için en önemli şeyler?",
+    "en": "What matters most for a night just the two of you?",
+    "options_tr": [
+     "Acele etmemek",
+     "Rahat bir ortam",
+     "Birbirimizi dinlemek",
+     "Samimi bir sohbet"
+    ],
+    "options_en": [
+     "Not rushing",
+     "A relaxed setting",
+     "Listening to each other",
+     "An honest talk"
+    ]
+   },
+   {
+    "id": "v108_yk_sr_03",
+    "tone": "flirty",
+    "format": "rank",
+    "tr": "Yakınlık konusunu açmak için en rahat yol?",
+    "en": "What's the easiest way to bring up closeness?",
+    "options_tr": [
+     "Yürürken konuşmak",
+     "Yazarak anlatmak",
+     "Sakin bir akşam konuşmak",
+     "Şakayla başlamak"
+    ],
+    "options_en": [
+     "Talking on a walk",
+     "Writing it down",
+     "A calm evening talk",
+     "Starting with a joke"
+    ]
+   },
+   {
+    "id": "v108_yk_sr_04",
+    "tone": "flirty",
+    "format": "rank",
+    "tr": "Dokunuşun anlamı benim için?",
+    "en": "What does touch mean to me?",
+    "options_tr": [
+     "Şefkat",
+     "Güven",
+     "Oyunculuk",
+     "Arzu"
+    ],
+    "options_en": [
+     "Tenderness",
+     "Trust",
+     "Playfulness",
+     "Desire"
+    ]
+   },
+   {
+    "id": "v108_yk_sr_05",
+    "tone": "flirty",
+    "format": "rank",
+    "tr": "Romantik bir akşamın havasını en çok ne belirler?",
+    "en": "What sets the mood of a romantic evening most?",
+    "options_tr": [
+     "Müzik",
+     "Işık",
+     "Koku",
+     "Birlikte geçen zaman"
+    ],
+    "options_en": [
+     "Music",
+     "Lighting",
+     "Scent",
+     "Time together"
+    ]
+   }
+  ]
+ },
+ "what_would_you_do/yakinlik": {
+  "have": 5,
+  "need": 5,
+  "existing": [
+   {
+    "id": "v108_yk_wwyd_01",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Partnerin yakınlık konusunda bir sınırını sana ilk kez söylüyor. Ne yaparsın?",
+    "en": "Your partner tells you a boundary about closeness for the first time. What do you do?",
+    "options_tr": [
+     "Teşekkür edip dinlerim",
+     "Neye ihtiyacı olduğunu sorarım",
+     "Hemen sarılır, güvende hissettiririm"
+    ],
+    "options_en": [
+     "Thank them and listen",
+     "Ask what they need",
+     "Hug them so they feel safe"
+    ]
+   },
+   {
+    "id": "v108_yk_wwyd_02",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Yakınlık isteği sende var ama partnerin çok yorgun. Ne yaparsın?",
+    "en": "You'd like closeness but your partner is very tired. What do you do?",
+    "options_tr": [
+     "Sarılıp yalnızca yanında olurum",
+     "Sabaha ya da başka güne söz veririm",
+     "Ne hissettiğimi nazikçe anlatırım"
+    ],
+    "options_en": [
+     "Cuddle and simply be there",
+     "Suggest the morning or another day",
+     "Gently say how I feel"
+    ]
+   },
+   {
+    "id": "v108_yk_wwyd_03",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "İkinizin yakınlık sıklığı beklentisi farklı. Ne yaparsınız?",
+    "en": "You expect different amounts of closeness. What do you do?",
+    "options_tr": [
+     "Sakin bir saatte açıkça konuşuruz",
+     "Ortada bir ritim buluruz",
+     "Bir süre denemeden sonra tekrar konuşuruz"
+    ],
+    "options_en": [
+     "Talk openly at a calm hour",
+     "Find a rhythm in the middle",
+     "Try something and talk again later"
+    ]
+   },
+   {
+    "id": "v108_yk_wwyd_04",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Partnerin sana romantik bir akşam sürprizi hazırlamış ama sen o gün çok stresli geçirdin. Ne yaparsın?",
+    "en": "Your partner prepared a romantic surprise evening, but you've had a stressful day. What do you do?",
+    "options_tr": [
+     "Stresimi anlatıp yavaşça başlarım",
+     "Önce biraz yalnız kalmak isterim",
+     "Akşamın havasına bırakırım"
+    ],
+    "options_en": [
+     "Tell them about the stress and start slowly",
+     "Ask for a little time alone first",
+     "Let the evening carry me"
+    ]
+   },
+   {
+    "id": "v108_yk_wwyd_05",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Partnerin yakınlıkta yeni bir şey denemek istiyor ama sen emin değilsin. Ne yaparsın?",
+    "en": "Your partner would like to try something new in closeness, but you're not sure. What do you do?",
+    "options_tr": [
+     "Duygularımı açıkça söylerim",
+     "Daha fazla bilgi isterim, acele etmem",
+     "Rahat olduğum kadarını denemeyi öneririm",
+     "Hayır diyebileceğimi bilerek konuşurum"
+    ],
+    "options_en": [
+     "Say honestly how I feel",
+     "Ask for more information and not rush",
+     "Suggest trying only what I'm comfortable with",
+     "Talk knowing I can say no"
+    ]
+   }
+  ]
+ },
+ "sirala/bizim_evde": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v105_sr_bizim_evde_01",
+    "tone": "light",
+    "format": "rank",
+    "tr": "En sevmediğin ev işi hangisi? (en kötüden başla)",
+    "en": "Least favourite chore (worst first)?",
+    "options_tr": [
+     "Bulaşık",
+     "Çamaşır",
+     "Ütü",
+     "Toz almak"
+    ],
+    "options_en": [
+     "Dishes",
+     "Laundry",
+     "Ironing",
+     "Dusting"
+    ]
+   },
+   {
+    "id": "v105_sr_bizim_evde_02",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Evde huzur için en önemlisi?",
+    "en": "Most important for peace at home?",
+    "options_tr": [
+     "Düzen",
+     "Sessizlik",
+     "Güzel koku",
+     "Işık"
+    ],
+    "options_en": [
+     "Order",
+     "Quiet",
+     "A nice scent",
+     "Light"
+    ]
+   },
+   {
+    "id": "v105_sr_bizim_evde_03",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Yeni evde ilk alınacaklar.",
+    "en": "First buys for a new home.",
+    "options_tr": [
+     "Yatak",
+     "Koltuk",
+     "Kahve makinesi",
+     "Bitkiler"
+    ],
+    "options_en": [
+     "Bed",
+     "Sofa",
+     "Coffee machine",
+     "Plants"
+    ]
+   },
+   {
+    "id": "v105_sr_bizim_evde_04",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Akşam rutini için sırala.",
+    "en": "Rank the evening routine.",
+    "options_tr": [
+     "Yemek",
+     "Dizi",
+     "Sohbet",
+     "Erken uyku"
+    ],
+    "options_en": [
+     "Dinner",
+     "A series",
+     "Chatting",
+     "Early sleep"
+    ]
+   },
+   {
+    "id": "v105_sr_bizim_evde_05",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Misafir gelecek: önce hangisi?",
+    "en": "Guests are coming: what first?",
+    "options_tr": [
+     "Temizlik",
+     "Yemek",
+     "Görünüş",
+     "Müzik"
+    ],
+    "options_en": [
+     "Cleaning",
+     "Food",
+     "How it looks",
+     "Music"
+    ]
+   },
+   {
+    "id": "v105_sr_bizim_evde_06",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Hafta sonu ev planı.",
+    "en": "Weekend home plan.",
+    "options_tr": [
+     "Tadilat",
+     "Dinlenme",
+     "Yemek yapmak",
+     "Misafir"
+    ],
+    "options_en": [
+     "Renovating",
+     "Resting",
+     "Cooking",
+     "Guests"
+    ]
+   }
+  ]
+ },
+ "red_green/eglenceli": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "rg_eglenceli_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Birlikte izlediğiniz diziden gizlice bir bölüm ileri gitmek.",
+    "en": "Secretly watching ahead on the show you watch together.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_eglenceli_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kendi yemeğini bitirip partnerinin tabağından \"bir lokma\" almak.",
+    "en": "Finishing your own food, then taking \"just one bite\" from your partner's plate.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_eglenceli_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Her tatilde aynı yere gitmek istemek.",
+    "en": "Wanting to go to the same place every vacation.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_eglenceli_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Fotoğraf çekilirken \"Bir tane daha\" diye on kez tekrarlatmak.",
+    "en": "Saying \"Just one more\" ten times during a photo.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_eglenceli_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Oyunda kaybedince hemen rövanş istemek.",
+    "en": "Demanding a rematch the moment you lose a game.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_eglenceli_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sabahları şarkı söyleyerek uyanmak.",
+    "en": "Waking up singing in the morning.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "kac_kalp/gelecek": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_kk_gelecek_01",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Beş yıl sonrasını hayal ederken partnerimi yanımda görüyorum.",
+    "en": "When I picture five years from now, my partner is in the picture.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_gelecek_02",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Gelecekle ilgili hayallerimizi birbirimize açıkça anlatabiliyoruz.",
+    "en": "We can openly tell each other our dreams for the future.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_gelecek_03",
+    "tone": "deep",
+    "format": "scale",
+    "tr": "Birlikte yaşayacağımız yer konusunda aynı şeyleri düşünüyoruz.",
+    "en": "We think alike about where we'd like to live.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_gelecek_04",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Gelecek planlarımızı ara ara birlikte gözden geçirmek iyi olur.",
+    "en": "It's good to revisit our future plans together from time to time.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_gelecek_05",
+    "tone": "deep",
+    "format": "scale",
+    "tr": "Hayatımız değişse bile birlikte uyum sağlayabileceğimize inanıyorum.",
+    "en": "I believe we can adapt together even when life changes.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_gelecek_06",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Beraber yapmak istediğimiz şeylerin bir listesi olması hoşuma gider.",
+    "en": "I like having a list of things we want to do together.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "kac_kalp/gelenek_degerler": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v105_kk_gelenek_degerler_02",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Geleneklerimizi çocuklarımıza aktarmak isterim.",
+    "en": "I want to pass our traditions on to our kids.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_gelenek_degerler_03",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Bayram sabahı el öpmek benim için önemlidir.",
+    "en": "Kissing elders’ hands on holiday mornings matters to me.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_gelenek_degerler_06",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Modern hayat ile gelenekler bir arada yaşayabilir.",
+    "en": "Modern life and tradition can live together.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_gelenek_degerler_01",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Planları hep erkeğin yapması gerekir.",
+    "en": "The man should always make the plans.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_gelenek_degerler_04",
+    "tone": "light",
+    "format": "scale",
+    "tr": "İlk buluşmalarda hesabı erkeğin ödemesi gerekir.",
+    "en": "The man should pay on early dates.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v105_kk_gelenek_degerler_05",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Bayramlarda iki aileyi de ziyaret etmek şart.",
+    "en": "Visiting both families on holidays is a must.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "sirala/iletisim": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_sr_iletisim_01",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Zor bir konuyu konuşmak için en iyi zaman?",
+    "en": "Best time to talk about something hard?",
+    "options_tr": [
+     "Akşam yemeğinden sonra",
+     "Hafta sonu sabahı",
+     "Yürüyüşte",
+     "Aklıma geldiği an"
+    ],
+    "options_en": [
+     "After dinner",
+     "Weekend morning",
+     "On a walk",
+     "The moment it comes to mind"
+    ]
+   },
+   {
+    "id": "v108_sr_iletisim_02",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Beni en iyi hangisi dinlendirir?",
+    "en": "What calms me most?",
+    "options_tr": [
+     "Dinlenilmek",
+     "Fikir sorulması",
+     "Sarılmak",
+     "Sessizce yanımda olunması"
+    ],
+    "options_en": [
+     "Being listened to",
+     "Being asked for ideas",
+     "A hug",
+     "Someone quietly beside me"
+    ]
+   },
+   {
+    "id": "v108_sr_iletisim_03",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Bir sorunu konuşurken en çok neye dikkat ederim?",
+    "en": "When we talk through a problem, what do I notice most?",
+    "options_tr": [
+     "Ses tonuna",
+     "Kelime seçimine",
+     "Göz temasına",
+     "Zamanlamaya"
+    ],
+    "options_en": [
+     "Tone of voice",
+     "Choice of words",
+     "Eye contact",
+     "Timing"
+    ]
+   },
+   {
+    "id": "v108_sr_iletisim_04",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Mesajlaşmada en çok neyi önemserim?",
+    "en": "In texting, what do I care about most?",
+    "options_tr": [
+     "Hızlı cevap",
+     "Samimi dil",
+     "Emoji ve ses tonu",
+     "Açık anlam"
+    ],
+    "options_en": [
+     "A quick reply",
+     "A warm tone",
+     "Emoji and tone",
+     "Clear meaning"
+    ]
+   },
+   {
+    "id": "v108_sr_iletisim_05",
+    "tone": "light",
+    "format": "rank",
+    "tr": "İyi bir özür neleri içerir?",
+    "en": "What does a good apology include?",
+    "options_tr": [
+     "Samimiyet",
+     "Sorumluluk almak",
+     "Telafi önerisi",
+     "Aynı hatayı tekrarlamama sözü"
+    ],
+    "options_en": [
+     "Sincerity",
+     "Taking responsibility",
+     "Offering to put it right",
+     "A promise not to repeat it"
+    ]
+   },
+   {
+    "id": "v108_sr_iletisim_06",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Gün sonunda birbirimize ne sormak isterim?",
+    "en": "At the end of the day, what do I want to ask?",
+    "options_tr": [
+     "Günün nasıldı?",
+     "En çok ne seni güldürdü?",
+     "Seni ne zorladı?",
+     "Yarın ne var?"
+    ],
+    "options_en": [
+     "How was your day?",
+     "What made you laugh most?",
+     "What was hard today?",
+     "What's on for tomorrow?"
+    ]
+   }
+  ]
+ },
+ "kac_kalp/kariyer": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_kk_kariyer_01",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Partnerimin işindeki hedeflerini gerçekten destekliyorum.",
+    "en": "I genuinely support my partner's goals at work.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_kariyer_02",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Partnerim iş hayatımdaki zorlukları anlatmama kulak verir.",
+    "en": "My partner listens when I talk about the hard parts of my work life.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_kariyer_03",
+    "tone": "deep",
+    "format": "scale",
+    "tr": "Bir fırsat için şehir değiştirmek zorunda kalsak birlikte karar verebiliriz.",
+    "en": "If an opportunity meant relocating, we could decide together.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_kariyer_04",
+    "tone": "light",
+    "format": "scale",
+    "tr": "İş dışında birbirimize ayırdığımız zaman yeterli.",
+    "en": "The time we give each other outside of work is enough.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_kariyer_05",
+    "tone": "light",
+    "format": "scale",
+    "tr": "Başarılarımı partnerimle paylaşmak bana büyük keyif verir.",
+    "en": "Sharing my successes with my partner brings me real joy.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_kk_kariyer_06",
+    "tone": "light",
+    "format": "scale",
+    "tr": "İşteki stres eve taşındığında bunu birbirimize nazikçe söyleyebiliriz.",
+    "en": "When work stress spills into home, we can kindly say so to each other.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "sirala/para_hayat": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_sr_para_hayat_01",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Ortak para konusunda en önemli ilkeler?",
+    "en": "The most important principles for shared money?",
+    "options_tr": [
+     "Şeffaflık",
+     "Adil paylaşım",
+     "Birikim",
+     "Eğlenceye pay ayırmak"
+    ],
+    "options_en": [
+     "Transparency",
+     "A fair split",
+     "Saving",
+     "Room for fun"
+    ]
+   },
+   {
+    "id": "v108_sr_para_hayat_02",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Beklenmedik bir ek gelir gelse önce ne yaparız?",
+    "en": "If an extra bit of income came in, what first?",
+    "options_tr": [
+     "Birikime koymak",
+     "Borcu kapatmak",
+     "Birlikte bir şey yapmak",
+     "Birbirimize sürpriz"
+    ],
+    "options_en": [
+     "Save it",
+     "Pay down debt",
+     "Do something together",
+     "Surprise each other"
+    ]
+   },
+   {
+    "id": "v108_sr_para_hayat_03",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Aylık bütçede en son kısacağımız kalem?",
+    "en": "In the monthly budget, what would we cut last?",
+    "options_tr": [
+     "Yemek dışarıda",
+     "Tatil",
+     "Hobiler",
+     "Abonelikler"
+    ],
+    "options_en": [
+     "Eating out",
+     "Holidays",
+     "Hobbies",
+     "Subscriptions"
+    ]
+   },
+   {
+    "id": "v108_sr_para_hayat_04",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Ev düzeninde bana en çok ne huzur verir?",
+    "en": "What gives me peace in how the home runs?",
+    "options_tr": [
+     "Temiz bir ev",
+     "Planlı alışveriş",
+     "Düzenli yemekler",
+     "Dengeli iş paylaşımı"
+    ],
+    "options_en": [
+     "A clean home",
+     "Planned shopping",
+     "Regular meals",
+     "A balanced split of chores"
+    ]
+   },
+   {
+    "id": "v108_sr_para_hayat_05",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Hediye alırken en çok neyi önemserim?",
+    "en": "When I get a gift, what do I value most?",
+    "options_tr": [
+     "Düşünceli olması",
+     "Kullanışlı olması",
+     "Sürpriz olması",
+     "El yapımı olması"
+    ],
+    "options_en": [
+     "That it's thoughtful",
+     "That it's useful",
+     "That it's a surprise",
+     "That it's handmade"
+    ]
+   },
+   {
+    "id": "v108_sr_para_hayat_06",
+    "tone": "light",
+    "format": "rank",
+    "tr": "Büyük bir alışverişten önce neye bakarım?",
+    "en": "Before a big purchase, what do I look at?",
+    "options_tr": [
+     "Fiyat",
+     "Kalite",
+     "Yorumlar",
+     "Partnerimin fikri"
+    ],
+    "options_en": [
+     "Price",
+     "Quality",
+     "Reviews",
+     "My partner's opinion"
+    ]
+   }
+  ]
+ },
+ "kac_kalp/yakinlik": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_yk_kk_01",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "Fiziksel yakınlık hakkında partnerimle konuşmak bana rahat geliyor.",
+    "en": "Talking with my partner about physical closeness feels comfortable to me.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_kk_02",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "Hayır dediğimde bunun saygıyla karşılanacağından eminim.",
+    "en": "When I say no, I know it will be met with respect.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_kk_03",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "Yakın olduğumuz anlarda kendimi güvende hissediyorum.",
+    "en": "I feel safe in our close moments.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_kk_04",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "İlişkimizdeki yakınlığın sıklığından memnunum.",
+    "en": "I'm happy with how often we are close.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_kk_05",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "Nelerden hoşlandığımı partnerime anlatabiliyorum.",
+    "en": "I can tell my partner what I enjoy.",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_kk_06",
+    "tone": "flirty",
+    "format": "scale",
+    "tr": "Yakınlıktan sonra sarılıp sakince vakit geçirmek benim için önemli.",
+    "en": "Cuddling and spending calm time together afterwards matters to me.",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "predict/yakinlik": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_yk_pr_01",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Yakınlık istediğinde bunu genelde nasıl belli edersin?",
+    "en": "When you'd like closeness, how do you usually show it?",
+    "options_tr": [
+     "Sarılarak",
+     "Bir bakışla",
+     "Sözle söylerek",
+     "Bir mesajla"
+    ],
+    "options_en": [
+     "With a hug",
+     "With a look",
+     "By saying it",
+     "With a message"
+    ]
+   },
+   {
+    "id": "v108_yk_pr_02",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Yorgun bir günün sonunda yakınlık için ne gerekir?",
+    "en": "At the end of a tiring day, what do you need before closeness?",
+    "options_tr": [
+     "Önce dinlenmek",
+     "Biraz sohbet",
+     "Duş ve sakin bir ortam",
+     "Sabaha ertelemek"
+    ],
+    "options_en": [
+     "Rest first",
+     "A little talk",
+     "A shower and a calm setting",
+     "Waiting until morning"
+    ]
+   },
+   {
+    "id": "v108_yk_pr_03",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Hangi türden bir sürpriz seni daha çok heyecanlandırır?",
+    "en": "Which kind of surprise excites you most?",
+    "options_tr": [
+     "Gece yarısı bir not",
+     "Beklenmedik bir öpücük",
+     "Hazırlanmış bir akşam",
+     "Kısa bir kaçamak"
+    ],
+    "options_en": [
+     "A midnight note",
+     "An unexpected kiss",
+     "A prepared evening",
+     "A short getaway"
+    ]
+   },
+   {
+    "id": "v108_yk_pr_04",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Yakınlık konusunda rahatsız olduğunda ne yaparsın?",
+    "en": "When something about closeness feels off, what do you do?",
+    "options_tr": [
+     "Hemen söylerim",
+     "Biraz bekleyip konuşurum",
+     "Bir işaret veririm",
+     "Zorlanırım, anlatmak isterim"
+    ],
+    "options_en": [
+     "Say it right away",
+     "Wait a little, then talk",
+     "Give a signal",
+     "I find it hard, and I'd like to say it"
+    ]
+   },
+   {
+    "id": "v108_yk_pr_05",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Seni en çok hangisi rahatlatır?",
+    "en": "What puts you most at ease?",
+    "options_tr": [
+     "Yavaş bir tempo",
+     "Önceden konuşmak",
+     "Baş başa kalmak",
+     "Telefonları bırakmak"
+    ],
+    "options_en": [
+     "A slow pace",
+     "Talking beforehand",
+     "Being alone together",
+     "Putting phones away"
+    ]
+   },
+   {
+    "id": "v108_yk_pr_06",
+    "tone": "flirty",
+    "format": "choice",
+    "tr": "Yakınlıktan sonra en çok ne yapmak istersin?",
+    "en": "Afterwards, what do you most like to do?",
+    "options_tr": [
+     "Sarılıp konuşmak",
+     "Sessizce uzanmak",
+     "Bir şeyler atıştırmak",
+     "Birlikte duş"
+    ],
+    "options_en": [
+     "Cuddle and talk",
+     "Lie quietly together",
+     "Have a snack",
+     "Shower together"
+    ]
+   }
+  ]
+ },
+ "red_green/yakinlik": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_yk_rg_06",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Partnerini ikna etmeye çalışmak.",
+    "en": "Trying to talk your partner round.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "v108_yk_rg_01",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "İstemediğinde “bugün değil” diyebilmek.",
+    "en": "Being able to say \"not today\" when you don't want to.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "v108_yk_rg_02",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Yakınlığı bir görev ya da borç gibi görmek.",
+    "en": "Treating closeness as a duty or a debt.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "v108_yk_rg_03",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Yakınlıktan önce birbirine ne istediğini sormak.",
+    "en": "Asking each other what they want before being close.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "v108_yk_rg_04",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Partnerinin isteğini görmezden gelip konuyu hiç açmamak.",
+    "en": "Ignoring your partner's wishes and never bringing the subject up.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "v108_yk_rg_05",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Yakınlıktan sonra birlikte gülüp sohbet etmek.",
+    "en": "Laughing and chatting together afterwards.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "who_more/yakinlik": {
+  "have": 6,
+  "need": 4,
+  "existing": [
+   {
+    "id": "v108_yk_who_01",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz yakınlık için ilk adımı daha sık atar?",
+    "en": "Which of us takes the first step toward closeness more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_who_02",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz bu konuları açmakta daha çekingen?",
+    "en": "Which of us is shyer about bringing these topics up?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_who_03",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz romantik bir akşamı daha özenle hazırlar?",
+    "en": "Which of us prepares a romantic evening with more care?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_who_04",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz uzun bir sarılmayı daha çok ister?",
+    "en": "Which of us wants a long hug more?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_who_05",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz ruh hâlini yakınlıktan önce konuşarak daha iyi anlatır?",
+    "en": "Which of us explains their mood better in words before closeness?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_yk_who_06",
+    "tone": "flirty",
+    "format": "who",
+    "tr": "Hangimiz yakınlıktan sonra daha çabuk sakinleşip sohbet etmek ister?",
+    "en": "Which of us wants to talk sooner after being close?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "what_would_you_do/eglenceli": {
+  "have": 7,
+  "need": 3,
+  "existing": [
+   {
+    "id": "wwyd_eglenceli_01",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Bir düğünde tanımadığın insanlarla aynı masaya düştün. Ne yaparsın?",
+    "en": "At a wedding, you're seated with strangers. What do you do?",
+    "options_tr": [
+     "Hemen sohbet başlatırım",
+     "Pistin açılmasını beklerim",
+     "Telefonla oyalanırım",
+     "Yemeğe odaklanırım"
+    ],
+    "options_en": [
+     "Start chatting right away",
+     "Wait for the dance floor to open",
+     "Kill time on my phone",
+     "Focus on the food"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_02",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Kafede siparişin yanlış geldi ama gelen de güzel görünüyor. Ne yaparsın?",
+    "en": "Your cafe order is wrong, but the one you got looks good too. What do you do?",
+    "options_tr": [
+     "Siparişimi isterim",
+     "Bunu denemeyi seçerim",
+     "Önce ne olduğunu sorarım",
+     "Birlikte paylaşmayı öneririm"
+    ],
+    "options_en": [
+     "Ask for my order",
+     "Choose to try this",
+     "Ask what it is first",
+     "Suggest sharing it"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_03",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Arkadaşın yemek yapmış ama tadı hiç güzel değil. Ne yaparsın?",
+    "en": "A friend cooked for you, but it doesn't taste good at all. What do you do?",
+    "options_tr": [
+     "Nazikçe söylerim",
+     "Bir şey demeden yerim",
+     "\"Çok doydum\" deyip kurtulurum",
+     "Bir dahakine birlikte yapmayı teklif ederim"
+    ],
+    "options_en": [
+     "Tell them kindly",
+     "Eat it without a word",
+     "Say \"I'm so full\" and escape",
+     "Offer to cook together next time"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_04",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Arkadaş grubuna atacağın yemek fotoğrafını yanlışlıkla iş grubuna gönderdin. Ne yaparsın?",
+    "en": "You sent a food photo meant for friends to your work group. What do you do?",
+    "options_tr": [
+     "Silip kısa bir not yazarım",
+     "Menü tavsiyesi diye şaka yaparım",
+     "Bir özür emojisi bırakırım",
+     "Açıklamadan silerim"
+    ],
+    "options_en": [
+     "Delete it and add a short note",
+     "Joke that it is a menu recommendation",
+     "Leave an apology emoji",
+     "Delete it without explaining"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_05",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Sokakta çok sevdiğin bir ünlüyle karşılaştın. Ne yaparsın?",
+    "en": "You run into a celebrity you love on the street. What do you do?",
+    "options_tr": [
+     "Fotoğraf isterim",
+     "Gülümseyip geçerim",
+     "Fark etmemiş gibi yapar, sonra herkese anlatırım",
+     "Büyük ihtimalle tanımam bile"
+    ],
+    "options_en": [
+     "Ask for a photo",
+     "Smile and walk on",
+     "Pretend not to notice, then tell everyone",
+     "I probably wouldn't even recognize them"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_06",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Yemeğiniz geldi; ikiniz de öbürünün siparişini daha güzel buldunuz. Ne yaparsın?",
+    "en": "Food arrives and you both prefer the other’s order. What do you do?",
+    "options_tr": [
+     "Tabakları takas ederim",
+     "Yarı yarıya paylaşırım",
+     "Önce birer lokma denerim"
+    ],
+    "options_en": [
+     "Swap plates",
+     "Share half of each",
+     "Try a bite first"
+    ]
+   },
+   {
+    "id": "wwyd_eglenceli_07",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Bir oyun gecesinde kimse kuralları tam bilmiyor. Ne yaparsın?",
+    "en": "Nobody quite knows the rules at game night. What do you do?",
+    "options_tr": [
+     "Kuralları açıp okurum",
+     "Bir deneme eli öneririm",
+     "Daha kolay oyun seçerim"
+    ],
+    "options_en": [
+     "Read the rules",
+     "Suggest a practice round",
+     "Choose an easier game"
+    ]
+   }
+  ]
+ },
+ "who_more/sosyal_hayat": {
+  "have": 7,
+  "need": 3,
+  "existing": [
+   {
+    "id": "who_sosyal_hayat_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz bir davette daha geç saate kadar kalır?",
+    "en": "Which of us stays later at a party?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz yeni insanlarla daha kolay kaynaşır?",
+    "en": "Which of us warms up to new people faster?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz sosyal medyada daha çok vakit geçirir?",
+    "en": "Which of us spends more time on social media?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz plan iptal olunca gizliden sevinir?",
+    "en": "Which of us is secretly happy when plans get canceled?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz arkadaş buluşmalarını ayarlayan taraf?",
+    "en": "Which of us is the one who sets up plans with friends?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_06",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz arkadaş grubunda mekânın kapanış saatini sorar?",
+    "en": "Which of us asks about closing time in a group outing?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_sosyal_hayat_07",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz buluşma fotoğrafını göndermeden önce herkese gösterir?",
+    "en": "Which of us shows everyone the gathering photo before sending it?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "what_would_you_do/aile": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "wwyd_aile_01",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Ailen, ikiniz adına bayram planı yapmış. Ne yaparsın?",
+    "en": "Your family made bayram plans on behalf of you both. What do you do?",
+    "options_tr": [
+     "Teşekkür eder, plana uyarım",
+     "Önce aramızda konuşur, sonra cevap veririm",
+     "Nazikçe başka bir planımız olduğunu söylerim",
+     "Bir orta yol bulmaya çalışırım"
+    ],
+    "options_en": [
+     "Thank them and go along",
+     "Talk it over between us first, then answer",
+     "Kindly say we have other plans",
+     "Try to find a middle ground"
+    ]
+   },
+   {
+    "id": "wwyd_aile_02",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Partnerinin ailesiyle ilk kez tanışacaksın. Ne yaparsın?",
+    "en": "You're about to meet your partner's family for the first time. What do you do?",
+    "options_tr": [
+     "Günler öncesinden hazırlanırım",
+     "Olduğum gibi, doğal davranırım",
+     "Güzel bir hediyeyle giderim",
+     "Partnerime aile hakkında yüz soru sorarım"
+    ],
+    "options_en": [
+     "Prepare for days",
+     "Just be myself",
+     "Arrive with a nice gift",
+     "Ask my partner a hundred questions about them"
+    ]
+   },
+   {
+    "id": "wwyd_aile_03",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Bir aile büyüğü, ilişkiniz hakkında kimsenin sormadığı bir yorum yaptı. Ne yaparsın?",
+    "en": "An older relative makes an uninvited comment about your relationship. What do you do?",
+    "options_tr": [
+     "Gülümseyip konuyu değiştiririm",
+     "Saygıyla ama net bir cevap veririm",
+     "O an susar, sonra partnerimle konuşurum",
+     "Kendi ailemse ben konuşurum, değilse partnerim"
+    ],
+    "options_en": [
+     "Smile and change the subject",
+     "Respond respectfully but clearly",
+     "Stay quiet, then talk to my partner later",
+     "If it's my family I speak up; if not, my partner does"
+    ]
+   },
+   {
+    "id": "wwyd_aile_04",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Ailen haber vermeden kapıya geldi. Ne yaparsın?",
+    "en": "Your family shows up at the door unannounced. What do you do?",
+    "options_tr": [
+     "Seve seve buyur ederim",
+     "Buyur ederim ama bir dahakine haber vermelerini rica ederim",
+     "Planımız varsa nazikçe söylerim"
+    ],
+    "options_en": [
+     "Happily invite them in",
+     "Invite them in, but ask them to call ahead next time",
+     "If we have plans, I kindly say so"
+    ]
+   },
+   {
+    "id": "wwyd_aile_05",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Ailen, birlikte aldığınız bir karara karşı çıkıyor. Ne yaparsın?",
+    "en": "Your family disagrees with a decision you two made. What do you do?",
+    "options_tr": [
+     "Onları ikna etmeye çalışırım",
+     "Kararımızın arkasında dururum",
+     "Zamana bırakırım",
+     "Dinler, bir kez daha düşünürüm"
+    ],
+    "options_en": [
+     "Try to win them over",
+     "Stand by our decision",
+     "Give it time",
+     "Hear them out and think it over again"
+    ]
+   },
+   {
+    "id": "wwyd_aile_06",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Aile yemeğine çağrıldınız, aynı gün dinlenmek istemiştiniz. Ne yaparsın?",
+    "en": "You are invited to a family meal on your planned rest day. What do you do?",
+    "options_tr": [
+     "Kısa bir ziyaret öneririm",
+     "Başka bir gün gitmeyi öneririm",
+     "Bu sefer katılırım"
+    ],
+    "options_en": [
+     "Suggest a short visit",
+     "Invite them another day",
+     "Attend this time"
+    ]
+   },
+   {
+    "id": "wwyd_aile_07",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Bir aile büyüğü düğün tarihini soruyor ama böyle bir planınız yok. Ne yaparsın?",
+    "en": "A relative asks about a wedding date but you have no such plan. What do you do?",
+    "options_tr": [
+     "Şimdilik plan yok derim",
+     "Şakayla konuyu değiştiririm",
+     "Kendi planlarımdan söz ederim"
+    ],
+    "options_en": [
+     "Say there is no plan now",
+     "Change the subject with a joke",
+     "Talk about my own plans"
+    ]
+   },
+   {
+    "id": "wwyd_aile_08",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Aile ziyaretinde konuşulan konu partnerine yabancı geliyor. Ne yaparsın?",
+    "en": "Your partner is unfamiliar with a topic during a family visit. What do you do?",
+    "options_tr": [
+     "Kısaca bağlamı anlatırım",
+     "Başka konuya geçerim",
+     "Sonra baş başa anlatırım"
+    ],
+    "options_en": [
+     "Briefly explain the context",
+     "Move to another topic",
+     "Explain privately later"
+    ]
+   }
+  ]
+ },
+ "who_more/anilar": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_anilar_07",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz eski bir konuşmayı ararken bütün akşamı kaybeder?",
+    "en": "Which of us loses an evening searching for an old chat?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_08",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz bir fotoğrafın hangi gün çekildiğini hemen bilir?",
+    "en": "Which of us instantly knows when a photo was taken?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz tanıştığımız günü daha iyi hatırlıyor?",
+    "en": "Which of us remembers the day we met better?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz eski fotoğraflarımıza daha sık bakar?",
+    "en": "Which of us looks at our old photos more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz ilk mesajı yazıp göndermeden önce daha çok düşünmüştür?",
+    "en": "Which of us probably thought more before sending their first message?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz ilk zamanlarda daha heyecanlıydı?",
+    "en": "Which of us was more nervous in the early days?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz anı biriktirmeyi daha çok sever? Bilet, not, kartpostal…",
+    "en": "Which of us loves keeping mementos more? Tickets, notes, postcards…",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_anilar_06",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz hikâyemizi başkalarına anlatmayı daha çok sever?",
+    "en": "Which of us loves telling our story to others more?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "who_more/birlikte_yasam": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_birlikte_yasam_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz evde daha düzenli?",
+    "en": "Which of us is tidier at home?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz buzdolabının önünde daha uzun dikilir?",
+    "en": "Which of us stands in front of the fridge longer?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz koltukta otururken battaniyeyi kendine çeker?",
+    "en": "Which of us pulls the blanket toward themselves on the couch?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz biten şeyleri fark edip yenisini alır?",
+    "en": "Which of us notices when we've run out of something and buys more?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz kumandayı daha sık kaybeder?",
+    "en": "Which of us loses the remote more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_06",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz evde müziği daha yüksek açar?",
+    "en": "Which of us plays music louder at home?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_07",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz sandalyeyi gardıroba çevirir?",
+    "en": "Which of us turns a chair into a clothing shelf?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_birlikte_yasam_08",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz mutfağa girip neden geldiğini unutur?",
+    "en": "Which of us walks into the kitchen and forgets why?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "red_green/bizim_evde": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_be_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin yaptığı her yemeği kendi annesinin yemekleriyle kıyaslamak.",
+    "en": "Comparing every dish your partner makes with your own mother's cooking.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Ev işlerinde kimin neyi yaptığını sürekli sayıp yüze vurmak.",
+    "en": "Constantly keeping score of who did which chore and throwing it in the other's face.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Ortak evde kendi ailesinin ev düzenini tek doğru kabul etmek.",
+    "en": "Treating your own family's way of running a home as the only right way in a shared home.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin ailesine giderken eli boş gitmemek için bir şeyler hazırlamak.",
+    "en": "Making something to bring so you don't arrive empty-handed at your partner's family's home.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Tuttuğu takım kaybedince günlerce suratsız dolaşmak.",
+    "en": "Moping around for days after your team loses.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Ortak evin dekorasyonunu diğerine sormadan baştan değiştirmek.",
+    "en": "Redecorating the shared home from scratch without asking the other person.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Birlikte oturulacak evi diğerine danışmadan tutmak.",
+    "en": "Renting the home you'll share without consulting the other person.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_be_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Misafir gelecek diye sevgilinin ortadaki eşyalarını sormadan dolaba tıkmak.",
+    "en": "Stuffing your partner's things into a cupboard without asking because guests are coming.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "who_more/derin": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_derin_06",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz geçmişi daha sık düşünür?",
+    "en": "Which of us thinks about the past more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_07",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz yeni bir fikri önce tek başına düşünmek ister?",
+    "en": "Which of us likes thinking about a new idea alone first?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_08",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz bir kitabın cümlesini günlerce düşünür?",
+    "en": "Which of us thinks about a line from a book for days?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_01",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz duygularını daha kolay gösterir?",
+    "en": "Which of us shows feelings more easily?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_02",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz bir şeyi daha uzun süre kafasında kurar?",
+    "en": "Which of us overthinks things longer?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_03",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz değişime daha kolay uyum sağlar?",
+    "en": "Which of us adapts to change more easily?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_04",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz zor zamanlarda daha sakin kalır?",
+    "en": "Which of us stays calmer in hard times?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_derin_05",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz yardım istemekte daha çok zorlanır?",
+    "en": "Which of us finds it harder to ask for help?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "red_green/dugun_nisan": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_dn_rg_01",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Düğünle ilgili kararları partnerine danışmadan ailenle kesinleştirmek.",
+    "en": "Finalizing wedding decisions with your family without consulting your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_02",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Takılan altınları ortak karar almadan bozdurmak.",
+    "en": "Cashing in the wedding gold without deciding together.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kız istemeden önce iki aileyi tanıştırmak için küçük bir buluşma ayarlamak.",
+    "en": "Setting up a small get-together so both families meet before the proposal visit.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kına gecesinde sevgiline sürpriz bir şarkı ya da konuşma hazırlamak.",
+    "en": "Preparing a surprise song or speech for your partner at the henna night.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Düğün bütçesini konuşurken bütün rakamları açıkça masaya koymak.",
+    "en": "Putting every number openly on the table when discussing the wedding budget.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_06",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Düğün hazırlığındaki her tartışmayı “Benim ailem böyle istiyor” diyerek kapatmak.",
+    "en": "Ending every wedding-planning argument with 'This is what my family wants.'",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Düğün fotoğraflarını partnerine sormadan sosyal medyada paylaşmak.",
+    "en": "Posting wedding photos on social media without asking your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_dn_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "İlk evi döşerken sevgilinin zevkine de yer açmak.",
+    "en": "Making room for your partner's taste when furnishing the first home.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "red_green/gelenek_degerler": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_gd_rg_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Bayramda büyükleri arama işini hep sevgiline bırakmak.",
+    "en": "Always leaving the bayram calls to the elders to your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin inancıyla başkalarının yanında dalga geçmek.",
+    "en": "Making fun of your partner's faith in front of others.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin önem verdiği bir dini günü hatırlayıp nasıl geçirmek istediğini sormak.",
+    "en": "Remembering a religious day that matters to your partner and asking how they'd like to spend it.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Memleket ziyaretinden önce sevgiline akrabaların kim olduğunu tek tek anlatmak.",
+    "en": "Walking your partner through who's who among your relatives before a hometown visit.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Misafir geldiğinde bütün ev işini tek kişiye bırakmak.",
+    "en": "Leaving all the housework to one person when guests come over.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Gelecekteki çocuğun adını sevgiline sormadan ailene söz vermek.",
+    "en": "Promising your family a name for your future child without asking your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Doğum günlerini hep kendi ailendeki gibi kutlamakta ısrar etmek.",
+    "en": "Insisting that birthdays always be celebrated the way your own family does them.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_gd_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Büyüklerin yanında el ele tutuşmamayı sevgilinden önceden rica etmek.",
+    "en": "Asking your partner ahead of time not to hold hands in front of the elders.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "what_would_you_do/iletisim": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "wwyd_iletisim_01",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Partnerin senin için önemli bir günü unuttu. Ne yaparsın?",
+    "en": "Your partner forgot a day that matters to you. What do you do?",
+    "options_tr": [
+     "Hemen söylerim, kırıldığımı belli ederim",
+     "Şakayla hatırlatırım",
+     "Bir şey demem ama içime atarım",
+     "Dert etmem, ben de unutabilirim"
+    ],
+    "options_en": [
+     "Tell them right away that I'm hurt",
+     "Remind them with a joke",
+     "Say nothing but keep it inside",
+     "No big deal, I could forget too"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_02",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Arkadaş ortamında partnerin seni kıran bir şaka yaptı. Ne yaparsın?",
+    "en": "Among friends, your partner makes a joke that stings. What do you do?",
+    "options_tr": [
+     "Orada, nazikçe söylerim",
+     "Eve dönünce konuşurum",
+     "Gülüp geçerim",
+     "Ben de bir şakayla karşılık veririm"
+    ],
+    "options_en": [
+     "Say so gently, right there",
+     "Bring it up once we're home",
+     "Laugh it off",
+     "Reply with a joke of my own"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_03",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Partnerinin kötü bir gün geçirdiğini fark ettin ama bir şey söylemiyor. Ne yaparsın?",
+    "en": "You can tell your partner had a bad day, but they're not saying anything. What do you do?",
+    "options_tr": [
+     "Ne olduğunu sorarım",
+     "Sormam, sadece yanında olurum",
+     "Sevdiği bir şey hazırlarım",
+     "Biraz alan tanırım"
+    ],
+    "options_en": [
+     "Ask what happened",
+     "Don't ask, just stay close",
+     "Make something they love",
+     "Give them some space"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_04",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Tartışmanın ortasında haksız olduğunu fark ettin. Ne yaparsın?",
+    "en": "Mid-argument, you realize you're in the wrong. What do you do?",
+    "options_tr": [
+     "O anda neyi kaçırdığımı söylerim",
+     "Biraz durup düşünmek isterim",
+     "Kısa bir özürle başlayıp anlatırım",
+     "Sakin bir zamanda yeniden açarım"
+    ],
+    "options_en": [
+     "Say what I missed in that moment",
+     "Ask for a moment to think",
+     "Start with a short apology then explain",
+     "Bring it up again when calm"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_05",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Önemli bir şey söylemen gerek ama nasıl açacağını bilmiyorsun. Ne yaparsın?",
+    "en": "You need to say something important but don't know how to start. What do you do?",
+    "options_tr": [
+     "Dolandırmadan söylerim",
+     "Uygun anı kollarım",
+     "Önce yazıya dökerim",
+     "Bir yürüyüş teklif edip orada açarım"
+    ],
+    "options_en": [
+     "Just say it, no detours",
+     "Wait for the right moment",
+     "Write it down first",
+     "Suggest a walk and bring it up there"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_06",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Gönderdiğin uzun mesajın bir kısmı yanlış anlaşıldı. Ne yaparsın?",
+    "en": "Part of your long message was misunderstood. What do you do?",
+    "options_tr": [
+     "Kısa bir sesli mesaj atarım",
+     "O cümleyi yeniden yazarım",
+     "Konuşmak için arayabilir miyim diye sorarım"
+    ],
+    "options_en": [
+     "Send a short voice message",
+     "Rewrite that sentence",
+     "Ask when we can call"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_07",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Aynı plan için farklı saatler not etmişsiniz. Ne yaparsın?",
+    "en": "You wrote different times for the same plan. What do you do?",
+    "options_tr": [
+     "Yeni bir ortak saat seçerim",
+     "Eski mesajlara bakarım",
+     "Planı kısaltmayı öneririm"
+    ],
+    "options_en": [
+     "Choose a new time together",
+     "Check the old message",
+     "Suggest shortening the plan"
+    ]
+   },
+   {
+    "id": "wwyd_iletisim_08",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Sohbet ederken yapman gereken bir işi hatırladın. Ne yaparsın?",
+    "en": "You remember a work task while chatting. What do you do?",
+    "options_tr": [
+     "Not alıp sohbete dönerim",
+     "Kısa bir ara isteyip hallederim",
+     "Sonrası için hatırlatma kurarım"
+    ],
+    "options_en": [
+     "Note it and return to chatting",
+     "Ask for a short break to finish",
+     "Set a reminder for later"
+    ]
+   }
+  ]
+ },
+ "who_more/iletisim": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_iletisim_02",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz anlatılan hikâyenin ayrıntılarını sonra da hatırlar?",
+    "en": "Which of us remembers the details of a story later?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_01",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz bir tartışmadan sonra ilk adımı atar?",
+    "en": "Which of us makes the first move after an argument?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_03",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz mesajlara daha uzun cevap yazar?",
+    "en": "Which of us writes longer replies?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz \"Bir şey yok\" deyip bir şey olduğunu belli eder?",
+    "en": "Which of us says \"Nothing's wrong\" when something clearly is?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_05",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz düşündüğünü daha doğrudan söyler?",
+    "en": "Which of us says what they think more directly?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_06",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz özür dilemekte daha hızlı?",
+    "en": "Which of us is quicker to apologize?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_07",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz sesli mesajı göndermeden önce yeniden dinler?",
+    "en": "Which of us listens again before sending a voice message?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_iletisim_08",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz konu değişince eski soruya geri döner?",
+    "en": "Which of us returns to the original question after the topic changes?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "what_would_you_do/kariyer": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "wwyd_kariyer_01",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Cuma akşamı acil bir iş geldi ama birlikte planınız var. Ne yaparsın?",
+    "en": "An urgent task lands on Friday evening, but you two have plans. What do you do?",
+    "options_tr": [
+     "İşi hallederim, plan bekleyebilir",
+     "Planı bozmam, iş pazartesiye kalır",
+     "Plana giderim, işi gece bitiririm",
+     "Önce partnerime sorarım"
+    ],
+    "options_en": [
+     "Get the work done, the plan can wait",
+     "Keep the plan, the work can wait till Monday",
+     "Go out, then finish the work at night",
+     "Ask my partner first"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_02",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Büyük bir terfi teklifi aldın ama boş vaktin azalacak. Ne yaparsın?",
+    "en": "You're offered a big promotion, but you'd have less free time. What do you do?",
+    "options_tr": [
+     "Hemen kabul ederim",
+     "Önce birlikte konuşuruz",
+     "Pazarlık ederim",
+     "Reddederim"
+    ],
+    "options_en": [
+     "Accept right away",
+     "We talk it over first",
+     "Negotiate",
+     "Turn it down"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_03",
+    "tone": "light",
+    "format": "choice",
+    "tr": "İşten çok yorgun döndün ve akşam için bir plan var. Ne yaparsın?",
+    "en": "You come home exhausted and there's a plan for the evening. What do you do?",
+    "options_tr": [
+     "Yine de katılırım",
+     "Dürüstçe ertelemeyi rica ederim",
+     "Kısa bir mola verip toparlanırım"
+    ],
+    "options_en": [
+     "Go anyway",
+     "Honestly ask to postpone",
+     "Take a short break and pull myself together"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_04",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Farklı bir iş alanı ilgini çekti ama geçiş zaman alacak. Ne yaparsın?",
+    "en": "A different line of work interests you, but changing will take time. What do you do?",
+    "options_tr": [
+     "Kısa bir eğitim araştırırım",
+     "O alandan biriyle konuşurum",
+     "Önce birikim hedefi koyarım",
+     "Küçük bir proje deneyerek başlarım"
+    ],
+    "options_en": [
+     "Look for a short course",
+     "Talk to someone in the field",
+     "Set a savings goal first",
+     "Start by trying a small project"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_05",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Bir iş arkadaşın senin fikrini kendi fikriymiş gibi sundu. Ne yaparsın?",
+    "en": "A coworker presented your idea as their own. What do you do?",
+    "options_tr": [
+     "Toplantıda hemen düzeltirim",
+     "Sonra kendisiyle baş başa konuşurum",
+     "Yöneticime anlatırım",
+     "Bu seferlik geçerim ama not alırım"
+    ],
+    "options_en": [
+     "Correct it right there in the meeting",
+     "Talk to them privately later",
+     "Tell my manager",
+     "Let it go this time, but take note"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_06",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Partnerinin yetiştirmesi gereken bir iş var; senin akşamın boş. Ne yaparsın?",
+    "en": "Your partner has a deadline to meet, and your evening is free. What do you do?",
+    "options_tr": [
+     "Kısa bir mola önermek için yazarım",
+     "Kendi planımı yaparım",
+     "Yemeği ben üstlenirim"
+    ],
+    "options_en": [
+     "Message to suggest a short break",
+     "Make my own plans",
+     "Take care of dinner"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_07",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Sınav haftan planladığınız geziyle çakıştı. Ne yaparsın?",
+    "en": "Your exam week clashes with a shared trip idea. What do you do?",
+    "options_tr": [
+     "Daha kısa bir rota öneririm",
+     "Sınav sonrasına planlarım",
+     "Çalışma saatlerimi netleştiririm"
+    ],
+    "options_en": [
+     "Suggest a shorter route",
+     "Plan for after exams",
+     "Set clear study times"
+    ]
+   },
+   {
+    "id": "wwyd_kariyer_08",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "İşten erken çıktın ama partnerinin programı dolu. Ne yaparsın?",
+    "en": "You finish work early but your partner is busy. What do you do?",
+    "options_tr": [
+     "Kendi uğraşıma vakit ayırırım",
+     "Akşam için kısa bir plan öneririm",
+     "Bir arkadaşımla görüşürüm"
+    ],
+    "options_en": [
+     "Make time for an interest",
+     "Suggest a short plan later",
+     "Meet a friend"
+    ]
+   }
+  ]
+ },
+ "red_green/kayin_aile": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_ka_rg_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Bayramda hangi aileye önce gidileceğini her yıl birlikte konuşmak.",
+    "en": "Deciding together every year which family to visit first on the holiday.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "İlişkinizle ilgili bir haberi sevgiline sormadan aile grubunda paylaşmak.",
+    "en": "Sharing news about your relationship in the family group without asking your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Aranızdaki bir tartışmayı ailesine ayrıntısıyla anlatmak.",
+    "en": "Telling their family about an argument between you two in detail.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Her büyük karardan önce ailesinin fikrini almak.",
+    "en": "Getting their family's opinion before every big decision.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Seni aile grubuna eklemeden önce onayını almak.",
+    "en": "Asking for your OK before adding you to the family group.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Her anlaşmazlıkta “Bizim evde böyle yapılır” demek.",
+    "en": "Saying “This is how we do it in my family” in every disagreement.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Ailesinin yanındayken seni sohbete hiç dahil etmemek.",
+    "en": "Never including you in the conversation when you're with their family.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ka_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Ailesiyle aranızdaki bir sorunu seninle konuşmadan onlarla çözmeye çalışmak.",
+    "en": "Trying to solve an issue between you and their family with them, without talking to you first.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "what_would_you_do/kiskanclik": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "wwyd_kiskanclik_08",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Mesajına cevap gelmedi ama partnerin bir video gönderdi. Ne yaparsın?",
+    "en": "Your message is unanswered, but your partner sent a video. What do you do?",
+    "options_tr": [
+     "Mesajı kısaca hatırlatırım",
+     "Videoya cevap veririm",
+     "Akşam konuşmayı beklerim"
+    ],
+    "options_en": [
+     "Briefly mention my message",
+     "Reply to the video",
+     "Wait to talk in the evening"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_01",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Partnerinin eski sevgilisi ona mesaj attı. Ne yaparsın?",
+    "en": "Your partner's ex texted them. What do you do?",
+    "options_tr": [
+     "Merak eder, sorarım",
+     "Kendisi anlatırsa dinlerim",
+     "Hiç umursamam",
+     "İçim biraz cız eder ama belli etmem"
+    ],
+    "options_en": [
+     "Get curious and ask",
+     "Listen if they bring it up",
+     "Don't care at all",
+     "Feel a small pang but don't show it"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_02",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Bir davette biri partnerinle uzun uzun sohbet ediyor. Ne yaparsın?",
+    "en": "At a party, someone has been talking with your partner for ages. What do you do?",
+    "options_tr": [
+     "Yanlarına gidip sohbete katılırım",
+     "Kendi sohbetime devam ederim",
+     "Göz göze gelince gülümserim",
+     "Dönüş yolunda şakayla takılırım"
+    ],
+    "options_en": [
+     "Go over and join the conversation",
+     "Carry on with my own conversation",
+     "Catch their eye and smile",
+     "Tease them about it on the way home"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_03",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Partnerinin telefonu durmadan titriyor ama kimden olduğunu söylemiyor. Ne yaparsın?",
+    "en": "Your partner's phone keeps buzzing and they don't say who it is. What do you do?",
+    "options_tr": [
+     "Kim olduğunu sorarım",
+     "Merak ederim ama sormam",
+     "Kendi işime devam ederim",
+     "Yoğun gün mü diye sorarım"
+    ],
+    "options_en": [
+     "Ask who it is",
+     "Wonder but do not ask",
+     "Carry on with what I am doing",
+     "Ask if it is a busy day"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_04",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Kıskandığını fark ettin. Ne yaparsın?",
+    "en": "You notice you're feeling jealous. What do you do?",
+    "options_tr": [
+     "Hemen söylerim",
+     "Önce kendi kendime sakinleşirim",
+     "Şakayla karışık dile getiririm",
+     "Geçmesini beklerim"
+    ],
+    "options_en": [
+     "Say so right away",
+     "Calm myself down first",
+     "Bring it up half-jokingly",
+     "Wait for it to pass"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_05",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Partnerin yeni iş yerinde çok yakın bir arkadaş edindi. Ne yaparsın?",
+    "en": "Your partner made a very close friend at their new job. What do you do?",
+    "options_tr": [
+     "Tanışmak isterim",
+     "Sevinirim, ne güzel",
+     "Birkaç soru sorarım",
+     "Ben de yeni arkadaşlar edinirim"
+    ],
+    "options_en": [
+     "Ask to meet them",
+     "I'm happy for them",
+     "Ask a few questions",
+     "Go make some new friends myself"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_06",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Eski bir fotoğrafın sosyal medyada yeniden karşına çıktı. Ne yaparsın?",
+    "en": "An old photo of you resurfaced on social media. What do you do?",
+    "options_tr": [
+     "Olduğu gibi bırakırım",
+     "Arşive kaldırırım",
+     "Partnerime hikâyesini anlatırım"
+    ],
+    "options_en": [
+     "Leave it as it is",
+     "Archive it",
+     "Tell my partner its story"
+    ]
+   },
+   {
+    "id": "wwyd_kiskanclik_07",
+    "tone": "deep",
+    "format": "choice",
+    "tr": "Partnerinin yakın arkadaş grubundaki şakayı anlamadın. Ne yaparsın?",
+    "en": "You did not understand an inside joke in your partner’s friend group. What do you do?",
+    "options_tr": [
+     "Hikâyesini sorarım",
+     "Sonra partnerime sorarım",
+     "Kendi sohbetime dönerim"
+    ],
+    "options_en": [
+     "Ask for its story",
+     "Ask my partner later",
+     "Return to my conversation"
+    ]
+   }
+  ]
+ },
+ "who_more/para": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_para_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz bir alışverişi ertesi güne bırakıp yeniden düşünür?",
+    "en": "Which of us sleeps on a purchase before deciding?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz indirim görünce dayanamaz?",
+    "en": "Which of us can't resist a sale?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz hesabı ödemek için daha çok atılır?",
+    "en": "Which of us reaches for the bill more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz ay bitmeden harcama notlarına dönüp bakar?",
+    "en": "Which of us checks their spending notes before the month ends?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz bir şey almadan önce daha çok fiyat karşılaştırır?",
+    "en": "Which of us compares prices more before buying?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_06",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz hediye alırken paketini de uzun uzun seçer?",
+    "en": "Which of us spends ages choosing gift wrapping too?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_07",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz kargo ücretsiz olsun diye sepeti yeniden düzenler?",
+    "en": "Which of us rearranges the basket to qualify for free delivery?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_para_08",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz kullanmadığı aboneliği daha erken fark eder?",
+    "en": "Which of us notices an unused subscription sooner?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "red_green/para_hayat": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_ph_rg_01",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Ailesine yaptığı düzenli yardımı sevgilisinden saklamak.",
+    "en": "Hiding regular financial help to their family from their partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_02",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Ailesinin maddi beklentilerini sevgilisiyle açıkça konuşmak.",
+    "en": "Talking openly with their partner about their family's financial expectations.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilisinin aldığı her şeyin fiyatını sormak.",
+    "en": "Asking the price of everything their partner buys.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_04",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Arkadaşına verdiği borcu sevgilisine sonradan söylemek.",
+    "en": "Telling their partner only afterward about money lent to a friend.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Dışarıda hesabı her seferinde aynı kişinin ödemesini beklemek.",
+    "en": "Expecting the same person to pay every time you go out.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_06",
+    "tone": "deep",
+    "format": "binary",
+    "tr": "Ev alırken ailesinin fikrini sevgilisinden önce sormak.",
+    "en": "Asking their family's opinion before their partner's when buying a home.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Yan gelir için her akşam ve hafta sonu çalışmak.",
+    "en": "Working every evening and weekend for side income.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_ph_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Gelecek için birikim yapmayı “daha gencik” diyerek ertelemek.",
+    "en": "Putting off saving for the future because “we're still young.”",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "red_green/romantik": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "rg_romantik_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Daha üçüncü buluşmada \"Seni seviyorum\" demek.",
+    "en": "Saying \"I love you\" on the third date.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Yıldönümünü her ay kutlamak.",
+    "en": "Celebrating your anniversary every single month.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Çalma listesine her hafta ikiniz için yeni bir şarkı eklemek.",
+    "en": "Adding a new song for the two of you to a playlist every week.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgililer Günü'nü fazla ticari bulup kutlamamak.",
+    "en": "Skipping Valentine's Day because it feels too commercial.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Herkesin önünde sürpriz bir şarkı söylemek.",
+    "en": "Singing a surprise song in front of everyone.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Buluşma yerini her seferinde sırayla seçmek.",
+    "en": "Taking turns choosing the date location each time.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Çiçek yerine sevdiği meyveden bir paket götürmek.",
+    "en": "Bringing their favorite fruit instead of flowers.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "rg_romantik_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Romantik bir akşam için özel bir gün beklememek.",
+    "en": "Not tying a romantic evening to a special occasion.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "who_more/romantik": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "who_romantik_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz dönüş yolunu uzatıp biraz daha beraber kalmak ister?",
+    "en": "Which of us wants to take the long way back to stay together a bit longer?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz özel günleri daha iyi hatırlar?",
+    "en": "Which of us remembers special dates better?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_03",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz daha çok sarılmak ister?",
+    "en": "Which of us wants more hugs?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz daha iyi sürpriz yapar?",
+    "en": "Which of us is better at surprises?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz daha sık \"Seni özledim\" der?",
+    "en": "Which of us says \"I miss you\" more often?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_06",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz romantik filmlere daha düşkün?",
+    "en": "Which of us is more into romantic movies?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_07",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz buluşmadan sonra ilk güzel mesajı yollar?",
+    "en": "Which of us sends the first sweet message after a date?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_romantik_08",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz güzel bir haberi önce öbürüne söylemek için bekler?",
+    "en": "Which of us waits to tell the other good news first?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ },
+ "red_green/sinirlar": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "k_sn_rg_01",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin ne giyeceğine onun yerine karar vermek.",
+    "en": "Deciding what your partner wears for them.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_02",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kıskandığını suçlamadan, sakin bir dille anlatmak.",
+    "en": "Talking about your jealousy calmly, without blaming.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_03",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilinin story'lerine kimlerin baktığını tek tek kontrol etmek.",
+    "en": "Checking one by one who viewed your partner's stories.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_04",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Telefon şifresini bilmek ama izinsiz açmamak.",
+    "en": "Knowing the phone passcode but never opening it without asking.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_05",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Sevgilin arkadaşlarıyla dışarıdayken saat başı 'Neredesin?' diye yazmak.",
+    "en": "Texting \"Where are you?\" every hour while your partner is out with friends.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_06",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kıskandığın için sevgilinden bir arkadaşıyla görüşmeyi bırakmasını istemek.",
+    "en": "Asking your partner to stop seeing a friend because you're jealous.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_07",
+    "tone": "light",
+    "format": "binary",
+    "tr": "Kendi başına geçirmek istediğin bir akşamı açıkça söylemek.",
+    "en": "Openly saying you want an evening to yourself.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   },
+   {
+    "id": "k_sn_rg_08",
+    "tone": "light",
+    "format": "binary",
+    "tr": "İş yerindeki yakın arkadaşını sevgilinle tanıştırmak.",
+    "en": "Introducing your close work friend to your partner.",
+    "options_tr": [
+     "Kırmızı bayrak",
+     "Yeşil bayrak"
+    ],
+    "options_en": [
+     "Red flag",
+     "Green flag"
+    ]
+   }
+  ]
+ },
+ "what_would_you_do/uzak_mesafe": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "wwyd_uzak_mesafe_01",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Planladığınız buluşma son anda iptal oldu. Ne yaparsın?",
+    "en": "Your planned visit gets canceled at the last minute. What do you do?",
+    "options_tr": [
+     "Hemen yeni bir tarih ararım",
+     "Biraz üzülür, sonra toparlanırım",
+     "Aynı akşam görüntülü bir buluşma yaparız",
+     "Sürpriz bir kargo gönderirim"
+    ],
+    "options_en": [
+     "Look for a new date right away",
+     "Feel down for a bit, then bounce back",
+     "We have a video date that same night",
+     "Send a surprise package"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_02",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Saat farkı yüzünden konuşmak zorlaştı. Ne yaparsın?",
+    "en": "The time difference makes talking hard. What do you do?",
+    "options_tr": [
+     "Alarm kurup erken kalkarım",
+     "Sesli mesajlarla idare ederiz",
+     "İkimize de uyan sabit bir saat belirleriz",
+     "Uzun konuşmaları hafta sonuna saklarız"
+    ],
+    "options_en": [
+     "Set an alarm and get up early",
+     "We get by with voice messages",
+     "We pick a set time that works for both",
+     "We save long talks for the weekend"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_03",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Partnerin uzaktayken çok kötü bir gün geçirdi. Ne yaparsın?",
+    "en": "Your partner had an awful day while you're far apart. What do you do?",
+    "options_tr": [
+     "Hemen ararım",
+     "Kapısına sevdiği bir yemek gönderirim",
+     "Uzun bir sesli mesaj bırakırım",
+     "Yanına gitmenin bir yolunu ararım"
+    ],
+    "options_en": [
+     "Call right away",
+     "Send their favorite food to the door",
+     "Leave a long voice message",
+     "Look for a way to get there"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_04",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Bir sonraki buluşmanıza üç hafta var. Ne yaparsın?",
+    "en": "It's three weeks until you see each other. What do you do?",
+    "options_tr": [
+     "Günleri sayarım",
+     "Kendimi işe veririm",
+     "Her güne küçük bir sürpriz koyarım",
+     "Buluşmayı adım adım planlarım"
+    ],
+    "options_en": [
+     "Count the days",
+     "Throw myself into work",
+     "Plan a little surprise for each day",
+     "Plan the visit step by step"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_05",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Arkadaşların sürekli \"Bu iş nasıl yürüyor?\" diye soruyor. Ne yaparsın?",
+    "en": "Your friends keep asking \"How does that even work?\" What do you do?",
+    "options_tr": [
+     "Gülüp geçerim",
+     "Uzun uzun anlatırım",
+     "Konuyu değiştiririm",
+     "\"Gayet iyi\" deyip bir fotoğrafımızı gösteririm"
+    ],
+    "options_en": [
+     "Laugh it off",
+     "Explain at length",
+     "Change the subject",
+     "Say \"really well\" and show them a photo of us"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_06",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Arama saatiniz geldi ama ikinizin de enerjisi düşük. Ne yaparsın?",
+    "en": "It is call time, but both of you have little energy. What do you do?",
+    "options_tr": [
+     "Kısa bir sesli mesaj öneririm",
+     "Yarın için bir saat seçerim",
+     "Kısa ve sakin bir arama yaparım"
+    ],
+    "options_en": [
+     "Suggest short voice messages",
+     "Choose a time tomorrow",
+     "Open a short quiet call"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_07",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Ziyaret biletleri beklediğinizden pahalı. Ne yaparsın?",
+    "en": "Visit tickets cost more than expected. What do you do?",
+    "options_tr": [
+     "Tarihi değiştiririm",
+     "Yolu ve süreyi karşılaştırırım",
+     "Birlikte biraz para biriktirmeyi öneririm"
+    ],
+    "options_en": [
+     "Change the date",
+     "Compare route and duration",
+     "Save together for a while"
+    ]
+   },
+   {
+    "id": "wwyd_uzak_mesafe_08",
+    "tone": "light",
+    "format": "choice",
+    "tr": "Aynı dizide farklı bölümlere gelmişsiniz. Ne yaparsın?",
+    "en": "You are on different episodes of the same series. What do you do?",
+    "options_tr": [
+     "Geri dönüp birlikte izlerim",
+     "Diğerinin yetişmesini beklerim",
+     "Başka bir film seçerim"
+    ],
+    "options_en": [
+     "Go back and watch together",
+     "Wait for the other to catch up",
+     "Choose another film"
+    ]
+   }
+  ]
+ },
+ "this_or_that/yakinlik": {
+  "have": 8,
+  "need": 2,
+  "existing": [
+   {
+    "id": "v108_yk_tot_01",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Bir akşam: mum ışığı mı, loş lamba mı?",
+    "en": "For an evening: candlelight or a dim lamp?",
+    "options_tr": [
+     "Mum ışığı",
+     "Loş lamba"
+    ],
+    "options_en": [
+     "Candlelight",
+     "A dim lamp"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_02",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Başlangıç: bir öpücük mü, uzun bir sarılma mı?",
+    "en": "A start: a kiss or a long hug?",
+    "options_tr": [
+     "Bir öpücük",
+     "Uzun bir sarılma"
+    ],
+    "options_en": [
+     "A kiss",
+     "A long hug"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_03",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "İstediğini söylemek mi, hissettirmek mi?",
+    "en": "Saying what you want, or letting it be felt?",
+    "options_tr": [
+     "Söylemek",
+     "Hissettirmek"
+    ],
+    "options_en": [
+     "Saying it",
+     "Letting it be felt"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_04",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Yavaş bir müzik mi, sessizlik mi?",
+    "en": "Slow music or silence?",
+    "options_tr": [
+     "Yavaş müzik",
+     "Sessizlik"
+    ],
+    "options_en": [
+     "Slow music",
+     "Silence"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_05",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Sabahın erken saatleri mi, gecenin geç saatleri mi?",
+    "en": "Early morning or late at night?",
+    "options_tr": [
+     "Sabah erken",
+     "Gece geç"
+    ],
+    "options_en": [
+     "Early morning",
+     "Late at night"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_06",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Önceden konuşup planlamak mı, anın akışına bırakmak mı?",
+    "en": "Talking it over beforehand, or going with the moment?",
+    "options_tr": [
+     "Önceden konuşmak",
+     "Anın akışına bırakmak"
+    ],
+    "options_en": [
+     "Talk beforehand",
+     "Go with the moment"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_07",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Bir fısıltı mı, bir not mu?",
+    "en": "A whisper or a note?",
+    "options_tr": [
+     "Fısıltı",
+     "Not"
+    ],
+    "options_en": [
+     "A whisper",
+     "A note"
+    ]
+   },
+   {
+    "id": "v108_yk_tot_08",
+    "tone": "flirty",
+    "format": "binary",
+    "tr": "Evde baş başa bir akşam mı, bir otelde kaçamak mı?",
+    "en": "A quiet night in, or a hotel getaway?",
+    "options_tr": [
+     "Evde baş başa",
+     "Otelde kaçamak"
+    ],
+    "options_en": [
+     "A night in",
+     "A hotel getaway"
+    ]
+   }
+  ]
+ },
+ "who_more/aile": {
+  "have": 9,
+  "need": 1,
+  "existing": [
+   {
+    "id": "v108_who_aile_01",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz aile aramalarını daha çabuk geri döner?",
+    "en": "Which of us returns family calls faster?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_who_aile_02",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz aile toplantılarında daha çok konuşur?",
+    "en": "Which of us talks more at family gatherings?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_who_aile_04",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz aile büyüklerinin hikâyelerini daha çok dinlemeyi sever?",
+    "en": "Which of us enjoys listening to the older relatives' stories more?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "v108_who_aile_05",
+    "tone": "light",
+    "format": "who",
+    "tr": "Hangimiz bir aile yemeğinde sofrayı kurmaya daha çabuk el atar?",
+    "en": "Which of us jumps in faster to set the table at a family meal?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_aile_01",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz aile ziyaretinde eski fotoğraf albümünü açtırır?",
+    "en": "Which of us asks to see old photo albums on a family visit?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_aile_02",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz aile sofrasından bir tarif öğrenerek döner?",
+    "en": "Which of us comes home from a family meal with a new recipe?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_aile_03",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz aile ziyaretine giderken kapıda unutulan şeyi hatırlar?",
+    "en": "Which of us remembers the thing left at the door on a family visit?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_aile_04",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz aile sohbetindeki eski bir hikâyenin sonunu bilir?",
+    "en": "Which of us knows the ending of an old family story?",
+    "options_tr": [],
+    "options_en": []
+   },
+   {
+    "id": "who_aile_05",
+    "tone": "deep",
+    "format": "who",
+    "tr": "Hangimiz ziyaretten çıkarken vedalaşmayı uzatır?",
+    "en": "Which of us takes longer saying goodbye after a visit?",
+    "options_tr": [],
+    "options_en": []
+   }
+  ]
+ }
+}

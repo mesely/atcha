@@ -129,7 +129,7 @@ class _RevealCeremonyState extends State<RevealCeremony>
           _span(t, 0.78, 1),
         );
 
-        // When the two circles meet, a bloom of candle light opens behind
+        // When the two circles meet, a bloom of soft light opens behind
         // them and settles: the one moment of ceremony.
         final bloom = math.sin(math.pi * _span(t, 0.05, 0.75));
         final motif = Center(
@@ -151,8 +151,8 @@ class _RevealCeremonyState extends State<RevealCeremony>
                 gradient: RadialGradient(
                   radius: 0.62,
                   colors: [
-                    AtchaPigments.goldLeaf.withValues(alpha: 0.34),
-                    AtchaPigments.goldLeaf.withValues(alpha: 0),
+                    AtchaPigments.pearlRose.withValues(alpha: 0.36),
+                    AtchaPigments.pearlRose.withValues(alpha: 0),
                   ],
                 ),
               ),

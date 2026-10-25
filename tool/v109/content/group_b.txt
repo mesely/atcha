@@ -1,0 +1,343 @@
+// 1.0.9 — thin combinations, group B
+
+# v109_kk_dugun_nisan_01 dugun_nisan kac_kalp
+tr: Davetli listesini birlikte, kimseyi kırmadan hazırlayabiliriz.
+en: We can put together the guest list without hurting anyone.
+es: Podemos preparar juntos la lista de invitados sin herir a nadie.
+pt-BR: A gente consegue montar a lista de convidados junto, sem magoar ninguém.
+de: Wir können die Gästeliste gemeinsam erstellen, ohne jemanden zu verletzen.
+fr: Nous pouvons établir la liste des invités ensemble sans froisser personne.
+uk: Ми можемо разом скласти список гостей, нікого не образивши.
+
+# v109_kk_dugun_nisan_02 dugun_nisan kac_kalp
+tr: Nişan ya da düğün için bir bütçe sınırını baştan konuşmak şart.
+en: Talking about a budget limit for the engagement or wedding from the start is a must.
+es: Hablar desde el principio de un límite de presupuesto para el compromiso o la boda es imprescindible.
+pt-BR: Conversar desde o início sobre um limite de orçamento para o noivado ou casamento é essencial.
+de: Ein Budgetlimit für Verlobung oder Hochzeit gleich zu Beginn zu besprechen, ist ein Muss.
+fr: Parler dès le départ d’un budget maximum pour les fiançailles ou le mariage est indispensable.
+uk: Обговорити межу бюджету на заручини чи весілля з самого початку — обов’язково.
+
+# v109_kk_dugun_nisan_03 dugun_nisan kac_kalp
+tr: Düğün gününden çok, düğünden sonraki hayatımıza odaklanmak istiyorum.
+en: I'd rather focus on our life after the wedding than on the wedding day itself.
+es: Prefiero centrarme en nuestra vida después de la boda que en el día de la boda.
+pt-BR: Prefiro focar na nossa vida depois do casamento do que no dia do casamento.
+de: Mir ist unser Leben nach der Hochzeit wichtiger als der Hochzeitstag selbst.
+fr: Je préfère me concentrer sur notre vie après le mariage plutôt que sur le jour du mariage.
+uk: Мені важливіше наше життя після весілля, ніж сам день весілля.
+
+# v109_kk_dugun_nisan_04 dugun_nisan kac_kalp
+tr: Düğünde ikimizin de kendi hayalinden bir şey olması gerekir.
+en: The wedding should include something from each of our own dreams.
+es: La boda debería incluir algo del sueño de cada uno.
+pt-BR: O casamento deveria ter algo do sonho de cada um de nós.
+de: Bei der Hochzeit sollte etwas aus dem Traum von uns beiden vorkommen.
+fr: Le mariage devrait contenir quelque chose du rêve de chacun de nous.
+uk: На весіллі має бути щось із власної мрії кожного з нас.
+
+# v109_kk_dugun_nisan_05 dugun_nisan kac_kalp
+tr: Düğün hazırlıkları sırasında birbirimize sabır göstereceğimize eminim.
+en: I'm sure we'll be patient with each other during the wedding preparations.
+es: Estoy seguro de que tendremos paciencia el uno con el otro durante los preparativos de la boda.
+pt-BR: Tenho certeza de que a gente vai ter paciência um com o outro durante os preparativos do casamento.
+de: Ich bin sicher, dass wir bei den Hochzeitsvorbereitungen geduldig miteinander sind.
+fr: Je suis sûr(e) que nous serons patients l’un avec l’autre pendant les préparatifs du mariage.
+uk: Я певен(-на), що ми будемо терплячі одне до одного під час підготовки до весілля.
+
+# v109_wwyd_yakinlik_01 yakinlik what_would_you_do tone=flirty risk=R1
+tr: Partnerin bir yakınlık anında biraz çekingen görünüyor. Ne yaparsın? // Durup nasıl hissettiğini sorarım // Temposunu yavaşlatırım // Sarılıp sadece yanında kalırım // Daha sonra konuşmayı öneririm
+en: Your partner seems a little hesitant in a moment of closeness. What do you do? // Pause and ask how they feel // Slow the pace // Hold them and simply stay close // Suggest talking later
+es: Tu pareja parece algo reservada en un momento de cercanía. ¿Qué haces? // Paro y le pregunto cómo se siente // Bajo el ritmo // La abrazo y me quedo a su lado sin más // Propongo hablar más tarde
+pt-BR: Seu parceiro parece meio reservado num momento de proximidade. O que você faz? // Paro e pergunto como ele se sente // Diminuo o ritmo // Abraço e fico ali, só ao lado // Sugiro conversar depois
+de: Dein Partner wirkt in einem Moment der Nähe etwas zurückhaltend. Was tust du? // Ich halte inne und frage, wie er sich fühlt // Ich werde langsamer // Ich nehme ihn in den Arm und bleibe einfach da // Ich schlage vor, später zu reden
+fr: Ton partenaire semble un peu réservé dans un moment de proximité. Que fais-tu ? // Je m’arrête et je demande comment il se sent // Je ralentis le rythme // Je le prends dans mes bras et je reste simplement là // Je propose d’en parler plus tard
+uk: Твій партнер здається трохи стриманим у момент близькості. Що ти зробиш? // Зупинюся й запитаю, як він почувається // Сповільню темп // Обійму й просто побуду поруч // Запропоную поговорити пізніше
+
+# v109_wwyd_yakinlik_02 yakinlik what_would_you_do tone=flirty risk=R1
+tr: Partnerin bir akşam yakınlığa hazır değil ama sen biraz kırıldın. Ne yaparsın? // Duygumu sakin bir dille söylerim // Kırgınlığı biraz taşıyıp sonra konuşurum // Anlayışla sarılırım // Kendime biraz zaman tanırım
+en: Your partner isn't up for closeness one evening and you feel a bit hurt. What do you do? // Say how I feel in a calm way // Carry the hurt a while and talk later // Hug them with understanding // Give myself a little time
+es: Tu pareja no está para cercanía una noche y tú te sientes algo dolido. ¿Qué haces? // Digo lo que siento con calma // Guardo el dolor un rato y hablo después // La abrazo con comprensión // Me doy un poco de tiempo
+pt-BR: Seu parceiro não está a fim de proximidade numa noite e você fica um pouco magoado. O que você faz? // Digo o que sinto com calma // Guardo a mágoa um tempo e converso depois // Abraço com compreensão // Me dou um tempo
+de: Dein Partner ist an einem Abend nicht bereit für Nähe, und du bist ein bisschen gekränkt. Was tust du? // Ich sage ruhig, wie es mir geht // Ich trage die Kränkung eine Weile und spreche später // Ich umarme ihn verständnisvoll // Ich gebe mir etwas Zeit
+fr: Ton partenaire n’est pas prêt pour la proximité un soir et tu te sens un peu blessé(e). Que fais-tu ? // Je dis calmement ce que je ressens // Je garde ma peine un moment puis j’en parle // Je le prends dans mes bras avec compréhension // Je me laisse un peu de temps
+uk: Одного вечора партнер не готовий до близькості, а ти трохи засмучений(-а). Що ти зробиш? // Спокійно скажу, що відчуваю // Потримаю образу трохи, а потім поговорю // З розумінням обійму // Дам собі трохи часу
+
+# v109_wwyd_yakinlik_03 yakinlik what_would_you_do tone=flirty risk=R1
+tr: Partnerin, yakınlıkta nelerden hoşlandığını sormanı istiyor. Ne yaparsın? // Merakla dinler, sorarım // Önce kendi isteklerimi anlatırım // Bir not bırakıp cevabını beklerim // Rahat bir an kollarım
+en: Your partner would like you to ask what they enjoy in closeness. What do you do? // Ask with curiosity and listen // Share my own wishes first // Leave a note and wait for their answer // Wait for a relaxed moment
+es: Tu pareja quiere que le preguntes qué le gusta en la intimidad. ¿Qué haces? // Pregunto con curiosidad y escucho // Primero cuento lo que yo deseo // Dejo una nota y espero su respuesta // Espero un momento relajado
+pt-BR: Seu parceiro quer que você pergunte do que ele gosta na intimidade. O que você faz? // Pergunto com curiosidade e escuto // Conto primeiro os meus desejos // Deixo um bilhete e espero a resposta // Espero um momento tranquilo
+de: Dein Partner wünscht sich, dass du fragst, was ihm bei Nähe gefällt. Was tust du? // Ich frage neugierig und höre zu // Ich erzähle zuerst von meinen Wünschen // Ich hinterlasse einen Zettel und warte auf die Antwort // Ich warte auf einen entspannten Moment
+fr: Ton partenaire aimerait que tu lui demandes ce qu’il aime dans l’intimité. Que fais-tu ? // Je demande avec curiosité et j’écoute // Je parle d’abord de mes propres envies // Je laisse un mot et j’attends sa réponse // J’attends un moment détendu
+uk: Партнер хоче, щоб ти запитав, що йому подобається в близькості. Що ти зробиш? // З цікавістю запитаю й вислухаю // Спершу розкажу про власні бажання // Залишу записку й почекаю на відповідь // Дочекаюся спокійної миті
+
+# v109_wwyd_yakinlik_04 yakinlik what_would_you_do tone=flirty risk=R1
+tr: Uzun süredir yakın olamadınız ve aranızda bir mesafe hissediyorsun. Ne yaparsın? // Küçük jestlerle başlarım // Bunu açıkça konuşurum // Baş başa bir akşam planlarım // Bir süre sabırla beklerim
+en: You haven't been close for a long while and you feel some distance. What do you do? // Start with small gestures // Talk about it openly // Plan an evening just the two of us // Wait patiently for a while
+es: Hace mucho que no estáis cerca y notas una distancia entre vosotros. ¿Qué haces? // Empiezo con pequeños gestos // Lo hablo abiertamente // Planeo una noche solo para los dos // Espero un tiempo con paciencia
+pt-BR: Vocês não ficam próximos há bastante tempo e você sente uma distância entre vocês. O que você faz? // Começo com pequenos gestos // Converso sobre isso abertamente // Planejo uma noite só nossa // Espero um tempo com paciência
+de: Ihr hattet lange keine Nähe, und du spürst eine Distanz zwischen euch. Was tust du? // Ich beginne mit kleinen Gesten // Ich spreche offen darüber // Ich plane einen Abend nur für uns // Ich warte eine Weile geduldig ab
+fr: Cela fait longtemps que vous n’avez pas été proches et tu sens une distance entre vous. Que fais-tu ? // Je commence par de petits gestes // J’en parle ouvertement // Je prévois une soirée rien que pour nous // J’attends un moment avec patience
+uk: Ви давно не були близькими, і ти відчуваєш між вами дистанцію. Що ти зробиш? // Почну з маленьких жестів // Відверто поговорю про це // Запланую вечір лише для нас двох // Деякий час терпляче почекаю
+
+# v109_wwyd_yakinlik_05 yakinlik what_would_you_do tone=flirty risk=R1
+tr: Partnerinin sana söylediği bir sınır, senin isteğinle çakışıyor. Ne yaparsın? // Sınırına saygı duyar, başka bir yol ararım // Beklentimi nazikçe anlatırım // Birlikte orta bir yer buluruz // Bir süre ara verip sonra konuşuruz
+en: A boundary your partner told you clashes with something you want. What do you do? // Respect it and look for another way // Gently explain what I was hoping for // Find a middle ground together // Take a break and talk later
+es: Un límite que te ha dicho tu pareja choca con lo que tú deseas. ¿Qué haces? // Lo respeto y busco otro camino // Explico con delicadeza lo que esperaba // Buscamos un punto medio juntos // Hacemos una pausa y hablamos después
+pt-BR: Um limite que seu parceiro te disse conflita com o que você quer. O que você faz? // Respeito e procuro outro caminho // Explico com delicadeza o que eu esperava // A gente encontra um meio-termo junto // Fazemos uma pausa e conversamos depois
+de: Eine Grenze, die dein Partner dir genannt hat, steht im Widerspruch zu dem, was du dir wünschst. Was tust du? // Ich respektiere sie und suche einen anderen Weg // Ich erkläre behutsam, was ich mir erhofft hatte // Wir finden gemeinsam einen Mittelweg // Wir machen eine Pause und sprechen später
+fr: Une limite que ton partenaire t’a confiée entre en conflit avec ce que tu souhaites. Que fais-tu ? // Je la respecte et je cherche une autre voie // J’explique doucement ce que j’espérais // Nous trouvons ensemble un compromis // Nous faisons une pause et nous en reparlons
+uk: Межа, яку назвав партнер, суперечить тому, чого хочеш ти. Що ти зробиш? // Поважатиму її й пошукаю інший шлях // М’яко поясню, на що розраховував(-ла) // Разом знайдемо середину // Зробимо паузу й поговоримо пізніше
+
+# v109_kk_gelenek_degerler_01 gelenek_degerler kac_kalp
+tr: Geleneklerimizden bazılarını birlikte yeniden yorumlayabiliriz.
+en: We can reinterpret some of our traditions together.
+es: Podemos reinterpretar juntos algunas de nuestras tradiciones.
+pt-BR: A gente pode reinterpretar juntos algumas das nossas tradições.
+de: Einige unserer Traditionen können wir gemeinsam neu deuten.
+fr: Nous pouvons réinterpréter ensemble certaines de nos traditions.
+uk: Ми можемо разом по-новому осмислити деякі наші традиції.
+
+# v109_kk_gelenek_degerler_02 gelenek_degerler kac_kalp
+tr: Bayramlarımızı ve özel günlerimizi birbirimize anlatmak hoşuma gider.
+en: I enjoy telling each other about our holidays and special days.
+es: Me gusta contarnos cómo vivimos nuestras fiestas y días especiales.
+pt-BR: Eu gosto de contar um pro outro como vivemos nossos feriados e datas especiais.
+de: Ich erzähle gern von unseren Festen und besonderen Tagen und höre zu, wie es beim anderen war.
+fr: J’aime que nous nous racontions nos fêtes et nos jours spéciaux.
+uk: Мені подобається розповідати одне одному про наші свята й особливі дні.
+
+# v109_kk_gelenek_degerler_03 gelenek_degerler kac_kalp
+tr: Aile büyüklerinin tavsiyelerini dinlerim ama kararı kendimiz veririz.
+en: I listen to the advice of elders, but the decision is ours.
+es: Escucho los consejos de los mayores, pero la decisión la tomamos nosotros.
+pt-BR: Escuto o conselho dos mais velhos, mas a decisão é nossa.
+de: Ich höre auf den Rat der Älteren, aber die Entscheidung treffen wir selbst.
+fr: J’écoute les conseils des aînés, mais la décision nous appartient.
+uk: Я прислухаюся до порад старших, але рішення ухвалюємо ми самі.
+
+# v109_kk_gelenek_degerler_04 gelenek_degerler kac_kalp
+tr: Birbirimizin değerlerine saygı göstermek, aynı değerlere sahip olmaktan daha önemli.
+en: Respecting each other's values matters more than sharing the same ones.
+es: Respetar los valores del otro importa más que compartir los mismos.
+pt-BR: Respeitar os valores um do outro importa mais do que ter os mesmos valores.
+de: Die Werte des anderen zu respektieren ist wichtiger, als dieselben zu haben.
+fr: Respecter les valeurs de l’autre compte plus que d’avoir les mêmes.
+uk: Поважати цінності одне одного важливіше, ніж мати однакові.
+
+# v109_sr_para_hayat_01 para_hayat sirala tone=deep
+tr: Bir birikim hedefimiz olsa önce hangisi için biriktirmek isterim? // Bir ev için // Bir tatil için // Acil durum fonu için // Birlikte yaşayacağımız bir deneyim için
+en: If we had a savings goal, which would I want to save for first? // A home // A holiday // An emergency fund // An experience we share
+es: Si tuviéramos una meta de ahorro, ¿para cuál querría ahorrar primero? // Una casa // Unas vacaciones // Un fondo de emergencia // Una experiencia que vivamos juntos
+pt-BR: Se a gente tivesse uma meta de economia, pelo que eu quereria juntar primeiro? // Uma casa // Uma viagem // Uma reserva de emergência // Uma experiência que vamos viver juntos
+de: Wenn wir ein Sparziel hätten, wofür würde ich zuerst sparen wollen? // Ein Zuhause // Einen Urlaub // Eine Notfallreserve // Ein Erlebnis, das wir teilen
+fr: Si nous avions un objectif d’épargne, pour quoi voudrais-je épargner d’abord ? // Un logement // Des vacances // Un fonds d’urgence // Une expérience à vivre ensemble
+uk: Якби в нас була ціль для накопичень, на що б я хотів(-ла) відкладати насамперед? // Дім // Відпустка // Фонд на непередбачені випадки // Досвід, який ми переживемо разом
+
+# v109_sr_para_hayat_02 para_hayat sirala tone=deep
+tr: Aylık harcamalarımızı hangi yolla takip etmek isterim? // Ortak bir tablo // Bir uygulama // Ay sonu bir sohbet // Kabaca aklımızda tutarak
+en: How would I like us to keep track of our monthly spending? // A shared spreadsheet // An app // A chat at the end of the month // Roughly, in our heads
+es: ¿Cómo me gustaría que controláramos los gastos del mes? // Una hoja compartida // Una aplicación // Una charla a fin de mes // Más o menos de memoria
+pt-BR: Como eu gostaria que a gente acompanhasse os gastos do mês? // Uma planilha compartilhada // Um aplicativo // Uma conversa no fim do mês // Mais ou menos de cabeça
+de: Wie möchte ich, dass wir unsere Monatsausgaben im Blick behalten? // Eine gemeinsame Tabelle // Eine App // Ein Gespräch am Monatsende // Ungefähr im Kopf
+fr: Comment aimerais-je que nous suivions nos dépenses du mois ? // Un tableau partagé // Une application // Une discussion en fin de mois // Plus ou moins de tête
+uk: Як я хотів(-ла) б стежити за нашими щомісячними витратами? // Спільна таблиця // Застосунок // Розмова наприкінці місяця // Приблизно, по пам’яті
+
+# v109_sr_para_hayat_03 para_hayat sirala tone=deep
+tr: Bir ev işi için dışarıdan destek alsak hangisini seçerim? // Temizlik // Yemek // Çamaşır // Ufak tamirat
+en: If we paid for help with one household task, which would I choose? // Cleaning // Cooking // Laundry // Small repairs
+es: Si pagáramos ayuda para una tarea de la casa, ¿cuál elegiría? // Limpieza // Cocina // Colada // Pequeñas reparaciones
+pt-BR: Se a gente contratasse ajuda pra uma tarefa de casa, qual eu escolheria? // Limpeza // Comida // Roupa // Pequenos reparos
+de: Wenn wir uns bei einer Hausarbeit bezahlte Hilfe holen würden, welche würde ich wählen? // Putzen // Kochen // Wäsche // Kleine Reparaturen
+fr: Si nous payions de l’aide pour une tâche ménagère, laquelle choisirais-je ? // Le ménage // La cuisine // Le linge // Les petites réparations
+uk: Якби ми наймали допомогу з одного домашнього діла, яке б я обрав(-ла)? // Прибирання // Готування // Прання // Дрібний ремонт
+
+# v109_sr_para_hayat_04 para_hayat sirala tone=deep
+tr: Para konusunda ilişkimize en çok güven veren şey hangisi? // Her şeyi açıkça konuşmak // Ortak birikimimizin olması // Birbirimizin harcamasına karışmamak // Önemli kararları birlikte vermek
+en: What gives our relationship the most confidence about money? // Talking openly about everything // Having shared savings // Not interfering with each other's spending // Making big decisions together
+es: ¿Qué nos da más confianza como pareja en cuestiones de dinero? // Hablarlo todo con claridad // Tener ahorros en común // No meternos en los gastos del otro // Tomar juntos las decisiones importantes
+pt-BR: O que mais traz confiança pra nossa relação quando o assunto é dinheiro? // Conversar tudo com clareza // Ter uma reserva em comum // Não se meter nos gastos do outro // Tomar as decisões importantes juntos
+de: Was gibt unserer Beziehung beim Thema Geld am meisten Vertrauen? // Über alles offen zu sprechen // Gemeinsame Ersparnisse zu haben // Sich nicht in die Ausgaben des anderen einzumischen // Wichtige Entscheidungen zusammen zu treffen
+fr: Qu’est-ce qui nous donne le plus confiance en matière d’argent ? // Tout se dire ouvertement // Avoir une épargne commune // Ne pas se mêler des dépenses de l’autre // Prendre ensemble les décisions importantes
+uk: Що найбільше додає довіри в наших стосунках щодо грошей? // Відверто говорити про все // Мати спільні заощадження // Не втручатися у витрати одне одного // Ухвалювати важливі рішення разом
+
+# v109_rg_yakinlik_01 yakinlik red_green tone=flirty risk=R1
+tr: Partnerinin "bugün yorgunum" sözünü kişisel almak.
+en: Taking your partner's "I'm tired today" personally.
+es: Tomarse como algo personal el «hoy estoy cansado» de tu pareja.
+pt-BR: Levar para o lado pessoal o “hoje estou cansado” do parceiro.
+de: Das „Ich bin heute müde“ des Partners persönlich zu nehmen.
+fr: Prendre personnellement le « je suis fatigué(e) aujourd’hui » de son partenaire.
+uk: Сприймати «сьогодні я втомлений(-а)» партнера на свій рахунок.
+
+# v109_rg_yakinlik_02 yakinlik red_green tone=flirty risk=R1
+tr: Yakınlıktan sonra partnerine teşekkür edip ne kadar iyi geldiğini söylemek.
+en: Thanking your partner afterwards and saying how good it felt.
+es: Dar las gracias a tu pareja después y decirle lo bien que te sentó.
+pt-BR: Agradecer ao parceiro depois e dizer como foi bom.
+de: Dem Partner danach zu danken und zu sagen, wie gut es getan hat.
+fr: Remercier son partenaire ensuite et lui dire combien cela a fait du bien.
+uk: Подякувати партнерові після цього й сказати, як це було приємно.
+
+# v109_rg_yakinlik_03 yakinlik red_green tone=flirty risk=R1
+tr: Yakınlığı barışmak ya da bir şeyi telafi etmek için koz olarak kullanmak.
+en: Using closeness as a bargaining chip to make up or to compensate for something.
+es: Usar la cercanía como moneda de cambio para reconciliarse o compensar algo.
+pt-BR: Usar a proximidade como moeda de troca pra fazer as pazes ou compensar algo.
+de: Nähe als Druckmittel zu benutzen, um sich zu versöhnen oder etwas auszugleichen.
+fr: Utiliser la proximité comme monnaie d’échange pour se réconcilier ou compenser quelque chose.
+uk: Використовувати близькість як розмінну монету, щоб помиритися чи щось компенсувати.
+
+# v109_rg_yakinlik_04 yakinlik red_green tone=flirty risk=R1
+tr: Yakın olamadığınız dönemlerde bile sarılmaya, dokunmaya devam etmek.
+en: Keeping up hugs and touch even in stretches when you aren't close.
+es: Seguir con abrazos y caricias incluso en épocas en que no hay mucha cercanía.
+pt-BR: Continuar com abraços e carinho mesmo em fases em que vocês não estão tão próximos.
+de: Auch in Phasen ohne viel Nähe weiter zu umarmen und zu berühren.
+fr: Continuer à se serrer dans les bras et à se toucher même quand on traverse une période moins proche.
+uk: Продовжувати обійматися й торкатися навіть у періоди, коли ви не дуже близькі.
+
+# v109_who_sosyal_hayat_01 sosyal_hayat who_more
+tr: Hangimiz bir buluşmada fotoğraf çekmeyi daha çok ister?
+en: Which of us wants to take more photos at a get-together?
+es: ¿Quién de los dos quiere sacar más fotos en una reunión?
+pt-BR: Quem de nós quer tirar mais fotos num encontro?
+de: Wer von uns macht bei einem Treffen lieber Fotos?
+fr: Lequel de nous veut le plus prendre des photos lors d’une soirée entre amis ?
+uk: Хто з нас більше хоче фотографувати на зустрічах?
+
+# v109_who_sosyal_hayat_02 sosyal_hayat who_more
+tr: Hangimiz tanımadığı bir kalabalıkta daha çabuk sessiz bir köşe bulur?
+en: Which of us finds a quiet corner faster in a crowd of strangers?
+es: ¿Quién de los dos encuentra antes un rincón tranquilo entre desconocidos?
+pt-BR: Quem de nós acha mais rápido um cantinho tranquilo no meio de desconhecidos?
+de: Wer von uns findet in einer Menge Fremder schneller eine ruhige Ecke?
+fr: Lequel de nous trouve le plus vite un coin tranquille au milieu d’inconnus ?
+uk: Хто з нас швидше знаходить тихий куточок серед незнайомих людей?
+
+# v109_who_sosyal_hayat_03 sosyal_hayat who_more
+tr: Hangimiz arkadaşlarını birbirine tanıştırmayı daha çok sever?
+en: Which of us likes introducing friends to each other more?
+es: ¿A quién de los dos le gusta más presentar a sus amigos entre sí?
+pt-BR: Quem de nós gosta mais de apresentar os amigos uns aos outros?
+de: Wer von uns macht lieber Freunde miteinander bekannt?
+fr: Lequel de nous aime le plus présenter ses amis les uns aux autres ?
+uk: Хто з нас більше любить знайомити друзів між собою?
+
+# v109_who_anilar_01 anilar who_more
+tr: Hangimiz ilk buluşmamızdaki bir ayrıntıyı daha net hatırlar?
+en: Which of us remembers a detail from our first date more clearly?
+es: ¿Quién de los dos recuerda con más claridad un detalle de nuestra primera cita?
+pt-BR: Quem de nós lembra com mais clareza de um detalhe do nosso primeiro encontro?
+de: Wer von uns erinnert sich klarer an ein Detail von unserem ersten Date?
+fr: Lequel de nous se souvient le plus nettement d’un détail de notre premier rendez-vous ?
+uk: Хто з нас чіткіше пам’ятає якусь деталь нашого першого побачення?
+
+# v109_who_anilar_02 anilar who_more
+tr: Hangimiz eski bir şarkıyı duyunca hemen o güne geri döner?
+en: Which of us is taken straight back to a day when they hear an old song?
+es: ¿Quién de los dos vuelve enseguida a aquel día al oír una canción antigua?
+pt-BR: Quem de nós volta na hora pra aquele dia quando ouve uma música antiga?
+de: Wer von uns ist beim Hören eines alten Lieds sofort wieder an jenem Tag?
+fr: Lequel de nous retourne aussitôt à ce jour en entendant une vieille chanson ?
+uk: Хто з нас одразу повертається в той день, почувши стару пісню?
+
+# v109_who_derin_01 derin who_more
+tr: Hangimiz bir karar vermeden önce daha çok içine döner?
+en: Which of us turns inward more before making a decision?
+es: ¿Quién de los dos se toma más tiempo para sí antes de decidir?
+pt-BR: Quem de nós se recolhe mais pra pensar antes de decidir?
+de: Wer von uns zieht sich vor einer Entscheidung mehr in sich zurück?
+fr: Lequel de nous se replie davantage sur lui-même avant de décider ?
+uk: Хто з нас більше заглиблюється в себе, перш ніж ухвалити рішення?
+
+# v109_who_derin_02 derin who_more
+tr: Hangimiz hayatın anlamı gibi büyük sorulara daha çok takılır?
+en: Which of us gets caught up in big questions about the meaning of life more?
+es: ¿Quién de los dos se queda más enganchado a las grandes preguntas sobre el sentido de la vida?
+pt-BR: Quem de nós se prende mais às grandes perguntas sobre o sentido da vida?
+de: Wer von uns beschäftigt sich mehr mit großen Fragen wie dem Sinn des Lebens?
+fr: Lequel de nous se laisse davantage happer par les grandes questions sur le sens de la vie ?
+uk: Кого з нас більше захоплюють великі питання про сенс життя?
+
+# v109_wwyd_iletisim_01 iletisim what_would_you_do tone=deep
+tr: Partnerinin mesajına cevabı geciktirdin ve o biraz endişelendi. Ne yaparsın? // Hemen özür dilerim // Neden geciktiğimi anlatırım // Şakayla durumu yumuşatırım // Bir dahaki sefere kısa bir not bırakırım
+en: You were slow to answer your partner's message and they got a little worried. What do you do? // Apologise right away // Explain why I was late // Soften it with a joke // Leave a short note next time
+es: Tardaste en contestar el mensaje de tu pareja y se preocupó un poco. ¿Qué haces? // Pido perdón enseguida // Explico por qué tardé // Lo suavizo con una broma // La próxima vez dejo una nota breve
+pt-BR: Você demorou a responder a mensagem do seu parceiro e ele ficou um pouco preocupado. O que você faz? // Peço desculpas na hora // Explico por que demorei // Suavizo com uma piada // Da próxima vez deixo um recadinho
+de: Du hast die Nachricht deines Partners spät beantwortet, und er hat sich ein wenig Sorgen gemacht. Was tust du? // Ich entschuldige mich sofort // Ich erkläre, warum es gedauert hat // Ich entschärfe es mit einem Scherz // Beim nächsten Mal hinterlasse ich eine kurze Notiz
+fr: Tu as tardé à répondre au message de ton partenaire et il s’est un peu inquiété. Que fais-tu ? // Je m’excuse tout de suite // J’explique pourquoi j’ai tardé // J’adoucis avec une blague // La prochaine fois, je laisse un petit mot
+uk: Ти довго не відповідав(-ла) на повідомлення партнера, і він трохи хвилювався. Що ти зробиш? // Одразу перепрошу // Поясню, чому затримався(-лася) // Пом’якшу жартом // Наступного разу залишу коротку записку
+
+# v109_wwyd_iletisim_02 iletisim what_would_you_do tone=deep
+tr: Partnerinin sana teşekkür etmeyi unutuyor gibi hissediyorsun. Ne yaparsın? // Nazikçe bunu konuşurum // Teşekkürü ben örnek olarak daha çok söylerim // Küçük bir şakayla fark ettiririm // Önemsememeye çalışırım
+en: You feel like your partner forgets to thank you. What do you do? // Talk about it gently // Lead by example and thank them more // Hint at it with a small joke // Try not to mind
+es: Sientes que tu pareja se olvida de darte las gracias. ¿Qué haces? // Lo hablo con delicadeza // Predico con el ejemplo y doy yo más las gracias // Lo hago notar con una pequeña broma // Intento no darle importancia
+pt-BR: Você sente que seu parceiro esquece de te agradecer. O que você faz? // Converso sobre isso com delicadeza // Dou o exemplo e agradeço mais // Faço perceber com uma piadinha // Tento não ligar
+de: Du hast das Gefühl, dein Partner vergisst, dir zu danken. Was tust du? // Ich spreche es behutsam an // Ich gehe mit gutem Beispiel voran und bedanke mich öfter // Ich mache es mit einem kleinen Scherz bemerkbar // Ich versuche, es nicht so wichtig zu nehmen
+fr: Tu as l’impression que ton partenaire oublie de te remercier. Que fais-tu ? // J’en parle avec douceur // Je donne l’exemple et je remercie davantage // Je le fais remarquer avec une petite blague // J’essaie de ne pas y prêter attention
+uk: Тобі здається, що партнер забуває дякувати тобі. Що ти зробиш? // М’яко поговорю про це // Подам приклад і сам(-а) частіше дякуватиму // Натякну невеликим жартом // Спробую не зважати
+
+# v109_rg_kayin_aile_01 kayin_aile red_green
+tr: Sevgilisinin ailesiyle ilgili bir sıkıntıyı önce sevgilisiyle konuşup birlikte yol aramak.
+en: Talking a problem with your partner's family through with your partner first and finding a way together.
+es: Hablar primero con tu pareja de un problema con su familia y buscar juntos una salida.
+pt-BR: Conversar primeiro com o parceiro sobre um problema com a família dele e procurar um caminho juntos.
+de: Ein Problem mit der Familie des Partners zuerst mit dem Partner zu besprechen und gemeinsam einen Weg zu suchen.
+fr: Parler d’abord à son partenaire d’un souci avec sa famille et chercher une solution ensemble.
+uk: Спершу обговорити з партнером проблему з його родиною і разом шукати вихід.
+
+# v109_rg_kayin_aile_02 kayin_aile red_green
+tr: Sevgilisinin ailesi hakkında her fırsatta olumsuz konuşmak.
+en: Speaking negatively about your partner's family at every chance.
+es: Hablar mal de la familia de tu pareja a la menor ocasión.
+pt-BR: Falar mal da família do parceiro a cada oportunidade.
+de: Bei jeder Gelegenheit negativ über die Familie des Partners zu reden.
+fr: Dire du mal de la famille de son partenaire à la moindre occasion.
+uk: Говорити погано про родину партнера за кожної нагоди.
+
+# v109_rg_para_hayat_01 para_hayat red_green
+tr: Ortak harcamalar için iki tarafın gelirine göre bir pay belirlemek.
+en: Setting each person's share of joint expenses according to what each earns.
+es: Fijar la parte de cada uno en los gastos comunes según lo que gana cada quien.
+pt-BR: Definir a parte de cada um nas despesas comuns de acordo com o que cada um ganha.
+de: Den Anteil an gemeinsamen Ausgaben nach dem Einkommen beider festzulegen.
+fr: Fixer la part de chacun dans les dépenses communes selon ce que chacun gagne.
+uk: Визначати частку кожного в спільних витратах залежно від доходу обох.
+
+# v109_rg_para_hayat_02 para_hayat red_green
+tr: Büyük bir taksitli alışverişi sevgilisine sormadan yapmak.
+en: Making a big purchase on instalments without asking your partner.
+es: Hacer una compra grande a plazos sin preguntarle a tu pareja.
+pt-BR: Fazer uma compra grande parcelada sem perguntar ao parceiro.
+de: Einen großen Ratenkauf zu tätigen, ohne den Partner zu fragen.
+fr: Faire un gros achat à crédit sans en parler à son partenaire.
+uk: Зробити велику покупку в розстрочку, не запитавши партнера.
+
+# v109_rg_sinirlar_01 sinirlar red_green
+tr: Sevgilinin yalnız kalmak istediği zamanı kişisel almadan saygıyla karşılamak.
+en: Respecting your partner's wish for time alone without taking it personally.
+es: Respetar el deseo de tu pareja de estar a solas sin tomarlo como algo personal.
+pt-BR: Respeitar o desejo do parceiro de ficar sozinho sem levar pro lado pessoal.
+de: Den Wunsch des Partners nach Zeit für sich zu respektieren, ohne es persönlich zu nehmen.
+fr: Respecter le besoin de son partenaire d’être seul(e) sans le prendre personnellement.
+uk: Поважати бажання партнера побути на самоті, не сприймаючи це на свій рахунок.
+
+# v109_rg_sinirlar_02 sinirlar red_green
+tr: Sevgilinin telefonu elinden bıraktığı an mesajlarına bakmak.
+en: Looking through your partner's messages the moment their phone is down.
+es: Mirar los mensajes de tu pareja en cuanto deja el móvil.
+pt-BR: Olhar as mensagens do parceiro assim que ele larga o celular.
+de: Die Nachrichten des Partners durchzusehen, sobald er sein Handy weglegt.
+fr: Lire les messages de son partenaire dès qu’il pose son téléphone.
+uk: Читати повідомлення партнера, щойно він відкладе телефон.
+
+# v109_who_aile_01 aile who_more
+tr: Hangimiz aile sofrasından en son kalkar?
+en: Which of us is last to leave the family table?
+es: ¿Quién de los dos es el último en levantarse de la mesa familiar?
+pt-BR: Quem de nós é o último a sair da mesa da família?
+de: Wer von uns steht als Letzter vom Familientisch auf?
+fr: Lequel de nous est le dernier à quitter la table de famille ?
+uk: Хто з нас останнім підводиться з-за родинного столу?

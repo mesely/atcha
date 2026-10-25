@@ -373,7 +373,7 @@ class LearnedTile extends StatelessWidget {
     final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    const radius = BorderRadius.all(Radius.circular(16));
+    const radius = BorderRadius.all(Radius.circular(5));
     final long = learned.text.length > 90;
     return AtchaPressable(
       key: ValueKey('learned-${learned.activityId}'),
@@ -388,7 +388,7 @@ class LearnedTile extends StatelessWidget {
       // One card holds the whole moment: the day, the question, then the
       // answer under a small "Cevap" label. Nothing hangs outside it.
       builder: (context, state) => AspectRatio(
-        aspectRatio: 0.62,
+        aspectRatio: 0.86,
         child: Container(
           padding: const EdgeInsets.all(AtchaSpace.md),
           decoration: BoxDecoration(
@@ -427,7 +427,7 @@ class LearnedTile extends StatelessWidget {
               Text(
                 learned.prompt.resolve(lang),
                 key: const ValueKey('learned-question'),
-                maxLines: 3,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: type.subhead.copyWith(
                   color: colors.textPrimary,
@@ -444,7 +444,7 @@ class LearnedTile extends StatelessWidget {
                 child: Text(
                   '“${learned.text}”',
                   key: const ValueKey('learned-answer'),
-                  maxLines: long ? 6 : 5,
+                  maxLines: long ? 4 : 3,
                   overflow: TextOverflow.ellipsis,
                   style: (long ? type.subhead : type.headline).copyWith(
                     color: colors.textPrimary,

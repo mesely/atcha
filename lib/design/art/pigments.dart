@@ -41,6 +41,25 @@ abstract final class AtchaPigments {
 
   /// Gold in shadow (the lower, duller edge of a frame).
   static const Color goldShade = Color(0xFF8E6A2C);
+
+  /// Blush pearl: the pink that lives in the edge of a pearl.
+  static const Color pearlRose = Color(0xFFEBBFC8);
+
+  /// Rose in shadow: the dull wine-pink of a frame's far edge.
+  static const Color roseShade = Color(0xFF8A4A5C);
+}
+
+/// The light on the edge of a frame, per world: ivory-white falling to blush
+/// on the dark world, white falling to dull rose on the light one. (Gold
+/// stays for Atcha+; frames are lit, not gilded.)
+abstract final class AtchaFrame {
+  static Color light({required bool dark}) => dark
+      ? AtchaPigments.leadWhite.withValues(alpha: 0.9)
+      : const Color(0xFFFFFFFF);
+
+  static Color shade({required bool dark}) => dark
+      ? AtchaPigments.pearlRose.withValues(alpha: 0.26)
+      : AtchaPigments.roseShade.withValues(alpha: 0.4);
 }
 
 /// How one pigment is painted as a sphere: a warm highlight that carries a

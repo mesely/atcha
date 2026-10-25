@@ -329,8 +329,12 @@ void main() {
         findsNothing,
         reason: 'no counts',
       );
-      expect(find.text('Haziran 2024'), findsOneWidget);
+      expect(find.text('2024'), findsOneWidget, reason: 'the year header');
       expect(find.text('İlk konserimiz'), findsOneWidget);
+      await expectLater(
+        find.byType(WidgetsApp).first,
+        matchesGoldenFile('goldens/memories_gallery.png'),
+      );
       // The albums row scrolls sideways; the archive scrolls down.
       await tester.scrollUntilVisible(
         find.text('Balkonda çay'),

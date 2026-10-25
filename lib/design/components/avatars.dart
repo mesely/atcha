@@ -162,12 +162,27 @@ class Avatar extends StatelessWidget {
       textScaler: TextScaler.noScaling,
     );
     if (image == null) return text;
-    return Image(
-      image: image!,
-      width: size,
-      height: size,
-      fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => Center(child: text),
+    // The initial stays until the photo is ready, then the photo fades in
+    // over it: never an empty circle while it loads.
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        text,
+        Image(
+          image: image!,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          frameBuilder: (context, child, frame, sync) => sync
+              ? child
+              : AnimatedOpacity(
+                  duration: const Duration(milliseconds: 180),
+                  opacity: frame == null ? 0 : 1,
+                  child: child,
+                ),
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }

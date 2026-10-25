@@ -87,13 +87,11 @@ class _TonightCardState extends ConsumerState<TonightCard> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            colors.champagneFill.withValues(
-              alpha: colors.isLight ? 0.35 : 0.16,
-            ),
+            colors.rose.withValues(alpha: colors.isLight ? 0.22 : 0.14),
             context.veil(0.04),
           ],
         ),
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
+        border: Border.all(color: colors.rose.withValues(alpha: 0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -311,7 +309,7 @@ class _TalkTopicActionState extends ConsumerState<TalkTopicAction> {
             icon: AtchaIcons.moon,
             text:
                 '${l10n.talkTonightTitle} · ${t.createdByMe ? l10n.talkTonightByMe : l10n.talkTonightByPartner(partner)}',
-            color: colors.champagne,
+            color: colors.rose,
           ),
         ),
         const SizedBox(width: AtchaSpace.sm),

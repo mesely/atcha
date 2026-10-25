@@ -1,8 +1,8 @@
+import 'package:atcha/features/memories/data/stored_photo_image.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/avatar_providers.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:atcha/features/settings/data/avatar_repository.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,20 +38,12 @@ void main() {
     final partner = container.listen(partnerAvatarImageProvider, (_, _) {});
     addTearDown(mine.close);
     addTearDown(partner.close);
-    await container.read(avatarUrlProvider('actual-me/photo1234.jpg').future);
-    await container.read(
-      avatarUrlProvider('actual-partner/photo5678.jpg').future,
-    );
-    final own = container.read(myAvatarImageProvider)! as ResizeImage;
-    final other = container.read(partnerAvatarImageProvider)! as ResizeImage;
-    expect(
-      (own.imageProvider as NetworkImage).url,
-      contains('actual-me/photo1234.jpg'),
-    );
-    expect(
-      (other.imageProvider as NetworkImage).url,
-      contains('actual-partner/photo5678.jpg'),
-    );
+    // Found by path (no signed link needed to name the image).
+    final own = container.read(myAvatarImageProvider)! as StoredPhotoImage;
+    final other =
+        container.read(partnerAvatarImageProvider)! as StoredPhotoImage;
+    expect(own.path, 'actual-me/photo1234.jpg');
+    expect(other.path, 'actual-partner/photo5678.jpg');
     expect(own, isNot(other));
     expect(container.read(avatarImageProvider(null)), isNull);
     expect(container.read(avatarImageProvider('')), isNull);

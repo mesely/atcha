@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../design/design.dart';
+import '../../memories/data/stored_photo_image.dart';
 import '../../settings/data/avatar_repository.dart';
 import 'session_controller.dart';
 
@@ -26,21 +27,42 @@ final avatarUrlProvider = FutureProvider.autoDispose.family<String, String>((
 /// them at that width, never at the photo's own size.
 const avatarDecodeWidth = 240;
 
-/// The photo for an avatar path, or null when there is none (yet): while
-/// the URL loads, when it fails, or when no photo is set. Callers show the
-/// initial instead, so a missing photo never shows as an error.
+/// The photo for an avatar path, or null when there is none set. It is a
+/// [StoredPhotoImage]: found again by *path* (an avatar's file name is
+/// random and never rewritten), read from the phone's disk when it has been
+/// seen before, and only fetched (one signed link, one download) when it has
+/// not. So after the first time a face appears with the first frame instead of
+/// waiting for a link and a download on every start. While it loads, callers
+/// show the initial.
 final avatarImageProvider = Provider.autoDispose
     .family<ImageProvider?, String?>((ref, path) {
       if (path == null || path.isEmpty) return null;
-      final url = ref.watch(avatarUrlProvider(path)).value;
-      return url == null
-          ? null
-          : ResizeImage(
-              NetworkImage(url),
-              width: avatarDecodeWidth,
-              policy: ResizeImagePolicy.fit,
-            );
+      final repo = ref.read(avatarRepositoryProvider);
+      return StoredPhotoImage(
+        path,
+        sign: () => repo.signedUrl(path),
+        width: avatarDecodeWidth,
+      );
     });
+
+/// Starts both faces loading as soon as the (cached) session names them, so
+/// the photos are decoded and in memory before the first screen asks. Watched
+/// once at the app root.
+final avatarWarmupProvider = Provider<void>((ref) {
+  for (final image in [
+    ref.watch(myAvatarImageProvider),
+    ref.watch(partnerAvatarImageProvider),
+  ]) {
+    if (image == null) continue;
+    final stream = image.resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (_, _) => stream.removeListener(listener),
+      onError: (_, _) => stream.removeListener(listener),
+    );
+    stream.addListener(listener);
+  }
+});
 
 /// Your own photo, from the session snapshot.
 final myAvatarImageProvider = Provider.autoDispose<ImageProvider?>((ref) {

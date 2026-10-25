@@ -131,7 +131,10 @@ class TodayFocusCard extends StatelessWidget {
       height: 76,
       child: switch (e.art) {
         final a? => AtchaArt(a, maxHeight: 76),
-        null => ArtObject(AtchaObject.forGameType(e.gameTypeId), size: 64),
+        null => AtchaArt(
+          AtchaArtwork.forGameType(e.gameTypeId) ?? AtchaArtwork.dailyQuestion,
+          maxHeight: 76,
+        ),
       },
     );
     return PaperCard(
@@ -292,9 +295,10 @@ class TodayCompactRow extends StatelessWidget {
               child: ExcludeSemantics(
                 child: switch (e.art) {
                   final a? => AtchaArt(a, maxHeight: 40),
-                  null => ArtObject(
-                    AtchaObject.forGameType(e.gameTypeId),
-                    size: 36,
+                  null => AtchaArt(
+                    AtchaArtwork.forGameType(e.gameTypeId) ??
+                        AtchaArtwork.dailyQuestion,
+                    maxHeight: 40,
                   ),
                 },
               ),
@@ -362,12 +366,12 @@ class TodayClosureCard extends ConsumerWidget {
     final colors = context.colors;
     final type = context.type;
     final week = ref.watch(weeklyOverviewProvider).value?.current;
-    // Set in a gilded frame, lit from the window: the day's one ceremony.
+    // Set in a frame lit from the window: the day's one ceremony.
     return CustomPaint(
       foregroundPainter: LitEdgePainter(
         radius: AtchaRadius.lgAll,
-        light: AtchaPigments.goldLeaf.withValues(alpha: 0.95),
-        shade: AtchaPigments.goldShade.withValues(alpha: 0.5),
+        light: AtchaFrame.light(dark: !colors.isLight),
+        shade: AtchaFrame.shade(dark: !colors.isLight),
         width: 1.4,
       ),
       child: Container(
@@ -503,13 +507,13 @@ class DeepTimeEntry extends StatelessWidget {
     super.key,
     required this.title,
     required this.detail,
-    required this.object,
+    required this.art,
     required this.onPressed,
   });
 
   final String title;
   final String detail;
-  final AtchaObject object;
+  final AtchaArtwork art;
   final VoidCallback onPressed;
 
   @override
@@ -518,7 +522,11 @@ class DeepTimeEntry extends StatelessWidget {
       key: const ValueKey('today-deep-time'),
       title: title,
       detail: detail,
-      leading: ArtObject(object, size: 40),
+      leading: SizedBox(
+        width: 52,
+        height: 44,
+        child: AtchaArt(art, maxHeight: 44),
+      ),
       onPressed: onPressed,
       last: true,
     );

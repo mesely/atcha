@@ -1,3 +1,13 @@
+# Atcha HS 1.0.9 (33) — geçiş 3: nötr ışık, tek görsel aile, Geçmiş, içerik, ilk yükleme (25 Ekim 2026)
+
+- Alt bar lambası artık düz cam (koyuda beyaz, açıkta siyah); tüm altın çerçeveler ivory→pembe/beyaz→gül; "Bugünün sohbeti"
+  sarısı gitti. Konuş/Bugün/Keşfet'te hazır "obje" ikonlar yerine Gemini cam görselleri.
+- Geçmiş, Paired timeline gibi: kenardan kenara 2 sütun foto ızgarası, gün/ay plakası + beyaz başlık, yıl başlığı, üstte fikir kartı.
+- İçerik: üretimde 10'dan az soruluk 38 paket/oyun kombinasyonu → 0 (114 yeni soru, 7 dil), `20261026005800_v109_content` PGlite
+  sonra üretime uygulandı (2.147 aktif soru).
+- İlk yükleme: avatarlar yol anahtarlı disk önbelleğinde, oturum bilinir bilinmez yüklenmeye başlar, baş harf üzerine solarak gelir.
+- UI/UX 76 (75,8), genel 75, ürün 74, sanatsallık 86. Ölçüm cihazda yapılmadı.
+
 # Atcha HS 1.0.9 (33) — sanatsal geçiş 2: hareket, serif, sedef (25 Ekim 2026)
 
 - İnci küçüldü (36 pt) + sedef; duvarda pencere panoları; alt barın lambası sıvı gibi uzayarak kayar, parmakla

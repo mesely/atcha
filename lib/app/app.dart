@@ -8,6 +8,7 @@ import '../features/home_widget/widget_sync.dart';
 import '../features/notifications/presentation/push_coordinator.dart';
 import '../features/premium/data/purchase_coordinator.dart';
 import '../features/session/data/profile_locale_sync.dart';
+import '../features/session/presentation/avatar_providers.dart';
 import '../features/together/data/presence.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/locale_registry.dart';
@@ -51,6 +52,8 @@ class AtchaApp extends ConsumerWidget {
     ref.watch(pulseListenerProvider);
     // Şu an buradayız: announce this phone to the partner while Atcha is open.
     ref.watch(partnerPresenceProvider);
+    // Both faces start loading from the first frame (from disk after the first time).
+    ref.watch(avatarWarmupProvider);
     ref.watch(widgetSyncProvider);
     ref.watch(profileLocaleSyncProvider);
     final variant = ref.watch(themeChoiceProvider);

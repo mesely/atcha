@@ -1,0 +1,352 @@
+// 1.0.9 — thin combinations, group A (Kaç Kalp, Sırala, Tahmin, Ne yaparsın, bayraklar, Hangimiz, Ya o ya bu)
+
+# v109_kk_bizim_evde_01 bizim_evde kac_kalp
+tr: Evde birbirimizin sessiz olmak istediği anları fark ederiz.
+en: We notice when the other needs some quiet at home.
+es: En casa notamos cuándo el otro necesita un poco de silencio.
+pt-BR: Em casa, a gente percebe quando o outro precisa de um pouco de silêncio.
+de: Wir merken zu Hause, wenn der andere etwas Ruhe braucht.
+fr: À la maison, on remarque quand l’autre a besoin d’un peu de calme.
+uk: Удома ми помічаємо, коли комусь із нас потрібна тиша.
+
+# v109_kk_bizim_evde_02 bizim_evde kac_kalp
+tr: Evde birlikte yemek hazırlamak, yemeğin kendisinden daha keyifli.
+en: Cooking together at home is more fun than the meal itself.
+es: Cocinar juntos en casa es más divertido que la comida en sí.
+pt-BR: Cozinhar juntos em casa é mais gostoso do que a comida em si.
+de: Gemeinsam zu kochen macht mehr Spaß als das Essen selbst.
+fr: Cuisiner ensemble à la maison est plus agréable que le repas lui-même.
+uk: Готувати разом удома приємніше, ніж сама їжа.
+
+# v109_kk_bizim_evde_03 bizim_evde kac_kalp
+tr: Evde bizi anlatan küçük ritüellerimiz var.
+en: We have small rituals at home that are very us.
+es: En casa tenemos pequeños rituales que nos definen.
+pt-BR: A gente tem pequenos rituais em casa que são a nossa cara.
+de: Zu Hause haben wir kleine Rituale, die ganz typisch für uns sind.
+fr: À la maison, nous avons de petits rituels qui nous ressemblent.
+uk: Удома в нас є маленькі ритуали, які дуже про нас.
+
+# v109_kk_bizim_evde_04 bizim_evde kac_kalp
+tr: Evde her eşyanın bir yeri olması benim için önemli.
+en: It matters to me that everything at home has its place.
+es: Para mí es importante que cada cosa en casa tenga su sitio.
+pt-BR: Pra mim é importante que cada coisa em casa tenha o seu lugar.
+de: Mir ist wichtig, dass zu Hause jedes Ding seinen Platz hat.
+fr: Pour moi, il est important que chaque chose ait sa place à la maison.
+uk: Мені важливо, щоб кожна річ удома мала своє місце.
+
+# v109_kk_bizim_evde_05 bizim_evde kac_kalp
+tr: Evimizde ikimizin de kendini tamamen rahat hissettiği bir köşe var.
+en: There is a corner of our home where we both feel completely at ease.
+es: En nuestra casa hay un rincón donde los dos nos sentimos totalmente a gusto.
+pt-BR: Na nossa casa tem um cantinho onde nós dois nos sentimos totalmente à vontade.
+de: In unserem Zuhause gibt es eine Ecke, in der wir uns beide ganz wohlfühlen.
+fr: Chez nous, il y a un coin où nous nous sentons tous les deux parfaitement bien.
+uk: У нашому домі є куточок, де нам обом зовсім затишно.
+
+# v109_sr_yakinlik_01 yakinlik sirala tone=flirty risk=R1
+tr: Gün boyu yakın hissetmem için en çok neye ihtiyacım var? // Sabah güzel bir selam // Gün içinde küçük bir mesaj // Akşam baş başa vakit // Gece sarılarak uyumak
+en: What do I need most to feel close through the day? // A warm good morning // A small message during the day // Time alone together in the evening // Falling asleep in a hug
+es: ¿Qué necesito más para sentirme cerca durante el día? // Un buen día cariñoso por la mañana // Un mensajito durante el día // Un rato a solas por la tarde // Dormirnos abrazados
+pt-BR: O que mais preciso para me sentir perto ao longo do dia? // Um bom-dia carinhoso // Uma mensagenzinha durante o dia // Um tempo a sós à noite // Dormir abraçados
+de: Was brauche ich am meisten, um mir den Tag über nah zu fühlen? // Einen liebevollen Morgengruß // Eine kleine Nachricht zwischendurch // Zeit zu zweit am Abend // Umarmt einzuschlafen
+fr: De quoi ai-je le plus besoin pour me sentir proche pendant la journée ? // Un bonjour tendre le matin // Un petit message dans la journée // Un moment à deux le soir // S’endormir enlacés
+uk: Що мені найбільше потрібно, щоб відчувати близькість протягом дня? // Ніжне «доброго ранку» // Маленьке повідомлення вдень // Час удвох увечері // Засинати в обіймах
+
+# v109_sr_yakinlik_02 yakinlik sirala tone=flirty risk=R1
+tr: Sevildiğimi en çok neyle hissederim? // Güzel sözlerle // Sıcak dokunuşlarla // Yapılan küçük işlerle // Bana ayrılan zamanla
+en: What makes me feel loved the most? // Kind words // Warm touch // Small things done for me // Time given to me
+es: ¿Con qué me siento más querido o querida? // Con palabras bonitas // Con caricias cálidas // Con pequeños gestos hechos por mí // Con el tiempo que me dedican
+pt-BR: Com o que eu mais me sinto amado? // Com palavras bonitas // Com toques calorosos // Com pequenas coisas feitas por mim // Com o tempo dedicado a mim
+de: Wodurch fühle ich mich am meisten geliebt? // Durch liebe Worte // Durch warme Berührungen // Durch kleine Dinge, die für mich getan werden // Durch Zeit, die man mir schenkt
+fr: Qu’est-ce qui me fait me sentir le plus aimé(e) ? // Les mots doux // Les gestes tendres // Les petites attentions // Le temps qu’on me consacre
+uk: Через що я найбільше відчуваю, що мене люблять? // Добрі слова // Теплі дотики // Маленькі справи, зроблені для мене // Час, який мені присвячують
+
+# v109_sr_yakinlik_03 yakinlik sirala tone=flirty risk=R1
+tr: Yakınlaşmadan önce bana en çok ne iyi gelir? // Rahat ve güvende hissetmek // Gün içinde yakın olmak // Biraz sohbet etmek // Telefonların kapanması
+en: What helps me most before we get close? // Feeling relaxed and safe // Having been close during the day // A bit of conversation // Phones put away
+es: ¿Qué me ayuda más antes de acercarnos? // Sentirme tranquilo y seguro // Haber estado cerca durante el día // Un poco de charla // Dejar los móviles a un lado
+pt-BR: O que mais me ajuda antes de a gente se aproximar? // Me sentir tranquilo e seguro // Ter ficado perto durante o dia // Um pouco de conversa // Largar os celulares
+de: Was hilft mir am meisten, bevor wir uns nahekommen? // Mich entspannt und sicher zu fühlen // Tagsüber Nähe gehabt zu haben // Ein bisschen Gespräch // Handys beiseitelegen
+fr: Qu’est-ce qui m’aide le plus avant que l’on se rapproche ? // Me sentir détendu(e) et en sécurité // Avoir été proches pendant la journée // Un peu de conversation // Poser les téléphones
+uk: Що мені найбільше допомагає, перш ніж ми зблизимося? // Почуватися спокійно й безпечно // Бути ближчими протягом дня // Трохи розмови // Відкласти телефони
+
+# v109_sr_yakinlik_04 yakinlik sirala tone=flirty risk=R1
+tr: Bir gün "bugün değil" diyebilmem için en çok neye ihtiyacım var? // Kırılmayacağını bilmek // Nazik bir karşılık // Sebep sorulmaması // Yine de sarılabilmek
+en: What do I need most to be able to say "not today"? // Knowing it won't hurt them // A kind response // Not being asked why // Still being able to cuddle
+es: ¿Qué necesito más para poder decir «hoy no»? // Saber que no se va a sentir mal // Una respuesta amable // Que no me pregunten por qué // Poder abrazarnos igualmente
+pt-BR: O que mais preciso para poder dizer “hoje não”? // Saber que não vai magoar // Uma resposta gentil // Que não me perguntem o porquê // Poder abraçar mesmo assim
+de: Was brauche ich am meisten, um „heute nicht“ sagen zu können? // Zu wissen, dass es nicht verletzt // Eine freundliche Antwort // Nicht nach dem Grund gefragt zu werden // Trotzdem kuscheln zu können
+fr: De quoi ai-je le plus besoin pour pouvoir dire « pas aujourd’hui » ? // Savoir que cela ne blessera pas // Une réponse bienveillante // Ne pas devoir me justifier // Pouvoir quand même me blottir
+uk: Що мені найбільше потрібно, щоб могти сказати «не сьогодні»? // Знати, що це не образить // Добра відповідь // Щоб не питали чому // Все одно мати змогу пригорнутися
+
+# v109_sr_yakinlik_05 yakinlik sirala tone=flirty risk=R1
+tr: Küçük bir yakınlık göstermenin en güzel yolu hangisi? // Alnına bir öpücük // Elini tutmak // Saçını okşamak // Kulağına bir şey fısıldamak
+en: What is the loveliest small way to show closeness? // A kiss on the forehead // Holding a hand // Stroking their hair // Whispering something in their ear
+es: ¿Cuál es la forma más bonita de mostrar cercanía con un gesto pequeño? // Un beso en la frente // Tomar de la mano // Acariciar el pelo // Susurrar algo al oído
+pt-BR: Qual é a forma mais bonita de mostrar proximidade num gesto pequeno? // Um beijo na testa // Segurar a mão // Fazer um carinho no cabelo // Sussurrar algo no ouvido
+de: Was ist die schönste kleine Geste der Nähe? // Ein Kuss auf die Stirn // Hand halten // Durchs Haar streichen // Etwas ins Ohr flüstern
+fr: Quelle est la plus jolie façon de montrer sa tendresse en un petit geste ? // Un baiser sur le front // Tenir la main // Caresser les cheveux // Chuchoter à l’oreille
+uk: Який найгарніший маленький жест близькості? // Поцілунок у чоло // Тримати за руку // Гладити по волоссю // Прошепотіти щось на вухо
+
+# v109_kk_gelecek_01 gelecek kac_kalp
+tr: Birlikte yaşlandığımızı düşünmek bana huzur veriyor.
+en: Imagining us growing old together gives me peace.
+es: Imaginarnos envejeciendo juntos me da paz.
+pt-BR: Imaginar a gente envelhecendo juntos me traz paz.
+de: Mir gibt der Gedanke Ruhe, gemeinsam alt zu werden.
+fr: Imaginer que nous vieillissons ensemble m’apaise.
+uk: Думка про те, що ми разом старітимемо, мене заспокоює.
+
+# v109_kk_gelecek_02 gelecek kac_kalp
+tr: Hayalini kurduğumuz bir şeyden vazgeçmek gerekirse bunu birlikte karara bağlarız.
+en: If we had to give up something we dreamed of, we would decide that together.
+es: Si tuviéramos que renunciar a algo que soñamos, lo decidiríamos juntos.
+pt-BR: Se a gente precisasse abrir mão de algo que sonhou, decidiria isso junto.
+de: Müssten wir auf etwas Erträumtes verzichten, würden wir das gemeinsam entscheiden.
+fr: S’il fallait renoncer à quelque chose dont nous rêvons, nous le déciderions ensemble.
+uk: Якби довелося відмовитися від чогось, про що ми мріяли, ми вирішили б це разом.
+
+# v109_kk_gelecek_03 gelecek kac_kalp
+tr: Önümüzdeki yıl için ortak bir hedefimiz olması beni heyecanlandırıyor.
+en: Having a shared goal for next year excites me.
+es: Tener una meta compartida para el próximo año me ilusiona.
+pt-BR: Ter uma meta em comum para o ano que vem me empolga.
+de: Ein gemeinsames Ziel für das nächste Jahr begeistert mich.
+fr: Avoir un objectif commun pour l’année prochaine m’enthousiasme.
+uk: Мене надихає спільна мета на наступний рік.
+
+# v109_kk_gelecek_04 gelecek kac_kalp
+tr: Her birimizin kendi hayalleri olması, ortak hayallerimizi küçültmez.
+en: Each of us having our own dreams doesn't shrink our shared ones.
+es: Que cada uno tenga sus propios sueños no empequeñece los que compartimos.
+pt-BR: Cada um ter os próprios sonhos não diminui os que a gente divide.
+de: Dass jeder eigene Träume hat, macht unsere gemeinsamen nicht kleiner.
+fr: Le fait que chacun ait ses propres rêves ne rapetisse pas ceux que nous partageons.
+uk: Те, що в кожного з нас є власні мрії, не применшує наші спільні.
+
+# v109_kk_kariyer_01 kariyer kac_kalp
+tr: Terfi ya da yeni bir iş gibi büyük kararları birbirimize danışarak veririz.
+en: We make big calls like a promotion or a new job by talking it through together.
+es: Las decisiones grandes, como un ascenso o un trabajo nuevo, las tomamos hablándolo juntos.
+pt-BR: As decisões grandes, como uma promoção ou um emprego novo, a gente toma conversando junto.
+de: Große Entscheidungen wie eine Beförderung oder einen neuen Job treffen wir im Gespräch miteinander.
+fr: Les grandes décisions, comme une promotion ou un nouveau travail, nous les prenons en en parlant ensemble.
+uk: Великі рішення, як-от підвищення чи нова робота, ми ухвалюємо, обговоривши їх разом.
+
+# v109_kk_kariyer_02 kariyer kac_kalp
+tr: Partnerimin çalışma temposunu anlayışla karşılıyorum.
+en: I take my partner's work rhythm in my stride.
+es: Entiendo bien el ritmo de trabajo de mi pareja.
+pt-BR: Eu levo numa boa o ritmo de trabalho do meu parceiro.
+de: Ich habe Verständnis für den Arbeitsrhythmus meines Partners.
+fr: Je comprends bien le rythme de travail de mon partenaire.
+uk: Я з розумінням ставлюся до робочого темпу мого партнера.
+
+# v109_kk_kariyer_03 kariyer kac_kalp
+tr: İşteki bir hatamı partnerime rahatça anlatabilirim.
+en: I can easily tell my partner about a mistake I made at work.
+es: Puedo contarle con tranquilidad a mi pareja un error que cometí en el trabajo.
+pt-BR: Consigo contar com tranquilidade pro meu parceiro um erro que cometi no trabalho.
+de: Ich kann meinem Partner ganz offen von einem Fehler bei der Arbeit erzählen.
+fr: Je peux raconter facilement à mon partenaire une erreur que j’ai faite au travail.
+uk: Я можу спокійно розповісти партнерові про свою помилку на роботі.
+
+# v109_kk_kariyer_04 kariyer kac_kalp
+tr: Kariyer hedeflerimiz ilişkimizin önüne geçmiyor.
+en: Our career goals don't come before our relationship.
+es: Nuestras metas profesionales no pasan por delante de nuestra relación.
+pt-BR: As nossas metas de carreira não passam na frente da nossa relação.
+de: Unsere Karriereziele stellen sich nicht über unsere Beziehung.
+fr: Nos objectifs de carrière ne passent pas avant notre relation.
+uk: Наші кар’єрні цілі не стоять вище за наші стосунки.
+
+# v109_pr_yakinlik_01 yakinlik predict tone=flirty risk=R1
+tr: Seni en çok hangi dokunuş sakinleştirir? // Elini tutmak // Saçını okşamak // Sırtını sıvazlamak // Sımsıkı sarılmak
+en: Which touch calms you the most? // Holding your hand // Stroking your hair // Rubbing your back // A tight hug
+es: ¿Qué caricia te calma más? // Que te tomen de la mano // Que te acaricien el pelo // Que te froten la espalda // Un abrazo fuerte
+pt-BR: Qual toque te acalma mais? // Segurar sua mão // Fazer carinho no seu cabelo // Massagear suas costas // Um abraço apertado
+de: Welche Berührung beruhigt dich am meisten? // Deine Hand halten // Dir durchs Haar streichen // Deinen Rücken streicheln // Eine feste Umarmung
+fr: Quel geste te calme le plus ? // Qu’on te tienne la main // Qu’on te caresse les cheveux // Qu’on te frotte le dos // Une étreinte serrée
+uk: Який дотик заспокоює тебе найбільше? // Тримання за руку // Гладження по волоссю // Погладжування по спині // Міцні обійми
+
+# v109_pr_yakinlik_02 yakinlik predict tone=flirty risk=R1
+tr: Yakın olmak istemediğin bir akşam bunu nasıl söylemek sana daha kolay gelir? // Açıkça söylerim // Sarılıp "bugün yorgunum" derim // Yazarak anlatırım // Sorulmasını beklerim
+en: On an evening you don't feel like being close, how do you find it easiest to say so? // I say it plainly // I hug and say "I'm tired today" // I write it // I wait to be asked
+es: En una noche en que no te apetece cercanía, ¿cómo te resulta más fácil decirlo? // Lo digo claramente // Te abrazo y digo «hoy estoy cansado» // Lo escribo // Espero a que me pregunten
+pt-BR: Numa noite em que você não quer proximidade, como é mais fácil dizer isso? // Falo com clareza // Abraço e digo “hoje estou cansado” // Escrevo // Espero que me perguntem
+de: An einem Abend, an dem dir nicht nach Nähe ist: Wie fällt es dir am leichtesten, das zu sagen? // Ich sage es offen // Ich umarme und sage „Ich bin heute müde“ // Ich schreibe es // Ich warte, bis ich gefragt werde
+fr: Un soir où tu n’as pas envie de proximité, comment te semble-t-il le plus facile de le dire ? // Je le dis clairement // Je serre dans mes bras et je dis « je suis fatigué(e) » // Je l’écris // J’attends qu’on me demande
+uk: Увечері, коли тобі не хочеться близькості, як легше про це сказати? // Кажу прямо // Обіймаю й кажу «сьогодні я втомлений(-а)» // Пишу // Чекаю, поки спитають
+
+# v109_pr_yakinlik_03 yakinlik predict tone=flirty risk=R1
+tr: Bir akşamı özel hissettiren ilk şey sence nedir? // Telefonların kapalı olması // Hazırlanmış küçük bir ortam // Uzun bir sohbet // Sürpriz bir jest
+en: What is the first thing that makes an evening feel special to you? // Phones being off // A little atmosphere prepared // A long conversation // A surprise gesture
+es: ¿Qué es lo primero que hace que una noche se sienta especial para ti? // Los móviles apagados // Un ambiente pequeño preparado // Una conversación larga // Un detalle sorpresa
+pt-BR: Qual é a primeira coisa que faz uma noite parecer especial pra você? // Os celulares desligados // Um clima preparado com carinho // Uma conversa longa // Um gesto surpresa
+de: Was ist für dich das Erste, das einen Abend besonders macht? // Ausgeschaltete Handys // Eine liebevoll vorbereitete Stimmung // Ein langes Gespräch // Eine kleine Überraschung
+fr: Quelle est pour toi la première chose qui rend une soirée spéciale ? // Les téléphones éteints // Une petite ambiance préparée // Une longue conversation // Un geste surprise
+uk: Що першим робить вечір особливим для тебе? // Вимкнені телефони // Невелика підготовлена атмосфера // Довга розмова // Жест-сюрприз
+
+# v109_pr_yakinlik_04 yakinlik predict tone=flirty risk=R1
+tr: Yakınlık hakkında konuşmayı en çok ne zaman istersin? // Yürürken // Yemekten sonra // Uyumadan önce // Hafta sonu sabahı
+en: When would you most like to talk about closeness? // While walking // After a meal // Before falling asleep // On a weekend morning
+es: ¿Cuándo te gustaría más hablar de cercanía? // Paseando // Después de comer // Antes de dormir // Una mañana de fin de semana
+pt-BR: Quando você mais gostaria de conversar sobre proximidade? // Caminhando // Depois da refeição // Antes de dormir // Numa manhã de fim de semana
+de: Wann würdest du am liebsten über Nähe sprechen? // Beim Spazieren // Nach dem Essen // Vor dem Einschlafen // An einem Wochenendmorgen
+fr: Quand aimerais-tu le plus parler de tendresse et de proximité ? // En marchant // Après un repas // Avant de s’endormir // Un matin de week-end
+uk: Коли тобі найбільше хотілося б поговорити про близькість? // Під час прогулянки // Після їжі // Перед сном // Вранці у вихідний
+
+# v109_wwyd_eglenceli_01 eglenceli what_would_you_do
+tr: Sinemada yanlış salona girdiniz ve film çoktan başlamış. Ne yaparsın? // Hemen çıkıp doğru salonu ararım // Yarım yamalak izleyip şaka yaparım // Bileti gösterip nazikçe sorarım // Bir sonraki seansa geçeriz
+en: You walked into the wrong screen at the cinema and the film has already started. What do you do? // Leave at once and find the right screen // Watch a bit and make jokes about it // Show the ticket and politely ask // Switch to the next showing
+es: Entrasteis en la sala equivocada del cine y la película ya ha empezado. ¿Qué haces? // Salgo enseguida y busco la sala correcta // La veo un rato y hago bromas // Enseño la entrada y pregunto con educación // Pasamos a la siguiente sesión
+pt-BR: Vocês entraram na sala errada do cinema e o filme já começou. O que você faz? // Saio na hora e procuro a sala certa // Assisto um pouco e faço piada // Mostro o ingresso e pergunto com educação // A gente passa pra próxima sessão
+de: Ihr seid im Kino im falschen Saal gelandet und der Film läuft schon. Was tust du? // Ich gehe sofort und suche den richtigen Saal // Ich schaue ein Stück und mache Witze darüber // Ich zeige die Karte und frage höflich nach // Wir weichen auf die nächste Vorstellung aus
+fr: Vous êtes entrés dans la mauvaise salle de cinéma et le film a déjà commencé. Que fais-tu ? // Je sors tout de suite chercher la bonne salle // Je regarde un moment en plaisantant // Je montre le billet et je demande poliment // On passe à la séance suivante
+uk: Ви зайшли в кінотеатрі не в той зал, а фільм уже почався. Що ти зробиш? // Одразу вийду й шукатиму потрібний зал // Подивлюся трохи й пожартую // Покажу квиток і чемно запитаю // Перейдемо на наступний сеанс
+
+# v109_wwyd_eglenceli_02 eglenceli what_would_you_do
+tr: Sürpriz doğum günü hazırladın ama kutlanan kişi eve erken geldi. Ne yaparsın? // "Sürpriz!" diye bağırırım // Kapıda bir dakika bekletirim // Şakaya vurup yeniden saklanırım // Her şeyi olduğu gibi kutlarım
+en: You prepared a surprise birthday but the guest of honour came home early. What do you do? // Shout "Surprise!" anyway // Keep them at the door for a minute // Laugh it off and hide again // Celebrate everything as it is
+es: Preparaste una fiesta sorpresa, pero el homenajeado llegó a casa antes de tiempo. ¿Qué haces? // Grito «¡Sorpresa!» igualmente // Lo hago esperar un minuto en la puerta // Lo tomo a risa y me escondo otra vez // Lo celebro todo tal como está
+pt-BR: Você preparou uma festa surpresa, mas o aniversariante chegou em casa mais cedo. O que você faz? // Grito “Surpresa!” mesmo assim // Faço esperar um minutinho na porta // Rio da situação e me escondo de novo // Comemoro tudo do jeito que está
+de: Du hast eine Überraschungsparty vorbereitet, aber der Gast des Abends kommt früher nach Hause. Was tust du? // Ich rufe trotzdem „Überraschung!“ // Ich lasse ihn eine Minute an der Tür warten // Ich nehme es mit Humor und verstecke mich wieder // Ich feiere alles so, wie es gerade ist
+fr: Tu as préparé une fête surprise, mais la personne fêtée est rentrée plus tôt. Que fais-tu ? // Je crie « Surprise ! » quand même // Je la fais patienter une minute à la porte // J’en ris et je me cache de nouveau // Je fête tout tel quel
+uk: Ти підготував(-ла) сюрприз-вечірку, але винуватець торжества повернувся додому раніше. Що ти зробиш? // Усе одно крикну «Сюрприз!» // Попрошу хвилинку почекати біля дверей // Зверну все на жарт і сховаюся знову // Відсвяткую все як є
+
+# v109_wwyd_eglenceli_03 eglenceli what_would_you_do
+tr: Pikniğe çıktınız ama ekmek ile peynirden başka bir şey yanınızda yok. Ne yaparsın? // Ekmek peynirle bir menü uydururum // Yakındaki bir yere gitmeyi öneririm // Sohbete ağırlık veririm, yemek ikinci planda // Bir oyun oynar, acıktığımızı unuturuz
+en: You went for a picnic but all you have is bread and cheese. What do you do? // Invent a menu out of bread and cheese // Suggest going somewhere nearby // Focus on the conversation, food second // Play a game and forget we're hungry
+es: Os fuisteis de picnic, pero solo tenéis pan y queso. ¿Qué haces? // Me invento un menú con pan y queso // Propongo ir a algún sitio cercano // Me centro en la charla, la comida es lo de menos // Jugamos a algo y se nos pasa el hambre
+pt-BR: Vocês foram fazer um piquenique, mas só têm pão e queijo. O que você faz? // Invento um cardápio com pão e queijo // Sugiro ir a algum lugar por perto // Foco na conversa, a comida fica em segundo plano // A gente joga alguma coisa e esquece a fome
+de: Ihr macht ein Picknick, habt aber nur Brot und Käse dabei. Was tust du? // Ich erfinde aus Brot und Käse ein Menü // Ich schlage vor, in der Nähe etwas zu holen // Ich konzentriere mich aufs Gespräch, das Essen ist zweitrangig // Wir spielen etwas und vergessen den Hunger
+fr: Vous êtes partis pique-niquer mais vous n’avez que du pain et du fromage. Que fais-tu ? // J’invente un menu avec du pain et du fromage // Je propose d’aller chercher autre chose tout près // Je mise sur la conversation, le repas passe au second plan // On joue à quelque chose et on oublie la faim
+uk: Ви поїхали на пікнік, а з собою тільки хліб і сир. Що ти зробиш? // Придумаю меню з хліба й сиру // Запропоную піти кудись неподалік // Зроблю наголос на розмові, а їжа — потім // Пограємо в щось, і голод забудеться
+
+# v109_wwyd_aile_01 aile what_would_you_do tone=deep
+tr: Ailenden biri partnerinle ilgili bir espri yaptı ve partnerin biraz kırıldı. Ne yaparsın? // Hemen yanında dururum // Sonra aileme nazikçe söylerim // Partnerimin ne istediğini sorarım // Konuyu yumuşatırım
+en: Someone in your family made a joke about your partner and they felt a little hurt. What do you do? // Stand by them right away // Gently tell my family later // Ask my partner what they'd like // Soften the moment
+es: Alguien de tu familia hizo una broma sobre tu pareja y le sentó un poco mal. ¿Qué haces? // Me pongo a su lado enseguida // Más tarde se lo digo con tacto a mi familia // Le pregunto a mi pareja qué le gustaría // Suavizo el momento
+pt-BR: Alguém da sua família fez uma piada sobre seu parceiro e ele ficou um pouco magoado. O que você faz? // Fico do lado dele na hora // Depois falo com delicadeza com minha família // Pergunto ao meu parceiro o que ele prefere // Suavizo o momento
+de: Jemand aus deiner Familie hat einen Witz über deinen Partner gemacht, und er war ein wenig verletzt. Was tust du? // Ich stelle mich sofort an seine Seite // Ich spreche später behutsam mit meiner Familie // Ich frage meinen Partner, was er sich wünscht // Ich entschärfe den Moment
+fr: Quelqu’un de ta famille a fait une blague sur ton partenaire et il s’est senti un peu blessé. Que fais-tu ? // Je me mets tout de suite à ses côtés // J’en parle plus tard doucement à ma famille // Je demande à mon partenaire ce qu’il souhaite // J’adoucis le moment
+uk: Хтось із твоєї родини пожартував про твого партнера, і той трохи образився. Що ти зробиш? // Одразу стану на його бік // Пізніше м’яко скажу про це родині // Запитаю партнера, чого він хоче // Пом’якшу момент
+
+# v109_wwyd_aile_02 aile what_would_you_do tone=deep
+tr: Bayramda iki ailenin de sizi aynı gün beklediğini fark ettiniz. Ne yaparsın? // Günü ikiye bölmeyi öneririm // Bu bayram bir aileye, diğerinde öbürüne gideriz // Önce partnerimle öncelikleri konuşurum // Biri sabah, diğeri akşam olsun derim
+en: You realise both families expect you on the same day of the holiday. What do you do? // Suggest splitting the day in two // Visit one family this holiday, the other next time // Talk priorities through with my partner first // Suggest one in the morning, the other in the evening
+es: Te das cuenta de que las dos familias os esperan el mismo día de la fiesta. ¿Qué haces? // Propongo repartir el día en dos // Esta fiesta vamos a una familia y la próxima a la otra // Primero hablo con mi pareja de las prioridades // Propongo una por la mañana y otra por la tarde
+pt-BR: Vocês perceberam que as duas famílias esperam vocês no mesmo dia do feriado. O que você faz? // Sugiro dividir o dia em dois // Neste feriado vamos a uma família e no próximo à outra // Primeiro converso sobre prioridades com meu parceiro // Proponho uma de manhã e outra à noite
+de: Ihr merkt, dass beide Familien euch am selben Feiertag erwarten. Was tust du? // Ich schlage vor, den Tag zu teilen // Dieses Fest bei der einen Familie, das nächste bei der anderen // Ich bespreche zuerst die Prioritäten mit meinem Partner // Ich schlage vor: eine morgens, die andere abends
+fr: Vous réalisez que les deux familles vous attendent le même jour de fête. Que fais-tu ? // Je propose de partager la journée en deux // Cette fête chez l’une, la prochaine chez l’autre // J’en parle d’abord avec mon partenaire // Je propose l’une le matin et l’autre le soir
+uk: Ви помітили, що обидві родини чекають на вас в один і той самий день свята. Що ти зробиш? // Запропоную поділити день на дві частини // Це свято в одних, наступне в других // Спершу обговорю пріоритети з партнером // Запропоную одних зранку, других увечері
+
+# v109_rg_bizim_evde_01 bizim_evde red_green
+tr: Evde bir şeyi bozunca bunu söyleyip birlikte çözüm aramak.
+en: Saying so when you break something at home and looking for a fix together.
+es: Contar que has roto algo en casa y buscar una solución juntos.
+pt-BR: Contar que quebrou algo em casa e procurar uma solução juntos.
+de: Zu sagen, dass man zu Hause etwas kaputt gemacht hat, und gemeinsam eine Lösung zu suchen.
+fr: Dire que l’on a cassé quelque chose à la maison et chercher une solution ensemble.
+uk: Сказати, що щось зламав(-ла) удома, і разом шукати вихід.
+
+# v109_rg_bizim_evde_02 bizim_evde red_green
+tr: Ortak alanı kendi odası gibi dağınık bırakıp "ben böyle rahatım" demek.
+en: Leaving the shared space as messy as your own room and saying "I'm fine like this".
+es: Dejar el espacio común tan desordenado como tu cuarto y decir «yo estoy cómodo así».
+pt-BR: Deixar o espaço comum bagunçado como o próprio quarto e dizer “eu fico bem assim”.
+de: Den gemeinsamen Raum so unordentlich zu lassen wie das eigene Zimmer und zu sagen: „Mir ist das so recht.“
+fr: Laisser l’espace commun aussi en désordre que sa propre chambre en disant « moi, ça me va comme ça ».
+uk: Залишати спільний простір у безладі, як у власній кімнаті, і казати: «Мені так зручно».
+
+# v109_rg_gelenek_degerler_01 gelenek_degerler red_green
+tr: Sevgilinin ailesindeki bir geleneği anlamasa bile merakla öğrenmeye çalışmak.
+en: Trying to learn a tradition in your partner's family with curiosity, even if you don't get it.
+es: Intentar aprender con curiosidad una tradición de la familia de tu pareja, aunque no la entiendas.
+pt-BR: Tentar aprender com curiosidade uma tradição da família do parceiro, mesmo sem entender.
+de: Eine Tradition in der Familie des Partners neugierig kennenlernen zu wollen, auch wenn man sie nicht versteht.
+fr: Essayer de comprendre avec curiosité une tradition de la famille de son partenaire, même si on ne la comprend pas.
+uk: З цікавістю намагатися дізнатися про традицію в родині партнера, навіть якщо її не розумієш.
+
+# v109_rg_gelenek_degerler_02 gelenek_degerler red_green
+tr: Kendi geleneklerini "tek doğru" sayıp sevgilininkilere gülmek.
+en: Treating your own traditions as "the only right way" and laughing at your partner's.
+es: Considerar tus tradiciones «la única forma correcta» y reírte de las de tu pareja.
+pt-BR: Tratar as próprias tradições como “o único jeito certo” e rir das do parceiro.
+de: Die eigenen Traditionen für „die einzig richtigen“ zu halten und über die des Partners zu lachen.
+fr: Considérer ses propres traditions comme « la seule bonne façon » et se moquer de celles de son partenaire.
+uk: Вважати власні традиції «єдино правильними» й сміятися з традицій партнера.
+
+# v109_wwyd_kariyer_01 kariyer what_would_you_do
+tr: Partnerin yeni bir işe başlıyor ve ilk haftaları çok yoğun geçecek. Ne yaparsın? // Her gün küçük bir destek mesajı atarım // Ev işlerini daha çok üstlenirim // İlk hafta sonunu onun için boş bırakırım // Neye ihtiyacı olduğunu sorarım
+en: Your partner is starting a new job and the first weeks will be intense. What do you do? // Send a small supportive message every day // Take on more of the household tasks // Leave the first weekend free for them // Ask what they need
+es: Tu pareja empieza un trabajo nuevo y las primeras semanas serán intensas. ¿Qué haces? // Le mando cada día un mensajito de apoyo // Me ocupo de más cosas de casa // Dejo libre para su descanso el primer fin de semana // Le pregunto qué necesita
+pt-BR: Seu parceiro vai começar num emprego novo e as primeiras semanas serão intensas. O que você faz? // Mando uma mensagenzinha de apoio todo dia // Assumo mais tarefas da casa // Deixo o primeiro fim de semana livre pra ele // Pergunto do que ele precisa
+de: Dein Partner fängt einen neuen Job an, und die ersten Wochen werden anstrengend. Was tust du? // Ich schicke jeden Tag eine kleine aufmunternde Nachricht // Ich übernehme mehr im Haushalt // Ich halte das erste Wochenende für ihn frei // Ich frage, was er braucht
+fr: Ton partenaire commence un nouveau travail et les premières semaines seront intenses. Que fais-tu ? // J’envoie chaque jour un petit message de soutien // Je prends davantage de tâches à la maison // Je libère le premier week-end pour lui // Je demande de quoi il a besoin
+uk: Твій партнер починає нову роботу, і перші тижні будуть напруженими. Що ти зробиш? // Щодня надсилатиму маленьке повідомлення підтримки // Візьму на себе більше домашніх справ // Залишу перші вихідні вільними для нього // Запитаю, що йому потрібно
+
+# v109_wwyd_kariyer_02 kariyer what_would_you_do
+tr: İş görüşmesinden yeni döndün ve sonucu bekliyorsun. Ne yaparsın? // Partnerimle anlatıp heyecanı paylaşırım // Sonucu bekler, sonra anlatırım // Kendimi meşgul ederim // Arkadaşlarımı arayıp konuşurum
+en: You've just come back from a job interview and are waiting for the result. What do you do? // Tell my partner and share the nerves // Wait for the result, then tell them // Keep myself busy // Call friends and talk it out
+es: Acabas de volver de una entrevista de trabajo y esperas el resultado. ¿Qué haces? // Se lo cuento a mi pareja y compartimos los nervios // Espero el resultado y luego se lo cuento // Me mantengo ocupado // Llamo a mis amigos y lo hablo con ellos
+pt-BR: Você acabou de voltar de uma entrevista de emprego e está esperando o resultado. O que você faz? // Conto pro meu parceiro e divido a ansiedade // Espero o resultado e depois conto // Me mantenho ocupado // Ligo pros amigos e desabafo
+de: Du kommst gerade von einem Vorstellungsgespräch und wartest auf das Ergebnis. Was tust du? // Ich erzähle es meinem Partner und teile die Aufregung // Ich warte das Ergebnis ab und erzähle es dann // Ich halte mich beschäftigt // Ich rufe Freunde an und rede mit ihnen
+fr: Tu reviens d’un entretien d’embauche et tu attends la réponse. Que fais-tu ? // J’en parle à mon partenaire et je partage l’impatience // J’attends le résultat, puis j’en parle // Je m’occupe l’esprit // J’appelle mes amis pour en discuter
+uk: Ти щойно повернувся(-лася) зі співбесіди й чекаєш на результат. Що ти зробиш? // Розповім партнерові й поділюся хвилюванням // Дочекаюся результату, потім розповім // Займу себе справами // Зателефоную друзям і поговорю
+
+# v109_who_para_01 para who_more
+tr: Hangimiz bütçe konuşmasını açmaya daha yatkın?
+en: Which of us is more likely to bring up the budget talk?
+es: ¿Quién de los dos tiende más a sacar el tema del presupuesto?
+pt-BR: Quem de nós costuma puxar a conversa sobre o orçamento?
+de: Wer von uns spricht eher das Thema Budget an?
+fr: Lequel de nous ouvre plus volontiers la discussion sur le budget ?
+uk: Хто з нас частіше починає розмову про бюджет?
+
+# v109_who_para_02 para who_more
+tr: Hangimiz tatil için daha erkenden para biriktirmeye başlar?
+en: Which of us starts saving for a holiday earlier?
+es: ¿Quién de los dos empieza antes a ahorrar para las vacaciones?
+pt-BR: Quem de nós começa a juntar dinheiro pras férias mais cedo?
+de: Wer von uns fängt früher an, für den Urlaub zu sparen?
+fr: Lequel de nous commence à épargner plus tôt pour les vacances ?
+uk: Хто з нас раніше починає відкладати гроші на відпустку?
+
+# v109_who_romantik_01 romantik who_more
+tr: Hangimiz küçük notlar bırakmayı daha çok sever?
+en: Which of us likes leaving little notes more?
+es: ¿A quién de los dos le gusta más dejar notitas?
+pt-BR: Quem de nós gosta mais de deixar bilhetinhos?
+de: Wer von uns hinterlässt lieber kleine Zettel?
+fr: Lequel de nous aime le plus laisser de petits mots ?
+uk: Хто з нас більше любить залишати маленькі записки?
+
+# v109_who_romantik_02 romantik who_more
+tr: Hangimiz bir şarkıyı "bizim şarkımız" ilan etmeye daha yatkın?
+en: Which of us is more likely to declare a song "our song"?
+es: ¿Quién de los dos es más propenso a declarar una canción «nuestra canción»?
+pt-BR: Quem de nós tem mais jeito de declarar uma música como “a nossa música”?
+de: Wer von uns erklärt eher ein Lied zu „unserem Lied“?
+fr: Lequel de nous déclare plus volontiers une chanson « notre chanson » ?
+uk: Хто з нас охочіше оголошує пісню «нашою піснею»?
+
+# v109_tot_yakinlik_01 yakinlik this_or_that tone=flirty risk=R1
+tr: Yakın olmak için: sabah kahvesi mi, gece çayı mı? // Sabah kahvesi // Gece çayı
+en: To feel close: morning coffee, or an evening tea? // Morning coffee // Evening tea
+es: Para sentirnos cerca: ¿café de la mañana o té de la noche? // Café de la mañana // Té de la noche
+pt-BR: Pra ficar perto: café da manhã ou chá da noite? // Café da manhã // Chá da noite
+de: Um sich nah zu sein: Morgenkaffee oder Abendtee? // Morgenkaffee // Abendtee
+fr: Pour se sentir proches : café du matin ou thé du soir ? // Café du matin // Thé du soir
+uk: Щоб бути ближчими: ранкова кава чи вечірній чай? // Ранкова кава // Вечірній чай
+
+# v109_tot_yakinlik_02 yakinlik this_or_that tone=flirty risk=R1
+tr: Yakın bir anda: birlikte gülmek mi, sessizce yan yana durmak mı? // Birlikte gülmek // Sessizce yan yana durmak
+en: In a close moment: laughing together, or quietly being side by side? // Laughing together // Quietly side by side
+es: En un momento cercano: ¿reír juntos o estar en silencio uno al lado del otro? // Reír juntos // Estar en silencio, uno al lado del otro
+pt-BR: Num momento de proximidade: rir juntos ou ficar em silêncio lado a lado? // Rir juntos // Ficar em silêncio lado a lado
+de: In einem nahen Moment: zusammen lachen oder still nebeneinander sein? // Zusammen lachen // Still nebeneinander sein
+fr: Dans un moment de proximité : rire ensemble ou rester côte à côte en silence ? // Rire ensemble // Rester côte à côte en silence
+uk: У момент близькості: сміятися разом чи мовчки бути поруч? // Сміятися разом // Мовчки бути поруч

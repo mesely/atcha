@@ -129,16 +129,14 @@ class KonusRow extends ConsumerWidget {
               ),
               alignment: Alignment.center,
               child: ExcludeSemantics(
-                child: s.gameTypeId == null
-                    ? AtchaArt(
-                        AtchaArtwork.forTopic(s.packId) ??
-                            AtchaArtwork.dailyQuestion,
-                        maxHeight: 40,
-                      )
-                    : ArtObject(
-                        AtchaObject.forGameType(s.gameTypeId),
-                        size: 36,
-                      ),
+                // One art family for every row: a game shows its family's
+                // glass hero, a question the topic's; never a stock icon.
+                child: AtchaArt(
+                  AtchaArtwork.forGameType(s.gameTypeId) ??
+                      AtchaArtwork.forTopic(s.packId) ??
+                      AtchaArtwork.dailyQuestion,
+                  maxHeight: 40,
+                ),
               ),
             ),
             const SizedBox(width: AtchaSpace.md),
@@ -158,11 +156,7 @@ class KonusRow extends ConsumerWidget {
                       ),
                       if (s.talkTopic != null) ...[
                         const SizedBox(width: AtchaSpace.sm),
-                        Icon(
-                          AtchaIcons.moon,
-                          size: 13,
-                          color: colors.champagne,
-                        ),
+                        Icon(AtchaIcons.moon, size: 13, color: colors.rose),
                       ],
                       const Spacer(),
                       if (at != null) RelativeActivityLabel(at: at),
@@ -397,10 +391,8 @@ class _TonightRowState extends ConsumerState<_TonightRow> {
         ),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
-          color: colors.champagneFill.withValues(
-            alpha: colors.isLight ? 0.3 : 0.12,
-          ),
-          border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
+          color: colors.rose.withValues(alpha: colors.isLight ? 0.2 : 0.12),
+          border: Border.all(color: colors.rose.withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [

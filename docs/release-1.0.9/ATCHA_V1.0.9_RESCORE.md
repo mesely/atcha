@@ -418,3 +418,60 @@ throw). Everything below is plain painting and animation.
 75, Artistry 86. The remaining distance is the same as before: no painted
 figuration, one hue world, a weaker retention hook than a streak by choice, and
 content breadth. A real-device pass is still outstanding.
+
+---
+
+# Pass 3 (25 Oct 2026): neutral light, one art family, Geçmiş, content, first load
+
+Owner feedback after pass 2: the nav lamp was gold and clashed; "Bugünün sohbeti"'s
+frame was yellow; the Konuş list mixed art styles (a rose here, a flat heart there);
+Geçmiş should work like Paired's timeline; questions needed another pass; and the
+first load, above all the profile photos, was far too slow.
+
+## What changed
+
+- **Light, not gold.** The nav lamp is plain glass: white on the dark world, black on
+  the light one, with white or black words. Every frame that was gold (nav edge,
+  the day's closure card, the chosen-mood ring, the reveal bloom, the focus card's
+  inset line) is now lit ivory falling to blush (dark) or white falling to dull rose
+  (light). The tonight card, Konuş's tonight pin and Keşfet's deeper-time band moved
+  from champagne to rose. Gold remains only for Atcha+.
+- **One art family.** Konuş rows, Bugün's rows and focus fallback, Keşfet's link
+  rows and Bugün's deep-time entry no longer use the stock "object" icons; they use
+  the Gemini-generated glass art of the game family, the topic, the capsule, the
+  year or the hourglass. The last stock-object uses that remain are in settings and
+  small utility rows.
+- **Geçmiş like a camera roll** (after Paired's timeline): a big title, a card with
+  one idea for what to add (art, a line in serif, an "Anı ekle" link, a way to put it
+  away for the day), a year header, and an edge-to-edge two-column grid of full
+  tiles: the photo fills the tile, a small dark glass date plate (day in large
+  figures over the month) and the title in white over a scrim. Memories kept only in
+  words are deep-rose tiles with serif text; "what you learned" days match the tile
+  shape.
+- **Questions.** Production had 38 pack/game combinations with fewer than ten
+  questions, so rounds repeated early. 114 new questions in all seven languages now
+  fill every one (Kaç Kalp, Sırala, Tahmin, Ne yaparsın, Hangimiz, Ya o ya bu,
+  bayraklar) across 24 packs; closeness items are non-explicit and consent-first.
+  Applied to production (2,147 active questions); no thin combination is left.
+- **First load.** Faces used to wait for a session, then a signed link (one request),
+  then a download, on every start, and kept nothing on disk. They are now found by
+  path in a disk cache (read at once after the first time), start loading the moment
+  the cached session names them (before any screen asks), and fade in over the
+  initial instead of an empty circle. First install is one link and one download for
+  each face, started together.
+
+## Rescore
+
+| | Paired | Atcha (art pass 2) | **Atcha now** |
+|---|---:|---:|---:|
+| UI/UX | 74 | 75 | **76** (75.8) |
+| Design principles | 73 | 77 | **78** |
+| Product | 72 | 73 | **74** |
+| **Overall** | **73** | 74 | **75** (74.7) |
+| Artistry (separate) | 70 | 86 | **86** |
+
+Honesty notes: 76 is a rounding of 75.8 on a rubric we wrote ourselves; the load-time
+improvement is by design and not measured on a phone; the content count is a measured
+fact (38 thin combinations to 0), its quality is an editorial judgement made in this
+session without a second reviewer, and Ukrainian, German and French in particular
+deserve a native read.

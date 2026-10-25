@@ -86,7 +86,7 @@ extension AtchaPaperContext on BuildContext {
       : colors.borderSubtle;
 }
 
-/// The fine gold line inside a framed [PaperCard].
+/// The fine rose line inside a framed [PaperCard].
 class _InsetFramePainter extends CustomPainter {
   const _InsetFramePainter({required this.radius});
 
@@ -108,8 +108,8 @@ class _InsetFramePainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AtchaPigments.goldLeaf.withValues(alpha: 0.7),
-            AtchaPigments.goldShade.withValues(alpha: 0.22),
+            AtchaPigments.roseShade.withValues(alpha: 0.4),
+            AtchaPigments.roseShade.withValues(alpha: 0.1),
           ],
         ).createShader(rect),
     );
@@ -204,7 +204,7 @@ class PaperCard extends StatelessWidget {
   /// The resting shadow. Off for paper inside paper.
   final bool shadow;
 
-  /// A second, finer line of gold just inside the edge, as on a bookplate or
+  /// A second, finer line of rose just inside the edge, as on a bookplate or
   /// a picture mount: for the one card a screen is about.
   final bool framed;
 

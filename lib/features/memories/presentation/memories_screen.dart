@@ -4,11 +4,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
+import '../../../core/storage/preferences.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
@@ -220,15 +220,32 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverPadding(
+                // The gallery runs edge to edge; everything else keeps the
+                // page margin.
                 padding: EdgeInsets.fromLTRB(
-                  AtchaSpace.gutter - AtchaSpace.xs,
+                  0,
                   AtchaSpace.lg,
-                  AtchaSpace.gutter - AtchaSpace.xs,
+                  0,
                   AtchaSpace.x3l + bottomInset,
                 ),
                 sliver: SliverReadable(
                   maxWidth: AtchaSpace.hub,
-                  sliver: SliverMainAxisGroup(slivers: slivers),
+                  sliver: SliverMainAxisGroup(
+                    slivers: [
+                      for (final sliver in slivers)
+                        if (sliver is SliverToBoxAdapter)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AtchaSpace.gutter - AtchaSpace.xs,
+                              ),
+                              child: sliver.child,
+                            ),
+                          )
+                        else
+                          sliver,
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -256,7 +273,6 @@ class _Gallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
     // Everything on one dated line: a day's card before its memories.
     final entries =
         <(DateTime, Object)>[
@@ -271,17 +287,15 @@ class _Gallery extends StatelessWidget {
             b.$2 is HistoryDay ? 0 : 1,
           );
         });
-    // A month header, then cards and memory pairs.
+    // A year header when the year turns, then memory pairs: two columns, a
+    // hairline of space between, edge to edge.
     final rows = <Object>[];
-    DateTime? month;
+    int? year;
     for (final (date, entry) in entries) {
-      if (month == null ||
-          month.month != date.month ||
-          month.year != date.year) {
-        month = date;
-        rows.add(date);
+      if (year != date.year) {
+        year = date.year;
+        rows.add(year);
       }
-      // Memories and "what you learned" share the same tiles, two by two.
       if (rows.last case final List<Object> pair when pair.length < 2) {
         pair.add(entry);
       } else {
@@ -290,36 +304,32 @@ class _Gallery extends StatelessWidget {
     }
     final colors = context.colors;
     final type = context.type;
+    const gap = 3.0;
     return SliverList.builder(
       itemCount: rows.length,
       itemBuilder: (context, index) => switch (rows[index]) {
-        final DateTime month => Padding(
+        final int year => Padding(
           padding: EdgeInsets.fromLTRB(
-            AtchaSpace.xs,
-            index == 0 ? 0 : AtchaSpace.lg,
-            AtchaSpace.xs,
+            AtchaSpace.gutter,
+            index == 0 ? 0 : AtchaSpace.xl,
+            AtchaSpace.gutter,
             AtchaSpace.md,
           ),
           child: Semantics(
             header: true,
             child: Text(
-              DateFormat.yMMMM(locale).format(month),
-              style: type.subhead.copyWith(color: colors.textTertiary),
+              '$year',
+              style: type.title2.copyWith(color: colors.textSecondary),
             ),
           ),
         ),
         final List<Object> pair => Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xs,
-            0,
-            AtchaSpace.xs,
-            AtchaSpace.xl,
-          ),
+          padding: const EdgeInsets.only(bottom: gap),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var c = 0; c < 2; c++) ...[
-                if (c > 0) const SizedBox(width: 12),
+                if (c > 0) const SizedBox(width: gap),
                 Expanded(
                   child: switch (c < pair.length ? pair[c] : null) {
                     final Memory m => MemoryGridTile(
@@ -382,24 +392,6 @@ class _Header extends StatelessWidget {
         child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 80),
       ),
     );
-    // A different idea each hour for what to add next.
-    final suggestion = Text(
-      memorySuggestion(
-        Localizations.localeOf(context).languageCode,
-        DateTime.now(),
-      ),
-      style: type.subhead.copyWith(
-        color: colors.textSecondary,
-        fontStyle: FontStyle.italic,
-      ),
-    );
-    final add = onAdd == null
-        ? null
-        : AtchaPillButton(
-            label: l10n.memoriesAdd,
-            icon: AtchaIcons.add,
-            onPressed: onAdd!,
-          );
     final facts = <Widget>[
       Row(
         children: [
@@ -419,7 +411,7 @@ class _Header extends StatelessWidget {
       ),
     ];
     // At large text the words take the full width (a title never breaks
-    // inside a word) and the action moves under them.
+    // inside a word) and the picture steps aside.
     final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
@@ -441,21 +433,143 @@ class _Header extends StatelessWidget {
               if (!stacked) ...[const SizedBox(width: AtchaSpace.md), art],
             ],
           ),
-          if (add != null) ...[
+          if (onAdd != null) ...[
             const SizedBox(height: AtchaSpace.lg),
-            if (stacked) ...[
-              suggestion,
-              const SizedBox(height: AtchaSpace.md),
-              Align(alignment: Alignment.centerLeft, child: add),
-            ] else
-              Row(
-                children: [
-                  Expanded(child: suggestion),
-                  const SizedBox(width: AtchaSpace.md),
-                  add,
-                ],
-              ),
+            _PromptCard(onAdd: onAdd!),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// An idea for what to add next, in a card: the picture, one line (a
+/// different idea each hour), a link to add it, and a quiet way to put it
+/// away for today (it comes back tomorrow; adding is always one tap on the
+/// round button that replaces it).
+class _PromptCard extends ConsumerStatefulWidget {
+  const _PromptCard({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  ConsumerState<_PromptCard> createState() => _PromptCardState();
+}
+
+class _PromptCardState extends ConsumerState<_PromptCard> {
+  static String _key(DateTime now) =>
+      'memories.prompt.away.${now.year}-${now.month}-${now.day}';
+
+  bool? _away;
+
+  bool _isAway() {
+    if (_away != null) return _away!;
+    try {
+      return ref
+              .read(sharedPreferencesProvider)
+              .getBool(_key(DateTime.now())) ??
+          false;
+    } on Object {
+      return false;
+    }
+  }
+
+  void _putAway() {
+    setState(() => _away = true);
+    try {
+      unawaited(
+        ref.read(sharedPreferencesProvider).setBool(_key(DateTime.now()), true),
+      );
+    } on Object {
+      // Away for this run only.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    if (_isAway()) {
+      return Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: AtchaPillButton(
+          label: l10n.memoriesAdd,
+          icon: AtchaIcons.add,
+          onPressed: widget.onAdd,
+        ),
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.md,
+        AtchaSpace.md,
+        AtchaSpace.xs,
+        AtchaSpace.md,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            colors.rose.withValues(alpha: 0.2),
+            colors.rose.withValues(alpha: 0.07),
+          ],
+        ),
+        border: Border.all(color: colors.rose.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        children: [
+          const ExcludeSemantics(
+            child: SizedBox(
+              width: 68,
+              height: 60,
+              child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 60),
+            ),
+          ),
+          const SizedBox(width: AtchaSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  memorySuggestion(
+                    Localizations.localeOf(context).languageCode,
+                    DateTime.now(),
+                  ),
+                  style: type.question.copyWith(
+                    fontSize: 17,
+                    height: 1.25,
+                    color: colors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AtchaSpace.xs),
+                AtchaPressable(
+                  onPressed: widget.onAdd,
+                  semanticLabel: l10n.memoriesAdd,
+                  excludeChildSemantics: true,
+                  builder: (context, state) => Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: 1,
+                    child: Text(
+                      l10n.memoriesAdd,
+                      style: type.buttonSmall.copyWith(
+                        color: colors.textPrimary,
+                        decoration: TextDecoration.underline,
+                        decorationColor: colors.rose,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AtchaIconButton(
+            icon: AtchaIcons.close,
+            semanticLabel: l10n.commonClose,
+            onPressed: _putAway,
+          ),
         ],
       ),
     );

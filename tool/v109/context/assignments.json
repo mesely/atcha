@@ -1,0 +1,46 @@
+{
+ "A": [
+  "kac_kalp/bizim_evde",
+  "sirala/yakinlik",
+  "kac_kalp/gelecek",
+  "kac_kalp/kariyer",
+  "predict/yakinlik",
+  "what_would_you_do/eglenceli",
+  "what_would_you_do/aile",
+  "red_green/bizim_evde",
+  "red_green/gelenek_degerler",
+  "what_would_you_do/kariyer",
+  "who_more/para",
+  "who_more/romantik",
+  "this_or_that/yakinlik"
+ ],
+ "B": [
+  "kac_kalp/dugun_nisan",
+  "what_would_you_do/yakinlik",
+  "kac_kalp/gelenek_degerler",
+  "sirala/para_hayat",
+  "red_green/yakinlik",
+  "who_more/sosyal_hayat",
+  "who_more/anilar",
+  "who_more/derin",
+  "what_would_you_do/iletisim",
+  "red_green/kayin_aile",
+  "red_green/para_hayat",
+  "red_green/sinirlar",
+  "who_more/aile"
+ ],
+ "C": [
+  "who_more/uzak_mesafe",
+  "sirala/bizim_evde",
+  "red_green/eglenceli",
+  "sirala/iletisim",
+  "kac_kalp/yakinlik",
+  "who_more/yakinlik",
+  "who_more/birlikte_yasam",
+  "red_green/dugun_nisan",
+  "who_more/iletisim",
+  "what_would_you_do/kiskanclik",
+  "red_green/romantik",
+  "what_would_you_do/uzak_mesafe"
+ ]
+}

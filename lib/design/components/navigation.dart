@@ -35,10 +35,11 @@ class AtchaNavDestination {
 }
 
 /// Bottom navigation as a floating glass capsule, painted the way a gilded
-/// frame is: a hairline of gold leaf that is bright where the window light
+/// frame is: a lit hairline that is bright where the window light
 /// falls (upper left) and dull where it does not, a pane of blurred glass
 /// with a soft sheen across the top, and, behind the chosen tab, a small
-/// lamp: a warm pearl of light that glides between tabs. The selected tab
+/// lamp of plain white (dark world) or black (light world) glass that glides
+/// between tabs. The selected tab
 /// takes the Phosphor fill style. On wide screens (≥ 600) it is a centred
 /// pill of the same make.
 ///
@@ -309,7 +310,7 @@ class _NavItem extends StatelessWidget {
     final motion = context.motion;
     // The lit tab is the brightest thing in the bar; the others recede.
     final color = active
-        ? (colors.isLight ? colors.textPrimary : AtchaPigments.leadWhite)
+        ? (colors.isLight ? AtchaPigments.ivoryBlack : Colors.white)
         : colors.textTertiary;
     final glyph = active
         ? (destination.selectedIcon ?? AtchaIcons.fillOf(destination.icon))
@@ -331,7 +332,7 @@ class _NavItem extends StatelessWidget {
               height: 8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AtchaPigments.goldLeaf,
+                color: colors.rose,
                 border: Border.all(color: colors.backgroundPrimary, width: 1.5),
               ),
             ),
@@ -480,9 +481,9 @@ class _GildedEdge extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.85 : 0.9),
-            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.14 : 0.5),
-            AtchaPigments.goldShade.withValues(alpha: dark ? 0.55 : 0.5),
+            AtchaFrame.light(dark: dark),
+            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.1 : 0.4),
+            AtchaFrame.shade(dark: dark),
           ],
           stops: const [0, 0.5, 1],
         ).createShader(rect),
@@ -494,42 +495,29 @@ class _GildedEdge extends CustomPainter {
       old.dark != dark || old.radius != radius;
 }
 
-/// The lamp behind the chosen tab: a small pearl of warm light, brightest
-/// where the candle would be (upper centre), edged in gold.
+/// The lamp behind the chosen tab: plain light, no colour of its own. On the
+/// dark world it is white glass (a pane of milk with a bright edge); on the
+/// light world it is black glass (smoked, with a dark edge). The words on it
+/// are the same white or black, so the lit tab is the clearest thing in the bar.
 class _Lamp extends StatelessWidget {
   const _Lamp();
 
   @override
   Widget build(BuildContext context) {
     final dark = !context.colors.isLight;
+    final tint = dark ? Colors.white : AtchaPigments.ivoryBlack;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.pillAll,
-        gradient: RadialGradient(
-          center: const Alignment(-0.15, -0.7),
-          radius: 1.1,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: [
-            Color.lerp(
-              AtchaPigments.goldLeaf,
-              AtchaPigments.leadWhite,
-              dark ? 0.4 : 0.25,
-            )!.withValues(alpha: dark ? 0.5 : 0.66),
-            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.2 : 0.3),
-            AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.07 : 0.12),
+            tint.withValues(alpha: dark ? 0.24 : 0.17),
+            tint.withValues(alpha: dark ? 0.1 : 0.08),
           ],
-          stops: const [0, 0.55, 1],
         ),
-        border: Border.all(
-          color: (dark ? AtchaPigments.goldLeaf : AtchaPigments.goldShade)
-              .withValues(alpha: dark ? 0.7 : 0.6),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AtchaPigments.goldLeaf.withValues(alpha: dark ? 0.3 : 0.25),
-            blurRadius: 14,
-            spreadRadius: -2,
-          ),
-        ],
+        border: Border.all(color: tint.withValues(alpha: dark ? 0.5 : 0.34)),
       ),
     );
   }

@@ -439,9 +439,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         EmptyState(
           title: l10n.todayEmptyTitle,
           message: l10n.todayEmptyBody,
-          art: const ArtObject(
-            AtchaObject.hourglass,
-            size: AtchaSpace.x5l * 1.5,
+          art: const SizedBox(
+            width: 170,
+            height: 130,
+            child: AtchaArt(AtchaArtwork.timeTogether, maxHeight: 130),
           ),
         ),
       if (focus != null) ...[
@@ -728,7 +729,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         return DeepTimeEntry(
           title: l10n.deepAnniversaryTitle,
           detail: l10n.deepAnniversaryBody,
-          object: AtchaObject.loveLetter,
+          art: AtchaArtwork.capsuleSealed,
           onPressed: () => open(Routes.capsule, 'capsule'),
         );
       }
@@ -739,7 +740,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       return DeepTimeEntry(
         title: l10n.deepYearTitle,
         detail: l10n.deepYearBody,
-        object: AtchaObject.sparkles,
+        art: AtchaArtwork.yearInReview,
         onPressed: () => open(Routes.year, 'year'),
       );
     }
@@ -751,7 +752,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       return DeepTimeEntry(
         title: l10n.deepTimeTitle,
         detail: l10n.deepTimeBody,
-        object: AtchaObject.candle,
+        art: AtchaArtwork.timeTogether,
         onPressed: () => open(Routes.exploreDeep, 'explore', tab: true),
       );
     }

@@ -1,0 +1,334 @@
+// 1.0.9 — thin combinations, group C
+
+# v109_who_uzak_mesafe_01 uzak_mesafe who_more
+tr: Hangimiz görüntülü aramada yemek yerken ekranı daha çok başında tutar?
+en: Which of us is more likely to eat dinner during a video call?
+es: ¿Quién de los dos suele cenar durante la videollamada?
+pt-BR: Quem de nós costuma jantar durante a chamada de vídeo?
+de: Wer von uns isst eher beim Videotelefonieren zu Abend?
+fr: Lequel de nous dîne plus volontiers pendant l’appel vidéo ?
+uk: Хто з нас частіше вечеряє під час відеодзвінка?
+
+# v109_who_uzak_mesafe_02 uzak_mesafe who_more
+tr: Hangimiz arama bittikten sonra ilk "Seni özledim" mesajını atar?
+en: Which of us sends the first "I miss you" message after a call ends?
+es: ¿Quién de los dos manda el primer «te echo de menos» al acabar la llamada?
+pt-BR: Quem de nós manda o primeiro “tô com saudade” depois que a chamada termina?
+de: Wer von uns schickt nach dem Anruf die erste „Ich vermisse dich“-Nachricht?
+fr: Lequel de nous envoie le premier « tu me manques » une fois l’appel terminé ?
+uk: Хто з нас першим надсилає «Сумую за тобою» після завершення дзвінка?
+
+# v109_who_uzak_mesafe_03 uzak_mesafe who_more
+tr: Hangimiz bir sonraki buluşma için geri sayımı daha sık hatırlatır?
+en: Which of us brings up the countdown to the next visit more often?
+es: ¿Quién de los dos recuerda más a menudo la cuenta atrás para vernos?
+pt-BR: Quem de nós lembra mais vezes a contagem regressiva pro próximo encontro?
+de: Wer von uns erinnert öfter an den Countdown bis zum nächsten Wiedersehen?
+fr: Lequel de nous rappelle plus souvent le compte à rebours avant la prochaine rencontre ?
+uk: Хто з нас частіше нагадує про відлік днів до наступної зустрічі?
+
+# v109_who_uzak_mesafe_04 uzak_mesafe who_more
+tr: Hangimiz uzaktayken daha sık küçük sürprizler gönderir?
+en: Which of us sends small surprises more often while apart?
+es: ¿Quién de los dos manda con más frecuencia pequeñas sorpresas a distancia?
+pt-BR: Quem de nós manda mais surpresinhas à distância?
+de: Wer von uns schickt aus der Ferne öfter kleine Überraschungen?
+fr: Lequel de nous envoie plus souvent de petites surprises à distance ?
+uk: Хто з нас частіше надсилає маленькі сюрпризи на відстані?
+
+# v109_who_uzak_mesafe_05 uzak_mesafe who_more
+tr: Hangimiz arama sırasında daha çabuk uyuyakalır?
+en: Which of us falls asleep faster during a call?
+es: ¿Quién de los dos se queda dormido antes durante una llamada?
+pt-BR: Quem de nós pega no sono mais rápido durante a chamada?
+de: Wer von uns schläft beim Telefonieren schneller ein?
+fr: Lequel de nous s’endort le plus vite pendant un appel ?
+uk: Хто з нас швидше засинає під час дзвінка?
+
+# v109_sr_bizim_evde_01 bizim_evde sirala
+tr: Evde en çok keyif aldığım an hangisi? // Sabah kahvesi // Akşam yemeği // Film gecesi // Hafta sonu kahvaltısı
+en: Which moment at home do I enjoy most? // Morning coffee // Dinner together // Movie night // Weekend breakfast
+es: ¿Qué momento en casa disfruto más? // El café de la mañana // La cena // La noche de cine // El desayuno del fin de semana
+pt-BR: Qual momento em casa eu mais curto? // O café da manhã // O jantar // A noite de filme // O café da manhã do fim de semana
+de: Welchen Moment zu Hause genieße ich am meisten? // Den Morgenkaffee // Das Abendessen // Den Filmabend // Das Wochenendfrühstück
+fr: Quel moment à la maison est-ce que j’apprécie le plus ? // Le café du matin // Le dîner // La soirée cinéma // Le petit-déjeuner du week-end
+uk: Який момент удома мені подобається найбільше? // Ранкова кава // Вечеря // Вечір кіно // Сніданок у вихідні
+
+# v109_sr_bizim_evde_02 bizim_evde sirala
+tr: Ortak alanda en çok ne olsun isterim? // Rahat bir koltuk // Güzel bir ışık // Bitkiler // Kitap ve müzik köşesi
+en: What do I most want in our shared space? // A comfortable sofa // Lovely lighting // Plants // A book and music corner
+es: ¿Qué quiero más en nuestro espacio común? // Un sofá cómodo // Una luz bonita // Plantas // Un rincón de libros y música
+pt-BR: O que eu mais quero no nosso espaço comum? // Um sofá confortável // Uma iluminação bonita // Plantas // Um cantinho de livros e música
+de: Was wünsche ich mir am meisten in unserem gemeinsamen Raum? // Ein bequemes Sofa // Schönes Licht // Pflanzen // Eine Buch- und Musikecke
+fr: Qu’est-ce que je souhaite le plus dans notre espace commun ? // Un canapé confortable // Une belle lumière // Des plantes // Un coin livres et musique
+uk: Чого мені найбільше хочеться у спільному просторі? // Зручний диван // Гарне освітлення // Рослини // Куточок із книжками й музикою
+
+# v109_sr_bizim_evde_03 bizim_evde sirala
+tr: Evde birlikte yapması en keyifli iş hangisi? // Yemek yapmak // Evi düzenlemek // Temizlikten sonra çay içmek // Balkon ya da bitki bakımı
+en: Which chore is nicest to do together at home? // Cooking // Arranging the place // Having tea after cleaning // Looking after the balcony or plants
+es: ¿Qué tarea es más agradable hacer juntos en casa? // Cocinar // Ordenar la casa // Tomar té después de limpiar // Cuidar el balcón o las plantas
+pt-BR: Qual tarefa é mais gostosa de fazer junto em casa? // Cozinhar // Organizar a casa // Tomar chá depois da limpeza // Cuidar da varanda ou das plantas
+de: Welche Aufgabe macht zu zweit zu Hause am meisten Spaß? // Kochen // Die Wohnung einrichten // Nach dem Putzen Tee trinken // Balkon oder Pflanzen pflegen
+fr: Quelle tâche est la plus agréable à faire ensemble à la maison ? // Cuisiner // Aménager le logement // Boire un thé après le ménage // S’occuper du balcon ou des plantes
+uk: Яка домашня справа найприємніша, коли робимо її разом? // Готувати // Облаштовувати дім // Пити чай після прибирання // Доглядати за балконом чи рослинами
+
+# v109_sr_bizim_evde_04 bizim_evde sirala
+tr: Evin hangi köşesinde en çok vakit geçirmek isterim? // Mutfak // Oturma odası // Yatak odası // Balkon
+en: Which part of the home would I most like to spend time in? // Kitchen // Living room // Bedroom // Balcony
+es: ¿En qué parte de la casa me gustaría pasar más tiempo? // Cocina // Salón // Dormitorio // Balcón
+pt-BR: Em qual cantinho da casa eu mais gostaria de passar tempo? // Cozinha // Sala // Quarto // Varanda
+de: In welchem Teil der Wohnung möchte ich am liebsten Zeit verbringen? // Küche // Wohnzimmer // Schlafzimmer // Balkon
+fr: Dans quelle partie de la maison aimerais-je passer le plus de temps ? // La cuisine // Le salon // La chambre // Le balcon
+uk: У якій частині дому мені найбільше хотілося б проводити час? // Кухня // Вітальня // Спальня // Балкон
+
+# v109_rg_eglenceli_01 eglenceli red_green
+tr: Partnerinin esprisine herkesten önce gülmek.
+en: Being the first to laugh at your partner's joke.
+es: Ser el primero en reírte de un chiste de tu pareja.
+pt-BR: Ser o primeiro a rir da piada do parceiro.
+de: Als Erste(r) über einen Witz des Partners zu lachen.
+fr: Être le premier à rire à la blague de son partenaire.
+uk: Першим сміятися з жарту партнера.
+
+# v109_rg_eglenceli_02 eglenceli red_green
+tr: Birlikte izlediğiniz filmin sonunu ağzından kaçırmak.
+en: Letting the ending of a film you're watching together slip.
+es: Soltar sin querer el final de una película que veis juntos.
+pt-BR: Deixar escapar o final de um filme que vocês estão vendo juntos.
+de: Das Ende eines gemeinsam geschauten Films auszuplaudern.
+fr: Laisser échapper la fin d’un film que vous regardez ensemble.
+uk: Проговоритися про кінцівку фільму, який дивитеся разом.
+
+# v109_rg_eglenceli_03 eglenceli red_green
+tr: Her fotoğrafta aynı yüz ifadesini yapmak.
+en: Pulling the same face in every photo.
+es: Poner la misma cara en todas las fotos.
+pt-BR: Fazer a mesma cara em todas as fotos.
+de: Auf jedem Foto dasselbe Gesicht zu machen.
+fr: Faire la même grimace sur toutes les photos.
+uk: Робити однакове обличчя на кожній фотографії.
+
+# v109_rg_eglenceli_04 eglenceli red_green
+tr: Oyun gecesinde kuralları kendi lehine yorumlamak.
+en: Interpreting the rules in your own favour on game night.
+es: Interpretar las reglas a tu favor en la noche de juegos.
+pt-BR: Interpretar as regras a seu favor na noite de jogos.
+de: Am Spieleabend die Regeln zu den eigenen Gunsten auszulegen.
+fr: Interpréter les règles à son avantage lors d’une soirée jeux.
+uk: Трактувати правила на свою користь на вечорі настільних ігор.
+
+# v109_sr_iletisim_01 iletisim sirala
+tr: Zor bir konuşmadan sonra en çok neye ihtiyacım olur? // Sarılmak // Biraz yalnız kalmak // Kısa bir yürüyüş // Konuyu hafifleten bir şaka
+en: After a hard conversation, what do I need most? // A hug // A little time alone // A short walk // A joke to lighten things
+es: Después de una conversación difícil, ¿qué necesito más? // Un abrazo // Un rato a solas // Un paseo corto // Una broma que aligere el ambiente
+pt-BR: Depois de uma conversa difícil, do que eu mais preciso? // Um abraço // Um tempo sozinho // Uma caminhada curta // Uma piada pra aliviar o clima
+de: Was brauche ich nach einem schwierigen Gespräch am meisten? // Eine Umarmung // Ein bisschen Zeit allein // Einen kurzen Spaziergang // Einen Scherz zur Auflockerung
+fr: Après une conversation difficile, de quoi ai-je le plus besoin ? // D’un câlin // D’un peu de temps seul(e) // D’une courte promenade // D’une blague pour alléger l’ambiance
+uk: Після важкої розмови що мені потрібно найбільше? // Обійми // Трохи побути на самоті // Коротка прогулянка // Жарт, що розрядить обстановку
+
+# v109_sr_iletisim_02 iletisim sirala
+tr: Bir konuşmada beni en çok ne rahatlatır? // Sözümün kesilmemesi // Sakin bir ses tonu // Anlaşıldığımı duymak // Acele edilmemesi
+en: In a conversation, what puts me at ease the most? // Not being interrupted // A calm tone of voice // Hearing that I'm understood // Not being rushed
+es: En una conversación, ¿qué me tranquiliza más? // Que no me interrumpan // Un tono de voz tranquilo // Oír que me entienden // Que no me apuren
+pt-BR: Numa conversa, o que mais me deixa à vontade? // Não ser interrompido // Um tom de voz calmo // Ouvir que sou compreendido // Não ser apressado
+de: Was beruhigt mich in einem Gespräch am meisten? // Nicht unterbrochen zu werden // Ein ruhiger Tonfall // Zu hören, dass ich verstanden werde // Nicht gehetzt zu werden
+fr: Dans une conversation, qu’est-ce qui me met le plus à l’aise ? // Ne pas être interrompu(e) // Un ton de voix calme // Entendre que je suis compris(e) // Ne pas être pressé(e)
+uk: Що мене найбільше заспокоює в розмові? // Коли мене не перебивають // Спокійний тон голосу // Чути, що мене розуміють // Коли не поспішають
+
+# v109_sr_iletisim_03 iletisim sirala
+tr: Bir haberi paylaşmanın en güzel yolu hangisi? // Yüz yüze söylemek // Telefonla aramak // Sesli mesaj atmak // Yazılı mesaj yollamak
+en: What is the nicest way to share news? // Saying it face to face // Calling // Sending a voice note // Sending a text
+es: ¿Cuál es la mejor forma de compartir una noticia? // Decirla en persona // Llamar por teléfono // Mandar un audio // Mandar un mensaje escrito
+pt-BR: Qual é a melhor forma de compartilhar uma novidade? // Falar pessoalmente // Ligar // Mandar um áudio // Mandar uma mensagem escrita
+de: Was ist der schönste Weg, eine Neuigkeit zu teilen? // Es persönlich sagen // Anrufen // Eine Sprachnachricht schicken // Eine Textnachricht schreiben
+fr: Quelle est la plus belle façon de partager une nouvelle ? // La dire en face // Appeler // Envoyer un message vocal // Envoyer un message écrit
+uk: Який найкращий спосіб поділитися новиною? // Сказати віч-на-віч // Зателефонувати // Надіслати голосове повідомлення // Написати повідомлення
+
+# v109_sr_iletisim_04 iletisim sirala
+tr: Bir anlaşmazlıktan sonra barışmanın en iyi yolu hangisi? // Sarılmak // Açıkça konuşmak // Küçük bir jest yapmak // Biraz zaman tanımak
+en: What is the best way to make up after a disagreement? // A hug // Talking openly // A small gesture // Giving it a little time
+es: ¿Cuál es la mejor forma de reconciliarse tras un desacuerdo? // Un abrazo // Hablarlo abiertamente // Un pequeño gesto // Darle un poco de tiempo
+pt-BR: Qual é a melhor forma de fazer as pazes depois de uma discordância? // Um abraço // Conversar abertamente // Um pequeno gesto // Dar um tempinho
+de: Was ist der beste Weg, sich nach einem Streit zu versöhnen? // Eine Umarmung // Offen darüber reden // Eine kleine Geste // Etwas Zeit lassen
+fr: Quelle est la meilleure façon de se réconcilier après un désaccord ? // Un câlin // En parler ouvertement // Un petit geste // Laisser un peu de temps
+uk: Який найкращий спосіб помиритися після суперечки? // Обійми // Відверта розмова // Маленький жест // Дати трохи часу
+
+# v109_kk_yakinlik_01 yakinlik kac_kalp tone=flirty risk=R1
+tr: Yakınlık konusunda isteklerimiz değiştiğinde bunu rahatça konuşabiliriz.
+en: When our wishes about closeness change, we can talk about it comfortably.
+es: Cuando nuestros deseos de cercanía cambian, podemos hablarlo con tranquilidad.
+pt-BR: Quando os nossos desejos de proximidade mudam, a gente consegue conversar sobre isso com tranquilidade.
+de: Wenn sich unsere Wünsche an Nähe ändern, können wir entspannt darüber reden.
+fr: Quand nos envies de proximité changent, nous pouvons en parler en toute simplicité.
+uk: Коли наші бажання щодо близькості змінюються, ми можемо спокійно про це говорити.
+
+# v109_kk_yakinlik_02 yakinlik kac_kalp tone=flirty risk=R1
+tr: Partnerimin bana gösterdiği ilgi beni değerli hissettiriyor.
+en: The attention my partner gives me makes me feel valued.
+es: La atención que me da mi pareja me hace sentir valorado.
+pt-BR: A atenção que meu parceiro me dá me faz sentir valorizado.
+de: Die Aufmerksamkeit meines Partners gibt mir das Gefühl, wertgeschätzt zu sein.
+fr: L’attention que me porte mon partenaire me fait me sentir précieux(se).
+uk: Увага, яку мені приділяє партнер, змушує мене почуватися цінним(-ою).
+
+# v109_kk_yakinlik_03 yakinlik kac_kalp tone=flirty risk=R1
+tr: Yakın olmadığımız günlerde de aramızdaki bağın güçlü olduğunu hissediyorum.
+en: Even on days when we aren't close, I feel our bond is strong.
+es: Incluso los días en que no estamos cerca, siento que nuestro vínculo es fuerte.
+pt-BR: Mesmo nos dias em que a gente não está próximo, sinto que o nosso vínculo é forte.
+de: Auch an Tagen ohne körperliche Nähe spüre ich, dass unsere Bindung stark ist.
+fr: Même les jours où nous ne sommes pas proches, je sens que notre lien est fort.
+uk: Навіть у дні, коли ми не близькі, я відчуваю, що наш зв’язок міцний.
+
+# v109_kk_yakinlik_04 yakinlik kac_kalp tone=flirty risk=R1
+tr: Yakınlıkta ne zaman duracağımızı ya da yavaşlayacağımızı birbirimize rahatça söyleyebiliriz.
+en: We can easily tell each other when to pause or slow down during closeness.
+es: Podemos decirnos con naturalidad cuándo parar o ir más despacio en la intimidad.
+pt-BR: A gente consegue dizer com naturalidade quando parar ou ir mais devagar na intimidade.
+de: Wir können einander ganz unbefangen sagen, wann wir bei Nähe innehalten oder langsamer machen.
+fr: Nous pouvons nous dire facilement quand nous arrêter ou ralentir dans l’intimité.
+uk: Ми можемо легко казати одне одному, коли зупинитися чи сповільнитися в близькості.
+
+# v109_who_yakinlik_01 yakinlik who_more tone=flirty risk=R1
+tr: Hangimiz sarılırken ilk bırakan olmak istemez?
+en: Which of us never wants to be the first to let go of a hug?
+es: ¿Quién de los dos nunca quiere ser el primero en soltar un abrazo?
+pt-BR: Quem de nós nunca quer ser o primeiro a soltar o abraço?
+de: Wer von uns will bei einer Umarmung nie als Erster loslassen?
+fr: Lequel de nous ne veut jamais être le premier à relâcher une étreinte ?
+uk: Хто з нас ніколи не хоче першим розтискати обійми?
+
+# v109_who_yakinlik_02 yakinlik who_more tone=flirty risk=R1
+tr: Hangimiz bir akşam için küçük bir sürpriz hazırlamaya daha yatkın?
+en: Which of us is more likely to prepare a small surprise for an evening?
+es: ¿Quién de los dos es más propenso a preparar una pequeña sorpresa para una noche?
+pt-BR: Quem de nós tem mais jeito pra preparar uma surpresinha pra uma noite?
+de: Wer von uns bereitet eher eine kleine Überraschung für einen Abend vor?
+fr: Lequel de nous prépare plus volontiers une petite surprise pour une soirée ?
+uk: Хто з нас охочіше готує маленький сюрприз на вечір?
+
+# v109_who_yakinlik_03 yakinlik who_more tone=flirty risk=R1
+tr: Hangimiz bir isteği önce şakayla söyler?
+en: Which of us says a wish first as a joke?
+es: ¿Quién de los dos dice primero un deseo en forma de broma?
+pt-BR: Quem de nós fala um desejo primeiro em forma de brincadeira?
+de: Wer von uns sagt einen Wunsch zuerst als Scherz?
+fr: Lequel de nous formule d’abord une envie sous forme de plaisanterie ?
+uk: Хто з нас спершу говорить про бажання жартома?
+
+# v109_who_yakinlik_04 yakinlik who_more tone=flirty risk=R1
+tr: Hangimiz "şimdi değil" demeyi daha kolay söyler?
+en: Which of us finds it easier to say "not right now"?
+es: ¿A quién de los dos le resulta más fácil decir «ahora no»?
+pt-BR: Quem de nós tem mais facilidade pra dizer “agora não”?
+de: Wem von uns fällt es leichter, „jetzt nicht“ zu sagen?
+fr: Lequel de nous dit plus facilement « pas maintenant » ?
+uk: Кому з нас легше сказати «не зараз»?
+
+# v109_who_birlikte_yasam_01 birlikte_yasam who_more
+tr: Hangimiz banyoda daha uzun vakit geçirir?
+en: Which of us spends longer in the bathroom?
+es: ¿Quién de los dos pasa más tiempo en el baño?
+pt-BR: Quem de nós passa mais tempo no banheiro?
+de: Wer von uns verbringt mehr Zeit im Badezimmer?
+fr: Lequel de nous passe le plus de temps dans la salle de bain ?
+uk: Хто з нас проводить більше часу у ванній?
+
+# v109_who_birlikte_yasam_02 birlikte_yasam who_more
+tr: Hangimiz evde daha çok eşya biriktirir?
+en: Which of us collects more stuff at home?
+es: ¿Quién de los dos acumula más cosas en casa?
+pt-BR: Quem de nós acumula mais coisas em casa?
+de: Wer von uns sammelt zu Hause mehr Dinge an?
+fr: Lequel de nous accumule le plus de choses à la maison ?
+uk: Хто з нас більше накопичує речей удома?
+
+# v109_rg_dugun_nisan_01 dugun_nisan red_green
+tr: Davetli listesini hazırlarken sevgilisinin en yakınlarına da yer ayırmak.
+en: Making room on the guest list for your partner's closest people too.
+es: Dejar sitio en la lista de invitados también para las personas más cercanas de tu pareja.
+pt-BR: Reservar espaço na lista de convidados também para as pessoas mais próximas do parceiro.
+de: Auf der Gästeliste auch Platz für die engsten Menschen des Partners zu lassen.
+fr: Garder une place sur la liste des invités pour les proches de son partenaire aussi.
+uk: Залишити в списку гостей місце й для найближчих людей партнера.
+
+# v109_rg_dugun_nisan_02 dugun_nisan red_green
+tr: Düğün masraflarını yalnızca bir tarafın ailesine yüklemek.
+en: Putting all the wedding costs on one side's family.
+es: Cargar todos los gastos de la boda solo a la familia de una de las partes.
+pt-BR: Jogar todos os custos do casamento só nas costas da família de um dos lados.
+de: Alle Hochzeitskosten allein der Familie einer Seite aufzubürden.
+fr: Faire porter tous les frais du mariage à la seule famille d’un des deux côtés.
+uk: Покласти всі витрати на весілля лише на родину однієї зі сторін.
+
+# v109_who_iletisim_01 iletisim who_more
+tr: Hangimiz bir konuyu yazarak anlatmayı daha kolay bulur?
+en: Which of us finds it easier to explain something in writing?
+es: ¿A quién de los dos le resulta más fácil explicar algo por escrito?
+pt-BR: Quem de nós tem mais facilidade pra explicar algo por escrito?
+de: Wem von uns fällt es leichter, etwas schriftlich zu erklären?
+fr: Lequel de nous trouve plus facile d’expliquer quelque chose par écrit ?
+uk: Кому з нас легше пояснити щось письмово?
+
+# v109_who_iletisim_02 iletisim who_more
+tr: Hangimiz tartışırken sesini daha az yükseltir?
+en: Which of us raises their voice less when we disagree?
+es: ¿Quién de los dos levanta menos la voz cuando discutimos?
+pt-BR: Quem de nós levanta menos a voz quando a gente discorda?
+de: Wer von uns wird bei Meinungsverschiedenheiten weniger laut?
+fr: Lequel de nous élève le moins la voix quand nous ne sommes pas d’accord ?
+uk: Хто з нас менше підвищує голос, коли ми не згодні?
+
+# v109_wwyd_kiskanclik_01 kiskanclik what_would_you_do tone=deep
+tr: Partnerin arkadaşlarıyla çektiği bir fotoğrafta çok keyifli görünüyor ve seni çağırmamış. Ne yaparsın? // Neden çağırmadığını merak edip sorarım // Keyifli görünmesine sevinirim // Bir dahaki sefere katılmak istediğimi söylerim // Biraz içerlerim ama sonra geçer
+en: Your partner looks like they're having a great time in a photo with friends, and didn't invite you. What do you do? // Wonder why and ask // Be glad they look happy // Say I'd like to join next time // Feel a little left out, then let it pass
+es: Tu pareja sale muy contenta en una foto con sus amigos y no te invitó. ¿Qué haces? // Me pregunto por qué y se lo pregunto // Me alegro de verla feliz // Digo que la próxima vez me gustaría ir // Me siento un poco excluido, pero se me pasa
+pt-BR: Seu parceiro aparece muito feliz numa foto com os amigos e não te convidou. O que você faz? // Fico curioso e pergunto por quê // Fico feliz de vê-lo bem // Digo que da próxima vez quero ir // Fico um pouco chateado, mas passa
+de: Dein Partner sieht auf einem Foto mit Freunden richtig glücklich aus und hat dich nicht eingeladen. Was tust du? // Ich frage mich warum und frage nach // Ich freue mich, dass er so glücklich aussieht // Ich sage, dass ich beim nächsten Mal gern dabei wäre // Ich bin ein wenig gekränkt, aber es geht vorbei
+fr: Ton partenaire a l’air de bien s’amuser sur une photo avec des amis et ne t’a pas invité(e). Que fais-tu ? // Je me demande pourquoi et je le lui demande // Je suis content(e) de le voir heureux // Je dis que j’aimerais venir la prochaine fois // Je suis un peu vexé(e), puis ça passe
+uk: Твій партнер на фото з друзями виглядає дуже щасливим, а тебе не покликав. Що ти зробиш? // Запитаю, чому не покликав // Зрадію, що він такий щасливий // Скажу, що наступного разу хочу піти теж // Трохи засмучуся, але це мине
+
+# v109_wwyd_kiskanclik_02 kiskanclik what_would_you_do tone=deep
+tr: Partnerin eski bir arkadaşını övüyor ve sen biraz rahatsız oldun. Ne yaparsın? // Rahatsızlığımı sakin bir dille söylerim // Dinler, sonra düşünürüm // Şakayla konuyu yumuşatırım // Kendi güzel yanlarımı da anlatırım
+en: Your partner is praising an old friend and you feel a little uneasy. What do you do? // Calmly say that I feel uneasy // Listen and think about it later // Soften it with a joke // Mention my own good qualities too
+es: Tu pareja elogia a un viejo amigo y a ti te incomoda un poco. ¿Qué haces? // Digo con calma que me incomoda // Escucho y lo pienso después // Lo suavizo con una broma // Cuento también mis propias cualidades
+pt-BR: Seu parceiro está elogiando um velho amigo e você fica um pouco incomodado. O que você faz? // Digo com calma que me incomodei // Escuto e penso depois // Suavizo com uma piada // Falo também das minhas qualidades
+de: Dein Partner lobt einen alten Freund, und dir ist das ein wenig unangenehm. Was tust du? // Ich sage ruhig, dass es mich verunsichert // Ich höre zu und denke später darüber nach // Ich entschärfe es mit einem Scherz // Ich erzähle auch von meinen eigenen guten Seiten
+fr: Ton partenaire fait l’éloge d’un vieil ami et cela te met un peu mal à l’aise. Que fais-tu ? // Je dis calmement que cela me gêne // J’écoute et j’y réfléchis plus tard // J’adoucis avec une blague // Je parle aussi de mes propres qualités
+uk: Партнер хвалить давнього друга, і тобі трохи некомфортно. Що ти зробиш? // Спокійно скажу, що мені некомфортно // Вислухаю й подумаю пізніше // Пом’якшу жартом // Розповім і про власні добрі риси
+
+# v109_rg_romantik_01 romantik red_green
+tr: Bir akşam telefonları kaldırıp birbirinize el yazısıyla not yazmak.
+en: Putting the phones away one evening and writing each other handwritten notes.
+es: Guardar los móviles una noche y escribiros notas a mano.
+pt-BR: Guardar os celulares numa noite e escrever bilhetes à mão um pro outro.
+de: Einen Abend lang die Handys wegzulegen und sich handgeschriebene Zettel zu schreiben.
+fr: Poser les téléphones un soir et s’écrire des petits mots à la main.
+uk: Одного вечора прибрати телефони й написати одне одному записки від руки.
+
+# v109_rg_romantik_02 romantik red_green
+tr: Hediyeyi hep son dakikada, gelişigüzel almak.
+en: Always buying the gift at the last minute, without much thought.
+es: Comprar siempre el regalo a última hora y sin pensarlo demasiado.
+pt-BR: Sempre comprar o presente na última hora, sem pensar muito.
+de: Das Geschenk immer in letzter Minute und ohne viel Überlegung zu kaufen.
+fr: Acheter toujours le cadeau à la dernière minute, sans y réfléchir.
+uk: Завжди купувати подарунок в останню мить, без особливих роздумів.
+
+# v109_wwyd_uzak_mesafe_01 uzak_mesafe what_would_you_do
+tr: Partnerin yoğunluktan iki gündür çok az yazdı. Ne yaparsın? // Anlayış gösterir, beklerim // Kısa bir "aklımdasın" mesajı atarım // Nasıl olduğunu sorarım // Sesli bir mesajla neşelendirmeye çalışırım
+en: Your partner has written very little for two days because of a hectic spell. What do you do? // Stay understanding and wait // Send a short "thinking of you" // Ask how they are // Try to cheer them up with a voice note
+es: Tu pareja ha escrito muy poco en dos días por el agobio. ¿Qué haces? // Soy comprensivo y espero // Mando un breve «pienso en ti» // Le pregunto cómo está // Intento animarla con un audio
+pt-BR: Seu parceiro escreveu muito pouco nos últimos dois dias por causa da correria. O que você faz? // Tenho compreensão e espero // Mando um “tô pensando em você” curtinho // Pergunto como ele está // Tento animar com um áudio
+de: Dein Partner hat sich wegen Stress zwei Tage kaum gemeldet. Was tust du? // Ich habe Verständnis und warte // Ich schicke ein kurzes „Ich denk an dich“ // Ich frage, wie es ihm geht // Ich versuche, ihn mit einer Sprachnachricht aufzumuntern
+fr: Ton partenaire a très peu écrit depuis deux jours à cause d’une période chargée. Que fais-tu ? // Je me montre compréhensif(ve) et j’attends // J’envoie un court « je pense à toi » // Je demande comment il va // J’essaie de lui remonter le moral avec un message vocal
+uk: Через завантаженість партнер два дні майже не писав. Що ти зробиш? // З розумінням почекаю // Надішлю коротке «думаю про тебе» // Запитаю, як він // Спробую підбадьорити голосовим повідомленням
+
+# v109_wwyd_uzak_mesafe_02 uzak_mesafe what_would_you_do
+tr: Buluşma sonrası ayrılık günü geldi ve ikiniz de buruksunuz. Ne yaparsın? // Bir sonraki tarihi hemen belirleriz // Gülerek vedalaşırım // Küçük bir hatıra bırakırım // Yolda sürpriz bir mesaj atarım
+en: The day to part after a visit has come and you both feel wistful. What do you do? // Set the next date right away // Say goodbye with a smile // Leave a small keepsake // Send a surprise message on the way
+es: Llegó el día de despediros tras la visita y los dos estáis melancólicos. ¿Qué haces? // Fijamos enseguida la próxima fecha // Me despido con una sonrisa // Dejo un pequeño recuerdo // Mando un mensaje sorpresa por el camino
+pt-BR: Chegou o dia de se despedir depois da visita e vocês dois estão com um aperto no peito. O que você faz? // A gente já marca a próxima data // Me despeço sorrindo // Deixo uma lembrancinha // Mando uma mensagem surpresa no caminho
+de: Der Abschiedstag nach dem Besuch ist da, und ihr seid beide wehmütig. Was tust du? // Wir legen gleich das nächste Datum fest // Ich verabschiede mich mit einem Lächeln // Ich hinterlasse ein kleines Andenken // Ich schicke unterwegs eine Überraschungsnachricht
+fr: Le jour de la séparation après la visite est arrivé et vous êtes tous les deux nostalgiques. Que fais-tu ? // Nous fixons tout de suite la prochaine date // Je dis au revoir avec le sourire // Je laisse un petit souvenir // J’envoie un message surprise sur la route
+uk: Настав день розставання після зустрічі, і вам обом трохи сумно. Що ти зробиш? // Одразу домовимося про наступну дату // Попрощаюся з усмішкою // Залишу маленьку пам’ятку // По дорозі надішлю повідомлення-сюрприз

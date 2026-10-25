@@ -272,7 +272,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                   key: const ValueKey('explore-capsule'),
                   title: l10n.exploreCapsuleTitle,
                   detail: l10n.exploreCapsuleBody,
-                  leading: const ArtObject(AtchaObject.loveLetter, size: 40),
+                  leading: const _LinkArt(AtchaArtwork.capsuleSealed),
                   onPressed: () => context.push(Routes.capsule),
                 ),
                 if (yearSeason)
@@ -280,14 +280,14 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                     key: const ValueKey('explore-year'),
                     title: l10n.deepYearTitle,
                     detail: l10n.deepYearBody,
-                    leading: const ArtObject(AtchaObject.sparkles, size: 40),
+                    leading: const _LinkArt(AtchaArtwork.yearInReview),
                     onPressed: () => context.push(Routes.year),
                   ),
                 LinkEntry(
                   key: const ValueKey('explore-ask'),
                   title: l10n.exploreAskTitle,
                   detail: l10n.exploreAskBody,
-                  leading: const ArtObject(AtchaObject.loveLetter, size: 40),
+                  leading: const _LinkArt(AtchaArtwork.dailyQuestion),
                   badge: locked || !data.isPremium ? l10n.atchaPlus : null,
                   onPressed: () => context.push(
                     locked || !data.isPremium
@@ -344,6 +344,18 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
 /// The heading of Keşfet's Layer 3 band: larger than a shelf's, with its
 /// own object, so "we have an hour" reads differently from "something
 /// quick".
+/// The picture beside a link row in Keşfet: always from the one art family.
+class _LinkArt extends StatelessWidget {
+  const _LinkArt(this.art);
+
+  final AtchaArtwork art;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(width: 52, height: 44, child: AtchaArt(art, maxHeight: 44)),
+  );
+}
+
 class _DeepBandHeader extends StatelessWidget {
   const _DeepBandHeader({required this.title, required this.subtitle});
 
@@ -361,13 +373,11 @@ class _DeepBandHeader extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            colors.champagneFill.withValues(
-              alpha: colors.isLight ? 0.45 : 0.24,
-            ),
+            colors.rose.withValues(alpha: colors.isLight ? 0.26 : 0.17),
             context.veil(0.05),
           ],
         ),
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.5)),
+        border: Border.all(color: colors.rose.withValues(alpha: 0.45)),
       ),
       child: Row(
         children: [

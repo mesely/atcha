@@ -113,7 +113,7 @@ class Pearl extends StatelessWidget {
 }
 
 /// A glazed sphere: cast shadow, body, warm bounce, cool rim, the window
-/// reflection, a glint, and (when [gilded]) a halo and a ring of gold leaf.
+/// reflection, a glint, and (when [gilded]) a halo and a ring of pearl.
 class PearlPainter extends CustomPainter {
   PearlPainter({
     required this.glaze,
@@ -281,8 +281,8 @@ class PearlPainter extends CustomPainter {
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.03),
     );
 
-    // Set in gold leaf when chosen: a dark gap, then the gilded ring, lit
-    // at the upper left and dull at the lower right.
+    // Set in a ring of pearl when chosen, lit at the upper left and dull at
+    // the lower right.
     if (gilded) {
       final ring = Rect.fromCircle(center: c, radius: radius * 1.13);
       canvas.drawCircle(
@@ -296,8 +296,8 @@ class PearlPainter extends CustomPainter {
             end: Alignment.bottomRight,
             colors: [
               AtchaPigments.leadWhite,
-              AtchaPigments.goldLeaf,
-              AtchaPigments.goldShade,
+              AtchaPigments.pearlRose,
+              AtchaPigments.roseShade,
             ],
             stops: [0, 0.4, 1],
           ).createShader(ring),
