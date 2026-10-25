@@ -4,6 +4,10 @@
   kaydırarak sekme seçilir; ortaya çıkışta mum ışığı parlaması; selamlama ve günün sorusu Fraunces; odak kartında ince altın
   ikinci çizgi. Hız: bulanıklık σ20, lamba/inci kendi repaint sınırında, Konuş 10→40 sn ve Bugün 30→60 sn yoklama (canlı
   darbe zaten var). UI/UX 75, Sanatsallık 86 (100 hedeflendi, ulaşılmadı).
+- **Teslim:** Android `~/Desktop/son/Atcha-HS-1.0.9.apk` (1.0.9/33, app.atcha.atcha, imza aa81e6a0…6921, debuggable değil, dev işareti yok,
+  95,9 MB: arm64+arm+x86_64). iPhone 12'ye (00008101…001E) mevcut uygulamanın üstüne kuruldu (cihaz kaydı 1.0.9/33, imza geçti);
+  açılış doğrulanamadı: telefon kilitliydi. Disk dolduğu için yalnız yeniden üretilebilir derleme önbellekleri silindi.
+  Android telefon USB/adb'de bağlı değildi: APK elle kurulacak. Hız ölçümü (TTFF) cihazda yapılamadı.
 - Web arama/fetch bu oturumda çalışmadı; Apple Materials ve Flutter shader dokümanı tarayıcıdan okundu.
 
 # Atcha HS 1.0.9 (33) — sanatsal geçiş: Vermeer ışığı (25 Ekim 2026)
