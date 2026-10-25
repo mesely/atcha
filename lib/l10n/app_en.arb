@@ -1527,5 +1527,6 @@
   "konusStarterDidntKnow": "I didn’t know that.",
   "konusStarterRemind": "That reminds me of something…",
   "bizHistoryTitle": "History",
-  "bizHistoryDetail": "Your memories, the answers you gave together and what you talked about."
+  "bizHistoryDetail": "Your memories, the answers you gave together and what you talked about.",
+  "todayClosureTomorrow": "Tomorrow, a new question is waiting for you."
 }

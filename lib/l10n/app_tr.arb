@@ -3465,5 +3465,6 @@
   "konusStarterDidntKnow": "Bunu bilmiyordum.",
   "konusStarterRemind": "Bu bana bir şey hatırlattı…",
   "bizHistoryTitle": "Geçmiş",
-  "bizHistoryDetail": "Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız."
+  "bizHistoryDetail": "Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.",
+  "todayClosureTomorrow": "Yarın sizi yeni bir soru bekliyor."
 }

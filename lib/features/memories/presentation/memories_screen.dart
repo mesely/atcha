@@ -364,11 +364,11 @@ class _Header extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) => Text(
           l10n.memoriesTitle,
-          style: type.title1.copyWith(color: colors.textPrimary),
+          style: type.pageTitle.copyWith(color: colors.textPrimary),
           textScaler: AtchaType.wordSafeDisplayScaler(
             context,
             text: l10n.memoriesTitle,
-            style: type.title1,
+            style: type.pageTitle,
             maxWidth: constraints.maxWidth,
           ),
         ),

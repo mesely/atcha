@@ -5479,4 +5479,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get bizHistoryDetail =>
       'Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.';
+
+  @override
+  String get todayClosureTomorrow => 'Yarın sizi yeni bir soru bekliyor.';
 }

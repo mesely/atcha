@@ -166,7 +166,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             header: true,
             child: Text(
               l10n.navExplore,
-              style: context.type.title1.copyWith(
+              style: context.type.pageTitle.copyWith(
                 color: context.colors.textPrimary,
               ),
               textScaler: AtchaType.displayScaler(context),
@@ -361,19 +361,21 @@ class _DeepBandHeader extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            colors.champagneFill.withValues(alpha: colors.isLight ? 0.3 : 0.14),
-            context.veil(0.03),
+            colors.champagneFill.withValues(
+              alpha: colors.isLight ? 0.45 : 0.24,
+            ),
+            context.veil(0.05),
           ],
         ),
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.3)),
+        border: Border.all(color: colors.champagne.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: AtchaArt(
-              AtchaArtwork.timeTogether,
-              width: 64,
-              maxHeight: 72,
+            child: SizedBox(
+              width: 76,
+              height: 88,
+              child: AtchaArt(AtchaArtwork.timeTogether, maxHeight: 88),
             ),
           ),
           const SizedBox(width: AtchaSpace.lg),

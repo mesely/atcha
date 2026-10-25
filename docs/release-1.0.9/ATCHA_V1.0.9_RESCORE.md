@@ -210,3 +210,84 @@ Not planned: Günün karesi (rejected), paid-Apple push, streaks or loss framing
 - The Gemini share dialog was opened by mistake during asset download; no link
   was kept or sent, and the dialog was closed (an unused link may exist in the
   owner's Gemini account; it can be deleted under Shared links).
+
+---
+
+# Polish pass (25 Oct 2026, after e864cb5)
+
+One goal: close the UI/UX gap to Paired (74 vs 72). Same rubric and weights as
+above; Paired unchanged. Evidence is widget renders and goldens (no simulator
+or device was available in this session: no booted iOS device, no local
+backend), so the screens judged are the rendered ones, not a phone in hand.
+
+## Why Paired still felt more finished (concrete causes, and what was done)
+
+| Cause (Paired [P: IMG]) | Atcha before | Done |
+|---|---|---|
+| Tab titles are big and heavy (≈30 pt bold) [9196, 9198, 9206] | 22 pt semibold, the eye had no first landing point | New `pageTitle` style (30/36 w700) on Bugün, Keşfet, Konuş, Geçmiş, Biz and page titles |
+| Cards have figure-ground (pastel on navy) [9196] | glass fill 3–6 % of ink on wine: cards and chips nearly merge with the ground | Card fill ≈ +50 %, chip fill +60 %, Bugün rows tinted with a stronger edge, Keşfet deep band lifted |
+| One clear focal item per screen | Bugün's top third was four thin lines (date, greeting, faces, mood) | Big greeting; the mood row became one glass pill with larger orbs and a pop on choose; focal paper unchanged |
+| Faces on every row + a strong unread state [9206] | Konuş rows differed only by a 1 px edge | Unread / "your turn" rows are rose-lit, with a heavier title |
+| Human imagery [9196, 9206] | abstract glass pebbles only | New Gemini art: two frosted-glass figures sitting close with a candle (Bugün's closure, Konuş header and empty state); both themes |
+| A reason to return (streak) [9196, 9210] | Birlikte ritim only on Biz | Rhythm shows on Bugün (a quiet footer once the day is under way; inside the closure card when it is done) with a "tomorrow" line. No streak, nothing lost, never counts misses |
+| Reveal is just a content swap | Both answers appeared at once in 220 ms | A 1 s staged reveal: you, then your partner a beat later, then notes and reactions; two haptics; reduced motion jumps to the end state |
+| Notes sit apart from the answer | Both notes under both cards | Each note sits under the voice it belongs to |
+
+Not copied on purpose: streak flames and loss framing, crowns, stock-style
+illustration, truncated titles, pastel-on-navy.
+
+## Before / after on comparable screens
+
+| Screen | Paired still does better | Atcha now does better | Gap real? |
+|---|---|---|---|
+| Home / Bugün [9196] | Colour-coded cards read pre-attentively; a real streak | Focal paper, both faces with checks, optional mood, sealed-answer anticipation, a closure with a conversation and a gentle week | Colour: real. Retention hook: real by design |
+| Discuss / Konuş [9206, 9207] | Photos in the row avatars and chat bubbles in two strong colours | Each row carries what started it, the last line said, both states and tonight's pin; context is the point | Partly subjective; bubbles not changed |
+| Explore / Keşfet [9198] | Area art is human and instantly legible | Full titles, quick vs deep split, curated bands, no crowns, no truncation | Imagery gap is real |
+| Us / Biz [9210] | Per-partner stat columns | Day count in a serif, week card, calendar, no commercial rows | Subjective |
+| Reveal (not in Paired's 17 screens) | n/a | Staged, sealed notes, "same / different" read | n/a |
+
+## Rescore
+
+UI/UX rows that moved: presence 74→76, conversation 76→78, habit 66→72,
+mutuality 76→77, IA 67→68, hierarchy 76→80, warmth 74→79, coherence 62→64,
+imagery 67→72, progression 72→76, cognitive load 74, info scent 68→69, colour
+62→68, typography 80→82, polish 76→79, density 66→67.
+
+| | Paired | Atcha 1.0.8 | Atcha 1.0.9 | **Atcha after polish** |
+|---|---:|---:|---:|---:|
+| UI/UX | 74 | 67 | 72 | **75** (74.5) |
+| Design principles | 73 | 73 | 75 | **76** |
+| Product | 72 | 66 | 72 | **73** |
+| **Overall** | **73** | 66 | 72 | **74** |
+
+**The 76 target was not reached: UI/UX is 74.5, written as 75.** The product now
+leads Paired narrowly overall and in principles; on UI/UX it is level to
+ahead by under a point, which is inside judgement noise. What stops it:
+
+1. Colour and contrast (68 vs 76): still one wine hue; family-tinted paper is
+   not built. Pastel-on-navy figure-ground will not be copied.
+2. Imagery (72 vs 80): three new glass-art pieces helped (warmth, closure), but the
+   game and topic art is still glass objects, and real human imagery can only come from
+   the couple's own photos (the faces show them; renders here use initials).
+3. Habit (72 vs 80): a gentle rhythm is a weaker hook than a streak, by choice.
+4. Feature coherence and IA (64 / 68): Geçmiş stays separate by decision.
+
+Where Atcha wins: privacy and fairness, accessibility, brand, cultural fit,
+sealed reveal and notes, context-carrying conversations. Where Paired wins:
+retention strength, figure-ground colour, human imagery, content breadth, iOS
+push.
+
+## Verification
+
+`flutter analyze` clean; full suite 1,256 passed (including the two `v108`
+year-share cases, which passed this time: they were failing before 1.0.9 and are
+likely date-dependent, not fixed by this work). Goldens updated deliberately for
+the type scale, surface and chip contrast, the closure card and the reveal.
+New tests: closure card (rhythm, tomorrow line), the rhythm footer's timing
+(after first paint, never at start), mood, notes, tonight, presence.
+
+## Left for 1.1 (from this pass)
+
+- Family-tinted paper (the contrast gap) and semantic art per game family.
+- Chat bubbles in two strong colours and an "Okunmamış" divider in the thread.
+- A real device pass (both phones) and the 14-day outcome checks.

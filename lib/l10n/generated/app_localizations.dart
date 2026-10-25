@@ -9029,6 +9029,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.'**
   String get bizHistoryDetail;
+
+  /// No description provided for @todayClosureTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın sizi yeni bir soru bekliyor.'**
+  String get todayClosureTomorrow;
 }
 
 class _AppLocalizationsDelegate

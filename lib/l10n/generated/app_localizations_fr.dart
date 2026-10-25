@@ -5663,4 +5663,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bizHistoryDetail =>
       'Vos souvenirs, vos réponses et ce dont vous avez parlé.';
+
+  @override
+  String get todayClosureTomorrow =>
+      'Demain, une nouvelle question vous attend.';
 }

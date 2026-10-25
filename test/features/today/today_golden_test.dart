@@ -5,7 +5,9 @@ import 'dart:async';
 
 import 'package:atcha/core/offline/outbox.dart';
 import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,9 +17,29 @@ import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
+import 'today_menu_test.dart' show rounds;
 
 /// Today, every state of the card machine, rendered with real fonts.
 /// Output: test/features/today/goldens/today_*.png
+/// A day with the quiz and the game: [payload] plus [rounds].
+TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
+  final json = payload.toJson();
+  final today = (json['today'] as Map).cast<String, Object?>();
+  today['rounds'] = rounds;
+  return TodayPayload.fromJson({...json, 'today': today});
+}
+
+Map<String, Object?> _finished() {
+  final r = rounds();
+  for (final slot in ['quiz', 'game']) {
+    (r[slot]! as Map<String, Object?>)
+      ..['my_answered'] = 5
+      ..['partner_answered'] = 5
+      ..['revealed'] = 5;
+  }
+  return r;
+}
+
 void main() {
   const s = Fixtures.status;
   final scenarios = <String, RitualEnv Function()>{
@@ -114,6 +136,67 @@ void main() {
         ),
       ),
     ),
+    // The whole day: the focus plus the quiz and the game.
+    'today_day_fresh': () => RitualEnv(
+      today: FakeTodayRepository(
+        payload: _day(Fixtures.todayPayload(openCount: 2), rounds()),
+      ),
+    ),
+    'today_day_waiting': () => RitualEnv(
+      today: FakeTodayRepository(
+        payload: _day(
+          Fixtures.todayPayload(
+            item: Fixtures.itemJson(status: s(my: true)),
+            answers: [Fixtures.myTextAnswerJson()],
+          ),
+          rounds(gamePartner: 3, quizMine: 2),
+        ),
+      ),
+    ),
+    'today_day_done': () => RitualEnv(
+      extra: [
+        weeklyOverviewProvider.overrideWith(
+          (ref) async => WeeklyOverview({
+            'current': {
+              'week_start': '2026-09-28',
+              'answered_together': 9,
+              'games': 4,
+              'journeys': 0,
+              'days': [
+                {'count': 3},
+                {'count': 2},
+                {'count': 0},
+                {'count': 4},
+                {'count': 0},
+                {'count': 0},
+                {'count': 0},
+              ],
+            },
+            'history': [],
+          }),
+        ),
+      ],
+      today: FakeTodayRepository(
+        payload: _day(
+          Fixtures.todayPayload(
+            item: Fixtures.itemJson(
+              status: s(
+                my: true,
+                partner: true,
+                revealed: true,
+                myOpened: true,
+                partnerOpened: true,
+              ),
+            ),
+            answers: [
+              Fixtures.myTextAnswerJson(),
+              Fixtures.partnerTextAnswerJson(),
+            ],
+          ),
+          _finished(),
+        ),
+      ),
+    ),
     'today_loading': () =>
         RitualEnv(today: FakeTodayRepository()..gate = Completer<void>()),
     'today_error': () =>
@@ -156,6 +239,8 @@ void main() {
       'today_s1_neither',
       'today_s4_both',
       'today_s5_revealed',
+      'today_day_fresh',
+      'today_day_done',
     ]) {
       testWidgets('Today $name on ${device.name}', (tester) async {
         await render(tester, name, device: device);

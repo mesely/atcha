@@ -2291,6 +2291,36 @@
    ],
    "requirements": "Transparent cutout, frosted glass, no words or emoji.",
    "output": "assets/atcha/games/time_together_sun.webp"
+  },
+  {
+   "id": 161,
+   "twin": 162,
+   "key": "together_figures",
+   "theme": "red",
+   "category": "today",
+   "name": "together_figures",
+   "purpose": "Atcha HS 1.0.9 polish — two frosted-glass figures sitting close with a candle: the day's closure, Konuş empty state; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Bugün",
+    "Konuş"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/together_figures_red.webp"
+  },
+  {
+   "id": 162,
+   "twin": 161,
+   "key": "together_figures",
+   "theme": "sun",
+   "category": "today",
+   "name": "together_figures",
+   "purpose": "Atcha HS 1.0.9 polish — two frosted-glass figures sitting close with a candle: the day's closure, Konuş empty state; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Bugün",
+    "Konuş"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/together_figures_sun.webp"
   }
  ]
 }

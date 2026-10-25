@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../together/presentation/couple_faces.dart';
+import '../../../us/weekly/week_rhythm.dart';
+import '../../../us/weekly/weekly_data.dart';
 
 /// Today's three, as one ordered set: the thing that matters most now is
 /// the focus; the others are quiet rows. Pure data, so the order is tested
@@ -266,14 +269,12 @@ class TodayCompactRow extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
           color: Color.lerp(
-            e.done ? context.veil(0.05) : tint,
+            e.done ? context.veil(0.075) : tint,
             colors.textPrimary,
             state.highlighted ? 0.04 : 0,
           ),
           border: Border.all(
-            color: e.done
-                ? colors.borderSubtle
-                : accent.withValues(alpha: 0.28),
+            color: e.done ? colors.glassBorder : accent.withValues(alpha: 0.42),
           ),
         ),
         child: Row(
@@ -339,7 +340,9 @@ class TodayCompactRow extends StatelessWidget {
 }
 
 /// All three done: the day's closure is a conversation, not a checkmark.
-class TodayClosureCard extends StatelessWidget {
+/// Warm, a little ceremonial: the two of you, what to do with it now, how
+/// the week is going (never what was missed) and what waits tomorrow.
+class TodayClosureCard extends ConsumerWidget {
   const TodayClosureCard({
     super.key,
     required this.onOpenConversation,
@@ -352,10 +355,11 @@ class TodayClosureCard extends StatelessWidget {
   final Widget? tonight;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
+    final week = ref.watch(weeklyOverviewProvider).value?.current;
     return Container(
       key: const ValueKey('today-closure'),
       padding: const EdgeInsets.all(AtchaSpace.xl),
@@ -364,21 +368,43 @@ class TodayClosureCard extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.rose.withValues(alpha: 0.16), context.veil(0.04)],
+          colors: [
+            colors.rose.withValues(alpha: colors.isLight ? 0.34 : 0.30),
+            colors.rose.withValues(alpha: colors.isLight ? 0.12 : 0.08),
+          ],
         ),
-        border: Border.all(color: colors.rose.withValues(alpha: 0.3)),
+        border: Border.all(color: colors.rose.withValues(alpha: 0.55)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const CoupleFaces(you: FaceState.done, partner: FaceState.done),
-              const SizedBox(width: AtchaSpace.md),
               Expanded(
-                child: Text(
-                  l10n.todayClosureTitle,
-                  style: type.title3.copyWith(color: colors.textPrimary),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const CoupleFaces(
+                      you: FaceState.done,
+                      partner: FaceState.done,
+                    ),
+                    const SizedBox(height: AtchaSpace.md),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.todayClosureTitle,
+                        style: type.title2.copyWith(color: colors.textPrimary),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              const ExcludeSemantics(
+                child: SizedBox(
+                  width: 112,
+                  height: 96,
+                  child: AtchaArt(AtchaArtwork.togetherFigures, maxHeight: 96),
                 ),
               ),
             ],
@@ -399,9 +425,59 @@ class TodayClosureCard extends StatelessWidget {
             const SizedBox(height: AtchaSpace.md),
             tonight!,
           ],
+          if (week != null && week.days.isNotEmpty) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            Container(
+              padding: const EdgeInsets.all(AtchaSpace.md),
+              decoration: BoxDecoration(
+                borderRadius: AtchaRadius.mdAll,
+                color: context.veil(0.08),
+              ),
+              child: WeekRhythm(week),
+            ),
+          ],
+          const SizedBox(height: AtchaSpace.md),
+          Row(
+            children: [
+              Icon(AtchaIcons.moon, size: 14, color: colors.textTertiary),
+              const SizedBox(width: AtchaSpace.sm),
+              Expanded(
+                child: Text(
+                  l10n.todayClosureTomorrow,
+                  style: type.footnote.copyWith(color: colors.textSecondary),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
+  }
+}
+
+/// The week so far, one quiet line under the day's things: filled dots for
+/// the days you were together, open ones for the quiet days. Nothing is lost
+/// and nothing is owed; it is only there so tomorrow has a reason.
+class TodayRhythmFooter extends ConsumerWidget {
+  const TodayRhythmFooter({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final week = ref.watch(weeklyOverviewProvider).value?.current;
+    if (week == null || week.days.isEmpty) return const SizedBox.shrink();
+    return Container(
+      key: const ValueKey('today-rhythm'),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AtchaSpace.lg,
+        vertical: AtchaSpace.md,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.lgAll,
+        color: context.veil(0.06),
+        border: Border.all(color: context.colors.borderSubtle),
+      ),
+      child: WeekRhythm(week),
+    ).atchaEntrance();
   }
 }
 

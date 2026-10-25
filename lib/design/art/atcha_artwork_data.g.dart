@@ -165,4 +165,6 @@ const atchaArtworkSizes = <String, (int, int)>{
   'assets/atcha/today/tonight_sun.webp': (516, 405),
   'assets/atcha/games/time_together_red.webp': (474, 428),
   'assets/atcha/games/time_together_sun.webp': (478, 432),
+  'assets/atcha/today/together_figures_red.webp': (490, 413),
+  'assets/atcha/today/together_figures_sun.webp': (500, 421),
 };

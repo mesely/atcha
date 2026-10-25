@@ -1,16 +1,21 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
+import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/together/data/presence.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/domain/together.dart';
 import 'package:atcha/features/together/presentation/mood.dart';
 import 'package:atcha/features/together/presentation/notes.dart';
 import 'package:atcha/features/together/presentation/tonight.dart';
+import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/activity_fixtures.dart';
 import '../../fakes/daily_ritual_harness.dart';
+import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
 
 class FakeTogether implements TogetherRepository {
@@ -70,7 +75,12 @@ void main() {
       expect(m.mine?.need, MoodNeed.quiet);
       expect(m.partner?.reply, MoodReply.heart);
       expect(DailyMoods.fromJson(null).mine, isNull);
-      expect(DailyMoods.fromJson(const {'mine': {'mood': 'nope'}}).mine, isNull);
+      expect(
+        DailyMoods.fromJson(const {
+          'mine': {'mood': 'nope'},
+        }).mine,
+        isNull,
+      );
     });
 
     test('tonight topics: open ones first, talked ones do not count', () {
@@ -125,39 +135,40 @@ void main() {
   });
 
   group('widgets', () {
-    testWidgets('Günün hâli: one tap sets it, the partner gets one-tap replies', (
-      t,
-    ) async {
-      final env = RitualEnv();
-      await env.init();
-      final repo = FakeTogether()
-        ..moods = const DailyMoods(
-          partner: DailyMood(mood: Mood.heavy, need: MoodNeed.hug),
+    testWidgets(
+      'Günün hâli: one tap sets it, the partner gets one-tap replies',
+      (t) async {
+        final env = RitualEnv();
+        await env.init();
+        final repo = FakeTogether()
+          ..moods = const DailyMoods(
+            partner: DailyMood(mood: Mood.heavy, need: MoodNeed.hug),
+          );
+        await pumpScreen(
+          t,
+          ProviderScope(
+            retry: (_, _) => null,
+            overrides: [
+              ...env.overrides,
+              togetherRepositoryProvider.overrideWithValue(repo),
+              partnerPresenceProvider.overrideWith(
+                (ref) => Stream.value(PartnerHere.away),
+              ),
+            ],
+            child: Scaffold(body: UsStrip(moods: repo.moods)),
+          ),
         );
-      await pumpScreen(
-        t,
-        ProviderScope(
-          retry: (_, _) => null,
-          overrides: [
-            ...env.overrides,
-            togetherRepositoryProvider.overrideWithValue(repo),
-            partnerPresenceProvider.overrideWith(
-              (ref) => Stream.value(PartnerHere.away),
-            ),
-          ],
-          child: Scaffold(body: UsStrip(moods: repo.moods)),
-        ),
-      );
-      await t.tap(find.byKey(const ValueKey('mood-calm')));
-      await t.pump(const Duration(milliseconds: 100));
-      expect(repo.calls, ['mood:calm:null']);
-      // The partner's state is shown with three quiet replies.
-      expect(find.byType(AtchaChip), findsNWidgets(3));
-      expect(find.byKey(const ValueKey('mood-calm')), findsNothing);
-      await t.tap(find.byType(AtchaChip).first);
-      await t.pump(const Duration(milliseconds: 100));
-      expect(repo.calls.last, 'reply:here');
-    });
+        await t.tap(find.byKey(const ValueKey('mood-calm')));
+        await t.pump(const Duration(milliseconds: 100));
+        expect(repo.calls, ['mood:calm:null']);
+        // The partner's state is shown with three quiet replies.
+        expect(find.byType(AtchaChip), findsNWidgets(3));
+        expect(find.byKey(const ValueKey('mood-calm')), findsNothing);
+        await t.tap(find.byType(AtchaChip).first);
+        await t.pump(const Duration(milliseconds: 100));
+        expect(repo.calls.last, 'reply:here');
+      },
+    );
 
     testWidgets('a note: empty cannot be saved; text comes back trimmed', (
       t,
@@ -209,6 +220,94 @@ void main() {
       await t.tap(find.text('Konuştuk'));
       await t.pump(const Duration(milliseconds: 200));
       expect(repo.calls, contains('finish:t9:true'));
+    });
+  });
+
+  group('the day closes warmly', () {
+    testWidgets('closure: conversation first, the week as a gentle rhythm, '
+        'and a reason to return tomorrow', (t) async {
+      final env = RitualEnv();
+      await env.init();
+      await pumpScreen(
+        t,
+        ProviderScope(
+          retry: (_, _) => null,
+          overrides: [
+            ...env.overrides,
+            weeklyOverviewProvider.overrideWith(
+              (ref) async => WeeklyOverview({
+                'current': {
+                  'week_start': '2026-09-28',
+                  'days': [
+                    {'count': 2},
+                    {'count': 0},
+                    {'count': 1},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                  ],
+                },
+                'history': <Object>[],
+              }),
+            ),
+          ],
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: TodayClosureCard(onOpenConversation: () {}),
+            ),
+          ),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('today-closure-open')), findsOneWidget);
+      // Positive framing only: how many days you were together, never a
+      // count of what was missed.
+      expect(find.text('Bu hafta 2 gün birlikte cevapladınız'), findsOneWidget);
+      expect(find.text('Yarın sizi yeni bir soru bekliyor.'), findsOneWidget);
+    });
+
+    testWidgets('before the day is done the week shows quietly, after the '
+        'first paint (never at start)', (t) async {
+      final env = RitualEnv(
+        today: FakeTodayRepository(payload: Fixtures.todayPayload()),
+      );
+      await env.init();
+      await pumpScreen(
+        t,
+        ProviderScope(
+          retry: (_, _) => null,
+          overrides: [
+            ...env.overrides,
+            weeklyOverviewProvider.overrideWith(
+              (ref) async => WeeklyOverview({
+                'current': {
+                  'week_start': '2026-09-28',
+                  'days': [
+                    {'count': 1},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                    {'count': 0},
+                  ],
+                },
+                'history': <Object>[],
+              }),
+            ),
+          ],
+          child: const TodayScreen(),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.byKey(const ValueKey('today-rhythm')), findsNothing);
+      await t.pump(const Duration(seconds: 2));
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.byType(TodayRhythmFooter), findsOneWidget);
+      expect(find.byKey(const ValueKey('today-rhythm')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
     });
   });
 }

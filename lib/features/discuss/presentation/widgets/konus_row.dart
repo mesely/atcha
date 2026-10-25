@@ -99,13 +99,20 @@ class KonusRow extends ConsumerWidget {
         ),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
+          // What needs you is lit (rose-tinted, a stronger edge); the rest
+          // rests on a calmer surface.
           color: state.highlighted
-              ? context.veil(0.08)
-              : colors.surfaceElevated.withValues(alpha: 0.42),
+              ? context.veil(0.1)
+              : hasUnread || waitingOnYou
+              ? Color.alphaBlend(
+                  colors.rose.withValues(alpha: 0.16),
+                  colors.surfaceElevated.withValues(alpha: 0.6),
+                )
+              : colors.surfaceElevated.withValues(alpha: 0.55),
           border: Border.all(
             color: hasUnread || waitingOnYou
-                ? colors.rose.withValues(alpha: 0.45)
-                : colors.borderSubtle,
+                ? colors.rose.withValues(alpha: 0.6)
+                : colors.glassBorder,
           ),
         ),
         child: Row(
@@ -166,7 +173,11 @@ class KonusRow extends ConsumerWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                    style:
+                        (hasUnread || waitingOnYou
+                                ? type.title3
+                                : type.headline)
+                            .copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: AtchaSpace.xs),
                   Row(

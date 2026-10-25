@@ -125,7 +125,12 @@ class AtchaType {
   TextStyle get display =>
       _inter(26, 32, FontWeight.w600, tracking: -0.5, display: true);
 
-  /// 22/28 Inter Display 600. Tab and page titles.
+  /// 30/36 Inter Display 700. The title of a tab root (Bugün, Keşfet, Konuş,
+  /// Geçmiş): big and heavy enough to be the first thing the eye lands on.
+  TextStyle get pageTitle =>
+      _inter(30, 36, FontWeight.w700, tracking: -0.7, display: true);
+
+  /// 22/28 Inter Display 600. Page titles inside a flow.
   TextStyle get title1 =>
       _inter(22, 28, FontWeight.w600, tracking: -0.35, display: true);
 

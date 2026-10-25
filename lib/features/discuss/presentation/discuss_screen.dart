@@ -97,7 +97,9 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                       // The pinned bar already says "Konuş".
                       child: Text(
                         context.l10n.discussConversations,
-                        style: type.title1.copyWith(color: colors.textPrimary),
+                        style: type.pageTitle.copyWith(
+                          color: colors.textPrimary,
+                        ),
                         textScaler: AtchaType.displayScaler(context),
                       ),
                     ),
@@ -108,10 +110,10 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                       child: SizedBox(
                         key: ValueKey('discuss-art'),
                         width: 88,
-                        height: 72,
-                        child: CatalogArt(
-                          CatalogVisual.conversation,
-                          maxHeight: 72,
+                        height: 76,
+                        child: AtchaArt(
+                          AtchaArtwork.togetherFigures,
+                          maxHeight: 76,
                         ),
                       ),
                     ),
@@ -189,7 +191,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            art: const AtchaArt(AtchaArtwork.sharedHistory, maxHeight: 170),
+            art: const AtchaArt(AtchaArtwork.togetherFigures, maxHeight: 170),
           ),
         ),
       ];

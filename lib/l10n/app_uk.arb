@@ -1485,5 +1485,6 @@
   "konusStarterDidntKnow": "Оце для мене новина.",
   "konusStarterRemind": "Це мені дещо нагадало…",
   "bizHistoryTitle": "Історія",
-  "bizHistoryDetail": "Ваші спогади, спільні відповіді й те, про що ви говорили."
+  "bizHistoryDetail": "Ваші спогади, спільні відповіді й те, про що ви говорили.",
+  "todayClosureTomorrow": "Завтра на вас чекає нове запитання."
 }

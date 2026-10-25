@@ -5653,6 +5653,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bizHistoryDetail =>
       'Suas lembranças, as respostas que vocês deram e o que conversaram.';
+
+  @override
+  String get todayClosureTomorrow =>
+      'Amanhã uma nova pergunta espera por vocês.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

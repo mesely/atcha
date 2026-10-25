@@ -258,7 +258,7 @@ class AtchaPageTitle extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: type.title1.copyWith(color: colors.textPrimary),
+            style: type.pageTitle.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),

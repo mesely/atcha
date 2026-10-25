@@ -1,3 +1,17 @@
+# Atcha HS 1.0.9 (33) — cila turu: görünürlük, sıcaklık, kontrast, ritim (25 Ekim 2026)
+
+- **Neden Paired hâlâ daha bitmiş görünüyordu:** küçük sekme başlıkları, yüzeylerde zayıf kontrast, Bugün'ün üstünde 4 ince satır,
+  satırların birbirine benzemesi, insan imgesi yokluğu, dönüş nedeni (ritim yalnız Biz'de). Hepsi ayrı ayrı ele alındı
+  (`ATCHA_V1.0.9_RESCORE.md`, "Polish pass").
+- **Yapılan:** `pageTitle` 30/36 w700; kart/chip/satır kontrastı; ruh hâli tek cam hap + dokunuşta pop; kapanış kartı
+  (iki cam figür + mum, Birlikte ritim, "yarın yeni soru"); Bugün'de sakin ritim altlığı (ilk boyamadan sonra); Konuş'ta
+  okunmamış/sıra sende satırları gül tonlu; Keşfet "Birlikte vaktiniz varsa" bandı güçlendi; ortaya çıkış 1 sn kademeli
+  (sen → partner → not/tepkiler), iki haptik; not cevabın altında; partner girince hafif haptik.
+- **Görsel:** Gemini ile üçüncü çift: `together_figures` (iki tema); `tonight` ve `time_together` önceki turdan.
+- **Puan:** UI/UX 75 (Paired 74), ilkeler 76, ürün 73, genel 74 (Paired 73). Hedef 76'ya ulaşılmadı: renk/kontrast, görsel,
+  alışkanlık kancası ve tutarlılık engelleri dosyada.
+- **Doğrulama:** analyze temiz; tam paket 1.256 geçti (v108 yıl-paylaşımı bu kez geçti: tarihe bağlı olabilir). Cihaz/simülatör yok.
+
 # Atcha HS 1.0.9 (33) — konuşma çekirdeği: Günün hâli, Şu an buradayız, cevap notu, Bu akşam konuşalım (25 Ekim 2026)
 
 - **Denetim:** Paired ile karşılaştırma `docs/release-1.0.9/ATCHA_V1.0.9_COMPETITIVE_AUDIT.md`; uygulanmış sürümün yeniden

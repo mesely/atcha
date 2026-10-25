@@ -184,9 +184,13 @@ class AnswerNoteLine extends StatelessWidget {
     required this.note,
     this.name,
     this.partner = false,
+    this.onGlass = false,
   });
 
   final String note;
+
+  /// Sits on the wine world (under a card), not on paper.
+  final bool onGlass;
 
   /// The writer ("Sen" / the partner's name); null shows the words alone.
   final String? name;
@@ -197,7 +201,8 @@ class AnswerNoteLine extends StatelessWidget {
     final colors = context.colors;
     final accent = partner
         ? (context.onPaper ? colors.partnerOnPaper : colors.rose)
-        : context.inkTertiary;
+        : (onGlass ? colors.textSecondary : context.inkTertiary);
+    final body = onGlass ? colors.textSecondary : context.inkSecondary;
     return Semantics(
       label: [?name, context.l10n.noteSemantics(note)].join(', '),
       excludeSemantics: true,
@@ -227,7 +232,7 @@ class AnswerNoteLine extends StatelessWidget {
                   ],
                 ),
                 style: context.type.subhead.copyWith(
-                  color: context.inkSecondary,
+                  color: body,
                   fontStyle: FontStyle.italic,
                 ),
               ),

@@ -5713,4 +5713,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get bizHistoryDetail =>
       'Ваші спогади, спільні відповіді й те, про що ви говорили.';
+
+  @override
+  String get todayClosureTomorrow => 'Завтра на вас чекає нове запитання.';
 }

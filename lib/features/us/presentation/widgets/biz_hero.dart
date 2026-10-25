@@ -47,7 +47,7 @@ class BizTabHeader extends StatelessWidget {
               name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: context.type.title1.copyWith(
+              style: context.type.pageTitle.copyWith(
                 color: context.colors.textPrimary,
               ),
               textScaler: AtchaType.displayScaler(context),

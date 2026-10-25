@@ -6708,6 +6708,64 @@
     "bytes": 30170,
     "sha256": "f2377e474e53a9cdc0e78d6117e1585368958f4370a27d0ed7fac14723b054d8"
    }
+  },
+  {
+   "id": 161,
+   "twin": 162,
+   "key": "together_figures",
+   "theme": "red",
+   "category": "today",
+   "name": "together_figures",
+   "purpose": "Atcha HS 1.0.9 polish — two frosted-glass figures sitting close with a candle: the day's closure, Konuş empty state; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Bugün",
+    "Konuş"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/together_figures_red.webp",
+   "source": {
+    "file": "figures_bordo.png",
+    "sha256": "2f2a4880ad5a89406653461f3a3379ee6f7a4440b3f189a966efae658e693434"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 490,
+    "height": 413,
+    "bytes": 20494,
+    "sha256": "8a8d002b09a9db128ce450bfef517bfa8f8a92b46cc24c54abc74240df923f7f"
+   }
+  },
+  {
+   "id": 162,
+   "twin": 161,
+   "key": "together_figures",
+   "theme": "sun",
+   "category": "today",
+   "name": "together_figures",
+   "purpose": "Atcha HS 1.0.9 polish — two frosted-glass figures sitting close with a candle: the day's closure, Konuş empty state; generated through Gemini web, two themes.",
+   "integration_targets": [
+    "Bugün",
+    "Konuş"
+   ],
+   "requirements": "Transparent cutout, frosted glass, no words or emoji.",
+   "output": "assets/atcha/today/together_figures_sun.webp",
+   "source": {
+    "file": "figures_gunes.png",
+    "sha256": "b9d1bb6fa14ebf1910c1f22789e8cf0256d4b2e1d7dcb299c225cc23402de625"
+   },
+   "selection": {
+    "reason": "Reviewed Gemini original (1.0.8)",
+    "mode": "A"
+   },
+   "output_info": {
+    "width": 500,
+    "height": 421,
+    "bytes": 31870,
+    "sha256": "503f64c0fbfd40199464216d45c8c54beb8eaeb0d6ef8d2f020ce83e2bfa0f90"
+   }
   }
  ]
 }

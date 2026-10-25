@@ -66,7 +66,7 @@ class AtchaChip extends StatelessWidget {
             decoration: BoxDecoration(
               color: selected
                   ? selectedFill
-                  : context.veil(state.highlighted ? 0.12 : 0.06),
+                  : context.veil(state.highlighted ? 0.15 : 0.095),
               borderRadius: AtchaRadius.pillAll,
               border: Border.all(
                 color: selected

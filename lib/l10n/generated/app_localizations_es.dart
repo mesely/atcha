@@ -5639,4 +5639,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bizHistoryDetail =>
       'Sus recuerdos, las respuestas que compartieron y lo que hablaron.';
+
+  @override
+  String get todayClosureTomorrow => 'Mañana os espera una pregunta nueva.';
 }

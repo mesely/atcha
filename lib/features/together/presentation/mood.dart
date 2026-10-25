@@ -290,21 +290,24 @@ class _UsStripState extends ConsumerState<UsStrip> {
         if (mine == null)
           _MoodPicker(busy: _busy, onPick: _setMood)
         else
-          _StateChip(
-            mood: mine.mood,
-            title: l10n.mood(mine.mood),
-            detail: mine.need == null
-                ? null
-                : l10n.moodNeedLine(l10n.need(mine.need!)),
-            trailing: mine.reply == null
-                ? null
-                : l10n.moodPartnerReplied(
-                    partnerName ?? l10n.partnerFallbackName,
-                    l10n.reply(mine.reply!),
-                  ),
-            semanticPrefix: l10n.moodYours,
-            onPressed: _busy ? null : _edit,
-          ),
+          KeyedSubtree(
+            key: ValueKey('mine-${mine.mood.wire}'),
+            child: _StateChip(
+              mood: mine.mood,
+              title: l10n.mood(mine.mood),
+              detail: mine.need == null
+                  ? null
+                  : l10n.moodNeedLine(l10n.need(mine.need!)),
+              trailing: mine.reply == null
+                  ? null
+                  : l10n.moodPartnerReplied(
+                      partnerName ?? l10n.partnerFallbackName,
+                      l10n.reply(mine.reply!),
+                    ),
+              semanticPrefix: l10n.moodYours,
+              onPressed: _busy ? null : _edit,
+            ),
+          ).atchaPop(),
         if (theirs != null) ...[
           const SizedBox(height: AtchaSpace.sm),
           _StateChip(
@@ -354,51 +357,71 @@ class _MoodPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l10n.moodAsk,
-          style: context.type.subhead.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          runSpacing: AtchaSpace.xxs,
-          children: [
-            for (final m in Mood.values)
-              AtchaPressable(
-                key: ValueKey('mood-${m.wire}'),
-                onPressed: busy ? null : () => onPick(m),
-                semanticLabel: l10n.mood(m),
-                excludeChildSemantics: true,
-                builder: (context, state) => SizedBox(
-                  width: 62,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AtchaSpace.xxs,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        MoodOrb(m),
-                        const SizedBox(height: 2),
-                        Text(
-                          l10n.mood(m),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          style: context.type.caption.copyWith(
-                            color: colors.textTertiary,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        AtchaSpace.lg,
+        AtchaSpace.md,
+        AtchaSpace.lg,
+        AtchaSpace.sm,
+      ),
+      decoration: BoxDecoration(
+        color: context.veil(0.06),
+        borderRadius: AtchaRadius.lgAll,
+        border: Border.all(color: colors.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.moodAsk,
+            style: context.type.callout.copyWith(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final m in Mood.values)
+                Flexible(
+                  child: AtchaPressable(
+                    key: ValueKey('mood-${m.wire}'),
+                    onPressed: busy ? null : () => onPick(m),
+                    semanticLabel: l10n.mood(m),
+                    excludeChildSemantics: true,
+                    builder: (context, state) => Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AtchaSpace.xxs,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AnimatedScale(
+                            scale: state.highlighted ? 1.18 : 1,
+                            duration: context.motion.fast,
+                            curve: Curves.easeOutBack,
+                            child: MoodOrb(m, size: 34),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.mood(m),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            style: context.type.caption.copyWith(
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

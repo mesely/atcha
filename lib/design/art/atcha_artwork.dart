@@ -114,7 +114,9 @@ enum AtchaArtwork {
   duelDinner(155, AtchaArtworkCategory.games, 'duel_dunya_yemegi'),
   // 1.0.9: Bu akşam konuşalım, and Keşfet's deeper-time entry.
   tonight(157, AtchaArtworkCategory.today, 'tonight'),
-  timeTogether(159, AtchaArtworkCategory.games, 'time_together');
+  timeTogether(159, AtchaArtworkCategory.games, 'time_together'),
+  // 1.0.9 polish: the two of you, sitting close (the day's closure, Konuş).
+  togetherFigures(161, AtchaArtworkCategory.today, 'together_figures');
 
   const AtchaArtwork(this.redId, this.category, this.key);
 

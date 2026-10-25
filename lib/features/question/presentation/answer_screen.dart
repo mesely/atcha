@@ -239,6 +239,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
     if (note == null || !mounted) return;
     final before = _note;
     setState(() => _note = note);
+    if (note.isNotEmpty) unawaited(AtchaHaptics.light());
     if (!answered) return;
     try {
       await ref.read(togetherRepositoryProvider).setAnswerNote(_itemId, note);
@@ -1399,6 +1400,44 @@ class _RevealReadyBody extends StatelessWidget {
 /// time), whether they matched, one line and four one-tap replies that
 /// start the conversation, your reactions (any emoji, as many as you
 /// like) and the conversation itself.
+/// An answer and, right under it, the note its writer added: the context
+/// stays with the voice it belongs to.
+class _VoiceWithNote extends StatelessWidget {
+  const _VoiceWithNote({
+    required this.card,
+    required this.note,
+    required this.noteOwner,
+    this.partner = false,
+  });
+
+  final Widget card;
+  final String? note;
+  final String noteOwner;
+  final bool partner;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = note;
+    if (n == null || n.isEmpty) return card;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        card,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+          child: Semantics(
+            label: '$noteOwner: ${context.l10n.noteSemantics(n)}',
+            excludeSemantics: true,
+            child: ExcludeSemantics(
+              child: AnswerNoteLine(note: n, partner: partner, onGlass: true),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _RevealedBody extends ConsumerWidget {
   const _RevealedBody({
     super.key,
@@ -1453,10 +1492,6 @@ class _RevealedBody extends ConsumerWidget {
     final after = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if ((yourNote ?? '').isNotEmpty)
-          AnswerNoteLine(note: yourNote!, name: l10n.you),
-        if ((partnerNote ?? '').isNotEmpty)
-          AnswerNoteLine(note: partnerNote!, name: partnerName, partner: true),
         if (same != null) ...[
           const SizedBox(height: AtchaSpace.xl),
           AgreeLine(same: same!),
@@ -1497,25 +1532,34 @@ class _RevealedBody extends ConsumerWidget {
           onRevealed: onRevealed,
           sideBySide: short,
           motifLabel: l10n.revealCompleted,
-          yours: VoiceCard(
-            name: myName,
-            label: l10n.you,
-            role: AvatarRole.you,
-            text: yourText,
-            short: short,
-            visual: yourHearts == null
-                ? null
-                : HeartsAnswer(value: yourHearts!, size: 30),
+          yours: _VoiceWithNote(
+            note: yourNote,
+            noteOwner: l10n.you,
+            card: VoiceCard(
+              name: myName,
+              label: l10n.you,
+              role: AvatarRole.you,
+              text: yourText,
+              short: short,
+              visual: yourHearts == null
+                  ? null
+                  : HeartsAnswer(value: yourHearts!, size: 30),
+            ),
           ),
-          theirs: VoiceCard(
-            name: partnerName,
-            label: partnerName,
-            role: AvatarRole.partner,
-            text: partnerText,
-            short: short,
-            visual: partnerHearts == null
-                ? null
-                : HeartsAnswer(value: partnerHearts!, size: 30),
+          theirs: _VoiceWithNote(
+            note: partnerNote,
+            noteOwner: partnerName,
+            partner: true,
+            card: VoiceCard(
+              name: partnerName,
+              label: partnerName,
+              role: AvatarRole.partner,
+              text: partnerText,
+              short: short,
+              visual: partnerHearts == null
+                  ? null
+                  : HeartsAnswer(value: partnerHearts!, size: 30),
+            ),
           ),
           after: after,
         ),

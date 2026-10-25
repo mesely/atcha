@@ -60,6 +60,7 @@ class RitualEnv {
     FakeAnswerRepository? answers,
     MemoryOutboxStore? store,
     this.online = true,
+    this.extra = const [],
   }) : session = session ?? TestSessions.connected(),
        today = today ?? FakeTodayRepository(),
        answers = answers ?? FakeAnswerRepository(),
@@ -76,6 +77,9 @@ class RitualEnv {
   final FakeRpcServer server = FakeRpcServer();
   final RecordingAnalytics analytics = RecordingAnalytics();
   bool online;
+
+  /// More provider overrides a scenario needs (the week, say).
+  final List<Override> extra;
   late final Outbox outbox = testOutbox(
     server: server,
     store: store,
@@ -105,6 +109,7 @@ class RitualEnv {
     analyticsProvider.overrideWithValue(analytics),
     isOnlineProvider.overrideWith((ref) => online),
     clockProvider.overrideWithValue(() => Fixtures.now),
+    ...extra,
   ];
 
   /// [child] in a provider scope, for `pumpScreen` renders.
@@ -221,7 +226,7 @@ Future<void> expectRitualGolden(
   AtchaDevice device, {
   WidgetTester? tester,
 }) async {
-  if (tester != null) await settleImages(tester);
+  if (tester != null) await settleImages(tester, finishArtFade: true);
   try {
     await expectLater(
       find.byType(WidgetsApp).first,

@@ -52,6 +52,8 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   late final AppLifecycleListener _lifecycle;
   Timer? _poll;
+  Timer? _rhythmTimer;
+  bool _showRhythm = false;
   bool _resumed = true;
   bool _sessionNudged = false;
 
@@ -60,6 +62,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   @override
   void initState() {
     super.initState();
+    // The week's rhythm is read once Today is on screen, never at start.
+    _rhythmTimer = Timer(const Duration(milliseconds: 1800), () {
+      if (mounted) setState(() => _showRhythm = true);
+    });
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _resumed = true;
@@ -71,6 +77,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   @override
   void dispose() {
+    _rhythmTimer?.cancel();
     _poll?.cancel();
     _lifecycle.dispose();
     super.dispose();
@@ -202,6 +209,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         }
       });
     }
+
+    // Your partner walks in: one soft tick, nothing else.
+    ref.listen(partnerPresenceProvider, (previous, next) {
+      if ((next.value?.inApp ?? false) && !(previous?.value?.inApp ?? false)) {
+        unawaited(AtchaHaptics.selection());
+      }
+    });
 
     TodayCardState? card;
     if (view != null && session != null) {
@@ -468,6 +482,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
       if (focus?.slot != TodaySlot.question && skip != null)
         Align(alignment: AlignmentDirectional.centerEnd, child: skip),
+      // Not done yet: the week so far, quietly, so there is a reason to come
+      // back (the closure card carries it once the day is done).
+      if (_showRhythm && !allDone && session?.isConnected == true) ...[
+        const SizedBox(height: AtchaSpace.lg),
+        const TodayRhythmFooter(),
+      ],
       if (openTopics.isNotEmpty) ...[
         const SizedBox(height: AtchaSpace.lg),
         TonightCard(topics: openTopics),
@@ -829,9 +849,7 @@ class _Header extends ConsumerWidget {
                 header: true,
                 child: Text(
                   name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
-                  style: context.type.title3.copyWith(
-                    fontFamily: AtchaType.sansFamily,
-                    letterSpacing: 0,
+                  style: context.type.pageTitle.copyWith(
                     color: context.colors.textPrimary,
                   ),
                   textScaler: AtchaType.displayScaler(context),

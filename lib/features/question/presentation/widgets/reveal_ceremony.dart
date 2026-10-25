@@ -6,8 +6,11 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 
-/// A brief reveal with both answers readable immediately.
-/// Reduced motion renders the final state and reports the reveal once.
+/// The reveal: the two of you meet, your answer comes first, then your
+/// partner's a beat later, then whatever sits with them (notes, reactions).
+/// Calm and short (about a second), never a prize: the motion says "we are
+/// finding out together". Reduced motion renders the final state and reports
+/// the reveal once.
 class RevealCeremony extends StatefulWidget {
   const RevealCeremony({
     super.key,
@@ -32,8 +35,8 @@ class RevealCeremony extends StatefulWidget {
   final VoidCallback? onRevealed;
   final String? motifLabel;
 
-  /// A quick, nonblocking reveal; content is readable from its first frame.
-  static const duration = Duration(milliseconds: 220);
+  /// Short enough to never block; long enough to be felt.
+  static const duration = Duration(milliseconds: 1000);
 
   @override
   State<RevealCeremony> createState() => _RevealCeremonyState();
@@ -46,6 +49,7 @@ class _RevealCeremonyState extends State<RevealCeremony>
     duration: RevealCeremony.duration,
   );
   bool _met = false;
+  bool _theirsLanded = false;
   bool _done = false;
   bool _played = false;
 
@@ -85,6 +89,11 @@ class _RevealCeremonyState extends State<RevealCeremony>
       _met = true;
       unawaited(AtchaHaptics.medium());
     }
+    // Your partner's answer arrives: one light tap.
+    if (!_theirsLanded && _t.value >= 0.58) {
+      _theirsLanded = true;
+      unawaited(AtchaHaptics.light());
+    }
   }
 
   void _finish() {
@@ -112,9 +121,11 @@ class _RevealCeremonyState extends State<RevealCeremony>
         final meet = AtchaMotion.emphasizedDecelerate.transform(
           _span(t, 0, 0.35),
         );
-        final first = t;
-        final second = t;
-        const rest = 1.0;
+        final first = _span(t, 0.12, 0.5);
+        final second = _span(t, 0.42, 0.82);
+        final rest = AtchaMotion.emphasizedDecelerate.transform(
+          _span(t, 0.78, 1),
+        );
 
         final motif = Center(
           child: AtchaRevealMotif(
@@ -155,7 +166,7 @@ class _RevealCeremonyState extends State<RevealCeremony>
               theirs,
             ],
             if (widget.after != null)
-              Opacity(opacity: rest, child: widget.after),
+              Opacity(opacity: 0.12 + 0.88 * rest, child: widget.after),
           ],
         );
       },
@@ -176,8 +187,8 @@ class _Unveil extends StatelessWidget {
     final p = AtchaMotion.emphasizedDecelerate.transform(progress);
     if (p >= 1) return child;
     return Opacity(
-      opacity: 0.85 + 0.15 * p,
-      child: Transform.translate(offset: Offset(0, (1 - p) * 4), child: child),
+      opacity: 0.12 + 0.88 * p,
+      child: Transform.translate(offset: Offset(0, (1 - p) * 14), child: child),
     );
   }
 }

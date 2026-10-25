@@ -43,12 +43,14 @@ ART = {
     'duel_dunya_yemegi': ('duel_dunya_yemegi', 'games'),
     'tonight': ('tonight', 'today'),
     'time_together': ('time_together', 'games'),
+    'figures': ('together_figures', 'today'),
 }
 # 1.0.9: stems whose long contact shadow would pull the art off-centre.
 # Source crop box (x0, y0, x1, y1) and the width over which the left edge
 # dissolves into the backdrop, so the shadow ends softly instead of in a line.
 TRIM = {'tonight': ((380, 150, 960, 640), 100),
-        'time_together': ((400, 130, 930, 640), 120)}
+        'time_together': ((400, 130, 930, 640), 120),
+        'figures': ((380, 170, 1010, 640), 110)}
 
 
 def trim(stem: str, im: Image.Image) -> Image.Image:
@@ -120,7 +122,7 @@ registry.write_text(reg)
 
 # Spec/manifest: one library. Entries for these ids are rewritten from the outputs.
 import hashlib, json
-IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137, 'duel_film_gecesi': 139, 'duel_dizi_maratonu': 141, 'duel_netflix_gecesi': 143, 'duel_cizgi_film': 145, 'duel_konser': 147, 'duel_hafta_sonu_sehri': 149, 'duel_hayal_tatil': 151, 'duel_birlikte_etkinlik': 153, 'duel_dunya_yemegi': 155, 'tonight': 157, 'time_together': 159}
+IDS = {'capsule_sealed': 133, 'capsule_opened': 135, 'year_in_review': 131, 'weekly_predict': 127, 'auction': 129, 'topic_intimacy': 137, 'duel_film_gecesi': 139, 'duel_dizi_maratonu': 141, 'duel_netflix_gecesi': 143, 'duel_cizgi_film': 145, 'duel_konser': 147, 'duel_hafta_sonu_sehri': 149, 'duel_hayal_tatil': 151, 'duel_birlikte_etkinlik': 153, 'duel_dunya_yemegi': 155, 'tonight': 157, 'time_together': 159, 'together_figures': 161}
 SRCKEY = {k: stem for stem, (k, _) in ART.items()}
 spec = json.loads((ROOT / 'tool/assets/asset_spec.json').read_text())
 manifest_path = ROOT / 'tool/assets/final_asset_manifest.json'
