@@ -71,7 +71,8 @@ if [[ "$what" == apk || "$what" == all ]]; then
   apk=build/app/outputs/flutter-apk/app-release.apk
   # Never report (or check) a previous build's APK as this one.
   rm -f "$apk" "$apk.sha1"
-  flutter build apk --release "${defines[@]}"
+  # arm64 + arm cover every phone; x86_64 is emulator-only and added 27 MB.
+  flutter build apk --release --target-platform android-arm,android-arm64 "${defines[@]}"
   [[ -f "$apk" ]] || { echo "The APK was not built (see the Gradle output above)." >&2; exit 1; }
   refuse_dev_markers "the APK" unzip -p "$apk"
   echo "APK: $apk"

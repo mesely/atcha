@@ -7,6 +7,8 @@
   sonra üretime uygulandı (2.147 aktif soru).
 - İlk yükleme: avatarlar yol anahtarlı disk önbelleğinde, oturum bilinir bilinmez yüklenmeye başlar, baş harf üzerine solarak gelir.
 - UI/UX 76 (75,8), genel 75, ürün 74, sanatsallık 86. Ölçüm cihazda yapılmadı.
+- Teslim: `~/Desktop/son/Atcha-HS-1.0.9.apk` 69,9 MB (arm64+arm; build_clients.sh artık x86_64'ü eklemiyor; imza aa81e6a0…6921);
+  iPhone 12'ye üstüne kuruldu (1.0.9/33), açılış doğrulanamadı: telefon kilitliydi.
 
 # Atcha HS 1.0.9 (33) — sanatsal geçiş 2: hareket, serif, sedef (25 Ekim 2026)
 
