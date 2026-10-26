@@ -254,7 +254,7 @@ Vazquez-Carrasco & Foxall 2006 [V] (800 service customers): "positive" barriers 
 - Jo et al. 2023 [V partial] analyse ethical concerns in user reviews of teletherapy apps (not relationship apps); not retrieved in detail.
 
 ### Verdict: free vs premium split that fits the evidence (principle-based, LOW evidence)
-- **Free forever:** the core weekly game ritual, the monthly review guide, the shared Us space and its memories, export and deletion, all safety/crisis resources, and the ability to read and answer a partner's content.
+- **Free forever:** the core weekly game ritual, the monthly review guide, the shared Us space and its memories, export and deletion, all safety/crisis resources *(not used in the plan after owner review, 26 Oct 2026)*, and the ability to read and answer a partner's content.
 - **Paid (breadth, convenience, depth):** more packs and topics, extra themes/art, richer memento formats, advanced personalisation, offline gift editions, no ads, family/gift plans.
 - **Never paid:** seeing a partner's answer, unlocking one's own memories, removing pressure/guilt, "insights" about relationship health, or restoring a lost streak. No countdown offers; no degraded free tier; no check-in requirements for paid benefits; one-step cancel inside the app; show total price and renewal terms before purchase.
 

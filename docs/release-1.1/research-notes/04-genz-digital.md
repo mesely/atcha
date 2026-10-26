@@ -109,7 +109,7 @@ Compiled 26 Oct 2026. Analyst notes, not a product spec. Source keys in [bracket
 
 **Implications**
 - The product must contain no feature that rewards demanding access (no "show me your answer now", no proof requests, no activity feed on the partner).
-- Lock-screen notifications should hide content by default; offer app lock. 34% of partnered US adults have looked through a partner's phone [Pew20], and Love8 reviews show partner phone-status monitoring is an accepted use case in Turkey [Tier 4].
+- Lock-screen notifications should hide content by default; offer app lock *(not used in the plan after owner review, 26 Oct 2026)*. 34% of partnered US adults have looked through a partner's phone [Pew20], and Love8 reviews show partner phone-status monitoring is an accepted use case in Turkey [Tier 4].
 - A light "sevgi mi kontrol mü?" educational card in Keşfet is evidence-aligned [Patel26]; avoid labelling the user's partner. Hotline details: UNVERIFIED, add only after checking current official numbers.
 
 ### T6. Situationships, talking stage, dating-app fatigue, commitment, marriage delay
@@ -301,7 +301,7 @@ Bonus: **Couple Joy**, 14 May 2026, 5★: "bazen bildirimler hiç gelmiyor" (mis
 
 **Notifications**
 - Default to one notification per day maximum, batched; quiet hours 23:00–09:00 on by default; no "partner is waiting" copy [Kushlev16][Fitz19][HuangYao23].
-- Neutral lock-screen text ("Atcha: yeni bir şey var"); content hidden; app lock offered (phone-snooping 34% US; family glances) [Pew20][INF].
+- Neutral lock-screen text ("Atcha: yeni bir şey var"); content hidden; app lock offered *(not used in the plan after owner review, 26 Oct 2026)* (phone-snooping 34% US; family glances) [Pew20][INF].
 - Reliability first: Turkish reviewers repeatedly cite missing notifications; deliver reliably but sparingly [Tier 4].
 - Nudges: sender-initiated, max one per day, recipient-mutable; never auto-nudge; never tell a partner "X has seen your answer" before reveal.
 - Never notify about the partner deleting, pausing or muting; offer a "ara ver" mode with no signal.

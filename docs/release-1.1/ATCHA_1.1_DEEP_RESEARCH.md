@@ -1,18 +1,56 @@
 # ATCHA 1.1 — Deep product, relationship-science and design research
 
+## 0. Owner review decisions (26 Oct 2026) — these supersede the text below
+
+The product owner reviewed this document on 26 October 2026 and gave five binding decisions. **Where any sentence below disagrees with them, the decisions win.** The text below was edited to match; the few places that still name a removed item (struck lines, errata, research background, the references list) are deliberate. IDs and numbers (A1–A9, I1–I6, M1–M11, D1–D11, section numbers) were **not** renumbered: A4, A5 and M6 are retired, not reused. Where a scoring or priority table lost its A4/A5 rows, the other rows and ranks were **not** recomputed.
+
+**The five decisions**
+
+1. **No KADES and no crisis-resource cards.** KADES is removed everywhere. All crisis-resource cards (112 / ALO 183 / ŞÖNİM cards), the "Resource card" component and "Hızlı çık" as part of the monthly flow are removed from the plan.
+2. **A4 is removed** (Safety surface and private route: the on-device "private note" valve, module M6 "Private note", and the step that asks privately about felt pressure and routes to a resource card).
+3. **A5 is removed** (Screen lock and app-switcher blur).
+4. **Atcha never commands.** No "put your phones upside down" (*Telefonları ters çevirin*), no rules, no timers, no "pause rule", no imperative instructions inside the app copy. Every user-facing phrase is an invitation (*… ister misiniz?*, *isterseniz*, *bir an bulabilirsiniz*). The "phones down" idea disappears entirely: the monthly flow's conversation step is an open invitation to talk; the success event is *both tap **Yaptık** after talking*, with no claim about phones; positioning sentences (§15.1, §43, §47) no longer say "phones-down" or "put the phone down".
+5. **New design decisions (additive).** (a) The brand pair **Hilo & Selo** (drawn after the owners; hand-made carved-wood-and-yarn puppet style; flat chroma-key backgrounds so they can be cut out) appears on every suitable screen — topics, Keşfet, Konuş, games, list rows, results, empty states and the tab bar — in scenes that include hugging and kissing, with **at least as many avatar assets as 1.0.9 had (24 love scenes + 32 medallions + 2 portraits)**. (b) An **original asset system**: no Material icons, no Phosphor icons, no Microsoft Fluent Emoji objects, no stock or Flutter-ready asset packs, nothing that feels AI-generated; custom thread-line icons and paper-cut objects. (c) A visual direction called **"Atölye"**: wine felt canvas, cream paper cards, stitched dashed borders, washi tape, paper-cut shadows, hue-coded tabs (saffron = Bugün, çini/teal = Keşfet, rose = Konuş, kraft = Geçmiş, nar = Biz). Design scorecards for it are **honest predictions from mock-ups, not measurements**. The design board is [`design-v2/ATCHA_1.1_DESIGN_BOARD.html`](design-v2/ATCHA_1.1_DESIGN_BOARD.html).
+
+**Removed / Changed / Added**
+
+| | Item | What happened | Where in this document |
+|---|---|---|---|
+| Removed | KADES; crisis-resource cards (112 · ALO 183 · ŞÖNİM); the "Resource card" component; "Hızlı çık" as part of the flow | deleted from the plan | §23.7, §33.3–§33.4, §40.3, §41 |
+| Removed | **A4** Safety surface and private route; module **M6** Private note (on-device evaluation, withdrawal choice, private line after low hearts) | deleted; struck in the register | §1, §36, §39, §42, §44 |
+| Removed | **A5** Screen lock and app-switcher blur | deleted; struck in the register | §1, §36, §39, §42 |
+| Removed | "Phones down", *Telefonları ters çevirin*, the pause rule, step timings | deleted | §21, §23, §28, §43, §47 |
+| Changed | Monthly flow: the conversation step | an open invitation to talk; every line an invitation; success = both tap **Yaptık** after talking | §21–§23, §34 |
+| Changed | Must-add register | five → **three** (A1, A2, A3) | §1, §36 |
+| Changed | Gate G1 (legal and clinical) | stays; no longer coupled to A4 ("no A1 without it"); the advocate read of Q-S1 goes with the private note | §1.1, §33, §42, §44 |
+| Changed | Positioning sentences and the one-paragraph summary | no phones-down, no safety-surface or lock claims | §15.1, §43, §47 |
+| Changed | Monthly question bank | private-safety items removed; canonical pool 39 → 37; candidates 117 → 112; constructs 15 → 14 | §22, `ATCHA_1.1_QUESTION_BANK.md` |
+| Changed | Characters policy | "scarce art" → the pair on every suitable screen | §14, §16.1, §40 |
+| Unchanged (1.0.x current state) | Settings → "Destek ve güvenlik" lists 112, ALO 183, KADES and "Hızlı çık" | stated as fact; owner: remove KADES and resource cards (see the change inventory) | §2.2, §10.1, §33.3 |
+| Added | Hilo & Selo on every suitable screen, at least 24 love scenes + 32 medallions + 2 portraits | design decision 5(a) | §16.1, §40 |
+| Added | Original asset system (thread-line icons, paper-cut objects; no icon or emoji packs) | design decision 5(b) | `ATCHA_1.1_ASSET_SYSTEM.md` |
+| Added | "Atölye" visual direction with hue-coded tabs; scorecards are predictions | design decision 5(c) | §40, design board |
+
+**Pointers.** [`ATCHA_1.1_CHANGE_INVENTORY.md`](ATCHA_1.1_CHANGE_INVENTORY.md) (what the review removed, changed and added, file by file) · [`ATCHA_1.1_ASSET_SYSTEM.md`](ATCHA_1.1_ASSET_SYSTEM.md) (the original asset system) · [`design-v2/ATCHA_1.1_DESIGN_BOARD.html`](design-v2/ATCHA_1.1_DESIGN_BOARD.html) (the Atölye design board). The first two are written separately from this edit.
+
+**How to read the audits.** §10–§16 describe the 1.0.9 look as it was (the clay pair, the "mascot wallpaper" risk, Material utility icons). Their *recommendations* for 1.1 ("scarce art", "1.1 does not redesign") are superseded by decision 5. Wherever the text below says "clay pair", it means the 1.0.9 look; the 1.1 pair is wood-and-yarn.
+
+---
+
 | | |
 |---|---|
 | **Status** | Research and planning only. **Nothing was implemented.** For product-manager review; implementation waits for that review. |
 | **Date** | 26 October 2026 |
 | **Repository** | `claude/atcha-1.0.8`, HEAD `8d30c13` (build 1.0.9+41). The only change made by this phase is **documentation under `docs/release-1.1/`**. |
 | **Scope kept** | No application, Flutter or backend code changed; no migration; no production data written (read-only aggregate queries and seed-content export only); no deployment; no notification changed; no UI component changed. |
-| **Companion documents** | `ATCHA_1.1_QUESTION_BANK.md` · `ATCHA_1.1_RECOMMENDATION_SYSTEM.md` · `ATCHA_1.1_DESIGN_STRATEGY.md` · `ATCHA_1.1_REFERENCES.md` (612 Crossref-resolved DOIs) · `concepts/ATCHA_1.1_CONCEPT_BOARD.html` (static concept mock-ups) · `research-notes/` (the seven passes' working notes) · `README.md` (index) |
+| **Companion documents** | `ATCHA_1.1_QUESTION_BANK.md` · `ATCHA_1.1_RECOMMENDATION_SYSTEM.md` · `ATCHA_1.1_DESIGN_STRATEGY.md` · `ATCHA_1.1_REFERENCES.md` (612 Crossref-resolved DOIs) · `concepts/ATCHA_1.1_CONCEPT_BOARD.html` (static concept mock-ups) · `research-notes/` (the seven passes' working notes) · `ATCHA_1.1_CHANGE_INVENTORY.md` · `ATCHA_1.1_ASSET_SYSTEM.md` · `design-v2/ATCHA_1.1_DESIGN_BOARD.html` (Atölye design board and assets) · `README.md` (index) |
 | **Figma (new, concepts only)** | https://www.figma.com/design/GJpakTgk3p1Q7kDGqDkJrs — every frame labelled "CONCEPT — NOT IMPLEMENTED" (see §41 for what is and is not in it) |
 | **Evidence tags** | **[S]** scientific evidence · **[P]** Paired evidence · **[A]** Atcha implementation · **[U]** Atcha usage (N = 1) · **[C]** cultural evidence · **[I]** inference; supplementary *[M]* market/company/store/press and *[L]* law/regulation/platform text (§3.3). Confidence: HIGH / MEDIUM / LOW. **✔** = existence and bibliographic details checked (Crossref or primary page; §45). |
-| **Reading order for a busy reader** | §1 → §21–§24 → §36–§39 → §42–§44 → §46–§47 |
+| **Reading order for a busy reader** | §0 → §1 → §21–§24 → §36–§39 → §42–§44 → §46–§47 |
 
 ## Contents
 
+0. [Owner review decisions (26 Oct 2026)](#0-owner-review-decisions-26-oct-2026--these-supersede-the-text-below)
 1. [Executive verdict](#1-executive-verdict)
 2. [Current Atcha state (code truth, build 1.0.9+41)](#2-current-atcha-state-code-truth-build-10941)
 3. [Methodology](#3-methodology)
@@ -48,7 +86,7 @@
 33. [Privacy and safety](#33-privacy-and-safety)
 34. [Analytics and experimentation](#34-analytics-and-experimentation)
 35. [Monetization implications](#35-monetization-implications)
-36. [The five must-add](#36-the-five-must-add)
+36. [The must-add (three after owner review)](#36-the-must-add-three-after-owner-review)
 37. [The five must-improve](#37-the-five-must-improve)
 38. [The five do-not-build](#38-the-five-do-not-build)
 39. [Pareto frontier and the priority formula](#39-pareto-frontier-and-the-priority-formula)
@@ -71,9 +109,9 @@
 
 **The recommendation: build 1.1 around one idea.**
 
-> **Bu Ay Biz** — a monthly ritual that sends the couple *away* from the phone: eight private minutes → an independent reveal presented as *two vantage points, never a verdict* → one topic they choose → a phones-down conversation → both tap **Yaptık** — and a **Kartpostal**, a card made only of their own words and one small promise, kept in Biz as the story of their months.
+> **Bu Ay Biz** — a monthly ritual that gives two people a reason to talk: eight private minutes → an independent reveal presented as *two vantage points, never a verdict* → one topic they choose → an open invitation to talk → both tap **Yaptık** after they have talked — and a **Kartpostal**, a card made only of their own words and one small promise, kept in Biz as the story of their months.
 
-**Around it, four supports:** a **safety route** that leaves no trace and is evaluated on the device only (**A4**); a **screen lock** (**A5**); **content governance** — re-tag from content, a reviewer slot that can be truthfully filled, a depth ladder, controlling-behaviour framing (**I1/I6**); and an **explainable, consented, rule-based next step** (**I2**). Plus a small **Bugün reorder** (**I5**) and **Küçük jest v1** built only from wishes the partner said aloud (**A3**).
+**Around it, two supports:** **content governance** — re-tag from content, a reviewer slot that can be truthfully filled, a depth ladder, controlling-behaviour framing (**I1/I6**); and an **explainable, consented, rule-based next step** (**I2**). Plus a small **Bugün reorder** (**I5**) and **Küçük jest v1** built only from wishes the partner said aloud (**A3**).
 
 **What the evidence supports, honestly.** Every piece of the review has *partial* support (private-then-joint structure: OurRelationship, 300 couples; strengths-first check-ups: Marriage Checkup; appreciation, capitalization and stress-communication literatures; independent answering). **The assembled, self-guided, monthly, asynchronous format is untested**, and no study examines an asynchronous simultaneous-reveal couple app. The review is a **reasoned synthesis to be tested** with an 8-couple design-partner cohort, **not** an evidence-based protocol, and nothing in the product may say otherwise.
 
@@ -89,11 +127,11 @@
 - A **direct Turkish competitor** (*Tomurcuk*, launched 8 Oct 2026) already ships a compatibility score, a horoscope, a wilting pet and streaks — Atcha's no-score stance is a differentiator, not a handicap.
 - A **forgiving "Ritminiz: N gün" counter and "en uzun seriniz"** already exist in Takvimimiz and the year page.
 
-**Five must-add:** Bu Ay Biz (with Then-vs-now) · Kartpostal · Küçük jest v1 · Safety surface and private route · Screen lock.
+**Three must-add:** Bu Ay Biz (with Then-vs-now) · Kartpostal · Küçük jest v1. *(The first draft had five; the safety route and the screen lock were removed by owner decision, 26 Oct 2026.)*
 **Five must-improve:** Bugün question-first · Content governance · Biz as a story · Depth ladder and rebalance · Explainable next step.
 **Five do-not-build:** relationship score / compatibility / "uyum" · loss-framed streaks · AI "coach" / inferred labels · partner surveillance · virtual currency, pets, leaderboards.
 
-**Gates before any of it.** A Turkish privacy lawyer (special-category basis for intimacy and stress data, cross-border mechanism for the Supabase region, retention) and a clinician and domestic-violence advocate (the private-note design; **silent suppression of a reveal is recommended against**) must sign off; the screenshot harness (70+ failing states) and a real-device pass must be green; an 8-couple cohort must meet its thresholds.
+**Gates before any of it.** A Turkish privacy lawyer (special-category basis for intimacy and stress data, cross-border mechanism for the Supabase region, retention) and a clinician (a read of every monthly and R2 item) must sign off; the screenshot harness (70+ failing states) and a real-device pass must be green; an 8-couple cohort must meet its thresholds.
 
 **Confidence.** HIGH on the content and code findings (programmatic); MEDIUM on the design scores (renders, not a live device) and on the Turkish profile; **LOW on any claim that a 1.1 feature will change retention or relationship outcomes.** The research could not use web search for any agent (backend error), Figma stopped at the Starter-plan limits after the monthly-review frames, and no user research was done.
 
@@ -101,8 +139,8 @@
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Commission the legal and clinical gate (G1) | **Yes, first.** Nothing in A1/A4 ships without it |
-| D2 | Approve A1 (Bu Ay Biz) as the 1.1.0 centrepiece, with A4 and A5 | **Yes**, subject to D1 |
+| D1 | Commission the legal and clinical gate (G1) | **Yes, first.** Nothing in A1 ships without it |
+| D2 | Approve A1 (Bu Ay Biz) as the 1.1.0 centrepiece | **Yes**, subject to D1 |
 | D3 | Recruit an 8-couple design-partner cohort from outside the builder's circle | **Yes** |
 | D4 | Test the name *Bu Ay Biz* and the avoid-list (*ay sonu*, *aybaşı*) with native speakers | **Yes**, 10 readers aged 18–30 |
 | D5 | Fund a 3-vignette Kartpostal art pilot; ship the typographic v0 first | **Yes** |
@@ -142,7 +180,7 @@ A Turkish-first couples app (Flutter + Riverpod + go_router; Supabase Postgres/R
 | Recommendation logic | **Partial** | rule-based: `preference_affinity` (soft −0.35 tie-breaker, returns 0 every 3rd day of the year), no-repeat, starter sequence, season, flirty-slot alternation, bond `suggestBond`; **`depth`, `risk`, `target_effect`, `follow_up` are not used in selection or rendered**; conversation starters are three static strings |
 | Explainability | **Partial** | ⓘ "Bu soru neden burada?" = a construct blurb + one citation; no reviewer line (none exists); not shown before answering |
 | Expert review | **Schema only** | `review_level/reviewed_by/reviewed_at` exist; `reviewed_at` never set; every question is `editorial` |
-| Safety | **Partial** | one screen: Settings → "Destek ve güvenlik" (TR: 112, ALO 183, KADES; region-based; "Hızlı çık"; private report; no partner notification); 18+ and terms gate at onboarding; **no in-flow route, no crisis-keyword logic, no screen lock** |
+| Safety | **Partial** | one screen: Settings → "Destek ve güvenlik" (TR: 112, ALO 183, KADES; region-based; "Hızlı çık"; private report; no partner notification) *(owner: remove KADES and resource cards; see change inventory)*; 18+ and terms gate at onboarding; **no in-flow route and no keyword detection of any kind** (none planned for 1.1) |
 | Notifications | **Implemented, mature** | outbox + budgets (≤3 medium/low pushes per couple-day), bundling, skip-if-present, habit reminder at the couple's real answering hour; **no server quiet-hours gate** for partner events; iPhone = local daily reminder only; Android = FCM |
 | Widgets | **Android implemented; iOS code only** | iOS target absent from the Xcode project; needs the paid Apple account (owner decision "will not change") |
 | Analytics | **Thin** | 78 closed event names; **31 declared events are never emitted**; `question_id` never sent; no events for check-in, capsule, year, weekly game, duel, bond, recommendations; `experiment_arm` never called |
@@ -158,8 +196,6 @@ A Turkish-first couples app (Flutter + Riverpod + go_router; Supabase Postgres/R
 | Monthly keepsake / artifact | Absent | **NEW — Kartpostal** |
 | Küçük jest | Absent (deferred) | **NEW v1 — from explicit requests only** |
 | Then-vs-now | Absent (deferred) | **NEW — inside the quarterly review** |
-| Screen lock | Absent (deferred) | **NEW** |
-| Safety surface in flow | Partial | **IMPROVE → NEW private route** |
 | Recommendation + explanation | Partial | **IMPROVE — rule-based, explainable** |
 | Evidence / reviewer layer | Schema only | **IMPROVE — re-tag + reviewer slot** |
 | Biz as a story | Partial (hub) | **IMPROVE** |
@@ -168,6 +204,8 @@ A Turkish-first couples app (Flutter + Riverpod + go_router; Supabase Postgres/R
 | Mood history, relationship score, compatibility %, BERT text analysis | Rejected / shelved | **DO NOT BUILD** |
 | Loss-framed streak, virtual economy, partner surveillance, AI "coach" | Rejected | **DO NOT BUILD** |
 | iOS remote push / widget | Blocked externally | **Owner decision; out of 1.1 scope** |
+
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged.*
 
 ### 2.4 Statements in earlier documents that no longer match the code (the ten that matter)
 
@@ -190,7 +228,7 @@ A Turkish-first couples app (Flutter + Riverpod + go_router; Supabase Postgres/R
 |---|---|---|---|---|---|---|
 | **Küçük jest** (small act derived from the partner's answers) | 1.0.9 audit §19.5; RESCORE §6.1 | interpretation and personalisation complexity | gratitude "find-remind-bind" and capitalization literature [S]; no study of app-suggested gestures; inference from free text is the risky part | H | M | **Build v1 from *explicit requests* only (P2); no inference** (§32) |
 | **Relationship intelligence / memory continuity** | RESCORE §6.2 | "needs its own consent and product decision" | KVKK profiling and special-category risk [L]; no benefit evidence | M | L | **Reframe as "Hafıza": the couple's *own words* returned (rules, consented). Research further for anything inferential** (§31) |
-| **Screen lock** | audit L328/999; RESCORE §6.5 | no spec | Paired has it [P 9211]; standard privacy expectation | M | S | **Build (P1)** |
+| ~~**Screen lock**~~ | audit L328/999; RESCORE §6.5 | no spec | Paired has it [P 9211]; standard privacy expectation | M | S | ~~Build (P1)~~ **Removed by owner decision, 26 Oct 2026 (A5)** |
 | **Then-vs-now re-asks** | audit §19 (58/100); RESCORE §6.5 | v1.0.9 scope | longitudinal self-report is a standard design; answers are not versioned today | M-H | S-M | **Build inside the quarterly review (P2)** |
 | **Günün karesi** (sealed daily photo pair) | audit §19.6 (64/100, "first to cut") | lowest evidence; photo privacy | none for couples | L-M | M-L | **Reject** |
 | **Family-tinted paper / semantic colour** | audit §21; RESCORE §6.3 | "contrast gap" | Paired's colour coding is a real scan-speed advantage [P]; `AtchaHue` (seven hues) already exists since b35–36 | M | S | **Improve (P2)**: carry `AtchaHue` onto papers and rows (partly overtaken by b35) |
@@ -412,9 +450,9 @@ Legend: **P** = useful *in the product* as a conversation prompt with a response
 - **Prevalence is not comparable across surveys, so Atcha says nothing about trends.** 2024: lifetime psychological 28.2%, economic 18.3%, physical 12.8% (all women 15–59, citizens, *any* perpetrator). 2014 (Hacettepe): lifetime physical and/or sexual **partner** violence 38% of ever-partnered women. Different populations and perpetrators: **do not tell users that violence has "fallen" or "risen"** [TR, T3]. KONDA's 2025 report (press coverage) gives different figures again (physical 26%, digital 14%); **use as direction only**.
 - **Control is violence in the official instruments** — psychological, economic, digital and stalking behaviours are all measured as violence. Partners/ex-partners were 15.7% of digital-violence perpetrators and 32.1% of stalking perpetrators in 2024; jealousy is named as a reason for partner violence, more by the youngest women [TR, T3].
 - **Turkish evidence on jealousy norms and partner monitoring is mostly measurement studies on students; there is no prevalence or norm data** on location sharing, password sharing or phone checking in couples. **LOW confidence; do not assert norms** [TR, T1; INF].
-- **Resources (official):** **112** (emergency) · **ALO 183** (Sosyal Destek / Şiddetle Mücadele Hattı; 7/24, free, WhatsApp line, sign-language video line) · **KADES** (police app, one-tap alert with location; needs T.C. kimlik activation) · ŞÖNİM centres in 81 provinces · Law 6284 protective orders (up to six months, renewable; free to apply). **Whether and how Law 6284 covers unmarried, non-cohabiting dating partners is a legal question** (the Ministry page names spouses, children, family members under one roof, stalking victims and separated persons) [TR, T3; INF]. **Verify every number, name and availability on the day before it goes into an app.**
+- **Resources (official)** *(background only — not used in the plan after owner review, 26 Oct 2026: Atcha ships no resource cards and no KADES reference)*: **112** (emergency) · **ALO 183** (Sosyal Destek / Şiddetle Mücadele Hattı; 7/24, free, WhatsApp line, sign-language video line) · ŞÖNİM centres in 81 provinces · Law 6284 protective orders (up to six months, renewable; free to apply). **Whether and how Law 6284 covers unmarried, non-cohabiting dating partners is a legal question** (the Ministry page names spouses, children, family members under one roof, stalking victims and separated persons) [TR, T3; INF]. **Verify every number, name and availability on the day before it goes into an app.**
 - **Gaps:** official framing is built around women, children and family members; **no equivalent was found for male or LGBTI+ victims** (the UN CEDAW recommendations quoted on UN Women's page ask for a multilingual 24/7 hotline and protection for lesbian, bisexual and transgender women). An expert must advise on resources for non-heterosexual users.
-- **Design consequences** (detailed in §33): a discreet persistent help entry with no partner-visible trace; neutral push text; reveal and answers **never** presented as compulsory; a "güven ve kontrol" thread with healthy-norm anchors; **no in-product prevalence figures**; any future location sharing opt-in per person, revocable, no history.
+- **Design consequences** (detailed in §33; the first draft's "discreet persistent help entry" was dropped after owner review, 26 Oct 2026): neutral push text; reveal and answers **never** presented as compulsory; a "güven ve kontrol" thread with healthy-norm anchors; **no in-product prevalence figures**; any future location sharing opt-in per person, revocable, no history.
 
 ### 6.5 Religion and belief
 
@@ -450,7 +488,7 @@ Legend: **P** = useful *in the product* as a conversation prompt with a response
 
 **Not verified:** under-35 split of the TAYA mate-choice and ritual items · *kız isteme / söz / nişan / başlık / çeyiz* among under-35s · bayram visiting patterns · *aylık dönüm* prevalence · *"aile görmesin"* privacy practices · partner-monitoring and location-sharing norms · housing, rent, co-residence, marriage loans, "Aile Yılı" policy context · long-distance couples · whether TNSA 2018 had an IPV module · a 2024 partner-only prevalence figure and any methodological critique · KONDA religiosity numbers in KONDA's own tables · MSB fees in primary text · KVKK primary text and Board guidance (read via a republished statute and law-firm summaries) · Apple and Google age-rating rules · the purpose of the "Gelincik Hattı" listed on the Ministry page.
 
-**A real Turkish domain expert is needed for** (in priority order): (1) **IPV/coercive control and the safety flow** — a women's-organisation practitioner or ŞÖNİM-experienced social worker, plus an advocate for LGBTI+ and male victims; (2) **a KVKK data-protection lawyer** — special categories, explicit consent, cross-border transfer, retention; (3) **a Turkish systemic couple/family therapist** — in-law and family-of-origin content, translation of attachment and conflict items, scale licensing; (4) **a sexologist/sexuality educator working in Turkish contexts** — the intimacy pack; (5) **a family sociologist/demographer** — cohort-adjusting TAYA; (6) **a native Gen Z copy editor** — register and translationese; (7) **a religion-neutral facilitator** — belief-adjacent prompts; (8) **a digital-safety/stalkerware expert** — monitoring, shared devices, notification design; (9) **a consumer-finance researcher** — inflation, rent, *borç*, helping parents.
+**A real Turkish domain expert is needed for** (in priority order): (1) **IPV/coercive control and healthy-norm content framing** — a women's-organisation practitioner or a social worker experienced in violence-against-women services, plus an advocate for LGBTI+ and male victims; (2) **a KVKK data-protection lawyer** — special categories, explicit consent, cross-border transfer, retention; (3) **a Turkish systemic couple/family therapist** — in-law and family-of-origin content, translation of attachment and conflict items, scale licensing; (4) **a sexologist/sexuality educator working in Turkish contexts** — the intimacy pack; (5) **a family sociologist/demographer** — cohort-adjusting TAYA; (6) **a native Gen Z copy editor** — register and translationese; (7) **a religion-neutral facilitator** — belief-adjacent prompts; (8) **a digital-safety/stalkerware expert** — monitoring, shared devices, notification design; (9) **a consumer-finance researcher** — inflation, rent, *borç*, helping parents.
 
 ### 6.9 What Atcha takes from this section
 
@@ -467,7 +505,7 @@ Legend: **P** = useful *in the product* as a conversation prompt with a response
 
 1. **WhatsApp and Instagram are the couple's real infrastructure** — WhatsApp 88.6%, YouTube 72.9%, Instagram 68.1% of individuals (TÜİK 2025) [TR]. Atcha does not replace chat; it should be **the one place that is not a chat** and export cleanly to WhatsApp and Stories.
 2. **Reply-time expectations are real and violating them hurts**; people expect *faster* replies during conflict (Huang & Yao 2023) [INT→TR]. The reveal-when-both-answered mechanic is structurally good because it removes "seen" signals — **it must never add them** (no latency, "who answered first", last-seen, typing).
-3. **Partner phubbing is a small-to-moderate negative correlate of satisfaction** (meta-analytic *rz* = −0.22, 52 studies); two Turkish unmarried-young-adult studies agree; the *perception* of being phubbed matters more than the behaviour [TR + INT]. Atcha must not be a phubbing source — **notification etiquette and a phones-down monthly ritual fit**.
+3. **Partner phubbing is a small-to-moderate negative correlate of satisfaction** (meta-analytic *rz* = −0.22, 52 studies); two Turkish unmarried-young-adult studies agree; the *perception* of being phubbed matters more than the behaviour [TR + INT]. Atcha must not be a phubbing source — **notification etiquette (few, neutral, batched pushes) is what follows from it**.
 4. **Monitoring is the dominant, normalised form of digital abuse** (control/monitoring ≈ 63% vs 24% direct aggression in a 16-study meta-analysis; an Ankara sample agrees). **Turkish users of couple-status apps explicitly ask for partner "aktiflik/çevrimiçi" status *and* report fights over it** [Tier 4]. Default: **no presence, no last-seen, no location, no activity analytics visible to the partner** — which bears directly on Atcha's *default-on* presence (§33.3).
 5. **Turkish couple demand sits in widgets, status utilities and games, not Q&A apps** (TR-storefront ratings: Widgetable 20,331; Love8 1,374 vs Paired 133, Between 280, SumOne 161 — none of the three has a Turkish UI) [Tier-4 proxy]. **Turkish language and ₺ per-couple pricing are table stakes.**
 6. **Marriage is late and conditional, so the *sevgili* phase is long.** First-marriage age 28.5 (men) / 26.0 (women); 96.8% of men and 88.9% of women aged 15–24 have never married (TÜİK 2025); youth cite "too early", career, uncertainty and money (KONDA 2025) [TR]. **Serve multi-year dating, not only newlyweds** (the stage buckets and `ctx_*` items do).
@@ -501,7 +539,7 @@ Lives in WhatsApp and Instagram (plus TikTok/YouTube for the youngest) · a **lo
 | **Labels** | Needs and boundaries in the first person; two-sided lists; never label the partner | §5.2, §38 N3 |
 | **Content runway** | > 365 unique prompts per theme-year; announce refresh dates; **long expressive answers wanted** ("destan yazmak isterim") | §17, §20 |
 | **Clean exit** | Export both people's answers; "sessiz arşiv" instead of hard delete | §33.3 |
-| **Solo value on day 1** | Private notes, saved answers; **WhatsApp invite link**; do not gate value on both downloading | exists (solo Bugün) |
+| **Solo value on day 1** | Own notes, saved answers; **WhatsApp invite link**; do not gate value on both downloading | exists (solo Bugün) |
 
 ### 7.5 Twelve topic seeds with evidence behind them
 
@@ -584,8 +622,8 @@ The only peer-reviewed evaluation is **Aicken, Gabb, Di Martino, Witney & Lucass
 | Crown on every row | **Reject** | none |
 | Named experts | **Adapt (honest authority)** | an advisory line only when real review exists; "Neden bunu soruyoruz?" first |
 | Heartbeats vanity stat | **Reject** | a real "Ay Kartpostalı" instead (§24) |
-| Screen lock | **Adopt (P1)** | privacy feature that fits Atcha's trust position |
-| Crisis helplines in Settings | **Adopt and improve** | a Turkish-first safety surface + in-flow private route for review items (§33) |
+| ~~Screen lock~~ | ~~Adopt (P1)~~ **Not adopted** (owner decision, 26 Oct 2026) | removed from the plan |
+| ~~Crisis helplines in Settings~~ | ~~Adopt and improve~~ **Not adopted** (owner decision, 26 Oct 2026) | no safety surface, private route or resource cards in 1.1 |
 
 ### 8.6 Why Paired's questions feel "chosen by experts" — and how Atcha can earn a truthful version
 
@@ -703,7 +741,7 @@ The only peer-reviewed evaluation is **Aicken, Gabb, Di Martino, Witney & Lucass
 | **Konuş** | Row = what + last line + both faces + unread; "Henüz konuşmadınız" is honest | With few rows the screen is two items and a large figure; header art sits right of the "tonight" pin and competes with it | Low |
 | **Geçmiş** | Camera-roll grid with date plates and serif text tiles; prompt card for the blank page ("Belki ilk kez ailesiyle tanıştığın gün?") | Harness shows placeholder photo tiles; real-photo density unverified for b41 | n/a |
 | **Biz** | Serif names, large day count, hero couple, "Yaklaşan" dates, entries to Geçmiş / Zaman kapsülü / Takvimimiz / Atcha+ | **Biz is a navigation hub, not a relationship-history surface.** ≈ 35% of the first screen is empty ground; nothing here says *what happened between you this month*; the existing monthly check-in is not on it at all | **High** (strategic) |
-| **Ayarlar** | Honest, complete: language, notifications (per kind + reminder hour), presence switch ("Buradayken göster"), data export, delete account, support and safety | Long; no screen lock; "Destek ve güvenlik" content must be checked against the Turkish crisis resources (§33) | Low |
+| **Ayarlar** | Honest, complete: language, notifications (per kind + reminder hour), presence switch ("Buradayken göster"), data export, delete account, support and safety | Long; "Destek ve güvenlik" lists 112, ALO 183, KADES and "Hızlı çık" *(owner: remove KADES and resource cards; see change inventory)* | Low |
 | **Onboarding / connect** | One-step "Şimdi ikinizi bağlayalım": code + link + "Şimdilik geç"; progress bars; hero pair | Code in a pale card nearly equal to the CTA below it; invite expiry stated ("31 Ekim'e kadar geçerli") – good | Low |
 
 ### 10.2 The strategic reading
@@ -746,7 +784,7 @@ Defined as the probability-weighted presence of signals that make a first-time v
 | Visual provenance consistency (one art family) | 20 | 25 | 35 |
 | Dead / empty / unfinished states | 15 | 20 | 32 |
 | Truncation, overflow, stock or generic imagery | 15 | 55 | 18 |
-| Trust signals (named experts, privacy, support, crisis) | 15 | 20 | 40 |
+| Trust signals (named experts, privacy, support) | 15 | 20 | 40 |
 | Feature polish across flows (seen vs unseen) | 15 | 25 | 38 |
 | Performance and jank | 10 | 25 | 25 |
 | Commercial-pressure feel (reads as cheap/pushy) | 10 | 60 | 10 |
@@ -764,7 +802,7 @@ Atcha's residual risks, in order: (1) **trust signals** — no named advisor, no
 6. **Real-device proof:** measured on a release build, an Android low-end phone and a small iPhone; a live regression net.
 7. **Surface presence off-app:** iOS widget (needs the paid Apple account — owner decision), Android widget exists; share cards with attribution (§25).
 8. **Onboarding that delivers the first mutual reveal inside two minutes** (instrumented, §34).
-9. **A safety surface that is more than a settings row** (§33).
+9. ~~A safety surface that is more than a settings row~~ — removed by owner decision, 26 Oct 2026.
 10. **Sound and haptic identity** (tokens exist; a deliberate "reveal chord" would be the sonic logo).
 
 ### 10.6 Fresh score in the requested 21-criterion format
@@ -948,6 +986,8 @@ Element-by-element, **render-observed**; where something can only be seen live, 
 - **Risks:** (1) **mascot wallpaper** — the same two faces on nearly every screen blunts delight over months (the Duolingo lesson: Duo works because the character *acts* and *changes*, not because it is everywhere); (2) **uncanny/plastic** reading in some close crops — judge with real devices; (3) **representation** — the fixed pair is a man and a woman. That is a deliberate brand decision and consistent with the Turkish market; it is a **market-size and inclusion consideration, not a recommendation** (Paired has an LGBTQ+ area; in Turkey the legal/store-policy risk differs); (4) **pipeline fragility** — art depends on a browser chat model and hand-tuned keying (GrabCut + polygon hints); a monthly artifact multiplies the number of assets (12 months × 2 themes). **Decision needed before any monthly scene art is commissioned.**
 - **Opportunity:** a *small authored vignette set* (12 seasons/moods × 2 themes) drawn in the same clay language, used **only** on the monthly card and the year shelf — scarce, therefore special (§24, §16).
 
+> **Owner review (26 Oct 2026) — superseded:** decision 5(a) replaces "scarce, therefore special" with the pair on every suitable screen (§0, §16.1). The vignette set stays, in the wood-and-yarn language.
+
 **Art direction score: Atcha 80 (72–86); Paired 65 (58–72).**
 
 ### 14.1 Art-direction rubric (be strict)
@@ -980,7 +1020,7 @@ Element-by-element, **render-observed**; where something can only be seen live, 
 | Visual identity | wine + ivory + serif + clay pair | 82 |
 | Promise vs proof | promises warmth and privacy; **no outcome evidence, no named expertise** | 60 |
 | Differentiation vs Paired | restraint, privacy, cultural fit, art; *not* breadth or expertise | 76 |
-| Trust architecture | sealed reveal, data export/delete, no ads, honest paywall; missing: reviewed-by, screen lock | 72 |
+| Trust architecture | sealed reveal, data export/delete, no ads, honest paywall; missing: reviewed-by | 72 |
 | **Brand strength** | | **76 (70–82)** |
 
 **Brand risk:** the **promise that outruns the proof**. "Scientific" or "expert" claims are *not currently supportable* (all content `editorial`). The brand's safest, strongest position for 1.1 is **honest warmth**: "we are careful, we are private, we tell you why we ask — and we say what we do not know."
@@ -989,14 +1029,14 @@ Element-by-element, **render-observed**; where something can only be seen live, 
 
 | Element | Proposal for 1.1 | Evidence / reasoning |
 |---|---|---|
-| **Brand promise** | *"İkiniz için sakin, özel, dürüst bir yer."* — a calm, private, honest place for the two of you. Longer: *Atcha helps two people put the phone down, talk, and remember.* | the only promise §46's evidence can defend: no outcome claim, no expertise claim |
+| **Brand promise** | *"İkiniz için sakin, özel, dürüst bir yer."* — a calm, private, honest place for the two of you. Longer: *Atcha gives two people a reason to talk, and a place to remember it.* | the only promise §46's evidence can defend: no outcome claim, no expertise claim |
 | **Emotional territory** | tenderness · curiosity · calm trust (not excitement, competition or anxiety) | §26 ethics test; §10 emotional-UX reading |
 | **Product personality** | a thoughtful friend who sets the table and then leaves the room: warm, direct, adult, quietly funny, never pushy | voice audit (§15.3); the closure copy is the best line in the app |
-| **Visual character** | wine canvas · ivory paper · serif for felt words · one clay pair that *acts* · one light source | §14; §40 |
+| **Visual character** | wine canvas · ivory paper · serif for felt words · one clay pair that *acts* · one light source *(the 1.0.9 character; the 1.1 direction is Atölye, §0)* | §14; §40 |
 | **Verbal character** | native Turkish, specific, short, non-therapeutic, non-corporate, no exclamation spam; "sen" for the person, "siz" for the couple | §6.7, §15.3 |
 | **What Atcha is not** | a test, a score, a coach, a points game, a messenger, a surveillance tool, an "expert-approved" product (until a real review exists), a pet | §38 do-not-build |
-| **Differentiators** | (1) its most important moment happens **off the screen**; (2) **honest** — no score, no streak that can be lost, no fake authority; (3) **Turkish-native**; (4) **private by construction**; (5) **made by hand** | §47 |
-| **Brand principles** | **Warm first, honest always** · **Say why you ask** · **Leave the room** (the best moment is not on the screen) · **Be specific, not clever** · **Keep what they made** | §40.2 |
+| **Differentiators** | (1) its most important moment is **a conversation between the two of them**; (2) **honest** — no score, no streak that can be lost, no fake authority; (3) **Turkish-native**; (4) **private by construction**; (5) **made by hand** | §47 |
+| **Brand principles** | **Warm first, honest always** · **Say why you ask** · **Make room to talk** (the best moment is the conversation, not the screen) · **Be specific, not clever** · **Keep what they made** | §40.2 |
 | **Brand anti-patterns** | "İlişkiniz 84/100" · "Partnerin seni bekliyor!" · crowns or locks on care · a mascot that is sad · stock "experts" · translationese · confetti on intimacy | §25–§26, §33.5 |
 
 ### 15.2 Are *editorial intimacy* and *handcrafted intimacy* still the right directions?
@@ -1004,7 +1044,7 @@ Element-by-element, **render-observed**; where something can only be seen live, 
 **Verdict: both hold, but they do different jobs, and a third word is missing.** [I; MEDIUM]
 
 - **Editorial intimacy is the stronger *system*.** It is the grammar of layout and voice — serif for the words that are meant to be felt, paper that holds one object, restraint, calm hierarchy. It carries every new 1.1 surface (the reveal, the conversation card, the Kartpostal v0) **without art**, which matters because art is Atcha's scarcest resource (§14).
-- **Handcrafted intimacy is the stronger *signature*.** It is the material grammar — clay, a lit edge, objects. It is what makes a screenshot recognisable, but it is also the source of the **mascot-wallpaper** risk when it is used everywhere. Use it where something *happens* (a vignette, an empty state), not as wallpaper.
+- **Handcrafted intimacy is the stronger *signature*.** It is the material grammar — clay, a lit edge, objects. It is what makes a screenshot recognisable, but it is also the source of the **mascot-wallpaper** risk when it is used everywhere. Use it where something *happens* (a vignette, an empty state), not as wallpaper. *(Owner review, 26 Oct 2026: the owner chose the pair on every suitable screen over scarcity; see §0.)*
 - **What neither word says is *honest*.** The category's most visible trust failure is pressure (crowns, streaks, scores). Atcha's real position is *calm honesty*. **Proposal:** keep both as design directions, with **honesty as the tone that governs them**; test whether the Turkish rendering of "editorial" (editoryal) reads as cold to 18–30-year-olds before it appears in any copy.
 - **Challenge accepted, not upheld:** the evidence in the final screens does **not** support replacing either direction; it supports *narrowing the use of the second*.
 
@@ -1018,7 +1058,6 @@ Calm, direct, adult, specific. The test for every line: *would a thoughtful Turk
 | Waiting | "Cevaplarınız ikiniz de bitirince açılır." | "Partnerin seni bekliyor! Onu hayal kırıklığına uğratma." (guilt) |
 | A difference at reveal | "Burada farklı yerlerde duruyorsunuz." | "Uyumsuzluk tespit edildi: %40 eşleşme." (score, verdict) |
 | Skipping | "Şimdi değil — sorun yok." | "Bu soruyu geçmek ilişkine zarar verebilir." (fear) |
-| Safety | "Bunu yalnızca sen görürsün. İstersen birkaç yer var:" | "Dikkat: ilişkiniz risk altında olabilir." (diagnosis) |
 | Why we ask | "Bunu soruyoruz çünkü … Araştırmaya dayalı bir fikir; klinik bir ölçek değil." | "Uzmanlarımız onayladı!" (fake authority, when no expert exists) |
 | End of the month | "Kasım'ı konuştunuz. İşte kartınız." | "Tebrikler! 5. Ay rozetini kazandınız! 🏆" (game) |
 | A missed day | (nothing) | "3 gündür cevap vermedin! Serini kaybetme." (loss) |
@@ -1041,7 +1080,7 @@ Calm, direct, adult, specific. The test for every line: *would a thoughtful Turk
 
 **Recommendation for 1.1 (documentation-level):**
 1. **Do not build custom avatars.** Keep Hilo & Selo as *narrators and stage characters*, never as "your" avatars.
-2. **Let the pair act.** A small authored set of **monthly vignettes** (12 + a few mood poses) where the pair is *doing the month* (autumn walk, kitchen at night, long-distance call) — used on the Ay Kartpostalı and the year shelf only.
+2. **Let the pair act.** A small authored set of **monthly vignettes** (12 + a few mood poses) where the pair is *doing the month* (autumn walk, kitchen at night, long-distance call) — used on the Ay Kartpostalı and the year shelf (and, by owner decision 5(a) of 26 Oct 2026, the pair also appears on every other suitable screen; see §0 and §16.1).
 3. **Keep the couple's real faces as identity** and offer, optionally, the couple's own photo on the Biz hero (a per-device opt-in).
 4. **Decide representation consciously** (one-line product decision recorded in the Art Bible): fixed man+woman pair now; revisit with real user feedback and legal advice before expanding.
 5. **Never**: pets, care mechanics, currency, "your character is sad".
@@ -1053,9 +1092,9 @@ Calm, direct, adult, specific. The test for every line: *would a thoughtful Turk
 | Question | Recommendation | Reasoning |
 |---|---|---|
 | **How many recurring characters?** | **Two: Hilo and Selo. No third.** | a third (a coach, a pet, a mascot) turns the app into a relationship *with the app* (§38 N5) |
-| **Roles** | **Stage characters and narrators of ritual states**: waiting, reveal, empty states, the month's vignette. **Never "you", never a judge, never a coach.** | the pair *acts*; users keep their own faces |
+| **Roles** | **Stage characters and narrators of ritual states**: waiting, reveal, empty states, the month's vignette — and, by owner decision 5(a) (26 Oct 2026), a companion on every suitable screen, in scenes that include hugging and kissing. **Never "you", never a judge, never a coach.** | the pair *acts*; users keep their own faces |
 | **Names** | Hilo (woman) and Selo (man) are the brand pair's names. **Product copy addresses the couple, not the characters.** | avoids "Hilo is disappointed" |
-| **When they appear** | ≤ 1 appearance per screen and ≤ 2 per flow; on **empty/waiting/celebration** moments and the **Kartpostal front**; **never** on safety screens, lists, tasks or in notifications | scarcity makes them special (the §14 wallpaper risk) |
+| **When they appear** | **Superseded by owner decision 5(a), 26 Oct 2026:** on every suitable screen — topics, Keşfet, Konuş, games, list rows, results, empty states and the tab bar; scenes include hugging and kissing; **never** in notifications; asset volume at least that of 1.0.9 (24 love scenes + 32 medallions + 2 portraits) | the owner chose warmth and recognition over scarcity; the §14 wallpaper risk is managed by the variety of scenes, not by rationing |
 | **When photos replace them** | Geçmiş and Konuş identity (the couple's own faces); an **optional** couple photo on the Biz hero (per-device opt-in) | real faces carry the emotional weight (§16 evidence) |
 | **When sculptural objects replace them** | Topic medallions (the prop leads, §10.7); **some Kartpostal months** (two mugs, a blanket, a candle, a window) where a figure would imply presence; date ideas | objects are warmer than faces at small sizes and cheaper to make |
 | **If an avatar system is not improving the product** | **Say so: custom avatars are not**; the fixed pair does the job | §16 evidence |
@@ -1103,7 +1142,7 @@ Calm, direct, adult, specific. The test for every line: *would a thoughtful Turk
 
 Recommended: not deletion but (a) re-classify these to a `boundary_negotiation` tag, (b) add a **healthy-norm follow-up** to the result screen ("Sınırlar iki tarafın da rahat olduğu yerde kurulur; biri diğerini denetlemek zorunda hissediyorsa bu konuşmaya değer"), (c) never serve them as the *daily* question or in a first-month sequence, (d) route them through the `safety` review level with a Turkish clinician reviewer once one exists. This is the single most important content-safety item in this audit because **coercive control is normalised by balanced-option framing** [I; supported by the IPV literature the earlier report cites, to be re-verified in §33].
 
-**F5b. `R3` is structurally excluded [A]**, which is correct; but a *private* route does not exist for a person who recognises their own situation in an item (§33).
+**F5b. `R3` is structurally excluded [A]**, which is correct; but a *private* route does not exist for a person who recognises their own situation in an item (§33) *(owner review, 26 Oct 2026: no private route or resource cards will be added in 1.1; healthy-norm framing is the response)*.
 
 **F6. Mis-tagged constructs are common outside predict items [A/I]** (examples from the sample): "Aramızdaki çekimi ilk ne zaman fark ettin?" is `sexual_communication` (it is appreciation/capitalization); "Yakın bir arkadaşınla baş başa yemeğe çıkmak." in a jealousy pack is `responsiveness` at depth 4/R2; house-arrangement scenarios in `bizim_evde` are `repair`. Sexual communication has **161 of 184 items with no evidence ids** although the evidence ledger contains `mallory_2022` and `montesi_2011`.
 
@@ -1321,7 +1360,7 @@ A couple's first three months should feel like **getting to know each other slow
 
 **Never:** a timer that unlocks "deeper" content on schedule; a depth badge; a depth leaderboard; D4–D5 in a notification; sexual intensity inferred from depth.
 
-**Interaction with the monthly review.** The review is itself the **safest place for D4**: private first, independent reveal, a conversation instruction, an exit, and a private-only valve. A hard topic that appears *there* has a structure the random daily does not.
+**Interaction with the monthly review.** The review is itself the **safest place for D4**: private first, independent reveal, an open invitation to talk, and an exit. A hard topic that appears *there* has a structure the random daily does not.
 
 ### 20.1 Progression without "levels"
 
@@ -1344,7 +1383,7 @@ The brief asks whether Atcha needs progression at all. **It needs the *sense* of
 
 Atcha today produces **days**: a question, a quiz, a round, a conversation. It does not produce **a month**. A couple that has used Atcha for ten weeks has ~500 answers and no sense of *what the last month was like for each of them*, *where they stood in different places*, or *what they decided to do about it*. The one existing mechanism — the hearts-based **"Bu ay nasılız?"** (1.0.5) — has **0 completions in production**, no reveal moment, no reminder, no event, and a device-local skip; it sits inside the weekly page (§2, §17.6).
 
-**The Monthly Review is a facilitated conversation that happens outside the app.** The app prepares it (private reflection), brackets it (independent reveal, one topic, an instruction), and remembers it (a keepsake). *Time in the app is not the goal; a real conversation is.* The success event is **both partners tapping "Yaptık"** after a phones-down conversation.
+**The Monthly Review is a facilitated conversation that happens outside the app.** The app prepares it (private reflection), brackets it (independent reveal, one topic, an open invitation to talk), and remembers it (a keepsake). *Time in the app is not the goal; a real conversation is.* The success event is **both partners tapping "Yaptık"** after they have talked.
 
 ### 21.2 What the evidence does and does not support (honest authority)
 
@@ -1378,11 +1417,11 @@ Turkish naming checks [I — to be tested with native speakers]:
 2. **Independent reveal.** Nobody sees the other's answers until both have completed (the sealed-reveal pattern already exists).
 3. **Two vantage points, not a verdict.** The reveal says *"Bu ayı biraz farklı yaşamış olabilirsiniz"* and shows both positions side by side; there is **no "mismatch", "gap", "disagreement score", red/green or "area of concern"**. **Agreement is not compatibility** (couple similarity explained < 0.5% of satisfaction variance; Dyrenforth et al. 2010).
 4. **No score, no grade, no mean, no summed "health".** A heart is *one person's appraisal of one named construct this month*, comparable only to their own earlier answer; change in relationship quality is largely unpredictable from self-report (Joel et al. 2020).
-5. **Out of the app.** The primary action is "go and talk"; the app gets out of the way.
+5. **Out of the app.** The primary invitation is to talk to each other; the app gets out of the way.
 6. **Nothing is mandatory; a skip is invisible.** An unanswered item simply does not appear; the app never says that a partner skipped something.
 7. **Sensitive topics need both partners' opt-in** (money/family; the intimacy layer reuses the existing mutual consent).
 8. **Honest authority.** Every item can answer "Neden bunu soruyoruz?" with a truthfully tiered one-liner; the review states it is not clinical.
-9. **Safety valve that leaves no trace.** Private-only items **evaluated on the device and never transmitted**; no visible change to the partner (§23.7).
+9. **Invitation, never instruction.** Every sentence the app speaks in this flow is an invitation (*"… ister misiniz?"*, *"isterseniz"*, *"bir an bulabilirsiniz"*): no commands, no rules, no timers, no instructions about phones (owner decision, 26 Oct 2026).
 10. **Scarce and calm.** One review per month; ≤ 2 content-free pushes per window inside the existing budget; **no timers, no "partner is waiting" pings** during reflection.
 11. **Memory, not achievement.** The output is a keepsake of *their words*.
 12. **Fixed structure.** Item order and block positions are identical every month and for every couple (no per-user reordering or experiments) so their own trend stays interpretable.
@@ -1395,15 +1434,14 @@ Turkish naming checks [I — to be tested with native speakers]:
 | **Monthly anniversary day (`aylık dönüm`) ±3 days** | Familiar vocabulary (prevalence unverified, §6.7); uses the start date already stored; a *personal* landmark (personal landmarks work too: Peetz & Wilson 2013 ✔) | Needs a start date; married couples may not mark it; unknown how many keep the custom | **Optional anchor** ("Aylık dönümümüzde olsun"), one tap in settings; **test acceptance in the cohort** |
 | Rolling 30 days from the last review | Even spacing | No shared anchor | Fallback for couples who miss a window |
 
-Window: **opens on the first of the last five days (day 0) and stays open through day 7** (that is, two days into the next month); closes quietly (no "you missed it"; no carry-over guilt). A **"Bu ay yoğunduk"** light version (3 items, no offline instruction) is always offered. *Monthly is a defensible but unproven cadence*: annual and twice-yearly check-ups are the tested analogues.
+Window: **opens on the first of the last five days (day 0) and stays open through day 7** (that is, two days into the next month); closes quietly (no "you missed it"; no carry-over guilt). A **"Bu ay yoğunduk"** light version (3 items, no conversation step) is always offered. *Monthly is a defensible but unproven cadence*: annual and twice-yearly check-ups are the tested analogues.
 
 ### 21.6 Who it is for (stage and context variants)
 
 - **First 8 weeks:** "Tanışma ayı" — warmer, no repair or family items; "what I'm enjoying learning about you".
 - **Established dating / engaged / married:** full pool; **family, money and load** items (high Turkish salience, §6) only with both opt-ins.
-- **Long distance:** the phones-down instruction becomes "a call, cameras optional, walking"; items on contact rhythm and felt presence (§22).
+- **Long distance:** the invitation to talk becomes an invitation to a call (cameras optional, perhaps on a walk); items on contact rhythm and felt presence (§22).
 - **Intimacy layer** (both opted in): one optional closeness item; otherwise it never appears.
-- **Distress signals** (self-reported, private): never diagnosed; a gentle resource and a private choice (§23.7).
 
 ### 21.7 What it is not
 
@@ -1413,10 +1451,10 @@ Not a relationship health score. Not a compatibility test. Not therapy. Not a re
 
 Full pool, schema, scoring and the worked fifth-month example are in **`docs/release-1.1/ATCHA_1.1_QUESTION_BANK.md`**. Summary:
 
-- **Constructs covered (15):** felt understanding/responsiveness; appreciation; shared time and novelty; everyday support and stress; conflict and repair; affection and closeness (optional); autonomy and togetherness; load and fairness; family, money and work pressures; digital presence; meaning and shared plans; play; open reflection and closure; stage/context (new, long-distance, engaged/married); **private safety (reveal-never)**.
-- **Candidates:** 117 authored in natural Turkish; **curated canonical pool: 39**.
+- **Constructs covered (14):** felt understanding/responsiveness; appreciation; shared time and novelty; everyday support and stress; conflict and repair; affection and closeness (optional); autonomy and togetherness; load and fairness; family, money and work pressures; digital presence; meaning and shared plans; play; open reflection and closure; stage/context (new, long-distance, engaged/married). *(The first draft's 15th construct, private safety, was removed by owner decision, 26 Oct 2026.)*
+- **Candidates:** 112 authored in natural Turkish (117 in the first draft; the five private-safety items were removed after owner review, 26 Oct 2026); **curated canonical pool: 37**.
 - **Per item:** wording, type, construct, time horizon, depth, valence, stage fit, long-distance fit, evidence strength, why useful, follow-up, rotation cadence, and 0–100 scores (scientific relevance, conversation potential, insight value, Turkish Gen Z naturalness, emotional safety, repeatability, novelty, overall).
-- **Serving rule:** 3 fixed anchors → appreciation → best moment → outside stress → 1 rotating → 1 word (8 items, ≈ 6 min); then wish + offer after the conversation; a constant private note last. ~30% new items each month; a trend on three stable anchors that **never becomes a score** and is shown **only on request**.
+- **Serving rule:** 3 fixed anchors → appreciation → best moment → outside stress → 1 rotating → 1 word (8 items, ≈ 6 min); then wish + offer after the conversation. ~30% new items each month; a trend on three stable anchors that **never becomes a score** and is shown **only on request**.
 - **Not in the pool, PM decision:** a **private optional global heart** ("genel olarak ilişkimizde ne kadar mutluydum?"), visible only to its author and never summed. It would let a person see their own trend privately; it also moves one step toward a score, so it is **left out by default**.
 
 ### 24.5 Which form? Badge, stamp, card, magazine spread, polaroid, seal, medallion
@@ -1434,7 +1472,7 @@ Full pool, schema, scoring and the worked fifth-month example are in **`docs/rel
 
 ## 23. Monthly Review — UX flow
 
-**Entry.** After the day's three items are done, the "Bugünün sohbeti" closure card (the best screen in the app, §10) gains a quiet second line *when a window is open*: **"Bu Ay Biz hazır — 6 dakika, ayrı ayrı."** It never replaces the daily ritual and never appears while the daily is unfinished. A one-screen explainer (first time only) states the contract: *private → both done → reveal → you talk, phones down → keepsake*, and offers the **topic menu** (money/family and intimacy are off until *both* turn them on).
+**Entry.** After the day's three items are done, the "Bugünün sohbeti" closure card (the best screen in the app, §10) gains a quiet second line *when a window is open*: **"Bu Ay Biz hazır — 6 dakika, ayrı ayrı."** It never replaces the daily ritual and never appears while the daily is unfinished. A one-screen explainer (first time only) states the contract: *private → both done → reveal → an invitation to talk → keepsake*, and offers the **topic menu** (money/family and intimacy are off until *both* turn them on).
 
 ### 23.1 The five-day experience
 
@@ -1443,7 +1481,7 @@ Full pool, schema, scoring and the worked fifth-month example are in **`docs/rel
 | **D0** (the first of the last five days, or the couple's chosen anniversary anchor) | Entry line after the daily; **private reflection** (§23.2) | ~6 min | none |
 | **D0–D1** | Waiting state: "Hilal ayrı ayrı dolduruyor"; optional ★ on any item; **no display of who finished first** | 0 | at most **one** neutral notice to the second person ("Bu Ay Biz'de sıra sende") |
 | **D1–D2** | **Independent reveal** the moment both are done (§23.3) | ~4 min | reveal-ready (existing kind) |
-| **D2–D4** | **Choose one topic**, pick a time (reusing the existing, currently hidden "tonight" server mechanism, §2), **phones down** (§23.5) | 1 min in, 0 during | none |
+| **D2–D4** | **Choose one topic**, pick a time if they like (reusing the existing, currently hidden "tonight" server mechanism, §2), then an open invitation to talk (§23.5) | 1 min in, 0 during | none |
 | **D3–D5** | Each partner taps **Yaptık** *privately*; wish + offer + optional line; **Kartpostal** created when both have tapped | ~2 min | none |
 | D7 | Window closes silently | 0 | none |
 
@@ -1455,7 +1493,6 @@ Full pool, schema, scoring and the worked fifth-month example are in **`docs/rel
 4. **One outside-stress item** (open or choice): *asked before relationship topics*.
 5. **One rotating item** (heart or choice) from a construct not used in the previous two months, or a context variant.
 6. **One word.**
-7. *(constant last screen)* **Private note** — never revealed.
 
 Rating semantics (all five-point; the hearts art stays but every point has **words, with numerals hidden**):
 
@@ -1474,18 +1511,19 @@ Reuses the reveal ceremony (two circles, candle bloom, staged 1 s). **Fixed, war
 
 ### 23.4 Choose the conversation
 
-The app proposes **two topics** by a *visible* rule (the widest distance where both shared, and a ★), the couple taps one or **"Başka bir şey"**; the partner who chooses second can switch. *"Siz seçin"* — the choice is theirs; no recommendation from inference.
+The app proposes **two topics** by a *visible* rule (the widest distance where both shared, and a ★), the couple taps one or **"Başka bir şey"**; the partner who chooses second can switch. *"Seçim sizin."* — the choice is theirs; no recommendation from inference.
 
-### 23.5 The conversation card (the instruction that sends them away)
+### 23.5 The conversation card (an invitation to talk)
 
-One screen, large type, calm art; **15–20 minutes**; structured on speaker–listener / reflective listening (structured couple education; Markman et al.), an appreciation-first warm-up, a specific *owned* statement, and an **if–then plan**:
+One screen, large type, calm art; a conversation that usually takes **15–20 minutes** (a planning estimate, never shown as a countdown). It is structured on speaker–listener / reflective listening (structured couple education; Markman et al.), an appreciation-first warm-up, a specific *owned* statement, and an **if–then plan** — and **every line is an invitation, never a command**: no rules, no timers, no instruction about phones (owner decision, 26 Oct 2026). The screen opens with an open invitation (*"Hazır olduğunuzda, bu ay üzerine biraz konuşmak ister misiniz?"*) and offers three things they *may* do:
 
-1. **Takdir (1 dk each)** — *"Bu ay sende en çok … beğendim."*
-2. **Taşıdığım (2 dk each)** — *"Bu ay … taşıdım; ihtiyacım …"* The listener does not fix and then says *"Şunu duydum: … Doğru mu?"*
-3. **Tek bir dilek, if–then** — *"Eğer … olursa, … yaparız."* (implementation intentions)
-4. **Gerilirse:** *"20 dakika ara verin, sonra devam edin."* (a pause pattern; not a rule)
+1. **Takdir** — *"İsterseniz önce birbirinize 'Bu ay sende en çok … beğendim' diyebilirsiniz."*
+2. **Taşıdığım** — *"Sırayla 'Bu ay … taşıdım; ihtiyacım …' diye paylaşmak ister misiniz? Dinleyen, çözmeye çalışmadan 'Şunu duydum: … Doğru mu?' diyebilir."*
+3. **Tek bir dilek, if–then** — *"Bir dilek bırakmak ister misiniz? 'Eğer … olursa, … yaparız.'"* (implementation intentions)
 
-Copy rules: *"Çözmek zorunda değilsiniz. Sadece birbirinizi duyun."* **Telefonları ters çevirin.** **Soften the tone, not the directness** — direct strategies predicted change at 12 months where indirect ones did not (Overall et al. 2009); a hard topic is opened with a *specific, owned* statement ("Bu ay … yaşadım; ihtiyacım …"), never with "we need to talk". The review never opens with a hard topic and **never ends on an unresolved difficulty** (the card ends on a wish, then a keepsake). The screen shows one button, **Yaptık** — always available, *"Ne kadar sürdüyse."* — no timer, no verification, no minimum.
+*Erratum (owner review, 26 Oct 2026): the first draft's line "Telefonları ters çevirin." and its fourth step (a 20-minute pause pattern for when things get tense) were deleted; the step durations ("1 dk each", "2 dk each") were dropped with them.*
+
+Copy rules: *"Çözmek zorunda değilsiniz. Sadece birbirinizi duyun."* **Soften the tone, not the directness** — direct strategies predicted change at 12 months where indirect ones did not (Overall et al. 2009); a hard topic is opened with a *specific, owned* statement ("Bu ay … yaşadım; ihtiyacım …"), never with "we need to talk". The review never opens with a hard topic and **never ends on an unresolved difficulty** (the card ends on a wish, then a keepsake). The screen shows one button, **Yaptık** — always available, *"Ne kadar sürdüyse."* — no timer, no verification, no minimum.
 
 ### 23.6 After the conversation
 
@@ -1495,19 +1533,20 @@ Copy rules: *"Çözmek zorunda değilsiniz. Sadece birbirinizi duyun."* **Telefo
 - When **both** have tapped, the **Kartpostal** appears (§24).
 - The **wishes feed Küçük jest** (§32) *only as wishes the partner was told aloud*, with three small ways to honour it. Nothing is inferred.
 
-### 23.7 Safety and edge cases
+### 23.7 Edge cases
 
 | Case | Behaviour |
 |---|---|
-| **A private note is answered "Evet"** | The answer is evaluated **on the device only and is never sent or stored** (no server row, no event, §34). A resource card appears on that phone (112 · ALO 183 · KADES; "Hızlı çık"); and a **private choice**: *"Bu ayı şimdi paylaşmak istemiyorsan, cevaplarını silip bu aya katılmamış sayılabilirsin."* **The app never silently hides or delays the reveal because of a private answer** — a visible change in the partner's experience can itself be dangerous. If the person withdraws, the partner sees only *"Bu ay tamamlanmadı."* |
 | Partner never finishes | Window closes at D7; your answers are kept (never revealed); next month starts clean |
 | One partner skips many items | The reveal shows only what both answered; no "X skipped" text |
 | A partner would rather not open a topic | Money/family and intimacy items never appear unless **both** opted in; neither sees who did not |
-| Very low hearts across the board (self) | A private line after submit: *"Bu ay zor geçmiş olabilir. Konuşmak için sıra beklemek zorunda değilsin."* + resources. Never shown to the partner; never scored; not an event beyond an aggregate count |
-| Long distance | Instruction variant: call, cameras optional |
+| Long distance | Invitation variant: a call, cameras optional |
 | Different time zones | Window evaluated by the couple's existing Istanbul-day rule |
 | iOS without remote push | In-app inbox + the existing local reminder at the couple's usual hour |
 | Presence feature off | No change; reveal works asynchronously |
+| Very low hearts across the board (self) | Nothing different happens: no private line, no card, no event; the reveal works as usual (a system never reads ratings, §34.2) |
+
+*Owner review (26 Oct 2026): the "private note answered Evet" row and the resource line after low hearts were removed with A4; the app does not detect, route or react to a person's answers.*
 
 ### 23.8 Discoverability: hero, banner, dismissal, deadline and urgency
 
@@ -1535,7 +1574,7 @@ Copy rules: *"Çözmek zorunda değilsiniz. Sadece birbirinizi duyun."* **Telefo
 
 | Side | Content | Source and consent |
 |---|---|---|
-| **Front** | A Hilo & Selo clay vignette for the month (season/theme-driven, **not** outcome-driven), month name in serif | authored art; chosen by calendar month and the topic's theme |
+| **Front** | A Hilo & Selo vignette for the month (hand-made wood-and-yarn style, §0; season/theme-driven, **not** outcome-driven), month name in serif | authored art; chosen by calendar month and the topic's theme |
 | **Back, top** | *"Kasım · 5. ay"* (if a start date exists) and date range | system |
 | **Back, middle** | The **two single words** ("Yoğun" · "Tatlı") in two hands | each person's word, shown only if they ticked *Kartpostala eklensin* |
 | **Back, bottom** | *"Konuştuğunuz: Ortak sorumluluklar"* and **the small promise** *"Pazar akşamı 10 dakikalık hafta planı"* | the chosen topic; each partner's own wish they chose to include |
@@ -1744,7 +1783,7 @@ Atcha today has two time scales that work (the **moment**: reveal, reaction, pre
 
 - **Different time scales do different psychological work.** Daily micro-interactions maintain *felt responsiveness* (diary evidence behind the responsiveness literature, e.g., Laurenceau 1998 [S]); weekly shared novelty maintains *self-expansion* (Aron et al. 2000 [S]); monthly structured reflection is the shape of the programmes with the strongest digital-intervention evidence — staged, guided, with a defined conversation (Doss et al. 2016; Kernová et al. 2025 [S], §5).
 - **Retention at slow scales is a different retention**: it is *meaning*, not *habit*. Habit needs low friction and cues; meaning needs memory and a sense of progress in a story. The month and year layers are where Atcha can offer something Paired's *activity counter* structurally cannot.
-- **Out-of-app by design at the month scale** answers the Duolingo-style critique that engagement metrics reward screen time: *the success event is two people talking with phones down.*
+- **Out-of-app by design at the month scale** answers the Duolingo-style critique that engagement metrics reward screen time: *the success event is two people talking.*
 
 ### 28.2 Rules of the time model
 
@@ -1764,7 +1803,7 @@ Atcha today has two time scales that work (the **moment**: reveal, reaction, pre
 |---:|---|:-:|:-:|:-:|---|
 | 1 | **The Kartpostal deck and the year book** (24 cards + a letter in their own words) | – | medium | **very high** | positive, emotional; free and exportable |
 | 2 | **The conversation archive** (answers and threads, sealed history) | low | medium | high | positive — *if* it can be exported and read back as a story |
-| 3 | **Trust and privacy reputation** (sealed reveal, private note, no ads) | medium | high | high | non-transferable; earned slowly |
+| 3 | **Trust and privacy reputation** (sealed reveal, no ads) | medium | high | high | non-transferable; earned slowly |
 | 4 | **Shared memories and photos** (Geçmiş, time capsule) | low | medium | high | positive only with **free export**; otherwise hostage-taking |
 | 5 | **Ritual** (a daily evening slot, the monthly conversation) | medium | medium | medium (decays) | habit; fragile |
 | 6 | **Personalised sequencing from explicit choices** | low | medium | medium | modest |
@@ -1790,7 +1829,7 @@ Atcha today has two time scales that work (the **moment**: reveal, reaction, pre
 |---|---|---|
 | Daily | **W3C** (existing north star: couples with ≥ 3 days of a joint reveal in 7 days) | opt-outs of notifications; daily skips |
 | Weekly | Share of couples with ≥ 1 *two-sided* conversation per week | pushes/user/day |
-| Monthly | **M-Done**: share of eligible couples where **both tap "Yaptık"** within the window | private-item resource opens (as a *safety* count, not a KPI); "not for us" flags; unpairs |
+| Monthly | **M-Done**: share of eligible couples where **both tap "Yaptık"** within the window | "not for us" flags; unpairs |
 | Quarterly | Completion of the look-back item | – |
 | Yearly | Cards viewed after creation (return to the shelf) | – |
 
@@ -1810,7 +1849,6 @@ Hypothesis (not a finding): couples with a completed month are retained at highe
 | **Anniversary / important dates** | Yes, rarely | by date | switch | warm, specific |
 | **Weekly report** | No interruption — inbox | weekly | switch | neutral |
 | **Mood** | At most one a day | — | switch | optional |
-| **Safety-related** | **Never** a push | — | — | no trace |
 
 **Quiet hours** (23:00–09:00 by default) must apply to *partner events* as well — today there is **no server-side night gate** for them (§2), logged as a P0 hygiene check (§42). **Never:** "partner is waiting", counts of what was missed, scarcity, a streak at risk.
 
@@ -1892,13 +1930,13 @@ A *jest* must come from something **the partner said aloud and chose to put in t
 
 | Source | Example | Visible to the giver because |
 |---|---|---|
-| **A wish** written after the monthly conversation (`opn_12`) | *"Cumartesi sabahı telefonsuz kahve"* | the partner wrote it **and said it aloud** in the conversation |
+| **A wish** written after the monthly conversation (`opn_12`) | *"Cumartesi sabahı birlikte kahve"* | the partner wrote it **and said it aloud** in the conversation |
 | **A revealed preference** the couple both saw | *Zor zamanda en çok hangisi iyi gelir? → "Sadece dinlemesi"* (`sup_03`), *bana en iyi gelen yakınlık → "Elimi tutması"* (`aff_03`), *beni en çok ne sevindirdi → "Bir jest"* (`apr_07`) | revealed to both |
 | **A card the person writes for themselves and chooses to share** (*"Beni sevgili hissettiren küçük şeyler"*) | up to five short lines | the author shared it |
 
 ### 32.3 The experience
 
-1. **One card a month** (two for long-distance couples) appears for the *giver* after the monthly conversation, in Biz or under the closure card: *"Kerem'in bu ay istediği: 'Cumartesi sabahı telefonsuz kahve'. Küçük bir yol:"* — **[Cumartesi 09:30'a hatırlat] · [Bir not bırak] · [Birlikte planla]**.
+1. **One card a month** (two for long-distance couples) appears for the *giver* after the monthly conversation, in Biz or under the closure card: *"Kerem'in bu ay istediği: 'Cumartesi sabahı birlikte kahve'. Küçük bir yol:"* — **[Cumartesi 09:30'a hatırlat] · [Bir not bırak] · [Birlikte planla]**.
 2. The **requester sees nothing** until and unless the giver chooses to say so.
 3. When the giver taps **Yaptım**, a second choice: **"Haber ver"** or **"Sessiz kalsın"**. *Support is often more effective when it is not announced* (invisible support; Bolger, Zuckerman & Kessler 2000 ✔; received support can backfire, Maisel & Gable 2009).
 4. If the giver tells, the receiver gets a quiet *"Fark ettin mi?"* with **one tap to say thanks** — the *find–remind–bind* function of gratitude (Algoe 2012 ✔; Algoe, Gable & Maisel 2010 ✔).
@@ -1923,7 +1961,7 @@ Small build (one table, three RPCs, one card, one reminder); depends on A1 (need
 
 ## 33. Privacy and safety
 
-> **Research, not legal or clinical advice.** Law and policy statements were read from official texts by the research pass (KVKK pages and Guide, Official Gazette, EU texts and judgments, Apple and Google policies); where a reading is partial it is marked. **A Turkish privacy lawyer must settle the questions in §33.6 before 1.1 ships**, and **a clinician and a domestic-violence advocate must review the safety design in §33.4.**
+> **Research, not legal or clinical advice.** Law and policy statements were read from official texts by the research pass (KVKK pages and Guide, Official Gazette, EU texts and judgments, Apple and Google policies); where a reading is partial it is marked. **A Turkish privacy lawyer must settle the questions in §33.6 before 1.1 ships**, and **a clinician must read every monthly and R2 item (gate G1).**
 
 ### 33.1 The legal frame that matters for Atcha (Türkiye first)
 
@@ -1959,23 +1997,18 @@ Small build (one table, three RPCs, one card, one reminder); depends on A1 (need
 | **No retention schedule** for events, outbox, messages | Medium | Define and automate purge |
 | **Presence is on by default** (per-device switch) | Medium | Safety review: make it **opt-in for both partners** (abusers exploit ordinary tools — Freed et al. 2018; Woodlock 2017) |
 | **Dürt (nudge)** can pressure a partner | Low–Medium | Existing caps (6 h cooldown, 2/day) are good; keep neutral copy; never escalate |
-| **No screen lock** | Medium | A5 |
-| **Safety is one Settings screen** | Medium | A4 |
-| **Turkish crisis resources not verified against primary sources** (earlier report cited provincial pages for ministry facts) | Medium | Re-verify 112, ALO 183, KADES, ŞÖNİM against Ministry of Family, Ministry of Interior and AFAD/112 primary pages before any new crisis text |
+| **Existing Settings → "Destek ve güvenlik"** lists 112, ALO 183, KADES and "Hızlı çık" (current state, 1.0.x) | – | *Owner: remove KADES and resource cards; see change inventory.* No new safety or lock work in 1.1 |
 
-### 33.4 Safety design for the monthly review (and the rest of the app)
+### 33.4 Safety principles for the monthly review (and the rest of the app)
 
-**Principles.** **Stated beats observed. No detection. Universal static resources. Leave no trace.**
+**Principles.** **Stated beats observed. No detection. Nothing is commanded.** *(Owner review, 26 Oct 2026: the private-note valve, the resource cards, "Hızlı çık" in the flow and the in-flow safety route went with A4. What remains are principles about what Atcha never does.)*
 
-1. **No detection of abuse, coercion or distress, ever.** Atcha never classifies a person from behaviour; it offers the same static help to everyone and lets people self-identify.
-2. **The private note is on-device only** (§21.4, §34): the answer is never sent, stored or counted; a positive answer shows a resource card on that phone (112 · ALO 183 · KADES · "Hızlı çık"), plus a private choice to **withdraw** this month's answers and *"bu aya katılmamış sayılabilirsin"*.
-3. **No visible change for the partner.** The earlier science note suggests *hiding the reveal* if either partner reports fear or coercion. **This analysis recommends against any silent suppression**: a visible change in the partner's experience can itself escalate risk. **This is a genuine expert question** for a domestic-violence advocate and a clinician (§33.6 Q-S1); until answered, the default is *resources + private withdrawal + no visible change*.
-4. **Hızlı çık** (exists) must be reachable from the monthly flow, the conversation card and the private note.
-5. **No partner monitoring surface** — no last-seen, no read receipts beyond what exists, no completion dashboards, no "your partner has not finished" pressure copy (the waiting state says *"ayrı ayrı dolduruyor"* and shows no timer).
-6. **Healthy-norm follow-ups** on boundary items (§17 F5) and the **`boundary_negotiation` tag**: balanced options that treat monitoring or control as equal choices **do not appear** without a norm-setting line.
-7. **Crisis resources are static and always one tap away in Ayarlar**; the monthly flow links to the same page.
-8. **Never randomise** safety messaging, consent flows or deletion UX.
-9. **Content that routes out:** violence, coercive control and self-harm are never couple *exercises*; they route to a safety screen (earlier report 2; R3 cannot be active).
+1. **No detection of abuse, coercion or distress, ever.** Atcha never classifies a person from behaviour and never reacts to a rating or an answer; it does not read them.
+2. **No visible change for the partner.** The reveal is never silently hidden, delayed or altered because of anything about a person's answers; a visible change in the partner's experience can itself escalate risk. (The earlier science note's suggestion to hide the reveal when a partner reports fear or coercion is **not** adopted; there is no private signal for it to react to.)
+3. **No partner monitoring surface** — no last-seen, no read receipts beyond what exists, no completion dashboards, no "your partner has not finished" pressure copy (the waiting state says *"ayrı ayrı dolduruyor"* and shows no timer).
+4. **Healthy-norm follow-ups** on boundary items (§17 F5) and the **`boundary_negotiation` tag**: balanced options that treat monitoring or control as equal choices **do not appear** without a norm-setting line.
+5. **Never randomise** safety messaging, consent flows or deletion UX.
+6. **Violence, coercive control and self-harm are never couple *exercises*** (earlier report 2; R3 cannot be active).
 
 ### 33.5 Honest authority: what Atcha may and may not say
 
@@ -2004,8 +2037,8 @@ Small build (one table, three RPCs, one card, one reminder); depends on A1 (need
 13. **Compelled disclosure** — can threads be demanded in divorce proceedings (Civil Code Arts. 161, 162, 166)? Retention that minimises exposure.
 14. **Push as commercial message** — separate consent under the e-commerce law?
 15. **Research ethics** — disclosure and review for a design-partner cohort with micro-surveys.
-- **Q-S1 (clinician/advocate)** — silent suppression versus *no visible change + resources + withdrawal* when a private item is positive.
-- **Q-S2 (clinician)** — review of every R2 item and every private/monthly item before release.
+- ~~**Q-S1 (clinician/advocate)**~~ — removed by owner decision, 26 Oct 2026 (it concerned the private-note valve).
+- **Q-S2 (clinician)** — review of every R2 item and every monthly item before release.
 - **Q-S3 (sexual-health reviewer)** — re-audit of Arzu and Cesur Gece (consent framing, "bir kere deneyelim" ısrar items, power-exchange items) before any expansion.
 
 ## 34. Analytics and experimentation
@@ -2024,8 +2057,8 @@ Small build (one table, three RPCs, one card, one reminder); depends on A1 (need
 1. **Counts and timestamps, never content.** No rating value, word, request, note, topic text or free text enters analytics. This is a product promise *and* the safest reading of KVKK special-category data (§33).
 2. **Never log which sensitive question a couple saw.** For `requires_intimate` packs and `R2` items, log **pack-level counts only** (no `question_id`): "this couple answered an intimate-pack question" can itself be sexual-life information. *(Legal confirmation required, §33.)*
 3. **The unit is the couple**, and the quantity of interest is *mutual* interaction (the North Star already is).
-4. **Measure the off-app success event by self-report.** The monthly review's success is a phones-down conversation; the only honest measure is **both partners tapping "Yaptık"**.
-5. **No inference from low ratings.** The review's ratings are not read by any system; a low-affect or private-note answer triggers a *private resource card on the device* and **no event at all**.
+4. **Measure the off-app success event by self-report.** The monthly review's success is a conversation between the two of them; the only honest measure is **both partners tapping "Yaptık" after talking**.
+5. **No inference from low ratings.** The review's ratings are not read by any system; a low rating triggers nothing — no card, no routing and **no event at all**.
 6. **Associational, not causal.** At this scale every comparison is descriptive; claims are worded that way (§34.6).
 
 ### 34.3 New events for the monthly review (proposed; closed-list additions)
@@ -2043,11 +2076,9 @@ Small build (one table, three RPCs, one card, one reminder); depends on A1 (need
 | `monthly_card_created` | Kartpostal created | – | |
 | `monthly_card_viewed` | opened again later | `days_bucket` | return-to-shelf signal |
 | `monthly_item_skipped` | an item skipped | `count` | aggregate only |
-
-**Private-note answers and resource-card opens produce no event and no stored row.** The private note is evaluated **on the device only**: the answer exists for the session, drives the on-device resource card, and is never sent. This removes the question of whether such an answer is special-category data (§33) and leaves no server-side trace for anyone to read, subpoena or leak. (The cost: the product cannot count how often the valve is used. That is the right trade.)
 | `monthly_window_closed` | window ended | `status` (completed / partial / none) | |
 
-Also **emit the 31 declared-but-silent events that 1.1 depends on**: `invite_link_opened`, `notification_permission_*`, `unpair_completed`, `content_reported`, `partner_blocked`, `safety_screen_opened` (count only; "by design" silent today — a count of opens is safe and useful), `paywall_viewed`, `share_card_*`.
+Also **emit the 31 declared-but-silent events that 1.1 depends on**: `invite_link_opened`, `notification_permission_*`, `unpair_completed`, `content_reported`, `partner_blocked`, `paywall_viewed`, `share_card_*`.
 
 ### 34.4 Metrics
 
@@ -2060,7 +2091,7 @@ Also **emit the 31 declared-but-silent events that 1.1 depends on**: `invite_lin
 | **M-Done** | share where **both** tapped "Yaptık" within the window | **the monthly north star** |
 | **Time-to-reveal** | median from first partner done to reveal | latency |
 | **Card return** | cards viewed again ≥ 7 days after creation | memory value |
-| **Guardrails** | notification opt-outs; unpairs within 14 days after a window; `content_not_for_us`/reports; withdrawals ("bu aya katılmamış say") as a count; partner-asymmetry (one partner completes ≥ 3 windows alone) | harm watch |
+| **Guardrails** | notification opt-outs; unpairs within 14 days after a window; `content_not_for_us`/reports; partner-asymmetry (one partner completes ≥ 3 windows alone) | harm watch |
 
 ### 34.5 Experiments: what is honestly possible
 
@@ -2133,7 +2164,7 @@ Also **emit the 31 declared-but-silent events that 1.1 depends on**: `invite_lin
 
 ### 35.2 Principles for 1.1
 
-1. **Never charge for the *moment of connection* or for *safety*.** The monthly review, the Kartpostal, the private-note route and every safety resource are **free for every couple**. A paywalled conversation is a broken promise in a product whose claim is warmth.
+1. **Never charge for the *moment of connection* or for *safety*.** The monthly review, the Kartpostal and the existing support screen are **free for every couple**. A paywalled conversation is a broken promise in a product whose claim is warmth.
 2. **Charge for breadth, depth content and keepsake export** — things that deepen a relationship the couple already values.
 3. **No scarcity tricks.** No "only one review free", no blurred insights (Paired's pattern at IMG_9210), no countdown offers.
 4. **Honest pre-purchase preview.** A free couple can see what the Plus version of a keepsake would look like (a sample, not a lock).
@@ -2146,10 +2177,11 @@ Also **emit the 31 declared-but-silent events that 1.1 depends on**: `invite_lin
 | **Bu Ay Biz** (review, reveal, conversation card) | **Everything** | — | The north-star event; gating it kills the loop |
 | **Kartpostal** (digital card, deck in Biz, share image) | Every month's card | **Year Book**: the 12 cards + a letter as a print-ready PDF (and optional printed book via a third party) at year-end | Keepsake export is *purchased after attachment*, the cleanest willingness-to-pay moment; needs the year-end window (20 Dec–15 Jan) to test |
 | **Küçük jest v1** | Free (it is an act of care) | — | Gating care converts the app into a vending machine |
-| **Safety surface**, **screen lock** | Free | — | Safety and privacy are brand, not product tiers |
 | **Then vs now** (quarterly) | Free | — | Part of the review |
 | **Deeper topic packs, journeys, weekly games** | existing split | existing split | Unchanged; the depth ladder (§20) may reshuffle which packs are free (see below) |
 | **Recommendations** | Free ("Sıradaki adım") | Plus unlocks the *packs* recommended, not the recommendation | Explainable and free; never "the best recommendation is behind a paywall" |
+
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged.*
 
 **Re-balancing hint from the content audit (§17).** The best-evidenced and *safest* mechanisms (`takdir_minnet`, `iyi_haber`, `onarim_baglanma`) are **already free packs**; keep them free as they grow. The highest-controlling-risk packs (`sinirlar`, `kiskanclik`) are split (free/premium); a paywall in front of *boundary* content creates a perverse incentive to lead with it for conversion. Decide pack gating by **risk and value**, not by conversion.
 
@@ -2169,19 +2201,21 @@ No ads in or after any reflection screen. No upsell inside the review. No price 
 
 New runtime cost of 1.1 is **small**: one RPC set, one table family, ~10 analytics events, a push kind or two, optional asset storage for ≤ 24 vignettes. The dominant cost is **people**: art commissioning/keying, a Turkish clinician and native-speaker review, and QA on real devices. That cost, not infrastructure, bounds the roadmap.
 
-## 36. The five must-add
+## 36. The must-add (three after owner review)
 
 Chosen by the **transparent eleven-dimension model** in §39 (components merged into their parent so nothing is counted twice), then checked against dependencies and five weight sets. *Each is a concept for PM review. Order = priority.*
 
 | # | Must-add | One-line description | Why it makes the cut | Priority (§39) | Confidence | Depends on |
 |---|---|---|---|--:|---|---|
-| **A1** | **Bu Ay Biz** — monthly review (includes the quarterly *Then vs now* and the intimacy-layer item) | Private reflection → independent reveal → one topic → phones-down conversation → both tap **Yaptık** → optional line | The only feature that moves the *relationship event* out of the app; **#1 of the adds under all five weight sets**; the existing check-in has 0 completions | **≈ 60** | MEDIUM on the design, **LOW** on any effect on retention or relationships | A4; measurement (a gate); a clinician read of the private items |
+| **A1** | **Bu Ay Biz** — monthly review (includes the quarterly *Then vs now* and the intimacy-layer item) | Private reflection → independent reveal → one topic → an open invitation to talk → both tap **Yaptık** after talking → optional line | The only feature that moves the *relationship event* out of the app; **#1 of the adds under all five weight sets**; the existing check-in has 0 completions | **≈ 60** | MEDIUM on the design, **LOW** on any effect on retention or relationships | measurement (a gate); a clinician read of the monthly items |
 | **A2** | **Kartpostal** — the monthly keepsake and the *Kartpostallarımız* shelf in Biz | A postcard of their own words and a small promise, with a seasonal Hilo & Selo vignette | Turns months into a **story** (the gap §10 named); memory, not achievement; the best advertisement Atcha can own | **≈ 60** | MEDIUM (mechanism-level support only) | A1; a typographic v0 ships first, an art pilot of 3 vignettes next |
 | **A3** | **Küçük jest v1** — from *explicit* requests only | The requests each partner wrote after the conversation become a doable small act for the *other*, with three ways to honour it | Closes the loop from insight to action; resolves the deferred idea **without** inferring anything; Kumar & Epley 2023 ✔ finds recipients value small kindnesses *more* than givers expect | **≈ 55** | LOW–MEDIUM | A1 (needs one month of requests) |
-| **A4** | **Safety surface and private route** | A Turkish-first safety layer: a private-note valve in the review, resource cards (112 · ALO 183 · KADES), "Hızlı çık", no partner trace | The review asks about felt pressure; **asking without a route is irresponsible**; the existing Settings safety screen is not enough in-flow. *Included on dependency and safety grounds, not on score alone* | **≈ 50** | MEDIUM–HIGH that it is needed; MEDIUM on the design | clinician and legal review (§33) |
-| **A5** | **Screen lock** | A device-level lock (biometric/PIN) and an app-switcher blur | A privacy product should lock; Paired has it [P 9211]; the cheapest item in the plan | **≈ 45** | HIGH | none |
 
-**Not in the five on purpose:** *outcome measurement and the 8-couple design-partner cohort* (a **gate**, not a feature: P0, §44); *share cards* (privacy risk, P2); *the seasonal art set* (after the 3-vignette pilot); *the iOS widget* (blocked by an owner decision about the paid Apple account); *an ML recommender* (no data, §30).
+~~A4 Safety surface and private route~~ — removed by owner decision, 26 Oct 2026
+
+~~A5 Screen lock~~ — removed by owner decision, 26 Oct 2026
+
+**Not in the three on purpose:** *outcome measurement and the 8-couple design-partner cohort* (a **gate**, not a feature: P0, §44); *share cards* (privacy risk, P2); *the seasonal art set* (after the 3-vignette pilot); *the iOS widget* (blocked by an owner decision about the paid Apple account); *an ML recommender* (no data, §30).
 
 ## 37. The five must-improve
 
@@ -2302,8 +2336,6 @@ Every candidate is scored **0–5 on eleven dimensions** — seven that add bene
 | A3 | Küçük jest v1 (explicit only) | 4 | 3 | 4 | 3 | 3 | 2 | 4 | 3 | 3 | 3 | 2 | 3.5 | 2.9 | **≈ 55** |
 | I6 | Depth ladder + rebalance | 4 | 2 | 3 | 4 | 4 | 3 | 4 | 3 | 5 | 2 | 3 | 3.6 | 3.0 | **≈ 55** |
 | I2 | Explainable next step | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 3 | 2 | 2 | 3 | 3.3 | 2.5 | **≈ 50** |
-| A4 | Safety surface + private route | 3 | 1 | 3 | 1 | 4 | 3 | 5 | 3 | 3 | 2 | 2 | 3.2 | 2.5 | **≈ 50** |
-| A5 | Screen lock | 2 | 1 | 2 | 4 | 2 | 3 | 4 | 1 | 1 | 1 | 1 | 2.5 | 1.0 | **≈ 45** |
 | M1 | Outcome measurement + 8-couple cohort (gate) | 2 | 1 | 1 | 1 | 4 | 5 | 5 | 3 | 2 | 2 | 2 | 2.9 | 2.3 | **≈ 45** |
 | A7 | iOS widget (blocked by owner decision) | 3 | 4 | 2 | 5 | 1 | 4 | 3 | 4 | 2 | 3 | 3 | 2.9 | 3.1 | **≈ 40** |
 | I3 | AtchaHue onto papers and rows | 2 | 1 | 3 | 5 | 1 | 3 | 3 | 2 | 2 | 1 | 2 | 2.3 | 1.6 | **≈ 35** |
@@ -2315,6 +2347,8 @@ Every candidate is scored **0–5 on eleven dimensions** — seven that add bene
 
 *M1 and H1 are **gates** (P0 by definition, §44), not features. X1 and X2 are **rejected**; their scores show why.*
 
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged.*
+
 ### 39.3 Sensitivity (rank within class under five weight sets)
 
 Weight sets: **base**; **equal** (each benefit 1/7, each cost 1/4); **evidence-heavy** (SS .30, UE .12); **safety-heavy** (PR .55 of cost); **impact-heavy** (RV .40).
@@ -2324,15 +2358,15 @@ Weight sets: **base**; **equal** (each benefit 1/7, each cost 1/4); **evidence-h
 | A1 Bu Ay Biz | 1 | 1 | 1 | 1 | 1 |
 | A2 Kartpostal | 2 | 2 | 3 | 2 | 2 |
 | A3 Küçük jest v1 | 3 | 3 | 4 | 3 | 3 |
-| A4 Safety surface | 4 | 5 | 2 | 4 | 4 |
-| A5 Screen lock | 5 | 4 | 5 | 5 | 5 |
 | I5 Bugün question-first | 1 | 1 | 1 | 1 | 1 |
 | I1 Governance | 2 | 2 | 2 | 2 | 4 |
 | I4 Biz story | 3 | 3 | 4 | 3 | 2 |
 | I6 Depth ladder | 4 | 5 | 3 | 4 | 3 |
 | I2 Explainable step | 5 | 4 | 5 | 5 | 5 |
 
-**Reading.** A1 (among the adds) and I5 (among the improves) are first under all five sets. A2, A3, I1 and I4 are stable within one place. **A4 jumps to second under the evidence-heavy set; A5, I6 and I2 move by up to two places** — judgement calls the PM should challenge. A4 and A5 are in the five on **dependency and brand** grounds (the review cannot ship without a route for private signals; a privacy product should lock), not on score alone.
+**Reading.** A1 (among the adds) and I5 (among the improves) are first under all five sets. A2, A3, I1 and I4 are stable within one place. **I6 and I2 move by up to two places** — judgement calls the PM should challenge.
+
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged. The ranks shown were not recomputed.*
 
 ### 39.4 Pareto frontier (benefit against cost)
 
@@ -2340,7 +2374,7 @@ A candidate is on the frontier if no other has **higher-or-equal B and lower-or-
 
 **Frontier: A1 (Bu Ay Biz) · A2 (Kartpostal) · I5 (Bugün question-first) · I1 (content governance).**
 
-*I5 is the cheap, never-dominated item that should ship first; I1 is the cheapest route to honest authority; A2 and A1 are the high-value end.* Everything else is **dominated** on this model and stays only for **dependency** (A4 → A1), **brand** (A5), **sequencing** (A3 needs a month of A1 data; I4 needs A2) or because it is a **gate** (M1, H1).
+*I5 is the cheap, never-dominated item that should ship first; I1 is the cheapest route to honest authority; A2 and A1 are the high-value end.* Everything else is **dominated** on this model and stays only for **sequencing** (A3 needs a month of A1 data; I4 needs A2) or because it is a **gate** (M1, H1).
 
 ### 39.5 Opportunity map: quick wins, core investments, big bets, defer, reject
 
@@ -2349,10 +2383,12 @@ X = cost **C** (effort and risk); Y = benefit **B**. Cell edges: benefit High �
 | | **Low cost** | **Medium cost** | **High cost** |
 |---|---|---|---|
 | **High benefit** | **QUICK WIN:** **I5** Bugün question-first | **CORE 1.1 INVESTMENTS:** **I1** governance · **A2** Kartpostal · **I4** Biz as a story · **A3** Küçük jest v1 · **I6** depth ladder | **BIG BET:** **A1** Bu Ay Biz |
-| **Medium benefit** | **QUICK WIN (hygiene):** **A5** screen lock | **SHOULD, sequenced:** **A4** safety surface · **I2** explainable step · M1 cohort *(gate)* · A7 iOS widget *(blocked)* | **REJECT:** **X1** ML recommender |
+| **Medium benefit** | – | **SHOULD, sequenced:** **I2** explainable step · M1 cohort *(gate)* · A7 iOS widget *(blocked)* | **REJECT:** **X1** ML recommender |
 | **Low benefit** | hygiene: I3 hue on papers · H1 harness repair *(gate)* | **DEFER:** A8 share cards · A9 seasonal art set | **REJECT:** **X2** relationship score; the other do-not-builds |
 
-**Reading.** One quick win (I5) and one hygiene item (A5) should ship first; the **core 1.1 investments cluster around memory and honesty** (A2, I1, I4); **A1 is the single big bet** and is worth its cost only because it unlocks A2, A3 and Then-vs-now. The P-tiers in §42 add *sequencing* to this picture: a "medium benefit" item such as **A4** is **P1 because it gates A1**.
+**Reading.** One quick win (I5) should ship first; the **core 1.1 investments cluster around memory and honesty** (A2, I1, I4); **A1 is the single big bet** and is worth its cost only because it unlocks A2, A3 and Then-vs-now. The P-tiers in §42 add *sequencing* to this picture.
+
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged.*
 
 ## 40. 1.1 design strategy
 
@@ -2360,18 +2396,20 @@ X = cost **C** (effort and risk); Y = benefit **B**. Cell edges: benefit High �
 
 ### 40.1 Stance
 
-**Keep the identity; add one layer of memory and one layer of meaning.** The wine canvas, ivory paper, serif for felt words, the clay pair and the lit-edge nav are the most valuable assets Atcha owns (§15); 1.1 does **not** redesign them. 1.1 adds (a) **a place where months accumulate** (Kartpostal, Biz), (b) **a quiet colour layer** that tells you where you are, and (c) **one ritual screen family** (Bu Ay Biz) built from existing components.
+**Keep the identity; add one layer of memory and one layer of meaning.** The wine canvas, ivory paper, serif for felt words, the clay pair and the lit-edge nav are the most valuable assets Atcha owns (§15). *(Owner review, 26 Oct 2026: the first draft said 1.1 would not redesign them; the owner replaced that with the **Atölye** direction — §0 and the design board. This paragraph describes the starting point.)* 1.1 adds (a) **a place where months accumulate** (Kartpostal, Biz), (b) **a quiet colour layer** that tells you where you are, and (c) **one ritual screen family** (Bu Ay Biz) built from existing components.
 
 ### 40.2 Principles
 
 1. **One focal object per screen** (kept). The monthly review has one question, one choice, one button per step.
 2. **Warm first, honest always.** Appreciation and good news precede difficulty; no screen implies a verdict.
 3. **Words over numbers.** Hearts carry frequency words; the reveal shows positions, not values.
-4. **Scarce art, plentiful type.** Hilo & Selo appear where they *act* (the postcard, the empty states), not everywhere; the monthly flow is mostly type, paper and light.
+4. **The pair lives on every suitable screen** (owner decision 5(a), 26 Oct 2026). Hilo & Selo appear on topics, Keşfet, Konuş, games, list rows, results, empty states and the tab bar; the monthly flow stays calm because its scenes are quiet and its type plentiful.
 5. **Colour is a place, not a decoration** (`AtchaHue`): extend it from section rules and medallion tints to **papers, rows and result headers**, always with a word or shape.
 6. **Calm motion.** The reveal's 1 s stagger and candle bloom stay; **no confetti, no speed rewards, no count-ups**; reduced motion jumps to the end state.
-7. **Leave no trace** on safety screens: no animation, no partner-visible state, a persistent *Hızlı çık*.
+7. **Invitation, never instruction** (owner decision 4): every user-facing sentence is an invitation (*… ister misiniz?*, *isterseniz*); no rules, no timers, no instructions about phones.
 8. **Both themes, seven languages, 2× text** for every new surface (existing gates).
+9. **Original assets only** (owner decision 5(b)): custom thread-line icons and paper-cut objects; no Material or Phosphor icons, no Microsoft Fluent Emoji objects, no stock or Flutter-ready asset packs, nothing that feels AI-generated.
+10. **Atölye** (owner decision 5(c)): wine felt canvas, cream paper cards, stitched dashed borders, washi tape, paper-cut shadows; tabs are hue-coded — saffron = Bugün, çini/teal = Keşfet, rose = Konuş, kraft = Geçmiş, nar = Biz. Scorecards for it are predictions from mock-ups, not measurements.
 
 ### 40.3 New components (all from existing primitives)
 
@@ -2380,11 +2418,10 @@ X = cost **C** (effort and risk); Y = benefit **B**. Cell edges: benefit High �
 | **Heart-with-words item** | existing answer card + `Kaç Kalp` hearts | words under each heart, numerals hidden; "Atla", "Bunu paylaşma" |
 | **Two-marker line** (reveal) | line + two circles (filled = you, ring = partner) | no numbers; dotted bridge when ≥ 2 apart; announces words to screen readers ("sen: sık sık; Kerem: nadiren") |
 | **Closure-card line** | `InboxRow` grammar | "Bu Ay Biz hazır — 6 dakika, ayrı ayrı" |
-| **Conversation card** | `PaperCard` + one button | calm, large type, an ordered list, a pause rule |
+| **Conversation card** | `PaperCard` + one button | calm, large type, an ordered list of invitations |
 | **Kartpostal** (front/back, typographic v0) | `PaperCard`, serif, the lit-edge painter | cream/ivory paper; **no** gold; month in Fraunces |
 | **Kartpostallarımız deck** | stacked cards with small rotation | tap to fan; no empty slots |
 | **Reason line ("Neden bu?")** | small text + sheet | allowed sources only (§30.5) |
-| **Resource card** | glass card on wine | 112 · ALO 183 · KADES · *Hızlı çık*; on-device only |
 
 ### 40.4 Keşfet: three structures considered (concept wireframes)
 
@@ -2418,14 +2455,15 @@ A reordering, not a redesign: **names and day count → the month's Kartpostal (
 ### 40.6 Art plan
 
 1. **Typographic Kartpostal v0** ships with A1 (no art).
-2. **Pilot: 3 vignettes** (Kasım, Aralık, Ocak) in the clay language; judge on real devices.
+2. **Pilot: 3 vignettes** (Kasım, Aralık, Ocak) in the Atölye wood-and-yarn language; judge on real devices.
 3. If the pilot holds: 12 months × 2 themes (≈ 24 assets) + stamps, drawn **by calendar month and season, never by outcome**.
-4. Keep the pair fixed (man + woman; **a brand decision to record, not to change here**) and let it *act* in the vignette.
+4. Keep the pair fixed (man + woman; **a brand decision to record, not to change here**) and let it *act* in the vignette — and, by owner decision 5(a), appear on every suitable screen, with at least as many assets as 1.0.9 (24 love scenes + 32 medallions + 2 portraits).
 5. **Never** custom avatars, pets, mood-reactive characters.
+6. Assets follow the original asset system (`ATCHA_1.1_ASSET_SYSTEM.md`): flat chroma-key backgrounds so every figure can be cut out; custom thread-line icons and paper-cut objects.
 
 ### 40.7 What the design must never do (the bright lines)
 
-No score or total; no red/green on couples; no confetti; no count-ups; no "streak"; no "perfect month"; no partner-visible progress comparison; no crown or lock on safety, reveal, conversation or keepsake; no animation on a safety screen.
+No score or total; no red/green on couples; no confetti; no count-ups; no "streak"; no "perfect month"; no partner-visible progress comparison; no crown or lock on safety, reveal, conversation or keepsake.
 
 ### 40.8 The 1.1 product hierarchy
 
@@ -2471,7 +2509,7 @@ For 1.1 *nothing is sacred* — colours, cards, navigation, avatar strategy, typ
 |---|---|---|---|---|
 | **Biz as a story** (card first, deck) | Biz is a hub with ≈ 35% empty ground and no sense of a shared story (§10.1) | [A] renders; [P] Paired's Us is vanity stats; slow-time features unused [U] | it gives the empty space a meaning that *accumulates* | the quick-links hierarchy (they move lower) |
 | **`AtchaHue` onto papers, rows and result headers** | Keşfet and results scan by luminance and prop; Paired's colour coding is faster (§10.6, −12) | [P] 9198–9202; [A] the hue system already exists | the same quiet family does more work, with a word or shape | some of the one-world calm; a contrast-test burden |
-| **A scarce, authored vignette set** (12 × 2) used only on the card and year shelf | the pair is repeated 3–5 times per flow (mascot wallpaper, §14) | [I] the Duolingo lesson: a character that *acts* beats one that is everywhere | scarcity makes the art special | asset cost and pipeline risk (§24.4) |
+| **A scarce, authored vignette set** (12 × 2) used only on the card and year shelf *(superseded by owner decision 5(a), 26 Oct 2026: the pair appears on every suitable screen)* | the pair is repeated 3–5 times per flow (mascot wallpaper, §14) | [I] the Duolingo lesson: a character that *acts* beats one that is everywhere | scarcity makes the art special | asset cost and pipeline risk (§24.4) |
 | **Keşfet: one next step + optional slate** | nine sections; a catalogue feel | [A] §10.1; [S] Hick; [P] Paired's catalogue of locked things | one focal action; the choice becomes a signal | breadth at a glance |
 | **No custom avatars** | an avatar system would not improve the product | §16 | keeps the pair, the photos and the objects each in their job | self-expression |
 | **Typographic Kartpostal first** | art is the scarcest resource | §24.4 | ships without art and still feels authored | the delight of a vignette until the pilot |
@@ -2490,16 +2528,16 @@ For 1.1 *nothing is sacred* — colours, cards, navigation, avatar strategy, typ
 | M3 | Private heart item | five **words** (no numerals), "Neden bunu soruyoruz?", Atla, Bunu paylaşma |
 | M4 | Open item | best moment, "yalnızca ikiniz de bitirince açılır" |
 | M5 | One word | the single-word screen |
-| M6 | Private note | on-device only; resource card (112 · ALO 183 · KADES) and *Hızlı çık* after "Evet" |
+| M6 | ~~Private note~~ | removed by owner decision, 26 Oct 2026 — the Figma frame is out of date and is not to be built |
 | M7 | Waiting | no countdown, no who-finished-first |
 | M8 | Reveal | the word, two vantage-point lines with two markers each, no numbers |
-| M9 | Choose a topic | two proposals, "Siz seçin" |
-| M10 | Conversation card | "Telefonları ters çevirin", the steps, the pause rule, **Yaptık** |
+| M9 | Choose a topic | two proposals, "Seçim sizin" *(the Figma frame still reads "Siz seçin")* |
+| M10 | Conversation card | the steps and **Yaptık** *(the Figma frame still shows "Telefonları ters çevirin" and the pause rule; both were deleted by owner decision on 26 Oct 2026 — out of date)* |
 | M11 | After the conversation | wish and offer, an optional line, **per-line consent for the Kartpostal** |
 
-**Known mismatches with the final design (§23, written after these frames were built):** M3/M4 show step counters "3/8" and "1/8" from an earlier order — the final order places the **three anchor hearts first**, then appreciation, best moment, outside stress, one rotating item, one word; **M8 reads "Burası konuşmaya değer"**, which the final design replaces with **"Burada farklı yerlerde duruyorsunuz"** and removes the word "konuşmaya değer"; M9–M11 wording is otherwise current.
+**Known mismatches with the final design (§23, written after these frames were built):** M3/M4 show step counters "3/8" and "1/8" from an earlier order — the final order places the **three anchor hearts first**, then appreciation, best moment, outside stress, one rotating item, one word; **M8 reads "Burası konuşmaya değer"**, which the final design replaces with **"Burada farklı yerlerde duruyorsunuz"** and removes the word "konuşmaya değer"; M6, M9 and M10 are superseded by the owner review (26 Oct 2026, see their rows); M11 wording is otherwise current.
 
-**What could not be built, and why.** The Figma **Starter plan** allows **three pages** and the MCP **tool-call limit was reached** after about fourteen calls. The following are therefore specified in this document and in the wireframes above, **not in Figma**: the Kartpostal front/back and typographic v0, the Biz deck, the Year Book (§24, `K1–K5` were written and rolled back by the limit), the three Keşfet structures (§40.4), the recommendation surfaces (§30.5), Küçük jest (§32), the safety and screen-lock surfaces (§33), the character and vignette system (§16, §40.6), the design-system extensions (§40.3), and the decision matrices (§36–§39, §42). Rebuilding those frames needs a plan with more pages and MCP calls, or a later session after the limit resets.
+**What could not be built, and why.** The Figma **Starter plan** allows **three pages** and the MCP **tool-call limit was reached** after about fourteen calls. The following are therefore specified in this document and in the wireframes above, **not in Figma**: the Kartpostal front/back and typographic v0, the Biz deck, the Year Book (§24, `K1–K5` were written and rolled back by the limit), the three Keşfet structures (§40.4), the recommendation surfaces (§30.5), Küçük jest (§32), the character and vignette system (§16, §40.6), the design-system extensions (§40.3), and the decision matrices (§36–§39, §42). Rebuilding those frames needs a plan with more pages and MCP calls, or a later session after the limit resets.
 
 
 **What was created but left empty.** Page *A · Read me and decisions*, page *C · Explore, recommendation, safety, system* and section *02 Kartpostal and Biz shelf* exist as **empty placeholders**; nothing in them should be read as a design.
@@ -2590,7 +2628,7 @@ The brief asked for **2–3 meaningfully different directions** on the highest-i
 | Accessibility | 3 | 4 | 4 | 5 |
 | **Total / 45** | **22** | **36** | **35** | **35** |
 
-**Recommendation:** the **fixed pair for moments, the couple's photos for identity, objects where a figure would imply presence** — each in its own job; custom avatars score last.
+**Recommendation:** the **fixed pair for moments, the couple's photos for identity, objects where a figure would imply presence** — each in its own job; custom avatars score last. *(Owner decision 5(a), 26 Oct 2026, widens "for moments" to every suitable screen.)*
 
 ## 42. Prioritised roadmap
 
@@ -2598,15 +2636,13 @@ The brief asked for **2–3 meaningfully different directions** on the highest-i
 
 | Tier | Item | Depends on | Effort | Gate to ship |
 |---|---|---|---|---|
-| **P0** | **G1 Legal and clinical gate**: counsel on §33.6 Q1–Q5, Q8; clinician read of every private/monthly/R2 item; advocate on Q-S1 | – | external | no A1/A4 without it |
+| **P0** | **G1 Legal and clinical gate**: counsel on §33.6 Q1–Q5, Q8; clinician read of every monthly/R2 item | – | external | no A1 without it |
 | **P0** | **H1 Harness repair + real-device release pass** (70+ failing screenshot states; build-41 on-device check) | – | S–M | gate for everything visual |
 | **P0** | **I1a Controlling-behaviour framing** (the P0 slice of I1: content only — tag + healthy-norm follow-ups; never daily) | – | S | clinician spot-check |
 | **P0** | **Data hygiene:** update `export_my_data()`; retention schedule; pack-class-only logging for sensitive packs; emit the declared-but-silent events; check quiet hours | – | M | counsel (retention) |
 | **P0** | **M1 Design-partner cohort** (8 couples, 2 long-distance): recruit; one-page analysis plan | – | S (setup) | consent text in Turkish |
 | **P0** | **I5 Bugün question-first** | – | S | outcome check on days both answered |
-| **P1** | **A4 Safety surface and private route** (on-device private note; resource card; withdrawal; *Hızlı çık* reachable) | G1 | M | advocate + clinician sign-off |
-| **P1** | **A1 Bu Ay Biz** (full / light / new / long-distance variants; topic opt-ins; 39-item pool; typographic Kartpostal v0) | G1, A4, events | L | cohort thresholds (§34.5) |
-| **P1** | **A5 Screen lock** | – | S | – |
+| **P1** | **A1 Bu Ay Biz** (full / light / new / long-distance variants; topic opt-ins; 37-item pool; typographic Kartpostal v0) | G1, events | L | cohort thresholds (§34.5) |
 | **P1** | **I4 Biz as a story** (deck shelf; check-in leaves the week page) | A1 | M | – |
 | **P1** | **I1 Content governance** (re-tag constructs; evidence links; `depth_ladder`; advisory-review slot; "Neden bunu soruyoruz?" tiers) | – | M | a reviewer **before** any "reviewed by" line |
 | **P1** | **I2 Explainable next step** (reason codes; "Daha az göster"; "What Atcha uses"; exposure log) | I1 | M | counsel (profiling Q5) |
@@ -2620,15 +2656,17 @@ The brief asked for **2–3 meaningfully different directions** on the highest-i
 | **R** | Expert advisory board; Turkish psychometrics/outcome study (İDİ-4 licence); presence redesign (opt-in); ML recommender (≥ 1,000 couples); journeys; mood; "Aklımdasın"; **iOS push/widget** (owner decision); representation of the brand pair | – | – | – |
 | **X** | The five do-not-build (§38) + messenger, voice/video, Günün karesi, hard paywall, ads in emotional actions | – | – | – |
 
-**Sequencing logic.** (1) Gates and hygiene first — they are cheap and they protect everything after. (2) **A4 before A1**: the review asks about felt pressure and must have a route. (3) **A1 before A2/A3/Then-vs-now**: all three consume a month of data. (4) **I1 before I2**: an explanation is only as honest as the tags beneath it. (5) The Year Book needs A2 and **must land before the 20 Dec–15 Jan window** to be testable; if not, defer a year.
+**Sequencing logic.** (1) Gates and hygiene first — they are cheap and they protect everything after. (2) **A1 before A2/A3/Then-vs-now**: all three consume a month of data. (3) **I1 before I2**: an explanation is only as honest as the tags beneath it. (4) The Year Book needs A2 and **must land before the 20 Dec–15 Jan window** to be testable; if not, defer a year.
+
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged.*
 
 ### 42.1 Build order and the risky dependencies
 
 **Recommended order** (foundation → content → ritual → surfaces → intelligence → measurement), *only if the gates pass*:
 
 1. **Foundation (P0):** the legal and clinical gate (G1); the screenshot-harness repair and a real-device pass (H1); data hygiene (`export_my_data`, retention, quiet hours, the silent events); the design-partner cohort and its analysis plan (M1); **I5** (Bugün question-first) as the first visible win.
-2. **Content model:** the re-tag and the healthy-norm pass (I1a, then I1); the 39-item monthly pool read by a clinician and two native readers; the `depth_ladder` field.
-3. **Safety, then the monthly ritual:** **A4 before A1** (the review asks about felt pressure and needs a route); **A5** in parallel; then **A1** with a typographic Kartpostal v0.
+2. **Content model:** the re-tag and the healthy-norm pass (I1a, then I1); the 37-item monthly pool read by a clinician and two native readers; the `depth_ladder` field.
+3. **The monthly ritual:** **A1** with a typographic Kartpostal v0, once G1 has passed.
 4. **Surfaces that consume a month of data:** I4 (Biz as a story), A2's art pilot, **A3** (needs one month of wishes), Then vs now.
 5. **Personalisation:** I2 (the explainable next step) **after** I1 — an explanation is only as honest as the tags beneath it; the "Bu akşam" slate only after I2 is measured.
 6. **Analytics throughout** (not last): the events of §34.3 and §34.8 must be live *before* the cohort starts, or the cohort is wasted.
@@ -2637,7 +2675,7 @@ The brief asked for **2–3 meaningfully different directions** on the highest-i
 
 | Risk | Why it is dangerous | Mitigation |
 |---|---|---|
-| **A1 without A4 or the legal/clinical gate** | an unsafe confrontation or a KVKK breach on the most sensitive feature | hard gate; no ship without both |
+| **A1 without the legal/clinical gate** | an unsafe item or a KVKK breach on the most sensitive feature | hard gate; no ship without it |
 | **A1 before measurement is live** | a ritual with no evidence of whether it works | the analysis plan is written *before* the cohort; events emitted and read |
 | **I2 before I1** | explaining a recommendation with mis-labelled tags is dishonest | I1 first |
 | **A3 before a month of A1 data** | nothing to build wishes from; temptation to infer | wait; explicit wishes only |
@@ -2647,40 +2685,42 @@ The brief asked for **2–3 meaningfully different directions** on the highest-i
 
 ## 43. The 1.1 release thesis
 
-> **1.1 is the release where Atcha stops being a daily game and becomes the place a couple keeps their story — and it does that by sending them away from the phone.**
-> One month, eight private minutes, one conversation they have *because* the app asked them to put it down, and a card they keep.
+> **1.1 is the release where Atcha stops being a daily game and becomes the place a couple keeps their story — and it does that by giving two people a reason to talk.**
+> One month, eight private minutes, one conversation the app invites them to have, and a card they keep.
 
-**In one paragraph.** Atcha 1.1 gives a couple what no activity-counting app can: **a month, and then a story**. Once a month the app asks each of them — privately, in eight short screens — how the month felt, shows the two answers side by side as *two vantage points* rather than a verdict, proposes one thing to talk about, and then **asks them to put the phone down**. When both have talked, it makes a postcard out of their own words and a small promise, and keeps it with the others in Biz. Around that one idea sit the things that make it safe and honest: a private route for anyone who feels pressure, a lock, content that says what it does and does not know, and a next-step suggestion that can say *why*. It adds no score, no streak that can be lost and no guilt, and it does not pretend to have more evidence than it has.
+**In one paragraph.** Atcha 1.1 gives a couple what no activity-counting app can: **a month, and then a story**. Once a month the app asks each of them — privately, in eight short screens — how the month felt, shows the two answers side by side as *two vantage points* rather than a verdict, proposes one thing to talk about, and then **invites them to talk about it**. When both have talked, it makes a postcard out of their own words and a small promise, and keeps it with the others in Biz. Around that one idea sit the things that make it honest: content that says what it does and does not know, and a next-step suggestion that can say *why*. It adds no score, no streak that can be lost and no guilt, and it does not pretend to have more evidence than it has.
 
 **Three strategic pillars.**
 
 | Pillar | What it means | What delivers it |
 |---|---|---|
-| **1 · Meaning over activity** | the most important moment happens *off the screen* and ends in something kept | A1 Bu Ay Biz, A3 Küçük jest v1, I5 question-first |
+| **1 · Meaning over activity** | the most important moment is a conversation between the two of them and ends in something kept | A1 Bu Ay Biz, A3 Küçük jest v1, I5 question-first |
 | **2 · A story that is theirs** | months accumulate into a keepsake that is free to keep and export | A2 Kartpostal, I4 Biz as a story, the year book |
-| **3 · Honest care** | private by construction, no score, no guilt, authority only when real | A4 safety route, A5 lock, I1 governance, I2 explainable next step, the gates |
+| **3 · Honest care** | private by construction, no score, no guilt, authority only when real | I1 governance, I2 explainable next step, the gates |
 
-Four sentences the release must be able to defend: (1) *It is the only couples app whose most important moment happens off the screen.* (2) *It never scores a relationship, never guilts a missed day, never holds a couple's history hostage.* (3) *It tells you why it asks — and says what it does not know.* (4) *It is made for Turkish couples, in their words.*
+Four sentences the release must be able to defend: (1) *It is the only couples app whose most important moment is a conversation the two of them have — the app only invites it.* (2) *It never scores a relationship, never guilts a missed day, never holds a couple's history hostage.* (3) *It tells you why it asks — and says what it does not know.* (4) *It is made for Turkish couples, in their words.*
 
 ## 44. Definition of done
 
 **A feature is done only if every gate in its row passes.** Gates are verifiable by someone other than the builder.
 
-| Gate | A1 Bu Ay Biz | A4 Safety | I1 Governance | I2 Explainable step | All |
-|---|---|---|---|---|---|
-| **Legal/clinical sign-off** recorded (counsel, clinician, advocate) | ✔ | ✔ | ✔ (reviewer named, scope stated) | ✔ (profiling) | – |
-| **No-score / no-guilt audit**: no total, average, red/green, streak, loss copy, "who first", timer; reviewed screen by screen | ✔ | ✔ | – | ✔ | ✔ |
-| **Privacy audit**: no content in events; private note never leaves the device; sensitive packs pack-class-only; retention defined; export current | ✔ | ✔ | – | ✔ | ✔ |
-| **Content audit**: Turkish native read by ≥ 2 readers aged 18–30; MQM-lite sample; R2 items clinician-read; evidence claims item-level | ✔ | – | ✔ | – | – |
-| **Real-device pass** (iPhone small + a low-end Android; **both themes; 7 languages; 2× text; reduced motion**) with the repaired screenshot harness green | ✔ | ✔ | – | ✔ | ✔ |
-| **Performance**: raster median ≤ 4 ms on the profile device; no slow frames scrolling Bugün/Biz | ✔ | – | – | ✔ | ✔ |
-| **Notifications**: ≤ 2 content-free pushes per window; inside the existing budget; quiet-hours behaviour defined | ✔ | – | – | – | ✔ |
-| **Measurement live**: events emitted, dashboards read, guardrails defined (§34); analysis plan written *before* the cohort | ✔ | ✔ (no events by design) | – | ✔ | ✔ |
-| **Cohort thresholds** (8 couples): ≥ 6 complete; ≥ 5 both tap Yaptık; ≥ 5 say it was worth having; **0 report harm**; ≥ 4 reopen a card | ✔ | – | – | – | – |
-| **Honest copy**: no "uzman onaylı", no percentages, no attachment labels; the §33.5 blocklist passes | ✔ | ✔ | ✔ | ✔ | ✔ |
-| **Rollback**: a feature flag per couple; the review can be switched off without data loss | ✔ | ✔ | – | ✔ | ✔ |
+| Gate | A1 Bu Ay Biz | I1 Governance | I2 Explainable step | All |
+|---|---|---|---|---|
+| **Legal/clinical sign-off** recorded (counsel, clinician) | ✔ | ✔ (reviewer named, scope stated) | ✔ (profiling) | – |
+| **No-score / no-guilt audit**: no total, average, red/green, streak, loss copy, "who first", timer; reviewed screen by screen | ✔ | – | ✔ | ✔ |
+| **Privacy audit**: no content in events; sensitive packs pack-class-only; retention defined; export current | ✔ | – | ✔ | ✔ |
+| **Content audit**: Turkish native read by ≥ 2 readers aged 18–30; MQM-lite sample; R2 items clinician-read; evidence claims item-level | ✔ | ✔ | – | – |
+| **Real-device pass** (iPhone small + a low-end Android; **both themes; 7 languages; 2× text; reduced motion**) with the repaired screenshot harness green | ✔ | – | ✔ | ✔ |
+| **Performance**: raster median ≤ 4 ms on the profile device; no slow frames scrolling Bugün/Biz | ✔ | – | ✔ | ✔ |
+| **Notifications**: ≤ 2 content-free pushes per window; inside the existing budget; quiet-hours behaviour defined | ✔ | – | – | ✔ |
+| **Measurement live**: events emitted, dashboards read, guardrails defined (§34); analysis plan written *before* the cohort | ✔ | – | ✔ | ✔ |
+| **Cohort thresholds** (8 couples): ≥ 6 complete; ≥ 5 both tap Yaptık; ≥ 5 say it was worth having; **0 report harm**; ≥ 4 reopen a card | ✔ | – | – | – |
+| **Honest copy**: no "uzman onaylı", no percentages, no attachment labels; the §33.5 blocklist passes | ✔ | ✔ | ✔ | ✔ |
+| **Rollback**: a feature flag per couple; the review can be switched off without data loss | ✔ | – | ✔ | ✔ |
 
-**The release is done when** every P0 gate has passed, A4 and A1 have passed their rows, the cohort thresholds were met, the screenshot harness and an on-device pass are green, and the PM has reviewed the §43 sentences against the build in hand.
+*Rows for A4 and A5 removed after owner review (26 Oct 2026); other rows unchanged. (In this table: the A4 column.)*
+
+**The release is done when** every P0 gate has passed, A1 has passed its row, the cohort thresholds were met, the screenshot harness and an on-device pass are green, and the PM has reviewed the §43 sentences against the build in hand.
 
 ## 45. Sources and verification
 
@@ -2938,18 +2978,20 @@ Point estimates with plausible ranges; **Gap = Atcha − Paired**. *Atcha was no
 
 **Reading.** Atcha leads on **fit, trust, fairness and identity**; trails on **proof, reach and breadth**. The 1.1 plan moves the categories it controls (science integrity, ethical retention, trust, content depth) and **does not pretend to move reach or reliability**, which need distribution, devices and time.
 
+*Owner review (26 Oct 2026): the "Atcha 1.1 target" for Trust, privacy and safety posture (86) was set while A4 and A5 were still in the plan. It was **not** recomputed; read it as an upper bound for the plan as it now stands.*
+
 ## 47. Final strategic verdict
 
 ### What Atcha should become
 
-**The place a couple keeps their story.** Not a question generator (Paired and a dozen others do that), not a game, not a messenger — **the one app that helps two people *stop and look at a month together*, talks about it off the screen, and hands them back a keepsake of their own words.** Everything else (the daily ritual, the sealed reveal, the topics, the games) is the *way in*; the monthly conversation and the card are *why they stay*.
+**The place a couple keeps their story.** Not a question generator (Paired and a dozen others do that), not a game, not a messenger — **the one app that helps two people *stop and look at a month together*, invites them to talk about it, and hands them back a keepsake of their own words.** Everything else (the daily ritual, the sealed reveal, the topics, the games) is the *way in*; the monthly conversation and the card are *why they stay*.
 
 ### Why a couple would choose it over Paired
 
-1. **It sends them away from the phone and remembers it.** Paired counts activities (27 completed, a 24-day streak); Atcha helps them *talk* and keeps *what they said*.
+1. **It gives them a reason to talk and remembers it.** Paired counts activities (27 completed, a 24-day streak); Atcha helps them *talk* and keeps *what they said*.
 2. **It is honest.** No score, no streak that can be lost, no ads, no paywall in front of the conversation, no "36%" it cannot defend, no AI verdict about their relationship. It says why it asks and what it does not know.
 3. **It is theirs.** Written in Turkish, in the register Turkish couples use, about the things they actually face — kök aile, kayınlar, bayram, para, kira, mesafe — in a market where Paired has **133 Turkish ratings and no Turkish UI**.
-4. **It is private by construction.** Answers sealed by the database, a private note that never leaves the device, a lock, no partner surveillance.
+4. **It is private by construction.** Answers sealed by the database, nothing inferred, no partner surveillance.
 5. **It is made like something by hand.** One pair, one light, one paper — not a catalogue of locked crowns.
 
 ### Why they would still use it in two years
@@ -2967,4 +3009,4 @@ Because after two years the **value is the archive**: twenty-four postcards in t
 
 ### The one-sentence version
 
-> **Atcha is the Turkish couples app that helps two people put the phone down and talk — then remembers what they said.**
+> **Atcha is the Turkish couples app that gives two people a reason to talk — then remembers what they said.**

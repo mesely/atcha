@@ -185,7 +185,7 @@ HIGH for official IPV prevalence in 2014 and 2024 (but not comparable to each ot
 ### 5.6 Implications for safety design (INF, labelled; needs expert review)
 - Treat control and monitoring as a topic, not a joke: add a "güven ve kontrol" thread with clear definitions (hesap sormak, şifre/telefon isteme, konum zorlaması, arkadaşlarını kısıtlama, para kontrolü) and a "bu normal mi?" explanation.
 - Never let any feature make answers, reveal, streaks or "seen" signals feel compulsory. Mutual reveal can be coerced by a controlling partner (INF); provide a clear "şimdi cevaplamak istemiyorum" and no penalties.
-- Keep a persistent, discreet "yardım / güvenlik" entry that does not appear in the partner-visible chat, shows ALO 183, 112 and KADES, and does not log anything partner-visible. Keep push-notification text neutral.
+- Keep a persistent, discreet "yardım / güvenlik" entry that does not appear in the partner-visible chat, shows ALO 183, 112 and KADES, and does not log anything partner-visible. *(not used in the plan after owner review, 26 Oct 2026)* Keep push-notification text neutral.
 - If the app ever offers location sharing, make it opt-in by each person, revocable, with no history, and expect it to be used coercively (INF; digital stalking by partners is 32.1% of stalking in the 2024 survey).
 - Do not quote prevalence numbers in-product. If you cite a figure internally, say which survey and that surveys differ.
 
@@ -323,7 +323,7 @@ LOW to MEDIUM on sexual attitudes (old and non-couple), HIGH on the legal text i
 - Moralising about premarital sex, or presuming a double standard (even though the data show one).
 
 ### (c) Topics where Atcha needs a real Turkish domain expert
-1. **Intimate partner violence / coercive control and the safety flow:** a Turkish women's-organisation practitioner, ŞÖNİM-experienced social worker or clinical psychologist with IPV training; plus an advocate for LGBTI+ and male victims. Questions: wording of control items, resource list, what to do when a user discloses, whether and how Law 6284 covers non-cohabiting dating partners.
+1. **Intimate partner violence / coercive control and the safety flow:** a Turkish women's-organisation practitioner, ŞÖNİM-experienced social worker or clinical psychologist with IPV training; plus an advocate for LGBTI+ and male victims. Questions: wording of control items, resource list, what to do when a user discloses, whether and how Law 6284 covers non-cohabiting dating partners. *(not used in the plan after owner review, 26 Oct 2026)*
 2. **Turkish data-protection lawyer (KVKK):** special-category data, explicit consent design, cross-border transfer, retention, and treatment of intimacy answers, religion and health.
 3. **Couple/family therapist or counselling psychologist (Turkish, systemic):** in-law and family-of-origin content, differentiation wording, translation of attachment and conflict items; also review of scale adaptations and licensing.
 4. **Sexologist or sexuality educator working in Turkish contexts:** language and sequencing for the intimacy pack; opt-in mechanics; stigma and shame handling.

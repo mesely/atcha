@@ -209,7 +209,7 @@ Also: a 9-item Turkish Relationship Quality Scale (n = 371, alpha .93, r = .89 w
 
 The "feedback sandwich" (positive, critique, positive) is widely recommended with scant efficacy evidence; it changed perceptions but not performance (N = 20, N = 350; Parkes et al. 2013 [VA]). Do not justify ordering by outcome evidence.
 
-**C-R8** label the sequence internally as a reasoned synthesis, not an evidence-based protocol; use descriptive step names ("What we enjoyed"). **C-R9** time-box difficulty content and never end on an unresolved difficulty (peak-end reasoning; inference).
+**C-R8** label the sequence internally as a reasoned synthesis, not an evidence-based protocol; use descriptive step names ("What we enjoyed"). **C-R9** time-box difficulty content *(not used in the plan after owner review, 26 Oct 2026)* and never end on an unresolved difficulty (peak-end reasoning; inference).
 
 ## C5. Softened start-up and opening a hard topic
 
@@ -445,7 +445,7 @@ Each step skippable; everything private until both submit:
 4. **Appreciate:** specific, other-praising notes (Algoe 2016; Gordon 2012).
 5. **Understand:** each writes what the month was like on their side and what they needed (perspective-getting, Eyal 2018), with A-R4 wording.
 6. **Simultaneous reveal** side by side; no gap scoring.
-7. **Offline conversation** (phones down): soft but specific start (C-R10), time-boxed difficulty, optional pause.
+7. **Offline conversation** (phones down): soft but specific start (C-R10), time-boxed difficulty, optional pause. *(not used in the plan after owner review, 26 Oct 2026)*
 8. **Repair and choose:** one small jointly chosen action each, with when and where (implementation-intention logic; fresh-start timing), ending with a positive memento.
 9. **Both later mark "done"**; no shaming of non-completion.
 

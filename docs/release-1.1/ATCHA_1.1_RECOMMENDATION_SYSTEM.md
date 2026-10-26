@@ -1,5 +1,9 @@
 # Atcha 1.1 — Recommendation system (specification for review)
 
+> **Owner review, 26 Oct 2026 — read first.** Binding decisions supersede this file: no KADES and no crisis-resource cards; items A4 (safety surface / private route, incl. the on-device private note) and A5 (screen lock) are removed; the app never commands (every phrase an invitation: no "phones down", no rules, no timers, no pause rule). This file's recommender is unaffected apart from the one signal named in §3.
+> Added: Hilo & Selo on every suitable screen, an original asset system and the "Atölye" visual direction. Full text: `ATCHA_1.1_DEEP_RESEARCH.md` §0.
+> Details: `ATCHA_1.1_CHANGE_INVENTORY.md` · `ATCHA_1.1_ASSET_SYSTEM.md` · `design-v2/ATCHA_1.1_DESIGN_BOARD.html`.
+
 > **CONCEPT — NOT IMPLEMENTED.** A research deliverable for product-manager review. No code, schema, content, notification or model was created or changed. Evidence is summarised from the 1.1 research phase; the master document is `ATCHA_1.1_DEEP_RESEARCH.md` (§30–§33).
 
 ## 1. Purpose and non-goals
@@ -47,7 +51,7 @@
 
 ### 3.2 Forbidden (never read, never derived, never stored as a label — including internal labels)
 
-Attachment style; "vulnerability"; any mental-health state; orientation or gender identity; infidelity risk; relationship distress or "at risk of breakup"; coercion or abuse detection; religiosity or politics; fertility or pregnancy intent; any relationship score or health index; **partner A's unrevealed answer content or timing beyond "completed"**; either partner's private signals (skip, private note, hide) in any **explanation**; free text of any kind.
+Attachment style; "vulnerability"; any mental-health state; orientation or gender identity; infidelity risk; relationship distress or "at risk of breakup"; coercion or abuse detection; religiosity or politics; fertility or pregnancy intent; any relationship score or health index; **partner A's unrevealed answer content or timing beyond "completed"**; either partner's private signals (skip, hide, "Bunu paylaşma") in any **explanation**; free text of any kind.
 
 ## 4. Conceptual data model (sketch only)
 

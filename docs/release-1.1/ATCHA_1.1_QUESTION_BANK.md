@@ -1,8 +1,12 @@
 # Atcha 1.1 — Monthly Review question bank ("Bu Ay Biz")
 
+> **Owner review, 26 Oct 2026 — read first.** Binding decisions supersede this file: no KADES and no crisis-resource cards; items A4 (safety surface / private route) and A5 (screen lock) are removed, so the on-device private note (module M6) and every private-safety item (`prv_01`–`prv_05`) are gone — canonical pool 39 → 37, candidates 117 → 112; the app never commands (every phrase an invitation: no "phones down", no rules, no timers, no pause rule).
+> Added: Hilo & Selo on every suitable screen, an original asset system and the "Atölye" visual direction. Full text: `ATCHA_1.1_DEEP_RESEARCH.md` §0.
+> Details: `ATCHA_1.1_CHANGE_INVENTORY.md` · `ATCHA_1.1_ASSET_SYSTEM.md` · `design-v2/ATCHA_1.1_DESIGN_BOARD.html`.
+
 > **CONCEPT — NOT IMPLEMENTED.** Research deliverable for product-manager review. Nothing here is in the app, the database, or any content file. Wording is final-quality Turkish but has **not** been tested with users or reviewed by a clinician.
 
-**What this is.** A pool of **117 candidate items** for a monthly, private-then-revealed couple review, curated to a **canonical pool of 39**. Each item is a *prompt for a conversation*, not a psychometric item: none is copied from a copyrighted instrument (CSI, RAS, PRQC and similar were read for *constructs only*), and no item is claimed to be "validated". Evidence tags point to the production evidence ledger (44 sources; all 44 DOIs were checked to resolve to the cited paper in this phase) or to references verified in this phase (marked ✔ in §45 of the master document).
+**What this is.** A pool of **112 candidate items** for a monthly, private-then-revealed couple review, curated to a **canonical pool of 37**. Each item is a *prompt for a conversation*, not a psychometric item: none is copied from a copyrighted instrument (CSI, RAS, PRQC and similar were read for *constructs only*), and no item is claimed to be "validated". Evidence tags point to the production evidence ledger (44 sources; all 44 DOIs were checked to resolve to the cited paper in this phase) or to references verified in this phase (marked ✔ in §45 of the master document).
 
 ## 1. Rules that apply to every item
 
@@ -11,7 +15,6 @@
 - **No score.** The reveal never subtracts, averages, ranks or colours. A rating is *a place to stand*.
 - **Differences are two vantage points, not conflict.** If two markers are ≥ 2 steps apart the reveal says *"Burada farklı yerlerde duruyorsunuz"* (with an optional curiosity chip *"Senin tarafında nasıldı?"*); if close, *"Burada yakın duruyorsunuz"*. There is no "mismatch", "gap" or "concern" wording. **Agreement is not compatibility.**
 - **Every item** can show *"Neden bunu soruyoruz?"* with its construct label and an honest tier: *"Araştırmaya dayalı bir fikir; klinik bir ölçek değil."*
-- **Private items (P)** are evaluated **on the device only**: the answer is never sent, stored, revealed or counted; a positive answer shows a resource card on that phone (master doc §33).
 - **Placeholders:** `{partner}` = the partner's first name as stored; fallback *"sevgilin"*.
 
 ## 2. Serving rule (how a month is built)
@@ -26,7 +29,6 @@ The **order and block positions are identical every month and for every couple**
 | 4 | **Outside stress** (1 open or choice) | `sup_04` or `sup_03`, alternating — asked **before** relationship topics, because outside stress amplifies reactivity | canonical pool |
 | 5 | **One rotating item** (heart or choice) | chosen from a construct **not used in the previous two months** by a seeded rotation; a context variant (`ctx_01` long distance; `ctx_04` months 1–2; `ctx_07` engaged/married; `fut_07` months 3, 6, 9, 12) takes this slot when it applies | canonical pool |
 | 6 | **One word** | `opn_01` | canonical pool |
-| 7 | **Private note** (constant last screen) | `prv_01`; `prv_02` on alternate months | canonical pool |
 | after | **After the conversation (≈ 2 min)** | **1 wish** as an if–then (`opn_12`) + **1 offer** (`opn_13`) + an optional one-line reflection | canonical pool |
 
 **Topic opt-in.** Money/family (`ext_03`, `ext_07`) and the intimacy layer (`aff_04`, `aff_05`) enter the pool only when **both** partners have opted in to that topic (the same mutual-consent pattern as the existing `allow_intimate`); neither partner can see who did not.
@@ -44,11 +46,11 @@ Resulting experience: **8 items before the conversation** (≈ 6 min), ~30% new 
 | Emotional safety | 20 | Low risk of blame, flooding, shame, or being used as a weapon; safe to rate low without implying fault |
 | Repeatability | 10 | Stays interesting and non-intrusive if asked again (anchor) or every few months |
 | Novelty | 10 | Not just another "how are you" item; adds something this app does not already ask |
-| **Overall** | 100 | Weighted average; for private items *conversation* is excluded (by design) and the rest renormalised |
+| **Overall** | 100 | Weighted average |
 
 **Reading the numbers.** They rank items against each other inside this pool; they are *not* validity estimates. Eligibility for the canonical pool was **overall ≥ 68 and emotional safety ≥ 68**; within a construct the best *non-duplicate* items were chosen, so a duplicate or merged item can score well and still be cut. Two canonical items sit below 75 on safety (`rep_09`, `ext_07`): they ship only with the **skip foregrounded** and after clinician review.
 
-## 4. The canonical pool (39 items)
+## 4. The canonical pool (37 items)
 
 ### Felt understanding and responsiveness — evidence B: laurenceau_1998, maisel_2009
 
@@ -355,26 +357,6 @@ Resulting experience: **8 items before the conversation** (≈ 6 min), ~30% new 
 *Follow-up (act):* "Önümüzdeki ay bunun için küçük bir adım ne olabilir?"  
 *Scores:* Bilim 62 · Sohbet 90 · İçgörü 70 · Doğal 86 · Güven 92 · Tekrar 90 · Yenilik 56 → **overall 80**
 
-### Private safety (never revealed) — evidence n/a: WHO IPV guidance (safety routing, not measurement)
-
-**`prv_01`** · P (private) · horizon *ay* · depth 3 · zor · stages T · long-distance E · evidence n/a · cadence: every month, constant last screen, skippable
-
-> Bu ay ilişkimizde beni rahatsız eden ama burada paylaşmak istemediğim bir şey oldu.
-> · Evet  · Hayır  · Şimdi söylemek istemiyorum
-
-*Why useful:* Private-only valve. "Evet" opens a resource card; the answer never reaches the partner.  
-*Follow-up (none):* "Yok (özel; asla açılmaz)"  
-*Scores:* Bilim 60 · Sohbet n/a · İçgörü 76 · Doğal 72 · Güven 86 · Tekrar 60 · Yenilik 40 → **overall 68**
-
-**`prv_02`** · P (private) · horizon *ay* · depth 4 · zor · stages T · long-distance E · evidence n/a · cadence: every month, constant last screen, skippable
-
-> Bu ay bir konuda "hayır" diyemediğim ya da baskı hissettiğim bir an oldu.
-> · Evet  · Hayır  · Şimdi söylemek istemiyorum
-
-*Why useful:* Pressure/coercion check, never revealed; routed to safety resources. Reviewed by a clinician before shipping.  
-*Follow-up (none):* "Yok (özel; asla açılmaz)"  
-*Scores:* Bilim 62 · Sohbet n/a · İçgörü 78 · Doğal 70 · Güven 84 · Tekrar 60 · Yenilik 40 → **overall 68**
-
 ### Stage and context — evidence B: jiang_2013 (long distance), stanley_2006
 
 **`ctx_01`** · F5 (5-pt, frequency) · horizon *ay* · depth 2 · olumlu · stages T · long-distance E · evidence B · cadence: long-distance couples only
@@ -401,7 +383,7 @@ Resulting experience: **8 items before the conversation** (≈ 6 min), ~30% new 
 *Follow-up (val):* "Bunu duymak iyi geldi. Seni nasıl etkiledi?"  
 *Scores:* Bilim 68 · Sohbet 76 · İçgörü 72 · Doğal 88 · Güven 86 · Tekrar 60 · Yenilik 66 → **overall 76**
 
-## 5. The other 78 candidates (cut or reserved)
+## 5. The other 75 candidates (cut or reserved)
 
 Cut does not mean bad: most are good items reserved for rotation expansion, a seasonal review, or a later version; the reason is given.
 
@@ -476,9 +458,6 @@ Cut does not mean bad: most are good items reserved for rotation expansion, a se
 | `opn_09` | Bu ayı bir fotoğraf gibi düşün: karede kim ne yapıyor? | O | 2 | olumlu | 79 | 92 | reserve | Cut: delightful; reserved for the year review. |
 | `opn_10` | Bu ayı bir şarkıyla anlat: | O | 1 | olumlu | 79 | 92 | reserve | Cut from the 38; strong share-image hook; first reserve. |
 | `opn_11` | Önümüzdeki ay için tek dileğim: | R | 2 | olumlu | 78 | 90 | redundant | Cut: merged with opn_12. |
-| `prv_03` | Bu ay {partner}'in yanında kendim gibi davranmakta zorlandığım zamanlar oldu. | P | 4 | zor | 66 | 80 | reserve | Cut: prv_01 covers it. |
-| `prv_04` | Bu ay {partner}'den çekindiğim ya da korktuğum bir an oldu. | P | 5 | zor | 64 | 74 | reserve | Cut as a *separate* item: fear is handled inside prv_02's safety branch to avoid a sequence of alarming questions. |
-| `prv_05` | Bu ay ilişkide olmama rağmen kendimi yalnız hissettim. | P | 4 | zor | 67 | 80 | reserve | Cut: valid, kept as spare for a "yalnızlık" rotation. |
 | `ctx_02` | Bu ay görüşme ritmimiz bize nasıl geldi? | C | 1 | karışık | 76 | 88 | reserve | Cut from the 38: valuable LD spare. |
 | `ctx_03` | Bir sonraki buluşmamızda yapmayı en çok istediğin şey: | O | 1 | olumlu | 76 | 92 | reserve | Cut: LD spare. |
 | `ctx_05` | Bu ay ilişkimizde en netleşen şey: | C | 2 | karışık | 76 | 88 | reserve | Cut from the 38: new-couple spare. |
@@ -491,7 +470,7 @@ Cut does not mean bad: most are good items reserved for rotation expansion, a se
 **Couple.** *Defne* and *Kerem*, together since 10 July, so **November is their fifth month** ("5. ay"; months are counted from the start month). The window is the **last five days of the calendar month plus two grace days**: it opens **26 November** and closes 2 December. Dating-stage, not long-distance, both in the free plan, intimacy layer **off**, money/family opted in by both. The previous two months rotated through appreciation, repair, meaning and play, so month 5 rotates in **load** (`lod_01`).
 
 ### Step 0 — Entry (D0, 26 Nov, after the daily is done)
-The "Bugünün sohbeti" card gains a second quiet line: **"Bu Ay Biz hazır — 6 dakika, ayrı ayrı."** One tap opens a one-screen explainer: *"Önce her biriniz tek başınıza cevaplar. İkiniz de bitirince yan yana açılır. Sonra telefonları bırakıp konuşursunuz."*
+The "Bugünün sohbeti" card gains a second quiet line: **"Bu Ay Biz hazır — 6 dakika, ayrı ayrı."** One tap opens a one-screen explainer: *"Önce her biriniz tek başınıza cevaplar. İkiniz de bitirince yan yana açılır. Sonra isterseniz birlikte konuşursunuz."*
 
 ### Step 1 — Private reflection (8 screens, ≈ 6 min; the order never changes)
 
@@ -505,7 +484,6 @@ The "Bugünün sohbeti" card gains a second quiet line: **"Bu Ay Biz hazır — 
 | 6 | `sup_04` Bu ay seni en çok yoran şey neydi? Bunu bilmesini ister miydin? | "Sınavlar ve evdeki her şeyi hatırlamak. Evet, bilmesini isterim." | "İş yoğunluğu; şimdilik kendime saklamak istiyorum." (answers; does not share) |
 | 7 | `lod_01` Ortak sorumlulukların adil dağıldığını hissettim. | Nadiren ★ *"Bunu konuşmak isterim"* | Sık sık |
 | 8 | `opn_01` Bu ayı tek kelimeyle anlat. | "Yoğun" | "Tatlı" |
-| – | `prv_01` Özel not (asla açılmaz) | Hayır | Hayır |
 
 *"Neden bunu soruyoruz?" on `sup_01`:* **"Stres anında hissedilen destek, günlük hayatla ilişki kalitesini en tutarlı biçimde bağlayan deneyimlerden biri. (Kaynak: Maisel & Gable 2009; Bodenmann 2005.) Bu soru klinik bir ölçek değil, bir konuşma başlatıcıdır."**
 
@@ -527,19 +505,19 @@ Both phones, the existing candle-bloom ceremony. Heading: **"Bu ayı biraz farkl
 What is **not** shown: any number, average, "uyum", red/green, "gap", "mismatch" or "area of concern", or who was "happier". A hint under the hearts reads: *"Aynı ayı iki bakıştan gördünüz."*
 
 ### Step 4 — Choose the conversation
-The app proposes **two topics** by a visible rule (*"İki öneri: sizi en uzak bırakan yer ve ★ koyduğunuz şey"*): **Destek (sup_01)** and **Ortak sorumluluklar (lod_01, ★)**. They tap **Ortak sorumluluklar** (*"Siz seçin"*).
+The app proposes **two topics** by a visible rule (*"İki öneri: sizi en uzak bırakan yer ve ★ koyduğunuz şey"*): **Destek (sup_01)** and **Ortak sorumluluklar (lod_01, ★)**. They tap **Ortak sorumluluklar** (*"Seçim sizin."*).
 
 ### Step 5 — The conversation (outside the app, ≈ 18 min)
-One calm screen: **"Telefonları ters çevirin. Çözmek zorunda değilsiniz; sadece birbirinizi duyun."** The card: **1. Takdir** (1 dk each: *"Bu ay sende en çok … beğendim"*) → **2. Taşıdığım** (2 dk each: *"Bu ay … taşıdım; ihtiyacım …"*; the listener: *"Şunu duydum: … Doğru mu?"*) → **3. Tek bir dilek** as an if–then (*"Eğer … olursa, … yaparız."*) → *"Gerilirse 20 dakika ara verin."* One button: **Yaptık**. The app is silent. (A fictional illustration: Defne: *"Bu ay planları, hatırlatmaları, alışveriş listesini hep ben taşıdım; ihtiyacım, bunun birlikte taşınması."* Kerem: *"Şunu duydum: her şeyi aklında tutan sensin ve bu seni yoruyor. Doğru mu?"* Defne: *"Evet."*)
+One calm screen with an open invitation: **"Hazır olduğunuzda, bu ay üzerine biraz konuşmak ister misiniz? Çözmek zorunda değilsiniz. Sadece birbirinizi duyun."** It offers three things they may do: **1. Takdir** (*"İsterseniz önce birbirinize 'Bu ay sende en çok … beğendim' diyebilirsiniz."*) → **2. Taşıdığım** (*"Sırayla 'Bu ay … taşıdım; ihtiyacım …' diye paylaşmak ister misiniz?"*; the listener may say *"Şunu duydum: … Doğru mu?"*) → **3. Tek bir dilek** as an if–then (*"Bir dilek bırakmak ister misiniz? 'Eğer … olursa, … yaparız.'"*). One button: **Yaptık**. The app is silent: no timer and no instructions. (A fictional illustration: Defne: *"Bu ay planları, hatırlatmaları, alışveriş listesini hep ben taşıdım; ihtiyacım, bunun birlikte taşınması."* Kerem: *"Şunu duydum: her şeyi aklında tutan sensin ve bu seni yoruyor. Doğru mu?"* Defne: *"Evet."*)
 
 ### Step 6 — After the conversation (D1 night)
 Each partner taps **Yaptık privately**; **neither sees whether the other has**. Then:
-- Wish (`opn_12`): Defne: **"Eğer pazar akşamı olursa, hafta planını 10 dakikada birlikte yapalım."** Kerem: **"Cumartesi sabahı telefonsuz kahve."**
+- Wish (`opn_12`): Defne: **"Eğer pazar akşamı olursa, hafta planını 10 dakikada birlikte yapalım."** Kerem: **"Cumartesi sabahı birlikte kahve."**
 - Offers (`opn_13`): Defne: *"Perşembe akşamı yemeği ben yapayım."* Kerem: *"Alışveriş listesini ben tutayım."*
 - Optional line — Defne: *"İlk kez 'her şeyi düşünen kişi' olduğumu söyleyebildim."* (Defne **declines** to put it on the card). Kerem: *"Fark etmemişim; artık fark edeceğim."* (Kerem consents.)
 
 ### Step 7 — The Kartpostal (D1, created when **both** have tapped; appears in Biz)
-**Front:** a Hilo & Selo clay vignette for November — two mugs by a rainy window. **Back:** *Kasım 2026 · 5. ay* · words **Yoğun** and **Tatlı** · *Konuştuğunuz: Ortak sorumluluklar* · *Söz: pazar akşamı 10 dakikalık hafta planı · cumartesi sabahı telefonsuz kahve* · Kerem's line (Defne's omitted by her choice). No count, no score, no streak. Built from **their original words**, not from later recollection (recalled history is biased; Karney & Coombs 2000).
+**Front:** a Hilo & Selo vignette for November (wood-and-yarn style) — two mugs by a rainy window. **Back:** *Kasım 2026 · 5. ay* · words **Yoğun** and **Tatlı** · *Konuştuğunuz: Ortak sorumluluklar* · *Söz: pazar akşamı 10 dakikalık hafta planı · cumartesi sabahı birlikte kahve* · Kerem's line (Defne's omitted by her choice). No count, no score, no streak. Built from **their original words**, not from later recollection (recalled history is biased; Karney & Coombs 2000).
 
 ### Month 6 (what the couple sees next)
 The three anchors reappear. Beside each, a quiet link — **"Geçen ay nasıldı?"** — shows each person's *own* earlier marker **only on request** (one-heart changes can be noise; the Turkish CSI-4 test–retest is .71). `fut_07` (*"Üç ay önceki halimizle şimdiki halimiz arasında ne değişti?"*) joins as the quarterly look-back. The November card sits under December's in the Kartpostallarımız deck; a missed month leaves no hole.
