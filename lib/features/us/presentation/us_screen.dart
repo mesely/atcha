@@ -195,10 +195,8 @@ class _BizSpace extends ConsumerWidget {
                   ),
                   if (connected) ...[
                     const SizedBox(height: AtchaSpace.xl),
+                    // The week carries the couple (beside its sentence).
                     const BizWeek(),
-                    // A breather between the week and what is coming: the
-                    // two of you, holding on.
-                    const LoveInterlude(LoveSpot.us, tallHeight: 180),
                   ],
                 ],
               ),

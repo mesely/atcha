@@ -5712,6 +5712,66 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reactionMore => 'Todos os emojis';
+
+  @override
+  String get bondStageCuriosity => 'Curiosidade';
+
+  @override
+  String get bondStageCloseness => 'Proximidade';
+
+  @override
+  String get bondStageTrust => 'Confiança';
+
+  @override
+  String get bondStageSecureBase => 'Base segura';
+
+  @override
+  String get bondStageDeepBond => 'Vínculo profundo';
+
+  @override
+  String bondStageLine(String stage) {
+    return 'Etapa: $stage';
+  }
+
+  @override
+  String bondNextLine(int n, String stage) {
+    return 'Faltam $n perguntas para chegar a $stage';
+  }
+
+  @override
+  String bondTopicPrompt(String topic) {
+    return 'Conheçam-se melhor em $topic';
+  }
+
+  @override
+  String get bondDeepest => 'Vocês estão na etapa mais profunda deste tema';
+
+  @override
+  String get bondHeroEyebrow => 'O próximo passo';
+
+  @override
+  String get bondPlayNow => 'Jogar agora';
+
+  @override
+  String get bondAnother => 'Outro tema';
+
+  @override
+  String bondPlaying(String game, int n) {
+    return '$game · $n perguntas';
+  }
+
+  @override
+  String get bondKeepGoing => 'Continuem';
+
+  @override
+  String bondNextTopic(String topic) {
+    return 'A seguir: $topic';
+  }
+
+  @override
+  String bondCoverSemantics(String stage, String topic) {
+    return '$topic, $stage';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5788,4 +5848,64 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get reactionMore => 'Todos os emojis';
+
+  @override
+  String get bondStageCuriosity => 'Curiosidade';
+
+  @override
+  String get bondStageCloseness => 'Proximidade';
+
+  @override
+  String get bondStageTrust => 'Confiança';
+
+  @override
+  String get bondStageSecureBase => 'Base segura';
+
+  @override
+  String get bondStageDeepBond => 'Vínculo profundo';
+
+  @override
+  String bondStageLine(String stage) {
+    return 'Etapa: $stage';
+  }
+
+  @override
+  String bondNextLine(int n, String stage) {
+    return 'Faltam $n perguntas para chegar a $stage';
+  }
+
+  @override
+  String bondTopicPrompt(String topic) {
+    return 'Conheçam-se melhor em $topic';
+  }
+
+  @override
+  String get bondDeepest => 'Vocês estão na etapa mais profunda deste tema';
+
+  @override
+  String get bondHeroEyebrow => 'O próximo passo';
+
+  @override
+  String get bondPlayNow => 'Jogar agora';
+
+  @override
+  String get bondAnother => 'Outro tema';
+
+  @override
+  String bondPlaying(String game, int n) {
+    return '$game · $n perguntas';
+  }
+
+  @override
+  String get bondKeepGoing => 'Continuem';
+
+  @override
+  String bondNextTopic(String topic) {
+    return 'A seguir: $topic';
+  }
+
+  @override
+  String bondCoverSemantics(String stage, String topic) {
+    return '$topic, $stage';
+  }
 }

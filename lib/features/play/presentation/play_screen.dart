@@ -15,12 +15,12 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../weekly_game/weekly_game_screen.dart';
 import '../domain/play_catalog.dart';
+import 'hub/bond_blocks.dart';
 import 'hub/explore_blocks.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
-import 'play_format.dart';
 import 'play_providers.dart';
 import 'solo_round_screen.dart';
 
@@ -68,25 +68,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     );
   }
 
-  Widget _hero(
-    BuildContext context, {
-    required List<GameFamily> games,
-    required bool locked,
-  }) {
-    final l10n = context.l10n;
-    final open = games.firstOrNull;
-    if (open == null) return const SizedBox.shrink();
-    return ExploreHero(
-      eyebrow: l10n.exploreHeroEyebrow,
-      title: localized(context, open.title),
-      line: localized(context, open.subtitle),
-      action: l10n.gameStart,
-      onPressed: () => context.push(
-        locked ? Routes.premium(source: 'explore_hero') : Routes.game(open.id),
-      ),
-    );
-  }
-
   Widget _quick(
     BuildContext context, {
     required List<GameFamily> games,
@@ -94,8 +75,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     required bool locked,
   }) {
     final l10n = context.l10n;
-    // The hero already carries the first open family.
-    final rest = [...games.skip(locked ? 0 : 1)];
+    final rest = [...games];
     final shown = _allFamilies ? rest : rest.take(_glance).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -158,6 +138,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
         ..invalidate(playCatalogProvider)
         ..invalidate(playSessionsProvider)
         ..invalidate(packCatalogProvider)
+        ..invalidate(topicBondsProvider)
         ..invalidate(guideCatalogProvider)
         ..invalidate(guideSessionsProvider)
         ..invalidate(dateIdeasProvider)
@@ -234,6 +215,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               ],
             ),
           ),
+          _TopicsShelf(side: side),
         ] else ...[
           if (locked) ...[
             const SizedBox(height: AtchaSpace.xl),
@@ -255,13 +237,11 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               ),
             ),
           ],
-          padded(
-            _hero(
-              context,
-              games: [...data.quizzes, ...data.rounds],
-              locked: locked,
-            ),
-          ),
+          // The next step: a topic, where you are in it, one tap to play. Then
+          // the topics themselves, each with its bond stage; the quick games
+          // come after.
+          padded(BondHero(locked: locked)),
+          _TopicsShelf(side: side),
           const SizedBox(height: atchaSectionGap),
           _quick(
             context,
@@ -270,7 +250,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             locked: locked,
           ),
         ],
-        _TopicsShelf(side: side),
         if (connected) ...[
           const SizedBox(height: AtchaSpace.x3l),
           // Layer 3: a band of its own, for an evening or a weekend.
@@ -666,6 +645,7 @@ class _TopicsShelf extends ConsumerWidget {
     final all = ref.watch(packCatalogProvider).value?.packs ?? const [];
     if (all.isEmpty) return const SizedBox.shrink();
     final packs = leadTopicsFirst(all);
+    final bonds = ref.watch(topicBondsProvider).value ?? const {};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -682,6 +662,7 @@ class _TopicsShelf extends ConsumerWidget {
         const SizedBox(height: AtchaSpace.md),
         CategoryRail(
           packs: packs.take(8).toList(),
+          bonds: bonds,
           side: side,
           onSelected: (p) => context.push(
             p.locked

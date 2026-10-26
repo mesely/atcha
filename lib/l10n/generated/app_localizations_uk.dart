@@ -5777,4 +5777,64 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reactionMore => 'Усі емодзі';
+
+  @override
+  String get bondStageCuriosity => 'Цікавість';
+
+  @override
+  String get bondStageCloseness => 'Близькість';
+
+  @override
+  String get bondStageTrust => 'Довіра';
+
+  @override
+  String get bondStageSecureBase => 'Безпечна база';
+
+  @override
+  String get bondStageDeepBond => 'Глибокий зв’язок';
+
+  @override
+  String bondStageLine(String stage) {
+    return 'Етап: $stage';
+  }
+
+  @override
+  String bondNextLine(int n, String stage) {
+    return 'Ще $n запитань до етапу «$stage»';
+  }
+
+  @override
+  String bondTopicPrompt(String topic) {
+    return 'Пізнайте одне одного краще в темі «$topic»';
+  }
+
+  @override
+  String get bondDeepest => 'У цій темі ви на найглибшому етапі';
+
+  @override
+  String get bondHeroEyebrow => 'Ваш наступний крок';
+
+  @override
+  String get bondPlayNow => 'Грати зараз';
+
+  @override
+  String get bondAnother => 'Інша тема';
+
+  @override
+  String bondPlaying(String game, int n) {
+    return '$game · $n запитань';
+  }
+
+  @override
+  String get bondKeepGoing => 'Продовжуйте';
+
+  @override
+  String bondNextTopic(String topic) {
+    return 'Далі: $topic';
+  }
+
+  @override
+  String bondCoverSemantics(String stage, String topic) {
+    return '$topic, $stage';
+  }
 }

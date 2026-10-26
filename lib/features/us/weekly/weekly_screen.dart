@@ -45,18 +45,13 @@ class WeeklyArt extends StatelessWidget {
 }
 
 class _WeeklyArt extends StatelessWidget {
-  const _WeeklyArt({this.band = false, this.fill = false});
+  const _WeeklyArt({this.fill = false});
 
   /// Fills the box it is given (the Biz card sizes it).
   final bool fill;
 
   /// The art's own width over height (1024 × 434).
   static const double _artAspect = 1024 / 434;
-
-  /// A band sized by the screen's height (the week's page), so the card
-  /// with the week's numbers fits the first screen of a normal phone; else
-  /// the art's own 3:2.
-  final bool band;
 
   @override
   Widget build(BuildContext c) {
@@ -81,12 +76,6 @@ class _WeeklyArt extends StatelessWidget {
                   child: Transform.scale(scale: lean, child: image),
                 );
               },
-            )
-          : band
-          ? SizedBox(
-              width: double.infinity,
-              height: (MediaQuery.sizeOf(c).height * 0.16).clamp(96.0, 180.0),
-              child: image,
             )
           : AspectRatio(aspectRatio: 1.5, child: image),
     );
@@ -485,13 +474,19 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     return AtchaPage(
       onRefresh: () async => refresh(),
       children: [
-        AtchaPageTitle(
-          title: reportId == null
-              ? c.l10n.weeklyTitleThisWeek
-              : c.l10n.weeklyTitlePastWeek,
-          lead: week == null ? null : weekRange(c, week.start),
+        // The week's page: the title and the dates, with the couple of this
+        // week standing beside them.
+        LoveBand(
+          love: pickLove(LoveSpot.week, loveClock()),
+          height: 140,
+          child: AtchaPageTitle(
+            title: reportId == null
+                ? c.l10n.weeklyTitleThisWeek
+                : c.l10n.weeklyTitlePastWeek,
+            lead: week == null ? null : weekRange(c, week.start),
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         if (reportId == null) ...[
           SegmentedControl<_WeekTab>(
             segments: [
@@ -527,8 +522,6 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               builder: (p) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const _WeeklyArt(band: true),
-                  const SizedBox(height: AtchaSpace.lg),
                   _Moments(week),
                   const SizedBox(height: AtchaSpace.lg),
                   WeekRhythm(week),

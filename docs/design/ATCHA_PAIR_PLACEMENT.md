@@ -112,3 +112,16 @@ about other people joining, never about open relationships).
   message or the answers (a heart, never taken back); the reaction menu has the spicy emoji and a +
   for every emoji (a Spicy group in the picker); Sırala rows have a drag handle (and still long-press
   and arrows).
+
+## 9. Build 40: the week, Konuş, big emoji
+
+- **Bu hafta biz**: the Biz card puts the couple of the week beside its sentence
+  (`LoveBand`, `LoveSpot.week`), and the week's page has the couple beside its title
+  instead of the glass-bead band. The Biz page keeps the couple even when the week
+  cannot load.
+- **Konuş**: the newest conversation is a card on the left (`KonusLatest`: who spoke
+  last, what it is about, the last words) and the couple stands on the list on the
+  right; the list carries the rest.
+- **Emoji only**: a message of one to three emoji is drawn large without a bubble
+  (56, 44, 36 pt), as in a messages app (`emojiOnlyCount`).
+- Bond stages and the suggestion: `docs/design/ATCHA_BOND_STAGES.md`.

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/play/presentation/hub/bond_blocks.dart';
 import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
@@ -202,8 +203,8 @@ void main() {
     c.invalidate(entitlementProvider);
     await tester.pump();
     await tester.pump();
-    // Paid: the hero carries the first family and nothing below is locked.
-    expect(find.byType(ExploreHero), findsOneWidget);
+    // Paid: the next-step card leads and nothing below is locked.
+    expect(find.byType(BondHero), findsOneWidget);
     expect(
       tester
           .widgetList<FamilyRow>(find.byType(FamilyRow))

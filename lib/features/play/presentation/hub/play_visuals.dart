@@ -206,11 +206,7 @@ class LockDot extends StatelessWidget {
           color: colors.backgroundPrimary,
           border: Border.all(color: colors.champagne, width: 1.25),
         ),
-        child: Icon(
-          AtchaIcons.lock,
-          size: size * 0.5,
-          color: colors.champagne,
-        ),
+        child: Icon(AtchaIcons.lock, size: size * 0.5, color: colors.champagne),
       ),
     );
   }

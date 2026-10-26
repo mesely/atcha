@@ -98,6 +98,16 @@ enum LoveSpot {
     AtchaLove.lap,
   ]),
 
+  /// "Bu hafta biz": the week of the two of you, together.
+  week([
+    AtchaLove.cheers,
+    AtchaLove.heart,
+    AtchaLove.pinky,
+    AtchaLove.embrace,
+    AtchaLove.lift,
+    AtchaLove.dance,
+  ]),
+
   /// Over a result the two of you got right (or wrongly, together).
   result([
     AtchaLove.lift,

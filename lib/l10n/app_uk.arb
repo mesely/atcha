@@ -1497,5 +1497,21 @@
   "profilePickCharacter": "Або обери персонажа",
   "profileUseCharacter": "Використати персонажа {name}",
   "reactionGroupSpicy": "Гаряче",
-  "reactionMore": "Усі емодзі"
+  "reactionMore": "Усі емодзі",
+  "bondStageCuriosity": "Цікавість",
+  "bondStageCloseness": "Близькість",
+  "bondStageTrust": "Довіра",
+  "bondStageSecureBase": "Безпечна база",
+  "bondStageDeepBond": "Глибокий зв’язок",
+  "bondStageLine": "Етап: {stage}",
+  "bondNextLine": "Ще {n} запитань до етапу «{stage}»",
+  "bondTopicPrompt": "Пізнайте одне одного краще в темі «{topic}»",
+  "bondDeepest": "У цій темі ви на найглибшому етапі",
+  "bondHeroEyebrow": "Ваш наступний крок",
+  "bondPlayNow": "Грати зараз",
+  "bondAnother": "Інша тема",
+  "bondPlaying": "{game} · {n} запитань",
+  "bondKeepGoing": "Продовжуйте",
+  "bondNextTopic": "Далі: {topic}",
+  "bondCoverSemantics": "{topic}, {stage}"
 }

@@ -5534,4 +5534,64 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reactionMore => 'Tüm emojiler';
+
+  @override
+  String get bondStageCuriosity => 'Merak';
+
+  @override
+  String get bondStageCloseness => 'Yakınlık';
+
+  @override
+  String get bondStageTrust => 'Güven';
+
+  @override
+  String get bondStageSecureBase => 'Güvenli üs';
+
+  @override
+  String get bondStageDeepBond => 'Derin bağ';
+
+  @override
+  String bondStageLine(String stage) {
+    return '$stage aşaması';
+  }
+
+  @override
+  String bondNextLine(int n, String stage) {
+    return '$stage aşamasına $n soru kaldı';
+  }
+
+  @override
+  String bondTopicPrompt(String topic) {
+    return '$topic konusunda birbirinizi daha iyi tanıyın';
+  }
+
+  @override
+  String get bondDeepest => 'Bu konuda en derin aşamadasınız';
+
+  @override
+  String get bondHeroEyebrow => 'Sıradaki adım';
+
+  @override
+  String get bondPlayNow => 'Hemen oyna';
+
+  @override
+  String get bondAnother => 'Başka konu öner';
+
+  @override
+  String bondPlaying(String game, int n) {
+    return '$game · $n soru';
+  }
+
+  @override
+  String get bondKeepGoing => 'Devam edin';
+
+  @override
+  String bondNextTopic(String topic) {
+    return 'Sıradaki konu: $topic';
+  }
+
+  @override
+  String bondCoverSemantics(String stage, String topic) {
+    return '$topic, $stage';
+  }
 }

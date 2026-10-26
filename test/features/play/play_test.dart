@@ -2,7 +2,7 @@ import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
 import 'package:atcha/features/play/presentation/hub/play_visuals.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
@@ -267,14 +267,14 @@ void main() {
       tester,
     ) async {
       await pumpPlay(tester, PlayKit(), const PlayScreen());
-      final shown = find.byType(FamilyTile).evaluate().length;
+      final shown = find.byType(FamilyRow).evaluate().length;
       expect(shown, lessThanOrEqualTo(4));
       final more = find.byKey(const ValueKey('explore-all-families'));
       if (more.evaluate().isNotEmpty) {
         await tester.ensureVisible(more);
         await tester.tap(more);
         await tester.pumpAndSettle();
-        expect(find.byType(FamilyTile).evaluate().length, greaterThan(shown));
+        expect(find.byType(FamilyRow).evaluate().length, greaterThan(shown));
       }
     });
 

@@ -3059,3 +3059,15 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
   Sırala has a drag handle.
 - Tests: goldens regenerated; new tests for the scenes, flags, note box, drag-to-rank, keyboard, reactions.
 - iOS build 39 on the iPhone 12 only; no APK until the user locks 1.0.9.
+
+## 1.0.9 (40): bond stages on Keşfet, the week and Konuş with the pair, big emoji (2026-10-27)
+
+- Keşfet: the topics come before the quiz types. First card = a suggested topic with the couple's bond stage there
+  (Merak → Yakınlık → Güven → Güvenli üs → Derin bağ, "Güven aşamasına 5 soru kaldı"), the game it will play and
+  one tap (**Hemen oyna**); a shuffle button; after a round a kindred topic is suggested, also under results
+  (`NextBondCard`). Topic covers show five pips and the stage name. `docs/design/ATCHA_BOND_STAGES.md`.
+- Backend: `topic_bonds()` (migration `20261027000300_v110_topic_bonds`, `tool/v109/verify_bonds.mjs` on PGlite).
+- Bu hafta biz (Biz card and the week's page) and Konuş (newest conversation beside the couple) carry the pair.
+- Chat: one to three emoji are drawn large without a bubble.
+- `tool/deploy/reset_today.sql`: starts today over for one couple (dry run first).
+- iOS build 40 on the iPhone 12 only; no APK until the user locks 1.0.9.

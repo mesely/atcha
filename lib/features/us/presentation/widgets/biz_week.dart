@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/text/tr_case.dart';
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../weekly/week_rhythm.dart';
 import '../../weekly/weekly_data.dart';
@@ -35,8 +36,11 @@ class BizWeek extends ConsumerWidget {
     final async = ref.watch(weeklyOverviewProvider);
     final week = async.value?.current;
     if (week == null) {
-      // A week that cannot load says nothing; pulling the page retries.
-      if (async.hasError && !async.isLoading) return const SizedBox.shrink();
+      // A week that cannot load says nothing (the couple stays); pulling the
+      // page retries.
+      if (async.hasError && !async.isLoading) {
+        return const LoveInterlude(LoveSpot.week);
+      }
       return const Skeleton(child: SkeletonBox(height: 120));
     }
     final colors = context.colors;
@@ -74,18 +78,27 @@ class BizWeek extends ConsumerWidget {
               Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
             ],
           ),
-          if (line != null) ...[
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              line,
-              style: type.question.copyWith(
-                fontSize: 23,
-                height: 1.25,
-                color: colors.textPrimary,
-              ),
-            ),
-          ],
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: AtchaSpace.sm),
+          // What the two of you did, said once, with the couple of this
+          // week standing beside it.
+          LoveBand(
+            love: pickLove(LoveSpot.week, loveClock()),
+            height: 124,
+            child: line == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+                    child: Text(
+                      line,
+                      style: type.question.copyWith(
+                        fontSize: 21,
+                        height: 1.25,
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                  ),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
           WeekRhythm(week, compact: true),
           const SizedBox(height: AtchaSpace.lg),
         ],

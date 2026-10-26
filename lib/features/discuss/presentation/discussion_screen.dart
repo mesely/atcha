@@ -9,6 +9,7 @@ import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../play/presentation/hub/bond_blocks.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/presentation/answer_text.dart';
 import '../../session/presentation/avatar_providers.dart';
@@ -349,6 +350,14 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                       activityId: widget.activityId,
                                       partnerName: partnerName,
                                     ),
+                                  ],
+                                  // A round just opened: the next step is one
+                                  // tap away, in a kindred topic.
+                                  if (summary.gameTypeId != null &&
+                                      summary.packId != null &&
+                                      summary.revealed) ...[
+                                    const SizedBox(height: AtchaSpace.lg),
+                                    NextBondCard(after: summary.packId!),
                                   ],
                                 ],
                                 const SizedBox(height: AtchaSpace.lg),

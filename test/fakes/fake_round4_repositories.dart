@@ -100,6 +100,12 @@ class FakePackCatalogRepository implements PackCatalogRepository {
   PackCatalog catalog;
   AppFailure? failure;
 
+  /// Questions answered together, by pack id.
+  Map<String, int> together = {};
+
+  @override
+  Future<Map<String, int>> bonds() async => together;
+
   @override
   Future<PackCatalog> fetch() async {
     final f = failure;

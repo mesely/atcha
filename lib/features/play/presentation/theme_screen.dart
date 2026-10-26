@@ -13,6 +13,7 @@ import '../../../design/design.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/pack_catalog.dart';
+import 'hub/bond_blocks.dart';
 import 'hub/game_start.dart';
 import 'hub/hub_cards.dart';
 import 'hub/play_visuals.dart';
@@ -177,6 +178,10 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           textAlign: TextAlign.center,
           style: type.callout.copyWith(color: colors.textSecondary),
         ),
+        if (!pack.locked && connected) ...[
+          const SizedBox(height: AtchaSpace.lg),
+          BondSummary(pack: pack),
+        ],
         if (pack.locked) ...[
           const SizedBox(height: AtchaSpace.x2l),
           GlassSurface(

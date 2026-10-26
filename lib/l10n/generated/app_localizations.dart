@@ -9101,6 +9101,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tüm emojiler'**
   String get reactionMore;
+
+  /// No description provided for @bondStageCuriosity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merak'**
+  String get bondStageCuriosity;
+
+  /// No description provided for @bondStageCloseness.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlık'**
+  String get bondStageCloseness;
+
+  /// No description provided for @bondStageTrust.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güven'**
+  String get bondStageTrust;
+
+  /// No description provided for @bondStageSecureBase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenli üs'**
+  String get bondStageSecureBase;
+
+  /// No description provided for @bondStageDeepBond.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derin bağ'**
+  String get bondStageDeepBond;
+
+  /// No description provided for @bondStageLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{stage} aşaması'**
+  String bondStageLine(String stage);
+
+  /// No description provided for @bondNextLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{stage} aşamasına {n} soru kaldı'**
+  String bondNextLine(int n, String stage);
+
+  /// No description provided for @bondTopicPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} konusunda birbirinizi daha iyi tanıyın'**
+  String bondTopicPrompt(String topic);
+
+  /// No description provided for @bondDeepest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuda en derin aşamadasınız'**
+  String get bondDeepest;
+
+  /// No description provided for @bondHeroEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki adım'**
+  String get bondHeroEyebrow;
+
+  /// No description provided for @bondPlayNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hemen oyna'**
+  String get bondPlayNow;
+
+  /// No description provided for @bondAnother.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka konu öner'**
+  String get bondAnother;
+
+  /// No description provided for @bondPlaying.
+  ///
+  /// In tr, this message translates to:
+  /// **'{game} · {n} soru'**
+  String bondPlaying(String game, int n);
+
+  /// No description provided for @bondKeepGoing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam edin'**
+  String get bondKeepGoing;
+
+  /// No description provided for @bondNextTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki konu: {topic}'**
+  String bondNextTopic(String topic);
+
+  /// No description provided for @bondCoverSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic}, {stage}'**
+  String bondCoverSemantics(String stage, String topic);
 }
 
 class _AppLocalizationsDelegate

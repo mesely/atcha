@@ -3505,5 +3505,72 @@
     }
   },
   "reactionGroupSpicy": "Ateşli",
-  "reactionMore": "Tüm emojiler"
+  "reactionMore": "Tüm emojiler",
+  "bondStageCuriosity": "Merak",
+  "bondStageCloseness": "Yakınlık",
+  "bondStageTrust": "Güven",
+  "bondStageSecureBase": "Güvenli üs",
+  "bondStageDeepBond": "Derin bağ",
+  "bondStageLine": "{stage} aşaması",
+  "@bondStageLine": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "bondNextLine": "{stage} aşamasına {n} soru kaldı",
+  "@bondNextLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "bondTopicPrompt": "{topic} konusunda birbirinizi daha iyi tanıyın",
+  "@bondTopicPrompt": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "bondDeepest": "Bu konuda en derin aşamadasınız",
+  "bondHeroEyebrow": "Sıradaki adım",
+  "bondPlayNow": "Hemen oyna",
+  "bondAnother": "Başka konu öner",
+  "bondPlaying": "{game} · {n} soru",
+  "@bondPlaying": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bondKeepGoing": "Devam edin",
+  "bondNextTopic": "Sıradaki konu: {topic}",
+  "@bondNextTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "bondCoverSemantics": "{topic}, {stage}",
+  "@bondCoverSemantics": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      },
+      "topic": {
+        "type": "String"
+      }
+    }
+  }
 }

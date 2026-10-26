@@ -1497,5 +1497,21 @@
   "profilePickCharacter": "O elige un personaje",
   "profileUseCharacter": "Usar el personaje {name}",
   "reactionGroupSpicy": "Picante",
-  "reactionMore": "Todos los emojis"
+  "reactionMore": "Todos los emojis",
+  "bondStageCuriosity": "Curiosidad",
+  "bondStageCloseness": "Cercanía",
+  "bondStageTrust": "Confianza",
+  "bondStageSecureBase": "Base segura",
+  "bondStageDeepBond": "Vínculo profundo",
+  "bondStageLine": "Etapa: {stage}",
+  "bondNextLine": "Faltan {n} preguntas para llegar a {stage}",
+  "bondTopicPrompt": "Conózcanse mejor en {topic}",
+  "bondDeepest": "Están en la etapa más profunda de este tema",
+  "bondHeroEyebrow": "Su próximo paso",
+  "bondPlayNow": "Jugar ya",
+  "bondAnother": "Otro tema",
+  "bondPlaying": "{game} · {n} preguntas",
+  "bondKeepGoing": "Sigan",
+  "bondNextTopic": "Siguiente: {topic}",
+  "bondCoverSemantics": "{topic}, {stage}"
 }

@@ -17,6 +17,15 @@ final packCatalogProvider = FutureProvider.autoDispose<PackCatalog>((
   return ref.watch(packCatalogRepositoryProvider).fetch();
 });
 
+/// Questions of each topic answered together, by pack id (`topic_bonds`):
+/// what the bond stages on the topic covers and the suggestion are made of.
+final topicBondsProvider = FutureProvider.autoDispose<Map<String, int>>((
+  ref,
+) async {
+  ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
+  return ref.watch(packCatalogRepositoryProvider).bonds();
+});
+
 /// The first six, hand-set (Günlük, Derin, Eğlenceli, Flörtöz, Romantik,
 /// İletişim); every other topic follows in the server's order.
 List<ThemePack> leadTopicsFirst(List<ThemePack> all) {

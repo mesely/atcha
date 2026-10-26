@@ -1497,5 +1497,21 @@
   "profilePickCharacter": "Oder wähle eine Figur",
   "profileUseCharacter": "Figur {name} verwenden",
   "reactionGroupSpicy": "Heiß",
-  "reactionMore": "Alle Emojis"
+  "reactionMore": "Alle Emojis",
+  "bondStageCuriosity": "Neugier",
+  "bondStageCloseness": "Nähe",
+  "bondStageTrust": "Vertrauen",
+  "bondStageSecureBase": "Sicherer Hafen",
+  "bondStageDeepBond": "Tiefe Bindung",
+  "bondStageLine": "Stufe: {stage}",
+  "bondNextLine": "Noch {n} Fragen bis {stage}",
+  "bondTopicPrompt": "Lernt euch bei {topic} besser kennen",
+  "bondDeepest": "Ihr seid hier auf der tiefsten Stufe",
+  "bondHeroEyebrow": "Euer nächster Schritt",
+  "bondPlayNow": "Jetzt spielen",
+  "bondAnother": "Anderes Thema",
+  "bondPlaying": "{game} · {n} Fragen",
+  "bondKeepGoing": "Macht weiter",
+  "bondNextTopic": "Als Nächstes: {topic}",
+  "bondCoverSemantics": "{topic}, {stage}"
 }

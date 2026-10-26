@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/realtime/couple_pulse.dart';
 import '../../../../core/time/relative_activity_time.dart';
 import '../../../../design/design.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../../together/data/together_repository.dart';
@@ -31,6 +32,138 @@ final konusPinsProvider = FutureProvider.autoDispose<KonusPins>((ref) async {
   }
 });
 
+/// The line under a conversation's title: the last thing said, or whose turn
+/// it is.
+String konusPreview(
+  AppLocalizations l10n,
+  DiscussionSummary s,
+  String partnerName,
+) {
+  final youDone = s.total > 0 && s.myAnswered >= s.total;
+  final partnerDone = s.total > 0 && s.partnerAnswered >= s.total;
+  final waitingOnYou = s.partnerAnswered > s.myAnswered;
+  final partnerNote = s.item?.partnerNote;
+  String flat(String body) => body.replaceAll(RegExp(r'\s+'), ' ').trim();
+  return switch (s.lastMessage) {
+    final m? =>
+      m.mine
+          ? l10n.konusRowYou(flat(m.body))
+          : l10n.konusRowPartner(partnerName, flat(m.body)),
+    null when waitingOnYou => l10n.todayPartnerWaitingOnYou(partnerName),
+    null when youDone && !partnerDone => l10n.todayRoundWaiting(partnerName),
+    null when (partnerNote ?? '').isNotEmpty => l10n.konusRowPartnerNote(
+      partnerName,
+    ),
+    null => l10n.konusRowNoMessages,
+  };
+}
+
+/// The newest conversation, as a card beside the couple at the top of Konuş:
+/// who spoke last, what it is about, the last words. One tap opens it.
+class KonusLatest extends ConsumerWidget {
+  const KonusLatest({super.key, required this.summary, required this.onOpen});
+
+  final DiscussionSummary summary;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final type = context.type;
+    final s = summary;
+    final session = ref.watch(sessionProvider).value;
+    final partnerName = session?.partner?.firstName ?? l10n.partnerFallbackName;
+    final title = discussionTitle(context, s).title;
+    final preview = konusPreview(l10n, s, partnerName);
+    final at = s.partnerActionAt ?? s.lastMessage?.at ?? s.at ?? s.day;
+    final family = AtchaFamily.fromKey(s.gameTypeId);
+    final accent = family == null ? colors.rose : colors.family(family).ink;
+    final waitingOnYou = s.partnerAnswered > s.myAnswered;
+    final alert = s.unreadCount > 0 || s.unread || waitingOnYou;
+    return AtchaPressable(
+      key: const ValueKey('konus-latest'),
+      onPressed: onOpen,
+      semanticLabel: [
+        discussionCategoryLabel(context, s),
+        title,
+        preview,
+        if (s.unreadCount > 0)
+          l10n.todayUnreadMessages(s.unreadCount)
+        else if (s.unread)
+          l10n.discussUnreadSemantics,
+      ].join(', '),
+      excludeChildSemantics: true,
+      borderRadius: AtchaRadius.lgAll,
+      builder: (context, state) => Container(
+        padding: const EdgeInsets.all(AtchaSpace.md),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.lgAll,
+          color: context.veil(alert ? 0.12 : 0.08),
+          border: Border.all(
+            color: alert ? accent.withValues(alpha: 0.55) : context.veil(0.1),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _ConversationMark(
+              byMe: s.lastMessage?.mine ?? false,
+              name: s.lastMessage?.mine ?? false
+                  ? (session?.me.firstName ?? '')
+                  : partnerName,
+              family: family,
+              alert: alert,
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          discussionCategoryLabel(context, s),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: type.caption.copyWith(color: accent),
+                        ),
+                      ),
+                      if (at != null) ...[
+                        const SizedBox(width: AtchaSpace.xs),
+                        RelativeActivityLabel(at: at),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.subhead.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: AtchaSpace.xxs),
+                  Text(
+                    preview,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: type.footnote.copyWith(color: colors.textSecondary),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// One conversation in Konuş: what started it (the family's look, its
 /// type and its words), the last thing said, the two of you, and what is
 /// new. The context is the point: a chat app does not know any of it.
@@ -56,20 +189,7 @@ class KonusRow extends ConsumerWidget {
     final youDone = s.total > 0 && s.myAnswered >= s.total;
     final partnerDone = s.total > 0 && s.partnerAnswered >= s.total;
     final waitingOnYou = s.partnerAnswered > s.myAnswered;
-    final partnerNote = s.item?.partnerNote;
-    String flat(String body) => body.replaceAll(RegExp(r'\s+'), ' ').trim();
-    final preview = switch (s.lastMessage) {
-      final m? =>
-        m.mine
-            ? l10n.konusRowYou(flat(m.body))
-            : l10n.konusRowPartner(partnerName, flat(m.body)),
-      null when waitingOnYou => l10n.todayPartnerWaitingOnYou(partnerName),
-      null when youDone && !partnerDone => l10n.todayRoundWaiting(partnerName),
-      null when (partnerNote ?? '').isNotEmpty => l10n.konusRowPartnerNote(
-        partnerName,
-      ),
-      null => l10n.konusRowNoMessages,
-    };
+    final preview = konusPreview(l10n, s, partnerName);
     final unread = s.unreadCount;
     final hasUnread = unread > 0 || s.unread;
     return InboxRow(

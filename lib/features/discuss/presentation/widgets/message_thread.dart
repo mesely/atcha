@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../domain/discussion.dart';
+import '../../domain/emoji_only.dart';
 
 /// The two of you talking: chronological bubbles (yours on the right in
 /// ivory, your partner's on the left in blush with their circle), a time
@@ -401,42 +402,65 @@ class _BubbleState extends State<_Bubble> {
     final maxWidth = MediaQuery.sizeOf(context).width * 0.74;
     final ink = mine ? colors.onBubbleMine : colors.onBubblePartner;
 
-    final bubble = Container(
-      constraints: BoxConstraints(maxWidth: maxWidth),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.md,
-        vertical: AtchaSpace.sm + 1,
-      ),
-      decoration: BoxDecoration(
-        color: mine ? colors.bubbleMine : colors.bubblePartner,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(18),
-          topRight: const Radius.circular(18),
-          bottomLeft: Radius.circular(mine || !widget.showTime ? 18 : 6),
-          bottomRight: Radius.circular(mine && widget.showTime ? 6 : 18),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (widget.message.replyTo case final quote?)
-            _Quote(
-              name: widget.quoteName ?? '',
-              ink: ink,
-              text: quote.body.isEmpty && quote.hasPhoto
-                  ? l10n.discussQuotedPhoto
-                  : quote.body,
+    // One to three emoji and nothing else: large, without a bubble.
+    final emojiCount = widget.message.replyTo == null
+        ? emojiOnlyCount(widget.message.body)
+        : null;
+    final bubble = emojiCount != null
+        ? Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AtchaSpace.xs,
+              vertical: AtchaSpace.xxs,
             ),
-          Text(
-            widget.message.body,
-            style: type.body.copyWith(
-              color: ink.withValues(alpha: sending ? 0.7 : 1),
+            child: Opacity(
+              opacity: sending ? 0.7 : 1,
+              child: Text(
+                widget.message.body.trim(),
+                key: const ValueKey('big-emoji'),
+                style: TextStyle(
+                  fontSize: emojiOnlySize(emojiCount),
+                  height: 1.15,
+                ),
+                textScaler: TextScaler.noScaling,
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+          )
+        : Container(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AtchaSpace.md,
+              vertical: AtchaSpace.sm + 1,
+            ),
+            decoration: BoxDecoration(
+              color: mine ? colors.bubbleMine : colors.bubblePartner,
+              borderRadius: BorderRadius.only(
+                topLeft: const Radius.circular(18),
+                topRight: const Radius.circular(18),
+                bottomLeft: Radius.circular(mine || !widget.showTime ? 18 : 6),
+                bottomRight: Radius.circular(mine && widget.showTime ? 6 : 18),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.message.replyTo case final quote?)
+                  _Quote(
+                    name: widget.quoteName ?? '',
+                    ink: ink,
+                    text: quote.body.isEmpty && quote.hasPhoto
+                        ? l10n.discussQuotedPhoto
+                        : quote.body,
+                  ),
+                Text(
+                  widget.message.body,
+                  style: type.body.copyWith(
+                    color: ink.withValues(alpha: sending ? 0.7 : 1),
+                  ),
+                ),
+              ],
+            ),
+          );
 
     final meta = Padding(
       padding: const EdgeInsets.only(top: AtchaSpace.xs),

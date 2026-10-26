@@ -173,9 +173,7 @@ class _DateRow extends StatelessWidget {
                       ),
                       Text(
                         '${next.day}',
-                        style: type.title3.copyWith(
-                          color: colors.textPrimary,
-                        ),
+                        style: type.title3.copyWith(color: colors.textPrimary),
                       ),
                     ],
                   ),

@@ -5697,4 +5697,64 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reactionMore => 'Todos los emojis';
+
+  @override
+  String get bondStageCuriosity => 'Curiosidad';
+
+  @override
+  String get bondStageCloseness => 'Cercanía';
+
+  @override
+  String get bondStageTrust => 'Confianza';
+
+  @override
+  String get bondStageSecureBase => 'Base segura';
+
+  @override
+  String get bondStageDeepBond => 'Vínculo profundo';
+
+  @override
+  String bondStageLine(String stage) {
+    return 'Etapa: $stage';
+  }
+
+  @override
+  String bondNextLine(int n, String stage) {
+    return 'Faltan $n preguntas para llegar a $stage';
+  }
+
+  @override
+  String bondTopicPrompt(String topic) {
+    return 'Conózcanse mejor en $topic';
+  }
+
+  @override
+  String get bondDeepest => 'Están en la etapa más profunda de este tema';
+
+  @override
+  String get bondHeroEyebrow => 'Su próximo paso';
+
+  @override
+  String get bondPlayNow => 'Jugar ya';
+
+  @override
+  String get bondAnother => 'Otro tema';
+
+  @override
+  String bondPlaying(String game, int n) {
+    return '$game · $n preguntas';
+  }
+
+  @override
+  String get bondKeepGoing => 'Sigan';
+
+  @override
+  String bondNextTopic(String topic) {
+    return 'Siguiente: $topic';
+  }
+
+  @override
+  String bondCoverSemantics(String stage, String topic) {
+    return '$topic, $stage';
+  }
 }

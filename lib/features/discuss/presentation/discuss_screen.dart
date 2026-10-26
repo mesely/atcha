@@ -128,9 +128,19 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
           ),
         ),
         const SizedBox(height: AtchaSpace.sm),
-        // The couple stands on the first conversation, close to the title.
-        if (history.value?.rows.isNotEmpty ?? false)
-          LoveBand(love: pickLove(LoveSpot.discuss, loveClock()), height: 124),
+        // The newest conversation on the left, the couple standing on the
+        // list on the right.
+        if (history.value?.rows case final rows? when rows.isNotEmpty)
+          LoveBand(
+            love: pickLove(LoveSpot.discuss, loveClock()),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+              child: KonusLatest(
+                summary: rows.first,
+                onOpen: () => context.push(Routes.discussion(rows.first.id)),
+              ),
+            ),
+          ),
       ],
     );
 
@@ -156,17 +166,22 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            art: const LoveScene(LoveSpot.discussEnd, height: 150, settle: false),
+            art: const LoveScene(
+              LoveSpot.discussEnd,
+              height: 150,
+              settle: false,
+            ),
           ),
         ),
       ];
     } else {
       slivers = [
+        // The newest one sits beside the couple above; the rest follow.
         SliverList.builder(
-          itemCount: data.rows.length,
+          itemCount: data.rows.length - 1,
           itemBuilder: (context, i) => KonusRow(
-            summary: data.rows[i],
-            onOpen: () => context.push(Routes.discussion(data.rows[i].id)),
+            summary: data.rows[i + 1],
+            onOpen: () => context.push(Routes.discussion(data.rows[i + 1].id)),
           ),
         ),
         if (data.loadingMore || data.moreError != null)

@@ -1539,5 +1539,21 @@
   "profilePickCharacter": "Or pick a character",
   "profileUseCharacter": "Use the {name} character",
   "reactionGroupSpicy": "Spicy",
-  "reactionMore": "All emoji"
+  "reactionMore": "All emoji",
+  "bondStageCuriosity": "Curiosity",
+  "bondStageCloseness": "Closeness",
+  "bondStageTrust": "Trust",
+  "bondStageSecureBase": "Secure base",
+  "bondStageDeepBond": "Deep bond",
+  "bondStageLine": "{stage} stage",
+  "bondNextLine": "{n} more questions to reach {stage}",
+  "bondTopicPrompt": "Get to know each other better in {topic}",
+  "bondDeepest": "You are at the deepest stage here",
+  "bondHeroEyebrow": "Your next step",
+  "bondPlayNow": "Play now",
+  "bondAnother": "Suggest another topic",
+  "bondPlaying": "{game} · {n} questions",
+  "bondKeepGoing": "Keep going",
+  "bondNextTopic": "Next up: {topic}",
+  "bondCoverSemantics": "{topic}, {stage}"
 }

@@ -6,7 +6,9 @@ import '../../../../design/design.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../domain/pack_catalog.dart';
 import '../../domain/play_catalog.dart';
+import '../../domain/topic_bond.dart';
 import '../play_format.dart';
+import 'bond_blocks.dart';
 import 'play_visuals.dart';
 
 /// The hero of Keşfet: one recommendation on warm paper, with a cast member
@@ -185,9 +187,13 @@ class CategoryRail extends StatelessWidget {
     required this.packs,
     required this.onSelected,
     required this.side,
+    this.bonds = const {},
   });
 
   final List<ThemePack> packs;
+
+  /// Questions answered together, by pack: each cover shows its bond stage.
+  final Map<String, int> bonds;
   final ValueChanged<ThemePack> onSelected;
   final double side;
 
@@ -197,7 +203,7 @@ class CategoryRail extends StatelessWidget {
     final colors = context.colors;
     final growth = MediaQuery.textScalerOf(context).scale(13) / 13;
     return SizedBox(
-      height: 76 + AtchaSpace.sm + 36 * growth.clamp(1.0, 2.0),
+      height: 76 + AtchaSpace.sm + 36 * growth.clamp(1.0, 2.0) + 30,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: side),
@@ -206,10 +212,15 @@ class CategoryRail extends StatelessWidget {
         itemBuilder: (context, i) {
           final pack = packs[i];
           final title = localized(context, pack.title);
+          final bond = TopicBond(
+            together: bonds[pack.id] ?? 0,
+            total: pack.questionCount,
+          );
+          final stage = bondStageName(context.l10n, bond.stage);
           return AtchaPressable(
             onPressed: () => onSelected(pack),
             semanticLabel: [
-              title,
+              context.l10n.bondCoverSemantics(title, stage),
               if (pack.locked) context.l10n.playLockedPremium,
             ].join(', '),
             excludeChildSemantics: true,
@@ -236,6 +247,24 @@ class CategoryRail extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+                  if (!pack.locked) ...[
+                    const SizedBox(height: AtchaSpace.xs),
+                    BondPips(
+                      bond: bond,
+                      color: colors.hue(AtchaHue.talk).ink,
+                      size: 5,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      stage,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: type.caption.copyWith(
+                        color: colors.textTertiary,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
