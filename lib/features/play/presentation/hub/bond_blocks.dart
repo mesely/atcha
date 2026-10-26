@@ -34,14 +34,14 @@ String bondNextText(AppLocalizations l10n, TopicBond bond) {
   return l10n.bondNextLine(bond.remaining, bondStageName(l10n, next));
 }
 
-/// Five pips, one per stage: the ones you have reached are lit, the one you
-/// are on is half-way by how close the next stage is.
-class BondPips extends StatelessWidget {
-  const BondPips({
+/// Five stars, one per stage: the ones you have reached are lit (a topic you
+/// have only begun has one), and the next one fills as it gets closer.
+class BondStars extends StatelessWidget {
+  const BondStars({
     super.key,
     required this.bond,
     required this.color,
-    this.size = 6,
+    this.size = 14,
     this.onPaper = false,
   });
 
@@ -53,27 +53,25 @@ class BondPips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final off = (onPaper ? context.colors.onPaper : context.colors.textPrimary)
-        .withValues(alpha: 0.2);
+        .withValues(alpha: 0.28);
     final reached = bond.stage.index;
     return ExcludeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < BondStage.values.length; i++) ...[
-            if (i > 0) SizedBox(width: size * 0.7),
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
+          for (var i = 0; i < BondStage.values.length; i++)
+            Padding(
+              padding: EdgeInsets.only(left: i == 0 ? 0 : size * 0.12),
+              child: Icon(
+                i <= reached ? AtchaIcons.starFill : AtchaIcons.star,
+                size: size,
                 color: i <= reached
                     ? color
                     : i == reached + 1
-                    ? Color.lerp(off, color, bond.progress * 0.8)
+                    ? Color.lerp(off, color, bond.progress * 0.85)
                     : off,
               ),
             ),
-          ],
         ],
       ),
     );
@@ -200,7 +198,7 @@ class _BondHeroState extends ConsumerState<BondHero> {
                           const SizedBox(height: AtchaSpace.xs),
                           Row(
                             children: [
-                              BondPips(
+                              BondStars(
                                 bond: suggestion.bond,
                                 color: tone.deepInk,
                                 onPaper: true,
@@ -405,7 +403,7 @@ class BondSummary extends ConsumerWidget {
     return Column(
       key: const ValueKey('bond-summary'),
       children: [
-        BondPips(bond: bond, color: colors.hue(AtchaHue.talk).ink, size: 8),
+        BondStars(bond: bond, color: colors.hue(AtchaHue.talk).ink, size: 20),
         const SizedBox(height: AtchaSpace.sm),
         Text(
           l10n.bondStageLine(bondStageName(l10n, bond.stage)),

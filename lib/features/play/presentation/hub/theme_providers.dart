@@ -4,6 +4,7 @@ import '../../../premium/data/entitlement_repository.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../data/pack_catalog_repository.dart';
 import '../../domain/pack_catalog.dart';
+import '../../domain/topic_bond.dart';
 
 /// The theme catalog (`pack_catalog`). Re-read when the couple, its flirty
 /// consent or its premium state changes, so a purchase or a mutual opt-in
@@ -41,4 +42,23 @@ List<ThemePack> leadTopicsFirst(List<ThemePack> all) {
     for (final id in lead) ...all.where((p) => p.id == id),
     ...all.where((p) => !lead.contains(p.id)),
   ];
+}
+
+/// Topics with the most stars first (the bond stage, then the questions
+/// answered together); topics with the same stars keep their given order.
+List<ThemePack> sortedByStars(
+  List<ThemePack> packs,
+  Map<String, int> together,
+) {
+  int stage(ThemePack p) => TopicBond(
+    together: together[p.id] ?? 0,
+    total: p.questionCount,
+  ).stage.index;
+  final order = {for (final (i, p) in packs.indexed) p.id: i};
+  return [...packs]..sort((a, b) {
+    final byStage = stage(b).compareTo(stage(a));
+    if (byStage != 0) return byStage;
+    final byTogether = (together[b.id] ?? 0).compareTo(together[a.id] ?? 0);
+    return byTogether != 0 ? byTogether : order[a.id]!.compareTo(order[b.id]!);
+  });
 }

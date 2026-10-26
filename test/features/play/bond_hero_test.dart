@@ -1,5 +1,10 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/data/pack_catalog_repository.dart';
+import 'package:atcha/features/play/domain/pack_catalog.dart';
+import 'package:atcha/features/play/domain/topic_bond.dart';
 import 'package:atcha/features/play/presentation/hub/bond_blocks.dart';
+import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -57,5 +62,35 @@ void main() {
     }
     expect(find.byKey(const ValueKey('bond-play')), findsOneWidget);
     expect(kit.play.started, isEmpty);
+  });
+
+  testWidgets('a topic card shows its stars and its stage', (tester) async {
+    final pack = ThemePack.fromJson({
+      'id': 'romantik',
+      'title': {'tr': 'Romantik'},
+      'description': {'tr': ''},
+      'tone': 'light',
+      'is_premium': false,
+      'locked': false,
+      'question_count': 146,
+      'guide_count': 0,
+      'games': <Object?>[],
+    });
+    await pumpScreen(
+      tester,
+      Scaffold(
+        body: Center(
+          child: ThemeCard(
+            pack: pack,
+            bond: const TopicBond(together: 17, total: 146),
+            onPressed: () {},
+          ),
+        ),
+      ),
+    );
+    // Trust: three stars lit, two outlined.
+    expect(find.byIcon(AtchaIcons.starFill), findsNWidgets(3));
+    expect(find.byIcon(AtchaIcons.star), findsNWidgets(2));
+    expect(find.text('Güven'), findsOneWidget);
   });
 }

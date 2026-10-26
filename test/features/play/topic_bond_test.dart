@@ -1,5 +1,6 @@
 import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/domain/topic_bond.dart';
+import 'package:atcha/features/play/presentation/hub/theme_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ThemePack _pack(
@@ -144,6 +145,23 @@ void main() {
           now: noon,
         ),
         isNull,
+      );
+    });
+  });
+
+  group('the topics page order', () {
+    final packs = [_pack('a'), _pack('b'), _pack('c'), _pack('d')];
+
+    test('most stars first, then most answered, then the given order', () {
+      final order = sortedByStars(packs, const {'b': 20, 'c': 7, 'd': 9});
+      // b: trust (3 stars... stage 2), c and d: closeness, d has more.
+      expect([for (final p in order) p.id], ['b', 'd', 'c', 'a']);
+    });
+
+    test('nothing answered keeps the given order', () {
+      expect(
+        [for (final p in sortedByStars(packs, const {})) p.id],
+        ['a', 'b', 'c', 'd'],
       );
     });
   });

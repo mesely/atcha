@@ -3071,3 +3071,9 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Chat: one to three emoji are drawn large without a bubble.
 - `tool/deploy/reset_today.sql`: starts today over for one couple (dry run first).
 - iOS build 40 on the iPhone 12 only; no APK until the user locks 1.0.9.
+
+## 1.0.9 (41): stars on the topics (2026-10-27)
+
+- Bond stages are five stars (a topic you have begun has one) on the Keşfet cover, the card, the topic page and
+  the full topics page, where the topics are sorted by stars (stage, then questions answered together).
+- iOS build 41 on the iPhone 12 only; no APK until the user locks 1.0.9.

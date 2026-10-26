@@ -249,10 +249,10 @@ class CategoryRail extends StatelessWidget {
                   ),
                   if (!pack.locked) ...[
                     const SizedBox(height: AtchaSpace.xs),
-                    BondPips(
+                    BondStars(
                       bond: bond,
                       color: colors.hue(AtchaHue.talk).ink,
-                      size: 5,
+                      size: 12,
                     ),
                     const SizedBox(height: 3),
                     Text(

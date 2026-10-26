@@ -6,23 +6,29 @@ import '../../../guides/domain/guide.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../domain/pack_catalog.dart';
 import '../../domain/play_catalog.dart';
+import '../../domain/topic_bond.dart';
 import '../play_format.dart';
+import 'bond_blocks.dart';
 import 'play_visuals.dart';
 
 /// A topic as the pair does it: its round medallion in the topic's hue and
-/// the title underneath (bare type, no box). No counts: a topic is a mood to
-/// pick, not a quantity.
+/// the title underneath (bare type, no box), and, once there is a [bond], the
+/// five stars of the couple's stage in it.
 class ThemeCard extends StatelessWidget {
   const ThemeCard({
     super.key,
     required this.pack,
     required this.onPressed,
     this.medalSize = 88,
+    this.bond,
   });
 
   final ThemePack pack;
   final VoidCallback onPressed;
   final double medalSize;
+
+  /// The couple's bond in this topic: its stars and stage show under the name.
+  final TopicBond? bond;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +39,10 @@ class ThemeCard extends StatelessWidget {
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
-        title,
+        if (bond != null && !pack.locked)
+          l10n.bondCoverSemantics(title, bondStageName(l10n, bond!.stage))
+        else
+          title,
         if (pack.locked) l10n.playLockedPremium,
       ].join(', '),
       excludeChildSemantics: true,
@@ -61,6 +70,24 @@ class ThemeCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+          if (bond != null && !pack.locked) ...[
+            const SizedBox(height: AtchaSpace.xs),
+            BondStars(
+              bond: bond!,
+              color: colors.hue(AtchaHue.talk).ink,
+              size: 13,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              bondStageName(l10n, bond!.stage),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: type.caption.copyWith(
+                color: colors.textTertiary,
+                fontSize: 11,
+              ),
+            ),
+          ],
         ],
       ),
     );
