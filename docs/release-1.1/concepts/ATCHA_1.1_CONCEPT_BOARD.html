@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atcha 1.1 — Concept board (NOT IMPLEMENTED)</title>
+<style>
+  /* Tokens mirror lib/design/tokens.dart (Bordo theme). Documentation only; not shipped. */
+  :root{
+    --w950:#270914;--w900:#360B1A;--w850:#420F21;--w800:#4F1329;--w700:#661B37;--w600:#88254A;--w500:#B4345A;
+    --top:#45102A;--bot:#2F0B19;--ivory:#FFF8F2;--t2:#EED6DB;--t3:#C9A6B1;--rose:#E5B8C0;--roseDeep:#A3325A;
+    --champ:#E4C9A9;--paper:#F5DDE3;--onPaper:#2E0A19;--deep:#7A2042;--cream:#F3EADC;--creamInk:#6B4A33;
+    --daily:#F5DDE3;--play:#F8DCD2;--deepP:#E9DFF4;--mem:#F3EADC;--journey:#DFEDE1;--talk:#F8DAE5;--shared:#F2E5CE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EFE9E4;color:#2E0A19;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .serif{font-family:Fraunces,"Iowan Old Style",Georgia,"Times New Roman",serif}
+  header{padding:28px 32px;background:#2E0A19;color:#FFF8F2}
+  header h1{margin:0 0 6px;font-size:24px}
+  header p{margin:0;color:#EED6DB;max-width:900px}
+  .tag{display:inline-block;background:#B4345A;color:#FFF8F2;font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;padding:5px 9px;border-radius:999px}
+  main{padding:28px 32px;max-width:1500px;margin:0 auto}
+  h2{margin:36px 0 6px;font-size:19px}
+  .sub{margin:0 0 16px;color:#6B4A33;max-width:900px}
+  .row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+  .frame{position:relative;border-radius:26px;overflow:hidden;color:var(--ivory);
+         background:linear-gradient(180deg,var(--top),var(--bot));box-shadow:0 8px 28px rgba(46,10,25,.25)}
+  .phone{width:340px;min-height:640px}
+  .ribbon{background:var(--w500);color:var(--ivory);text-align:center;font:600 10px/1 Inter,sans-serif;letter-spacing:.05em;padding:5px 0}
+  .pad{padding:18px 20px}
+  .cap{font-size:12px;color:#6B4A33;margin:8px 4px 0;max-width:340px}
+  .t2{color:var(--t2)}.t3{color:var(--t3)}.small{font-size:12px}.xs{font-size:11px}
+  .card{border-radius:20px;padding:14px 16px;background:rgba(255,248,242,.07)}
+  .paper{background:var(--paper);color:var(--onPaper)}
+  .btn{display:block;text-align:center;border-radius:26px;padding:13px;font-weight:600;background:linear-gradient(180deg,#FFF3EF,#F6D2D9);color:var(--w900)}
+  .ghost{border:1px solid var(--t3);background:none;color:var(--ivory)}
+  .chip{display:inline-block;border-radius:999px;padding:7px 12px;font-size:12px;background:rgba(255,248,242,.1);margin:3px 4px 3px 0}
+  .face{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font:600 12px Inter;background:var(--ivory);color:var(--w900)}
+  .face.r{background:none;border:1.5px solid var(--rose);color:var(--rose);margin-left:-8px}
+  .postcard{width:520px;height:340px;border-radius:22px;background:var(--cream);color:var(--creamInk);overflow:hidden;box-shadow:0 8px 24px rgba(46,10,25,.18);position:relative}
+  .postcard .art{height:230px;background:linear-gradient(180deg,#7A2042,#2F0B19);display:grid;place-items:center;text-align:center;color:var(--champ)}
+  .postcard .band{display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+  .postcard h3{margin:0;font-size:34px;color:var(--creamInk);font-weight:400}
+  .deck{position:relative;height:200px}
+  .deck .c{position:absolute;width:230px;height:140px;border-radius:14px;border:1px solid var(--creamInk);padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:var(--creamInk)}
+  .line{position:relative;height:26px}
+  .line .tr{position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(201,166,177,.6)}
+  .dot{position:absolute;top:3px;width:20px;height:20px;border-radius:50%}
+  .dot.me{background:var(--ivory)} .dot.pa{border:2.5px solid var(--rose)}
+  .bridge{position:absolute;top:12px;height:2px;border-top:2px dotted var(--champ)}
+  table{border-collapse:collapse;font-size:13px;background:#fff}
+  td,th{border:1px solid #d9c9bf;padding:7px 10px;text-align:left}
+  th{background:#F3EADC}
+  .hue{display:inline-block;width:110px;height:56px;border-radius:12px;margin:0 8px 8px 0;padding:8px;font-size:11px;color:#2E0A19}
+  footer{padding:24px 32px;color:#6B4A33;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">CONCEPT — NOT IMPLEMENTED</span>
+  <h1>Atcha 1.1 — concept board</h1>
+  <p>Static mock-ups for product-manager review, drawn with the app's real tokens (<code>lib/design/tokens.dart</code>). They stand in for the Figma frames that could not be built after the Figma Starter plan's tool-call limit was reached (the monthly-review frames M1–M11 <em>are</em> in Figma). Nothing here exists in the app. Art areas are placeholders: the pair (Hilo &amp; Selo) would be authored art.</p>
+</header>
+<main>
+
+<h2>K · Kartpostal — the monthly keepsake <span class="tag">CONCEPT</span></h2>
+<p class="sub">A postcard from us to us: only their own words, only what each person ticked <em>Kartpostala eklensin</em>, seasonal authored art, no score, no count, no streak. Built from the words they wrote <em>at the time</em>.</p>
+<div class="row">
+  <div><div class="postcard">
+    <div class="ribbon" style="background:#B4345A;color:#FFF8F2;position:absolute;left:0;right:0;top:0;z-index:2">CONCEPT — NOT IMPLEMENTED</div>
+    <div class="art" style="padding-top:22px"><div><div class="xs" style="letter-spacing:.06em">HILO &amp; SELO · ART PLACEHOLDER</div><div class="serif" style="font-size:22px;color:#FFF8F2;margin-top:6px">Kasım — iki fincan, yağmurlu pencere</div><div class="xs" style="margin-top:6px;color:#C9A6B1">chosen by calendar month and season, never by outcome</div></div></div>
+    <div class="band"><h3 class="serif">Kasım</h3><b>5. ay</b></div>
+  </div><div class="cap">K1 · front</div></div>
+
+  <div><div class="postcard" style="padding:0">
+    <div class="ribbon" style="background:#B4345A;color:#FFF8F2">CONCEPT — NOT IMPLEMENTED</div>
+    <div style="padding:20px 26px">
+      <div style="display:flex;justify-content:space-between;font-weight:600"><span>Kasım · 5. ay</span><span class="small" style="font-weight:400">2026</span></div>
+      <div class="serif" style="display:flex;gap:44px;margin:14px 0"><span style="font-size:44px;color:#7A2042">Yoğun</span><span style="font-size:44px">Tatlı</span></div>
+      <div class="small" style="font-weight:600">Konuştuğunuz: Ortak sorumluluklar</div>
+      <div style="border:1px solid #6B4A33;border-radius:12px;padding:10px 12px;margin:10px 0"><div class="xs" style="font-weight:600">SÖZ</div><div class="serif" style="font-size:14px;color:#2E0A19">Pazar akşamı 10 dakikalık hafta planı · Cumartesi sabahı telefonsuz kahve</div></div>
+      <div class="serif small">“Fark etmemişim; artık fark edeceğim.” — Kerem</div>
+      <div class="xs" style="opacity:.7;margin-top:6px">Defne’nin satırı kendi isteğiyle eklenmedi.</div>
+    </div>
+  </div><div class="cap">K2 · back (consented lines only)</div></div>
+
+  <div><div class="postcard" style="width:420px">
+    <div class="ribbon" style="background:#B4345A;color:#FFF8F2">CONCEPT — NOT IMPLEMENTED</div>
+    <div style="height:300px;display:grid;place-items:center;text-align:center"><div>
+      <div class="serif" style="font-size:54px;color:#7A2042">Kasım</div><div class="small" style="font-weight:600">5. ay</div>
+      <div style="width:80px;height:2px;background:#6B4A33;opacity:.5;margin:14px auto"></div>
+      <div class="serif" style="font-size:28px;color:#2E0A19">Yoğun &nbsp;·&nbsp; Tatlı</div>
+      <div class="small" style="margin-top:10px">Söz: pazar akşamı hafta planı</div>
+    </div></div>
+  </div><div class="cap">K3 · typographic v0 (ships first; no art needed)</div></div>
+</div>
+
+<h2>B · Biz — a story, not a list <span class="tag">CONCEPT</span></h2>
+<p class="sub">Names and day count → the month's postcard → <b>Kartpostallarımız</b> deck (no empty slots) → Yaklaşan → links. The monthly hearts card leaves the week page.</p>
+<div class="row">
+  <div><div class="frame phone"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div class="serif" style="font-size:30px">Defne &amp; Kerem</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px"><div><span class="face">D</span><span class="face r">K</span></div><div style="text-align:right"><div class="serif" style="font-size:44px;line-height:1">152</div><div class="small t2">gündür birlikte</div></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="serif" style="font-size:22px">Kartpostallarımız</div><span class="small" style="color:var(--champ)">Tümü ›</span></div>
+    <div class="deck" style="margin-top:8px">
+      <div class="c" style="left:0;top:20px;background:#EEDFC9;transform:rotate(-3deg)"><b class="small">Eylül · 3. ay</b><span class="serif" style="font-size:19px;color:#7A2042">Yeni · Heyecanlı</span></div>
+      <div class="c" style="left:34px;top:34px;background:#F3EADC;transform:rotate(-1deg)"><b class="small">Ekim · 4. ay</b><span class="serif" style="font-size:19px;color:#7A2042">Hareketli · Sakin</span></div>
+      <div class="c" style="left:68px;top:48px;background:#F8EEDB;transform:rotate(2deg)"><b class="small">Kasım · 5. ay</b><span class="serif" style="font-size:19px;color:#7A2042">Yoğun · Tatlı</span></div>
+    </div>
+    <div class="xs t3">Bir ay atlanırsa deste boşluk bırakmaz.</div>
+    <div style="margin-top:12px"><b class="small">Yaklaşan</b>
+      <div class="card" style="margin-top:6px;display:flex;gap:12px;align-items:center"><span class="chip" style="margin:0">KAS 3</span><span>Kerem’in doğum günü · 10 gün sonra</span></div></div>
+  </div></div><div class="cap">B1 · Biz</div></div>
+
+  <div><div class="frame" style="width:520px"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad" style="background:#F3EADC;color:#2E0A19">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="serif" style="font-size:30px;color:#7A2042">Bizim yılımız · 2026</div><span class="small" style="border:1px solid #E4C9A9;border-radius:14px;padding:6px 10px;background:rgba(228,201,169,.3)">Atcha+ · PDF olarak al</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0">
+      <div style="width:140px;height:84px;border:1px solid #6B4A33;border-radius:10px;padding:8px;background:#F8EEDB;display:flex;flex-direction:column;justify-content:space-between"><b class="xs">Haz</b><span class="serif" style="color:#7A2042;font-size:18px">Yeni</span></div>
+      <div style="width:140px;height:84px;border:1px solid #6B4A33;border-radius:10px;padding:8px;background:#EEDFC9;display:flex;flex-direction:column;justify-content:space-between"><b class="xs">Tem</b><span class="serif" style="color:#7A2042;font-size:18px">Yazlık</span></div>
+      <div style="width:140px;height:84px;border:1px solid #6B4A33;border-radius:10px;padding:8px;background:#F8EEDB;display:flex;flex-direction:column;justify-content:space-between"><b class="xs">Ağu</b><span class="serif" style="color:#7A2042;font-size:18px">Uzak</span></div>
+    </div>
+    <div style="background:#F8EEDB;border-radius:14px;padding:14px"><div class="xs" style="font-weight:600;color:#6B4A33">MEKTUP · kendi sözlerinizden, sizin onayınızla</div><div class="serif" style="margin-top:6px">Bu yıl bir kelimeyle “Yoğun”, bir kelimeyle “Tatlı” oldunuz. Pazar akşamları hafta planını, cumartesi sabahları telefonsuz kahveyi söz verdiniz…</div></div>
+    <div class="small" style="margin-top:10px;color:#6B4A33">Skor, sıralama, “en iyi ay” ya da karşılaştırma yoktur. Yalnızca olanlar.</div>
+  </div></div><div class="cap" style="max-width:520px">B2 · Bizim yılımız as a year of cards + a letter (export/print in Atcha+; the history itself stays free)</div></div>
+</div>
+
+<h2>R · Keşfet and the recommender <span class="tag">CONCEPT</span></h2>
+<p class="sub">One hero with a slate of three (comfort / standard / stretch) and a visible reason; hue per area on rows and papers (existing <code>AtchaHue</code>), always with a word.</p>
+<div class="row">
+  <div><div class="frame phone"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div class="serif" style="font-size:30px">Keşfet</div>
+    <div class="serif" style="font-size:20px;margin:10px 0 8px">Bu akşam ne dersiniz?</div>
+    <div class="card paper" style="margin-bottom:10px"><div class="xs" style="font-weight:600;color:#7A2042">HAFİF · Anılar</div><div class="serif" style="font-size:17px">Birlikte yaptığınız ilk yolculuk neydi?</div><div class="xs" style="color:#7A2042;margin-top:4px">İkiniz Anılar’ı seçtiniz.</div></div>
+    <div class="card" style="background:var(--talk);color:#2E0A19;margin-bottom:10px;outline:2px solid #A3325A"><div class="xs" style="font-weight:600;color:#A3325A">TAM SİZE GÖRE · Takdir &amp; Minnet</div><div class="serif" style="font-size:17px">Bu hafta yaptığım hangi küçük şey gününü kolaylaştırdı?</div><div class="xs" style="color:#A3325A;margin-top:4px">Son haftalarda minnet konusuna az uğradınız.</div></div>
+    <div class="card" style="background:var(--deepP);color:#2E0A19;margin-bottom:10px"><div class="xs" style="font-weight:600;color:#5B3A83">BİRAZ DERİN · İletişim</div><div class="serif" style="font-size:17px">Bir tartışmadan sonra yeniden konuşmaya hazır olduğunu nasıl belli edersin?</div><div class="xs" style="color:#5B3A83;margin-top:4px">Biraz daha derin — istemezseniz geçin.</div></div>
+    <div class="small t2" style="display:flex;justify-content:space-between"><span>ⓘ Neden bu?</span><span>Daha az göster</span></div>
+    <div style="margin-top:14px"><div class="chip" style="background:var(--daily);color:#2E0A19">Günlük</div><div class="chip" style="background:var(--play);color:#2E0A19">Eğlence</div><div class="chip" style="background:var(--deepP);color:#2E0A19">Derin</div><div class="chip" style="background:var(--talk);color:#2E0A19">Konuşma</div><div class="chip" style="background:var(--mem);color:#2E0A19">Anılar</div><div class="chip" style="background:var(--journey);color:#2E0A19">Gelişim</div><div class="chip" style="background:var(--shared);color:#2E0A19">Birlikte</div></div>
+  </div></div><div class="cap">R1 · slate of three with reason lines (illustrative content)</div></div>
+
+  <div><div class="frame phone"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div style="display:flex;justify-content:space-between"><b>Neden bu?</b><span class="t3">✕</span></div>
+    <p class="t2 small">Bunu önerdik çünkü:</p>
+    <div class="card" style="margin-bottom:8px">✓ İkiniz <b>Anılar</b> konusunu seçtiniz.</div>
+    <div class="card" style="margin-bottom:8px">✓ Son iki soruyu birlikte cevapladınız.</div>
+    <div class="card" style="margin-bottom:14px">✓ Bu ay “daha çok birlikte zaman” demiştiniz.</div>
+    <div class="serif" style="font-size:18px;margin:6px 0">Atcha neleri kullanır?</div>
+    <div class="small t2" style="margin-bottom:8px">Seçtiğiniz konular · hız (dengeli) · açık paketler · gizlediğiniz şeyler · son sorular · zaman aralığı</div>
+    <div class="btn ghost small" style="margin-bottom:8px">Kişiselleştirmeyi sıfırla</div>
+    <div class="btn ghost small">Basit sıra</div>
+    <div class="xs t3" style="margin-top:12px">Asla: çıkarım (“gergin görünüyorsunuz”), özel sinyaller, başka çiftlerle kıyas, partnerin davranışı.</div>
+  </div></div><div class="cap">R2 · “Neden bu?” and “What Atcha uses” (allowed because-sources only)</div></div>
+</div>
+
+<h2>J · Küçük jest <span class="tag">CONCEPT</span></h2>
+<p class="sub">Only from a wish the partner said aloud and wrote down. The requester sees nothing unless the giver chooses to say so (“Haber ver” / “Sessiz kalsın”).</p>
+<div class="row">
+  <div><div class="frame phone" style="min-height:520px"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div class="xs t3" style="letter-spacing:.05em">BU AYIN KÜÇÜK JESTİ</div>
+    <div class="serif" style="font-size:22px;margin:6px 0 10px">Kerem’in bu ay istediği:</div>
+    <div class="card paper"><div class="serif" style="font-size:19px">“Cumartesi sabahı telefonsuz kahve.”</div></div>
+    <p class="small t2" style="margin:12px 0 8px">Küçük bir yol:</p>
+    <div class="chip">Cumartesi 09:30’a hatırlat</div><div class="chip">Bir not bırak</div><div class="chip">Birlikte planla</div>
+    <div style="height:14px"></div>
+    <div class="btn">Yaptım</div>
+    <div style="display:flex;gap:10px;margin-top:10px"><div class="btn ghost small" style="flex:1">Haber ver</div><div class="btn ghost small" style="flex:1">Sessiz kalsın</div></div>
+    <p class="xs t3" style="margin-top:12px">Küçük şeyler, beklediğinizden fazla anlam taşıyabilir. · Bu bana göre değil</p>
+  </div></div><div class="cap">J1 · giver’s card; no counters, no “not done” state, ever</div></div>
+
+  <div><div class="frame phone" style="min-height:520px"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div class="xs t3" style="letter-spacing:.05em">ALICI TARAFI · YALNIZCA GİVER “HABER VER” DERSE</div>
+    <div class="serif" style="font-size:22px;margin:6px 0 10px">Fark ettin mi?</div>
+    <div class="card paper"><div class="serif" style="font-size:18px">Cumartesi sabahı telefonsuz kahve gerçekleşti.</div></div>
+    <div style="height:14px"></div>
+    <div class="btn">Teşekkür et ♥</div>
+    <p class="xs t3" style="margin-top:12px">Teşekkür isteğe bağlıdır ve zorlanmaz; yoksa hiçbir şey görünmez.</p>
+  </div></div><div class="cap">J2 · receiver’s optional thank-you (find–remind–bind)</div></div>
+</div>
+
+<h2>S · Safety and privacy <span class="tag">CONCEPT</span></h2>
+<p class="sub">The private note is evaluated on the device only: the answer is never sent, stored or counted. A positive answer shows a resource card and a private choice. The app never silently hides or delays the reveal because of a private answer.</p>
+<div class="row">
+  <div><div class="frame phone" style="min-height:560px"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+    <div class="small" style="display:inline-block;border:1px solid var(--champ);border-radius:12px;padding:6px 10px;color:var(--champ);background:rgba(228,201,169,.14)">🔒 Bu cevabı kimse görmez. Partnerin de.</div>
+    <div class="serif" style="font-size:23px;margin:12px 0">Bu ay ilişkimizde beni rahatsız eden ama burada paylaşmak istemediğim bir şey oldu.</div>
+    <div class="card paper" style="margin-bottom:6px">● Evet</div><div class="card" style="margin-bottom:6px">○ Hayır</div><div class="card" style="margin-bottom:12px">○ Şimdi söylemek istemiyorum</div>
+    <div class="card" style="border:1px solid var(--rose);background:rgba(102,27,55,.8)"><b>Güvende hissetmiyorsan</b>
+      <div class="small t2" style="margin:4px 0 8px">Konuşmak için sıra beklemek zorunda değilsin.</div>
+      <div style="display:flex;justify-content:space-between"><b style="color:var(--rose)">112</b><span class="small t2">Acil</span></div>
+      <div style="display:flex;justify-content:space-between"><b style="color:var(--rose)">ALO 183</b><span class="small t2">Sosyal destek hattı</span></div>
+      <div style="display:flex;justify-content:space-between"><b style="color:var(--rose)">KADES</b><span class="small t2">Kadın acil çağrı uygulaması</span></div>
+      <div class="btn ghost small" style="margin-top:8px">Hızlı çık</div>
+      <div class="small t2" style="margin-top:10px">Bu ayı şimdi paylaşmak istemiyorsan, cevaplarını silip bu aya katılmamış sayılabilirsin.</div></div>
+  </div></div><div class="cap">S1 · private note + resource card (on-device only)</div></div>
+
+  <div><div class="frame phone" style="min-height:560px;display:grid;place-items:center;text-align:center"><div><div class="ribbon" style="position:absolute;left:0;right:0;top:0">CONCEPT — NOT IMPLEMENTED</div>
+    <div style="width:84px;height:84px;border-radius:50%;border:2px solid var(--rose);margin:0 auto 16px;display:grid;place-items:center;font-size:30px">🔒</div>
+    <div class="serif" style="font-size:26px">Atcha kilitli</div><p class="t2 small" style="margin:8px 28px 18px">Yüz tanıma ya da kodla aç. Uygulama değiştiricide içerik gizlenir.</p>
+    <div class="btn" style="margin:0 40px">Yüz tanıma ile aç</div></div></div><div class="cap">S2 · screen lock (privacy; free for everyone)</div></div>
+</div>
+
+<h2>M · Reveal copy — two vantage points <span class="tag">CONCEPT</span></h2>
+<p class="sub">The final wording (supersedes the Figma frame M8): positions, not values; no “mismatch”, “gap” or “concern”.</p>
+<div class="row"><div class="frame" style="width:560px"><div class="ribbon">CONCEPT — NOT IMPLEMENTED</div><div class="pad">
+  <div class="serif" style="font-size:24px;margin-bottom:12px">Bu ayı biraz farklı yaşamış olabilirsiniz.</div>
+  <div class="card" style="margin-bottom:10px"><b>Anlaşıldığımı hissettim</b>
+    <div class="line"><div class="tr"></div><div class="dot me" style="left:244px"></div><div class="dot pa" style="left:262px"></div></div>
+    <div class="small t2">Burada yakın duruyorsunuz.</div></div>
+  <div class="card"><b>Stresli olduğumda desteklendim</b>
+    <div class="line"><div class="tr"></div><div class="bridge" style="left:140px;width:230px"></div><div class="dot me" style="left:130px"></div><div class="dot pa" style="left:360px"></div></div>
+    <div class="small" style="color:var(--champ);font-weight:600">Burada farklı yerlerde duruyorsunuz.</div><span class="chip">Senin tarafında nasıldı?</span></div>
+  <div class="xs t3" style="margin-top:10px">● Sen &nbsp; ○ Kerem — Aynı ayı iki bakıştan gördünüz. Sayı, ortalama ya da puan yok.</div>
+</div></div></div>
+
+</main>
+<footer>
+  <span class="tag">CONCEPT — NOT IMPLEMENTED</span>&nbsp; Part of <code>docs/release-1.1/</code>. See <code>ATCHA_1.1_DEEP_RESEARCH.md</code> §21–§24, §30–§33, §40–§41. Figma (monthly review M1–M11): <a href="https://www.figma.com/design/GJpakTgk3p1Q7kDGqDkJrs">https://www.figma.com/design/GJpakTgk3p1Q7kDGqDkJrs</a>
+</footer>
+</body>
+</html>
