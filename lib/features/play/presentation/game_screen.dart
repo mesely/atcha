@@ -303,6 +303,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ),
           ],
         ],
+        // Play, together: the two of you on a blanket with the game.
+        const LoveInterlude(LoveSpot.play),
         if (!data.isPremium && connected) ...[
           const SizedBox(height: AtchaSpace.lg),
           Text(

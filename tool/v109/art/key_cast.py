@@ -37,7 +37,7 @@ def fit_bg(rgb, band=0.04, top_only=False):
     return np.clip(basis @ coef, 0, 255)
 
 
-def key_cast(im, shadow_gain=1.8, margin=0.04, top_only=False):
+def key_cast(im, shadow_gain=1.8, margin=0.04, top_only=False, fg_polys=None):
     rgb = np.asarray(im.convert('RGB'))
     h, w, _ = rgb.shape
     src = rgb.astype(np.float32)
@@ -73,6 +73,14 @@ def key_cast(im, shadow_gain=1.8, margin=0.04, top_only=False):
             cv2.GC_BGD,
             cv2.GC_BGD,
         )
+    if fg_polys:
+        # Pale clothes the same grey as the backdrop (sweatpants): the figure is
+        # marked by hand, as polygons in 0..1 image coordinates, and the run is seeded.
+        cv2.setRNGSeed(7)
+        hint = np.zeros((h, w), np.uint8)
+        for poly in fg_polys:
+            cv2.fillPoly(hint, [np.array([(int(x * w), int(y * h)) for x, y in poly], np.int32)], 1)
+        gc[hint > 0] = cv2.GC_FGD
     bgd, fgd = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
     cv2.grabCut(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), gc, None, bgd, fgd, 5, cv2.GC_INIT_WITH_MASK)
     fg = (gc == cv2.GC_FGD) | (gc == cv2.GC_PR_FGD)

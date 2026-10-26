@@ -87,7 +87,7 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           lead: l.personalizationLead,
         ),
         const SizedBox(height: AtchaSpace.xl),
-        const Center(child: PairArt(AtchaPairArt.share, height: 170)),
+        const Center(child: LoveScene(LoveSpot.empty, height: 150)),
         const SizedBox(height: AtchaSpace.xl),
         if (prefs.hasError)
           ErrorState(

@@ -339,6 +339,8 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             ),
           ),
         ],
+        // The page ends with the two of you lying on a blanket.
+        const LoveInterlude(LoveSpot.exploreEnd),
       ];
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _maybeScrollToDeep();
@@ -398,7 +400,7 @@ class _SoloInvite extends StatelessWidget {
         builder: (context) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Center(child: PairArt(AtchaPairArt.stand, height: 180)),
+            const Center(child: LoveScene(LoveSpot.us, height: 180)),
             const SizedBox(height: AtchaSpace.md),
             Eyebrow(l10n.playHubSoloEyebrow),
             const SizedBox(height: AtchaSpace.sm),

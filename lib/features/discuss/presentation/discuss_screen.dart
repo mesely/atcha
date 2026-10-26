@@ -153,7 +153,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            art: const PairArt(AtchaPairArt.share, height: 190),
+            art: const LoveScene(LoveSpot.discuss, height: 150, settle: false),
           ),
         ),
       ];
@@ -180,6 +180,8 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                   : const Center(child: AtchaPairLoader()),
             ),
           ),
+        // The list ends with the two of you curled up.
+        const SliverToBoxAdapter(child: LoveInterlude(LoveSpot.discuss)),
       ];
     }
 

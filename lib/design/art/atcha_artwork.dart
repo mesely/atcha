@@ -191,7 +191,9 @@ enum AtchaArtwork {
   /// like what it is while every card stays in one family. Null for a topic
   /// outside the pool.
   static List<AtchaArtwork>? topicVariants(String? packId) => switch (packId) {
-    'yakinlik' => const [topicIntimacy, topicRomance, connectedMoment],
+    'yakinlik' ||
+    'arzu' ||
+    'cesur_gece' => const [topicIntimacy, topicRomance, connectedMoment],
     'romantik' ||
     'flortoz' ||
     'evlilik' ||

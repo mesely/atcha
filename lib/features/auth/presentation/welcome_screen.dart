@@ -326,7 +326,11 @@ class _StoryPage extends StatelessWidget {
         final scene = AtchaScene(story.scene, width: artWidth);
         // The first page is the pair: Atcha's face, from the first second.
         final art = index == 0
-            ? PairArt(AtchaPairArt.stand, height: artWidth * 0.95)
+            ? LoveFigure(
+                AtchaLove.embrace,
+                height: artWidth * 0.95,
+                settle: false,
+              )
             : bespoke
             ? AtchaArt(story.artwork, width: artWidth, fallback: scene)
             : scene;

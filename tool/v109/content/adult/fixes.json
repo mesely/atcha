@@ -1,0 +1,22 @@
+{
+  "packs": [
+    {
+      "id": "arzu",
+      "title": {"tr": "Arzu", "en": "Desire"},
+      "description": {
+        "tr": "Açık, sıcak ve yalnızca ikinize özel sorular: arzu, dokunuş, yatak sohbeti. İkiniz de yakınlığı açtıysanız.",
+        "en": "Open, warm questions for the two of you: desire, touch, pillow talk. Only if you both turn closeness on."
+      },
+      "tone": "flirty", "premium": false, "sort": 161, "art": "candle", "requires_intimate": true, "locales": ["tr"]
+    },
+    {
+      "id": "cesur_gece",
+      "title": {"tr": "Cesur Gece", "en": "Daring Night"},
+      "description": {
+        "tr": "Daha cesur, daha açık: oyun, kontrol, merak ve rıza. Her adım konuşarak, her adım evetle. İkiniz de yakınlığı açtıysanız.",
+        "en": "Bolder and more open: play, control, curiosity and consent. Every step talked through, every step a yes. Only if you both turn closeness on."
+      },
+      "tone": "flirty", "premium": true, "sort": 162, "art": "moon", "requires_intimate": true, "locales": ["tr"]
+    }
+  ]
+}

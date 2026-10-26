@@ -385,7 +385,7 @@ class TodayClosureCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: AtchaSpace.md),
-              const PairArt(AtchaPairArt.share, height: 104),
+              const LoveScene(LoveSpot.us, height: 118, settle: false),
             ],
           ),
           const SizedBox(height: AtchaSpace.sm),

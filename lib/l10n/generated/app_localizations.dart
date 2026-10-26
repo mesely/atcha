@@ -8403,7 +8403,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsIntimateDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.'**
+  /// **'Arzu, dokunuş ve cesur oyunlar üzerine açık sorular; her şey rıza ile. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.'**
   String get settingsIntimateDetail;
 
   /// No description provided for @settingsIntimateWaiting.

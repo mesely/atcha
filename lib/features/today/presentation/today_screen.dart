@@ -433,7 +433,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         EmptyState(
           title: l10n.todayEmptyTitle,
           message: l10n.todayEmptyBody,
-          art: const PairArt(AtchaPairArt.share, height: 140),
+          art: const LoveScene(LoveSpot.empty, height: 140, settle: false),
         ),
       if (focus != null) ...[
         TodayFocusCard(
@@ -501,6 +501,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
         ),
       ],
+      // The page ends with the pair of the hour: a kitchen in the morning, a
+      // picnic by day, a blanket in the evening, asleep at night.
+      if (!(item == null && entries.isEmpty))
+        const LoveInterlude(LoveSpot.today, tallHeight: 180, wideHeight: 132),
       PushPromptOnFirstReveal(
         revealed:
             card?.stage == TodayStage.revealed ||

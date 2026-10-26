@@ -15,6 +15,7 @@ import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
+import 'package:atcha/features/memories/presentation/memory_suggestions.dart';
 import 'package:atcha/features/memories/presentation/photo_viewer_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/material.dart';
@@ -354,7 +355,24 @@ void main() {
       expect(find.text('Hepsi'), findsOneWidget);
       expect(find.bySemanticsLabel('Buluşmalarımız, 1'), findsOneWidget);
       expect(find.bySemanticsLabel('Günlük anılar, 1'), findsOneWidget);
-      expect(find.bySemanticsLabel('Anı ekle'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Anı ekle'),
+        findsNWidgets(2),
+        reason: 'the albums row and the memory idea each carry a + button',
+      );
+    });
+
+    testWidgets('the memory idea is always there: a plus beside it, no close', (
+      tester,
+    ) async {
+      final kit = SpaceKit();
+      await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.byKey(const ValueKey('memories-prompt-add')), findsOneWidget);
+      expect(
+        find.text(memorySuggestion('tr', DateTime(2026, 10, 2, 10))),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel('Kapat'), findsNothing);
     });
 
     testWidgets('an album narrows the archive; Hepsi brings it back', (

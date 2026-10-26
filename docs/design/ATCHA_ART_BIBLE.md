@@ -99,11 +99,13 @@ founders' pet names for them; they are never spelled out in the UI.
   on play, quiet on deep topics, close on romance, bright on conversation.
 - Where Atcha shows the couple's real photographs, the pair steps back: no
   puppets beside real faces.
-- Shipped set (`assets/atcha/cast/`): `pair_stand`, `pair_share`, `pair_frame`,
-  `pair_play` (cut-outs) and 30 round medallions `medal_*`, built by
-  `tool/v109/art/build_pair.py`. Widgets: `PairArt`, `TopicMedal`, `LinkMedal`,
-  `CategoryMedal`.
-  - **26 topic medallions**, one per content pack, named after the pack id
+- Shipped set (`assets/atcha/cast/`): 14 `love_*` cut-out scenes (build 38) and
+  32 round medallions `medal_*`, built by `tool/v109/art/build_pair.py`. Widgets:
+  `LoveFigure` / `LoveScene` / `LoveInterlude` / `LovePerch` (lib/design/art/love.dart),
+  `TopicMedal`, `LinkMedal`, `CategoryMedal`. Where each scene lives and why:
+  `docs/design/ATCHA_PAIR_PLACEMENT.md`.
+  - **28 topic medallions** (build 38 added `arzu` and `cesur_gece`, the Turkish
+    adult packs), one per content pack, named after the pack id
     (`gunluk`, `derin`, `eglenceli`, `flortoz`, `romantik`, `iletisim`, `anilar`,
     `birlikte_yasam`, `sosyal_hayat`, `uzak_mesafe`, `gelecek`, `para`, `aile`,
     `kariyer`, `evlilik`, `kiskanclik`, `kayin_aile`, `sinirlar`, `bizim_evde`,
@@ -130,10 +132,15 @@ founders' pet names for them; they are never spelled out in the UI.
     each character alone, head and shoulders, offered as profile pictures
     (Ayarlar > Profil > "Ya da bir karakter seç"); the choice is uploaded like a
     photo, so the partner's phone shows it too.
-  - **Four cut-out scenes** (`pair_stand`, `pair_share`, `pair_frame`,
-    `pair_play`) were regenerated in build 37 so they match the medallions: Hilo
-    in the plum knit dress and cream cardigan, Selo in the navy polo, jeans and
-    brown shoes; no sunglasses, no props beyond the scene's own.
+  - **Fourteen `love_*` cut-out scenes** (build 38) replace the four 37 scenes
+    (`pair_stand/share/frame/play`, retired): hug from behind, forehead kiss,
+    cheek kiss, slow dance, piggyback, kitchen embrace (standing); lying, spooning
+    asleep, stargazing, blanket and phone, head on a lap, an album on a lap,
+    picnic, shared earphones (resting). Same faces everywhere (Selo's moustache
+    and goatee, Hilo's freckles and hoop); only clothes follow the concept. Each is
+    generated on a flat `#D9D4D0` backdrop, keyed with GrabCut
+    (`tool/v109/art/key_cast.py`) and shipped as a small transparent WebP with its
+    soft contact shadow.
   - A pack the server adds later takes one of the six originals by a stable hash
     of its id until it gets its own medallion.
 - On Geçmiş the pair appears only **after** the last photograph (the "add a
@@ -386,12 +393,19 @@ state changes (select, send, reveal).
 - A gallery of unrelated generated pictures.
 - A children's app, or a banking app.
 
-## 15. The app icon (build 37)
+## 15. The app icon (build 38)
 
-Hilo and Selo in the two overlapping rings of the Atcha mark, on the deep wine
-canvas: one idea, two faces, one ivory ring each, a wine gap where Selo overlaps
-Hilo. It reads at 40 px (two round faces, light and dark hair). Made by
-`tool/brand/make_pair_icon.py` from the two portraits, then fanned out by
-`tool/brand/make_icons.py` to iOS, Android (adaptive foreground = the rings
-alone in the safe area), the splash and the web icons. The glass pebbles of
-1.0.3 retire to symbols inside the app.
+The 37 icon (two portraits in two rings) held five ideas where an icon holds
+one, and was replaced. The mark is the one that already is the tab bar's *Biz*
+glyph and the avatars' overlap: **one ivory disc, one rose disc, the lens where
+they meet in deep wine**, on the wine canvas with one soft light. No faces, no
+outline, no text; it reads at 29 pt. Made by `tool/brand/make_pair_icon.py`,
+fanned out by `tool/brand/make_icons.py` to iOS, Android (adaptive foreground =
+the two discs in the safe area), the splash and the web icons. The characters
+belong inside the app.
+
+## 16. The pair in the margins (build 38)
+
+See `docs/design/ATCHA_PAIR_PLACEMENT.md`: dead space only, one figure above the
+fold, contact scenes only, one scene per 8-hour block, settle-on-scroll
+(transform and opacity only, off under reduced motion), buttons flat.

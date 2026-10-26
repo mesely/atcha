@@ -239,6 +239,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             const SizedBox(height: AtchaSpace.lg),
           ],
         ],
+        const LoveInterlude(LoveSpot.play),
       ],
     );
   }

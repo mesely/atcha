@@ -1,0 +1,181 @@
+// 1.0.9 build 38 — cesur_gece: Turkish only, open and consent-led, behind the mutual intimacy opt-in
+
+# v109_cgc_kk_01 cesur_gece kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gözlerim bağlıyken yalnızca dokunuşlara odaklanmak beni heyecanlandırıyor.
+
+# v109_cgc_kk_02 cesur_gece kac_kalp tone=flirty risk=R2 depth=3 construct=sexual_communication loc=tr
+tr: Bir gece kontrolü tamamen partnerime vermek bana çekici geliyor.
+
+# v109_cgc_kk_03 cesur_gece kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bir gece kontrolü tamamen almak bana çekici geliyor.
+
+# v109_cgc_kk_04 cesur_gece kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Ellerimin ipek bir bağla nazikçe bağlanması fikri beni meraklandırıyor.
+
+# v109_cgc_kk_05 cesur_gece kac_kalp tone=flirty risk=R2 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken hafif bir tokat ya da saç çekmek, izinle ve doğru zamanda, hoşuma gidebilir.
+
+# v109_cgc_kk_06 cesur_gece kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Önceden bir "dur" kelimesi belirlemek, denemek istediklerimi çok rahatlatır.
+
+# v109_cgc_sr_01 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangisini denemek seni en çok meraklandırır? Sırala. // Gözleri bağlamak // İpek bağlarla bağlamak // Buzla oynamak // Emir verme ve alma oyunu // Rol yapmak
+
+# v109_cgc_sr_02 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Cesur bir gece için en önemli olan hangisi? Sırala. // Güvenli kelime // Önceden konuşmak // Her adımda onay // Durmak için bir işaret // Sonrasında sarılmak
+
+# v109_cgc_sr_03 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken hangi duyu seni en çok etkiler? Sırala. // Dokunma // Duyma // Görme // Koku // Tat
+
+# v109_cgc_sr_04 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangi rol oyunu seni daha çok çeker? Sırala. // Yeni tanışmış iki yabancı // Uzun ayrılıktan dönen sevgililer // Otel odasında gizli buluşma // Bir masaj seansı // Patron ve asistan
+
+# v109_cgc_sr_05 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden sonra neyi isterdin? Sırala. // Sarılmak // Su ve atıştırmalık // Hafif bir masaj // Sessizce yan yana yatmak // Ne hissettiğimizi konuşmak
+
+# v109_cgc_sr_06 cesur_gece sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangi sözü vermek ya da almak daha çok heyecan verir? Sırala. // Yavaş yavaş soyun // Gözlerini kapat // Dokunma, bekle // Yanıma gel // Bana ne istediğini anlat
+
+# v109_cgc_tt_01 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Kontrol bende mi olsun, sende mi? // Kontrol bende // Kontrol sende
+
+# v109_cgc_tt_02 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gözleri bağlı mı, elleri bağlı mı? // Gözler bağlı // Eller bağlı
+
+# v109_cgc_tt_03 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Uzun uzun bekletilmek mi, hemen kavuşmak mı? // Bekletilmek // Hemen kavuşmak
+
+# v109_cgc_tt_04 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Emir vermek mi, emir dinlemek mi? // Emir vermek // Emir dinlemek
+
+# v109_cgc_tt_05 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Kulağıma bir fısıltı mı, kararlı bir emir mi? // Fısıltı // Kararlı emir
+
+# v109_cgc_tt_06 cesur_gece this_or_that tone=flirty risk=R2 depth=3 construct=sexual_communication loc=tr
+tr: İpek bir eşarp mı, kadife bir kelepçe mi? // İpek eşarp // Kadife kelepçe
+
+# v109_cgc_tt_07 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Buz küpü mü, bir tüy mü? // Buz küpü // Tüy
+
+# v109_cgc_tt_08 cesur_gece this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Rol oyunu mu, olduğumuz gibi mi? // Rol oyunu // Olduğumuz gibi
+
+# v109_cgc_rg_01 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bir şeyi denemeden önce istediklerini ve sınırlarını konuşmak.
+
+# v109_cgc_rg_02 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken "dur" ya da güvenli kelime duyulduğunda hemen durmak.
+
+# v109_cgc_rg_03 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hoşuna gitmeyen bir şeyi "bir kere deneyelim" diye ısrar etmek.
+
+# v109_cgc_rg_04 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden sonra kısa bir "nasıldı, iyi miydin?" konuşması yapmak.
+
+# v109_cgc_rg_05 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerinin fantezisini küçümseyip geçmek.
+
+# v109_cgc_rg_06 cesur_gece red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yeni bir şeyi küçük bir adımla, yavaş yavaş denemek.
+
+# v109_cgc_wm_01 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz yatakta kontrolü almayı daha çok sever?
+
+# v109_cgc_wm_02 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz "hayır" ya da "dur" demeyi daha rahat yapar?
+
+# v109_cgc_wm_03 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz yeni bir fanteziyi önce konuşmayı daha çok ister?
+
+# v109_cgc_wm_04 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz bekletilmeyi daha çok sever?
+
+# v109_cgc_wm_05 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz oyunbaz bir emri daha kolay verir?
+
+# v109_cgc_wm_06 cesur_gece who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz sevişmeden sonra daha çok ilgiye ihtiyaç duyar?
+
+# v109_cgc_pr_01 cesur_gece predict tone=flirty risk=R2 depth=3 construct=sexual_communication loc=tr
+tr: Denemeye en yakın hissettiğim şey hangisi? // Gözlerimi bağlamak // Ellerimi bağlamak // Emir oyunu // Rol yapmak // Şimdilik hiçbiri
+
+# v109_cgc_pr_02 cesur_gece predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Kontrol konusunda ben nasılım? // Almayı severim // Vermeyi severim // İkisini de severim // Eşit olmayı severim
+
+# v109_cgc_pr_03 cesur_gece predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sınırlarımı konuşmak bana nasıl gelir? // Rahatlatır // Biraz utandırır // Heyecanlandırır // Hâlâ zor
+
+# v109_cgc_pr_04 cesur_gece predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Güvenli kelimem olsaydı hangisini seçerdim? // Kırmızı // Dur // Çikolata // Ay ışığı
+
+# v109_cgc_pr_05 cesur_gece predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Beni daha cesur yapan şey nedir? // Güven // Merak // Heyecan // İlk adımı karşımdakinin atması
+
+# v109_cgc_pr_06 cesur_gece predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Birlikte hangi hafif oyunu denerdim? // Buz // Tüy // Göz bağı // Fısıltı emirler
+
+# v109_cgc_ww_01 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerin senin istemediğin bir şeyi istiyor. Ne yaparsın? // Net ve nazikçe hayır derim // Başka bir şey öneririm // Nedenini anlatırım // Önce konuşalım derim
+
+# v109_cgc_ww_02 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerin utanarak bir fantezisini açtı ve bu sana yabancı geliyor. Ne yaparsın? // Gülmeden dinler, ne hissettirdiğini sorarım // Düşünmek için zaman isterim // Birlikte araştıralım derim // Kendi sınırımı söylerim
+
+# v109_cgc_ww_03 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken partnerin hafifçe geri çekildi. Ne yaparsın? // Durup gözlerine bakar, sorarım // Hızımı keser, yumuşatırım // Hemen durur, sarılırım
+
+# v109_cgc_ww_04 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gözlerini bağlama fikrini ilk kez açacaksın. Nasıl söylersin? // Şakayla karışık // Ciddi ve açık // Yazarak // Bir akşam yemeğinde
+
+# v109_cgc_ww_05 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bir deneyim hiç beklediğin gibi gitmedi. Sonra ne yaparsın? // Gülüp geçerim // Ne olduğunu konuşurum // Bir daha denemeden önce sınırları belirlerim // Ona sarılırım
+
+# v109_cgc_ww_06 cesur_gece what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerin bir güvenli kelime önerdi. Ne yaparsın? // Hemen birini seçerim // Önce neden gerektiğini konuşurum // Komik bir kelime öneririm // Bir de el işareti ekleriz
+
+# v109_cgc_hz_01 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gözleri bağlı bir akşam mı, tüylü bir dokunuş mu? // Göz bağı // Tüy
+
+# v109_cgc_hz_02 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Soyunmak mı, soyulmak mı? // Soyunmak // Soyulmak
+
+# v109_cgc_hz_03 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bekletilmek mi, bekletmek mi? // Bekletilmek // Bekletmek
+
+# v109_cgc_hz_04 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yavaş yavaş mı, bir anda mı? // Yavaş yavaş // Bir anda
+
+# v109_cgc_hz_05 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bir fısıltı mı, bir bakış mı? // Fısıltı // Bakış
+
+# v109_cgc_hz_06 cesur_gece hizli_tur tone=flirty risk=R2 depth=3 construct=sexual_communication loc=tr
+tr: Elleri tutmak mı, saçları tutmak mı? // Elleri // Saçları
+
+# v109_cgc_hz_07 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Mum ışığı mı, tam karanlık mı? // Mum ışığı // Tam karanlık
+
+# v109_cgc_hz_08 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yoğun bir dokunuş mu, tüy gibi bir dokunuş mu? // Yoğun // Tüy gibi
+
+# v109_cgc_hz_09 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Önce konuşmak mı, sonra konuşmak mı? // Önce // Sonra
+
+# v109_cgc_hz_10 cesur_gece hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Güvenli kelime komik mi, ciddi mi? // Komik // Ciddi
+
+# v109_cgc_dl_01 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4201
+tr: Birlikte denemeyi hiç düşünmediğin ama merak ettiğin bir şey var mı? İstersen yalnızca bir ipucu ver.
+
+# v109_cgc_dl_02 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4202
+tr: Sınırlarımdan hangisini en çok bilmeni isterim, sence?
+
+# v109_cgc_dl_03 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4203
+tr: Yatakta sana en güvende hissettiren an neydi?
+
+# v109_cgc_dl_04 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4204
+tr: Bir gece kontrol sende olsaydı, ilk ne yapardın?
+
+# v109_cgc_dl_05 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4205
+tr: Bir gece kontrol bende olsaydı, benden ilk ne isterdin?
+
+# v109_cgc_dl_06 cesur_gece daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4206
+tr: "Evet, belki, hayır" listemizi yazsak, "belki" sütununa ne eklerdin?

@@ -5113,7 +5113,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsIntimateDetail =>
-      'Arzu ve yakınlık üzerine nazik sorular. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.';
+      'Arzu, dokunuş ve cesur oyunlar üzerine açık sorular; her şey rıza ile. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.';
 
   @override
   String get settingsIntimateWaiting =>

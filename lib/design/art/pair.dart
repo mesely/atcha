@@ -2,33 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 import '../tokens.dart';
+import 'love.dart';
 
-/// Hilo and Selo: the one pair that is Atcha's face everywhere (see
-/// docs/design/ATCHA_ART_BIBLE.md). Handcrafted stop-motion puppets, shot in
-/// one small studio; never a different character, never a stock person.
-enum AtchaPairArt {
-  /// Standing close, his arm round her: the welcome, the hero.
-  stand,
-
-  /// On one blanket, laughing at a phone: conversation.
-  share,
-
-  /// Holding an empty frame: memories.
-  frame,
-
-  /// Kneeling over a game, she triumphant, he in mock shock: play.
-  play;
-
-  String get asset => 'assets/atcha/cast/pair_$name.webp';
-
-  /// Pixel size of the shipped cut-out (width, height).
-  (int, int) get size => switch (this) {
-    stand => (556, 640),
-    share => (681, 560),
-    frame => (699, 640),
-    play => (622, 520),
-  };
-}
+// Hilo and Selo: the one pair that is Atcha's face everywhere (see
+// docs/design/ATCHA_ART_BIBLE.md). Handcrafted stop-motion puppets, shot in
+// one small studio; never a different character, never a stock person.
+// Their cut-out scenes live in love.dart; here are the medallions and the
+// two profile portraits.
 
 /// The two characters as profile pictures: a head-and-shoulders portrait of
 /// each, ready to be uploaded as someone's avatar (Ayarlar > Profil).
@@ -41,37 +21,6 @@ enum AtchaCharacter {
   final String displayName;
 
   String get asset => 'assets/atcha/avatars/$name.jpg';
-}
-
-/// A cut-out of the pair, sized by height.
-class PairArt extends StatelessWidget {
-  const PairArt(
-    this.art, {
-    super.key,
-    required this.height,
-    this.alignment = Alignment.bottomCenter,
-  });
-
-  final AtchaPairArt art;
-  final double height;
-  final Alignment alignment;
-
-  @override
-  Widget build(BuildContext context) {
-    final (w, h) = art.size;
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: height,
-        width: height * w / h,
-        child: Image.asset(
-          art.asset,
-          fit: BoxFit.contain,
-          alignment: alignment,
-          gaplessPlayback: true,
-        ),
-      ),
-    );
-  }
 }
 
 /// The six topics, as the pair does them: a morning coffee, a candle, a die,
@@ -132,6 +81,8 @@ const _topicMedals = <String, AtchaHue>{
   'takdir_minnet': AtchaHue.shared,
   'iyi_haber': AtchaHue.play,
   'yakinlik': AtchaHue.talk,
+  'arzu': AtchaHue.talk,
+  'cesur_gece': AtchaHue.deep,
 };
 
 /// The medallion asset and hue for the topic [id]. A topic without its own
@@ -244,10 +195,12 @@ class _Medal extends StatelessWidget {
 /// files are small and shown unresized, so what is decoded here is exactly
 /// what the widgets draw.)
 Future<void> precachePairArt(BuildContext context) async {
+  final now = loveClock();
   final assets = [
-    AtchaPairArt.stand.asset,
-    AtchaPairArt.share.asset,
-    AtchaPairArt.frame.asset,
+    // The scenes above the fold of Keşfet, Bugün and Biz.
+    pickLove(LoveSpot.explore, now).asset,
+    pickLove(LoveSpot.today, now).asset,
+    pickLove(LoveSpot.us, now).asset,
     for (final id in _topicMedals.keys.take(6))
       'assets/atcha/cast/medal_$id.webp',
     for (final m in AtchaLinkMedal.values) m.asset,

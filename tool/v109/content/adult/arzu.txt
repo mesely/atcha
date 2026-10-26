@@ -1,0 +1,181 @@
+// 1.0.9 build 38 — arzu: Turkish only, open and consent-led, behind the mutual intimacy opt-in
+
+# v109_arz_kk_01 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden önce uzun uzun öpüşmek, benim için işin en güzel kısmı.
+
+# v109_arz_kk_02 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yatakta ne istediğimi açıkça söyleyebiliyorum.
+
+# v109_arz_kk_03 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerimin beni arzuyla izlediğini hissetmek beni çok heyecanlandırıyor.
+
+# v109_arz_kk_04 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Işıklar açıkken sevişmek beni rahatsız etmez, hatta hoşuma gider.
+
+# v109_arz_kk_05 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken kulağıma fısıldanan sözler beni çok etkiliyor.
+
+# v109_arz_kk_06 arzu kac_kalp tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gün boyu mesajlaşıp heyecan biriktirmek, bir geceyi çok daha özel yapıyor.
+
+# v109_arz_sr_01 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Seni en çok ne heyecanlandırır? En çoktan aza sırala. // Uzun bir öpücük // Boynuma bir nefes // Kulağıma fısıltı // Yavaş bir masaj // Gözlerime bakışı
+
+# v109_arz_sr_02 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmek için en güzel an hangisi? Sırala. // Sabah uyanır uyanmaz // Duştan sonra // Akşam yemeğinden sonra // Gece yarısı // Tatilde
+
+# v109_arz_sr_03 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangi dokunuş seni en çok eritir? Sırala. // Ensem // Bel çukurum // İç kolum // Saçlarım // Kalçam
+
+# v109_arz_sr_04 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Seni sevişmeye hazırlayan şeyleri sırala. // Müzik // Mum ışığı // Uzun bir öpüşme // Gün boyu mesajlaşma // Masaj
+
+# v109_arz_sr_05 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerinin sende en çok neyi arzu ettiğini düşünüyorsun? Sırala. // Gözlerim // Ellerim // Sesim // Kokum // Gülüşüm
+
+# v109_arz_sr_06 arzu sirala tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden sonra en çok neyi istersin? Sırala. // Sarılmak // Su ve atıştırmalık // Uyumak // Konuşmak // Birlikte duşa girmek
+
+# v109_arz_tt_01 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yavaş, uzun bir sevişme mi, kısa ve tutkulu bir an mı? // Yavaş ve uzun // Kısa ve tutkulu
+
+# v109_arz_tt_02 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Işıklar açık mı, mum ışığı mı? // Işıklar açık // Mum ışığı
+
+# v109_arz_tt_03 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sabah sevişmesi mi, gece yarısı sevişmesi mi? // Sabah // Gece yarısı
+
+# v109_arz_tt_04 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Baştan çıkaran sen mi, çıkarılan ben mi? // Ben seni // Sen beni
+
+# v109_arz_tt_05 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yatakta sessiz ve yoğun mu, sesli ve serbest mi? // Sessiz ve yoğun // Sesli ve serbest
+
+# v109_arz_tt_06 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Duşta mı, yatakta mı? // Duşta // Yatakta
+
+# v109_arz_tt_07 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Önce öpüşmek mi, önce dokunmak mı? // Önce öpüşmek // Önce dokunmak
+
+# v109_arz_tt_08 arzu this_or_that tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Kıyafetleri sen mi çıkarırsın, ben mi? // Sen çıkar // Ben çıkarırım
+
+# v109_arz_rg_01 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden önce kısa bir "Bugün canın ister mi?" diye sormak.
+
+# v109_arz_rg_02 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken telefona göz atmak.
+
+# v109_arz_rg_03 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hep partnerinin başlatmasını beklemek.
+
+# v109_arz_rg_04 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yatakta neyi sevdiğini ve neyi sevmediğini açıkça söylemek.
+
+# v109_arz_rg_05 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden hemen sonra yan dönüp uyuyakalmak.
+
+# v109_arz_rg_06 arzu red_green tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerinin cinsel hayalini gülmeden, merakla dinlemek.
+
+# v109_arz_wm_01 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz sevişmeyi daha sık başlatır?
+
+# v109_arz_wm_02 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz yatakta daha çok konuşur?
+
+# v109_arz_wm_03 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz gün boyu mesajla heyecan biriktirir?
+
+# v109_arz_wm_04 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz sevişirken daha kolay güler?
+
+# v109_arz_wm_05 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz yeni bir şey denemeyi daha çok ister?
+
+# v109_arz_wm_06 arzu who_more tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangimiz sevişmeden sonra önce sarılır?
+
+# v109_arz_pr_01 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeye en çok hangi saatte açığım? // Sabah // Öğleden sonra // Akşam // Gece yarısı
+
+# v109_arz_pr_02 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden önce en çok neye ihtiyacım var? // Uzun bir öpüşme // Biraz sohbet // Bir masaj // Hiçbirine, doğrudan olsun
+
+# v109_arz_pr_03 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Beni sevişmekten en çok ne uzaklaştırır? // Yorgunluk // Zihnimin meşgul olması // Evde başkalarının olması // Kendimi iyi hissetmemek
+
+# v109_arz_pr_04 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden sonra en çok ne isterim? // Sarılmak // Konuşmak // Su ve atıştırmalık // Uyumak
+
+# v109_arz_pr_05 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Hangi fanteziye en yakınım? // Bir otel odası // Yağmurlu bir gün evde // Tatilde bir plaj evi // Eski bir anımızı yeniden yaşamak
+
+# v109_arz_pr_06 arzu predict tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yatakta en çok neye değer veririm? // Yakınlığa // Tutkuya // Merak ve oyuna // Güvene
+
+# v109_arz_ww_01 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Gece geç saat, evde yalnızsınız ve içinden sevişmek geliyor. Nasıl harekete geçersin? // Onu uzun uzun öperim // Kulağına bir şey fısıldarım // Mesaj atıp bekletirim // Doğrudan söylerim
+
+# v109_arz_ww_02 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerin sevişmek istiyor, sen çok yorgunsun. Ne yaparsın? // Dürüstçe söyler, başka bir zaman öneririm // Sarılır, ona masaj yaparım // Yorgunluğu aşıp yine de denerim
+
+# v109_arz_ww_03 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişirken bir şey hoşuna gitmiyor. Ne yaparsın? // Hemen nazikçe söylerim // Elini yavaşça yönlendiririm // Önceden konuştuğumuz işareti kullanırım
+
+# v109_arz_ww_04 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Partnerin sana ilk kez bir fantezisini anlatıyor. Ne yaparsın? // Gülmeden dinler, ayrıntı sorarım // Heyecanlanır, denemek isterim // Düşünmek için zaman isterim // Kendi fantezimi anlatırım
+
+# v109_arz_ww_05 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Tatilde bir otel odasındasınız, ilk akşam. Nasıl başlarsın? // Bir kadeh şarapla // Yavaş bir dansla // Duşa davet ederek // Bir masajla
+
+# v109_arz_ww_06 arzu what_would_you_do tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yıldönümü gecesinin planı sende. Nasıl bir akşam hazırlarsın? // Mumlu bir akşam yemeği, sonrası sürpriz // Birlikte sıcak bir banyo // Eve eski şarkılarımızla dönüş // Sabaha kadar sürecek bir film ve battaniye
+
+# v109_arz_hz_01 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Boynuma bir öpücük mü, kulağıma bir fısıltı mı? // Öpücük // Fısıltı
+
+# v109_arz_hz_02 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Bir masaj mı, uzun bir öpüşme mi? // Masaj // Öpüşme
+
+# v109_arz_hz_03 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Çıplak mı uyumak, pijamayla mı? // Çıplak // Pijamayla
+
+# v109_arz_hz_04 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Koltukta mı, yatakta mı? // Koltukta // Yatakta
+
+# v109_arz_hz_05 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Üstte mi olmak, altta mı? // Üstte // Altta
+
+# v109_arz_hz_06 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Şiirsel bir mesaj mı, pervasız bir mesaj mı? // Şiirsel // Pervasız
+
+# v109_arz_hz_07 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Yağmurlu bir günde evde mi, bir otel odasında mı? // Evde // Otel odasında
+
+# v109_arz_hz_08 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Aynalı bir oda mı, loş bir oda mı? // Aynalı // Loş
+
+# v109_arz_hz_09 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sevişmeden önce duş mu, sonra duş mu? // Önce // Sonra
+
+# v109_arz_hz_10 arzu hizli_tur tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr
+tr: Sürpriz bir gece mi, önceden konuşulup planlanan bir gece mi? // Sürpriz // Planlı
+
+# v109_arz_dl_01 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4101
+tr: Bu hafta seni bana en çok çeken şey neydi? Bir anı anlat.
+
+# v109_arz_dl_02 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4102
+tr: Birlikte geçirdiğimiz bir geceden hatırladığın en güzel an hangisi?
+
+# v109_arz_dl_03 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4103
+tr: Bu hafta bana yapmak isteyip yapmadığın bir şey var mı?
+
+# v109_arz_dl_04 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4104
+tr: Hangi dokunuşun sana en çok iyi geldiğini bir cümleyle anlat.
+
+# v109_arz_dl_05 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4105
+tr: Seni en çok heyecanlandıran söz ya da cümle nedir?
+
+# v109_arz_dl_06 arzu daily tone=flirty risk=R1 depth=3 construct=sexual_communication loc=tr rank=4106
+tr: Birlikte ilk kez denemek istediğin küçük bir şey ne olurdu?

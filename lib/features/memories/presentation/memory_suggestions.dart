@@ -114,7 +114,7 @@ const memorySuggestionsUk = [
   'Може, маленька мить, коли ти подумав(-ла): «Як добре, що це ти»?',
 ];
 
-/// The suggestion for this hour, in the reader's language (English for a
+/// The suggestion for this eight-hour block, in the reader's language (English for a
 /// language without its own pool).
 String memorySuggestion(String lang, DateTime now) {
   final pool = switch (lang.split(RegExp('[-_]')).first) {
@@ -127,5 +127,5 @@ String memorySuggestion(String lang, DateTime now) {
     _ => memorySuggestionsEn,
   };
   final hours = now.millisecondsSinceEpoch ~/ Duration.millisecondsPerHour;
-  return pool[hours % pool.length];
+  return pool[(hours ~/ 8) % pool.length];
 }

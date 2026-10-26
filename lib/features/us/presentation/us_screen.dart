@@ -196,6 +196,9 @@ class _BizSpace extends ConsumerWidget {
                   if (connected) ...[
                     const SizedBox(height: AtchaSpace.xl),
                     const BizWeek(),
+                    // A breather between the week and what is coming: the
+                    // two of you, holding on.
+                    const LoveInterlude(LoveSpot.us, tallHeight: 180),
                   ],
                 ],
               ),
@@ -269,7 +272,7 @@ class _SoloInvite extends StatelessWidget {
         builder: (context) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Center(child: PairArt(AtchaPairArt.stand, height: 180)),
+            const Center(child: LoveScene(LoveSpot.us, height: 190)),
             const SizedBox(height: AtchaSpace.md),
             Text(
               l10n.usSoloTitle,

@@ -163,7 +163,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       body = [
         const SizedBox(height: AtchaSpace.x2l),
         EmptyState(
-          art: const PairArt(AtchaPairArt.share, height: 150),
+          art: const LoveScene(LoveSpot.empty, height: 150, settle: false),
           title: l10n.inboxEmptyTitle,
           message: l10n.inboxEmptyBody,
           centered: true,

@@ -307,36 +307,20 @@ class _ButtonSkin {
     switch (variant) {
       case AtchaButtonVariant.primary:
         if (onPaper) {
+          // Flat: one colour, no gradient, no shadow.
           return _ButtonSkin(
             foreground: c.isLight ? c.onPaper : c.paperHighlight,
-            gradient: c.isLight ? c.actionGradient : c.inkGradient,
-            shadow: [
-              BoxShadow(
-                color: c.ink.withValues(alpha: 0.32),
-                blurRadius: 16,
-                spreadRadius: -6,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            fill: c.isLight ? c.action : c.ink,
             pressTint: c.textPrimary.withValues(alpha: 0.1),
             disabledFill: disabledFill,
             disabledForeground: disabledFg,
           );
         }
-        // The main action on the world: a lit gradient (blush-lit ivory
-        // in red, deep amber in yellow) with a warm halo.
+        // The main action on the world: one flat colour (ivory in red, amber
+        // in yellow), no gradient, no halo.
         return _ButtonSkin(
           foreground: c.onAction,
-          gradient: c.actionGradient,
-          shadow: [
-            BoxShadow(
-              color: c.shade(0.55),
-              blurRadius: 24,
-              spreadRadius: -8,
-              offset: const Offset(0, 12),
-            ),
-            ...c.glowShadow(c.isLight ? c.action : c.rose, strength: 0.5),
-          ],
+          fill: c.action,
           pressTint: c.onAction.withValues(alpha: 0.08),
           disabledFill: disabledFill,
           disabledForeground: disabledFg,

@@ -34,68 +34,49 @@ class ExploreHero extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final tone = colors.hue(hue);
-    final textScaled = MediaQuery.textScalerOf(context).scale(13) > 19.5;
-    return Padding(
-      // Room for the figure to rise above the paper.
-      padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-      child: Semantics(
+    // The pair peeks over the top edge of the card (docs/design/
+    // ATCHA_PAIR_PLACEMENT.md): upper bodies only, behind the paper.
+    return LovePerch(
+      love: pickLove(LoveSpot.explore, loveClock()),
+      card: Semantics(
         container: true,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            PaperCard(
-              hue: hue,
-              padding: EdgeInsets.fromLTRB(
-                AtchaSpace.xl,
-                AtchaSpace.xl,
-                textScaled ? AtchaSpace.xl : 172,
-                AtchaSpace.xl,
-              ),
-              borderRadius: AtchaRadius.xlAll,
-              child: Builder(
-                builder: (context) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      localUpper(context, eyebrow),
-                      style: type.overline.copyWith(color: tone.deepInk),
-                    ),
-                    const SizedBox(height: AtchaSpace.sm),
-                    Text(
-                      title,
-                      style: type.moment.copyWith(
-                        fontSize: 24,
-                        height: 1.15,
-                        color: colors.onPaper,
-                      ),
-                    ),
-                    const SizedBox(height: AtchaSpace.sm),
-                    Text(
-                      line,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: type.footnote.copyWith(
-                        color: colors.onPaperSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: AtchaSpace.lg),
-                    AtchaButton.primary(
-                      label: action,
-                      trailingIcon: AtchaIcons.forward,
-                      expand: false,
-                      onPressed: onPressed,
-                    ),
-                  ],
+        child: PaperCard(
+          hue: hue,
+          borderRadius: AtchaRadius.xlAll,
+          child: Builder(
+            builder: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  localUpper(context, eyebrow),
+                  style: type.overline.copyWith(color: tone.deepInk),
                 ),
-              ),
+                const SizedBox(height: AtchaSpace.sm),
+                Text(
+                  title,
+                  style: type.moment.copyWith(
+                    fontSize: 24,
+                    height: 1.15,
+                    color: colors.onPaper,
+                  ),
+                ),
+                const SizedBox(height: AtchaSpace.sm),
+                Text(
+                  line,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.footnote.copyWith(color: colors.onPaperSecondary),
+                ),
+                const SizedBox(height: AtchaSpace.lg),
+                AtchaButton.primary(
+                  label: action,
+                  trailingIcon: AtchaIcons.forward,
+                  expand: false,
+                  onPressed: onPressed,
+                ),
+              ],
             ),
-            if (!textScaled)
-              const PositionedDirectional(
-                end: AtchaSpace.sm,
-                bottom: AtchaSpace.sm,
-                child: PairArt(AtchaPairArt.stand, height: 204),
-              ),
-          ],
+          ),
         ),
       ),
     );
@@ -241,11 +222,7 @@ class CategoryRail extends StatelessWidget {
                     children: [
                       TopicMedal(pack.id),
                       if (pack.locked)
-                        const Positioned(
-                          right: 0,
-                          top: 0,
-                          child: LockDot(),
-                        ),
+                        const Positioned(right: 0, top: 0, child: LockDot()),
                     ],
                   ),
                   const SizedBox(height: AtchaSpace.sm),

@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
-import '../../../core/storage/preferences.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
@@ -158,17 +157,14 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             ),
           ),
         ),
-        // The idea card is for a thin archive; once there is a gallery the
-        // photos come first.
-        if (memories.length < 6) ...[
-          const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-              child: _PromptCard(onAdd: add),
-            ),
+        // The idea is always there, a new line every eight hours.
+        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+            child: _PromptCard(onAdd: add),
           ),
-        ],
+        ),
         const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.lg)),
         _Gallery(
           // An album shows its memories only (no learned-day cards).
@@ -377,79 +373,27 @@ class _Gallery extends StatelessWidget {
   }
 }
 
-/// An idea for what to add next, in a card: the picture, one line (a
-/// different idea each hour), a link to add it, and a quiet way to put it
-/// away for today (it comes back tomorrow; adding is always one tap on the
-/// round button that replaces it).
-class _PromptCard extends ConsumerStatefulWidget {
+/// The memory idea at the top of Geçmiş: a different line every eight hours,
+/// the round add button beside it (never a close). Tapping the line adds too.
+class _PromptCard extends ConsumerWidget {
   const _PromptCard({required this.onAdd});
 
   final VoidCallback onAdd;
 
   @override
-  ConsumerState<_PromptCard> createState() => _PromptCardState();
-}
-
-class _PromptCardState extends ConsumerState<_PromptCard> {
-  static String _key(DateTime now) =>
-      'memories.prompt.away.${now.year}-${now.month}-${now.day}';
-
-  bool? _away;
-
-  bool _isAway() {
-    if (_away != null) return _away!;
-    try {
-      return ref
-              .read(sharedPreferencesProvider)
-              .getBool(_key(ref.read(clockProvider)())) ??
-          false;
-    } on Object {
-      return false;
-    }
-  }
-
-  void _putAway() {
-    setState(() => _away = true);
-    try {
-      unawaited(
-        ref
-            .read(sharedPreferencesProvider)
-            .setBool(_key(ref.read(clockProvider)()), true),
-      );
-    } on Object {
-      // Away for this run only.
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
     final type = context.type;
-    if (_isAway()) {
-      // Adding stays one tap away on the round button beside the title.
-      return AtchaPressable(
-        onPressed: widget.onAdd,
-        semanticLabel: l10n.memoriesAdd,
-        excludeChildSemantics: true,
-        builder: (context, state) => Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            l10n.memoriesAdd,
-            style: type.buttonSmall.copyWith(
-              color: colors.textSecondary,
-              decoration: TextDecoration.underline,
-              decorationColor: colors.rose,
-            ),
-          ),
-        ),
-      );
-    }
+    final suggestion = memorySuggestion(
+      Localizations.localeOf(context).languageCode,
+      ref.read(clockProvider)(),
+    );
     return Container(
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.md,
         AtchaSpace.sm,
-        AtchaSpace.xxs,
+        AtchaSpace.sm,
         AtchaSpace.sm,
       ),
       decoration: BoxDecoration(
@@ -463,18 +407,14 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
           const SizedBox(width: AtchaSpace.md),
           Expanded(
             child: AtchaPressable(
-              onPressed: widget.onAdd,
-              semanticLabel:
-                  '${memorySuggestion(Localizations.localeOf(context).languageCode, ref.read(clockProvider)())} ${l10n.memoriesAdd}',
+              onPressed: onAdd,
+              semanticLabel: '$suggestion ${l10n.memoriesAdd}',
               excludeChildSemantics: true,
               builder: (context, state) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
                 child: Text(
-                  memorySuggestion(
-                    Localizations.localeOf(context).languageCode,
-                    ref.read(clockProvider)(),
-                  ),
-                  maxLines: 2,
+                  suggestion,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: type.question.copyWith(
                     fontSize: 16,
@@ -485,10 +425,13 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
               ),
             ),
           ),
+          const SizedBox(width: AtchaSpace.xs),
           AtchaIconButton(
-            icon: AtchaIcons.close,
-            semanticLabel: l10n.commonClose,
-            onPressed: _putAway,
+            key: const ValueKey('memories-prompt-add'),
+            icon: AtchaIcons.add,
+            semanticLabel: l10n.memoriesAdd,
+            style: AtchaIconButtonStyle.glass,
+            onPressed: onAdd,
           ),
         ],
       ),
@@ -496,8 +439,8 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
   }
 }
 
-/// The end of a full gallery: the pair holding an empty frame, a line to
-/// start the next memory from, and the one action.
+/// The end of a full gallery: the pair sitting on the add-memory card with an
+/// album, the next line to start a memory from, and the one action.
 class _AddMemoryFooter extends StatelessWidget {
   const _AddMemoryFooter({required this.onAdd, required this.now});
 
@@ -507,49 +450,43 @@ class _AddMemoryFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // Not the line at the top of the page: the next one.
     final suggestion = memorySuggestion(
       Localizations.localeOf(context).languageCode,
-      now,
+      now.add(const Duration(hours: 8)),
     );
-    return PaperCard(
-      hue: AtchaHue.memories,
-      padding: const EdgeInsets.fromLTRB(AtchaSpace.xl, AtchaSpace.xl, 0, 0),
-      borderRadius: AtchaRadius.xlAll,
-      semanticLabel: '$suggestion ${l10n.memoriesAdd}',
-      onPressed: onAdd,
-      child: Builder(
-        builder: (context) => Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: AtchaSpace.xl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      suggestion,
-                      style: context.type.question.copyWith(
-                        fontSize: 19,
-                        height: 1.25,
-                        color: context.colors.onPaper,
-                      ),
-                    ),
-                    const SizedBox(height: AtchaSpace.lg),
-                    ExcludeSemantics(
-                      child: AtchaButton.primary(
-                        label: l10n.memoriesAdd,
-                        icon: AtchaIcons.addPhoto,
-                        expand: false,
-                        onPressed: onAdd,
-                      ),
-                    ),
-                  ],
+    return LovePerch(
+      love: pickLove(LoveSpot.memories, now),
+      height: 132,
+      end: AtchaSpace.xl,
+      card: PaperCard(
+        hue: AtchaHue.memories,
+        borderRadius: AtchaRadius.xlAll,
+        semanticLabel: '$suggestion ${l10n.memoriesAdd}',
+        onPressed: onAdd,
+        child: Builder(
+          builder: (context) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                suggestion,
+                style: context.type.question.copyWith(
+                  fontSize: 19,
+                  height: 1.25,
+                  color: context.colors.onPaper,
                 ),
               ),
-            ),
-            const PairArt(AtchaPairArt.frame, height: 170),
-          ],
+              const SizedBox(height: AtchaSpace.lg),
+              ExcludeSemantics(
+                child: AtchaButton.primary(
+                  label: l10n.memoriesAdd,
+                  icon: AtchaIcons.addPhoto,
+                  expand: false,
+                  onPressed: onAdd,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -574,7 +511,11 @@ class _Empty extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: AtchaSpace.xl),
-            const PairArt(AtchaPairArt.frame, height: 240).atchaEntrance(),
+            const LoveFigure(
+              AtchaLove.album,
+              height: 190,
+              settle: false,
+            ).atchaEntrance(),
             const SizedBox(height: AtchaSpace.x3l),
             Semantics(
               header: true,

@@ -3027,3 +3027,23 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Konuş rows led by the last speaker's face; your face in your runs of messages; Geçmiş author faces larger.
 - App icon: the pair in the two rings (`tool/brand/make_pair_icon.py`, `make_icons.py`).
 - Tests: 1,273 pass. iOS build 37 on the iPhone 12 only; no APK.
+
+## 1.0.9 (38): the pair lives in the margins, a minimal icon, adult packs, a prompt that stays (2026-10-26)
+
+- Brief first: `docs/design/ATCHA_PAIR_PLACEMENT.md`. 14 new `love_*` cut-out scenes (hugs, forehead and cheek kisses,
+  slow dance, piggyback, lying, spooning, stargazing, blanket and phone, head on a lap, album, picnic, earphones); same
+  faces, clothes follow the concept. They sit in dead space only (Keşfet peeking over the hero card and lying at the end,
+  Konuş, Geçmiş on the add-memory card, Biz, Bugün by the time of day, game and topic pages, empty states), one scene per
+  8-hour block, and settle in as you scroll (low, stretched, faint → rest; transform and opacity only, once per frame,
+  off under reduced motion). The four 37 scenes and `PairArt` are retired.
+- App icon redone: two overlapping discs (ivory, rose) and a wine lens on the wine canvas; no faces (`make_pair_icon.py`).
+- Primary buttons are flat (solid fill, no gradient or shadow).
+- Geçmiş: the memory idea is always shown, with a round + beside it (never a close), a new line every 8 hours.
+- Content (Turkish only): packs **Arzu** (free) and **Cesur Gece** (Atcha+), 60 questions each over eight games and the
+  daily question; open and consent-led (desire, touch, roleplay, restraints, power, safe words, limits; nothing about third
+  people or open relationships). `requires_intimate`, so only couples who both opted in see them; the strongest asks are
+  R2 (at most one per round). `ensure_daily_rounds` now gives the flirty daily round to an adult pack when the couple
+  allows it. Medallions `medal_arzu`, `medal_cesur_gece`. Migrations (apply with the supabase script):
+  `20261027000100_v109_adult.sql`, `20261027000200_v109_adult_daily.sql`; checked on PGlite (`tool/v109/verify_adult.mjs`).
+- Builder: `tool/v109/build_content.py --adult` (tr-only rows need no English).
+- iOS build 38 on the iPhone 12 only; no APK until the user locks 1.0.9.
