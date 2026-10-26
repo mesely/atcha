@@ -253,6 +253,43 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
 
   int _reactionsInFlight = 0;
 
+  /// Turns your [emoji] on or off on one [message]; shown at once, put back
+  /// (and rethrown) if the server refuses.
+  Future<void> toggleMessageReaction(
+    DiscussionMessage message,
+    String emoji,
+  ) async {
+    final userId = ref.read(sessionProvider).value?.userId;
+    if (userId == null || message.status != MessageStatus.sent) return;
+    final on = !message.reactions.any((r) => r.emoji == emoji && r.mine);
+    _put(
+      message.withReactions(
+        toggledReactions(message.reactions, emoji, on: on, userId: userId),
+      ),
+    );
+    try {
+      final after = await _repo.toggleMessageReaction(
+        message.id,
+        emoji,
+        on: on,
+      );
+      final latest = state.value?.messages.where(
+        (m) => m.clientId == message.clientId,
+      );
+      if (ref.mounted && latest != null && latest.isNotEmpty) {
+        _put(latest.first.withReactions(after));
+      }
+    } on Object {
+      final latest = state.value?.messages.where(
+        (m) => m.clientId == message.clientId,
+      );
+      if (ref.mounted && latest != null && latest.isNotEmpty) {
+        _put(latest.first.withReactions(message.reactions));
+      }
+      rethrow;
+    }
+  }
+
   static int _compareMessages(DiscussionMessage a, DiscussionMessage b) {
     final order = a.createdAt.compareTo(b.createdAt);
     return order == 0 ? a.id.compareTo(b.id) : order;

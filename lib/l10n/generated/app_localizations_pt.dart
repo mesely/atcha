@@ -5657,9 +5657,99 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get todayClosureTomorrow =>
       'Amanhã uma nova pergunta espera por vocês.';
+
+  @override
+  String get exploreHeroEyebrow => 'Para esta noite';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: 'Nesta semana vocês responderam $answers perguntas juntos.',
+      one: 'Nesta semana vocês responderam 1 pergunta juntos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: 'Em $same delas vocês pensaram igual.',
+      one: 'Em 1 delas vocês pensaram igual.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'Nesta semana vocês jogaram $games jogos juntos.',
+      one: 'Nesta semana vocês jogaram 1 jogo juntos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'O ritmo de vocês, datas importantes e planos';
+
+  @override
+  String get discussNewMessages => 'Mensagens novas';
+
+  @override
+  String get discussJumpLatest => 'Ir para a mensagem mais recente';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get exploreHeroEyebrow => 'Para esta noite';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: 'Nesta semana vocês responderam $answers perguntas juntos.',
+      one: 'Nesta semana vocês responderam 1 pergunta juntos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: 'Em $same delas vocês pensaram igual.',
+      one: 'Em 1 delas vocês pensaram igual.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'Nesta semana vocês jogaram $games jogos juntos.',
+      one: 'Nesta semana vocês jogaram 1 jogo juntos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'O ritmo de vocês, datas importantes e planos';
+
+  @override
+  String get discussNewMessages => 'Mensagens novas';
+
+  @override
+  String get discussJumpLatest => 'Ir para a mensagem mais recente';
 }

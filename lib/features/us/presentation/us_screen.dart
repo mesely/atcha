@@ -14,13 +14,12 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
-import '../../together/presentation/biz_together.dart';
 import '../../year/year_data.dart';
 import '../weekly/weekly_data.dart';
-import '../weekly/weekly_screen.dart';
 import 'us_providers.dart';
 import 'widgets/biz_hero.dart';
 import 'widgets/biz_sections.dart';
+import 'widgets/biz_week.dart';
 
 /// Space between the calendar, the last thing on Biz's first screen, and
 /// the tab bar.
@@ -99,7 +98,7 @@ class _BizSpace extends ConsumerWidget {
         leading: const SizedBox(
           width: 64,
           height: 64,
-          child: Center(child: ArtObject(AtchaObject.camera, size: 44)),
+          child: PairArt(AtchaPairArt.frame, height: 64),
         ),
         onPressed: () => context.go(Routes.timeline),
       ),
@@ -154,6 +153,18 @@ class _BizSpace extends ConsumerWidget {
           onPressed: () => context.push(Routes.capsule),
         ),
       ],
+      if (connected)
+        LinkEntry(
+          key: const ValueKey('biz-calendar'),
+          title: l10n.usOurCalendar,
+          detail: l10n.usCalendarDetail,
+          leading: const SizedBox(
+            width: 64,
+            height: 64,
+            child: CatalogArt(CatalogVisual.calendar, width: 64, maxHeight: 44),
+          ),
+          onPressed: () => context.push('/us/calendar'),
+        ),
       LinkEntry(
         title: l10n.bizPremiumTitle,
         detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
@@ -208,19 +219,8 @@ class _BizSpace extends ConsumerWidget {
                     ],
                   ),
                   if (connected) ...[
-                    const SizedBox(height: AtchaSpace.lg),
-                    const BizTogetherNow(),
-                    const Padding(
-                      padding: EdgeInsets.only(top: AtchaSpace.lg),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          WeeklyCard(),
-                          SizedBox(height: 8),
-                          _CalendarButton(),
-                        ],
-                      ),
-                    ),
+                    const SizedBox(height: AtchaSpace.xl),
+                    const BizWeek(),
                   ],
                 ],
               ),
@@ -279,34 +279,6 @@ class _BizSpace extends ConsumerWidget {
   }
 }
 
-class _CalendarButton extends StatelessWidget {
-  const _CalendarButton();
-  @override
-  Widget build(BuildContext context) => GlassSurface(
-    key: const ValueKey('biz-calendar'),
-    child: AtchaPressable(
-      onPressed: () => context.push('/us/calendar'),
-      semanticLabel: context.l10n.usOurCalendar,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsets.all(10),
-        child: Row(
-          children: [
-            const CatalogArt(CatalogVisual.calendar, width: 64, maxHeight: 44),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                context.l10n.usOurCalendar,
-                style: context.type.headline,
-              ),
-            ),
-            const Icon(AtchaIcons.forward, size: 18),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
 /// Before a partner joins: the space is introduced on paper, with one way
 /// in. Dates and memories below can already be started.
 class _SoloInvite extends StatelessWidget {
@@ -321,13 +293,7 @@ class _SoloInvite extends StatelessWidget {
         builder: (context) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const AtchaArtWindow(
-              AtchaArtwork.invite,
-              height: 140,
-              fallback: Center(
-                child: AtchaScene(AtchaIllustration.connect, height: 140),
-              ),
-            ),
+            const Center(child: PairArt(AtchaPairArt.stand, height: 180)),
             const SizedBox(height: AtchaSpace.md),
             Text(
               l10n.usSoloTitle,

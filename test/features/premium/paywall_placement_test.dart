@@ -9,7 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('every way into the paywall is an explicit intent', () {
     const allowed = {
-      'explore_family', 'explore_guide', 'explore_ideas', 'explore_ask',
+      'explore_family',
+      'explore_hero',
+      'explore_guide',
+      'explore_ideas',
+      'explore_ask',
       'explore_topic', 'topic', 'guides', 'date_idea', 'preview',
       'settings', // Ayarlar > Atcha Premium
       'biz', // Biz > Premium entry

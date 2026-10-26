@@ -23,8 +23,8 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
-import '../../together/presentation/mood.dart';
 import '../../together/presentation/tonight.dart';
+import '../../together/presentation/us_strip.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -433,17 +433,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           );
 
     return [
-      UsStrip(moods: payload.moods, statusLine: status),
-      const SizedBox(height: AtchaSpace.lg),
+      UsStrip(statusLine: status),
       if (item == null && entries.isEmpty)
         EmptyState(
           title: l10n.todayEmptyTitle,
           message: l10n.todayEmptyBody,
-          art: const SizedBox(
-            width: 170,
-            height: 130,
-            child: AtchaArt(AtchaArtwork.timeTogether, maxHeight: 130),
-          ),
+          art: const PairArt(AtchaPairArt.share, height: 140),
         ),
       if (focus != null) ...[
         TodayFocusCard(

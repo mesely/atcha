@@ -68,13 +68,12 @@ class _FieldShellState extends State<_FieldShell> {
     final focused = widget.focusNode.hasFocus;
     final hasError = widget.error != null;
     final danger = onPaper ? colors.roseDeep : colors.error;
+    // A functional surface: a tonal block with no edge until it is in use.
     final borderColor = hasError
         ? danger
         : focused
-        ? ink.withValues(alpha: onPaper ? 0.55 : 0.6)
-        : (onPaper
-              ? colors.paperBorder.withValues(alpha: 0.14)
-              : colors.glassBorder);
+        ? ink.withValues(alpha: onPaper ? 0.55 : 0.7)
+        : const Color(0x00000000);
 
     return Opacity(
       opacity: widget.enabled ? 1 : 0.45,
@@ -103,18 +102,10 @@ class _FieldShellState extends State<_FieldShell> {
             ),
             decoration: BoxDecoration(
               color: context.veil(
-                onPaper ? (focused ? 0.06 : 0.045) : (focused ? 0.1 : 0.065),
+                onPaper ? (focused ? 0.07 : 0.06) : (focused ? 0.11 : 0.085),
               ),
               borderRadius: AtchaRadius.mdAll,
-              border: Border.all(color: borderColor),
-              boxShadow: focused && !hasError
-                  ? [
-                      BoxShadow(
-                        color: ink.withValues(alpha: 0.08),
-                        spreadRadius: 4,
-                      ),
-                    ]
-                  : null,
+              border: Border.all(color: borderColor, width: 1.5),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

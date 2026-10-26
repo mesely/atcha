@@ -24,7 +24,11 @@ class MessageThread extends StatelessWidget {
     this.onReply,
     this.onEdit,
     this.onDelete,
+    this.onReact,
     this.myUserId,
+    this.unreadBoundary,
+    this.boundaryKey,
+    this.unreadLabel,
   });
 
   final List<DiscussionMessage> messages;
@@ -42,6 +46,16 @@ class MessageThread extends StatelessWidget {
   /// of you (the screen confirms). Null: not offered here.
   final ValueChanged<DiscussionMessage>? onEdit;
   final ValueChanged<DiscussionMessage>? onDelete;
+
+  /// Put one of the quick emoji on a message (or take it back). Null: no
+  /// reactions here.
+  final void Function(DiscussionMessage message, String emoji)? onReact;
+
+  /// The index of the first message you had not read when you opened the
+  /// thread; a line is drawn above it ([unreadLabel]), keyed [boundaryKey].
+  final int? unreadBoundary;
+  final GlobalKey? boundaryKey;
+  final String? unreadLabel;
 
   /// Names a quoted message's author ([myName] or [partnerName]).
   final String? myUserId;
@@ -100,6 +114,11 @@ class MessageThread extends StatelessWidget {
       if (newDay) {
         children.add(_DayLine(label: dayLabel(m.createdAt)));
       }
+      if (unreadBoundary == i && unreadLabel != null) {
+        children.add(
+          _DayLine(key: boundaryKey, label: unreadLabel!, accent: true),
+        );
+      }
       final startsRun =
           newDay ||
           prev.mine != m.mine ||
@@ -124,6 +143,11 @@ class MessageThread extends StatelessWidget {
           quoteName: quote == null
               ? null
               : (quote.userId == myUserId ? myName : partnerName),
+          reactions: m.reactions,
+          myUserId: myUserId,
+          onReact: onReact == null || m.status != MessageStatus.sent
+              ? null
+              : (emoji) => onReact!(m, emoji),
           onReply: onReply == null || m.status != MessageStatus.sent
               ? null
               : () => onReply!(m),
@@ -166,21 +190,47 @@ class MessageThread extends StatelessWidget {
 }
 
 class _DayLine extends StatelessWidget {
-  const _DayLine({required this.label});
+  const _DayLine({super.key, required this.label, this.accent = false});
 
   final String label;
 
+  /// The "new messages" line: rose, with a rule each side.
+  final bool accent;
+
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final text = Text(
+      label,
+      textAlign: TextAlign.center,
+      style: context.type.caption.copyWith(
+        color: accent ? colors.rose : colors.textTertiary,
+        fontWeight: accent ? FontWeight.w600 : null,
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: context.type.caption.copyWith(
-          color: context.colors.textTertiary,
-        ),
-      ),
+      child: accent
+          ? Row(
+              children: [
+                Expanded(
+                  child: ColoredBox(
+                    color: colors.rose.withValues(alpha: 0.5),
+                    child: const SizedBox(height: 1),
+                  ),
+                ),
+                const SizedBox(width: AtchaSpace.md),
+                text,
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(
+                  child: ColoredBox(
+                    color: colors.rose.withValues(alpha: 0.5),
+                    child: const SizedBox(height: 1),
+                  ),
+                ),
+              ],
+            )
+          : text,
     );
   }
 }
@@ -205,9 +255,15 @@ class _Bubble extends StatefulWidget {
     this.onReply,
     this.onEdit,
     this.onDelete,
+    this.onReact,
+    this.reactions = const [],
+    this.myUserId,
   });
 
   final DiscussionMessage message;
+  final void Function(String emoji)? onReact;
+  final List<ReactionSummary> reactions;
+  final String? myUserId;
   final String name;
   final ImageProvider? image;
   final bool showName;
@@ -279,6 +335,16 @@ class _BubbleState extends State<_Bubble> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.onReact case final react?)
+              _ReactionStrip(
+                mineEmoji: {
+                  for (final r in widget.reactions)
+                    if (r.mine) r.emoji,
+                },
+                onPicked: (emoji) {
+                  Navigator.of(sheet).pop(() => react(emoji));
+                },
+              ),
             if (widget.onReply case final reply? when !m.mine)
               row(l10n.discussReply, AtchaIcons.reply, reply),
             if (m.body.isNotEmpty)
@@ -300,6 +366,7 @@ class _BubbleState extends State<_Bubble> {
   }
 
   bool get _hasActions =>
+      widget.onReact != null ||
       widget.message.body.isNotEmpty ||
       widget.onReply != null ||
       widget.onEdit != null ||
@@ -315,6 +382,7 @@ class _BubbleState extends State<_Bubble> {
     final sending = widget.message.status == MessageStatus.sending;
     const avatarSize = 28.0;
     final maxWidth = MediaQuery.sizeOf(context).width * 0.74;
+    final ink = mine ? colors.onBubbleMine : colors.onBubblePartner;
 
     final bubble = Container(
       constraints: BoxConstraints(maxWidth: maxWidth),
@@ -323,11 +391,7 @@ class _BubbleState extends State<_Bubble> {
         vertical: AtchaSpace.sm + 1,
       ),
       decoration: BoxDecoration(
-        color: mine
-            ? colors.paperHighlight
-            : colors.isLight
-            ? colors.todayGame
-            : colors.blush,
+        color: mine ? colors.bubbleMine : colors.bubblePartner,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(18),
           topRight: const Radius.circular(18),
@@ -342,6 +406,7 @@ class _BubbleState extends State<_Bubble> {
           if (widget.message.replyTo case final quote?)
             _Quote(
               name: widget.quoteName ?? '',
+              ink: ink,
               text: quote.body.isEmpty && quote.hasPhoto
                   ? l10n.discussQuotedPhoto
                   : quote.body,
@@ -349,7 +414,7 @@ class _BubbleState extends State<_Bubble> {
           Text(
             widget.message.body,
             style: type.body.copyWith(
-              color: colors.onPaper.withValues(alpha: sending ? 0.7 : 1),
+              color: ink.withValues(alpha: sending ? 0.7 : 1),
             ),
           ),
         ],
@@ -433,7 +498,30 @@ class _BubbleState extends State<_Bubble> {
                     ),
                   ),
                 ),
-              bubble,
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: widget.reactions.isEmpty ? 0 : 18,
+                    ),
+                    child: bubble,
+                  ),
+                  if (widget.reactions.isNotEmpty)
+                    PositionedDirectional(
+                      bottom: 0,
+                      start: mine ? null : AtchaSpace.md,
+                      end: mine ? AtchaSpace.md : null,
+                      child: _Reactions(
+                        reactions: widget.reactions,
+                        myUserId: widget.myUserId,
+                        onTap: widget.onReact == null
+                            ? null
+                            : () => unawaited(_actions()),
+                      ),
+                    ),
+                ],
+              ),
               if (widget.showTime || failed || sending) meta,
             ],
           ),
@@ -488,55 +576,237 @@ class _BubbleState extends State<_Bubble> {
   }
 }
 
-/// The quoted message inside a reply: a rose rule, who wrote it, two lines.
-class _Quote extends StatelessWidget {
-  const _Quote({required this.name, required this.text});
-  final String name;
-  final String text;
+/// The quick emoji, one tap each, at the top of a message's menu. The ones
+/// you have already put there are lit; tapping one takes it back.
+class _ReactionStrip extends StatelessWidget {
+  const _ReactionStrip({required this.mineEmoji, required this.onPicked});
+
+  final Set<String> mineEmoji;
+  final ValueChanged<String> onPicked;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AtchaSpace.md),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          for (final emoji in atchaQuickEmoji.take(6))
+            AtchaPressable(
+              onPressed: () {
+                unawaited(HapticFeedback.selectionClick());
+                onPicked(emoji);
+              },
+              semanticLabel: emoji,
+              selected: mineEmoji.contains(emoji),
+              excludeChildSemantics: true,
+              borderRadius: AtchaRadius.pillAll,
+              builder: (context, state) => Container(
+                width: AtchaSpace.minTarget,
+                height: AtchaSpace.minTarget,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: mineEmoji.contains(emoji)
+                      ? colors.rose.withValues(alpha: 0.28)
+                      : context.veil(0.06),
+                  border: mineEmoji.contains(emoji)
+                      ? Border.all(color: colors.rose)
+                      : null,
+                ),
+                child: Text(
+                  emoji,
+                  style: const TextStyle(fontSize: 26, height: 1),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The quoted message inside a reply: a thin rule, who wrote it, two lines.
+/// No box inside the bubble.
+class _Quote extends StatelessWidget {
+  const _Quote({required this.name, required this.text, required this.ink});
+  final String name;
+  final String text;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) {
     final type = context.type;
     return Semantics(
       label: context.l10n.discussQuoteSemantics(name, text),
       excludeSemantics: true,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: AtchaSpace.xs + 2),
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.sm,
-          AtchaSpace.xs,
-          AtchaSpace.sm,
-          AtchaSpace.xs,
-        ),
-        decoration: BoxDecoration(
-          color: colors.onPaper.withValues(alpha: 0.06),
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-          border: Border(left: BorderSide(color: colors.roseDeep, width: 3)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (name.isNotEmpty)
-              Text(
-                name,
-                style: type.caption.copyWith(
-                  color: colors.onPaper.withValues(alpha: 0.75),
-                  fontWeight: FontWeight.w600,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(width: 2, color: ink.withValues(alpha: 0.5)),
+              const SizedBox(width: AtchaSpace.sm),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (name.isNotEmpty)
+                      Text(
+                        name,
+                        style: type.caption.copyWith(
+                          color: ink.withValues(alpha: 0.8),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    Text(
+                      text,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: type.footnote.copyWith(
+                        color: ink.withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            Text(
-              text,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: type.footnote.copyWith(
-                color: colors.onPaper.withValues(alpha: 0.75),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// What is on a message, as small as it can be and still be felt: one emoji
+/// is one big emoji, two or three overlap a little, more fold into counts.
+class _Reactions extends StatelessWidget {
+  const _Reactions({
+    required this.reactions,
+    required this.myUserId,
+    required this.onTap,
+  });
+
+  final List<ReactionSummary> reactions;
+  final String? myUserId;
+  final VoidCallback? onTap;
+
+  /// Each emoji once per person who put it there: (emoji, mine).
+  static List<(String, bool)> expand(
+    List<ReactionSummary> reactions,
+    String? me,
+  ) => [
+    for (final r in reactions)
+      if (r.userIds.isEmpty)
+        for (var i = 0; i < r.count; i++) (r.emoji, r.mine && i == 0)
+      else
+        for (final u in r.userIds) (r.emoji, u == me),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final entries = expand(reactions, myUserId);
+    if (entries.isEmpty) return const SizedBox.shrink();
+    final few = entries.length <= 3;
+    final Widget face;
+    if (few) {
+      const size = 26.0;
+      const overlap = 8.0;
+      face = SizedBox(
+        width: size + (entries.length - 1) * (size - overlap),
+        height: size,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (var i = 0; i < entries.length; i++)
+              Positioned(
+                left: i * (size - overlap),
+                child: _Pip(
+                  emoji: entries[i].$1,
+                  mine: entries[i].$2,
+                  size: size,
+                ),
+              ),
+          ],
+        ),
+      );
+    } else {
+      final counts = <String, int>{};
+      for (final e in entries) {
+        counts[e.$1] = (counts[e.$1] ?? 0) + 1;
+      }
+      face = Wrap(
+        spacing: AtchaSpace.xs,
+        children: [
+          for (final e in counts.entries)
+            Container(
+              height: 28,
+              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+              decoration: BoxDecoration(
+                color: colors.backgroundPrimary,
+                borderRadius: AtchaRadius.pillAll,
+                border: Border.all(color: colors.glassBorder),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                e.value > 1 ? '${e.key} ${e.value}' : e.key,
+                style: context.type.footnote.copyWith(
+                  color: colors.textPrimary,
+                ),
+              ),
+            ),
+        ],
+      );
+    }
+    // Keyed by what is on it, so a new reaction pops once and a quiet
+    // rebuild does not.
+    return KeyedSubtree(
+      key: ValueKey(entries.map((e) => e.$1).join()),
+      child: Semantics(
+        label: entries.map((e) => e.$1).join(' '),
+        button: onTap != null,
+        onTap: onTap,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: face.atchaPop(),
+        ),
+      ),
+    );
+  }
+}
+
+/// One emoji in a round chip that sits on the bubble's lower edge.
+class _Pip extends StatelessWidget {
+  const _Pip({required this.emoji, required this.mine, required this.size});
+
+  final String emoji;
+  final bool mine;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        // The canvas colour around it parts it from the bubble; yours has a
+        // rose ring.
+        color: colors.backgroundPrimary,
+        border: Border.all(
+          color: mine ? colors.rose : colors.glassBorder,
+          width: mine ? 1.5 : 1,
+        ),
+      ),
+      child: Text(emoji, style: TextStyle(fontSize: size * 0.58, height: 1)),
     );
   }
 }

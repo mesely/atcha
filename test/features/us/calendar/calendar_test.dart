@@ -105,63 +105,61 @@ void main() {
         expect(t.takeException(), isNull);
       },
     );
-    testWidgets(
-      'compact Biz ${theme.name}: weekly card and calendar fit above nav',
-      (t) async {
-        final overrides = usOverrides(
-          session: UsFixtures.richSession(),
-          repository: FakeUsRepository(),
-          prefs: await testPrefs(),
-        );
-        await pumpScreen(
-          t,
-          ProviderScope(
-            overrides: [
-              ...overrides,
-              weeklyOverviewProvider.overrideWith(
-                (ref) async => WeeklyOverview({
-                  'current': {
-                    'week_start': '2026-10-05',
-                    'answered_together': 131,
-                    'games': 29,
-                    'journeys': 2,
-                  },
-                  'history': [],
-                }),
-              ),
-            ],
-            child: const RepaintBoundary(
-              child: Column(
-                children: [
-                  SizedBox(height: 72),
-                  Expanded(child: UsScreen()),
-                  SizedBox(height: 96),
-                ],
-              ),
+    testWidgets('compact Biz ${theme.name}: the week fits above nav', (
+      t,
+    ) async {
+      final overrides = usOverrides(
+        session: UsFixtures.richSession(),
+        repository: FakeUsRepository(),
+        prefs: await testPrefs(),
+      );
+      await pumpScreen(
+        t,
+        ProviderScope(
+          overrides: [
+            ...overrides,
+            weeklyOverviewProvider.overrideWith(
+              (ref) async => WeeklyOverview({
+                'current': {
+                  'week_start': '2026-10-05',
+                  'answered_together': 131,
+                  'games': 29,
+                  'journeys': 2,
+                },
+                'history': [],
+              }),
+            ),
+          ],
+          child: const RepaintBoundary(
+            child: Column(
+              children: [
+                SizedBox(height: 72),
+                Expanded(child: UsScreen()),
+                SizedBox(height: 96),
+              ],
             ),
           ),
-          device: const AtchaDevice(
-            name: 'iphone12',
-            size: Size(390, 844),
-            padding: EdgeInsets.only(top: 47, bottom: 34),
-          ),
-          variant: theme,
-        );
-        for (var i = 0; i < 6; i++) {
-          await t.pump(const Duration(milliseconds: 50));
-        }
-        expect(find.text('Bu hafta biz'), findsOneWidget);
-        expect(find.text('Takvimimiz'), findsOneWidget);
-        expect(
-          t.getBottomRight(find.byKey(const ValueKey('biz-calendar'))).dy,
-          lessThanOrEqualTo(748),
-        );
-        // 1.0.9: Biz flows (no pinned first-screen geometry); what follows
-        // the calendar is built lazily and may peek in, never pushes it off.
-        await preview(t, 'docs/previews/v104-build18-biz-${theme.name}.png');
-        expect(t.takeException(), isNull);
-      },
-    );
+        ),
+        device: const AtchaDevice(
+          name: 'iphone12',
+          size: Size(390, 844),
+          padding: EdgeInsets.only(top: 47, bottom: 34),
+        ),
+        variant: theme,
+      );
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text('BU HAFTA BİZ'), findsOneWidget);
+      expect(
+        t.getBottomRight(find.byKey(const ValueKey('biz-week'))).dy,
+        lessThanOrEqualTo(748),
+      );
+      // 1.0.9: Biz flows (no pinned first-screen geometry); what follows
+      // the calendar is built lazily and may peek in, never pushes it off.
+      await preview(t, 'docs/previews/v104-build18-biz-${theme.name}.png');
+      expect(t.takeException(), isNull);
+    });
   }
   testWidgets('calendar scales to large text without overflow', (t) async {
     await pumpScreen(

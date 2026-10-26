@@ -5716,4 +5716,55 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get todayClosureTomorrow => 'Завтра на вас чекає нове запитання.';
+
+  @override
+  String get exploreHeroEyebrow => 'На цей вечір';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: 'Цього тижня ви разом відповіли на $answers запитання.',
+      many: 'Цього тижня ви разом відповіли на $answers запитань.',
+      few: 'Цього тижня ви разом відповіли на $answers запитання.',
+      one: 'Цього тижня ви разом відповіли на $answers запитання.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: 'У $same з них ви думали однаково.',
+      many: 'У $same з них ви думали однаково.',
+      few: 'У $same з них ви думали однаково.',
+      one: 'В $same з них ви думали однаково.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'Цього тижня ви разом зіграли $games гри.',
+      many: 'Цього тижня ви разом зіграли $games ігор.',
+      few: 'Цього тижня ви разом зіграли $games гри.',
+      one: 'Цього тижня ви разом зіграли $games гру.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'Ваш ритм, важливі дати та плани';
+
+  @override
+  String get discussNewMessages => 'Нові повідомлення';
+
+  @override
+  String get discussJumpLatest => 'До останнього повідомлення';
 }

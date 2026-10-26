@@ -54,6 +54,14 @@ abstract interface class DiscussionRepository {
     String emoji, {
     required bool on,
   });
+
+  /// Turns one of your emoji on one message on or off. Returns the
+  /// message's reactions after the change.
+  Future<List<ReactionSummary>> toggleMessageReaction(
+    String messageId,
+    String emoji, {
+    required bool on,
+  });
 }
 
 class SupabaseDiscussionRepository implements DiscussionRepository {
@@ -228,6 +236,23 @@ class SupabaseDiscussionRepository implements DiscussionRepository {
           'p_emoji': emoji,
           'p_on': on,
         },
+      );
+      return ReactionSummary.listFromJson(json);
+    } catch (e) {
+      throw mapError(e);
+    }
+  }
+
+  @override
+  Future<List<ReactionSummary>> toggleMessageReaction(
+    String messageId,
+    String emoji, {
+    required bool on,
+  }) async {
+    try {
+      final json = await _client.rpc<Object?>(
+        'toggle_message_reaction',
+        params: {'p_message': messageId, 'p_emoji': emoji, 'p_on': on},
       );
       return ReactionSummary.listFromJson(json);
     } catch (e) {

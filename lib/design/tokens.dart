@@ -192,9 +192,9 @@ class AtchaTones {
     brightness: Brightness.dark,
     world: AtchaPalette.wine900,
     worldRaised: AtchaPalette.wine800,
-    worldTop: Color(0xFF5A1631),
-    worldMid: AtchaPalette.wine850,
-    worldBottom: Color(0xFF2D0A17),
+    worldTop: Color(0xFF45102A),
+    worldMid: Color(0xFF3A0D22),
+    worldBottom: Color(0xFF2F0B19),
     glowMain: AtchaPalette.wine500,
     glowSecond: AtchaPalette.wine600,
     textPrimary: AtchaPalette.ivory50,
@@ -486,6 +486,56 @@ class AtchaFamilyWorld {
   );
 }
 
+/// What a thing is *for*, as a colour: the secondary palette of Atcha. The
+/// wine canvas stays dominant; a hue only tells you where you are (a
+/// category, a section, a state), never decorates. Always paired with a word
+/// or a shape, never colour alone.
+enum AtchaHue {
+  /// Today, the daily question: warm ivory and blush.
+  daily,
+
+  /// Games and quick play: coral.
+  play,
+
+  /// Deep and reflective: muted plum.
+  deep,
+
+  /// Memories: cream, neutral beside photographs.
+  memories,
+
+  /// Journeys and growth: mineral sage.
+  journey,
+
+  /// Conversation: soft rose.
+  talk,
+
+  /// Shared and special: wine with a restrained metal.
+  shared,
+}
+
+/// One [AtchaHue] in the current theme.
+@immutable
+class AtchaHueTone {
+  const AtchaHueTone({
+    required this.ink,
+    required this.tint,
+    required this.paper,
+    required this.deepInk,
+  });
+
+  /// The hue as words, icons and rules on the canvas (≥ 4.5:1 on it).
+  final Color ink;
+
+  /// A quiet fill on the canvas (a medallion's ground, a section wash).
+  final Color tint;
+
+  /// The pale editorial surface of this hue (ink [deepInk] on it).
+  final Color paper;
+
+  /// The hue deep enough to read on its own [paper].
+  final Color deepInk;
+}
+
 /// Color roles. Field names follow `docs/design-system.md`
 /// (`background.primary` → [backgroundPrimary]).
 ///
@@ -602,6 +652,114 @@ class AtchaColors extends ThemeExtension<AtchaColors> {
   final Color scrim;
 
   bool get isDark => brightness == Brightness.dark;
+
+  /// The semantic colour of [hue] in this theme.
+  AtchaHueTone hue(AtchaHue hue) =>
+      (tones.isLight ? _lightHues : _darkHues)[hue]!;
+
+  static const Map<AtchaHue, AtchaHueTone> _darkHues = {
+    AtchaHue.daily: AtchaHueTone(
+      ink: Color(0xFFFFEFE4),
+      tint: Color(0xFF55303A),
+      paper: Color(0xFFF5DDE3),
+      deepInk: Color(0xFF7A2042),
+    ),
+    AtchaHue.play: AtchaHueTone(
+      ink: Color(0xFFFF9C80),
+      tint: Color(0xFF5E2D2D),
+      paper: Color(0xFFF8DCD2),
+      deepInk: Color(0xFFA9392A),
+    ),
+    AtchaHue.deep: AtchaHueTone(
+      ink: Color(0xFFCDB4EA),
+      tint: Color(0xFF442A58),
+      paper: Color(0xFFE9DFF4),
+      deepInk: Color(0xFF5B3A83),
+    ),
+    AtchaHue.memories: AtchaHueTone(
+      ink: Color(0xFFEEDFC9),
+      tint: Color(0xFF4D3B39),
+      paper: Color(0xFFF3EADC),
+      deepInk: Color(0xFF6B4A33),
+    ),
+    AtchaHue.journey: AtchaHueTone(
+      ink: Color(0xFFAFD3BD),
+      tint: Color(0xFF2F4A41),
+      paper: Color(0xFFDFEDE1),
+      deepInk: Color(0xFF2F6A4E),
+    ),
+    AtchaHue.talk: AtchaHueTone(
+      ink: Color(0xFFF4B8CB),
+      tint: Color(0xFF6A2C45),
+      paper: Color(0xFFF8DAE5),
+      deepInk: Color(0xFFA3325A),
+    ),
+    AtchaHue.shared: AtchaHueTone(
+      ink: Color(0xFFE4C9A9),
+      tint: Color(0xFF55192F),
+      paper: Color(0xFFF2E5CE),
+      deepInk: Color(0xFF7A5A2A),
+    ),
+  };
+
+  static const Map<AtchaHue, AtchaHueTone> _lightHues = {
+    AtchaHue.daily: AtchaHueTone(
+      ink: Color(0xFF7A4A12),
+      tint: Color(0xFFF7E5C9),
+      paper: Color(0xFFFFF8EE),
+      deepInk: Color(0xFF8A4B10),
+    ),
+    AtchaHue.play: AtchaHueTone(
+      ink: Color(0xFFB03A22),
+      tint: Color(0xFFFBD9CB),
+      paper: Color(0xFFFCE6DD),
+      deepInk: Color(0xFFA03520),
+    ),
+    AtchaHue.deep: AtchaHueTone(
+      ink: Color(0xFF5F3E8C),
+      tint: Color(0xFFE6DCF2),
+      paper: Color(0xFFF0E9F8),
+      deepInk: Color(0xFF51327E),
+    ),
+    AtchaHue.memories: AtchaHueTone(
+      ink: Color(0xFF6B5030),
+      tint: Color(0xFFEFE3CC),
+      paper: Color(0xFFF7EFE0),
+      deepInk: Color(0xFF5C4426),
+    ),
+    AtchaHue.journey: AtchaHueTone(
+      ink: Color(0xFF3E6B4F),
+      tint: Color(0xFFDCE9D6),
+      paper: Color(0xFFEBF3E5),
+      deepInk: Color(0xFF2F5A40),
+    ),
+    AtchaHue.talk: AtchaHueTone(
+      ink: Color(0xFFA23A5E),
+      tint: Color(0xFFF6D6DF),
+      paper: Color(0xFFFBE6EC),
+      deepInk: Color(0xFF8E2C4F),
+    ),
+    AtchaHue.shared: AtchaHueTone(
+      ink: Color(0xFF8A5A00),
+      tint: Color(0xFFF3DFB0),
+      paper: Color(0xFFFAF0D4),
+      deepInk: Color(0xFF744A00),
+    ),
+  };
+
+  // ---------------------------------------------------------------------
+  // Chat. Two people, two tones, both inside the palette (never a gender
+  // code): you speak in deep rose, your partner on warm paper.
+
+  /// Your bubble.
+  Color get bubbleMine =>
+      tones.isLight ? tones.inkTop : const Color(0xFF8B2F55);
+  Color get onBubbleMine => const Color(0xFFFFF6F1);
+
+  /// Your partner's bubble.
+  Color get bubblePartner =>
+      tones.isLight ? const Color(0xFFEFDFC5) : const Color(0xFFF2E3DA);
+  Color get onBubblePartner => tones.onPaper;
 
   // ---------------------------------------------------------------------
   // Paper.
@@ -907,7 +1065,7 @@ abstract final class AtchaSpace {
   static const double buttonHeightCompact = 44;
 
   /// Height of the bottom navigation bar, excluding the safe area.
-  static const double navBarHeight = 64;
+  static const double navBarHeight = 60;
 
   /// Height of a top bar.
   static const double topBarHeight = 56;

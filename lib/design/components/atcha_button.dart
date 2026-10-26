@@ -567,6 +567,7 @@ class AtchaPillButton extends StatelessWidget {
           opacity: state.enabled ? 1 : 0.5,
           child: glass
               ? GlassSurface(
+                  floating: true,
                   borderRadius: AtchaRadius.pillAll,
                   shadow: true,
                   padding: padding,

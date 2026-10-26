@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/art/art.dart';
-import '../../../../design/art/pigments.dart';
 import '../../../../design/design.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../together/presentation/couple_faces.dart';
@@ -249,7 +248,6 @@ class TodayCompactRow extends StatelessWidget {
     final type = context.type;
     final family = AtchaFamily.fromKey(e.gameTypeId);
     final world = family == null ? null : colors.family(family);
-    final tint = world?.deep ?? colors.todayQuiz;
     final accent = world?.ink ?? colors.rose;
     final status = [
       e.locked ? context.l10n.todayLockedStatus : e.status,
@@ -264,23 +262,14 @@ class TodayCompactRow extends StatelessWidget {
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-          AtchaSpace.md,
-        ),
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.fast,
+        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          color: Color.lerp(
-            e.done ? context.veil(0.075) : tint,
-            colors.textPrimary,
-            state.highlighted ? 0.04 : 0,
-          ),
-          border: Border.all(
-            color: e.done ? colors.glassBorder : accent.withValues(alpha: 0.42),
-          ),
+          borderRadius: AtchaRadius.mdAll,
+          color: state.highlighted ? context.veil(0.06) : null,
+          // The row is a line on the canvas: one rule under it.
+          border: Border(bottom: BorderSide(color: colors.borderSubtle)),
         ),
         child: Row(
           children: [
@@ -366,109 +355,80 @@ class TodayClosureCard extends ConsumerWidget {
     final colors = context.colors;
     final type = context.type;
     final week = ref.watch(weeklyOverviewProvider).value?.current;
-    // Set in a frame lit from the window: the day's one ceremony.
-    return CustomPaint(
-      foregroundPainter: LitEdgePainter(
-        radius: AtchaRadius.lgAll,
-        light: AtchaFrame.light(dark: !colors.isLight),
-        shade: AtchaFrame.shade(dark: !colors.isLight),
-        width: 1.4,
+    // The day's one ceremony: a rose-tinted editorial surface, nothing
+    // nested inside it.
+    final tone = colors.hue(AtchaHue.talk);
+    return Container(
+      key: const ValueKey('today-closure'),
+      padding: const EdgeInsets.all(AtchaSpace.xl),
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.xlAll,
+        color: tone.tint,
       ),
-      child: Container(
-        key: const ValueKey('today-closure'),
-        padding: const EdgeInsets.all(AtchaSpace.xl),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              colors.rose.withValues(alpha: colors.isLight ? 0.34 : 0.30),
-              colors.rose.withValues(alpha: colors.isLight ? 0.12 : 0.08),
-            ],
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const CoupleFaces(
-                        you: FaceState.done,
-                        partner: FaceState.done,
-                      ),
-                      const SizedBox(height: AtchaSpace.md),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.todayClosureTitle,
-                          style: type.momentSmall.copyWith(
-                            color: colors.textPrimary,
-                          ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const CoupleFaces(
+                      you: FaceState.done,
+                      partner: FaceState.done,
+                    ),
+                    const SizedBox(height: AtchaSpace.md),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.todayClosureTitle,
+                        style: type.momentSmall.copyWith(
+                          color: colors.textPrimary,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.md),
-                const ExcludeSemantics(
-                  child: SizedBox(
-                    width: 112,
-                    height: 96,
-                    child: AtchaArt(
-                      AtchaArtwork.togetherFigures,
-                      maxHeight: 96,
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              l10n.todayClosureBody,
-              style: type.callout.copyWith(color: colors.textSecondary),
-            ),
-            const SizedBox(height: AtchaSpace.lg),
-            AtchaButton.primary(
-              key: const ValueKey('today-closure-open'),
-              label: l10n.todayOpenConversation,
-              icon: AtchaIcons.chat,
-              onPressed: onOpenConversation,
-            ),
-            if (tonight != null) ...[
-              const SizedBox(height: AtchaSpace.md),
-              tonight!,
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              const PairArt(AtchaPairArt.share, height: 104),
             ],
-            if (week != null && week.days.isNotEmpty) ...[
-              const SizedBox(height: AtchaSpace.lg),
-              Container(
-                padding: const EdgeInsets.all(AtchaSpace.md),
-                decoration: BoxDecoration(
-                  borderRadius: AtchaRadius.mdAll,
-                  color: context.veil(0.08),
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            l10n.todayClosureBody,
+            style: type.callout.copyWith(color: colors.textSecondary),
+          ),
+          const SizedBox(height: AtchaSpace.lg),
+          AtchaButton.primary(
+            key: const ValueKey('today-closure-open'),
+            label: l10n.todayOpenConversation,
+            icon: AtchaIcons.chat,
+            onPressed: onOpenConversation,
+          ),
+          if (tonight != null) ...[
+            const SizedBox(height: AtchaSpace.md),
+            tonight!,
+          ],
+          if (week != null && week.days.isNotEmpty) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            WeekRhythm(week),
+          ],
+          const SizedBox(height: AtchaSpace.md),
+          Row(
+            children: [
+              Icon(AtchaIcons.moon, size: 14, color: colors.textTertiary),
+              const SizedBox(width: AtchaSpace.sm),
+              Expanded(
+                child: Text(
+                  l10n.todayClosureTomorrow,
+                  style: type.footnote.copyWith(color: colors.textSecondary),
                 ),
-                child: WeekRhythm(week),
               ),
             ],
-            const SizedBox(height: AtchaSpace.md),
-            Row(
-              children: [
-                Icon(AtchaIcons.moon, size: 14, color: colors.textTertiary),
-                const SizedBox(width: AtchaSpace.sm),
-                Expanded(
-                  child: Text(
-                    l10n.todayClosureTomorrow,
-                    style: type.footnote.copyWith(color: colors.textSecondary),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -484,17 +444,9 @@ class TodayRhythmFooter extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final week = ref.watch(weeklyOverviewProvider).value?.current;
     if (week == null || week.days.isEmpty) return const SizedBox.shrink();
-    return Container(
+    return Padding(
       key: const ValueKey('today-rhythm'),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.lg,
-        vertical: AtchaSpace.md,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        color: context.veil(0.06),
-        border: Border.all(color: context.colors.borderSubtle),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
       child: WeekRhythm(week),
     ).atchaEntrance();
   }

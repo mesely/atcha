@@ -216,7 +216,7 @@ class _NavItemsState extends State<_NavItems>
         final itemWidth = constraints.maxWidth / n;
         final lampWidth = horizontal
             ? itemWidth - AtchaSpace.xs
-            : math.min(itemWidth - 6, 68.0);
+            : math.min(itemWidth - 6, 24.0);
         double leftOf(double pos) =>
             itemWidth * pos + (itemWidth - lampWidth) / 2;
         return GestureDetector(
@@ -259,8 +259,9 @@ class _NavItemsState extends State<_NavItems>
                   return Positioned(
                     left: left,
                     width: right - left,
-                    top: horizontal ? 0 : 6,
-                    bottom: horizontal ? 0 : 6,
+                    top: horizontal ? 0 : 9,
+                    bottom: horizontal ? 0 : null,
+                    height: horizontal ? null : 3,
                     child: AnimatedScale(
                       duration: context.motion.fast,
                       scale: scrub == null ? 1 : 1.1,
@@ -268,7 +269,7 @@ class _NavItemsState extends State<_NavItems>
                     ),
                   );
                 },
-                child: const _Lamp(),
+                child: _Lamp(bar: !horizontal),
               ),
               Row(
                 children: [
@@ -377,12 +378,12 @@ class _NavItem extends StatelessWidget {
               ],
             )
           : Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.sm + 2),
+              padding: const EdgeInsets.only(top: AtchaSpace.md + 2),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   icon,
-                  const SizedBox(height: AtchaSpace.xs + 2),
+                  const SizedBox(height: AtchaSpace.xs),
                   label,
                 ],
               ),
@@ -391,9 +392,8 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-/// The floating frame of the bar: a shadow it casts, a pane of blurred
-/// glass with the theme's tone, a sheen of window light across the top, and
-/// a gradient hairline of gold leaf.
+/// The floating frame of the bar: one pane of blurred glass in the theme's
+/// tone, one hairline, one soft shadow. Nothing nested inside it.
 class _GildedCapsule extends StatelessWidget {
   const _GildedCapsule({required this.child});
 
@@ -404,13 +404,13 @@ class _GildedCapsule extends StatelessWidget {
     final colors = context.colors;
     final tones = colors.tones;
     final dark = !tones.isLight;
-    final radius = BorderRadius.circular(AtchaSpace.navBarHeight / 2 + 2);
+    final radius = BorderRadius.circular(AtchaSpace.navBarHeight / 2);
     // On the dark world the glass keeps a wine backing, so cream paper
     // scrolling under it cannot wash it grey; on the light world it is milk.
     final base = dark
         ? Color.alphaBlend(
             colors.glass,
-            tones.worldBottom.withValues(alpha: 0.84),
+            tones.worldBottom.withValues(alpha: 0.86),
           )
         : colors.glass;
     return DecoratedBox(
@@ -419,9 +419,9 @@ class _GildedCapsule extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: (dark ? const Color(0xFF14030A) : AtchaPigments.umber)
-                .withValues(alpha: dark ? 0.55 : 0.22),
-            blurRadius: 28,
-            offset: const Offset(0, 10),
+                .withValues(alpha: dark ? 0.4 : 0.16),
+            blurRadius: 20,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -429,31 +429,14 @@ class _GildedCapsule extends StatelessWidget {
         borderRadius: radius,
         child: BackdropFilter(
           filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: CustomPaint(
-            foregroundPainter: _GildedEdge(radius: radius, dark: dark),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: base,
-                // The window's light falls across the glass from the upper
-                // left and is gone by the lower right.
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AtchaPigments.leadWhite.withValues(
-                      alpha: dark ? 0.1 : 0.55,
-                    ),
-                    AtchaPigments.leadWhite.withValues(alpha: 0),
-                    AtchaPigments.ultramarine.withValues(
-                      alpha: dark ? 0.06 : 0.0,
-                    ),
-                  ],
-                  stops: const [0, 0.55, 1],
-                ),
-              ),
-              // The lamp moves inside; it must not repaint the glass.
-              child: RepaintBoundary(child: child),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: base,
+              borderRadius: radius,
+              border: Border.all(color: colors.glassBorder),
             ),
+            // The indicator moves inside; it must not repaint the glass.
+            child: RepaintBoundary(child: child),
           ),
         ),
       ),
@@ -461,46 +444,13 @@ class _GildedCapsule extends StatelessWidget {
   }
 }
 
-/// The hairline of gold leaf: bright at the upper left, a breath of rose
-/// in the middle, dull gold at the lower right.
-class _GildedEdge extends CustomPainter {
-  const _GildedEdge({required this.radius, required this.dark});
-
-  final BorderRadius radius;
-  final bool dark;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = (Offset.zero & size).deflate(0.6);
-    canvas.drawRRect(
-      radius.toRRect(rect),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AtchaFrame.light(dark: dark),
-            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.1 : 0.4),
-            AtchaFrame.shade(dark: dark),
-          ],
-          stops: const [0, 0.5, 1],
-        ).createShader(rect),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_GildedEdge old) =>
-      old.dark != dark || old.radius != radius;
-}
-
-/// The lamp behind the chosen tab: plain light, no colour of its own. On the
-/// dark world it is white glass (a pane of milk with a bright edge); on the
-/// light world it is black glass (smoked, with a dark edge). The words on it
-/// are the same white or black, so the lit tab is the clearest thing in the bar.
+/// The mark under the chosen tab: a short bar of plain light (white on the
+/// dark world, black on the light one) on a phone; a tonal pill when the bar
+/// is wide and tabs sit side by side with their labels.
 class _Lamp extends StatelessWidget {
-  const _Lamp();
+  const _Lamp({required this.bar});
+
+  final bool bar;
 
   @override
   Widget build(BuildContext context) {
@@ -509,15 +459,7 @@ class _Lamp extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.pillAll,
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            tint.withValues(alpha: dark ? 0.24 : 0.17),
-            tint.withValues(alpha: dark ? 0.1 : 0.08),
-          ],
-        ),
-        border: Border.all(color: tint.withValues(alpha: dark ? 0.5 : 0.34)),
+        color: bar ? tint : tint.withValues(alpha: dark ? 0.14 : 0.08),
       ),
     );
   }

@@ -5,9 +5,9 @@ import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/together/data/presence.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/domain/together.dart';
-import 'package:atcha/features/together/presentation/mood.dart';
 import 'package:atcha/features/together/presentation/notes.dart';
 import 'package:atcha/features/together/presentation/tonight.dart';
+import 'package:atcha/features/together/presentation/us_strip.dart';
 import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,65 +135,27 @@ void main() {
   });
 
   group('widgets', () {
-    testWidgets(
-      'Günün hâli: one tap sets it, the partner gets one-tap replies',
-      (t) async {
-        final env = RitualEnv();
-        await env.init();
-        final repo = FakeTogether()
-          ..moods = const DailyMoods(
-            partner: DailyMood(mood: Mood.heavy, need: MoodNeed.hug),
-          );
-        await pumpScreen(
-          t,
-          ProviderScope(
-            retry: (_, _) => null,
-            overrides: [
-              ...env.overrides,
-              togetherRepositoryProvider.overrideWithValue(repo),
-              partnerPresenceProvider.overrideWith(
-                (ref) => Stream.value(PartnerHere.away),
-              ),
-            ],
-            child: Scaffold(body: UsStrip(moods: repo.moods)),
-          ),
-        );
-        await t.tap(find.byKey(const ValueKey('mood-calm')));
-        await t.pump(const Duration(milliseconds: 100));
-        expect(repo.calls, ['mood:calm:null']);
-        // The partner's state is shown with three quiet replies.
-        expect(find.byType(AtchaChip), findsNWidgets(3));
-        expect(find.byKey(const ValueKey('mood-calm')), findsNothing);
-        await t.tap(find.byType(AtchaChip).first);
-        await t.pump(const Duration(milliseconds: 100));
-        expect(repo.calls.last, 'reply:here');
-      },
-    );
-
-    testWidgets('Günün hâli: one pearl on a wire, slid to a state and let go', (
+    testWidgets('the us strip: no mood on it, the partner presence only', (
       t,
     ) async {
       final env = RitualEnv();
       await env.init();
-      final repo = FakeTogether();
       await pumpScreen(
         t,
         ProviderScope(
           retry: (_, _) => null,
           overrides: [
             ...env.overrides,
-            togetherRepositoryProvider.overrideWithValue(repo),
+            togetherRepositoryProvider.overrideWithValue(FakeTogether()),
             partnerPresenceProvider.overrideWith(
               (ref) => Stream.value(PartnerHere.away),
             ),
           ],
-          child: const Scaffold(body: UsStrip(moods: DailyMoods())),
+          child: const Scaffold(body: UsStrip(statusLine: 'Bugün üç şey var')),
         ),
       );
-      final start = t.getCenter(find.byKey(const ValueKey('mood-calm')));
-      await t.dragFrom(start, const Offset(500, 0));
-      await t.pump(const Duration(milliseconds: 100));
-      expect(repo.calls, ['mood:heavy:null']);
+      expect(find.byKey(const ValueKey('mood-calm')), findsNothing);
+      expect(find.byType(AtchaChip), findsNothing);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 2));
     });

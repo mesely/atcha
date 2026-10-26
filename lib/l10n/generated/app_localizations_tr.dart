@@ -5482,4 +5482,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get todayClosureTomorrow => 'Yarın sizi yeni bir soru bekliyor.';
+
+  @override
+  String get exploreHeroEyebrow => 'Bu akşam için';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: '$answers soruyu birlikte cevapladınız.',
+    );
+    return 'Bu hafta $_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: '$same tanesinde aynı yerdeydiniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'Bu hafta birlikte $games oyun oynadınız.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'Ritminiz, önemli günler ve planlar';
+
+  @override
+  String get discussNewMessages => 'Yeni mesajlar';
+
+  @override
+  String get discussJumpLatest => 'En yeni mesaja git';
 }

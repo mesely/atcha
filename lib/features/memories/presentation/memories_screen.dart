@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -440,16 +439,8 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
         AtchaSpace.sm,
       ),
       decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.rose.withValues(alpha: 0.2),
-            colors.rose.withValues(alpha: 0.07),
-          ],
-        ),
-        border: Border.all(color: colors.rose.withValues(alpha: 0.4)),
+        borderRadius: AtchaRadius.mdAll,
+        color: colors.hue(AtchaHue.memories).tint,
       ),
       child: Row(
         children: [
@@ -514,28 +505,7 @@ class _Empty extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: AtchaSpace.xl),
-            AtchaArt(
-              AtchaArtwork.memoriesEmpty,
-              width: 300,
-              maxHeight: math.min(240, MediaQuery.sizeOf(context).height * 0.3),
-              fallback: Stack(
-                clipBehavior: Clip.none,
-                alignment: Alignment.center,
-                children: [
-                  const AtchaScene(AtchaIllustration.emptyMemories, width: 300),
-                  Positioned(
-                    right: -AtchaSpace.sm,
-                    bottom: -AtchaSpace.lg,
-                    child: ArtObject(
-                      AtchaObject.camera,
-                      size: 92,
-                      tilt: 12,
-                      glowColor: colors.rose,
-                    ),
-                  ),
-                ],
-              ),
-            ).atchaEntrance(),
+            const PairArt(AtchaPairArt.frame, height: 240).atchaEntrance(),
             const SizedBox(height: AtchaSpace.x3l),
             Semantics(
               header: true,

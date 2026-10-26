@@ -265,6 +265,7 @@ class _Chrome extends StatelessWidget {
                             ),
                             excludeSemantics: true,
                             child: GlassSurface(
+                              floating: true,
                               borderRadius: AtchaRadius.pillAll,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AtchaSpace.md,

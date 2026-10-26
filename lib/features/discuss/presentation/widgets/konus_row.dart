@@ -46,7 +46,6 @@ class KonusRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final type = context.type;
     final s = summary;
     final partnerName =
         ref.watch(sessionProvider).value?.partner?.firstName ??
@@ -75,10 +74,8 @@ class KonusRow extends ConsumerWidget {
     };
     final unread = s.unreadCount;
     final hasUnread = unread > 0 || s.unread;
-    return AtchaPressable(
+    return InboxRow(
       onPressed: onOpen,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
       semanticLabel: [
         discussionCategoryLabel(context, s),
         title,
@@ -89,145 +86,63 @@ class KonusRow extends ConsumerWidget {
         else if (s.unread)
           l10n.discussUnreadSemantics,
       ].join(', '),
-      excludeChildSemantics: true,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-          AtchaSpace.md,
-        ),
+      highlighted: hasUnread || waitingOnYou,
+      emphasis: hasUnread || waitingOnYou,
+      overline: discussionCategoryLabel(context, s),
+      overlineColor: accent,
+      time: at == null ? null : RelativeActivityLabel(at: at),
+      title: title,
+      preview: preview,
+      // What started it, at a glance: the family's object on its tint.
+      leading: Container(
+        width: 52,
+        height: 52,
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          // What needs you is lit (rose-tinted, a stronger edge); the rest
-          // rests on a calmer surface.
-          color: state.highlighted
-              ? context.veil(0.1)
-              : hasUnread || waitingOnYou
-              ? Color.alphaBlend(
-                  colors.rose.withValues(alpha: 0.16),
-                  colors.surfaceElevated.withValues(alpha: 0.6),
-                )
-              : colors.surfaceElevated.withValues(alpha: 0.55),
-          border: Border.all(
-            color: hasUnread || waitingOnYou
-                ? colors.rose.withValues(alpha: 0.6)
-                : colors.glassBorder,
+          borderRadius: AtchaRadius.mdAll,
+          color: (world?.deep ?? colors.todayQuiz).withValues(alpha: 0.9),
+        ),
+        alignment: Alignment.center,
+        child: ExcludeSemantics(
+          // One art family for every row: a game shows its family's glass
+          // hero, a question the topic's; never a stock icon.
+          child: AtchaArt(
+            AtchaArtwork.forGameType(s.gameTypeId) ??
+                AtchaArtwork.forTopic(s.packId) ??
+                AtchaArtwork.dailyQuestion,
+            maxHeight: 40,
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // What started it, at a glance: the family's object on its tint.
+      ),
+      status: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (s.talkTopic != null) ...[
+            Icon(AtchaIcons.moon, size: 14, color: colors.rose),
+            const SizedBox(width: AtchaSpace.sm),
+          ],
+          // Checks only while one of you is still to answer; a finished
+          // thread shows just the two of you.
+          CoupleFaces(
+            size: 20,
+            you: youDone && !partnerDone ? FaceState.done : FaceState.open,
+            partner: partnerDone && !youDone ? FaceState.done : FaceState.open,
+            waitingForPartner: youDone && !partnerDone,
+          ),
+          if (unread > 0) ...[
+            const SizedBox(width: AtchaSpace.sm),
+            _Count(unread),
+          ] else if (s.unread) ...[
+            const SizedBox(width: AtchaSpace.sm),
             Container(
-              width: 52,
-              height: 52,
+              width: 8,
+              height: 8,
               decoration: BoxDecoration(
-                borderRadius: AtchaRadius.mdAll,
-                color: (world?.deep ?? colors.todayQuiz).withValues(alpha: 0.9),
-                border: Border.all(color: accent.withValues(alpha: 0.25)),
-              ),
-              alignment: Alignment.center,
-              child: ExcludeSemantics(
-                // One art family for every row: a game shows its family's
-                // glass hero, a question the topic's; never a stock icon.
-                child: AtchaArt(
-                  AtchaArtwork.forGameType(s.gameTypeId) ??
-                      AtchaArtwork.forTopic(s.packId) ??
-                      AtchaArtwork.dailyQuestion,
-                  maxHeight: 40,
-                ),
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          discussionCategoryLabel(context, s),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.caption.copyWith(color: accent),
-                        ),
-                      ),
-                      if (s.talkTopic != null) ...[
-                        const SizedBox(width: AtchaSpace.sm),
-                        Icon(AtchaIcons.moon, size: 13, color: colors.rose),
-                      ],
-                      const Spacer(),
-                      if (at != null) RelativeActivityLabel(at: at),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        (hasUnread || waitingOnYou
-                                ? type.title3
-                                : type.headline)
-                            .copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          preview,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style:
-                              (unread > 0 || waitingOnYou
-                                      ? type.footnote.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                        )
-                                      : type.footnote)
-                                  .copyWith(
-                                    color: hasUnread || waitingOnYou
-                                        ? colors.textPrimary
-                                        : colors.textSecondary,
-                                  ),
-                        ),
-                      ),
-                      const SizedBox(width: AtchaSpace.sm),
-                      // Checks only while one of you is still to answer;
-                      // a finished thread shows just the two of you.
-                      CoupleFaces(
-                        size: 20,
-                        you: youDone && !partnerDone
-                            ? FaceState.done
-                            : FaceState.open,
-                        partner: partnerDone && !youDone
-                            ? FaceState.done
-                            : FaceState.open,
-                        waitingForPartner: youDone && !partnerDone,
-                      ),
-                      if (unread > 0) ...[
-                        const SizedBox(width: AtchaSpace.sm),
-                        _Count(unread),
-                      ] else if (s.unread) ...[
-                        const SizedBox(width: AtchaSpace.sm),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: colors.rose,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ],
+                color: colors.rose,
+                shape: BoxShape.circle,
               ),
             ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -293,10 +208,8 @@ class KonusPinsSection extends ConsumerWidget {
         ],
         if (pins.turn.isNotEmpty) ...[
           _PinHeader(icon: AtchaIcons.sparkle, title: l10n.konusTurnTitle),
-          for (final r in pins.turn) ...[
+          for (final r in pins.turn)
             KonusRow(summary: r, onOpen: () => onOpen(r.id, 'turn')),
-            const SizedBox(height: AtchaSpace.sm),
-          ],
           const SizedBox(height: AtchaSpace.md),
         ],
         _PinHeader(icon: AtchaIcons.chat, title: l10n.konusAllTitle),
@@ -391,8 +304,7 @@ class _TonightRowState extends ConsumerState<_TonightRow> {
         ),
         decoration: BoxDecoration(
           borderRadius: AtchaRadius.lgAll,
-          color: colors.rose.withValues(alpha: colors.isLight ? 0.2 : 0.12),
-          border: Border.all(color: colors.rose.withValues(alpha: 0.4)),
+          color: colors.hue(AtchaHue.talk).tint.withValues(alpha: 0.7),
         ),
         child: Row(
           children: [

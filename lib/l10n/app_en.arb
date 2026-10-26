@@ -1528,5 +1528,12 @@
   "konusStarterRemind": "That reminds me of something…",
   "bizHistoryTitle": "History",
   "bizHistoryDetail": "Your memories, the answers you gave together and what you talked about.",
-  "todayClosureTomorrow": "Tomorrow, a new question is waiting for you."
+  "todayClosureTomorrow": "Tomorrow, a new question is waiting for you.",
+  "exploreHeroEyebrow": "For tonight",
+  "weeklyInsightAnswers": "{answers, plural, one{This week you answered 1 question together.} other{This week you answered {answers} questions together.}}",
+  "weeklyInsightSame": "{same, plural, one{You were on the same page on 1 of them.} other{You were on the same page on {same} of them.}}",
+  "weeklyInsightPlay": "{games, plural, one{This week you played 1 game together.} other{This week you played {games} games together.}}",
+  "usCalendarDetail": "Your rhythm, important days and plans",
+  "discussNewMessages": "New messages",
+  "discussJumpLatest": "Jump to the latest message"
 }

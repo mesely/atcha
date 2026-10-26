@@ -418,8 +418,8 @@ class _RoundRow extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: AtchaSpace.xl),
           child: Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.xs,
+            spacing: AtchaSpace.xl,
+            runSpacing: AtchaSpace.sm,
             children: [
               _Pick(
                 name: l10n.you,
@@ -531,6 +531,8 @@ String? resultInsight(
   return null;
 }
 
+/// One person's answer, on the canvas: their name, then what they said (or
+/// their hearts). No box: the two answers stand side by side.
 class _Pick extends StatelessWidget {
   const _Pick({
     required this.name,
@@ -551,59 +553,29 @@ class _Pick extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final waiting = text == null;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.md,
-        vertical: AtchaSpace.xs + 2,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.mdAll,
-        color: waiting
-            ? context.veil(0.05)
-            : partner
-            ? colors.blush
-            : colors.paperHighlight,
-      ),
-      child: hearts != null && !waiting
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  name,
-                  style: type.caption.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: partner
-                        ? colors.partnerOnPaper
-                        : colors.onPaperSecondary,
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.sm),
-                HeartsAnswer(value: hearts!, size: 18),
-              ],
-            )
-          : Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: '$name  ',
-                    style: type.caption.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: waiting
-                          ? colors.textTertiary
-                          : partner
-                          ? colors.partnerOnPaper
-                          : colors.onPaperSecondary,
-                    ),
-                  ),
-                  TextSpan(
-                    text: text ?? pending ?? '',
-                    style: type.subhead.copyWith(
-                      color: waiting ? colors.textSecondary : colors.onPaper,
-                    ),
-                  ),
-                ],
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          name,
+          style: type.caption.copyWith(
+            fontWeight: FontWeight.w600,
+            color: partner ? colors.rose : colors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.xxs),
+        if (hearts != null && !waiting)
+          HeartsAnswer(value: hearts!, size: 22)
+        else
+          Text(
+            text ?? pending ?? '',
+            style: type.subhead.copyWith(
+              color: waiting ? colors.textTertiary : colors.textPrimary,
+              fontWeight: waiting ? null : FontWeight.w600,
             ),
+          ),
+      ],
     );
   }
 }

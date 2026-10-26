@@ -1,7 +1,7 @@
 name: atcha
 description: "ATCHA — iki kişilik, özel bir alan. Her gün biraz daha yakın."
 publish_to: 'none'
-version: 1.0.9+34
+version: 1.0.9+35
 
 environment:
   sdk: ^3.13.4
@@ -61,6 +61,7 @@ flutter:
     - assets/textures/
     - assets/art/backdrops/
     # Bespoke Atcha art (tool/assets/build_assets.py; docs/asset-integration.md).
+    - assets/atcha/cast/
     - assets/atcha/connected/
     - assets/atcha/dates/
     - assets/atcha/guides/

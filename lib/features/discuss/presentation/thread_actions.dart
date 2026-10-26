@@ -73,6 +73,21 @@ mixin ThreadActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     }
   }
 
+  /// Puts an emoji on a message (or takes it back); failures say so.
+  Future<void> react(DiscussionMessage message, String emoji) async {
+    try {
+      await threadController.toggleMessageReaction(message, emoji);
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
+
   /// Sends what the composer holds: the edit, or a new message (a reply
   /// when one is set). True when a new message went out.
   Future<bool> submitCompose() async {

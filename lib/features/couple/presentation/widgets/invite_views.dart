@@ -57,14 +57,7 @@ class InviteCodeCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: AtchaArt(
-            AtchaArtwork.invite,
-            width: sceneWidth,
-            maxHeight: sceneWidth * 0.9,
-            fallback: AtchaScene(AtchaIllustration.connect, width: sceneWidth),
-          ),
-        ),
+        Center(child: PairArt(AtchaPairArt.stand, height: sceneWidth * 0.9)),
         Transform.translate(
           offset: const Offset(0, -sceneOverlap),
           child: PaperCard(

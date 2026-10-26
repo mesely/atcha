@@ -136,6 +136,8 @@ void main() {
                 .where((p) => !p.endsWith('/.gitkeep'))
                 // The scene catalog has its own manifests and tests.
                 .where((p) => !p.startsWith('assets/atcha/catalog/'))
+                // The brand pair is built by tool/v109/art/build_pair.py.
+                .where((p) => !p.startsWith('assets/atcha/cast/'))
                 .toSet()
           : <String>{};
       expect(onDisk, atchaArtworkSizes.keys.toSet());
@@ -195,7 +197,11 @@ void main() {
         if ((e['id'] as int) > 56) {
           expect(
             file,
-            matches(RegExp(r'^(date|guide|topic)_[a-z_]+_(bordo|gunes)\.png$|^[a-z0-9_]+_(bordo|gunes)\.(jpeg|png)$')),
+            matches(
+              RegExp(
+                r'^(date|guide|topic)_[a-z_]+_(bordo|gunes)\.png$|^[a-z0-9_]+_(bordo|gunes)\.(jpeg|png)$',
+              ),
+            ),
           );
           continue;
         }

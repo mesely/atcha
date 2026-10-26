@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/text/tr_case.dart';
-import '../art/pigments.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import '../typography.dart';
@@ -62,18 +61,20 @@ class Eyebrow extends StatelessWidget {
   }
 }
 
-/// A quiet card on the wine: a faint ivory veil with a hairline edge and a
-/// lit top. For secondary content beside the paper focal point; never the
-/// focal point itself (that is [PaperCard]).
+/// A functional surface (type 3): a flat tonal block on the canvas, no edge,
+/// no gradient, no glass. For forms, settings, metadata and anything that
+/// needs a ground but not a performance. Use it sparingly: most content
+/// belongs directly on the canvas (type 1), separated by space and rules.
 class AtchaCard extends StatelessWidget {
   const AtchaCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(AtchaSpace.xl),
-    this.radius = AtchaRadius.lgAll,
+    this.radius = AtchaRadius.mdAll,
     this.onPressed,
     this.semanticLabel,
     this.semanticHint,
+    this.hue,
   });
 
   final Widget child;
@@ -86,6 +87,9 @@ class AtchaCard extends StatelessWidget {
   final String? semanticLabel;
   final String? semanticHint;
 
+  /// Washes the surface with a semantic hue (a section's identity).
+  final AtchaHue? hue;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -95,37 +99,45 @@ class AtchaCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            context.veil(highlighted ? 0.13 : 0.095),
-            context.veil(highlighted ? 0.09 : 0.055),
-          ],
-        ),
+        color: hue != null
+            ? Color.lerp(
+                colors.hue(hue!).tint,
+                colors.textPrimary,
+                highlighted ? 0.06 : 0,
+              )
+            : context.veil(highlighted ? 0.1 : 0.065),
       ),
       child: child,
     );
-    Widget lit(Widget card) => CustomPaint(
-      foregroundPainter: LitEdgePainter(
-        radius: radius,
-        light: AtchaPigments.leadWhite.withValues(
-          alpha: colors.isLight ? 0.9 : 0.3,
-        ),
-        shade: colors.glassBorder,
-      ),
-      child: card,
-    );
-    if (onPressed == null) return lit(card(false));
+    if (onPressed == null) return card(false);
     return AtchaPressable(
       onPressed: onPressed,
       borderRadius: radius,
       semanticLabel: semanticLabel,
       semanticHint: semanticHint,
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => lit(card(state.highlighted)),
+      builder: (context, state) => card(state.highlighted),
     );
   }
+}
+
+/// A one-pixel rule on the canvas: the quiet separator that replaces a card
+/// border between rows of a list or sections of a screen.
+class CanvasRule extends StatelessWidget {
+  const CanvasRule({super.key, this.indent = 0, this.endIndent = 0});
+
+  final double indent;
+  final double endIndent;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsetsDirectional.only(start: indent, end: endIndent),
+    child: SizedBox(
+      height: 1,
+      width: double.infinity,
+      child: ColoredBox(color: context.hairline),
+    ),
+  );
 }
 
 /// The paper hero: the reveal-ready card, the hero of a game intro. A

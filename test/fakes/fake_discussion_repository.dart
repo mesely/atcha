@@ -7,6 +7,9 @@ class FakeDiscussionRepository implements DiscussionRepository {
   final messages = <DiscussionMessage>[];
   List<ReactionSummary> reactions = [];
   bool failSend = false, failReaction = false;
+
+  /// How many of the partner's messages were unread when the thread opened.
+  int unread = 0;
   int gets = 0;
   final reads = <String>[];
   @override
@@ -42,6 +45,7 @@ class FakeDiscussionRepository implements DiscussionRepository {
         'revealed': 1,
         'title': const {'tr': 'Birlikte bir gün'},
         'message_count': messages.length,
+        'unread_count': unread,
       }).copyWith(reactions: reactions),
     );
   }
@@ -133,5 +137,23 @@ class FakeDiscussionRepository implements DiscussionRepository {
     if (failReaction) throw StateError('offline');
     reactions = toggledReactions(reactions, emoji, on: on, userId: 'user-me');
     return reactions;
+  }
+
+  /// What each message carries, by message id.
+  final messageReactions = <String, List<ReactionSummary>>{};
+
+  @override
+  Future<List<ReactionSummary>> toggleMessageReaction(
+    String messageId,
+    String emoji, {
+    required bool on,
+  }) async {
+    if (failReaction) throw StateError('offline');
+    return messageReactions[messageId] = toggledReactions(
+      messageReactions[messageId] ?? const [],
+      emoji,
+      on: on,
+      userId: 'user-me',
+    );
   }
 }

@@ -101,6 +101,7 @@ class GuideCard extends StatelessWidget {
     final minutes = l10n.guideMinutes(guide.minutes);
     final steps = l10n.guideStepCount(guide.stepCount);
     return PaperCard(
+      hue: AtchaHue.journey,
       onPressed: onPressed,
       semanticLabel: [
         category,
@@ -222,64 +223,29 @@ class _PaperPill extends StatelessWidget {
   }
 }
 
-/// The glass every Keşfet tile wears (quizzes, games, the weekly duel):
-/// the family's tinted gradient, a soft light from the top-left corner and
-/// a hairline that brightens on press. One level of transparency for all.
+/// What every Keşfet tile wears: a flat tonal block (a functional surface),
+/// no gradient, no hairline.
 BoxDecoration exploreTileDecoration(
   AtchaFamilyWorld world, {
   required bool highlighted,
 }) => BoxDecoration(
-  borderRadius: AtchaRadius.lgAll,
-  gradient: world.tileGradient,
-  border: Border.all(
-    color: world.ink.withValues(alpha: highlighted ? 0.42 : 0.2),
-  ),
+  borderRadius: AtchaRadius.mdAll,
+  color: Color.lerp(world.deep, world.ink, highlighted ? 0.14 : 0.04),
 );
 
-/// The frosted sheen over a Keşfet tile (see [exploreTileDecoration]).
+/// Kept so call sites stay valid: tiles carry no sheen any more.
 class ExploreTileSheen extends StatelessWidget {
   const ExploreTileSheen({super.key, required this.world});
 
   final AtchaFamilyWorld world;
 
   @override
-  Widget build(BuildContext context) => Positioned.fill(
-    child: IgnorePointer(
-      child: Stack(
-        children: [
-          Positioned(
-            right: -70,
-            top: -70,
-            child: Container(
-              width: 220,
-              height: 220,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    world.ink.withValues(alpha: 0.18),
-                    world.ink.withValues(alpha: 0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.center,
-                colors: [
-                  Colors.white.withValues(alpha: 0.07),
-                  Colors.white.withValues(alpha: 0),
-                ],
-              ),
-            ),
-            child: const SizedBox.expand(),
-          ),
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => const Positioned(
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    child: SizedBox.shrink(),
   );
 }
 

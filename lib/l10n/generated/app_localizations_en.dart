@@ -5621,4 +5621,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get todayClosureTomorrow =>
       'Tomorrow, a new question is waiting for you.';
+
+  @override
+  String get exploreHeroEyebrow => 'For tonight';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: 'This week you answered $answers questions together.',
+      one: 'This week you answered 1 question together.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: 'You were on the same page on $same of them.',
+      one: 'You were on the same page on 1 of them.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'This week you played $games games together.',
+      one: 'This week you played 1 game together.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'Your rhythm, important days and plans';
+
+  @override
+  String get discussNewMessages => 'New messages';
+
+  @override
+  String get discussJumpLatest => 'Jump to the latest message';
 }

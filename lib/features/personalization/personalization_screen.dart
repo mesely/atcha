@@ -87,10 +87,7 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           lead: l.personalizationLead,
         ),
         const SizedBox(height: AtchaSpace.xl),
-        const ClipRRect(
-          borderRadius: AtchaRadius.lgAll,
-          child: AtchaArt(AtchaArtwork.connectedMoment),
-        ),
+        const Center(child: PairArt(AtchaPairArt.share, height: 170)),
         const SizedBox(height: AtchaSpace.xl),
         if (prefs.hasError)
           ErrorState(

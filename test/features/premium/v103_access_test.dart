@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
@@ -188,11 +189,8 @@ void main() {
       isPaid: false,
     );
     await pumpPlay(tester, kit, const PlayScreen());
-    expect(find.byType(FamilyTile), findsWidgets);
-    expect(
-      tester.widget<FamilyTile>(find.byType(FamilyTile).first).locked,
-      true,
-    );
+    expect(find.byType(FamilyRow), findsWidgets);
+    expect(tester.widget<FamilyRow>(find.byType(FamilyRow).first).locked, true);
     expect(find.text('Keşfet, Atcha+ ile açılıyor'), findsOneWidget);
     kit.entitlement.entitlement = const Entitlement(
       isPremium: true,
@@ -205,9 +203,13 @@ void main() {
     c.invalidate(entitlementProvider);
     await tester.pump();
     await tester.pump();
+    // Paid: the hero carries the first family and nothing below is locked.
+    expect(find.byType(ExploreHero), findsOneWidget);
     expect(
-      tester.widget<FamilyTile>(find.byType(FamilyTile).first).locked,
-      false,
+      tester
+          .widgetList<FamilyRow>(find.byType(FamilyRow))
+          .every((r) => !r.locked),
+      isTrue,
     );
   });
   testWidgets(

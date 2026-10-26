@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
+import 'cards.dart';
 import 'feedback.dart';
 import 'pressable.dart';
 import 'selection.dart';
@@ -21,14 +22,11 @@ class AtchaListGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final group = Container(
       decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        color: context.veil(context.onPaper ? 0.04 : 0.055),
-        border: Border.all(
-          color: context.onPaper ? colors.paperBorder : colors.glassBorder,
-        ),
+        // A functional surface: a tonal block, no outline.
+        borderRadius: AtchaRadius.mdAll,
+        color: context.veil(context.onPaper ? 0.05 : 0.07),
       ),
       clipBehavior: Clip.antiAlias,
       padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
@@ -531,6 +529,166 @@ class LinkEntry extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The one list grammar for anything inbox-like (conversations, notices,
+/// activity): a source visual on the left, the content in the middle, the
+/// time at the true top right, the status or preview below.
+///
+/// Rows are flat on the canvas with a hairline between them; only a row that
+/// needs you ([highlighted]) takes a tonal ground.
+class InboxRow extends StatelessWidget {
+  const InboxRow({
+    super.key,
+    required this.leading,
+    required this.title,
+    this.overline,
+    this.overlineColor,
+    this.time,
+    this.preview,
+    this.status,
+    this.highlighted = false,
+    this.emphasis = false,
+    this.titleLines = 2,
+    this.last = false,
+    this.onPressed,
+    this.semanticLabel,
+  });
+
+  /// How many lines the title may take.
+  final int titleLines;
+
+  /// The source: a picture or avatar, about 52 pt.
+  final Widget leading;
+  final String title;
+
+  /// A small label above the title (the kind of thing).
+  final String? overline;
+  final Color? overlineColor;
+
+  /// Top right: usually a `RelativeActivityLabel`.
+  final Widget? time;
+
+  /// A line under the title.
+  final String? preview;
+
+  /// Bottom right: faces, a count, a dot.
+  final Widget? status;
+
+  /// This row needs you: a rose tonal ground.
+  final bool highlighted;
+
+  /// Bolder type (unread or your turn).
+  final bool emphasis;
+  final bool last;
+  final VoidCallback? onPressed;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final type = context.type;
+    final tone = colors.hue(AtchaHue.talk);
+    Widget row(bool pressed) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AnimatedContainer(
+          duration: context.motion.fast,
+          padding: EdgeInsets.symmetric(
+            horizontal: highlighted ? AtchaSpace.md : 0,
+            vertical: AtchaSpace.md,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: AtchaRadius.mdAll,
+            color: highlighted
+                ? tone.tint.withValues(alpha: pressed ? 0.9 : 0.7)
+                : (pressed ? context.veil(0.06) : null),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              leading,
+              const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: overline == null
+                              ? const SizedBox.shrink()
+                              : Text(
+                                  overline!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: type.caption.copyWith(
+                                    color: overlineColor ?? tone.ink,
+                                  ),
+                                ),
+                        ),
+                        if (time != null) ...[
+                          const SizedBox(width: AtchaSpace.sm),
+                          time!,
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      title,
+                      maxLines: titleLines,
+                      overflow: TextOverflow.ellipsis,
+                      style: (emphasis ? type.title3 : type.headline).copyWith(
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                    if (preview != null || status != null) ...[
+                      const SizedBox(height: AtchaSpace.xs),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: preview == null
+                                ? const SizedBox.shrink()
+                                : Text(
+                                    preview!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: type.footnote.copyWith(
+                                      fontWeight: emphasis
+                                          ? FontWeight.w600
+                                          : null,
+                                      color: emphasis
+                                          ? colors.textPrimary
+                                          : colors.textSecondary,
+                                    ),
+                                  ),
+                          ),
+                          if (status != null) ...[
+                            const SizedBox(width: AtchaSpace.sm),
+                            status!,
+                          ],
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (!last && !highlighted) const CanvasRule(indent: 64),
+        if (highlighted) const SizedBox(height: AtchaSpace.xs),
+      ],
+    );
+    if (onPressed == null) return row(false);
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: semanticLabel,
+      excludeChildSemantics: true,
+      builder: (context, state) => row(state.highlighted),
     );
   }
 }

@@ -1486,5 +1486,12 @@
   "konusStarterRemind": "Ça me rappelle quelque chose…",
   "bizHistoryTitle": "Historique",
   "bizHistoryDetail": "Vos souvenirs, vos réponses et ce dont vous avez parlé.",
-  "todayClosureTomorrow": "Demain, une nouvelle question vous attend."
+  "todayClosureTomorrow": "Demain, une nouvelle question vous attend.",
+  "exploreHeroEyebrow": "Pour ce soir",
+  "weeklyInsightAnswers": "{answers, plural, one{Cette semaine, vous avez répondu ensemble à 1 question.} other{Cette semaine, vous avez répondu ensemble à {answers} questions.}}",
+  "weeklyInsightSame": "{same, plural, one{Sur 1 d’entre elles, vous pensiez pareil.} other{Sur {same} d’entre elles, vous pensiez pareil.}}",
+  "weeklyInsightPlay": "{games, plural, one{Cette semaine, vous avez fait 1 jeu ensemble.} other{Cette semaine, vous avez fait {games} jeux ensemble.}}",
+  "usCalendarDetail": "Votre rythme, vos dates importantes et vos projets",
+  "discussNewMessages": "Nouveaux messages",
+  "discussJumpLatest": "Aller au dernier message"
 }

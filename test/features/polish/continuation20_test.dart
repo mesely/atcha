@@ -114,27 +114,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('konuş ${theme.name}: small art beside the title', (
-      tester,
-    ) async {
-      await pumpScreen(
-        tester,
-        ProviderScope(
-          overrides: await PlayKit().overrides(),
-          child: const DiscussScreen(),
-        ),
-        variant: theme,
-        captureBoundary: true,
-      );
-      await _settle(tester);
-      final art = tester.getRect(find.byKey(const ValueKey('discuss-art')));
-      final title = tester.getRect(find.text('Konuşmalarınız'));
-      expect(art.width, 88);
-      expect(art.left, greaterThan(title.right));
-      expect(find.text('Kaydedilenler'), findsOneWidget);
-      await capture(tester, 'discuss-${theme.name}');
-      expect(tester.takeException(), isNull);
-    });
+    testWidgets(
+      'konuş ${theme.name}: a short header, saved as a round button',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            overrides: await PlayKit().overrides(),
+            child: const DiscussScreen(),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        await _settle(tester);
+        final title = tester.getRect(find.text('Konuşmalarınız'));
+        expect(find.byKey(const ValueKey('discuss-art')), findsNothing);
+        final saved = tester.getRect(find.bySemanticsLabel('Kaydedilenler'));
+        expect(saved.left, greaterThan(title.left));
+        expect(saved.center.dy, closeTo(title.center.dy, 24));
+        await capture(tester, 'discuss-${theme.name}');
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('activity ${theme.name}: one evidence box above a centered '
         'Dürt', (tester) async {

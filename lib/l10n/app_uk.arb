@@ -1486,5 +1486,12 @@
   "konusStarterRemind": "Це мені дещо нагадало…",
   "bizHistoryTitle": "Історія",
   "bizHistoryDetail": "Ваші спогади, спільні відповіді й те, про що ви говорили.",
-  "todayClosureTomorrow": "Завтра на вас чекає нове запитання."
+  "todayClosureTomorrow": "Завтра на вас чекає нове запитання.",
+  "exploreHeroEyebrow": "На цей вечір",
+  "weeklyInsightAnswers": "{answers, plural, one{Цього тижня ви разом відповіли на {answers} запитання.} few{Цього тижня ви разом відповіли на {answers} запитання.} many{Цього тижня ви разом відповіли на {answers} запитань.} other{Цього тижня ви разом відповіли на {answers} запитання.}}",
+  "weeklyInsightSame": "{same, plural, one{В {same} з них ви думали однаково.} few{У {same} з них ви думали однаково.} many{У {same} з них ви думали однаково.} other{У {same} з них ви думали однаково.}}",
+  "weeklyInsightPlay": "{games, plural, one{Цього тижня ви разом зіграли {games} гру.} few{Цього тижня ви разом зіграли {games} гри.} many{Цього тижня ви разом зіграли {games} ігор.} other{Цього тижня ви разом зіграли {games} гри.}}",
+  "usCalendarDetail": "Ваш ритм, важливі дати та плани",
+  "discussNewMessages": "Нові повідомлення",
+  "discussJumpLatest": "До останнього повідомлення"
 }

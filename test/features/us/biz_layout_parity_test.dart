@@ -3,7 +3,6 @@
 // the same place whatever the words; longer words wrap inside the room kept
 // for them; at large text everything grows without running off.
 import 'package:atcha/design/design.dart';
-import 'package:atcha/features/us/weekly/weekly_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,13 +44,8 @@ final _week = FakeWeeklyRepository(
 
 /// The parts whose place must not depend on the language.
 const _parts = {
-  'card': ValueKey<String>('weekly-card'),
-  'art': ValueKey('weekly-card-art'),
-  'tile0': ValueKey('week-stat-0'),
-  'tile1': ValueKey('week-stat-1'),
-  'tile2': ValueKey('week-stat-2'),
-  'calendar': ValueKey('biz-calendar'),
-  'count': ValueKey('biz-day-count'),
+  'week': ValueKey<String>('biz-week'),
+  'count': ValueKey<String>('biz-day-count'),
 };
 
 Future<Map<String, Rect>> _measure(
@@ -78,53 +72,26 @@ Future<Map<String, Rect>> _measure(
   expect(tester.takeException(), isNull, reason: '$locale ${textScale}x');
   return {
     for (final MapEntry(:key, :value) in _parts.entries)
-      key: key == 'card'
-          ? tester.getRect(find.byType(WeeklyCard))
-          : tester.getRect(find.byKey(value)),
+      key: tester.getRect(find.byKey(value)),
   };
 }
 
 void _expectSame(Rect a, Rect b, String what) {
   // The count is set flush right: its block's width follows the label, its
-  // trailing edge does not.
+  // trailing edge does not. The week's block grows with its sentence, so its
+  // height may follow the words; its place and width may not.
   final trailing = what.endsWith('count');
+  final week = what.endsWith('week');
   for (final (name, x, y) in [
     if (trailing) ('right', a.right, b.right) else ('left', a.left, b.left),
     ('top', a.top, b.top),
     if (!trailing) ('width', a.width, b.width),
-    ('height', a.height, b.height),
+    if (!week) ('height', a.height, b.height),
   ]) {
     expect(
       (x - y).abs(),
       lessThanOrEqualTo(2),
       reason: '$what $name: $x vs $y',
-    );
-  }
-}
-
-/// Every label sits inside the block kept for it (nothing spills under the
-/// tile's edge), and the three tiles are one size.
-void _expectTilesHold(WidgetTester tester, String what) {
-  final tiles = [
-    for (var i = 0; i < 3; i++)
-      tester.getRect(find.byKey(ValueKey('week-stat-$i'))),
-  ];
-  for (final t in tiles.skip(1)) {
-    expect(
-      t.height,
-      closeTo(tiles.first.height, 0.01),
-      reason: '$what tile heights',
-    );
-  }
-  for (var i = 0; i < 3; i++) {
-    final block = find.byKey(ValueKey('week-stat-label-$i'));
-    final words = tester.getRect(
-      find.descendant(of: block, matching: find.byType(RichText)),
-    );
-    expect(
-      words.bottom,
-      lessThanOrEqualTo(tester.getRect(block).bottom + 0.5),
-      reason: '$what label $i fits its block',
     );
   }
 }
@@ -135,36 +102,10 @@ void main() {
       tester,
     ) async {
       final tr = await _measure(tester, locale: const Locale('tr'));
-      _expectTilesHold(tester, 'tr');
       for (final locale in _locales.skip(1)) {
         final other = await _measure(tester, locale: locale);
-        _expectTilesHold(tester, '$locale');
         for (final part in _parts.keys) {
           _expectSame(tr[part]!, other[part]!, '$locale $part');
-        }
-      }
-    });
-
-    testWidgets('three tiles: one width, icons and numbers on one line', (
-      tester,
-    ) async {
-      for (final locale in const [Locale('tr'), Locale('en')]) {
-        await _measure(tester, locale: locale);
-        final tiles = [
-          for (var i = 0; i < 3; i++) find.byKey(ValueKey('week-stat-$i')),
-        ];
-        final widths = {for (final t in tiles) tester.getSize(t).width};
-        expect(widths, hasLength(1), reason: '$locale widths');
-        for (final type in [Icon, Text]) {
-          final tops = {
-            for (final t in tiles)
-              tester
-                  .getRect(
-                    find.descendant(of: t, matching: find.byType(type)).first,
-                  )
-                  .top,
-          };
-          expect(tops, hasLength(1), reason: '$locale $type top');
         }
       }
     });
@@ -179,18 +120,18 @@ void main() {
       );
       for (final locale in _locales.skip(1)) {
         final other = await _measure(tester, locale: locale, device: _small);
-        _expectTilesHold(tester, 'small $locale');
         for (final part in _parts.keys) {
           _expectSame(tr[part]!, other[part]!, 'small $locale $part');
         }
       }
     });
 
-    testWidgets('the calendar ends well above the tab bar on the reference '
-        'iPhone', (tester) async {
+    testWidgets('the week is on the first screen of the reference iPhone', (
+      tester,
+    ) async {
       final r = await _measure(tester, locale: const Locale('tr'));
       final barTop = _reference.size.height - _reference.padding.bottom;
-      expect(barTop - r['calendar']!.bottom, greaterThanOrEqualTo(24));
+      expect(r['week']!.top, lessThan(barTop - 120));
     });
 
     for (final device in [_reference, _small]) {
@@ -199,7 +140,6 @@ void main() {
       ) async {
         for (final locale in _locales) {
           await _measure(tester, locale: locale, device: device, textScale: 2);
-          _expectTilesHold(tester, '$locale 2x');
         }
       });
     }
@@ -212,6 +152,17 @@ void main() {
         findsOneWidget,
         reason: 'the count still reads out',
       );
+    });
+
+    testWidgets('a week with answers says so in words, never as zeros', (
+      tester,
+    ) async {
+      await _measure(tester, locale: const Locale('tr'));
+      expect(
+        find.textContaining('soruyu birlikte cevapladınız'),
+        findsOneWidget,
+      );
+      expect(find.text('0'), findsNothing);
     });
   });
 

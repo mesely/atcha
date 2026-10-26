@@ -9035,6 +9035,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yarın sizi yeni bir soru bekliyor.'**
   String get todayClosureTomorrow;
+
+  /// No description provided for @exploreHeroEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam için'**
+  String get exploreHeroEyebrow;
+
+  /// No description provided for @weeklyInsightAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {answers, plural, other{{answers} soruyu birlikte cevapladınız.}}'**
+  String weeklyInsightAnswers(int answers);
+
+  /// No description provided for @weeklyInsightSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'{same, plural, other{{same} tanesinde aynı yerdeydiniz.}}'**
+  String weeklyInsightSame(int same);
+
+  /// No description provided for @weeklyInsightPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'{games, plural, other{Bu hafta birlikte {games} oyun oynadınız.}}'**
+  String weeklyInsightPlay(int games);
+
+  /// No description provided for @usCalendarDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritminiz, önemli günler ve planlar'**
+  String get usCalendarDetail;
+
+  /// No description provided for @discussNewMessages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni mesajlar'**
+  String get discussNewMessages;
+
+  /// No description provided for @discussJumpLatest.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yeni mesaja git'**
+  String get discussJumpLatest;
 }
 
 class _AppLocalizationsDelegate

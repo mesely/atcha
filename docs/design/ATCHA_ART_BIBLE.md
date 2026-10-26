@@ -1,0 +1,332 @@
+# Atcha Art Bible
+
+The source of truth for how Atcha looks, and for every image generated for it.
+Read it before changing a surface, a colour, or an asset. Update it when a
+decision changes. Version 1.0.9 (redesign pass).
+
+## 1. Brand thesis: Editorial Intimacy
+
+Atcha is a private editorial world for two people. The relationship is the
+protagonist; the interface supports it and does not show itself off.
+
+Five rules follow from that:
+
+1. **The couple is the content.** Real photographs, their names, their days
+   together, their answers. Everything else is the frame.
+2. **Calm canvas, warm paper.** A deep, flat-feeling wine canvas carries
+   content directly (no card). Meaningful things sit on warm paper.
+3. **Type does the work.** A serif for what is felt, a sans for what is used.
+4. **People before objects.** Where a human feeling is needed and a personal
+   photograph would be wrong, an original handcrafted character appears.
+   Sculptural objects are for symbols (a capsule, a game, a category).
+5. **Restraint is the luxury.** Fewer effects, fewer borders, fewer boxes. If
+   something can be space, a rule or type, it is not a card.
+
+What the product must feel like: *a real couple's private editorial world.*
+What it must never feel like: *a Flutter UI decorated with expensive-looking
+assets.*
+
+## 2. Handcrafted Intimacy: the character language
+
+Atcha's characters feel **physically made**: woven, felted, carved, stitched,
+slightly imperfect. They are adults, warm and expressive, and photographed like
+stop-motion puppets in a small studio. The language is inspired by the design
+grammar of tactile games (silhouette-first, material-driven, imperfect), and is
+not derived from any existing character.
+
+### 2.1 Anatomy
+
+- **Head:** large (about 1 : 3 head to body), simplified. The face is a
+  matte painted or carved surface set into the head, never skin-textured CGI.
+- **Eyes:** big, dark, round or slightly oval, with one small highlight. Heavy
+  hand-painted brows. Slight asymmetry (one brow higher, one eye a touch
+  larger). No lashes.
+- **Nose:** a small carved bump. **Mouth:** a short line or small shape; open
+  only for surprise or laughter.
+- **Hands and feet:** exaggerated by about 30 percent: hands are expressive
+  and carry the story.
+- **Body:** shaped by the personality (see the cast). A character is
+  recognisable by silhouette alone, in the dark, at 48 px.
+- **Joins:** where materials meet, show the join: a seam, a stitch, a thread, a
+  button, a peg. Geometry follows material (yarn forms ropes and loops, felt
+  forms folds, wood forms planes).
+
+### 2.2 Materials (use at least two per character, one dominant)
+
+Woven or knitted wool, felt, bouclé, corduroy, waxed canvas, matte clay, carved
+wood, paper, thread, rope, a plain button. Everything is **matte**. Allowed
+sheen: a little on buttons, glass in spectacles. Not allowed: glossy plastic,
+wet skin, chrome, liquid glass.
+
+### 2.3 Imperfection (mandatory)
+
+Lumpy knit rows, an uneven stitch, a slightly crooked seam, fuzz at wool
+edges, a small scuff on wood, a thread left hanging. Imperfection keeps the
+characters from reading as sterile CGI.
+
+### 2.4 Expression
+
+Readable at 64 px. Few expressions, each clear: delight, calm, curiosity,
+tenderness, mischief, concern. Expression lives in brows, eyelids and the
+mouth; posture finishes it.
+
+### 2.5 The brand pair: Hilo and Selo
+
+Atcha has **one** pair of characters and uses them everywhere: **Hilo** and
+**Selo**. They are the face of the brand (a couple, as the product is for
+couples), not a cast of types and not a different character per screen. They
+are inspired by the founders' own couple (a woman with long honey-brown curls,
+sunglasses on her head and freckles; a man with short dark curls, a thread
+mustache and a chin-beard) but are puppets, not portraits. The names are the
+founders' pet names for them; they are never spelled out in the UI.
+
+| | Hilo | Selo |
+|---|---|---|
+| Hair | long, voluminous honey-brown and caramel yarn curls with lighter streaks | short, dense dark-brown yarn curls with a small fringe |
+| Face | warm light-olive carved wood, tiny painted freckles, rosy blush, dark almond eyes, a gentle smile, a small gold hoop | warm light-olive carved wood, thin thread mustache and chin-beard, relaxed half-closed eyes, a content half-smile |
+| Always | black sunglasses pushed up on her hair | none (his hands do the talking) |
+| Clothes | dusty-plum knitted top, cream cardigan slipping off a shoulder, cream felt slippers | navy knitted polo with two buttons, dark jeans, brown leather shoes |
+| Silhouette | tall, slender, hair as a second shape | broader shoulders, a round soft head |
+
+**Rules for using them**
+
+- Same faces, hair, clothes and materials in every image. A new image is
+  generated in the same Gemini conversation as the reference set
+  (`art_sources/v109/cast/pair_full.png`) so the pair stays the pair.
+- They are always together. Alone, they are never shown (except as the real
+  photographs of the real couple, in Geçmiş and on the profile).
+- Their expressions follow the surface: warm and curious on Keşfet, laughing
+  on play, quiet on deep topics, close on romance, bright on conversation.
+- Where Atcha shows the couple's real photographs, the pair steps back: no
+  puppets beside real faces.
+- Shipped set (`assets/atcha/cast/`): `pair_stand`, `pair_share`, `pair_frame`,
+  `pair_play` (cut-outs) and six topic medallions `medal_*` (a morning coffee, a
+  candle, a die, a rose, a heart, two felt speech bubbles), built by
+  `tool/v109/art/build_pair.py`. Widgets: `PairArt`, `CategoryMedal`.
+
+### 2.6 What the characters must never be
+
+Glossy generic CGI humans; Pixar or Disney imitation; chibi, anime, Bitmoji or
+mascot-for-kids; corporate flat-vector people; photoreal AI influencers;
+uncanny realism; anything that resembles an existing game character
+(face, silhouette, clothes, hair, accessories, colour arrangement).
+
+## 3. Objects
+
+Sculptural objects (the 3D glass and pearl set: capsule, hearts, orbs, the
+gavel) stay for **symbols**: the Time Capsule, game families, abstract
+relationship ideas. They share the characters' rules where they can:
+
+- one soft key light from the upper left, a gentle fill, a soft contact shadow;
+- matte or satin finish (the existing glass family keeps its glass: it is the
+  brand's second material, used only for objects, never on people);
+- one object per picture, large, generous space around it;
+- the same wine, rose and pale-cream palette; one accent hue per object.
+
+## 4. Lighting and camera
+
+- **Light:** a single soft key from the upper left, 5000 K-ish warm white,
+  low-contrast fill, no coloured rim lights, no lens flare, no volumetric haze.
+- **Camera:** eye-level, 50 mm equivalent, slightly shallow depth of field for
+  scenes; medium shot for characters (head to knees) or full body for a cast
+  sheet; slightly low angle only for a triumphant moment.
+- **Background:** a flat, plain colour, close to the target surface, so the
+  figure can be keyed out. No props that cast long shadows. Contact shadow is
+  soft and short, or added by the app.
+- **Resolution:** generate at least 1024 px on the long side; ship at the
+  needed size in WebP.
+
+## 5. Colour
+
+### 5.1 Canvas and paper
+
+| Role | Colour (red theme) | Use |
+|---|---|---|
+| Canvas | `#45102A` to `#2F0B19` (a gentle vertical tonal gradient, one soft light in the upper right) | Everything. No texture, no wallpaper, grain near-invisible (about 3 percent). |
+| Editorial paper | `#F5DDE3` (blush) with a quiet highlight | Today's question, a major recommendation, a narrative. |
+| Functional tone | the canvas lightened by 6 to 10 percent ink | Forms, settings, metadata, selectors. |
+| Glass | wine over blur | The bottom navigation, floating controls, sheets, a live shared moment. Nothing else. |
+
+The yellow ("sun") theme keeps the same roles in a light key.
+
+### 5.2 Semantic hues (secondary palette)
+
+Burgundy stays dominant. Hues tell you *where you are*, never decorate. Always
+pair with a word or shape (colour is never the only signal).
+
+| Hue | Meaning | Ink on canvas | Tint on canvas | Paper |
+|---|---|---|---|---|
+| daily | Today, the daily question | `#FFEFE4` | `#55303A` | `#F5DDE3` |
+| play | games, quick | `#FF9C80` coral | `#5E2D2D` | `#F8DCD2` |
+| deep | reflective, intimate | `#CDB4EA` plum | `#442A58` | `#E9DFF4` |
+| memories | photographs, history | `#EEDFC9` cream | `#4D3B39` | `#F3EADC` |
+| journey | growth, longer time | `#AFD3BD` sage | `#2F4A41` | `#DFEDE1` |
+| talk | conversation | `#F4B8CB` rose | `#6A2C45` | `#F8DAE5` |
+| shared | special, together | `#E4C9A9` champagne | `#55192F` | `#F2E5CE` |
+
+Implemented in `AtchaHue` / `AtchaColors.hue(...)`. Gold stays reserved for
+Atcha+.
+
+### 5.3 Chat
+
+Two tones for two people, both inside the palette, neither gender-coded:
+**you** = a deep rose (`talk` ink on a wine fill) with ivory text; **your
+partner** = warm paper (cream) with deep wine text. Both pass 4.5:1.
+
+## 6. Surfaces (four, and only four)
+
+1. **Canvas.** No box. Content sits on the background, separated by space and
+   one-pixel rules. The default.
+2. **Editorial surface.** Warm paper. For the one important thing on a screen.
+3. **Functional surface.** A flat tonal block, no edge, no gradient. Forms,
+   settings, metadata, selectors.
+4. **Floating glass.** Navigation, floating controls, sheets, a live shared
+   moment. It must feel special again.
+
+Never: a card inside a card, a pill inside a card inside a card, a selected
+capsule inside a navigation capsule, a bordered translucent rectangle as
+decoration.
+
+## 7. Typography
+
+- **Serif (Fraunces):** greetings, the day's question, tab and page titles,
+  relationship identity, memories and milestones, editorial heroes, the large
+  numeral.
+- **Sans (Inter):** navigation, labels, buttons, forms, games, filters,
+  metadata, instructions, anything read quickly or in volume.
+- The mode tells the user what kind of content it is. Do not switch by taste.
+- Page titles are serif everywhere; sub-pages use the same title block.
+
+## 8. Space
+
+Scale: 4, 8, 12, 16, 24, 32, 40/48. Screen side margin 20 to 24. Card padding
+20 to 24. Related items 12 to 16. Section gaps 32 to 40. A major editorial
+break 48 or more. Make optical corrections where content demands them.
+
+## 9. People, objects and photographs
+
+| Use | For |
+|---|---|
+| **Real couple photographs** | memories, milestones, relationship profile, meaningful retrospectives |
+| **The pair (Hilo and Selo)** | communication, reflection, playful prompts, Keşfet category art, empty states, selected recommendations |
+| **Sculptural objects** | the Time Capsule, games, category identifiers, abstract concepts |
+
+Around a photograph: neutral surfaces, no competing artwork. The photograph is
+the hero.
+
+## 10. Asset rules
+
+- Every shipped asset must belong to this document. Generate broadly, curate
+  hard: most candidates are rejected.
+- Characters and objects are single cut-outs on transparency (WebP), one file
+  for both themes unless lighting needs a variant. Scenes are cut-outs too.
+- Size: a medallion 256 px, a hero 640 to 800 px wide, an empty state 480 px.
+  Compress to roughly 20 to 60 KB each.
+- No text, glyphs, logos or watermarks in the art. No malformed hands, faces or
+  fingers. No AI artefacts at the edges.
+- Functional icons (back, close, send, share, settings, search, bookmark,
+  calendar) are system-style vector icons, never generated art.
+- Provenance: sources live in `art_sources/`; the build is
+  `tool/v109/art/` (see its README); licences in
+  `lib/design/art/art_licenses.dart`.
+
+## 11. Generation prompt system
+
+All generation uses the shared prompt families below. Replace only the
+bracketed parts. Never write an unrelated prompt for a single asset.
+
+### 11.1 Locks (append to every prompt)
+
+**CAMERA / LIGHTING LOCK**
+> Soft key light from the upper left, warm white, low-contrast fill, no
+> coloured rim light, no haze. Eye-level 50 mm camera, shallow depth of field.
+> A small stop-motion puppet studio, photographed as a macro still.
+
+**MATERIAL LOCK**
+> Everything is handmade and matte: woven or knitted wool, felt, bouclé,
+> corduroy, waxed canvas, matte clay, carved wood, rope, thread, a plain
+> button. Visible stitches, seams, pegs, yarn rows and small honest
+> imperfections (uneven stitching, fuzz, a tiny scuff). No gloss, no wet skin,
+> no plastic, no chrome.
+
+**COLOR RULES**
+> Palette: deep wine, burgundy and blush, warm ivory, with exactly one accent
+> hue per picture ([coral | plum | sage | rose | champagne]). Muted,
+> low-saturation, warm. No neon, no rainbow.
+
+**BACKGROUND RULE**
+> A perfectly flat, plain [light warm grey `#D9D4D0`] background, nothing else:
+> no floor, no horizon, no props, no text, no vignette, no hard cast shadow
+> (a very soft short contact shadow only).
+
+### 11.2 NEGATIVE PROMPT / STYLE EXCLUSIONS
+
+> glossy 3D render, plastic, Pixar or Disney style, chibi, anime, Bitmoji,
+> childish mascot, corporate flat vector people, photorealistic person,
+> uncanny realism, skin pores, beauty retouching, lens flare, neon, rainbow,
+> text, letters, logos, watermark, extra fingers, malformed hands, asymmetric
+> eyes beyond a slight tilt, busy background, drop shadow, frame.
+
+### 11.3 MASTER CHARACTER PROMPT
+
+> A single handcrafted puppet character for an adult couples app:
+> [Hilo | Selo, exactly as in the reference set]. Posture: [pose]. Expression:
+> [expression]. Full body, centred, generous empty space around.
+> [MATERIAL LOCK] [CAMERA / LIGHTING LOCK] [COLOR RULES] [BACKGROUND RULE]
+> Avoid: [NEGATIVE PROMPT].
+
+### 11.4 MASTER CHARACTER SCENE PROMPT
+
+> The same two handcrafted puppet characters as the reference images, [A] and
+> [B], [action in one sentence, e.g. sharing one blanket and looking at each
+> other]. They keep exactly the same faces, hair, clothes and materials as the
+> references. A tiny set: [one prop, maximum two]. Medium shot, head to knees.
+> [MATERIAL LOCK] [CAMERA / LIGHTING LOCK] [COLOR RULES] [BACKGROUND RULE]
+> Avoid: [NEGATIVE PROMPT].
+
+### 11.5 MASTER OBJECT PROMPT
+
+> One sculptural object, [object], on a flat plain background, large and
+> centred. [Satin ruby-glass and pale cream material set, one accent hue]. Soft
+> key light from the upper left, a soft short contact shadow. Calm,
+> elegant, no text. [BACKGROUND RULE] Avoid: [NEGATIVE PROMPT].
+
+### 11.6 MASTER CATEGORY ART PROMPT (medallions)
+
+> A round portrait medallion crop of [character], head and shoulders, holding
+> or beside [one symbolic prop for the category], on a flat [hue] ground. The
+> character fills about 70 percent of the frame. [MATERIAL LOCK]
+> [CAMERA / LIGHTING LOCK] [COLOR RULES with the category hue]
+> Avoid: [NEGATIVE PROMPT].
+
+### 11.7 MASTER EMPTY-STATE PROMPT
+
+> [Character], [quiet action related to the missing content, e.g. holding an
+> empty photo frame and smiling], full body, small in a generous frame, calm and
+> hopeful, no sadness. [MATERIAL LOCK] [CAMERA / LIGHTING LOCK] [COLOR RULES]
+> [BACKGROUND RULE] Avoid: [NEGATIVE PROMPT].
+
+## 12. Photography rules
+
+- Real couple photographs are shown full-bleed or in tight, even grids, with
+  small corner radii (about 5 px) and a neutral (not burgundy) frame.
+- Text over a photograph sits on a bottom scrim only, in white, with the date
+  plate in dark glass.
+- No decorative art next to a photograph. No filters on user photographs.
+- Crops: faces stay in the upper two thirds; never crop through eyes.
+
+## 13. Motion
+
+Subtle and meaningful. A press sinks 2 to 3 percent; a selection morphs; a
+reveal builds; a reaction pops once. Nothing decorative loops. Haptics only on
+state changes (select, send, reveal).
+
+## 14. What Atcha must never look like
+
+- A glass-card catalogue where every rectangle has the same material.
+- Velvet wallpaper or visible fabric texture behind text.
+- A rainbow of category colours.
+- AI luxury: chrome, gold leaf, light rays, sparkles.
+- A dashboard of zeros.
+- A gallery of unrelated generated pictures.
+- A children's app, or a banking app.

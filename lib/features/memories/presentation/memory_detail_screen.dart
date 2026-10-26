@@ -256,6 +256,7 @@ class _Notice extends StatelessWidget {
               child: Semantics(
                 liveRegion: true,
                 child: GlassSurface(
+                  floating: true,
                   borderRadius: AtchaRadius.pillAll,
                   padding: const EdgeInsets.symmetric(
                     horizontal: AtchaSpace.md,
@@ -391,6 +392,7 @@ class _Hero extends StatelessWidget {
                 top: topInset + AtchaSpace.x4l + AtchaSpace.xs,
                 child: IgnorePointer(
                   child: GlassSurface(
+                    floating: true,
                     borderRadius: AtchaRadius.pillAll,
                     padding: const EdgeInsets.symmetric(
                       horizontal: AtchaSpace.md,

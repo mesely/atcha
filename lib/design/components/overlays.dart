@@ -23,6 +23,7 @@ class AtchaBottomSheet extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: GlassSurface(
+        floating: true,
         borderRadius: AtchaRadius.xlTop,
         strong: true,
         blur: 32,

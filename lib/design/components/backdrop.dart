@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
-import '../art/pigments.dart';
 import '../textures.dart';
 import '../theme.dart';
 import '../tokens.dart';
@@ -207,7 +206,7 @@ class _BackdropPainter extends CustomPainter {
 
   /// Opacity of the grain layer: the texture's specks average ≈ 8 %, so
   /// this lands the visible grain around 3 %.
-  static const double _grainOpacity = 0.42;
+  static const double _grainOpacity = 0.07;
 
   void _glow(
     Canvas canvas,
@@ -254,43 +253,22 @@ class _BackdropPainter extends CustomPainter {
 
     switch (variant) {
       case AtchaBackdropVariant.calm:
+        // A flat canvas: the deep world with one soft, low light in the
+        // upper corner. No second glow, no bloom, no window.
         final main = _tinted(tint) ?? tones.glowMain;
-        final c = _at(focus ?? const Alignment(0.9, -1.02), size);
+        final c = _at(focus ?? const Alignment(0.9, -1.1), size);
         _glow(
           canvas,
           bounds,
           c,
-          reach * 0.95,
+          reach * 0.9,
           [
-            main.withValues(alpha: 0.62),
-            main.withValues(alpha: 0.18),
+            main.withValues(alpha: tones.isLight ? 0.5 : 0.3),
+            main.withValues(alpha: 0.08),
             main.withValues(alpha: 0),
-          ],
-          const [0, 0.45, 1],
-        );
-        // A warm ember low on the opposite side: depth, and the second
-        // light of the room (rose in red, apricot in yellow).
-        _glow(
-          canvas,
-          bounds,
-          Offset(-w * 0.1, h * 0.72),
-          reach * 0.8,
-          [
-            tones.glowSecond.withValues(alpha: tones.isLight ? 0.34 : 0.4),
-            tones.glowSecond.withValues(alpha: 0.12),
-            tones.glowSecond.withValues(alpha: 0),
           ],
           const [0, 0.5, 1],
         );
-        _glow(canvas, bounds, Offset(-w * 0.05, h * 0.78), reach * 0.45, [
-          tones.rose300.withValues(alpha: tint == null ? 0.07 : 0.04),
-          tones.rose300.withValues(alpha: 0),
-        ]);
-        // A warm bloom inside the main glow.
-        _glow(canvas, bounds, c, reach * 0.42, [
-          tones.rose300.withValues(alpha: tint == null ? 0.1 : 0.05),
-          tones.rose300.withValues(alpha: 0),
-        ]);
       case AtchaBackdropVariant.stage:
         // Corners fall to the deep world in red, to warm gold in yellow.
         final vignette = tones.isLight ? tones.glowMain : tones.w950;
@@ -349,8 +327,6 @@ class _BackdropPainter extends CustomPainter {
         ]);
     }
 
-    _windowLight(canvas, size);
-
     final image = grain;
     if (image != null) {
       // Two texels per logical pixel: ≈ 1.5 device pixels on a 3× phone.
@@ -371,56 +347,6 @@ class _BackdropPainter extends CustomPainter {
           ),
       );
     }
-  }
-
-  /// One light source for the whole app: a window at the upper left. Its
-  /// light falls as a soft slanted shaft (warm, a little lead white); the
-  /// far lower corner is its shadow, which leans cool (ultramarine), as in a
-  /// painted room, never grey.
-  void _windowLight(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final dark = !tones.isLight;
-    // The window itself, thrown on the wall: four panes of light with the
-    // shadows of the mullions between them, slanted as a low sun slants
-    // them, brightest near the window and gone by the middle of the wall.
-    final to = Matrix4.translationValues(-w * 0.1, -h * 0.05, 0)
-      ..scaleByDouble(w * 0.95, h * 0.5, 1, 1)
-      ..multiply(Matrix4.identity()..setEntry(0, 1, 0.62));
-    const gap = 0.045;
-    final panes = Path();
-    for (var row = 0; row < 2; row++) {
-      for (var col = 0; col < 2; col++) {
-        panes.addRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(
-              col * (0.5 + gap / 2),
-              row * (0.5 + gap / 2),
-              0.5 - gap / 2,
-              0.5 - gap / 2,
-            ),
-            const Radius.circular(0.012),
-          ),
-        );
-      }
-    }
-    canvas.drawPath(
-      panes.transform(to.storage),
-      Paint()
-        ..shader = ui.Gradient.linear(
-          Offset(w * 0.05, 0),
-          Offset(w * 0.75, h * 0.5),
-          [
-            AtchaPigments.leadWhite.withValues(alpha: dark ? 0.085 : 0.26),
-            AtchaPigments.leadWhite.withValues(alpha: 0),
-          ],
-        )
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.03),
-    );
-    _glow(canvas, Offset.zero & size, Offset(w * 1.05, h * 1.0), w * 1.15, [
-      AtchaPigments.ultramarine.withValues(alpha: dark ? 0.11 : 0.045),
-      AtchaPigments.ultramarine.withValues(alpha: 0),
-    ]);
   }
 
   @override

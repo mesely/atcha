@@ -2989,3 +2989,20 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
   29 % of the screen); section gaps tightened.
 - 1,264 tests pass; goldens regenerated for the baked backdrop (grain resampling) and
   the new titles.
+
+## 1.0.9 (35): the design-system redesign (2026-10-26)
+
+- Direction: editorial intimacy. `docs/design/ATCHA_ART_BIBLE.md` (thesis, the brand pair,
+  materials, light, the four surfaces, semantic hues, the prompt system),
+  `docs/release-1.0.9/ATCHA_DESIGN_REDESIGN.md` (what changed, performance, honest scores),
+  `docs/release-1.0.9/ATCHA_PAIRED_INDEPENDENT_UI_AUDIT.md` (the neutral audit that
+  started it: Atcha 72/71/71 vs Paired 73/73/74).
+- System: near-flat wine canvas; `AtchaHue` semantic palette; paper/functional/canvas/glass
+  surfaces (`GlassSurface` is flat unless `floating`); slim nav; serif titles; `InboxRow` list grammar.
+- Keşfet recomposed (hero, rows, medallions); Biz as a relationship profile; Konuş and
+  inbox on `InboxRow`; Günün hâli removed from the UI (data kept).
+- Chat: two bubble tones, message reactions (server already had them), open at the newest
+  message or the unread line, jump to latest.
+- Art: one brand pair (Hilo and Selo) made with Gemini, built by `tool/v109/art/build_pair.py`;
+  widgets `PairArt`, `CategoryMedal`.
+- 1,273 tests pass. iPhone 12 profile run: slow frames 0–3 per 220–490 on every tab.

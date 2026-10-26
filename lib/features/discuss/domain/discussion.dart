@@ -51,8 +51,12 @@ class ReactionSummary {
         emoji: json['emoji']! as String,
         count: (json['count'] as num?)?.toInt() ?? 1,
         mine: json['mine'] == true,
+        // Activities say `users`, messages `user_ids`.
         userIds: [
-          for (final u in (json['users'] as List?) ?? const []) u as String,
+          for (final u
+              in (json['users'] ?? json['user_ids'] ?? const <Object?>[])
+                  as List)
+            u as String,
         ],
       );
 
@@ -162,6 +166,7 @@ class DiscussionMessage {
     this.status = MessageStatus.sent,
     this.replyTo,
     this.editedAt,
+    this.reactions = const [],
   });
 
   factory DiscussionMessage.fromJson(Map<String, Object?> json) =>
@@ -180,6 +185,7 @@ class DiscussionMessage {
         mine: json['mine'] == true,
         replyTo: MessageQuote.fromJson(json['reply_to']),
         editedAt: DateTime.tryParse(json['edited_at'] as String? ?? ''),
+        reactions: ReactionSummary.listFromJson(json['reactions']),
       );
 
   final String id;
@@ -197,6 +203,13 @@ class DiscussionMessage {
   /// When its author last changed the text; null if never.
   final DateTime? editedAt;
 
+  /// The emoji either of you put on this message.
+  final List<ReactionSummary> reactions;
+
+  /// The same message with these reactions.
+  DiscussionMessage withReactions(List<ReactionSummary> reactions) =>
+      _copy(reactions: reactions);
+
   DiscussionMessage withStatus(MessageStatus status) => _copy(status: status);
 
   /// The same message with new text, marked edited.
@@ -210,6 +223,7 @@ class DiscussionMessage {
     MessageStatus? status,
     String? body,
     DateTime? editedAt,
+    List<ReactionSummary>? reactions,
     bool dropQuote = false,
   }) => DiscussionMessage(
     id: id,
@@ -222,6 +236,7 @@ class DiscussionMessage {
     status: status ?? this.status,
     replyTo: dropQuote ? null : replyTo,
     editedAt: editedAt ?? this.editedAt,
+    reactions: reactions ?? this.reactions,
   );
 }
 

@@ -254,10 +254,7 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const AtchaArt(
-                    AtchaArtwork.connectedMoment,
-                    maxHeight: _markSize * 1.7,
-                  ),
+                  const PairArt(AtchaPairArt.stand, height: _markSize * 1.7),
                   const SizedBox(height: AtchaSpace.sm),
                   PairMark(
                     size: _markSize * 0.42,

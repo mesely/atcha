@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/text/tr_case.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -31,15 +32,12 @@ String _locale(BuildContext context) =>
 
 // ───────────────────────────── Yaklaşan ─────────────────────────────
 
-const double _dateCardWidth = 156;
-const double _dateCardHeight = 196;
-
 /// Months, not days, from this many days out.
 const int _countdownDaysLimit = 100;
 const double _daysPerMonth = 30.44;
 
-/// Upcoming important dates as a shelf of glass countdown cards, each with
-/// its object; or, before any exist, one invitation to add them.
+/// Upcoming important dates as a short list on the canvas: a date plate, the
+/// name, how far away it is. Or, before any exist, one invitation to add them.
 class UpcomingDatesShelf extends StatelessWidget {
   const UpcomingDatesShelf({
     super.key,
@@ -55,19 +53,25 @@ class UpcomingDatesShelf extends StatelessWidget {
   final double side;
   final VoidCallback onOpenDates;
 
+  /// Rows shown before "all dates".
+  static const int shown = 3;
+
   @override
   Widget build(BuildContext context) {
     final list = dates;
-    final height = scaledShelfHeight(context, _dateCardHeight);
     if (list == null) {
-      return AtchaShelf.children(
-        height: height,
-        itemWidth: _dateCardWidth,
+      return Padding(
         padding: EdgeInsets.symmetric(horizontal: side),
-        children: [
-          for (var i = 0; i < 3; i++)
-            const Skeleton(child: SkeletonBox(height: double.infinity)),
-        ],
+        child: Skeleton(
+          child: Column(
+            children: [
+              for (var i = 0; i < 2; i++) ...[
+                const SkeletonBox(height: 56),
+                const SizedBox(height: AtchaSpace.md),
+              ],
+            ],
+          ),
+        ),
       );
     }
     if (list.isEmpty) {
@@ -84,30 +88,40 @@ class UpcomingDatesShelf extends StatelessWidget {
         ),
       );
     }
-    return AtchaShelf.children(
-      height: height,
-      itemWidth: _dateCardWidth,
+    final rows = list.take(shown).toList();
+    return Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
-      semanticLabel: context.l10n.usUpcomingTitle,
-      children: [
-        for (final d in list)
-          _DateCard(date: d, today: today, onPressed: onOpenDates),
-        _AddDateCard(onPressed: onOpenDates),
-      ],
+      child: Semantics(
+        container: true,
+        label: context.l10n.usUpcomingTitle,
+        child: Column(
+          children: [
+            for (var i = 0; i < rows.length; i++)
+              _DateRow(
+                date: rows[i],
+                today: today,
+                last: i == rows.length - 1,
+                onPressed: onOpenDates,
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
 
-class _DateCard extends StatelessWidget {
-  const _DateCard({
+class _DateRow extends StatelessWidget {
+  const _DateRow({
     required this.date,
     required this.today,
     required this.onPressed,
+    required this.last,
   });
 
   final ImportantDate date;
   final DateTime today;
   final VoidCallback onPressed;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
@@ -118,135 +132,82 @@ class _DateCard extends StatelessWidget {
     final days = daysBetween(today, next);
     // The derived anniversary carries no stored title.
     final title = date.isRelationship ? l10n.datesStoryAnniversary : date.title;
-    final soon = days <= 1;
+    final soon = days <= 7;
     final dayLabel = DateFormat.MMMMd(_locale(context)).format(next);
-
-    final (String figure, String? unit) = switch (days) {
-      <= 0 => (l10n.datesToday, null),
-      1 => (l10n.datesTomorrow, null),
-      < _countdownDaysLimit => ('$days', l10n.usCountdownDays(days)),
+    final distance = switch (days) {
+      <= 0 => l10n.datesToday,
+      1 => l10n.datesTomorrow,
+      < _countdownDaysLimit => '$days ${l10n.usCountdownDays(days)}',
       _ => () {
         final months = (days / _daysPerMonth).round();
-        return ('$months', l10n.usCountdownMonths(months));
+        return '$months ${l10n.usCountdownMonths(months)}';
       }(),
     };
-    final distance = unit == null ? figure : '$figure $unit';
-
+    final tone = colors.hue(AtchaHue.shared);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: l10n.usCountdownSemantics(title, dayLabel, distance),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => GlassSurface(
-        tint: soon
-            ? colors.champagne.withValues(alpha: 0.12)
-            : (state.highlighted ? colors.glassHighlight : null),
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.lg,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-          AtchaSpace.lg,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtchaSpace.sm,
-                vertical: AtchaSpace.xs,
-              ),
-              decoration: BoxDecoration(
-                color: colors.glassHighlight,
-                borderRadius: AtchaRadius.smAll,
-              ),
-              child: Text(
-                DateFormat.MMM(_locale(context)).format(next).toUpperCase(),
-                style: type.caption.copyWith(color: colors.textSecondary),
-              ),
-            ),
-            const Spacer(),
-            Text(
-              figure,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: (unit == null ? type.title2 : type.number).copyWith(
-                color: soon ? colors.champagne : colors.textPrimary,
-              ),
-            ),
-            if (unit != null)
-              Text(
-                unit,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: type.caption.copyWith(color: colors.textSecondary),
-              ),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: type.subhead.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Text(
-              dayLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: type.footnote.copyWith(color: colors.textTertiary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The last card of the shelf: a hairline outline and a plus.
-class _AddDateCard extends StatelessWidget {
-  const _AddDateCard({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final label = context.l10n.usDateAdd;
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: label,
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          border: Border.all(
-            color: state.highlighted ? colors.borderStrong : colors.glassBorder,
-          ),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                AtchaIcons.addDate,
-                size: AtchaIcons.scaled(context, AtchaIcons.size),
-                color: colors.textSecondary,
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: context.type.subhead.copyWith(
-                  color: colors.textSecondary,
-                  fontWeight: FontWeight.w500,
+      builder: (context, state) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+                  decoration: BoxDecoration(
+                    color: tone.tint,
+                    borderRadius: AtchaRadius.smAll,
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        localUpper(
+                          context,
+                          DateFormat.MMM(_locale(context)).format(next),
+                        ),
+                        style: type.caption.copyWith(color: tone.ink),
+                      ),
+                      Text(
+                        '${next.day}',
+                        style: type.title3.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: AtchaSpace.lg),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: type.headline.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        distance,
+                        style: type.footnote.copyWith(
+                          color: soon ? tone.ink : colors.textSecondary,
+                          fontWeight: soon ? FontWeight.w600 : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          if (!last) const CanvasRule(indent: 68),
+        ],
       ),
     );
   }

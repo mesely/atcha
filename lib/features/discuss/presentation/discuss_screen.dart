@@ -68,75 +68,37 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
     final history = ref.watch(discussionHistoryProvider(_filter));
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-    // Same quiet header as Anılar: the title with a small scene beside it,
-    // one lead line and the saved shelf as a pill.
-    final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
-    final saved = AtchaPillButton(
-      label: l10n.discussSaved,
+    // A short header, so the first conversation is on the first screen: the
+    // title, the saved shelf as a round button, then the filters.
+    final saved = AtchaIconButton(
       icon: AtchaIcons.bookmark,
-      glass: true,
+      semanticLabel: l10n.discussSaved,
+      style: AtchaIconButtonStyle.glass,
       onPressed: () => context.push(Routes.saved),
-    );
-    final lead = Text(
-      l10n.discussSubtitle,
-      style: type.subhead.copyWith(color: colors.textSecondary),
     );
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      // The pinned bar already says "Konuş".
-                      child: Text(
-                        context.l10n.discussConversations,
-                        style: type.pageTitle.copyWith(
-                          color: colors.textPrimary,
-                        ),
-                        textScaler: AtchaType.displayScaler(context),
-                      ),
-                    ),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  // The pinned bar already says "Konuş".
+                  child: Text(
+                    context.l10n.discussConversations,
+                    style: type.pageTitle.copyWith(color: colors.textPrimary),
+                    textScaler: AtchaType.displayScaler(context),
                   ),
-                  if (!stacked) ...[
-                    const SizedBox(width: AtchaSpace.md),
-                    const ExcludeSemantics(
-                      child: SizedBox(
-                        key: ValueKey('discuss-art'),
-                        width: 88,
-                        height: 76,
-                        child: AtchaArt(
-                          AtchaArtwork.togetherFigures,
-                          maxHeight: 76,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: AtchaSpace.md),
-              if (stacked) ...[
-                lead,
-                const SizedBox(height: AtchaSpace.md),
-                Align(alignment: Alignment.centerLeft, child: saved),
-              ] else
-                Row(
-                  children: [
-                    Expanded(child: lead),
-                    const SizedBox(width: AtchaSpace.md),
-                    saved,
-                  ],
                 ),
+              ),
+              saved,
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.md),
         // What needs you first (unread), then the kinds.
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -165,7 +127,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: AtchaSpace.md),
       ],
     );
 
@@ -191,16 +153,14 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            art: const AtchaArt(AtchaArtwork.togetherFigures, maxHeight: 170),
+            art: const PairArt(AtchaPairArt.share, height: 190),
           ),
         ),
       ];
     } else {
       slivers = [
-        SliverList.separated(
+        SliverList.builder(
           itemCount: data.rows.length,
-          separatorBuilder: (context, _) =>
-              const SizedBox(height: AtchaSpace.sm + 2),
           itemBuilder: (context, i) => KonusRow(
             summary: data.rows[i],
             onOpen: () => context.push(Routes.discussion(data.rows[i].id)),

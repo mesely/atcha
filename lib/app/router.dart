@@ -674,6 +674,7 @@ class _ArtPrecacheState extends State<_ArtPrecache> {
     _done = variant;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      unawaited(precachePairArt(context));
       unawaited(
         precacheAtchaArt(context, {
           for (final key in const [

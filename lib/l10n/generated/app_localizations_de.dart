@@ -5666,4 +5666,49 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get todayClosureTomorrow => 'Morgen wartet eine neue Frage auf euch.';
+
+  @override
+  String get exploreHeroEyebrow => 'Für heute Abend';
+
+  @override
+  String weeklyInsightAnswers(int answers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answers,
+      locale: localeName,
+      other: 'Diese Woche habt ihr $answers Fragen gemeinsam beantwortet.',
+      one: 'Diese Woche habt ihr 1 Frage gemeinsam beantwortet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightSame(int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      same,
+      locale: localeName,
+      other: 'Bei $same davon wart ihr einer Meinung.',
+      one: 'Bei 1 davon wart ihr einer Meinung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyInsightPlay(int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: 'Diese Woche habt ihr $games Spiele zusammen gespielt.',
+      one: 'Diese Woche habt ihr 1 Spiel zusammen gespielt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usCalendarDetail => 'Euer Rhythmus, wichtige Tage und Pläne';
+
+  @override
+  String get discussNewMessages => 'Neue Nachrichten';
+
+  @override
+  String get discussJumpLatest => 'Zur neuesten Nachricht';
 }

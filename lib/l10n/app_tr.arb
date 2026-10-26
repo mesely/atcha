@@ -3466,5 +3466,33 @@
   "konusStarterRemind": "Bu bana bir şey hatırlattı…",
   "bizHistoryTitle": "Geçmiş",
   "bizHistoryDetail": "Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.",
-  "todayClosureTomorrow": "Yarın sizi yeni bir soru bekliyor."
+  "todayClosureTomorrow": "Yarın sizi yeni bir soru bekliyor.",
+  "exploreHeroEyebrow": "Bu akşam için",
+  "weeklyInsightAnswers": "Bu hafta {answers, plural, other{{answers} soruyu birlikte cevapladınız.}}",
+  "@weeklyInsightAnswers": {
+    "placeholders": {
+      "answers": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyInsightSame": "{same, plural, other{{same} tanesinde aynı yerdeydiniz.}}",
+  "@weeklyInsightSame": {
+    "placeholders": {
+      "same": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyInsightPlay": "{games, plural, other{Bu hafta birlikte {games} oyun oynadınız.}}",
+  "@weeklyInsightPlay": {
+    "placeholders": {
+      "games": {
+        "type": "int"
+      }
+    }
+  },
+  "usCalendarDetail": "Ritminiz, önemli günler ve planlar",
+  "discussNewMessages": "Yeni mesajlar",
+  "discussJumpLatest": "En yeni mesaja git"
 }

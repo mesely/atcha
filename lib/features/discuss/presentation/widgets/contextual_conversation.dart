@@ -231,6 +231,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           onReply: reply,
           onEdit: edit,
           onDelete: (m) => unawaited(delete(m)),
+          onReact: (m, e) => unawaited(react(m, e)),
           myUserId: ref.watch(sessionProvider).value?.userId,
           messages: detail.messages,
           myName: myName,

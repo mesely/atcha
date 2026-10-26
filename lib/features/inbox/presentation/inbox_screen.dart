@@ -281,56 +281,32 @@ class _InboxRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
     final sentence = inboxSentence(context.l10n, entry, partnerName);
-    return AtchaPressable(
+    // The shared list grammar: the source on the left, the sentence in the
+    // middle, the time at the top right, the unread dot below it.
+    return InboxRow(
       onPressed: onPressed,
       semanticLabel: sentence,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: AtchaSpace.md,
-          horizontal: AtchaSpace.xs,
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 48,
-              height: 48,
-              child: AtchaArt(_artFor(entry), maxHeight: 48),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    sentence,
-                    style: type.subhead.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: entry.unread
-                          ? FontWeight.w600
-                          : FontWeight.w400,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  RelativeActivityLabel(at: entry.createdAt),
-                ],
-              ),
-            ),
-            if (entry.unread)
-              Container(
-                key: const ValueKey('inbox-unread-dot'),
-                width: 8,
-                height: 8,
-                margin: const EdgeInsets.only(left: AtchaSpace.sm),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: colors.rose,
-                ),
-              ),
-          ],
-        ),
+      title: sentence,
+      titleLines: 3,
+      emphasis: entry.unread,
+      time: RelativeActivityLabel(at: entry.createdAt),
+      leading: SizedBox(
+        width: 48,
+        height: 48,
+        child: AtchaArt(_artFor(entry), maxHeight: 48),
       ),
+      status: entry.unread
+          ? Container(
+              key: const ValueKey('inbox-unread-dot'),
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: colors.rose,
+              ),
+            )
+          : null,
     );
   }
 }

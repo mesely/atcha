@@ -559,7 +559,7 @@ class FeatureTile extends StatelessWidget {
 }
 
 /// Space between page sections (a header + its shelf, the next header).
-const double atchaSectionGap = AtchaSpace.x2l;
+const double atchaSectionGap = AtchaSpace.x2l + AtchaSpace.sm;
 
 /// Clamped item width for shelves: a fraction of the screen on phones,
 /// fixed on wide screens so more items show instead of wider ones.

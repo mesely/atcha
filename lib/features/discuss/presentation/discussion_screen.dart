@@ -62,6 +62,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   int _seenMessages = -1;
   bool _loadingOlder = false;
 
+  /// Where the thread opens: at the newest message, or, when some of what
+  /// your partner wrote had not been read, at the line above it.
+  int? _unreadAtOpen;
+  bool _positioned = false;
+  final _boundaryKey = GlobalKey();
+  final _showJump = ValueNotifier<bool>(false);
+
   @override
   TextEditingController get threadInput => _input;
   @override
@@ -93,10 +100,40 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
         if (mounted) _focus.requestFocus();
       });
     }
+    _scroll.addListener(_trackJump);
+  }
+
+  /// "Jump to the latest" appears once you are well above the end.
+  void _trackJump() {
+    if (!_scroll.hasClients) return;
+    final p = _scroll.position;
+    _showJump.value = p.maxScrollExtent - p.pixels > 480;
+  }
+
+  /// Opens the thread where it should be: never half way up an old
+  /// conversation. The list builds lazily, so the jump is repeated while
+  /// the extents settle.
+  void _positionOnOpen({required bool toBoundary}) {
+    var tries = 0;
+    void settle() {
+      if (!mounted || !_scroll.hasClients) return;
+      final boundary = _boundaryKey.currentContext;
+      if (toBoundary && boundary != null) {
+        unawaited(Scrollable.ensureVisible(boundary, alignment: 0.12));
+      } else {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      }
+      if (++tries < 4) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => settle());
+      }
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => settle());
   }
 
   @override
   void dispose() {
+    _showJump.dispose();
     _poll?.cancel();
     _lifecycle.dispose();
     _scroll.dispose();
@@ -115,12 +152,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
     if (_seenMessages == count) return;
     final first = _seenMessages < 0;
     _seenMessages = count;
+    // The first time: opening is positioning (see _positionOnOpen).
+    if (first) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
       final position = _scroll.position;
       final nearEnd = position.maxScrollExtent - position.pixels < 240;
-      if (!first && !nearEnd) return;
-      if (first && !widget.focusComposer) return;
+      if (!nearEnd) return;
       unawaited(
         _scroll.animateTo(
           position.maxScrollExtent,
@@ -166,6 +204,17 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
         kind: ToastKind.error,
       );
     }
+  }
+
+  /// The first of the [_unreadAtOpen] newest messages of your partner's.
+  int? _unreadBoundary(List<DiscussionMessage> messages) {
+    final n = _unreadAtOpen ?? 0;
+    if (n <= 0) return null;
+    var seen = 0;
+    for (var i = messages.length - 1; i >= 0; i--) {
+      if (!messages[i].mine && ++seen == n) return i;
+    }
+    return null;
   }
 
   Future<void> _toggle(String emoji, bool on) async {
@@ -221,6 +270,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
     }
 
     _followNewMessages(detail.messages.length);
+    _unreadAtOpen ??= detail.summary.unreadCount;
+    if (!_positioned && !widget.recap && detail.canDiscuss) {
+      _positioned = true;
+      if (detail.messages.isNotEmpty) {
+        _positionOnOpen(toBoundary: (_unreadAtOpen ?? 0) > 0);
+      }
+    }
     final session = ref.watch(sessionProvider).value;
     final myName = (session?.me.firstName.isNotEmpty ?? false)
         ? session!.me.firstName
@@ -257,121 +313,166 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
               memory: widget.activityId.startsWith('memory:'),
             ),
             Expanded(
-              child: AtchaRefresh(
-                onRefresh: _controller.refresh,
-                child: ListView(
-                  controller: _scroll,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(
-                    AtchaSpace.gutter,
-                    AtchaSpace.sm,
-                    AtchaSpace.gutter,
-                    AtchaSpace.xl,
-                  ),
-                  children: [
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: AtchaSpace.readable,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (!widget.activityId.startsWith('memory:')) ...[
-                              DiscussionResult(
-                                detail: detail,
-                                myName: myName,
-                                partnerName: partnerName,
-                              ),
-                              if (detail.canDiscuss &&
-                                  detail.items.any((i) => i.revealed)) ...[
-                                const SizedBox(height: AtchaSpace.lg),
-                                _TogetherLine(
-                                  activityId: widget.activityId,
-                                  partnerName: partnerName,
-                                ),
-                                const SizedBox(height: AtchaSpace.sm),
-                                TalkTopicAction(
-                                  activityId: widget.activityId,
-                                  topic: summary.talkTopic,
-                                ),
-                              ],
-                            ],
-                            const SizedBox(height: AtchaSpace.lg),
-                            if (detail.canDiscuss)
-                              EmojiReactionBar(
-                                reactions: [
-                                  for (final r in summary.reactions)
-                                    AtchaEmojiReaction(
-                                      emoji: r.emoji,
-                                      count: r.count,
-                                      mine: r.mine,
-                                      partner:
-                                          partnerId != null &&
-                                          r.userIds.contains(partnerId),
-                                    ),
-                                ],
-                                partnerName: partnerName,
-                                onToggle: (emoji, on) =>
-                                    unawaited(_toggle(emoji, on)),
-                              ),
-                            const SizedBox(height: AtchaSpace.x2l),
-                            if (detail.canDiscuss) ...[
-                              if (summary.messageCount >
-                                      detail.messages.length &&
-                                  _controller.hasOlder)
-                                AtchaButton.tertiary(
-                                  label: l10n.discussOlderMessages,
-                                  onPressed: _loadingOlder ? null : _loadOlder,
-                                ),
-                              if (widget.activityId.startsWith('memory:'))
-                                Text(
-                                  summary.title?.resolve(
-                                        Localizations.localeOf(context)
-                                            .languageCode,
-                                      ) ??
-                                      '',
-                                  style: context.type.title3.copyWith(
-                                    color: context.colors.textPrimary,
+              child: Stack(
+                children: [
+                  AtchaRefresh(
+                    onRefresh: _controller.refresh,
+                    child: ListView(
+                      controller: _scroll,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(
+                        AtchaSpace.gutter,
+                        AtchaSpace.sm,
+                        AtchaSpace.gutter,
+                        AtchaSpace.xl,
+                      ),
+                      children: [
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: AtchaSpace.readable,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (!widget.activityId.startsWith(
+                                  'memory:',
+                                )) ...[
+                                  DiscussionResult(
+                                    detail: detail,
+                                    myName: myName,
+                                    partnerName: partnerName,
                                   ),
-                                ),
-                              if (detail.messages.isEmpty &&
-                                  !widget.activityId.startsWith('memory:'))
-                                _Starters(
-                                  onPick: (text) {
-                                    _input.text = text;
-                                    _input.selection = TextSelection.collapsed(
-                                      offset: text.length,
-                                    );
-                                    _focus.requestFocus();
-                                  },
-                                ),
-                              MessageThread(
-                                onReply: reply,
-                                onEdit: edit,
-                                onDelete: (m) => unawaited(delete(m)),
-                                myUserId: ref
-                                    .watch(sessionProvider)
-                                    .value
-                                    ?.userId,
-                                messages: detail.messages,
-                                myName: myName,
-                                partnerName: partnerName,
-                                myImage: ref.watch(myAvatarImageProvider),
-                                partnerImage: ref.watch(
-                                  partnerAvatarImageProvider,
-                                ),
-                                onRetry: (clientId) =>
-                                    unawaited(_controller.retry(clientId)),
-                              ),
-                            ] else
-                              _AnswerFirst(onAnswer: () => _answer(detail)),
-                          ],
+                                  if (detail.canDiscuss &&
+                                      detail.items.any((i) => i.revealed)) ...[
+                                    const SizedBox(height: AtchaSpace.lg),
+                                    _TogetherLine(
+                                      activityId: widget.activityId,
+                                      partnerName: partnerName,
+                                    ),
+                                    const SizedBox(height: AtchaSpace.sm),
+                                    TalkTopicAction(
+                                      activityId: widget.activityId,
+                                      topic: summary.talkTopic,
+                                    ),
+                                  ],
+                                ],
+                                const SizedBox(height: AtchaSpace.lg),
+                                if (detail.canDiscuss)
+                                  EmojiReactionBar(
+                                    reactions: [
+                                      for (final r in summary.reactions)
+                                        AtchaEmojiReaction(
+                                          emoji: r.emoji,
+                                          count: r.count,
+                                          mine: r.mine,
+                                          partner:
+                                              partnerId != null &&
+                                              r.userIds.contains(partnerId),
+                                        ),
+                                    ],
+                                    partnerName: partnerName,
+                                    onToggle: (emoji, on) =>
+                                        unawaited(_toggle(emoji, on)),
+                                  ),
+                                const SizedBox(height: AtchaSpace.x2l),
+                                if (detail.canDiscuss) ...[
+                                  if (summary.messageCount >
+                                          detail.messages.length &&
+                                      _controller.hasOlder)
+                                    AtchaButton.tertiary(
+                                      label: l10n.discussOlderMessages,
+                                      onPressed: _loadingOlder
+                                          ? null
+                                          : _loadOlder,
+                                    ),
+                                  if (widget.activityId.startsWith('memory:'))
+                                    Text(
+                                      summary.title?.resolve(
+                                            Localizations.localeOf(context)
+                                                .languageCode,
+                                          ) ??
+                                          '',
+                                      style: context.type.title3.copyWith(
+                                        color: context.colors.textPrimary,
+                                      ),
+                                    ),
+                                  if (detail.messages.isEmpty &&
+                                      !widget.activityId.startsWith('memory:'))
+                                    _Starters(
+                                      onPick: (text) {
+                                        _input.text = text;
+                                        _input.selection =
+                                            TextSelection.collapsed(
+                                              offset: text.length,
+                                            );
+                                        _focus.requestFocus();
+                                      },
+                                    ),
+                                  MessageThread(
+                                    onReply: reply,
+                                    onEdit: edit,
+                                    onDelete: (m) => unawaited(delete(m)),
+                                    onReact: (m, e) => unawaited(react(m, e)),
+                                    unreadBoundary: _unreadBoundary(
+                                      detail.messages,
+                                    ),
+                                    boundaryKey: _boundaryKey,
+                                    unreadLabel: l10n.discussNewMessages,
+                                    myUserId: ref
+                                        .watch(sessionProvider)
+                                        .value
+                                        ?.userId,
+                                    messages: detail.messages,
+                                    myName: myName,
+                                    partnerName: partnerName,
+                                    myImage: ref.watch(myAvatarImageProvider),
+                                    partnerImage: ref.watch(
+                                      partnerAvatarImageProvider,
+                                    ),
+                                    onRetry: (clientId) =>
+                                        unawaited(_controller.retry(clientId)),
+                                  ),
+                                ] else
+                                  _AnswerFirst(onAnswer: () => _answer(detail)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (detail.canDiscuss)
+                    PositionedDirectional(
+                      end: AtchaSpace.lg,
+                      bottom: AtchaSpace.md,
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: _showJump,
+                        builder: (context, show, _) => ExcludeSemantics(
+                          excluding: !show,
+                          child: AnimatedScale(
+                            scale: show ? 1 : 0,
+                            duration: context.motion.fast,
+                            curve: Curves.easeOutBack,
+                            child: AtchaIconButton(
+                              icon: AtchaIcons.chevronDown,
+                              style: AtchaIconButtonStyle.glass,
+                              semanticLabel: l10n.discussJumpLatest,
+                              onPressed: show
+                                  ? () => unawaited(
+                                      _scroll.animateTo(
+                                        _scroll.position.maxScrollExtent,
+                                        duration: context.motion.base,
+                                        curve: context.motion.curve,
+                                      ),
+                                    )
+                                  : null,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
             if (detail.canDiscuss)

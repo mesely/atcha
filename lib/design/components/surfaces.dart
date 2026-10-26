@@ -86,39 +86,6 @@ extension AtchaPaperContext on BuildContext {
       : colors.borderSubtle;
 }
 
-/// The fine rose line inside a framed [PaperCard].
-class _InsetFramePainter extends CustomPainter {
-  const _InsetFramePainter({required this.radius});
-
-  final BorderRadius radius;
-
-  static const double _inset = 6;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.width < _inset * 4 || size.height < _inset * 4) return;
-    final rect = (Offset.zero & size).deflate(_inset);
-    final r = radius.topLeft.x - _inset;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, Radius.circular(r.clamp(4, 40))),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AtchaPigments.roseShade.withValues(alpha: 0.4),
-            AtchaPigments.roseShade.withValues(alpha: 0.1),
-          ],
-        ).createShader(rect),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_InsetFramePainter old) => old.radius != radius;
-}
-
 /// A hairline that is lit from one side, the way the edge of a pane or a
 /// frame is under a window: bright at the upper left, falling to [shade]
 /// at the lower right. One light source for the whole app.
@@ -181,8 +148,9 @@ class PaperCard extends StatelessWidget {
     this.semanticLabel,
     this.semanticHint,
     this.width = double.infinity,
-    this.shadow = true,
+    this.shadow = false,
     this.framed = false,
+    this.hue,
   }) : assert(stack >= 0 && stack <= 2);
 
   final Widget child;
@@ -201,8 +169,12 @@ class PaperCard extends StatelessWidget {
   /// Defaults to filling the available width; pass null to wrap the child.
   final double? width;
 
-  /// The resting shadow. Off for paper inside paper.
+  /// A resting shadow (off by default: paper sits on the canvas without a
+  /// drop shadow).
   final bool shadow;
+
+  /// The semantic hue of this paper (its section); the theme's paper when null.
+  final AtchaHue? hue;
 
   /// A second, finer line of rose just inside the edge, as on a bookplate or
   /// a picture mount: for the one card a screen is about.
@@ -211,12 +183,8 @@ class PaperCard extends StatelessWidget {
   /// How far each stacked sheet peeks out below the card.
   static const double sheetPeek = 9;
 
-  Widget _mounted(Widget face) => framed
-      ? CustomPaint(
-          foregroundPainter: _InsetFramePainter(radius: borderRadius),
-          child: face,
-        )
-      : face;
+  // The inset frame is retired: paper is a plain, flat editorial surface.
+  Widget _mounted(Widget face) => face;
 
   @override
   Widget build(BuildContext context) {
@@ -230,20 +198,11 @@ class PaperCard extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(
           borderRadius: borderRadius,
-          // A warm wash rather than flat white: lit top-left, a breath of
-          // blush (peach in yellow) at the far corner.
-          gradient: pressed
-              ? LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [colors.paper, colors.paperShade],
-                )
-              : colors.paperGradient,
+          // Flat warm paper: no gradient, no border, no drop shadow.
+          color: pressed
+              ? colors.paperShade
+              : (hue != null ? colors.hue(hue!).paper : colors.paper),
           boxShadow: shadow ? colors.paperShadow : null,
-        ),
-        foregroundDecoration: BoxDecoration(
-          borderRadius: borderRadius,
-          border: Border.all(color: colors.paperBorder),
         ),
         child: HeroScope(
           child: IconTheme.merge(
@@ -324,6 +283,7 @@ class GlassSurface extends StatelessWidget {
     this.border = true,
     this.shadow = false,
     this.tint,
+    this.floating = false,
   });
 
   final Widget child;
@@ -345,9 +305,28 @@ class GlassSurface extends StatelessWidget {
   /// Replaces the glass fill (e.g. a family world's deep tint at alpha).
   final Color? tint;
 
+  /// Real glass: a blur over what is behind, a sheen and a lit edge. Only for
+  /// what floats over content (sheets, floating controls, a live shared
+  /// moment). Everywhere else this is a flat tonal block (a functional
+  /// surface): the same shape and padding, no blur, no edge.
+  final bool floating;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    if (!floating) {
+      final flat = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: borderRadius,
+          color: tint ?? context.veil(strong ? 0.12 : 0.075),
+          boxShadow: shadow ? colors.floatingShadow : null,
+        ),
+        child: padding == null
+            ? child
+            : Padding(padding: padding!, child: child),
+      );
+      return ClipRRect(borderRadius: borderRadius, child: flat);
+    }
     // The sheen: a faint ivory light on the top half.
     Widget body = DecoratedBox(
       decoration: BoxDecoration(

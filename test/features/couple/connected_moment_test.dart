@@ -67,7 +67,7 @@ void main() {
           .widget<Opacity>(
             find
                 .ancestor(
-                  of: find.byType(AtchaArt),
+                  of: find.byType(PairArt),
                   matching: find.byType(Opacity),
                 )
                 .first,
