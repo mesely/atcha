@@ -93,3 +93,22 @@ One of the three daily activities is always from a flirty pack; the adult packs
 mutual, off-by-default consent. Two new Turkish-only packs, in the existing
 game formats, written as questions about wants, limits and consent (never
 about other people joining, never about open relationships).
+
+## 8. Build 39: games, results, Konuş, Ayarlar
+
+- **Every game has its scene** (`loveForGame`): the intro page, the rounds (a 112 pt figure under the
+  top bar, `RoundStage`) and the results. Kırmızı/Yeşil Bayrak is the flags, Hangimiz Daha is the
+  pointing, Bu mu O mu the toast, Kaç Kalp the felt heart, Sen Olsan the whisper, Tahmin Et and Sırala
+  the cards, Bizim Quiz the album.
+- **Results** (`LoveBand` beside the heading of `DiscussionResult`): when you landed together, a
+  celebration (lift, lip kiss, hug, pinky promise, toast); otherwise the game's own scene. Daily answers
+  and the weekly and duel results carry one too. Red/Green picks are drawn as the flag art
+  (`FlagPick`), not as the words.
+- **Konuş**: the couple stands on the first conversation; the empty thread whispers; the end of the
+  list curls up. **Ayarlar**: a band beside the title, a resting scene half way down.
+- **Not ekle** is a box you type in (`NoteBox`), not a link that opens a sheet.
+- **Geçmiş** keeps one + (on the memory idea, which has the pair).
+- Interaction: dragging any list closes the keyboard (`KeyboardDismissOnDrag`); a double tap likes a
+  message or the answers (a heart, never taken back); the reaction menu has the spicy emoji and a +
+  for every emoji (a Spicy group in the picker); Sırala rows have a drag handle (and still long-press
+  and arrows).

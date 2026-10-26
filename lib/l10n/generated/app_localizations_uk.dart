@@ -5771,4 +5771,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String profileUseCharacter(String name) {
     return 'Використати персонажа $name';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Гаряче';
+
+  @override
+  String get reactionMore => 'Усі емодзі';
 }

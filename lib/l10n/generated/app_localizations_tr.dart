@@ -5528,4 +5528,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String profileUseCharacter(String name) {
     return '$name karakterini kullan';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Ateşli';
+
+  @override
+  String get reactionMore => 'Tüm emojiler';
 }

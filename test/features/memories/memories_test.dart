@@ -357,8 +357,8 @@ void main() {
       expect(find.bySemanticsLabel('Günlük anılar, 1'), findsOneWidget);
       expect(
         find.bySemanticsLabel('Anı ekle'),
-        findsNWidgets(2),
-        reason: 'the albums row and the memory idea each carry a + button',
+        findsOneWidget,
+        reason: 'one + only: on the memory idea, which has the pair',
       );
     });
 

@@ -5706,6 +5706,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String profileUseCharacter(String name) {
     return 'Usar o personagem $name';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Picante';
+
+  @override
+  String get reactionMore => 'Todos os emojis';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5776,4 +5782,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String profileUseCharacter(String name) {
     return 'Usar o personagem $name';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Picante';
+
+  @override
+  String get reactionMore => 'Todos os emojis';
 }

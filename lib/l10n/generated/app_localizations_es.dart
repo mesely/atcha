@@ -5691,4 +5691,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String profileUseCharacter(String name) {
     return 'Usar el personaje $name';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Picante';
+
+  @override
+  String get reactionMore => 'Todos los emojis';
 }

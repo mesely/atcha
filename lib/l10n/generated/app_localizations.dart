@@ -9089,6 +9089,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} karakterini kullan'**
   String profileUseCharacter(String name);
+
+  /// No description provided for @reactionGroupSpicy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ateşli'**
+  String get reactionGroupSpicy;
+
+  /// No description provided for @reactionMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm emojiler'**
+  String get reactionMore;
 }
 
 class _AppLocalizationsDelegate

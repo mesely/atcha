@@ -348,6 +348,21 @@ class _RankComposerState extends State<RankComposer> {
           physics: const NeverScrollableScrollPhysics(),
           buildDefaultDragHandles: false,
           onReorderItem: _move,
+          // The row you are dragging lifts off the page.
+          proxyDecorator: (child, index, animation) => AnimatedBuilder(
+            animation: animation,
+            builder: (context, child) => Transform.scale(
+              scale: 1 + 0.03 * Curves.easeOut.transform(animation.value),
+              child: Material(
+                color: Colors.transparent,
+                elevation: 8 * animation.value,
+                shadowColor: Colors.black.withValues(alpha: 0.5),
+                borderRadius: AtchaRadius.mdAll,
+                child: child,
+              ),
+            ),
+            child: child,
+          ),
           children: [
             for (final (i, id) in _order.indexed)
               Padding(
@@ -357,7 +372,7 @@ class _RankComposerState extends State<RankComposer> {
                   index: i,
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 56),
-                    padding: const EdgeInsets.only(left: AtchaSpace.md),
+                    padding: const EdgeInsets.only(left: AtchaSpace.xs),
                     decoration: BoxDecoration(
                       borderRadius: AtchaRadius.mdAll,
                       color: (widget.onPaper ? colors.onPaper : ink).withValues(
@@ -371,6 +386,22 @@ class _RankComposerState extends State<RankComposer> {
                     ),
                     child: Row(
                       children: [
+                        // Grab here and drag: no waiting, no long press.
+                        ReorderableDragStartListener(
+                          index: i,
+                          child: Container(
+                            key: ValueKey('rank-handle-$id'),
+                            width: 36,
+                            height: 56,
+                            alignment: Alignment.center,
+                            child: Icon(
+                              AtchaIcons.dragHandle,
+                              size: 22,
+                              color: soft,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AtchaSpace.xs),
                         Container(
                           width: 28,
                           height: 28,

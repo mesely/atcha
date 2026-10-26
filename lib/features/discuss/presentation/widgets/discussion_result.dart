@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/presentation/play_format.dart' show personalizePrompt;
 import '../../../question/domain/activity_item.dart';
+import '../../../question/presentation/widgets/flag_pick.dart';
 import '../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../question/presentation/widgets/rank_compare.dart';
 import '../../../question/presentation/widgets/strengthen_link.dart';
@@ -39,23 +41,35 @@ class DiscussionResult extends StatelessWidget {
     final (:title, :subtitle) = discussionTitle(context, s);
     final same = s.same;
     final single = detail.items.length == 1;
+    final redGreen = s.gameTypeId == 'red_green';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The two of you, as faces, above what you answered.
+        // The two of you, as faces, above what you answered, and as
+        // yourselves (the couple) beside the heading.
         if ((recap && single) || !single) ...[
-          _Duet(myName: myName, partnerName: partnerName),
-          const SizedBox(height: AtchaSpace.md),
-        ],
-        if (!single) ...[
-          Text(
-            s.revealed
-                ? (context.l10n.resultAnswersSideBySide)
-                : (context.l10n.resultAnswersAreReady),
-            style: type.title2.copyWith(color: colors.textPrimary),
+          LoveBand(
+            love: _resultLove(s, redGreen: redGreen),
+            height: 150,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Duet(myName: myName, partnerName: partnerName),
+                if (!single) ...[
+                  const SizedBox(height: AtchaSpace.md),
+                  Text(
+                    s.revealed
+                        ? (context.l10n.resultAnswersSideBySide)
+                        : (context.l10n.resultAnswersAreReady),
+                    style: type.title2.copyWith(color: colors.textPrimary),
+                  ),
+                ],
+              ],
+            ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AtchaSpace.md),
         ],
         Semantics(
           header: true,
@@ -89,6 +103,7 @@ class DiscussionResult extends StatelessWidget {
             entry: detail.items.first,
             myName: myName,
             partnerName: partnerName,
+            redGreen: redGreen,
           )
         else
           for (final (i, entry) in detail.items.indexed) ...[
@@ -99,6 +114,7 @@ class DiscussionResult extends StatelessWidget {
               entry: entry,
               myName: myName,
               partnerName: partnerName,
+              redGreen: redGreen,
             ),
           ],
         // The activity page's one evidence box, right above Dürt.
@@ -160,11 +176,13 @@ class _SingleResult extends StatelessWidget {
     required this.entry,
     required this.myName,
     required this.partnerName,
+    this.redGreen = false,
   });
 
   final DiscussionItem entry;
   final String myName;
   final String partnerName;
+  final bool redGreen;
 
   @override
   Widget build(BuildContext context) {
@@ -201,6 +219,7 @@ class _SingleResult extends StatelessWidget {
       name: myName,
       partner: false,
       hearts: _hearts(item, entry.mine),
+      flag: flagOf(item, entry.mine, redGreen: redGreen),
       text: entry.mine == null
           ? null
           : discussionAnswerText(
@@ -217,6 +236,7 @@ class _SingleResult extends StatelessWidget {
       name: partnerName,
       partner: true,
       hearts: _hearts(item, entry.partner),
+      flag: flagOf(item, entry.partner, redGreen: redGreen),
       text: entry.partner == null
           ? null
           : discussionAnswerText(
@@ -286,6 +306,7 @@ class _AnswerCard extends StatelessWidget {
     required this.short,
     this.waitingLabel,
     this.hearts,
+    this.flag,
   });
 
   final String name;
@@ -293,6 +314,9 @@ class _AnswerCard extends StatelessWidget {
   final String? text;
   final bool short;
   final String? waitingLabel;
+
+  /// A Red/Green answer: the flag raised, drawn instead of its words.
+  final String? flag;
 
   /// A Kaç Kalp? answer: shown as the hearts, not as words.
   final int? hearts;
@@ -380,6 +404,13 @@ class _AnswerCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: AtchaSpace.xxs),
               child: HeartsAnswer(value: hearts!, size: 26),
             )
+          else if (flag != null)
+            Align(
+              alignment: partner
+                  ? AlignmentDirectional.centerEnd
+                  : AlignmentDirectional.centerStart,
+              child: FlagPick(flag: flag!, label: text!, height: 72),
+            )
           else
             Text(
               text!,
@@ -429,12 +460,14 @@ class _RoundRow extends StatelessWidget {
     required this.entry,
     required this.myName,
     required this.partnerName,
+    this.redGreen = false,
   });
 
   final int index;
   final DiscussionItem entry;
   final String myName;
   final String partnerName;
+  final bool redGreen;
 
   @override
   Widget build(BuildContext context) {
@@ -514,6 +547,7 @@ class _RoundRow extends StatelessWidget {
                         name: myName,
                         text: say(entry.mine, mine: true),
                         hearts: _hearts(item, entry.mine),
+                        flag: flagOf(item, entry.mine, redGreen: redGreen),
                         partner: false,
                       ),
                     ),
@@ -523,6 +557,7 @@ class _RoundRow extends StatelessWidget {
                         name: partnerName,
                         text: say(entry.partner, mine: false),
                         hearts: _hearts(item, entry.partner),
+                        flag: flagOf(item, entry.partner, redGreen: redGreen),
                         partner: true,
                         pending: l10n.discussPartnerPendingShort,
                       ),
@@ -633,6 +668,7 @@ class _Pick extends StatelessWidget {
     required this.partner,
     this.pending,
     this.hearts,
+    this.flag,
   });
 
   final String name;
@@ -640,6 +676,9 @@ class _Pick extends StatelessWidget {
   final bool partner;
   final String? pending;
   final int? hearts;
+
+  /// A Red/Green answer: the flag raised, drawn instead of its words.
+  final String? flag;
 
   @override
   Widget build(BuildContext context) {
@@ -682,6 +721,8 @@ class _Pick extends StatelessWidget {
         const SizedBox(height: AtchaSpace.xs),
         if (hearts != null && !waiting)
           HeartsAnswer(value: hearts!, size: 22)
+        else if (flag != null && !waiting)
+          FlagPick(flag: flag!, label: text!, height: 52)
         else
           Text(
             text ?? pending ?? '',
@@ -699,3 +740,14 @@ class _Pick extends StatelessWidget {
 /// The hearts of a Kaç Kalp? answer, or null for any other answer.
 int? _hearts(ActivityItem item, AnswerValue? value) =>
     item.hearts && value is ScaleAnswer ? value.value : null;
+
+/// The couple over a result: when you landed together it is a celebration
+/// (a lift, a kiss, a hug), otherwise the game's own scene, so a difference
+/// still looks like the two of you at play.
+AtchaLove _resultLove(DiscussionSummary s, {required bool redGreen}) {
+  if (redGreen) return AtchaLove.flags;
+  final same = s.same;
+  final together = same != null && same.total > 0 && same.same == same.total;
+  if (together) return pickLove(LoveSpot.result, loveClock());
+  return loveForGame(s.gameTypeId);
+}

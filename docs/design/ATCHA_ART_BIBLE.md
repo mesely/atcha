@@ -99,7 +99,7 @@ founders' pet names for them; they are never spelled out in the UI.
   on play, quiet on deep topics, close on romance, bright on conversation.
 - Where Atcha shows the couple's real photographs, the pair steps back: no
   puppets beside real faces.
-- Shipped set (`assets/atcha/cast/`): 14 `love_*` cut-out scenes (build 38) and
+- Shipped set (`assets/atcha/cast/`): 24 `love_*` cut-out scenes (builds 38 and 39) and
   32 round medallions `medal_*`, built by `tool/v109/art/build_pair.py`. Widgets:
   `LoveFigure` / `LoveScene` / `LoveInterlude` / `LovePerch` (lib/design/art/love.dart),
   `TopicMedal`, `LinkMedal`, `CategoryMedal`. Where each scene lives and why:
@@ -132,7 +132,7 @@ founders' pet names for them; they are never spelled out in the UI.
     each character alone, head and shoulders, offered as profile pictures
     (Ayarlar > Profil > "Ya da bir karakter seç"); the choice is uploaded like a
     photo, so the partner's phone shows it too.
-  - **Fourteen `love_*` cut-out scenes** (build 38) replace the four 37 scenes
+  - **Twenty-four `love_*` cut-out scenes** (fourteen in build 38, ten in 39) replace the four 37 scenes
     (`pair_stand/share/frame/play`, retired): hug from behind, forehead kiss,
     cheek kiss, slow dance, piggyback, kitchen embrace (standing); lying, spooning
     asleep, stargazing, blanket and phone, head on a lap, an album on a lap,
@@ -140,7 +140,15 @@ founders' pet names for them; they are never spelled out in the UI.
     and goatee, Hilo's freckles and hoop); only clothes follow the concept. Each is
     generated on a flat `#D9D4D0` backdrop, keyed with GrabCut
     (`tool/v109/art/key_cast.py`) and shipped as a small transparent WebP with its
-    soft contact shadow.
+    soft contact shadow. Build 39 added the ones with a job: `flags` (Hilo green,
+    Selo red: Kırmızı/Yeşil Bayrak), `point` (Hangimiz Daha…?), `cheers` (Bu mu, O
+    mu?), `think` (heads together over cards: Tahmin Et, Sırala), `heart` (Kaç
+    Kalp?), `whisper` (Sen Olsan, Konuş's empty thread, passing the phone), and
+    the affectionate ones: `lipkiss` (lip to lip), `lift` (a spinning hug), `pinky`
+    (nose to nose, pinky promise), `backrest` (back to back on a rug, Ayarlar).
+    Pale clothes that match the backdrop are keyed with hand-drawn hints
+    (`fg_polys` in `tool/v109/art/key_cast.py`, polygons in `build_pair.py`);
+    `build_pair.py --only love_x` rebuilds one scene without re-rolling the others.
   - A pack the server adds later takes one of the six originals by a stable hash
     of its id until it gets its own medallion.
 - On Geçmiş the pair appears only **after** the last photograph (the "add a

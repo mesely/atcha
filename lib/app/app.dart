@@ -14,6 +14,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../l10n/locale_registry.dart';
 import 'app_locale.dart';
 import 'env.dart';
+import 'keyboard_dismiss.dart';
 import 'router.dart';
 import 'theme_choice.dart';
 
@@ -71,6 +72,9 @@ class AtchaApp extends ConsumerWidget {
       localizationsDelegates: _delegates,
       localeResolutionCallback: resolveAtchaLocale,
       routerConfig: ref.watch(routerProvider),
+      // Dragging any vertical list closes the keyboard.
+      builder: (context, child) =>
+          KeyboardDismissOnDrag(child: child ?? const SizedBox.shrink()),
     );
   }
 }

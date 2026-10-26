@@ -127,7 +127,10 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: AtchaSpace.sm),
+        // The couple stands on the first conversation, close to the title.
+        if (history.value?.rows.isNotEmpty ?? false)
+          LoveBand(love: pickLove(LoveSpot.discuss, loveClock()), height: 124),
       ],
     );
 
@@ -153,7 +156,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             message: _filter == DiscussionFilter.all
                 ? l10n.discussEmptyBody
                 : l10n.discussEmptyFilteredBody,
-            art: const LoveScene(LoveSpot.discuss, height: 150, settle: false),
+            art: const LoveScene(LoveSpot.discussEnd, height: 150, settle: false),
           ),
         ),
       ];
@@ -181,7 +184,7 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             ),
           ),
         // The list ends with the two of you curled up.
-        const SliverToBoxAdapter(child: LoveInterlude(LoveSpot.discuss)),
+        const SliverToBoxAdapter(child: LoveInterlude(LoveSpot.discussEnd)),
       ];
     }
 

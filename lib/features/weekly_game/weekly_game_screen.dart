@@ -213,8 +213,9 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
                   game: g,
                   people: people,
                   busy: _busy,
-                  onVote: (id) =>
-                      _run(() => ref.read(weeklyGameRepositoryProvider).vote(id)),
+                  onVote: (id) => _run(
+                    () => ref.read(weeklyGameRepositoryProvider).vote(id),
+                  ),
                 ))
         else if (g.answered)
           _Waiting(game: g, partner: partnerName)
@@ -294,10 +295,7 @@ class _SourceLine extends StatelessWidget {
         onTap: url == null
             ? null
             : () => unawaited(
-                launchUrl(
-                  Uri.parse(url),
-                  mode: LaunchMode.externalApplication,
-                ),
+                launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
               ),
         child: Text(
           text,
@@ -483,7 +481,9 @@ class _PredictBoardState extends State<_PredictBoard> {
           label: l10n.heartsThisMyOrder,
           icon: AtchaIcons.check,
           loading: widget.busy,
-          onPressed: widget.busy ? null : () => widget.onSubmit(List.of(_order)),
+          onPressed: widget.busy
+              ? null
+              : () => widget.onSubmit(List.of(_order)),
         ),
       ],
     );
@@ -534,6 +534,14 @@ class _PredictResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // The two of you over the score.
+        Center(
+          child: LoveFigure(
+            pickLove(LoveSpot.result, loveClock()),
+            height: 150,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.md),
         GlassSurface(
           key: const ValueKey('weekly-predict-result'),
           padding: const EdgeInsets.all(AtchaSpace.lg),
@@ -641,10 +649,8 @@ class _AuctionBoardState extends State<_AuctionBoard> {
   static const picks = 5;
   final _chosen = <String>[];
 
-  int get _spent => _chosen.fold(
-    0,
-    (sum, id) => sum + (widget.game.item(id)?.price ?? 0),
-  );
+  int get _spent =>
+      _chosen.fold(0, (sum, id) => sum + (widget.game.item(id)?.price ?? 0));
 
   @override
   Widget build(BuildContext context) {
@@ -699,8 +705,7 @@ class _AuctionBoardState extends State<_AuctionBoard> {
               label: item.label.resolve(lang),
               price: item.price ?? 0,
               selected: _chosen.contains(item.id),
-              enabled:
-                  _chosen.contains(item.id) || _chosen.length < picks,
+              enabled: _chosen.contains(item.id) || _chosen.length < picks,
               onTap: () => setState(() {
                 if (!_chosen.remove(item.id)) _chosen.add(item.id);
                 unawaited(HapticFeedback.selectionClick());
@@ -955,7 +960,10 @@ class WeeklyGameEntry extends ConsumerWidget {
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.fast,
         clipBehavior: Clip.antiAlias,
-        decoration: exploreTileDecoration(world, highlighted: state.highlighted),
+        decoration: exploreTileDecoration(
+          world,
+          highlighted: state.highlighted,
+        ),
         child: Stack(
           children: [
             ExploreTileSheen(world: world),

@@ -4,7 +4,7 @@
 T="/Users/selmanyilmaz/.claude/projects/-Users-selmanyilmaz-atcha-run/*/tool-results"
 D="$(cd "$(dirname "$0")/../../.." && pwd)/art_sources/v109/cast"
 N=$#
-FILES=$(ls -t $T/mcp-Claude_Browser-javascript_tool-*.txt | head -$N | sort)
+FILES=$(ls -t $T/mcp-Claude_Browser-javascript_tool-*.txt $T/mcp-Claude_Browser-browser_batch-*.txt | head -$N | sort)
 i=1
 for f in $FILES; do
   name=${!i}

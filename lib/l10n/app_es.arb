@@ -1495,5 +1495,7 @@
   "discussNewMessages": "Mensajes nuevos",
   "discussJumpLatest": "Ir al mensaje más reciente",
   "profilePickCharacter": "O elige un personaje",
-  "profileUseCharacter": "Usar el personaje {name}"
+  "profileUseCharacter": "Usar el personaje {name}",
+  "reactionGroupSpicy": "Picante",
+  "reactionMore": "Todos los emojis"
 }

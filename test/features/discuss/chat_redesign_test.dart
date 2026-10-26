@@ -61,6 +61,80 @@ void main() {
     });
   });
 
+  group('liking and reacting', () {
+    Future<List<String>> pumpThread(
+      WidgetTester t,
+      List<ReactionSummary> reactions,
+    ) async {
+      final sent = <String>[];
+      await pumpScreen(
+        t,
+        Scaffold(
+          body: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              MessageThread(
+                messages: [
+                  _msg('p-1', 'Merhaba', mine: false, reactions: reactions),
+                ],
+                myName: 'Selman',
+                partnerName: 'Hilal',
+                myUserId: 'user-me',
+                onRetry: (_) {},
+                onReact: (_, e) => sent.add(e),
+              ),
+            ],
+          ),
+        ),
+      );
+      await t.pump();
+      return sent;
+    }
+
+    testWidgets('a double tap puts a heart on the message, once', (t) async {
+      final sent = await pumpThread(t, const []);
+      await t.tap(find.text('Merhaba'));
+      await t.pump(const Duration(milliseconds: 40));
+      await t.tap(find.text('Merhaba'));
+      await t.pumpAndSettle();
+      expect(sent, ['❤️']);
+    });
+
+    testWidgets('a double tap never takes your heart back', (t) async {
+      final sent = await pumpThread(t, const [
+        ReactionSummary(
+          emoji: '❤️',
+          count: 1,
+          mine: true,
+          userIds: ['user-me'],
+        ),
+      ]);
+      await t.tap(find.text('Merhaba'));
+      await t.pump(const Duration(milliseconds: 40));
+      await t.tap(find.text('Merhaba'));
+      await t.pumpAndSettle();
+      expect(sent, isEmpty);
+    });
+
+    testWidgets('the menu offers the spicy ones, and + opens every emoji', (
+      t,
+    ) async {
+      final sent = await pumpThread(t, const []);
+      await t.longPress(find.text('Merhaba'));
+      await t.pumpAndSettle();
+      for (final e in ['❤️', '🔥', '😏', '🥵']) {
+        expect(find.bySemanticsLabel(e), findsWidgets, reason: e);
+      }
+      await t.tap(find.byKey(const ValueKey('reaction-more')));
+      await t.pumpAndSettle();
+      // The picker lists the spicy group among the others.
+      expect(find.text('Ateşli'), findsOneWidget);
+      await t.tap(find.bySemanticsLabel('🍑').first);
+      await t.pumpAndSettle();
+      expect(sent, ['🍑']);
+    });
+  });
+
   group('how reactions are shown', () {
     Future<void> show(WidgetTester t, List<ReactionSummary> r) async {
       await pumpScreen(
@@ -203,10 +277,11 @@ void main() {
         await t.pumpAndSettle();
         expect(env.discussion.messageReactions['p-1']?.single.emoji, '😂');
         expect(find.text('😂'), findsOneWidget, reason: 'shown on the bubble');
-        // Tap the emoji on the bubble: the menu opens with it lit; tap to remove.
-        await t.tap(find.text('😂'));
+        // The menu opens again with it lit; tapping it takes it back.
+        await t.pump(const Duration(milliseconds: 400));
+        await t.longPress(find.text('Bu akşam deniz kenarı?'));
         await t.pumpAndSettle();
-        await t.tap(find.text('😂').last);
+        await t.tap(find.byKey(const ValueKey('reaction-😂')));
         await t.pumpAndSettle();
         expect(env.discussion.messageReactions['p-1'], isEmpty);
         expect(t.takeException(), isNull);

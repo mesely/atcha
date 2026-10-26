@@ -32,7 +32,7 @@ class AtchaEmojiReaction {
 }
 
 /// The emoji a person can reach in one tap from the picker's first row.
-const atchaQuickEmoji = ['❤️', '😂', '🥹', '😭', '😮', '🔥', '👀', '🤔'];
+const atchaQuickEmoji = ['❤️', '😂', '😍', '🔥', '😏', '🥵', '😈', '🥹'];
 
 /// The picker's grid, by mood. Any other emoji can be typed.
 const atchaEmojiGroups = <(String, List<String>)>[
@@ -41,6 +41,13 @@ const atchaEmojiGroups = <(String, List<String>)>[
     [
       '❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🖤', '💕', '💞', '💖', '💘', //
       '😍', '🥰', '😘', '😚', '🫶', '💋', '🌹', '💐',
+    ],
+  ),
+  (
+    'spicy',
+    [
+      '😏', '😈', '🥵', '🔥', '🫦', '💋', '😘', '😩', '🥴', '🤤', '😻', '😽', //
+      '🍑', '🍆', '💦', '👅', '🍓', '🍒', '🍌', '🫣', '🙈', '👙', '🖤', '🔞',
     ],
   ),
   (
@@ -342,6 +349,7 @@ class _EmojiPickerState extends State<_EmojiPicker> {
     final height = MediaQuery.sizeOf(context).height * 0.56;
     String groupLabel(String id) => switch (id) {
       'love' => l10n.reactionGroupLove,
+      'spicy' => l10n.reactionGroupSpicy,
       'laugh' => l10n.reactionGroupLaugh,
       'feel' => l10n.reactionGroupFeel,
       'think' => l10n.reactionGroupThink,

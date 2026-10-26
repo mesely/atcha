@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../domain/discussion.dart';
 
@@ -73,11 +74,8 @@ class MessageThread extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AtchaSpace.lg),
         child: Column(
           children: [
-            Icon(
-              AtchaIcons.talk,
-              size: AtchaIcons.sizeLarge,
-              color: colors.textTertiary,
-            ),
+            // "Say the first thing": a secret, whispered.
+            const LoveFigure(AtchaLove.whisper, height: 150),
             const SizedBox(height: AtchaSpace.sm),
             Text(
               l10n.discussThreadEmpty,
@@ -307,6 +305,14 @@ class _BubbleState extends State<_Bubble> {
     if (reply) widget.onReply?.call();
   }
 
+  /// The double-tap like: a heart on the message, once.
+  void _like() {
+    const heart = '❤️';
+    if (widget.reactions.any((r) => r.mine && r.emoji == heart)) return;
+    unawaited(HapticFeedback.mediumImpact());
+    widget.onReact?.call(heart);
+  }
+
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: widget.message.body));
     if (mounted) Toast.show(context, context.l10n.discussCopied);
@@ -344,6 +350,17 @@ class _BubbleState extends State<_Bubble> {
                 onPicked: (emoji) {
                   Navigator.of(sheet).pop(() => react(emoji));
                 },
+                // "+": every emoji, spicy ones first among them.
+                onMore: () => Navigator.of(sheet).pop(() async {
+                  final emoji = await showEmojiPicker(
+                    context,
+                    selected: {
+                      for (final r in widget.reactions)
+                        if (r.mine) r.emoji,
+                    },
+                  );
+                  if (emoji != null) react(emoji);
+                }),
               ),
             if (widget.onReply case final reply? when !m.mine)
               row(l10n.discussReply, AtchaIcons.reply, reply),
@@ -560,6 +577,8 @@ class _BubbleState extends State<_Bubble> {
         child: GestureDetector(
           behavior: HitTestBehavior.translucent,
           onLongPress: _hasActions ? () => unawaited(_actions()) : null,
+          // Double tap: a heart, like everywhere else (never takes it back).
+          onDoubleTap: widget.onReact == null ? null : _like,
           // Only rightwards, only with replies: a vertical scroll is never
           // taken.
           onHorizontalDragUpdate: reply == null ? null : _drag,
@@ -594,10 +613,15 @@ class _BubbleState extends State<_Bubble> {
 /// The quick emoji, one tap each, at the top of a message's menu. The ones
 /// you have already put there are lit; tapping one takes it back.
 class _ReactionStrip extends StatelessWidget {
-  const _ReactionStrip({required this.mineEmoji, required this.onPicked});
+  const _ReactionStrip({
+    required this.mineEmoji,
+    required this.onPicked,
+    required this.onMore,
+  });
 
   final Set<String> mineEmoji;
   final ValueChanged<String> onPicked;
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -609,6 +633,7 @@ class _ReactionStrip extends StatelessWidget {
         children: [
           for (final emoji in atchaQuickEmoji.take(6))
             AtchaPressable(
+              key: ValueKey('reaction-$emoji'),
               onPressed: () {
                 unawaited(HapticFeedback.selectionClick());
                 onPicked(emoji);
@@ -636,6 +661,30 @@ class _ReactionStrip extends StatelessWidget {
                 ),
               ),
             ),
+          AtchaPressable(
+            key: const ValueKey('reaction-more'),
+            onPressed: () {
+              unawaited(HapticFeedback.selectionClick());
+              onMore();
+            },
+            semanticLabel: context.l10n.reactionMore,
+            excludeChildSemantics: true,
+            borderRadius: AtchaRadius.pillAll,
+            builder: (context, state) => Container(
+              width: AtchaSpace.minTarget,
+              height: AtchaSpace.minTarget,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: context.veil(0.18)),
+              ),
+              child: Icon(
+                AtchaIcons.add,
+                size: 20,
+                color: colors.textSecondary,
+              ),
+            ),
+          ),
         ],
       ),
     );

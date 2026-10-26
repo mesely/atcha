@@ -25,6 +25,7 @@ class RoundStage extends StatelessWidget {
     this.maxWidth = 560,
     this.alignment = const Alignment(0, -0.2),
     this.scroll = true,
+    this.artHeight = 112,
   });
 
   final RoundLook look;
@@ -51,6 +52,9 @@ class RoundStage extends StatelessWidget {
   /// Where the play area rests when it is shorter than the screen.
   final Alignment alignment;
   final bool scroll;
+
+  /// The couple under the top bar; a dense card (a ranking) takes a smaller one.
+  final double artHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -116,8 +120,23 @@ class RoundStage extends StatelessWidget {
                   ),
                 ),
               ),
-              if (AtchaArtwork.forGameType(look.gameTypeId) case final artwork?)
-                SizedBox(height: 64, child: AtchaArt(artwork, maxHeight: 64)),
+              // The two of you, as this game plays them (hugging, pointing,
+              // toasting, holding flags): your partner is in the room.
+              Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.xs),
+                child: SizedBox(
+                  height: artHeight,
+                  child: Center(
+                    child: LoveFigure(
+                      loveForGame(look.gameTypeId),
+                      height: loveForGame(look.gameTypeId).rests
+                          ? artHeight * 0.75
+                          : artHeight,
+                      settle: false,
+                    ),
+                  ),
+                ),
+              ),
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {

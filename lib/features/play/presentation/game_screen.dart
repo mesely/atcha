@@ -142,12 +142,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final connected = session?.isConnected ?? false;
     final look = RoundLook.of(game.id, mode: game.mode);
     final world = look.world(context);
-    final object = ArtObject(
-      look.object,
-      size: 144,
-      tilt: -8,
-      glowColor: world.ink,
-    );
     final open = game.openPacks;
     final selected = _pack == null || open.any((p) => p.id == _pack)
         ? _pack
@@ -208,13 +202,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ],
       ),
       children: [
-        // The hero: the family's bespoke art (or, until it is built, its
-        // object on its glow), the name, the promise.
+        // The hero: the two of you, playing this game; then its name and promise.
         Center(
-          child: switch (AtchaArtwork.forGameType(game.id)) {
-            final art? => AtchaArt(art, maxHeight: 190, fallback: object),
-            null => object,
-          }.atchaEntrance(),
+          child: LoveFigure(
+            loveForGame(game.id),
+            height: loveForGame(game.id).rests ? 150 : 204,
+            settle: false,
+          ).atchaEntrance(),
         ),
         const SizedBox(height: AtchaSpace.md),
         Text(
@@ -303,8 +297,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ),
           ],
         ],
-        // Play, together: the two of you on a blanket with the game.
-        const LoveInterlude(LoveSpot.play),
         if (!data.isPremium && connected) ...[
           const SizedBox(height: AtchaSpace.lg),
           Text(

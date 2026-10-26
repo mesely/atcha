@@ -1495,5 +1495,7 @@
   "discussNewMessages": "Neue Nachrichten",
   "discussJumpLatest": "Zur neuesten Nachricht",
   "profilePickCharacter": "Oder wähle eine Figur",
-  "profileUseCharacter": "Figur {name} verwenden"
+  "profileUseCharacter": "Figur {name} verwenden",
+  "reactionGroupSpicy": "Heiß",
+  "reactionMore": "Alle Emojis"
 }

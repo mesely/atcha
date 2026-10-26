@@ -82,6 +82,7 @@ abstract final class AtchaIcons {
   /// Disclosure: a row that opens something.
   static const IconData chevron = FPhosphorIcons.caretRight;
   static const IconData expand = FPhosphorIcons.caretDown;
+  static const IconData dragHandle = FPhosphorIcons.dotsSixVertical;
   static const IconData chevronUp = FPhosphorIcons.caretUp;
   static const IconData chevronDown = FPhosphorIcons.caretDown;
   static const IconData add = FPhosphorIcons.plus;

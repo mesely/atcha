@@ -241,7 +241,8 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     ),
     children: [
       const SizedBox(height: AtchaSpace.x2l),
-      const Center(child: ArtObject(AtchaObject.hourglass)),
+      // Pass the phone: a secret, whispered.
+      const Center(child: LoveFigure(AtchaLove.whisper, height: 170)),
       const SizedBox(height: AtchaSpace.xl),
       Text(
         context.l10n.soloHandPhone(

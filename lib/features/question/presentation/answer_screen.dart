@@ -35,6 +35,7 @@ import 'format_identity.dart';
 import 'saved_reveals.dart';
 import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
+import 'widgets/flag_pick.dart';
 import 'widgets/hearts_rank.dart';
 import 'widgets/rank_compare.dart';
 import 'widgets/reveal_ceremony.dart';
@@ -228,19 +229,11 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   bool _noteSeeded = false;
   StreamSubscription<void>? _togetherSub;
 
-  Future<void> _editNote(AnswerData data, String partnerName) async {
-    final answered = data.status.myAnswered;
-    final note = await showAnswerNoteSheet(
-      context,
-      partnerName: partnerName,
-      initial: _note,
-      sealed: !data.status.revealed,
-    );
-    if (note == null || !mounted) return;
-    final before = _note;
+  /// Commits the note box: kept with the answer before you answer, saved on
+  /// its own after (still sealed until your partner answered).
+  Future<bool> _saveNote(AnswerData data, String note) async {
     setState(() => _note = note);
-    if (note.isNotEmpty) unawaited(AtchaHaptics.light());
-    if (!answered) return;
+    if (!data.status.myAnswered) return true;
     try {
       await ref.read(togetherRepositoryProvider).setAnswerNote(_itemId, note);
       if (note.isNotEmpty) {
@@ -253,10 +246,10 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
               ),
         );
       }
+      return true;
     } on Object catch (e) {
-      if (!mounted) return;
-      setState(() => _note = before);
-      _showFailure(e);
+      if (mounted) _showFailure(e);
+      return false;
     }
   }
 
@@ -593,10 +586,12 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
             : l10n.answerPrivacySolo,
         note: data.item.format == AnswerFormat.text || !connected
             ? null
-            : NoteLink(
-                hasNote: (_note ?? '').isNotEmpty,
-                preview: _note,
-                onPressed: () => unawaited(_editNote(data, partnerName)),
+            : NoteBox(
+                initial: _note,
+                sealed: !data.status.revealed,
+                partnerName: partnerName,
+                onChanged: (v) => _note = v,
+                onSave: (v) => _saveNote(data, v),
               ),
         actionLabel: _editing ? l10n.answerSaveEdit : l10n.answerSeal,
         actionIcon: _editing ? null : AtchaIcons.letter,
@@ -632,10 +627,12 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           onEdit: () => _startEdit(myValue),
           note: data.item.format == AnswerFormat.text || !connected
               ? null
-              : NoteLink(
-                  hasNote: (_note ?? '').isNotEmpty,
-                  preview: _note,
-                  onPressed: () => unawaited(_editNote(data, partnerName)),
+              : NoteBox(
+                  initial: _note,
+                  sealed: !data.status.revealed,
+                  partnerName: partnerName,
+                  onChanged: (v) => _note = v,
+                  onSave: (v) => _saveNote(data, v),
                 ),
           onDone: () => unawaited(Navigator.of(context).maybePop()),
           onPlay: connected && !data.status.partnerAnswered
@@ -673,6 +670,8 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           partnerText: theirs == null ? '' : quote(theirs.value, mine: false),
           yourHearts: _hearts(data.item, mine?.value),
           partnerHearts: _hearts(data.item, theirs?.value),
+          yourFlag: flagOf(data.item, mine?.value),
+          partnerFlag: flagOf(data.item, theirs?.value),
           yourNote: _note ?? mine?.note,
           partnerNote: theirs?.note,
           short: data.item.format != AnswerFormat.text,
@@ -1108,10 +1107,7 @@ class _ComposeBody extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (note != null) ...[
-            Align(alignment: AlignmentDirectional.centerStart, child: note),
-            const SizedBox(height: AtchaSpace.xs),
-          ],
+          if (note != null) ...[note!, const SizedBox(height: AtchaSpace.sm)],
           _Reassurance(text: reassurance),
           const SizedBox(height: AtchaSpace.md),
           AtchaButton.primary(
@@ -1274,7 +1270,10 @@ class _LockedBody extends StatelessWidget {
                   style: type.body.copyWith(color: colors.textPrimary),
                 ),
               ),
-              ?note,
+              if (note != null) ...[
+                const SizedBox(height: AtchaSpace.md),
+                note!,
+              ],
             ],
           ),
         ),
@@ -1457,6 +1456,8 @@ class _RevealedBody extends ConsumerWidget {
     required this.partnerText,
     this.yourHearts,
     this.partnerHearts,
+    this.yourFlag,
+    this.partnerFlag,
     this.yourNote,
     this.partnerNote,
     required this.short,
@@ -1480,6 +1481,11 @@ class _RevealedBody extends ConsumerWidget {
   final String partnerText;
   final int? yourHearts;
   final int? partnerHearts;
+
+  /// A Red/Green answer: the flag raised (`'red'` / `'green'`), drawn instead
+  /// of its words.
+  final String? yourFlag;
+  final String? partnerFlag;
 
   /// The notes on the two answers (1.0.9), once both are open.
   final String? yourNote;
@@ -1506,7 +1512,18 @@ class _RevealedBody extends ConsumerWidget {
           const SizedBox(height: AtchaSpace.xl),
           AgreeLine(same: same!),
         ],
-        const SizedBox(height: AtchaSpace.xl),
+        // The two of you over the answers: landing together is a celebration,
+        // otherwise a conversation about it waits.
+        const SizedBox(height: AtchaSpace.lg),
+        Center(
+          child: LoveFigure(
+            same == true
+                ? pickLove(LoveSpot.result, loveClock())
+                : pickLove(LoveSpot.discussEnd, loveClock()),
+            height: same == true ? 168 : 128,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
         RevealBridge(itemId: itemId, activityId: activityId),
         const SizedBox(height: AtchaSpace.xl),
         EmojiReactionBar(
@@ -1527,6 +1544,15 @@ class _RevealedBody extends ConsumerWidget {
       ],
     );
 
+    // Double tap an answer: a heart, once (it never takes it back). Only the
+    // answers listen, so no control is ever kept waiting for a second tap.
+    final hearted = reactions.any((r) => r.mine && r.emoji == '❤️');
+    Widget liked(Widget child) => _LikeOnDoubleTap(
+      liked: hearted,
+      onLike: () => onToggleReaction('❤️', true),
+      child: child,
+    );
+
     return _Page(
       children: [
         header.small,
@@ -1536,63 +1562,95 @@ class _RevealedBody extends ConsumerWidget {
           onRevealed: onRevealed,
           sideBySide: short,
           motifLabel: l10n.revealCompleted,
-          yours: rank == null
-              ? _VoiceWithNote(
-                  note: yourNote,
-                  noteOwner: myName,
-                  card: VoiceCard(
-                    name: myName,
-                    label: myName,
-                    role: AvatarRole.you,
-                    text: yourText,
-                    short: short,
-                    visual: yourHearts == null
-                        ? null
-                        : HeartsAnswer(value: yourHearts!, size: 30),
+          yours: liked(
+            rank == null
+                ? _VoiceWithNote(
+                    note: yourNote,
+                    noteOwner: myName,
+                    card: VoiceCard(
+                      name: myName,
+                      label: myName,
+                      role: AvatarRole.you,
+                      text: yourText,
+                      short: short,
+                      visual: yourHearts != null
+                          ? HeartsAnswer(value: yourHearts!, size: 30)
+                          : yourFlag == null
+                          ? null
+                          : FlagPick(flag: yourFlag!, label: yourText),
+                    ),
+                  )
+                : _VoiceWithNote(
+                    note: yourNote,
+                    noteOwner: myName,
+                    card: RankColumn(
+                      item: rank!.item,
+                      order: rank!.mine,
+                      other: rank!.theirs,
+                      name: myName,
+                      role: AvatarRole.you,
+                    ),
                   ),
-                )
-              : _VoiceWithNote(
-                  note: yourNote,
-                  noteOwner: myName,
-                  card: RankColumn(
-                    item: rank!.item,
-                    order: rank!.mine,
-                    other: rank!.theirs,
-                    name: myName,
-                    role: AvatarRole.you,
+          ),
+          theirs: liked(
+            rank == null
+                ? _VoiceWithNote(
+                    note: partnerNote,
+                    noteOwner: partnerName,
+                    partner: true,
+                    card: VoiceCard(
+                      name: partnerName,
+                      label: partnerName,
+                      role: AvatarRole.partner,
+                      text: partnerText,
+                      short: short,
+                      visual: partnerHearts != null
+                          ? HeartsAnswer(value: partnerHearts!, size: 30)
+                          : partnerFlag == null
+                          ? null
+                          : FlagPick(flag: partnerFlag!, label: partnerText),
+                    ),
+                  )
+                : _VoiceWithNote(
+                    note: partnerNote,
+                    noteOwner: partnerName,
+                    partner: true,
+                    card: RankColumn(
+                      item: rank!.item,
+                      order: rank!.theirs,
+                      other: rank!.mine,
+                      name: partnerName,
+                      role: AvatarRole.partner,
+                    ),
                   ),
-                ),
-          theirs: rank == null
-              ? _VoiceWithNote(
-                  note: partnerNote,
-                  noteOwner: partnerName,
-                  partner: true,
-                  card: VoiceCard(
-                    name: partnerName,
-                    label: partnerName,
-                    role: AvatarRole.partner,
-                    text: partnerText,
-                    short: short,
-                    visual: partnerHearts == null
-                        ? null
-                        : HeartsAnswer(value: partnerHearts!, size: 30),
-                  ),
-                )
-              : _VoiceWithNote(
-                  note: partnerNote,
-                  noteOwner: partnerName,
-                  partner: true,
-                  card: RankColumn(
-                    item: rank!.item,
-                    order: rank!.theirs,
-                    other: rank!.mine,
-                    name: partnerName,
-                    role: AvatarRole.partner,
-                  ),
-                ),
+          ),
           after: after,
         ),
       ],
     );
   }
+}
+
+/// An answer that takes a double tap as a like.
+class _LikeOnDoubleTap extends StatelessWidget {
+  const _LikeOnDoubleTap({
+    required this.liked,
+    required this.onLike,
+    required this.child,
+  });
+
+  final bool liked;
+  final VoidCallback onLike;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    onDoubleTap: () {
+      if (liked) return;
+      unawaited(AtchaHaptics.light());
+      onLike();
+    },
+    child: child,
+  );
 }

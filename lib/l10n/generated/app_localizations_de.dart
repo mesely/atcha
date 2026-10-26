@@ -5715,4 +5715,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String profileUseCharacter(String name) {
     return 'Figur $name verwenden';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Heiß';
+
+  @override
+  String get reactionMore => 'Alle Emojis';
 }

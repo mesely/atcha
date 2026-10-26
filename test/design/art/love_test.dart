@@ -41,6 +41,44 @@ void main() {
     });
   });
 
+  group('loveForGame', () {
+    test('every game has its own look, and the card games share one', () {
+      expect(loveForGame('red_green'), AtchaLove.flags);
+      expect(loveForGame('who_more'), AtchaLove.point);
+      expect(loveForGame('this_or_that'), AtchaLove.cheers);
+      expect(loveForGame('kac_kalp'), AtchaLove.heart);
+      expect(loveForGame('what_would_you_do'), AtchaLove.whisper);
+      expect(loveForGame('predict'), AtchaLove.think);
+      expect(loveForGame('sirala'), AtchaLove.think);
+      expect(loveForGame(null), AtchaLove.think);
+    });
+  });
+
+  testWidgets('a band puts the words on one side and the couple on the other', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 390,
+            child: LoveBand(
+              love: AtchaLove.lift,
+              height: 120,
+              child: Text('İkinizin cevapları yan yana.'),
+            ),
+          ),
+        ),
+      ),
+    );
+    final text = tester.getRect(find.text('İkinizin cevapları yan yana.'));
+    final figure = tester.getRect(find.byType(LoveFigure));
+    expect(text.right, lessThanOrEqualTo(figure.left));
+    expect(figure.height, 120);
+    // Both rest on the same bottom edge.
+    expect(text.bottom, lessThanOrEqualTo(figure.bottom));
+  });
+
   group('scenes', () {
     test('each cut-out ships at the size the enum says', () async {
       for (final love in AtchaLove.values) {

@@ -147,14 +147,6 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             },
             selected: album,
             onSelect: (a) => setState(() => _album = a),
-            // The gallery starts right under: adding is a round button on
-            // the chip row, never a header that pushes the photos down.
-            trailing: AtchaIconButton(
-              icon: AtchaIcons.add,
-              semanticLabel: l10n.memoriesAdd,
-              style: AtchaIconButtonStyle.glass,
-              onPressed: add,
-            ),
           ),
         ),
         // The idea is always there, a new line every eight hours.

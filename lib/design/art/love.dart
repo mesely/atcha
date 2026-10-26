@@ -22,7 +22,18 @@ enum AtchaLove {
   kiss('love_kiss', 447, 640),
   dance('love_dance', 376, 640),
   piggy('love_piggy', 423, 640),
-  embrace('love_embrace', 434, 640);
+  embrace('love_embrace', 434, 640),
+  // Games, results, Konuş, Ayarlar (build 39).
+  flags('love_flags', 589, 640),
+  lipkiss('love_lipkiss', 515, 640),
+  lift('love_lift', 531, 640),
+  think('love_think', 760, 832, rests: true),
+  point('love_point', 526, 640),
+  cheers('love_cheers', 449, 640),
+  heart('love_heart', 372, 640),
+  whisper('love_whisper', 531, 640),
+  pinky('love_pinky', 404, 640),
+  backrest('love_backrest', 742, 530, rests: true);
 
   const AtchaLove(this._file, this.width, this.height, {this.rests = false});
 
@@ -48,15 +59,54 @@ enum LoveSpot {
   explore([
     AtchaLove.embrace,
     AtchaLove.forehead,
+    AtchaLove.lipkiss,
     AtchaLove.kiss,
     AtchaLove.dance,
+    AtchaLove.pinky,
   ]),
 
   /// The end of Keşfet.
   exploreEnd([AtchaLove.stars, AtchaLove.picnic, AtchaLove.lap]),
 
-  /// Konuş: curled up with a phone, sharing earphones.
-  discuss([AtchaLove.blanket, AtchaLove.phones, AtchaLove.lap]),
+  /// Konuş, above the list: the couple stands on its first row.
+  discuss([
+    AtchaLove.whisper,
+    AtchaLove.point,
+    AtchaLove.cheers,
+    AtchaLove.lift,
+    AtchaLove.lipkiss,
+    AtchaLove.forehead,
+  ]),
+
+  /// Konuş, the end of the list and empty threads: curled up.
+  discussEnd([AtchaLove.blanket, AtchaLove.phones, AtchaLove.lap]),
+
+  /// Ayarlar, beside the title: the couple that the settings are for.
+  settings([
+    AtchaLove.pinky,
+    AtchaLove.forehead,
+    AtchaLove.dance,
+    AtchaLove.embrace,
+    AtchaLove.kiss,
+  ]),
+
+  /// Ayarlar, half way down: resting.
+  settingsEnd([
+    AtchaLove.backrest,
+    AtchaLove.blanket,
+    AtchaLove.picnic,
+    AtchaLove.lap,
+  ]),
+
+  /// Over a result the two of you got right (or wrongly, together).
+  result([
+    AtchaLove.lift,
+    AtchaLove.lipkiss,
+    AtchaLove.pinky,
+    AtchaLove.embrace,
+    AtchaLove.kiss,
+    AtchaLove.cheers,
+  ]),
 
   /// Geçmiş: an album on a lap, sitting on the add-memory card.
   memories([AtchaLove.album, AtchaLove.lap, AtchaLove.picnic]),
@@ -64,10 +114,12 @@ enum LoveSpot {
   /// Biz: the relationship profile.
   us([
     AtchaLove.embrace,
+    AtchaLove.lipkiss,
     AtchaLove.dance,
     AtchaLove.forehead,
     AtchaLove.kiss,
     AtchaLove.piggy,
+    AtchaLove.lift,
   ]),
 
   /// Games and topics.
@@ -109,6 +161,19 @@ AtchaLove pickLove(LoveSpot spot, DateTime now) {
   final hours = now.millisecondsSinceEpoch ~/ Duration.millisecondsPerHour;
   return pool[(hours ~/ 8 + spot.index) % pool.length];
 }
+
+/// The scene that fronts a game: its intro page, its rounds and its results.
+AtchaLove loveForGame(String? gameTypeId) => switch (gameTypeId) {
+  'who_more' => AtchaLove.point,
+  'this_or_that' || 'would_you_rather' => AtchaLove.cheers,
+  'red_green' => AtchaLove.flags,
+  'kac_kalp' => AtchaLove.heart,
+  'what_would_you_do' => AtchaLove.whisper,
+  'hizli_tur' => AtchaLove.piggy,
+  'bizim_quiz' => AtchaLove.album,
+  // Tahmin Et, Sırala: heads together over the cards.
+  _ => AtchaLove.think,
+};
 
 /// One scene, sized by [height] (the width follows). Quiet: no semantics, a
 /// repaint boundary of its own, and, when it sits inside a scrolling list,
@@ -362,6 +427,43 @@ class LovePerch extends StatelessWidget {
           padding: EdgeInsets.only(top: above),
           child: card,
         ),
+      ],
+    );
+  }
+}
+
+/// Words (or nothing) on one side and the couple on the other, standing on the
+/// band's bottom edge: the heading of a result, the top of Konuş. A resting
+/// scene is drawn a little smaller so it keeps the band's rhythm.
+class LoveBand extends StatelessWidget {
+  const LoveBand({
+    super.key,
+    required this.love,
+    this.child,
+    this.height = 132,
+  });
+
+  final AtchaLove love;
+
+  /// The words beside the couple, resting on the same bottom edge.
+  final Widget? child;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final figure = LoveFigure(
+      love,
+      height: love.rests ? height * 0.78 : height,
+    );
+    if (child == null) {
+      return Align(alignment: AlignmentDirectional.centerEnd, child: figure);
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(child: child!),
+        const SizedBox(width: AtchaSpace.md),
+        figure,
       ],
     );
   }

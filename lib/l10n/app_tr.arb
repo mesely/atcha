@@ -3503,5 +3503,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reactionGroupSpicy": "Ateşli",
+  "reactionMore": "Tüm emojiler"
 }

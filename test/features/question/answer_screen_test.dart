@@ -387,8 +387,13 @@ void main() {
     env.discussion.failReaction = true;
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
-    await tester.ensureVisible(find.bySemanticsLabel('Tepki ekle'));
-    await tester.tap(find.bySemanticsLabel('Tepki ekle'));
+    final add = find.descendant(
+      of: find.byType(EmojiReactionBar),
+      matching: find.byIcon(AtchaIcons.reactions),
+    );
+    await tester.ensureVisible(add);
+    await tester.pumpAndSettle();
+    await tester.tap(add);
     await tester.pumpAndSettle();
     await tester.tap(find.text('❤️').first);
     await settle(tester);

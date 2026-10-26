@@ -810,6 +810,14 @@ class _Results extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Your pick, together: the two of you over it.
+        Center(
+          child: LoveFigure(
+            pickLove(LoveSpot.result, loveClock()),
+            height: 150,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.md),
         GlassSurface(
           key: const ValueKey('duel-results'),
           padding: const EdgeInsets.fromLTRB(

@@ -3047,3 +3047,15 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
   `20261027000100_v109_adult.sql`, `20261027000200_v109_adult_daily.sql`; checked on PGlite (`tool/v109/verify_adult.mjs`).
 - Builder: `tool/v109/build_content.py --adult` (tr-only rows need no English).
 - iOS build 38 on the iPhone 12 only; no APK until the user locks 1.0.9.
+
+## 1.0.9 (39): every game, result and Konuş has the pair; note box; flags; spicy reactions (2026-10-26)
+
+- 10 more couple scenes (flags, lip kiss, spinning hug, heads together over cards, pointing, toast, felt
+  heart, whisper, pinky promise, back to back on a rug); `love_*` is now 24. Games (intro, rounds), results,
+  Konuş (top, empty thread, end), Ayarlar and the weekly/duel results use them; `docs/design/ATCHA_PAIR_PLACEMENT.md` §8.
+- Red/Green results show the flag art instead of "Kırmızı bayrak / Yeşil bayrak" (`FlagPick`).
+- "Not ekle" is an inline box (`NoteBox`); one + left in Geçmiş.
+- Dragging a list closes the keyboard; double tap likes (messages, answers); the emoji menu has spicy emoji and +;
+  Sırala has a drag handle.
+- Tests: goldens regenerated; new tests for the scenes, flags, note box, drag-to-rank, keyboard, reactions.
+- iOS build 39 on the iPhone 12 only; no APK until the user locks 1.0.9.

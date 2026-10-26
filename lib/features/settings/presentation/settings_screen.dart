@@ -244,7 +244,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return AtchaPage(
       notice: _notice,
       children: [
-        AtchaPageTitle(title: l10n.settingsTitle),
+        // The couple the settings are for, beside the title.
+        LoveBand(
+          love: pickLove(LoveSpot.settings, loveClock()),
+          height: 124,
+          child: AtchaPageTitle(title: l10n.settingsTitle),
+        ),
         const SizedBox(height: AtchaSpace.lg),
         const ProfileScreen(compact: true),
         if (connected) ...[
@@ -334,7 +339,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
         ],
-        gap(),
+        const LoveInterlude(LoveSpot.settingsEnd),
         PremiumEntry(
           title: l10n.settingsPremium,
           subtitle: premium

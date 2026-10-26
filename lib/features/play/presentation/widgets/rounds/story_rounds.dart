@@ -221,7 +221,7 @@ class _FlagTile extends StatelessWidget {
                 duration: motion.base,
                 curve: AtchaMotion.pop,
                 turns: selected ? lean * 0.025 : 0,
-                child: _FlagArt(
+                child: FlagArt(
                   green: object == AtchaObject.greenFlag,
                   height: 84,
                   tilt: lean * 6,
@@ -928,55 +928,4 @@ class _RulePainter extends CustomPainter {
   @override
   bool shouldRepaint(_RulePainter old) =>
       old.line != line || old.margin != margin;
-}
-
-/// One flag from the Red/Green family artwork of the current theme (the
-/// muted glass pair: red or honey on the left, sage on the right), so the
-/// choice uses the same art as the round's header instead of loud glyphs.
-class _FlagArt extends StatelessWidget {
-  const _FlagArt({
-    required this.green,
-    required this.height,
-    required this.tilt,
-  });
-
-  final bool green;
-  final double height;
-  final double tilt;
-
-  @override
-  Widget build(BuildContext context) {
-    const artwork = AtchaArtwork.gameRedGreen;
-    final variant = context.colors.variant;
-    final fullWidth = height * artwork.aspectFor(variant);
-    final image = Image(
-      image: atchaArtworkImage(
-        artwork,
-        variant,
-        physicalWidth: fullWidth * MediaQuery.devicePixelRatioOf(context),
-      ),
-      width: fullWidth,
-      height: height,
-      fit: BoxFit.contain,
-      excludeFromSemantics: true,
-      gaplessPlayback: true,
-    );
-    return ExcludeSemantics(
-      child: Transform.rotate(
-        angle: tilt * math.pi / 180,
-        child: SizedBox(
-          width: fullWidth / 2,
-          height: height,
-          child: ClipRect(
-            child: OverflowBox(
-              minWidth: fullWidth,
-              maxWidth: fullWidth,
-              alignment: green ? Alignment.centerRight : Alignment.centerLeft,
-              child: image,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

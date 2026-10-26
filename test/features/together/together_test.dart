@@ -159,31 +159,90 @@ void main() {
       await t.pump(const Duration(seconds: 2));
     });
 
-    testWidgets('a note: empty cannot be saved; text comes back trimmed', (
-      t,
-    ) async {
-      String? result;
+    testWidgets(
+      'the note box: type, tap the check, and it comes back trimmed',
+      (t) async {
+        final saved = <String>[];
+        final typed = <String>[];
+        await pumpScreen(
+          t,
+          Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: NoteBox(
+                sealed: true,
+                partnerName: 'Hilal',
+                onChanged: typed.add,
+                onSave: (v) async {
+                  saved.add(v);
+                  return true;
+                },
+              ),
+            ),
+          ),
+        );
+        // Nothing to save yet: no check, only the field.
+        expect(find.byKey(const ValueKey('answer-note-save')), findsNothing);
+        await t.enterText(find.byType(TextField), '  bence haklısın  ');
+        await t.pump();
+        expect(
+          typed.last,
+          'bence haklısın',
+          reason: 'every keystroke rides along',
+        );
+        // The sealed line names the partner while you write.
+        expect(find.textContaining('Hilal'), findsWidgets);
+        await t.tap(find.byKey(const ValueKey('answer-note-save')));
+        await t.pumpAndSettle();
+        expect(saved, ['bence haklısın']);
+        expect(find.byKey(const ValueKey('answer-note-save')), findsNothing);
+      },
+    );
+
+    testWidgets('the note box: leaving the field saves, a failed save stays '
+        'dirty so the check can try again', (t) async {
+      var ok = false;
+      final saved = <String>[];
       await pumpScreen(
         t,
-        Builder(
-          builder: (context) => TextButton(
-            onPressed: () async => result = await showAnswerNoteSheet(
-              context,
-              partnerName: 'Hilal',
-            ),
-            child: const Text('open'),
+        Scaffold(
+          body: Column(
+            children: [
+              NoteBox(
+                sealed: false,
+                partnerName: 'Hilal',
+                initial: 'eski not',
+                onChanged: (_) {},
+                onSave: (v) async {
+                  saved.add(v);
+                  return ok;
+                },
+              ),
+              const TextField(key: ValueKey('elsewhere')),
+            ],
           ),
         ),
       );
-      await t.tap(find.text('open'));
-      await t.pumpAndSettle();
-      // Sealed copy names the partner; nothing is revealed here.
-      expect(find.textContaining('Hilal'), findsWidgets);
-      await t.enterText(find.byType(TextField), '  bence haklısın  ');
+      await t.tap(find.byKey(const ValueKey('answer-note-field')));
       await t.pump();
-      await t.tap(find.text('Kaydet'));
+      await t.enterText(
+        find.byKey(const ValueKey('answer-note-field')),
+        'yeni not',
+      );
+      await t.pump();
+      await t.tap(find.byKey(const ValueKey('elsewhere')));
       await t.pumpAndSettle();
-      expect(result, 'bence haklısın');
+      expect(saved, ['yeni not'], reason: 'leaving the field commits');
+      expect(
+        find.byKey(const ValueKey('answer-note-save')),
+        findsOneWidget,
+        reason: 'refused: still dirty',
+      );
+      ok = true;
+      await t.tap(find.byKey(const ValueKey('answer-note-save')));
+      await t.pumpAndSettle();
+      expect(saved, ['yeni not', 'yeni not']);
+      expect(find.byKey(const ValueKey('answer-note-save')), findsNothing);
     });
   });
 

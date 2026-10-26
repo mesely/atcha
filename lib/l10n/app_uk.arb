@@ -1495,5 +1495,7 @@
   "discussNewMessages": "Нові повідомлення",
   "discussJumpLatest": "До останнього повідомлення",
   "profilePickCharacter": "Або обери персонажа",
-  "profileUseCharacter": "Використати персонажа {name}"
+  "profileUseCharacter": "Використати персонажа {name}",
+  "reactionGroupSpicy": "Гаряче",
+  "reactionMore": "Усі емодзі"
 }

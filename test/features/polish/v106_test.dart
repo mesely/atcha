@@ -175,8 +175,10 @@ void main() {
       // The next item starts unanswered too.
       await settle(tester, frames: 20);
       expect(submits(), isEmpty);
+      await tester.ensureVisible(find.byKey(const ValueKey('rank-confirm')));
       await tester.tap(find.byKey(const ValueKey('rank-confirm')));
       await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('rank-confirm')));
       await tester.tap(find.byKey(const ValueKey('rank-confirm')));
       await settle(tester);
       expect(find.text('3/3'), findsOneWidget);

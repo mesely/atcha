@@ -5717,4 +5717,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String profileUseCharacter(String name) {
     return 'Utiliser le personnage $name';
   }
+
+  @override
+  String get reactionGroupSpicy => 'Coquin';
+
+  @override
+  String get reactionMore => 'Tous les emojis';
 }

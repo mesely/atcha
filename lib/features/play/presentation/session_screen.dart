@@ -134,21 +134,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     }
   }
 
-  /// "Not ekle": the optional context for this card. Sealed with the answer
-  /// until your partner has answered it too.
-  Future<void> _editNote(
+  /// The note box of this card: the optional context for it. Sealed with the
+  /// answer until your partner has answered it too. Entering the box stops the
+  /// card from moving on by itself.
+  Future<bool> _saveNote(
     GameRoundData data,
     ActivityItem item,
-    String partnerName,
+    String note,
   ) async {
-    _advance?.cancel();
-    final note = await showAnswerNoteSheet(
-      context,
-      partnerName: partnerName,
-      initial: _notes[item.id] ?? item.myNote,
-      sealed: !item.status.revealed,
-    );
-    if (note == null || !mounted) return;
     setState(() {
       _notes[item.id] = note;
       _changed.add(item.id);
@@ -160,6 +153,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         AnswerDraft(value: _values[item.id], note: note),
       ),
     );
+    return true;
   }
 
   bool _valid(ActivityItem item) {
@@ -455,6 +449,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
 
     return RoundStage(
       look: look,
+      // A ranking is the densest card: its couple is small.
+      artHeight: item.format == AnswerFormat.rank ? 56 : 112,
       title: gameTitle,
       onExit: () => unawaited(Navigator.of(context).maybePop()),
       presence: PartnerPresence(
@@ -519,13 +515,19 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: AtchaSpace.sm),
                   child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: NoteLink(
-                      hasNote: (_notes[item.id] ?? '').isNotEmpty,
-                      preview: _notes[item.id],
-                      onPressed: _finishing
-                          ? null
-                          : () => unawaited(_editNote(data, item, partnerName)),
+                    alignment: AlignmentDirectional.center,
+                    child: NoteBox(
+                      key: ValueKey('note-${item.id}'),
+                      initial: _notes[item.id] ?? item.myNote,
+                      sealed: !item.status.revealed,
+                      partnerName: partnerName,
+                      enabled: !_finishing,
+                      onFocus: () => _advance?.cancel(),
+                      onChanged: (v) {
+                        _notes[item.id] = v;
+                        _changed.add(item.id);
+                      },
+                      onSave: (v) => _saveNote(data, item, v),
                     ),
                   ),
                 ),
