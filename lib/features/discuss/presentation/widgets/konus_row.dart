@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/realtime/couple_pulse.dart';
 import '../../../../core/time/relative_activity_time.dart';
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
+import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../../together/data/together_repository.dart';
 import '../../../together/domain/together.dart';
@@ -90,25 +90,15 @@ class KonusRow extends ConsumerWidget {
       time: at == null ? null : RelativeActivityLabel(at: at),
       title: title,
       preview: preview,
-      // What started it, at a glance: the family's object on its tint.
-      leading: Container(
-        width: 52,
-        height: 52,
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.mdAll,
-          color: (world?.deep ?? colors.todayQuiz).withValues(alpha: 0.9),
-        ),
-        alignment: Alignment.center,
-        child: ExcludeSemantics(
-          // One art family for every row: a game shows its family's glass
-          // hero, a question the topic's; never a stock icon.
-          child: AtchaArt(
-            AtchaArtwork.forGameType(s.gameTypeId) ??
-                AtchaArtwork.forTopic(s.packId) ??
-                AtchaArtwork.dailyQuestion,
-            maxHeight: 40,
-          ),
-        ),
+      // Who spoke last, as a face; what it is about, as the small badge on
+      // the ring (the family's glyph in its hue).
+      leading: _ConversationMark(
+        byMe: s.lastMessage?.mine ?? false,
+        name: s.lastMessage?.mine ?? false
+            ? (ref.watch(sessionProvider).value?.me.firstName ?? '')
+            : partnerName,
+        family: family,
+        alert: hasUnread || waitingOnYou,
       ),
       status: Row(
         mainAxisSize: MainAxisSize.min,
@@ -136,6 +126,88 @@ class KonusRow extends ConsumerWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// The face on a conversation: whoever spoke last (your partner when nothing
+/// was said yet), on a ring in the conversation's hue, with a small badge for
+/// what the conversation is about.
+class _ConversationMark extends StatelessWidget {
+  const _ConversationMark({
+    required this.byMe,
+    required this.name,
+    required this.family,
+    required this.alert,
+  });
+
+  final bool byMe;
+  final String name;
+  final AtchaFamily? family;
+  final bool alert;
+
+  static IconData _glyph(AtchaFamily? f) => switch (f) {
+    AtchaFamily.predict => AtchaIcons.predict,
+    AtchaFamily.whoMore => AtchaIcons.whoMore,
+    AtchaFamily.wouldYouRather => AtchaIcons.wouldYouRather,
+    AtchaFamily.thisOrThat => AtchaIcons.thisOrThat,
+    AtchaFamily.whatWouldYouDo => AtchaIcons.whatWouldYouDo,
+    AtchaFamily.redGreen => AtchaIcons.redGreen,
+    AtchaFamily.guess => AtchaIcons.guess,
+    AtchaFamily.guides => AtchaIcons.guides,
+    null => AtchaIcons.today,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final hue = switch (family) {
+      null => AtchaHue.daily,
+      AtchaFamily.guides => AtchaHue.journey,
+      _ => AtchaHue.play,
+    };
+    final tone = colors.hue(hue);
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: 56,
+        height: 56,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: alert ? colors.rose : tone.ink.withValues(alpha: 0.55),
+                  width: alert ? 2.5 : 1.5,
+                ),
+              ),
+              child: SessionAvatar(
+                initial: name,
+                role: byMe ? AvatarRole.you : AvatarRole.partner,
+                size: 50,
+              ),
+            ),
+            Positioned(
+              right: -3,
+              bottom: -3,
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: tone.tint,
+                  border: Border.all(color: colors.backgroundPrimary, width: 2),
+                ),
+                child: Icon(_glyph(family), size: 12, color: tone.ink),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

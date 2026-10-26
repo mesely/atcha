@@ -23,11 +23,24 @@ enum AtchaPairArt {
 
   /// Pixel size of the shipped cut-out (width, height).
   (int, int) get size => switch (this) {
-    stand => (462, 640),
-    share => (528, 560),
-    frame => (452, 600),
-    play => (462, 520),
+    stand => (556, 640),
+    share => (681, 560),
+    frame => (699, 640),
+    play => (622, 520),
   };
+}
+
+/// The two characters as profile pictures: a head-and-shoulders portrait of
+/// each, ready to be uploaded as someone's avatar (Ayarlar > Profil).
+enum AtchaCharacter {
+  hilo('Hilo'),
+  selo('Selo');
+
+  const AtchaCharacter(this.displayName);
+
+  final String displayName;
+
+  String get asset => 'assets/atcha/avatars/$name.jpg';
 }
 
 /// A cut-out of the pair, sized by height.

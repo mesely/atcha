@@ -5520,4 +5520,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussJumpLatest => 'En yeni mesaja git';
+
+  @override
+  String get profilePickCharacter => 'Ya da bir karakter seç';
+
+  @override
+  String profileUseCharacter(String name) {
+    return '$name karakterini kullan';
+  }
 }

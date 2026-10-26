@@ -3494,5 +3494,14 @@
   },
   "usCalendarDetail": "Ritminiz, önemli günler ve planlar",
   "discussNewMessages": "Yeni mesajlar",
-  "discussJumpLatest": "En yeni mesaja git"
+  "discussJumpLatest": "En yeni mesaja git",
+  "profilePickCharacter": "Ya da bir karakter seç",
+  "profileUseCharacter": "{name} karakterini kullan",
+  "@profileUseCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

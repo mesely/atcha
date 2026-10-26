@@ -109,14 +109,31 @@ founders' pet names for them; they are never spelled out in the UI.
     `kariyer`, `evlilik`, `kiskanclik`, `kayin_aile`, `sinirlar`, `bizim_evde`,
     `dugun_nisan`, `gelenek_degerler`, `para_hayat`, `onarim_baglanma`,
     `takdir_minnet`, `iyi_haber`, `yakinlik`). Each holds one prop that says the
-    topic (a camera, a house key, shared headphones, a map and compass, a piggy
-    bank, a felt family tree, a mended heart, baklava…), on a ground tinted to the
-    topic's hue. The hue table is in `build_pair.py` and, mirrored, in
-    `_topicMedals` (`lib/design/art/pair.dart`); keep them equal.
+    topic (a camera, a house key, shared headphones, a map, a piggy bank, a felt
+    family tree, a mended heart, baklava…).
+  - **No colour filter.** Build 36 tinted the backdrop by multiplying the whole
+    picture, which gave skin a yellow cast. From build 37 every medallion is
+    generated on a flat pastel backdrop of its section's hue (blush, lavender,
+    peach, rose, champagne, sage, cream) and shipped as it was made, so the
+    characters are never recoloured. Variety comes from the clothes and the prop:
+    Selo wears a navy polo, a cream cable-knit, an olive or burgundy sweater, a
+    charcoal cardigan, a denim shirt, a white shirt; Hilo a plum camisole under a
+    cream cardigan, a mustard or blush knit, a rust turtleneck, a sage cardigan, a
+    denim jacket, a white blouse. Faces, hair and build never change.
+    The ring colour is the hue table in `_topicMedals`
+    (`lib/design/art/pair.dart`).
   - **4 link medallions**: `kapsul` (time capsule), `takvim` (calendar, a
     stitched heart on one day, no numerals), `plus` (a felt star), `bildirim` (a
     brass bell and a sealed letter). They head the Biz link rows, the Keşfet
     capsule row and the notification screen.
+  - **Two cut-out portraits** (`assets/atcha/avatars/hilo.jpg`, `selo.jpg`):
+    each character alone, head and shoulders, offered as profile pictures
+    (Ayarlar > Profil > "Ya da bir karakter seç"); the choice is uploaded like a
+    photo, so the partner's phone shows it too.
+  - **Four cut-out scenes** (`pair_stand`, `pair_share`, `pair_frame`,
+    `pair_play`) were regenerated in build 37 so they match the medallions: Hilo
+    in the plum knit dress and cream cardigan, Selo in the navy polo, jeans and
+    brown shoes; no sunglasses, no props beyond the scene's own.
   - A pack the server adds later takes one of the six originals by a stable hash
     of its id until it gets its own medallion.
 - On Geçmiş the pair appears only **after** the last photograph (the "add a
@@ -368,3 +385,13 @@ state changes (select, send, reveal).
 - A dashboard of zeros.
 - A gallery of unrelated generated pictures.
 - A children's app, or a banking app.
+
+## 15. The app icon (build 37)
+
+Hilo and Selo in the two overlapping rings of the Atcha mark, on the deep wine
+canvas: one idea, two faces, one ivory ring each, a wine gap where Selo overlaps
+Hilo. It reads at 40 px (two round faces, light and dark hair). Made by
+`tool/brand/make_pair_icon.py` from the two portraits, then fanned out by
+`tool/brand/make_icons.py` to iOS, Android (adaptive foreground = the rings
+alone in the safe area), the splash and the web icons. The glass pebbles of
+1.0.3 retire to symbols inside the app.

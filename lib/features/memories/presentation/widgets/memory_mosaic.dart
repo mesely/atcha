@@ -392,7 +392,7 @@ class _PhotoTile extends StatelessWidget {
                     _Author(
                       memory: memory,
                       people: people,
-                      size: feature ? 30 : 22,
+                      size: feature ? 36 : 28,
                     ),
                   ],
                 ],
@@ -506,7 +506,10 @@ class _NoteTile extends StatelessWidget {
                 Padding(
                   padding: EdgeInsetsDirectional.only(end: objectSize * 0.55),
                   child: Text(
-                    localUpper(context, memoryCategoryName(l10n, memory.category)),
+                    localUpper(
+                      context,
+                      memoryCategoryName(l10n, memory.category),
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: type.overline.copyWith(
@@ -559,7 +562,7 @@ class _NoteTile extends StatelessWidget {
                     _Author(
                       memory: memory,
                       people: people,
-                      size: small ? 20 : 22,
+                      size: small ? 24 : 28,
                     ),
                   ],
                 ),

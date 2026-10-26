@@ -5707,4 +5707,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discussJumpLatest => 'Zur neuesten Nachricht';
+
+  @override
+  String get profilePickCharacter => 'Oder wähle eine Figur';
+
+  @override
+  String profileUseCharacter(String name) {
+    return 'Figur $name verwenden';
+  }
 }

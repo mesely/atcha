@@ -1493,5 +1493,7 @@
   "weeklyInsightPlay": "{games, plural, one{Цього тижня ви разом зіграли {games} гру.} few{Цього тижня ви разом зіграли {games} гри.} many{Цього тижня ви разом зіграли {games} ігор.} other{Цього тижня ви разом зіграли {games} гри.}}",
   "usCalendarDetail": "Ваш ритм, важливі дати та плани",
   "discussNewMessages": "Нові повідомлення",
-  "discussJumpLatest": "До останнього повідомлення"
+  "discussJumpLatest": "До останнього повідомлення",
+  "profilePickCharacter": "Або обери персонажа",
+  "profileUseCharacter": "Використати персонажа {name}"
 }

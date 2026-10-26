@@ -277,24 +277,41 @@ class VoiceCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // You read from the left, your partner mirrors to the right.
               Row(
+                mainAxisAlignment: partner
+                    ? MainAxisAlignment.end
+                    : MainAxisAlignment.start,
                 children: [
-                  SessionAvatar(
-                    initial: name,
-                    role: role,
-                    size: AtchaSpace.x2l,
-                  ),
-                  const SizedBox(width: AtchaSpace.sm),
-                  Expanded(
+                  if (!partner) ...[
+                    SessionAvatar(
+                      initial: name,
+                      role: role,
+                      size: AtchaSpace.x2l,
+                    ),
+                    const SizedBox(width: AtchaSpace.sm),
+                  ],
+                  Flexible(
                     child: Text(
                       label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: type.caption.copyWith(
                         color: partner
                             ? colors.roseDeep
                             : colors.onPaperSecondary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
+                  if (partner) ...[
+                    const SizedBox(width: AtchaSpace.sm),
+                    SessionAvatar(
+                      initial: name,
+                      role: role,
+                      size: AtchaSpace.x2l,
+                    ),
+                  ],
                 ],
               ),
               SizedBox(height: short ? AtchaSpace.lg : AtchaSpace.md),

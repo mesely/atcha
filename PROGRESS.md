@@ -3018,3 +3018,12 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Docs: `docs/design/ATCHA_ART_BIBLE.md` (§2.5, §11.1b), `docs/release-1.0.9/ATCHA_DESIGN_REDESIGN.md`.
 - Tests: 1,272 pass; goldens regenerated for Keşfet, Biz, Geçmiş, topics, game, answer, Bugün.
 - iOS build 36 installed on the iPhone 12 only. **No APK yet** (the user locks 1.0.9 first).
+
+## 1.0.9 (37): one pair without a filter, faces in results, Konuş and Geçmiş, new icon (2026-10-26)
+
+- 30 medallions regenerated on pastel hue backdrops (no tint); 4 cut-out scenes regenerated; two
+  portrait avatars (Hilo, Selo) and a picker in Ayarlar > Profil.
+- Results: you left, your partner right, real names, a real ranking view (`RankCompare`).
+- Konuş rows led by the last speaker's face; your face in your runs of messages; Geçmiş author faces larger.
+- App icon: the pair in the two rings (`tool/brand/make_pair_icon.py`, `make_icons.py`).
+- Tests: 1,273 pass. iOS build 37 on the iPhone 12 only; no APK.

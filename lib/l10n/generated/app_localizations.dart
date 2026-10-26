@@ -9077,6 +9077,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'En yeni mesaja git'**
   String get discussJumpLatest;
+
+  /// No description provided for @profilePickCharacter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ya da bir karakter seç'**
+  String get profilePickCharacter;
+
+  /// No description provided for @profileUseCharacter.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} karakterini kullan'**
+  String profileUseCharacter(String name);
 }
 
 class _AppLocalizationsDelegate

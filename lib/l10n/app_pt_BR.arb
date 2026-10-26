@@ -10,5 +10,7 @@
   "exploreQuickSubtitle": "Cinco perguntas, poucos minutos.",
   "exploreDeepSubtitle": "Para uma noite ou um fim de semana.",
   "exploreCapsuleBody": "Uma carta para o futuro de vocês.",
-  "exploreAskBody": "Abre quando os dois responderem."
+  "exploreAskBody": "Abre quando os dois responderem.",
+  "profilePickCharacter": "Ou escolha um personagem",
+  "profileUseCharacter": "Usar o personagem {name}"
 }

@@ -22,10 +22,12 @@ class HistoryDayCard extends StatelessWidget {
     super.key,
     required this.day,
     required this.partnerName,
+    this.partnerImage,
   });
 
   final HistoryDay day;
   final String partnerName;
+  final ImageProvider? partnerImage;
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +109,27 @@ class HistoryDayCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AtchaSpace.sm),
-                    Text(
-                      localUpper(context, context.l10n.historyAnswerLabel),
-                      style: type.overline.copyWith(color: colors.rose),
+                    Row(
+                      children: [
+                        Avatar(
+                          initial: partnerName,
+                          role: AvatarRole.partner,
+                          image: partnerImage,
+                          size: 24,
+                        ),
+                        const SizedBox(width: AtchaSpace.sm),
+                        Flexible(
+                          child: Text(
+                            localUpper(
+                              context,
+                              context.l10n.historyAnswerLabel,
+                            ),
+                            style: type.overline.copyWith(color: colors.rose),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AtchaSpace.xxs),
+                    const SizedBox(height: AtchaSpace.xs),
                     Text(
                       '“${learned.text}”',
                       maxLines: 4,

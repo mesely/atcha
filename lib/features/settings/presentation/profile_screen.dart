@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../memories/data/photo_picker.dart';
 import '../../memories/data/photo_processor.dart';
@@ -41,7 +43,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.read(sessionProvider.notifier).refresh();
 
   Future<void> _viewPhoto() async {
-    final action = await showAtchaBottomSheet<bool>(
+    final action = await showAtchaBottomSheet<String>(
       context,
       title: context.l10n.profileTitle,
       builder: (c) => UncontrolledProviderScope(
@@ -55,56 +57,103 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             final image = url == null
                 ? ref.watch(myAvatarImageProvider)
                 : NetworkImage(url);
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ClipRRect(
-                  borderRadius: AtchaRadius.lgAll,
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 280,
-                    child: image == null
-                        ? Center(
-                            child: Avatar(
-                              initial: ref
-                                  .watch(sessionProvider)
-                                  .value
-                                  ?.me
-                                  .firstName,
-                              size: 180,
-                            ),
-                          )
-                        : InteractiveViewer(
-                            child: Image(
-                              image: image,
-                              fit: BoxFit.contain,
-                              errorBuilder: (c, error, stack) => Center(
-                                child: Avatar(
-                                  initial: ref
-                                      .watch(sessionProvider)
-                                      .value
-                                      ?.me
-                                      .firstName,
-                                  size: 180,
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ClipRRect(
+                    borderRadius: AtchaRadius.lgAll,
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 260,
+                      child: image == null
+                          ? Center(
+                              child: Avatar(
+                                initial: ref
+                                    .watch(sessionProvider)
+                                    .value
+                                    ?.me
+                                    .firstName,
+                                size: 180,
+                              ),
+                            )
+                          : InteractiveViewer(
+                              child: Image(
+                                image: image,
+                                fit: BoxFit.contain,
+                                errorBuilder: (c, error, stack) => Center(
+                                  child: Avatar(
+                                    initial: ref
+                                        .watch(sessionProvider)
+                                        .value
+                                        ?.me
+                                        .firstName,
+                                    size: 180,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                AtchaButton.secondary(
-                  label: context.l10n.profileChangePhoto,
-                  icon: AtchaIcons.edit,
-                  onPressed: () => Navigator.of(c).pop(true),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  AtchaButton.secondary(
+                    label: context.l10n.profileChangePhoto,
+                    icon: AtchaIcons.edit,
+                    onPressed: () => Navigator.of(c).pop('photo'),
+                  ),
+                  const SizedBox(height: AtchaSpace.lg),
+                  // Hilo and Selo: the pair as profile pictures.
+                  _CharacterRow(
+                    onPicked: (character) =>
+                        Navigator.of(c).pop(character.name),
+                  ),
+                ],
+              ),
             );
           },
         ),
       ),
     );
-    if (action == true && mounted) await _pickPhoto();
+    if (!mounted) return;
+    if (action == 'photo') {
+      await _pickPhoto();
+    } else if (action != null) {
+      await _useCharacter(AtchaCharacter.values.byName(action));
+    }
+  }
+
+  /// Hilo or Selo as your picture: the bundled portrait goes through the
+  /// same upload as a photo, so your partner sees it too.
+  Future<void> _useCharacter(AtchaCharacter character) async {
+    final l10n = context.l10n;
+    setState(() => _error = null);
+    try {
+      final data = await rootBundle.load(character.asset);
+      final bytes = data.buffer.asUint8List();
+      setState(() {
+        _uploading = true;
+        _preview = bytes;
+      });
+      await ref
+          .read(avatarRepositoryProvider)
+          .setAvatar(ProcessedPhoto(bytes: bytes, width: 512, height: 512));
+      await _refreshSession();
+      if (!mounted) return;
+      setState(() => _uploading = false);
+      unawaited(AtchaHaptics.success());
+      if (widget.compact) {
+        setState(() => _notice = l10n.profilePhotoUpdated);
+        return;
+      }
+      Toast.show(
+        context,
+        l10n.profilePhotoUpdated,
+        kind: ToastKind.success,
+        bottomOffset: AtchaSpace.x3l,
+      );
+    } on Object catch (e) {
+      _failed(mapError(e).message(l10n));
+    }
   }
 
   Future<void> _pickPhoto() async {
@@ -350,6 +399,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           compact: true,
           onPressed: busy ? null : _pickPhoto,
         ),
+        const SizedBox(height: AtchaSpace.xl),
+        _CharacterRow(onPicked: busy ? null : _useCharacter),
         if (hasPhoto) ...[
           const SizedBox(height: AtchaSpace.xs),
           AtchaButton.tertiary(
@@ -401,6 +452,87 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 }
 
 /// The big avatar on a soft glow, with the camera badge.
+/// "Or pick a character": Hilo and Selo as round choices.
+class _CharacterRow extends StatelessWidget {
+  const _CharacterRow({required this.onPicked});
+
+  final ValueChanged<AtchaCharacter>? onPicked;
+
+  @override
+  Widget build(BuildContext context) {
+    final picked = onPicked;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          context.l10n.profilePickCharacter,
+          style: context.type.footnote.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.sm),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (final character in AtchaCharacter.values) ...[
+              _CharacterChoice(
+                character: character,
+                onPressed: picked == null ? null : () => picked(character),
+              ),
+              if (character != AtchaCharacter.values.last)
+                const SizedBox(width: AtchaSpace.x2l),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// One of the pair as a round choice in the photo sheet.
+class _CharacterChoice extends StatelessWidget {
+  const _CharacterChoice({required this.character, required this.onPressed});
+
+  final AtchaCharacter character;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return AtchaPressable(
+      key: ValueKey('profile-character-${character.name}'),
+      onPressed: onPressed,
+      semanticLabel: context.l10n.profileUseCharacter(character.displayName),
+      excludeChildSemantics: true,
+      builder: (context, state) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 84,
+            height: 84,
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: colors.paperHighlight, width: 2),
+            ),
+            child: ClipOval(
+              child: Image.asset(character.asset, fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            character.displayName,
+            style: context.type.footnote.copyWith(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _AvatarStage extends StatelessWidget {
   const _AvatarStage({
     required this.name,

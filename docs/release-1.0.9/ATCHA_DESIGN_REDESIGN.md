@@ -1,4 +1,4 @@
-# Atcha 1.0.9 (35, 36): the design-system redesign
+# Atcha 1.0.9 (35, 36, 37): the design-system redesign
 
 Source of truth for the look: `docs/design/ATCHA_ART_BIBLE.md`. This file records
 what changed, why, what it cost, and what is still open.
@@ -166,3 +166,32 @@ keep the older look; two art families (glass objects for symbols, the pair for p
 topics) still sit side by side; the 30 medallions share one framing, so a long grid is
 consistent but repetitive; a handful of the later medallions have a slightly darker Selo
 (black curls) than the first ones.
+
+## Build 37: one pair, no filter; results, Konuş and Geçmiş with faces; a new icon
+
+- **Art pass.** All 30 medallions were regenerated on flat pastel backdrops of
+  their hue; nothing is multiplied or tinted any more (the yellow cast on the
+  "shared" and "memories" medallions is gone). Selo is the same man in all of them
+  (dark brown knitted-yarn curls, moustache and goatee, half-lidded eyes) and
+  Hilo the same woman; the variety is clothes and props. The four cut-out scenes
+  were regenerated to match. All 36 pictures of this pass shipped (30 medallions, 2
+  portraits, 4 scenes); the stricter prompt (identity re-stated every time, the
+  clothes named) gave no rejects.
+- **Hilo and Selo as profile pictures.** Ayarlar > Profil > the photo sheet has
+  two round choices; tapping one uploads the bundled portrait through the normal
+  avatar upload, so no backend change is needed and the partner sees it.
+- **Results.** Your answer on the left, your partner's on the right, each with
+  the person's face (photo, character or initial) and **the real name** instead of
+  "Sen": the daily reveal, a question's result, and every row of a round's
+  result. A "Sırala" result shows both orders rank by rank in two columns (an
+  option keeps one colour in both lists; same place = a check) instead of one
+  line of text.
+- **Konuş.** Each conversation row is led by the face of whoever spoke last (your
+  partner when nothing was said), on a ring in the conversation's hue, with a
+  small badge for what it is about; in a thread your own face now closes your run
+  on the right as your partner's opens theirs on the left.
+- **Geçmiş.** Author faces on memories are larger (36/28 px) and on every tile
+  size but the smallest; the "learned" box names whose answer it is with a face.
+- **Icon.** See Art Bible §15.
+- 1,273 tests pass; a hands-off showcase (`tool/showcase/manual.dart`) runs the
+  real app against the screenshot world on a simulator.

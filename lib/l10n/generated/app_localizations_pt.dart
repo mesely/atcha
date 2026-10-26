@@ -5698,6 +5698,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get discussJumpLatest => 'Ir para a mensagem mais recente';
+
+  @override
+  String get profilePickCharacter => 'Ou escolha um personagem';
+
+  @override
+  String profileUseCharacter(String name) {
+    return 'Usar o personagem $name';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5760,4 +5768,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get discussJumpLatest => 'Ir para a mensagem mais recente';
+
+  @override
+  String get profilePickCharacter => 'Ou escolha um personagem';
+
+  @override
+  String profileUseCharacter(String name) {
+    return 'Usar o personagem $name';
+  }
 }

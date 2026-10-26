@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Accepted Atcha HS 1.0.3 glass mark; existing adaptive icon architecture. -->
+<!-- Hilo and Selo in the two rings of the Atcha mark (build 37). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/atcha_world"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>

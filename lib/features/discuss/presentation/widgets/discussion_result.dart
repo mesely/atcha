@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/presentation/play_format.dart' show personalizePrompt;
 import '../../../question/domain/activity_item.dart';
 import '../../../question/presentation/widgets/hearts_rank.dart';
+import '../../../question/presentation/widgets/rank_compare.dart';
 import '../../../question/presentation/widgets/strengthen_link.dart';
+import '../../../session/presentation/avatar_providers.dart';
 import '../../../together/presentation/notes.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
@@ -42,27 +43,12 @@ class DiscussionResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (recap && single) ...[
-          SizedBox(
-            height: 86,
-            child: AtchaArt(
-              AtchaArtwork.forGameType(s.gameTypeId) ??
-                  AtchaArtwork.conversation,
-              maxHeight: 86,
-            ),
-          ),
-          const SizedBox(height: 12),
+        // The two of you, as faces, above what you answered.
+        if ((recap && single) || !single) ...[
+          _Duet(myName: myName, partnerName: partnerName),
+          const SizedBox(height: AtchaSpace.md),
         ],
         if (!single) ...[
-          SizedBox(
-            height: 86,
-            child: AtchaArt(
-              AtchaArtwork.forGameType(s.gameTypeId) ??
-                  AtchaArtwork.conversation,
-              maxHeight: 86,
-            ),
-          ),
-          const SizedBox(height: 12),
           Text(
             s.revealed
                 ? (context.l10n.resultAnswersSideBySide)
@@ -127,6 +113,48 @@ class DiscussionResult extends StatelessWidget {
   }
 }
 
+/// You and your partner, two overlapping faces (a photo, a character or an
+/// initial): the Atcha mark made of the two of you.
+class _Duet extends StatelessWidget {
+  const _Duet({required this.myName, required this.partnerName});
+
+  final String myName;
+  final String partnerName;
+
+  static const _size = 56.0;
+  static const _overlap = 18.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final gap = context.colors.backgroundPrimary;
+    return Semantics(
+      label: '$myName, $partnerName',
+      excludeSemantics: true,
+      child: SizedBox(
+        width: _size * 2 - _overlap,
+        height: _size,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            PositionedDirectional(
+              start: _size - _overlap,
+              child: SessionAvatar(
+                initial: partnerName,
+                role: AvatarRole.partner,
+                size: _size,
+              ),
+            ),
+            PositionedDirectional(
+              start: 0,
+              child: SessionAvatar(initial: myName, size: _size, gapColor: gap),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SingleResult extends StatelessWidget {
   const _SingleResult({
     required this.entry,
@@ -142,8 +170,35 @@ class _SingleResult extends StatelessWidget {
   Widget build(BuildContext context) {
     final item = entry.item;
     final short = item.format != AnswerFormat.text;
+    final mineAnswer = entry.mine;
+    final theirAnswer = entry.partner;
+    if (mineAnswer is RankAnswer && theirAnswer is RankAnswer) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RankCompare(
+            item: item,
+            mine: mineAnswer.order,
+            theirs: theirAnswer.order,
+            myName: myName,
+            partnerName: partnerName,
+          ),
+          ..._notes(context, entry, myName, partnerName),
+          if (resultInsight(context, entry, partnerName) case final note?) ...[
+            const SizedBox(height: AtchaSpace.md),
+            Text(
+              note,
+              key: ValueKey('insight-${item.id}'),
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+          ],
+        ],
+      );
+    }
     final mine = _AnswerCard(
-      name: context.l10n.you,
+      name: myName,
       partner: false,
       hearts: _hearts(item, entry.mine),
       text: entry.mine == null
@@ -199,7 +254,7 @@ class _SingleResult extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         cards,
-        ..._notes(context, entry, partnerName),
+        ..._notes(context, entry, myName, partnerName),
         if (same != null) ...[
           const SizedBox(height: AtchaSpace.md),
           _SameLine(same: same),
@@ -214,10 +269,11 @@ class _SingleResult extends StatelessWidget {
 List<Widget> _notes(
   BuildContext context,
   DiscussionItem entry,
+  String myName,
   String partnerName,
 ) => [
   if ((entry.mineNote ?? '').isNotEmpty)
-    AnswerNoteLine(note: entry.mineNote!, name: context.l10n.you),
+    AnswerNoteLine(note: entry.mineNote!, name: myName),
   if ((entry.partnerNote ?? '').isNotEmpty)
     AnswerNoteLine(note: entry.partnerNote!, name: partnerName, partner: true),
 ];
@@ -266,16 +322,40 @@ class _AnswerCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            name,
-            style: type.caption.copyWith(
-              color: waiting
-                  ? colors.textTertiary
-                  : partner
-                  ? colors.partnerOnPaper
-                  : colors.onPaperSecondary,
-              fontWeight: FontWeight.w600,
-            ),
+          // You read from the left, your partner mirrors to the right.
+          Row(
+            mainAxisAlignment: partner
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.start,
+            children: [
+              if (!partner) ...[
+                SessionAvatar(initial: name, size: 28),
+                const SizedBox(width: AtchaSpace.sm),
+              ],
+              Flexible(
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: type.caption.copyWith(
+                    color: waiting
+                        ? colors.textTertiary
+                        : partner
+                        ? colors.partnerOnPaper
+                        : colors.onPaperSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              if (partner) ...[
+                const SizedBox(width: AtchaSpace.sm),
+                SessionAvatar(
+                  initial: name,
+                  role: AvatarRole.partner,
+                  size: 28,
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: AtchaSpace.xs),
           if (waiting)
@@ -417,25 +497,38 @@ class _RoundRow extends StatelessWidget {
         const SizedBox(height: AtchaSpace.sm),
         Padding(
           padding: const EdgeInsets.only(left: AtchaSpace.xl),
-          child: Wrap(
-            spacing: AtchaSpace.xl,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              _Pick(
-                name: l10n.you,
-                text: say(entry.mine, mine: true),
-                hearts: _hearts(item, entry.mine),
-                partner: false,
-              ),
-              _Pick(
-                name: partnerName,
-                text: say(entry.partner, mine: false),
-                hearts: _hearts(item, entry.partner),
-                partner: true,
-                pending: l10n.discussPartnerPendingShort,
-              ),
-            ],
-          ),
+          child: entry.mine is RankAnswer && entry.partner is RankAnswer
+              ? RankCompare(
+                  item: item,
+                  mine: (entry.mine! as RankAnswer).order,
+                  theirs: (entry.partner! as RankAnswer).order,
+                  myName: myName,
+                  partnerName: partnerName,
+                )
+              // You on the left, your partner on the right.
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: _Pick(
+                        name: myName,
+                        text: say(entry.mine, mine: true),
+                        hearts: _hearts(item, entry.mine),
+                        partner: false,
+                      ),
+                    ),
+                    const SizedBox(width: AtchaSpace.md),
+                    Expanded(
+                      child: _Pick(
+                        name: partnerName,
+                        text: say(entry.partner, mine: false),
+                        hearts: _hearts(item, entry.partner),
+                        partner: true,
+                        pending: l10n.discussPartnerPendingShort,
+                      ),
+                    ),
+                  ],
+                ),
         ),
         if ((entry.mineNote ?? '').isNotEmpty ||
             (entry.partnerNote ?? '').isNotEmpty)
@@ -443,7 +536,7 @@ class _RoundRow extends StatelessWidget {
             padding: const EdgeInsets.only(left: AtchaSpace.xl),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: _notes(context, entry, partnerName),
+              children: _notes(context, entry, myName, partnerName),
             ),
           ),
         if (resultInsight(context, entry, partnerName) case final note?) ...[
@@ -553,23 +646,46 @@ class _Pick extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final waiting = text == null;
+    final face = SessionAvatar(
+      initial: name,
+      role: partner ? AvatarRole.partner : AvatarRole.you,
+      size: 26,
+    );
+    final label = Flexible(
+      child: Text(
+        name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: type.caption.copyWith(
+          fontWeight: FontWeight.w600,
+          color: partner ? colors.rose : colors.textSecondary,
+        ),
+      ),
+    );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: partner
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          name,
-          style: type.caption.copyWith(
-            fontWeight: FontWeight.w600,
-            color: partner ? colors.rose : colors.textSecondary,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!partner) ...[
+              face,
+              const SizedBox(width: AtchaSpace.xs),
+              label,
+            ],
+            if (partner) ...[label, const SizedBox(width: AtchaSpace.xs), face],
+          ],
         ),
-        const SizedBox(height: AtchaSpace.xxs),
+        const SizedBox(height: AtchaSpace.xs),
         if (hearts != null && !waiting)
           HeartsAnswer(value: hearts!, size: 22)
         else
           Text(
             text ?? pending ?? '',
+            textAlign: partner ? TextAlign.end : TextAlign.start,
             style: type.subhead.copyWith(
               color: waiting ? colors.textTertiary : colors.textPrimary,
               fontWeight: waiting ? null : FontWeight.w600,

@@ -526,6 +526,21 @@ class _BubbleState extends State<_Bubble> {
             ],
           ),
         ),
+        // Your own face closes your run on the right, as your partner's
+        // opens theirs on the left.
+        if (mine) ...[
+          const SizedBox(width: AtchaSpace.sm),
+          SizedBox(
+            width: avatarSize,
+            child: widget.showTime
+                ? AtchaAvatar(
+                    name: widget.name,
+                    image: widget.image,
+                    size: avatarSize,
+                  )
+                : null,
+          ),
+        ],
       ],
     );
     return Padding(

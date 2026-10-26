@@ -36,6 +36,7 @@ import 'saved_reveals.dart';
 import 'widgets/answer_composer.dart';
 import 'widgets/envelope.dart';
 import 'widgets/hearts_rank.dart';
+import 'widgets/rank_compare.dart';
 import 'widgets/reveal_ceremony.dart';
 import 'widgets/save_toggle.dart';
 import 'widgets/why_this_question.dart';
@@ -675,6 +676,13 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           yourNote: _note ?? mine?.note,
           partnerNote: theirs?.note,
           short: data.item.format != AnswerFormat.text,
+          rank: mine?.value is RankAnswer && theirs?.value is RankAnswer
+              ? (
+                  item: data.item,
+                  mine: (mine!.value as RankAnswer).order,
+                  theirs: (theirs!.value as RankAnswer).order,
+                )
+              : null,
           same: _same(data.item, mine?.value, theirs?.value),
           animate: data.revealing,
           onRevealed: () => unawaited(_controller.revealFinished()),
@@ -1456,7 +1464,11 @@ class _RevealedBody extends ConsumerWidget {
     required this.animate,
     required this.onRevealed,
     required this.onToggleReaction,
+    this.rank,
   });
+
+  /// A ranking question once both orders are open: shown as two lists.
+  final ({ActivityItem item, List<String> mine, List<String> theirs})? rank;
 
   final _FaceHeader header;
   final String itemId;
@@ -1524,35 +1536,60 @@ class _RevealedBody extends ConsumerWidget {
           onRevealed: onRevealed,
           sideBySide: short,
           motifLabel: l10n.revealCompleted,
-          yours: _VoiceWithNote(
-            note: yourNote,
-            noteOwner: l10n.you,
-            card: VoiceCard(
-              name: myName,
-              label: l10n.you,
-              role: AvatarRole.you,
-              text: yourText,
-              short: short,
-              visual: yourHearts == null
-                  ? null
-                  : HeartsAnswer(value: yourHearts!, size: 30),
-            ),
-          ),
-          theirs: _VoiceWithNote(
-            note: partnerNote,
-            noteOwner: partnerName,
-            partner: true,
-            card: VoiceCard(
-              name: partnerName,
-              label: partnerName,
-              role: AvatarRole.partner,
-              text: partnerText,
-              short: short,
-              visual: partnerHearts == null
-                  ? null
-                  : HeartsAnswer(value: partnerHearts!, size: 30),
-            ),
-          ),
+          yours: rank == null
+              ? _VoiceWithNote(
+                  note: yourNote,
+                  noteOwner: myName,
+                  card: VoiceCard(
+                    name: myName,
+                    label: myName,
+                    role: AvatarRole.you,
+                    text: yourText,
+                    short: short,
+                    visual: yourHearts == null
+                        ? null
+                        : HeartsAnswer(value: yourHearts!, size: 30),
+                  ),
+                )
+              : _VoiceWithNote(
+                  note: yourNote,
+                  noteOwner: myName,
+                  card: RankColumn(
+                    item: rank!.item,
+                    order: rank!.mine,
+                    other: rank!.theirs,
+                    name: myName,
+                    role: AvatarRole.you,
+                  ),
+                ),
+          theirs: rank == null
+              ? _VoiceWithNote(
+                  note: partnerNote,
+                  noteOwner: partnerName,
+                  partner: true,
+                  card: VoiceCard(
+                    name: partnerName,
+                    label: partnerName,
+                    role: AvatarRole.partner,
+                    text: partnerText,
+                    short: short,
+                    visual: partnerHearts == null
+                        ? null
+                        : HeartsAnswer(value: partnerHearts!, size: 30),
+                  ),
+                )
+              : _VoiceWithNote(
+                  note: partnerNote,
+                  noteOwner: partnerName,
+                  partner: true,
+                  card: RankColumn(
+                    item: rank!.item,
+                    order: rank!.theirs,
+                    other: rank!.mine,
+                    name: partnerName,
+                    role: AvatarRole.partner,
+                  ),
+                ),
           after: after,
         ),
       ],

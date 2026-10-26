@@ -48,7 +48,7 @@ class ExploreHero extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(
                 AtchaSpace.xl,
                 AtchaSpace.xl,
-                textScaled ? AtchaSpace.xl : 158,
+                textScaled ? AtchaSpace.xl : 172,
                 AtchaSpace.xl,
               ),
               borderRadius: AtchaRadius.xlAll,
@@ -93,7 +93,7 @@ class ExploreHero extends StatelessWidget {
               const PositionedDirectional(
                 end: AtchaSpace.sm,
                 bottom: AtchaSpace.sm,
-                child: PairArt(AtchaPairArt.stand, height: 214),
+                child: PairArt(AtchaPairArt.stand, height: 204),
               ),
           ],
         ),

@@ -27,55 +27,24 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # runtime name -> (source, height of the shipped cut-out)
 SCENES = {
-    'pair_stand': ('pair_full.png', 640),
-    'pair_share': ('scene_share.png', 560),
-    'pair_frame': ('scene_frame.png', 600),
-    'pair_play': ('scene_play.png', 520),
+    'pair_stand': ('scene2_stand.png', 640),
+    'pair_share': ('scene2_share.png', 560),
+    'pair_frame': ('scene2_frame.png', 640),
+    'pair_play': ('scene2_play.png', 520),
 }
-# Pastel versions of the semantic hues (AtchaHue) for the medallion backdrop.
-HUE_TINT = {
-    'daily': (0xF0, 0xD3, 0xDA),
-    'deep': (0xDC, 0xCD, 0xF0),
-    'play': (0xF7, 0xCD, 0xBC),
-    'talk': (0xF5, 0xC6, 0xD6),
-    'shared': (0xED, 0xD9, 0xB4),
-    'journey': (0xCD, 0xE5, 0xD5),
-    'memories': (0xEF, 0xE3, 0xCE),
-}
-# medal name -> (source, hue). Topic medals are named after the pack id; the
-# hue must match _topicMedals in lib/design/art/pair.dart. The four link
-# medals (kapsul, takvim, plus, bildirim) mark Biz and the notification list.
+# medal name -> source. Every medallion was generated on a flat pastel
+# backdrop of its section's hue (docs/design/ATCHA_ART_BIBLE.md §11.1b), so
+# nothing is tinted here: the picture is shipped as it was made. The hue
+# table that rings them lives in `_topicMedals` (lib/design/art/pair.dart).
 MEDALS = {
-    'gunluk': ('med_gunluk.png', 'daily'),
-    'derin': ('med_derin.png', 'deep'),
-    'eglenceli': ('med_eglenceli2.png', 'play'),
-    'flortoz': ('med_flortoz.png', 'talk'),
-    'romantik': ('med_romantik.png', 'shared'),
-    'iletisim': ('med_iletisim.png', 'journey'),
-    'anilar': ('med_anilar.png', 'memories'),
-    'birlikte_yasam': ('med_birlikte_yasam.png', 'daily'),
-    'sosyal_hayat': ('med_sosyal_hayat.png', 'play'),
-    'uzak_mesafe': ('med_uzak_mesafe.png', 'talk'),
-    'gelecek': ('med_gelecek.png', 'journey'),
-    'para': ('med_para.png', 'deep'),
-    'aile': ('med_aile.png', 'shared'),
-    'kariyer': ('med_kariyer.png', 'journey'),
-    'evlilik': ('med_evlilik.png', 'shared'),
-    'kiskanclik': ('med_kiskanclik.png', 'deep'),
-    'kayin_aile': ('med_kayin_aile.png', 'daily'),
-    'sinirlar': ('med_sinirlar.png', 'deep'),
-    'bizim_evde': ('med_bizim_evde.png', 'daily'),
-    'dugun_nisan': ('med_dugun_nisan.png', 'shared'),
-    'gelenek_degerler': ('med_gelenek_degerler.png', 'memories'),
-    'para_hayat': ('med_para_hayat.png', 'deep'),
-    'onarim_baglanma': ('med_onarim_baglanma.png', 'journey'),
-    'takdir_minnet': ('med_takdir_minnet.png', 'shared'),
-    'iyi_haber': ('med_iyi_haber.png', 'play'),
-    'yakinlik': ('med_yakinlik.png', 'talk'),
-    'kapsul': ('med_kapsul.png', 'memories'),
-    'takvim': ('med_takvim.png', 'shared'),
-    'plus': ('med_plus.png', 'shared'),
-    'bildirim': ('med_bildirim.png', 'talk'),
+    name: f'medc_{name}.png'
+    for name in (
+        'gunluk derin eglenceli flortoz romantik iletisim anilar '
+        'birlikte_yasam sosyal_hayat uzak_mesafe gelecek para aile kariyer '
+        'evlilik kiskanclik kayin_aile sinirlar bizim_evde dugun_nisan '
+        'gelenek_degerler para_hayat onarim_baglanma takdir_minnet iyi_haber '
+        'yakinlik kapsul takvim plus bildirim'
+    ).split()
 }
 MEDAL = 360
 
@@ -86,14 +55,24 @@ for name, (file, height) in SCENES.items():
     out.save(OUT / f'{name}.webp', 'WEBP', quality=88, method=6)
     print(f"'{name}': ({out.width}, {out.height}),", (OUT / f'{name}.webp').stat().st_size // 1024, 'KB')
 
-for name, (file, hue) in MEDALS.items():
-    tint = HUE_TINT[hue]
+for name, file in MEDALS.items():
     im = Image.open(SRC / file).convert('RGB')
     sq = im.crop((0, 0, im.width, im.width))
-    px = np.asarray(sq).astype(np.float32)
-    ref = px[:24, :24].reshape(-1, 3).mean(axis=0)
-    ratio = np.array(tint, np.float32) / np.maximum(ref, 1)
-    tinted = np.clip(px * ratio, 0, 255).astype(np.uint8)
-    out = Image.fromarray(tinted).resize((MEDAL, MEDAL), Image.LANCZOS)
-    out.save(OUT / f'medal_{name}.webp', 'WEBP', quality=86, method=6)
+    out = sq.resize((MEDAL, MEDAL), Image.LANCZOS)
+    out.save(OUT / f'medal_{name}.webp', 'WEBP', quality=88, method=6)
     print('medal', name, (OUT / f'medal_{name}.webp').stat().st_size // 1024, 'KB')
+
+# Profile characters: Hilo and Selo as ready-made photos (the picker uploads
+# them as the user's avatar). Cropped around the face for a circle.
+AV = ROOT / 'assets/atcha/avatars'
+AV.mkdir(parents=True, exist_ok=True)
+for name, (file, cx, cy, half) in {
+    'hilo': ('avatar_hilo.png', 0.50, 0.40, 0.40),
+    'selo': ('avatar_selo.png', 0.50, 0.42, 0.40),
+}.items():
+    im = Image.open(SRC / file).convert('RGB')
+    w = im.width
+    box = (round((cx - half) * w), round((cy - half) * w), round((cx + half) * w), round((cy + half) * w))
+    out = im.crop(box).resize((512, 512), Image.LANCZOS)
+    out.save(AV / f'{name}.jpg', 'JPEG', quality=90, optimize=True)
+    print('avatar', name, (AV / f'{name}.jpg').stat().st_size // 1024, 'KB')

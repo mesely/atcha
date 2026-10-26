@@ -58,31 +58,56 @@ void main() {
     },
   );
 
-  testWidgets('photo viewer precedes explicit edit; name still saves at 360px / 2x', (
-    tester,
-  ) async {
-    final kit = AccountKit();
-    kit.picker.next = [Uint8List.fromList(List.filled(64, 7))];
-    await pumpAccount(
-      tester,
-      kit,
-      const SettingsScreen(),
-      device: AtchaDevice.small,
-      textScale: 2,
-    );
-    await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
-    await tester.pumpAndSettle();
-    expect(kit.avatars.uploaded, isEmpty);
-    await tester.tap(find.text('Fotoğrafı değiştir'));
-    await tester.pumpAndSettle();
-    expect(kit.avatars.uploaded, hasLength(1));
-    await tester.tap(find.byKey(const ValueKey('settings-edit-name')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), 'Yeni ad');
-    await tester.pump();
-    await tester.tap(find.text('Kaydet'));
-    await tester.pumpAndSettle();
-    expect(kit.settings.names, ['Yeni ad']);
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'photo viewer precedes explicit edit; name still saves at 360px / 2x',
+    (tester) async {
+      final kit = AccountKit();
+      kit.picker.next = [Uint8List.fromList(List.filled(64, 7))];
+      await pumpAccount(
+        tester,
+        kit,
+        const SettingsScreen(),
+        device: AtchaDevice.small,
+        textScale: 2,
+      );
+      await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
+      await tester.pumpAndSettle();
+      expect(kit.avatars.uploaded, isEmpty);
+      await tester.tap(find.text('Fotoğrafı değiştir'));
+      await tester.pumpAndSettle();
+      expect(kit.avatars.uploaded, hasLength(1));
+      await tester.tap(find.byKey(const ValueKey('settings-edit-name')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), 'Yeni ad');
+      await tester.pump();
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(kit.settings.names, ['Yeni ad']);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a character can be the profile picture: the portrait is uploaded '
+    'like a photo',
+    (tester) async {
+      final kit = AccountKit();
+      await pumpAccount(
+        tester,
+        kit,
+        const SettingsScreen(),
+        device: AtchaDevice.small,
+      );
+      await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
+      await tester.pumpAndSettle();
+      expect(find.text('Ya da bir karakter seç'), findsOneWidget);
+      expect(find.text('Hilo'), findsOneWidget);
+      expect(find.text('Selo'), findsOneWidget);
+      expect(kit.avatars.uploaded, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('profile-character-hilo')));
+      await tester.pumpAndSettle();
+      expect(kit.avatars.uploaded, hasLength(1));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

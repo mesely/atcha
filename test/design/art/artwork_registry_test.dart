@@ -138,6 +138,7 @@ void main() {
                 .where((p) => !p.startsWith('assets/atcha/catalog/'))
                 // The brand pair is built by tool/v109/art/build_pair.py.
                 .where((p) => !p.startsWith('assets/atcha/cast/'))
+                .where((p) => !p.startsWith('assets/atcha/avatars/'))
                 .toSet()
           : <String>{};
       expect(onDisk, atchaArtworkSizes.keys.toSet());

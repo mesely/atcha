@@ -5709,4 +5709,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get discussJumpLatest => 'Aller au dernier message';
+
+  @override
+  String get profilePickCharacter => 'Ou choisis un personnage';
+
+  @override
+  String profileUseCharacter(String name) {
+    return 'Utiliser le personnage $name';
+  }
 }

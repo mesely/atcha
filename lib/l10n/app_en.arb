@@ -1535,5 +1535,7 @@
   "weeklyInsightPlay": "{games, plural, one{This week you played 1 game together.} other{This week you played {games} games together.}}",
   "usCalendarDetail": "Your rhythm, important days and plans",
   "discussNewMessages": "New messages",
-  "discussJumpLatest": "Jump to the latest message"
+  "discussJumpLatest": "Jump to the latest message",
+  "profilePickCharacter": "Or pick a character",
+  "profileUseCharacter": "Use the {name} character"
 }

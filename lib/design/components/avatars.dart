@@ -94,7 +94,13 @@ class Avatar extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: colors.isLight && !onPaper
+          // A photo is framed like your partner's: one even ring.
+          border: image != null
+              ? Border.all(
+                  color: onPaper ? colors.ink : colors.paperHighlight,
+                  width: ringWidth,
+                )
+              : colors.isLight && !onPaper
               ? Border.all(color: colors.textTertiary, width: ringWidth)
               : null,
           gradient: LinearGradient(
@@ -108,7 +114,12 @@ class Avatar extends StatelessWidget {
                   ],
           ),
         ),
-        child: _content(context, letter, ink),
+        child: image == null
+            ? _content(context, letter, ink)
+            : Padding(
+                padding: EdgeInsets.all(ringWidth + 1),
+                child: ClipOval(child: _content(context, letter, ink)),
+              ),
       );
     } else {
       final ring = onPaper ? colors.partnerOnPaper : colors.partner;

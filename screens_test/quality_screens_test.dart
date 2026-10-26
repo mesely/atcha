@@ -71,6 +71,110 @@ ScreenWorld qualityWorld() {
   });
   w.discussion.details['quality-thread'] = d;
   w.discussion.rows.add(d.summary);
+  // Two result pages: one "Sırala" question, and a round of three picks.
+  Map<String, Object?> option(String id, String tr) => {
+    'id': id,
+    'label': {'tr': tr},
+  };
+  final rankOptions = [
+    option('a', 'Sabah güzel bir selam'),
+    option('b', 'Gün içinde küçük bir mesaj'),
+    option('c', 'Akşam baş başa vakit'),
+    option('d', 'Gece sarılarak uyumak'),
+  ];
+  w.discussion.details['quality-rank'] = DiscussionDetail.fromJson({
+    'id': 'quality-rank',
+    'kind': 'daily',
+    'category': 'question',
+    'day': '2026-10-09',
+    'at': '2026-10-09T12:00:00Z',
+    'title': const {'tr': 'Bugünün sorusu'},
+    'prompt': const {
+      'tr': 'Gün boyu yakın hissetmem için en çok neye ihtiyacım var?',
+    },
+    'total': 1,
+    'my_answered': 1,
+    'partner_answered': 1,
+    'revealed': 1,
+    'can_discuss': true,
+    'message_count': 0,
+    'items': [
+      {
+        'id': 'rk1',
+        'activity_id': 'quality-rank',
+        'format': 'rank',
+        'mode': 'match',
+        'prompt': const {
+          'tr': 'Gün boyu yakın hissetmem için en çok neye ihtiyacım var?',
+        },
+        'options': rankOptions,
+        'mine': const {
+          'rank': ['c', 'a', 'd', 'b'],
+        },
+        'partner': const {
+          'rank': ['c', 'd', 'a', 'b'],
+        },
+        'revealed': true,
+      },
+    ],
+    'messages': const [],
+  });
+  w.discussion.details['quality-round'] = DiscussionDetail.fromJson({
+    'id': 'quality-round',
+    'kind': 'game',
+    'category': 'quiz',
+    'game_type_id': 'would_you_rather',
+    'day': '2026-10-09',
+    'at': '2026-10-09T12:00:00Z',
+    'title': const {'tr': 'Hangisini seçerdin?'},
+    'total': 3,
+    'my_answered': 3,
+    'partner_answered': 3,
+    'revealed': 3,
+    'can_discuss': true,
+    'message_count': 0,
+    'items': [
+      {
+        'id': 'r1',
+        'activity_id': 'quality-round',
+        'format': 'choice',
+        'mode': 'match',
+        'prompt': const {'tr': 'Bir hafta sonu için hangisi?'},
+        'options': [option('a', 'Dağ evi'), option('b', 'Deniz kenarı')],
+        'mine': const {'choice': 'a'},
+        'partner': const {'choice': 'b'},
+        'revealed': true,
+      },
+      {
+        'id': 'r2',
+        'activity_id': 'quality-round',
+        'format': 'choice',
+        'mode': 'match',
+        'prompt': const {'tr': 'Akşam yemeği nerede?'},
+        'options': [option('a', 'Evde'), option('b', 'Dışarıda')],
+        'mine': const {'choice': 'a'},
+        'partner': const {'choice': 'a'},
+        'revealed': true,
+      },
+      {
+        'id': 'r3',
+        'activity_id': 'quality-round',
+        'format': 'rank',
+        'mode': 'match',
+        'prompt': const {'tr': 'Bir günü en çok ne güzelleştirir?'},
+        'options': rankOptions,
+        'mine': const {
+          'rank': ['b', 'a', 'c', 'd'],
+        },
+        'partner': const {
+          'rank': ['a', 'b', 'c', 'd'],
+        },
+        'revealed': true,
+      },
+    ],
+    'messages': const [],
+  });
+  w.discussion.rows.add(d.summary);
   final mid = w.memories.memories.keys.first;
   w.discussion.details['memory:$mid'] = DiscussionDetail.fromJson({
     'id': mid,
@@ -161,6 +265,22 @@ void main() {
     );
     shot('explore', world: qualityWorld, at: Routes.play);
     shot('discuss', world: qualityWorld, at: Routes.discuss);
+    shot(
+      'result_rank',
+      note:
+          'A ranking result: your order left, your partner right, real names.',
+      world: qualityWorld,
+      at: '/discussion/quality-rank',
+    );
+    shot(
+      'result_round',
+      note:
+          'A round result: faces, names, picks on each side, a ranking inside.',
+      world: qualityWorld,
+      at: '/discussion/quality-round',
+      fullPage: true,
+      devices: {'iphone15'},
+    );
     shot(
       'thread',
       world: qualityWorld,

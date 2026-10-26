@@ -224,7 +224,10 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-              child: _AddMemoryFooter(onAdd: add),
+              child: _AddMemoryFooter(
+                onAdd: add,
+                now: ref.read(clockProvider)(),
+              ),
             ),
           ),
       ];
@@ -398,7 +401,7 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
     try {
       return ref
               .read(sharedPreferencesProvider)
-              .getBool(_key(DateTime.now())) ??
+              .getBool(_key(ref.read(clockProvider)())) ??
           false;
     } on Object {
       return false;
@@ -409,7 +412,9 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
     setState(() => _away = true);
     try {
       unawaited(
-        ref.read(sharedPreferencesProvider).setBool(_key(DateTime.now()), true),
+        ref
+            .read(sharedPreferencesProvider)
+            .setBool(_key(ref.read(clockProvider)()), true),
       );
     } on Object {
       // Away for this run only.
@@ -449,7 +454,8 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
       ),
       decoration: BoxDecoration(
         borderRadius: AtchaRadius.mdAll,
-        color: colors.hue(AtchaHue.memories).tint,
+        // A quiet functional tone: the memories tint went muddy on wine.
+        color: context.veil(0.08),
       ),
       child: Row(
         children: [
@@ -459,14 +465,14 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
             child: AtchaPressable(
               onPressed: widget.onAdd,
               semanticLabel:
-                  '${memorySuggestion(Localizations.localeOf(context).languageCode, DateTime.now())} ${l10n.memoriesAdd}',
+                  '${memorySuggestion(Localizations.localeOf(context).languageCode, ref.read(clockProvider)())} ${l10n.memoriesAdd}',
               excludeChildSemantics: true,
               builder: (context, state) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
                 child: Text(
                   memorySuggestion(
                     Localizations.localeOf(context).languageCode,
-                    DateTime.now(),
+                    ref.read(clockProvider)(),
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -493,16 +499,17 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
 /// The end of a full gallery: the pair holding an empty frame, a line to
 /// start the next memory from, and the one action.
 class _AddMemoryFooter extends StatelessWidget {
-  const _AddMemoryFooter({required this.onAdd});
+  const _AddMemoryFooter({required this.onAdd, required this.now});
 
   final VoidCallback onAdd;
+  final DateTime now;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final suggestion = memorySuggestion(
       Localizations.localeOf(context).languageCode,
-      DateTime.now(),
+      now,
     );
     return PaperCard(
       hue: AtchaHue.memories,

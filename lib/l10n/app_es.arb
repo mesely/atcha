@@ -1493,5 +1493,7 @@
   "weeklyInsightPlay": "{games, plural, one{Esta semana jugaron 1 juego juntos.} other{Esta semana jugaron {games} juegos juntos.}}",
   "usCalendarDetail": "Su ritmo, fechas importantes y planes",
   "discussNewMessages": "Mensajes nuevos",
-  "discussJumpLatest": "Ir al mensaje más reciente"
+  "discussJumpLatest": "Ir al mensaje más reciente",
+  "profilePickCharacter": "O elige un personaje",
+  "profileUseCharacter": "Usar el personaje {name}"
 }

@@ -467,8 +467,9 @@ void main() {
     );
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: '/answer/item-who');
-    // Both picked Selman: you said "me", Hilal said "partner".
-    expect(find.text('Selman'), findsNWidgets(2));
+    // Both picked Selman: you said "me", Hilal said "partner" (and your own
+    // voice is headed with your name, not "Sen").
+    expect(find.text('Selman'), findsNWidgets(3));
   });
 
   testWidgets('accessibility: 2.0× text and a status live region', (

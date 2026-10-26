@@ -5763,4 +5763,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discussJumpLatest => 'До останнього повідомлення';
+
+  @override
+  String get profilePickCharacter => 'Або обери персонажа';
+
+  @override
+  String profileUseCharacter(String name) {
+    return 'Використати персонажа $name';
+  }
 }
