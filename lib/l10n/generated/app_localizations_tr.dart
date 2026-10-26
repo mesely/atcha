@@ -5392,8 +5392,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreQuickTitle => 'Kısa bir şey';
 
   @override
-  String get exploreQuickSubtitle =>
-      'Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.';
+  String get exploreQuickSubtitle => 'Beş soru, birkaç dakika.';
 
   @override
   String exploreAllGames(int count) {
@@ -5407,22 +5406,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreDeepTitle => 'Birlikte vaktiniz varsa';
 
   @override
-  String get exploreDeepSubtitle =>
-      'Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.';
+  String get exploreDeepSubtitle => 'Bir akşam ya da bir hafta sonu için.';
 
   @override
   String get exploreCapsuleTitle => 'Zaman kapsülü';
 
   @override
-  String get exploreCapsuleBody =>
-      'Geleceğinize bir mektup; gün gelince birlikte açılır.';
+  String get exploreCapsuleBody => 'Geleceğinize bir mektup.';
 
   @override
   String get exploreAskTitle => 'Kendi sorunu sor';
 
   @override
-  String get exploreAskBody =>
-      'Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.';
+  String get exploreAskBody => 'İkiniz de cevaplayınca açılır.';
 
   @override
   String get konusTurnTitle => 'Sıra sende';

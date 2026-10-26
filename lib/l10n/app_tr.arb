@@ -3434,7 +3434,7 @@
   "deepTimeBody": "Uzun bir oyun, bir yolculuk ya da bir buluşma planı.",
   "exploreLead": "Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.",
   "exploreQuickTitle": "Kısa bir şey",
-  "exploreQuickSubtitle": "Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.",
+  "exploreQuickSubtitle": "Beş soru, birkaç dakika.",
   "exploreAllGames": "Tüm oyunlar ({count})",
   "@exploreAllGames": {
     "placeholders": {
@@ -3445,11 +3445,11 @@
   },
   "exploreFewerGames": "Daha az göster",
   "exploreDeepTitle": "Birlikte vaktiniz varsa",
-  "exploreDeepSubtitle": "Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.",
+  "exploreDeepSubtitle": "Bir akşam ya da bir hafta sonu için.",
   "exploreCapsuleTitle": "Zaman kapsülü",
-  "exploreCapsuleBody": "Geleceğinize bir mektup; gün gelince birlikte açılır.",
+  "exploreCapsuleBody": "Geleceğinize bir mektup.",
   "exploreAskTitle": "Kendi sorunu sor",
-  "exploreAskBody": "Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.",
+  "exploreAskBody": "İkiniz de cevaplayınca açılır.",
   "konusTurnTitle": "Sıra sende",
   "konusTonightTitle": "Bu akşam",
   "konusAllTitle": "Tüm konuşmalar",

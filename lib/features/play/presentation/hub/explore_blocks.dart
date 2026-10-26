@@ -124,7 +124,12 @@ class FamilyRow extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, game.title);
-    final promise = localized(context, game.subtitle);
+    // One short line, never the family's promise (the game page carries
+    // that): what kind of round it is and how long.
+    final meta = [
+      playModeLabel(l10n, game.mode),
+      l10n.playRoundSize(game.roundSize),
+    ].join('  ·  ');
     final world = colors.family(AtchaFamily.thisOrThat);
     final art = switch (AtchaArtwork.forGameType(game.id)) {
       final a? => AtchaArt(a, maxHeight: 56),
@@ -138,7 +143,7 @@ class FamilyRow extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: [
         title,
-        promise,
+        meta,
         if (locked) l10n.playLockedPremium,
       ].join('. '),
       excludeChildSemantics: true,
@@ -163,8 +168,8 @@ class FamilyRow extends StatelessWidget {
                       ),
                       const SizedBox(height: AtchaSpace.xxs),
                       Text(
-                        promise,
-                        maxLines: 2,
+                        meta,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: type.footnote.copyWith(
                           color: colors.textSecondary,
@@ -219,7 +224,6 @@ class CategoryRail extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.lg),
         itemBuilder: (context, i) {
           final pack = packs[i];
-          final category = AtchaCategoryArt.forPack(pack.id, i);
           final title = localized(context, pack.title);
           return AtchaPressable(
             onPressed: () => onSelected(pack),
@@ -235,12 +239,12 @@ class CategoryRail extends StatelessWidget {
                   Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      CategoryMedal(category),
+                      TopicMedal(pack.id),
                       if (pack.locked)
                         const Positioned(
-                          right: -4,
-                          top: -2,
-                          child: LockBadge(),
+                          right: 0,
+                          top: 0,
+                          child: LockDot(),
                         ),
                     ],
                   ),

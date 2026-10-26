@@ -6,7 +6,6 @@ import 'package:atcha/features/together/data/presence.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/domain/together.dart';
 import 'package:atcha/features/together/presentation/notes.dart';
-import 'package:atcha/features/together/presentation/tonight.dart';
 import 'package:atcha/features/together/presentation/us_strip.dart';
 import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
@@ -185,31 +184,6 @@ void main() {
       await t.tap(find.text('Kaydet'));
       await t.pumpAndSettle();
       expect(result, 'bence haklısın');
-    });
-
-    testWidgets('tonight: "Konuştuk" finishes the topic', (t) async {
-      final env = RitualEnv();
-      await env.init();
-      final repo = FakeTogether();
-      await pumpScreen(
-        t,
-        ProviderScope(
-          retry: (_, _) => null,
-          overrides: [
-            ...env.overrides,
-            togetherRepositoryProvider.overrideWithValue(repo),
-          ],
-          child: const Scaffold(
-            body: TalkTopicAction(
-              activityId: 'r1',
-              topic: TalkTopicRef(id: 't9', createdByMe: true),
-            ),
-          ),
-        ),
-      );
-      await t.tap(find.text('Konuştuk'));
-      await t.pump(const Duration(milliseconds: 200));
-      expect(repo.calls, contains('finish:t9:true'));
     });
   });
 

@@ -240,6 +240,12 @@ class AtchaType {
   /// subtitle, a pull-quote in the editorial history).
   TextStyle get momentSmall => _moment(22, 28, -0.2);
 
+  /// 22/28 Fraunces Regular. The heading of a shelf or band on a tab root
+  /// (Konular, Yolculuklar, Birlikte vaktiniz varsa): the page title's serif,
+  /// one step down, so a section reads as part of the page and not as a box.
+  TextStyle get sectionTitle =>
+      _moment(22, 28, -0.25).copyWith(fontWeight: FontWeight.w400);
+
   /// 64/66 Fraunces Display Light. The days-together number: the one hero
   /// count on a screen. Pair with [heroNumeralScaler].
   TextStyle get heroNumeral => _moment(64, 66, -1.6, numeral: true);

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -80,7 +78,6 @@ class KonusRow extends ConsumerWidget {
         discussionCategoryLabel(context, s),
         title,
         preview,
-        if (s.talkTopic != null) l10n.talkTonightTitle,
         if (unread > 0)
           l10n.todayUnreadMessages(unread)
         else if (s.unread)
@@ -116,10 +113,6 @@ class KonusRow extends ConsumerWidget {
       status: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (s.talkTopic != null) ...[
-            Icon(AtchaIcons.moon, size: 14, color: colors.rose),
-            const SizedBox(width: AtchaSpace.sm),
-          ],
           // Checks only while one of you is still to answer; a finished
           // thread shows just the two of you.
           CoupleFaces(
@@ -173,7 +166,7 @@ class _Count extends StatelessWidget {
   }
 }
 
-/// "Sıra sende" and "Bu akşam", above the history (only on Tümü).
+/// "Sıra sende", above the history (only on Tümü): what waits for you.
 class KonusPinsSection extends ConsumerWidget {
   const KonusPinsSection({super.key, required this.onOpen});
 
@@ -183,164 +176,38 @@ class KonusPinsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final pins = ref.watch(konusPinsProvider).value;
-    if (pins == null || pins.isEmpty) return const SizedBox.shrink();
-    final tonight = [
-      for (final t in pins.tonight)
-        if (t.open) t,
-    ];
+    if (pins == null || pins.turn.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (tonight.isNotEmpty) ...[
-          _PinHeader(
-            icon: AtchaIcons.moon,
-            art: AtchaArtwork.tonight,
-            title: l10n.konusTonightTitle,
-          ),
-          for (final t in tonight) ...[
-            _TonightRow(
-              topic: t,
-              onOpen: () => onOpen(t.activityId, 'tonight'),
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-          ],
-          const SizedBox(height: AtchaSpace.md),
-        ],
-        if (pins.turn.isNotEmpty) ...[
-          _PinHeader(icon: AtchaIcons.sparkle, title: l10n.konusTurnTitle),
-          for (final r in pins.turn)
-            KonusRow(summary: r, onOpen: () => onOpen(r.id, 'turn')),
-          const SizedBox(height: AtchaSpace.md),
-        ],
-        _PinHeader(icon: AtchaIcons.chat, title: l10n.konusAllTitle),
+        _PinHeader(title: l10n.konusTurnTitle, hue: AtchaHue.talk),
+        for (final r in pins.turn)
+          KonusRow(summary: r, onOpen: () => onOpen(r.id, 'turn')),
+        const SizedBox(height: AtchaSpace.md),
+        _PinHeader(title: l10n.konusAllTitle),
       ],
     );
   }
 }
 
+/// A section label over the list: a small hue overline, the same grammar as
+/// the labels of Keşfet and Biz.
 class _PinHeader extends StatelessWidget {
-  const _PinHeader({required this.icon, required this.title, this.art});
+  const _PinHeader({required this.title, this.hue});
 
-  final IconData icon;
-  final AtchaArtwork? art;
   final String title;
+  final AtchaHue? hue;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-      child: Row(
-        children: [
-          if (art case final a?)
-            ExcludeSemantics(child: AtchaArt(a, width: 30, maxHeight: 26))
-          else
-            Icon(icon, size: 16, color: colors.textSecondary),
-          const SizedBox(width: AtchaSpace.sm),
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: context.type.headline.copyWith(color: colors.textPrimary),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TonightRow extends ConsumerStatefulWidget {
-  const _TonightRow({required this.topic, required this.onOpen});
-
-  final TalkTopic topic;
-  final VoidCallback onOpen;
-
-  @override
-  ConsumerState<_TonightRow> createState() => _TonightRowState();
-}
-
-class _TonightRowState extends ConsumerState<_TonightRow> {
-  bool _busy = false;
-
-  Future<void> _done() async {
-    setState(() => _busy = true);
-    try {
-      await ref
-          .read(togetherRepositoryProvider)
-          .finishTalkTopic(widget.topic.id, done: true);
-      ref.invalidate(konusPinsProvider);
-    } on Object {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final t = widget.topic;
-    final partner =
-        ref.watch(sessionProvider).value?.partner?.firstName ??
-        l10n.partnerFallbackName;
-    final lang = Localizations.localeOf(context).languageCode;
-    final line =
-        t.prompt?.resolve(lang) ??
-        t.title?.resolve(lang) ??
-        l10n.talkTonightTitle;
-    return AtchaPressable(
-      onPressed: widget.onOpen,
-      semanticLabel:
-          '$line. ${t.createdByMe ? l10n.talkTonightByMe : l10n.talkTonightByPartner(partner)}',
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.lg,
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          color: colors.hue(AtchaHue.talk).tint.withValues(alpha: 0.7),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    line,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.type.bodyStrong.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    t.createdByMe
-                        ? l10n.talkTonightByMe
-                        : l10n.talkTonightByPartner(partner),
-                    style: context.type.footnote.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            AtchaButton.secondary(
-              label: l10n.talkDone,
-              compact: true,
-              expand: false,
-              loading: _busy,
-              onPressed: _busy ? null : () => unawaited(_done()),
-            ),
-          ],
+      padding: const EdgeInsets.only(top: AtchaSpace.sm, bottom: AtchaSpace.xs),
+      child: Semantics(
+        header: true,
+        child: Eyebrow(
+          title,
+          color: hue == null ? colors.textTertiary : colors.hue(hue!).ink,
         ),
       ),
     );

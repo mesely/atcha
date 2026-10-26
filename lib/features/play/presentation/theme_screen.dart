@@ -130,7 +130,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final guides =
         ref.watch(guideCatalogProvider).value?.forPack(pack.id) ?? const [];
-    final world = themeWorld(context, pack.tone);
     final failure = _failure;
     final planRefusal = isPlanRefusal(failure);
     final action = failure == null || planRefusal
@@ -156,24 +155,19 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
       );
     }
 
+    final (_, hue) = topicMedal(pack.id);
     return AtchaPage(
-      backdropTint: world.ink,
       notice: planRefusal ? null : failure?.message(l10n),
       bottom: bottom,
       children: [
-        Center(
-          child: ClipRRect(
-            borderRadius: AtchaRadius.lgAll,
-            child: SizedBox(width: 148, height: 132, child: TopicArt(pack.id)),
-          ),
-        ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.lg),
+        Center(child: TopicMedal(pack.id, size: 132)).atchaEntrance(),
+        const SizedBox(height: AtchaSpace.xl),
         Semantics(
           header: true,
           child: Text(
             localized(context, pack.title),
             textAlign: TextAlign.center,
-            style: type.display.copyWith(color: colors.textPrimary),
+            style: type.pageTitle.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
@@ -219,24 +213,23 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         ],
         if (pack.games.isNotEmpty) ...[
           const SizedBox(height: atchaSectionGap),
-          SectionHeader(title: l10n.themePlayAsTitle),
-          const SizedBox(height: AtchaSpace.md),
-          for (final g in pack.games) ...[
+          SectionHeader(hue: hue, title: l10n.themePlayAsTitle),
+          const SizedBox(height: AtchaSpace.sm),
+          for (final (i, g) in pack.games.indexed)
             _FamilyRow(
               game: g,
               starting: _starting == g.id,
+              last: i == pack.games.length - 1,
               onPressed: pack.locked
                   ? () => context.push(Routes.premium(source: 'theme'))
                   : connected
                   ? () => _start(g)
                   : null,
             ),
-            const SizedBox(height: AtchaSpace.sm),
-          ],
         ],
         if (guides.isNotEmpty) ...[
           const SizedBox(height: atchaSectionGap),
-          SectionHeader(title: l10n.themeGuidesTitle),
+          SectionHeader(hue: AtchaHue.journey, title: l10n.themeGuidesTitle),
           const SizedBox(height: AtchaSpace.lg),
           for (final g in guides) ...[
             GuideCard(
@@ -251,17 +244,19 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   }
 }
 
-/// A family to play the theme with: its object in its world, the title,
-/// how many questions and whether that makes a full round.
+/// A family to play the theme with, as a row on the canvas: its art, the
+/// title, how long it is, a hairline under it. No box.
 class _FamilyRow extends StatelessWidget {
   const _FamilyRow({
     required this.game,
     required this.starting,
     required this.onPressed,
+    this.last = false,
   });
 
   final ThemeGame game;
   final bool starting;
+  final bool last;
   final VoidCallback? onPressed;
 
   @override
@@ -276,69 +271,63 @@ class _FamilyRow extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: '$title. $detail',
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.xs,
-          AtchaSpace.xs,
-          AtchaSpace.lg,
-          AtchaSpace.xs,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: world.tileGradient,
-          border: Border.all(
-            color: world.ink.withValues(alpha: state.highlighted ? 0.4 : 0.14),
-          ),
-        ),
-        child: Row(
-          children: [
-            // The family's bespoke art, as on Keşfet; its object until built.
-            SizedBox.square(
-              dimension: 64,
-              child: switch (AtchaArtwork.forGameType(game.id)) {
-                final a? => AtchaArt(a, maxHeight: 56),
-                null => ObjectGlyph(
-                  AtchaObject.forGameType(game.id),
-                  size: 64,
-                  color: world.ink,
+      builder: (context, state) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
+            child: Row(
+              children: [
+                // The family's bespoke art, as on Keşfet; its object until built.
+                SizedBox(
+                  width: 72,
+                  height: 56,
+                  child: switch (AtchaArtwork.forGameType(game.id)) {
+                    final a? => AtchaArt(a, maxHeight: 56),
+                    null => ObjectGlyph(
+                      AtchaObject.forGameType(game.id),
+                      size: 56,
+                      color: world.ink,
+                    ),
+                  },
                 ),
-              },
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                const SizedBox(width: AtchaSpace.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: type.headline.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: AtchaSpace.xxs),
+                      Text(
+                        detail,
+                        style: type.footnote.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(detail, style: type.footnote.copyWith(color: world.ink)),
-                ],
-              ),
+                ),
+                const SizedBox(width: AtchaSpace.sm),
+                if (starting)
+                  const AtchaSpinner()
+                else
+                  Icon(
+                    AtchaIcons.chevron,
+                    size: AtchaIcons.scaled(context, 18),
+                    color: onPressed == null
+                        ? colors.textTertiary.withValues(alpha: 0.5)
+                        : colors.textTertiary,
+                  ),
+              ],
             ),
-            const SizedBox(width: AtchaSpace.sm),
-            if (starting)
-              const AtchaSpinner()
-            else
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: world.ink.withValues(alpha: 0.16),
-                ),
-                child: Icon(
-                  AtchaIcons.forward,
-                  size: 18,
-                  color: onPressed == null ? colors.textTertiary : world.ink,
-                ),
-              ),
-          ],
-        ),
+          ),
+          if (!last) const CanvasRule(),
+        ],
       ),
     );
   }

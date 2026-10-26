@@ -5576,8 +5576,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exploreQuickTitle => 'Un petit moment';
 
   @override
-  String get exploreQuickSubtitle =>
-      'Cinq questions, quelques minutes. À la fin, vos réponses côte à côte.';
+  String get exploreQuickSubtitle => 'Cinq questions, quelques minutes.';
 
   @override
   String exploreAllGames(int count) {
@@ -5591,22 +5590,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exploreDeepTitle => 'Quand vous avez du temps à deux';
 
   @override
-  String get exploreDeepSubtitle =>
-      'Le jeu de la semaine, des parcours, des idées de rendez-vous et une lettre au futur.';
+  String get exploreDeepSubtitle => 'Pour une soirée ou un week-end.';
 
   @override
   String get exploreCapsuleTitle => 'Capsule temporelle';
 
   @override
-  String get exploreCapsuleBody =>
-      'Une lettre pour plus tard, ouverte ensemble le jour venu.';
+  String get exploreCapsuleBody => 'Une lettre à votre futur.';
 
   @override
   String get exploreAskTitle => 'Pose ta propre question';
 
   @override
-  String get exploreAskBody =>
-      'Écris la question que tu as en tête ; elle s’ouvre quand vous avez répondu.';
+  String get exploreAskBody => 'S’ouvre quand vous avez répondu tous les deux.';
 
   @override
   String get konusTurnTitle => 'À toi';

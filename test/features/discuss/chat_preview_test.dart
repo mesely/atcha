@@ -141,7 +141,6 @@ void main() {
             ),
           ),
         ),
-        device: AtchaDevice.standard,
         variant: variant,
       );
       await settleImages(t);

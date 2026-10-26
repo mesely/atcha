@@ -22,7 +22,6 @@ import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/data/together_repository.dart';
 import '../../together/presentation/notes.dart';
-import '../../together/presentation/tonight.dart';
 import '../data/answer_draft_store.dart';
 import '../data/answer_outbox.dart';
 import '../domain/activity_item.dart';
@@ -1497,12 +1496,6 @@ class _RevealedBody extends ConsumerWidget {
         ],
         const SizedBox(height: AtchaSpace.xl),
         RevealBridge(itemId: itemId, activityId: activityId),
-        const SizedBox(height: AtchaSpace.lg),
-        TalkTopicAction(
-          activityId: activityId,
-          itemId: itemId,
-          topic: discussion?.summary.talkTopic,
-        ),
         const SizedBox(height: AtchaSpace.xl),
         EmojiReactionBar(
           reactions: [

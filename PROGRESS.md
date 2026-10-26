@@ -3006,3 +3006,15 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Art: one brand pair (Hilo and Selo) made with Gemini, built by `tool/v109/art/build_pair.py`;
   widgets `PairArt`, `CategoryMedal`.
 - 1,273 tests pass. iPhone 12 profile run: slow frames 0–3 per 220–490 on every tab.
+
+## 1.0.9 (36): the pair everywhere, sections with a colour (2026-10-26)
+
+- "Bu akşam konuşalım" removed from the interface (data and server kept).
+- `SectionHeader(hue:)` (serif + a rule in the section's hue) on Keşfet, Biz, Geçmiş,
+  date ideas, guides; "Birlikte vaktiniz varsa" is a heading; Keşfet rows carry one short line.
+- 26 topic medallions + 4 link medallions (kapsul, takvim, plus, bildirim) from
+  `tool/v109/art/build_pair.py`; Konular is a medallion grid; topic page and game page
+  redesigned in the new surfaces; Biz links, Geçmiş footer and Bildirimler use the pair.
+- Docs: `docs/design/ATCHA_ART_BIBLE.md` (§2.5, §11.1b), `docs/release-1.0.9/ATCHA_DESIGN_REDESIGN.md`.
+- Tests: 1,272 pass; goldens regenerated for Keşfet, Biz, Geçmiş, topics, game, answer, Bugün.
+- iOS build 36 installed on the iPhone 12 only. **No APK yet** (the user locks 1.0.9 first).

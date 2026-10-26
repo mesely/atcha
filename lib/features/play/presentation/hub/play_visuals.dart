@@ -187,6 +187,35 @@ class LockBadge extends StatelessWidget {
   }
 }
 
+/// The lock on a topic medallion: a small champagne lock in a wine disc,
+/// sitting on the ring. The word ("Premium") is in the semantics label.
+class LockDot extends StatelessWidget {
+  const LockDot({super.key, this.size = 24});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: colors.backgroundPrimary,
+          border: Border.all(color: colors.champagne, width: 1.25),
+        ),
+        child: Icon(
+          AtchaIcons.lock,
+          size: size * 0.5,
+          color: colors.champagne,
+        ),
+      ),
+    );
+  }
+}
+
 /// A row of quiet metadata: glyph + text pairs separated by space.
 class MetaRow extends StatelessWidget {
   const MetaRow({super.key, required this.items, this.color, this.style});

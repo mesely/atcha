@@ -19,7 +19,7 @@ void main() {
       expect(find.bySemanticsLabel('1078 gündür birlikte'), findsOneWidget);
       expect(find.text('Yaklaşan'), findsOneWidget);
       expect(find.text('3. yılınıza 3 hafta'), findsNothing);
-      expect(find.byType(AtchaArt), findsWidgets);
+      expect(find.byType(LinkMedal), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );

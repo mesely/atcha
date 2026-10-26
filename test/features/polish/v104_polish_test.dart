@@ -70,7 +70,7 @@ void main() {
       await settleImages(tester, finishArtFade: true);
       expect(find.text('Boş konu'), findsNothing);
       expect(find.text('Hafif'), findsNothing);
-      expect(find.byType(TopicArt), findsNWidgets(3));
+      expect(find.byType(TopicMedal), findsNWidgets(3));
       expect(tester.takeException(), isNull);
       await expectLater(
         find.byType(MaterialApp),

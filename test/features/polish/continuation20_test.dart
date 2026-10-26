@@ -109,7 +109,7 @@ void main() {
       );
       await _settle(tester);
       expect(find.textContaining('soru'), findsNothing);
-      expect(find.byType(TopicArt), findsNWidgets(6));
+      expect(find.byType(TopicMedal), findsNWidgets(6));
       await capture(tester, 'topics-mixed-${theme.name}');
       expect(tester.takeException(), isNull);
     });

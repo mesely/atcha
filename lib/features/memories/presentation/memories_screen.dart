@@ -218,6 +218,15 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               },
             ),
           ),
+        // With a real gallery the pair closes the page: an empty frame and
+        // the next memory, one tap away.
+        if (memories.length >= 6 && album == null)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.x2l),
+              child: _AddMemoryFooter(onAdd: add),
+            ),
+          ),
       ];
     }
 
@@ -444,13 +453,7 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
       ),
       child: Row(
         children: [
-          const ExcludeSemantics(
-            child: SizedBox(
-              width: 44,
-              height: 40,
-              child: AtchaArt(AtchaArtwork.memoriesHero, maxHeight: 40),
-            ),
-          ),
+          const TopicMedal('anilar', size: 48),
           const SizedBox(width: AtchaSpace.md),
           Expanded(
             child: AtchaPressable(
@@ -482,6 +485,65 @@ class _PromptCardState extends ConsumerState<_PromptCard> {
             onPressed: _putAway,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The end of a full gallery: the pair holding an empty frame, a line to
+/// start the next memory from, and the one action.
+class _AddMemoryFooter extends StatelessWidget {
+  const _AddMemoryFooter({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final suggestion = memorySuggestion(
+      Localizations.localeOf(context).languageCode,
+      DateTime.now(),
+    );
+    return PaperCard(
+      hue: AtchaHue.memories,
+      padding: const EdgeInsets.fromLTRB(AtchaSpace.xl, AtchaSpace.xl, 0, 0),
+      borderRadius: AtchaRadius.xlAll,
+      semanticLabel: '$suggestion ${l10n.memoriesAdd}',
+      onPressed: onAdd,
+      child: Builder(
+        builder: (context) => Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AtchaSpace.xl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      suggestion,
+                      style: context.type.question.copyWith(
+                        fontSize: 19,
+                        height: 1.25,
+                        color: context.colors.onPaper,
+                      ),
+                    ),
+                    const SizedBox(height: AtchaSpace.lg),
+                    ExcludeSemantics(
+                      child: AtchaButton.primary(
+                        label: l10n.memoriesAdd,
+                        icon: AtchaIcons.addPhoto,
+                        expand: false,
+                        onPressed: onAdd,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const PairArt(AtchaPairArt.frame, height: 170),
+          ],
+        ),
       ),
     );
   }

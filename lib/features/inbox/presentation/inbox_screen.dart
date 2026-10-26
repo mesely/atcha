@@ -163,10 +163,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       body = [
         const SizedBox(height: AtchaSpace.x2l),
         EmptyState(
-          art: const AtchaEmptyStateArt(
-            AtchaArtwork.conversation,
-            maxHeight: 150,
-          ),
+          art: const PairArt(AtchaPairArt.share, height: 150),
           title: l10n.inboxEmptyTitle,
           message: l10n.inboxEmptyBody,
           centered: true,
@@ -201,7 +198,19 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     return AtchaPage(
       onRefresh: refresh,
       children: [
-        AtchaPageTitle(title: l10n.inboxTitle, lead: l10n.inboxLead),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: AtchaPageTitle(
+                title: l10n.inboxTitle,
+                lead: l10n.inboxLead,
+              ),
+            ),
+            const SizedBox(width: AtchaSpace.lg),
+            const LinkMedal(AtchaLinkMedal.bildirim, size: 72),
+          ],
+        ),
         const SizedBox(height: AtchaSpace.xl),
         ...body,
       ],
@@ -244,27 +253,30 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
   };
 }
 
-AtchaArtwork _artFor(InboxEntry e) => switch (e.kind) {
-  'weekly_report' => AtchaArtwork.sharedHistory,
-  'discussion_message' => AtchaArtwork.conversation,
-  'memory_message' || 'memory_added' => AtchaArtwork.memoriesHero,
+/// What a row is about, as a glyph and the hue of its section.
+(IconData, AtchaHue) _markFor(InboxEntry e) => switch (e.kind) {
+  'weekly_report' => (AtchaIcons.insights, AtchaHue.shared),
+  'discussion_message' => (AtchaIcons.discuss, AtchaHue.talk),
+  'memory_message' || 'memory_added' => (AtchaIcons.gallery, AtchaHue.memories),
   'game_started' ||
   'game_turn' ||
-  'game_results' ||
-  'game_nudge' => AtchaArtwork.miniQuiz,
+  'game_results' => (AtchaIcons.games, AtchaHue.play),
   'guide_started' ||
   'guide_turn' ||
-  'guide_results' ||
-  'guide_nudge' => AtchaArtwork.guideSohbet,
-  'question_nudge' => AtchaArtwork.waitingSealed,
-  'duel_invite' => AtchaArtwork.gameDuel,
-  'capsule_ready' => AtchaArtwork.capsuleSealed,
-  'partner_reacted' => AtchaArtwork.reveal,
-  'date_plan_reminder' => AtchaArtwork.ideasHero,
-  'important_date' || 'anniversary' || 'milestone' => AtchaArtwork.datesEmpty,
-  'partner_joined' => AtchaArtwork.connectedMoment,
-  'premium_shared' => AtchaArtwork.premiumSupport,
-  _ => AtchaArtwork.dailyQuestion,
+  'guide_results' => (AtchaIcons.guides, AtchaHue.journey),
+  'game_nudge' ||
+  'guide_nudge' ||
+  'question_nudge' => (AtchaIcons.handHeart, AtchaHue.daily),
+  'duel_invite' => (AtchaIcons.trophy, AtchaHue.play),
+  'capsule_ready' => (AtchaIcons.letter, AtchaHue.memories),
+  'partner_reacted' => (AtchaIcons.reactions, AtchaHue.talk),
+  'date_plan_reminder' => (AtchaIcons.dateIdeas, AtchaHue.shared),
+  'important_date' ||
+  'anniversary' ||
+  'milestone' => (AtchaIcons.anniversary, AtchaHue.shared),
+  'partner_joined' => (AtchaIcons.heart, AtchaHue.shared),
+  'premium_shared' => (AtchaIcons.crown, AtchaHue.shared),
+  _ => (AtchaIcons.today, AtchaHue.daily),
 };
 
 class _InboxRow extends StatelessWidget {
@@ -291,11 +303,7 @@ class _InboxRow extends StatelessWidget {
       titleLines: 3,
       emphasis: entry.unread,
       time: RelativeActivityLabel(at: entry.createdAt),
-      leading: SizedBox(
-        width: 48,
-        height: 48,
-        child: AtchaArt(_artFor(entry), maxHeight: 48),
-      ),
+      leading: _KindMark(entry),
       status: entry.unread
           ? Container(
               key: const ValueKey('inbox-unread-dot'),
@@ -307,6 +315,32 @@ class _InboxRow extends StatelessWidget {
               ),
             )
           : null,
+    );
+  }
+}
+
+/// The source of a row: a round tint in the hue of its section with the
+/// glyph of what happened.
+class _KindMark extends StatelessWidget {
+  const _KindMark(this.entry);
+
+  final InboxEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final (icon, hue) = _markFor(entry);
+    final tone = context.colors.hue(hue);
+    return ExcludeSemantics(
+      child: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: tone.tint),
+        child: Icon(
+          icon,
+          size: AtchaIcons.scaled(context, 22),
+          color: tone.ink,
+        ),
+      ),
     );
   }
 }

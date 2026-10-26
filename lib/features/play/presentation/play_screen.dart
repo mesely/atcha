@@ -103,6 +103,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
           child: SectionHeader(
+            hue: AtchaHue.play,
             title: l10n.exploreQuickTitle,
             subtitle: l10n.exploreQuickSubtitle,
           ),
@@ -276,13 +277,14 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           padded(
             KeyedSubtree(
               key: _deepKey,
-              child: _DeepBandHeader(
+              child: SectionHeader(
+                hue: AtchaHue.deep,
                 title: l10n.exploreDeepTitle,
                 subtitle: l10n.exploreDeepSubtitle,
               ),
             ),
           ),
-          const SizedBox(height: AtchaSpace.xl),
+          const SizedBox(height: AtchaSpace.lg),
           padded(const WeeklyGameEntry()),
         ],
         _GuidesShelf(side: side),
@@ -297,7 +299,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                   key: const ValueKey('explore-capsule'),
                   title: l10n.exploreCapsuleTitle,
                   detail: l10n.exploreCapsuleBody,
-                  leading: const _LinkArt(AtchaArtwork.capsuleSealed),
+                  leading: const LinkMedal(AtchaLinkMedal.kapsul, size: 60),
                   onPressed: () => context.push(Routes.capsule),
                 ),
                 if (yearSeason)
@@ -312,7 +314,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                   key: const ValueKey('explore-ask'),
                   title: l10n.exploreAskTitle,
                   detail: l10n.exploreAskBody,
-                  leading: const _LinkArt(AtchaArtwork.dailyQuestion),
+                  leading: const TopicMedal('iletisim', size: 60),
                   badge: locked || !data.isPremium ? l10n.atchaPlus : null,
                   onPressed: () => context.push(
                     locked || !data.isPremium
@@ -366,9 +368,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
   }
 }
 
-/// The heading of Keşfet's Layer 3 band: larger than a shelf's, with its
-/// own object, so "we have an hour" reads differently from "something
-/// quick".
 /// The picture beside a link row in Keşfet: always from the one art family.
 class _LinkArt extends StatelessWidget {
   const _LinkArt(this.art);
@@ -379,53 +378,6 @@ class _LinkArt extends StatelessWidget {
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox(width: 52, height: 44, child: AtchaArt(art, maxHeight: 44)),
   );
-}
-
-class _DeepBandHeader extends StatelessWidget {
-  const _DeepBandHeader({required this.title, required this.subtitle});
-
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      children: [
-        const ExcludeSemantics(
-          child: SizedBox(
-            width: 76,
-            height: 88,
-            child: AtchaArt(AtchaArtwork.timeTogether, maxHeight: 88),
-          ),
-        ),
-        const SizedBox(width: AtchaSpace.lg),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  title,
-                  style: context.type.momentSmall.copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.xs),
-              Text(
-                subtitle,
-                style: context.type.subhead.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 /// Without a partner, games wait; the invitation takes their place.
@@ -498,6 +450,7 @@ class _GuidesShelf extends ConsumerWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
           child: SectionHeader(
+            hue: AtchaHue.journey,
             title: l10n.playHubGuidesTitle,
             subtitle: l10n.playHubGuidesSubtitle,
             actionLabel: l10n.commonSeeAll,
@@ -620,6 +573,7 @@ class _IdeasShelf extends ConsumerWidget {
         const SizedBox(height: atchaSectionGap),
         inset(
           SectionHeader(
+            hue: AtchaHue.shared,
             title: l10n.ideasTitle,
             subtitle: l10n.playHubIdeasSubtitle,
             actionLabel: l10n.commonSeeAll,
@@ -709,20 +663,7 @@ class _TopicsShelf extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final all = ref.watch(packCatalogProvider).value?.packs ?? const [];
     if (all.isEmpty) return const SizedBox.shrink();
-    // The first six, hand-set: Günlük, Derin, Eğlenceli, Flörtöz, Romantik,
-    // İletişim; the rest follow.
-    const lead = [
-      'gunluk',
-      'derin',
-      'eglenceli',
-      'flortoz',
-      'romantik',
-      'iletisim',
-    ];
-    final packs = [
-      for (final id in lead) ...all.where((p) => p.id == id),
-      ...all.where((p) => !lead.contains(p.id)),
-    ];
+    final packs = leadTopicsFirst(all);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -730,6 +671,7 @@ class _TopicsShelf extends ConsumerWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
           child: SectionHeader(
+            hue: AtchaHue.talk,
             title: context.l10n.themesTitle,
             actionLabel: context.l10n.commonSeeAll,
             onAction: () => context.push(Routes.themes),

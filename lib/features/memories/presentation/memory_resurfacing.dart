@@ -33,6 +33,7 @@ class MemoryResurfacing extends ConsumerWidget {
       children: [
         const SizedBox(height: AtchaSpace.xl),
         SectionHeader(
+          hue: AtchaHue.memories,
           title: context.l10n.memoryResurfacingTitle,
           subtitle: context.l10n.memoryResurfacingLead,
         ),

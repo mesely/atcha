@@ -15,7 +15,6 @@ import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
-import '../../together/presentation/tonight.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
@@ -349,11 +348,6 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                     _TogetherLine(
                                       activityId: widget.activityId,
                                       partnerName: partnerName,
-                                    ),
-                                    const SizedBox(height: AtchaSpace.sm),
-                                    TalkTopicAction(
-                                      activityId: widget.activityId,
-                                      topic: summary.talkTopic,
                                     ),
                                   ],
                                 ],

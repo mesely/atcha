@@ -338,16 +338,9 @@ class TodayCompactRow extends StatelessWidget {
 /// Warm, a little ceremonial: the two of you, what to do with it now, how
 /// the week is going (never what was missed) and what waits tomorrow.
 class TodayClosureCard extends ConsumerWidget {
-  const TodayClosureCard({
-    super.key,
-    required this.onOpenConversation,
-    this.tonight,
-  });
+  const TodayClosureCard({super.key, required this.onOpenConversation});
 
   final VoidCallback onOpenConversation;
-
-  /// "Bu akşam konuşalım" for the same thread.
-  final Widget? tonight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -407,10 +400,6 @@ class TodayClosureCard extends ConsumerWidget {
             icon: AtchaIcons.chat,
             onPressed: onOpenConversation,
           ),
-          if (tonight != null) ...[
-            const SizedBox(height: AtchaSpace.md),
-            tonight!,
-          ],
           if (week != null && week.days.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.lg),
             WeekRhythm(week),

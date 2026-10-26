@@ -7,6 +7,7 @@ import '../icons.dart';
 import '../responsive.dart';
 import '../theme.dart';
 import '../tokens.dart';
+import '../typography.dart';
 import 'feedback.dart';
 import 'pressable.dart';
 import 'surfaces.dart';
@@ -22,9 +23,14 @@ class SectionHeader extends StatelessWidget {
     this.onAction,
     this.icon,
     this.subtitle,
+    this.hue,
   });
 
   final String title;
+
+  /// A tab-root section: the title is set in the serif and a short rule in
+  /// [hue] stands above it (the section's colour, never the only cue).
+  final AtchaHue? hue;
 
   /// Usually `context.l10n.commonSeeAll` ("Tümü").
   final String? actionLabel;
@@ -84,12 +90,19 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: type.title3.copyWith(color: context.ink)),
+            child: Text(
+              title,
+              style: (hue == null ? type.title3 : type.sectionTitle).copyWith(
+                color: context.ink,
+              ),
+              textScaler: hue == null ? null : AtchaType.displayScaler(context),
+            ),
           ),
         ),
         if (!stackAction) ?action,
       ],
     );
+    final tone = hue == null ? null : context.colors.hue(hue!);
     final heading = stackAction
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,18 +113,36 @@ class SectionHeader extends StatelessWidget {
             ],
           )
         : titleRow;
-    if (subtitle == null) return heading;
+    final rule = tone == null
+        ? null
+        : Padding(
+            padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+            child: ExcludeSemantics(
+              child: Container(
+                width: 28,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: tone.ink,
+                  borderRadius: AtchaRadius.pillAll,
+                ),
+              ),
+            ),
+          );
+    if (subtitle == null && rule == null) return heading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        ?rule,
         heading,
-        // The 48 dp action target already adds air under the title.
-        SizedBox(height: action == null ? AtchaSpace.xxs : 0),
-        Text(
-          subtitle!,
-          style: type.subhead.copyWith(color: context.inkTertiary),
-        ),
+        if (subtitle != null) ...[
+          // The 48 dp action target already adds air under the title.
+          SizedBox(height: action == null ? AtchaSpace.xxs : 0),
+          Text(
+            subtitle!,
+            style: type.subhead.copyWith(color: context.inkTertiary),
+          ),
+        ],
       ],
     );
   }

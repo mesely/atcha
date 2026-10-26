@@ -5566,8 +5566,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exploreQuickTitle => 'Algo rápido';
 
   @override
-  String get exploreQuickSubtitle =>
-      'Cinco perguntas, alguns minutos. No fim, as respostas lado a lado.';
+  String get exploreQuickSubtitle => 'Cinco perguntas, poucos minutos.';
 
   @override
   String exploreAllGames(int count) {
@@ -5581,22 +5580,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exploreDeepTitle => 'Quando tiverem um tempo pra vocês';
 
   @override
-  String get exploreDeepSubtitle =>
-      'O jogo da semana, jornadas, ideias de encontro e uma carta para o futuro.';
+  String get exploreDeepSubtitle => 'Para uma noite ou um fim de semana.';
 
   @override
   String get exploreCapsuleTitle => 'Cápsula do tempo';
 
   @override
-  String get exploreCapsuleBody =>
-      'Uma carta para o futuro, aberta no dia escolhido.';
+  String get exploreCapsuleBody => 'Uma carta para o futuro de vocês.';
 
   @override
   String get exploreAskTitle => 'Faça sua própria pergunta';
 
   @override
-  String get exploreAskBody =>
-      'Escreva a pergunta que está na sua cabeça; abre quando vocês responderem.';
+  String get exploreAskBody => 'Abre quando os dois responderem.';
 
   @override
   String get konusTurnTitle => 'Sua vez';
@@ -5707,6 +5703,18 @@ class AppLocalizationsPt extends AppLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get exploreQuickSubtitle => 'Cinco perguntas, poucos minutos.';
+
+  @override
+  String get exploreDeepSubtitle => 'Para uma noite ou um fim de semana.';
+
+  @override
+  String get exploreCapsuleBody => 'Uma carta para o futuro de vocês.';
+
+  @override
+  String get exploreAskBody => 'Abre quando os dois responderem.';
 
   @override
   String get exploreHeroEyebrow => 'Para esta noite';

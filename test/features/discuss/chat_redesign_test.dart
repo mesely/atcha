@@ -1,4 +1,3 @@
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discussion_screen.dart';
 import 'package:atcha/features/discuss/presentation/widgets/contextual_conversation.dart';

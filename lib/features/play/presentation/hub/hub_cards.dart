@@ -9,14 +9,20 @@ import '../../domain/play_catalog.dart';
 import '../play_format.dart';
 import 'play_visuals.dart';
 
-/// A theme as an image-led card: the pack's object on its tinted panel,
-/// the title underneath (bare type, no box). No counts: a topic is a
-/// mood to pick, not a quantity.
+/// A topic as the pair does it: its round medallion in the topic's hue and
+/// the title underneath (bare type, no box). No counts: a topic is a mood to
+/// pick, not a quantity.
 class ThemeCard extends StatelessWidget {
-  const ThemeCard({super.key, required this.pack, required this.onPressed});
+  const ThemeCard({
+    super.key,
+    required this.pack,
+    required this.onPressed,
+    this.medalSize = 88,
+  });
 
   final ThemePack pack;
   final VoidCallback onPressed;
+  final double medalSize;
 
   @override
   Widget build(BuildContext context) {
@@ -34,34 +40,23 @@ class ThemeCard extends StatelessWidget {
       borderRadius: AtchaRadius.lgAll,
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, state) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // The same visual weight as a quiz or game family's art.
-          AspectRatio(
-            aspectRatio: 1.3,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                ClipRRect(
-                  borderRadius: AtchaRadius.lgAll,
-                  child: TopicArt(pack.id),
-                ),
-                if (pack.locked)
-                  const Positioned(
-                    top: AtchaSpace.sm,
-                    right: AtchaSpace.sm,
-                    child: LockBadge(),
-                  ),
-              ],
-            ),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              TopicMedal(pack.id, size: medalSize),
+              if (pack.locked)
+                const Positioned(right: 0, top: 0, child: LockDot()),
+            ],
           ),
           const SizedBox(height: AtchaSpace.sm),
           Text(
             title,
+            textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: type.subhead.copyWith(
+            style: type.footnote.copyWith(
               color: colors.textPrimary,
               fontWeight: FontWeight.w600,
             ),

@@ -91,10 +91,9 @@ class PushCoordinator {
         ? (p.habitHour ?? 20)
         : (prefs?.reminderHour ?? 20);
     await push.planTonight(
-      enabled:
-          (prefs?.enabled ?? true) &&
-          (prefs?.messages ?? true) &&
-          p.talkTopics.any((t) => t.open),
+      // "Bu akşam konuşalım" is gone from the product: nothing is planned
+      // (and a reminder planned by an older version is cancelled).
+      enabled: false,
       hour: hour,
       body: l10nForTag(language).localTonightBody,
     );

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 
 import '../domain/pack_catalog.dart';
@@ -42,11 +41,16 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
           )
         else
           Skeleton(
-            child: AtchaGrid(
-              minTileWidth: 150,
+            child: Wrap(
+              spacing: AtchaSpace.lg,
+              runSpacing: AtchaSpace.lg,
               children: [
-                for (var i = 0; i < 4; i++)
-                  const SkeletonBox(height: 180, radius: AtchaRadius.lgAll),
+                for (var i = 0; i < 6; i++)
+                  const SkeletonBox(
+                    width: 88,
+                    height: 88,
+                    radius: AtchaRadius.pillAll,
+                  ),
               ],
             ),
           ),
@@ -88,31 +92,11 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
             title: context.l10n.themesNoTopicsInThis,
             icon: AtchaIcons.guides,
           ),
-        AtchaGrid(
-          minTileWidth: 96,
-          maxColumns: 5,
-          runSpacing: AtchaSpace.lg,
-          tones: [
-            for (final p in packs) topicTone(p.id, context.colors.variant),
-          ],
-          // Selman's arrangement on top of the balance: Flörtöz ↔ Anılar,
-          // then Anılar ↔ Gelenekler & Değerler.
-          swaps: const [
-            (ValueKey('topic-flortoz'), ValueKey('topic-anilar')),
-            (ValueKey('topic-anilar'), ValueKey('topic-gelenek_degerler')),
-          ],
-          children: [
-            for (final p in packs)
-              ThemeCard(
-                key: ValueKey('topic-${p.id}'),
-                pack: p,
-                onPressed: () => context.push(
-                  p.locked
-                      ? Routes.premium(source: 'topic')
-                      : Routes.theme(p.id),
-                ),
-              ),
-          ],
+        _TopicGrid(
+          packs: leadTopicsFirst(packs),
+          onSelected: (p) => context.push(
+            p.locked ? Routes.premium(source: 'topic') : Routes.theme(p.id),
+          ),
         ),
       ];
     }
@@ -129,6 +113,42 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
         AtchaPageTitle(title: l10n.themesTitle, lead: l10n.themesLead),
         ...content,
       ],
+    );
+  }
+}
+
+/// Topics as round medallions, three across (four on a wide window), each
+/// in its own hue.
+class _TopicGrid extends StatelessWidget {
+  const _TopicGrid({required this.packs, required this.onSelected});
+
+  final List<ThemePack> packs;
+  final ValueChanged<ThemePack> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        final columns = c.maxWidth >= 520 ? 4 : 3;
+        const gap = AtchaSpace.md;
+        final cell = (c.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: AtchaSpace.xl,
+          children: [
+            for (final p in packs)
+              SizedBox(
+                width: cell,
+                child: ThemeCard(
+                  key: ValueKey('topic-${p.id}'),
+                  pack: p,
+                  medalSize: (cell - AtchaSpace.lg).clamp(72.0, 112.0),
+                  onPressed: () => onSelected(p),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

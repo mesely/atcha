@@ -25,6 +25,9 @@ import 'widgets/biz_week.dart';
 /// the tab bar.
 const double _foldGap = AtchaSpace.x2l;
 
+/// The pair's medallion beside a link row.
+const double _linkMedal = 60;
+
 /// The widest Biz gets: a journal column, centered on wide screens.
 const double bizMaxWidth = 720;
 
@@ -95,11 +98,7 @@ class _BizSpace extends ConsumerWidget {
         key: const ValueKey('biz-history'),
         title: l10n.bizHistoryTitle,
         detail: l10n.bizHistoryDetail,
-        leading: const SizedBox(
-          width: 64,
-          height: 64,
-          child: PairArt(AtchaPairArt.frame, height: 64),
-        ),
+        leading: const TopicMedal('anilar', size: _linkMedal),
         onPressed: () => context.go(Routes.timeline),
       ),
       if (connected) ...[
@@ -133,23 +132,7 @@ class _BizSpace extends ConsumerWidget {
               : capsule?.mine?.sealed == true
               ? l10n.bizCapsuleSealedDetail(capsule!.mine!.daysLeft)
               : l10n.bizCapsuleDetail,
-          leading: SizedBox(
-            width: 64,
-            height: 64,
-            child: AtchaArt(
-              capsule?.anyReady == true
-                  ? AtchaArtwork.capsuleOpened
-                  : AtchaArtwork.capsuleSealed,
-              maxHeight: 64,
-              fallback: Center(
-                child: ObjectGlyph(
-                  AtchaObject.hourglass,
-                  size: 40,
-                  color: context.colors.rose,
-                ),
-              ),
-            ),
-          ),
+          leading: const LinkMedal(AtchaLinkMedal.kapsul, size: _linkMedal),
           onPressed: () => context.push(Routes.capsule),
         ),
       ],
@@ -158,22 +141,14 @@ class _BizSpace extends ConsumerWidget {
           key: const ValueKey('biz-calendar'),
           title: l10n.usOurCalendar,
           detail: l10n.usCalendarDetail,
-          leading: const SizedBox(
-            width: 64,
-            height: 64,
-            child: CatalogArt(CatalogVisual.calendar, width: 64, maxHeight: 44),
-          ),
+          leading: const LinkMedal(AtchaLinkMedal.takvim, size: _linkMedal),
           onPressed: () => context.push('/us/calendar'),
         ),
       LinkEntry(
         title: l10n.bizPremiumTitle,
         detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
         last: true,
-        leading: const SizedBox(
-          width: 64,
-          height: 64,
-          child: AtchaArt(AtchaArtwork.premiumSupport, maxHeight: 64),
-        ),
+        leading: const LinkMedal(AtchaLinkMedal.plus, size: _linkMedal),
         onPressed: () => context.push(Routes.premium(source: 'biz')),
       ),
     ];
@@ -236,6 +211,7 @@ class _BizSpace extends ConsumerWidget {
             const SizedBox(height: atchaSectionGap),
             padded(
               SectionHeader(
+                hue: AtchaHue.shared,
                 title: l10n.usUpcomingTitle,
                 actionLabel: l10n.usDatesLink,
                 onAction: openDates,

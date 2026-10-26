@@ -5626,8 +5626,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get exploreQuickTitle => 'Щось коротке';
 
   @override
-  String get exploreQuickSubtitle =>
-      'П’ять питань, кілька хвилин. Наприкінці ваші відповіді поруч.';
+  String get exploreQuickSubtitle => 'П’ять запитань, кілька хвилин.';
 
   @override
   String exploreAllGames(int count) {
@@ -5641,22 +5640,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get exploreDeepTitle => 'Коли маєте час на двох';
 
   @override
-  String get exploreDeepSubtitle =>
-      'Гра тижня, мандрівки, ідеї побачень і лист у майбутнє.';
+  String get exploreDeepSubtitle => 'На вечір або на вихідні.';
 
   @override
   String get exploreCapsuleTitle => 'Капсула часу';
 
   @override
-  String get exploreCapsuleBody =>
-      'Лист у майбутнє, який ви відкриєте разом у визначений день.';
+  String get exploreCapsuleBody => 'Лист вашому майбутньому.';
 
   @override
   String get exploreAskTitle => 'Постав своє питання';
 
   @override
-  String get exploreAskBody =>
-      'Напиши питання, яке маєш на думці; воно відкриється, коли ви обоє відповісте.';
+  String get exploreAskBody => 'Відкривається, коли відповісте обоє.';
 
   @override
   String get konusTurnTitle => 'Твоя черга';

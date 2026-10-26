@@ -1,4 +1,4 @@
-# Atcha 1.0.9 (35): the design-system redesign
+# Atcha 1.0.9 (35, 36): the design-system redesign
 
 Source of truth for the look: `docs/design/ATCHA_ART_BIBLE.md`. This file records
 what changed, why, what it cost, and what is still open.
@@ -114,3 +114,55 @@ medallion row cycles the same two faces; nothing was checked at 2x text on a pho
 
 Verdicts: **visual: Atcha somewhat better**; **UI/UX: roughly equal to somewhat better
 (unproven on-device)**; **product experience: Paired somewhat better** (breadth).
+
+## Build 36: the pair everywhere, sections with a colour, the pages behind Keşfet
+
+- **Talk tonight ("Bu akşam konuşalım") is gone** from the interface: Bugün, the answer
+  screen, Konuş (the pinned section), the push plan. Its data and server side stay, so
+  nothing breaks for a build that still reads it.
+- **Section headings**: `SectionHeader(hue:)` sets the title in the page-title serif with
+  a short rule in the section's hue above it. Keşfet (play coral, topics rose, "Birlikte
+  vaktiniz varsa" plum, journeys sage, date ideas champagne), Biz (upcoming), Geçmiş
+  (resurfacing), the date-ideas and guides lists. "Birlikte vaktiniz varsa" is now a
+  heading, not a boxed row with a large picture.
+- **Keşfet rows** carry one short line (the kind of round and its length, for example
+  "Eşleşme · 5 soru") instead of a two-line description; the two link rows below were
+  shortened to one line as well.
+- **26 topic medallions** (one per content pack) and **4 link medallions** (capsule,
+  calendar, Atcha+, notifications), all the pair, each in its hue; see the Art Bible §2.5
+  and §11.1b. Konular ("Tümü") is a grid of medallions, three across (four on a wide
+  window), no counts; a locked topic wears a small lock dot on the ring (the word
+  "Premium" is in its accessibility label).
+- **Topic page**: the medallion, a serif title, "Bu konuyu şöyle oynayın" as canvas rows
+  with hairlines (the glass gradient rows are gone), the journeys under it.
+- **Game page**: the family's art, a serif title, a kind-and-length line, the three
+  steps drawn flat (paper for you, rose for your partner), the topic picker as the
+  same medallions (Karışık is a plain disc), one chosen with a solid ring and a check.
+  The duplicate "side by side" sentence under the steps was dropped for the family that
+  already says it.
+- **Biz**: Geçmiş, Zaman kapsülü, Takvimimiz and Atcha+ are led by the pair's medallions
+  instead of a puppet cut-out, a 3D capsule, a calendar glyph and a support object.
+- **Geçmiş**: the thin-archive prompt is led by the "Anılar" medallion; a full gallery
+  ends with the pair holding an empty frame, a line to start the next memory from and
+  the add button.
+- **Bildirimler**: a serif title with the bell-and-letter medallion on the right; the
+  empty state is the pair on one blanket; each row is led by a round tint in its
+  section's hue with a glyph (the glass objects are gone from this list).
+- 1,272 tests pass (one timing-sensitive test, 1.0.8 year yellow, failed in two of four
+  full runs under load and passes alone and with its folder; not related to this work).
+
+### Scores after build 36 (rendered screens and tests; the phone was not driven)
+
+| | build 35 | build 36 | confidence |
+|---|---:|---:|---|
+| Pure visual | 81 | **84** (80–87) | medium |
+| Art direction | 83 | **87** (83–90) | medium |
+| UI/UX | 78 | **80** (75–84) | low–medium |
+| Overall | 79 | **82** (78–86) | medium |
+
+Why not higher: Konuş and the chat were still not seen with the real couple's data; the quiz
+thread, auction list and several forms are still plain; the round screens inside a game
+keep the older look; two art families (glass objects for symbols, the pair for people and
+topics) still sit side by side; the 30 medallions share one framing, so a long grid is
+consistent but repetitive; a handful of the later medallions have a slightly darker Selo
+(black curls) than the first ones.

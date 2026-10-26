@@ -32,15 +32,50 @@ SCENES = {
     'pair_frame': ('scene_frame.png', 600),
     'pair_play': ('scene_play.png', 520),
 }
-# category -> (source, backdrop tint). Tints are pastel versions of the
-# semantic hues (AtchaHue): daily, deep, play, talk, shared, journey.
+# Pastel versions of the semantic hues (AtchaHue) for the medallion backdrop.
+HUE_TINT = {
+    'daily': (0xF0, 0xD3, 0xDA),
+    'deep': (0xDC, 0xCD, 0xF0),
+    'play': (0xF7, 0xCD, 0xBC),
+    'talk': (0xF5, 0xC6, 0xD6),
+    'shared': (0xED, 0xD9, 0xB4),
+    'journey': (0xCD, 0xE5, 0xD5),
+    'memories': (0xEF, 0xE3, 0xCE),
+}
+# medal name -> (source, hue). Topic medals are named after the pack id; the
+# hue must match _topicMedals in lib/design/art/pair.dart. The four link
+# medals (kapsul, takvim, plus, bildirim) mark Biz and the notification list.
 MEDALS = {
-    'gunluk': ('med_gunluk.png', (0xF0, 0xD3, 0xDA)),
-    'derin': ('med_derin.png', (0xDC, 0xCD, 0xF0)),
-    'eglenceli': ('med_eglenceli2.png', (0xF7, 0xCD, 0xBC)),
-    'flortoz': ('med_flortoz.png', (0xF5, 0xC6, 0xD6)),
-    'romantik': ('med_romantik.png', (0xED, 0xD9, 0xB4)),
-    'iletisim': ('med_iletisim.png', (0xCD, 0xE5, 0xD5)),
+    'gunluk': ('med_gunluk.png', 'daily'),
+    'derin': ('med_derin.png', 'deep'),
+    'eglenceli': ('med_eglenceli2.png', 'play'),
+    'flortoz': ('med_flortoz.png', 'talk'),
+    'romantik': ('med_romantik.png', 'shared'),
+    'iletisim': ('med_iletisim.png', 'journey'),
+    'anilar': ('med_anilar.png', 'memories'),
+    'birlikte_yasam': ('med_birlikte_yasam.png', 'daily'),
+    'sosyal_hayat': ('med_sosyal_hayat.png', 'play'),
+    'uzak_mesafe': ('med_uzak_mesafe.png', 'talk'),
+    'gelecek': ('med_gelecek.png', 'journey'),
+    'para': ('med_para.png', 'deep'),
+    'aile': ('med_aile.png', 'shared'),
+    'kariyer': ('med_kariyer.png', 'journey'),
+    'evlilik': ('med_evlilik.png', 'shared'),
+    'kiskanclik': ('med_kiskanclik.png', 'deep'),
+    'kayin_aile': ('med_kayin_aile.png', 'daily'),
+    'sinirlar': ('med_sinirlar.png', 'deep'),
+    'bizim_evde': ('med_bizim_evde.png', 'daily'),
+    'dugun_nisan': ('med_dugun_nisan.png', 'shared'),
+    'gelenek_degerler': ('med_gelenek_degerler.png', 'memories'),
+    'para_hayat': ('med_para_hayat.png', 'deep'),
+    'onarim_baglanma': ('med_onarim_baglanma.png', 'journey'),
+    'takdir_minnet': ('med_takdir_minnet.png', 'shared'),
+    'iyi_haber': ('med_iyi_haber.png', 'play'),
+    'yakinlik': ('med_yakinlik.png', 'talk'),
+    'kapsul': ('med_kapsul.png', 'memories'),
+    'takvim': ('med_takvim.png', 'shared'),
+    'plus': ('med_plus.png', 'shared'),
+    'bildirim': ('med_bildirim.png', 'talk'),
 }
 MEDAL = 360
 
@@ -51,7 +86,8 @@ for name, (file, height) in SCENES.items():
     out.save(OUT / f'{name}.webp', 'WEBP', quality=88, method=6)
     print(f"'{name}': ({out.width}, {out.height}),", (OUT / f'{name}.webp').stat().st_size // 1024, 'KB')
 
-for name, (file, tint) in MEDALS.items():
+for name, (file, hue) in MEDALS.items():
+    tint = HUE_TINT[hue]
     im = Image.open(SRC / file).convert('RGB')
     sq = im.crop((0, 0, im.width, im.width))
     px = np.asarray(sq).astype(np.float32)

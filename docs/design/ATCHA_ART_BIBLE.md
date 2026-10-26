@@ -100,9 +100,27 @@ founders' pet names for them; they are never spelled out in the UI.
 - Where Atcha shows the couple's real photographs, the pair steps back: no
   puppets beside real faces.
 - Shipped set (`assets/atcha/cast/`): `pair_stand`, `pair_share`, `pair_frame`,
-  `pair_play` (cut-outs) and six topic medallions `medal_*` (a morning coffee, a
-  candle, a die, a rose, a heart, two felt speech bubbles), built by
-  `tool/v109/art/build_pair.py`. Widgets: `PairArt`, `CategoryMedal`.
+  `pair_play` (cut-outs) and 30 round medallions `medal_*`, built by
+  `tool/v109/art/build_pair.py`. Widgets: `PairArt`, `TopicMedal`, `LinkMedal`,
+  `CategoryMedal`.
+  - **26 topic medallions**, one per content pack, named after the pack id
+    (`gunluk`, `derin`, `eglenceli`, `flortoz`, `romantik`, `iletisim`, `anilar`,
+    `birlikte_yasam`, `sosyal_hayat`, `uzak_mesafe`, `gelecek`, `para`, `aile`,
+    `kariyer`, `evlilik`, `kiskanclik`, `kayin_aile`, `sinirlar`, `bizim_evde`,
+    `dugun_nisan`, `gelenek_degerler`, `para_hayat`, `onarim_baglanma`,
+    `takdir_minnet`, `iyi_haber`, `yakinlik`). Each holds one prop that says the
+    topic (a camera, a house key, shared headphones, a map and compass, a piggy
+    bank, a felt family tree, a mended heart, baklava…), on a ground tinted to the
+    topic's hue. The hue table is in `build_pair.py` and, mirrored, in
+    `_topicMedals` (`lib/design/art/pair.dart`); keep them equal.
+  - **4 link medallions**: `kapsul` (time capsule), `takvim` (calendar, a
+    stitched heart on one day, no numerals), `plus` (a felt star), `bildirim` (a
+    brass bell and a sealed letter). They head the Biz link rows, the Keşfet
+    capsule row and the notification screen.
+  - A pack the server adds later takes one of the six originals by a stable hash
+    of its id until it gets its own medallion.
+- On Geçmiş the pair appears only **after** the last photograph (the "add a
+  memory" card that closes a full gallery), never beside one.
 
 ### 2.6 What the characters must never be
 
@@ -258,6 +276,26 @@ bracketed parts. Never write an unrelated prompt for a single asset.
 > A perfectly flat, plain [light warm grey `#D9D4D0`] background, nothing else:
 > no floor, no horizon, no props, no text, no vignette, no hard cast shadow
 > (a very soft short contact shadow only).
+
+### 11.1b Keeping Hilo and Selo themselves (lessons from build 36)
+
+- Generate in **one conversation** and ask for each new picture "in exactly the
+  same style as the earlier portraits". Describe the anchor portrait by what is in
+  it (for example "the portrait with the film camera and the instant photo");
+  "the first portrait" is ambiguous in a long chat.
+- Gemini drifts when each picture is built from the one before it: skin goes
+  speckled, Selo's knitted brown hair turns into glossy black curls, a bow tie or
+  an apron from one picture appears in the next. Re-state the identity
+  every time (Selo: dark brown knitted-yarn curly crop made of visible yarn loops,
+  small moustache and goatee, half-lidded relaxed eyes, navy knitted polo. Hilo:
+  long curly caramel yarn hair with cream strands, freckles, a small gold hoop,
+  plum camisole under a cream cardigan) and reject any picture that drifts.
+- A fresh chat with only a text description gives different faces (dot eyes,
+  smoother cartoon skin): never use one for the pair.
+- Uploading reference files from this machine to the page was blocked, so
+  consistency rests on the single long conversation. Of the 35 medallion
+  pictures generated for build 36, 24 shipped (20 topics, 4 links); the rest were
+  rejected for noise, drift or a wrong prop.
 
 ### 11.2 NEGATIVE PROMPT / STYLE EXCLUSIONS
 

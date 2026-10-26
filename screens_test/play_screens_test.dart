@@ -91,6 +91,16 @@ void main() {
     );
 
     shot(
+      'game_predict_topics',
+      note: 'Game detail with the topic choice open: medallions, one chosen.',
+      world: couple,
+      at: Routes.game('predict'),
+      act: (s) => s.tapText(s.t.gameThemeOptional),
+      devices: {'iphone15'},
+      fullPage: true,
+    );
+
+    shot(
       'game_predict_premium',
       note: 'Game detail for a premium couple.',
       world: premium,
@@ -105,7 +115,7 @@ void main() {
           BackendCode.freeLimitReached,
         ),
       at: Routes.game('predict'),
-      act: (s) => s.tapText(s.t.gameStart),
+      act: (s) => s.tapText(s.t.gameStartMixed),
     );
 
     shot(

@@ -134,7 +134,10 @@ class GuidesScreen extends ConsumerWidget {
                       top: atchaSectionGap,
                       bottom: AtchaSpace.sm,
                     ),
-                    child: SectionHeader(title: guideCategoryLabel(l10n, c)),
+                    child: SectionHeader(
+                      hue: AtchaHue.journey,
+                      title: guideCategoryLabel(l10n, c),
+                    ),
                   ),
                   final List<GuideSummary> row => Padding(
                     padding: const EdgeInsets.only(bottom: AtchaSpace.xs),

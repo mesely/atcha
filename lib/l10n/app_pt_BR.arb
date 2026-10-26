@@ -6,5 +6,9 @@
   "weeklyInsightPlay": "{games, plural, one{Nesta semana vocês jogaram 1 jogo juntos.} other{Nesta semana vocês jogaram {games} jogos juntos.}}",
   "usCalendarDetail": "O ritmo de vocês, datas importantes e planos",
   "discussNewMessages": "Mensagens novas",
-  "discussJumpLatest": "Ir para a mensagem mais recente"
+  "discussJumpLatest": "Ir para a mensagem mais recente",
+  "exploreQuickSubtitle": "Cinco perguntas, poucos minutos.",
+  "exploreDeepSubtitle": "Para uma noite ou um fim de semana.",
+  "exploreCapsuleBody": "Uma carta para o futuro de vocês.",
+  "exploreAskBody": "Abre quando os dois responderem."
 }

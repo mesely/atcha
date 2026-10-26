@@ -23,7 +23,6 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
-import '../../together/presentation/tonight.dart';
 import '../../together/presentation/us_strip.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
@@ -417,10 +416,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final skip = questionFresh
         ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
         : null;
-    final openTopics = [
-      for (final t in payload.talkTopics)
-        if (t.open) t,
-    ];
     final deep = _deepTime(context, session, allDone);
     final status = steps == null
         ? null
@@ -467,9 +462,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (allDone) ...[
         TodayClosureCard(
           onOpenConversation: () => unawaited(_openBestThread(payload)),
-          tonight: _bestThread(payload) == null
-              ? null
-              : TalkTopicAction(activityId: _bestThread(payload)!),
         ),
         const SizedBox(height: AtchaSpace.lg),
       ],
@@ -484,10 +476,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (_showRhythm && !allDone && session?.isConnected == true) ...[
         const SizedBox(height: AtchaSpace.lg),
         const TodayRhythmFooter(),
-      ],
-      if (openTopics.isNotEmpty) ...[
-        const SizedBox(height: AtchaSpace.lg),
-        TonightCard(topics: openTopics),
       ],
       if (deep != null) ...[const SizedBox(height: AtchaSpace.lg), deep],
       if (payload.access?.freePlan ?? false) ...[

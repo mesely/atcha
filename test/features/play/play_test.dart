@@ -3,6 +3,7 @@ import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/play/presentation/hub/play_visuals.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -228,7 +229,7 @@ void main() {
       );
       await openThemes(tester);
       expect(find.text('Para'), findsOneWidget);
-      expect(find.text('Atcha+ ile açılır'), findsNWidgets(2));
+      expect(find.byType(LockDot), findsNWidgets(2));
     });
 
     testWidgets('without a partner the action is the invite', (tester) async {

@@ -107,7 +107,7 @@ void main() {
         for (var i = 0; i < 5; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        expect(find.byType(TopicArt), findsNWidgets(3));
+        expect(find.byType(TopicMedal), findsNWidgets(3));
         await capture(tester, 'topics-${theme.name}');
         final guides = GuideCatalog.fromJson({
           'guides': [

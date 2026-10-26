@@ -325,7 +325,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         children: [
           if (planned.isNotEmpty) ...[
             const SizedBox(height: AtchaSpace.xl),
-            SectionHeader(title: l10n.planShelfTitle),
+            SectionHeader(hue: AtchaHue.shared, title: l10n.planShelfTitle),
             const SizedBox(height: AtchaSpace.md),
             _BleedShelf(
               height: 112 + 60 * growth,
@@ -351,6 +351,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           if (savedIdeas.isNotEmpty) ...[
             const SizedBox(height: atchaSectionGap),
             SectionHeader(
+              hue: AtchaHue.shared,
               title: l10n.ideasSavedShelf,
               actionLabel: l10n.commonSeeAll,
               onAction: () => setState(() => _view = _View.saved),
@@ -361,6 +362,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           if (short.length >= 3) ...[
             const SizedBox(height: atchaSectionGap),
             SectionHeader(
+              hue: AtchaHue.shared,
               title: l10n.ideasShortShelf,
               subtitle: l10n.ideasShortShelfSubtitle,
             ),
@@ -369,6 +371,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           ],
           const SizedBox(height: atchaSectionGap),
           SectionHeader(
+            hue: AtchaHue.shared,
             title: l10n.ideasAllTitle,
             subtitle: l10n.ideasResultCount(data.ideas.length),
           ),

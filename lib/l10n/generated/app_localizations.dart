@@ -8883,7 +8883,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreQuickSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Beş soru, birkaç dakika. Sonunda cevaplarınız yan yana.'**
+  /// **'Beş soru, birkaç dakika.'**
   String get exploreQuickSubtitle;
 
   /// No description provided for @exploreAllGames.
@@ -8907,7 +8907,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreDeepSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Haftanın oyunu, yolculuklar, buluşma fikirleri ve geleceğe bir mektup.'**
+  /// **'Bir akşam ya da bir hafta sonu için.'**
   String get exploreDeepSubtitle;
 
   /// No description provided for @exploreCapsuleTitle.
@@ -8919,7 +8919,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreCapsuleBody.
   ///
   /// In tr, this message translates to:
-  /// **'Geleceğinize bir mektup; gün gelince birlikte açılır.'**
+  /// **'Geleceğinize bir mektup.'**
   String get exploreCapsuleBody;
 
   /// No description provided for @exploreAskTitle.
@@ -8931,7 +8931,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreAskBody.
   ///
   /// In tr, this message translates to:
-  /// **'Aklındaki soruyu yaz; ikiniz de cevaplayınca birlikte açılır.'**
+  /// **'İkiniz de cevaplayınca açılır.'**
   String get exploreAskBody;
 
   /// No description provided for @konusTurnTitle.

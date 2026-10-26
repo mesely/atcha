@@ -15,6 +15,7 @@ import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
+import 'hub/play_visuals.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
@@ -161,8 +162,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
     return AtchaPage(
       notice: failure?.message(l10n),
-      backdrop: AtchaBackdropVariant.stage,
-      backdropTint: world.ink,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -235,7 +234,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           child: Text(
             localized(context, game.title),
             textAlign: TextAlign.center,
-            style: type.title1.copyWith(color: colors.textPrimary),
+            style: type.pageTitle.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
@@ -265,21 +264,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             const SizedBox(height: AtchaSpace.md),
             LayoutBuilder(
               builder: (context, c) {
-                final columns = c.maxWidth >= 520 ? 3 : 2;
-                final width =
-                    (c.maxWidth - AtchaSpace.md * (columns - 1)) / columns;
+                final columns = c.maxWidth >= 520 ? 4 : 3;
+                const gap = AtchaSpace.md;
+                final width = (c.maxWidth - gap * (columns - 1)) / columns;
                 return Wrap(
-                  spacing: AtchaSpace.md,
-                  runSpacing: AtchaSpace.md,
+                  spacing: gap,
+                  runSpacing: AtchaSpace.lg,
                   children: [
                     if (open.length > 1)
                       SizedBox(
                         width: width,
                         child: _PackTile(
                           title: l10n.gamePackMixed,
-                          detail: l10n.gamePackMixedShort,
                           selected: selected == null,
-                          ink: world.ink,
                           onPressed: () => setState(() => _pack = null),
                         ),
                       ),
@@ -288,10 +285,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         width: width,
                         child: _PackTile(
                           title: localized(context, pack.title),
-                          detail: pack.locked ? l10n.gamePackLockedHint : '',
                           topicId: pack.id,
                           locked: pack.locked,
-                          ink: world.ink,
                           selected:
                               !pack.locked &&
                               (selected == pack.id ||
@@ -385,10 +380,10 @@ class _HowItWorks extends StatelessWidget {
       caption: l10n.introStepReveal,
     );
     final steps = [you, partner, reveal];
+    // How Alike Are We? already says it in its own line above.
     final tip = switch (look.grammar) {
-      RoundGrammar.predict ||
-      RoundGrammar.scenario ||
-      RoundGrammar.guess => l10n.introSideBySide,
+      RoundGrammar.predict => null,
+      RoundGrammar.scenario || RoundGrammar.guess => l10n.introSideBySide,
       RoundGrammar.wouldYouRather => l10n.introSecret,
       RoundGrammar.thisOrThat => l10n.introTot1,
       RoundGrammar.whoMore => l10n.introWho2,
@@ -398,7 +393,7 @@ class _HowItWorks extends StatelessWidget {
     return Semantics(
       container: true,
       label:
-          '${l10n.introHowTitle}. ${steps.map((s) => s.caption).join(', ')}. $tip',
+          '${l10n.introHowTitle}. ${steps.map((s) => s.caption).join(', ')}.${tip == null ? '' : ' $tip'}',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -420,12 +415,14 @@ class _HowItWorks extends StatelessWidget {
               ],
             ],
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            tip,
-            textAlign: TextAlign.center,
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
+          if (tip != null) ...[
+            const SizedBox(height: AtchaSpace.lg),
+            Text(
+              tip,
+              textAlign: TextAlign.center,
+              style: type.subhead.copyWith(color: colors.textSecondary),
+            ),
+          ],
         ],
       ),
     );
@@ -482,163 +479,139 @@ class _MiniCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final mine = role == AvatarRole.you;
-    return Transform.rotate(
-      angle: mine ? -0.06 : 0.06,
-      child: Container(
-        width: 64,
-        height: 84,
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.smAll,
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: mine
-                ? [colors.paperHighlight, colors.paper]
-                : [colors.roseLight, colors.roseFill],
-          ),
-          boxShadow: colors.paperShadow,
-        ),
-        child: HeroScope(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SessionAvatar(initial: name, role: role, size: 30),
-              const SizedBox(height: AtchaSpace.sm),
-              Icon(
-                glyph,
-                size: AtchaIcons.sizeSmall,
-                color: mine ? colors.onPaperTertiary : colors.wine700,
-              ),
-            ],
-          ),
+    return Container(
+      width: 64,
+      height: 84,
+      decoration: BoxDecoration(
+        borderRadius: AtchaRadius.smAll,
+        color: mine ? colors.paper : colors.roseFill,
+      ),
+      child: HeroScope(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SessionAvatar(initial: name, role: role, size: 30),
+            const SizedBox(height: AtchaSpace.sm),
+            Icon(
+              glyph,
+              size: AtchaIcons.sizeSmall,
+              color: mine ? colors.onPaperTertiary : colors.wine700,
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// A topic: its object, its name and size. Chosen it turns to paper; a
-/// premium topic a free couple can see stays visible with a quiet lock and
-/// leads to the paywall, never to a dead end.
+/// A topic to play: the pair's medallion in the topic's hue and its name.
+/// Chosen it wears a solid ring and a check; a premium topic a free couple
+/// can see stays visible with a quiet lock and leads to the paywall, never
+/// to a dead end. "Karışık" is a plain disc with a shuffle mark.
 class _PackTile extends StatelessWidget {
   const _PackTile({
     required this.title,
-    required this.detail,
     required this.selected,
-    required this.ink,
     required this.onPressed,
     this.topicId,
     this.locked = false,
   });
 
   final String title;
-  final String detail;
   final bool selected;
-  final Color ink;
   final VoidCallback onPressed;
   final String? topicId;
   final bool locked;
+
+  static const _medal = 72.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final type = context.type;
     final motion = context.motion;
+    final mixed = topicId == null;
+    final tone = colors.hue(AtchaHue.play);
     return AtchaPressable(
       onPressed: onPressed,
       selected: locked ? null : selected,
       inMutuallyExclusiveGroup: !locked,
       selectionHaptic: !locked,
-      semanticLabel: '$title. $detail',
+      semanticLabel: locked
+          ? '$title. ${context.l10n.gamePackLockedHint}'
+          : title,
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => AnimatedContainer(
-        duration: motion.slow,
-        curve: motion.snapCurve,
-        constraints: const BoxConstraints(minHeight: 148),
-        padding: const EdgeInsets.all(AtchaSpace.lg),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: selected
-              ? LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [colors.paperHighlight, colors.paper],
-                )
-              : null,
-          color: selected
-              ? null
-              : colors.textPrimary.withValues(
-                  alpha: state.highlighted ? 0.09 : 0.05,
-                ),
-          border: Border.all(
-            color: selected ? colors.paperBorder : colors.borderSubtle,
-          ),
-          boxShadow: selected ? colors.paperShadow : null,
-        ),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Opacity(
-              opacity: 1,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (topicId != null)
-                    TopicArt(topicId!, width: 64, maxHeight: 52)
-                  else
-                    SizedBox(
-                      height: 52,
-                      child: Icon(
-                        AtchaIcons.shuffle,
-                        size: AtchaIcons.sizeFeature,
-                        color: selected ? colors.wine700 : ink,
-                      ),
-                    ),
-                  const SizedBox(height: AtchaSpace.lg),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.bodyStrong.copyWith(
-                      color: selected ? colors.onPaper : colors.textPrimary,
-                    ),
-                  ),
-                  Text(
-                    detail,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.caption.copyWith(
+      pressScale: motion.pressScaleSubtle,
+      builder: (context, state) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              if (mixed)
+                AnimatedContainer(
+                  duration: motion.fast,
+                  curve: motion.curve,
+                  width: _medal,
+                  height: _medal,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: tone.tint,
+                    border: Border.all(
                       color: selected
-                          ? colors.onPaperSecondary
-                          : colors.textTertiary,
+                          ? tone.ink
+                          : tone.ink.withValues(alpha: 0.6),
+                      width: selected ? 3 : 1.5,
                     ),
                   ),
-                ],
-              ),
-            ),
-            Positioned(
-              top: 0,
-              right: 0,
-              child: locked
-                  ? Icon(
-                      AtchaIcons.lock,
-                      size: AtchaIcons.sizeSmall,
-                      color: colors.champagne,
-                    )
-                  : AnimatedScale(
-                      duration: motion.slow,
-                      curve: motion.snapCurve,
-                      scale: selected ? 1 : 0,
+                  child: Icon(
+                    AtchaIcons.shuffle,
+                    size: AtchaIcons.sizeFeature,
+                    color: tone.ink,
+                  ),
+                )
+              else
+                TopicMedal(topicId!, size: _medal, selected: selected),
+              if (locked)
+                const Positioned(right: -2, top: -2, child: LockDot())
+              else
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: AnimatedScale(
+                    duration: motion.slow,
+                    curve: motion.snapCurve,
+                    scale: selected ? 1 : 0,
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.selectedFill,
+                      ),
                       child: Icon(
                         AtchaIcons.checkFill,
-                        size: AtchaIcons.size,
-                        color: colors.wine700,
+                        size: 14,
+                        color: colors.onSelected,
                       ),
                     ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: type.footnote.copyWith(
+              color: locked ? colors.textSecondary : colors.textPrimary,
+              fontWeight: FontWeight.w600,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
