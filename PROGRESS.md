@@ -3077,3 +3077,21 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Bond stages are five stars (a topic you have begun has one) on the Keşfet cover, the card, the topic page and
   the full topics page, where the topics are sorted by stars (stage, then questions answered together).
 - iOS build 41 on the iPhone 12 only; no APK until the user locks 1.0.9.
+
+## 1.1.0 (42): the Atölye release (2026-10-27)
+
+- Implements the approved 1.1 design board with the manager overrides. Full account:
+  `docs/release-1.1/ATCHA_1.1_IMPLEMENTATION_REPORT.md`; per-item status in
+  `docs/release-1.1/ATCHA_1.1_CHANGE_INVENTORY.md`.
+- Turkish only in the UI (other locales shelved on disk). KADES, crisis cards, "Hızlı çık", "Tahmin Et" and the mood
+  UI are gone; history is preserved.
+- Today: one accumulating progress rail for the day's three activities, an intimacy activity every day, topic labels.
+  Keşfet: shape system, balanced grids, Journey cards with fixed duration and step slots, "Neden bu?". Konuş: time
+  top-right, topic-first "21.00'da konuşalım mı?", chat on the result, grouped reactions, opens on the newest message.
+  Bu Ay Biz (last five days of the month), Hatıralarımız, postcards.
+- Design system: hue-coded nav shelf with a raised paper tab, `BalancedGrid`, `IllustratedPanel`, `ProgressRailCell`,
+  `EditorialTile`, motion classes (`docs/design/ATCHA_MOTION.md`), 91 cast assets.
+- Six migrations (`20261028001000`–`004000`), applied to production on 2026-10-27 after a dry run; PGlite verifiers
+  for all of them are in CI.
+- iPhone 12 profile run: scrolling 0–2 slow frames per 250–400; tab switching 8 of 491 (new). iOS build 42 installed
+  on the iPhone 12; signed APK `Atcha-HS-1.1.0.apk` (versionCode 42).

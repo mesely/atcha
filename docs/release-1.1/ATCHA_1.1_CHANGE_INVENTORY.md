@@ -1,8 +1,42 @@
-# ATCHA 1.1 — Değişecek ve eklenecek her şeyin listesi (CONCEPT — NOT IMPLEMENTED)
+# ATCHA 1.1 — Değişecek ve eklenecek her şeyin listesi (1.1.0 build 42: uygulandı, durum aşağıda)
 
-**Durum:** Yalnızca tasarım ve belge. Uygulama koduna, Flutter dosyalarına, migration'lara veya canlı veriye dokunulmadı. Sahibin onayı gelmeden hiçbir madde uygulanmaz.
+**Durum:** Bu belge planlama aşamasında yazıldı; aşağıdaki bölüm **uygulama durumunu** (DONE / PARTIAL / DEFERRED / REJECTED) gösterir, geri kalan metin planın aslıdır. Ayrıntı: [`ATCHA_1.1_IMPLEMENTATION_REPORT.md`](ATCHA_1.1_IMPLEMENTATION_REPORT.md).
 **Kaynak:** [`design-v2/ATCHA_1.1_DESIGN_BOARD.html`](design-v2/ATCHA_1.1_DESIGN_BOARD.html) (tahta) · [`ATCHA_1.1_ASSET_SYSTEM.md`](ATCHA_1.1_ASSET_SYSTEM.md) (varlık sistemi ve üretim tarifi) · [`ATCHA_1.1_DEEP_RESEARCH.md`](ATCHA_1.1_DEEP_RESEARCH.md) §0 (sahip kararları).
 **Okuma notu:** Dosya yolları 26 Ekim 2026'daki `claude/atcha-1.0.8` dalından okunarak yazıldı (salt-okunur). Efor etiketleri S ≈ 1–2 gün, M ≈ 3–6 gün, L ≈ 1–2 hafta, XL ≈ 2+ hafta, tek geliştirici varsayımıyla ve kaba tahmindir.
+
+---
+
+## Uygulama durumu (1.1.0, build 42)
+
+DONE = uygulandı ve test edildi · PARTIAL = bir kısmı uygulandı · DEFERRED = bilinçli olarak sonraya · REJECTED = ürün kararıyla çıkarıldı.
+
+| Madde | Durum | Not |
+|---|---|---|
+| §1.1 KADES | REJECTED (kaldırıldı) | Metin, anahtarlar ve test kaldırıldı. |
+| §1.2 Kriz kaynak kartları | REJECTED (kaldırıldı) | `helplines.dart` silindi; Destek ve güvenlik: rapor, yasal onay, bağlantıyı kaldır kaldı. |
+| §1.3 A4 · §1.4 A5 | REJECTED | Hiç yapılmadı. |
+| §1.5 Emir kipi yok | DONE | Yeni metinler davet dilinde; Tahmin Et'e ait metinler çıktı. |
+| §1.6 "Hızlı çık" | REJECTED (kaldırıldı) | Settings'ten de çıktı. |
+| §2 Atölye tasarım sistemi | PARTIAL | Hue'lu nav rafı + kâğıt sekme, `BalancedGrid`, `IllustratedPanel`, `ProgressRail`, `EditorialTile`, hareket sınıfları. `AtTape`/`AtFelt`/`AtStage`/`AtPeek` bileşenleri ayrı sınıflar olarak yapılmadı; kâğıt, hue ve sahne işlevleri mevcut `PaperCard`/`LoveScene`/`PairBust` üzerinden karşılandı. |
+| §2 Hareket | DONE (tasarım + çekirdek anlar) | `docs/design/ATCHA_MOTION.md`; süre/eğri sınıfları, azaltılmış hareket, ilerleme çizgisi, mühür, tepki, gönderim, okundu, sekme geçişi. |
+| §3 İkonlar | DEFERRED | Phosphor/Material hâlâ aktif; tam özgün set yapılmadı. |
+| §4 Nesneler | DEFERRED | Fluent nesne PNG'leri hâlâ aktif (lisans girdisi duruyor). |
+| §5 Karakter varlıkları | DONE | 34 sahne, 12 mimik, 4 büst, 39 madalyon, 4 avatar; hepsi uygulamaya bağlı; `dokunus` konusu şimdilik `yakinlik` madalyonunu paylaşıyor (PARTIAL ayrıntı). |
+| §6 Bugün | DONE | Üç etkinlik ilerleme rayı, günün yakınlık etkinliği, ruh hâli UI'dan çıktı, konu etiketleri, "Bu Ay Biz" satırı. |
+| §6 Cevap yazma / sonuç | DONE | Sonuçta yüz çifti, sohbet doğrudan sonuçta, bağlama bağlı mesaj. |
+| §6 Keşfet / Konu / Yolculuklar | DONE | Şekil sistemi (madalyon / editoryal dikdörtgen / sahne kartı), sabit süre+adım alanları, "Neden bu?". Süre çipleri DEFERRED. |
+| §6 Oyun sonucu | PARTIAL | Haftalık ve düello sonuçlarında sohbet yok. |
+| §6 Konuş / sohbet | DONE | Zaman sağ üstte, konu-öncelikli konuşma, sohbet balonları, tepkiler, en yeniye açılış, "en yeniye git". |
+| §6 Geçmiş | DONE | Düzen onaylı olduğu için değişmedi. |
+| §6 Biz | DONE | Aylık kart, Hatıralarımız, haftalık sayılar (yüzde yok). |
+| §6 Ayarlar | DONE | Dil satırı kaldırıldı (yalnız Türkçe), güvenlik ekranı sadeleşti. |
+| §6 Başlangıç | PARTIAL | Yeni çift sanatı geldi; ekran düzenleri yeniden çizilmedi. |
+| §8 A1 Bu Ay Biz | DONE | 37 maddelik havuz, 5 RPC-only tablo, kapalı zarf, karşılıklı açılım, "Yaptık" bağımsız. Rakip ilerlemesi 20 sn'lik yoklama (gerçek zamanlı değil). |
+| §8 A2 Kartpostal / Kartpostallarımız | DONE | Hatıralarımız ekranı, yıl ekranında kartlar. Yıl kitabı baskı/dışa aktarma DEFERRED. |
+| §8 A3 Küçük jest | DEFERRED | Yönetici kararı: körü körüne uygulanmayacak. |
+| §8 Neden bu? | DONE | Seçici (Keşfet "Sıradaki adım" kartı). |
+| Tahmin Et (ortağın cevabını tahmin) | REJECTED (kaldırıldı) | Geçmiş okunur kalır; sunucu yeni tahmin kaydetmez. |
+| Dil | DONE | Yalnız Türkçe görünür; diğer diller diskte, mimari korundu. |
 
 ---
 

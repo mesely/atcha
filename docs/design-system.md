@@ -552,3 +552,14 @@ Accepted diffs are listed in the commit message by golden name.
 `fix_names.py` (clean name tables), `make_grain.py` (the tileable grain),
 `gen_icons.py` (generates `icons.dart`; run `dart format` after), `contrast.py` (prints the
 contrast table).
+
+## 1.1 additions
+
+* **Nav shelf** (`AtchaNavBar`): a solid strip in the theme's mid tone with a hairline and a faint dashed stitch (no blur: a backdrop filter under a scrolling page costs a GPU pass per frame); the chosen tab is a **piece of paper that rises 10 pt above the shelf** with the section's hue as a soft blob behind its glyph (`AtchaNavDestination.hue`: Bugün daily, Keşfet play, Konuş talk, Geçmiş memories, Biz shared). The tab you switch to arrives with a fade and an 8 pt rise (`TabStack`, `lib/app/tab_stack.dart`).
+* **`IllustratedPanel`**: a card where art and text never overlap — art region, text-safe region, CTA-safe region; art yields (shrinks, stacks above, or hides) when the text would get less than its minimum width.
+* **`BalancedGrid`**: no accidental half-empty rows (three options → 2 + a full-width third; five → 2 + 2 + 1 full-width); optional even rows.
+* **`ProgressRailCell` / `RailState`**: a vertical progress rail whose line accumulates (upcoming → current → mine → both) beside Today's activities and the monthly review path; no ticks, no confetti, reduced-motion aware.
+* **`EditorialTile` + `AtchaShape`** (Keşfet): primary category = medallion, content collection = editorial rectangle, deep experience = paper scene card.
+* **Motion classes** (`AtchaMotion`): `durationInstant/Small/Standard/Major`, `curveFunctional/Expressive/Shared`; see `docs/design/ATCHA_MOTION.md`.
+* **Pair art:** `AtchaLove` (34 scenes), `TopicMedal` (39 round medallions with their own rim), `PairFace`, `PairBust`, `PairChip`.
+* **Turkish only:** `lib/l10n/locale_registry.dart` exposes `tr` (`atchaLocales`); the other languages stay written (`shelvedAtchaLocales`) and return by moving a row.

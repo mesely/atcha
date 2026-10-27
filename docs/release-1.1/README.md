@@ -1,6 +1,6 @@
 # Atcha 1.1 — research phase (documentation only)
 
-**Status: research and planning. Nothing here is implemented, deployed or wired into the app.** Implementation waits for product-manager review.
+**Status: implemented in 1.1.0 (build 42).** This folder started as the research and planning set; the implementation, its status per item and the measured results are in [`ATCHA_1.1_IMPLEMENTATION_REPORT.md`](ATCHA_1.1_IMPLEMENTATION_REPORT.md) and [`ATCHA_1.1_CHANGE_INVENTORY.md`](ATCHA_1.1_CHANGE_INVENTORY.md). The documents below are the plan as approved.
 
 Date: 26 October 2026 · Repository at the time: branch `claude/atcha-1.0.8`, HEAD `8d30c13` (build 1.0.9+41).
 
