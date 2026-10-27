@@ -3112,4 +3112,6 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Checks: `dart analyze` clean; 1823 tests green on Linux with `ATCHA_GOLDENS=skip`. The goldens in `test/**/goldens`
   are rendered on the Mac (they cannot be compared on Linux: fonts and rasterizer), so they have to be
   regenerated there once (`flutter test --update-goldens`) before a Mac run compares them.
-- Not done here: the iPhone install of build 43 (it needs the Mac), no APK.
+- Not done here: the iPhone install of build 43 (it needs the Mac), no APK. `tool/v111/mac_ship.sh` does the Mac
+  half in one go: analyze, release build, wireless `devicectl` install over the phone's copy, open, then the whole
+  suite with the goldens regenerated.
