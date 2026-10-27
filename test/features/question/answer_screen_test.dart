@@ -520,6 +520,10 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
+    // With no keyboard up the button waits under the paper (the board's
+    // order); at 2x it is below the fold, so scroll to it first.
+    await tester.ensureVisible(find.text('Gönder'));
+    await tester.pump();
     await tester.tap(find.text('Gönder'));
     await tester.pump();
     expect(tester.takeException(), isNull);

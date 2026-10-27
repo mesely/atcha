@@ -524,7 +524,7 @@ void main() {
       );
       expect(find.text(trUpper('Ortak şampiyonunuz')), findsOneWidget);
       expect(
-        find.descendant(of: card, matching: find.byType(Avatar)),
+        find.descendant(of: card, matching: find.byType(AtFace)),
         findsNWidgets(2),
       );
       expect(

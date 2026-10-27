@@ -179,11 +179,21 @@ void main() {
         (e.widget as FamilyRow).game.id,
     ];
 
+    /// The minutes of every row built now, by game id. Read before a chip
+    /// moves the rows: a row that moves far down leaves the built window.
+    Map<String, int> minutes(WidgetTester tester) => {
+      for (final e in find.byType(FamilyRow).evaluate())
+        (e.widget as FamilyRow).game.id: gameFamilyMinutes(
+          (e.widget as FamilyRow).game,
+        ),
+    };
+
     testWidgets('ten minutes is the default, and a chip reorders the games', (
       tester,
     ) async {
       await pump(tester);
       final ten = rows(tester);
+      final tenMinutes = minutes(tester);
       expect(ten, isNotEmpty);
 
       await tester.tap(find.byKey(const ValueKey('explore-time-quick')));
@@ -193,8 +203,8 @@ void main() {
       // Two minutes is not ten: the shortest round leads.
       expect(two.first, isNot(ten.first));
       expect(
-        minutesOf(tester, two.first),
-        lessThanOrEqualTo(minutesOf(tester, ten.first)),
+        minutes(tester)[two.first],
+        lessThanOrEqualTo(tenMinutes[ten.first]!),
       );
 
       // The choice is kept while the app is open.
@@ -203,12 +213,4 @@ void main() {
       expect(rows(tester), isNotEmpty);
     });
   });
-}
-
-/// The minutes of the row of [gameId] on screen.
-int minutesOf(WidgetTester tester, String gameId) {
-  final row = tester
-      .widgetList<FamilyRow>(find.byType(FamilyRow))
-      .firstWhere((r) => r.game.id == gameId);
-  return gameFamilyMinutes(row.game);
 }

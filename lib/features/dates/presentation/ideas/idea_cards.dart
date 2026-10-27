@@ -172,16 +172,18 @@ class IdeaTile extends StatelessWidget {
     final at = context.at;
     final title = localized(context, idea.title);
     final meta = ideaMetaLine(context, idea);
-    return AtchaPressable(
-      onPressed: onOpen,
-      semanticLabel: [title, meta].join(', '),
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(22),
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Column(
+    // The save button is a sibling of the card, not inside it: a card that
+    // hides its children from a screen reader would hide the button too.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        AtchaPressable(
+          onPressed: onOpen,
+          semanticLabel: [title, meta].join(', '),
+          excludeChildSemantics: true,
+          borderRadius: BorderRadius.circular(22),
+          pressScale: context.motion.pressScaleSubtle,
+          builder: (context, state) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -206,18 +208,17 @@ class IdeaTile extends StatelessWidget {
               ),
             ],
           ),
-          // The save button is its own target on top of the plate.
-          Positioned(
-            top: 0,
-            right: 0,
-            child: IdeaSaveButton(
-              saved: saved,
-              title: title,
-              onPressed: onToggle,
-            ),
+        ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: IdeaSaveButton(
+            saved: saved,
+            title: title,
+            onPressed: onToggle,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -243,16 +244,16 @@ class IdeaFeatureCard extends StatelessWidget {
     final at = context.at;
     final title = localized(context, idea.title);
     final (_, hue) = ideaLook(idea.id, idea.art);
-    return AtchaPressable(
-      onPressed: onOpen,
-      semanticLabel: '${l10n.ideasFeaturedEyebrow}. $title',
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(22),
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Column(
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        AtchaPressable(
+          onPressed: onOpen,
+          semanticLabel: '${l10n.ideasFeaturedEyebrow}. $title',
+          excludeChildSemantics: true,
+          borderRadius: BorderRadius.circular(22),
+          pressScale: context.motion.pressScaleSubtle,
+          builder: (context, state) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               IdeaPlate(idea: idea, height: 176, objectSize: 116),
@@ -289,17 +290,17 @@ class IdeaFeatureCard extends StatelessWidget {
               ),
             ],
           ),
-          Positioned(
-            top: 2,
-            right: 2,
-            child: IdeaSaveButton(
-              saved: saved,
-              title: title,
-              onPressed: onToggle,
-            ),
+        ),
+        Positioned(
+          top: 2,
+          right: 2,
+          child: IdeaSaveButton(
+            saved: saved,
+            title: title,
+            onPressed: onToggle,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

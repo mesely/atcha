@@ -139,10 +139,51 @@ void main() {
                 // The brand pair is built by tool/v109/art/build_pair.py.
                 .where((p) => !p.startsWith('assets/atcha/cast/'))
                 .where((p) => !p.startsWith('assets/atcha/avatars/'))
+                // The Atölye icons and paper-cut objects are exported by
+                // tool/v111/export_atolye_assets.py; the next test holds them.
+                .where((p) => !p.startsWith('assets/atcha/icons/'))
+                .where((p) => !p.startsWith('assets/atcha/objects/'))
                 .toSet()
           : <String>{};
       expect(onDisk, atchaArtworkSizes.keys.toSet());
     });
+
+    test(
+      'the Atölye icons and objects on disk are the ones the code names',
+      () {
+        List<String> names(String dir) =>
+            Directory(dir)
+                .listSync()
+                .whereType<File>()
+                .map((f) => f.uri.pathSegments.last)
+                .toList();
+        final source = File('lib/design/atolye/at_icon.dart')
+            .readAsStringSync();
+        final named = RegExp(r"static const String \w+ = '([a-z_]+)';")
+            .allMatches(source)
+            .map((m) => '${m[1]}.svg')
+            .toSet();
+        // `blob_*` are the tab shapes AtIcon lays behind an icon.
+        final icons = names('assets/atcha/icons')
+            .where((n) => !n.startsWith('blob_'))
+            .toSet();
+        expect(
+          icons,
+          named,
+          reason: 'an icon file with no name, or the reverse',
+        );
+        expect(
+          names('assets/atcha/icons')
+              .where((n) => n.startsWith('blob_'))
+              .length,
+          5,
+        );
+        expect(names('assets/atcha/objects').toSet(), {
+          for (final n in AtObjects.names)
+            for (final h in AtHue.values) '${n}_${h.name}.webp',
+        });
+      },
+    );
 
     test('red and sun twins are built together and share a shape', () {
       for (final a in AtchaArtwork.values) {

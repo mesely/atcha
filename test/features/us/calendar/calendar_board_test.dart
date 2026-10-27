@@ -50,8 +50,7 @@ CoupleCalendar _fixture(CalendarRequest q) => CoupleCalendar({
 void main() {
   installTolerantGoldenComparator();
   for (final variant in AtchaThemeVariant.values) {
-    testWidgets('calendar board, ${variant.name}', (tester) async {
-      addTearDown(() => debugDisableShadows = true);
+    testGolden('calendar board, ${variant.name}', (tester) async {
       await pumpScreen(
         tester,
         ProviderScope(

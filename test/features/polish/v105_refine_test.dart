@@ -423,7 +423,7 @@ void main() {
       );
       await settle(tester);
       for (final key in ['ask-avatar-me', 'ask-avatar-partner']) {
-        final avatar = tester.widget<Avatar>(find.byKey(ValueKey(key)));
+        final avatar = tester.widget<AtFace>(find.byKey(ValueKey(key)));
         expect(avatar.image, same(photo));
       }
       expect(

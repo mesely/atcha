@@ -1,6 +1,7 @@
 import 'package:atcha/app/top_actions.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/design/art/art.dart';
+import 'package:atcha/design/atolye/atolye.dart' show AtObject;
 import 'package:atcha/design/tokens.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/inbox/presentation/inbox_providers.dart';
@@ -176,7 +177,8 @@ void main() {
       forGolden: true,
     );
     await settleImages(tester, finishArtFade: true);
-    expect(find.byType(GuideArt), findsOneWidget);
+    // The journey's paper-cut object is stuck on the card's corner.
+    expect(find.byType(AtObject), findsOneWidget);
     expect(tester.takeException(), isNull);
     await expectLater(
       find.byType(MaterialApp),

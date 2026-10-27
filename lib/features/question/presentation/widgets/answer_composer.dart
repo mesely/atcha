@@ -561,6 +561,12 @@ class _SplitHalf extends StatelessWidget {
       first ? 30 : 18,
       18,
     );
+    // The board's half is 152 tall inside its padding; a long option (or large
+    // text) makes it taller rather than overflowing.
+    final tall = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 152),
+      child: IntrinsicHeight(child: body),
+    );
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -583,13 +589,9 @@ class _SplitHalf extends StatelessWidget {
                     tilt: first ? -1.2 : 1.2,
                     stitched: false,
                     padding: pad,
-                    child: SizedBox(height: 152, child: body),
+                    child: tall,
                   )
-                : AtFelt(
-                    radius: 22,
-                    padding: pad,
-                    child: SizedBox(height: 152, child: body),
-                  ),
+                : AtFelt(radius: 22, padding: pad, child: tall),
           ),
         ),
       ),

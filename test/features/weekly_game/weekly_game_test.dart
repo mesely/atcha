@@ -20,9 +20,17 @@ Future<void> preview(WidgetTester tester, String name) async {
   await boardShot(tester, 'weekly-$name');
 }
 
+/// Brings [f] on screen: scrolls down, then up, until a lazily built row is
+/// in the tree, then to where a finger could reach it.
 Future<void> reveal(WidgetTester tester, Finder f) async {
-  for (var i = 0; i < 12 && f.hitTestable().evaluate().isEmpty; i++) {
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+  for (final dy in [-300.0, 300.0]) {
+    for (var i = 0; i < 12 && f.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(Scrollable).first, Offset(0, dy));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+  if (f.evaluate().isNotEmpty && f.hitTestable().evaluate().isEmpty) {
+    await tester.ensureVisible(f);
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
@@ -214,7 +222,9 @@ void main() {
         await preview(tester, 'auction-reveal-${theme.name}');
         await reveal(tester, find.byKey(const ValueKey('vote-theirs')));
         await tester.tap(find.byKey(const ValueKey('vote-theirs')));
+        // The vote lands, then the section changes over.
         await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 300));
         expect(find.byKey(const ValueKey('weekly-voted')), findsOneWidget);
         repo.partnerVote = 'u-hilal';
         await pumpGame(tester, repo);

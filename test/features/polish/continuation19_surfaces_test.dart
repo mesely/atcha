@@ -7,6 +7,7 @@ import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/hub/theme_providers.dart';
 import 'package:atcha/features/play/presentation/themes_screen.dart';
+import 'package:atcha/features/settings/presentation/profile_screen.dart';
 import 'package:atcha/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +43,21 @@ void main() {
         );
         expect(find.text("Widget'ta isim göster"), findsNothing);
         await capture(tester, 'settings-${theme.name}');
+        // The couple's card opens the profile; the photo is edited there.
+        expect(find.byKey(const ValueKey('settings-profile')), findsOneWidget);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            overrides: await kit.overrides(),
+            child: const ProfileScreen(),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
         await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
         await tester.pumpAndSettle();
         expect(find.text('Fotoğrafı değiştir'), findsOneWidget);

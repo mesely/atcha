@@ -92,7 +92,7 @@ void main() {
     }, tags: 'golden');
   }
 
-  testWidgets('choosing a stage and a topic, then saving', (tester) async {
+  testGolden('choosing a stage and a topic, then saving', (tester) async {
     await _pump(tester, AtchaThemeVariant.red);
     await tester.tap(find.text('Yeni başladık'));
     await tester.pump();

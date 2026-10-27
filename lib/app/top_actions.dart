@@ -37,21 +37,27 @@ class TodayTopRow extends ConsumerWidget {
               : l10n.inboxBell,
           onPressed: () => unawaited(context.push(Routes.inbox)),
         ),
-        GestureDetector(
-          key: const ValueKey('top-actions-avatars'),
-          behavior: HitTestBehavior.opaque,
+        Semantics(
+          button: true,
+          label: l10n.navUs,
+          excludeSemantics: true,
           onTap: () => context.go(Routes.us),
-          child: SizedBox(
-            height: 48,
-            child: Center(
-              child: AtAvPair(
-                size: 40,
-                first:
-                    mine ??
-                    const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
-                second:
-                    theirs ??
-                    const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+          child: GestureDetector(
+            key: const ValueKey('top-actions-avatars'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => context.go(Routes.us),
+            child: SizedBox(
+              height: 48,
+              child: Center(
+                child: AtAvPair(
+                  size: 40,
+                  first:
+                      mine ??
+                      const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+                  second:
+                      theirs ??
+                      const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+                ),
               ),
             ),
           ),

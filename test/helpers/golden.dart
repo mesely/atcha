@@ -53,6 +53,23 @@ void installTolerantGoldenComparator() {
   }
 }
 
+/// A `testWidgets` whose body may turn shadows on (`pumpScreen(forGolden:
+/// true)`). The flag is put back right after the body: the framework checks
+/// that a test left painting alone before any tear-down runs.
+void testGolden(
+  String description,
+  Future<void> Function(WidgetTester tester) body, {
+  Object? tags,
+}) {
+  testWidgets(description, (tester) async {
+    try {
+      await body(tester);
+    } finally {
+      debugDisableShadows = true;
+    }
+  }, tags: tags);
+}
+
 /// Compares the whole screen with `test/goldens/<name>_<device>.png`.
 ///
 /// Call from a test file that lives one directory below `test/`.

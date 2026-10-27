@@ -53,8 +53,7 @@ void main() {
   installTolerantGoldenComparator();
   for (final variant in AtchaThemeVariant.values) {
     for (final (name, empty) in [('week', false), ('quiet', true)]) {
-      testWidgets('weekly board $name, ${variant.name}', (tester) async {
-        addTearDown(() => debugDisableShadows = true);
+      testGolden('weekly board $name, ${variant.name}', (tester) async {
         await pumpScreen(
           tester,
           ProviderScope(

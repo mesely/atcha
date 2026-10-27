@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../components/pressable.dart';
 import 'at_icon.dart';
@@ -290,7 +293,8 @@ class AtChip extends StatelessWidget {
   }
 }
 
-/// The round 44 px button of a top bar (bell, back, search, more).
+/// The round 44 px button of a top bar (bell, back, search, more). The circle
+/// is the board's 44; what answers a tap is the 48 around it.
 class AtIconButton extends StatelessWidget {
   const AtIconButton(
     this.icon, {
@@ -310,44 +314,142 @@ class AtIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    return AtchaPressable(
-      onPressed: onPressed,
-      borderRadius: BorderRadius.circular(22),
-      semanticLabel: semanticLabel,
-      minSize: const Size(44, 44),
-      builder: (context, state) => Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: at.ivory.withValues(alpha: at.sun ? .06 : .07),
-          border: Border.all(
-            color: at.ivory.withValues(alpha: .12),
-            width: 1.2,
-          ),
-        ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            AtIcon(icon, size: 22, color: at.ivory),
-            if (dot)
-              Positioned(
-                top: 9,
-                right: 10,
-                child: Container(
-                  width: 9,
-                  height: 9,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: at.hue(AtHue.nar).ink,
-                    border: Border.all(color: at.wine1, width: 2),
-                  ),
-                ),
+    return AtHitSlop(
+      size: const Size.square(44),
+      child: AtchaPressable(
+        onPressed: onPressed,
+        borderRadius: BorderRadius.circular(24),
+        semanticLabel: semanticLabel,
+        builder: (context, state) => Center(
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: at.ivory.withValues(alpha: at.sun ? .06 : .07),
+              border: Border.all(
+                color: at.ivory.withValues(alpha: .12),
+                width: 1.2,
               ),
-          ],
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                AtIcon(icon, size: 22, color: at.ivory),
+                if (dot)
+                  Positioned(
+                    top: 9,
+                    right: 10,
+                    child: Container(
+                      width: 9,
+                      height: 9,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: at.hue(AtHue.nar).ink,
+                        border: Border.all(color: at.wine1, width: 2),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );
+  }
+}
+
+/// Takes only [size] in the layout and gives [child] the [target] around it:
+/// the board draws a 44 px circle, and a finger and a screen reader get 48.
+/// Nothing around it moves; the child is laid out centred on the same point,
+/// a few pixels past the edges, and answers taps there.
+class AtHitSlop extends SingleChildRenderObjectWidget {
+  const AtHitSlop({
+    super.key,
+    required this.size,
+    this.target = const Size.square(48),
+    super.child,
+  });
+
+  final Size size;
+  final Size target;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderHitSlop(size, target);
+
+  @override
+  void updateRenderObject(BuildContext context, RenderObject renderObject) {
+    (renderObject as _RenderHitSlop)
+      ..layoutSize = size
+      ..target = target;
+  }
+}
+
+class _RenderHitSlop extends RenderShiftedBox {
+  _RenderHitSlop(this._layoutSize, this._target) : super(null);
+
+  Size _layoutSize;
+  Size get layoutSize => _layoutSize;
+  set layoutSize(Size value) {
+    if (_layoutSize == value) return;
+    _layoutSize = value;
+    markNeedsLayout();
+  }
+
+  Size _target;
+  Size get target => _target;
+  set target(Size value) {
+    if (_target == value) return;
+    _target = value;
+    markNeedsLayout();
+  }
+
+  Size get _childSize => Size(
+    math.max(_layoutSize.width, _target.width),
+    math.max(_layoutSize.height, _target.height),
+  );
+
+  @override
+  double computeMinIntrinsicWidth(double height) => _layoutSize.width;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => _layoutSize.width;
+
+  @override
+  double computeMinIntrinsicHeight(double width) => _layoutSize.height;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => _layoutSize.height;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      constraints.constrain(_layoutSize);
+
+  @override
+  void performLayout() {
+    size = constraints.constrain(_layoutSize);
+    final child = this.child;
+    if (child == null) return;
+    final childSize = _childSize;
+    child.layout(BoxConstraints.tight(childSize), parentUsesSize: true);
+    (child.parentData! as BoxParentData).offset = Offset(
+      (size.width - childSize.width) / 2,
+      (size.height - childSize.height) / 2,
+    );
+  }
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final child = this.child;
+    if (child == null) return false;
+    final offset = (child.parentData! as BoxParentData).offset;
+    if (!(offset & child.size).contains(position)) return false;
+    if (hitTestChildren(result, position: position)) {
+      result.add(BoxHitTestEntry(this, position));
+      return true;
+    }
+    return false;
   }
 }
 
@@ -592,8 +694,15 @@ class AtSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = context.at;
+    // A link is a 48 px target (a line of text is not); the row grows to hold
+    // it, so the space around it gives back what it takes and the title stays
+    // where the board has it.
+    final link = meta != null && onMeta != null;
     return Padding(
-      padding: EdgeInsets.only(top: top, bottom: bottom),
+      padding: EdgeInsets.only(
+        top: link ? math.max(0, top - 6) : top,
+        bottom: link ? math.max(0, bottom - 8) : bottom,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -602,13 +711,23 @@ class AtSectionHeader extends StatelessWidget {
           Flexible(
             child: Text(title, style: AtType.section.copyWith(color: at.ivory)),
           ),
-          if (meta != null)
-            GestureDetector(
-              onTap: onMeta,
-              behavior: HitTestBehavior.opaque,
-              child: Text(
-                meta!,
-                style: AtType.link.copyWith(fontSize: 13, color: at.ivory2),
+          if (meta != null && onMeta == null)
+            Text(
+              meta!,
+              style: AtType.link.copyWith(fontSize: 13, color: at.ivory2),
+            )
+          else if (meta != null)
+            AtchaPressable(
+              onPressed: onMeta,
+              semanticLabel: meta,
+              excludeChildSemantics: true,
+              scaleOnPress: false,
+              builder: (context, state) => Center(
+                widthFactor: 1,
+                child: Text(
+                  meta!,
+                  style: AtType.link.copyWith(fontSize: 13, color: at.ivory2),
+                ),
               ),
             ),
         ],

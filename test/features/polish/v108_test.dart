@@ -204,8 +204,10 @@ void main() {
         for (var i = 0; i < 5; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        expect(find.text('Bizim 2026'), findsOneWidget);
-        expect(find.text('2026'), findsOneWidget);
+        // The book first, then the year's figures on cards: the year over the
+        // title, and again as the first card's big number.
+        expect(find.byKey(const ValueKey('year-book')), findsOneWidget);
+        expect(find.text('2026'), findsNWidgets(2));
         expect(find.text('Birlikte 497 gün'), findsOneWidget);
         await preview(tester, 'year-cover-${theme.name}');
         await tester.drag(

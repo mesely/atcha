@@ -108,14 +108,16 @@ void main() {
         captureBoundary: true,
       );
       await _settle(tester);
-      expect(find.textContaining('soru'), findsNothing);
+      // The tiles carry stars, not counts (each pack has 12 questions); the
+      // short rounds below them have their own "5 soru · 3 dk" lines.
+      expect(find.textContaining('12'), findsNothing);
       expect(find.byType(TopicMedal), findsNWidgets(6));
       await capture(tester, 'topics-mixed-${theme.name}');
       expect(tester.takeException(), isNull);
     });
 
     testWidgets(
-      'konuş ${theme.name}: a short header, saved as a round button',
+      'konuş ${theme.name}: a short header, a round button to add a topic',
       (tester) async {
         await pumpScreen(
           tester,
@@ -127,11 +129,13 @@ void main() {
           captureBoundary: true,
         );
         await _settle(tester);
-        final title = tester.getRect(find.text('Konuşmalarınız'));
+        final title = tester.getRect(find.text('Konuş'));
         expect(find.byKey(const ValueKey('discuss-art')), findsNothing);
-        final saved = tester.getRect(find.bySemanticsLabel('Kaydedilenler'));
-        expect(saved.left, greaterThan(title.left));
-        expect(saved.center.dy, closeTo(title.center.dy, 24));
+        final add = tester.getRect(
+          find.byKey(const ValueKey('konus-add-topic')),
+        );
+        expect(add.left, greaterThan(title.left));
+        expect(add.center.dy, closeTo(title.center.dy, 24));
         await capture(tester, 'discuss-${theme.name}');
         expect(tester.takeException(), isNull);
       },

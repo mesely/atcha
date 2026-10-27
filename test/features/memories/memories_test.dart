@@ -564,17 +564,18 @@ void main() {
         expect(find.text('gün kaldı'), findsOneWidget);
         // The relationship anniversary (14 May) on its own row.
         expect(find.text('Yıldönümünüz'), findsOneWidget);
-        expect(find.text('7 ay sonra'), findsOneWidget);
+        // The distance and the year share one quiet line of the row.
+        expect(find.textContaining('7 ay sonra'), findsOneWidget);
         // First date (2 March): later, its fourth year.
-        expect(find.text('5 ay sonra'), findsOneWidget);
+        expect(find.textContaining('5 ay sonra'), findsOneWidget);
         // The first date's fourth year, and the couple's (2023 → 2027).
         expect(find.textContaining('4. yıl'), findsNWidgets(2));
         await tester.scrollUntilVisible(
-          find.text('Geçti'),
+          find.textContaining('Geçti'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('Geçti'), findsOneWidget);
+        expect(find.textContaining('Geçti'), findsOneWidget);
         await tester.tap(find.text('Gün ekle'));
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(EditableText).last, 'Nişan');

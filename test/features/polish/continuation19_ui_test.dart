@@ -91,7 +91,7 @@ void main() {
           ),
           findsNothing,
         );
-        expect(find.byType(TopicArt), findsNWidgets(2));
+        expect(find.byType(TopicMedal), findsNWidgets(2));
         await capture(tester, 'week-topics-${theme.name}');
         await tester.tap(find.text('Öğrendiklerimiz'));
         for (var i = 0; i < 4; i++) {

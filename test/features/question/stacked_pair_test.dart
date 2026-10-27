@@ -33,7 +33,7 @@ void main() {
     expect(tester.getSize(pair), const Size(300, 158));
     final boxes = find.descendant(of: pair, matching: find.byType(SizedBox));
     // Second tucked under the first's lower edge.
-    expect(tester.getTopLeft(boxes.at(2)).dy - tester.getTopLeft(pair).dy, 88);
+    expect(tester.getTopLeft(boxes.at(1)).dy - tester.getTopLeft(pair).dy, 88);
   });
 
   testWidgets('a voice keeps its face in the same place whatever it says', (

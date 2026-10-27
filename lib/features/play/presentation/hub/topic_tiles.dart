@@ -90,7 +90,7 @@ class TopicTile extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: [
         if (bond != null && !pack.locked)
-          l10n.bondCoverSemantics(title, bondStageName(l10n, bond!.stage))
+          l10n.bondCoverSemantics(bondStageName(l10n, bond!.stage), title)
         else
           title,
         if (pack.locked) l10n.playLockedPremium,

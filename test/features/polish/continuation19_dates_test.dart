@@ -1,7 +1,7 @@
-import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/dates/domain/date_idea.dart';
 import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
+import 'package:atcha/features/dates/presentation/ideas/idea_cards.dart';
 import 'package:atcha/features/dates/presentation/plans/plan_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +50,7 @@ void main() {
       }
       expect(find.text('Hepsi'), findsOneWidget);
       expect(find.text('Kaydedilenler'), findsOneWidget);
-      expect(find.byType(DateIdeaArt), findsWidgets);
+      expect(find.byType(IdeaPlate), findsWidgets);
       await capture(tester, 'date-list-${theme.name}');
       await tester.scrollUntilVisible(
         find.text('Birlikte renk denemesi'),
@@ -65,7 +65,7 @@ void main() {
       );
       await tester.tap(find.text('Gündüz tiyatrosu').first);
       await tester.pumpAndSettle();
-      expect(find.byType(DateIdeaArt), findsWidgets);
+      expect(find.byType(IdeaPlate), findsWidgets);
       await capture(tester, 'date-detail-${theme.name}');
       expect(tester.takeException(), isNull);
       ideas.plans[theatre.id] = DatePlan(
@@ -86,7 +86,8 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(DateIdeaArt), findsOneWidget);
+      // The plan's idea is a paper-cut object of its own hue.
+      expect(find.byType(AtObject), findsOneWidget);
       await capture(tester, 'date-plan-${theme.name}');
       expect(tester.takeException(), isNull);
     });
