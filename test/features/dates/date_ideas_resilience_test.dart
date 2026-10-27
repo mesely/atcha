@@ -40,82 +40,22 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder, double delta) =>
     );
 
 void main() {
-  group('Keşfet ideas shelf never shows a header over nothing', () {
-    testWidgets('loading: a skeleton in the shelf, then the ideas', (
-      tester,
-    ) async {
-      final ideas = FakeDateIdeasRepository()..gate = Completer<void>();
-      await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
-      await _scrollTo(tester, find.text('Buluşma fikirleri'), 300);
-      expect(find.bySemanticsLabel('Yükleniyor'), findsWidgets);
-      expect(find.byType(IdeaTeaserCard), findsNothing);
-
-      ideas.gate!.complete();
-      await tester.pump();
-      await tester.pump();
-      expect(find.byType(IdeaTeaserCard), findsWidgets);
-    });
-
-    testWidgets('error: a sentence and a retry that recovers', (tester) async {
-      final ideas = FakeDateIdeasRepository()
-        ..fetchFailure = const OfflineFailure();
-      await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
-      // Two quick automatic retries, then the error shows.
-      await tester.pump(const Duration(seconds: 3));
-      await _scrollTo(tester, find.text('Buluşma fikirleri yüklenemedi.'), 300);
-      expect(find.byType(IdeaTeaserCard), findsNothing);
-
-      ideas.fetchFailure = null;
-      await tester.ensureVisible(find.text('Tekrar dene'));
-      await tester.pump();
-      await tester.tap(find.text('Tekrar dene'));
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('Buluşma fikirleri yüklenemedi.'), findsNothing);
-      expect(find.byType(IdeaTeaserCard), findsWidgets);
-    });
-
-    testWidgets('genuinely empty: says so', (tester) async {
-      await pumpPlay(
-        tester,
-        PlayKit(ideas: FakeDateIdeasRepository(ideas: [])),
-        const PlayScreen(),
-      );
-      await _scrollTo(
-        tester,
-        find.text('Şu an gösterilecek buluşma fikri yok.'),
-        300,
-      );
-    });
-
-    testWidgets('a failed load retries when the app comes back', (
-      tester,
-    ) async {
-      final ideas = FakeDateIdeasRepository()
-        ..fetchFailure = const OfflineFailure();
-      await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
-      await tester.pump(const Duration(seconds: 3));
-      ideas.fetchFailure = null;
-      tester.binding
-        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
-        ..handleAppLifecycleStateChanged(AppLifecycleState.hidden)
-        ..handleAppLifecycleStateChanged(AppLifecycleState.paused)
-        ..handleAppLifecycleStateChanged(AppLifecycleState.hidden)
-        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
-        ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-      await tester.pump();
-      // The shelf sits below Düello and Bizim Quizimiz: scroll to build it.
-      for (
-        var i = 0;
-        i < 20 && find.byType(IdeaTeaserCard).evaluate().isEmpty;
-        i++
-      ) {
-        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+  group('Keşfet does not serve date ideas', () {
+    testWidgets(
+      'a quiet door, and no shelf that can show a header over nothing',
+      (tester) async {
+        // Even when the catalog is slow or fails, Keşfet has nothing to load for
+        // them: the page shows one row that opens Buluşma fikirleri.
+        final ideas = FakeDateIdeasRepository()..gate = Completer<void>();
+        await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
+        expect(find.byKey(const ValueKey('explore-ideas')), findsOneWidget);
+        expect(find.byType(IdeaTeaserCard), findsNothing);
+        expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
+        ideas.gate!.complete();
         await tester.pump();
-      }
-      expect(find.byType(IdeaTeaserCard), findsWidgets);
-    });
+        expect(find.byType(IdeaTeaserCard), findsNothing);
+      },
+    );
   });
 
   group('Buluşma fikirleri page', () {
