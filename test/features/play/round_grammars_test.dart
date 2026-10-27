@@ -1,7 +1,7 @@
+import 'package:atcha/design/design.dart' show AtButton;
 import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
-import 'package:atcha/design/design.dart' show AtButton;
 import 'package:atcha/features/question/presentation/widgets/session_faces.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,7 +46,7 @@ GameSession custom(
           'format': format,
           'mode': mode,
           'prompt': t(texts[i % texts.length]),
-          if (target != null) 'target': target,
+          'target': ?target,
           'options': options == null
               ? null
               : [

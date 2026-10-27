@@ -10,8 +10,8 @@ import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/play/presentation/theme_screen.dart';
 import 'package:atcha/features/play/presentation/themes_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';

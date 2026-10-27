@@ -51,7 +51,7 @@ class OpenItemsScreen extends ConsumerWidget {
       ),
       AsyncError(:final error) when !items.isLoading => AtPaper(
         padding: const EdgeInsets.fromLTRB(26, 26, 26, 24),
-        tapes: const [AtTapeSpec(AtHue.coral, right: 34, top: -12, tilt: 4)],
+        tapes: const [AtTapeSpec(AtHue.coral, right: 34, tilt: 4)],
         child: Semantics(
           liveRegion: true,
           container: true,
@@ -87,7 +87,6 @@ class OpenItemsScreen extends ConsumerWidget {
         child: AtchaRefresh(
           onRefresh: () => ref.refresh(openItemsProvider.future),
           child: AnswerPage(
-            top: 16,
             children: [
               Semantics(
                 header: true,
@@ -124,8 +123,8 @@ class _OpenEmpty extends StatelessWidget {
     final l10n = context.l10n;
     return AtPaper(
       padding: const EdgeInsets.fromLTRB(26, 26, 26, 26),
-      tapes: const [AtTapeSpec(AtHue.sage, right: 34, top: -12, tilt: 4)],
-      under: const [AtPeek(size: 92, top: -62, left: 96)],
+      tapes: const [AtTapeSpec(AtHue.sage, right: 34, tilt: 4)],
+      under: const [AtPeek(size: 92, left: 96)],
       child: Semantics(
         container: true,
         child: Column(

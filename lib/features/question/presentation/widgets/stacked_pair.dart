@@ -23,10 +23,8 @@ class StackedPair extends MultiChildRenderObjectWidget {
       _RenderStackedPair(overlap);
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant _RenderStackedPair renderObject,
-  ) => renderObject.overlap = overlap;
+  void updateRenderObject(BuildContext context, RenderObject renderObject) =>
+      (renderObject as _RenderStackedPair).overlap = overlap;
 }
 
 class _PairParentData extends ContainerBoxParentData<RenderBox> {}

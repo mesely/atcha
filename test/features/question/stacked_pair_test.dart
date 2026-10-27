@@ -13,15 +13,14 @@ void main() {
   ) async {
     await pumpScreen(
       tester,
-      const Scaffold(
+      Scaffold(
         body: Align(
           alignment: Alignment.topLeft,
           child: SizedBox(
             width: 300,
             child: StackedPair(
-              overlap: 12,
-              first: SizedBox(height: 100, width: 200),
-              second: Align(
+              first: const SizedBox(height: 100, width: 200),
+              second: const Align(
                 alignment: Alignment.centerRight,
                 child: SizedBox(height: 70, width: 200),
               ),

@@ -1,11 +1,11 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/widgets/konus_row.dart';
-import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/features/inbox/presentation/widgets/together_row.dart';
 import 'package:atcha/features/play/domain/together.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
+import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,8 +1,8 @@
 import 'package:atcha/features/play/domain/explore_time.dart';
 import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/domain/suggestion_reasons.dart';
-import 'package:atcha/features/play/domain/tr_numbers.dart';
 import 'package:atcha/features/play/domain/topic_bond.dart';
+import 'package:atcha/features/play/domain/tr_numbers.dart';
 import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -63,7 +63,6 @@ void main() {
         minutes.keys.toList(),
         ExploreTime.short,
         (k) => minutes[k],
-        fill: 3,
       );
       // 9, 5 and 2 fit ten minutes (the longest first, so the time is well
       // used); three fit, so the ones that do not are left out.

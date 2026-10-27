@@ -190,7 +190,7 @@ void main() {
                     'topic_text': 'Hafta sonu nereye gidelim?',
                     'at_time': _iso(DateTime(2026, 10, 25, 11, 30)),
                   }),
-                  TalkTopic.fromJson({
+                  TalkTopic.fromJson(const {
                     'id': 't3',
                     'created_by_me': false,
                     'activity_id': 'r2',

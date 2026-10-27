@@ -188,7 +188,6 @@ class _RevealCeremonyState extends State<RevealCeremony>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   StackedPair(
-                    overlap: 12,
                     first: Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: SizedBox(width: w, child: yours),

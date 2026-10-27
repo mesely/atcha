@@ -209,7 +209,7 @@ class SealedBody extends StatelessWidget {
         ),
         AtPaper(
           padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
-          tapes: const [AtTapeSpec(AtHue.rose, right: 30, top: -12, tilt: 4)],
+          tapes: const [AtTapeSpec(AtHue.rose, right: 30, tilt: 4)],
           under: MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3
               ? const []
               : const [
@@ -427,7 +427,7 @@ class ReadyBody extends StatelessWidget {
           tapes: const [AtTapeSpec.centre(AtHue.saffron, tilt: -3)],
           under: largeText
               ? const []
-              : const [AtPeek(size: 92, top: -62, left: 96, alt: true)],
+              : const [AtPeek(size: 92, left: 96, alt: true)],
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -516,12 +516,7 @@ class AnswerErrorBody extends StatelessWidget {
         AtPaper(
           padding: const EdgeInsets.fromLTRB(26, 26, 26, 24),
           tapes: [
-            AtTapeSpec(
-              missing ? AtHue.kraft : AtHue.coral,
-              right: 34,
-              top: -12,
-              tilt: 4,
-            ),
+            AtTapeSpec(missing ? AtHue.kraft : AtHue.coral, right: 34, tilt: 4),
           ],
           child: Semantics(
             liveRegion: true,

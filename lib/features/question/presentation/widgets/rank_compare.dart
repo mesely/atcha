@@ -263,13 +263,13 @@ class _RankRow extends StatelessWidget {
                 ),
               ),
               if (agree)
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
+                const Padding(
+                  padding: EdgeInsets.only(right: 10),
                   child: Center(
                     child: AtIcon(
                       AtIcons.check,
                       size: 20,
-                      color: const Color(0xFF3F7A4B),
+                      color: Color(0xFF3F7A4B),
                     ),
                   ),
                 )

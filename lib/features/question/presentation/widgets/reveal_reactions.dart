@@ -81,7 +81,6 @@ class RevealReactions extends StatelessWidget {
               hue: AtHue.rose,
               label: l10n.revealReactTalk,
               onPressed: onTalk,
-              onLongPress: null,
               partnerName: partnerName,
             ),
           ],
@@ -147,7 +146,6 @@ class _RoundButton extends StatelessWidget {
         semanticLabel: semantic,
         excludeChildSemantics: true,
         borderRadius: BorderRadius.circular(24),
-        minSize: const Size(48, 48),
         pressScale: .92,
         builder: (context, state) => SizedBox(
           width: 48,
@@ -172,14 +170,13 @@ class _RoundButton extends StatelessWidget {
                 ),
                 child: AtIcon(
                   icon,
-                  size: 24,
                   color: tone.ink,
                   blob: mine ? 'a' : null,
                   blobColor: tone.ink.withValues(alpha: .35),
                 ),
               ),
               if (partner)
-                Positioned(
+                const Positioned(
                   top: -3,
                   right: -3,
                   child: SessionFace(partner: true, size: 18, ringWidth: 1.5),

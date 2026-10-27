@@ -337,12 +337,7 @@ void main() {
   });
 
   testWidgets('the important day sheet at 2x text', (tester) async {
-    await pumpDates(
-      tester,
-      textScale: 2,
-      device: AtchaDevice.small,
-      height: 1500,
-    );
+    await pumpDates(tester, textScale: 2, device: AtchaDevice.small);
     await tester.tap(find.text('Gün ekle'));
     await settle(tester);
     expect(tester.takeException(), isNull);

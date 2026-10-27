@@ -15,6 +15,7 @@ import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
 import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
+import 'package:atcha/features/today/presentation/widgets/today_rows.dart';
 import 'package:atcha/features/together/presentation/couple_faces.dart';
 import 'package:atcha/features/us/weekly/monthly_checkin.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
@@ -302,7 +303,7 @@ void main() {
                         onPressed: () {},
                       ),
                       const SizedBox(height: 12),
-                      TodayCompactRow(
+                      TodayRow(
                         entry: TodayEntry(
                           slot: TodaySlot.quiz,
                           label: 'Bugünün Quiz’i',
@@ -312,10 +313,10 @@ void main() {
                           cta: 'Oyna',
                           you: FaceState.done,
                           partner: FaceState.open,
-                          art: AtchaArtwork.savedEmpty,
                           gameTypeId: round.gameTypeId,
                           onOpen: () {},
                         ),
+                        rail: RailState.mine,
                       ),
                     ],
                   ),

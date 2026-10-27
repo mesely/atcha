@@ -336,7 +336,6 @@ class LetterComposer extends StatelessWidget {
                   textCapitalization: TextCapitalization.sentences,
                   style: style,
                   cursorColor: at.ink,
-                  cursorWidth: 2,
                   cursorHeight: 26,
                   cursorRadius: const Radius.circular(1),
                   scrollPadding: const EdgeInsets.only(bottom: 140),
@@ -539,7 +538,6 @@ class _SplitHalf extends StatelessWidget {
               ? AtIcon(
                   AtIcons.check,
                   key: const ValueKey('on'),
-                  size: 24,
                   color: at.ink,
                 ).atchaPop()
               : Container(

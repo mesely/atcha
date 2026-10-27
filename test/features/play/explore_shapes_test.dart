@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 import 'package:atcha/design/art/art.dart';
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/hub/atolye_looks.dart';
 import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';

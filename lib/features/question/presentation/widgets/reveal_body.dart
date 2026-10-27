@@ -124,7 +124,7 @@ class _RevealedBodyState extends ConsumerState<RevealedBody> {
       label: '$owner: ${context.l10n.noteSemantics(n)}',
       excludeSemantics: true,
       child: ExcludeSemantics(
-        child: AnswerNoteLine(note: n, partner: partner, onGlass: false),
+        child: AnswerNoteLine(note: n, partner: partner),
       ),
     );
   }
@@ -252,7 +252,6 @@ class _RevealedBodyState extends ConsumerState<RevealedBody> {
     );
 
     return AnswerPage(
-      top: 16,
       bottom: pinned ? composer : null,
       children: [
         QuestionText(widget.prompt, size: 22, line: 28),
