@@ -1,0 +1,14 @@
+{
+  "packs": [
+    {
+      "id": "dokunus",
+      "title": {"tr": "Dokunuş", "en": "Touch"},
+      "description": {
+        "tr": "Sarılmak, öpmek, iltifat etmek, küçük ritüeller: birbirinize yakın olmanın sıcak, hafif hâli.",
+        "en": "Hugs, kisses, compliments and small rituals: the warm, light side of being close."
+      },
+      "tone": "light", "premium": false, "sort": 25, "art": "flower", "requires_intimate": false,
+      "locales": ["tr"], "intimacy_tier": 1
+    }
+  ]
+}

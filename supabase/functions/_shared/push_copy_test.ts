@@ -100,7 +100,9 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
   assertEquals(renderPushCopy('guide_results', 'Can', 'tr').includes('Can'), false);
   // 1.0.9: a state, a reply and tonight's topic never carry what was said.
   assertEquals(renderPushCopy('partner_mood', 'Can', 'tr'), 'Can bugün nasıl olduğunu paylaştı.');
-  assertEquals(renderPushCopy('talk_topic', 'Can', 'en'), 'Can saved something to talk about tonight.');
+  assertEquals(renderPushCopy('talk_topic', 'Can', 'en'), 'Can left something they’d like to talk about.');
+  // 1.1: "Konuşalım mı?" — the reminder invites, never counts, never carries the topic.
+  assertEquals(renderPushCopy('talk_reminder', null, 'tr'), 'Birlikte konuşmak istediğiniz bir konu var. Konuşalım mı?');
   for (const loc of ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk'] as const) {
     for (const k of ['partner_mood', 'mood_reply', 'talk_topic', 'talk_reminder'] as const) {
       assert(pushTemplates()[loc][k].length > 5, `${loc} ${k}`);

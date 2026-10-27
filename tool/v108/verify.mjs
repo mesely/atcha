@@ -28,8 +28,18 @@ const repeats = async (couple) => (await db.query(
 
 // 1. Sixty days of daily + quiz + game: nothing repeats while the pool lasts
 //    (1.0.7: 135 of 300 game items and 138 of 315 quiz items repeated).
-for (let i = 0; i < 60; i++) await day(c1, dayStr(i));
-assert.equal(await repeats(c1), 0, 'no repeated question in 60 days');
+//    1.1: every day also carries one closeness round (hard preference before freshness, so a day
+//    never goes without it); that pool is finite, so closeness questions may come round again
+//    late in the window. The first month repeats nothing, and nothing outside the closeness
+//    packs (intimacy_tier > 0) ever repeats.
+const repeatsOutsideCloseness = async (couple) => (await db.query(
+  `select count(*)::int n from (select i.question_id from activity_items i join public.content_packs p on p.id = i.pack_id
+   where i.couple_id=$1 and p.intimacy_tier = 0 group by i.question_id having count(*)>1) x`, [couple])).rows[0].n;
+for (let i = 0; i < 60; i++) {
+  await day(c1, dayStr(i));
+  if (i === 29) assert.equal(await repeats(c1), 0, 'no repeated question in the first 30 days');
+}
+assert.equal(await repeatsOutsideCloseness(c1), 0, 'no repeated question outside the closeness packs in 60 days');
 
 // 2. A person who joins a new couple does not get what they already answered.
 await db.exec(`insert into public.answers (item_id, couple_id, user_id, value, client_id)
@@ -39,7 +49,9 @@ await db.exec(`update public.couples set status='ended' where id='${c1}'`);
 await db.exec(`insert into public.couples (id, status, connected_at) values ('${c2}', 'active', now());
   insert into public.couple_members (couple_id, user_id) values ('${c2}','${A}'),('${c2}','${C}');`);
 for (let i = 0; i < 20; i++) await day(c2, dayStr(70 + i));
+// (1.1: the closeness pool may come round again for a person who has used all of it.)
 const overlap = (await db.query(`select count(distinct i.question_id)::int n from public.activity_items i
+  join public.content_packs p on p.id = i.pack_id and p.intimacy_tier = 0
   where i.couple_id='${c2}' and i.question_id in (select question_id from public.activity_items where couple_id='${c1}')`)).rows[0].n;
 assert.equal(overlap, 0, 'new couple does not replay the person\'s earlier questions');
 

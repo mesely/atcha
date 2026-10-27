@@ -1,0 +1,302 @@
+// 1.1 — dokunus (Dokunuş): tier-1 closeness pack. Turkish only, nothing explicit, no adult consent needed.
+// Sarılmak, öpmek, el tutmak, iltifat, küçük ritüeller. Önce rızaya bakan, hafif ve sıcak.
+
+# v110_dk_kk_01 dokunus kac_kalp tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Eve geldiğimde kapıda sarılarak karşılanmak, günümü baştan kuruyor.
+
+# v110_dk_kk_02 dokunus kac_kalp tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Uyumadan önce birkaç dakika sarılıp yatmak benim için vazgeçilmez.
+
+# v110_dk_kk_03 dokunus kac_kalp tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Sokakta el ele yürümek, "biz" olduğumuzu bana en çok hissettiren şeylerden biri.
+
+# v110_dk_kk_04 dokunus kac_kalp tone=light risk=R0 depth=2 construct=appreciation te=yakınlık loc=tr
+tr: Güzel bir iltifat, bazen bir hediyeden çok daha uzun süre içimi ısıtıyor.
+
+# v110_dk_kk_05 dokunus kac_kalp tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Hiçbir şey söylemeden başımı omzuna yaslamak, bazen en iyi konuşma.
+
+# v110_dk_kk_06 dokunus kac_kalp tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Alnımdan öpülmek, söylenen pek çok sözden daha çok sevildiğimi hissettiriyor.
+
+# v110_dk_kk_07 dokunus kac_kalp tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Birkaç gün birbirimize yeterince dokunamazsak ikimiz de bunu fark ederiz.
+
+# v110_dk_kk_08 dokunus kac_kalp tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sabah alarmı bir kez daha ertelemek, sarılıp yatmaya değer.
+
+# v110_dk_sr_01 dokunus sirala tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Zor bir günün sonunda hangisi sana en çok iyi gelir? En çoktan aza sırala. // Uzun bir sarılma // Saçımın okşanması // Omuzlarıma bir masaj // Yan yana sessizce oturmak // Kucağında uzanmak
+
+# v110_dk_sr_02 dokunus sirala tone=light risk=R0 depth=2 construct=appreciation te=yakınlık loc=tr
+tr: Bir iltifat en çok neyle ilgili olunca seni mutlu eder? Sırala. // Görünüşümle // Zekâmla // Emeğimle // Kişiliğimle // Birlikte olduğumuz anlarla
+
+# v110_dk_sr_03 dokunus sirala tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Hangi öpücük sana en çok sevildiğini hissettirir? Sırala. // Alnıma // Yanağıma // Elime // Dudaklarıma // Saçlarıma
+
+# v110_dk_sr_04 dokunus sirala tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Evden çıkarken hangi veda seni en çok mutlu eder? Sırala. // Kapıda uzun bir sarılma // Yanağıma bir öpücük // Arkamdan el sallanması // Cebime konmuş küçük bir not // Akşam görüşürüz diye bir mesaj
+
+# v110_dk_sr_05 dokunus sirala tone=light risk=R0 depth=1 construct=shared_meaning te=neşe loc=tr
+tr: Pazar sabahı yatakta en çok ne yapmayı seversin? Sırala. // Sarılıp uzun uzun konuşmak // Birbirimizin saçıyla oynamak // Kahveyi yatakta içmek // Birlikte bir şey izlemek // Biraz daha uyumak
+
+# v110_dk_sr_06 dokunus sirala tone=light risk=R0 depth=2 construct=play te=flört loc=tr
+tr: Hangi flört hareketi seni en çok etkiler? Sırala. // Uzun uzun bakması // Kulağıma bir şey fısıldaması // Kalabalıkta elimi gizlice tutması // Mesajla iltifat etmesi // Göz kırpması
+
+# v110_dk_sr_07 dokunus sirala tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Sana en çok "buradayım" diyen dokunuş hangisi? Sırala. // Elimi tutması // Sırtımı sıvazlaması // Saçımı kulağımın arkasına atması // Omzuma kolunu atması // Yanağımı okşaması
+
+# v110_dk_sr_08 dokunus sirala tone=light risk=R0 depth=2 construct=shared_meaning te=hayal loc=tr
+tr: Birlikte hangi küçük ritüeli en çok isterdin? Sırala. // Her sabah bir öpücükle uyanmak // Her akşam telefonsuz beş dakika sarılmak // Haftada bir masaj gecesi // Yürürken hep el ele olmak // Haftada bir sadece ikimize ait akşam
+
+# v110_dk_tt_01 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Bir sarılma: sıkı ve kısa mı, yavaş ve uzun mu? // Sıkı ve kısa // Yavaş ve uzun
+
+# v110_dk_tt_02 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Uyurken: sarmaş dolaş mı, yan yana ama kendi köşende mi? // Sarmaş dolaş // Kendi köşemde
+
+# v110_dk_tt_03 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: El ele yürürken: parmak parmağa mı, avuç avuca mı? // Parmak parmağa // Avuç avuca
+
+# v110_dk_tt_04 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Bir iltifat: kalabalıkta mı, baş başayken mi? // Kalabalıkta // Baş başayken
+
+# v110_dk_tt_05 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Tatilde: uzun bir yürüyüşte el ele mi, plajda yan yana uzanarak mı? // El ele yürüyüş // Yan yana uzanmak
+
+# v110_dk_tt_06 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Saç okşamak: okşamak mı, okşanmak mı? // Okşamak // Okşanmak
+
+# v110_dk_tt_07 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Kış akşamı: aynı battaniye mi, ayrı battaniye mi? // Aynı battaniye // Ayrı battaniye
+
+# v110_dk_tt_08 dokunus this_or_that tone=light risk=R0 depth=2 construct=play te=yakınlık loc=tr
+tr: Bir gün boyunca: sürekli küçük dokunuşlar mı, akşam tek bir uzun sarılma mı? // Küçük dokunuşlar // Tek uzun sarılma
+
+# v110_dk_rg_01 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Sarılmadan önce "şimdi sarılabilir miyiz?" diye sormak.
+
+# v110_dk_rg_02 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Yürürken telefona bakmak için partnerinin elini bırakmak.
+
+# v110_dk_rg_03 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Bir iltifata "abartma" diyerek karşılık vermek.
+
+# v110_dk_rg_04 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Kötü bir günün ardından hiçbir şey sormadan sadece sarılmak.
+
+# v110_dk_rg_05 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Başkalarının yanında sevgi göstermekten kaçınıp baş başayken çok yakın olmak.
+
+# v110_dk_rg_06 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Yorgunken dokunulmak istemediğini nazikçe söylemek.
+
+# v110_dk_rg_07 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Bir şey rica etmeden hemen önce birdenbire çok sevgi dolu olmak.
+
+# v110_dk_rg_08 dokunus red_green tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Her ayrılıkta ve her kavuşmada küçük bir sarılma ritüeli yapmak.
+
+# v110_dk_wm_01 dokunus who_more tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Hangimiz sabahları önce sarılır?
+
+# v110_dk_wm_02 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz sokakta elini daha önce uzatır?
+
+# v110_dk_wm_03 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz iltifat etmekte daha cömerttir?
+
+# v110_dk_wm_04 dokunus who_more tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Hangimiz uykuda ötekine daha çok sokulur?
+
+# v110_dk_wm_05 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz saç okşamayı daha çok sever?
+
+# v110_dk_wm_06 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz yorgun bir günün sonunda ötekine masaj önerir?
+
+# v110_dk_wm_07 dokunus who_more tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Hangimiz veda ederken kapıda daha çok oyalanır?
+
+# v110_dk_wm_08 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz sebepsiz yere sarılmaya daha yatkındır?
+
+# v110_dk_pr_01 dokunus predict tone=light risk=R0 depth=2 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Gün ortasında senden gelen hangisi beni en çok mutlu eder? // Bir kalp emojisi // Uzun bir sesli mesaj // Kısa bir telefon // Hiç beklemediğim bir ziyaret
+
+# v110_dk_pr_02 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Sarılırken yüzümü en çok nereye gömmeyi severim? // Boynuna // Göğsüne // Omzuna // Saçlarına
+
+# v110_dk_pr_03 dokunus predict tone=light risk=R0 depth=2 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Bir tartışmadan sonra beni ilk ne yumuşatır? // Elimi tutması // Sessizce sarılması // Küçük bir espri // Sadece yanımda durması
+
+# v110_dk_pr_04 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Bir öpücüğün en çok hangi anda yakıştığını düşünürüm? // Uyanır uyanmaz // Evden çıkarken // Hiç beklemediğim bir anda // Bir şeyi kutlarken
+
+# v110_dk_pr_05 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Kalabalıkta ne kadar yakın durmaktan hoşlanırım? // El ele // Kolun omzumda // Yan yana ama mesafeli // Ortama göre değişir
+
+# v110_dk_pr_06 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Uzun bir ayrılığın ardından kavuşunca ilk ne yapmak isterim? // Uzun uzun sarılmak // Gözlerine bakmak // Gülmek // Her şeyi bir çırpıda anlatmak
+
+# v110_dk_pr_07 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=neşe loc=tr
+tr: Yağmurlu bir akşam eve kapanınca ilk neyi isterim? // Battaniye altında sarılmayı // Sıcak bir şeyler içmeyi // Bir film açmayı // Müzik eşliğinde dans etmeyi
+
+# v110_dk_pr_08 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Bir masaj hediye edilseydi en çok nereye isterdim? // Omuzlarıma // Ayaklarıma // Saç derime // Sırtıma
+
+# v110_dk_ww_01 dokunus what_would_you_do tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Partnerin zor bir günden döndü ve hiçbir şey anlatmak istemiyor. Ne yaparsın? // Sessizce sarılırım // Çay koyup yanına otururum // Omuzlarına masaj öneririm // "İstediğinde buradayım" derim
+
+# v110_dk_ww_02 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=play te=flört loc=tr
+tr: Kalabalık bir sofradasınız ve partnerinle göz göze geldiniz. Ne yaparsın? // Gizlice göz kırparım // Masanın altından elini tutarım // Gülümseyip bakışırım // Kulağına küçük bir iltifat fısıldarım
+
+# v110_dk_ww_03 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Sabah erkenden çıkıyorsun, partnerin hâlâ uyuyor. Ne yaparsın? // Alnına hafif bir öpücük bırakırım // Yastığının üstüne küçük bir not koyarım // Uyandırmadan çıkarım, sonra mesaj atarım // Bir an durup uyuyan yüzüne bakarım
+
+# v110_dk_ww_04 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Partnerin uzun bir yolculuktan dönüyor ve onu karşılamaya gittin. İlk anda ne yaparsın? // Koşup sarılırım // Çiçek uzatırım // Bir şey söylemeden uzun uzun bakarım // Elini sıkı sıkı tutup bırakmam
+
+# v110_dk_ww_05 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Partnerin herkesin içinde sana bir iltifat etti ve yanakların kızardı. Ne yaparsın? // Gülüp aynısıyla karşılık veririm // Eve gidince cevap veririm // Utanıp konuyu değiştiririm // Elini sıkarım, o anlar
+
+# v110_dk_ww_06 dokunus what_would_you_do tone=light risk=R0 depth=2 construct=responsiveness te=duyarlılık loc=tr
+tr: Partnerin sarılmak istiyor ama sen biraz yalnız kalmak istiyorsun. Ne yaparsın? // Nazikçe "biraz sonra" derim // Kısa bir sarılmayla yetinelim derim // Önce sarılır, sonra yalnız kalmak istediğimi söylerim // Nedenini anlatırım
+
+# v110_dk_ww_07 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=responsiveness te=neşe loc=tr
+tr: Film izlerken partnerinin başı omzuna düştü ve uyuyakaldı. Ne yaparsın? // Hiç kıpırdamadan beklerim // Saçını yavaşça okşarım // Üstüne battaniye örterim // Filmi kapatıp ben de uyurum
+
+# v110_dk_ww_08 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Telefonları bir kenara koyduğunuz bir akşam baş başasınız. Ne yaparsın? // Müzik açıp dans etmeyi öneririm // Yan yana uzanıp sohbet ederim // Mutfakta birlikte bir şeyler hazırlarım // Eski fotoğraflara bakmayı öneririm
+
+# v110_dk_hz_01 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sarılırken: göz kapalı mı, göz açık mı? // Göz kapalı // Göz açık
+
+# v110_dk_hz_02 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sıkı sarılma mı, uzun sarılma mı? // Sıkı // Uzun
+
+# v110_dk_hz_03 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sürpriz bir not mu, sürpriz bir çiçek mi? // Not // Çiçek
+
+# v110_dk_hz_04 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Kucakta film mi, omuz omuza film mi? // Kucakta // Omuz omuza
+
+# v110_dk_hz_05 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sürpriz sarılma mı, sürpriz iltifat mı? // Sarılma // İltifat
+
+# v110_dk_hz_06 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Uykuda sarılmak mı, sırt sırta uyumak mı? // Sarılmak // Sırt sırta
+
+# v110_dk_hz_07 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Yağmurda aynı şemsiye mi, ıslanıp koşmak mı? // Aynı şemsiye // Islanıp koşmak
+
+# v110_dk_hz_08 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Günaydın öpücüğü mü, günaydın kahvesi mi? // Öpücük // Kahve
+
+# v110_dk_hz_09 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Soğuk bir akşamda: sıcak çikolata mı, sıcak bir sarılma mı? // Sıcak çikolata // Sıcak sarılma
+
+# v110_dk_hz_10 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Selfie: yanak yanağa mı, alın alına mı? // Yanak yanağa // Alın alına
+
+# v110_dk_hz_11 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Gün ortasında: sesli mesaj mı, tek bir kalp mi? // Sesli mesaj // Tek bir kalp
+
+# v110_dk_hz_12 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Evde dans: mutfakta mı, balkonda mı? // Mutfakta // Balkonda
+
+# v110_dk_dl_01 dokunus daily tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr rank=4301
+tr: Bu hafta sana yaptığım hangi küçük dokunuş seni en çok mutlu etti?
+
+# v110_dk_dl_02 dokunus daily tone=light risk=R0 depth=2 construct=self_disclosure te=yakınlık loc=tr rank=4302
+tr: Sarılınca içinde ilk beliren his ne? Bir cümleyle anlat.
+
+# v110_dk_dl_03 dokunus daily tone=light risk=R0 depth=2 construct=appreciation te=takdir loc=tr rank=4303
+tr: Benden en çok duymayı sevdiğin iltifat hangisi? Neden o?
+
+# v110_dk_dl_04 dokunus daily tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr rank=4304
+tr: Yapmayı unuttuğum ama yapsam çok seveceğin küçük bir şey var mı?
+
+# v110_dk_dl_05 dokunus daily tone=light risk=R0 depth=2 construct=shared_meaning te=hayal loc=tr rank=4305
+tr: Her gün yapabileceğimiz tek bir küçük sevgi ritüeli seçsek, sence ne olurdu?
+
+# v110_dk_dl_06 dokunus daily tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr rank=4306
+tr: İlk öpüştüğümüz günü hatırlıyor musun? En çok neyi hatırlıyorsun?
+
+# v110_dk_dl_07 dokunus daily tone=light risk=R0 depth=1 construct=play te=flört loc=tr rank=4307
+tr: Sadece ikimizin anlayacağı küçük bir işaretimiz olsa, ne olmasını isterdin?
+
+# v110_dk_dl_08 dokunus daily tone=light risk=R0 depth=2 construct=self_disclosure te=yakınlık loc=tr rank=4308
+tr: Sevgiyi en çok hangisiyle hissediyorsun: dokunmayla, sözle, birlikte zamanla, hediyeyle ya da yardımla? Neden?
+
+# v110_dk_kk_09 dokunus kac_kalp tone=light risk=R0 depth=2 construct=appreciation te=yakınlık loc=tr
+tr: Bir iltifatı kalabalıkta değil, baş başayken duymak beni daha çok mutlu eder.
+
+# v110_dk_kk_10 dokunus kac_kalp tone=light risk=R0 depth=2 construct=responsiveness te=yakınlık loc=tr
+tr: Birbirimize dokunmak, ilişkimizde kendimi güvende hissettiren şeylerin başında geliyor.
+
+# v110_dk_sr_09 dokunus sirala tone=light risk=R0 depth=2 construct=appreciation te=yakınlık loc=tr
+tr: Bir iltifatı hangi yolla almak seni en çok mutlu eder? Sırala. // Yüzüme söylenmesi // Yazılı bir not // Sesli mesaj // Başkasına anlatırken duymak
+
+# v110_dk_sr_10 dokunus sirala tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Birbirimize hangi küçük jesti daha sık yapsak isterdin? Sırala. // El tutmak // Alından öpmek // Saçını düzeltmek // Omzuna yaslanmak // Sırtını sıvazlamak
+
+# v110_dk_tt_09 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Bir günün sonunda: sarılıp sessiz kalmak mı, sarılıp günü anlatmak mı? // Sessiz kalmak // Günü anlatmak
+
+# v110_dk_tt_10 dokunus this_or_that tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Uzun bir yolculukta: omzuna yaslanıp uyumak mı, el ele pencereden bakmak mı? // Omzuna yaslanıp uyumak // El ele pencereden bakmak
+
+# v110_dk_rg_09 dokunus red_green tone=light risk=R0 depth=1 construct=shared_meaning te=yakınlık loc=tr
+tr: Gün içinde durup dururken "seni düşünüyorum" diye bir mesaj atmak.
+
+# v110_dk_rg_10 dokunus red_green tone=light risk=R0 depth=2 construct=shared_meaning te=yakınlık loc=tr
+tr: Partnerinin sarılma isteğine telefona bakarak "bir saniye" demek.
+
+# v110_dk_wm_09 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz elini tutarken daha sıkı tutar?
+
+# v110_dk_wm_10 dokunus who_more tone=light risk=R0 depth=1 construct=play te=yakınlık loc=tr
+tr: Hangimiz öpücükle uyanmayı daha çok ister?
+
+# v110_dk_pr_09 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Bir sürpriz yapılacaksa en çok hangisini isterim? // Kapıda bir sarılma // Yastığımın altında bir not // Sevdiğim bir yiyecek // Beklenmedik bir mesaj
+
+# v110_dk_pr_10 dokunus predict tone=light risk=R0 depth=1 construct=empathic_accuracy te=yakınlık loc=tr
+tr: Uyumadan önce son olarak ne yapmak isterim? // Sarılmak // Birkaç dakika sohbet // Sırt sırta dönüp iyi geceler demek // Birlikte bir şey okumak
+
+# v110_dk_ww_09 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Partnerin bir arkadaş buluşmasında seni gözleriyle arıyor. Ne yaparsın? // Yanına gidip elini tutarım // Uzaktan göz kırparım // Ona mesaj atarım // Bir bahaneyle yanına otururum
+
+# v110_dk_ww_10 dokunus what_would_you_do tone=light risk=R0 depth=1 construct=responsiveness te=yakınlık loc=tr
+tr: Bugün partnerinin doğum günü ve sabah oldu. Gün nasıl başlar? // Kahvaltıyla uyandırırım // Kapısına bir not bırakırım // Uzun bir sarılmayla // Şarkı söyleyerek
+
+# v110_dk_hz_13 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Ayrılırken: "Görüşürüz" mü, "Seni seviyorum" mu? // Görüşürüz // Seni seviyorum
+
+# v110_dk_hz_14 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Kavuşunca: önce sarılmak mı, önce anlatmak mı? // Önce sarılmak // Önce anlatmak
+
+# v110_dk_hz_15 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Dokunuş: hafif mi, sıkı mı? // Hafif // Sıkı
+
+# v110_dk_hz_16 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sarılırken: ayakta mı, oturarak mı? // Ayakta // Oturarak
+
+# v110_dk_hz_17 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Gece yarısı: fısıltıyla sohbet mi, sessiz sarılma mı? // Fısıltıyla sohbet // Sessiz sarılma
+
+# v110_dk_hz_18 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Fotoğrafta: sarılarak mı, bakışarak mı? // Sarılarak // Bakışarak
+
+# v110_dk_hz_19 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Sinemada: el tutmak mı, kol koltuğunu paylaşmak mı? // El tutmak // Kol koltuğunu paylaşmak
+
+# v110_dk_hz_20 dokunus hizli_tur tone=light risk=R0 depth=1 construct=play te=neşe loc=tr
+tr: Günün sonu: omzuna yaslanmak mı, kucağına uzanmak mı? // Omzuna yaslanmak // Kucağına uzanmak
+
+# v110_dk_dl_09 dokunus daily tone=light risk=R0 depth=2 construct=appreciation te=yakınlık rank=4309 loc=tr
+tr: Hangi küçük dokunuşum sana hiçbir şey söylemeden "iyi ki varsın" dedirtiyor?
+
+# v110_dk_dl_10 dokunus daily tone=light risk=R0 depth=2 construct=responsiveness te=hayal rank=4310 loc=tr
+tr: Bu akşam sana verebileceğim beş dakikalık bir sevgi hediyem olsa, ne olmasını isterdin?

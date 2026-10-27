@@ -1,0 +1,20 @@
+// 1.1 — flortoz had no daily questions: the flirty rung of the day can now also be the question.
+// Turkish only, tone flirty (the flirty switch decides), low intensity, nothing explicit.
+
+# v110_fl_dl_01 flortoz daily tone=flirty risk=R0 depth=1 construct=play te=flört loc=tr rank=4401
+tr: İlk buluşmamızda sana söylemek isteyip de utanıp söyleyemediğim bir şey olabilir mi, sence?
+
+# v110_fl_dl_02 flortoz daily tone=flirty risk=R0 depth=2 construct=appreciation te=flört loc=tr rank=4402
+tr: Beni en son ne zaman gerçekten çekici buldun? O anı anlat.
+
+# v110_fl_dl_03 flortoz daily tone=flirty risk=R0 depth=1 construct=play te=flört loc=tr rank=4403
+tr: Aramızdaki en güzel flört anı hangisiydi? Bir sahneyi anlat.
+
+# v110_fl_dl_04 flortoz daily tone=flirty risk=R0 depth=2 construct=self_disclosure te=flört loc=tr rank=4404
+tr: Bana yazıp da göndermekten çekindiğin bir cümle var mı?
+
+# v110_fl_dl_05 flortoz daily tone=flirty risk=R0 depth=1 construct=play te=flört loc=tr rank=4405
+tr: Beni en çok hangi bakışımdan tanıyorsun?
+
+# v110_fl_dl_06 flortoz daily tone=flirty risk=R0 depth=2 construct=appreciation te=flört loc=tr rank=4406
+tr: Bu hafta sana "hâlâ etkileniyorum" dedirten bir şey yaptım mı?

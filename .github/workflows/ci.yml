@@ -66,6 +66,12 @@ jobs:
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v105/verify.mjs
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v108/verify.mjs
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify_adult.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify_bonds.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_today.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_talk.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_monthly.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_prediction_retired.mjs
 
   goldens:
     if: github.event_name == 'workflow_dispatch' && inputs.goldens

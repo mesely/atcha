@@ -85,8 +85,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Bugün takviminizde özel bir gün var.',
     partner_mood: '{name} bugün nasıl olduğunu paylaştı.',
     mood_reply: '{name} bugünkü hâline bir karşılık bıraktı.',
-    talk_topic: '{name} bu akşam konuşmak için bir konu ayırdı.',
-    talk_reminder: 'Bu akşam konuşmak için ayırdığınız bir konu var.',
+    talk_topic: '{name} konuşmak istediği bir konu bıraktı.',
+    talk_reminder: 'Birlikte konuşmak istediğiniz bir konu var. Konuşalım mı?',
   },
   en: {
     weekly_report: 'Your weekly report is ready. Look back on your week together.',
@@ -121,8 +121,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: "There's a special day on your calendar today.",
     partner_mood: '{name} shared how they’re doing today.',
     mood_reply: '{name} answered how you’re doing today.',
-    talk_topic: '{name} saved something to talk about tonight.',
-    talk_reminder: 'You saved something to talk about tonight.',
+    talk_topic: '{name} left something they’d like to talk about.',
+    talk_reminder: 'There’s something you wanted to talk about together. Shall we?',
   },
   es: {
     weekly_report: 'Su resumen semanal está listo. Repasen juntos la semana.',
@@ -157,8 +157,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Hoy hay un día especial en su calendario.',
     partner_mood: '{name} compartió cómo está hoy.',
     mood_reply: '{name} respondió a cómo estás hoy.',
-    talk_topic: '{name} guardó algo para hablar esta noche.',
-    talk_reminder: 'Guardaron algo para hablar esta noche.',
+    talk_topic: '{name} dejó un tema del que quiere hablar contigo.',
+    talk_reminder: 'Tienen un tema que querían hablar juntos. ¿Quieren hablar ahora?',
   },
   'pt-BR': {
     weekly_report: 'O resumo da semana está pronto. Revejam juntos a semana de vocês.',
@@ -193,8 +193,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Hoje tem um dia especial na agenda de vocês.',
     partner_mood: '{name} contou como está hoje.',
     mood_reply: '{name} respondeu a como você está hoje.',
-    talk_topic: '{name} guardou um assunto para conversar hoje à noite.',
-    talk_reminder: 'Vocês guardaram um assunto para conversar hoje à noite.',
+    talk_topic: '{name} deixou um assunto que quer conversar com você.',
+    talk_reminder: 'Vocês têm um assunto que queriam conversar juntos. Que tal conversar agora?',
   },
   de: {
     weekly_report: 'Euer Wochenrückblick ist da. Schaut gemeinsam auf eure Woche.',
@@ -229,8 +229,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Heute steht ein besonderer Tag in eurem Kalender.',
     partner_mood: '{name} hat geteilt, wie es heute geht.',
     mood_reply: '{name} hat auf deine Stimmung von heute geantwortet.',
-    talk_topic: '{name} hat sich etwas für euer Gespräch heute Abend gemerkt.',
-    talk_reminder: 'Ihr habt euch ein Thema für heute Abend gemerkt.',
+    talk_topic: '{name} möchte mit dir über ein Thema sprechen.',
+    talk_reminder: 'Ihr habt ein Thema, über das ihr sprechen wolltet. Wollt ihr jetzt reden?',
   },
   fr: {
     weekly_report: 'Votre bilan de la semaine est prêt. Regardez votre semaine ensemble.',
@@ -265,8 +265,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Il y a un jour spécial dans votre calendrier aujourd’hui.',
     partner_mood: '{name} a partagé son humeur du jour.',
     mood_reply: '{name} a répondu à ton humeur du jour.',
-    talk_topic: '{name} a gardé un sujet pour en parler ce soir.',
-    talk_reminder: 'Vous avez gardé un sujet pour en parler ce soir.',
+    talk_topic: '{name} a laissé un sujet à discuter ensemble.',
+    talk_reminder: 'Vous avez un sujet dont vous vouliez parler ensemble. On en parle ?',
   },
   uk: {
     weekly_report: 'Ваш тижневий підсумок готовий. Погляньте на свій тиждень разом.',
@@ -301,8 +301,8 @@ const COPY: Record<PushLocale, Record<PushKind, string>> = {
     important_date: 'Сьогодні у вашому календарі особливий день.',
     partner_mood: '{name} ділиться настроєм на сьогодні.',
     mood_reply: '{name} відповідає на твій настрій сьогодні.',
-    talk_topic: '{name} пропонує поговорити про це ввечері.',
-    talk_reminder: 'Ви відклали тему для розмови на вечір.',
+    talk_topic: '{name} залишає тему для вашої розмови.',
+    talk_reminder: 'У вас є тема, про яку хотілося поговорити разом. Поговоримо?',
   },
 };
 

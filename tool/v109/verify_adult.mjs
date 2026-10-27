@@ -45,15 +45,19 @@ for (const r of rounds) {
   assert.ok(r.items >= 5, `${r.d} ${r.daily_slot} has ${r.items} items`);
   if (r.couple_id === off) assert.ok(!adult.has(r.pack_id), `${r.d}: adult pack ${r.pack_id} for a couple without consent`);
 }
+// 1.1 (daily intimacy, tool/v110/verify_today.mjs): the day's closeness round rotates over every rung the
+// couple allows instead of being an adult pack every day, so here: closeness every day, adult on most days.
+const tier = Object.fromEntries((await db.query(`select id, intimacy_tier t from public.content_packs`)).rows.map((p) => [p.id, p.t]));
 for (const day of days) {
   const mine = rounds.filter((r) => r.couple_id === on && r.d === day);
   assert.equal(mine.length, 2, `${day}: two rounds`);
+  assert.ok(mine.some((r) => tier[r.pack_id] >= 1), `${day}: a round about closeness (${mine.map((r) => r.pack_id)})`);
   const n = mine.filter((r) => adult.has(r.pack_id)).length;
-  assert.equal(n, 1, `${day}: exactly one adult round, got ${n} (${mine.map((r) => r.pack_id)})`);
+  assert.ok(n <= 1, `${day}: at most one adult round, got ${n} (${mine.map((r) => r.pack_id)})`);
   adultDays += n;
   for (const r of mine) if (adult.has(r.pack_id)) seen.set(r.pack_id, (seen.get(r.pack_id) ?? 0) + 1);
 }
-assert.equal(adultDays, 14);
+assert.ok(adultDays >= 6, `adult rounds on ${adultDays} of 14 days`);
 assert.ok(seen.has('arzu'), 'the free adult pack is used');
 console.log('adult packs by day:', Object.fromEntries(seen), '- ok');
 process.exit(0);
