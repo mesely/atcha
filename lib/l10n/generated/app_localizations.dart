@@ -10869,7 +10869,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayNext.
   ///
   /// In tr, this message translates to:
-  /// **'Sıradakiler'**
+  /// **'Sonra, isterseniz'**
   String get todayNext;
 
   /// No description provided for @todayDoneList.

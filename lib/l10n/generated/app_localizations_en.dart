@@ -6692,7 +6692,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayInviteCaption => 'Your answers open once you both finish';
 
   @override
-  String get todayNext => 'Up next';
+  String get todayNext => 'Later, if you like';
 
   @override
   String get todayDoneList => 'Done today';

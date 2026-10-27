@@ -6726,7 +6726,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayInviteCaption => 'Cevaplarınız ikiniz de bitirince açılır';
 
   @override
-  String get todayNext => 'Sıradakiler';
+  String get todayNext => 'Sonra, isterseniz';
 
   @override
   String get todayDoneList => 'Bugün tamamladıklarınız';

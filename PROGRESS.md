@@ -3095,3 +3095,21 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
   for all of them are in CI.
 - iPhone 12 profile run: scrolling 0–2 slow frames per 250–400; tab switching 8 of 491 (new). iOS build 42 installed
   on the iPhone 12; signed APK `Atcha-HS-1.1.0.apk` (versionCode 42).
+
+## 1.1.0 (43): the board, screen by screen (2026-10-27)
+
+- The Atölye board applied to every screen: one shared design layer (`lib/design/atolye/`: tokens, type, 57 thread
+  icons, 19 paper-cut objects in 8 hues, surfaces, controls, faces, stage), the Hilo and Selo busts, and the
+  screens of Bugün, the answer and its opening, Keşfet (hub, topics, topic, game results, "Neden bu?", journeys),
+  Konuş, Geçmiş, Biz, Ayarlar, the welcome / invite / sign-in flow and Bu Ay Biz (card, postcard, year book,
+  small gesture). Each was compared with its frame of the board (`tool/v111/render_board_linux.js`,
+  `compare_board.py`); what differs on purpose is listed in the report: the progress rail, the skip link only
+  while nobody has answered, no language row (Turkish only), the chat on the result.
+- Found by the full run and fixed: 48 px touch targets for the round buttons and link headers (`AtHitSlop`, the
+  circle stays 44), Bugün's pair of faces had no label, the save button of a date idea was hidden from screen
+  readers inside its card, a topic tile read "Anlayış, Romantik", the would-you-rather halves overflowed on long
+  options. Bugün's second heading is "Sonra, isterseniz" as on the board.
+- Checks: `dart analyze` clean; 1823 tests green on Linux with `ATCHA_GOLDENS=skip`. The goldens in `test/**/goldens`
+  are rendered on the Mac (they cannot be compared on Linux: fonts and rasterizer), so they have to be
+  regenerated there once (`flutter test --update-goldens`) before a Mac run compares them.
+- Not done here: the iPhone install of build 43 (it needs the Mac), no APK.

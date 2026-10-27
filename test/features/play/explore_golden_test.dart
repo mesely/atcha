@@ -2,8 +2,6 @@
 library;
 
 import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
-import 'package:atcha/features/guides/presentation/guide_screen.dart';
-import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/theme_screen.dart';
@@ -14,8 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/pump.dart';
 import 'play_test_harness.dart';
 
-/// The pages around Keşfet in the new language: the topics, one topic, the
-/// journeys (list and intro), a game with its topic choice. Output:
+/// The pages around Keşfet in the new language: the topics, one topic, a game
+/// with its topic choice (the journeys have their own: `journey_*` in
+/// test/features/guides). Output:
 /// `test/features/play/goldens/explore_<name>_<device>.png`.
 void main() {
   Future<void> golden(String name, AtchaDevice device) => expectLater(
@@ -102,58 +101,6 @@ void main() {
       const ThemeScreen(packId: 'iletisim'),
       height: 3200,
       textScale: 2,
-    );
-  });
-
-  testWidgets('journeys', (tester) async {
-    await shot(tester, 'guides', const GuidesScreen(), height: 2400);
-  });
-
-  testWidgets('journeys, the light theme', (tester) async {
-    await shot(
-      tester,
-      'guides_sun',
-      const GuidesScreen(),
-      variant: AtchaThemeVariant.yellow,
-      height: 2400,
-    );
-  });
-
-  testWidgets('journeys small', (tester) async {
-    await shot(
-      tester,
-      'guides',
-      const GuidesScreen(),
-      device: AtchaDevice.small,
-      height: 2400,
-    );
-  });
-
-  testWidgets('journeys text 2x', (tester) async {
-    await shot(
-      tester,
-      'guides_text2x',
-      const GuidesScreen(),
-      height: 4800,
-      textScale: 2,
-    );
-  });
-
-  testWidgets('a journey: intro, one open', (tester) async {
-    await shot(
-      tester,
-      'guide_open',
-      const GuideScreen(guideId: 'g_gunun_sonunda'),
-      height: 1900,
-    );
-  });
-
-  testWidgets('a journey: intro, not begun', (tester) async {
-    await shot(
-      tester,
-      'guide',
-      const GuideScreen(guideId: 'g_kucuk_sozler'),
-      height: 1900,
     );
   });
 
