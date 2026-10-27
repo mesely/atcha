@@ -1431,7 +1431,7 @@
   "deepTimeTitle": "Got some time together?",
   "deepTimeBody": "A longer game, a journey or a date plan.",
   "exploreLead": "For when today’s three are done, or you have time together.",
-  "exploreQuickTitle": "Something quick",
+  "exploreQuickTitle": "Pick an activity",
   "exploreQuickSubtitle": "Five questions, a few minutes.",
   "exploreAllGames": "All games ({count})",
   "exploreFewerGames": "Show fewer",
@@ -1927,5 +1927,13 @@
       }
     }
   },
-  "celebrateStreakUnit": "days in a row"
+  "celebrateStreakUnit": "days in a row",
+  "explorePlacesTitle": "Journeys and date ideas",
+  "explorePlacesButton": "Journeys and date ideas",
+  "exploreSuggestEyebrow": "A suggestion",
+  "exploreSuggestResumeEyebrow": "Where you left off",
+  "exploreSuggestStart": "Let's begin",
+  "exploreSuggestIdea": "Take a look",
+  "explorePlacesEmpty": "Nothing here yet.",
+  "explorePlacesOther": "Other ideas"
 }

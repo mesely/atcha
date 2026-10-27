@@ -27,7 +27,8 @@ class AtTabHeader extends StatelessWidget {
 
   final String title;
 
-  /// A round button on the left (the bell). A 44 pt gap when null.
+  /// A button on the left (the bell, round or as a pill). A 44 pt gap when
+  /// null.
   final Widget? leading;
 
   /// The page's own button on the right. A 44 pt gap when null.
@@ -147,7 +148,11 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
           height: AtTabHeader.bar,
           child: Row(
             children: [
-              SizedBox(width: 44, child: leading ?? const SizedBox.shrink()),
+              // A round button is 44 wide; a labeled pill sets its own width.
+              if (leading == null)
+                const SizedBox(width: 44)
+              else
+                Align(alignment: Alignment.centerLeft, child: leading),
               Expanded(
                 // The small title is there only once the big one has begun to
                 // leave (one title on screen at a time, for the eye and for a
@@ -231,12 +236,16 @@ class AtPillButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.semanticLabel,
+    this.dot = false,
   });
 
   final String icon;
   final String label;
   final VoidCallback? onPressed;
   final String? semanticLabel;
+
+  /// The small unread dot on the icon.
+  final bool dot;
 
   @override
   Widget build(BuildContext context) {
@@ -262,7 +271,26 @@ class AtPillButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AtIcon(icon, size: 20, color: at.ivory),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  AtIcon(icon, size: 20, color: at.ivory),
+                  if (dot)
+                    Positioned(
+                      top: -1,
+                      right: -2,
+                      child: Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: at.hue(AtHue.nar).ink,
+                          border: Border.all(color: at.wine1, width: 1.5),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               const SizedBox(width: 6),
               Text(
                 label,

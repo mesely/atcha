@@ -3137,3 +3137,15 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
   reduced motion except the card; off under `flutter test`.
 - Checks: `dart analyze` clean; the affected suites green on Linux with `ATCHA_GOLDENS=skip`. Goldens and the iPhone
   install are the Mac's: `tool/v111/mac_ship.sh`.
+
+## 1.1.0 (44): the app icon (2026-10-27)
+
+- New icon: Hilo and Selo as two paper silhouettes standing in the arch of their place, cream paper on the wine felt
+  (a cream / saffron / çini study was scored on contrast, small sizes, one-colour mode, colour-vision safety and
+  brand fit; cream won). `tool/brand/make_arch_icon.py` draws the four layers into `assets/brand/`
+  (`app_icon_pair`, `_bg`, `_fg`, `_mono`); `tool/brand/make_icons.py` hands them to iOS (all sizes + launch image),
+  Android (legacy, adaptive background / foreground / monochrome for themed icons, splash mark), the notification's
+  small icon (white arch with the two people cut out, 24 dp in five densities) and the web icons.
+- Known limits: below about 40 px the thin gap between the two people closes (they read as one silhouette); the
+  arch is large for Android's circular masks, so the adaptive foreground is scaled to 68 %; no iOS 18 dark / tinted
+  variants yet; the in-app wordmark still uses the old two-circle mark.

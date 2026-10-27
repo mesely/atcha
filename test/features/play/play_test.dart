@@ -259,8 +259,11 @@ void main() {
         // The layers: the time question and the next step first, something
         // quick, then a band for real time together further down (journeys,
         // date ideas, the capsule).
-        expect(find.text('Bugün birbiriniz için ne kadar vaktiniz var?'), findsOneWidget);
-        expect(find.text('Kısa bir şey'), findsOneWidget);
+        expect(
+          find.text('Bugün birbiriniz için ne kadar vaktiniz var?'),
+          findsOneWidget,
+        );
+        expect(find.text('Etkinlik seç'), findsOneWidget);
         await tester.scrollUntilVisible(
           find.text('Birlikte'),
           300,

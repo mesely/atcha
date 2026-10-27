@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Resize the Atcha icon (build 37: Hilo and Selo in the two rings of the mark,
-made by make_pair_icon.py) for the native pipeline. Legacy/iOS/web keep the
-full wine square; the adaptive foreground and the splash use the rings alone,
-already inside the safe area of their canvas.
+"""Hand the Atcha icon (1.1: Hilo and Selo as two silhouettes in their arch, drawn by
+make_arch_icon.py) to the native pipeline. Legacy/iOS/web keep the full wine square; the
+adaptive icon gets its three layers (ground, mark inside the 66 dp safe circle, and a one-colour
+mark for themed icons); the notification's small icon is the same arch in white with the two
+people cut out; the splash uses the mark alone.
+
+  python3 tool/brand/make_arch_icon.py && python3 tool/brand/make_icons.py
 """
 from pathlib import Path
 import hashlib
@@ -12,10 +15,14 @@ from PIL import Image, ImageDraw, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'assets/brand/app_icon_pair.png'
 SOURCE_FG = ROOT / 'assets/brand/app_icon_pair_fg.png'
+SOURCE_BG = ROOT / 'assets/brand/app_icon_pair_bg.png'
+SOURCE_MONO = ROOT / 'assets/brand/app_icon_pair_mono.png'
 WINE = (54, 11, 26)
 ART = ImageOps.exif_transpose(Image.open(SOURCE)).convert('RGB')
 FG = Image.open(SOURCE_FG).convert('RGBA')
-assert ART.width == ART.height and FG.width == FG.height
+BG = Image.open(SOURCE_BG).convert('RGB')
+MONO = Image.open(SOURCE_MONO).convert('RGBA')
+assert ART.width == ART.height and FG.width == FG.height == BG.width == MONO.width
 
 
 def icon(size, fraction=1.0, transparent=False):
@@ -31,6 +38,30 @@ def foreground(size):
     return FG.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def background(size):
+    return BG.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def monochrome(size):
+    return MONO.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def notification(px):
+    """White on transparent: the arch with the two people cut out, centred in a 24 dp square with
+    2 dp of air (a status-bar icon is read from its alpha alone)."""
+    box = MONO.getchannel('A').getbbox()
+    shape = MONO.crop(box)
+    inner = round(px * 20 / 24)
+    scale = min(inner / shape.width, inner / shape.height)
+    shape = shape.resize((max(1, round(shape.width * scale)), max(1, round(shape.height * scale))),
+                         Image.Resampling.LANCZOS)
+    canvas = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+    white = Image.new('RGBA', shape.size, (255, 255, 255, 255))
+    white.putalpha(shape.getchannel('A'))
+    canvas.alpha_composite(white, ((px - shape.width) // 2, (px - shape.height) // 2))
+    return canvas
+
+
 def save(image, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, optimize=True)
@@ -43,16 +74,22 @@ for density, size in {'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':4
     # 0.74: the art bleeds past the 72dp viewport (no hard photo edge under
     # any mask) while the central mark stays inside the 66dp safe circle.
     save(foreground(size), res / f'mipmap-{density}/ic_launcher_foreground.png')
-    old = res / f'mipmap-{density}/ic_launcher_monochrome.png'
-    if old.exists():
-        old.unlink()  # The glass mark has no faithful monochrome launcher variant.
+    save(background(size), res / f'mipmap-{density}/ic_launcher_background.png')
+    save(monochrome(size), res / f'mipmap-{density}/ic_launcher_monochrome.png')
+for density, size in {'mdpi':24,'hdpi':36,'xhdpi':48,'xxhdpi':72,'xxxhdpi':96}.items():
+    save(notification(size), res / f'drawable-{density}/ic_notification.png')
+old_notification = res / 'drawable/ic_notification.xml'
+if old_notification.exists():
+    old_notification.unlink()  # the two leaning stones of the old mark
 for density, scale in {'mdpi':1,'hdpi':1.5,'xhdpi':2,'xxhdpi':3,'xxxhdpi':4}.items():
     save(foreground(round(240*scale)), res / f'drawable-{density}/splash_mark.png')
 (res / 'mipmap-anydpi-v26/ic_launcher.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
-<!-- Hilo and Selo in the two rings of the Atcha mark (build 37). -->
+<!-- Hilo and Selo in the arch of their place (1.1): the ground, the mark, and the mark in one colour
+     for themed icons. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/atcha_world"/>
+    <background android:drawable="@mipmap/ic_launcher_background"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>
 </adaptive-icon>
 ''')
 icons = ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset'

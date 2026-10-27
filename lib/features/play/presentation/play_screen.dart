@@ -28,6 +28,7 @@ import 'hub/explore_search.dart';
 import 'hub/explore_time_chips.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
+import 'hub/together_suggestion.dart';
 import 'hub/topic_tiles.dart';
 import 'play_providers.dart';
 import 'solo_round_screen.dart';
@@ -337,34 +338,17 @@ class _Together extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 14),
-        // Journeys and date ideas are there when you want them, not served to
-        // you: two quiet doors, nothing previewed, nothing ranked for you.
+        // The suggested thing is on the page, one tap from its own page; the
+        // button under it leads to every journey and every date idea.
+        inset(const TogetherSuggestion()),
+        const SizedBox(height: 14),
         inset(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _FeltLink(
-                key: const ValueKey('explore-journeys'),
-                title: l10n.playHubGuidesTitle,
-                detail: l10n.exploreJourneysDetail,
-                object: 'moon',
-                hue: AtHue.lav,
-                onPressed: () => context.push(Routes.guides),
-              ),
-              const SizedBox(height: 12),
-              _FeltLink(
-                key: const ValueKey('explore-ideas'),
-                title: l10n.ideasTitle,
-                detail: l10n.exploreIdeasDetail,
-                object: 'sunset',
-                hue: AtHue.cini,
-                onPressed: () => context.push(
-                  locked
-                      ? Routes.premium(source: 'explore_ideas')
-                      : Routes.dateIdeas,
-                ),
-              ),
-            ],
+          AtButton(
+            key: const ValueKey('explore-places'),
+            label: l10n.explorePlacesButton,
+            kind: AtButtonKind.ghost,
+            icon: AtIcons.forward,
+            onPressed: () => context.push(Routes.togetherPlaces),
           ),
         ),
         if (connected) ...[

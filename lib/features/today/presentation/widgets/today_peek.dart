@@ -7,11 +7,10 @@ import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 
-/// The two of you looking over the top edge of the day's card. When someone
-/// has a profile photo it is *their photo* that looks over (the one in the
-/// database, never a stand-in); without one, their cast bust (Hilo for you,
-/// Selo for your partner). Either way the face clears the card: a bust shows
-/// down to the chin, a photo sits with its whole face above the edge.
+/// The two of you looking over the top edge of the day's card: Hilo for you,
+/// Selo for your partner, as busts that show down to the chin (the characters
+/// are Bugün's avatars; the profile photos live in the top row). Profile
+/// photos can be switched back on with [usePhotos], which is off.
 ///
 /// Put it in [AtPaper.under]; it positions itself over the whole card.
 class TodayPeek extends ConsumerWidget {
@@ -35,6 +34,10 @@ class TodayPeek extends ConsumerWidget {
 
   /// The second outfit of the busts (`bust_*_b`).
   final bool alt;
+
+  /// Whether a profile photo replaces a cast bust here. Off: the characters
+  /// look over the card, always.
+  static const bool usePhotos = false;
 
   /// Bust image widths over heights, by file: how tall a bust of a given
   /// width is.
@@ -66,7 +69,7 @@ class TodayPeek extends ConsumerWidget {
     double size = 98,
     bool alt = false,
   }) {
-    final photos = _photos(ref, who);
+    final photos = usePhotos && _photos(ref, who);
     if (photos) return size * .74 * _photoVisible + 22;
     double bust(String name, double w) {
       final key = alt ? '${name}_b' : name;
@@ -135,8 +138,10 @@ class TodayPeek extends ConsumerWidget {
     final partnerKnown =
         ref.watch(sessionProvider).value?.partner?.firstName.isNotEmpty ??
         false;
-    final mine = ref.watch(myAvatarImageProvider);
-    final theirs = partnerKnown ? ref.watch(partnerAvatarImageProvider) : null;
+    final mine = usePhotos ? ref.watch(myAvatarImageProvider) : null;
+    final theirs = usePhotos && partnerKnown
+        ? ref.watch(partnerAvatarImageProvider)
+        : null;
     final children = <Widget>[];
 
     if (who != AtPeekWho.selo) {

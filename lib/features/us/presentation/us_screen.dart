@@ -135,13 +135,13 @@ class _BizSpace extends ConsumerWidget {
     final top = MediaQuery.paddingOf(context).top;
     final bottom = MediaQuery.paddingOf(context).bottom;
     final slivers = <Widget>[
-      // The bar stays on screen as the page scrolls: the bell on the left,
-      // "Biz" in the middle, Ayarlar on the right (the cog and its word).
+      // The bar stays on screen as the page scrolls, as on the other tabs:
+      // "Biz" big under it and then small in its middle; Bildirimler on the
+      // left and Ayarlar on the right, both as pills (the same weight).
       AtTabHeader(
         title: l10n.navUs,
-        large: false,
         side: side,
-        leading: const BellTopButton(scope: 'us'),
+        leading: const BellTopButton(scope: 'us', labeled: true),
         trailing: const SettingsTopButton(),
       ),
       SliverToBoxAdapter(

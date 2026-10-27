@@ -6929,4 +6929,28 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get celebrateStreakUnit => 'gün üst üste';
+
+  @override
+  String get explorePlacesTitle => 'Yolculuklar ve buluşma fikirleri';
+
+  @override
+  String get explorePlacesButton => 'Yolculuklar ve buluşma fikirleri';
+
+  @override
+  String get exploreSuggestEyebrow => 'Size bir öneri';
+
+  @override
+  String get exploreSuggestResumeEyebrow => 'Kaldığınız yer';
+
+  @override
+  String get exploreSuggestStart => 'Başlayalım';
+
+  @override
+  String get exploreSuggestIdea => 'Bir göz atalım';
+
+  @override
+  String get explorePlacesEmpty => 'Burada henüz bir şey yok.';
+
+  @override
+  String get explorePlacesOther => 'Diğer fikirler';
 }

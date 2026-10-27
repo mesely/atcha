@@ -2,7 +2,6 @@
 // top button is a close that leaves to Keşfet. Mid-journey it still steps back.
 import 'package:atcha/features/guides/presentation/guide_session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_session_repository.dart';

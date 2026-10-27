@@ -42,13 +42,14 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder, double delta) =>
 void main() {
   group('Keşfet does not serve date ideas', () {
     testWidgets(
-      'a quiet door, and no shelf that can show a header over nothing',
+      'a button to the page, and no shelf that can show a header over nothing',
       (tester) async {
-        // Even when the catalog is slow or fails, Keşfet has nothing to load for
-        // them: the page shows one row that opens Buluşma fikirleri.
+        // Even when the catalog is slow or fails, Keşfet has nothing to wait
+        // for: the page shows the one button to Yolculuklar ve buluşma
+        // fikirleri.
         final ideas = FakeDateIdeasRepository()..gate = Completer<void>();
         await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
-        expect(find.byKey(const ValueKey('explore-ideas')), findsOneWidget);
+        expect(find.byKey(const ValueKey('explore-places')), findsOneWidget);
         expect(find.byType(IdeaTeaserCard), findsNothing);
         expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
         ideas.gate!.complete();

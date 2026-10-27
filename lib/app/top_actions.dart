@@ -63,19 +63,36 @@ class TodayTopRow extends ConsumerWidget {
 class BellTopButton extends ConsumerWidget {
   /// [scope] names the tab it sits on (every tab stays alive in the shell, so
   /// each bell needs a key of its own); Bugün's is the plain one.
-  const BellTopButton({super.key, this.scope});
+  const BellTopButton({super.key, this.scope, this.labeled = false});
 
   final String? scope;
+
+  /// The bell with its word ("Bildirimler"), as a pill: Biz, where Ayarlar
+  /// is a pill too and the two sides should weigh the same.
+  final bool labeled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
+    final key = ValueKey(
+      scope == null ? 'top-actions-bell' : 'top-actions-bell-$scope',
+    );
+    if (labeled) {
+      return AtPillButton(
+        key: key,
+        icon: AtIcons.bell,
+        label: l10n.inboxBell,
+        dot: unread > 0,
+        semanticLabel: unread > 0
+            ? l10n.inboxBellUnread(unread)
+            : l10n.inboxBell,
+        onPressed: () => unawaited(context.push(Routes.inbox)),
+      );
+    }
     return AtIconButton(
       AtIcons.bell,
-      key: ValueKey(
-        scope == null ? 'top-actions-bell' : 'top-actions-bell-$scope',
-      ),
+      key: key,
       dot: unread > 0,
       semanticLabel: unread > 0 ? l10n.inboxBellUnread(unread) : l10n.inboxBell,
       onPressed: () => unawaited(context.push(Routes.inbox)),

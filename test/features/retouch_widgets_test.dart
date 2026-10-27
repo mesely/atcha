@@ -190,17 +190,18 @@ void main() {
     }
 
     testWidgets(
-      'with photos in the database, it is their photos that look over',
+      'with photos in the database, the cast busts still look over the card',
       (tester) async {
         await pump(tester, photos: true);
-        expect(find.byType(AtFace), findsNWidgets(2));
-        // Whole faces clear of the card: the photo's top is above the card's.
-        final card = tester.getTopLeft(find.byType(AtPaper)).dy;
-        for (final e in find.byType(AtFace).evaluate()) {
-          final rect = tester.getRect(find.byWidget(e.widget));
-          expect(rect.top, lessThan(card));
-          expect(rect.top + rect.height * .8, lessThan(card + 8));
-        }
+        // Bugün's avatars are the characters; the photos live in the top row.
+        expect(find.byType(AtFace), findsNothing);
+        final busts = find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              w.image is AssetImage &&
+              (w.image as AssetImage).assetName.contains('bust_'),
+        );
+        expect(busts, findsNWidgets(2));
       },
     );
 
@@ -224,7 +225,7 @@ void main() {
       }
     });
 
-    testWidgets('a photo needs less room above the card than a bust', (
+    testWidgets('the room above the card is the same with or without photos', (
       tester,
     ) async {
       var reserved = 0.0;
@@ -253,9 +254,7 @@ void main() {
         return reserved;
       }
 
-      final withPhotos = await reserveWith(true);
-      final withBusts = await reserveWith(false);
-      expect(withPhotos, lessThan(withBusts));
+      expect(await reserveWith(true), await reserveWith(false));
     });
   });
 }

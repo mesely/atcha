@@ -3298,7 +3298,7 @@
   "deepTimeTitle": "Birlikte biraz vaktiniz mi var?",
   "deepTimeBody": "Uzun bir oyun, bir yolculuk ya da bir buluşma planı.",
   "exploreLead": "Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.",
-  "exploreQuickTitle": "Kısa bir şey",
+  "exploreQuickTitle": "Etkinlik seç",
   "exploreQuickSubtitle": "Beş soru, birkaç dakika.",
   "exploreAllGames": "Tüm oyunlar ({count})",
   "@exploreAllGames": {
@@ -4270,5 +4270,13 @@
       }
     }
   },
-  "celebrateStreakUnit": "gün üst üste"
+  "celebrateStreakUnit": "gün üst üste",
+  "explorePlacesTitle": "Yolculuklar ve buluşma fikirleri",
+  "explorePlacesButton": "Yolculuklar ve buluşma fikirleri",
+  "exploreSuggestEyebrow": "Size bir öneri",
+  "exploreSuggestResumeEyebrow": "Kaldığınız yer",
+  "exploreSuggestStart": "Başlayalım",
+  "exploreSuggestIdea": "Bir göz atalım",
+  "explorePlacesEmpty": "Burada henüz bir şey yok.",
+  "explorePlacesOther": "Diğer fikirler"
 }

@@ -108,9 +108,7 @@ class TodayHero extends StatelessWidget {
     final peek = peekFor(e, kind);
     switch (kind) {
       case TodayHeroKind.waiting:
-        tapeSpec = AtTapeSpec(tape, right: 30, tilt: 4);
       case TodayHeroKind.partner:
-        tapeSpec = AtTapeSpec(tape, right: 34, tilt: 5);
       case TodayHeroKind.ready:
         // Left of the busts, so the tape never lies on a face.
         tapeSpec = AtTapeSpec(tape, left: 26, tilt: -4);
@@ -217,30 +215,18 @@ class TodayHero extends StatelessWidget {
 /// placement per kind of card (the waiting card has your partner alone, the
 /// card your partner opened has you, a round has one of you).
 TodayPeek peekFor(TodayEntry e, TodayHeroKind kind) {
-  final question = e.slot == TodaySlot.question;
+  // The two of you always look over the card together, whatever the card is.
   switch (kind) {
     case TodayHeroKind.waiting:
-      return const TodayPeek(
-        who: AtPeekWho.selo,
-        size: 104,
-        tilt: 4,
-        left: 34,
-        alt: true,
-      );
+      return const TodayPeek(size: 104, tilt: 4, left: 150, alt: true);
     case TodayHeroKind.partner:
-      return const TodayPeek(who: AtPeekWho.hilo, size: 104, tilt: 4);
+      return const TodayPeek(size: 104, tilt: 4, left: 150);
     case TodayHeroKind.ready:
       return const TodayPeek(left: 150, alt: true);
     case TodayHeroKind.invite:
-      return question
+      return e.slot == TodaySlot.question
           ? const TodayPeek(left: 150)
-          : TodayPeek(
-              who: e.slot == TodaySlot.quiz ? AtPeekWho.hilo : AtPeekWho.selo,
-              size: 104,
-              tilt: 4,
-              left: e.slot == TodaySlot.quiz ? 40 : 34,
-              alt: true,
-            );
+          : const TodayPeek(left: 150, alt: true);
   }
 }
 

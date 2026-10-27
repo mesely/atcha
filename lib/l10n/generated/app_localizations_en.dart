@@ -5269,7 +5269,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'For when today’s three are done, or you have time together.';
 
   @override
-  String get exploreQuickTitle => 'Something quick';
+  String get exploreQuickTitle => 'Pick an activity';
 
   @override
   String get exploreQuickSubtitle => 'Five questions, a few minutes.';
@@ -6841,4 +6841,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get celebrateStreakUnit => 'days in a row';
+
+  @override
+  String get explorePlacesTitle => 'Journeys and date ideas';
+
+  @override
+  String get explorePlacesButton => 'Journeys and date ideas';
+
+  @override
+  String get exploreSuggestEyebrow => 'A suggestion';
+
+  @override
+  String get exploreSuggestResumeEyebrow => 'Where you left off';
+
+  @override
+  String get exploreSuggestStart => 'Let\'s begin';
+
+  @override
+  String get exploreSuggestIdea => 'Take a look';
+
+  @override
+  String get explorePlacesEmpty => 'Nothing here yet.';
+
+  @override
+  String get explorePlacesOther => 'Other ideas';
 }

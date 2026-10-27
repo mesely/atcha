@@ -5135,7 +5135,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.';
 
   @override
-  String get exploreQuickTitle => 'Kısa bir şey';
+  String get exploreQuickTitle => 'Etkinlik seç';
 
   @override
   String get exploreQuickSubtitle => 'Beş soru, birkaç dakika.';
@@ -6694,4 +6694,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get celebrateStreakUnit => 'gün üst üste';
+
+  @override
+  String get explorePlacesTitle => 'Yolculuklar ve buluşma fikirleri';
+
+  @override
+  String get explorePlacesButton => 'Yolculuklar ve buluşma fikirleri';
+
+  @override
+  String get exploreSuggestEyebrow => 'Size bir öneri';
+
+  @override
+  String get exploreSuggestResumeEyebrow => 'Kaldığınız yer';
+
+  @override
+  String get exploreSuggestStart => 'Başlayalım';
+
+  @override
+  String get exploreSuggestIdea => 'Bir göz atalım';
+
+  @override
+  String get explorePlacesEmpty => 'Burada henüz bir şey yok.';
+
+  @override
+  String get explorePlacesOther => 'Diğer fikirler';
 }

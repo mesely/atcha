@@ -8451,7 +8451,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreQuickTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Kısa bir şey'**
+  /// **'Etkinlik seç'**
   String get exploreQuickTitle;
 
   /// No description provided for @exploreQuickSubtitle.
@@ -11135,6 +11135,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'gün üst üste'**
   String get celebrateStreakUnit;
+
+  /// No description provided for @explorePlacesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuklar ve buluşma fikirleri'**
+  String get explorePlacesTitle;
+
+  /// No description provided for @explorePlacesButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuklar ve buluşma fikirleri'**
+  String get explorePlacesButton;
+
+  /// No description provided for @exploreSuggestEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Size bir öneri'**
+  String get exploreSuggestEyebrow;
+
+  /// No description provided for @exploreSuggestResumeEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığınız yer'**
+  String get exploreSuggestResumeEyebrow;
+
+  /// No description provided for @exploreSuggestStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlayalım'**
+  String get exploreSuggestStart;
+
+  /// No description provided for @exploreSuggestIdea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir göz atalım'**
+  String get exploreSuggestIdea;
+
+  /// No description provided for @explorePlacesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada henüz bir şey yok.'**
+  String get explorePlacesEmpty;
+
+  /// No description provided for @explorePlacesOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer fikirler'**
+  String get explorePlacesOther;
 }
 
 class _AppLocalizationsDelegate

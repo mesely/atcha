@@ -29,7 +29,8 @@ import 'play_format.dart';
 /// topic's name with its italic "&", what it is about, where you are in it
 /// (five stars, Merak to Derinlik), and then its decks (quizzes, games,
 /// journeys): one tap on a deck starts a random card of it through the same
-/// flow as a game's page, and "Kendim seçeyim" opens the whole deck.
+/// flow as a game's page, and "Kendim seçeyim" opens the whole deck. Quizzes
+/// and games are one deck, not two.
 class ThemeScreen extends ConsumerStatefulWidget {
   const ThemeScreen({super.key, required this.packId});
 
@@ -171,14 +172,9 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     required bool connected,
   }) {
     final l10n = context.l10n;
-    final quizzes = [
-      for (final g in pack.games)
-        if (quizFamilies.contains(g.id)) g,
-    ];
-    final games = [
-      for (final g in pack.games)
-        if (!quizFamilies.contains(g.id)) g,
-    ];
+    // One deck of everything you can play on this topic (quizzes and games
+    // alike): "Rastgele başla" draws a card, "Kendim seçeyim" shows the list.
+    final games = [...pack.games];
     // A journey you finished is not offered again here (it stays in
     // Yolculuklar); one you are in the middle of comes first.
     final journeys =
@@ -228,8 +224,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     }
 
     return [
-      if (quizzes.isNotEmpty)
-        gameDeck(_DeckKind.quizzes, l10n.deckQuizTitle, quizzes),
       if (games.isNotEmpty)
         gameDeck(_DeckKind.games, l10n.deckGamesTitle, games),
       if (journeys.isNotEmpty)
@@ -443,7 +437,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   }
 }
 
-enum _DeckKind { quizzes, games, journeys }
+enum _DeckKind { games, journeys }
 
 /// A family of the "Kendim seçeyim" sheet: its object or icon, the title and
 /// "Eşleşme · 5 soru · 3 dk", on the paper of the sheet.

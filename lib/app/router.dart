@@ -42,6 +42,7 @@ import '../features/play/presentation/session_screen.dart';
 import '../features/play/presentation/solo_round_screen.dart';
 import '../features/play/presentation/theme_screen.dart';
 import '../features/play/presentation/themes_screen.dart';
+import '../features/play/presentation/together_places_screen.dart';
 import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
@@ -99,6 +100,10 @@ abstract final class Routes {
   static const open = '/open';
   static const settings = '/settings';
   static const dateIdeas = '/play/ideas';
+
+  /// "Yolculuklar ve buluşma fikirleri": one page for both, behind a button
+  /// on Keşfet.
+  static const togetherPlaces = '/play/together';
   static const importantDates = '/dates';
   static const newMemory = '/memories/new';
   static String newMemoryFromPlan(String planId) =>
@@ -510,6 +515,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.dateIdeas,
         pageBuilder: (context, state) => _page(state, const DateIdeasScreen()),
+      ),
+      GoRoute(
+        path: Routes.togetherPlaces,
+        pageBuilder: (context, state) => _page(
+          state,
+          TogetherPlacesScreen(
+            ideas: state.uri.queryParameters['ideas'] == '1',
+          ),
+        ),
       ),
       GoRoute(
         path: '/play/plans/:planId',
