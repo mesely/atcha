@@ -48,13 +48,13 @@ def question_sql(r, parent_hash=None):
     return (
         "insert into public.dus_questions (origin, source_id, source_number, parent_id, variant_no, branch_id, topic_id,"
         " question_type, skill, difficulty, stem, statements, options, correct_key, options_reorderable, explanation,"
-        " key_points, tags, has_figure, figure_note, key_initial, key_final, cancelled, notes, content_hash)\n"
+        " key_points, tags, has_figure, figure_note, key_initial, key_final, cancelled, notes, status, quality_score, content_hash)\n"
         f"values ({q(r['origin'])}, {source_id}, {q(r.get('source_number'))}, {parent}, {q(r.get('variant_no'))},"
         f" {q(r['branch_id'])}, {q(topic)}, {q(r['question_type'])}, {q(r.get('skill'))}, {q(r.get('difficulty'))},"
         f" {q(r['stem'])}, {j(r.get('statements'))}, {j(r['options'])}, {q(r['correct_key'])},"
         f" {q(options_reorderable(r['options']))}, {q(r['explanation'])}, {arr(r.get('key_points'))}, {arr(r.get('tags'))},"
         f" {q(bool(r.get('has_figure')))}, {q(r.get('figure_note'))}, {q(r.get('key_initial'))}, {q(r.get('key_final'))},"
-        f" {q(bool(r.get('cancelled')))}, {q(r.get('notes'))}, {q(h)})\n"
+        f" {q(bool(r.get('cancelled')))}, {q(r.get('notes'))}, {q(r.get('status', 'draft'))}, {q(r.get('quality_score', 0))}, {q(h)})\n"
         "on conflict (content_hash) do nothing;"
     )
 
@@ -98,7 +98,7 @@ def main(path):
         out.append(question_sql(r))
         for rv in r.get("reviews", []):
             out.append(review_sql(r["content_hash"], rv))
-        if r["origin"] != "variant":
+        if r["origin"] != "variant" and r.get("make_variants", r["origin"] == "osym"):
             for v in make_variants({**r, "topic_id": None}):
                 v["topic"] = r.get("topic")
                 v["source"] = None

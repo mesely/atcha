@@ -132,6 +132,24 @@ assert.equal(await playable(pv), 0, 'a withdrawn variant is not served');
 await review(pr, 'ai:d', 'disagree', 'A');
 assert.equal(await playable(pr), 0);
 
+// accepted tiers: an ÖSYM question (their key) and a generated one are served without review passes
+const tier = async (status, over = {}) => {
+  const r = await ins(over);
+  await db.query(`update dus_questions set status = $2 where id = $1`, [r.id, status]);
+  return r.id;
+};
+const off = await tier('official', { origin: 'osym', source: src, number: 99 });
+assert.equal((await state(off)).ready, true, 'an official question is ready on ÖSYM\'s key');
+assert.equal(await playable(off), 1);
+const offVar = (await ins({ origin: 'variant', parent: off, variant: 1, key: 'A' })).id;
+assert.equal(await playable(offVar), 1, 'a variant of an official question is served');
+const gen = await tier('generated');
+assert.equal((await state(gen)).ready, true, 'a generated question is served');
+await review(off, 'ai:x', 'disagree', 'A');
+s = await state(off);
+assert.deepEqual([s.status, s.ready], ['draft', false], 'a disagreement pulls even an official question');
+await rejects(`update dus_questions set status = 'maybe' where id = '${gen}'`, 'violates check constraint');
+
 // the SQL builder: a source question, its four variants, idempotent on a second run
 const sql = execFileSync('python3', ['tool/dus/build_sql.py', 'tool/dus/fixtures/synthetic.jsonl'], { encoding: 'utf8' });
 await db.exec(sql);

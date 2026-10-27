@@ -15,7 +15,7 @@ for (const file of process.argv.slice(2)) {
 const by = await q(`select origin, status, ready, count(*)::int n from dus_questions group by 1,2,3 order by 1,2,3`);
 console.table(by);
 const playable = (await q(`select count(*)::int n from dus_questions_playable`))[0].n;
-const srcReady = (await q(`select count(*)::int n from dus_questions where origin = 'osym' and ready`))[0].n;
+const srcReady = (await q(`select count(*)::int n from dus_questions where origin <> 'variant' and ready`))[0].n;
 const variants = (await q(`select count(*)::int n from dus_questions where origin = 'variant'`))[0].n;
 console.log({ playable, srcReady, variants });
 
@@ -30,10 +30,12 @@ assert.equal(bad.length, 0, 'every variant keeps its source\'s right answer');
 const letters = await q(`select id, explanation from dus_questions
   where explanation ~ '(^|[^A-Za-zÇĞİÖŞÜçğıöşü])([A-E] (şıkkı|seçeneği)|[A-E]\\))' or array_to_string(key_points, ' ') ~ '(^|[^A-Za-zÇĞİÖŞÜçğıöşü])([A-E] (şıkkı|seçeneği)|[A-E]\\))'`);
 assert.equal(letters.length, 0, 'no option letters in explanations: ' + JSON.stringify(letters));
-// ready source questions have their reviews
-const thin = await q(`select d.id from dus_questions d where d.origin = 'osym' and d.ready
+// reviewed questions have their reviews; official ones are ÖSYM's and generated ones are original
+const thin = await q(`select d.id from dus_questions d where d.status = 'ai_verified'
   and (select count(*) from dus_question_reviews r where r.question_id = d.id and r.verdict = 'agree') < 3`);
-assert.equal(thin.length, 0, 'a ready question has at least three agreeing passes');
+assert.equal(thin.length, 0, 'an ai_verified question has at least three agreeing passes');
+const tiers = await q(`select id from dus_questions where (status = 'official' and origin <> 'osym') or (status = 'generated' and origin <> 'original')`);
+assert.equal(tiers.length, 0, 'official = ÖSYM question, generated = original question');
 // a ready variant needs a ready source (view does that); count them
 assert.equal(playable, srcReady + (await q(`select count(*)::int n from dus_questions v join dus_questions p on p.id = v.parent_id where p.ready`))[0].n);
 console.table(await q(`select branch_id, count(*)::int n from dus_questions where origin = 'osym' group by 1 order by 1`));

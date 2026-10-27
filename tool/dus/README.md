@@ -42,7 +42,17 @@ cancelled by ÖSYM). 2015 and 2023 onward are only the %10 releases (≈12 quest
 and 2022 are not found on the hosts reachable from the build environment. Booklets of 2013-2016 and 2020 contain
 no pictures at all; 33 questions in the others have one (cropped by `figures.py` to a folder outside the repo).
 
-## The pipeline
+## Two ways to fill it
+
+**Reviewed** (pilot, expensive: ≈ $0.25 a question): author + explanation check + three blind passes by agents,
+`assemble.py` → `ai_verified`. **Lean** (the one used for the whole bank, ≈ $15-20 in all): `generate.py` asks
+Claude Sonnet 5.5 through the Batches API (half price) for the branch/topic/type/explanation of every ÖSYM question
+(`explain`) and for four new similar questions per ÖSYM question, one per other answer letter (`new`); code checks
+what comes back (letters, lengths, duplicates, statement combinations, letter cites); `finalize.py` writes
+`official` (ÖSYM key) and `generated` rows and the SQL. No review pass: the owner accepted that. The whole run is
+scripted for a local agent in `LOCAL_AGENT_PROMPT.md`; it needs `ANTHROPIC_API_KEY` on the owner's machine.
+
+## The pipeline (reviewed way)
 
 1. `fetch_osym.py sources.json ~/dus_pdfs` — download the listed ÖSYM PDFs (outside the repo; honest User-Agent).
 2. `parse_booklet.py <pdf>` (two-column and one-column layouts, per-page test detection, key table) then
